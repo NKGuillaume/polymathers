@@ -13,7 +13,7 @@
     "publish:content": "tsx scripts/publish.ts"
   },
   "dependencies": {
-    "next": "^16.5.3",
+    "next": "16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
@@ -27,7 +27,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.3",
+    "eslint-config-next": "16.5.0",
     "supabase": "~3.6.0",
     "tailwindcss": "~4.3.0",
     "tsx": "^4.23.16",
