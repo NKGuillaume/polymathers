@@ -1,0 +1,136 @@
+-- Server-only functions: called with the service role. Never callable by clients.
+alter default privileges in schema learn revoke execute on functions from public;
+
+create function learn.save_attempt(p_user uuid, p_exercise uuid, p_answer text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare v_lesson uuid; v_id uuid;
+begin
+  if char_length(p_answer) > 4000 then
+    raise exception 'answer_too_long' using errcode = 'P0001';
+  end if;
+  select e.lesson_id into v_lesson
+    from learn.exercises e
+    join learn.lessons l on l.id = e.lesson_id
+    join learn.enrollments en on en.pathway_id = l.pathway_id and en.user_id = p_user
+   where e.id = p_exercise;
+  if v_lesson is null then
+    raise exception 'not_enrolled' using errcode = 'P0001';
+  end if;
+
+  insert into learn.attempts (user_id, exercise_id, answer) values (p_user, p_exercise, p_answer)
+    returning id into v_id;
+
+  -- complete when the lesson has end_checks and each has an attempt (shortcut: a lesson with none never auto-completes)
+  if exists (select 1 from learn.exercises where lesson_id = v_lesson and kind = 'end_check')
+     and not exists (
+       select 1 from learn.exercises e
+        where e.lesson_id = v_lesson and e.kind = 'end_check'
+          and not exists (select 1 from learn.attempts a where a.user_id = p_user and a.exercise_id = e.id)
+     ) then
+    insert into learn.lesson_progress (user_id, lesson_id, completed_at) values (p_user, v_lesson, now())
+      on conflict (user_id, lesson_id) do update
+      set completed_at = coalesce(learn.lesson_progress.completed_at, excluded.completed_at);
+  end if;
+  return v_id;
+end $$;
+
+create function learn.record_result(p_attempt uuid, p_grade jsonb, p_score numeric, p_mastery numeric,
+  p_card jsonb, p_due timestamptz, p_expected_evidence int, p_model text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid; v_status text; v_concept uuid; v_evidence int;
+begin
+  -- row lock serialises concurrent grading of the same attempt
+  select a.user_id, a.status, e.concept_id into v_user, v_status, v_concept
+    from learn.attempts a join learn.exercises e on e.id = a.exercise_id
+   where a.id = p_attempt for update of a;
+  if v_user is null then raise exception 'attempt_not_found' using errcode = 'P0001'; end if;
+  if v_status = 'graded' then return 'already_graded'; end if;
+
+  if v_concept is not null then
+    insert into learn.concept_state (user_id, concept_id) values (v_user, v_concept)
+      on conflict do nothing;
+    -- row lock serialises concurrent grading of different attempts on one concept
+    select evidence_count into v_evidence from learn.concept_state
+     where user_id = v_user and concept_id = v_concept for update;
+    if v_evidence <> p_expected_evidence then return 'stale'; end if;
+    update learn.concept_state
+       set mastery = p_mastery, evidence_count = evidence_count + 1, due = p_due, card = p_card, updated_at = now()
+     where user_id = v_user and concept_id = v_concept;
+  elsif p_expected_evidence <> 0 then
+    return 'stale';
+  end if;
+
+  update learn.attempts
+     set status = 'graded', score = p_score, grade = p_grade, model = p_model, graded_at = now()
+   where id = p_attempt;
+  return 'ok';
+end $$;
+
+create function learn.take_ai_call(p_user uuid, p_kind text, p_user_limit int, p_global_cap_cents int) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_verified boolean; v_tz text; v_day date; v_col text; v_n int;
+begin
+  if p_kind not in ('tutor', 'grade') then raise exception 'bad_kind' using errcode = 'P0001'; end if;
+  select verified_human, timezone into v_verified, v_tz from learn.profiles where user_id = p_user;
+  if v_verified is not true then return 'unverified'; end if;
+  if coalesce((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 0) >= p_global_cap_cents then
+    return 'global_cap';
+  end if;
+  v_day := (now() at time zone v_tz)::date;
+  v_col := p_kind || '_calls';
+  insert into learn.ai_usage (user_id, day) values (p_user, v_day) on conflict do nothing;
+  -- atomic check+increment: the row lock makes concurrent calls queue
+  execute format('update learn.ai_usage set %1$I = %1$I + 1 where user_id = $1 and day = $2 and %1$I < $3', v_col)
+    using p_user, v_day, p_user_limit;
+  get diagnostics v_n = row_count;
+  return case when v_n = 1 then 'ok' else 'user_limit' end;
+end $$;
+
+create function learn.add_ai_spend(p_user uuid, p_tokens int, p_cents numeric) returns void
+language plpgsql security definer set search_path = '' as $$
+declare v_tz text;
+begin
+  select timezone into v_tz from learn.profiles where user_id = p_user;
+  insert into learn.ai_usage (user_id, day, tokens, cents)
+    values (p_user, (now() at time zone coalesce(v_tz, 'UTC'))::date, p_tokens, p_cents)
+    on conflict (user_id, day) do update
+    set tokens = learn.ai_usage.tokens + excluded.tokens, cents = learn.ai_usage.cents + excluded.cents;
+  insert into learn.ai_spend (day, cents) values ((now() at time zone 'UTC')::date, p_cents)
+    on conflict (day) do update set cents = learn.ai_spend.cents + excluded.cents;
+end $$;
+
+create function learn.match_chunks(p_embedding extensions.vector(1536), p_subject uuid, p_k int)
+returns table(id uuid, source_id uuid, locator text, text text, similarity float)
+language sql stable security definer set search_path = '' as $$
+  select c.id, c.source_id, c.locator, c.text,
+         (1 - (c.embedding operator(extensions.<=>) p_embedding))::float
+    from learn.source_chunks c
+    join learn.sources s on s.id = c.source_id and s.ai_allowed
+   where c.embedding is not null
+     and exists (select 1 from learn.pathways p where p.source_id = c.source_id and p.subject_id = p_subject)
+   order by c.embedding operator(extensions.<=>) p_embedding
+   limit p_k
+$$;
+
+create function learn.email_for_username(p_username text) returns text
+language sql stable security definer set search_path = '' as $$
+  select u.email::text from learn.profiles p join auth.users u on u.id = p.user_id
+   where lower(p.username) = lower(p_username)
+$$;
+
+revoke execute on function
+  learn.save_attempt(uuid, uuid, text),
+  learn.record_result(uuid, jsonb, numeric, numeric, jsonb, timestamptz, int, text),
+  learn.take_ai_call(uuid, text, int, int),
+  learn.add_ai_spend(uuid, int, numeric),
+  learn.match_chunks(extensions.vector, uuid, int),
+  learn.email_for_username(text)
+  from public, anon, authenticated;
+grant execute on function
+  learn.save_attempt(uuid, uuid, text),
+  learn.record_result(uuid, jsonb, numeric, numeric, jsonb, timestamptz, int, text),
+  learn.take_ai_call(uuid, text, int, int),
+  learn.add_ai_spend(uuid, int, numeric),
+  learn.match_chunks(extensions.vector, uuid, int),
+  learn.email_for_username(text)
+  to service_role;
