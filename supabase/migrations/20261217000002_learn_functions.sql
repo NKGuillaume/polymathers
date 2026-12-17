@@ -44,8 +44,8 @@ create function learn.record_result(p_attempt uuid, p_grade jsonb, p_score numer
 language plpgsql security definer set search_path = '' as $$
 declare v_user uuid; v_status text; v_concept uuid; v_evidence int;
 begin
-  -- p_card, p_due are optional only for a concept-less exercise (no card to write)
-  if num_nulls(p_attempt, p_grade, p_score, p_mastery, p_expected_evidence, p_model) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
+  -- p_mastery, p_card, p_due are optional only for a concept-less exercise (no concept state to write)
+  if num_nulls(p_attempt, p_grade, p_score, p_expected_evidence, p_model) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
   -- row lock serialises concurrent grading of the same attempt
   select a.user_id, a.status, e.concept_id into v_user, v_status, v_concept
     from learn.attempts a join learn.exercises e on e.id = a.exercise_id
@@ -54,7 +54,7 @@ begin
   if v_status = 'graded' then return 'already_graded'; end if;
 
   if v_concept is not null then
-    if num_nulls(p_card, p_due) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
+    if num_nulls(p_mastery, p_card, p_due) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
     insert into learn.concept_state (user_id, concept_id) values (v_user, v_concept)
       on conflict do nothing;
     -- row lock serialises concurrent grading of different attempts on one concept
@@ -104,6 +104,7 @@ language plpgsql security definer set search_path = '' as $$
 declare v_tz text; v_day date;
 begin
   if num_nulls(p_user, p_tokens, p_cents) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
+  if p_cents < 0 or p_tokens < 0 then raise exception 'negative_spend' using errcode = 'P0001'; end if;
   -- global spend first: it must count even when the user was deleted mid-call
   insert into learn.ai_spend (day, cents) values ((now() at time zone 'UTC')::date, p_cents)
     on conflict (day) do update set cents = learn.ai_spend.cents + excluded.cents;
@@ -125,7 +126,9 @@ end $$;
 
 create function learn.match_chunks(p_embedding extensions.vector(1536), p_subject uuid, p_k int)
 returns table(id uuid, source_id uuid, locator text, text text, similarity float)
-language plpgsql stable security definer set search_path = '' as $$
+language plpgsql stable security definer set search_path = ''
+-- HNSW filters after its scan: without iterative scan, nearer disallowed chunks crowd allowed ones out of ef_search
+set hnsw.iterative_scan = strict_order as $$
 begin
   if num_nulls(p_embedding, p_subject, p_k) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
   return query
@@ -147,7 +150,8 @@ begin
            where lower(p.username) = lower(p_username));
 end $$;
 
--- profiles.timezone sets the per-user AI day: only real IANA zones, at most one change per 24h
+-- profiles.timezone sets the per-user AI day: only real IANA zones, at most one change per 24h.
+-- The trigger owns timezone_changed_at: -infinity on insert (the first real change is free), now() on a change, else pinned.
 create function learn.check_profile_timezone() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
@@ -155,15 +159,19 @@ begin
                   where name = new.timezone and name !~ '^(posix|right)/') then
     raise exception 'invalid_timezone' using errcode = 'P0001';
   end if;
-  if tg_op = 'UPDATE' and new.timezone is distinct from old.timezone then
+  if tg_op = 'INSERT' then
+    new.timezone_changed_at := '-infinity';
+  elsif new.timezone is distinct from old.timezone then
     if old.timezone_changed_at > now() - interval '24 hours' then
       raise exception 'timezone_change_too_soon' using errcode = 'P0001';
     end if;
     new.timezone_changed_at := now();
+  else
+    new.timezone_changed_at := old.timezone_changed_at;
   end if;
   return new;
 end $$;
-create trigger profiles_timezone before insert or update of timezone on learn.profiles
+create trigger profiles_timezone before insert or update of timezone, timezone_changed_at on learn.profiles
   for each row execute function learn.check_profile_timezone();
 
 revoke execute on function

@@ -82,7 +82,7 @@ create table learn.profiles (
   user_id uuid primary key references auth.users on delete cascade,
   username text,
   timezone text not null default 'UTC',
-  timezone_changed_at timestamptz not null default now(),
+  timezone_changed_at timestamptz not null default '-infinity', -- owned by the learn.check_profile_timezone trigger
   verified_human boolean not null default false,
   created_at timestamptz not null default now()
 );

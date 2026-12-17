@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(41);
+select plan(48);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -65,19 +65,30 @@ select is((select day from learn.ai_usage where user_id = '00000000-0000-0000-00
 select is((select tokens from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000d'), 7, 'bad tz: add_ai_spend recorded usage');
 select cmp_ok((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), '>=', 503::numeric, 'bad tz: spend counted globally');
 
--- profiles timezone trigger: IANA zones only, one change per 24h
+-- profiles timezone trigger: IANA zones only; it owns timezone_changed_at; one change per 24h, the first is free
 select lives_ok($$insert into learn.profiles (user_id, username, timezone) values ('00000000-0000-0000-0000-00000000000e', 'eve', 'America/New_York')$$, 'IANA zone accepted on insert');
 select throws_ok($$insert into learn.profiles (user_id, timezone) values ('00000000-0000-0000-0000-00000000000f', 'XXX-167')$$, 'P0001', 'invalid_timezone', 'POSIX offset zone rejected');
 select throws_ok($$update learn.profiles set timezone = 'posix/Europe/Paris' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'P0001', 'invalid_timezone', 'posix/ zone rejected');
-select lives_ok($$update learn.profiles set timezone_changed_at = now() - interval '25 hours' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'setup: last zone change 25h ago');
-select lives_ok($$update learn.profiles set timezone = 'Europe/Paris' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'change accepted 25h after the last');
+select lives_ok($$update learn.profiles set timezone = 'Europe/Paris' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'first change after insert is free');
 select throws_ok($$update learn.profiles set timezone = 'Asia/Tokyo' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'P0001', 'timezone_change_too_soon', 'second change within 24h rejected');
 select lives_ok($$update learn.profiles set timezone = 'Europe/Paris' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 're-saving the same zone is not a change');
+set local role service_role;
+update learn.profiles set timezone_changed_at = now() - interval '48 hours' where user_id = '00000000-0000-0000-0000-00000000000e';
+reset role;
+select is((select timezone_changed_at from learn.profiles where user_id = '00000000-0000-0000-0000-00000000000e'), now(), 'service_role cannot backdate the stamp');
+-- backdate past the trigger to reach the end of the 24h window
+alter table learn.profiles disable trigger user;
+update learn.profiles set timezone_changed_at = now() - interval '25 hours' where user_id = '00000000-0000-0000-0000-00000000000e';
+alter table learn.profiles enable trigger user;
+select lives_ok($$update learn.profiles set timezone = 'Asia/Tokyo' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'change accepted 25h after the last');
+insert into learn.profiles (user_id, timezone, timezone_changed_at) values ('00000000-0000-0000-0000-00000000000f', 'UTC', now() - interval '48 hours');
+select is((select timezone_changed_at from learn.profiles where user_id = '00000000-0000-0000-0000-00000000000f'), '-infinity'::timestamptz, 'insert stores the stamp as -infinity');
 
 -- spend for a deleted or unknown user still counts globally
 create temp table spend_before as select coalesce((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 0) as c;
 select lives_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-0000000000ff', 1, 7)$$, 'spend for unknown user does not raise');
 select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date) - (select c from spend_before), 7::numeric, 'spend for unknown user raises ai_spend');
+select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, -5)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative cents rejected');
 
 -- email_for_username
 select is(learn.email_for_username('ADA'), 'a@t.test');
@@ -102,11 +113,30 @@ insert into learn.source_chunks (source_id, locator, ordinal, text, embedding) v
   ('00000000-0000-0000-0000-0000000000f3', 'y', 1, 'othersubject', (select ('[1' || repeat(',0', 1535) || ']')::extensions.vector));
 select is(array(select text from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', 10)), array['near','mid','far'], 'match_chunks: only allowed in-subject non-null, nearest first');
 select is((select similarity from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', 1)), 1::float, 'similarity = 1 - distance, k limits');
+-- crowding: 200 nearer chunks that are not ai_allowed must not push the allowed ones out of the HNSW scan
+insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a3', 's3', 'S3');
+insert into learn.sources (id, slug, title, license, ai_allowed) values
+  ('00000000-0000-0000-0000-0000000000f4', 'ok3', 'T', 'cc-by', true),
+  ('00000000-0000-0000-0000-0000000000f5', 'no3', 'T', 'cc-by', false);
+insert into learn.pathways (subject_id, slug, title, source_id) values
+  ('00000000-0000-0000-0000-0000000000a3', 'p3-ok', 'P', '00000000-0000-0000-0000-0000000000f4'),
+  ('00000000-0000-0000-0000-0000000000a3', 'p3-no', 'P', '00000000-0000-0000-0000-0000000000f5');
+insert into learn.source_chunks (source_id, locator, ordinal, text, embedding)
+  select '00000000-0000-0000-0000-0000000000f5', 'x', i, 'blocked', ('[1,' || (i * 0.0001) || repeat(',0', 1534) || ']')::extensions.vector from generate_series(1, 200) i;
+insert into learn.source_chunks (source_id, locator, ordinal, text, embedding)
+  select '00000000-0000-0000-0000-0000000000f4', 'y', i, 'allowed' || i, ('[1,' || (0.5 + i * 0.1) || repeat(',0', 1534) || ']')::extensions.vector from generate_series(1, 6) i;
+set local enable_seqscan = off; -- force the HNSW path: at this size the planner would otherwise scan the table
+select is(array(select text from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a3', 5)), array['allowed1','allowed2','allowed3','allowed4','allowed5'], 'match_chunks: crowded allowed chunks still returned, nearest first');
+set local enable_seqscan = on;
 
 -- null arguments fail closed
 create temp table t2 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'ans2') as id;
 select throws_ok($$select learn.save_attempt(null, '00000000-0000-0000-0000-0000000000d1', 'x')$$, 'P0001', 'null_argument', 'save_attempt: null p_user');
 select throws_ok($$select learn.record_result((select id from t2), '{"ok":1}', 0.5, 0.4, '{}', now(), null, 'm')$$, 'P0001', 'null_argument', 'record_result: null p_expected_evidence');
+select throws_ok($$select learn.record_result((select id from t2), '{"ok":1}', 0.5, 0.4, null, now(), 1, 'm')$$, 'P0001', 'null_argument', 'record_result: null p_card on a concept exercise');
+create temp table t3 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'z') as id;
+select lives_ok($$select learn.record_result((select id from t3), '{"ok":1}', 1, null, null, null, 0, 'm')$$, 'record_result: concept-less exercise accepts null mastery, card, due');
+select is((select status from learn.attempts where id = (select id from t3)), 'graded', 'concept-less attempt graded');
 select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 5, null)$$, 'P0001', 'null_argument', 'take_ai_call: null p_global_cap_cents');
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, null)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_cents');
 select throws_ok($$select * from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', null)$$, 'P0001', 'null_argument', 'match_chunks: null p_k');

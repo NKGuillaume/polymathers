@@ -1,13 +1,28 @@
 #!/usr/bin/env bash
 # Two-session concurrency races against the LOCAL stack (container supabase_db_polymathers).
+# Session A runs its call and sleeps inside its transaction; session B must then queue on a lock behind A.
 # Fixtures are committed, prefixed race_, and deleted (children first) on exit. Exits 1 naming each failed race.
 set -uo pipefail
-PSQL=(docker exec -i supabase_db_polymathers psql -U postgres -d postgres -v ON_ERROR_STOP=1 -X -q -t -A)
 U=7ace0000-0000-4000-8000-000000000001
 OUT=$(mktemp -d)
 
+db() { # psql in the container; APP names the session in pg_stat_activity
+  docker exec -e PGAPPNAME="${APP:-race_ctl}" -i supabase_db_polymathers \
+    psql -U postgres -d postgres -v ON_ERROR_STOP=1 -X -q -t -A "$@"
+}
+wait_for() { # wait_for SECONDS CONDITION: succeeds once a pg_stat_activity row matches CONDITION
+  db -c "do \$\$ begin
+    for i in 1..$(($1 * 20)) loop
+      perform pg_stat_clear_snapshot();
+      if exists (select 1 from pg_stat_activity where $2) then return; end if;
+      perform pg_sleep(0.05);
+    end loop;
+    raise exception 'timeout';
+  end \$\$" >/dev/null 2>&1
+}
+
 del_fixtures() {
-  "${PSQL[@]}" <<SQL
+  db <<SQL
 delete from learn.attempts where user_id = '$U';
 delete from learn.lesson_progress where user_id = '$U';
 delete from learn.concept_state where user_id = '$U';
@@ -25,7 +40,7 @@ SQL
 trap 'del_fixtures; rm -rf "$OUT"' EXIT
 del_fixtures # leftovers of an aborted run
 
-"${PSQL[@]}" >/dev/null <<SQL || { echo "setup failed"; exit 1; }
+db >/dev/null <<SQL || { echo "setup failed"; exit 1; }
 insert into auth.users (id, instance_id, email) values ('$U', '00000000-0000-0000-0000-000000000000', 'race_user@t.test');
 insert into learn.profiles (user_id, username, verified_human) values ('$U', 'race_user', true);
 insert into learn.subjects (slug, name) values ('race_s', 'S');
@@ -41,42 +56,50 @@ select learn.save_attempt('$U', (select id from learn.exercises where slug = 'ra
 select learn.save_attempt('$U', (select id from learn.exercises where slug = 'race_e3'), 'two');
 SQL
 
-# race NAME SQL_A SQL_B: A runs SQL_A and holds its transaction open; B runs SQL_B meanwhile.
+# race NAME SQL_A SQL_B: sets PROBS to the timing problems seen (empty when B really queued behind A)
 race() {
-  "${PSQL[@]}" >"$OUT/$1.a" 2>&1 <<SQL &
+  PROBS=()
+  APP=race_a db >"$OUT/$1.a" 2>&1 <<SQL &
 begin; set local role service_role;
 $2;
-select pg_sleep(3);
+select pg_sleep(5);
 commit;
 SQL
-  sleep 1
-  "${PSQL[@]}" >"$OUT/$1.b" 2>&1 <<SQL
+  wait_for 10 "application_name = 'race_a' and wait_event = 'PgSleep'" || PROBS+=("session A never reached its sleep")
+  APP=race_b db >"$OUT/$1.b" 2>&1 <<SQL &
 begin; set local role service_role;
 $3;
 commit;
 SQL
+  wait_for 4 "application_name = 'race_b' and wait_event_type = 'Lock'" || PROBS+=("session B never waited on a lock")
   wait
+  if grep -qi error "$OUT/$1.a" "$OUT/$1.b"; then PROBS+=("error in session output"); fi
 }
+outcome() { cat "$OUT/$1.a" "$OUT/$1.b" | grep -v '^$' | sort | paste -sd' ' -; }
 
 FAILED=()
-check() { # check NAME ACTUAL EXPECTED
-  if [ "$2" = "$3" ]; then echo "PASS $1"; else echo "FAIL $1 (got $2, want $3)"; FAILED+=("$1"); fi
+verdict() { # verdict NAME [PROBLEM...]: PASS when no problem is given
+  local name=$1 IFS=';'; shift
+  if [ $# -eq 0 ]; then echo "PASS $name"; else echo "FAIL $name: $*"; FAILED+=("$name"); fi
 }
 
 # (a) last two end_checks saved at once: the lesson must complete
 race a "select learn.save_attempt('$U', (select id from learn.exercises where slug = 'race_e1'), 'a')" \
        "select learn.save_attempt('$U', (select id from learn.exercises where slug = 'race_e2'), 'b')"
-check "a: save_attempt completion race" \
-  "$("${PSQL[@]}" -c "select count(completed_at) from learn.lesson_progress where user_id = '$U'")" 1
+done_n=$(db -c "select count(completed_at) from learn.lesson_progress where user_id = '$U'")
+[ "$done_n" = 1 ] || PROBS+=("completed_at set on $done_n rows, want 1")
+verdict "a: save_attempt completion race" "${PROBS[@]}"
 
-# (b) record_result on one concept with the same expected evidence: exactly one ok
+# (b) record_result on one concept with the same expected evidence: one ok, one stale
 race b "select learn.record_result((select id from learn.attempts where user_id = '$U' and answer = 'one'), '{}', 1, 0.5, '{}', now(), 0, 'm')" \
        "select learn.record_result((select id from learn.attempts where user_id = '$U' and answer = 'two'), '{}', 1, 0.5, '{}', now(), 0, 'm')"
-check "b: record_result stale race" "$(cat "$OUT"/b.a "$OUT"/b.b | grep -cx ok)" 1
+got=$(outcome b); [ "$got" = "ok stale" ] || PROBS+=("outcome '$got', want 'ok stale'")
+verdict "b: record_result stale race" "${PROBS[@]}"
 
-# (c) take_ai_call at limit 1: exactly one ok
+# (c) take_ai_call at limit 1: one ok, one user_limit
 race c "select learn.take_ai_call('$U', 'tutor', 1, 1000000)" "select learn.take_ai_call('$U', 'tutor', 1, 1000000)"
-check "c: take_ai_call limit race" "$(cat "$OUT"/c.a "$OUT"/c.b | grep -cx ok)" 1
+got=$(outcome c); [ "$got" = "ok user_limit" ] || PROBS+=("outcome '$got', want 'ok user_limit'")
+verdict "c: take_ai_call limit race" "${PROBS[@]}"
 
 if [ ${#FAILED[@]} -gt 0 ]; then
   echo "session output:"; tail -n +1 "$OUT"/*
