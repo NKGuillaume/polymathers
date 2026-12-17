@@ -1,0 +1,42 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const rpc = vi.fn();
+vi.mock("@/lib/supabase/admin", () => ({ adminClient: () => ({ schema: () => ({ rpc }) }) }));
+vi.mock("@/lib/env", () => ({ serverEnv: () => ({ AI_TUTOR_DAILY: 30, AI_GRADE_DAILY: 60, AI_GLOBAL_DAILY_CENTS: 500 }) }));
+import { recordSpend, takeAiCall } from "@/lib/ai/usage";
+
+const U = "00000000-0000-0000-0000-000000000001";
+beforeEach(() => rpc.mockReset());
+
+describe("takeAiCall", () => {
+  it.each(["ok", "unverified", "user_limit", "global_cap"])("maps %s", async (s) => {
+    rpc.mockResolvedValue({ data: s, error: null });
+    expect(await takeAiCall(U, "tutor")).toBe(s);
+  });
+  it("passes limits per kind", async () => {
+    rpc.mockResolvedValue({ data: "ok", error: null });
+    await takeAiCall(U, "grade");
+    expect(rpc).toHaveBeenCalledWith("take_ai_call", { p_user: U, p_kind: "grade", p_user_limit: 60, p_global_cap_cents: 500 });
+  });
+  it("throws on unknown string, rpc error, bad kind", async () => {
+    rpc.mockResolvedValue({ data: "weird", error: null });
+    await expect(takeAiCall(U, "tutor")).rejects.toThrow();
+    rpc.mockResolvedValue({ data: null, error: { message: "boom" } });
+    await expect(takeAiCall(U, "tutor")).rejects.toThrow();
+    // @ts-expect-error invalid kind
+    await expect(takeAiCall(U, "x")).rejects.toThrow();
+    await expect(takeAiCall("", "tutor")).rejects.toThrow();
+  });
+});
+
+describe("recordSpend", () => {
+  it("records tokens and cents", async () => {
+    rpc.mockResolvedValue({ error: null });
+    await recordSpend(U, { model: "text-embedding-3-small", inputTokens: 1000, outputTokens: 0 });
+    expect(rpc).toHaveBeenCalledWith("add_ai_spend", { p_user: U, p_tokens: 1000, p_cents: expect.any(Number) });
+  });
+  it("throws on error", async () => {
+    rpc.mockResolvedValue({ error: { message: "x" } });
+    await expect(recordSpend(U, { model: "text-embedding-3-small", inputTokens: 1, outputTokens: 0 })).rejects.toThrow();
+  });
+});

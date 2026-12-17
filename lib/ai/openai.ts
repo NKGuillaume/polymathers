@@ -1,0 +1,68 @@
+import "server-only";
+import OpenAI from "openai";
+import { zodTextFormat } from "openai/helpers/zod";
+import { z } from "zod";
+import { serverEnv } from "@/lib/env";
+import { buildGradePrompt } from "./grader";
+import type { AiProvider, GradeInput, GradeView, TutorInput, Usage } from "./provider";
+
+const GradeSchema = z.object({
+  criteria: z.array(z.object({ criterion: z.string(), score: z.number(), comment: z.string() })),
+  strengths: z.array(z.string()),
+  misconceptions: z.array(z.string()),
+  feedback: z.string(),
+});
+
+export class OpenAiProvider implements AiProvider {
+  private client() {
+    const e = serverEnv();
+    return new OpenAI({ apiKey: e.OPENAI_API_KEY, baseURL: e.OPENAI_BASE_URL });
+  }
+
+  async grade(i: GradeInput): Promise<GradeView & { usage: Usage }> {
+    const model = serverEnv().GRADER_MODEL;
+    const { instructions, input } = buildGradePrompt(i);
+    const r = await this.client().responses.parse({
+      model,
+      instructions,
+      input,
+      text: { format: zodTextFormat(GradeSchema, "grade") },
+    });
+    if (!r.output_parsed) throw new Error("grader returned no structured output");
+    return {
+      ...r.output_parsed,
+      usage: { model, inputTokens: r.usage?.input_tokens ?? 0, outputTokens: r.usage?.output_tokens ?? 0 },
+    };
+  }
+
+  tutorStream(i: TutorInput) {
+    const model = serverEnv().TUTOR_MODEL;
+    const client = this.client();
+    let resolve!: (u: Usage) => void;
+    let reject!: (e: unknown) => void;
+    const usage = new Promise<Usage>((res, rej) => { resolve = res; reject = rej; });
+    usage.catch(() => {}); // avoid unhandled rejection if the caller never awaits it
+    async function* gen() {
+      try {
+        const events = await client.responses.create(
+          { model, instructions: i.instructions, input: i.input, stream: true },
+          { signal: i.signal },
+        );
+        for await (const ev of events) {
+          if (ev.type === "response.output_text.delta") yield ev.delta;
+          else if (ev.type === "response.completed")
+            resolve({ model, inputTokens: ev.response.usage?.input_tokens ?? 0, outputTokens: ev.response.usage?.output_tokens ?? 0 });
+        }
+      } catch (e) {
+        reject(e);
+        throw e;
+      }
+    }
+    return { stream: gen(), usage };
+  }
+
+  async embed(texts: string[]): Promise<number[][]> {
+    const r = await this.client().embeddings.create({ model: serverEnv().EMBED_MODEL, input: texts });
+    return r.data.map((d) => d.embedding);
+  }
+}

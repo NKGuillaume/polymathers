@@ -13,8 +13,10 @@
     "publish:content": "tsx scripts/publish.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
     "gray-matter": "^4.0.3",
     "next": "16.5.0",
+    "openai": "7.77.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
