@@ -16,7 +16,7 @@ afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
 function edit(rel: string, fn: (s: string) => string) {
   const p = path.join(tmp, rel);
-  fs.writeFileSync(p, fn(fs.readFileSync(p, "utf8")));
+  fs.writeFileSync(p, fn(fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n")));
 }
 function problems(): string {
   try {
@@ -91,5 +91,46 @@ describe("loadContent", () => {
     edit(LESSON, (s) => s.replace("<!-- locator: Ch 1 §1.2 -->\n", ""));
     edit("math/series-basics/02-averages.md", (s) => s.replace("kind: end_check", "kind: check"));
     expect(problems().split("\n").filter((l) => l.startsWith("math/") || l.startsWith("sources/"))).toHaveLength(3);
+  });
+
+  it("names the real file for duplicate concept and pathway slugs", () => {
+    edit("math/concepts.yaml", (s) => s.replace("slug: series", "slug: sequence"));
+    expect(problems()).toContain('math/concepts.yaml: duplicate concept slug "sequence"');
+    fs.cpSync(path.join(tmp, "math/series-basics"), path.join(tmp, "math/copy"), { recursive: true });
+    expect(problems()).toMatch(/^math\/series-basics\/pathway\.yaml: duplicate pathway slug/m);
+  });
+
+  it("checks a pathway source by slug, not filename", () => {
+    fs.renameSync(path.join(tmp, "sources/openstax-placeholder.yaml"), path.join(tmp, "sources/other.yaml"));
+    expect(loadContent(tmp).sources[0].slug).toBe("openstax-placeholder"); // filename is irrelevant
+    edit("math/series-basics/pathway.yaml", (s) => s.replace("openstax-placeholder", "other"));
+    expect(problems()).toMatch(/pathway\.yaml.*unknown source/);
+  });
+
+  it("keeps validating children of an invalid subject/pathway", () => {
+    edit("math/subject.yaml", () => "slug: Bad Slug\n");
+    edit("math/series-basics/pathway.yaml", (s) => s.replace("source: openstax-placeholder", "source: 5"));
+    edit(LESSON, (s) => s.replace("<!-- locator: Ch 1 §1.2 -->\n", ""));
+    const m = problems();
+    expect(m).toMatch(/math\/subject\.yaml/);
+    expect(m).toMatch(/math\/series-basics\/pathway\.yaml/);
+    expect(m).toMatch(/01-sums\.md:\d+.*locator/);
+  });
+
+  it("rejects directories that are not pathways or subjects", () => {
+    fs.mkdirSync(path.join(tmp, "math/images"));
+    fs.mkdirSync(path.join(tmp, "stray"));
+    const m = problems();
+    expect(m).toContain("math/images: not a pathway (no pathway.yaml)");
+    expect(m).toContain("stray: not a subject (no subject.yaml)");
+  });
+
+  it("orders lessons numerically and rejects duplicate numbers", () => {
+    const d = path.join(tmp, "math/series-basics");
+    fs.renameSync(path.join(d, "01-sums.md"), path.join(d, "10-sums.md"));
+    fs.renameSync(path.join(d, "02-averages.md"), path.join(d, "2-averages.md"));
+    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums"]);
+    fs.renameSync(path.join(d, "2-averages.md"), path.join(d, "010-averages.md"));
+    expect(problems()).toMatch(/duplicate lesson number 10/);
   });
 });

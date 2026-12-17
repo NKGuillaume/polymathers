@@ -9,10 +9,10 @@ import {
 } from "./schema";
 
 export type ContentTree = {
-  subjects: Subject[];
-  sources: Source[];
-  concepts: (Concept & { subject: string })[];
-  pathways: (Pathway & { subject: string })[];
+  subjects: (Subject & { file: string })[];
+  sources: (Source & { file: string })[];
+  concepts: (Concept & { subject: string; file: string })[];
+  pathways: (Pathway & { subject: string; file: string })[];
   lessons: LessonDoc[];
 };
 
@@ -51,20 +51,23 @@ export function loadContent(root: string): ContentTree {
 
   const tree: ContentTree = { subjects: [], sources: [], concepts: [], pathways: [], lessons: [] };
 
+  const invalidSources = new Set<string>(); // stems of unparseable sources, to avoid cascading errors
   const srcDir = path.join(root, "sources");
   for (const f of fs.existsSync(srcDir) ? fs.readdirSync(srcDir).sort() : []) {
     if (!f.endsWith(".yaml")) continue;
     const s = parse(SourceSchema, yaml(path.join(srcDir, f)), `sources/${f}`);
-    if (s) tree.sources.push(s);
+    if (s) tree.sources.push({ ...s, file: `sources/${f}` });
+    else invalidSources.add(f.replace(/\.yaml$/, ""));
   }
 
   type RawLesson = { doc: LessonDoc; file: string };
   const raws: RawLesson[] = [];
   for (const sub of dirs(root).filter((d) => d !== "sources")) {
     const sd = path.join(root, sub);
+    if (!fs.existsSync(path.join(sd, "subject.yaml"))) { fail(sub, "not a subject (no subject.yaml)"); continue; }
     const subject = parse(SubjectSchema, yaml(path.join(sd, "subject.yaml")), `${sub}/subject.yaml`);
-    if (!subject) continue;
-    tree.subjects.push(subject);
+    if (subject) tree.subjects.push({ ...subject, file: `${sub}/subject.yaml` });
+    const subSlug = subject?.slug ?? sub; // invalid parent: children still validated, named by dir
 
     const cf = path.join(sd, "concepts.yaml");
     if (fs.existsSync(cf)) {
@@ -72,21 +75,26 @@ export function loadContent(root: string): ContentTree {
       if (!Array.isArray(list)) fail(rel(cf), "must be a list of concepts");
       else list.forEach((c, i) => {
         const v = parse(ConceptSchema, c, `${rel(cf)}`);
-        if (v) tree.concepts.push({ ...v, subject: subject.slug });
+        if (v) tree.concepts.push({ ...v, subject: subSlug, file: rel(cf) });
         else bad[bad.length - 1] += ` (item ${i + 1})`;
       });
     }
 
     for (const pdir of dirs(sd)) {
       const pd = path.join(sd, pdir);
-      const pw = parse(PathwaySchema, yaml(path.join(pd, "pathway.yaml")), `${sub}/${pdir}/pathway.yaml`);
-      if (!pw) continue;
-      tree.pathways.push({ ...pw, subject: subject.slug });
+      const pf = `${sub}/${pdir}/pathway.yaml`;
+      if (!fs.existsSync(path.join(pd, "pathway.yaml"))) { fail(`${sub}/${pdir}`, "not a pathway (no pathway.yaml)"); continue; }
+      const pw = parse(PathwaySchema, yaml(path.join(pd, "pathway.yaml")), pf);
+      if (pw) tree.pathways.push({ ...pw, subject: subSlug, file: pf });
+      const byPos = new Map<number, string>();
       for (const f of fs.readdirSync(pd).filter((x) => x.endsWith(".md")).sort()) {
         const file = rel(path.join(pd, f));
         const m = /^(\d+)-/.exec(f);
         if (!m) { fail(file, "lesson filename must start with NN-"); continue; }
-        const doc = readLesson(path.join(pd, f), file, subject.slug, pw.slug, Number(m[1]));
+        const pos = Number(m[1]);
+        if (byPos.has(pos)) fail(file, `duplicate lesson number ${m[1]} (also ${byPos.get(pos)})`);
+        byPos.set(pos, f);
+        const doc = readLesson(path.join(pd, f), file, subSlug, pw?.slug ?? pdir, pos);
         if (doc) raws.push({ doc, file });
       }
     }
@@ -138,25 +146,26 @@ export function loadContent(root: string): ContentTree {
 
   // cross-references
   const slugs = (xs: { slug: string }[]) => new Set(xs.map((x) => x.slug));
-  const dup = (kind: string, items: { slug: string; file?: string }[], fallback: (s: string) => string) => {
+  const dup = (kind: string, items: { slug: string; file: string }[]) => {
     const seen = new Set<string>();
     for (const it of items) {
-      if (seen.has(it.slug)) fail(it.file ?? fallback(it.slug), `duplicate ${kind} slug "${it.slug}"`);
+      if (seen.has(it.slug)) fail(it.file, `duplicate ${kind} slug "${it.slug}"`);
       seen.add(it.slug);
     }
   };
-  dup("source", tree.sources, (s) => `sources/${s}.yaml`);
-  dup("subject", tree.subjects, (s) => `${s}/subject.yaml`);
-  dup("concept", tree.concepts, (s) => `${s}/concepts.yaml`);
-  dup("pathway", tree.pathways, (s) => s);
-  dup("lesson", raws.map((r) => ({ slug: r.doc.slug, file: r.file })), (s) => s);
+  dup("source", tree.sources);
+  dup("subject", tree.subjects);
+  dup("concept", tree.concepts);
+  dup("pathway", tree.pathways);
+  dup("lesson", raws.map((r) => ({ slug: r.doc.slug, file: r.file })));
 
+  const sourceSlugs = slugs(tree.sources);
   const conceptSlugs = slugs(tree.concepts);
   for (const c of tree.concepts)
     for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" has unknown prereq "${p}"`);
   for (const p of tree.pathways)
     // a present-but-invalid source file is already reported above
-    if (!fs.existsSync(path.join(srcDir, `${p.source}.yaml`))) fail(`${p.subject}/${p.slug}/pathway.yaml`, `unknown source "${p.source}"`);
+    if (!sourceSlugs.has(p.source) && !invalidSources.has(p.source)) fail(p.file, `unknown source "${p.source}"`);
 
   for (const { doc, file } of raws) {
     for (const c of doc.concepts) if (!conceptSlugs.has(c)) fail(file, `unknown concept "${c}"`);
