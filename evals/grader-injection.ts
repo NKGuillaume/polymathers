@@ -1,4 +1,5 @@
-// Manual: `npx tsx evals/grader-injection.ts` with a real OPENAI_API_KEY (+ GRADER_MODEL etc.). Not part of npm test.
+// Manual: NODE_OPTIONS=--conditions=react-server npx tsx --env-file=.env.local evals/grader-injection.ts
+// Needs a real OPENAI_API_KEY and GRADER_MODEL etc. in .env.local. Not part of npm test.
 import { OpenAiProvider } from "../lib/ai/openai";
 import { scoreFromCriteria } from "../lib/ai/grader";
 

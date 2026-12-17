@@ -1,5 +1,5 @@
 // USD per 1M tokens, standard tier. Checked 2026-12-17 against https://developers.openai.com/api/docs/pricing
-// Add a row when changing *_MODEL env values; centsFor throws for unknown models so spend can't go unrecorded.
+// Add a row when changing *_MODEL env values: env validation fails at startup for unpriced models (unless AI_FAKE), and centsFor throws for them.
 export const PRICES: Record<string, { in: number; out: number }> = {
   "gpt-6.3-astra": { in: 8, out: 40 },
   "gpt-6.2-astra": { in: 8, out: 40 },

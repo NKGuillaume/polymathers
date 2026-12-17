@@ -26,6 +26,8 @@ export class OpenAiProvider implements AiProvider {
       model,
       instructions,
       input,
+      store: false,
+      max_output_tokens: 1500,
       text: { format: zodTextFormat(GradeSchema, "grade") },
     });
     if (!r.output_parsed) throw new Error("grader returned no structured output");
@@ -45,17 +47,20 @@ export class OpenAiProvider implements AiProvider {
     async function* gen() {
       try {
         const events = await client.responses.create(
-          { model, instructions: i.instructions, input: i.input, stream: true },
+          { model, instructions: i.instructions, input: i.input, stream: true, store: false, max_output_tokens: 1200 },
           { signal: i.signal },
         );
         for await (const ev of events) {
           if (ev.type === "response.output_text.delta") yield ev.delta;
-          else if (ev.type === "response.completed")
+          else if (ev.type === "response.completed" || ev.type === "response.incomplete" || ev.type === "response.failed")
             resolve({ model, inputTokens: ev.response.usage?.input_tokens ?? 0, outputTokens: ev.response.usage?.output_tokens ?? 0 });
         }
       } catch (e) {
         reject(e);
         throw e;
+      } finally {
+        // no-op once resolved; covers abort (SDK ends iteration quietly) and consumer break
+        reject(new Error("tutor stream ended without usage"));
       }
     }
     return { stream: gen(), usage };
@@ -64,6 +69,8 @@ export class OpenAiProvider implements AiProvider {
   // shortcut: embedding spend is not recorded (~$0.02/1M tokens, under 0.1% of spend); return usage if embeddings ever get expensive
   async embed(texts: string[]): Promise<number[][]> {
     const r = await this.client().embeddings.create({ model: serverEnv().EMBED_MODEL, input: texts });
-    return r.data.map((d) => d.embedding);
+    const out = r.data.map((d) => d.embedding);
+    if (out.length !== texts.length || out.some((v) => v.length !== 1536)) throw new Error("embed: expected 1536-dim vectors");
+    return out;
   }
 }

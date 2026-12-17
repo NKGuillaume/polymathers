@@ -23,9 +23,13 @@ describe("takeAiCall", () => {
     await expect(takeAiCall(U, "tutor")).rejects.toThrow();
     rpc.mockResolvedValue({ data: null, error: { message: "boom" } });
     await expect(takeAiCall(U, "tutor")).rejects.toThrow();
+  });
+  it("validates args before calling the RPC", async () => {
+    rpc.mockResolvedValue({ data: "ok", error: null });
     // @ts-expect-error invalid kind
     await expect(takeAiCall(U, "x")).rejects.toThrow();
     await expect(takeAiCall("", "tutor")).rejects.toThrow();
+    expect(rpc).not.toHaveBeenCalled();
   });
 });
 
@@ -34,6 +38,11 @@ describe("recordSpend", () => {
     rpc.mockResolvedValue({ error: null });
     await recordSpend(U, { model: "text-embedding-3-small", inputTokens: 1000, outputTokens: 0 });
     expect(rpc).toHaveBeenCalledWith("add_ai_spend", { p_user: U, p_tokens: 1000, p_cents: expect.any(Number) });
+  });
+  it.each([[-1, 0], [0, -5], [NaN, 0], [0, Infinity]])("rejects bad tokens %s/%s before the RPC", async (i, o) => {
+    rpc.mockResolvedValue({ error: null });
+    await expect(recordSpend(U, { model: "fake", inputTokens: i, outputTokens: o })).rejects.toThrow();
+    expect(rpc).not.toHaveBeenCalled();
   });
   it("throws on error", async () => {
     rpc.mockResolvedValue({ error: { message: "x" } });

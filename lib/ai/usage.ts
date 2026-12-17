@@ -29,9 +29,11 @@ export async function takeAiCall(userId: string, kind: "tutor" | "grade"): Promi
 
 export async function recordSpend(userId: string, usage: Usage): Promise<void> {
   assertUser(userId);
+  const ok = (n: number) => Number.isFinite(n) && n >= 0;
+  if (!ok(usage.inputTokens) || !ok(usage.outputTokens)) throw new Error("invalid usage");
   const tokens = usage.inputTokens + usage.outputTokens;
   const cents = centsFor(usage);
-  if (!Number.isInteger(tokens) || tokens < 0 || !Number.isFinite(cents)) throw new Error("invalid usage");
+  if (!Number.isInteger(tokens) || !ok(cents)) throw new Error("invalid usage");
   const { error } = await adminClient().schema("learn").rpc("add_ai_spend", { p_user: userId, p_tokens: tokens, p_cents: cents });
   if (error) throw new Error(`add_ai_spend failed: ${error.message}`);
 }

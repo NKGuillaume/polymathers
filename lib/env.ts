@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { PRICES } from "@/lib/ai/prices";
 
 const bool = (def: boolean) =>
   z.preprocess((v) => (v === undefined ? def : ["1", "true"].includes(String(v).toLowerCase())), z.boolean());
@@ -22,7 +23,13 @@ const schema = z
     TURNSTILE_SECRET_KEY: z.string().min(1),
     SIGNUPS_OPEN: bool(false),
   })
-  .refine((e) => e.AI_FAKE || e.OPENAI_API_KEY, { path: ["OPENAI_API_KEY"], message: "required unless AI_FAKE" });
+  .refine((e) => e.AI_FAKE || e.OPENAI_API_KEY, { path: ["OPENAI_API_KEY"], message: "required unless AI_FAKE" })
+  // an unpriced model would let billed calls through the cap and then fail to record spend
+  .superRefine((e, ctx) => {
+    if (e.AI_FAKE) return;
+    for (const k of ["TUTOR_MODEL", "GRADER_MODEL", "EMBED_MODEL"] as const)
+      if (!(e[k] in PRICES)) ctx.addIssue({ code: "custom", path: [k], message: "model missing from lib/ai/prices.ts" });
+  });
 
 export type ServerEnv = z.infer<typeof schema>;
 
