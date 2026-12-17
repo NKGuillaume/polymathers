@@ -8,10 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "test:int": "vitest run -c vitest.integration.config.ts",
     "test:db": "supabase test db",
     "test:race": "bash scripts/db-race-check.sh",
     "e2e": "playwright test",
-    "publish:content": "tsx scripts/publish.ts"
+    "publish:content": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/publish.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.1",
