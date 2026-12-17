@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:db": "supabase test db",
+    "test:race": "bash scripts/db-race-check.sh",
     "e2e": "playwright test",
     "publish:content": "tsx scripts/publish.ts"
   },

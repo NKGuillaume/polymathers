@@ -82,6 +82,7 @@ create table learn.profiles (
   user_id uuid primary key references auth.users on delete cascade,
   username text,
   timezone text not null default 'UTC',
+  timezone_changed_at timestamptz not null default now(),
   verified_human boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -168,7 +169,9 @@ create policy read_all on learn.sources for select to authenticated using (true)
 create policy read_all on learn.source_chunks for select to authenticated using (true);
 create policy read_all on learn.concepts for select to authenticated using (true);
 create policy read_all on learn.concept_prereqs for select to authenticated using (true);
-create policy read_all on learn.pathways for select to authenticated using (true);
+-- personal pathways are private; lessons/chunks under them are deferred to M2 (personal pathways)
+create policy read_curated_or_own on learn.pathways for select to authenticated
+  using (owner_id is null or owner_id = (select auth.uid()));
 create policy read_published on learn.lessons for select to authenticated using (status = 'published');
 create policy read_published on learn.lesson_concepts for select to authenticated
   using (exists (select 1 from learn.lessons l where l.id = lesson_id and l.status = 'published'));
@@ -177,7 +180,6 @@ create policy read_published on learn.exercises for select to authenticated
 
 -- learner: own rows, read only
 create policy own_read on learn.profiles for select to authenticated using (user_id = auth.uid());
-create policy own_update on learn.profiles for update to authenticated using (user_id = auth.uid());
 create policy own_read on learn.enrollments for select to authenticated using (user_id = auth.uid());
 create policy own_read on learn.lesson_progress for select to authenticated using (user_id = auth.uid());
 create policy own_read on learn.attempts for select to authenticated using (user_id = auth.uid());
@@ -197,4 +199,3 @@ revoke select on learn.ai_spend from authenticated;
 -- answer key stays server-only: column-level select on exercises
 revoke select on learn.exercises from authenticated;
 grant select (id, lesson_id, slug, concept_id, kind, dimension, prompt, difficulty) on learn.exercises to authenticated;
-grant update (timezone) on learn.profiles to authenticated;

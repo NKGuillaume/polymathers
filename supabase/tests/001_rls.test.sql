@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(13);
+select plan(19);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -10,6 +10,8 @@ insert into learn.profiles (user_id, username) values
   ('00000000-0000-0000-0000-00000000000b', 'bob');
 insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a1', 's', 'S');
 insert into learn.pathways (id, subject_id, slug, title) values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', 'p', 'P');
+insert into learn.pathways (id, subject_id, slug, kind, title, owner_id) values
+  ('00000000-0000-0000-0000-0000000000b2', '00000000-0000-0000-0000-0000000000a1', 'ada-own', 'user', 'Ada: private', '00000000-0000-0000-0000-00000000000a');
 insert into learn.lessons (id, pathway_id, slug, position, title, status) values
   ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000b1', 'pub', 1, 'Pub', 'published'),
   ('00000000-0000-0000-0000-0000000000c2', '00000000-0000-0000-0000-0000000000b1', 'drf', 2, 'Drf', 'draft');
@@ -32,7 +34,16 @@ select throws_ok($$update learn.profiles set verified_human = true$$, '42501');
 select is((select count(*) from learn.lesson_progress), 0::bigint, 'other user progress hidden');
 select throws_ok($$select reference_answer from learn.exercises$$, '42501');
 select is((select count(*) from (select prompt from learn.exercises) x), 1::bigint, 'prompt readable on published exercise');
+select throws_ok($$update learn.profiles set timezone = 'Europe/Paris'$$, '42501', null, 'client cannot update timezone');
+select is((select count(*) from learn.pathways where owner_id = '00000000-0000-0000-0000-00000000000a'), 1::bigint, 'owner sees own pathway');
+select is((select count(*) from learn.pathways where owner_id is null), 1::bigint, 'curated pathway visible');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
+select is((select count(*) from learn.pathways where owner_id = '00000000-0000-0000-0000-00000000000a'), 0::bigint, 'other user cannot see owned pathway');
+select is((select count(*) from learn.pathways where owner_id is null), 1::bigint, 'curated pathway visible to other user');
 reset role;
+select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'learn' and c.relkind = 'r'
+              and (has_table_privilege('authenticated', c.oid, 'DELETE,TRUNCATE') or has_any_column_privilege('authenticated', c.oid, 'INSERT,UPDATE'))), 0::bigint, 'authenticated has no write privilege on any learn table');
 select throws_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('x1','X','cc-by-nd',true)$$, '23514');
 select lives_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('x2','X','cc-by-nc-sa',true)$$);
 select throws_ok($$update learn.profiles set username = 'ADA' where user_id = '00000000-0000-0000-0000-00000000000b'$$, '23505');
