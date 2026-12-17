@@ -82,7 +82,7 @@ describe("publish", () => {
 
     const renamed = fixtures();
     renamed.lessons[0].slug = "sums-renamed";
-    await expect(publish(renamed, db, { embed: false })).rejects.toThrow(/orphan_slug.*sums/);
+    await expect(publish(renamed, db, { embed: false, allowDraft: true })).rejects.toThrow(/orphan_slug.*sums/);
     expect(await count("lessons", "slug", ["sums-renamed"])).toBe(0);
     const old = (await learn.from("lessons").select("status").eq("slug", tree.lessons[0].slug).single()).data!;
     expect(old.status).toBe("published");
@@ -94,8 +94,52 @@ describe("publish", () => {
     const next = fixtures();
     const gone = next.lessons.pop()!;
     next.lessons[0].exercises = next.lessons[0].exercises.filter((e) => e.key !== "c1");
-    await publish(next, db, { embed: false });
+    await publish(next, db, { embed: false, allowDraft: true });
     expect((await learn.from("lessons").select("status").eq("slug", gone.slug).single()).data!.status).toBe("draft");
     expect(await count("exercises", "slug", [`${next.lessons[0].slug}--c1`])).toBe(0);
+  });
+
+  it("throws empty_content for a tree with no lessons", async () => {
+    const tree = fixtures();
+    tree.lessons = [];
+    await expect(publish(tree, db, { embed: false, allowDraft: true })).rejects.toThrow(/empty_content/);
+  });
+
+  it("refuses to draft without allowDraft and writes nothing", async () => {
+    const tree = fixtures();
+    await publish(tree, db, { embed: false });
+    const partial = fixtures();
+    const gone = partial.lessons.pop()!;
+    partial.lessons[0].title = "Changed title";
+    await expect(publish(partial, db, { embed: false })).rejects.toThrow(/draft_requires_flag.*/);
+    const row = (await learn.from("lessons").select("status").eq("slug", gone.slug).single()).data!;
+    expect(row.status).toBe("published");
+    const first = (await learn.from("lessons").select("title").eq("slug", partial.lessons[0].slug).single()).data!;
+    expect(first.title).not.toBe("Changed title");
+  });
+
+  it("aborts with plan_changed when the plan differs from the confirmed one", async () => {
+    const tree = fixtures();
+    await publish(tree, db, { embed: false });
+    const { plan } = await import("@/lib/content/publish");
+    const confirmed = await plan(tree, db);
+    const partial = fixtures();
+    partial.lessons.pop();
+    await expect(publish(partial, db, { embed: false, allowDraft: true, expectPlan: confirmed })).rejects.toThrow(/plan_changed/);
+  });
+
+  it("clears old embeddings when a source flips to ai_allowed:false, even if unreferenced", async () => {
+    const tree = fixtures();
+    await publish(tree, db, { embed: true });
+    const src = (await learn.from("sources").select("id").eq("slug", tree.sources[0].slug).single()).data!;
+    const nonNull = async () => (await learn.from("source_chunks").select("id", { count: "exact", head: true }).eq("source_id", src.id).not("embedding", "is", null)).count;
+    expect(await nonNull()).toBeGreaterThan(0);
+    const flipped = fixtures();
+    flipped.sources.forEach((s) => (s.ai_allowed = false));
+    flipped.pathways.forEach((w) => (w.source = "other-source"));
+    flipped.sources.push({ ...flipped.sources[0], slug: "other-source", ai_allowed: true });
+    await publish(flipped, db, { embed: false, allowDraft: true });
+    expect(await nonNull()).toBe(0);
+    await learn.from("sources").delete().eq("slug", "other-source");
   });
 });
