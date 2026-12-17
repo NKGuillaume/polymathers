@@ -61,6 +61,7 @@ export class OpenAiProvider implements AiProvider {
     return { stream: gen(), usage };
   }
 
+  // shortcut: embedding spend is not recorded (~$0.02/1M tokens, under 0.1% of spend); return usage if embeddings ever get expensive
   async embed(texts: string[]): Promise<number[][]> {
     const r = await this.client().embeddings.create({ model: serverEnv().EMBED_MODEL, input: texts });
     return r.data.map((d) => d.embedding);

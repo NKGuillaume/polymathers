@@ -29,6 +29,9 @@ describe("centsFor", () => {
   it("throws for unknown model", () => {
     expect(() => centsFor({ model: "nope", inputTokens: 1, outputTokens: 1 })).toThrow();
   });
+  it("prices the fake model at 0", () => {
+    expect(centsFor({ model: "fake", inputTokens: 1000, outputTokens: 1000 })).toBe(0);
+  });
   it("computes cents", () => {
     expect(centsFor({ model: "text-embedding-3-small", inputTokens: 1_000_000, outputTokens: 0 })).toBeCloseTo(2);
   });
