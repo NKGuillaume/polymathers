@@ -1,0 +1,37 @@
+begin;
+create extension if not exists pgtap;
+select plan(9);
+
+insert into auth.users (id, instance_id, email) values
+  ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
+  ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-000000000000', 'b@t.test');
+insert into learn.profiles (user_id, username) values
+  ('00000000-0000-0000-0000-00000000000a', 'ada'),
+  ('00000000-0000-0000-0000-00000000000b', 'bob');
+insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a1', 's', 'S');
+insert into learn.pathways (id, subject_id, slug, title) values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', 'p', 'P');
+insert into learn.lessons (id, pathway_id, slug, position, title, status) values
+  ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000b1', 'pub', 1, 'Pub', 'published'),
+  ('00000000-0000-0000-0000-0000000000c2', '00000000-0000-0000-0000-0000000000b1', 'drf', 2, 'Drf', 'draft');
+insert into learn.exercises (id, lesson_id, slug, kind, dimension, prompt) values
+  ('00000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000c1', 'e1', 'check', 'recall', 'q'),
+  ('00000000-0000-0000-0000-0000000000d2', '00000000-0000-0000-0000-0000000000c2', 'e2', 'check', 'recall', 'q');
+insert into learn.lesson_progress (user_id, lesson_id) values
+  ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000c1');
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+
+select is((select count(*) from learn.profiles), 1::bigint, 'only own profile visible');
+select is((select count(*) from learn.lessons where slug = 'pub'), 1::bigint, 'published lesson visible');
+select is((select count(*) from learn.lessons where slug = 'drf'), 0::bigint, 'draft lesson hidden');
+select is((select count(*) from learn.exercises), 1::bigint, 'draft exercise hidden');
+select throws_ok($$insert into learn.attempts (user_id, exercise_id, answer) values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'x')$$, '42501');
+select throws_ok($$insert into learn.concept_state (user_id, concept_id) values ('00000000-0000-0000-0000-00000000000a', gen_random_uuid())$$, '42501');
+select throws_ok($$update learn.profiles set verified_human = true$$, '42501');
+select is((select count(*) from learn.lesson_progress), 0::bigint, 'other user progress hidden');
+reset role;
+select throws_ok($$update learn.profiles set username = 'ADA' where user_id = '00000000-0000-0000-0000-00000000000b'$$, '23505');
+
+select * from finish();
+rollback;
