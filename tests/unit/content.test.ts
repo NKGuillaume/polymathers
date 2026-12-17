@@ -1,0 +1,95 @@
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { loadContent, ContentError } from "@/lib/content/load";
+
+const FIX = path.resolve(__dirname, "../fixtures/content");
+const LESSON = "math/series-basics/01-sums.md";
+let tmp: string;
+
+beforeEach(() => {
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), "content-"));
+  fs.cpSync(FIX, tmp, { recursive: true });
+});
+afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }));
+
+function edit(rel: string, fn: (s: string) => string) {
+  const p = path.join(tmp, rel);
+  fs.writeFileSync(p, fn(fs.readFileSync(p, "utf8")));
+}
+function problems(): string {
+  try {
+    loadContent(tmp);
+  } catch (e) {
+    expect(e).toBeInstanceOf(ContentError);
+    return (e as Error).message;
+  }
+  throw new Error("expected loadContent to throw");
+}
+
+describe("loadContent", () => {
+  it("loads the fixtures", () => {
+    const t = loadContent(FIX);
+    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages"]);
+    expect(t.lessons[0].sections.map((s) => s.key)).toEqual(["sequence", "adding"]);
+    expect(t.lessons[0].sections[0].locator).toBe("Ch 1 §1.1");
+    expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "end_check", "end_check"]);
+    expect(t.sources[0]).toMatchObject({ license: "cc-by-sa", ai_allowed: true });
+    expect(t.pathways[0].source).toBe("openstax-placeholder");
+  });
+
+  it("accepts a tree with only sources", () => {
+    fs.rmSync(path.join(tmp, "math"), { recursive: true });
+    const t = loadContent(tmp);
+    expect(t.subjects).toEqual([]);
+    expect(t.sources).toHaveLength(1);
+  });
+
+  it("rejects a disallowed license", () => {
+    edit("sources/openstax-placeholder.yaml", (s) => s.replace("cc-by-sa", "cc-by-nd"));
+    expect(problems()).toContain("sources/openstax-placeholder.yaml");
+  });
+
+  it("rejects an image with no alt text, with a line", () => {
+    edit(LESSON, (s) => s.replace("Each term adds", "![](fig.png)\n\nEach term adds"));
+    expect(problems()).toMatch(/math\/series-basics\/01-sums\.md:\d+.*alt/);
+  });
+
+  it("rejects a section with no locator", () => {
+    edit(LESSON, (s) => s.replace("<!-- locator: Ch 1 §1.2 -->\n", ""));
+    expect(problems()).toMatch(/01-sums\.md:\d+.*locator/);
+  });
+
+  it("rejects rubric weights that sum to 0.9", () => {
+    edit(LESSON, (s) => s.replace("weight: 0.7", "weight: 0.6"));
+    expect(problems()).toMatch(/01-sums\.md.*weights/);
+  });
+
+  it("rejects an unknown exercise concept", () => {
+    edit(LESSON, (s) => s.replace("concept: sequence\n    kind: check", "concept: nope\n    kind: check"));
+    expect(problems()).toMatch(/01-sums\.md.*nope/);
+  });
+
+  it("rejects a duplicate lesson slug", () => {
+    edit("math/series-basics/02-averages.md", (s) => s.replace("slug: averages", "slug: sums"));
+    expect(problems()).toMatch(/02-averages\.md.*duplicate lesson slug/);
+  });
+
+  it("rejects a lesson with no end_check", () => {
+    edit("math/series-basics/02-averages.md", (s) => s.replace("kind: end_check", "kind: check"));
+    expect(problems()).toMatch(/02-averages\.md.*end_check/);
+  });
+
+  it("rejects duplicate section keys", () => {
+    edit(LESSON, (s) => s.replace("{#adding}", "{#sequence}"));
+    expect(problems()).toMatch(/01-sums\.md:\d+.*duplicate section key/);
+  });
+
+  it("collects every problem, one per line", () => {
+    edit("sources/openstax-placeholder.yaml", (s) => s.replace("cc-by-sa", "cc-by-nd"));
+    edit(LESSON, (s) => s.replace("<!-- locator: Ch 1 §1.2 -->\n", ""));
+    edit("math/series-basics/02-averages.md", (s) => s.replace("kind: end_check", "kind: check"));
+    expect(problems().split("\n").filter((l) => l.startsWith("math/") || l.startsWith("sources/"))).toHaveLength(3);
+  });
+});
