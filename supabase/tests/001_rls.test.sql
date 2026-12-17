@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(9);
+select plan(13);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -30,7 +30,11 @@ select throws_ok($$insert into learn.attempts (user_id, exercise_id, answer) val
 select throws_ok($$insert into learn.concept_state (user_id, concept_id) values ('00000000-0000-0000-0000-00000000000a', gen_random_uuid())$$, '42501');
 select throws_ok($$update learn.profiles set verified_human = true$$, '42501');
 select is((select count(*) from learn.lesson_progress), 0::bigint, 'other user progress hidden');
+select throws_ok($$select reference_answer from learn.exercises$$, '42501');
+select is((select count(*) from (select prompt from learn.exercises) x), 1::bigint, 'prompt readable on published exercise');
 reset role;
+select throws_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('x1','X','cc-by-nd',true)$$, '23514');
+select lives_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('x2','X','cc-by-nc-sa',true)$$);
 select throws_ok($$update learn.profiles set username = 'ADA' where user_id = '00000000-0000-0000-0000-00000000000b'$$, '23505');
 
 select * from finish();

@@ -13,7 +13,7 @@ create table learn.sources (
   title text not null,
   authors text[],
   publisher text,
-  license text not null check (license in ('CC-BY','CC-BY-SA','CC-BY-NC','CC-BY-NC-SA','CC0')),
+  license text not null check (license in ('public-domain','cc-by','cc-by-sa','cc-by-nc','cc-by-nc-sa')),
   url text,
   attribution text,
   ai_allowed boolean not null
@@ -194,4 +194,7 @@ grant all on all tables in schema learn to service_role;
 revoke all on all tables in schema learn from anon, authenticated;
 grant select on all tables in schema learn to authenticated;
 revoke select on learn.ai_spend from authenticated;
+-- answer key stays server-only: column-level select on exercises
+revoke select on learn.exercises from authenticated;
+grant select (id, lesson_id, slug, concept_id, kind, dimension, prompt, difficulty) on learn.exercises to authenticated;
 grant update (timezone) on learn.profiles to authenticated;
