@@ -1,5 +1,7 @@
 -- Server-only functions: called with the service role. Never callable by clients.
-alter default privileges in schema learn revoke execute on functions from public;
+-- Every learn function MUST revoke execute from public, anon, authenticated and grant it to service_role
+-- explicitly (a per-schema default-privileges revoke cannot remove the global PUBLIC default).
+-- supabase/tests/002_functions.test.sql enforces this with a catalog-wide check.
 
 create function learn.save_attempt(p_user uuid, p_exercise uuid, p_answer text) returns uuid
 language plpgsql security definer set search_path = '' as $$
@@ -76,7 +78,11 @@ begin
   if coalesce((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 0) >= p_global_cap_cents then
     return 'global_cap';
   end if;
-  v_day := (now() at time zone v_tz)::date;
+  begin
+    v_day := (now() at time zone v_tz)::date;
+  exception when invalid_parameter_value then
+    v_day := (now() at time zone 'UTC')::date; -- clients can write garbage timezones
+  end;
   v_col := p_kind || '_calls';
   insert into learn.ai_usage (user_id, day) values (p_user, v_day) on conflict do nothing;
   -- atomic check+increment: the row lock makes concurrent calls queue
@@ -88,11 +94,16 @@ end $$;
 
 create function learn.add_ai_spend(p_user uuid, p_tokens int, p_cents numeric) returns void
 language plpgsql security definer set search_path = '' as $$
-declare v_tz text;
+declare v_tz text; v_day date;
 begin
   select timezone into v_tz from learn.profiles where user_id = p_user;
+  begin
+    v_day := (now() at time zone coalesce(v_tz, 'UTC'))::date;
+  exception when invalid_parameter_value then
+    v_day := (now() at time zone 'UTC')::date; -- clients can write garbage timezones
+  end;
   insert into learn.ai_usage (user_id, day, tokens, cents)
-    values (p_user, (now() at time zone coalesce(v_tz, 'UTC'))::date, p_tokens, p_cents)
+    values (p_user, v_day, p_tokens, p_cents)
     on conflict (user_id, day) do update
     set tokens = learn.ai_usage.tokens + excluded.tokens, cents = learn.ai_usage.cents + excluded.cents;
   insert into learn.ai_spend (day, cents) values ((now() at time zone 'UTC')::date, p_cents)
