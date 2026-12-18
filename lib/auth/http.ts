@@ -1,7 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 export const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 export const HUMAN_FAILED = "Human check failed. Try again.";
+export const RATE_LIMITED = "Too many attempts. Try again in a few minutes.";
+
+/** GoTrue rate limit (429 / over_*_rate_limit) must not be reported as a bad password. */
+export const isRateLimited = (e: { status?: number; code?: string }) => e.status === 429 || /^over_.*rate_limit$/.test(e.code ?? "");
 
 export async function readBody(req: Request): Promise<Record<string, unknown>> {
   try {
@@ -13,5 +17,20 @@ export async function readBody(req: Request): Promise<Record<string, unknown>> {
 }
 export const str = (v: unknown) => (typeof v === "string" ? v : "");
 
-/** Only same-origin relative paths; anything else (absolute, protocol-relative, backslash tricks) is dropped. */
-export const safeNext = (n: string | null): string | null => (n && /^\/(?![/\\])/.test(n) ? n : null);
+/** CSRF guard for cookie-authenticated POSTs: JSON only, same-origin only. Returns a rejection or null. */
+export function guardPost(req: NextRequest): NextResponse | null {
+  if (!(req.headers.get("content-type") ?? "").startsWith("application/json")) return fail("Unsupported content type.", 415);
+  if (req.headers.get("origin") !== req.nextUrl.origin) return fail("Forbidden.", 403);
+  return null;
+}
+
+/** Same-origin paths only. Parsing (not a regex) matters: URL parsing strips tab/CR/LF, so "/\t/evil.com" is protocol-relative. */
+export function safeNext(n: string | null, origin: string): string | null {
+  if (!n) return null;
+  try {
+    const u = new URL(n, origin);
+    return u.origin === origin ? u.pathname + u.search + u.hash : null;
+  } catch {
+    return null;
+  }
+}

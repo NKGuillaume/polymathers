@@ -22,7 +22,7 @@ const created: string[] = [];
 const email = () => `t10_${randomUUID().slice(0, 8)}@example.test`;
 const uname = () => `t10_${randomUUID().slice(0, 8)}`;
 const post = (path: string, body: object, cookie = "") =>
-  new NextRequest(`http://localhost${path}`, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", cookie } });
+  new NextRequest(`http://localhost${path}`, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", origin: "http://localhost", cookie } });
 const cookieHeader = (res: NextResponse) => res.cookies.getAll().map((c) => `${c.name}=${c.value}`).join("; ");
 
 async function makeUser(username?: string) {
@@ -55,13 +55,16 @@ describe("POST /api/auth/password", () => {
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: "Human check failed. Try again." });
     expect(res.cookies.getAll()).toHaveLength(0);
+    expect((await db.auth.admin.getUserById(u.id)).data.user!.last_sign_in_at ?? null).toBeNull(); // no auth call was made
   });
 
   it("unknown username and wrong password return identical 401s", async () => {
     const u = uname();
     await makeUser(u);
+    const started = Date.now();
     const wrong = await password(post("/api/auth/password", { identifier: u, password: "nope-nope", turnstileToken: "x" }));
     const unknown = await password(post("/api/auth/password", { identifier: uname(), password: "nope-nope", turnstileToken: "x" }));
+    expect(Date.now() - started).toBeGreaterThanOrEqual(400); // failure floor
     expect(wrong.status).toBe(401);
     expect(unknown.status).toBe(401);
     expect(await unknown.json()).toEqual(await wrong.json());
@@ -91,14 +94,14 @@ describe("POST /api/auth/sign-up", () => {
       const un = uname();
       const e = email();
       const ok = await signUp(post("/api/auth/sign-up", { email: e, username: un.toUpperCase(), password: PW, turnstileToken: "x" }));
+      const { data: users } = await db.auth.admin.listUsers({ perPage: 1000 });
+      const mine = users.users.find((x) => x.email === e);
+      if (mine) created.push(mine.id); // before any assertion, so a failure can't leak the user
       expect(ok.status).toBe(200);
       const body = await ok.json();
       expect(body.ok).toBe(true);
       expect(typeof body.needsConfirmation).toBe("boolean");
-      const { data: users } = await db.auth.admin.listUsers({ perPage: 1000 });
-      const mine = users.users.find((x) => x.email === e)!;
-      created.push(mine.id);
-      const { data: p } = await learn.from("profiles").select("username, verified_human, timezone").eq("user_id", mine.id).single();
+      const { data: p } = await learn.from("profiles").select("username, verified_human, timezone").eq("user_id", mine!.id).single();
       expect(p).toEqual({ username: un, verified_human: true, timezone: "UTC" });
 
       const e2 = email();
@@ -114,6 +117,59 @@ describe("POST /api/auth/sign-up", () => {
     } finally {
       env.SIGNUPS_OPEN = false;
     }
+  });
+});
+
+describe("sign-up never touches a user it did not create (C2)", () => {
+  const signUpOpen = async (body: object) => {
+    env.SIGNUPS_OPEN = true;
+    try {
+      return await signUp(post("/api/auth/sign-up", { password: PW, turnstileToken: "x", ...body }));
+    } finally {
+      env.SIGNUPS_OPEN = false;
+    }
+  };
+  const exists = async (id: string) => !!(await db.auth.admin.getUserById(id)).data.user;
+  const unconfirmed = async () => {
+    const e = email();
+    const { data, error } = await db.auth.admin.createUser({ email: e, password: PW, email_confirm: false });
+    if (error) throw error;
+    created.push(data.user.id);
+    return { id: data.user.id, email: e };
+  };
+  let vB: Awaited<ReturnType<typeof unconfirmed>>, vC: typeof vB, vB2: typeof vB;
+  beforeAll(async () => {
+    [vB, vC, vB2] = [await unconfirmed(), await unconfirmed(), await unconfirmed()];
+    await new Promise((r) => setTimeout(r, 5500)); // victims must predate the route's 5s "created by this request" window
+  });
+  const generic = { error: "Couldn't create that account. If you already have one, sign in." };
+
+  it("B: unconfirmed victim + taken username -> 400, victim survives", async () => {
+    const taken = uname();
+    await makeUser(taken);
+    const v = vB;
+    const res = await signUpOpen({ email: v.email, username: taken });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual(generic);
+    expect(await exists(v.id)).toBe(true);
+  });
+
+  it("C: re-submitting before confirming (profile already exists) -> 400, user survives", async () => {
+    const v = vC;
+    await learn.from("profiles").insert({ user_id: v.id, username: uname() });
+    const res = await signUpOpen({ email: v.email, username: uname() });
+    expect(res.status).toBe(400);
+    expect(await exists(v.id)).toBe(true);
+  });
+
+  it("b2: unconfirmed victim + free username -> no profile attached, no cookies", async () => {
+    const v = vB2;
+    const res = await signUpOpen({ email: v.email, username: uname() });
+    expect(res.status).toBe(400);
+    expect(res.cookies.getAll()).toHaveLength(0);
+    expect(await exists(v.id)).toBe(true);
+    const { data } = await learn.from("profiles").select("user_id").eq("user_id", v.id);
+    expect(data).toEqual([]);
   });
 });
 

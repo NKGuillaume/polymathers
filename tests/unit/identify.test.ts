@@ -12,7 +12,15 @@ describe("parseIdentifier", () => {
   });
 });
 
+const O = "http://localhost:3100";
 describe("safeNext", () => {
-  it("keeps same-origin relative paths", () => expect(safeNext("/pathways?x=1")).toBe("/pathways?x=1"));
-  it.each([null, "", "https://evil.com", "//evil.com", "/\\evil.com", "pathways"])("drops %j", (s) => expect(safeNext(s)).toBeNull());
+  it("keeps same-origin relative paths", () => {
+    expect(safeNext("/pathways?x=1", O)).toBe("/pathways?x=1");
+    expect(safeNext("/lesson/x", O)).toBe("/lesson/x");
+  });
+  // the tab/CR/LF payloads are what searchParams.get() yields for /%09/evil.com etc.; the URL parser strips them
+  it.each([null, "", "https://evil.com", "//evil.com", "/\\evil.com", "/\t/evil.com", "/\n/evil.com", "/\r\n/evil.com", "/\t\\evil.com"])(
+    "drops %j",
+    (s) => expect(safeNext(s, O)).toBeNull(),
+  );
 });
