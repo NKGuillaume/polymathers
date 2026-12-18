@@ -1,0 +1,431 @@
+---
+slug: the-tangent-line-approximation
+title: The tangent line approximation
+objectives:
+  - Find the equation of the tangent line to a function at a point
+  - Use the local linearization to estimate values of a function near a point
+  - Use concavity to tell whether the local linearization over- or under-estimates the function
+concepts: [tangent-line, local-linearization]
+exercises:
+  - key: check-tangent-line
+    concept: tangent-line
+    kind: check
+    dimension: application
+    prompt: >-
+      The function $f(x) = 4x - x^2$ has derivative $f'(x) = 4 - 2x$. Find an equation of the tangent line to
+      $y = f(x)$ at the point where $a = 3$.
+    rubric:
+      - criterion: Point
+        weight: 0.3
+        description: Finds f(3) = 3.
+      - criterion: Slope
+        weight: 0.3
+        description: Finds f'(3) = -2.
+      - criterion: Equation
+        weight: 0.4
+        description: Writes y - 3 = -2(x - 3), or y = -2x + 9.
+    reference_answer: >-
+      $f(3) = 12 - 9 = 3$ and $f'(3) = 4 - 6 = -2$. In point-slope form the tangent line is $y - 3 = -2(x - 3)$,
+      that is $y = -2x + 9$.
+    difficulty: 2
+  - key: check-local-linearization
+    concept: local-linearization
+    kind: check
+    dimension: application
+    prompt: >-
+      A differentiable function $g$ has local linearization $L(x) = -2 + 3(x+1)$ at $a = -1$. What are $g(-1)$
+      and $g'(-1)$? Use $L$ to estimate $g(-1.03)$, and say whether $g(-1.03)$ should be greater or less than
+      $g(-1)$. (Activity 1.8.2)
+    rubric:
+      - criterion: Values at -1
+        weight: 0.35
+        description: g(-1) = L(-1) = -2 and g'(-1) = 3, the slope of L.
+      - criterion: Estimate
+        weight: 0.35
+        description: Gets L(-1.03) = -2.09.
+      - criterion: Comparison
+        weight: 0.3
+        description: Says g(-1.03) is less than g(-1) because g is increasing near -1 (g'(-1) > 0).
+    reference_answer: >-
+      $L(-1) = -2$ and $L$ has slope 3, so $g(-1) = -2$ and $g'(-1) = 3$: the local linearization has the same
+      value and slope as $g$ at $a = -1$. Then $g(-1.03) \approx L(-1.03) = -2 + 3(-0.03) = -2.09$. Since
+      $g'(-1) = 3 > 0$, $g$ is increasing near $-1$, so moving left to $-1.03$ gives a smaller value:
+      $g(-1.03) < g(-1)$.
+    difficulty: 3
+  - key: end-over-or-under
+    concept: local-linearization
+    kind: end_check
+    dimension: analysis
+    prompt: >-
+      For the same $g$, with $L(x) = -2 + 3(x+1)$ at $a = -1$, suppose you also know $g''(-1) = 2$. What does
+      this tell you about the graph of $g$ near $x = -1$? Is the estimate $L(-1.03) = -2.09$ too high or too low?
+      Explain. (Activity 1.8.2)
+    rubric:
+      - criterion: Concavity
+        weight: 0.35
+        description: Says g is concave up near -1 because g''(-1) > 0.
+      - criterion: Tangent line position
+        weight: 0.35
+        description: Says the tangent line lies below a concave-up graph.
+      - criterion: Verdict
+        weight: 0.3
+        description: Says -2.09 is an underestimate, so g(-1.03) is slightly greater than -2.09.
+    reference_answer: >-
+      $g''(-1) = 2 > 0$, so, assuming $g''$ stays positive near $-1$, $g$ is concave up near $x = -1$: its graph
+      bends upward and lies above its tangent line there. Because $L$ is the tangent line, $L(x) \le g(x)$ for $x$
+      near $-1$, so $L(-1.03) = -2.09$ is an underestimate: $g(-1.03)$ is slightly greater than $-2.09$.
+    difficulty: 3
+  - key: end-linearization-estimate
+    concept: local-linearization
+    kind: end_check
+    dimension: analysis
+    prompt: >-
+      A differentiable function $f$ has $f(2) = -1$. The graph of its derivative $y = f'(x)$ is a parabola that
+      opens down, with vertex $(2, 2)$, passing through $(0, 0)$ and $(4, 0)$. Find the local linearization $L(x)$
+      of $f$ at $a = 2$, use it to estimate $f(2.07)$, and decide whether your estimate is too high or too low.
+      (Activity 1.8.3)
+    rubric:
+      - criterion: Linearization
+        weight: 0.3
+        description: Reads f'(2) = 2 and writes L(x) = -1 + 2(x - 2).
+      - criterion: Estimate
+        weight: 0.2
+        description: Gets L(2.07) = -0.86.
+      - criterion: Concavity right of 2
+        weight: 0.3
+        description: Says f' is decreasing for x > 2, so f is concave down just right of 2 (x = 2 is an inflection point).
+      - criterion: Verdict
+        weight: 0.2
+        description: Says -0.86 is an overestimate because the tangent line lies above the graph there.
+    reference_answer: >-
+      $f'(2) = 2$, the vertex of the graph of $f'$, so $L(x) = -1 + 2(x - 2)$ and
+      $f(2.07) \approx L(2.07) = -1 + 2(0.07) = -0.86$. For $x > 2$ the graph of $f'$ is falling, so $f'$ is
+      decreasing and $f$ is concave down just to the right of $2$. (To the left, $f'$ is increasing and $f$ is
+      concave up, so $x = 2$ is an inflection point with $f''(2) = 0$.) On $[2, 2.07]$ the tangent line lies above
+      the graph of $f$, so $-0.86$ is an overestimate: $f(2.07)$ is a little less than $-0.86$.
+    difficulty: 4
+---
+
+## Motivating Questions {#motivating-questions}
+<!-- locator: Ch 1 §1.8 -->
+
+-   What is the formula for the general tangent line approximation to a differentiable function $y = f(x)$ at the point $(a,f(a))\text{?}$
+    
+-   What is the principle of local linearity and what is the local linearization of a differentiable function $f$ at a point $(a,f(a))\text{?}$
+    
+-   How does knowing just the tangent line approximation tell us information about the behavior of the original function itself near the point of approximation? How does knowing the second derivative’s value at this point provide us additional knowledge of the original function’s behavior?
+    
+
+## Introduction {#introduction}
+<!-- locator: Ch 1 §1.8.1 -->
+
+Among all functions, linear functions are simplest. One of the powerful consequences of a function $y = f(x)$ being differentiable at a point $(a,f(a))$ is that, up close, the function $y = f(x)$ is locally linear and looks like its tangent line at that point. In certain circumstances, this allows us to approximate the original function $f$ with a simpler function $L$ that is linear: this can be advantageous when we have limited information about $f$ or when $f$ is computationally or algebraically complicated. We will explore all of these situations in what follows.
+
+It is essential to recall that when $f$ is differentiable at $x = a\text{,}$ the value of $f'(a)$ provides the slope of the tangent line to $y = f(x)$ at the point $(a,f(a))\text{.}$ If we know both a point on the line and the slope of the line we can find the equation of the tangent line and write the equation in point-slope form (Footnote: Recall that a line with slope $m$ that passes through $(x_0,y_0)$ has equation $y - y_0 = m(x - x_0)\text{,}$ and this is the _point-slope form_ of the equation.).
+
+#### Preview Activity 1.8.1.
+
+Consider the function $y = g(x) = -x^2+3x+2\text{.}$
+
+##### (a)
+
+Use the limit definition of the derivative to compute a formula for $y = g'(x)\text{.}$
+
+##### (b)
+
+Determine the slope of the tangent line to $y = g(x)$ at the value $x = 2\text{.}$
+
+##### (c)
+
+Compute $g(2)\text{.}$
+
+##### (d)
+
+Find an equation for the tangent line to $y = g(x)$ at the point $(2,g(2))\text{.}$ Write your result in point-slope form.
+
+##### (e)
+
+On the axes provided below, sketch an accurate, labeled graph of $y = g(x)$ along with its tangent line at the point $(2,g(2))\text{.}$
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_8_PA1.svg)
+
+_Image description:_ Axes for plotting $y = g(x)$ and its tangent line at the point $(2,g(2))\text{.}$ While there is not scale on the axes or grid, if the boxes are taken to be $1 \times 1\text{,}$ the horizontal and vertical axes then range from $-2$ to $5\text{.}$
+
+## The tangent line {#the-tangent-line}
+<!-- locator: Ch 1 §1.8.2 -->
+
+Given a function $f$ that is differentiable at $x = a\text{,}$ we know that we can determine the slope of the tangent line to $y = f(x)$ at $(a,f(a))$ by computing $f'(a)\text{.}$ The equation of the resulting tangent line is given in point-slope form by
+
+$$
+y - f(a) = f'(a)(x-a) \ \ \text{or} \ \ y = f'(a)(x-a) + f(a)\text{.}
+$$
+
+_Note well_: there is a major difference between $f(a)$ and $f(x)$ in this context. The former is a constant that results from using the given fixed value of $a\text{,}$ while the latter is the general expression for the rule that defines the function. The same is true for $f'(a)$ and $f'(x)\text{:}$ we must carefully distinguish between these expressions. Each time we find the tangent line, we need to evaluate the function and its derivative at a fixed $a$\-value.
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_8_TanLine.svg)
+
+_Image description:_ At left, there’s a graph of a polynomial function $y = f(x)$ and its tangent line at the point $(a,f(a))\text{.}$ There’s a small box shown around the point $(a,f(a))\text{.}$ At right, the graph is the magnified version of what appears in the box: this shows the point $(a,f(a))$ and how near that point, the tangent line function $y = L(x)$ is very close to the graph of $y = f(x)\text{.}$ We thus write $f(x) \approx L(x)\text{.}$
+
+Figure 1.8.1. A function $y = f(x)$ and its tangent line at the point $(a,f(a))\text{:}$ at left, from a distance, and at right, up close. At right, we label the tangent line function by $y = L(x)$ and observe that for $x$ near $a\text{,}$ $f(x) \approx L(x)\text{.}$
+
+In Figure 1.8.1, we see the graph of a function $f$ and its tangent line at the point $(a,f(a))\text{.}$ Notice how when we zoom in we see the local linearity of $f$ more clearly highlighted. The function and its tangent line are nearly indistinguishable up close. Local linearity can also be seen dynamically in [this interactive graphic](https://gvsu.edu/s/6J).
+
+## The local linearization {#the-local-linearization}
+<!-- locator: Ch 1 §1.8.3 -->
+
+A slight change in perspective and notation will enable us to be more precise in discussing how the tangent line approximates $f$ near $x = a\text{.}$ By solving for $y\text{,}$ we can write the equation for the tangent line as
+
+$$
+y = f'(a)(x-a) + f(a)
+$$
+
+This line is itself a function of $x\text{.}$ Replacing the variable $y$ with the expression $L(x)\text{,}$ we call
+
+$$
+L(x) = f'(a)(x-a) + f(a)
+$$
+
+the _local linearization of $f$_ at the point $(a,f(a))\text{.}$ In this notation, $L(x)$ is nothing more than a new name for the tangent line. As we saw above, for $x$ close to $a\text{,}$ $f(x) \approx L(x)\text{.}$
+
+### Example 1.8.2.
+
+Suppose that a function $y = f(x)$ has its tangent line approximation given by $L(x) = 3 - 2(x-1)$ at the point $(1,3)\text{,}$ but we do not know anything else about the function $f\text{.}$ How can we estimate the value of $f(x)$ for $x$ near $1\text{?}$
+
+We emphasize that $y = L(x)$ is simply a new name for the tangent line function. Using this new notation and our observation that $L(x) \approx f(x)$ for $x$ near $a\text{,}$ it follows that we can write
+
+$$
+f(x) \approx f(a) + f'(a)(x-a) \ \text{for} \ x \ \text{near} \ a\text{.}
+$$
+
+#### Activity 1.8.2.
+
+Suppose it is known that for a given differentiable function $y = g(x)\text{,}$ its local linearization at the point where $a = -1$ is given by $L(x) = -2 + 3(x+1)\text{.}$
+
+##### (a)
+
+Compute the values of $L(-1)$ and $L'(-1)\text{.}$
+
+##### (b)
+
+What must be the values of $g(-1)$ and $g'(-1)\text{?}$ Why?
+
+##### (c)
+
+Do you expect the value of $g(-1.03)$ to be greater than or less than the value of $g(-1)\text{?}$ Why?
+
+##### (d)
+
+Use the local linearization to estimate the value of $g(-1.03)\text{.}$
+
+##### (e)
+
+Suppose that you also know that $g''(-1) = 2\text{.}$ What does this tell you about the graph of $y = g(x)$ at $a = -1\text{?}$
+
+##### (f)
+
+For $x$ near $-1\text{,}$ sketch the graph of the local linearization $y = L(x)$ as well as a possible graph of $y = g(x)$ on the axes provided.
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_8_Act1.svg)
+
+_Image description:_ Axes for plotting $y = g(x)$ and its given tangent line. While there is not scale on the axes or grid, if the boxes are taken to be $1 \times 1\text{,}$ the horizontal and vertical axes then range from $-5$ to $2\text{.}$
+
+From Activity 1.8.2, we see that the local linearization $y = L(x)$ is a linear function that shares two important values with the function $y = f(x)$ that it is derived from. In particular,
+
+-   because $L(x) = f(a) + f'(a)(x-a)\text{,}$ it follows that $L(a) = f(a)\text{;}$ and
+    
+-   because $L$ is a linear function, its derivative is its slope.
+    
+
+Hence, $L'(x) = f'(a)$ for every value of $x\text{,}$ and specifically $L'(a) = f'(a)\text{.}$ Therefore, we see that $L$ is a linear function that has both the same value and the same slope as the function $f$ at the point $(a,f(a))\text{.}$
+
+Thus, if we know the linear approximation $y = L(x)$ for a function, we know the original function’s value and its slope at the point of tangency. What remains unknown, however, is the shape of the function $f$ at the point of tangency. There are essentially four possibilities, as shown in Figure 1.8.3.
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_8_Options.svg)
+
+_Image description:_ We describe the graphs from left to right. The first graph is always concave up on the interval shown, and thus its tangent line falls below the graph at the point of tangency. The second graph is always concave down on the interval shown, and thus its tangent line lies above the graph at the point of tangency. The third graph is concave down to the left of the point of tangency and concave up to the right of that point; this makes the tangent line lie above the curve to the left of the point of tangency, and lie below the curve to the right of that point. The fourth and final graph is concave up to the left of the point of tangency and concave down to the right of that point; this makes the tangent line lie below the curve to the left of the point of tangency, and lie above the curve to the right of that point.
+
+Figure 1.8.3. Four possible graphs for a nonlinear differentiable function and how it can be situated relative to its tangent line at a point.
+
+These possible shapes result from the fact that there are three options for the value of the second derivative: either $f''(a) \lt 0\text{,}$ $f''(a) = 0\text{,}$ or $f''(a) \gt 0\text{.}$
+
+-   If $f''(a) \gt 0\text{,}$ then we know the graph of $f$ is concave up, and we see the first possibility on the left, where the tangent line lies entirely below the curve.
+    
+-   If $f''(a) \lt 0\text{,}$ then $f$ is concave down and the tangent line lies above the curve, as shown in the second figure.
+    
+-   If $f''(a) = 0$ and $f''$ changes sign at $x = a\text{,}$ the concavity of the graph will change, and we will see either the third or fourth figure. (Footnote: It is possible that $f''(a) = 0$ but $f''$ does not change sign at $x = a\text{,}$ in which case the graph will look like one of the first two options.)
+    
+-   A fifth option (which is not very interesting) can occur if the function $f$ itself is linear, so that $f(x) = L(x)$ for all values of $x\text{.}$
+    
+
+The plots in Figure 1.8.3 highlight yet another important thing that we can learn from the concavity of the graph near the point of tangency: whether the tangent line lies above or below the curve itself. This is key because it tells us whether or not the tangent line approximation’s values will be too large or too small in comparison to the true value of $f\text{.}$ For instance, in the first situation in the leftmost plot in Figure 1.8.3 where $f''(a) > 0\text{,}$ because the tangent line falls below the curve, we know that $L(x) \le f(x)$ for all values of $x$ near $a\text{.}$
+
+#### Activity 1.8.3.
+
+This activity concerns a function $f(x)$ about which the following information is known:
+
+-   $f$ is a differentiable function defined at every real number $x$
+    
+-   $\displaystyle f(2) = -1$
+    
+-   $y = f'(x)$ has its graph given in the following figure.
+    
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_8_Act2.svg)
+
+_Image description:_ There are three sets of coordinate axes provided, all with $x$ ranging from $-2$ to $6\text{,}$ and $y$ ranging from $-4$ to $4\text{.}$ The leftmost and rightmost axes are blank and will be used for plotting $y = f(x)$ and $y = f''(x)\text{,}$ respectively.
+
+On the middle set of axes, a plot of $f'(x)$ is given; this function is a parabola with vertex $(2,2)\text{,}$ opening down, and passing through $(0,0)$ and $(4,0)\text{.}$
+
+Your overall task is to determine as much information as possible about $f$ (especially near the value $a = 2$) by responding to the questions below.
+
+##### (a)
+
+Find a formula for the tangent line approximation, $L(x)\text{,}$ to $f$ at the point $(2,-1)\text{.}$
+
+##### (b)
+
+Use the tangent line approximation to estimate the value of $f(2.07)\text{.}$ Show your work carefully and clearly.
+
+##### (c)
+
+Sketch a graph of $y = f''(x)$ on the righthand grid in the provided figure; label it appropriately. Write a sentence to explain why your graph looks the way it does.
+
+##### (d)
+
+Is the slope of the tangent line to $y = f(x)$ increasing, decreasing, or neither when $x = 2\text{?}$ Explain.
+
+##### (e)
+
+Sketch a possible graph of $y = f(x)$ near $x = 2$ on the lefthand grid in the provided figure. Include a sketch of $y=L(x)$ (found in part (a)). Explain how you know the graph of $y = f(x)$ looks like you have drawn it.
+
+##### (f)
+
+Does your estimate in (b) over- or under-estimate the true value of $f(2.07)\text{?}$ Why?
+
+The idea that a differentiable function looks linear and can be well-approximated by a linear function is an important one that finds wide application in calculus. For example, by approximating a function with its local linearization, it is possible to develop an effective algorithm to estimate the zeroes of a function. Local linearity also helps us to make further sense of certain challenging limits. For instance, we have seen that the limit
+
+$$
+\lim_{x \to 0} \frac{\sin(x)}{x}
+$$
+
+is indeterminate, because both its numerator and denominator tend to 0. While there is no algebra that we can do to simplify $\frac{\sin(x)}{x}\text{,}$ it is straightforward to show that the linearization of $f(x) = \sin(x)$ at the point $(0,0)$ is given by $L(x) = x\text{.}$ Hence, for values of $x$ near 0, $\sin(x) \approx x\text{,}$ and therefore
+
+$$
+\frac{\sin(x)}{x} \approx \frac{x}{x} = 1\text{,}
+$$
+
+which makes plausible the fact that
+
+$$
+\lim_{x \to 0} \frac{\sin(x)}{x} = 1\text{.}
+$$
+
+Another important question — one that we study in depth in second semester calculus — regards how accurate the tangent line approximation remains as we move away from the point of tangency. We explore some related ideas in the next activity.
+
+#### Activity 1.8.4.
+
+Consider $f(x) = 0.1 x^2 - 1.1x + 3.4$ and $g(x) = -0.5x^2 + 2.5x - 2\text{.}$
+
+##### (a)
+
+Compute $f(3)\text{,}$ $f'(3)\text{,}$ $g(3)\text{,}$ and $g'(3)\text{.}$ What do you observe?
+
+##### (b)
+
+Determine $L(x)\text{,}$ the local linear approximation to $f(x)$ at $x = 3\text{.}$ Explain why this function is also the local linear approximation to $g(x)$ at $x = 3\text{.}$
+
+##### (c)
+
+Complete the following table of values for $f(x)\text{,}$ $g(x)\text{,}$ and $L(x)\text{:}$
+
+Table 1.8.4. Values of $f(x)\text{,}$ $g(x)\text{,}$ and $L(x)\text{.}$
+
+| $x$ | $2.9$ | $2.99$ | $2.999$ | $3$ | $3.001$ | $3.01$ | $3.1$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $f(x)$ |  |  |  |  |  |  |  |
+| $g(x)$ |  |  |  |  |  |  |  |
+| $L(x)$ |  |  |  |  |  |  |  |
+
+What do you notice about how $L(x)$ approximates $f(x)$ and $g(x)$ near $x = 3\text{?}$
+
+##### (d)
+
+On the axes provided in Figure 1.8.5, plot $f(x)\text{,}$ $g(x)\text{,}$ and $L(x)$ near $x = 3\text{.}$ In addition, compute $f''(3)\text{,}$ $g''(3)\text{,}$ and $L''(3)\text{.}$ How do the second derivative values and the graph explain why $L(x)$ is a better approximation for one of the functions than it is for the other?
+
+![described in detail following the image](https://activecalculus.org/single2e/generated/prefigure/F-act-1-8-3-axe.svg)
+
+_Image description:_ Axes for plotting $f(x)\text{,}$ $g(x)\text{,}$ and $L(x)$ near $x = 3\text{.}$
+
+Figure 1.8.5. Axes for plotting $f(x)\text{,}$ $g(x)\text{,}$ and $L(x)$ near $x = 3\text{.}$
+
+## Summary {#summary}
+<!-- locator: Ch 1 §1.8.4 -->
+
+-   The tangent line to a differentiable function $y = f(x)$ at the point $(a,f(a))$ is given in point-slope form by the equation
+    
+    $$
+    y - f(a) = f'(a)(x-a)\text{.}
+    $$
+    
+-   The principle of local linearity tells us that if we zoom in on a point where a function $y = f(x)$ is differentiable, the function will be indistinguishable from its tangent line. That is, a differentiable function looks linear when viewed up close. We rename the tangent line to be the function $y = L(x)\text{,}$ where $L(x) = f(a) + f'(a)(x-a)\text{.}$ Thus, $f(x) \approx L(x)$ for all $x$ near $x = a\text{.}$
+    
+-   If we know the tangent line approximation $L(x) = f(a) + f'(a)(x-a)$ to a function $y=f(x)\text{,}$ then because $L(a) = f(a)$ and $L'(a) = f'(a)\text{,}$ we also know the values of both the function and its derivative at the point where $x = a\text{.}$ In other words, the linear approximation tells us the height and slope of the original function. If, in addition, we know the value of $f''(a)\text{,}$ we then know whether the tangent line lies above or below the graph of $y = f(x)\text{,}$ depending on the concavity of $f\text{.}$
+    
+
+## Exercises {#exercises}
+<!-- locator: Ch 1 §1.8.5 -->
+
+_Interactive exercise omitted; see the original section._
+
+### 7.
+
+A certain function $y=p(x)$ has its local linearization at $a = 3$ given by $L(x) = -2x + 5\text{.}$
+
+1.  What are the values of $p(3)$ and $p'(3)\text{?}$ Why?
+    
+2.  Estimate the value of $p(2.79)\text{.}$
+    
+3.  Suppose that $p''(3) = 0$ and you know that $p''(x) \lt 0$ for $x \lt 3\text{.}$ Is your estimate in (b) too large or too small?
+    
+4.  Suppose that $p''(x) \gt 0$ for $x \gt 3\text{.}$ Use this fact and the additional information above to sketch an accurate graph of $y = p(x)$ near $x = 3\text{.}$ Include a sketch of $y = L(x)$ in your work.
+    
+
+### 8.
+
+A potato is placed in an oven, and the potato’s temperature $F$ (in degrees Fahrenheit) at various points in time is taken and recorded in the following table. Time $t$ is measured in minutes.
+
+Table 1.8.6. Temperature data for the potato.
+
+| $t$ | $0$ | $10$ | $20$ | $30$ | $40$ | $50$ | $60$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $F(t)$ | $65$ | $94.7$ | $141.7$ | $167.6$ | $182.4$ | $197.9$ | $209.3$ |
+
+1.  Use a central difference to estimate $F'(30)\text{.}$ Use this estimate as needed in subsequent questions.
+    
+2.  Find the local linearization $y = L(t)$ to the function $y = F(t)$ at the point where $a = 30\text{.}$
+    
+3.  Determine an estimate for $F(33)$ by employing the local linearization.
+    
+4.  Do you think your estimate in (c) is too large or too small? Why?
+    
+
+### 9.
+
+An object moving along a straight line path has a differentiable position function $y = s(t)\text{;}$ $s(t)$ measures the object’s position relative to the origin at time $t\text{.}$ It is known that at time $t = 9$ seconds, the object’s position is $s(9) = 4$ feet (i.e., 4 feet to the right of the origin). Furthermore, the object’s instantaneous velocity at $t = 9$ is $-1.2$ feet per second, and its acceleration at the same instant is $0.08$ feet per second per second.
+
+1.  Use local linearity to estimate the position of the object at $t = 9.34\text{.}$
+    
+2.  Is your estimate likely too large or too small? Why?
+    
+3.  In everyday language, describe the behavior of the moving object at $t = 9\text{.}$ Is it moving toward the origin or away from it? Is its velocity increasing or decreasing?
+    
+
+### 10.
+
+For a certain function $f\text{,}$ its derivative is known to be $f'(x) = (x-1)e^{-x^2}\text{.}$ Note that you do not know a formula for $y = f(x)\text{.}$
+
+1.  At what $x$\-value(s) is $f'(x) = 0\text{?}$ Justify your answer algebraically, but include a graph of $f'$ to support your conclusion.
+    
+2.  Reasoning graphically, for what intervals of $x$\-values is $f''(x) \gt 0\text{?}$ What does this tell you about the behavior of the original function $f\text{?}$ Explain.
+    
+3.  Assuming that $f(2) = -3\text{,}$ estimate the value of $f(1.88)$ by finding and using the tangent line approximation to $f$ at $x=2\text{.}$ Is your estimate larger or smaller than the true value of $f(1.88)\text{?}$ Justify your answer.

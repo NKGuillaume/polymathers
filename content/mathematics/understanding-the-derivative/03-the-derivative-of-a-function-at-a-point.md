@@ -1,0 +1,405 @@
+---
+slug: the-derivative-of-a-function-at-a-point
+title: The derivative of a function at a point
+objectives:
+  - Compute the average rate of change of a function on an interval and interpret it as a slope
+  - Define the derivative f'(a) as a limit and compute it from the definition
+  - Interpret f'(a) as an instantaneous rate of change and as the slope of the tangent line
+concepts: [average-rate-of-change, derivative-at-a-point]
+exercises:
+  - key: check-derivative-definition
+    concept: derivative-at-a-point
+    kind: check
+    dimension: application
+    prompt: >-
+      A water balloon's height in feet $t$ seconds after it is tossed is $s(t) = -16t^2 + 16t + 32$. Compute the
+      average rate of change of $s$ on $[1, 2]$, then use the limit definition to compute $s'(1)$. Include units,
+      and say in one sentence what $s'(1)$ means. (Activity 1.3.3)
+    rubric:
+      - criterion: Average rate of change
+        weight: 0.25
+        description: Uses s(1) = 32 and s(2) = 0 to get -32 feet per second.
+      - criterion: Limit definition
+        weight: 0.4
+        description: Writes (s(1+h) - s(1))/h, simplifies it to -16 - 16h and takes the limit as h approaches 0.
+      - criterion: Value and units
+        weight: 0.2
+        description: Gets s'(1) = -16 feet per second.
+      - criterion: Meaning
+        weight: 0.15
+        description: Says that at t = 1 the balloon is falling at 16 feet per second.
+    reference_answer: >-
+      $s(1) = 32$ and $s(2) = 0$, so $AV_{[1,2]} = \frac{0 - 32}{2 - 1} = -32$ feet per second: on average the
+      balloon falls 32 feet per second during that second. For the derivative,
+      $s(1+h) = -16(1 + 2h + h^2) + 16(1+h) + 32 = 32 - 16h - 16h^2$, so
+      $s'(1) = \lim_{h \to 0} \frac{s(1+h) - s(1)}{h} = \lim_{h \to 0} \frac{-16h - 16h^2}{h} = \lim_{h \to 0} (-16 - 16h) = -16$
+      feet per second. At the instant $t = 1$ the balloon is falling at 16 feet per second.
+    difficulty: 3
+  - key: end-linear-rates
+    concept: average-rate-of-change
+    kind: end_check
+    dimension: comprehension
+    prompt: >-
+      Let $f(x) = 3 - 2x$. Compute the average rate of change of $f$ on $[1, 4]$, on $[3, 7]$ and on $[5, 5+h]$.
+      What do you notice? Without further computation, what are $f'(2)$, $f'(\pi)$ and $f'(-\sqrt{2})$, and why?
+      (Activity 1.3.2)
+    rubric:
+      - criterion: Three rates
+        weight: 0.5
+        description: Gets -2 on each interval, including the simplification of the [5, 5+h] quotient to -2.
+      - criterion: Pattern
+        weight: 0.2
+        description: Notes f is a line with slope -2, so every average rate of change is -2.
+      - criterion: Derivative values
+        weight: 0.3
+        description: Says all three derivatives are -2 because the tangent line to a line is the line itself.
+    reference_answer: >-
+      On $[1, 4]$: $\frac{f(4) - f(1)}{4 - 1} = \frac{-5 - 1}{3} = -2$. On $[3, 7]$: $\frac{-11 - (-3)}{4} = -2$.
+      On $[5, 5+h]$: $\frac{(-7 - 2h) - (-7)}{h} = \frac{-2h}{h} = -2$. Every average rate of change is $-2$,
+      because $f$ is a line with slope $-2$. Its tangent line at any point is the line itself, so
+      $f'(2) = f'(\pi) = f'(-\sqrt{2}) = -2$.
+    difficulty: 2
+  - key: end-derivative-meaning
+    concept: derivative-at-a-point
+    kind: end_check
+    dimension: application
+    prompt: >-
+      For $f(x) = x - x^2$, use the limit definition of the derivative to compute $f'(2)$. Then explain what this
+      value tells you about the graph of $f$ at the point $(2, f(2))$. (Example 1.3.8)
+    rubric:
+      - criterion: Setup
+        weight: 0.3
+        description: Writes the difference quotient with f(2+h) = -2 - 3h - h^2 and f(2) = -2.
+      - criterion: Limit
+        weight: 0.4
+        description: Simplifies to -3 - h and takes the limit to get f'(2) = -3.
+      - criterion: Interpretation
+        weight: 0.3
+        description: Says the tangent line at (2, -2) has slope -3, so f is decreasing there.
+    reference_answer: >-
+      $f(2) = 2 - 4 = -2$ and $f(2+h) = (2+h) - (2+h)^2 = -2 - 3h - h^2$, so
+      $f'(2) = \lim_{h \to 0} \frac{(-2 - 3h - h^2) - (-2)}{h} = \lim_{h \to 0} \frac{-3h - h^2}{h} = \lim_{h \to 0} (-3 - h) = -3$.
+      The tangent line to $y = f(x)$ at $(2, -2)$ has slope $-3$: at $x = 2$ the function is decreasing, and its
+      value changes by about $-3$ units for each unit increase in $x$.
+    difficulty: 3
+---
+
+## Motivating Questions {#motivating-questions}
+<!-- locator: Ch 1 §1.3 -->
+
+-   How is the average rate of change of a function on a given interval defined, and what does this quantity measure?
+    
+-   How is the instantaneous rate of change of a function at a particular point defined? How is the instantaneous rate of change linked to average rate of change?
+    
+-   What is the derivative of a function at a given point? What does this derivative value measure? How do we interpret the derivative value graphically?
+    
+-   How are limits used formally in the computation of derivatives?
+    
+
+## Introduction {#introduction}
+<!-- locator: Ch 1 §1.3.1 -->
+
+The _instantaneous rate of change_ of a function is an idea that sits at the foundation of calculus. It is a generalization of the notion of instantaneous velocity and measures how fast a particular function is changing at a given input. If the original function represents the position of a moving object, this instantaneous rate of change is precisely the instantaneous velocity of the object. In other contexts, instantaneous rate of change could measure the number of cells added to a bacteria culture per day, the number of additional gallons of gasoline consumed per mile by increasing a car’s velocity one mile per hour, or the number of dollars added to a mortgage payment for each percentage point increase in interest rate. The instantaneous rate of change can also be interpreted geometrically on the function’s graph, and this connection is fundamental to many of the main ideas in calculus.
+
+Recall that for a moving object with position function $s\text{,}$ its average velocity on the time interval $t = a$ to $t = a+h$ is given by the quotient
+
+$$
+AV_{[a,a+h]} = \frac{s(a+h)-s(a)}{h}\text{.}
+$$
+
+In a similar way, we make the following definition for an arbitrary function $y = f(x)\text{.}$
+
+### Definition 1.3.1.
+
+For a function $f\text{,}$ the average rate of change of $f$ on the interval $[a,a+h]$ is given by the value
+
+$$
+AV_{[a,a+h]} = \frac{f(a+h)-f(a)}{h}\text{.}
+$$
+
+Equivalently, the average rate of change of $f$ on $[a,b]$ is
+
+$$
+AV_{[a,b]} = \frac{f(b)-f(a)}{b-a}\text{.}
+$$
+
+It is essential to understand how the average rate of change of $f$ on an interval is connected to its graph.
+
+#### Preview Activity 1.3.1.
+
+Suppose that $f$ is the function given by the graph below and that $a$ and $a+h$ are the input values as labeled on the $x$\-axis. Use the graph in Figure 1.3.2 to answer the following questions.
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_PA1.svg)
+
+_Image description:_ The figure shows a portion of the graph of the cubic polynomial $y = f(x) = 0.1 x (x+2) (x-3) + 2$ in the first quadrant. On the $x$\-axis, two locations are marked: $a$ and $a+h\text{,}$ where both $a$ and $h$ are positive numbers. The points that lie on the curve directly above $a$ and $a+h$ are identified with small filled circles.
+
+Figure 1.3.2. Plot of $y = f(x)$ for Preview Activity 1.3.1.
+
+##### (a)
+
+Locate and label the points $(a,f(a))$ and $(a+h, f(a+h))$ on the graph.
+
+##### (b)
+
+Construct a right triangle whose hypotenuse is the line segment from $(a,f(a))$ to $(a+h,f(a+h))\text{.}$ What are the lengths of the respective legs of this triangle?
+
+##### (c)
+
+What is the slope of the line that connects the points $(a,f(a))$ and $(a+h, f(a+h))\text{?}$
+
+##### (d)
+
+Write a meaningful sentence that explains how the average rate of change of the function on a given interval and the slope of a related line are connected.
+
+## The Derivative of a Function at a Point {#the-derivative-of-a-function-at-a-point}
+<!-- locator: Ch 1 §1.3.2 -->
+
+Just as we defined instantaneous velocity in terms of average velocity, we now define the instantaneous rate of change of a function at a point in terms of the average rate of change of the function $f$ over related intervals. This instantaneous rate of change of $f$ at $a$ is called “the _derivative_ of $f$ at $a\text{,}$” and is denoted by $f'(a)\text{.}$
+
+### Definition 1.3.3.
+
+Let $f$ be a function and $x = a$ an input value in the function’s domain. We define the derivative of $f$ with respect to $x$ evaluated at $x = a$, denoted $f'(a)\text{,}$ by the formula
+
+$$
+f'(a) = \lim_{h \to 0} \frac{f(a+h)-f(a)}{h}\text{,}
+$$
+
+provided this limit exists.
+
+Aloud, we read the symbol $f'(a)$ as either “$f$\-prime at $a$” or “the derivative of $f$ evaluated at $x = a\text{.}$” Much of our work in Chapters 1-3 will be devoted to understanding, computing, applying, and interpreting derivatives. For now, we observe the following important things.
+
+### Note 1.3.4.
+
+-   The derivative of $f$ at the value $x = a$ is defined as the limit of the average rate of change of $f$ on the interval $[a,a+h]$ as $h \to 0\text{.}$ This limit may not exist, so not every function has a derivative at every point.
+    
+-   We say that a function is _differentiable_ at $x = a$ if it has a derivative at $x = a\text{.}$
+    
+-   The derivative is a generalization of the instantaneous velocity of a position function: if $y = s(t)$ is a position function of a moving body, $s'(a)$ tells us the instantaneous velocity of the body at time $t=a\text{.}$
+    
+-   Because the units on $\frac{f(a+h)-f(a)}{h}$ are “units of $f(x)$ per unit of $x\text{,}$” the derivative has these very same units. For instance, if $s$ measures position in feet and $t$ measures time in seconds, the units on $s'(a)$ are feet per second.
+    
+-   Because the quantity $\frac{f(a+h)-f(a)}{h}$ represents the slope of the line through $(a,f(a))$ and $(a+h, f(a+h))\text{,}$ when we compute the derivative we are taking the limit of a collection of slopes of lines. Thus, the derivative itself represents the slope of a particularly important line.
+    
+
+We first consider the derivative at a given value as the slope of a certain line.
+
+When we compute an instantaneous rate of change, we allow the interval $[a,a+h]$ to shrink as $h \to 0\text{.}$ We can think of one endpoint of the interval as “sliding towards” the other. In particular, provided that $f$ has a derivative at $(a,f(a))\text{,}$ the point $(a+h,f(a+h))$ will approach $(a,f(a))$ as $h \to 0\text{.}$ Because the process of taking a limit is a dynamic one, it can be helpful to use computing technology to visualize it. One option is an interactive graphic in which the user is able to control the point that is moving. For a helpful collection of examples, consider the [work of David Austin](http://gvsu.edu/s/5r) of Grand Valley State University, and [this particularly relevant example](http://gvsu.edu/s/5s). For interactives that have been built in Geogebra (Footnote: You can even consider building your own examples; the fantastic program Geogebra is available for [free download](http://geogebra.org/) and is easy to learn and use.), see [Marc Renault’s library](http://gvsu.edu/s/5p) via Shippensburg University, with [this example](http://gvsu.edu/s/5q) being especially fitting for our work in this section.
+
+Figure 1.3.5 shows a sequence of figures with several different lines through the points $(a, f(a))$ and $(a+h,f(a+h))\text{,}$ generated by different values of $h\text{.}$ These lines (shown in the first three figures in magenta), are often called _secant lines_ to the curve $y = f(x)\text{.}$ A secant line to a curve is simply a line that passes through two points on the curve. For each such line, the slope of the secant line is $m = \frac{f(a+h) - f(a)}{h}\text{,}$ where the value of $h$ depends on the location of the point we choose. We can see in the diagram how, as $h \to 0\text{,}$ the secant lines start to approach a single line that passes through the point $(a,f(a))\text{.}$ If the limit of the slopes of the secant lines exists, we say that the resulting value is the slope of the _tangent line_ to the curve. This tangent line (shown in the right-most figure in green) to the graph of $y = f(x)$ at the point $(a,f(a))$ has slope $m = f'(a)\text{.}$
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_SecToTanSeq.svg)
+
+_Image description:_ This figure shows four adjacent graphs of the same function ($y = f(x) = 0.1 x (x+2) (x-3) + 2$ in the first quadrant) and focuses how we think about identifying the tangent line to graph at $(a,f(a))\text{.}$
+
+The first image shows the points $(a,f(a))$ and $(a+h,f(a+h))$ where $h$ is a positive number, as well as the secant line that joins these two points.
+
+The second image again shows the point $(a,f(a))\text{,}$ but now the point $(a+h,f(a+h))$ is adjusted to have $h$ be about half the size of $h$ in the first image so that $(a+h,f(a+h))$ is closer on the curve to $(a,f(a))\text{.}$ The secant line that joins $(a,f(a))$ and $(a+h,f(a+h))$ is again shown.
+
+The third image is similar to the first and second. The point$(a,f(a))$ remains fixed, but the point $(a+h,f(a+h))$ is updated again to have $h$ be about half the size of $h$ in the second image so that $(a+h,f(a+h))$ is even closer on the curve to $(a,f(a))\text{.}$ Here the points $(a,f(a))$ and $(a+h,f(a+h))$ are very close to one another, andthe secant line that joins them is again shown.
+
+The fourth and final image shows the point $(a,f(a))$ and the tangent line to the curvey $y = f(x)$ at that point. Up close, the tangent line looks indistinguishable from the curve itself.
+
+Figure 1.3.5. A sequence of secant lines approaching the tangent line to $f$ at $(a,f(a))\text{.}$
+
+If the tangent line at $x = a$ exists, the graph of $f$ looks like a straight line when viewed up close at $(a,f(a))\text{.}$ In Figure 1.3.6 we combine the four graphs in Figure 1.3.5 into the single one on the left, and zoom in on the box centered at $(a,f(a))$ on the right. Observe how the tangent line sits relative to the curve $y = f(x)$ at $(a,f(a))$ and how closely it resembles the curve near $x = a\text{.}$
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_SecToTan.svg)
+
+_Image description:_ This figure shows two different perspectives on the graphs in Figure 1.3.5.
+
+The first image shows the four plots of three secant lines and the tangent line to $y=f(x)$ on the same graph. There is also a small box centered on the point $(a,f(a))\text{.}$ In this image, especially within the box, the secant lines appear to get closer to the tangent line as $h$ gets closer to zero.
+
+The second image zooms in on the contents of the box and focuses on the point $(a,f(a))\text{,}$ the tangent line, and the secant line that results from the point $(a+h,f(a+h))$ that is closest to $(a,f(a))$ from the preceding image. The tangent line looks very similar to the curve $y=f(x)$ (especially near the point $(a,f(a))$), and the secant line that is shown looks like a just-slightly-tilted version of the tangent line that is not as closely aligned with $y=f(x)\text{.}$
+
+Figure 1.3.6. A sequence of secant lines approaching the tangent line to $f$ at $(a,f(a))\text{.}$ At right, we zoom in on the point $(a,f(a))\text{.}$ The slope of the tangent line (in green) to $f$ at $(a,f(a))$ is given by $f'(a)\text{.}$
+
+### Note 1.3.7.
+
+The instantaneous rate of change of $f$ with respect to $x$ at $x = a\text{,}$ $f'(a)\text{,}$ also measures the slope of the tangent line to the curve $y = f(x)$ at $(a,f(a))\text{.}$
+
+The following example demonstrates several key ideas involving the derivative of a function.
+
+### Example 1.3.8. Using the limit definition of the derivative.
+
+For the function $f(x) = x - x^2\text{,}$ use the limit definition of the derivative to compute $f'(2)\text{.}$ In addition, discuss the meaning of this value and draw a labeled graph that supports your explanation.
+
+The following activities will help you explore a variety of key ideas related to derivatives.
+
+#### Activity 1.3.2.
+
+Consider the function $f$ whose formula is $\displaystyle f(x) = 3 - 2x\text{.}$
+
+##### (a)
+
+What familiar type of function is $f\text{?}$ What can you say about the slope of $f$ at every value of $x\text{?}$
+
+##### (b)
+
+Compute the average rate of change of $f$ on the intervals $[1,4]\text{,}$ $[3,7]\text{,}$ and $[5,5+h]\text{;}$ simplify each result as much as possible. What do you notice about these quantities?
+
+##### (c)
+
+Use the limit definition of the derivative to compute the exact instantaneous rate of change of $f$ with respect to $x$ at the value $a = 1\text{.}$ That is, compute $f'(1)$ using the limit definition. Show your work. Is your result surprising?
+
+##### (d)
+
+Without doing any additional computations, what are the values of $f'(2)\text{,}$ $f'(\pi)\text{,}$ and $f'(-\sqrt{2})\text{?}$ Why?
+
+#### Activity 1.3.3.
+
+A water balloon is tossed vertically in the air from a window. The balloon’s height in feet at time $t$ in seconds after being launched is given by $s(t) = -16t^2 + 16t + 32\text{.}$ Use this function to respond to each of the following questions.
+
+##### (a)
+
+Sketch an accurate, labeled graph of $s$ on the axes provided. You should be able to do this without using computing technology.
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_Act2.svg)
+
+_Image description:_ A coordinate grid for plotting the function and its tangent line. The values of $t$ range horizontally from $-0.5$ to $2.5\text{;}$ values of $y$ range vertically from $-8$ to $40\text{.}$
+
+##### (b)
+
+Compute the average rate of change of $s$ on the time interval $[1,2]\text{.}$ Include units on your answer and write one sentence to explain the meaning of the value you found.
+
+##### (c)
+
+Use the limit definition to compute the instantaneous rate of change of $s$ with respect to time, $t\text{,}$ at the instant $a = 1\text{.}$ Show your work using proper notation, include units on your answer, and write one sentence to explain the meaning of the value you found.
+
+##### (d)
+
+On your graph in (a), sketch two lines: one whose slope represents the average rate of change of $s$ on $[1,2]\text{,}$ the other whose slope represents the instantaneous rate of change of $s$ at the instant $a=1\text{.}$ Label each line clearly.
+
+##### (e)
+
+For what values of $a$ do you expect $s'(a)$ to be positive? Why? Answer the same questions when “positive” is replaced by “negative” and “zero.”
+
+#### Activity 1.3.4.
+
+A rapidly growing city in Arizona has its population $P$ at time $t\text{,}$ where $t$ is the number of decades after the year 2010, modeled by the formula $P(t) = 25000 e^{t/5}\text{.}$ Use this function to respond to the following questions.
+
+##### (a)
+
+Sketch an accurate graph of $P$ for $t = 0$ to $t = 5$ on the axes provided. Label the scale on the axes carefully.
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_Act3.svg)
+
+_Image description:_ A grid an axes for plotting the function $P(t)$ in the first quadrant. The grid is $6$ units wide and tall, with no labeled scale, and the coordinate axes lie one unit up from the bottom and one unit in from the left.
+
+##### (b)
+
+Compute the average rate of change of $P$ between 2030 and 2050. Include units on your answer and write one sentence to explain the meaning (in everyday language) of the value you found.
+
+##### (c)
+
+Use the limit definition to write an expression for the instantaneous rate of change of $P$ with respect to time, $t\text{,}$ at the instant $a = 2\text{.}$ Explain why this limit is difficult to evaluate exactly.
+
+##### (d)
+
+Estimate the limit in (c) for the instantaneous rate of change of $P$ at the instant $a = 2$ by using several small $h$ values. Once you have determined an accurate estimate of $P'(2)\text{,}$ include units on your answer, and write one sentence (using everyday language) to explain the meaning of the value you found.
+
+##### (e)
+
+On your graph, sketch two lines: one whose slope represents the average rate of change of $P$ on $[2,4]\text{,}$ the other whose slope represents the instantaneous rate of change of $P$ at the instant $a=2\text{.}$
+
+##### (f)
+
+In a carefully-worded sentence, describe the behavior of $P'(a)$ as $a$ increases in value. What does this reflect about the behavior of the given function $P\text{?}$
+
+## Summary {#summary}
+<!-- locator: Ch 1 §1.3.3 -->
+
+-   The average rate of change of a function $f$ on the interval $[a,b]$ is $AV_{[a,b]} = \frac{f(b)-f(a)}{b-a}\text{.}$ The units on the average rate of change are “units of $f(x)$ per unit of $x$”, and the numerical value of the average rate of change represents the slope of the secant line between the points $(a,f(a))$ and $(b,f(b))$ on the graph of $y = f(x)\text{.}$ If we view the interval as being $[a,a+h]$ instead of $[a,b]\text{,}$ the meaning is still the same, but the average rate of change is now computed by $AV_{[a,b]} = \frac{f(a+h)-f(a)}{h}\text{.}$
+    
+-   The instantaneous rate of change with respect to $x$ of a function $f$ at a value $x = a$ is denoted $f'(a)$ (read “the derivative of $f$ evaluated at $a$” or “$f$\-prime at $a$”) and is defined by the formula
+    
+    $$
+    f'(a) = \lim_{h \to 0} \frac{f(a+h)-f(a)}{h}\text{,}
+    $$
+    
+    provided the limit exists. Note particularly that the instantaneous rate of change at $x = a$ is the limit of the average rate of change on $[a,a+h]$ as $h \to 0\text{,}$ and that its units are also “units of $f(x)$ per unit of $x$”.
+    
+-   Provided the derivative $f'(a)$ exists, its value tells us the instantaneous rate of change of $f$ with respect to $x$ at $x = a\text{,}$ which geometrically is the slope of the tangent line to the curve $y = f(x)$ at the point $(a,f(a))\text{.}$ We even say that $f'(a)$ is the “slope of the curve” at the point $(a,f(a))\text{.}$
+    
+-   Limits allow us to move from the rate of change over an interval to the rate of change at a single point.
+    
+
+## Exercises {#exercises}
+<!-- locator: Ch 1 §1.3.4 -->
+
+_Interactive exercise omitted; see the original section._
+
+### 10.
+
+Consider the graph of $y = f(x)$ provided in Figure 1.3.10.
+
+1.  On the graph of $y = f(x)\text{,}$ sketch and label the following quantities:
+    
+    -   the secant line to $y = f(x)$ on the interval $[-3,-1]$ and the secant line to $y = f(x)$ on the interval $[0,2]\text{.}$
+        
+    -   the tangent line to $y = f(x)$ at $x = -3$ and the tangent line to $y = f(x)$ at $x = 0\text{.}$
+        
+    
+2.  What is the approximate value of the average rate of change of $f$ on $[-3,-1]\text{?}$ On $[0,2]\text{?}$ How are these values related to your work in (a)?
+    
+3.  What is the approximate value of the instantaneous rate of change of $f$ at $x = -3\text{?}$ At $x = 0\text{?}$ How are these values related to your work in (a)?
+    
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_Ez1.svg)
+
+_Image description:_ Plot of $f(x)=0.1 x (x+2) (x-3) + 2$ on the interval $-5 \lt x \lt 5\text{.}$ The $y$\-values also are shown on the interval $-5 \lt y \lt 5\text{.}$
+
+Figure 1.3.10. Plot of $y = f(x)\text{.}$
+
+### 11.
+
+For each of the following prompts, sketch a graph on the provided axes in Figure 1.3.11 of a function that has the stated properties.
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_2_Ez3.svg)
+
+_Image description:_ Two adjacent coordinate axes for plotting the described functions. Each grid has $x$ ranging horizontally from $-3.5$ to $-3.5\text{,}$ and $y$ ranging vertically from $-3.5$ to $-3.5\text{.}$
+
+Figure 1.3.11. Axes for plotting $y = f(x)$ in (a) and $y = g(x)$ in (b).
+
+1.  $y = f(x)$ such that
+    
+    -   the average rate of change of $f$ on $[-3,0]$ is $-2$ and the average rate of change of $f$ on $[1,3]$ is 0.5, and
+        
+    -   the instantaneous rate of change of $f$ at $x = -1$ is $-1$ and the instantaneous rate of change of $f$ at $x = 2$ is 1.
+        
+    
+2.  $y = g(x)$ such that
+    
+    -   $\frac{g(3)-g(-2)}{5} = 0$ and $\frac{g(1)-g(-1)}{2} = -1\text{,}$ and
+        
+    -   $g'(2) = 1$ and $g'(-1) = 0$
+        
+    
+
+### 12.
+
+Suppose that the population, $P\text{,}$ of China (in billions) can be approximated by the function $P(t) = 1.15(1.014)^t$ where $t$ is the number of years since the start of 1993.
+
+1.  According to the model, what was the total change in the population of China between January 1, 1993 and January 1, 2000? What will be the average rate of change of the population over this time period? Is this average rate of change greater or less than the instantaneous rate of change of the population on January 1, 2000? Explain and justify, being sure to include proper units on all your answers.
+    
+2.  According to the model, what is the average rate of change of the population of China in the ten-year period starting on January 1, 2012?
+    
+3.  Write an expression involving limits that, if evaluated, would give the exact instantaneous rate of change of the population on today’s date. Then estimate the value of this limit (discuss how you chose to do so) and explain the meaning (including units) of the value you have found.
+    
+4.  Find an equation for the tangent line to the function $y = P(t)$ at the point where the $t$\-value is given by today’s date.
+    
+
+### 13.
+
+The goal of this problem is to compute the value of the derivative at a point for several different functions, where for each one we do so in three different ways, and then to compare the results to see that each produces the same value.
+
+For each of the following functions, use the limit definition of the derivative to compute the value of $f'(a)$ using three different approaches: strive to use the algebraic approach first (to compute the limit exactly), then test your result using numerical evidence (with small values of $h$), and finally plot the graph of $y = f(x)$ near $(a,f(a))$ along with the appropriate tangent line to estimate the value of $f'(a)$ visually. Compare your findings among all three approaches; if you are unable to complete the algebraic approach, still work numerically and graphically.
+
+1.  $f(x) = x^2 - 3x\text{,}$ $a = 2$
+    
+2.  $f(x) = \frac{1}{x}\text{,}$ $a = 1$
+    
+3.  $f(x) = \sqrt{x}\text{,}$ $a = 1$
+    
+4.  $f(x) = 2 - |x-1|\text{,}$ $a = 1$
+    
+5.  $f(x) = \sin(x)\text{,}$ $a = \frac{\pi}{2}$

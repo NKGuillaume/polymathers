@@ -1,0 +1,129 @@
+import TurndownService from "turndown";
+
+// Converts a rendered PreTeXt book page (Active Calculus: https://activecalculus.org/single2e/) into lesson markdown.
+// Only text inside <section class="section"> is kept, so page chrome outside it never leaks in.
+export type BookPart = { title: string; locator: string; markdown: string };
+
+const OMITTED = "_Interactive exercise omitted; see the original section._";
+const INTERACTIVE = ".exercise-wrapper, [class*='sagecell'], iframe"; // WeBWorK, Sage, embedded apps
+const STRIP = [
+  "nav, header, footer, script, style, form, button, dialog, summary",
+  ".autopermalink, .workspace, .print-links, .print-preview-header, .ptx-content-footer, .ptx-page-footer, .icon",
+  "details.hint, details.answer, details.solution", // answer knowls
+].join(", ");
+
+export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+const isSection = (n: Element | null | undefined) => n?.nodeName === "SECTION" && n.classList.contains("section");
+
+export function splitBook(html: string, shape: "section" | "chapter", base = ""): BookPart[] {
+  const parts: BookPart[] = [];
+  const abs = (u: string) => (base ? new URL(u, base).href : u);
+  const num = (el: Element | null | undefined) => el?.querySelector(".codenumber")?.textContent?.trim() ?? "";
+  const locator = (n: string) => `Ch ${n.split(".")[0]} §${n}`;
+  const td = new TurndownService({
+    headingStyle: "atx", bulletListMarker: "-", emDelimiter: "_",
+    // a fill-in blank is an empty span, which turndown would drop
+    blankReplacement: (_c, n) => (n.classList?.contains("fillin") ? `\\_\\_\\_\\_\\_${/^[\w\\]/.test(n.nextSibling?.textContent ?? "") ? " " : ""}` : (n as unknown as { isBlock: boolean }).isBlock ? "\n\n" : ""),
+  });
+  const inline = (el: HTMLElement) => td.turndown(el).replace(/\s+/g, " ").trim();
+
+  td.addRule("math", {
+    filter: (n) => n.classList.contains("process-math"),
+    replacement: (_c, n) => {
+      const tex = (n.textContent ?? "").replace(/\\amp\b/g, "&");
+      if (n.nodeName !== "DIV") return `$${tex.replace(/^\s*\\\(|\\\)\s*$/g, "").replace(/\s+/g, " ").trim()}$`;
+      const body = tex
+        .replace(/\\(begin|end)\{equation\*?\}/g, "")
+        .replace(/\\(begin|end)\{align\*?\}/g, "\\$1{aligned}")
+        .replace(/\\\\\s*/g, "\\\\\n")
+        .trim();
+      return `\n\n$$\n${body}\n$$\n\n`;
+    },
+  });
+  td.addRule("image", {
+    filter: "img",
+    replacement: (_c, n) =>
+      `![${(n.getAttribute("alt") ?? "").replace(/\s+/g, " ").replace(/[[\]]/g, "\\$&")}](${abs(n.getAttribute("src") ?? "")})`,
+  });
+  td.addRule("imageDescription", {
+    filter: (n) => n.nodeName === "DETAILS" && n.classList.contains("image-description"),
+    replacement: (c) => `\n\n_Image description:_ ${c.trim()}\n\n`,
+  });
+  td.addRule("footnote", {
+    filter: (n) => n.classList.contains("ptx-footnote__contents"),
+    replacement: (c) => ` (Footnote: ${c.replace(/\s+/g, " ").trim()})`,
+  });
+  td.addRule("link", {
+    filter: (n) => n.nodeName === "A" && n.hasAttribute("href"),
+    // in-book cross-references read as plain text
+    replacement: (c, n) => (n.classList.contains("xref") || !c.trim() ? c : `[${c}](${abs(n.getAttribute("href")!)})`),
+  });
+  td.addRule("table", { filter: "table", replacement: (c) => `\n\n${c.trim()}\n\n` });
+  td.addRule("row", {
+    filter: "tr",
+    replacement: (c, n) =>
+      `\n${c}` + (n.closest("table")?.querySelector("tr") === n ? `\n|${" --- |".repeat(n.children.length)}` : ""),
+  });
+  td.addRule("cell", {
+    filter: ["td", "th"],
+    replacement: (c, n) => `${n.previousElementSibling ? " " : "| "}${c.replace(/\s+/g, " ").trim().replace(/\|/g, "\\|")} |`,
+  });
+  td.addRule("heading", {
+    filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
+    replacement: (c, n) => {
+      const parent = n.parentElement;
+      if (isSection(parent)) return ""; // the part's own title, read by the section rule
+      if (isSection(parent?.parentElement)) {
+        const title = inline((n.querySelector(".title") as HTMLElement | null) ?? n);
+        const loc = locator(num(n) || num(parent!.parentElement!.querySelector("h1")));
+        return `\n\n## ${title} {#${slugify(title)}}\n<!-- locator: ${loc} -->\n\n`;
+      }
+      const t = c.replace(/\s+/g, " ").trim();
+      return t ? `\n\n${"#".repeat(Math.max(3, Number(n.nodeName[1])))} ${t}\n\n` : "";
+    },
+  });
+  td.addRule("section", {
+    filter: (n) => isSection(n),
+    replacement: (c, n) => {
+      const h = n.querySelector("h1") as HTMLElement | null;
+      const number = num(h);
+      if (!h || !/^\d+\.\d+$/.test(number)) throw new Error(`book section "${n.id}" has no N.N section number`);
+      parts.push({ title: inline((h.querySelector(".title") as HTMLElement | null) ?? h), locator: locator(number), markdown: c });
+      return "";
+    },
+  });
+  td.addRule("interactive", {
+    filter: (n) => n.matches(INTERACTIVE) || (n.nodeName === "ARTICLE" && !!n.querySelector(INTERACTIVE)),
+    replacement: () => `\n\n${OMITTED}\n\n`,
+  });
+  td.addRule("strip", { filter: (n) => n.matches(STRIP), replacement: () => "" }); // added last: wins over every other rule
+
+  td.turndown(html);
+
+  let out = parts;
+  if (shape === "chapter") {
+    // shortcut: titles a chapter "Chapter N"; read the chapter page's own title if chapter shape is ever used
+    const byCh = new Map<string, BookPart>();
+    for (const p of parts) {
+      const ch = p.locator.split(" ")[1];
+      const cur = byCh.get(ch);
+      if (cur) cur.markdown += `\n\n${p.markdown}`;
+      else byCh.set(ch, { title: `Chapter ${ch}`, locator: `Ch ${ch}`, markdown: p.markdown });
+    }
+    out = [...byCh.values()];
+  }
+  return out.map((p) => ({ ...p, markdown: tidy(p.markdown) }));
+}
+
+function tidy(md: string): string {
+  const seen = new Map<string, number>();
+  return md
+    .replace(new RegExp(`(${OMITTED.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*)+`, "g"), `${OMITTED}\n\n`)
+    .replace(/^(## .* \{#)([a-z0-9-]+)\}$/gm, (_m, head: string, key: string) => {
+      const n = (seen.get(key) ?? 0) + 1;
+      seen.set(key, n);
+      return `${head}${n > 1 ? `${key}-${n}` : key}}`;
+    })
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}

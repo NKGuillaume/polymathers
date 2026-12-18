@@ -39,3 +39,28 @@ Lesson text adapted from the book is released under CC BY-SA 4.0 too. Keep book-
 
 - **forall x: Calgary** (CC BY 4.0, philosophy/logic): chapter-level HTML pages, a GPTBot block in robots.txt, and symbol-heavy rather than a survey of philosophy. Fallback for a beginner topic.
 - **Noba Project, Introduction to Psychology** (CC BY-NC-SA 4.0): non-commercial limit, Terms of Service ban "automated process" access, license revocable, and a loose module collection rather than one book.
+
+## Pending owner review (Task 8 drafts)
+
+Imported 2026-12-18 with `scripts/import-book.ts` from the rendered pages of Chapter 1, "Understanding the Derivative" (sections 1.1 to 1.8, one section per lesson), into `content/mathematics/understanding-the-derivative/`. The lesson text is the book's own, converted to markdown. The concepts (`content/mathematics/concepts.yaml`), lesson objectives, exercises, rubrics and reference answers are drafts written by Claude (not OpenAI). Prompts are adapted from the book's activities. Every numeric reference answer was re-checked by computation.
+
+**These drafts are not published to the remote project until the owner approves them at Task 17.** Local publishes for testing are fine.
+
+| # | Lesson (slug) | Concepts | Exercise keys (check, then end_check) |
+|---|---|---|---|
+| 1 | §1.1 `how-do-we-measure-velocity` | average-velocity, instantaneous-velocity | check-average-velocity, check-instantaneous-velocity; end-average-vs-instantaneous, end-falling-ball |
+| 2 | §1.2 `the-notion-of-limit` | limit, instantaneous-velocity | check-limit-algebra, check-velocity-as-limit; end-limit-meaning, end-limit-conjugate |
+| 3 | §1.3 `the-derivative-of-a-function-at-a-point` | average-rate-of-change, derivative-at-a-point | check-derivative-definition; end-linear-rates, end-derivative-meaning |
+| 4 | §1.4 `the-derivative-function` | derivative-function | check-derivative-formula; end-slopes-to-heights, end-derivative-reciprocal |
+| 5 | §1.5 `interpreting-estimating-and-using-the-derivative` | derivative-units, central-difference | check-derivative-units, check-central-difference; end-potato-prediction, end-fuel-consumption |
+| 6 | §1.6 `the-second-derivative` | increasing-decreasing, second-derivative, concavity | check-increasing-decreasing, check-second-derivative, check-concavity; end-potato-concavity, end-acceleration |
+| 7 | §1.7 `limits-continuity-and-differentiability` | one-sided-limits, continuity, differentiability | check-one-sided-limits, check-continuity, check-differentiability; end-differentiable-implies-continuous, end-limit-vs-continuity |
+| 8 | §1.8 `the-tangent-line-approximation` | tangent-line, local-linearization | check-tangent-line, check-local-linearization; end-over-or-under, end-linearization-estimate |
+
+Points for the owner to decide:
+
+- **One check per major section.** "Major section" was read as each numbered teaching subsection. The Introduction (a preview activity), Summary and Exercises subsections were left out. Total: 16 checks and 16 end checks.
+- **Worked-example solutions were stripped.** The import drops every hint, answer and solution knowl, as ruled. In Chapter 1 all 8 of them are solutions to worked Examples (1.1.1, 1.2.3, 1.2.4, 1.3.8, 1.5.2, 1.5.3, 1.5.5, 1.8.2), not answers to activities, so those Examples now show their questions without the worked solution. To keep them, remove `details.solution` from `STRIP` in `lib/content/split.ts`.
+- **Interactive exercises.** WeBWorK exercises (5 to 9 per section) are replaced by one line: "Interactive exercise omitted; see the original section." The static exercises are kept.
+- **Images are hotlinked** from activecalculus.org (absolute URLs). Each keeps its alt text ("described in detail following the image") followed by the book's own image description. Check individual figure credits before copying images to our own storage.
+- **Book data quirk.** In §1.6, Table 1.6.10 lists F'(10) = 3.805 and F'(30) = 2.065, but central differences of Table 1.6.9 give 3.835 and 2.035. The drafted exercises avoid those two values.
