@@ -15,6 +15,7 @@
     "publish:content": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/publish.ts"
   },
   "dependencies": {
+    "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.1",
     "gray-matter": "^4.0.3",
     "next": "16.5.0",
