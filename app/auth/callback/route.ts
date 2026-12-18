@@ -14,6 +14,6 @@ export async function GET(req: NextRequest) {
   if (error || !data.user) return bad();
 
   const { data: p } = await adminClient().schema("learn").from("profiles").select("username").eq("user_id", data.user.id).maybeSingle();
-  const to = p?.username ? (safeNext(searchParams.get("next"), origin) ?? "/pathways") : "/welcome";
-  return withCookies(NextResponse.redirect(new URL(to, origin)));
+  const to = p?.username ? (safeNext(searchParams.get("next"), origin) ?? `${origin}/pathways`) : `${origin}/welcome`;
+  return withCookies(NextResponse.redirect(to));
 }

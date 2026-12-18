@@ -9,7 +9,6 @@ import { fail, guardPost, HUMAN_FAILED, isRateLimited, RATE_LIMITED, readBody, s
 const CANT_CREATE = "Couldn't create that account. If you already have one, sign in.";
 
 export async function POST(req: NextRequest) {
-  const t0 = Date.now();
   if (!serverEnv().SIGNUPS_OPEN) return new NextResponse(null, { status: 404 });
   const rejected = guardPost(req);
   if (rejected) return rejected;
@@ -26,6 +25,7 @@ export async function POST(req: NextRequest) {
   const email = str(b.email).trim();
   if (/@invalid\.invalid$/i.test(email)) return withCookies(fail(CANT_CREATE, 400)); // sentinel domain used for unknown-user sign-ins
 
+  const t0 = Date.now();
   const { data, error } = await supabase.auth.signUp({
     email,
     password: str(b.password),
@@ -37,7 +37,8 @@ export async function POST(req: NextRequest) {
   }
   // An existing address comes back either as a fake user with no identities, or (unconfirmed account) as the REAL
   // existing user, possibly another app's. Not created by this request: touch nothing, forward no cookies.
-  if (!data.user || data.user.identities?.length === 0 || Date.parse(data.user.created_at) < t0 - 5000) return fail(CANT_CREATE, 400);
+  // fail closed: an unparseable created_at (NaN) is "not ours"
+  if (!data.user || data.user.identities?.length === 0 || !(Date.parse(data.user.created_at) >= t0 - 5000)) return fail(CANT_CREATE, 400);
 
   const admin = adminClient();
   const { error: perr } = await admin
@@ -45,11 +46,14 @@ export async function POST(req: NextRequest) {
     .from("profiles")
     .insert({ user_id: data.user.id, username, verified_human: true });
   if (perr) {
-    // a primary-key conflict means this user already has a profile: not ours to delete
-    if (perr.code === "23505" && !perr.message.includes("profiles_username_lower")) return fail(CANT_CREATE, 400);
-    const { error: derr } = await admin.auth.admin.deleteUser(data.user.id); // rollback: only ever a user created by this request
+    const nameTaken = perr.code === "23505" && perr.message.includes("profiles_username_lower");
+    if (!nameTaken) return perr.code === "23505" ? fail(CANT_CREATE, 400) : fail("Couldn't create that account. Try again.", 500); // orphan auth user is fine: /welcome creates the profile later
+    // delete only if this user has no profile (a double-click must not delete the account its first click created)
+    const { data: row } = await admin.schema("learn").from("profiles").select("user_id").eq("user_id", data.user.id).maybeSingle();
+    if (row) return fail(CANT_CREATE, 400);
+    const { error: derr } = await admin.auth.admin.deleteUser(data.user.id);
     if (derr) console.error("sign-up rollback failed for user", data.user.id);
-    return perr.code === "23505" ? fail("That username is taken.", 409) : fail("Couldn't create that account. Try again.", 500);
+    return fail("That username is taken.", 409);
   }
   return withCookies(NextResponse.json({ ok: true, needsConfirmation: !data.session }));
 }

@@ -9,7 +9,6 @@ const NO_SUCH_USER = "no-such-user@invalid.invalid"; // unknown users still pay 
 const MIN_FAIL_MS = 400;
 
 export async function POST(req: NextRequest) {
-  const t0 = Date.now();
   const rejected = guardPost(req);
   if (rejected) return rejected;
   const { supabase, withCookies } = routeClient(req);
@@ -29,6 +28,7 @@ export async function POST(req: NextRequest) {
   }
 
   // shortcut: server-side sign-in shares GoTrue's per-IP rate limit across all users; fine at invite scale, revisit if sign-ins exceed ~30 per 5 min
+  const t0 = Date.now();
   const { error } = await supabase.auth.signInWithPassword({ email, password: str(b.password) });
   if (error) {
     if (isRateLimited(error)) return withCookies(fail(RATE_LIMITED, 429));

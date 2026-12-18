@@ -11,6 +11,8 @@ const m = vi.hoisted(() => ({
   insert: vi.fn(),
   del: vi.fn(),
   signupsOpen: true,
+  profileRow: null as unknown,
+  exchange: vi.fn(),
 }));
 vi.mock("@supabase/ssr", () => ({
   createServerClient: (_u: string, _k: string, opts: any) => {
@@ -21,6 +23,7 @@ vi.mock("@supabase/ssr", () => ({
           opts.cookies.setAll([{ name: "sb-refreshed", value: "v", options: {} }], { "Cache-Control": "private, no-store" }); // simulates a token refresh
           return { data: { user: m.user } };
         },
+        exchangeCodeForSession: m.exchange,
         signUp: m.signUp,
         signInWithPassword: m.signIn,
       },
@@ -31,7 +34,8 @@ vi.mock("@/lib/auth/turnstile", () => ({ verifyTurnstile: async () => m.ts }));
 vi.mock("@/lib/env", () => ({ serverEnv: () => ({ SIGNUPS_OPEN: m.signupsOpen }) }));
 vi.mock("@/lib/supabase/admin", () => ({
   adminClient: () => ({
-    schema: () => ({ from: () => ({ insert: m.insert }), rpc: async () => ({ data: null }) }),
+    schema: () => ({
+      from: () => ({ insert: m.insert, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: m.profileRow }) }) }) }), rpc: async () => ({ data: null }) }),
     auth: { admin: { deleteUser: m.del } },
   }),
 }));
@@ -39,6 +43,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 import { POST as profile } from "@/app/api/profile/route";
 import { POST as signUp } from "@/app/api/auth/sign-up/route";
 import { POST as password } from "@/app/api/auth/password/route";
+import { GET as callback } from "@/app/auth/callback/route";
 
 const req = (path: string, body: object, h: Record<string, string> = {}) =>
   new NextRequest(`http://localhost${path}`, {
@@ -52,6 +57,8 @@ beforeEach(() => {
   m.ts = true;
   m.user = { id: "u1" };
   m.signupsOpen = true;
+  m.profileRow = null;
+  m.exchange.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
   m.insert.mockResolvedValue({ error: null });
   m.del.mockResolvedValue({ error: null });
 });
@@ -125,6 +132,28 @@ describe("sign-up", () => {
     expect(m.del).not.toHaveBeenCalled();
   });
 
+  it("H2: an unparseable created_at fails closed", async () => {
+    m.signUp.mockResolvedValue({ data: { user: { id: "x", created_at: undefined, identities: [{}] }, session: null }, error: null });
+    expect((await signUp(req("/api/auth/sign-up", body))).status).toBe(400);
+    expect(m.insert).not.toHaveBeenCalled();
+    expect(m.del).not.toHaveBeenCalled();
+  });
+
+  it("H3: username conflict while the user already has a profile row deletes nothing", async () => {
+    m.signUp.mockResolvedValue({ data: { user: { id: "new", created_at: fresh(), identities: [{}] }, session: null }, error: null });
+    m.insert.mockResolvedValue({ error: { code: "23505", message: 'violates unique constraint "profiles_username_lower"' } });
+    m.profileRow = { user_id: "new" };
+    expect((await signUp(req("/api/auth/sign-up", body))).status).toBe(400);
+    expect(m.del).not.toHaveBeenCalled();
+  });
+
+  it("H3: any other insert error is 500 and deletes nothing", async () => {
+    m.signUp.mockResolvedValue({ data: { user: { id: "new", created_at: fresh(), identities: [{}] }, session: null }, error: null });
+    m.insert.mockResolvedValue({ error: { code: "XX000", message: "boom" } });
+    expect((await signUp(req("/api/auth/sign-up", body))).status).toBe(500);
+    expect(m.del).not.toHaveBeenCalled();
+  });
+
   it("R9: a GoTrue rate limit is 429, not a bad password", async () => {
     m.signUp.mockResolvedValue({ data: {}, error: { status: 429, code: "over_request_rate_limit", message: "x" } });
     const res = await signUp(req("/api/auth/sign-up", body));
@@ -139,5 +168,25 @@ describe("password sign-in", () => {
     const res = await password(req("/api/auth/password", { identifier: "a@example.test", password: "p" }));
     expect(res.status).toBe(429);
     expect(await res.json()).toEqual({ error: "Too many attempts. Try again in a few minutes." });
+  });
+});
+
+describe("GET /auth/callback final Location (C1)", () => {
+  const go = async (next: string) => {
+    m.profileRow = { username: "ada" };
+    const res = await callback(new NextRequest(`http://localhost/auth/callback?code=c&next=${next}`));
+    return res.headers.get("location")!;
+  };
+  it.each([
+    "/.//evil.com", "/..//evil.com", "/%2e//evil.com", "/./%5Cevil.com", "/.%5C/evil.com", "/%2E%2E/%2Fevil.com",
+    "/%09/evil.com", "/%0A/evil.com", "/%0D%0A/evil.com", "/%09%5Cevil.com", "//evil.com", "/%5Cevil.com", "https://evil.com",
+  ])("%s never leaves the origin", async (next) => {
+    expect(await go(next)).toBe("http://localhost/pathways");
+  });
+  it("honours a valid next and sends profile-less users to /welcome", async () => {
+    expect(await go("/lesson/x")).toBe("http://localhost/lesson/x");
+    m.profileRow = null;
+    const res = await callback(new NextRequest("http://localhost/auth/callback?code=c&next=/lesson/x"));
+    expect(res.headers.get("location")).toBe("http://localhost/welcome");
   });
 });

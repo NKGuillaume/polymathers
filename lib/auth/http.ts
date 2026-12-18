@@ -24,12 +24,17 @@ export function guardPost(req: NextRequest): NextResponse | null {
   return null;
 }
 
-/** Same-origin paths only. Parsing (not a regex) matters: URL parsing strips tab/CR/LF, so "/\t/evil.com" is protocol-relative. */
+/**
+ * Absolute same-origin URL for a `next` param, else null. Parsing (not a regex) matters: URL parsing strips tab/CR/LF and
+ * normalises dot segments, so "/\t/evil.com" and "/.//evil.com" can become "//evil.com". Callers must redirect to the returned
+ * absolute href and never re-parse a path.
+ */
 export function safeNext(n: string | null, origin: string): string | null {
   if (!n) return null;
   try {
     const u = new URL(n, origin);
-    return u.origin === origin ? u.pathname + u.search + u.hash : null;
+    if (u.origin !== origin || u.pathname.startsWith("//") || u.pathname.includes("\\")) return null;
+    return u.href;
   } catch {
     return null;
   }

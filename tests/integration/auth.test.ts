@@ -68,6 +68,9 @@ describe("POST /api/auth/password", () => {
     expect(wrong.status).toBe(401);
     expect(unknown.status).toBe(401);
     expect(await unknown.json()).toEqual(await wrong.json());
+    const t1 = Date.now();
+    await password(post("/api/auth/password", { identifier: uname(), password: "nope-nope", turnstileToken: "x" }));
+    expect(Date.now() - t1).toBeGreaterThanOrEqual(400); // each 401 pays the floor
   });
 
   it("signs in by email and by username", async () => {
