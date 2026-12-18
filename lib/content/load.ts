@@ -16,6 +16,11 @@ export type ContentTree = {
   lessons: LessonDoc[];
 };
 
+// gray-matter would eval `---js` front matter, and the publish CLI holds the service-role key
+const refuse = (): never => {
+  throw new Error("executable front matter is not allowed");
+};
+
 export class ContentError extends Error {
   constructor(public problems: string[]) {
     super(problems.join("\n"));
@@ -104,7 +109,7 @@ export function loadContent(root: string): ContentTree {
     const raw = fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
     let fm: matter.GrayMatterFile<string>;
     try {
-      fm = matter(raw);
+      fm = matter(raw, { engines: { js: refuse, javascript: refuse } });
     } catch (e) {
       fail(file, `invalid front matter: ${(e as Error).message.split("\n")[0]}`);
       return null;

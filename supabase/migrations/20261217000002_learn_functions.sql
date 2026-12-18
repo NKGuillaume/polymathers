@@ -12,6 +12,10 @@ begin
   if char_length(p_answer) > 4000 then
     raise exception 'answer_too_long' using errcode = 'P0001';
   end if;
+  if not exists (select 1 from learn.exercises e join learn.lessons l on l.id = e.lesson_id
+                  where e.id = p_exercise and l.status = 'published') then
+    raise exception 'exercise_not_found' using errcode = 'P0001'; -- unknown exercise, or its lesson is still a draft
+  end if;
   select e.lesson_id into v_lesson
     from learn.exercises e
     join learn.lessons l on l.id = e.lesson_id

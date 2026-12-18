@@ -19,6 +19,7 @@ describe("safeNext", () => {
     expect(safeNext("/lesson/x", O)).toBe(O + "/lesson/x");
   });
   // dot-segment normalisation turns these into "//evil.com"
+  it.each(["blob:http://localhost:3100/x", "//evil.com@localhost:3100", "//evil.com\\@localhost:3100"])("drops %j", (s) => expect(safeNext(s, O)).toBeNull());
   it.each(["/.//evil.com", "/..//evil.com", "/./\\evil.com", "/.\\/evil.com", "/.\\\\/evil.com"])( // encoded forms are covered at callback level, where searchParams decodes them
     "drops dot-segment payload %j",
     (s) => expect(safeNext(s, O)).toBeNull(),

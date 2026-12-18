@@ -33,7 +33,7 @@ export function safeNext(n: string | null, origin: string): string | null {
   if (!n) return null;
   try {
     const u = new URL(n, origin);
-    if (u.origin !== origin || u.pathname.startsWith("//") || u.pathname.includes("\\")) return null;
+    if (!u.href.startsWith(origin + "/") || u.origin !== origin || u.pathname.startsWith("//") || u.pathname.includes("\\")) return null;
     return u.href;
   } catch {
     return null;

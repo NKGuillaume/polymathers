@@ -7,7 +7,7 @@ import { localDb } from "./db";
 // Cloudflare's documented Turnstile test secrets (always pass / always fail).
 const PASS = "1x0000000000000000000000000000000AA";
 const FAIL = "2x0000000000000000000000000000000AA";
-const env = vi.hoisted(() => ({ SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "", TURNSTILE_SECRET_KEY: "", SIGNUPS_OPEN: false }));
+const env = vi.hoisted(() => ({ SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "", TURNSTILE_SECRET_KEY: "", SIGNUPS_OPEN: false, INVITED_EMAILS: [] as string[] }));
 vi.mock("@/lib/env", () => ({ serverEnv: () => env }));
 
 import { POST as password } from "@/app/api/auth/password/route";
@@ -30,6 +30,7 @@ async function makeUser(username?: string) {
   const { data, error } = await db.auth.admin.createUser({ email: e, password: PW, email_confirm: true });
   if (error) throw error;
   created.push(data.user.id);
+  env.INVITED_EMAILS.push(e);
   if (username) await learn.from("profiles").insert({ user_id: data.user.id, username });
   return { id: data.user.id, email: e };
 }
@@ -205,6 +206,24 @@ describe("POST /api/profile", () => {
     const bad = await profile(post("/api/profile", { timezone: "Mars/Base", turnstileToken: "x" }, cookie));
     expect(bad.status).toBe(400);
     expect(await bad.json()).toEqual({ error: "We don't recognise that time zone." });
+  });
+
+  it("A1: uninvited user is 403 with no profile row while sign-ups are closed; open sign-ups ignore the list", async () => {
+    const u = await makeUser();
+    env.INVITED_EMAILS.splice(0); // nobody invited
+    const cookie = cookieHeader((await password(post("/api/auth/password", { identifier: u.email, password: PW, turnstileToken: "x" }))) as NextResponse);
+    const res = await profile(post("/api/profile", { username: uname(), timezone: "UTC", turnstileToken: "x" }, cookie));
+    expect(res.status).toBe(403);
+    const { data } = await learn.from("profiles").select("user_id").eq("user_id", u.id);
+    expect(data).toEqual([]);
+    env.SIGNUPS_OPEN = true;
+    try {
+      expect((await profile(post("/api/profile", { username: uname(), timezone: "UTC", turnstileToken: "x" }, cookie))).status).toBe(200);
+    } finally {
+      env.SIGNUPS_OPEN = false;
+    }
+    const { data: p } = await learn.from("profiles").select("verified_human").eq("user_id", u.id).single();
+    expect(p).toEqual({ verified_human: true });
   });
 
   it("taken username is 409", async () => {

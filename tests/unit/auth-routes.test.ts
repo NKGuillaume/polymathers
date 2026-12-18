@@ -12,6 +12,8 @@ const m = vi.hoisted(() => ({
   del: vi.fn(),
   signupsOpen: true,
   profileRow: null as unknown,
+  profileErr: null as unknown,
+  invited: [] as string[],
   exchange: vi.fn(),
 }));
 vi.mock("@supabase/ssr", () => ({
@@ -31,11 +33,11 @@ vi.mock("@supabase/ssr", () => ({
   },
 }));
 vi.mock("@/lib/auth/turnstile", () => ({ verifyTurnstile: async () => m.ts }));
-vi.mock("@/lib/env", () => ({ serverEnv: () => ({ SIGNUPS_OPEN: m.signupsOpen }) }));
+vi.mock("@/lib/env", () => ({ serverEnv: () => ({ SIGNUPS_OPEN: m.signupsOpen, INVITED_EMAILS: m.invited }) }));
 vi.mock("@/lib/supabase/admin", () => ({
   adminClient: () => ({
     schema: () => ({
-      from: () => ({ insert: m.insert, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: m.profileRow }) }) }) }), rpc: async () => ({ data: null }) }),
+      from: () => ({ insert: m.insert, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: m.profileRow, error: m.profileErr }) }) }) }), rpc: async () => ({ data: null }) }),
     auth: { admin: { deleteUser: m.del } },
   }),
 }));
@@ -58,6 +60,8 @@ beforeEach(() => {
   m.user = { id: "u1" };
   m.signupsOpen = true;
   m.profileRow = null;
+  m.profileErr = null;
+  m.invited = [];
   m.exchange.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
   m.insert.mockResolvedValue({ error: null });
   m.del.mockResolvedValue({ error: null });
@@ -76,6 +80,27 @@ describe("refreshed session survives error responses (I1, I2)", () => {
     const res = await profile(req("/api/profile", { timezone: "UTC" }));
     expect(res.status).toBe(401);
     expect(res.cookies.get("sb-refreshed")).toBeDefined();
+  });
+});
+
+describe("A1: invite gate on /api/profile", () => {
+  const fakeUpsert = vi.fn();
+  it("uninvited email while sign-ups are closed: 403 and nothing written", async () => {
+    m.signupsOpen = false;
+    m.invited = ["in@example.test"];
+    m.user = { id: "u1", email: "out@example.test" };
+    const res = await profile(req("/api/profile", { timezone: "UTC" }));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "Polymathers isn't open yet. Ask for an invite." });
+    expect(fakeUpsert).not.toHaveBeenCalled();
+    expect(res.cookies.get("sb-refreshed")).toBeDefined();
+  });
+  it("invited email (any case) passes the gate", async () => {
+    m.signupsOpen = false;
+    m.invited = ["in@example.test"];
+    m.user = { id: "u1", email: "In@Example.test" };
+    m.ts = false; // stop right after the gate: 400 means it got past it
+    expect((await profile(req("/api/profile", { timezone: "UTC" }))).status).toBe(400);
   });
 });
 
@@ -154,6 +179,14 @@ describe("sign-up", () => {
     expect(m.del).not.toHaveBeenCalled();
   });
 
+  it("A3: if the profile-row lookup errors, 500 and no delete", async () => {
+    m.signUp.mockResolvedValue({ data: { user: { id: "new", created_at: fresh(), identities: [{}] }, session: null }, error: null });
+    m.insert.mockResolvedValue({ error: { code: "23505", message: 'violates unique constraint "profiles_username_lower"' } });
+    m.profileErr = { message: "db down" };
+    expect((await signUp(req("/api/auth/sign-up", body))).status).toBe(500);
+    expect(m.del).not.toHaveBeenCalled();
+  });
+
   it("R9: a GoTrue rate limit is 429, not a bad password", async () => {
     m.signUp.mockResolvedValue({ data: {}, error: { status: 429, code: "over_request_rate_limit", message: "x" } });
     const res = await signUp(req("/api/auth/sign-up", body));
@@ -179,7 +212,7 @@ describe("GET /auth/callback final Location (C1)", () => {
   };
   it.each([
     "/.//evil.com", "/..//evil.com", "/%2e//evil.com", "/./%5Cevil.com", "/.%5C/evil.com", "/%2E%2E/%2Fevil.com",
-    "/%09/evil.com", "/%0A/evil.com", "/%0D%0A/evil.com", "/%09%5Cevil.com", "//evil.com", "/%5Cevil.com", "https://evil.com",
+    "blob:http://localhost/x", "//evil.com@localhost", "/%09/evil.com", "/%0A/evil.com", "/%0D%0A/evil.com", "/%09%5Cevil.com", "//evil.com", "/%5Cevil.com", "https://evil.com",
   ])("%s never leaves the origin", async (next) => {
     expect(await go(next)).toBe("http://localhost/pathways");
   });

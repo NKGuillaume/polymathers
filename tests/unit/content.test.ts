@@ -28,6 +28,15 @@ function problems(): string {
   throw new Error("expected loadContent to throw");
 }
 
+describe("executable front matter", () => {
+  it("refuses ---js and never runs it", () => {
+    (globalThis as Record<string, unknown>).__pwned = undefined;
+    edit(LESSON, (s) => s.replace(/^---\n[\s\S]*?\n---\n/, '---js\nglobalThis.__pwned = 1; ({ title: "x" })\n---\n'));
+    expect(problems()).toMatch(/executable front matter is not allowed/);
+    expect((globalThis as Record<string, unknown>).__pwned).toBeUndefined();
+  });
+});
+
 describe("loadContent", () => {
   it("loads the fixtures", () => {
     const t = loadContent(FIX);

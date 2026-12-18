@@ -49,7 +49,8 @@ export async function POST(req: NextRequest) {
     const nameTaken = perr.code === "23505" && perr.message.includes("profiles_username_lower");
     if (!nameTaken) return perr.code === "23505" ? fail(CANT_CREATE, 400) : fail("Couldn't create that account. Try again.", 500); // orphan auth user is fine: /welcome creates the profile later
     // delete only if this user has no profile (a double-click must not delete the account its first click created)
-    const { data: row } = await admin.schema("learn").from("profiles").select("user_id").eq("user_id", data.user.id).maybeSingle();
+    const { data: row, error: serr } = await admin.schema("learn").from("profiles").select("user_id").eq("user_id", data.user.id).maybeSingle();
+    if (serr) return fail("Couldn't create that account. Try again.", 500); // fail closed: can't prove the user is ours to delete
     if (row) return fail(CANT_CREATE, 400);
     const { error: derr } = await admin.auth.admin.deleteUser(data.user.id);
     if (derr) console.error("sign-up rollback failed for user", data.user.id);

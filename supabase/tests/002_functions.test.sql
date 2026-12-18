@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(48);
+select plan(49);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -152,6 +152,13 @@ select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.prona
 set local role authenticated;
 select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1)$$, '42501');
 reset role;
+
+-- save_attempt refuses an exercise of a draft lesson, even for an enrolled user
+insert into learn.lessons (id, pathway_id, slug, position, title, status) values
+  ('00000000-0000-0000-0000-0000000000c9', '00000000-0000-0000-0000-0000000000b1', 'draft', 99, 'Draft', 'draft');
+insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values
+  ('00000000-0000-0000-0000-0000000000d9', '00000000-0000-0000-0000-0000000000c9', 'e9', null, 'check', 'recall', 'q');
+select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d9', 'x')$$, 'P0001', 'exercise_not_found', 'save_attempt: draft lesson exercise');
 
 select * from finish();
 rollback;
