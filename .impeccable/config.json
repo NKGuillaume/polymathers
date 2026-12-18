@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tests/fixtures/book/sample.html"
+        ],
+        "createdAt": "2026-12-18T23:05:05.619Z",
+        "reason": "controller: test fixture is an unmodified CC BY-SA excerpt of Active Calculus HTML used only as parser input for split.test.ts; not a Polymathers UI surface"
+      }
+    ]
+  }
+}

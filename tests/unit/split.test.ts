@@ -50,10 +50,36 @@ describe("splitBook", () => {
     expect(all).not.toMatch(/\\\(|\\\)|\\begin\{equation|\\amp/);
   });
 
-  it("drops interactive exercises and solution knowls", () => {
+  it("drops interactive exercises but keeps static ones", () => {
     expect(parts[0].markdown).toContain("_Interactive exercise omitted; see the original section._");
-    expect(all).not.toContain("We make the assumptions that");
-    expect(parts[0].markdown).toContain("A bungee jumper dives from a tower"); // a static exercise stays
+    expect(parts[0].markdown).toContain("A bungee jumper dives from a tower");
+  });
+
+  it("keeps a worked Example's solution but drops the answers to Activities and Exercises", () => {
+    const md = parts[0].markdown;
+    const example = md.indexOf("### Example 1.1.1.");
+    const lead = md.indexOf("**Solution.**", example);
+    expect(example).toBeGreaterThan(-1);
+    expect(lead).toBeGreaterThan(example);
+    expect(md.indexOf("We make the assumptions that", lead)).toBeGreaterThan(lead);
+
+    // the rendered book shows no Activity or Exercise knowls (their answers are in its appendix), so this is synthetic PreTeXt markup
+    const [p] = splitBook(
+      `<section class="section"><h1><span class="codenumber">2.1</span> <span class="title">T</span></h1>
+       <section class="subsection"><h2><span class="codenumber">2.1.1</span> <span class="title">Practice</span></h2>
+       <article class="activity project-like"><h4 class="heading">Activity 2.1.1.</h4><div class="para">Find it.</div>
+         <details class="hint"><summary>Hint</summary><div class="hint knowl__content">SECRET-HINT</div></details>
+         <details class="answer"><summary>Answer</summary><div class="answer knowl__content">SECRET-ANSWER</div></details>
+         <details class="solution solution-like"><summary>Solution</summary><div class="solution knowl__content">SECRET-SOLUTION</div></details>
+       </article>
+       <article class="exercise exercise-like"><h3 class="heading">1.</h3><div class="para">Do it.</div>
+         <details class="solution solution-like"><summary>Solution</summary><div>SECRET-EXERCISE</div></details>
+       </article></section></section>`,
+      "section",
+    );
+    expect(p.markdown).toContain("Find it.");
+    expect(p.markdown).toContain("Do it.");
+    expect(p.markdown).not.toMatch(/SECRET|\*\*Solution\.\*\*/);
   });
 
   it("chapter shape merges the sections of a chapter, keeping keys unique", () => {

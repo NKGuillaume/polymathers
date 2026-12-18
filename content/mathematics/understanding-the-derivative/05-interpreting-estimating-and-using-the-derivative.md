@@ -215,6 +215,10 @@ $$
 
 mean in context?
 
+**Solution.**
+
+The value $P'(2) = 21.37$ tells us that the instantaneous rate of change of the city’s population with respect to time at the start of 2022 is $21.37$ thousand people per year, since $P$ is measured in thousands of people and $t$ is measured in years. In addition, because the derivative value tells us how fast the population is changing, we can also infer about how much the population will change: we expect that in the year from 2022 to 2023, about $21,370$ people will be added to the city’s population.
+
 ### Example 1.5.3. Time as a function of speed.
 
 Consider the function $T(s) = \frac{50}{s}$ from Preview Activity 1.5.1, whose output tells us the amount of time (in hours) it takes to drive 50 miles at $s$ miles per hour. What is the meaning of
@@ -222,6 +226,10 @@ Consider the function $T(s) = \frac{50}{s}$ from Preview Activity 1.5.1, whose 
 $$
 T'(60) = -0.0139\text{?}
 $$
+
+**Solution.**
+
+The value $T'(60) = -0.0139$ means that the instantaneous rate of change of travel time, $T\text{,}$ when $s = 60$ is $-0.0139$ hours per (mile per hour). This also tells us about how much the function value will change if we change the speed at which we drive: if we are driving at a speed of $60$ miles per hour and we increase our speed by one mile per hour, we expect the time it takes us to drive 50 miles to drop by about $0.0139$ hours. Similarly, if we increase our speed by two miles per hour, we’d expect the time it takes us to drive 50 miles to drop by about $2 \cdot 0.0139 = 0.0278$ hours.
 
 ### Note 1.5.4.
 
@@ -293,6 +301,30 @@ Recall that to estimate the value of $f'(a)$ at a given value of $x = a\text{,}$
 ### Example 1.5.5.
 
 Suppose that $y = f(x)$ is a function for which three values are known: $f(1) = 2.5\text{,}$ $f(2) = 3.25\text{,}$ and $f(3) = 3.625\text{.}$ Estimate $f'(2)\text{.}$
+
+**Solution.**
+
+We know that $f'(2) = \lim_{h \to 0} \frac{f(2+h) - f(2)}{h}\text{.}$ But since we don’t have a graph or a formula for the function, we can neither sketch a tangent line nor evaluate the limit algebraically, nor can we use smaller and smaller values of $h$ to estimate the limit.
+
+Instead, we have just two choices: using $h = -1$ or $h = 1\text{,}$ depending on which point we pair with $(2,3.25)\text{.}$
+
+So, one estimate is
+
+$$
+f'(2) \approx \frac{f(1)-f(2)}{1-2} = \frac{2.5-3.25}{-1} = 0.75\text{.}
+$$
+
+The other is
+
+$$
+f'(2) \approx \frac{f(3)-f(2)}{3-2} = \frac{3.625-3.25}{1} = 0.375\text{.}
+$$
+
+Because the first approximation looks backward from the point $(2,3.25)$ and the second approximation looks forward, it makes sense to average these two estimates in order to account for behavior on both sides of $x=2\text{.}$ Doing so, we find that
+
+$$
+f'(2) \approx \frac{0.75 + 0.375}{2} = 0.5625\text{.}
+$$
 
 When we have two function values for $f$ at equally spaced locations on opposite sides of $x=a\text{,}$ the approach of averaging the two estimates — as we did in Example 1.5.5 — results in the best possible estimate we can find for $f'(a)$ using the two known function values.
 

@@ -9,8 +9,10 @@ const INTERACTIVE = ".exercise-wrapper, [class*='sagecell'], iframe"; // WeBWorK
 const STRIP = [
   "nav, header, footer, script, style, form, button, dialog, summary",
   ".autopermalink, .workspace, .print-links, .print-preview-header, .ptx-content-footer, .ptx-page-footer, .icon",
-  "details.hint, details.answer, details.solution", // answer knowls
+  "details.hint, details.answer, details.solution", // answer knowls (a worked Example's solution is kept, see below)
 ].join(", ");
+// a worked Example's solution is part of the reading; solutions to Activities and Exercises would spoil the practice
+const isExampleSolution = (n: Element) => n.matches("details.solution") && !!n.closest("article.example-like");
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
 const isSection = (n: Element | null | undefined) => n?.nodeName === "SECTION" && n.classList.contains("section");
@@ -96,7 +98,9 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
     filter: (n) => n.matches(INTERACTIVE) || (n.nodeName === "ARTICLE" && !!n.querySelector(INTERACTIVE)),
     replacement: () => `\n\n${OMITTED}\n\n`,
   });
-  td.addRule("strip", { filter: (n) => n.matches(STRIP), replacement: () => "" }); // added last: wins over every other rule
+  td.addRule("exampleSolution", { filter: isExampleSolution, replacement: (c) => `\n\n**Solution.**\n\n${c.trim()}\n\n` });
+  // added last: wins over every other rule
+  td.addRule("strip", { filter: (n) => n.matches(STRIP) && !isExampleSolution(n), replacement: () => "" });
 
   td.turndown(html);
 

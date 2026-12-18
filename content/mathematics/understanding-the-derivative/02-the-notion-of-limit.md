@@ -179,6 +179,18 @@ $$
 \lim_{x \to -1} g(x), \ \lim_{x \to 0} g(x), \ \lim_{x \to 1} g(x), \ \text{and} \ \lim_{x \to 2} g(x)\text{?}
 $$
 
+**Solution.**
+
+When working from a graph, it suffices to ask if the function _approaches_ a single value from each side of the fixed input. The function value _at_ the fixed input is irrelevant. Based on the graph of $g$ in Figure 1.2.1, we can conclude that
+
+$$
+\lim_{x \to -1} g(x) = 3, \ \lim_{x \to 0} g(x) = 4, \ \text{and} \ \lim_{x \to 2} g(x) = 1\text{,}
+$$
+
+because at each of those $x$\-values, the function approaches the same height from both sides of the point of interest.
+
+However, $g$ does not have a limit as $x \to 1$ due to the jump in the graph at $x = 1\text{.}$ If we approach $x = 1$ from the left, the function values tend to get close to 3, but if we approach $x = 1$ from the right, the function values get close to 2. There is no single number that all of these function values approach. This is why the limit of $g$ does not exist at $x = 1\text{.}$
+
 For any function $f\text{,}$ there are typically three ways to answer the question “does $f$ have a limit at $x = a\text{,}$ and if so, what is the limit?” The first is to reason graphically as we have just done with the example from Preview Activity 1.2.1. If we have a formula for $f(x)\text{,}$ there are two additional possibilities:
 
 1.  Evaluate the function at a sequence of inputs that approach $a$ on either side (typically using some sort of computing technology), and ask if the sequence of outputs seems to approach a single value.
@@ -196,6 +208,115 @@ For each of the following functions, we’d like to know whether or not the func
     
 2.  $g(x) = \sin\left(\frac{\pi}{x}\right)\text{;}$ $a = 3\text{,}$ $a = 0$
     
+
+**Solution.**
+
+a. We first construct a graph of $f$ along with tables of values near $a = -1$ and $a = -2\text{.}$
+
+| $x$ | $f(x)$ |
+| --- | --- |
+| $-0.9$ | $2.9$ |
+| $-0.99$ | $2.99$ |
+| $-0.999$ | $2.999$ |
+| $-0.9999$ | $2.9999$ |
+| $-1.1$ | $3.1$ |
+| $-1.01$ | $3.01$ |
+| $-1.001$ | $3.001$ |
+| $-1.0001$ | $3.0001$ |
+
+Table 1.2.5. Values of $f$ near $x=-1\text{.}$
+
+| $x$ | $f(x)$ |
+| --- | --- |
+| $-1.9$ | $3.9$ |
+| $-1.99$ | $3.99$ |
+| $-1.999$ | $3.999$ |
+| $-1.9999$ | $3.9999$ |
+| $-2.1$ | $4.1$ |
+| $-2.01$ | $4.01$ |
+| $-2.001$ | $4.001$ |
+| $-2.0001$ | $4.0001$ |
+
+Table 1.2.6. Values of $f$ near $x=-2\text{.}$
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_2_Ex1f.svg)
+
+_Image description:_ The graph of $f(x)$ is shown on $[-4,2]\text{.}$
+
+The graph looks like a straight line through the points $(-3,5)$ and $(0,2)$ with one exception: at $(-2,4)$ there’s a small open circle on the graph to indicate that $f(-2)$ is not defined.
+
+Figure 1.2.7. Plot of $f(x)$ on $[-4,2]\text{.}$
+
+From Table 1.2.5, it appears that we can make $f$ as close as we want to 3 by taking $x$ sufficiently close to $-1\text{,}$ which suggests that $\lim_{x \to -1} f(x) = 3\text{.}$ This is also consistent with the graph of $f\text{.}$ To see this a bit more rigorously and from an algebraic point of view, consider the formula for $f\text{:}$ $f(x) = \frac{4-x^2}{x+2}\text{.}$ As $x \to -1\text{,}$ $(4-x^2) \to (4 - (-1)^2) = 3\text{,}$ and $(x+2) \to (-1 + 2) = 1\text{,}$ so as $x \to -1\text{,}$ the numerator of $f$ tends to 3 and the denominator tends to 1, hence $\lim_{x \to -1} f(x) = \frac{3}{1} = 3\text{.}$
+
+The situation is more complicated when $x \to -2\text{,}$ because $f(-2)$ is not defined. If we try to use a similar algebraic argument regarding the numerator and denominator, we observe that as $x \to -2\text{,}$ $(4-x^2) \to (4 - (-2)^2) = 0\text{,}$ and $(x+2) \to (-2 + 2) = 0\text{,}$ so as $x \to -2\text{,}$ the numerator and denominator of $f$ both tend to 0. We call $0/0$ an _indeterminate form_. This tells us that there is more work to do to try to determine the limit’s value. From Table 1.2.6 and Figure 1.2.7, it appears that $f$ should have a limit of $4$ at $x = -2\text{.}$
+
+To see algebraically why this is the case, observe that
+
+$$
+\begin{aligned} \lim_{x \to -2} f(x) = & \lim_{x \to -2} \frac{4-x^2}{x+2}\\
+= & \lim_{x \to -2} \frac{(2-x)(2+x)}{x+2}\text{.} \end{aligned}
+$$
+
+It is important to observe that, since we are taking the limit as $x \to -2\text{,}$ we are considering $x$ values that are close, but not equal, to $-2\text{.}$ Because we never actually allow $x$ to equal $-2\text{,}$ the quotient $\frac{2+x}{x+2}$ has value 1 for every possible value of $x\text{.}$ Thus, we can simplify the most recent expression above, and find that
+
+$$
+\lim_{x \to -2} f(x) = \lim_{x \to -2} 2-x\text{.}
+$$
+
+This limit is now easy to determine, and its value clearly is $4\text{.}$ Thus, from several points of view we’ve seen that $\lim_{x \to -2} f(x) = 4\text{.}$
+
+b. Next we turn to the function $g\text{,}$ and construct two tables and a graph.
+
+| $x$ | $g(x)$ |
+| --- | --- |
+| $2.9$ | $0.88351$ |
+| $2.99$ | $0.86777$ |
+| $2.999$ | $0.86620$ |
+| $2.9999$ | $0.86604$ |
+| $3.1$ | $0.84864$ |
+| $3.01$ | $0.86428$ |
+| $3.001$ | $0.86585$ |
+| $3.0001$ | $0.86601$ |
+
+Table 1.2.8. Values of $g$ near $x=3\text{.}$
+
+| $x$ | $g(x)$ |
+| --- | --- |
+| $-0.1$ | $0$ |
+| $-0.01$ | $0$ |
+| $-0.001$ | $0$ |
+| $-0.0001$ | $0$ |
+| $0.1$ | $0$ |
+| $0.01$ | $0$ |
+| $0.001$ | $0$ |
+| $0.0001$ | $0$ |
+
+Table 1.2.9. Values of $g$ near $x=0\text{.}$
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_2_Ex1g.svg)
+
+_Image description:_ The graph of $g(x) = \sin(\frac{\pi}{x})$ is shown on $[-4,4]\text{.}$ The graph oscillates like the standard sine function, but does so in a way that it oscillates more and more frequently as we approach $x = 0\text{,}$ and oscillates very little once $|x| \gt 2\text{.}$
+
+The graph looks a bit like we took a large portion of the standard sine curve, say from $x=-200\pi$ to $x=200\pi\text{,}$ and compressed both ends of the graph toward $x=0\text{,}$ as one might do with a Slinky. The closer $x$ is to $0\text{,}$ the faster the graph oscillates between $y=-1$ and $y=1\text{.}$
+
+Figure 1.2.10. Plot of $g(x)$ on $[-4,4]\text{.}$
+
+First, as $x \to 3\text{,}$ it appears from the table values that the function is approaching a number between $0.86601$ and $0.86604\text{.}$ From the graph it appears that $g(x) \to g(3)$ as $x \to 3\text{.}$ The exact value of $g(3) = \sin(\frac{\pi}{3})$ is $\frac{\sqrt{3}}{2}\text{,}$ which is approximately 0.8660254038. This is convincing evidence that
+
+$$
+\lim_{x \to 3} g(x) = \frac{\sqrt{3}}{2}\text{.}
+$$
+
+As $x \to 0\text{,}$ we observe that $\frac{\pi}{x}$ does not behave in an elementary way. When $x$ is positive and approaching zero, we are dividing by smaller and smaller positive values, and $\frac{\pi}{x}$ increases without bound. When $x$ is negative and approaching zero, $\frac{\pi}{x}$ decreases without bound. In this sense, as we get close to $x = 0\text{,}$ the inputs to the sine function are growing rapidly, and this leads to increasingly rapid oscillations in the graph of $g$ betweem $1$ and $-1\text{.}$ If we plot the function $g(x) = \sin\left(\frac{\pi}{x}\right)$ with a graphing utility and then zoom in on $x = 0\text{,}$ we see that the function never settles down to a single value near the origin, which suggests that $g$ does not have a limit at $x = 0\text{.}$
+
+How do we reconcile the graph with the righthand table above, which seems to suggest that the limit of $g$ as $x$ approaches $0$ may in fact be $0\text{?}$ The data misleads us because of the special nature of the sequence of input values $\{0.1, 0.01, 0.001, \ldots\}\text{.}$ When we evaluate $g(10^{-k})\text{,}$ we get $g(10^{-k}) = \sin\left(\frac{\pi}{10^{-k}}\right) = \sin(10^k \pi) = 0$ for each positive integer value of $k\text{.}$ But if we take a different sequence of values approaching zero, say $\{0.3, 0.03, 0.003, \ldots\}\text{,}$ then we find that
+
+$$
+g(3 \cdot 10^{-k}) = \sin\left(\frac{\pi}{3 \cdot 10^{-k}}\right) = \sin\left(\frac{10^k \pi}{3}\right) = \frac{\sqrt{3}}{2} \approx 0.866025\text{.}
+$$
+
+That sequence of function values suggests that the value of the limit is $\frac{\sqrt{3}}{2}\text{.}$ Clearly the function cannot have two different values for the limit, so $g$ has no limit as $x \to 0\text{.}$
 
 An important lesson to take from Example 1.2.4 is that tables can be misleading when determining the value of a limit. While a table of values is useful for investigating the possible value of a limit, we should also use other tools to confirm the value.
 

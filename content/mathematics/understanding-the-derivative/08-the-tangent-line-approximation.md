@@ -191,6 +191,14 @@ the _local linearization of $f$_ at the point $(a,f(a))\text{.}$ In this notatio
 
 Suppose that a function $y = f(x)$ has its tangent line approximation given by $L(x) = 3 - 2(x-1)$ at the point $(1,3)\text{,}$ but we do not know anything else about the function $f\text{.}$ How can we estimate the value of $f(x)$ for $x$ near $1\text{?}$
 
+**Solution.**
+
+To estimate a value of $f(x)$ for $x$ near 1, such as $f(1.2)\text{,}$ we can use the fact that $f(1.2) \approx L(1.2)$ and hence
+
+$$
+f(1.2) \approx L(1.2) = 3 - 2(1.2-1) = 3 - 2(0.2) = 2.6\text{.}
+$$
+
 We emphasize that $y = L(x)$ is simply a new name for the tangent line function. Using this new notation and our observation that $L(x) \approx f(x)$ for $x$ near $a\text{,}$ it follows that we can write
 
 $$

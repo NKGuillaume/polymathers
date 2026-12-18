@@ -244,6 +244,47 @@ The position function for a falling ball is given by $s(t) = 16 - 16t^2$ (where 
 3.  Make a conjecture about the instantaneous velocity at $t = 0.5\text{.}$
     
 
+**Solution.**
+
+1.  We make the assumptions that $-0.5 \lt h \lt 0.5$ and $h \ne 0$ because $h$ cannot be zero (otherwise there is no interval on which to compute average velocity) and because the function only makes sense on the time interval $0 \le t \le 1\text{,}$ as this is the duration of time during which the ball is falling. We want to compute and simplify
+    
+    $$
+    AV_{[0.5, 0.5+h]} = \frac{s(0.5+h) - s(0.5)}{(0.5+h) - 0.5}\text{.}
+    $$
+    
+    We start by finding $s(0.5+h)\text{.}$ To do so, we follow the rule that defines the function $s\text{,}$ and then expand and simplify. Doing so,
+    
+    $$
+    \begin{aligned} s(0.5+h) & = 16 - 16(0.5 + h)^2\\
+    & = 16 - 16(0.25 + h + h^2)\\
+    & = 16 - 4 - 16h - 16h^2\\
+    & = 12 - 16h - 16h^2\text{.} \end{aligned}
+    $$
+    
+    Now, returning to our computation of the average velocity, we find that
+    
+    $$
+    \begin{aligned} AV_{[0.5, 0.5+h]} & = \frac{s(0.5+h) - s(0.5)}{(0.5+h) - 0.5}\\
+    & = \frac{(12 - 16h - 16h^2) - (16 - 16(0.5)^2)}{0.5 + h - 0.5}\\
+    & = \frac{12 - 16h - 16h^2 - 12}{h}\\
+    & = \frac{-16h - 16h^2}{h}\\
+    & = \frac{h(-16 - 16h)}{h}\text{.} \end{aligned}
+    $$
+    
+    At this point, we note two things: first, the expression for average velocity clearly depends on $h\text{,}$ which it must, since as $h$ changes the average velocity will change. Further, we note that since $h$ can never equal zero, we may remove the common factor of $h$ from the numerator and denominator. It follows that
+    
+    $$
+    AV_{[0.5, 0.5+h]} = -16 - 16h\text{.}
+    $$
+    
+2.  From this expression we can compute the average for any small positive or negative value of $h\text{.}$ For instance, to obtain the average velocity on $[0.5,0.75]\text{,}$ we let $h = 0.25\text{,}$ and the average velocity is $AV_{[0.5, 0.75]} = -16 - 16(0.25) = -20$ ft/sec. To get the average velocity on $[0.4, 0.5]\text{,}$ we let $h = -0.1\text{,}$ and compute the average velocity as
+    
+    $$
+    AV_{[0.4, 0.5]} = -16 - 16(-0.1) = -14.4\ \text{ft/sec}\text{.}
+    $$
+    
+3.  We can even explore what happens to $AV_{[0.5, 0.5+h]} = -16 - 16h$ as $h$ gets closer and closer to zero. As $h$ approaches zero, $-16h$ will also approach zero, so it appears that the instantaneous velocity of the ball at $t = 0.5$ should be $-16$ ft/sec.
+
 #### Activity 1.1.4.
 
 For the function given by $s(t) = 64 - 16(t-1)^2$ from Preview Activity 1.1.1, find the most simplified expression you can for the average velocity of the ball on the interval $[2, 2+h]\text{.}$ Use your result to compute the average velocity on $[1.5,2]$ and to estimate the instantaneous velocity at $t = 2\text{.}$ Finally, compare your earlier work in Activity 1.1.3.

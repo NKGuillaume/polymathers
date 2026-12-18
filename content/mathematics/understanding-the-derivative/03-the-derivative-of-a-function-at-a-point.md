@@ -223,6 +223,48 @@ The following example demonstrates several key ideas involving the derivative of
 
 For the function $f(x) = x - x^2\text{,}$ use the limit definition of the derivative to compute $f'(2)\text{.}$ In addition, discuss the meaning of this value and draw a labeled graph that supports your explanation.
 
+**Solution.**
+
+From the limit definition, we know that
+
+$$
+f'(2) = \lim_{h \to 0} \frac{f(2+h)-f(2)}{h}\text{.}
+$$
+
+Now we use the rule for $f\text{,}$ and observe that $f(2) = 2 - 2^2 = -2$ and $f(2+h) = (2+h) - (2+h)^2\text{.}$ Substituting these values into the limit definition, we have that
+
+$$
+f'(2) = \lim_{h \to 0} \frac{(2+h) - (2+h)^2 - (-2)}{h}\text{.}
+$$
+
+In order to let $h \to 0\text{,}$ we must simplify the quotient. Expanding and distributing in the numerator,
+
+$$
+f'(2) = \lim_{h \to 0} \frac{2+h - 4 - 4h - h^2 + 2}{h}\text{.}
+$$
+
+Combining like terms, we have
+
+$$
+f'(2) = \lim_{h \to 0} \frac{ -3h - h^2}{h}\text{.}
+$$
+
+Next, we remove a common factor of $h$ in both the numerator and denominator and find that
+
+$$
+f'(2) = \lim_{h \to 0} (-3-h)\text{.}
+$$
+
+Finally, we are able to take the limit as $h \to 0\text{,}$ and thus conclude that $f'(2) = -3\text{.}$ We note that $f'(2)$ is the instantaneous rate of change of $f$ at the point $(2,-2)\text{.}$ It is also the slope of the tangent line to the graph of $y = x - x^2$ at the point $(2,-2)\text{.}$ Figure 1.3.9 shows both the function and the line through $(2,-2)$ with slope $m = f'(2) = -3\text{.}$
+
+![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_Ex1.svg)
+
+_Image description:_ This figure shows a graph of the quadratic function $y = x - x^2$ along with its tangent line at the point $(2,-2)\text{.}$ The values of $x$ range horizontally from $-1$ to $3\text{;}$ values of $y$ range vertically from $-6$ to $1\text{.}$ The grid boxes are $1 \times 1\text{.}$
+
+The graph of $y = x - x^2$ is a parabola that opens down with vertex at $(\frac12, \frac14)$ and $x$\-intercepts at $(0,0)$ and $(1,0)\text{.}$ The tangent line passes through $(2,-2)$ on the curve and has slope $m = -3\text{.}$ Near $x=2\text{,}$ the curve and the tangent line align perfectly and look indistinguishable.
+
+Figure 1.3.9. The tangent line to $y = x - x^2$ at the point $(2,-2)\text{.}$
+
 The following activities will help you explore a variety of key ideas related to derivatives.
 
 #### Activity 1.3.2.
