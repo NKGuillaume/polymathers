@@ -14,7 +14,8 @@ export const safeUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : null)
 const dom = <T extends { node?: unknown }>({ node, ...props }: T) => props;
 
 // the book writes \mbox{...}, which KaTeX 0.19 renders as an error; it means \text{...}
-const KATEX = { output: "htmlAndMathml", macros: { "\\mbox": "\\text{#1}" } } as const;
+// errors in the text colour (DESIGN: never red); maxSize caps model-written \rule and sizes at 20em
+const KATEX = { output: "htmlAndMathml", macros: { "\\mbox": "\\text{#1}" }, errorColor: "currentColor", maxSize: 20 } as const;
 
 const components: Components = {
   // display maths scrolls sideways inside its own focusable region, never the page
