@@ -65,10 +65,12 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
     g = await ai.grade({ prompt: ex.prompt, rubric: ex.rubric, reference_answer: ex.reference_answer, answer: row.answer });
   } catch (e) {
     console.error("gradeAttempt: grader failed", e);
+    // no usage to bill: just release the slot's reservation
+    await recordSpend(userId, { model: "fake", inputTokens: 0, outputTokens: 0 }, "grade").catch((e) => console.error("gradeAttempt: release failed", e));
     return pending("error");
   }
   // spend counts even if record_result fails below
-  const spend = recordSpend(userId, g.usage).catch((e) => console.error("gradeAttempt: recordSpend failed", e));
+  const spend = recordSpend(userId, g.usage, "grade").catch((e) => console.error("gradeAttempt: recordSpend failed", e));
   try {
     // only the GradeView fields are stored and returned: never usage, never the answer key
     const grade: GradeView = {

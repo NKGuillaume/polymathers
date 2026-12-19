@@ -96,7 +96,11 @@ function stream(a: {
       ac.abort();
     },
   });
-  const spend = (u: Usage) => recordSpend(a.user, u).catch((e) => console.error("tutor: recordSpend failed", e));
+  let settled = false; // the tutor slot's reservation is released exactly once, by the answer's spend or in finally
+  const spend = (u: Usage, settles = false) => {
+    if (settles) settled = true;
+    return recordSpend(a.user, u, settles ? "tutor" : undefined).catch((e) => console.error("tutor: recordSpend failed", e));
+  };
 
   const run = (async () => {
     try {
@@ -133,6 +137,7 @@ function stream(a: {
       // since reasoning tokens and text generated before the abort reached the provider are billed but never seen here
       await spend(
         await usage.catch(() => estimateUsage(env.AI_FAKE ? "fake" : env.TUTOR_MODEL, input.instructions.length + input.input.length, TUTOR_MAX_OUTPUT_TOKENS)),
+        true,
       );
       if (failed && !stopped) return send({ type: "error", code: "error" });
 
@@ -165,6 +170,7 @@ function stream(a: {
       console.error("tutor:", e);
       send({ type: "error", code: "error" });
     } finally {
+      if (!settled) await spend(estimateUsage("fake", 0, 0), true); // failed before the model: nothing billed, release the slot
       if (open) {
         open = false;
         ctrl.close();

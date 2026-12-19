@@ -3,7 +3,7 @@ import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
 import { serverEnv } from "@/lib/env";
-import { buildGradePrompt } from "./grader";
+import { buildGradePrompt, GRADE_MAX_OUTPUT_TOKENS } from "./grader";
 import { TUTOR_MAX_OUTPUT_TOKENS } from "./tutor";
 import type { AiProvider, GradeInput, GradeView, TutorInput, Usage } from "./provider";
 
@@ -28,7 +28,7 @@ export class OpenAiProvider implements AiProvider {
       instructions,
       input,
       store: false,
-      max_output_tokens: 1500,
+      max_output_tokens: GRADE_MAX_OUTPUT_TOKENS,
       text: { format: zodTextFormat(GradeSchema, "grade") },
     });
     if (!r.output_parsed) throw new Error("grader returned no structured output");

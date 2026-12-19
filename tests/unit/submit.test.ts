@@ -85,7 +85,15 @@ describe("gradeAttempt", () => {
     for (const k of ["p_attempt", "p_grade", "p_score", "p_mastery", "p_card", "p_due", "p_expected_evidence", "p_model"]) expect(args[k], k).not.toBeNull();
     expect(args.p_expected_evidence).toBe(0);
     expect(args.p_model).toBe("fake");
-    expect(recordSpend).toHaveBeenCalledWith(U, expect.objectContaining({ model: "fake" }));
+    expect(recordSpend).toHaveBeenCalledWith(U, expect.objectContaining({ model: "fake" }), "grade");
+  });
+
+  it("releases the grade reservation when the grader throws", async () => {
+    const ai = new FakeProvider();
+    vi.spyOn(ai, "grade").mockRejectedValue(new Error("openai down"));
+    const { db } = fakeDb({ states: [null] });
+    expect(await gradeAttempt(A, deps(db, ai))).toEqual({ status: "pending", reason: "error", attemptId: A });
+    expect(recordSpend).toHaveBeenCalledWith(U, expect.objectContaining({ inputTokens: 0, outputTokens: 0 }), "grade");
   });
 
   it("never sends reference_answer to the client", async () => {

@@ -1,6 +1,9 @@
 import type { Rubric } from "@/lib/content/schema";
 import type { CriterionGrade, GradeInput } from "./provider";
 
+/** The grader's output cap, sent to the provider as max_output_tokens. */
+export const GRADE_MAX_OUTPUT_TOKENS = 1500;
+
 export function buildGradePrompt(i: GradeInput): { instructions: string; input: string } {
   const instructions = [
     "You grade a learner's answer against a rubric. Score each rubric criterion from 0 to 1.",

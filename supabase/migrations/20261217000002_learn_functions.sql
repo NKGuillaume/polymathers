@@ -78,15 +78,20 @@ begin
   return 'ok';
 end $$;
 
-create function learn.take_ai_call(p_user uuid, p_kind text, p_user_limit int, p_global_cap_cents int) returns text
+create function learn.take_ai_call(p_user uuid, p_kind text, p_user_limit int, p_global_cap_cents int, p_reserve_cents numeric) returns text
 language plpgsql security definer set search_path = '' as $$
-declare v_verified boolean; v_tz text; v_day date; v_col text; v_n int;
+declare v_verified boolean; v_tz text; v_day date; v_utc date; v_col text; v_n int; v_committed numeric;
 begin
-  if num_nulls(p_user, p_kind, p_user_limit, p_global_cap_cents) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
+  if num_nulls(p_user, p_kind, p_user_limit, p_global_cap_cents, p_reserve_cents) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
   if p_kind not in ('tutor', 'grade') then raise exception 'bad_kind' using errcode = 'P0001'; end if;
+  if p_reserve_cents < 0 then raise exception 'negative_spend' using errcode = 'P0001'; end if;
   select verified_human, timezone into v_verified, v_tz from learn.profiles where user_id = p_user;
   if v_verified is not true then return 'unverified'; end if;
-  if coalesce((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 0) >= p_global_cap_cents then
+  -- spend lands only after a call ends, so in-flight calls hold their worst case here; the row lock makes concurrent gates queue
+  v_utc := (now() at time zone 'UTC')::date;
+  insert into learn.ai_spend (day) values (v_utc) on conflict do nothing;
+  select cents + reserved into v_committed from learn.ai_spend where day = v_utc for update;
+  if v_committed >= p_global_cap_cents or v_committed + p_reserve_cents > p_global_cap_cents then
     return 'global_cap';
   end if;
   begin
@@ -100,18 +105,23 @@ begin
   execute format('update learn.ai_usage set %1$I = %1$I + 1 where user_id = $1 and day = $2 and %1$I < $3', v_col)
     using p_user, v_day, p_user_limit;
   get diagnostics v_n = row_count;
-  return case when v_n = 1 then 'ok' else 'user_limit' end;
+  if v_n = 0 then return 'user_limit'; end if;
+  update learn.ai_spend set reserved = reserved + p_reserve_cents where day = v_utc;
+  return 'ok';
 end $$;
 
-create function learn.add_ai_spend(p_user uuid, p_tokens int, p_cents numeric) returns void
+-- p_release_cents is the reservation take_ai_call made for this call (0 for spend that took no slot)
+-- shortcut: a call that crosses UTC midnight releases from the new day (clamped at 0); pass the reservation day if that ever matters
+create function learn.add_ai_spend(p_user uuid, p_tokens int, p_cents numeric, p_release_cents numeric) returns void
 language plpgsql security definer set search_path = '' as $$
 declare v_tz text; v_day date;
 begin
-  if num_nulls(p_user, p_tokens, p_cents) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
-  if p_cents < 0 or p_tokens < 0 then raise exception 'negative_spend' using errcode = 'P0001'; end if;
+  if num_nulls(p_user, p_tokens, p_cents, p_release_cents) > 0 then raise exception 'null_argument' using errcode = 'P0001'; end if;
+  if p_cents < 0 or p_tokens < 0 or p_release_cents < 0 then raise exception 'negative_spend' using errcode = 'P0001'; end if;
   -- global spend first: it must count even when the user was deleted mid-call
   insert into learn.ai_spend (day, cents) values ((now() at time zone 'UTC')::date, p_cents)
-    on conflict (day) do update set cents = learn.ai_spend.cents + excluded.cents;
+    on conflict (day) do update
+    set cents = learn.ai_spend.cents + excluded.cents, reserved = greatest(learn.ai_spend.reserved - p_release_cents, 0);
   select timezone into v_tz from learn.profiles where user_id = p_user;
   begin
     v_day := (now() at time zone coalesce(v_tz, 'UTC'))::date;
@@ -181,8 +191,8 @@ create trigger profiles_timezone before insert or update of timezone, timezone_c
 revoke execute on function
   learn.save_attempt(uuid, uuid, text),
   learn.record_result(uuid, jsonb, numeric, numeric, jsonb, timestamptz, int, text),
-  learn.take_ai_call(uuid, text, int, int),
-  learn.add_ai_spend(uuid, int, numeric),
+  learn.take_ai_call(uuid, text, int, int, numeric),
+  learn.add_ai_spend(uuid, int, numeric, numeric),
   learn.match_chunks(extensions.vector, uuid, int),
   learn.email_for_username(text),
   learn.check_profile_timezone()
@@ -190,8 +200,8 @@ revoke execute on function
 grant execute on function
   learn.save_attempt(uuid, uuid, text),
   learn.record_result(uuid, jsonb, numeric, numeric, jsonb, timestamptz, int, text),
-  learn.take_ai_call(uuid, text, int, int),
-  learn.add_ai_spend(uuid, int, numeric),
+  learn.take_ai_call(uuid, text, int, int, numeric),
+  learn.add_ai_spend(uuid, int, numeric, numeric),
   learn.match_chunks(extensions.vector, uuid, int),
   learn.email_for_username(text),
   learn.check_profile_timezone()

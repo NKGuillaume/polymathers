@@ -142,7 +142,9 @@ describe("POST /api/tutor", () => {
     expect(m.usage.input).not.toContain("c-other");
     expect(m.rpc).toHaveBeenCalledWith("match_chunks", expect.objectContaining({ p_subject: "s1" }));
     expect(m.spend).toHaveBeenCalledTimes(2); // the embedding and the answer
-    expect(m.spend).toHaveBeenCalledWith("u1", { model: "gpt-4o-mini", inputTokens: 100, outputTokens: 20 });
+    // the embedding takes no slot of its own; the answer settles the tutor reservation
+    expect(m.spend).toHaveBeenNthCalledWith(1, "u1", expect.objectContaining({ model: "text-embedding-3-small" }), undefined);
+    expect(m.spend).toHaveBeenNthCalledWith(2, "u1", { model: "gpt-4o-mini", inputTokens: 100, outputTokens: 20 }, "tutor");
     expect(m.inserts.map((i) => [i.table, i.row.role ?? null])).toEqual([["tutor_threads", null], ["tutor_messages", "user"], ["tutor_messages", "assistant"]]);
     expect(m.inserts[1].row.content).toBe("Why?");
     expect(m.inserts[2].row).toMatchObject({ content: "An ordered  list .", citations: ["c-1"] });
@@ -169,6 +171,15 @@ describe("POST /api/tutor", () => {
     await reader.cancel();
     await m.pending;
     // reasoning tokens and text generated before the abort reached OpenAI are billed too: overcount on purpose
-    expect(m.spend).toHaveBeenLastCalledWith("u1", expect.objectContaining({ model: "gpt-4o-mini", outputTokens: 1200 }));
+    expect(m.spend).toHaveBeenLastCalledWith("u1", expect.objectContaining({ model: "gpt-4o-mini", outputTokens: 1200 }), "tutor");
+  });
+
+  it("releases the reservation when the call fails before the model is reached", async () => {
+    m.embed.mockRejectedValue(new Error("embed down"));
+    const ev = await events(await POST(req({})));
+    await m.pending;
+    expect(ev.at(-1)).toEqual({ type: "error", code: "error" });
+    expect(m.spend).toHaveBeenCalledTimes(1);
+    expect(m.spend).toHaveBeenCalledWith("u1", expect.objectContaining({ inputTokens: 0, outputTokens: 0 }), "tutor");
   });
 });

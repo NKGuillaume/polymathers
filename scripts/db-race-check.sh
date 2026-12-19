@@ -97,9 +97,17 @@ got=$(outcome b); [ "$got" = "ok stale" ] || PROBS+=("outcome '$got', want 'ok s
 verdict "b: record_result stale race" "${PROBS[@]}"
 
 # (c) take_ai_call at limit 1: one ok, one user_limit
-race c "select learn.take_ai_call('$U', 'tutor', 1, 1000000)" "select learn.take_ai_call('$U', 'tutor', 1, 1000000)"
+race c "select learn.take_ai_call('$U', 'tutor', 1, 1000000, 0)" "select learn.take_ai_call('$U', 'tutor', 1, 1000000, 0)"
 got=$(outcome c); [ "$got" = "ok user_limit" ] || PROBS+=("outcome '$got', want 'ok user_limit'")
 verdict "c: take_ai_call limit race" "${PROBS[@]}"
+
+# (d) global cap with room for one 10-cent worst case: one ok, one global_cap (the second must see the first's reservation)
+CAP=$(db -c "insert into learn.ai_spend (day) values ((now() at time zone 'UTC')::date) on conflict do nothing;
+  select ceil(cents + reserved)::int + 15 from learn.ai_spend where day = (now() at time zone 'UTC')::date")
+race d "select learn.take_ai_call('$U', 'grade', 1000, $CAP, 10)" "select learn.take_ai_call('$U', 'grade', 1000, $CAP, 10)"
+got=$(outcome d); [ "$got" = "global_cap ok" ] || PROBS+=("outcome '$got', want 'global_cap ok'")
+db -c "select learn.add_ai_spend('$U', 0, 0, 10)" >/dev/null # release the one reservation taken
+verdict "d: take_ai_call global cap race" "${PROBS[@]}"
 
 if [ ${#FAILED[@]} -gt 0 ]; then
   echo "session output:"; tail -n +1 "$OUT"/*

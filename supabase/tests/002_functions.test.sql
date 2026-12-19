@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(49);
+select plan(63);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -30,7 +30,9 @@ insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, p
 insert into learn.enrollments (user_id, pathway_id) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000b1');
 
--- save_attempt
+-- today's global spend starts empty, whatever the local DB has seen (rolled back at the end)
+delete from learn.ai_spend where day = (now() at time zone 'UTC')::date;
+
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', repeat('x', 4001))$$, 'P0001', 'answer_too_long');
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000d1', 'x')$$, 'P0001', 'not_enrolled');
 select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'x');
@@ -50,20 +52,37 @@ select is((select evidence_count from learn.concept_state where concept_id = '00
 select is(learn.record_result((select id from t1), '{"ok":1}', 0.5, 0.4, '{}', now(), 1, 'm'), 'already_graded', 'twice is already_graded');
 
 -- take_ai_call
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000b', 'tutor', 5, 1000), 'unverified');
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000), 'ok');
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000), 'user_limit');
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 5, 1000), 'ok');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000b', 'tutor', 5, 1000, 0), 'unverified');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 0), 'ok');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 0), 'user_limit');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 5, 1000, 0), 'ok');
 select is((select day from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000c'), (now() at time zone 'Pacific/Kiritimati')::date, 'profile tz day');
-select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 10, 500);
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 5, 500), 'global_cap');
+select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 10, 500, 0);
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 5, 500, 0), 'global_cap');
+
+-- reservations: a call reserves its worst case under the lock; spend reconciles and releases it
+delete from learn.ai_spend;
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, 400), 'ok', 'reserve 400 of 1000');
+select is((select reserved from learn.ai_spend), 400::numeric, 'reservation recorded');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, 400), 'ok', 'reserve 800 of 1000');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, 400), 'global_cap', 'a third worst case would pass the cap');
+select is((select reserved from learn.ai_spend), 800::numeric, 'refused call reserves nothing');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 100), 'user_limit', 'user_limit refusal');
+select is((select reserved from learn.ai_spend), 800::numeric, 'user_limit refusal reserves nothing');
+select learn.add_ai_spend('00000000-0000-0000-0000-00000000000c', 10, 30, 400);
+select is((select (cents, reserved)::text from learn.ai_spend), '(30,400)', 'spend adds the actual cost and releases the reservation');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, 400), 'ok', 'released room is usable again');
+select learn.add_ai_spend('00000000-0000-0000-0000-00000000000c', 0, 0, 5000);
+select is((select reserved from learn.ai_spend), 0::numeric, 'release never goes below zero');
+select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, -1)$$, 'P0001', 'negative_spend', 'take_ai_call: negative reservation rejected');
+select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000c', 0, 0, -1)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative release rejected');
 
 -- invalid timezone falls back to UTC
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000d', 'tutor', 5, 100000), 'ok', 'bad tz: take_ai_call ok');
-select learn.add_ai_spend('00000000-0000-0000-0000-00000000000d', 7, 3);
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000d', 'tutor', 5, 100000, 0), 'ok', 'bad tz: take_ai_call ok');
+select learn.add_ai_spend('00000000-0000-0000-0000-00000000000d', 7, 3, 0);
 select is((select day from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000d'), (now() at time zone 'UTC')::date, 'bad tz: usage on UTC day');
 select is((select tokens from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000d'), 7, 'bad tz: add_ai_spend recorded usage');
-select cmp_ok((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), '>=', 503::numeric, 'bad tz: spend counted globally');
+select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 33::numeric, 'bad tz: spend counted globally');
 
 -- profiles timezone trigger: IANA zones only; it owns timezone_changed_at; one change per 24h, the first is free
 select lives_ok($$insert into learn.profiles (user_id, username, timezone) values ('00000000-0000-0000-0000-00000000000e', 'eve', 'America/New_York')$$, 'IANA zone accepted on insert');
@@ -86,9 +105,9 @@ select is((select timezone_changed_at from learn.profiles where user_id = '00000
 
 -- spend for a deleted or unknown user still counts globally
 create temp table spend_before as select coalesce((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 0) as c;
-select lives_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-0000000000ff', 1, 7)$$, 'spend for unknown user does not raise');
+select lives_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-0000000000ff', 1, 7, 0)$$, 'spend for unknown user does not raise');
 select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date) - (select c from spend_before), 7::numeric, 'spend for unknown user raises ai_spend');
-select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, -5)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative cents rejected');
+select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, -5, 0)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative cents rejected');
 
 -- email_for_username
 select is(learn.email_for_username('ADA'), 'a@t.test');
@@ -137,8 +156,10 @@ select throws_ok($$select learn.record_result((select id from t2), '{"ok":1}', 0
 create temp table t3 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'z') as id;
 select lives_ok($$select learn.record_result((select id from t3), '{"ok":1}', 1, null, null, null, 0, 'm')$$, 'record_result: concept-less exercise accepts null mastery, card, due');
 select is((select status from learn.attempts where id = (select id from t3)), 'graded', 'concept-less attempt graded');
-select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 5, null)$$, 'P0001', 'null_argument', 'take_ai_call: null p_global_cap_cents');
-select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, null)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_cents');
+select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 5, null, 0)$$, 'P0001', 'null_argument', 'take_ai_call: null p_global_cap_cents');
+select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, null, 0)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_cents');
+select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 5, 1000, null)$$, 'P0001', 'null_argument', 'take_ai_call: null p_reserve_cents');
+select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, 1, null)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_release_cents');
 select throws_ok($$select * from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', null)$$, 'P0001', 'null_argument', 'match_chunks: null p_k');
 select throws_ok($$select learn.email_for_username(null)$$, 'P0001', 'null_argument', 'email_for_username: null p_username');
 
@@ -150,7 +171,7 @@ select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.prona
 
 -- privileges
 set local role authenticated;
-select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1)$$, '42501');
+select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1, 0)$$, '42501');
 reset role;
 
 -- save_attempt refuses an exercise of a draft lesson, even for an enrolled user

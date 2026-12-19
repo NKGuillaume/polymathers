@@ -148,7 +148,8 @@ create table learn.ai_usage (
 );
 create table learn.ai_spend (
   day date primary key,
-  cents numeric not null default 0
+  cents numeric not null default 0,
+  reserved numeric not null default 0 check (reserved >= 0) -- worst cases of calls in flight, released by add_ai_spend
 );
 
 -- indexes
