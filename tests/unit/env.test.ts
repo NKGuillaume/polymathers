@@ -20,6 +20,10 @@ describe("parseServerEnv", () => {
     expect([e.AI_TUTOR_DAILY, e.AI_GRADE_DAILY, e.AI_GLOBAL_DAILY_CENTS]).toEqual([30, 60, 500]);
     expect(e.SIGNUPS_OPEN).toBe(true); // an emergency off switch, on by default
   });
+  it("treats empty values, as .env.example ships them, as unset", () => {
+    const e = parseServerEnv({ ...minimalEnv, AI_FAKE: "1", SIGNUPS_OPEN: "", AI_GLOBAL_DAILY_CENTS: "", AI_TUTOR_DAILY: "" });
+    expect([e.SIGNUPS_OPEN, e.AI_GLOBAL_DAILY_CENTS, e.AI_TUTOR_DAILY]).toEqual([true, 500, 30]);
+  });
   it("rejects models missing from the price table unless AI_FAKE", () => {
     const bad = { ...minimalEnv, OPENAI_API_KEY: "k", TUTOR_MODEL: "unpriced" };
     expect(() => parseServerEnv(bad)).toThrow(/TUTOR_MODEL/);
