@@ -10,7 +10,8 @@
 
   /* colour: neutrals */
   --ground: light-dark(#ebece9, #1b1d20);
-  --surface: light-dark(#f7f7f5, #222528);
+  --surface-light: #f7f7f5; /* also the ground of book figures in both themes */
+  --surface: light-dark(var(--surface-light), #222528);
   --surface-2: light-dark(#e0e1dd, #2b2e32);
   --text: light-dark(#1a1b1e, #ecedee);
   --text-2: light-dark(#51555b, #a3a7ad);
@@ -242,6 +243,10 @@
   .reading :where(img) {
     max-width: 100%;
     height: auto;
+    /* book figures are transparent with black ink: in dark mode they need the light surface behind them */
+    background: light-dark(transparent, var(--surface-light));
+    padding: var(--s2);
+    border-radius: var(--corner);
   }
   .reading :where(table) {
     border-collapse: collapse;

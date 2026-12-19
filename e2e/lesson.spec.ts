@@ -102,6 +102,19 @@ test("at 1100 the section list opens from a Sections button", async ({ page }) =
   await clearProgress(await userId("bea"));
 });
 
+test("in dark mode a book figure (transparent, black ink) sits on the light surface", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await signIn(page, "bea");
+  await page.goto("/lesson/sums");
+  const ground = await page.locator("#read .reading").first().evaluate((r) => {
+    const img = r.appendChild(document.createElement("img"));
+    const s = getComputedStyle(img);
+    return { bg: s.backgroundColor, pad: s.paddingTop };
+  });
+  expect(ground).toEqual({ bg: "rgb(247, 247, 245)", pad: "8px" });
+  await clearProgress(await userId("bea"));
+});
+
 test("a draft lesson, another learner's pathway and an unknown slug are 404", async ({ page }) => {
   const db = learn();
   const bea = await userId("bea");
