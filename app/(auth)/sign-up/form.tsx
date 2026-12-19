@@ -6,8 +6,7 @@ import { flushSync } from "react-dom";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
-
-const INPUT = "w-full rounded-ui border-[1.5px] border-field bg-surface p-3 text-ui";
+import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
 
 export function SignUpForm() {
   const [token, setToken] = useState("");
@@ -107,7 +106,7 @@ export function SignUpForm() {
         type="submit"
         aria-disabled={!token || busy}
         aria-describedby={token ? undefined : "human-wait"}
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-ui border-[1.5px] border-accent-edge bg-accent px-4 text-small font-semibold text-on-accent transition-transform duration-(--duration) ease-out active:translate-y-px aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
+        className={`${BUTTON} ${PRIMARY} w-full`}
       >
         {busy ? "Creating your account…" : "Create account"}
       </button>

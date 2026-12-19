@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
+import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
 import { browserClient } from "@/lib/supabase/browser";
 
 /** Finishes setup: username (if missing), the browser's time zone and the human check, in one POST to /api/profile. */
@@ -69,7 +70,7 @@ export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
               pattern="[A-Za-z0-9_]+"
               aria-invalid={taken ? true : undefined}
               aria-describedby={taken ? "username-error username-help" : "username-help"}
-              className="w-full rounded-ui border-[1.5px] border-field bg-surface p-3 text-ui"
+              className={INPUT}
             />
             {taken && (
               <p id="username-error" className="flex items-start gap-2 text-small">
@@ -93,7 +94,7 @@ export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
           type="submit"
           aria-disabled={!token || busy}
           aria-describedby={token ? undefined : "human-wait"}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-ui border-[1.5px] border-accent-edge bg-accent px-4 text-small font-semibold text-on-accent transition-transform duration-(--duration) ease-out active:translate-y-px aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
+          className={`${BUTTON} ${PRIMARY} w-full`}
         >
           {busy ? "Saving…" : "Continue"}
         </button>

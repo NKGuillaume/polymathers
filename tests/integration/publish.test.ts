@@ -28,9 +28,10 @@ const count = async (table: string, col: string, vals: string[]) => {
   return n;
 };
 
-beforeAll(() => {
+beforeAll(async () => {
   db = localDb();
   learn = db.schema("learn");
+  await cleanup(fixtures()); // e2e setup may have published (and embedded) the same fixtures
 });
 afterEach(async () => {
   await cleanup(fixtures());

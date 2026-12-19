@@ -6,10 +6,8 @@ import { useRef, useState } from "react";
 import { GoogleLogoIcon } from "@phosphor-icons/react/dist/ssr/GoogleLogo";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
+import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
 import { browserClient } from "@/lib/supabase/browser";
-
-const INPUT = "w-full rounded-ui border-[1.5px] border-field bg-surface p-3 text-ui";
-const BUTTON = "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-ui border-[1.5px] px-4 text-small font-semibold transition-transform duration-(--duration) ease-out active:translate-y-px";
 
 export function SignInForm({ initialError = "" }: { initialError?: string }) {
   const [token, setToken] = useState("");
@@ -74,7 +72,7 @@ export function SignInForm({ initialError = "" }: { initialError?: string }) {
           type="submit"
           aria-disabled={!token || busy}
           aria-describedby={token ? undefined : "human-wait"}
-          className={`${BUTTON} border-accent-edge bg-accent text-on-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-45`}
+          className={`${BUTTON} ${PRIMARY} w-full`}
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>
@@ -85,7 +83,7 @@ export function SignInForm({ initialError = "" }: { initialError?: string }) {
         )}
       </form>
       <div className="my-6 h-px bg-line" />
-      <button type="button" onClick={google} className={`${BUTTON} border-field hover:bg-surface-2`}>
+      <button type="button" onClick={google} className={`${BUTTON} ${GHOST} w-full`}>
         <GoogleLogoIcon size={20} aria-hidden="true" />
         Continue with Google
       </button>
