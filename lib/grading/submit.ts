@@ -14,7 +14,7 @@ export const ANSWER_MAX = 4000;
 export type Rejected = "empty" | "too_long" | "not_enrolled" | "not_found" | "signed_out";
 export type SubmitResult =
   | { status: "graded"; score: number; grade: GradeView }
-  | { status: "pending"; reason: Exclude<AiGate, "ok"> | "error"; attemptId: string }
+  | { status: "pending"; reason: Exclude<AiGate, "ok"> | "error" | "not_allowed"; attemptId: string }
   | { status: "rejected"; reason: Rejected };
 /** db is a service-role client; userId is the session user, who must own the attempt. */
 export type GradeDeps = { db: SupabaseClient; ai: AiProvider; now: () => Date; userId: string };
@@ -32,7 +32,7 @@ type AttemptRow = {
   answer: string;
   score: number | string | null;
   grade: GradeView | null;
-  exercises: { prompt: string; rubric: Rubric; reference_answer: string; concept_id: string | null; lessons: { slug: string } };
+  exercises: { prompt: string; rubric: Rubric; reference_answer: string; concept_id: string | null; lessons: { slug: string; pathways: { sources: { ai_allowed: boolean } | null } | null } };
 };
 
 /** Grades a pending attempt the user owns: gate, grade, then record_result (one retry on "stale"). Never throws for AI or DB trouble. */
@@ -42,7 +42,7 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
   const read = () =>
     learn
       .from("attempts")
-      .select("user_id, status, answer, score, grade, exercises(prompt, rubric, reference_answer, concept_id, lessons(slug))")
+      .select("user_id, status, answer, score, grade, exercises(prompt, rubric, reference_answer, concept_id, lessons(slug, pathways(sources(ai_allowed))))")
       .eq("id", attemptId)
       .maybeSingle<AttemptRow>();
   const { data: row, error } = await read();
@@ -51,7 +51,9 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
   if (!row || row.user_id !== userId || !(await visibleLesson(db, userId, row.exercises.lessons.slug)))
     return { status: "rejected", reason: "not_found" };
   if (row.status === "graded") return stored(row);
-  const pending = (reason: Exclude<AiGate, "ok"> | "error"): SubmitResult => ({ status: "pending", reason, attemptId });
+  const pending = (reason: Exclude<AiGate, "ok"> | "error" | "not_allowed"): SubmitResult => ({ status: "pending", reason, attemptId });
+  // exercises quote the book and their rubric and answer key are written from it: no source permission, no OpenAI (and no slot taken)
+  if (row.exercises.lessons.pathways?.sources?.ai_allowed !== true) return pending("not_allowed");
 
   const gate = await takeAiCall(userId, "grade");
   if (gate !== "ok") return pending(gate);
@@ -59,7 +61,7 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
   const ex = row.exercises;
   let g: Awaited<ReturnType<AiProvider["grade"]>>;
   try {
-    // the grade prompt holds the exercise and the answer only, never book text (the AI data rule covers lesson text)
+    // book-derived text (prompt, rubric, answer key) is sent only because the source's ai_allowed was checked above
     g = await ai.grade({ prompt: ex.prompt, rubric: ex.rubric, reference_answer: ex.reference_answer, answer: row.answer });
   } catch (e) {
     console.error("gradeAttempt: grader failed", e);

@@ -17,7 +17,7 @@ const rubric = [
 const REF = "An ordered list of numbers, the secret key.";
 const attemptRow = (over: Record<string, unknown> = {}) => ({
   id: A, user_id: U, status: "pending", answer: "a list in order", score: null, grade: null,
-  exercises: { prompt: "What is a sequence?", rubric, reference_answer: REF, concept_id: "c-1", lessons: { slug: "sums" } },
+  exercises: { prompt: "What is a sequence?", rubric, reference_answer: REF, concept_id: "c-1", lessons: { slug: "sums", pathways: { sources: { ai_allowed: true } } } },
   ...over,
 });
 
@@ -127,6 +127,18 @@ describe("gradeAttempt", () => {
     const { db, rpc } = fakeDb({ attempt: attemptRow({ status: "graded", score: 0.9, grade }) });
     expect(await gradeAttempt(A, deps(db))).toEqual({ status: "graded", score: 0.9, grade });
     expect(takeAiCall).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it.each([false, null])("does not grade (no slot, no grader) when the source's ai_allowed is %s", async (allowed) => {
+    const ai = new FakeProvider();
+    const grade = vi.spyOn(ai, "grade");
+    const row = attemptRow();
+    row.exercises.lessons.pathways = { sources: allowed === null ? null : { ai_allowed: allowed } } as never;
+    const { db, rpc } = fakeDb({ attempt: row });
+    expect(await gradeAttempt(A, deps(db, ai))).toEqual({ status: "pending", reason: "not_allowed", attemptId: A });
+    expect(takeAiCall).not.toHaveBeenCalled();
+    expect(grade).not.toHaveBeenCalled();
     expect(rpc).not.toHaveBeenCalled();
   });
 

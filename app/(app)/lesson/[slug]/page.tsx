@@ -25,7 +25,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const { lesson, pathway } = found;
   const [sourceRes, countRes, progressRes, exRes] = await Promise.all([
     pathway.source_id
-      ? learn.from("sources").select("title, authors, license, url, attribution").eq("id", pathway.source_id).maybeSingle()
+      ? learn.from("sources").select("title, authors, license, url, attribution, ai_allowed").eq("id", pathway.source_id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
     learn.from("lessons").select("id", { count: "exact", head: true }).eq("pathway_id", pathway.id).eq("status", "published"),
     learn.from("lesson_progress").select("section_reached").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
@@ -56,7 +56,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         t.exercise_id,
         t.status === "graded" && t.grade
           ? { status: "graded", score: Number(t.score), grade: t.grade as GradeView }
-          : { status: "pending", reason: "error", attemptId: t.id },
+          : { status: "pending", reason: sourceRes.data?.ai_allowed === true ? "error" : "not_allowed", attemptId: t.id },
       );
     }
   }

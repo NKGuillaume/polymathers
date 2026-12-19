@@ -151,7 +151,15 @@ export function ExerciseBox({
 
       {/* always mounted, so a grade arriving is announced once; a grade already there on load is not */}
       <div role="status" aria-live="polite" className="empty:hidden">
-        {"status" in phase && phase.status === "pending" && (
+        {"status" in phase && phase.status === "pending" && phase.reason === "not_allowed" && (
+          <p className="mt-4 flex items-center gap-3 text-small">
+            <CheckIcon size={20} aria-hidden="true" className="shrink-0" />
+            <span>
+              Saved <span aria-hidden="true">·</span> AI grading isn&apos;t available for this book
+            </span>
+          </p>
+        )}
+        {"status" in phase && phase.status === "pending" && phase.reason !== "not_allowed" && (
           <div className="mt-4 flex flex-wrap items-center gap-3 text-small">
             <ClockIcon size={20} aria-hidden="true" className="shrink-0" />
             <p>
