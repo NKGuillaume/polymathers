@@ -1,1 +1,212 @@
 @import "tailwindcss";
+
+/*
+  Polymathers tokens, direction C "Specimen". DESIGN.md is the source of truth; keep the two in step.
+  Theme: the OS setting by default (color-scheme: light dark), overridden by <html data-theme="light|dark">.
+  Each colour is written once with light-dark(light value, dark value).
+*/
+:root {
+  color-scheme: light dark;
+
+  /* colour: neutrals */
+  --ground: light-dark(#ebece9, #1b1d20);
+  --surface: light-dark(#f7f7f5, #222528);
+  --surface-2: light-dark(#e0e1dd, #2b2e32);
+  --text: light-dark(#1a1b1e, #ecedee);
+  --text-2: light-dark(#51555b, #a3a7ad);
+  --field: light-dark(#7a7e85, #73787f);
+  --line: light-dark(#d3d5d1, #34383d);
+  --grid: light-dark(rgb(26 27 30 / 0.06), rgb(236 237 238 / 0.05));
+  --grid-major: light-dark(rgb(26 27 30 / 0.11), rgb(236 237 238 / 0.09));
+
+  /* colour: the one accent (the yellow plane) */
+  --accent: #ffd21f;
+  --on-accent: light-dark(#1a1b1e, #1b1d20);
+  --accent-edge: light-dark(#1a1b1e, #ffd21f); /* yellow fails as a mark on the light ground (1.22:1): ink edge */
+  --focus: light-dark(#1a1b1e, #ffd21f);
+  --selection: light-dark(rgb(255 210 31 / 0.5), rgb(255 210 31 / 0.3));
+
+  /* colour: subjects (max 8), always shown with the subject name */
+  --subject-mathematics: light-dark(#2347c7, #7f9cff);
+  --subject-physics: light-dark(#0a7458, #46c79b);
+  --subject-philosophy: light-dark(#772ead, #c08cf0);
+  --subject-psychology: light-dark(#bf1859, #ff7aa8);
+  --subject-finance: light-dark(#5a6618, #b6c46b);
+  --subject-business: light-dark(#9a5800, #f0a24a);
+  --subject-computer-science: light-dark(#006a8a, #4fc3e6);
+  --subject-politics: light-dark(#c02c1e, #ff8270);
+
+  /* space: one scale, 4px steps (Tailwind 1 2 3 4 6 8 12 16) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* shape: one radius; marks under 40px use it halved so they stay squares, not dots */
+  --corner: 8px;
+  --corner-mark: calc(var(--corner) / 2);
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --duration: 160ms;
+
+  /* reading */
+  --measure: 66ch;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* reset Tailwind's defaults so only Polymathers tokens exist */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --font-serif: initial; /* one family: no serif or mono voice */
+  --font-mono: initial;
+
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-edge: var(--accent-edge);
+  --color-focus: var(--focus);
+  --color-subject-mathematics: var(--subject-mathematics);
+  --color-subject-physics: var(--subject-physics);
+  --color-subject-philosophy: var(--subject-philosophy);
+  --color-subject-psychology: var(--subject-psychology);
+  --color-subject-finance: var(--subject-finance);
+  --color-subject-business: var(--subject-business);
+  --color-subject-computer-science: var(--subject-computer-science);
+  --color-subject-politics: var(--subject-politics);
+
+  --font-sans: var(--font-schibsted), Arial, sans-serif;
+  --font-math: "KaTeX_Main", "Cambria Math", "STIX Two Math", math;
+
+  --spacing: 4px;
+
+  --radius-ui: var(--corner);
+  --radius-mark: var(--corner-mark);
+
+  /* type scale: size, line height, weight, tracking */
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.45;
+  --text-ui: 1rem;
+  --text-ui--line-height: 1.5;
+  --text-read: 1.125rem;
+  --text-read--line-height: 1.6;
+  --text-title: 1.1875rem;
+  --text-title--line-height: 1.3;
+  --text-title--font-weight: 800;
+  --text-lesson-title-sm: 1.375rem;
+  --text-lesson-title-sm--line-height: 1.15;
+  --text-lesson-title-sm--font-weight: 800;
+  --text-lesson-title-sm--letter-spacing: -0.02em;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.2;
+  --text-heading--font-weight: 800;
+  --text-heading--letter-spacing: -0.015em;
+  --text-lesson-title: 1.875rem;
+  --text-lesson-title--line-height: 1.1;
+  --text-lesson-title--font-weight: 800;
+  --text-lesson-title--letter-spacing: -0.02em;
+  --text-display-sm: 2.125rem;
+  --text-display-sm--line-height: 1;
+  --text-display-sm--font-weight: 900;
+  --text-display-sm--letter-spacing: -0.03em;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1;
+  --text-display--font-weight: 900;
+  --text-display--letter-spacing: -0.03em;
+
+  --ease-out: var(--ease);
+  --animate-cell: cell 280ms var(--ease) both;
+
+  @keyframes cell {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+}
+
+/* the construction grid: frame and headers only, never behind reading text */
+@utility construction-grid {
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  background-position: -1px -1px;
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.5;
+    accent-color: var(--accent);
+    scrollbar-color: var(--field) transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: inherit;
+  }
+
+  input,
+  textarea,
+  [contenteditable] {
+    caret-color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
+  }
+
+  /* counts, dates and times line up; short section numbers (1.1.2) stay proportional */
+  time,
+  data {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
