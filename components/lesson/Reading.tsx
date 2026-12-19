@@ -43,6 +43,23 @@ const components: Components = {
     ),
 };
 
+/** Lesson-safe markdown with maths: the reading, and exercise prompts. */
+export function Prose({ markdown }: { markdown: string }) {
+  return (
+    <div className="reading">
+      <Markdown
+        skipHtml
+        urlTransform={safeUrl}
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[[rehypeKatex, KATEX]]}
+        components={components}
+      >
+        {markdown}
+      </Markdown>
+    </div>
+  );
+}
+
 export function Reading({ sections }: { sections: Section[] }) {
   return sections.map((s) => (
     <section key={s.key} id={`s-${s.key}`} data-section={s.key} aria-labelledby={`h-${s.key}`} className="mt-12 scroll-mt-20 first:mt-0 md:scroll-mt-4">
@@ -61,17 +78,7 @@ export function Reading({ sections }: { sections: Section[] }) {
           Ask<span className="sr-only"> about {s.title}</span>
         </button>
       </div>
-      <div className="reading">
-        <Markdown
-          skipHtml
-          urlTransform={safeUrl}
-          remarkPlugins={[remarkGfm, remarkMath]}
-          rehypePlugins={[[rehypeKatex, KATEX]]}
-          components={components}
-        >
-          {s.markdown}
-        </Markdown>
-      </div>
+      <Prose markdown={s.markdown} />
     </section>
   ));
 }

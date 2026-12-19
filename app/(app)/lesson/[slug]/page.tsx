@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { ExerciseBox } from "@/components/lesson/ExerciseBox";
 import { LessonLayout } from "@/components/lesson/LessonLayout";
-import { Reading } from "@/components/lesson/Reading";
+import { Prose, Reading } from "@/components/lesson/Reading";
 import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
+import type { GradeView } from "@/lib/ai/provider";
+import type { SubmitResult } from "@/lib/grading/submit";
 import { visibleLesson } from "@/lib/lesson";
 import { serverClient } from "@/lib/supabase/server";
 
@@ -20,17 +23,43 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const found = await visibleLesson(supabase, user.id, slug);
   if (!found) notFound();
   const { lesson, pathway } = found;
-  const [sourceRes, countRes, progressRes] = await Promise.all([
+  const [sourceRes, countRes, progressRes, exRes] = await Promise.all([
     pathway.source_id
       ? learn.from("sources").select("title, authors, license, url, attribution").eq("id", pathway.source_id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
     learn.from("lessons").select("id", { count: "exact", head: true }).eq("pathway_id", pathway.id).eq("status", "published"),
     learn.from("lesson_progress").select("section_reached").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
+    // shortcut: exercises have no position column, so they sort by kind then slug; add one if authored order matters
+    learn.from("exercises").select("id, slug, kind, prompt").eq("lesson_id", lesson.id).order("slug"),
   ]);
   if (sourceRes.error) throw new Error(`source lookup failed: ${sourceRes.error.message}`);
   if (countRes.error) throw new Error(`lesson count failed: ${countRes.error.message}`);
   if (progressRes.error) throw new Error(`progress lookup failed: ${progressRes.error.message}`);
+  if (exRes.error) throw new Error(`exercise lookup failed: ${exRes.error.message}`);
   if (!lesson.sections.length) throw new Error("lesson has no sections");
+  const KIND_ORDER = ["check", "exercise", "end_check"];
+  const exercises = exRes.data.toSorted((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
+
+  // the latest attempt per exercise sets each box's starting state (graded, or pending with Retry)
+  const latest = new Map<string, SubmitResult>();
+  if (exercises.length) {
+    const { data: tries, error } = await learn
+      .from("attempts")
+      .select("id, exercise_id, status, score, grade")
+      .eq("user_id", user.id)
+      .in("exercise_id", exercises.map((e) => e.id))
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(`attempt lookup failed: ${error.message}`);
+    for (const t of tries) {
+      if (latest.has(t.exercise_id)) continue;
+      latest.set(
+        t.exercise_id,
+        t.status === "graded" && t.grade
+          ? { status: "graded", score: Number(t.score), grade: t.grade as GradeView }
+          : { status: "pending", reason: "error", attemptId: t.id },
+      );
+    }
+  }
   const source = sourceRes.data as Source | null;
 
   // the book's number for the lesson ("Ch 1 §1.7" gives 1.7), else its position in the pathway
@@ -55,6 +84,26 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         </p>
       )}
       <Reading sections={lesson.sections} />
+      {exercises.length > 0 && (
+        <section aria-labelledby="exercises" className="mt-12">
+          <h2 id="exercises" className="border-t-2 border-text pt-3 text-heading">
+            Check your understanding
+          </h2>
+          {exercises.some((e) => e.kind === "end_check") && (
+            <p className="mt-2 text-small text-text-2">Answer the end checks to finish the lesson.</p>
+          )}
+          {exercises.map((e) => (
+            <ExerciseBox
+              key={e.slug}
+              slug={e.slug}
+              kind={e.kind}
+              prompt={<Prose markdown={e.prompt} />}
+              pathwayHref={`/pathways/${pathway.slug}`}
+              initial={latest.get(e.id) ?? null}
+            />
+          ))}
+        </section>
+      )}
       {source && <SourceFooter source={source} />}
     </LessonLayout>
   );

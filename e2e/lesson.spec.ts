@@ -20,6 +20,7 @@ const clearProgress = async (uid: string) => {
 };
 
 test("the fixture lesson reads: sections, locators, maths, safe markdown, footer, progress, axe", async ({ page }) => {
+  test.setTimeout(60_000); // two axe passes over the lesson and its exercise boxes
   const bea = await userId("bea"); // pathways.spec owns ada's progress and runs in parallel
   await clearProgress(bea);
   try {
@@ -29,7 +30,7 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
 
     await expect(page.getByRole("heading", { name: "Sums", level: 1 })).toBeVisible();
     const read = page.locator("#read");
-    await expect(read.getByRole("heading", { level: 2 })).toHaveText([/What is a sequence/, /Adding terms/]);
+    await expect(read.locator("section[data-section]").getByRole("heading", { level: 2 })).toHaveText([/What is a sequence/, /Adding terms/]);
     await expect(read.getByText("Ch 1 §1.1", { exact: true })).toBeVisible();
     await expect(read.getByText("Ch 1 §1.2", { exact: true })).toBeVisible();
     await expect(read.getByRole("button", { name: /^Ask/ })).toHaveCount(2);

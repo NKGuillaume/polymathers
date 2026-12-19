@@ -15,7 +15,7 @@ export default async function globalSetup() {
   const { data: list, error: lerr } = await db.auth.admin.listUsers({ perPage: 1000 });
   if (lerr) throw lerr;
 
-  for (const username of ["ada", "bea"]) {
+  for (const username of ["ada", "bea", "cyd", "dee"]) {
     const email = `${username}@example.test`;
     const old = list.users.find((u) => u.email === email);
     if (old) {
@@ -26,7 +26,7 @@ export default async function globalSetup() {
     if (error) throw error;
     const { error: perr } = await learn.from("profiles").insert({ user_id: data.user.id, username, timezone: "UTC", verified_human: true });
     if (perr) throw perr;
-    if (username === "bea") {
+    if (username === "bea" || username === "dee") {
       const { error: uerr } = await learn.from("ai_usage").insert({ user_id: data.user.id, day: today, tutor_calls: 30, grade_calls: 60 });
       if (uerr) throw uerr;
     }
