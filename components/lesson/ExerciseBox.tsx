@@ -21,16 +21,20 @@ export function ExerciseBox({
   prompt,
   pathwayHref,
   initial,
+  initialAnswer,
 }: {
   slug: string;
   kind: string;
   prompt: React.ReactNode;
   pathwayHref: string;
   initial: SubmitResult | null;
+  /** the latest saved answer, shown until the learner edits it */
+  initialAnswer: string;
 }) {
   const id = useId();
   const key = `draft:${slug}`;
-  const [text, setText] = useState("");
+  const [text, setText] = useState(initialAnswer);
+  const [saved, setSaved] = useState(initialAnswer);
   const [phase, setPhase] = useState<Phase>(initial ?? { k: "idle" });
 
   // restored after mount: the server has no localStorage
@@ -59,10 +63,12 @@ export function ExerciseBox({
 
   async function run(call: () => Promise<SubmitResult>) {
     setPhase({ k: "submitting" });
+    const sent = text;
     try {
       const r = await call();
       if (r.status !== "rejected") {
         // saved on the server (graded or pending): the draft has done its job
+        setSaved(sent.trim());
         try {
           localStorage.removeItem(key);
         } catch {}
@@ -168,7 +174,8 @@ export function ExerciseBox({
             <button
               type="button"
               aria-disabled={busy}
-              onClick={() => !busy && void run(() => gradePending(phase.attemptId))}
+              // an edited answer is a new attempt: Retry grades what is on screen
+              onClick={() => !busy && void run(() => (text.trim() === saved ? gradePending(phase.attemptId) : submitAnswer(slug, text)))}
               className={`${BUTTON} ${GHOST}`}
             >
               Retry

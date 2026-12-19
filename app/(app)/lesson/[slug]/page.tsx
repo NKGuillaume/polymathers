@@ -46,18 +46,20 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const KIND_ORDER = ["check", "exercise", "end_check"];
   const exercises = exRes.data.toSorted((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
 
-  // the latest attempt per exercise sets each box's starting state (graded, or pending with Retry)
+  // the latest attempt per exercise sets each box's starting state (graded, or pending with Retry) and its answer
   const latest = new Map<string, SubmitResult>();
+  const answers = new Map<string, string>();
   if (exercises.length) {
     const { data: tries, error } = await learn
       .from("attempts")
-      .select("id, exercise_id, status, score, grade")
+      .select("id, exercise_id, status, score, grade, answer")
       .eq("user_id", user.id)
       .in("exercise_id", exercises.map((e) => e.id))
       .order("created_at", { ascending: false });
     if (error) throw new Error(`attempt lookup failed: ${error.message}`);
     for (const t of tries) {
       if (latest.has(t.exercise_id)) continue;
+      answers.set(t.exercise_id, t.answer);
       latest.set(
         t.exercise_id,
         t.status === "graded" && t.grade
@@ -120,6 +122,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               prompt={<Prose markdown={e.prompt} />}
               pathwayHref={`/pathways/${pathway.slug}`}
               initial={latest.get(e.id) ?? null}
+              initialAnswer={answers.get(e.id) ?? ""}
             />
           ))}
         </section>

@@ -71,9 +71,10 @@ test("draft survives a reload, grading shows criteria, and both end checks compl
       expect(violations).toEqual([]);
     }
 
-    // the graded state is still there after a reload
+    // the graded state and the answer it graded are still there after a reload
     await page.reload();
     await expect(box(page, /^What is a sequence/).getByRole("status")).toContainText("Fake feedback");
+    await expect(box(page, /^What is a sequence/).getByLabel("Your answer")).toHaveValue("A list of numbers in order");
 
     for (const [prompt, text] of [[/^Explain what a series is/, "The sum of the terms"], [/^Sum the first four terms/, "1 + 2 + 3 + 4 = 10"]] as const) {
       const b = box(page, prompt);
@@ -120,9 +121,16 @@ test("at the grading limit the answer is saved pending; a failed send keeps the 
     await expect(c1.getByText("Saved · grading delayed")).toBeVisible();
     expect(await attempts(dee)).toHaveLength(1);
 
-    // the pending state survives a reload
+    // the pending state and its answer survive a reload
     await page.reload();
     await expect(box(page, /^What is a sequence/).getByText("Saved · grading delayed")).toBeVisible();
+    await expect(box(page, /^What is a sequence/).getByLabel("Your answer")).toHaveValue("Numbers in a row");
+
+    // after an edit, Retry sends the text on screen, not the saved one
+    await c1.getByLabel("Your answer").fill("Numbers in a row, in order");
+    await c1.getByRole("button", { name: "Retry" }).click();
+    await expect.poll(async () => (await attempts(dee)).map((a) => a.answer).sort()).toEqual(["Numbers in a row", "Numbers in a row, in order"]);
+    await expect(c1.getByText("Saved · grading delayed")).toBeVisible();
     const { sw, cw } = await page.evaluate(() => ({ sw: document.scrollingElement!.scrollWidth, cw: document.scrollingElement!.clientWidth }));
     expect(sw).toBeLessThanOrEqual(cw);
   } finally {
