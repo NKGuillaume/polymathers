@@ -229,9 +229,9 @@ _Interactive exercise omitted; see the original section._
 
 Let $f$ be a function with the following properties: $f$ is differentiable at every value of $x$ (that is, $f$ has a derivative at every point), $f(-2) = 1\text{,}$ and $f'(-2) = -2\text{,}$ $f'(-1) = -1\text{,}$ $f'(0) = 0\text{,}$ $f'(1) = 1\text{,}$ and $f'(2) = 2\text{.}$
 
-1.  On the axes provided at left in Figure 1.4.3, sketch a possible graph of $y = f(x)\text{.}$ Explain why your graph meets the stated criteria.
+-   (a) On the axes provided at left in Figure 1.4.3, sketch a possible graph of $y = f(x)\text{.}$ Explain why your graph meets the stated criteria.
     
-2.  Conjecture a formula for the function $y = f(x)\text{.}$ Use the limit definition of the derivative to determine the corresponding formula for $y = f'(x)\text{.}$ Discuss both graphical and algebraic evidence for whether or not your conjecture is correct.
+-   (b) Conjecture a formula for the function $y = f(x)\text{.}$ Use the limit definition of the derivative to determine the corresponding formula for $y = f'(x)\text{.}$ Discuss both graphical and algebraic evidence for whether or not your conjecture is correct.
     
 
 ![described in detail following the image](https://activecalculus.org/single2e/external/images/1_2_Ez3.svg)
@@ -244,13 +244,13 @@ Figure 1.4.3. Axes for plotting $y = f(x)$ in (a) and $y = f'(x)$ in (b).
 
 Consider the function $g(x) = x^2 - x + 3\text{.}$
 
-1.  Use the limit definition of the derivative to determine a formula for $g'(x)\text{.}$
+-   (a) Use the limit definition of the derivative to determine a formula for $g'(x)\text{.}$
     
-2.  Use a graphing utility to plot both $y = g(x)$ and your result for $y = g'(x)\text{;}$ does your formula for $g'(x)$ generate the graph you expected?
+-   (b) Use a graphing utility to plot both $y = g(x)$ and your result for $y = g'(x)\text{;}$ does your formula for $g'(x)$ generate the graph you expected?
     
-3.  Use the limit definition of the derivative to find a formula for $p'(x)$ where $p(x) = 5x^2 - 4x + 12\text{.}$
+-   (c) Use the limit definition of the derivative to find a formula for $p'(x)$ where $p(x) = 5x^2 - 4x + 12\text{.}$
     
-4.  Compare and contrast the formulas for $g'(x)$ and $p'(x)$ you have found. How do the constants 5, 4, 12, and 3 affect the results?
+-   (d) Compare and contrast the formulas for $g'(x)$ and $p'(x)$ you have found. How do the constants 5, 4, 12, and 3 affect the results?
     
 
 ### 12.
@@ -277,10 +277,10 @@ _Image description:_ Two adjacent coordinate axes where each grid has $x$ rangin
 
 Figure 1.4.5. Axes for plotting $y = g(x)$ and, at right, the graph of $y = g'(x)\text{.}$
 
-1.  Observe that for every value of $x$ that satisfies $0 \lt x \lt 2\text{,}$ the value of $g'(x)$ is constant. What does this tell you about the behavior of the graph of $y = g(x)$ on this interval?
+-   (a) Observe that for every value of $x$ that satisfies $0 \lt x \lt 2\text{,}$ the value of $g'(x)$ is constant. What does this tell you about the behavior of the graph of $y = g(x)$ on this interval?
     
-2.  On what intervals other than $0 \lt x \lt 2$ do you expect $y = g(x)$ to be a linear function? Why?
+-   (b) On what intervals other than $0 \lt x \lt 2$ do you expect $y = g(x)$ to be a linear function? Why?
     
-3.  At which values of $x$ is $g'(x)$ not defined? What behavior does this lead you to expect to see in the graph of $y=g(x)\text{?}$
+-   (c) At which values of $x$ is $g'(x)$ not defined? What behavior does this lead you to expect to see in the graph of $y=g(x)\text{?}$
     
-4.  Suppose that $g(0) = 1\text{.}$ On the axes provided at left in Figure 1.4.5, sketch an accurate graph of $y = g(x)\text{.}$
+-   (d) Suppose that $g(0) = 1\text{.}$ On the axes provided at left in Figure 1.4.5, sketch an accurate graph of $y = g(x)\text{.}$

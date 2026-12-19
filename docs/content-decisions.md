@@ -64,4 +64,20 @@ Points for the owner to decide:
 - **Two end checks are our own parallel problems (fix round 1, 2026-12-18).** `end-falling-ball` and `end-derivative-meaning` first repeated Examples 1.1.1 and 1.3.8, whose solutions are in the reading. They now test the same skill with new numbers: $s(t) = 100 - 16t^2$ at $t = 1$ (answer $-32$ ft/s) and $f(x) = 3x^2 - x$ at $x = -1$ (answer $-7$). They are not from the book, so check them as original writing.
 - **Interactive exercises.** WeBWorK exercises (5 to 9 per section) are replaced by one line: "Interactive exercise omitted; see the original section." The static exercises are kept.
 - **Images are hotlinked** from activecalculus.org (absolute URLs). Each keeps its alt text ("described in detail following the image") followed by the book's own image description. Check individual figure credits before copying images to our own storage.
-- **Book data quirk.** In §1.6, Table 1.6.10 lists F'(10) = 3.805 and F'(30) = 2.065, but central differences of Table 1.6.9 give 3.835 and 2.035. The drafted exercises avoid those two values.
+- **Lettered lists keep their letters** (fix round 2, 2026-12-19). The book's (a), (b), (c) lists are imported as bullets labelled "(a)", "(b)", "(c)", because the text refers back to those letters ("Conditions (a) and (b)…"). Plain numbered lists stay numbered.
+- **Book errors are corrected in place**, each followed by an italic "_Polymathers correction: the original reads "…"._" note. They are listed under Errata below. Re-running the importer over these lessons would undo the corrections, so re-apply them after any re-import.
+
+### Errata (Active Calculus 2e, Chapter 1)
+
+Each of these was found in the book's own HTML (they are not import errors) and confirmed by computation. Report them upstream.
+
+| Section | Original text | Correction | Why |
+|---|---|---|---|
+| §1.2, Example 1.2.4(b) solution | $g(3 \cdot 10^{-k}) = \sin\left(\frac{10^k \pi}{3}\right) = \frac{\sqrt{3}}{2} \approx 0.866025$, so the data "suggests that the value of the limit is $\frac{\sqrt{3}}{2}$" | $-\frac{\sqrt{3}}{2} \approx -0.866025$ in both places | $10^k$ leaves remainder 4 when divided by 6, so $\frac{10^k \pi}{3}$ is $\frac{4\pi}{3}$ plus a multiple of $2\pi$, and $\sin\frac{4\pi}{3} = -\frac{\sqrt{3}}{2}$ (checked numerically for $k = 1, 2, 3$). The conclusion, that there is no limit at 0, still holds. |
+| §1.5, text after Figure 1.5.7 | data points "… and $(3,3.265)$" | $(3,3.625)$ | Example 1.5.5 gives $f(3) = 3.625$, and the slopes in the same paragraph use it. |
+| §1.6, Table 1.6.10 | $F'(10) = 3.805$, $F'(30) = 2.065$ | $3.835$, $2.035$ | The text says the table holds central differences of Table 1.6.9: $(141.7 - 65)/20 = 3.835$ and $(182.4 - 141.7)/20 = 2.035$. The table's other entries match (1.35 is 1.345 rounded). |
+| §1.7, Definition 1.7.1 | "We call $L_1$ the right-hand limit" | $L_2$ | $L_2$ is the limit from the right, defined just before; $L_1$ is the left-hand limit. |
+| §1.7, Figure 1.7.2 description | "$g$ is the linear function $\frac{x}{2} + \frac{3}{x}$" | $\frac{x}{2} + \frac{3}{2}$ | $\frac{x}{2} + \frac{3}{x}$ is not linear. $\frac{x}{2} + \frac{3}{2}$ tends to 2 as $x \to 1$, which matches the text: no jump at 1, and the oscillation is shifted 2 units up. |
+| §1.7, Preview Activity 1.7.1 figure description (appears 3 times) | parabola "passing through points $(-2,1)$"; filled point $(-1,1)$ "so that $f(1) = 1$" | $(-2,-1)$; $f(-1) = 1$ | The parabola with vertex $(0,-4)$ through $(1,-3.25)$ is $y = -4 + 0.75x^2$, so it passes through $(-2,-1)$, matching the text's right-hand limit of $-1$ at $a = -2$. The filled point sits at $x = -1$, and $f(1) = -3.25$ on the next piece. |
+
+Also in the book but not corrected here, because they do not change the maths (all seen in the lesson text): §1.1 figure description "A = (0.8, s(0.8))" should be B; §1.4 figure description "On the left, the graph of f'" should be "On the right"; §1.7 blank-axes description gives "the values of x" twice, and the second should be y; §1.3 and §1.4 grid descriptions give "-3.5 to -3.5" (presumably -3.5 to 3.5); §1.2 "betweem".

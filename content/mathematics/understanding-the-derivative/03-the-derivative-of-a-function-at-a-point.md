@@ -52,7 +52,10 @@ exercises:
         description: Notes f is a line with slope -2, so every average rate of change is -2.
       - criterion: Derivative values
         weight: 0.3
-        description: Says all three derivatives are -2 because the tangent line to a line is the line itself.
+        description: >-
+          Says f'(2) = f'(pi) = f'(-sqrt(2)) = -2, with any valid reason, such as that f is a line of slope -2,
+          that every difference quotient equals -2 so its limit is -2, or that the tangent line to a line is the
+          line itself.
     reference_answer: >-
       On $[1, 4]$: $\frac{f(4) - f(1)}{4 - 1} = \frac{-5 - 1}{3} = -2$. On $[3, 7]$: $\frac{-11 - (-3)}{4} = -2$.
       On $[5, 5+h]$: $\frac{(-7 - 2h) - (-7)}{h} = \frac{-2h}{h} = -2$. Every average rate of change is $-2$,
@@ -374,16 +377,16 @@ _Interactive exercise omitted; see the original section._
 
 Consider the graph of $y = f(x)$ provided in Figure 1.3.10.
 
-1.  On the graph of $y = f(x)\text{,}$ sketch and label the following quantities:
+-   (a) On the graph of $y = f(x)\text{,}$ sketch and label the following quantities:
     
     -   the secant line to $y = f(x)$ on the interval $[-3,-1]$ and the secant line to $y = f(x)$ on the interval $[0,2]\text{.}$
         
     -   the tangent line to $y = f(x)$ at $x = -3$ and the tangent line to $y = f(x)$ at $x = 0\text{.}$
         
     
-2.  What is the approximate value of the average rate of change of $f$ on $[-3,-1]\text{?}$ On $[0,2]\text{?}$ How are these values related to your work in (a)?
+-   (b) What is the approximate value of the average rate of change of $f$ on $[-3,-1]\text{?}$ On $[0,2]\text{?}$ How are these values related to your work in (a)?
     
-3.  What is the approximate value of the instantaneous rate of change of $f$ at $x = -3\text{?}$ At $x = 0\text{?}$ How are these values related to your work in (a)?
+-   (c) What is the approximate value of the instantaneous rate of change of $f$ at $x = -3\text{?}$ At $x = 0\text{?}$ How are these values related to your work in (a)?
     
 
 ![described in detail following the image](https://activecalculus.org/single2e/external/images/1_3_Ez1.svg)
@@ -402,14 +405,14 @@ _Image description:_ Two adjacent coordinate axes for plotting the described fun
 
 Figure 1.3.11. Axes for plotting $y = f(x)$ in (a) and $y = g(x)$ in (b).
 
-1.  $y = f(x)$ such that
+-   (a) $y = f(x)$ such that
     
     -   the average rate of change of $f$ on $[-3,0]$ is $-2$ and the average rate of change of $f$ on $[1,3]$ is 0.5, and
         
     -   the instantaneous rate of change of $f$ at $x = -1$ is $-1$ and the instantaneous rate of change of $f$ at $x = 2$ is 1.
         
     
-2.  $y = g(x)$ such that
+-   (b) $y = g(x)$ such that
     
     -   $\frac{g(3)-g(-2)}{5} = 0$ and $\frac{g(1)-g(-1)}{2} = -1\text{,}$ and
         
@@ -421,13 +424,13 @@ Figure 1.3.11. Axes for plotting $y = f(x)$ in (a) and $y = g(x)$ in (b).
 
 Suppose that the population, $P\text{,}$ of China (in billions) can be approximated by the function $P(t) = 1.15(1.014)^t$ where $t$ is the number of years since the start of 1993.
 
-1.  According to the model, what was the total change in the population of China between January 1, 1993 and January 1, 2000? What will be the average rate of change of the population over this time period? Is this average rate of change greater or less than the instantaneous rate of change of the population on January 1, 2000? Explain and justify, being sure to include proper units on all your answers.
+-   (a) According to the model, what was the total change in the population of China between January 1, 1993 and January 1, 2000? What will be the average rate of change of the population over this time period? Is this average rate of change greater or less than the instantaneous rate of change of the population on January 1, 2000? Explain and justify, being sure to include proper units on all your answers.
     
-2.  According to the model, what is the average rate of change of the population of China in the ten-year period starting on January 1, 2012?
+-   (b) According to the model, what is the average rate of change of the population of China in the ten-year period starting on January 1, 2012?
     
-3.  Write an expression involving limits that, if evaluated, would give the exact instantaneous rate of change of the population on today’s date. Then estimate the value of this limit (discuss how you chose to do so) and explain the meaning (including units) of the value you have found.
+-   (c) Write an expression involving limits that, if evaluated, would give the exact instantaneous rate of change of the population on today’s date. Then estimate the value of this limit (discuss how you chose to do so) and explain the meaning (including units) of the value you have found.
     
-4.  Find an equation for the tangent line to the function $y = P(t)$ at the point where the $t$\-value is given by today’s date.
+-   (d) Find an equation for the tangent line to the function $y = P(t)$ at the point where the $t$\-value is given by today’s date.
     
 
 ### 13.
@@ -436,12 +439,12 @@ The goal of this problem is to compute the value of the derivative at a point fo
 
 For each of the following functions, use the limit definition of the derivative to compute the value of $f'(a)$ using three different approaches: strive to use the algebraic approach first (to compute the limit exactly), then test your result using numerical evidence (with small values of $h$), and finally plot the graph of $y = f(x)$ near $(a,f(a))$ along with the appropriate tangent line to estimate the value of $f'(a)$ visually. Compare your findings among all three approaches; if you are unable to complete the algebraic approach, still work numerically and graphically.
 
-1.  $f(x) = x^2 - 3x\text{,}$ $a = 2$
+-   (a) $f(x) = x^2 - 3x\text{,}$ $a = 2$
     
-2.  $f(x) = \frac{1}{x}\text{,}$ $a = 1$
+-   (b) $f(x) = \frac{1}{x}\text{,}$ $a = 1$
     
-3.  $f(x) = \sqrt{x}\text{,}$ $a = 1$
+-   (c) $f(x) = \sqrt{x}\text{,}$ $a = 1$
     
-4.  $f(x) = 2 - |x-1|\text{,}$ $a = 1$
+-   (d) $f(x) = 2 - |x-1|\text{,}$ $a = 1$
     
-5.  $f(x) = \sin(x)\text{,}$ $a = \frac{\pi}{2}$
+-   (e) $f(x) = \sin(x)\text{,}$ $a = \frac{\pi}{2}$

@@ -77,6 +77,18 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
       return n.classList.contains("xref") || !c.trim() || !href ? c : `[${c}](${href})`;
     },
   });
+  // the book letters lists (a), (b)… and its text refers back to them; markdown ordered lists only number,
+  // so a lettered item becomes a bullet with its letter (indentation as turndown's own listItem rule)
+  td.addRule("letteredItem", {
+    filter: (n) => n.nodeName === "LI" && !!n.parentElement?.matches("ol.lower-alpha, ol.upper-alpha"),
+    replacement: (c, n) => {
+      const ol = n.parentElement!;
+      const letter = String.fromCharCode(97 + Array.prototype.indexOf.call(ol.children, n));
+      const body = c.replace(/^\n+|\n+$/g, "") + (/\n$/.test(c) ? "\n" : "");
+      const label = ol.classList.contains("upper-alpha") ? letter.toUpperCase() : letter;
+      return `-   (${label}) ${body.replace(/\n/g, "\n    ")}${n.nextSibling ? "\n" : ""}`;
+    },
+  });
   td.addRule("table", { filter: "table", replacement: (c) => `\n\n${c.trim()}\n\n` });
   td.addRule("row", {
     filter: "tr",

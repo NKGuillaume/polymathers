@@ -155,9 +155,9 @@ For $-4 \lt x \lt 2\text{,}$ the pieces of $f(x)$ are either linear or quadratic
     
 -   on $-3 \le x \lt -2\text{,}$ a linear function through $(-3,3)$ and $(-2,2)\text{,}$ with a small open circle at $(-2,2)\text{;}$
     
--   on $-2 \le x \lt 1$ (except for at the value $x=-1$) a concave up parabola with vertex $(0,-4)$ and passing through points $(-2,1)$ and $(1,-3.25)\text{;}$
+-   on $-2 \le x \lt 1$ (except for at the value $x=-1$) a concave up parabola with vertex $(0,-4)$ and passing through points $(-2,-1)$ and $(1,-3.25)\text{;}$ _Polymathers correction: the original reads "$(-2,1)$"._
     
--   at $x = -1\text{,}$ there’s a small open circle on the graph of $f(x)$ at the point $(-1,-3.25)\text{,}$ and a small filled circle representing the point $(-1,1)$ so that $f(1) = 1\text{;}$
+-   at $x = -1\text{,}$ there’s a small open circle on the graph of $f(x)$ at the point $(-1,-3.25)\text{,}$ and a small filled circle representing the point $(-1,1)$ so that $f(-1) = 1\text{;}$ _Polymathers correction: the original reads "$f(1) = 1$"._
     
 -   on $1 \le x \lt 2\text{,}$ a linear function through $(1,-3.25)$ and $(2,-2.5)\text{;}$
     
@@ -198,7 +198,7 @@ $$
 \lim_{x \to a^+} f(x) = L_2
 $$
 
-provided that we can make the value of $f(x)$ as close to $L_2$ as we like by taking $x$ sufficiently close to $a$ while always having $x \gt a\text{.}$ We call $L_1$ the right-hand limit of $f$ as $x$ approaches $a\text{.}$
+provided that we can make the value of $f(x)$ as close to $L_2$ as we like by taking $x$ sufficiently close to $a$ while always having $x \gt a\text{.}$ We call $L_2$ the right-hand limit of $f$ as $x$ approaches $a\text{.}$ _Polymathers correction: the original reads "We call $L_1$ the right-hand limit"._
 
 In the graph of the function $f$ in Figure 1.7.2, we see that
 
@@ -214,7 +214,7 @@ _Image description:_ Two adjacent images that show functions $f$ and $g$ that fa
 
 In the left image, $f$ is a piecewise linear function that is undefined at $a = 1$ and jumps from a height of about $2$ as $x$ approaches $a = 1$ from the left to a height of about $3$ as $x$ approaches $a = 1$ from the right. On the right,
 
-In the right image, $g$ is the linear function $\frac{x}{2} + \frac{3}{x}$ for $x \lt 1\text{,}$ and for $x \gt 1\text{,}$ the function oscillates infinitely often as we approach $a = 1$ from the right. The graph looks a bit like we took a large portion of the right half of the standard sine curve, say from $x=0$ to $x=200\pi\text{,}$ and compressed the right end of the graph toward $x=0\text{,}$ as one might do with a Slinky, and then shifted the resulting graph $1$ unit to the right and $2$ units up.
+In the right image, $g$ is the linear function $\frac{x}{2} + \frac{3}{2}$ for $x \lt 1\text{,}$ and for $x \gt 1\text{,}$ the function oscillates infinitely often as we approach $a = 1$ from the right. The graph looks a bit like we took a large portion of the right half of the standard sine curve, say from $x=0$ to $x=200\pi\text{,}$ and compressed the right end of the graph toward $x=0\text{,}$ as one might do with a Slinky, and then shifted the resulting graph $1$ unit to the right and $2$ units up. _Polymathers correction: the original reads "the linear function $\frac{x}{2} + \frac{3}{x}$"._
 
 Figure 1.7.2. Functions $f$ and $g$ that each fail to have a limit at $a = 1\text{.}$
 
@@ -305,11 +305,11 @@ With no hole or jump in the graph of $h$ at $a = 1\text{,}$ we say that $h$ is _
 
 A function $f$ is continuous at $x = a$ provided that
 
-1.  $f$ has a limit as $x \to a\text{,}$
+-   (a) $f$ has a limit as $x \to a\text{,}$
     
-2.  $f$ is defined at $x = a\text{,}$ and
+-   (b) $f$ is defined at $x = a\text{,}$ and
     
-3.  $\lim_{x \to a} f(x) = f(a)\text{.}$
+-   (c) $\lim_{x \to a} f(x) = f(a)\text{.}$
     
 
 Conditions (a) and (b) are technically contained implicitly in (c), but we state them explicitly to emphasize their individual importance. The definition says that a function is continuous at $x = a$ provided that its limit as $x \to a$ exists and equals its function value at $x = a\text{.}$ If a function is continuous at every point in an interval $[a,b]\text{,}$ we say the function is “continuous on $[a,b]\text{.}$” If a function is continuous at every point in its domain, we simply say the function is “continuous.” Thus, continuous functions are particularly nice: to evaluate the limit of a continuous function at a point, all we need to do is evaluate the function.
@@ -336,9 +336,9 @@ For $-4 \lt x \lt 2\text{,}$ the pieces of $f(x)$ are either linear or quadratic
     
 -   on $-3 \le x \lt -2\text{,}$ a linear function through $(-3,3)$ and $(-2,2)\text{,}$ with a small open circle at $(-2,2)\text{;}$
     
--   on $-2 \le x \lt 1$ (except for at the value $x=-1$) a concave up parabola with vertex $(0,-4)$ and passing through points $(-2,1)$ and $(1,-3.25)\text{;}$
+-   on $-2 \le x \lt 1$ (except for at the value $x=-1$) a concave up parabola with vertex $(0,-4)$ and passing through points $(-2,-1)$ and $(1,-3.25)\text{;}$ _Polymathers correction: the original reads "$(-2,1)$"._
     
--   at $x = -1\text{,}$ there’s a small open circle on the graph of $f(x)$ at the point $(-1,-3.25)\text{,}$ and a small filled circle representing the point $(-1,1)$ so that $f(1) = 1\text{;}$
+-   at $x = -1\text{,}$ there’s a small open circle on the graph of $f(x)$ at the point $(-1,-3.25)\text{,}$ and a small filled circle representing the point $(-1,1)$ so that $f(-1) = 1\text{;}$ _Polymathers correction: the original reads "$f(1) = 1$"._
     
 -   on $1 \le x \lt 2\text{,}$ a linear function through $(1,-3.25)$ and $(2,-2.5)\text{;}$
     
@@ -426,9 +426,9 @@ For $-4 \lt x \lt 2\text{,}$ the pieces of $f(x)$ are either linear or quadratic
     
 -   on $-3 \le x \lt -2\text{,}$ a linear function through $(-3,3)$ and $(-2,2)\text{,}$ with a small open circle at $(-2,2)\text{;}$
     
--   on $-2 \le x \lt 1$ (except for at the value $x=-1$) a concave up parabola with vertex $(0,-4)$ and passing through points $(-2,1)$ and $(1,-3.25)\text{;}$
+-   on $-2 \le x \lt 1$ (except for at the value $x=-1$) a concave up parabola with vertex $(0,-4)$ and passing through points $(-2,-1)$ and $(1,-3.25)\text{;}$ _Polymathers correction: the original reads "$(-2,1)$"._
     
--   at $x = -1\text{,}$ there’s a small open circle on the graph of $f(x)$ at the point $(-1,-3.25)\text{,}$ and a small filled circle representing the point $(-1,1)$ so that $f(1) = 1\text{;}$
+-   at $x = -1\text{,}$ there’s a small open circle on the graph of $f(x)$ at the point $(-1,-3.25)\text{,}$ and a small filled circle representing the point $(-1,1)$ so that $f(-1) = 1\text{;}$ _Polymathers correction: the original reads "$f(1) = 1$"._
     
 -   on $1 \le x \lt 2\text{,}$ a linear function through $(1,-3.25)$ and $(2,-2.5)\text{;}$
     
@@ -469,26 +469,26 @@ At right, axes for plotting $y = p'(x)\text{.}$
 
 Figure 1.7.6. At left, the piecewise linear function $y = p(x)\text{.}$ At right, axes for plotting $y = p'(x)\text{.}$
 
-1.  State all values of $a$ for which $\lim_{x \to a} p(x)$ does not exist.
+-   (a) State all values of $a$ for which $\lim_{x \to a} p(x)$ does not exist.
     
-2.  State all values of $a$ for which $p$ is not continuous at $a\text{.}$
+-   (b) State all values of $a$ for which $p$ is not continuous at $a\text{.}$
     
-3.  State all values of $a$ for which $p$ is not differentiable at $x = a\text{.}$
+-   (c) State all values of $a$ for which $p$ is not differentiable at $x = a\text{.}$
     
-4.  On the axes provided in Figure 1.7.6, sketch an accurate graph of $y = p'(x)\text{.}$
+-   (d) On the axes provided in Figure 1.7.6, sketch an accurate graph of $y = p'(x)\text{.}$
     
 
 ### 8.
 
 For each of the following prompts, give an example of a function that satisfies the stated criteria. A formula or a graph, with reasoning, is sufficient for each. If no such example is possible, explain why.
 
-1.  A function $f$ that is continuous at $a = 2$ but not differentiable at $a = 2\text{.}$
+-   (a) A function $f$ that is continuous at $a = 2$ but not differentiable at $a = 2\text{.}$
     
-2.  A function $g$ that is differentiable at $a = 3$ but does not have a limit at $a=3\text{.}$
+-   (b) A function $g$ that is differentiable at $a = 3$ but does not have a limit at $a=3\text{.}$
     
-3.  A function $h$ that has a limit at $a = -2\text{,}$ is defined at $a = -2\text{,}$ but is not continuous at $a = -2\text{.}$
+-   (c) A function $h$ that has a limit at $a = -2\text{,}$ is defined at $a = -2\text{,}$ but is not continuous at $a = -2\text{.}$
     
-4.  A function $p$ that satisfies all of the following:
+-   (d) A function $p$ that satisfies all of the following:
     
     -   $p(-1) = 3$ and $\lim_{x \to -1} p(x) = 2$
         
@@ -502,13 +502,13 @@ For each of the following prompts, give an example of a function that satisfies 
 
 Let $h(x)$ be a function whose derivative $y= h'(x)$ is given by the graph on the right in Figure 1.7.7.
 
-1.  Based on the graph of $y = h'(x)\text{,}$ what can you say about the behavior of the function $y = h(x)\text{?}$
+-   (a) Based on the graph of $y = h'(x)\text{,}$ what can you say about the behavior of the function $y = h(x)\text{?}$
     
-2.  At which values of $x$ is $y = h'(x)$ not defined? What behavior does this lead you to expect to see in the graph of $y=h(x)\text{?}$
+-   (b) At which values of $x$ is $y = h'(x)$ not defined? What behavior does this lead you to expect to see in the graph of $y=h(x)\text{?}$
     
-3.  Is it possible for $y = h(x)$ to have points where $h$ is not continuous? Explain your answer.
+-   (c) Is it possible for $y = h(x)$ to have points where $h$ is not continuous? Explain your answer.
     
-4.  On the axes provided at left, sketch at least two distinct graphs that are possible functions $y = h(x)$ that each have a derivative $y = h'(x)$ that matches the provided graph at right. Explain why there are multiple possibilities for $y = h(x)\text{.}$
+-   (d) On the axes provided at left, sketch at least two distinct graphs that are possible functions $y = h(x)$ that each have a derivative $y = h'(x)$ that matches the provided graph at right. Explain why there are multiple possibilities for $y = h(x)\text{.}$
     
 
 ![described in detail following the image](https://activecalculus.org/single2e/external/images/1_7_Ez3.svg)
@@ -523,14 +523,14 @@ Figure 1.7.7. Axes for plotting $y = h(x)$ and, at right, the graph of $y = h'(x
 
 Consider the function $g(x) = \sqrt{|x|}\text{.}$
 
-1.  Use a graph to explain visually why $g$ is not differentiable at $x = 0\text{.}$
+-   (a) Use a graph to explain visually why $g$ is not differentiable at $x = 0\text{.}$
     
-2.  Use the limit definition of the derivative to show that
+-   (b) Use the limit definition of the derivative to show that
     
     $$
     g'(0) = \lim_{h \to 0} \frac{\sqrt{|h|}}{h}\text{.}
     $$
     
-3.  Investigate the value of $g'(0)$ by estimating the limit in (b) using small positive and negative values of $h\text{.}$ For instance, you might compute $\frac{\sqrt{|-0.01|}}{0.01}\text{.}$ Be sure to use several different values of $h$ (both positive and negative), including ones closer to 0 than 0.01. What do your results tell you about $g'(0)\text{?}$
+-   (c) Investigate the value of $g'(0)$ by estimating the limit in (b) using small positive and negative values of $h\text{.}$ For instance, you might compute $\frac{\sqrt{|-0.01|}}{0.01}\text{.}$ Be sure to use several different values of $h$ (both positive and negative), including ones closer to 0 than 0.01. What do your results tell you about $g'(0)\text{?}$
     
-4.  Use your graph in (a) to sketch an approximate graph of $y = g'(x)\text{.}$
+-   (d) Use your graph in (a) to sketch an approximate graph of $y = g'(x)\text{.}$

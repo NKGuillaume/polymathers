@@ -389,13 +389,13 @@ _Interactive exercise omitted; see the original section._
 
 A certain function $y=p(x)$ has its local linearization at $a = 3$ given by $L(x) = -2x + 5\text{.}$
 
-1.  What are the values of $p(3)$ and $p'(3)\text{?}$ Why?
+-   (a) What are the values of $p(3)$ and $p'(3)\text{?}$ Why?
     
-2.  Estimate the value of $p(2.79)\text{.}$
+-   (b) Estimate the value of $p(2.79)\text{.}$
     
-3.  Suppose that $p''(3) = 0$ and you know that $p''(x) \lt 0$ for $x \lt 3\text{.}$ Is your estimate in (b) too large or too small?
+-   (c) Suppose that $p''(3) = 0$ and you know that $p''(x) \lt 0$ for $x \lt 3\text{.}$ Is your estimate in (b) too large or too small?
     
-4.  Suppose that $p''(x) \gt 0$ for $x \gt 3\text{.}$ Use this fact and the additional information above to sketch an accurate graph of $y = p(x)$ near $x = 3\text{.}$ Include a sketch of $y = L(x)$ in your work.
+-   (d) Suppose that $p''(x) \gt 0$ for $x \gt 3\text{.}$ Use this fact and the additional information above to sketch an accurate graph of $y = p(x)$ near $x = 3\text{.}$ Include a sketch of $y = L(x)$ in your work.
     
 
 ### 8.
@@ -408,32 +408,32 @@ Table 1.8.6. Temperature data for the potato.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | $F(t)$ | $65$ | $94.7$ | $141.7$ | $167.6$ | $182.4$ | $197.9$ | $209.3$ |
 
-1.  Use a central difference to estimate $F'(30)\text{.}$ Use this estimate as needed in subsequent questions.
+-   (a) Use a central difference to estimate $F'(30)\text{.}$ Use this estimate as needed in subsequent questions.
     
-2.  Find the local linearization $y = L(t)$ to the function $y = F(t)$ at the point where $a = 30\text{.}$
+-   (b) Find the local linearization $y = L(t)$ to the function $y = F(t)$ at the point where $a = 30\text{.}$
     
-3.  Determine an estimate for $F(33)$ by employing the local linearization.
+-   (c) Determine an estimate for $F(33)$ by employing the local linearization.
     
-4.  Do you think your estimate in (c) is too large or too small? Why?
+-   (d) Do you think your estimate in (c) is too large or too small? Why?
     
 
 ### 9.
 
 An object moving along a straight line path has a differentiable position function $y = s(t)\text{;}$ $s(t)$ measures the object’s position relative to the origin at time $t\text{.}$ It is known that at time $t = 9$ seconds, the object’s position is $s(9) = 4$ feet (i.e., 4 feet to the right of the origin). Furthermore, the object’s instantaneous velocity at $t = 9$ is $-1.2$ feet per second, and its acceleration at the same instant is $0.08$ feet per second per second.
 
-1.  Use local linearity to estimate the position of the object at $t = 9.34\text{.}$
+-   (a) Use local linearity to estimate the position of the object at $t = 9.34\text{.}$
     
-2.  Is your estimate likely too large or too small? Why?
+-   (b) Is your estimate likely too large or too small? Why?
     
-3.  In everyday language, describe the behavior of the moving object at $t = 9\text{.}$ Is it moving toward the origin or away from it? Is its velocity increasing or decreasing?
+-   (c) In everyday language, describe the behavior of the moving object at $t = 9\text{.}$ Is it moving toward the origin or away from it? Is its velocity increasing or decreasing?
     
 
 ### 10.
 
 For a certain function $f\text{,}$ its derivative is known to be $f'(x) = (x-1)e^{-x^2}\text{.}$ Note that you do not know a formula for $y = f(x)\text{.}$
 
-1.  At what $x$\-value(s) is $f'(x) = 0\text{?}$ Justify your answer algebraically, but include a graph of $f'$ to support your conclusion.
+-   (a) At what $x$\-value(s) is $f'(x) = 0\text{?}$ Justify your answer algebraically, but include a graph of $f'$ to support your conclusion.
     
-2.  Reasoning graphically, for what intervals of $x$\-values is $f''(x) \gt 0\text{?}$ What does this tell you about the behavior of the original function $f\text{?}$ Explain.
+-   (b) Reasoning graphically, for what intervals of $x$\-values is $f''(x) \gt 0\text{?}$ What does this tell you about the behavior of the original function $f\text{?}$ Explain.
     
-3.  Assuming that $f(2) = -3\text{,}$ estimate the value of $f(1.88)$ by finding and using the tangent line approximation to $f$ at $x=2\text{.}$ Is your estimate larger or smaller than the true value of $f(1.88)\text{?}$ Justify your answer.
+-   (c) Assuming that $f(2) = -3\text{,}$ estimate the value of $f(1.88)$ by finding and using the tangent line approximation to $f$ at $x=2\text{.}$ Is your estimate larger or smaller than the true value of $f(1.88)\text{?}$ Justify your answer.

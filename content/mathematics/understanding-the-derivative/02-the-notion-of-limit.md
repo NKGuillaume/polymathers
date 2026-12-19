@@ -89,7 +89,9 @@ exercises:
         description: Uses values on both sides of 0 (such as 0.1, 0.01, -0.01, -0.1) that point to about 0.5.
       - criterion: Algebra
         weight: 0.5
-        description: Multiplies by the conjugate and cancels x to get 1/(sqrt(x+1) + 1).
+        description: >-
+          Uses valid algebra, such as multiplying by the conjugate sqrt(x+1) + 1 or substituting u = sqrt(x+1),
+          to rewrite the quotient for x not equal to 0 as 1/(sqrt(x+1) + 1), or as 1/(u + 1).
       - criterion: Exact value
         weight: 0.25
         description: Concludes the limit is 1/2.
@@ -98,6 +100,8 @@ exercises:
       $0.501$ and $x = -0.1$ about $0.513$. Exactly, multiply by the conjugate:
       $\frac{\sqrt{x+1} - 1}{x} \cdot \frac{\sqrt{x+1} + 1}{\sqrt{x+1} + 1} = \frac{x}{x(\sqrt{x+1} + 1)} = \frac{1}{\sqrt{x+1} + 1}$
       for $x \ne 0$, which approaches $\frac{1}{1 + 1} = \frac{1}{2}$ as $x \to 0$. The limit is $\frac{1}{2}$.
+      (Substituting $u = \sqrt{x+1}$, so $x = u^2 - 1$ and $u \to 1$, works too: the quotient is
+      $\frac{u - 1}{u^2 - 1} = \frac{1}{u + 1}$, which approaches $\frac{1}{2}$.)
     difficulty: 4
 ---
 
@@ -204,9 +208,9 @@ The first approach produces only an approximation of the value of the limit, whi
 
 For each of the following functions, we’d like to know whether or not the function has a limit at the stated $a$\-values. Use both numerical and algebraic approaches to investigate and, if possible, estimate or determine the value of the limit. Compare the results with a careful graph of the function on an interval containing the points of interest.
 
-1.  $f(x) = \frac{4-x^2}{x+2}\text{;}$ $a = -1\text{,}$ $a = -2$
+-   (a) $f(x) = \frac{4-x^2}{x+2}\text{;}$ $a = -1\text{,}$ $a = -2$
     
-2.  $g(x) = \sin\left(\frac{\pi}{x}\right)\text{;}$ $a = 3\text{,}$ $a = 0$
+-   (b) $g(x) = \sin\left(\frac{\pi}{x}\right)\text{;}$ $a = 3\text{,}$ $a = 0$
     
 
 **Solution.**
@@ -313,10 +317,12 @@ As $x \to 0\text{,}$ we observe that $\frac{\pi}{x}$ does not behave in an eleme
 How do we reconcile the graph with the righthand table above, which seems to suggest that the limit of $g$ as $x$ approaches $0$ may in fact be $0\text{?}$ The data misleads us because of the special nature of the sequence of input values $\{0.1, 0.01, 0.001, \ldots\}\text{.}$ When we evaluate $g(10^{-k})\text{,}$ we get $g(10^{-k}) = \sin\left(\frac{\pi}{10^{-k}}\right) = \sin(10^k \pi) = 0$ for each positive integer value of $k\text{.}$ But if we take a different sequence of values approaching zero, say $\{0.3, 0.03, 0.003, \ldots\}\text{,}$ then we find that
 
 $$
-g(3 \cdot 10^{-k}) = \sin\left(\frac{\pi}{3 \cdot 10^{-k}}\right) = \sin\left(\frac{10^k \pi}{3}\right) = \frac{\sqrt{3}}{2} \approx 0.866025\text{.}
+g(3 \cdot 10^{-k}) = \sin\left(\frac{\pi}{3 \cdot 10^{-k}}\right) = \sin\left(\frac{10^k \pi}{3}\right) = -\frac{\sqrt{3}}{2} \approx -0.866025\text{.}
 $$
 
-That sequence of function values suggests that the value of the limit is $\frac{\sqrt{3}}{2}\text{.}$ Clearly the function cannot have two different values for the limit, so $g$ has no limit as $x \to 0\text{.}$
+That sequence of function values suggests that the value of the limit is $-\frac{\sqrt{3}}{2}\text{.}$ Clearly the function cannot have two different values for the limit, so $g$ has no limit as $x \to 0\text{.}$
+
+_Polymathers correction: the original reads "$\sin\left(\frac{10^k \pi}{3}\right) = \frac{\sqrt{3}}{2} \approx 0.866025$" and "the value of the limit is $\frac{\sqrt{3}}{2}$"._
 
 An important lesson to take from Example 1.2.4 is that tables can be misleading when determining the value of a limit. While a table of values is useful for investigating the possible value of a limit, we should also use other tools to confirm the value.
 
@@ -414,34 +420,34 @@ _Interactive exercise omitted; see the original section._
 
 Consider the function whose formula is $f(x) = \frac{16-x^4}{x^2-4}\text{.}$
 
-1.  What is the domain of $f\text{?}$
+-   (a) What is the domain of $f\text{?}$
     
-2.  Use a sequence of values of $x$ near $a = 2$ to estimate the value of $\lim_{x \to 2} f(x)\text{,}$ if you think the limit exists. If you think the limit doesn’t exist, explain why.
+-   (b) Use a sequence of values of $x$ near $a = 2$ to estimate the value of $\lim_{x \to 2} f(x)\text{,}$ if you think the limit exists. If you think the limit doesn’t exist, explain why.
     
-3.  Use algebra to simplify the expression $\frac{16-x^4}{x^2-4}$ and hence work to evaluate $\lim_{x \to 2} f(x)$ exactly, if it exists, or to explain how your work shows the limit fails to exist. Discuss how your findings compare to your results in (b).
+-   (c) Use algebra to simplify the expression $\frac{16-x^4}{x^2-4}$ and hence work to evaluate $\lim_{x \to 2} f(x)$ exactly, if it exists, or to explain how your work shows the limit fails to exist. Discuss how your findings compare to your results in (b).
     
-4.  True or false: $f(2) = -8\text{.}$ Why?
+-   (d) True or false: $f(2) = -8\text{.}$ Why?
     
-5.  True or false: $\frac{16-x^4}{x^2-4} = -4-x^2\text{.}$ Why? How is this equality connected to your work above with the function $f\text{?}$
+-   (e) True or false: $\frac{16-x^4}{x^2-4} = -4-x^2\text{.}$ Why? How is this equality connected to your work above with the function $f\text{?}$
     
-6.  Based on all of your work above, construct an accurate, labeled graph of $y = f(x)$ on the interval $[1,3]\text{,}$ and write a sentence that explains what you now know about $\lim_{x \to 2} \frac{16-x^4}{x^2-4}\text{.}$
+-   (f) Based on all of your work above, construct an accurate, labeled graph of $y = f(x)$ on the interval $[1,3]\text{,}$ and write a sentence that explains what you now know about $\lim_{x \to 2} \frac{16-x^4}{x^2-4}\text{.}$
     
 
 ### 9.
 
 Let $g(x) = -\frac{|x+3|}{x+3}\text{.}$
 
-1.  What is the domain of $g\text{?}$
+-   (a) What is the domain of $g\text{?}$
     
-2.  Use a sequence of values near $a = -3$ to estimate the value of $\lim_{x \to -3} g(x)\text{,}$ if you think the limit exists. If you think the limit doesn’t exist, explain why.
+-   (b) Use a sequence of values near $a = -3$ to estimate the value of $\lim_{x \to -3} g(x)\text{,}$ if you think the limit exists. If you think the limit doesn’t exist, explain why.
     
-3.  Use algebra to simplify the expression $\frac{|x+3|}{x+3}$ and hence work to evaluate $\lim_{x \to -3} g(x)$ exactly, if it exists, or to explain how your work shows the limit fails to exist. Discuss how your findings compare to your results in (b). (Hint: $|a| = a$ whenever $a \ge 0\text{,}$ but $|a| = -a$ whenever $a \lt 0\text{.}$)
+-   (c) Use algebra to simplify the expression $\frac{|x+3|}{x+3}$ and hence work to evaluate $\lim_{x \to -3} g(x)$ exactly, if it exists, or to explain how your work shows the limit fails to exist. Discuss how your findings compare to your results in (b). (Hint: $|a| = a$ whenever $a \ge 0\text{,}$ but $|a| = -a$ whenever $a \lt 0\text{.}$)
     
-4.  True or false: $g(-3) = -1\text{.}$ Why?
+-   (d) True or false: $g(-3) = -1\text{.}$ Why?
     
-5.  True or false: $-\frac{|x+3|}{x+3} = -1\text{.}$ Why? How is this equality connected to your work above with the function $g\text{?}$
+-   (e) True or false: $-\frac{|x+3|}{x+3} = -1\text{.}$ Why? How is this equality connected to your work above with the function $g\text{?}$
     
-6.  Based on all of your work above, construct an accurate, labeled graph of $y = g(x)$ on the interval $[-4,-2]\text{,}$ and write a sentence that explains what you now know about $\lim_{x \to -3} g(x)\text{.}$
+-   (f) Based on all of your work above, construct an accurate, labeled graph of $y = g(x)$ on the interval $[-4,-2]\text{,}$ and write a sentence that explains what you now know about $\lim_{x \to -3} g(x)\text{.}$
     
 
 ### 10.
@@ -454,7 +460,7 @@ _Image description:_ Two identical sets of blank coordinate axes. On each, $x$ r
 
 Figure 1.2.11. Axes for plotting $y = f(x)$ in (a) and $y = g(x)$ in (b).
 
-1.  $y = f(x)$ such that
+-   (a) $y = f(x)$ such that
     
     -   $f(-2) = 2$ and $\lim_{x \to -2} f(x) = 1$
         
@@ -465,7 +471,7 @@ Figure 1.2.11. Axes for plotting $y = f(x)$ in (a) and $y = g(x)$ in (b).
     -   $f(2) = 1$ and $\lim_{x \to 2} f(x)$ does not exist.
         
     
-2.  $y = g(x)$ such that
+-   (b) $y = g(x)$ such that
     
     -   $g(-2) = 3\text{,}$ $g(-1) = -1\text{,}$ $g(1) = -2\text{,}$ and $g(2) = 3$
         
@@ -479,8 +485,8 @@ Figure 1.2.11. Axes for plotting $y = f(x)$ in (a) and $y = g(x)$ in (b).
 
 A bungee jumper dives from a tower at time $t=0\text{.}$ Her height $s$ in feet at time $t$ in seconds is given by $s(t) = 100\cos(0.75t) \cdot e^{-0.2t}+100\text{.}$
 
-1.  Write an expression for the average velocity of the bungee jumper on the interval $[1,1+h]\text{.}$
+-   (a) Write an expression for the average velocity of the bungee jumper on the interval $[1,1+h]\text{.}$
     
-2.  Use computing technology to estimate the value of the limit as $h \to 0$ of the quantity you found in (a).
+-   (b) Use computing technology to estimate the value of the limit as $h \to 0$ of the quantity you found in (a).
     
-3.  What is the meaning of the value of the limit in (b)? What are its units?
+-   (c) What is the meaning of the value of the limit in (b)? What are its units?

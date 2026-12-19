@@ -126,6 +126,18 @@ describe("splitBook", () => {
     expect(p.markdown).toContain("click [ok](https://activecalculus.org/single2e/page.html) pic");
   });
 
+  it("keeps the book's (a), (b) list letters, which the text refers back to", () => {
+    const [p] = splitBook(
+      one(`<ol class="lower-alpha ol-marker-1"><li><p>first</p></li><li><p>second</p>
+           <ol class="upper-alpha ol-marker-2"><li><p>inner</p></li></ol></li></ol>
+           <ol class="decimal ol-marker-3"><li><p>step</p></li></ol><p>Conditions (a) and (b).</p>`),
+      "section",
+    );
+    for (const line of [/^-   \(a\) first$/m, /^-   \(b\) second$/m, /^ {4}-   \(A\) inner$/m, /^1\. {2}step$/m])
+      expect(p.markdown).toMatch(line);
+    expect(p.markdown).not.toMatch(/^\s*\d\.\s+(first|second|inner)/m);
+  });
+
   it("rejects a subsection codenumber that is not N.N.N", () => {
     expect(() => splitBook(one("<p>x</p>", "1.1.1 --&gt;&lt;img src=x onerror=alert(1)&gt;&lt;!--"), "section")).toThrow(/codenumber/);
   });

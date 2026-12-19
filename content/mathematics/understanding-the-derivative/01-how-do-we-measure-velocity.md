@@ -37,7 +37,8 @@ exercises:
     prompt: >-
       For the same ball, $s(t) = 64 - 16(t-1)^2$, find the most simplified expression you can for the average
       velocity on the interval $[2, 2+h]$, where $h \ne 0$. Use it to compute the average velocity on $[1.5, 2]$
-      and to estimate the instantaneous velocity at $t = 2$. (Activity 1.1.4)
+      and to estimate the instantaneous velocity at $t = 2$. Include units, and say what the sign of the
+      instantaneous velocity tells you about the ball. (Activity 1.1.4)
     rubric:
       - criterion: Expression
         weight: 0.4
@@ -47,7 +48,7 @@ exercises:
         description: Uses h = -0.5 (or the two positions) to get -24 feet per second.
       - criterion: Instantaneous velocity
         weight: 0.4
-        description: Lets h get close to 0 to estimate -32 feet per second, and says the ball is falling.
+        description: Lets h get close to 0 to estimate -32 feet per second, and says the negative sign means the ball is falling.
     reference_answer: >-
       $s(2+h) = 64 - 16(1+h)^2 = 48 - 32h - 16h^2$ and $s(2) = 48$, so
       $AV_{[2,2+h]} = \frac{s(2+h) - s(2)}{h} = \frac{-32h - 16h^2}{h} = -32 - 16h$. The interval $[1.5, 2]$ has
@@ -237,16 +238,16 @@ To find the instantaneous velocity at $t = a\text{,}$ we investigate what happen
 
 The position function for a falling ball is given by $s(t) = 16 - 16t^2$ (where $s$ is measured in feet and $t$ in seconds).
 
-1.  Find an expression for the average velocity of the ball on a time interval of the form $[0.5, 0.5+h]$ where $-0.5 \lt h \lt 0.5$ and $h \ne 0\text{.}$
+-   (a) Find an expression for the average velocity of the ball on a time interval of the form $[0.5, 0.5+h]$ where $-0.5 \lt h \lt 0.5$ and $h \ne 0\text{.}$
     
-2.  Use this expression to compute the average velocity on $[0.5,0.75]$ and $[0.4,0.5]\text{.}$
+-   (b) Use this expression to compute the average velocity on $[0.5,0.75]$ and $[0.4,0.5]\text{.}$
     
-3.  Make a conjecture about the instantaneous velocity at $t = 0.5\text{.}$
+-   (c) Make a conjecture about the instantaneous velocity at $t = 0.5\text{.}$
     
 
 **Solution.**
 
-1.  We make the assumptions that $-0.5 \lt h \lt 0.5$ and $h \ne 0$ because $h$ cannot be zero (otherwise there is no interval on which to compute average velocity) and because the function only makes sense on the time interval $0 \le t \le 1\text{,}$ as this is the duration of time during which the ball is falling. We want to compute and simplify
+-   (a) We make the assumptions that $-0.5 \lt h \lt 0.5$ and $h \ne 0$ because $h$ cannot be zero (otherwise there is no interval on which to compute average velocity) and because the function only makes sense on the time interval $0 \le t \le 1\text{,}$ as this is the duration of time during which the ball is falling. We want to compute and simplify
     
     $$
     AV_{[0.5, 0.5+h]} = \frac{s(0.5+h) - s(0.5)}{(0.5+h) - 0.5}\text{.}
@@ -277,13 +278,13 @@ The position function for a falling ball is given by $s(t) = 16 - 16t^2$ (where 
     AV_{[0.5, 0.5+h]} = -16 - 16h\text{.}
     $$
     
-2.  From this expression we can compute the average for any small positive or negative value of $h\text{.}$ For instance, to obtain the average velocity on $[0.5,0.75]\text{,}$ we let $h = 0.25\text{,}$ and the average velocity is $AV_{[0.5, 0.75]} = -16 - 16(0.25) = -20$ ft/sec. To get the average velocity on $[0.4, 0.5]\text{,}$ we let $h = -0.1\text{,}$ and compute the average velocity as
+-   (b) From this expression we can compute the average for any small positive or negative value of $h\text{.}$ For instance, to obtain the average velocity on $[0.5,0.75]\text{,}$ we let $h = 0.25\text{,}$ and the average velocity is $AV_{[0.5, 0.75]} = -16 - 16(0.25) = -20$ ft/sec. To get the average velocity on $[0.4, 0.5]\text{,}$ we let $h = -0.1\text{,}$ and compute the average velocity as
     
     $$
     AV_{[0.4, 0.5]} = -16 - 16(-0.1) = -14.4\ \text{ft/sec}\text{.}
     $$
     
-3.  We can even explore what happens to $AV_{[0.5, 0.5+h]} = -16 - 16h$ as $h$ gets closer and closer to zero. As $h$ approaches zero, $-16h$ will also approach zero, so it appears that the instantaneous velocity of the ball at $t = 0.5$ should be $-16$ ft/sec.
+-   (c) We can even explore what happens to $AV_{[0.5, 0.5+h]} = -16 - 16h$ as $h$ gets closer and closer to zero. As $h$ approaches zero, $-16h$ will also approach zero, so it appears that the instantaneous velocity of the ball at $t = 0.5$ should be $-16$ ft/sec.
 
 #### Activity 1.1.4.
 
@@ -328,22 +329,22 @@ _Image description:_ The function $s(t) = 100\cos(0.75t) \cdot e^{-0.2t}+100$ is
 
 Figure 1.1.3. A bungee jumper’s height function.
 
-1.  What is the change in vertical position of the bungee jumper between $t=0$ and $t=15\text{?}$
+-   (a) What is the change in vertical position of the bungee jumper between $t=0$ and $t=15\text{?}$
     
-2.  Estimate the jumper’s average velocity on each of the following time intervals: $[0,15]\text{,}$ $[0,2]\text{,}$ $[1,6]\text{,}$ and $[8,10]\text{.}$ Include units on your answers.
+-   (b) Estimate the jumper’s average velocity on each of the following time intervals: $[0,15]\text{,}$ $[0,2]\text{,}$ $[1,6]\text{,}$ and $[8,10]\text{.}$ Include units on your answers.
     
-3.  On what time interval(s) do you think the bungee jumper achieves her greatest average velocity? Why?
+-   (c) On what time interval(s) do you think the bungee jumper achieves her greatest average velocity? Why?
     
-4.  Estimate the jumper’s instantaneous velocity at $t=5\text{.}$ Show your work and explain your reasoning, and include units on your answer.
+-   (d) Estimate the jumper’s instantaneous velocity at $t=5\text{.}$ Show your work and explain your reasoning, and include units on your answer.
     
-5.  Among the average and instantaneous velocities you computed in earlier questions, which are positive and which are negative? What does negative velocity indicate?
+-   (e) Among the average and instantaneous velocities you computed in earlier questions, which are positive and which are negative? What does negative velocity indicate?
     
 
 ### 10.
 
 A diver leaps from a 3 meter springboard. Their feet leave the board at time $t=0\text{,}$ they reaches a maximum height of 4.5 m at $t = 1.1$ seconds, and enter the water at $t = 2.45\text{.}$ Once in the water, the diver coasts to the bottom of the pool (depth 3.5 m), touches bottom at $t=7\text{,}$ rests for one second, and then pushes off the bottom. From there they coast to the surface, and take a breath at $t=13\text{.}$
 
-1.  Let $s(t)$ denote the function that gives the height of the diver’s feet (in meters) above the water at time $t\text{.}$ (Note that the “height” of the bottom of the pool is $-3.5$ meters.) Sketch a carefully labeled graph of $s(t)$ on the provided axes in Figure 1.1.4. Include scale and units on the vertical axis. Be as detailed as possible.
+-   (a) Let $s(t)$ denote the function that gives the height of the diver’s feet (in meters) above the water at time $t\text{.}$ (Note that the “height” of the bottom of the pool is $-3.5$ meters.) Sketch a carefully labeled graph of $s(t)$ on the provided axes in Figure 1.1.4. Include scale and units on the vertical axis. Be as detailed as possible.
     
     ![described in detail following the image](https://activecalculus.org/single2e/external/images/1_1_Ez2a.svg)
     
@@ -357,22 +358,22 @@ A diver leaps from a 3 meter springboard. Their feet leave the board at time $t=
     
     Figure 1.1.5. Axes for plotting $v(t)$ in part (c).
     
-2.  Based on your graph in (a), what is the average velocity of the diver between $t = 2.45$ and $t=7\text{?}$ Is their average velocity the same on every time interval within $[2.45,7]\text{?}$
+-   (b) Based on your graph in (a), what is the average velocity of the diver between $t = 2.45$ and $t=7\text{?}$ Is their average velocity the same on every time interval within $[2.45,7]\text{?}$
     
-3.  Let the function $v(t)$ represent the _instantaneous vertical velocity_ of the diver at time $t$ (i.e. the rate at which the height function $s(t)$ is changing; note that velocity in the upward direction is positive, while the velocity of a falling object is negative). Based on your understanding of the diver’s behavior, as well as your graph of the position function, sketch a carefully labeled graph of $v(t)$ on the axes provided in Figure 1.1.5. Include scale and units on the vertical axis. Write several sentences that explain how you constructed your graph, discussing when you expect $v(t)$ to be zero, positive, negative, relatively large, and relatively small.
+-   (c) Let the function $v(t)$ represent the _instantaneous vertical velocity_ of the diver at time $t$ (i.e. the rate at which the height function $s(t)$ is changing; note that velocity in the upward direction is positive, while the velocity of a falling object is negative). Based on your understanding of the diver’s behavior, as well as your graph of the position function, sketch a carefully labeled graph of $v(t)$ on the axes provided in Figure 1.1.5. Include scale and units on the vertical axis. Write several sentences that explain how you constructed your graph, discussing when you expect $v(t)$ to be zero, positive, negative, relatively large, and relatively small.
     
-4.  Is there a connection between the two graphs that you can describe? What can you say about the velocity graph when the height function is increasing? decreasing? Make as many observations as you can.
+-   (d) Is there a connection between the two graphs that you can describe? What can you say about the velocity graph when the height function is increasing? decreasing? Make as many observations as you can.
     
 
 ### 11.
 
 According to the U.S. census, the population of the city of Grand Rapids, MI, was 181,843 in 1980; 189,126 in 1990; and 197,800 in 2000.
 
-1.  Between 1980 and 2000, by how many people did the population of Grand Rapids grow?
+-   (a) Between 1980 and 2000, by how many people did the population of Grand Rapids grow?
     
-2.  In an average year between 1980 and 2000, by how many people did the population of Grand Rapids grow?
+-   (b) In an average year between 1980 and 2000, by how many people did the population of Grand Rapids grow?
     
-3.  Just like we can find the average velocity of a moving body by computing change in position over change in time, we can compute the average rate of change of any function $f\text{.}$ In particular, the _average rate of change_ of a function $f$ over an interval $[a,b]$ is the quotient
+-   (c) Just like we can find the average velocity of a moving body by computing change in position over change in time, we can compute the average rate of change of any function $f\text{.}$ In particular, the _average rate of change_ of a function $f$ over an interval $[a,b]$ is the quotient
     
     $$
     \frac{f(b)-f(a)}{b-a}\text{.}
@@ -380,9 +381,9 @@ According to the U.S. census, the population of the city of Grand Rapids, MI, wa
     
     What does the quantity $\frac{f(b)-f(a)}{b-a}$ measure on the graph of $y = f(x)$ over the interval $[a,b]\text{?}$
     
-4.  Let $P(t)$ represent the population of Grand Rapids at time $t\text{,}$ where $t$ is measured in years from January 1, 1980. What is the average rate of change of $P$ on the interval $t = 0$ to $t = 20\text{?}$ What are the units on this quantity?
+-   (d) Let $P(t)$ represent the population of Grand Rapids at time $t\text{,}$ where $t$ is measured in years from January 1, 1980. What is the average rate of change of $P$ on the interval $t = 0$ to $t = 20\text{?}$ What are the units on this quantity?
     
-5.  If we assume the population of Grand Rapids is growing at a rate of approximately 4% per decade, we can model the population function with the formula
+-   (e) If we assume the population of Grand Rapids is growing at a rate of approximately 4% per decade, we can model the population function with the formula
     
     $$
     P(t) = 181843 (1.04)^{t/10}\text{.}
@@ -390,4 +391,4 @@ According to the U.S. census, the population of the city of Grand Rapids, MI, wa
     
     Use this formula to compute the average rate of change of the population on the intervals $[5,10]\text{,}$ $[5,9]\text{,}$ $[5,8]\text{,}$ $[5,7]\text{,}$ and $[5,6]\text{.}$
     
-6.  How fast do you think the population of Grand Rapids was changing on January 1, 1985? Said differently, at what rate do you think people were being added to the population of Grand Rapids as of January 1, 1985? How many additional people should the city have expected in the following year? Why?
+-   (f) How fast do you think the population of Grand Rapids was changing on January 1, 1985? Said differently, at what rate do you think people were being added to the population of Grand Rapids as of January 1, 1985? How many additional people should the city have expected in the following year? Why?

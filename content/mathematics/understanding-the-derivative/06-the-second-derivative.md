@@ -61,9 +61,10 @@ exercises:
     dimension: comprehension
     prompt: >-
       For a position function $s$ with velocity $v = s'$ and acceleration $a = v' = s''$, complete each sentence
-      with one of increasing, decreasing, constant, concave up, concave down or linear. (1) Where $v$ is positive,
-      $s$ is … (2) Where $a$ is positive, $v$ is … (3) Where $a$ is positive, $s$ is … (4) Where $a$ is negative,
-      $s$ is … (5) Where $a$ is zero, $s$ is … (Activity 1.6.2)
+      with one of increasing, decreasing, constant, concave up, concave down or linear. (1) On an interval where
+      $v$ is positive, $s$ is … (2) On an interval where $a$ is positive, $v$ is … (3) On an interval where $a$
+      is positive, $s$ is … (4) On an interval where $a$ is negative, $s$ is … (5) On an interval where $a$ is
+      zero, $s$ is … (Activity 1.6.2)
     rubric:
       - criterion: Sentences 1 and 2
         weight: 0.3
@@ -73,7 +74,7 @@ exercises:
         description: Concave up and concave down.
       - criterion: Sentence 5
         weight: 0.3
-        description: Linear, because the velocity is constant there.
+        description: Linear. (A reason, such as constant velocity, is welcome but not required.)
     reference_answer: >-
       (1) increasing; (2) increasing; (3) concave up; (4) concave down; (5) linear, because the velocity is
       constant there, so the graph of $s$ is a straight line on that interval.
@@ -111,8 +112,8 @@ exercises:
     prompt: >-
       A car's position $s(t)$ on a straight road is measured in thousands of feet, with $t$ in minutes. Its
       acceleration $a(t)$ is the instantaneous rate of change of its velocity $v(t)$. How is $a(t)$ computed from
-      $v(t)$, and from $s(t)$? What are the units of $a(t)$? What can you say about $s''$ on an interval where
-      $s'$ is increasing? (Activity 1.6.2)
+      $v(t)$, and from $s(t)$? What are the units of $a(t)$? What can you say about the sign of $s''$ on an
+      interval where $s'$ is increasing? (Activity 1.6.2)
     rubric:
       - criterion: From velocity
         weight: 0.25
@@ -125,11 +126,14 @@ exercises:
         description: Thousands of feet per minute per minute.
       - criterion: Sign
         weight: 0.25
-        description: Says s'' is positive (not negative) where s' is increasing, so s is concave up.
+        description: >-
+          Says s'' is positive, or at least nonnegative (s'' >= 0), where s' is increasing. Either earns full
+          credit. Mentioning that s is concave up is optional.
     reference_answer: >-
       $a(t) = v'(t)$, and since $v(t) = s'(t)$, $a(t) = s''(t)$: acceleration is the second derivative of
       position. Its units are thousands of feet per minute per minute. Where $s'$ is increasing, its rate of
-      change $s''$ is positive (at least not negative), so $s$ is concave up there.
+      change $s''$ is nonnegative, $s'' \ge 0$, and usually positive. It can be $0$ at a single point: $s' = t^3$
+      is increasing, yet $s''(0) = 0$.
     difficulty: 2
 ---
 
@@ -346,7 +350,9 @@ Table 1.6.10. Select approximate values of $F'(t)\text{.}$
 
 | $t$ | $0$ | $10$ | $20$ | $30$ | $40$ | $50$ | $60$ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| $F'(t)$ | NA | $3.805$ | $3.645$ | $2.065$ | $1.515$ | $1.35$ | NA |
+| $F'(t)$ | NA | $3.835$ | $3.645$ | $2.035$ | $1.515$ | $1.35$ | NA |
+
+_Polymathers correction: the original reads "$3.805$" for $F'(10)$ and "$2.065$" for $F'(30)$._
 
 In Activity 1.5.3, we used this data to compute approximations to $F'(20)$ and $F'(40)$ using central differences. Those values are provided in Table 1.6.10, along with several others computed in the same way.
 
@@ -411,13 +417,13 @@ _Interactive exercise omitted; see the original section._
 
 Suppose that $y = f(x)$ is a twice-differentiable function such that $f''$ is continuous for which the following information is known: $f(2) = -3\text{,}$ $f'(2) = 1.5\text{,}$ $f''(2) = -0.25\text{.}$
 
-1.  Is $f$ increasing or decreasing near $x = 2\text{?}$ Is $f$ concave up or concave down near $x = 2\text{?}$
+-   (a) Is $f$ increasing or decreasing near $x = 2\text{?}$ Is $f$ concave up or concave down near $x = 2\text{?}$
     
-2.  Do you expect $f(2.1)$ to be greater than $-3\text{,}$ equal to $-3\text{,}$ or less than $-3\text{?}$ Why?
+-   (b) Do you expect $f(2.1)$ to be greater than $-3\text{,}$ equal to $-3\text{,}$ or less than $-3\text{?}$ Why?
     
-3.  Do you expect $f'(2.1)$ to be greater than $1.5\text{,}$ equal to $1.5\text{,}$ or less than $1.5\text{?}$ Why?
+-   (c) Do you expect $f'(2.1)$ to be greater than $1.5\text{,}$ equal to $1.5\text{,}$ or less than $1.5\text{?}$ Why?
     
-4.  Sketch a graph of $y = f(x)$ near $(2,f(2))$ and include a graph of the tangent line.
+-   (d) Sketch a graph of $y = f(x)$ near $(2,f(2))$ and include a graph of the tangent line.
     
 
 ### 11.
@@ -430,13 +436,13 @@ _Image description:_ The graph of $y = g'(x)$ is shown for $-4 \lt x \lt 4$ and 
 
 Figure 1.6.11. The graph of $y = g'(x)\text{.}$
 
-1.  What is the approximate slope of the tangent line to $y = g(x)$ at the point $(2,g(2))\text{?}$
+-   (a) What is the approximate slope of the tangent line to $y = g(x)$ at the point $(2,g(2))\text{?}$
     
-2.  How many real number solutions can there be to the equation $g(x) = 0\text{?}$ Justify your conclusion fully and carefully by explaining what you know about how the graph of $g$ must behave based on the given graph of $g'\text{.}$
+-   (b) How many real number solutions can there be to the equation $g(x) = 0\text{?}$ Justify your conclusion fully and carefully by explaining what you know about how the graph of $g$ must behave based on the given graph of $g'\text{.}$
     
-3.  On the interval $-3 \lt x \lt 3\text{,}$ how many times does the concavity of $g$ change? Why?
+-   (c) On the interval $-3 \lt x \lt 3\text{,}$ how many times does the concavity of $g$ change? Why?
     
-4.  Use the provided graph to estimate the value of $g''(2)\text{.}$
+-   (d) Use the provided graph to estimate the value of $g''(2)\text{.}$
     
 
 ### 12.
@@ -451,23 +457,23 @@ A bungee jumper’s height $h$ (in feet ) at time $t$ (in seconds) is given in p
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $h(t)$ | $81.6$ | $93.7$ | $104.4$ | $112.6$ | $117.7$ | $119.4$ | $118.2$ | $114.8$ | $110.0$ | $104.7$ |
 
-1.  Use the given data to estimate $h'(4.5)\text{,}$ $h'(5)\text{,}$ and $h'(5.5)\text{.}$ At which of these times is the bungee jumper rising most rapidly?
+-   (a) Use the given data to estimate $h'(4.5)\text{,}$ $h'(5)\text{,}$ and $h'(5.5)\text{.}$ At which of these times is the bungee jumper rising most rapidly?
     
-2.  Use the given data and your work in (a) to estimate $h''(5)\text{.}$
+-   (b) Use the given data and your work in (a) to estimate $h''(5)\text{.}$
     
-3.  What physical property of the bungee jumper does the value of $h''(5)$ measure? What are its units?
+-   (c) What physical property of the bungee jumper does the value of $h''(5)$ measure? What are its units?
     
-4.  Based on the data, on what approximate time intervals is the function $y = h(t)$ concave down? What is happening to the velocity of the bungee jumper on these time intervals?
+-   (d) Based on the data, on what approximate time intervals is the function $y = h(t)$ concave down? What is happening to the velocity of the bungee jumper on these time intervals?
     
 
 ### 13.
 
 For each prompt that follows, sketch a possible graph of a function on the interval $-3 \lt x \lt 3$ that satisfies the stated properties.
 
-1.  $y = f(x)$ such that $f$ is increasing on $-3 \lt x \lt 3\text{,}$ concave up on $-3 \lt x \lt 0\text{,}$ and concave down on $0 \lt x \lt 3\text{.}$
+-   (a) $y = f(x)$ such that $f$ is increasing on $-3 \lt x \lt 3\text{,}$ concave up on $-3 \lt x \lt 0\text{,}$ and concave down on $0 \lt x \lt 3\text{.}$
     
-2.  $y = g(x)$ such that $g$ is increasing on $-3 \lt x \lt 3\text{,}$ concave down on $-3 \lt x \lt 0\text{,}$ and concave up on $0 \lt x \lt 3\text{.}$
+-   (b) $y = g(x)$ such that $g$ is increasing on $-3 \lt x \lt 3\text{,}$ concave down on $-3 \lt x \lt 0\text{,}$ and concave up on $0 \lt x \lt 3\text{.}$
     
-3.  $y = h(x)$ such that $h$ is decreasing on $-3 \lt x \lt 3\text{,}$ concave up on $-3 \lt x \lt -1\text{,}$ neither concave up nor concave down on $-1 \lt x \lt 1\text{,}$ and concave down on $1 \lt x \lt 3\text{.}$
+-   (c) $y = h(x)$ such that $h$ is decreasing on $-3 \lt x \lt 3\text{,}$ concave up on $-3 \lt x \lt -1\text{,}$ neither concave up nor concave down on $-1 \lt x \lt 1\text{,}$ and concave down on $1 \lt x \lt 3\text{.}$
     
-4.  $y = p(x)$ such that $p$ is decreasing and concave down on $-3 \lt x \lt 0$ and is increasing and concave down on $0 \lt x \lt 3\text{.}$
+-   (d) $y = p(x)$ such that $p$ is decreasing and concave down on $-3 \lt x \lt 0$ and is increasing and concave down on $0 \lt x \lt 3\text{.}$
