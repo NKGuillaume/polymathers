@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
+import { SignOutButton } from "@/components/nav/SignOutButton";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
 import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
-import { browserClient } from "@/lib/supabase/browser";
 
 /** Finishes setup: username (if missing), the browser's time zone and the human check, in one POST to /api/profile. */
 export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
@@ -43,11 +43,6 @@ export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
     }
     human.current?.reset(); // a token is good for one attempt
     setBusy(false);
-  }
-
-  async function signOut() {
-    await browserClient().auth.signOut({ scope: "local" }); // local: a global sign-out would end the learner's other apps' sessions
-    router.replace("/sign-in");
   }
 
   return (
@@ -106,9 +101,7 @@ export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
       </form>
       <p className="mt-8 text-small text-text-2">
         Wrong account?{" "}
-        <button type="button" onClick={signOut} className="inline-flex min-h-11 items-center font-semibold text-text underline">
-          Sign out
-        </button>
+        <SignOutButton className="inline-flex min-h-11 items-center font-semibold text-text underline" />
       </p>
     </>
   );

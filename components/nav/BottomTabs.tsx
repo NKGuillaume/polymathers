@@ -15,7 +15,7 @@ const TABS = [
   { label: "Pathways", href: "/pathways", Icon: PathIcon },
   { label: "Review", href: "/soon", Icon: ClockCounterClockwiseIcon },
   { label: "Tutor", href: "/soon", Icon: ChatCircleTextIcon },
-  { label: "You", href: "/soon", Icon: UserCircleIcon },
+  { label: "You", href: "/you", Icon: UserCircleIcon },
 ];
 
 export function BottomTabs() {

@@ -21,7 +21,7 @@ const STUDY = [
 ];
 const ACCOUNT = [
   { label: "Library", href: "/soon", Icon: BooksIcon },
-  { label: "Profile", href: "/soon", Icon: UserFocusIcon },
+  { label: "Profile", href: "/you", Icon: UserFocusIcon },
   { label: "Settings", href: "/soon", Icon: GearSixIcon },
 ];
 

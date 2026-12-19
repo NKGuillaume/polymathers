@@ -107,3 +107,31 @@ test.describe("welcome", () => {
     }
   });
 });
+
+test("sign out from the You tab and the sidebar ends only this browser's session", async ({ page, browser }) => {
+  // another session of the same account (as study-scheduler would hold): a local sign-out must leave it alive
+  const other = await browser.newPage();
+  await signIn(other, "ada");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page, "ada");
+  await page.goto("/pathways");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "You" }).click();
+  await expect(page).toHaveURL(/\/you$/);
+  expect(await seriousOrCritical(page)).toEqual([]);
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/sign-in$/);
+  await page.goto("/pathways");
+  await expect(page).toHaveURL(/\/sign-in$/);
+
+  await other.goto("/pathways");
+  await expect(other).toHaveURL(/\/pathways$/);
+
+  // the sidebar's Profile reaches the same page
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await signIn(page, "ada");
+  await page.goto("/pathways");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Profile" }).click();
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await other.close();
+});
