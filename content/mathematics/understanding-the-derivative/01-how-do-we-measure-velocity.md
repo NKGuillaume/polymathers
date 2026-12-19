@@ -85,26 +85,26 @@ exercises:
     kind: end_check
     dimension: application
     prompt: >-
-      A falling ball has position $s(t) = 16 - 16t^2$, with $s$ in feet and $t$ in seconds. Find an expression
-      for its average velocity on $[0.5, 0.5+h]$, where $h \ne 0$. Use it to compute the average velocity on
-      $[0.5, 0.75]$ and on $[0.4, 0.5]$, then make a conjecture about the instantaneous velocity at $t = 0.5$.
-      (Example 1.1.1)
+      A ball is dropped from the roof of a building, and its height is $s(t) = 100 - 16t^2$, with $s$ in feet and
+      $t$ in seconds. Find an expression for its average velocity on $[1, 1+h]$, where $h \ne 0$. Use it to compute
+      the average velocity on $[1, 1.5]$ and on $[0.9, 1]$, then make a conjecture about the instantaneous velocity
+      at $t = 1$.
     rubric:
       - criterion: Expression
         weight: 0.4
-        description: Simplifies the average velocity to -16 - 16h, with correct algebra.
+        description: Simplifies the average velocity to -32 - 16h, with correct algebra.
       - criterion: Two averages
         weight: 0.3
-        description: Gets -20 ft/s on [0.5, 0.75] and -14.4 ft/s on [0.4, 0.5].
+        description: Gets -40 ft/s on [1, 1.5] and -30.4 ft/s on [0.9, 1].
       - criterion: Conjecture
         weight: 0.3
-        description: Concludes the instantaneous velocity at t = 0.5 is -16 ft/s by letting h approach 0.
+        description: Concludes the instantaneous velocity at t = 1 is -32 ft/s by letting h approach 0.
     reference_answer: >-
-      $s(0.5+h) = 16 - 16(0.25 + h + h^2) = 12 - 16h - 16h^2$ and $s(0.5) = 12$, so
-      $AV_{[0.5,0.5+h]} = \frac{-16h - 16h^2}{h} = -16 - 16h$. On $[0.5, 0.75]$, $h = 0.25$, giving $-20$ feet per
-      second. On $[0.4, 0.5]$, $h = -0.1$, giving $-14.4$ feet per second. As $h \to 0$ the average velocity
-      approaches $-16$, so the instantaneous velocity at $t = 0.5$ is $-16$ feet per second: the ball is falling
-      at 16 feet per second.
+      $s(1+h) = 100 - 16(1 + 2h + h^2) = 84 - 32h - 16h^2$ and $s(1) = 84$, so
+      $AV_{[1,1+h]} = \frac{-32h - 16h^2}{h} = -32 - 16h$. On $[1, 1.5]$, $h = 0.5$, giving $-40$ feet per
+      second. On $[0.9, 1]$, $h = -0.1$, giving $-30.4$ feet per second. As $h \to 0$ the average velocity
+      approaches $-32$, so the instantaneous velocity at $t = 1$ is $-32$ feet per second: the ball is falling
+      at 32 feet per second.
     difficulty: 3
 ---
 

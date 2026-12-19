@@ -28,7 +28,16 @@ async function main() {
   const isUrl = /^https?:\/\//.test(input);
   let html: string;
   if (isUrl) {
-    const res = await fetch(input, { headers: { "user-agent": "polymathers-book-import/0.1 (one-time import of an openly licensed book)" } });
+    // fetch only pages of the source's own book: same origin, under its url (normalised, so "../" cannot climb out)
+    const url = new URL(input).href;
+    const book = source.url ? new URL(source.url) : null;
+    if (!book || new URL(url).origin !== book.origin || !url.startsWith(book.href))
+      throw new Error(`${input} is not under the source's url (${source.url ?? "none set"})`);
+    const res = await fetch(url, {
+      headers: { "user-agent": "polymathers-book-import/0.1 (one-time import of an openly licensed book)" },
+      signal: AbortSignal.timeout(30_000),
+      redirect: "error",
+    });
     if (!res.ok) throw new Error(`fetch ${input}: HTTP ${res.status}`);
     html = await res.text();
   } else html = fs.readFileSync(input, "utf8");

@@ -19,7 +19,15 @@ const isSection = (n: Element | null | undefined) => n?.nodeName === "SECTION" &
 
 export function splitBook(html: string, shape: "section" | "chapter", base = ""): BookPart[] {
   const parts: BookPart[] = [];
-  const abs = (u: string) => (base ? new URL(u, base).href : u);
+  // only http(s) URLs survive: javascript:, data: and unresolvable URLs give null
+  const abs = (u: string) => {
+    try {
+      const url = new URL(u, base || undefined);
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  };
   const num = (el: Element | null | undefined) => el?.querySelector(".codenumber")?.textContent?.trim() ?? "";
   const locator = (n: string) => `Ch ${n.split(".")[0]} §${n}`;
   const td = new TurndownService({
@@ -27,6 +35,9 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
     // a fill-in blank is an empty span, which turndown would drop
     blankReplacement: (_c, n) => (n.classList?.contains("fillin") ? `\\_\\_\\_\\_\\_${/^[\w\\]/.test(n.nextSibling?.textContent ?? "") ? " " : ""}` : (n as unknown as { isBlock: boolean }).isBlock ? "\n\n" : ""),
   });
+  // page text like "&lt;script&gt;" must stay text, never become a tag; rule output (math) is not escaped
+  const esc = td.escape.bind(td);
+  td.escape = (s) => esc(s).replace(/</g, "\\<");
   const inline = (el: HTMLElement) => td.turndown(el).replace(/\s+/g, " ").trim();
 
   td.addRule("math", {
@@ -44,8 +55,11 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
   });
   td.addRule("image", {
     filter: "img",
-    replacement: (_c, n) =>
-      `![${(n.getAttribute("alt") ?? "").replace(/\s+/g, " ").replace(/[[\]]/g, "\\$&")}](${abs(n.getAttribute("src") ?? "")})`,
+    replacement: (_c, n) => {
+      const alt = (n.getAttribute("alt") ?? "").replace(/\s+/g, " ").replace(/[[\]<]/g, "\\$&");
+      const src = abs(n.getAttribute("src") ?? "");
+      return src ? `![${alt}](${src})` : alt;
+    },
   });
   td.addRule("imageDescription", {
     filter: (n) => n.nodeName === "DETAILS" && n.classList.contains("image-description"),
@@ -58,7 +72,10 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
   td.addRule("link", {
     filter: (n) => n.nodeName === "A" && n.hasAttribute("href"),
     // in-book cross-references read as plain text
-    replacement: (c, n) => (n.classList.contains("xref") || !c.trim() ? c : `[${c}](${abs(n.getAttribute("href")!)})`),
+    replacement: (c, n) => {
+      const href = abs(n.getAttribute("href")!);
+      return n.classList.contains("xref") || !c.trim() || !href ? c : `[${c}](${href})`;
+    },
   });
   td.addRule("table", { filter: "table", replacement: (c) => `\n\n${c.trim()}\n\n` });
   td.addRule("row", {
@@ -77,8 +94,10 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
       if (isSection(parent)) return ""; // the part's own title, read by the section rule
       if (isSection(parent?.parentElement)) {
         const title = inline((n.querySelector(".title") as HTMLElement | null) ?? n);
-        const loc = locator(num(n) || num(parent!.parentElement!.querySelector("h1")));
-        return `\n\n## ${title} {#${slugify(title)}}\n<!-- locator: ${loc} -->\n\n`;
+        const number = num(n) || num(parent!.parentElement!.querySelector("h1"));
+        // the number goes inside an HTML comment, so it must not be able to close it
+        if (!/^\d+(\.\d+)+$/.test(number)) throw new Error(`book subsection "${title}" has a bad codenumber`);
+        return `\n\n## ${title} {#${slugify(title)}}\n<!-- locator: ${locator(number)} -->\n\n`;
       }
       const t = c.replace(/\s+/g, " ").trim();
       return t ? `\n\n${"#".repeat(Math.max(3, Number(n.nodeName[1])))} ${t}\n\n` : "";

@@ -100,4 +100,33 @@ describe("splitBook", () => {
     );
     expect(p.markdown).toContain("| $t$ | 1 |\n| --- | --- |\n| a\\|b | 2 |");
   });
+
+  const one = (inner: string, sub = "2.3.1") =>
+    `<section class="section"><h1><span class="codenumber">2.3</span> <span class="title">T</span></h1>
+     <section class="subsection"><h2><span class="codenumber">${sub}</span> <span class="title">S</span></h2>${inner}</section></section>`;
+
+  it("escapes entity-encoded tags in body text and headings, but not inside math", () => {
+    const html = `<section class="section"><h1><span class="codenumber">2.3</span> <span class="title">T</span></h1>
+      <section class="subsection"><h2><span class="codenumber">2.3.1</span> <span class="title">&lt;script&gt;alert(1)&lt;/script&gt;</span></h2>
+      <p>&lt;script&gt;alert(2)&lt;/script&gt; and <span class="process-math">\\(x &lt; 1\\)</span></p></section></section>`;
+    const [p] = splitBook(html, "section");
+    const prose = p.markdown.replace(/^<!-- locator: .* -->$/gm, "").replace(/\$[^$]*\$/g, "");
+    expect(prose).not.toMatch(/(^|[^\\])</m);
+    expect(p.markdown).toContain("## \\<script>alert(1)\\</script> {#script-alert-1-script}");
+    expect(p.markdown).toContain("\\<script>alert(2)\\</script> and $x < 1$");
+  });
+
+  it("keeps only http(s) links and images", () => {
+    const [p] = splitBook(
+      one(`<p><a href="javascript:alert(1)">click</a> <a href="page.html">ok</a> <img src="javascript:alert(2)" alt="pic"></p>`),
+      "section",
+      "https://activecalculus.org/single2e/",
+    );
+    expect(p.markdown).not.toMatch(/javascript:/i);
+    expect(p.markdown).toContain("click [ok](https://activecalculus.org/single2e/page.html) pic");
+  });
+
+  it("rejects a subsection codenumber that is not N.N.N", () => {
+    expect(() => splitBook(one("<p>x</p>", "1.1.1 --&gt;&lt;img src=x onerror=alert(1)&gt;&lt;!--"), "section")).toThrow(/codenumber/);
+  });
 });

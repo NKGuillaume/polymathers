@@ -64,23 +64,23 @@ exercises:
     kind: end_check
     dimension: application
     prompt: >-
-      For $f(x) = x - x^2$, use the limit definition of the derivative to compute $f'(2)$. Then explain what this
-      value tells you about the graph of $f$ at the point $(2, f(2))$. (Example 1.3.8)
+      For $f(x) = 3x^2 - x$, use the limit definition of the derivative to compute $f'(-1)$. Then explain what
+      this value tells you about the graph of $f$ at the point $(-1, f(-1))$.
     rubric:
       - criterion: Setup
         weight: 0.3
-        description: Writes the difference quotient with f(2+h) = -2 - 3h - h^2 and f(2) = -2.
+        description: Writes the difference quotient with f(-1+h) = 4 - 7h + 3h^2 and f(-1) = 4.
       - criterion: Limit
         weight: 0.4
-        description: Simplifies to -3 - h and takes the limit to get f'(2) = -3.
+        description: Simplifies to -7 + 3h and takes the limit to get f'(-1) = -7.
       - criterion: Interpretation
         weight: 0.3
-        description: Says the tangent line at (2, -2) has slope -3, so f is decreasing there.
+        description: Says the tangent line at (-1, 4) has slope -7, so f is decreasing there.
     reference_answer: >-
-      $f(2) = 2 - 4 = -2$ and $f(2+h) = (2+h) - (2+h)^2 = -2 - 3h - h^2$, so
-      $f'(2) = \lim_{h \to 0} \frac{(-2 - 3h - h^2) - (-2)}{h} = \lim_{h \to 0} \frac{-3h - h^2}{h} = \lim_{h \to 0} (-3 - h) = -3$.
-      The tangent line to $y = f(x)$ at $(2, -2)$ has slope $-3$: at $x = 2$ the function is decreasing, and its
-      value changes by about $-3$ units for each unit increase in $x$.
+      $f(-1) = 3 + 1 = 4$ and $f(-1+h) = 3(1 - 2h + h^2) - (-1 + h) = 4 - 7h + 3h^2$, so
+      $f'(-1) = \lim_{h \to 0} \frac{(4 - 7h + 3h^2) - 4}{h} = \lim_{h \to 0} \frac{-7h + 3h^2}{h} = \lim_{h \to 0} (-7 + 3h) = -7$.
+      The tangent line to $y = f(x)$ at $(-1, 4)$ has slope $-7$: at $x = -1$ the function is decreasing, and its
+      value changes by about $-7$ units for each unit increase in $x$.
     difficulty: 3
 ---
 
