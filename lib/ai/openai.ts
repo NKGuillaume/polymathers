@@ -7,12 +7,14 @@ import { buildGradePrompt, GRADE_MAX_OUTPUT_TOKENS } from "./grader";
 import { TUTOR_MAX_OUTPUT_TOKENS } from "./tutor";
 import type { AiProvider, GradeInput, GradeView, TutorInput, Usage } from "./provider";
 
-const GradeSchema = z.object({
-  criteria: z.array(z.object({ criterion: z.string(), score: z.number(), comment: z.string() })),
-  strengths: z.array(z.string()),
-  misconceptions: z.array(z.string()),
-  feedback: z.string(),
-});
+// built per request: a criterion name outside the rubric would silently score 0
+const gradeSchema = (names: string[]) =>
+  z.object({
+    criteria: z.array(z.object({ criterion: z.enum(names as [string, ...string[]]), score: z.number(), comment: z.string() })),
+    strengths: z.array(z.string()),
+    misconceptions: z.array(z.string()),
+    feedback: z.string(),
+  });
 
 export class OpenAiProvider implements AiProvider {
   private client() {
@@ -29,7 +31,7 @@ export class OpenAiProvider implements AiProvider {
       input,
       store: false,
       max_output_tokens: GRADE_MAX_OUTPUT_TOKENS,
-      text: { format: zodTextFormat(GradeSchema, "grade") },
+      text: { format: zodTextFormat(gradeSchema(i.rubric.map((r) => r.criterion)), "grade") },
     });
     if (!r.output_parsed) throw new Error("grader returned no structured output");
     return {
