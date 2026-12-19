@@ -18,7 +18,8 @@ npm run publish:content -- --target local --allow-draft   # restore the real les
 1. **Read-only pre-check.** Find out where the `vector` extension lives: `select extnamespace::regnamespace from pg_extension where extname = 'vector';`. It must be absent or in `extensions`.
 2. **Apply `20261217000001_learn_schema.sql`** with Supabase MCP `apply_migration`, then run `get_advisors` (security). Expect no new findings for `learn`.
 3. **Apply `20261217000002_learn_functions.sql`** the same way, then run `get_advisors` (security and performance).
-4. **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
+4. **Expose `learn` to the Data API.** In the dashboard, go to Project Settings → Data API → Exposed schemas and add `learn`; keep `public` and `graphql_public`. Without it, every read fails with `Invalid schema: learn`. This is safe: anon has no grants on `learn`, authenticated reads go through RLS, and every function is service_role only.
+5. **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
 
 ## Publish content
 
