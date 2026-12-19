@@ -15,7 +15,7 @@ export default async function globalSetup() {
   const { data: list, error: lerr } = await db.auth.admin.listUsers({ perPage: 1000 });
   if (lerr) throw lerr;
 
-  for (const username of ["ada", "bea", "cyd", "dee", "eve"]) {
+  for (const username of ["ada", "bea", "cyd", "dee", "eve", "fay"]) {
     const email = `${username}@example.test`;
     const old = list.users.find((u) => u.email === email);
     if (old) {
