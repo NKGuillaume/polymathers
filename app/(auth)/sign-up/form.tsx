@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
@@ -19,6 +20,7 @@ export function SignUpForm() {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!token || busy) return; // aria-disabled, not disabled: the button keeps keyboard focus
     const form = new FormData(e.currentTarget);
     setBusy(true);
     setError("");
@@ -32,7 +34,10 @@ export function SignUpForm() {
       const body = await res.json().catch(() => null);
       if (res.ok) return body?.needsConfirmation ? setConfirm(true) : router.push("/pathways");
       const message = body?.error ?? "Couldn't create that account. Try again.";
-      if (res.status === 409) setTaken(message);
+      if (res.status === 409) {
+        flushSync(() => setTaken(message));
+        document.getElementById("username")?.focus(); // the field error is read through aria-describedby
+      }
       else setError(message);
     } catch {
       setError("Couldn't reach Polymathers. Check your connection and try again.");
@@ -100,9 +105,9 @@ export function SignUpForm() {
       )}
       <button
         type="submit"
-        disabled={!token || busy}
+        aria-disabled={!token || busy}
         aria-describedby={token ? undefined : "human-wait"}
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-ui border-[1.5px] border-accent-edge bg-accent px-4 text-small font-semibold text-on-accent transition-transform duration-(--duration) ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-ui border-[1.5px] border-accent-edge bg-accent px-4 text-small font-semibold text-on-accent transition-transform duration-(--duration) ease-out active:translate-y-px aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
       >
         {busy ? "Creating your account…" : "Create account"}
       </button>

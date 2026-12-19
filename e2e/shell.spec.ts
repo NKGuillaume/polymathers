@@ -32,6 +32,11 @@ test("sign-in: one visible 'Email or username' label, password, human check and 
   await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
 });
 
+test("a failed Google sign-in (callback error) is announced on /sign-in", async ({ page }) => {
+  await page.goto("/sign-in?error=callback");
+  await expect(alertOn(page)).toHaveText("Couldn't finish Google sign-in. Try again.");
+});
+
 for (const colorScheme of ["dark", "light"] as const) {
   test(`axe: no serious or critical violations on /sign-in (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
@@ -47,6 +52,7 @@ test("a wrong password shows the error; the retry gets a fresh human check and s
   await page.getByLabel("Password").fill("not-the-password");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(alertOn(page)).toHaveText("Wrong email/username or password.");
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeFocused(); // focus survives the reset
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL((u) => u.pathname !== "/sign-in");
@@ -95,6 +101,7 @@ test.describe("welcome", () => {
       expect((await sent).postDataJSON()).toMatchObject({ username: "t12_newcomer", timezone: "Europe/Paris" });
       // not in INVITED_EMAILS: the invite gate answers
       await expect(alertOn(page)).toHaveText("Polymathers isn't open yet. Ask for an invite.");
+      await expect(page.getByRole("button", { name: "Continue", exact: true })).toBeFocused();
     } finally {
       await db.auth.admin.deleteUser(data.user.id);
     }

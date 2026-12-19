@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
 import { browserClient } from "@/lib/supabase/browser";
@@ -17,6 +18,7 @@ export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!token || busy) return; // aria-disabled, not disabled: the button keeps keyboard focus
     const username = needUsername ? new FormData(e.currentTarget).get("username") : undefined;
     setBusy(true);
     setError("");
@@ -30,7 +32,10 @@ export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
       if (res.ok) return router.push("/pathways");
       // 400 human check / time zone / username format, 403 invite gate, 409 username taken, 429 too soon or rate limit
       const message = (await res.json().catch(() => null))?.error ?? "Something went wrong. Try again.";
-      if (res.status === 409) setTaken(message);
+      if (res.status === 409) {
+        flushSync(() => setTaken(message));
+        document.getElementById("username")?.focus(); // the field error is read through aria-describedby
+      }
       else setError(message);
     } catch {
       setError("Couldn't reach Polymathers. Check your connection and try again.");
@@ -86,9 +91,9 @@ export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
         )}
         <button
           type="submit"
-          disabled={!token || busy}
+          aria-disabled={!token || busy}
           aria-describedby={token ? undefined : "human-wait"}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-ui border-[1.5px] border-accent-edge bg-accent px-4 text-small font-semibold text-on-accent transition-transform duration-(--duration) ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-ui border-[1.5px] border-accent-edge bg-accent px-4 text-small font-semibold text-on-accent transition-transform duration-(--duration) ease-out active:translate-y-px aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
         >
           {busy ? "Saving…" : "Continue"}
         </button>
