@@ -26,6 +26,9 @@
   --focus: light-dark(#1a1b1e, #ffd21f);
   --selection: light-dark(rgb(255 210 31 / 0.5), rgb(255 210 31 / 0.3));
 
+  /* states: errors and success stay in ink (no red, no green); see DESIGN.md "States: error and success" */
+  --field-error-border: var(--text);
+
   /* colour: subjects (max 8), always shown with the subject name */
   --subject-mathematics: light-dark(#2347c7, #7f9cff);
   --subject-physics: light-dark(#0a7458, #46c79b);
@@ -46,9 +49,8 @@
   --s7: 48px;
   --s8: 64px;
 
-  /* shape: one radius; marks under 40px use it halved so they stay squares, not dots */
+  /* shape: one radius. Marks under 40px are square (no radius), like the numeral's cells */
   --corner: 8px;
-  --corner-mark: calc(var(--corner) / 2);
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -85,6 +87,7 @@
   --color-on-accent: var(--on-accent);
   --color-accent-edge: var(--accent-edge);
   --color-focus: var(--focus);
+  --color-field-error: var(--field-error-border);
   --color-subject-mathematics: var(--subject-mathematics);
   --color-subject-physics: var(--subject-physics);
   --color-subject-philosophy: var(--subject-philosophy);
@@ -100,7 +103,6 @@
   --spacing: 4px;
 
   --radius-ui: var(--corner);
-  --radius-mark: var(--corner-mark);
 
   /* type scale: size, line height, weight, tracking */
   --text-label: 0.875rem;
@@ -199,6 +201,12 @@
   data {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* a field with an error: 2px ink border, message linked with aria-describedby.
+   Unlayered on purpose so a border utility on the field can't hide the error. */
+:is(input, textarea, select)[aria-invalid="true"] {
+  border: 2px solid var(--field-error-border);
 }
 
 @media (prefers-reduced-motion: reduce) {

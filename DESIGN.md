@@ -109,7 +109,6 @@ typography:
     fontFeature: "tnum"
 rounded:
   ui: "8px"
-  mark: "4px"
 spacing:
   s1: "4px"
   s2: "8px"
@@ -164,17 +163,14 @@ components:
   cell-done:
     backgroundColor: "{colors.text-dark}"
     textColor: "{colors.ground-dark}"
-    rounded: "{rounded.mark}"
     size: "28px"
   cell-here:
     backgroundColor: "{colors.specimen-yellow}"
     textColor: "{colors.on-accent-dark}"
-    rounded: "{rounded.mark}"
     size: "28px"
   cell-to-come:
     backgroundColor: "{colors.ground-dark}"
     textColor: "{colors.text-2-dark}"
-    rounded: "{rounded.mark}"
     size: "28px"
   nav-item-current:
     backgroundColor: "{colors.text-dark}"
@@ -336,7 +332,9 @@ Flat by default. Depth comes from tonal layers: ground, then surface (reading), 
 
 ## Shapes
 
-One radius: 8px (`--corner`, Tailwind `rounded-ui`) on every control, container, input, chip, the yellow plane and the top corners of the phone sheet. Marks smaller than 40px (progress cells, section marks, the Review count, subject swatches) use the same radius halved, 4px (`--corner-mark`, `rounded-mark`), so they stay squares and do not turn into dots. The pixels of a cell numeral are square (0 radius); they are part of a glyph, not UI.
+One radius: 8px (`--corner`, Tailwind `rounded-ui`) on every control, container, input, chip, the yellow plane and the top corners of the phone sheet. It is the only radius in the system.
+
+Marks smaller than 40px are square, with no radius at all (`rounded-none`): progress cells, pathway cells, week cells, section marks, the Review count and subject swatches. They match the square pixels of a cell numeral, so every mark in the system is built from the same square. An unrounded square has no radius, so it is not a second one.
 
 Borders: 1.5px on controls and outlined cells, 1px on dividers, 2px for the rule over each section heading and for the check's frame. Phone frames in mockups are not product shapes.
 
@@ -380,7 +378,7 @@ Glyph set (1 = lit, 0 = unlit; 7 rows, top to bottom; digits are 5 cells wide, t
 ```
 
 ### Progress cells
-One row of square marks: section progress (5 cells, 28px; 22px if ever shown on a phone), the pathway (one 36px cell per lesson, labelled 1.1 to 1.8 inside in label weight 700), the study week (7 cells, 40px, day names below, today with a 2px dashed ink border). Done = `text` fill with `ground` label; here = yellow fill with `accent-edge`; to come = 1.5px `field` outline with `text-2` label. Each row has a text equivalent: "Section 2 of 5", "3 of 8 lessons", "5 of 7 days this week", and a `role="img"` label.
+One row of square marks with no radius: section progress (5 cells, 28px; 22px if ever shown on a phone), the pathway (one 36px cell per lesson, labelled 1.1 to 1.8 inside in label weight 700), the study week (7 cells, 40px, day names below, today with a 2px dashed ink border). Done = `text` fill with `ground` label; here = yellow fill with `accent-edge`; to come = 1.5px `field` outline with `text-2` label. Each row has a text equivalent: "Section 2 of 5", "3 of 8 lessons", "5 of 7 days this week", and a `role="img"` label.
 
 ### Buttons
 - **Shape:** 8px radius, 44px tall, 1.5px border, label in small at 600.
@@ -392,6 +390,18 @@ One row of square marks: section progress (5 cells, 28px; 22px if ever shown on 
 ### Inputs / Fields
 - **Style:** `surface` fill, 1.5px `field` border, 8px radius, 12px padding, UI type. Label above in small at 700; helper text below in small `text-2`, linked with `aria-describedby`. No placeholder as a label.
 - **Focus:** the global 2px focus ring with a 2px offset.
+- **Error:** see States: error and success. A 2px `text` border, never red.
+- **Disabled:** 45% opacity and a visible reason in the helper text.
+
+### States: error and success
+Errors and success keep the one accent: there is no red and no green in Polymathers. State is carried by ink, an icon and words.
+
+- **Status messages:** ink text (`text`) plus a Phosphor icon, regular weight, 20px: `Warning` for an error, `Check` for success. The icon is `aria-hidden="true"`; the sentence carries the meaning.
+- **Field errors:** the field gets a 2px border in `text` (`--field-error-border`, an alias of `--text`; Tailwind `border-field-error`) and `aria-invalid="true"`. The message sits directly below the field in small type with the `Warning` icon, and is linked to the field with `aria-describedby`. `app/globals.css` applies the 2px ink border to any `input`, `textarea` or `select` with `aria-invalid="true"`.
+- **Submit and page errors:** a block with `role="alert"`: a plain sentence saying what happened, plus a recovery action as a button or link. Use the spec's copy: "Couldn't load" with a Retry button (Issue 4's "Couldn't load · Retry"). Never apologise, never blame the learner, never use an em dash.
+- **Success:** the same pattern with the `Check` icon and a past-tense sentence ("Answer submitted."). It replaces the control's text in place; it is not a toast and it is not green.
+- **Pending:** the spec's "Submitting…" in the button, with the button disabled while it waits.
+- **Never:** colour as the only signal, a red or green token, a coloured left border, or a yellow fill for an error (yellow means "do this next" or "you are here").
 
 ### Citation chip
 Inline in tutor answers: a 32px link chip naming the source ("Active Calculus 1.1.2, units"), 1.5px `line` border, label at 600. Text the tutor adds beyond the sources is labelled "Tutor explanation (AI):" in bold `text-2`.
@@ -400,9 +410,9 @@ Inline in tutor answers: a 32px link chip naming the source ("Active Calculus 1.
 Definitions sit on `surface-2` with an 8px radius and a title in title weight; no side border. Examples are a title plus body, with no container. The check (an exercise with an answer box) has a 2px ink frame, 8px radius and 24px padding: it is an object you act on, so it is allowed to be a box.
 
 ### Navigation
-- **Sidebar (768px and wider):** 232px, brand in 900, rows 44px with Phosphor icons; the current row fills with `text` and its label turns `ground`; the Review count is a yellow 24px mark with `on-accent` text.
-- **Tab bar (below 768px):** 5 tabs, at least 52px tall; the current tab's icon sits on a yellow mark.
-- **Lesson section list:** rows with a 14px mark (done, here, to come), section number in `text-2`, title; the current row has a `surface` fill and 600 weight.
+- **Sidebar (768px and wider):** 232px, brand in 900, rows 44px with Phosphor icons; the current row fills with `text` and its label turns `ground`; the Review count is a square yellow 24px mark (no radius) with `on-accent` text.
+- **Tab bar (below 768px):** 5 tabs, at least 52px tall; the current tab's icon sits on a square yellow mark.
+- **Lesson section list:** rows with a square 14px mark, no radius (done, here, to come), section number in `text-2`, title; the current row has a `surface` fill and 600 weight.
 
 ### Tutor
 A right panel (380px) with a heading, a Lesson / Socratic switch (the checked option fills with `text`), a context line, messages (the learner's on `surface-2`, 8px radius), three suggested questions when empty, and an ask box at the bottom. On phones it is the bottom sheet.
@@ -446,4 +456,6 @@ Set globally in `app/globals.css`: `::selection` in translucent yellow; `caret-c
 - **Don't** use yellow for anything except the primary action and the "here" mark.
 - **Don't** use cell numerals for counts, scores or hero metrics; they mark lesson numbers.
 - **Don't** use a subject colour for state, errors or decoration.
+- **Don't** add a red or green for errors or success; use ink, the `Warning` or `Check` icon and a sentence.
+- **Don't** round a mark under 40px; marks are square, and 8px is the only radius.
 - **Don't** animate anything on load except the cell numeral, and never on scroll.
