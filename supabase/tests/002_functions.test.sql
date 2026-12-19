@@ -10,23 +10,24 @@ insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000e', '00000000-0000-0000-0000-000000000000', 'e@t.test'),
   ('00000000-0000-0000-0000-00000000000f', '00000000-0000-0000-0000-000000000000', 'f@t.test');
 insert into learn.profiles (user_id, username, verified_human, timezone) values
-  ('00000000-0000-0000-0000-00000000000a', 'ada', true, 'UTC'),
-  ('00000000-0000-0000-0000-00000000000b', 'bob', false, 'UTC'),
-  ('00000000-0000-0000-0000-00000000000c', 'cy', true, 'Pacific/Kiritimati');
+  ('00000000-0000-0000-0000-00000000000a', 'pgtap_ada', true, 'UTC'),
+  ('00000000-0000-0000-0000-00000000000b', 'pgtap_bob', false, 'UTC'),
+  ('00000000-0000-0000-0000-00000000000c', 'pgtap_cy', true, 'Pacific/Kiritimati');
 -- plant a legacy invalid zone past the profiles trigger, for the UTC-fallback tests
 alter table learn.profiles disable trigger user;
 insert into learn.profiles (user_id, username, verified_human, timezone) values
-  ('00000000-0000-0000-0000-00000000000d', 'dee', true, 'Not/AZone');
+  ('00000000-0000-0000-0000-00000000000d', 'pgtap_dee', true, 'Not/AZone');
 alter table learn.profiles enable trigger user;
-insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a1', 's', 'S');
-insert into learn.concepts (id, subject_id, slug, name) values ('00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000a1', 'c', 'C');
-insert into learn.pathways (id, subject_id, slug, title) values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', 'p', 'P');
+-- pgtap- slugs and pgtap_ usernames: e2e and published content live in the same local DB
+insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a1', 'pgtap-s', 'S');
+insert into learn.concepts (id, subject_id, slug, name) values ('00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000a1', 'pgtap-c', 'C');
+insert into learn.pathways (id, subject_id, slug, title) values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', 'pgtap-p', 'P');
 insert into learn.lessons (id, pathway_id, slug, position, title, status) values
-  ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000b1', 'l1', 1, 'L1', 'published');
+  ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000b1', 'pgtap-l1', 1, 'L1', 'published');
 insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values
-  ('00000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000c1', 'e1', '00000000-0000-0000-0000-0000000000e1', 'check', 'recall', 'q'),
-  ('00000000-0000-0000-0000-0000000000d3', '00000000-0000-0000-0000-0000000000c1', 'e3', null, 'end_check', 'recall', 'q'),
-  ('00000000-0000-0000-0000-0000000000d4', '00000000-0000-0000-0000-0000000000c1', 'e4', null, 'end_check', 'recall', 'q');
+  ('00000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000c1', 'pgtap-e1', '00000000-0000-0000-0000-0000000000e1', 'check', 'recall', 'q'),
+  ('00000000-0000-0000-0000-0000000000d3', '00000000-0000-0000-0000-0000000000c1', 'pgtap-e3', null, 'end_check', 'recall', 'q'),
+  ('00000000-0000-0000-0000-0000000000d4', '00000000-0000-0000-0000-0000000000c1', 'pgtap-e4', null, 'end_check', 'recall', 'q');
 insert into learn.enrollments (user_id, pathway_id) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000b1');
 
@@ -36,12 +37,12 @@ delete from learn.ai_spend where day = (now() at time zone 'UTC')::date;
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', repeat('x', 4001))$$, 'P0001', 'answer_too_long');
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000d1', 'x')$$, 'P0001', 'not_enrolled');
 select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'x');
-select is((select count(*) from learn.lesson_progress where completed_at is not null), 0::bigint, 'not complete after first end_check');
+select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a' and completed_at is not null), 0::bigint, 'not complete after first end_check');
 select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d4', 'x');
-select is((select count(*) from learn.lesson_progress where completed_at is not null), 1::bigint, 'complete after last end_check');
-update learn.lesson_progress set completed_at = '2000-01-01';
+select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a' and completed_at is not null), 1::bigint, 'complete after last end_check');
+update learn.lesson_progress set completed_at = '2000-01-01' where user_id = '00000000-0000-0000-0000-00000000000a';
 select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d4', 'y');
-select is((select completed_at from learn.lesson_progress), '2000-01-01'::timestamptz, 'completed_at not overwritten');
+select is((select completed_at from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a'), '2000-01-01'::timestamptz, 'completed_at not overwritten');
 
 -- record_result
 create temp table t1 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'ans') as id;
@@ -85,7 +86,7 @@ select is((select tokens from learn.ai_usage where user_id = '00000000-0000-0000
 select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 33::numeric, 'bad tz: spend counted globally');
 
 -- profiles timezone trigger: IANA zones only; it owns timezone_changed_at; one change per 24h, the first is free
-select lives_ok($$insert into learn.profiles (user_id, username, timezone) values ('00000000-0000-0000-0000-00000000000e', 'eve', 'America/New_York')$$, 'IANA zone accepted on insert');
+select lives_ok($$insert into learn.profiles (user_id, username, timezone) values ('00000000-0000-0000-0000-00000000000e', 'pgtap_eve', 'America/New_York')$$, 'IANA zone accepted on insert');
 select throws_ok($$insert into learn.profiles (user_id, timezone) values ('00000000-0000-0000-0000-00000000000f', 'XXX-167')$$, 'P0001', 'invalid_timezone', 'POSIX offset zone rejected');
 select throws_ok($$update learn.profiles set timezone = 'posix/Europe/Paris' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'P0001', 'invalid_timezone', 'posix/ zone rejected');
 select lives_ok($$update learn.profiles set timezone = 'Europe/Paris' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'first change after insert is free');
@@ -110,18 +111,18 @@ select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, -5, 0)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative cents rejected');
 
 -- email_for_username
-select is(learn.email_for_username('ADA'), 'a@t.test');
+select is(learn.email_for_username('PGTAP_ADA'), 'a@t.test');
 
 -- match_chunks
-insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a2', 's2', 'S2');
+insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a2', 'pgtap-s2', 'S2');
 insert into learn.sources (id, slug, title, license, ai_allowed) values
-  ('00000000-0000-0000-0000-0000000000f1', 'ok', 'T', 'cc-by', true),
-  ('00000000-0000-0000-0000-0000000000f2', 'no', 'T', 'cc-by', false),
-  ('00000000-0000-0000-0000-0000000000f3', 'other', 'T', 'cc-by', true);
-update learn.pathways set source_id = '00000000-0000-0000-0000-0000000000f1';
+  ('00000000-0000-0000-0000-0000000000f1', 'pgtap-ok', 'T', 'cc-by', true),
+  ('00000000-0000-0000-0000-0000000000f2', 'pgtap-no', 'T', 'cc-by', false),
+  ('00000000-0000-0000-0000-0000000000f3', 'pgtap-other', 'T', 'cc-by', true);
+update learn.pathways set source_id = '00000000-0000-0000-0000-0000000000f1' where id = '00000000-0000-0000-0000-0000000000b1';
 insert into learn.pathways (subject_id, slug, title, source_id) values
-  ('00000000-0000-0000-0000-0000000000a1', 'p-no', 'P', '00000000-0000-0000-0000-0000000000f2'),
-  ('00000000-0000-0000-0000-0000000000a2', 'p-other', 'P', '00000000-0000-0000-0000-0000000000f3');
+  ('00000000-0000-0000-0000-0000000000a1', 'pgtap-p-no', 'P', '00000000-0000-0000-0000-0000000000f2'),
+  ('00000000-0000-0000-0000-0000000000a2', 'pgtap-p-other', 'P', '00000000-0000-0000-0000-0000000000f3');
 -- query vector is e1; 'mid' sits between e1 and e2; inserted before 'near' so order differs from insertion order
 insert into learn.source_chunks (source_id, locator, ordinal, text, embedding) values
   ('00000000-0000-0000-0000-0000000000f1', 'b', 1, 'far', (select ('[0,1' || repeat(',0', 1534) || ']')::extensions.vector)),
@@ -133,13 +134,13 @@ insert into learn.source_chunks (source_id, locator, ordinal, text, embedding) v
 select is(array(select text from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', 10)), array['near','mid','far'], 'match_chunks: only allowed in-subject non-null, nearest first');
 select is((select similarity from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', 1)), 1::float, 'similarity = 1 - distance, k limits');
 -- crowding: 200 nearer chunks that are not ai_allowed must not push the allowed ones out of the HNSW scan
-insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a3', 's3', 'S3');
+insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a3', 'pgtap-s3', 'S3');
 insert into learn.sources (id, slug, title, license, ai_allowed) values
-  ('00000000-0000-0000-0000-0000000000f4', 'ok3', 'T', 'cc-by', true),
-  ('00000000-0000-0000-0000-0000000000f5', 'no3', 'T', 'cc-by', false);
+  ('00000000-0000-0000-0000-0000000000f4', 'pgtap-ok3', 'T', 'cc-by', true),
+  ('00000000-0000-0000-0000-0000000000f5', 'pgtap-no3', 'T', 'cc-by', false);
 insert into learn.pathways (subject_id, slug, title, source_id) values
-  ('00000000-0000-0000-0000-0000000000a3', 'p3-ok', 'P', '00000000-0000-0000-0000-0000000000f4'),
-  ('00000000-0000-0000-0000-0000000000a3', 'p3-no', 'P', '00000000-0000-0000-0000-0000000000f5');
+  ('00000000-0000-0000-0000-0000000000a3', 'pgtap-p3-ok', 'P', '00000000-0000-0000-0000-0000000000f4'),
+  ('00000000-0000-0000-0000-0000000000a3', 'pgtap-p3-no', 'P', '00000000-0000-0000-0000-0000000000f5');
 insert into learn.source_chunks (source_id, locator, ordinal, text, embedding)
   select '00000000-0000-0000-0000-0000000000f5', 'x', i, 'blocked', ('[1,' || (i * 0.0001) || repeat(',0', 1534) || ']')::extensions.vector from generate_series(1, 200) i;
 insert into learn.source_chunks (source_id, locator, ordinal, text, embedding)
@@ -176,9 +177,9 @@ reset role;
 
 -- save_attempt refuses an exercise of a draft lesson, even for an enrolled user
 insert into learn.lessons (id, pathway_id, slug, position, title, status) values
-  ('00000000-0000-0000-0000-0000000000c9', '00000000-0000-0000-0000-0000000000b1', 'draft', 99, 'Draft', 'draft');
+  ('00000000-0000-0000-0000-0000000000c9', '00000000-0000-0000-0000-0000000000b1', 'pgtap-draft', 99, 'Draft', 'draft');
 insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values
-  ('00000000-0000-0000-0000-0000000000d9', '00000000-0000-0000-0000-0000000000c9', 'e9', null, 'check', 'recall', 'q');
+  ('00000000-0000-0000-0000-0000000000d9', '00000000-0000-0000-0000-0000000000c9', 'pgtap-e9', null, 'check', 'recall', 'q');
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d9', 'x')$$, 'P0001', 'exercise_not_found', 'save_attempt: draft lesson exercise');
 
 select * from finish();
