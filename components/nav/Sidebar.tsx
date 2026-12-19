@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BooksIcon } from "@phosphor-icons/react/dist/ssr/Books";
+import { ChatCircleTextIcon } from "@phosphor-icons/react/dist/ssr/ChatCircleText";
+import { ClockCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ClockCounterClockwise";
+import { GearSixIcon } from "@phosphor-icons/react/dist/ssr/GearSix";
+import { PathIcon } from "@phosphor-icons/react/dist/ssr/Path";
+import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
+import { UserFocusIcon } from "@phosphor-icons/react/dist/ssr/UserFocus";
+
+// Items not built yet point at /soon, which is never marked current.
+export const isCurrent = (pathname: string, href: string) => href !== "/soon" && (pathname === href || pathname.startsWith(`${href}/`));
+
+const STUDY = [
+  { label: "Today", href: "/soon", Icon: SunHorizonIcon },
+  { label: "Pathways", href: "/pathways", Icon: PathIcon },
+  { label: "Review", href: "/soon", Icon: ClockCounterClockwiseIcon },
+  { label: "Tutor", href: "/soon", Icon: ChatCircleTextIcon },
+];
+const ACCOUNT = [
+  { label: "Library", href: "/soon", Icon: BooksIcon },
+  { label: "Profile", href: "/soon", Icon: UserFocusIcon },
+  { label: "Settings", href: "/soon", Icon: GearSixIcon },
+];
+
+export function Sidebar() {
+  const pathname = usePathname();
+  const list = (items: typeof STUDY) => (
+    <ul className="grid gap-1">
+      {items.map(({ label, href, Icon }) => {
+        const current = isCurrent(pathname, href);
+        return (
+          <li key={label}>
+            <Link
+              href={href}
+              aria-current={current ? "page" : undefined}
+              className={`flex min-h-11 items-center gap-3 rounded-ui px-3 text-ui ${
+                current ? "bg-text font-bold text-ground" : "font-medium hover:bg-surface-2"
+              }`}
+            >
+              <Icon size={20} aria-hidden="true" />
+              {label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  return (
+    <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col overflow-y-auto border-r border-line px-3 py-6 md:flex">
+      <p className="mx-3 mb-8 text-title font-black tracking-[-0.02em]">Polymathers</p>
+      {list(STUDY)}
+      <div className="m-3 h-px bg-line" />
+      {list(ACCOUNT)}
+    </nav>
+  );
+}
