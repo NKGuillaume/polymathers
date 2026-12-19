@@ -138,6 +138,8 @@ begin
   end;
 end $$;
 
+-- load pgvector in this session so its GUC is registered: hosted Postgres refuses to SET an unloaded placeholder
+select '[1]'::extensions.vector;
 create function learn.match_chunks(p_embedding extensions.vector(1536), p_subject uuid, p_k int)
 returns table(id uuid, source_id uuid, locator text, text text, similarity float)
 language plpgsql stable security definer set search_path = ''
