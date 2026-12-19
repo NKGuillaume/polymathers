@@ -27,6 +27,7 @@ const ACCOUNT = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  if (pathname.startsWith("/lesson/")) return null; // a lesson has its own top bar and back link (Issue 13)
   const list = (items: typeof STUDY) => (
     <ul className="grid gap-1">
       {items.map(({ label, href, Icon }) => {

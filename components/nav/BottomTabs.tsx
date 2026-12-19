@@ -20,6 +20,7 @@ const TABS = [
 
 export function BottomTabs() {
   const pathname = usePathname();
+  if (pathname.startsWith("/lesson/")) return null; // a lesson has its own top bar and back link (Issue 13)
   return (
     <nav aria-label="Main" className="sticky bottom-0 grid grid-cols-5 border-t border-line bg-ground px-1 pt-1 pb-6 md:hidden">
       {TABS.map(({ label, href, Icon }) => {
