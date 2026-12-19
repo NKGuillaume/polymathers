@@ -4,12 +4,15 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/ssr/CaretLeft";
+import { CaretUpIcon } from "@phosphor-icons/react/dist/ssr/CaretUp";
 import { ChatCircleTextIcon } from "@phosphor-icons/react/dist/ssr/ChatCircleText";
 import { ListIcon } from "@phosphor-icons/react/dist/ssr/List";
+import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { markSection } from "@/app/(app)/lesson/[slug]/actions";
 import { BUTTON, GHOST } from "@/components/ui/styles";
 import { SectionNav, type SectionMeta } from "./SectionNav";
+import { TutorPanel, useTutor, type TutorStart } from "./TutorPanel";
 
 // 5x7 cell glyphs (DESIGN.md "Cell numerals"): 7 rows, top to bottom
 const GLYPHS: Record<string, string[]> = {
@@ -55,19 +58,9 @@ function CellNumeral({ n }: { n: string }) {
   );
 }
 
-function TutorPanel({ section }: { section: SectionMeta | undefined }) {
-  return (
-    <>
-      <h2 className="text-title">Tutor</h2>
-      {section && (
-        <p className="mt-2 text-small text-text-2">
-          Ask about {section.locator}, {section.title}
-        </p>
-      )}
-      <p className="mt-4 text-ui">The tutor isn&apos;t available yet.</p>
-    </>
-  );
-}
+// the visible ask box: each layout (panel, side sheet, bottom sheet) has its own
+const focusAsk = () =>
+  requestAnimationFrame(() => [...document.querySelectorAll<HTMLElement>("[data-tutor-ask]")].find((el) => el.getClientRects().length)?.focus());
 
 const DIALOG = "bg-surface text-text backdrop:bg-[rgb(0_0_0/0.45)] shadow-[0_12px_28px_-12px_rgba(0,0,0,.5)]";
 
@@ -81,6 +74,7 @@ export function LessonLayout({
   objectives,
   sections,
   reachedKey,
+  tutor,
   children,
 }: {
   slug: string;
@@ -92,6 +86,7 @@ export function LessonLayout({
   objectives: string[];
   sections: SectionMeta[];
   reachedKey: string | null;
+  tutor: TutorStart;
   children: React.ReactNode;
 }) {
   const [current, setCurrent] = useState(0);
@@ -101,6 +96,42 @@ export function LessonLayout({
   const navDialog = useRef<HTMLDialogElement>(null);
   const tutorDialog = useRef<HTMLDialogElement>(null);
   const tutorAside = useRef<HTMLElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const [sheet, setSheet] = useState<"peek" | "half" | "full">("peek");
+  const [selection, setSelection] = useState<{ text: string; key: string } | null>(null);
+  const t = useTutor(slug, tutor);
+
+  // phone: an answer box getting focus drops the sheet to peek, and the box is scrolled clear of it
+  useEffect(() => {
+    const onFocus = (e: FocusEvent) => {
+      const box = e.target;
+      if (!(box instanceof HTMLTextAreaElement) || !box.closest("#read") || !window.matchMedia("(width < 48rem)").matches) return;
+      setSheet("peek");
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const top = sheetRef.current?.getBoundingClientRect().top ?? window.innerHeight;
+          const over = box.getBoundingClientRect().bottom - top + 16;
+          if (over > 0) window.scrollBy(0, over);
+        }),
+      );
+    };
+    document.addEventListener("focusin", onFocus);
+    return () => document.removeEventListener("focusin", onFocus);
+  }, []);
+
+  // text selected in the reading offers "Ask about selection"
+  useEffect(() => {
+    const onSelect = () => {
+      const s = getSelection();
+      const text = s && !s.isCollapsed ? s.toString().trim() : "";
+      const node = s?.anchorNode;
+      const el = node instanceof Element ? node : node?.parentElement;
+      const sec = el?.closest<HTMLElement>("#read [data-section]");
+      setSelection(text && sec ? { text: text.slice(0, 1000), key: sec.dataset.section! } : null);
+    };
+    document.addEventListener("selectionchange", onSelect);
+    return () => document.removeEventListener("selectionchange", onSelect);
+  }, []);
 
   // the current section is the last one whose top has passed 40% of the viewport (or the last one once the page end is in view)
   useEffect(() => {
@@ -146,7 +177,19 @@ export function LessonLayout({
 
   const openTutor = () => {
     if (window.matchMedia("(min-width: 1024px)").matches) tutorAside.current?.focus();
-    else tutorDialog.current?.showModal();
+    else if (window.matchMedia("(min-width: 768px)").matches) tutorDialog.current?.showModal();
+    else {
+      setSheet((s) => (s === "peek" ? "half" : s));
+      sheetRef.current?.focus();
+    }
+  };
+
+  const askSelection = () => {
+    if (!selection) return;
+    setAskKey(selection.key);
+    t.setQuote(selection.text);
+    openTutor();
+    focusAsk();
   };
 
   // Ask buttons are server-rendered inside the reading; one delegated listener handles them
@@ -193,6 +236,12 @@ export function LessonLayout({
         </button>
       </div>
 
+      {t.gate === "global_cap" && (
+        <p className="flex items-center gap-2 border-b border-line bg-surface-2 px-4 py-2 text-small font-semibold md:px-6">
+          <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
+          AI features are paused until tomorrow
+        </p>
+      )}
       <header className="construction-grid flex items-center gap-3 border-b border-line px-4 py-4 md:gap-6 md:px-6">
         <Link
           href={backHref}
@@ -226,7 +275,7 @@ export function LessonLayout({
             <ListIcon size={20} aria-hidden="true" />
             Sections
           </button>
-          <button type="button" onClick={openTutor} className={`${BUTTON} ${GHOST} bg-ground lg:hidden`}>
+          <button type="button" onClick={() => openTutor()} className={`${BUTTON} ${GHOST} bg-ground lg:hidden`}>
             <ChatCircleTextIcon size={20} aria-hidden="true" />
             Tutor
           </button>
@@ -244,26 +293,73 @@ export function LessonLayout({
           ref={tutorAside}
           tabIndex={-1}
           aria-label="Tutor"
-          className="sticky top-0 hidden max-h-dvh overflow-y-auto border-l border-line px-6 py-6 lg:block"
+          className="sticky top-0 hidden h-dvh flex-col border-l border-line px-6 py-6 outline-none lg:flex"
         >
-          <TutorPanel section={tutorSection} />
+          <TutorPanel t={t} section={tutorSection} />
         </aside>
       </div>
 
-      {/* phone: the tutor's peek bar; it opens the bottom sheet */}
-      <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 rounded-t-ui border-t-[1.5px] border-field bg-ground px-4 pt-3 pb-4 shadow-[0_-10px_24px_-14px_rgba(0,0,0,.5)] md:hidden">
-        <div className="min-w-0">
-          <p className="font-extrabold">Tutor</p>
-          {tutorSection && (
-            <p className="truncate text-small text-text-2">
-              Ask about {tutorSection.locator}, {tutorSection.title}
-            </p>
+      {selection && t.gate === null && (
+        <button
+          type="button"
+          onPointerDown={(e) => e.preventDefault()} // keep the selection while the press lands
+          onClick={askSelection}
+          className={`${BUTTON} fixed bottom-28 left-1/2 z-20 -translate-x-1/2 border-text bg-text text-ground shadow-[0_12px_28px_-12px_rgba(0,0,0,.5)] md:bottom-6`}
+        >
+          <ChatCircleTextIcon size={20} aria-hidden="true" />
+          Ask about selection
+        </button>
+      )}
+
+      {/* phone: the tutor as a bottom sheet (peek, half, full); not modal, so the answer boxes stay usable */}
+      <section
+        ref={sheetRef}
+        tabIndex={-1}
+        aria-label="Tutor"
+        data-state={sheet}
+        onKeyDown={(e) => {
+          if (e.key !== "Escape" || sheet === "peek") return;
+          setSheet("peek");
+          sheetRef.current?.focus();
+        }}
+        className="fixed inset-x-0 bottom-0 z-10 flex flex-col rounded-t-ui border-t-[1.5px] border-field bg-ground px-4 pt-2 pb-4 shadow-[0_-10px_24px_-14px_rgba(0,0,0,.5)] outline-none data-[state=full]:h-[90dvh] data-[state=half]:h-[60dvh] md:hidden"
+      >
+        <span aria-hidden="true" className="mx-auto mb-2 block h-1 w-10 rounded-ui bg-field" />
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-extrabold">Tutor</p>
+            {sheet === "peek" && tutorSection && (
+              <p className="truncate text-small text-text-2">
+                Ask about {tutorSection.locator}, {tutorSection.title}
+              </p>
+            )}
+          </div>
+          {sheet === "peek" ? (
+            <button type="button" aria-expanded="false" onClick={() => setSheet("half")} className={`${BUTTON} ${GHOST}`}>
+              Ask
+            </button>
+          ) : (
+            <div className="flex gap-2">
+              <button
+                type="button"
+                aria-label={sheet === "half" ? "Expand tutor" : "Shrink tutor"}
+                onClick={() => setSheet(sheet === "half" ? "full" : "half")}
+                className={`${BUTTON} ${GHOST} px-3`}
+              >
+                {sheet === "half" ? <CaretUpIcon size={20} aria-hidden="true" /> : <CaretDownIcon size={20} aria-hidden="true" />}
+              </button>
+              <button type="button" aria-label="Close tutor" onClick={() => setSheet("peek")} className={`${BUTTON} ${GHOST} px-3`}>
+                <XIcon size={20} aria-hidden="true" />
+              </button>
+            </div>
           )}
         </div>
-        <button type="button" onClick={() => tutorDialog.current?.showModal()} className={`${BUTTON} ${GHOST}`}>
-          Ask
-        </button>
-      </div>
+        {sheet !== "peek" && (
+          <div className="mt-3 min-h-0 flex-1">
+            <TutorPanel t={t} section={tutorSection} heading={false} />
+          </div>
+        )}
+      </section>
 
       <dialog
         ref={navDialog}
@@ -274,14 +370,14 @@ export function LessonLayout({
         {close(navDialog)}
         {nav}
       </dialog>
+      {/* 768 to 1023px: the tutor as a side sheet */}
       <dialog
         ref={tutorDialog}
         onClick={closeOnBackdrop}
         aria-label="Tutor"
-        className={`${DIALOG} fixed inset-x-0 top-auto bottom-0 m-0 max-h-[50dvh] w-full max-w-none rounded-t-ui border-t-[1.5px] border-field p-4 md:inset-y-0 md:right-0 md:left-auto md:h-dvh md:max-h-none md:w-[380px] md:rounded-none md:border-t-0 md:border-l-[1.5px] md:p-6`}
+        className={`${DIALOG} fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[380px] max-w-none border-l-[1.5px] border-field p-6`}
       >
-        {close(tutorDialog)}
-        <TutorPanel section={tutorSection} />
+        <TutorPanel t={t} section={tutorSection} onClose={() => tutorDialog.current?.close()} />
       </dialog>
     </div>
   );

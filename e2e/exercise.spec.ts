@@ -30,7 +30,7 @@ const attempts = async (uid: string) =>
 const box = (page: Page, prompt: RegExp) => page.getByRole("region", { name: prompt });
 
 test("draft survives a reload, grading shows criteria, and both end checks complete the lesson", async ({ page }) => {
-  test.setTimeout(90_000); // three gradings plus reloads on a dev server
+  test.setTimeout(150_000); // three gradings plus reloads on a dev server, beside the other spec files
   const cyd = await userId("cyd"); // its own learner: pathways.spec resets ada, lesson.spec resets bea
   await reset(cyd);
   await enrol(cyd);

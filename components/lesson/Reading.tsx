@@ -43,12 +43,14 @@ const components: Components = {
     ),
 };
 
-/** Lesson-safe markdown with maths: the reading, and exercise prompts. */
-export function Prose({ markdown }: { markdown: string }) {
+/** Lesson-safe markdown with maths: the reading, exercise prompts and tutor answers. */
+export function Prose({ markdown, className = "", images = true }: { markdown: string; className?: string; images?: boolean }) {
   return (
-    <div className="reading">
+    <div className={`reading ${className}`}>
       <Markdown
         skipHtml
+        // model-written markdown gets no images: a remote image URL would load (and could carry data) without a click
+        disallowedElements={images ? undefined : ["img"]}
         urlTransform={safeUrl}
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[[rehypeKatex, KATEX]]}

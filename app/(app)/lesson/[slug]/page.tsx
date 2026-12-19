@@ -4,8 +4,10 @@ import { ExerciseBox } from "@/components/lesson/ExerciseBox";
 import { LessonLayout } from "@/components/lesson/LessonLayout";
 import { Prose, Reading } from "@/components/lesson/Reading";
 import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
+import type { TutorStart } from "@/components/lesson/TutorPanel";
 import type { GradeView } from "@/lib/ai/provider";
 import type { SubmitResult } from "@/lib/grading/submit";
+import { serverEnv } from "@/lib/env";
 import { visibleLesson } from "@/lib/lesson";
 import { serverClient } from "@/lib/supabase/server";
 
@@ -23,7 +25,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const found = await visibleLesson(supabase, user.id, slug);
   if (!found) notFound();
   const { lesson, pathway } = found;
-  const [sourceRes, countRes, progressRes, exRes] = await Promise.all([
+  const [sourceRes, countRes, progressRes, exRes, profileRes, usageRes] = await Promise.all([
     pathway.source_id
       ? learn.from("sources").select("title, authors, license, url, attribution, ai_allowed").eq("id", pathway.source_id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
@@ -31,11 +33,15 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     learn.from("lesson_progress").select("section_reached").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
     // shortcut: exercises have no position column, so they sort by kind then slug; add one if authored order matters
     learn.from("exercises").select("id, slug, kind, prompt").eq("lesson_id", lesson.id).order("slug"),
+    learn.from("profiles").select("verified_human, timezone").eq("user_id", user.id).maybeSingle(),
+    learn.from("ai_usage").select("day, tutor_calls").eq("user_id", user.id).order("day", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (sourceRes.error) throw new Error(`source lookup failed: ${sourceRes.error.message}`);
   if (countRes.error) throw new Error(`lesson count failed: ${countRes.error.message}`);
   if (progressRes.error) throw new Error(`progress lookup failed: ${progressRes.error.message}`);
   if (exRes.error) throw new Error(`exercise lookup failed: ${exRes.error.message}`);
+  if (profileRes.error) throw new Error(`profile lookup failed: ${profileRes.error.message}`);
+  if (usageRes.error) throw new Error(`usage lookup failed: ${usageRes.error.message}`);
   if (!lesson.sections.length) throw new Error("lesson has no sections");
   const KIND_ORDER = ["check", "exercise", "end_check"];
   const exercises = exRes.data.toSorted((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
@@ -62,6 +68,19 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   }
   const source = sourceRes.data as Source | null;
 
+  // the tutor's starting state; the AI day is the learner's own (take_ai_call counts in their time zone)
+  let today: string;
+  try {
+    today = new Intl.DateTimeFormat("en-CA", { timeZone: profileRes.data?.timezone ?? "UTC" }).format(new Date());
+  } catch {
+    today = new Date().toISOString().slice(0, 10);
+  }
+  const left = Math.max(0, serverEnv().AI_TUTOR_DAILY - (usageRes.data?.day === today ? usageRes.data.tutor_calls : 0));
+  const tutor: TutorStart = {
+    gate: sourceRes.data?.ai_allowed !== true ? "source_not_ai_allowed" : profileRes.data?.verified_human !== true ? "unverified" : left === 0 ? "user_limit" : null,
+    left,
+  };
+
   // the book's number for the lesson ("Ch 1 §1.7" gives 1.7), else its position in the pathway
   const number = /§(\d+\.\d+)/.exec(lesson.sections[0].locator)?.[1] ?? String(lesson.position);
 
@@ -76,6 +95,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       objectives={lesson.objectives ?? []}
       sections={lesson.sections.map(({ key, title, locator }) => ({ key, title, locator }))}
       reachedKey={progressRes.data?.section_reached ?? null}
+      tutor={tutor}
     >
       {source && (
         <p className="mb-8 text-small text-text-2">
