@@ -10,7 +10,7 @@ const base = {
 };
 
 describe("filterCitations", () => {
-  it("strips every marker and keeps only retrieved ids (Review Focus 4)", () => {
+  it("strips every marker and keeps only retrieved ids", () => {
     expect(filterCitations("A [[chunk:x]] B [[chunk:y]]", ["y"])).toEqual({ text: "A  B ", ids: ["y"] });
   });
   it("keeps first-seen order without duplicates", () => {

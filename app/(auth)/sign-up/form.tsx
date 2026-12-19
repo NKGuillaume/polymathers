@@ -1,49 +1,21 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useState } from "react";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
-import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
+import { Turnstile } from "@/components/Turnstile";
+import { useHumanSubmit } from "@/components/useHumanSubmit";
 import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
 
 export function SignUpForm() {
-  const [token, setToken] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [taken, setTaken] = useState("");
+  const { token, setToken, busy, error, taken, human, router, submit } = useHumanSubmit();
   const [confirm, setConfirm] = useState(false);
-  const human = useRef<TurnstileHandle>(null);
-  const router = useRouter();
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!token || busy) return; // aria-disabled, not disabled: the button keeps keyboard focus
-    const form = new FormData(e.currentTarget);
-    setBusy(true);
-    setError("");
-    setTaken("");
-    try {
-      const res = await fetch("/api/auth/sign-up", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.get("email"), username: form.get("username"), password: form.get("password"), turnstileToken: token }),
-      });
-      const body = await res.json().catch(() => null);
-      if (res.ok) return body?.needsConfirmation ? setConfirm(true) : router.push("/pathways");
-      const message = body?.error ?? "Couldn't create that account. Try again.";
-      if (res.status === 409) {
-        flushSync(() => setTaken(message));
-        document.getElementById("username")?.focus(); // the field error is read through aria-describedby
-      }
-      else setError(message);
-    } catch {
-      setError("Couldn't reach Polymathers. Check your connection and try again.");
-    }
-    human.current?.reset(); // a token is good for one attempt
-    setBusy(false);
-  }
+  const onSubmit = submit(
+    "/api/auth/sign-up",
+    (f) => ({ email: f.get("email"), username: f.get("username"), password: f.get("password") }),
+    "Couldn't create that account. Try again.",
+    (body) => (body?.needsConfirmation ? setConfirm(true) : router.push("/pathways")),
+  );
 
   if (confirm)
     return (
@@ -54,7 +26,7 @@ export function SignUpForm() {
     );
 
   return (
-    <form onSubmit={submit} className="grid gap-4">
+    <form onSubmit={onSubmit} className="grid gap-4">
       <div className="grid gap-2">
         <label htmlFor="email" className="text-small font-bold">
           Email

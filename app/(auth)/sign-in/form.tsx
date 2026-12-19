@@ -1,41 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
 import { GoogleLogoIcon } from "@phosphor-icons/react/dist/ssr/GoogleLogo";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
-import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
+import { Turnstile } from "@/components/Turnstile";
+import { useHumanSubmit } from "@/components/useHumanSubmit";
 import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
 import { browserClient } from "@/lib/supabase/browser";
 
 export function SignInForm({ initialError = "" }: { initialError?: string }) {
-  const [token, setToken] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(initialError);
-  const human = useRef<TurnstileHandle>(null);
-  const router = useRouter();
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!token || busy) return; // aria-disabled, not disabled: the button keeps keyboard focus
-    const form = new FormData(e.currentTarget);
-    setBusy(true);
-    setError("");
-    try {
-      const res = await fetch("/api/auth/password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier: form.get("identifier"), password: form.get("password"), turnstileToken: token }),
-      });
-      if (res.ok) return router.push("/pathways"); // busy stays on while the shell loads
-      setError((await res.json().catch(() => null))?.error ?? "Couldn't sign in. Try again.");
-    } catch {
-      setError("Couldn't reach Polymathers. Check your connection and try again.");
-    }
-    human.current?.reset(); // a token is good for one attempt
-    setBusy(false);
-  }
+  const { token, setToken, busy, error, setError, human, submit } = useHumanSubmit(initialError);
+  const onSubmit = submit(
+    "/api/auth/password",
+    (f) => ({ identifier: f.get("identifier"), password: f.get("password") }),
+    "Couldn't sign in. Try again.",
+  );
 
   async function google() {
     setError("");
@@ -48,7 +27,7 @@ export function SignInForm({ initialError = "" }: { initialError?: string }) {
 
   return (
     <>
-      <form onSubmit={submit} className="grid gap-4">
+      <form onSubmit={onSubmit} className="grid gap-4">
         <div className="grid gap-2">
           <label htmlFor="identifier" className="text-small font-bold">
             Email or username

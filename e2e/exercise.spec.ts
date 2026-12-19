@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { localDb } from "../tests/integration/db";
+import { cleanupLearner, learn, userId } from "./learner";
 
 const PASSWORD = process.env.E2E_PASSWORD!;
-const SHOTS = process.env.E2E_SHOTS; // optional screenshot folder
+const SHOTS = process.env.E2E_SHOTS;
 
 async function signIn(page: Page, identifier: string) {
   await page.goto("/sign-in");
@@ -13,17 +13,9 @@ async function signIn(page: Page, identifier: string) {
   await page.waitForURL((u) => u.pathname !== "/sign-in");
 }
 
-const learn = () => localDb().schema("learn");
-const userId = async (username: string) =>
-  (await learn().from("profiles").select("user_id").eq("username", username).single().throwOnError()).data!.user_id as string;
 const enrol = async (uid: string) => {
   const pw = (await learn().from("pathways").select("id").eq("slug", "series-basics").single().throwOnError()).data!;
   await learn().from("enrollments").upsert({ user_id: uid, pathway_id: pw.id }).throwOnError();
-};
-// learner data on fixture lessons would block publishing content/ again (orphan check), so leave none behind
-const reset = async (uid: string) => {
-  for (const t of ["attempts", "concept_state", "lesson_progress", "enrollments"])
-    await learn().from(t).delete().eq("user_id", uid).throwOnError();
 };
 const attempts = async (uid: string) =>
   (await learn().from("attempts").select("status, answer").eq("user_id", uid).throwOnError()).data!;
@@ -32,7 +24,7 @@ const box = (page: Page, prompt: RegExp) => page.getByRole("region", { name: pro
 test("draft survives a reload, grading shows criteria, and both end checks complete the lesson", async ({ page }) => {
   test.setTimeout(150_000); // three gradings plus reloads on a dev server, beside the other spec files
   const cyd = await userId("cyd"); // its own learner: pathways.spec resets ada, lesson.spec resets bea
-  await reset(cyd);
+  await cleanupLearner(cyd);
   await enrol(cyd);
   try {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -49,8 +41,8 @@ test("draft survives a reload, grading shows criteria, and both end checks compl
     await expect(c1.getByText("26 / 4000")).toBeVisible();
     await expect(submit).toHaveAttribute("aria-disabled", "false");
 
-    // Review Focus 3: a reload (or an expired session) keeps the draft
-    await page.waitForTimeout(400); // the draft is saved on input; let it land before reloading
+    // a reload (or an expired session) keeps the draft
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("draft:sums--c1"))).toBe("A list of numbers in order");
     await page.reload();
     await expect(box(page, /^What is a sequence/).getByLabel("Your answer")).toHaveValue("A list of numbers in order");
 
@@ -85,14 +77,14 @@ test("draft survives a reload, grading shows criteria, and both end checks compl
     await page.goto("/pathways/series-basics");
     await expect(page.getByText("1 of 2 lessons", { exact: true })).toBeVisible();
   } finally {
-    await reset(cyd);
+    await cleanupLearner(cyd);
   }
 });
 
 test("at the grading limit the answer is saved pending; a failed send keeps the answer", async ({ page }) => {
   test.setTimeout(90_000); // a refused send, two gradings and a reload on a dev server
   const dee = await userId("dee"); // seeded at the daily limit, like bea; its own learner so lesson.spec's bea progress is never touched
-  await reset(dee);
+  await cleanupLearner(dee);
   await enrol(dee);
   try {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -134,6 +126,6 @@ test("at the grading limit the answer is saved pending; a failed send keeps the 
     const { sw, cw } = await page.evaluate(() => ({ sw: document.scrollingElement!.scrollWidth, cw: document.scrollingElement!.clientWidth }));
     expect(sw).toBeLessThanOrEqual(cw);
   } finally {
-    await reset(dee);
+    await cleanupLearner(dee);
   }
 });

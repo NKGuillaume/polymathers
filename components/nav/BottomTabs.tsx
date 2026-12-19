@@ -7,9 +7,9 @@ import { ClockCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ClockC
 import { PathIcon } from "@phosphor-icons/react/dist/ssr/Path";
 import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
 import { UserCircleIcon } from "@phosphor-icons/react/dist/ssr/UserCircle";
-import { isCurrent } from "./Sidebar";
+import { inLesson, isCurrent } from "./Sidebar";
 
-// Below 768px (design Issue 13). "You" will hold Profile, Library and Settings.
+// Below 768px. "You" will hold Profile, Library and Settings.
 const TABS = [
   { label: "Today", href: "/soon", Icon: SunHorizonIcon },
   { label: "Pathways", href: "/pathways", Icon: PathIcon },
@@ -20,7 +20,7 @@ const TABS = [
 
 export function BottomTabs() {
   const pathname = usePathname();
-  if (pathname.startsWith("/lesson/")) return null; // a lesson has its own top bar and back link (Issue 13)
+  if (inLesson(pathname)) return null;
   return (
     <nav aria-label="Main" className="sticky bottom-0 grid grid-cols-5 border-t border-line bg-ground px-1 pt-1 pb-6 md:hidden">
       {TABS.map(({ label, href, Icon }) => {

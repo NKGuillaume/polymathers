@@ -14,7 +14,7 @@ const pct = (n: number) => `${Math.round(Math.min(1, Math.max(0, n)) * 100)}%`;
 
 type Phase = { k: "idle" | "submitting" | "not_sent" } | SubmitResult;
 
-/** An exercise with an answer box (Issue 4 states). The draft lives in localStorage until the answer is saved. */
+/** An exercise with an answer box (DESIGN.md "States"). The draft lives in localStorage until the answer is saved. */
 export function ExerciseBox({
   slug,
   kind,
@@ -81,7 +81,7 @@ export function ExerciseBox({
 
   const submit = (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (empty || busy) return; // aria-disabled, not disabled: the button keeps keyboard focus
+    if (empty || busy) return;
     void run(() => submitAnswer(slug, text));
   };
 

@@ -44,7 +44,6 @@ update learn.lesson_progress set completed_at = '2000-01-01' where user_id = '00
 select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d4', 'y');
 select is((select completed_at from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a'), '2000-01-01'::timestamptz, 'completed_at not overwritten');
 
--- record_result
 create temp table t1 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'ans') as id;
 select is(learn.record_result((select id from t1), '{"ok":1}', 0.5, 0.4, '{}', now(), 5, 'm'), 'stale', 'stale on wrong evidence');
 select is((select status from learn.attempts where id = (select id from t1)), 'pending', 'stale leaves attempt pending');
@@ -52,7 +51,6 @@ select is(learn.record_result((select id from t1), '{"ok":1}', 0.5, 0.4, '{}', n
 select is((select evidence_count from learn.concept_state where concept_id = '00000000-0000-0000-0000-0000000000e1'), 1, 'evidence incremented');
 select is(learn.record_result((select id from t1), '{"ok":1}', 0.5, 0.4, '{}', now(), 1, 'm'), 'already_graded', 'twice is already_graded');
 
--- take_ai_call
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000b', 'tutor', 5, 1000, 0), 'unverified');
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 0), 'ok');
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 0), 'user_limit');
@@ -110,10 +108,8 @@ select lives_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-0000000000f
 select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date) - (select c from spend_before), 7::numeric, 'spend for unknown user raises ai_spend');
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, -5, 0)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative cents rejected');
 
--- email_for_username
 select is(learn.email_for_username('PGTAP_ADA'), 'a@t.test');
 
--- match_chunks
 insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a2', 'pgtap-s2', 'S2');
 insert into learn.sources (id, slug, title, license, ai_allowed) values
   ('00000000-0000-0000-0000-0000000000f1', 'pgtap-ok', 'T', 'cc-by', true),
@@ -149,7 +145,6 @@ set local enable_seqscan = off; -- force the HNSW path: at this size the planner
 select is(array(select text from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a3', 5)), array['allowed1','allowed2','allowed3','allowed4','allowed5'], 'match_chunks: crowded allowed chunks still returned, nearest first');
 set local enable_seqscan = on;
 
--- null arguments fail closed
 create temp table t2 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'ans2') as id;
 select throws_ok($$select learn.save_attempt(null, '00000000-0000-0000-0000-0000000000d1', 'x')$$, 'P0001', 'null_argument', 'save_attempt: null p_user');
 select throws_ok($$select learn.record_result((select id from t2), '{"ok":1}', 0.5, 0.4, '{}', now(), null, 'm')$$, 'P0001', 'null_argument', 'record_result: null p_expected_evidence');

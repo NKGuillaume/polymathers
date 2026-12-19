@@ -2,7 +2,6 @@ export type Identifier = { kind: "email"; email: string } | { kind: "username"; 
 
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 
-/** Lowercases and validates a username; throws if invalid. */
 export function parseUsername(s: string): string {
   const u = s.trim().toLowerCase();
   if (!USERNAME.test(u)) throw new Error("Usernames are 3-20 letters, numbers or underscores.");

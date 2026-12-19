@@ -11,6 +11,9 @@ import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
 import { UserFocusIcon } from "@phosphor-icons/react/dist/ssr/UserFocus";
 
 // Items not built yet point at /soon, which is never marked current.
+// a lesson has its own top bar and back link, so neither nav shows there
+export const inLesson = (pathname: string) => pathname.startsWith("/lesson/");
+
 export const isCurrent = (pathname: string, href: string) => href !== "/soon" && (pathname === href || pathname.startsWith(`${href}/`));
 
 const STUDY = [
@@ -27,7 +30,7 @@ const ACCOUNT = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  if (pathname.startsWith("/lesson/")) return null; // a lesson has its own top bar and back link (Issue 13)
+  if (inLesson(pathname)) return null;
   const list = (items: typeof STUDY) => (
     <ul className="grid gap-1">
       {items.map(({ label, href, Icon }) => {

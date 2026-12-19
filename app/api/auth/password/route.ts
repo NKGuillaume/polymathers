@@ -3,10 +3,9 @@ import { adminClient } from "@/lib/supabase/admin";
 import { routeClient } from "@/lib/supabase/route";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { parseIdentifier } from "@/lib/auth/identify";
-import { fail, guardPost, HUMAN_FAILED, isRateLimited, RATE_LIMITED, readBody, str } from "@/lib/auth/http";
+import { fail, guardPost, HUMAN_FAILED, isRateLimited, MIN_FAIL_MS, RATE_LIMITED, readBody, str } from "@/lib/auth/http";
 
 const NO_SUCH_USER = "no-such-user@invalid.invalid"; // unknown users still pay for a real sign-in attempt (same timing, same 401)
-const MIN_FAIL_MS = 400;
 
 export async function POST(req: NextRequest) {
   const rejected = guardPost(req);

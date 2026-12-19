@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return withCookies(fail("Sign in first.", 401));
 
-  // D11: while public sign-up is closed, only invited emails may get a profile (and so verified_human, which unlocks AI)
+  // while public sign-up is closed, only invited emails may get a profile (and so verified_human, which unlocks AI)
   const env = serverEnv();
   if (!env.SIGNUPS_OPEN && !env.INVITED_EMAILS.includes((auth.user.email ?? "").toLowerCase()))
     return withCookies(fail("Polymathers isn't open yet. Ask for an invite.", 403));

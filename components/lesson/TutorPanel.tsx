@@ -113,7 +113,7 @@ const suggestions = (s: SectionMeta) => [
   `What is the key idea to remember from this section?`,
 ];
 
-/** The tutor's panel (Issue 4 states). Answers render as lesson-safe markdown; chips come only from the server. */
+/** The tutor's panel (DESIGN.md "States"). Answers render as lesson-safe markdown; chips come only from the server. */
 export function TutorPanel({
   t,
   section,

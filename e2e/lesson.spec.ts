@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { localDb } from "../tests/integration/db";
+import { cleanupLearner, learn, userId } from "./learner";
 
 const PASSWORD = process.env.E2E_PASSWORD!;
 
@@ -12,17 +12,11 @@ async function signIn(page: Page, identifier: string) {
   await page.waitForURL((u) => u.pathname !== "/sign-in");
 }
 
-const learn = () => localDb().schema("learn");
-const userId = async (username: string) => (await learn().from("profiles").select("user_id").eq("username", username).single().throwOnError()).data!.user_id as string;
-// learner data on fixture lessons would block publishing content/ again (orphan check), so leave none behind
-const clearProgress = async (uid: string) => {
-  await learn().from("lesson_progress").delete().eq("user_id", uid).throwOnError();
-};
 
 test("the fixture lesson reads: sections, locators, maths, safe markdown, footer, progress, axe", async ({ page }) => {
   test.setTimeout(60_000); // two axe passes over the lesson and its exercise boxes
   const bea = await userId("bea"); // pathways.spec owns ada's progress and runs in parallel
-  await clearProgress(bea);
+  await cleanupLearner(bea);
   try {
     await page.setViewportSize({ width: 1280, height: 800 });
     await signIn(page, "bea");
@@ -46,7 +40,7 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
     await expect(read.locator('a[href^="javascript"]')).toHaveCount(0);
     await expect(read.locator("b")).toHaveCount(0);
 
-    const footer = read.locator("footer"); // inside main, so not a contentinfo landmark
+    const footer = read.locator("footer");
     await expect(footer).toContainText("Placeholder Open Algebra");
     await expect(footer).toContainText("Example Author");
     await expect(footer).toContainText("CC BY-SA");
@@ -66,11 +60,11 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
       .toBe("adding");
     // and never back
     await page.reload();
-    await page.waitForTimeout(1500);
+    await page.waitForLoadState("networkidle"); // any section call the reload makes has landed
     const row = (await learn().from("lesson_progress").select("section_reached").eq("user_id", bea).single().throwOnError()).data!;
     expect(row.section_reached).toBe("adding");
   } finally {
-    await clearProgress(bea);
+    await cleanupLearner(bea);
   }
 });
 
@@ -86,7 +80,7 @@ test("at 390 the page never scrolls sideways and the top bar opens the section l
   await expect(page.getByRole("dialog").getByRole("link", { name: /Adding terms/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await clearProgress(await userId("bea"));
+  await cleanupLearner(await userId("bea"));
 });
 
 test("at 1100 the section list opens from a Sections button", async ({ page }) => {
@@ -99,7 +93,7 @@ test("at 1100 the section list opens from a Sections button", async ({ page }) =
   await expect(nav.getByRole("link", { name: /What is a sequence/ })).toBeVisible();
   await nav.getByRole("link", { name: /Adding terms/ }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await clearProgress(await userId("bea"));
+  await cleanupLearner(await userId("bea"));
 });
 
 test("in dark mode a book figure (transparent, black ink) sits on the light surface", async ({ page }) => {
@@ -112,7 +106,7 @@ test("in dark mode a book figure (transparent, black ink) sits on the light surf
     return { bg: s.backgroundColor, pad: s.paddingTop };
   });
   expect(ground).toEqual({ bg: "rgb(247, 247, 245)", pad: "8px" });
-  await clearProgress(await userId("bea"));
+  await cleanupLearner(await userId("bea"));
 });
 
 test("a draft lesson, another learner's pathway and an unknown slug are 404", async ({ page }) => {
@@ -134,7 +128,7 @@ test("a draft lesson, another learner's pathway and an unknown slug are 404", as
     expect((await page.goto("/lesson/how-do-we-measure-velocity"))?.status()).toBe(404); // drafted by global setup
     expect((await page.goto("/lesson/no-such-lesson"))?.status()).toBe(404);
   } finally {
-    await db.from("lesson_progress").delete().eq("user_id", bea).throwOnError();
+    await cleanupLearner(bea);
     await db.from("pathways").delete().eq("id", pw.id).throwOnError(); // cascades the lesson
   }
 });

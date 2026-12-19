@@ -2,6 +2,7 @@ import { execSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { NextRequest, type NextResponse } from "next/server";
+import { MIN_FAIL_MS, SIGN_UP_FRESH_MS } from "@/lib/auth/http";
 import { localDb } from "./db";
 
 // Cloudflare's documented Turnstile test secrets (always pass / always fail).
@@ -65,13 +66,13 @@ describe("POST /api/auth/password", () => {
     const started = Date.now();
     const wrong = await password(post("/api/auth/password", { identifier: u, password: "nope-nope", turnstileToken: "x" }));
     const unknown = await password(post("/api/auth/password", { identifier: uname(), password: "nope-nope", turnstileToken: "x" }));
-    expect(Date.now() - started).toBeGreaterThanOrEqual(400); // failure floor
+    expect(Date.now() - started).toBeGreaterThanOrEqual(MIN_FAIL_MS);
     expect(wrong.status).toBe(401);
     expect(unknown.status).toBe(401);
     expect(await unknown.json()).toEqual(await wrong.json());
     const t1 = Date.now();
     await password(post("/api/auth/password", { identifier: uname(), password: "nope-nope", turnstileToken: "x" }));
-    expect(Date.now() - t1).toBeGreaterThanOrEqual(400); // each 401 pays the floor
+    expect(Date.now() - t1).toBeGreaterThanOrEqual(MIN_FAIL_MS);
   });
 
   it("signs in by email and by username", async () => {
@@ -144,7 +145,7 @@ describe("sign-up never touches a user it did not create (C2)", () => {
   let vB: Awaited<ReturnType<typeof unconfirmed>>, vC: typeof vB, vB2: typeof vB;
   beforeAll(async () => {
     [vB, vC, vB2] = [await unconfirmed(), await unconfirmed(), await unconfirmed()];
-    await new Promise((r) => setTimeout(r, 5500)); // victims must predate the route's 5s "created by this request" window
+    await new Promise((r) => setTimeout(r, SIGN_UP_FRESH_MS + 500)); // victims must predate the window
   });
   const generic = { error: "Couldn't create that account. If you already have one, sign in." };
 

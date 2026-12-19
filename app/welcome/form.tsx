@@ -1,53 +1,24 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { SignOutButton } from "@/components/nav/SignOutButton";
-import { Turnstile, type TurnstileHandle } from "@/components/Turnstile";
+import { Turnstile } from "@/components/Turnstile";
+import { useHumanSubmit } from "@/components/useHumanSubmit";
 import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
 
 /** Finishes setup: username (if missing), the browser's time zone and the human check, in one POST to /api/profile. */
 export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
-  const [token, setToken] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [taken, setTaken] = useState("");
-  const human = useRef<TurnstileHandle>(null);
-  const router = useRouter();
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!token || busy) return; // aria-disabled, not disabled: the button keeps keyboard focus
-    const username = needUsername ? new FormData(e.currentTarget).get("username") : undefined;
-    setBusy(true);
-    setError("");
-    setTaken("");
-    try {
-      const res = await fetch("/api/profile", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, turnstileToken: token }),
-      });
-      if (res.ok) return router.push("/pathways");
-      // 400 human check / time zone / username format, 403 invite gate, 409 username taken, 429 too soon or rate limit
-      const message = (await res.json().catch(() => null))?.error ?? "Something went wrong. Try again.";
-      if (res.status === 409) {
-        flushSync(() => setTaken(message));
-        document.getElementById("username")?.focus(); // the field error is read through aria-describedby
-      }
-      else setError(message);
-    } catch {
-      setError("Couldn't reach Polymathers. Check your connection and try again.");
-    }
-    human.current?.reset(); // a token is good for one attempt
-    setBusy(false);
-  }
+  const { token, setToken, busy, error, taken, human, submit } = useHumanSubmit();
+  // 400 human check / time zone / username format, 403 invite gate, 409 username taken, 429 too soon or rate limit
+  const onSubmit = submit(
+    "/api/profile",
+    (f) => ({ username: needUsername ? f.get("username") : undefined, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+    "Something went wrong. Try again.",
+  );
 
   return (
     <>
-      <form onSubmit={submit} className="grid gap-4">
+      <form onSubmit={onSubmit} className="grid gap-4">
         {needUsername && (
           <div className="grid gap-2">
             <label htmlFor="username" className="text-small font-bold">

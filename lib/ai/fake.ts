@@ -5,7 +5,6 @@ import type { AiProvider, GradeInput, TutorInput, Usage } from "./provider";
 const usage: Usage = { model: "fake", inputTokens: 0, outputTokens: 0 };
 
 function unitVector(text: string, dims = 1536): number[] {
-  // xorshift32 seeded by sha256 of the text
   let s = createHash("sha256").update(text).digest().readUInt32LE(0) || 1;
   const v = Array.from({ length: dims }, () => {
     s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;

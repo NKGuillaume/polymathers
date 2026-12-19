@@ -1,7 +1,6 @@
 create schema if not exists learn;
 create extension if not exists vector with schema extensions;
 
--- content
 create table learn.subjects (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
@@ -77,7 +76,6 @@ create table learn.exercises (
   difficulty int
 );
 
--- learner
 create table learn.profiles (
   user_id uuid primary key references auth.users on delete cascade,
   username text,
@@ -152,7 +150,6 @@ create table learn.ai_spend (
   reserved numeric not null default 0 check (reserved >= 0) -- worst cases of calls in flight, released by add_ai_spend
 );
 
--- indexes
 create index source_chunks_embedding on learn.source_chunks using hnsw (embedding extensions.vector_cosine_ops);
 create index concept_state_user_due on learn.concept_state (user_id, due);
 create index attempts_user_created on learn.attempts (user_id, created_at desc);
@@ -174,14 +171,12 @@ create index tutor_threads_user_id on learn.tutor_threads (user_id);
 create index tutor_threads_lesson_id on learn.tutor_threads (lesson_id);
 create index tutor_messages_thread_id on learn.tutor_messages (thread_id);
 
--- RLS on everywhere
 do $$ declare t text; begin
   for t in select tablename from pg_tables where schemaname = 'learn' loop
     execute format('alter table learn.%I enable row level security', t);
   end loop;
 end $$;
 
--- content: readable by signed-in users
 create policy read_all on learn.subjects for select to authenticated using (true);
 create policy read_all on learn.sources for select to authenticated using (true);
 create policy read_all on learn.source_chunks for select to authenticated using (true);
@@ -196,7 +191,6 @@ create policy read_published on learn.lesson_concepts for select to authenticate
 create policy read_published on learn.exercises for select to authenticated
   using (exists (select 1 from learn.lessons l where l.id = lesson_id and l.status = 'published'));
 
--- learner: own rows, read only
 create policy own_read on learn.profiles for select to authenticated using (user_id = (select auth.uid()));
 create policy own_read on learn.enrollments for select to authenticated using (user_id = (select auth.uid()));
 create policy own_read on learn.lesson_progress for select to authenticated using (user_id = (select auth.uid()));
@@ -206,7 +200,6 @@ create policy own_read on learn.tutor_threads for select to authenticated using 
 create policy own_read on learn.tutor_messages for select to authenticated
   using (exists (select 1 from learn.tutor_threads t where t.id = thread_id and t.user_id = (select auth.uid())));
 create policy own_read on learn.ai_usage for select to authenticated using (user_id = (select auth.uid()));
--- ai_spend: no client policy (global spend is server-only)
 
 -- grants: default privileges grant nothing to clients; be explicit
 grant usage on schema learn to authenticated, service_role;

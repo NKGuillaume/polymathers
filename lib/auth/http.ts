@@ -3,6 +3,10 @@ import { NextResponse, type NextRequest } from "next/server";
 export const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 export const HUMAN_FAILED = "Human check failed. Try again.";
 export const RATE_LIMITED = "Too many attempts. Try again in a few minutes.";
+/** A failed password sign-in takes at least this long, so unknown users and wrong passwords time the same. */
+export const MIN_FAIL_MS = 400;
+/** Sign-up treats a returned user as created by this request only if created_at is at most this old (clock skew margin). */
+export const SIGN_UP_FRESH_MS = 5000;
 
 /** GoTrue rate limit (429 / over_*_rate_limit) must not be reported as a bad password. */
 export const isRateLimited = (e: { status?: number; code?: string }) => e.status === 429 || /^over_.*rate_limit$/.test(e.code ?? "");

@@ -14,7 +14,6 @@ export type PublishPlan = {
 };
 
 const EMBED_BATCH = 64;
-const BATCH = IN_BATCH; // rows per write and ids per .in()
 type Row = Record<string, unknown>;
 
 const batches = <T>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
@@ -84,7 +83,7 @@ export async function publish(
 
   const upsert = async (table: string, rows: Row[], onConflict: string): Promise<Row[]> => {
     const out: Row[] = [];
-    for (const b of batches(rows, BATCH)) out.push(...(ok(await learn.from(table).upsert(b, { onConflict }).select(), `upsert ${table}`) as Row[]));
+    for (const b of batches(rows, IN_BATCH)) out.push(...(ok(await learn.from(table).upsert(b, { onConflict }).select(), `upsert ${table}`) as Row[]));
     return out;
   };
   const ids = (rows: Row[], key = "slug") => new Map(rows.map((r) => [r[key] as string, r.id as string]));
@@ -104,7 +103,7 @@ export async function publish(
   })), "slug"));
   upserted.concepts = tree.concepts.length;
   const cids = [...concepts.values()];
-  for (const b of batches(cids, BATCH)) ok(await learn.from("concept_prereqs").delete().in("concept_id", b), "reset prereqs");
+  for (const b of batches(cids, IN_BATCH)) ok(await learn.from("concept_prereqs").delete().in("concept_id", b), "reset prereqs");
   const prereqs = tree.concepts.flatMap((c) => c.prereqs.map((q) => ({ concept_id: concepts.get(c.slug), prereq_id: concepts.get(q) })));
   await upsert("concept_prereqs", prereqs, "concept_id,prereq_id");
 
@@ -121,7 +120,7 @@ export async function publish(
   upserted.lessons = tree.lessons.length;
 
   const lids = [...lessons.values()];
-  for (const b of batches(lids, BATCH)) ok(await learn.from("lesson_concepts").delete().in("lesson_id", b), "reset lesson_concepts");
+  for (const b of batches(lids, IN_BATCH)) ok(await learn.from("lesson_concepts").delete().in("lesson_id", b), "reset lesson_concepts");
   await upsert("lesson_concepts", tree.lessons.flatMap((l) => l.concepts.map((c) => ({ lesson_id: lessons.get(l.slug), concept_id: concepts.get(c) }))), "lesson_id,concept_id");
 
   const exRows = tree.lessons.flatMap((l) => l.exercises.map((e) => ({
@@ -131,8 +130,8 @@ export async function publish(
   await upsert("exercises", exRows, "slug");
   upserted.exercises = exRows.length;
 
-  for (const b of batches(p.toDelete, BATCH)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
-  for (const b of batches(p.toDraft, BATCH)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
+  for (const b of batches(p.toDelete, IN_BATCH)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
+  for (const b of batches(p.toDraft, IN_BATCH)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
 
   // chunks: one list per (source, locator); ordinal = index within it
   const wanted = new Map<string, Map<string, string[]>>(); // source slug -> locator -> chunks
@@ -173,7 +172,7 @@ export async function publish(
       });
 
     const stale = existing.filter((c) => !keep.has(key(c.locator, c.ordinal))).map((c) => c.id);
-    for (const b of batches(stale, BATCH)) ok(await learn.from("source_chunks").delete().in("id", b), "delete stale chunks");
+    for (const b of batches(stale, IN_BATCH)) ok(await learn.from("source_chunks").delete().in("id", b), "delete stale chunks");
 
     for (const b of batches(todo, EMBED_BATCH)) {
       const vectors = aiAllowed && opts.embed ? await aiProvider().embed(b.map((c) => c.text)) : null;

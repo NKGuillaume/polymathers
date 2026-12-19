@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { localDb } from "../tests/integration/db";
+import { cleanupLearner, learn, userId } from "./learner";
 
 const PASSWORD = process.env.E2E_PASSWORD!;
-const SHOTS = process.env.E2E_SHOTS; // optional screenshot folder
+const SHOTS = process.env.E2E_SHOTS;
 
 async function signIn(page: Page, identifier: string) {
   await page.goto("/sign-in");
@@ -13,15 +13,7 @@ async function signIn(page: Page, identifier: string) {
   await page.waitForURL((u) => u.pathname !== "/sign-in");
 }
 
-let db: ReturnType<typeof localDb> | undefined;
-const learn = () => (db ??= localDb()).schema("learn"); // one client: localDb() asks the CLI for keys each time
-const userId = async (username: string) =>
-  (await learn().from("profiles").select("user_id").eq("username", username).single().throwOnError()).data!.user_id as string;
-// eve is this spec's own learner; learner data on fixture lessons would block publishing content/ again (orphan check)
-const reset = async (uid: string) => {
-  await learn().from("tutor_threads").delete().eq("user_id", uid).throwOnError();
-  await learn().from("lesson_progress").delete().eq("user_id", uid).throwOnError();
-};
+// eve is this spec's own learner
 const messages = async (uid: string) => {
   const threads = (await learn().from("tutor_threads").select("id").eq("user_id", uid).throwOnError()).data!;
   if (!threads.length) return [];
@@ -31,12 +23,12 @@ const messages = async (uid: string) => {
 test.describe.configure({ mode: "serial" });
 // progress isn't under test here: block the page's server actions so no late markSection outlives the cleanup
 test.beforeEach(({ page }) => page.route("**/lesson/sums", (r) => (r.request().method() === "POST" ? r.abort() : r.continue())));
-test.afterAll(async () => reset(await userId("eve")));
+test.afterAll(async () => cleanupLearner(await userId("eve")));
 
 test("asking streams the answer, then a citation chip names the source", async ({ page }) => {
   test.setTimeout(60_000);
   const eve = await userId("eve");
-  await reset(eve);
+  await cleanupLearner(eve);
   await page.setViewportSize({ width: 1280, height: 900 });
   await signIn(page, "eve");
   await page.goto("/lesson/sums");
@@ -90,7 +82,7 @@ test("asking streams the answer, then a citation chip names the source", async (
 test("Stop keeps the partial answer, marked Stopped", async ({ page }) => {
   test.setTimeout(60_000);
   const eve = await userId("eve");
-  await reset(eve);
+  await cleanupLearner(eve);
   await page.setViewportSize({ width: 1280, height: 900 });
   await signIn(page, "eve");
   await page.goto("/lesson/sums");
@@ -122,7 +114,7 @@ test("at the tutor limit the panel says when it comes back", async ({ page }) =>
 
 test("at 390px the tutor is a bottom sheet that drops to peek for the answer box", async ({ page }) => {
   const eve = await userId("eve");
-  await reset(eve);
+  await cleanupLearner(eve);
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, "eve");
   await page.goto("/lesson/sums");

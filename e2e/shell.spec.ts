@@ -64,7 +64,7 @@ test("at 390px: 5 tabs, each at least 44px tall, and no sidebar", async ({ page 
   await page.goto("/soon");
   await expect(page.getByRole("heading", { name: "Coming in the next update" })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav).toHaveCount(1); // the sidebar is not rendered for assistive tech or the eye
+  await expect(nav).toHaveCount(1);
   const tabs = nav.getByRole("link");
   await expect(tabs).toHaveText(["Today", "Pathways", "Review", "Tutor", "You"]);
   for (const tab of await tabs.all()) expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);

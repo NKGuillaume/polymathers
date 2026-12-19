@@ -71,7 +71,6 @@ export function Reading({ sections }: { sections: Section[] }) {
           <span className="mb-1 block text-small font-semibold tracking-normal text-text-2">{s.locator}</span>
           {s.title}
         </h2>
-        {/* wired to the tutor in Task 16; LessonLayout listens for clicks on [data-ask] */}
         <button
           type="button"
           data-ask={s.key}

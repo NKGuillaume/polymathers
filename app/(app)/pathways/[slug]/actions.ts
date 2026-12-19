@@ -20,7 +20,6 @@ export async function enroll(pathwaySlug: string): Promise<void> {
   if (perr) throw new Error(`enroll: profile lookup failed: ${perr.message}`);
   if (!profile) throw new Error("enroll: no profile");
 
-  // RLS already limits pathways to curated or own; the filter says so here too
   const { data: pathway, error: werr } = await learn
     .from("pathways")
     .select("id")
