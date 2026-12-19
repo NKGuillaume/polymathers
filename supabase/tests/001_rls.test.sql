@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(19);
+select plan(21);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -47,6 +47,13 @@ select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
 select throws_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('x1','X','cc-by-nd',true)$$, '23514');
 select lives_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('x2','X','cc-by-nc-sa',true)$$);
 select throws_ok($$update learn.profiles set username = 'ADA' where user_id = '00000000-0000-0000-0000-00000000000b'$$, '23505');
+-- performance advisor checks: auth.uid() evaluated once per query, and every foreign key has a covering index
+select is((select count(*) from pg_policies where schemaname = 'learn'
+            and regexp_replace(qual, 'select auth\.uid\(\)', '', 'gi') ~ 'auth\.uid\(\)'), 0::bigint, 'RLS policies wrap auth.uid() in a select');
+select is((select count(*) from pg_constraint c join pg_namespace n on n.oid = c.connamespace
+            where n.nspname = 'learn' and c.contype = 'f'
+              and not exists (select 1 from pg_index i where i.indrelid = c.conrelid
+                               and (i.indkey::int2[])[0:cardinality(c.conkey) - 1] = c.conkey)), 0::bigint, 'every learn foreign key has a covering index');
 
 select * from finish();
 rollback;

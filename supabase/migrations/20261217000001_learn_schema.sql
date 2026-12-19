@@ -156,6 +156,23 @@ create table learn.ai_spend (
 create index source_chunks_embedding on learn.source_chunks using hnsw (embedding extensions.vector_cosine_ops);
 create index concept_state_user_due on learn.concept_state (user_id, due);
 create index attempts_user_created on learn.attempts (user_id, created_at desc);
+-- one per foreign key not led by a primary key or unique index (the performance advisor's unindexed_foreign_keys)
+create index concepts_subject_id on learn.concepts (subject_id);
+create index concept_prereqs_prereq_id on learn.concept_prereqs (prereq_id);
+create index pathways_subject_id on learn.pathways (subject_id);
+create index pathways_source_id on learn.pathways (source_id);
+create index pathways_owner_id on learn.pathways (owner_id);
+create index lessons_pathway_id on learn.lessons (pathway_id);
+create index lesson_concepts_concept_id on learn.lesson_concepts (concept_id);
+create index exercises_lesson_id on learn.exercises (lesson_id);
+create index exercises_concept_id on learn.exercises (concept_id);
+create index enrollments_pathway_id on learn.enrollments (pathway_id);
+create index lesson_progress_lesson_id on learn.lesson_progress (lesson_id);
+create index attempts_exercise_id on learn.attempts (exercise_id);
+create index concept_state_concept_id on learn.concept_state (concept_id);
+create index tutor_threads_user_id on learn.tutor_threads (user_id);
+create index tutor_threads_lesson_id on learn.tutor_threads (lesson_id);
+create index tutor_messages_thread_id on learn.tutor_messages (thread_id);
 
 -- RLS on everywhere
 do $$ declare t text; begin
@@ -180,15 +197,15 @@ create policy read_published on learn.exercises for select to authenticated
   using (exists (select 1 from learn.lessons l where l.id = lesson_id and l.status = 'published'));
 
 -- learner: own rows, read only
-create policy own_read on learn.profiles for select to authenticated using (user_id = auth.uid());
-create policy own_read on learn.enrollments for select to authenticated using (user_id = auth.uid());
-create policy own_read on learn.lesson_progress for select to authenticated using (user_id = auth.uid());
-create policy own_read on learn.attempts for select to authenticated using (user_id = auth.uid());
-create policy own_read on learn.concept_state for select to authenticated using (user_id = auth.uid());
-create policy own_read on learn.tutor_threads for select to authenticated using (user_id = auth.uid());
+create policy own_read on learn.profiles for select to authenticated using (user_id = (select auth.uid()));
+create policy own_read on learn.enrollments for select to authenticated using (user_id = (select auth.uid()));
+create policy own_read on learn.lesson_progress for select to authenticated using (user_id = (select auth.uid()));
+create policy own_read on learn.attempts for select to authenticated using (user_id = (select auth.uid()));
+create policy own_read on learn.concept_state for select to authenticated using (user_id = (select auth.uid()));
+create policy own_read on learn.tutor_threads for select to authenticated using (user_id = (select auth.uid()));
 create policy own_read on learn.tutor_messages for select to authenticated
-  using (exists (select 1 from learn.tutor_threads t where t.id = thread_id and t.user_id = auth.uid()));
-create policy own_read on learn.ai_usage for select to authenticated using (user_id = auth.uid());
+  using (exists (select 1 from learn.tutor_threads t where t.id = thread_id and t.user_id = (select auth.uid())));
+create policy own_read on learn.ai_usage for select to authenticated using (user_id = (select auth.uid()));
 -- ai_spend: no client policy (global spend is server-only)
 
 -- grants: default privileges grant nothing to clients; be explicit
