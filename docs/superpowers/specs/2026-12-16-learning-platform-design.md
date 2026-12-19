@@ -496,7 +496,7 @@ Options: A) Small allowlist in study-scheduler (recommended) · B) Accept: per-u
 State: approved
 Actual answer: A) Allowlist study-scheduler (owner, AskUserQuestion D11, 2026-12-17)
 Accepted scope: study-scheduler gets an allowed-accounts check (owner only) on its AI routes and app access; owner provides its code location; implemented as a separate small change in that repo. Until it ships, Polymathers public sign-up stays closed. Tests: a non-allowlisted account is refused by study-scheduler AI routes.
-History: none
+History: 2026-12-19 owner decision: sign-up open, no invite list; protection is Turnstile + per-user limits + global cap.
 
 **TODOs (owner answers 2026-12-17):** Awaken cloud save + sync → A) added to TODOS.md; OpenStax AI-use permission → A) added to TODOS.md.
 

@@ -18,7 +18,7 @@ describe("parseServerEnv", () => {
   it("defaults limits and lets AI_FAKE skip the OpenAI key", () => {
     const e = parseServerEnv({ ...minimalEnv, AI_FAKE: "1" });
     expect([e.AI_TUTOR_DAILY, e.AI_GRADE_DAILY, e.AI_GLOBAL_DAILY_CENTS]).toEqual([30, 60, 500]);
-    expect(e.SIGNUPS_OPEN).toBe(false);
+    expect(e.SIGNUPS_OPEN).toBe(true); // an emergency off switch, on by default
   });
   it("rejects models missing from the price table unless AI_FAKE", () => {
     const bad = { ...minimalEnv, OPENAI_API_KEY: "k", TUTOR_MODEL: "unpriced" };

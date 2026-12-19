@@ -99,9 +99,8 @@ test.describe("welcome", () => {
       const sent = page.waitForRequest("**/api/profile");
       await page.getByRole("button", { name: "Continue", exact: true }).click();
       expect((await sent).postDataJSON()).toMatchObject({ username: "t12_newcomer", timezone: "Europe/Paris" });
-      // not in INVITED_EMAILS: the invite gate answers
-      await expect(alertOn(page)).toHaveText("Polymathers isn't open yet. Ask for an invite.");
-      await expect(page.getByRole("button", { name: "Continue", exact: true })).toBeFocused();
+      // no invite list: an account made outside the app finishes setup
+      await expect(page).toHaveURL(/\/pathways$/);
     } finally {
       await db.auth.admin.deleteUser(data.user.id);
     }

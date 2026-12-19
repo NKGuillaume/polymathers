@@ -34,8 +34,7 @@ export default defineConfig({
       // Cloudflare's documented always-pass Turnstile test keys (public)
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
       TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA",
-      SIGNUPS_OPEN: "false",
-      INVITED_EMAILS: "ada@example.test,bea@example.test",
+      SIGNUPS_OPEN: "true",
     },
   },
 });

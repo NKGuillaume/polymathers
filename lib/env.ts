@@ -21,12 +21,7 @@ const schema = z
     AI_GRADE_DAILY: int(60),
     AI_GLOBAL_DAILY_CENTS: int(500),
     TURNSTILE_SECRET_KEY: z.string().min(1),
-    SIGNUPS_OPEN: bool(false),
-    // while SIGNUPS_OPEN is false, only these emails may create a profile (comma-separated, case-insensitive)
-    INVITED_EMAILS: z
-      .string()
-      .default("")
-      .transform((s) => s.split(",").map((x) => x.trim().toLowerCase()).filter(Boolean)),
+    SIGNUPS_OPEN: bool(true), // emergency off switch for /api/auth/sign-up only
   })
   .refine((e) => e.AI_FAKE || e.OPENAI_API_KEY, { path: ["OPENAI_API_KEY"], message: "required unless AI_FAKE" })
   // an unpriced model would let billed calls through the cap and then fail to record spend

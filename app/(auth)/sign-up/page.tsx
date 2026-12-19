@@ -20,11 +20,11 @@ export default async function SignUpPage() {
       ) : (
         <>
           <h1 className="mt-8 mb-2 text-display-sm">Sign-ups open soon</h1>
-          <p className="text-text-2">Polymathers is invite-only for now.</p>
+          <p className="text-text-2">New accounts are paused for now.</p>
         </>
       )}
       <p className="mt-8 text-small text-text-2">
-        {open ? "Already have an account?" : "Have an invite?"}{" "}
+        Already have an account?{" "}
         <Link href="/sign-in" className="font-semibold text-text underline">
           Sign in
         </Link>

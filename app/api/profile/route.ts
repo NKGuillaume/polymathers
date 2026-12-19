@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { routeClient } from "@/lib/supabase/route";
-import { serverEnv } from "@/lib/env";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { parseUsername } from "@/lib/auth/identify";
 import { fail, guardPost, HUMAN_FAILED, readBody, str } from "@/lib/auth/http";
@@ -13,11 +12,7 @@ export async function POST(req: NextRequest) {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return withCookies(fail("Sign in first.", 401));
 
-  // while public sign-up is closed, only invited emails may get a profile (and so verified_human, which unlocks AI)
-  const env = serverEnv();
-  if (!env.SIGNUPS_OPEN && !env.INVITED_EMAILS.includes((auth.user.email ?? "").toLowerCase()))
-    return withCookies(fail("Polymathers isn't open yet. Ask for an invite.", 403));
-
+  // every signed-in account may finish setup, wherever it was created: AI spend is bounded by Turnstile, per-user limits and the global cap
   const b = await readBody(req);
   if (!(await verifyTurnstile(str(b.turnstileToken)))) return withCookies(fail(HUMAN_FAILED, 400));
 

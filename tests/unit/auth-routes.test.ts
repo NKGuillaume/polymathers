@@ -13,7 +13,6 @@ const m = vi.hoisted(() => ({
   signupsOpen: true,
   profileRow: null as unknown,
   profileErr: null as unknown,
-  invited: [] as string[],
   exchange: vi.fn(),
 }));
 vi.mock("@supabase/ssr", () => ({
@@ -33,7 +32,7 @@ vi.mock("@supabase/ssr", () => ({
   },
 }));
 vi.mock("@/lib/auth/turnstile", () => ({ verifyTurnstile: async () => m.ts }));
-vi.mock("@/lib/env", () => ({ serverEnv: () => ({ SIGNUPS_OPEN: m.signupsOpen, INVITED_EMAILS: m.invited }) }));
+vi.mock("@/lib/env", () => ({ serverEnv: () => ({ SIGNUPS_OPEN: m.signupsOpen }) }));
 vi.mock("@/lib/supabase/admin", () => ({
   adminClient: () => ({
     schema: () => ({
@@ -61,7 +60,6 @@ beforeEach(() => {
   m.signupsOpen = true;
   m.profileRow = null;
   m.profileErr = null;
-  m.invited = [];
   m.exchange.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
   m.insert.mockResolvedValue({ error: null });
   m.del.mockResolvedValue({ error: null });
@@ -83,24 +81,14 @@ describe("refreshed session survives error responses (I1, I2)", () => {
   });
 });
 
-describe("A1: invite gate on /api/profile", () => {
-  const fakeUpsert = vi.fn();
-  it("uninvited email while sign-ups are closed: 403 and nothing written", async () => {
+describe("open access on /api/profile", () => {
+  it("any signed-in account reaches setup, even with sign-up switched off", async () => {
     m.signupsOpen = false;
-    m.invited = ["in@example.test"];
-    m.user = { id: "u1", email: "out@example.test" };
+    m.user = { id: "u1", email: "made-in-another-app@example.test" };
+    m.ts = false; // stop at the human check: 400 means there was no account gate before it
     const res = await profile(req("/api/profile", { timezone: "UTC" }));
-    expect(res.status).toBe(403);
-    expect(await res.json()).toEqual({ error: "Polymathers isn't open yet. Ask for an invite." });
-    expect(fakeUpsert).not.toHaveBeenCalled();
-    expect(res.cookies.get("sb-refreshed")).toBeDefined();
-  });
-  it("invited email (any case) passes the gate", async () => {
-    m.signupsOpen = false;
-    m.invited = ["in@example.test"];
-    m.user = { id: "u1", email: "In@Example.test" };
-    m.ts = false; // stop right after the gate: 400 means it got past it
-    expect((await profile(req("/api/profile", { timezone: "UTC" }))).status).toBe(400);
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "Human check failed. Try again." });
   });
 });
 

@@ -15,7 +15,7 @@ export async function enroll(pathwaySlug: string): Promise<void> {
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
 
-  // only invited users have a profile row
+  // a profile row means setup (and the human check) is done
   const { data: profile, error: perr } = await learn.from("profiles").select("user_id").eq("user_id", user.id).maybeSingle();
   if (perr) throw new Error(`enroll: profile lookup failed: ${perr.message}`);
   if (!profile) throw new Error("enroll: no profile");
