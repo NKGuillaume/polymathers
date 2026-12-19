@@ -29,6 +29,8 @@ const messages = async (uid: string) => {
 };
 
 test.describe.configure({ mode: "serial" });
+// progress isn't under test here: block the page's server actions so no late markSection outlives the cleanup
+test.beforeEach(({ page }) => page.route("**/lesson/sums", (r) => (r.request().method() === "POST" ? r.abort() : r.continue())));
 test.afterAll(async () => reset(await userId("eve")));
 
 test("asking streams the answer, then a citation chip names the source", async ({ page }) => {
@@ -107,8 +109,7 @@ test("Stop keeps the partial answer, marked Stopped", async ({ page }) => {
 });
 
 test("at the tutor limit the panel says when it comes back", async ({ page }) => {
-  // bea belongs to lesson.spec: block the page's server actions so this visit writes no progress
-  await page.route("**/lesson/sums", (r) => (r.request().method() === "POST" ? r.abort() : r.continue()));
+  // bea belongs to lesson.spec: beforeEach blocks the page's server actions, so this visit writes no progress
   await page.setViewportSize({ width: 1280, height: 900 });
   await signIn(page, "bea");
   await page.goto("/lesson/sums");
@@ -132,7 +133,7 @@ test("at 390px the tutor is a bottom sheet that drops to peek for the answer box
   await sheet.getByRole("button", { name: "Ask" }).focus();
   await page.keyboard.press("Enter");
   await expect(sheet).toHaveAttribute("data-state", "half");
-  await expect(sheet.getByLabel("Ask about this section")).toBeVisible();
+  await expect(sheet.getByLabel("Ask about this section")).toBeFocused();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/sheet-half.png` });
   await sheet.getByRole("button", { name: "Expand tutor" }).click();
   await expect(sheet).toHaveAttribute("data-state", "full");

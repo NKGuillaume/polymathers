@@ -91,9 +91,12 @@ export function buildTutorContext(i: {
   return { instructions, input };
 }
 
+/** The tutor's output cap, sent to the provider as max_output_tokens. */
+export const TUTOR_MAX_OUTPUT_TOKENS = 1200;
+
 // shortcut: a rough 4-characters-a-token count, used only when the provider gives no usage (embeddings, a stopped stream); upgrade to real counts if spend drifts
-export const estimateUsage = (model: string, inChars: number, outChars: number): Usage => ({
+export const estimateUsage = (model: string, inChars: number, outputTokens: number): Usage => ({
   model,
   inputTokens: Math.ceil(inChars / 4),
-  outputTokens: Math.ceil(outChars / 4),
+  outputTokens,
 });

@@ -1,6 +1,6 @@
 import { after, NextResponse, type NextRequest } from "next/server";
 import { aiProvider, type Usage } from "@/lib/ai/provider";
-import { buildTutorContext, estimateUsage, filterCitations, markerStripper, type TutorEvent } from "@/lib/ai/tutor";
+import { buildTutorContext, estimateUsage, filterCitations, markerStripper, TUTOR_MAX_OUTPUT_TOKENS, type TutorEvent } from "@/lib/ai/tutor";
 import { recordSpend, takeAiCall } from "@/lib/ai/usage";
 import { fail, guardPost, readBody, str } from "@/lib/auth/http";
 import { serverEnv } from "@/lib/env";
@@ -129,8 +129,11 @@ function stream(a: {
         text += tail;
         if (tail) send({ type: "delta", text: tail });
       }
-      // the usage contract resolves on completed, incomplete and failed; a stopped stream has none, so estimate what was sent
-      await spend(await usage.catch(() => estimateUsage(env.AI_FAKE ? "fake" : env.TUTOR_MODEL, input.instructions.length + input.input.length, strip.raw.length)));
+      // the usage contract resolves on completed, incomplete and failed. A stopped stream has none: bill output at the cap,
+      // since reasoning tokens and text generated before the abort reached the provider are billed but never seen here
+      await spend(
+        await usage.catch(() => estimateUsage(env.AI_FAKE ? "fake" : env.TUTOR_MODEL, input.instructions.length + input.input.length, TUTOR_MAX_OUTPUT_TOKENS)),
+      );
       if (failed && !stopped) return send({ type: "error", code: "error" });
 
       const ids = filterCitations(strip.raw, chunks.map((c) => c.id)).ids;

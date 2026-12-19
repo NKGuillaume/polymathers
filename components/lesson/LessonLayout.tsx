@@ -335,7 +335,14 @@ export function LessonLayout({
             )}
           </div>
           {sheet === "peek" ? (
-            <button type="button" aria-expanded="false" onClick={() => setSheet("half")} className={`${BUTTON} ${GHOST}`}>
+            <button
+              type="button"
+              onClick={() => {
+                setSheet("half");
+                focusAsk(); // the button goes away as the sheet opens: focus lands in the ask box
+              }}
+              className={`${BUTTON} ${GHOST}`}
+            >
               Ask
             </button>
           ) : (

@@ -4,6 +4,7 @@ import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
 import { serverEnv } from "@/lib/env";
 import { buildGradePrompt } from "./grader";
+import { TUTOR_MAX_OUTPUT_TOKENS } from "./tutor";
 import type { AiProvider, GradeInput, GradeView, TutorInput, Usage } from "./provider";
 
 const GradeSchema = z.object({
@@ -47,7 +48,7 @@ export class OpenAiProvider implements AiProvider {
     async function* gen() {
       try {
         const events = await client.responses.create(
-          { model, instructions: i.instructions, input: i.input, stream: true, store: false, max_output_tokens: 1200 },
+          { model, instructions: i.instructions, input: i.input, stream: true, store: false, max_output_tokens: TUTOR_MAX_OUTPUT_TOKENS },
           { signal: i.signal },
         );
         for await (const ev of events) {
@@ -66,7 +67,7 @@ export class OpenAiProvider implements AiProvider {
     return { stream: gen(), usage };
   }
 
-  // shortcut: embedding spend is not recorded (~$0.02/1M tokens, under 0.1% of spend); return usage if embeddings ever get expensive
+  // returns no usage: the tutor route records an estimate (characters / 4) for its query embedding; the content importer records none
   async embed(texts: string[]): Promise<number[][]> {
     const r = await this.client().embeddings.create({ model: serverEnv().EMBED_MODEL, input: texts });
     const out = r.data.map((d) => d.embedding);

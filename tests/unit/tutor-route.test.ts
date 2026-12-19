@@ -161,4 +161,14 @@ describe("POST /api/tutor", () => {
     expect(answer.content.length).toBeGreaterThan(0);
     expect(answer.content).not.toContain("five");
   });
+
+  it("bills a stopped stream's output at the max_output_tokens ceiling, not the visible text", async () => {
+    m.deltas = ["x", "y", "z", "w"];
+    const reader = (await POST(req({}))).body!.getReader();
+    await reader.read();
+    await reader.cancel();
+    await m.pending;
+    // reasoning tokens and text generated before the abort reached OpenAI are billed too: overcount on purpose
+    expect(m.spend).toHaveBeenLastCalledWith("u1", expect.objectContaining({ model: "gpt-4o-mini", outputTokens: 1200 }));
+  });
 });
