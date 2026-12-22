@@ -18,5 +18,15 @@ exercises:
 
 ## The mean {#mean}
 <!-- locator: Ch 1 §1.3 -->
+<!-- concept: series -->
+<!-- level: beginner -->
+
+Share the total out equally.
+
+<!-- level: intermediate -->
 
 The mean is the sum divided by the count.
+
+<!-- level: advanced -->
+
+The mean minimises the sum of squared deviations.

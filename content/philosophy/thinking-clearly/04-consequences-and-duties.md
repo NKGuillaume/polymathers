@@ -1,0 +1,270 @@
+---
+slug: consequences-and-duties
+title: Outcomes and duties
+objectives:
+- Apply a utilitarian and a Kantian test to the same case
+- State the strongest objection to each
+concepts:
+- consequentialism
+- deontology
+exercises:
+- key: consequentialism-explain
+  concept: consequentialism
+  kind: check
+  dimension: comprehension
+  prompt: Give one strength of utilitarianism and one serious objection to it.
+  rubric:
+  - criterion: Strength
+    weight: 0.5
+    description: Gives a relevant strength with a reason
+  - criterion: Objection
+    weight: 0.5
+    description: Gives a relevant objection with a reason or case
+  reference_answer: 'Strength: it is impartial and takes everyone''s wellbeing seriously, so it gives clear guidance
+    in cases such as public health. Objection: it seems to allow injustice to one person, such as punishing an innocent,
+    whenever this produces a greater total benefit.'
+  difficulty: 2
+- key: consequentialism-recall-1
+  concept: consequentialism
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: According to consequentialism, what makes an action right?
+  options:
+  - text: How good its outcomes are
+    correct: true
+  - text: The motive behind it
+    note: A good motive may make us praise the person, but it is not what makes the act right on this view.
+  - text: Whether it follows a moral law
+    note: That is closer to Kant.
+  reference_answer: The right action is the one with the best results available.
+  difficulty: 1
+- key: consequentialism-recall-2
+  concept: consequentialism
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: In utilitarianism, whose wellbeing counts?
+  options:
+  - text: Everyone's, equally
+    correct: true
+  - text: Your own first, then other people's
+    note: That is a form of egoism. Your wellbeing counts, but no more than anybody else's.
+  - text: That of people who deserve it
+    note: Classical utilitarianism counts wellbeing as such, not only when it is deserved.
+  reference_answer: Bentham's motto was that each should count for one, and nobody for more than one.
+  difficulty: 1
+- key: consequentialism-apply-1
+  concept: consequentialism
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: Drug X gives 100 people 2 extra healthy years each. Drug Y gives 30 people 10 each. You can fund only
+    one. Going by total benefit, how many healthy years does the better choice give?
+  answer: 300
+  tolerance: 0
+  unit: years
+  reference_answer: 'X gives 200 and Y gives 300, so a simple utilitarian funds Y. One might object that X helps
+    more people: utilitarianism as such looks only at the total.'
+  difficulty: 2
+- key: consequentialism-apply-2
+  concept: consequentialism
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A sheriff could stop a deadly riot by framing an innocent man. How would a rule utilitarian most likely
+    argue against it?
+  options:
+  - text: A rule allowing this would do more harm overall
+    correct: true
+  - text: It is wrong in itself, whatever happens
+    note: That is a duty-based answer. A rule utilitarian still appeals to consequences.
+  - text: The riot would cause less harm than the punishment
+    note: That denies the facts of the case, and it judges the act rather than the rule.
+  reference_answer: If officials could frame people, nobody could trust the law. Judged by its general effects,
+    the rule is a bad one.
+  difficulty: 3
+- key: deontology-explain
+  concept: deontology
+  kind: check
+  dimension: comprehension
+  prompt: What does Kant mean by saying that we must never treat people merely as a means? Give an example of doing
+    so.
+  rubric:
+  - criterion: Meaning
+    weight: 0.5
+    description: Says others must be respected as having their own aims or able to consent
+  - criterion: Example
+    weight: 0.5
+    description: Gives a case such as deceit or coercion
+  reference_answer: We may use others' help, but we must also respect them as people with their own aims, who could
+    agree to how they are treated. Tricking someone into a loan that you will never repay treats them merely as
+    a means, since they could not consent to it if they knew.
+  difficulty: 2
+- key: deontology-recall-1
+  concept: deontology
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What does a deontologist believe about actions?
+  options:
+  - text: Some are wrong even if the results are good
+    correct: true
+  - text: Consequences never matter at all
+    note: Most deontologists give outcomes some weight. They deny that outcomes are all that matters.
+  - text: An action is right if the law permits it
+    note: The duties are moral, not legal. Laws can be unjust.
+  reference_answer: Duties and rights put limits on what may be done in pursuit of good results.
+  difficulty: 1
+- key: deontology-recall-2
+  concept: deontology
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What does Kant's universal law test ask?
+  options:
+  - text: Whether everyone could act on your principle
+    correct: true
+  - text: Whether everyone would like the result
+    note: That asks about preferences and outcomes. Kant asks whether the principle can be willed for all.
+  - text: Whether most people already act this way
+    note: How people do act does not settle how they should.
+  reference_answer: If your plan works only because others do not do the same, it fails the test.
+  difficulty: 1
+- key: deontology-apply-1
+  concept: deontology
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: You jump a queue because you are in a hurry. Why does this fail the universal law test?
+  options:
+  - text: If all did it, queues would vanish
+    correct: true
+  - text: It makes other people angry
+    note: That is a consequence. The test looks for a principle that undermines itself.
+  - text: Queues are required by law
+    note: Usually they are not, and Kant's test is not about the law.
+  reference_answer: The plan depends on other people keeping to a rule that you break.
+  difficulty: 2
+- key: deontology-apply-2
+  concept: deontology
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A company tests a drug on volunteers. Which fact would show that it is treating them merely as a means?
+  options:
+  - text: It hides a known serious risk from them
+    correct: true
+  - text: It pays them for taking part
+    note: Payment for an informed, free choice is compatible with respect.
+  - text: It expects to profit from the drug
+    note: Benefiting from people is allowed. The question is whether they could agree with full knowledge.
+  reference_answer: Hiding the risk makes real consent impossible.
+  difficulty: 3
+- key: deontology-connect-1
+  concept: deontology
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: choice
+  prompt: Many people would pull the lever for the tram, but would not cut up the visitor to save five. What does
+    this suggest about their moral thinking?
+  options:
+  - text: They care about outcomes, and also about how they are brought about
+    correct: true
+  - text: They are pure consequentialists
+    note: A pure consequentialist counts five against one in both cases.
+  - text: They hold that killing one to save five is always wrong
+    note: They accept it in the tram case, or something very like it.
+  reference_answer: Most people's judgements mix the two approaches. The challenge is to say what the relevant difference
+    between the cases is.
+  difficulty: 3
+---
+
+## Judge it by what happens {#consequentialism}
+<!-- locator: Idea 1 -->
+<!-- concept: consequentialism -->
+<!-- level: beginner -->
+
+A runaway tram will kill five people. You can pull a lever to send it down another track, where it will kill one. Should you?
+
+Many people say yes. Five deaths are worse than one.
+
+If that is your reason, you are thinking like a consequentialist. What makes an action right is how things turn out, for everyone, and not just for you or your friends.
+
+It is a simple and powerful idea. It becomes harder when the way to save five is to do something terrible to one.
+
+<!-- level: intermediate -->
+
+**Consequentialism**: the right action is the one with the best consequences. **Utilitarianism**, the best-known version, measures consequences by **wellbeing** and counts everyone **equally**.
+
+Its strengths: it takes suffering seriously wherever it occurs, it is impartial, and it gives a method for hard choices such as spending on health.
+
+The standard objections:
+
+- **Justice**: it seems to permit punishing an innocent person if that would prevent a riot.
+- **Demands**: as long as a stranger is worse off, should you give away almost everything?
+- **Prediction**: we rarely know all the consequences.
+
+**Rule utilitarianism** responds by asking which *rules* would have the best results if generally followed. "Never frame the innocent" is such a rule.
+
+<!-- level: advanced -->
+
+It helps to separate the parts. Consequentialism combines a theory of *value* (what is good) with a claim about *rightness* (maximise it). You can change either. Bentham counted pleasure; Mill thought some pleasures higher than others; preference utilitarians count satisfied preferences; others include equality or beauty.
+
+It need not be a decision procedure. Someone who calculates before every act of kindness produces worse results and worse friendships. So a sophisticated consequentialist may recommend habits and loyalties, judged by the good they do overall.
+
+Rule utilitarianism faces a dilemma. If breaking a rule would clearly do more good, why keep it? If you add an exception, and keep adding them, it turns back into act utilitarianism. If you do not, it looks like rule worship.
+
+Williams raised a deeper worry about integrity: by treating my projects as just one input to the sum, the theory alienates me from the commitments that make my life mine.
+
+
+## Some things you do not do {#deontology}
+<!-- locator: Idea 2 -->
+<!-- concept: deontology -->
+<!-- level: beginner -->
+
+Five patients need organs. A healthy visitor walks in. A surgeon could save five by killing one.
+
+It is the same arithmetic as the tram, but almost everybody says no. Why?
+
+One answer: people are not spare parts. You may not use somebody like that, even for a good end.
+
+This is thinking in terms of duty. Some acts are wrong, such as lying, breaking promises or using people, even when they would turn out well.
+
+<!-- level: intermediate -->
+
+**Deontology** holds that some acts are required or forbidden for reasons other than their outcomes. Kant gave it its most famous form, the **categorical imperative**. Two of its versions:
+
+- **Universal law**: act only on a principle that you could will everyone to act on. Making a false promise fails. If everybody did it, no one would believe promises, and yours would not work.
+- **Humanity**: treat people always as ends in themselves, never **merely** as a means.
+
+"Merely" matters. You use a baker to get bread, but the baker agrees and gains by it. You use someone *merely* as a means when they could not consent, as in deceiving or coercing them.
+
+The main objections: duties can conflict, and strict rules can look heartless. Kant notoriously held that you may not lie even to a murderer who asks where your friend is hiding.
+
+<!-- level: advanced -->
+
+For Kant, the only thing good without qualification is a **good will**, which acts *from* duty, not just in line with it. The shopkeeper who is honest because it is good for business does the right thing, but the act has no moral worth.
+
+The universal law test faces the problem of describing the maxim. "I will lie whenever it suits me" fails. "I will lie to murderers to save innocent friends" perhaps passes. So Kant's own severe verdict may not follow from his theory.
+
+Later deontologists loosened the structure. Ross held that we have several *prima facie* duties, such as keeping promises and preventing harm, with no fixed ranking. In a conflict we must judge which is weightier. Others look to **rights** as constraints that protect people even from good causes.
+
+The tram and surgeon cases are often explained by the **doctrine of double effect**. A harm that is foreseen but not intended may be permitted; a harm used as the means may not. Critics doubt that intentions can carry so much weight.
+
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+- [Consequentialism](https://plato.stanford.edu/entries/consequentialism/), Stanford Encyclopedia of Philosophy.
+- [Kant's Moral Philosophy](https://plato.stanford.edu/entries/kant-moral/), Stanford Encyclopedia of Philosophy.
+- [Utilitarianism](https://www.gutenberg.org/ebooks/11224) by John Stuart Mill, Project Gutenberg: the classic statement, free.

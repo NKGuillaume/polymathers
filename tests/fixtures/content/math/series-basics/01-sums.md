@@ -34,6 +34,27 @@ exercises:
       - { criterion: Method, weight: 0.3, description: Shows the addition }
     reference_answer: 1 + 2 + 3 + 4 = 10.
     difficulty: 2
+  - key: q1
+    concept: series
+    kind: end_check
+    dimension: recall
+    format: choice
+    prompt: Which of these is a series?
+    options:
+      - { text: "1 + 2 + 3", correct: true }
+      - { text: "1, 2, 3", note: "That is a sequence. A series adds the terms." }
+    reference_answer: A series is a sum.
+    difficulty: 1
+  - key: n1
+    concept: series
+    kind: end_check
+    dimension: application
+    format: numeric
+    prompt: What is 2 + 4 + 6?
+    answer: 12
+    tolerance: 0
+    reference_answer: 2 + 4 + 6 = 12.
+    difficulty: 1
 ---
 
 ## What is a sequence {#sequence}

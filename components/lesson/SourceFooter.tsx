@@ -11,10 +11,10 @@ const LICENSE: Record<string, string> = {
 };
 
 /** The attribution the open licenses require: title, authors, license and a link to the original. */
-export function SourceFooter({ source }: { source: Source }) {
+export function SourceFooter({ source, className = "mt-12 border-t border-line pt-4" }: { source: Source; className?: string }) {
   const url = source.url && safeUrl(source.url);
   return (
-    <footer className="mt-12 border-t border-line pt-4 text-small text-text-2">
+    <footer className={`text-small text-text-2 ${className}`}>
       <p>
         <cite className="not-italic">{source.title}</cite>
         {source.authors?.length ? `, by ${source.authors.join(", ")}` : ""}. License: {LICENSE[source.license] ?? source.license}.

@@ -20,7 +20,7 @@ export function useHumanSubmit(initialError = "") {
   const router = useRouter();
 
   const submit =
-    (url: string, fields: (form: FormData) => object, fallback: string, onOk: (body: Body) => void = () => router.push("/pathways")) =>
+    (url: string, fields: (form: FormData) => object, fallback: string, onOk: (body: Body) => void = () => router.push("/today")) =>
     async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       if (!token || busy) return;

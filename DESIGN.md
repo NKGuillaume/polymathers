@@ -407,6 +407,7 @@ Errors and success keep the one accent: there is no red and no green in Polymath
 Inline in tutor answers: a 32px link chip naming the source ("Active Calculus 1.1.2, units"), 1.5px `line` border, label at 600. Text the tutor adds beyond the sources is labelled "Tutor explanation (AI):" in bold `text-2`.
 
 ### Definitions, examples and the check
+Quoted examples (markdown `>`) sit on `surface-2` with an 8px radius and no side border.
 Definitions sit on `surface-2` with an 8px radius and a title in title weight; no side border. Examples are a title plus body, with no container. The check (an exercise with an answer box) has a 2px ink frame, 8px radius and 24px padding: it is an object you act on, so it is allowed to be a box.
 
 ### Navigation

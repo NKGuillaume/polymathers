@@ -3,7 +3,7 @@ import { aiProvider } from "@/lib/ai/provider";
 import { chunkSection } from "./chunk";
 import { IN_BATCH, readAll, readIn } from "./paginate";
 import type { ContentTree } from "./load";
-import { exerciseSlug } from "./schema";
+import { exerciseSlug, stageOf, type Exercise } from "./schema";
 
 export type PublishReport = { upserted: Record<string, number>; embeddedChunks: number };
 export type PublishPlan = {
@@ -21,6 +21,22 @@ const ok = <T>(r: { data: T; error: { message: string } | null }, what: string):
   if (r.error) throw new Error(`publish: ${what}: ${r.error.message}`);
   return r.data;
 };
+
+const KEYS = "abcdef";
+/** Each format's own columns. Every row sets them all, so changing a question's format leaves nothing stale. */
+function answerColumns(e: Exercise): Row {
+  const none = { format: e.format, rubric: null, options: null, unit: null, answer_key: null };
+  if (e.format === "text") return { ...none, rubric: e.rubric };
+  if (e.format === "numeric") return { ...none, unit: e.unit ?? null, answer_key: { value: e.answer, tolerance: e.tolerance } };
+  return {
+    ...none,
+    options: e.options.map((o, i) => ({ key: KEYS[i], text: o.text })),
+    answer_key: {
+      correct: KEYS[e.options.findIndex((o) => o.correct)],
+      notes: Object.fromEntries(e.options.flatMap((o, i) => (o.note ? [[KEYS[i], o.note]] : []))),
+    },
+  };
+}
 
 /** Read-only: what a publish would change, including the orphan check. Used before any write. */
 export async function plan(tree: ContentTree, db: SupabaseClient): Promise<PublishPlan> {
@@ -125,7 +141,8 @@ export async function publish(
 
   const exRows = tree.lessons.flatMap((l) => l.exercises.map((e) => ({
     slug: exerciseSlug(l.slug, e.key), lesson_id: lessons.get(l.slug), concept_id: concepts.get(e.concept),
-    kind: e.kind, dimension: e.dimension, prompt: e.prompt, rubric: e.rubric, reference_answer: e.reference_answer, difficulty: e.difficulty,
+    kind: e.kind, stage: stageOf(e), dimension: e.dimension, prompt: e.prompt, reference_answer: e.reference_answer, difficulty: e.difficulty,
+    ...answerColumns(e),
   })));
   await upsert("exercises", exRows, "slug");
   upserted.exercises = exRows.length;
@@ -140,7 +157,7 @@ export async function publish(
     for (const s of l.sections) {
       const src = pathwaySource.get(l.pathway)!;
       const byLoc = wanted.get(src) ?? wanted.set(src, new Map()).get(src)!;
-      byLoc.set(s.locator, [...(byLoc.get(s.locator) ?? []), ...chunkSection(s.markdown)]);
+      byLoc.set(s.locator, [...(byLoc.get(s.locator) ?? []), ...chunkSection([s.levels?.beginner, s.markdown, s.levels?.advanced].filter(Boolean).join("\n\n"))]);
     }
 
   // ai_allowed:false means no embeddings at all, even for sources no lesson references any more

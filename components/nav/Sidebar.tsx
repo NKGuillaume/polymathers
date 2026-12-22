@@ -3,29 +3,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BooksIcon } from "@phosphor-icons/react/dist/ssr/Books";
-import { ChatCircleTextIcon } from "@phosphor-icons/react/dist/ssr/ChatCircleText";
 import { ClockCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ClockCounterClockwise";
-import { GearSixIcon } from "@phosphor-icons/react/dist/ssr/GearSix";
 import { PathIcon } from "@phosphor-icons/react/dist/ssr/Path";
 import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
+import { TreeStructureIcon } from "@phosphor-icons/react/dist/ssr/TreeStructure";
 import { UserFocusIcon } from "@phosphor-icons/react/dist/ssr/UserFocus";
 
-// Items not built yet point at /soon, which is never marked current.
 // a lesson has its own top bar and back link, so neither nav shows there
 export const inLesson = (pathname: string) => pathname.startsWith("/lesson/");
 
-export const isCurrent = (pathname: string, href: string) => href !== "/soon" && (pathname === href || pathname.startsWith(`${href}/`));
+export const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 const STUDY = [
-  { label: "Today", href: "/soon", Icon: SunHorizonIcon },
+  { label: "Today", href: "/today", Icon: SunHorizonIcon },
   { label: "Pathways", href: "/pathways", Icon: PathIcon },
-  { label: "Review", href: "/soon", Icon: ClockCounterClockwiseIcon },
-  { label: "Tutor", href: "/soon", Icon: ChatCircleTextIcon },
+  { label: "Review", href: "/review", Icon: ClockCounterClockwiseIcon },
+  { label: "Concept map", href: "/concepts", Icon: TreeStructureIcon },
 ];
 const ACCOUNT = [
-  { label: "Library", href: "/soon", Icon: BooksIcon },
+  { label: "Library", href: "/library", Icon: BooksIcon },
   { label: "Profile", href: "/you", Icon: UserFocusIcon },
-  { label: "Settings", href: "/soon", Icon: GearSixIcon },
 ];
 
 export function Sidebar() {

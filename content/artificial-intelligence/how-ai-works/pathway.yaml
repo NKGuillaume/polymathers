@@ -1,0 +1,9 @@
+slug: how-ai-works
+title: How AI Works
+objectives:
+- Explain how a machine can solve a problem by searching, and how it can learn from examples
+- Judge a model by the right test and the right measure
+- Describe what a neural network computes, and how it is trained
+- Explain how a language model produces text, and why it can be fluent and wrong
+- Ask good questions about bias before trusting a system
+source: polymathers-how-ai-works

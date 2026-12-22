@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(63);
+select plan(69);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -36,12 +36,27 @@ delete from learn.ai_spend where day = (now() at time zone 'UTC')::date;
 
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', repeat('x', 4001))$$, 'P0001', 'answer_too_long');
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000d1', 'x')$$, 'P0001', 'not_enrolled');
-select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'x');
-select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a' and completed_at is not null), 0::bigint, 'not complete after first end_check');
+-- a recall session: answers belong to it once each, and finishing it completes the lesson
+insert into learn.assessments (id, user_id, lesson_id, concepts) values
+  ('00000000-0000-0000-0000-000000000091', '00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[]);
+select throws_ok($$insert into learn.assessments (user_id, lesson_id, concepts) values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[])$$, '23505', null, 'one open recall per lesson');
+select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'x', '00000000-0000-0000-0000-000000000091');
+select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'y', '00000000-0000-0000-0000-000000000091')$$, 'P0001', 'already_answered', 'a question is answered once per session');
+select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000d4', 'x', '00000000-0000-0000-0000-000000000091')$$, 'P0001', 'not_enrolled', 'another learner cannot answer into it');
+insert into learn.enrollments (user_id, pathway_id) values ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000b1');
+select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000d4', 'x', '00000000-0000-0000-0000-000000000091')$$, 'P0001', 'assessment_closed', 'not even when enrolled');
+delete from learn.enrollments where user_id = '00000000-0000-0000-0000-00000000000b';
 select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d4', 'x');
-select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a' and completed_at is not null), 1::bigint, 'complete after last end_check');
+select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a' and completed_at is not null), 0::bigint, 'answering every end_check does not complete a lesson');
+select learn.finish_assessment('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-000000000091', '{}');
+select is((select finished_at from learn.assessments where id = '00000000-0000-0000-0000-000000000091'), null, 'another learner cannot finish it');
+select learn.finish_assessment('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000091', '{"concepts":{}}');
+select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a' and completed_at is not null), 1::bigint, 'finishing the recall completes the lesson');
+select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'x', '00000000-0000-0000-0000-000000000091')$$, 'P0001', 'assessment_closed', 'no answers after it is finished');
 update learn.lesson_progress set completed_at = '2000-01-01' where user_id = '00000000-0000-0000-0000-00000000000a';
-select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d4', 'y');
+insert into learn.assessments (id, user_id, lesson_id, concepts) values
+  ('00000000-0000-0000-0000-000000000092', '00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[]);
+select learn.finish_assessment('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000092', '{}');
 select is((select completed_at from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000a'), '2000-01-01'::timestamptz, 'completed_at not overwritten');
 
 create temp table t1 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'ans') as id;

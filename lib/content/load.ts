@@ -5,7 +5,7 @@ import YAML from "yaml";
 import type { z } from "zod";
 import {
   ConceptSchema, LessonFrontMatterSchema, PathwaySchema, SourceSchema, SubjectSchema,
-  type Concept, type LessonDoc, type Pathway, type Section, type Source, type Subject,
+  LEVELS, type Concept, type LessonDoc, type Level, type Pathway, type Section, type Source, type Subject,
 } from "./schema";
 
 export type ContentTree = {
@@ -30,6 +30,8 @@ export class ContentError extends Error {
 
 const HEADING = /^##\s+(.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
 const LOCATOR = /<!--\s*locator:\s*(.+?)\s*-->/;
+const CONCEPT = /<!--\s*concept:\s*([a-z0-9-]+)\s*-->/;
+const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m; // the text after it, up to the next marker, is that level's version
 const NO_ALT_IMG = /!\[\s*\]\(/;
 
 export function loadContent(root: string): ContentTree {
@@ -127,10 +129,26 @@ export function loadContent(root: string): ContentTree {
       cur.lines.forEach((l, i) => {
         if (NO_ALT_IMG.test(l)) fail(file, `image has no alt text`, cur!.line + 1 + i);
       });
-      sections.push({
-        key: cur.key, title: cur.title, locator: loc?.[1] ?? "",
-        markdown: text.replace(LOCATOR, "").trim(),
-      });
+      const concept = CONCEPT.exec(text)?.[1];
+      // split keeps the captured names: [text before any marker, name, text, name, text, ...]
+      const [common, ...parts] = text.replace(LOCATOR, "").replace(CONCEPT, "").split(LEVEL);
+      const levels: Partial<Record<Level, string>> = {};
+      for (let i = 0; i < parts.length; i += 2) {
+        const name = parts[i] as Level;
+        if (!LEVELS.includes(name)) fail(file, `section "${cur.key}" has unknown level "${name}"`, cur.line);
+        else if (levels[name] !== undefined) fail(file, `section "${cur.key}" has two "${name}" versions`, cur.line);
+        else levels[name] = parts[i + 1].trim();
+      }
+      const base = { key: cur.key, title: cur.title, locator: loc?.[1] ?? "" };
+      if (!parts.length) sections.push({ ...base, markdown: common.trim(), ...(concept && { concept }) });
+      else {
+        const gap = LEVELS.filter((l) => !levels[l]);
+        if (gap.length) fail(file, `section "${cur.key}" has no ${gap.join(" or ")} version`, cur.line);
+        if (!concept) fail(file, `section "${cur.key}" has levels, so it needs a <!-- concept: ... --> comment`, cur.line);
+        if (common.trim()) fail(file, `section "${cur.key}" has text before its first level`, cur.line);
+        const { intermediate = "", beginner, advanced } = levels;
+        sections.push({ ...base, markdown: intermediate, concept, levels: { beginner, advanced } });
+      }
     };
     fm.content.split("\n").forEach((l, i) => {
       const line = bodyStart + i;
@@ -174,6 +192,7 @@ export function loadContent(root: string): ContentTree {
 
   for (const { doc, file } of raws) {
     for (const c of doc.concepts) if (!conceptSlugs.has(c)) fail(file, `unknown concept "${c}"`);
+    for (const s of doc.sections) if (s.concept && !conceptSlugs.has(s.concept)) fail(file, `section "${s.key}" has unknown concept "${s.concept}"`);
     const keys = new Set<string>();
     for (const ex of doc.exercises) {
       if (!conceptSlugs.has(ex.concept)) fail(file, `exercise "${ex.key}" has unknown concept "${ex.concept}"`);

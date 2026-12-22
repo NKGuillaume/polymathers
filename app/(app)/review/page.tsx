@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { finishSession, startReview } from "@/app/(app)/assess-actions";
+import { QuestionScreen, ResultRows } from "@/components/assess/screens";
+import { SubmitButton } from "@/components/ui/SubmitButton";
+import { BUTTON, PRIMARY } from "@/components/ui/styles";
+import { resultRows } from "@/lib/assess/result";
+import { dueConcepts, openAssessment, turn, type Assessment } from "@/lib/assess/session";
+import { serverClient } from "@/lib/supabase/server";
+import { dueLabel } from "@/lib/time";
+
+export const metadata: Metadata = { title: "Review · Polymathers" };
+
+export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ done?: string | string[] }> }) {
+  const { done } = await searchParams;
+  const supabase = await serverClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/sign-in");
+  const learn = supabase.schema("learn");
+  const now = new Date();
+
+  const open = await openAssessment(supabase, user.id, null);
+  if (open) {
+    const t = await turn(supabase, user.id, open);
+    if (t.next) return <QuestionScreen a={open} turn={t} title="Review" exitHref="/today" doneHref={`/review?done=${open.id}`} />;
+    return (
+      <Page title="All answered">
+        <form action={finishSession.bind(null, open.id)} className="mt-6">
+          <SubmitButton>See your result</SubmitButton>
+        </form>
+      </Page>
+    );
+  }
+
+  const [due, profile] = await Promise.all([dueConcepts(supabase, user.id, now), learn.from("profiles").select("timezone").eq("user_id", user.id).maybeSingle()]);
+  const when = due.nextDue && dueLabel(profile.data?.timezone, new Date(due.nextDue), now);
+
+  if (typeof done === "string" && /^[0-9a-f-]{36}$/i.test(done)) {
+    const { data } = await learn.from("assessments").select("id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", done).eq("user_id", user.id).not("finished_at", "is", null).maybeSingle();
+    if (data) {
+      const rows = await resultRows(supabase, data as Assessment);
+      const kept = rows.filter((r) => r.status === "secure").length;
+      return (
+        <Page title="Review complete">
+          <p className="mt-4">
+            You ended with <span className="tabular-nums">{kept}</span> of <span className="tabular-nums">{rows.length}</span> ideas clear.
+            {rows.some((r) => r.status === "gap") ? " What slipped will come back sooner." : ""}
+            {when && ` Next review ${when}.`}
+          </p>
+          <ResultRows rows={rows} />
+          <Link href="/today" className={`${BUTTON} ${PRIMARY} mt-8`}>
+            Back to Today
+          </Link>
+        </Page>
+      );
+    }
+  }
+
+  if (!due.concepts.length)
+    return (
+      <Page title="Review">
+        <p className="mt-4">Nothing to review yet. Ideas arrive here once you have answered questions about them, just before you would forget them.</p>
+        <Link href="/today" className={`${BUTTON} ${PRIMARY} mt-6`}>
+          Go to Today
+        </Link>
+      </Page>
+    );
+  return (
+    <Page title={due.dueCount ? "Review" : "All caught up"}>
+      <p className="mt-4">
+        {due.dueCount
+          ? `${due.dueCount} ${due.dueCount === 1 ? "idea is" : "ideas are"} due. Questions are mixed on purpose: switching between ideas helps you tell them apart.`
+          : `Next review ${when}. You can go early, though waiting makes each review count for more.`}
+      </p>
+      <form action={startReview} className="mt-6">
+        <SubmitButton primary={due.dueCount > 0}>{due.dueCount ? "Start review" : "Review ahead"}</SubmitButton>
+      </form>
+    </Page>
+  );
+}
+
+const Page = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <div className="max-w-(--measure) px-4 py-12 md:px-12">
+    <h1 className="text-lesson-title-sm md:text-lesson-title">{title}</h1>
+    {children}
+  </div>
+);

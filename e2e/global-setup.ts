@@ -1,5 +1,8 @@
 import { execSync } from "node:child_process";
 import { localDb } from "../tests/integration/db";
+import { cleanupLearner, userId } from "./learner";
+
+const USERS = ["ada", "bea", "cyd", "dee", "eve", "fay"];
 
 // Publishes the fixture content to the LOCAL stack and recreates the e2e users from scratch (no enrolments, no progress).
 export default async function globalSetup() {
@@ -15,7 +18,7 @@ export default async function globalSetup() {
   const { data: list, error: lerr } = await db.auth.admin.listUsers({ perPage: 1000 });
   if (lerr) throw lerr;
 
-  for (const username of ["ada", "bea", "cyd", "dee", "eve", "fay"]) {
+  for (const username of USERS) {
     const email = `${username}@example.test`;
     const old = list.users.find((u) => u.email === email);
     if (old) {
@@ -31,4 +34,9 @@ export default async function globalSetup() {
       if (uerr) throw uerr;
     }
   }
+
+  // teardown: a page still open can save its reading position after its spec's own cleanup, which would block publishing content/
+  return async () => {
+    for (const username of USERS) await cleanupLearner(await userId(username));
+  };
 }

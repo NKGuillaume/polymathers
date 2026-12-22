@@ -39,17 +39,39 @@ export const RubricSchema = z
   .refine((r) => Math.abs(r.reduce((a, c) => a + c.weight, 0) - 1) <= 0.001, "rubric weights must sum to 1");
 export type Rubric = z.infer<typeof RubricSchema>;
 
-export const ExerciseSchema = z.object({
+const exerciseBase = {
   key: slug,
   concept: slug,
-  kind: z.enum(["check", "exercise", "end_check"]),
+  kind: z.enum(["check", "exercise", "end_check"]), // end_check: only ever asked by the recall and by reviews
+  stage: z.enum(["recall", "apply", "connect"]).optional(),
   dimension: z.enum(["recall", "comprehension", "application", "analysis", "synthesis"]),
   prompt: z.string().min(1),
-  rubric: RubricSchema,
-  reference_answer: z.string().min(1),
+  reference_answer: z.string().min(1), // for choice and numeric: the explanation shown after answering
   difficulty: z.number().int().min(1).max(5),
-});
+};
+export const ExerciseSchema = z.preprocess(
+  (e) => (e && typeof e === "object" && !("format" in e) ? { ...e, format: "text" } : e),
+  z.discriminatedUnion("format", [
+    z.object({ ...exerciseBase, format: z.literal("text"), rubric: RubricSchema }),
+    z.object({
+      ...exerciseBase,
+      format: z.literal("choice"),
+      options: z
+        .array(z.object({ text: z.string().min(1), correct: z.boolean().default(false), note: z.string().optional() }))
+        .min(2)
+        .max(6)
+        .refine((o) => o.filter((x) => x.correct).length === 1, "exactly one option must be correct")
+        .refine((o) => o.every((x) => x.correct || x.note), "every wrong option needs a note saying why")
+        .refine((o) => new Set(o.map((x) => x.text)).size === o.length, "options must differ"),
+    }),
+    z.object({ ...exerciseBase, format: z.literal("numeric"), answer: z.number(), tolerance: z.number().min(0), unit: z.string().optional() }),
+  ]),
+);
 export type Exercise = z.infer<typeof ExerciseSchema>;
+export type Stage = "recall" | "apply" | "connect";
+/** Book exercises carry no stage: explaining an idea is recall, using it is apply. */
+export const stageOf = (e: Pick<Exercise, "stage" | "dimension">): Stage =>
+  e.stage ?? (e.dimension === "recall" || e.dimension === "comprehension" ? "recall" : "apply");
 
 export const LessonFrontMatterSchema = z.object({
   slug,
@@ -59,7 +81,10 @@ export const LessonFrontMatterSchema = z.object({
   exercises: z.array(ExerciseSchema).default([]),
 });
 
-export type Section = { key: string; title: string; locator: string; markdown: string };
+export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
+export type Level = (typeof LEVELS)[number];
+/** markdown is the intermediate text; a section can also hold a beginner and an advanced version of the same idea. */
+export type Section = { key: string; title: string; locator: string; markdown: string; concept?: string; levels?: Partial<Record<Level, string>> };
 export type LessonDoc = z.infer<typeof LessonFrontMatterSchema> & {
   subject: string;
   pathway: string;

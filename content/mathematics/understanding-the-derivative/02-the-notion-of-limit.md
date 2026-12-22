@@ -103,6 +103,77 @@ exercises:
       (Substituting $u = \sqrt{x+1}$, so $x = u^2 - 1$ and $u \to 1$, works too: the quotient is
       $\frac{u - 1}{u^2 - 1} = \frac{1}{u + 1}$, which approaches $\frac{1}{2}$.)
     difficulty: 4
+  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
+  - key: recall-limit-definition
+    concept: limit
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'What does $\lim_{x \to 2} f(x) = 5$ say?'
+    format: choice
+    options:
+      - text: '$f(x)$ is as close to 5 as we like once $x$ is close enough, but not equal, to 2'
+        correct: true
+      - text: '$f(2) = 5$'
+        note: 'The limit never looks at the value at 2, only at values nearby.'
+      - text: '$f(x)$ gets close to 5 but can never equal 5'
+        note: 'It may equal 5. A constant function that is always 5 has this limit.'
+      - text: '$f(5) = 2$'
+        note: 'That swaps the input and the output.'
+    reference_answer: 'A limit describes where the outputs head as the inputs close in on 2. The value at 2 itself does not matter.'
+  - key: recall-limit-undefined
+    concept: limit
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 2
+    prompt: 'Suppose $f(3)$ is undefined. What can you say about $\lim_{x \to 3} f(x)$?'
+    format: choice
+    options:
+      - text: 'It may still exist, because it depends only on values of $f$ near 3'
+        correct: true
+      - text: 'It can''t exist'
+        note: 'A function can have a hole at 3 and still head to one value there.'
+      - text: 'It must be 0'
+        note: 'Undefined is not the same as zero.'
+      - text: 'It is undefined until someone chooses a value for $f(3)$'
+        note: 'Choosing a value for f(3) changes nothing about the limit.'
+    reference_answer: 'The limit ignores what happens exactly at 3. For example $\frac{x^2 - 9}{x - 3}$ is undefined at 3 but has limit 6 there.'
+  - key: apply-limit-factor
+    concept: limit
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'Evaluate $\lim_{x \to 5} \frac{x^2 - 25}{x - 5}$.'
+    format: numeric
+    answer: 10
+    tolerance: 0.001
+    reference_answer: 'For $x \ne 5$ the quotient is $\frac{(x - 5)(x + 5)}{x - 5} = x + 5$, which approaches 10.'
+  - key: apply-limit-quotient
+    concept: limit
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 3
+    prompt: 'Evaluate $\lim_{h \to 0} \frac{(3 + h)^2 - 9}{h}$.'
+    format: numeric
+    answer: 6
+    tolerance: 0.001
+    reference_answer: '$\frac{(3 + h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h$ for $h \ne 0$, which approaches 6.'
+  - key: connect-velocity-limit
+    concept: limit
+    kind: end_check
+    stage: connect
+    dimension: synthesis
+    difficulty: 3
+    prompt: 'An object''s position is $s(t) = 3t^2$ metres after $t$ seconds. Write its instantaneous velocity at $t = 2$ as a limit of average velocities, then evaluate that limit.'
+    format: numeric
+    answer: 12
+    tolerance: 0.001
+    unit: metres per second
+    reference_answer: '$\lim_{h \to 0} \frac{3(2 + h)^2 - 12}{h} = \lim_{h \to 0} \frac{12h + 3h^2}{h} = \lim_{h \to 0} (12 + 3h) = 12$.'
 ---
 
 ## Motivating Questions {#motivating-questions}

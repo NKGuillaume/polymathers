@@ -17,7 +17,8 @@ export default defineConfig({
   use: { baseURL: "http://localhost:3100" },
   // :3000 belongs to another app. Never reuse: a hand-started :3100 server would skip this env (fails loudly if :3100 is busy)
   webServer: {
-    command: "npm run dev -- -p 3100",
+    // the production build: what learners get, and no page is compiled while a test waits for it
+    command: "npm run build && npm start -- -p 3100",
     url: "http://localhost:3100",
     reuseExistingServer: false,
     timeout: 180_000,

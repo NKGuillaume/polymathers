@@ -40,6 +40,30 @@ Lesson text adapted from the book is released under CC BY-SA 4.0 too. Keep book-
 - **forall x: Calgary** (CC BY 4.0, philosophy/logic): chapter-level HTML pages, a GPTBot block in robots.txt, and symbol-heavy rather than a survey of philosophy. Fallback for a beginner topic.
 - **Noba Project, Introduction to Psychology** (CC BY-NC-SA 4.0): non-commercial limit, Terms of Service ban "automated process" access, license revocable, and a loose module collection rather than one book.
 
+## Original lessons for five subjects (2026-12-22)
+
+On 2026-12-22 the owner asked for predefined lessons, difficulty levels and assessment questions for every discipline, using books and research to decide structure and order. For the subjects below this replaces the earlier rule that lessons use only a book's own text. Mathematics still uses Active Calculus.
+
+| Subject | Pathway (slug) | Lessons | Ideas | Questions | Order informed by |
+|---|---|---|---|---|---|
+| Computer Science | `programming-foundations` | 6 | 12 | 66 | Think Python 3e, CS2023 |
+| Physics | `motion-and-forces` | 6 | 12 | 66 | AP Physics 1, Force Concept Inventory |
+| Psychology | `mind-and-behaviour` | 7 | 14 | 77 | APA introductory psychology pillars |
+| Philosophy | `thinking-clearly` | 6 | 12 | 66 | Rebus *Logic*, Stanford Encyclopedia |
+| Artificial Intelligence | `how-ai-works` | 7 | 14 | 77 | AI4K12, Dive into Deep Learning, CS2023 |
+
+Rules every lesson follows:
+
+- Two ideas per lesson. Each idea is written three times (Simple, Standard, In depth), never generated during a session.
+- Per idea: one written practice question, at least two recall and two apply questions; per lesson, at least one question that connects ideas.
+- Each wrong option is a real misconception with its own explanation. The right option is not reliably the longest.
+- Contested findings are reported as contested (for example the actor-observer asymmetry, the Stanford prison study, infant object permanence).
+- No text is copied. Sources are linked under "Go deeper". The lessons are released under CC BY-SA 4.0, and the page says they were drafted with AI.
+
+**These are drafts written by Claude and no subject expert has read them. They are not published to the remote project until the owner approves.** Numbers were checked by computation and links by request; the facts were checked against sources only in part.
+
+Mathematics has no Simple or In depth versions yet.
+
 ## Pending owner review (Task 8 drafts)
 
 Imported 2026-12-18 with `scripts/import-book.ts` from the rendered pages of Chapter 1, "Understanding the Derivative" (sections 1.1 to 1.8, one section per lesson), into `content/mathematics/understanding-the-derivative/`. The lesson text is the book's own, converted to markdown. The concepts (`content/mathematics/concepts.yaml`), lesson objectives, exercises, rubrics and reference answers are drafts written by Claude (not OpenAI). Prompts are adapted from the book's activities. Every numeric reference answer was re-checked by computation.

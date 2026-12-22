@@ -17,20 +17,28 @@ An ordered set of lessons in one subject, with stated objectives.
 _Avoid_: Course, track, curriculum
 
 **Lesson**:
-One reading taken from a section of a source, together with its exercises and an end-of-lesson check.
+One reading, taken from a section of a book or written for Polymathers, together with its practice and its recall.
 _Avoid_: Module, chapter, unit
 
 **Source**:
-A book whose text lessons use, with its license and attribution.
+The text lessons use, with its license and attribution: a book, or Polymathers' own writing.
 _Avoid_: Reference, material, resource
 
 **Exercise**:
-A question about one concept, graded against a rubric.
+A question about one concept, graded by a fixed rule (one right option or number) or against a rubric.
 _Avoid_: Question, problem, quiz item
 
-**End-of-lesson check**:
-The final exercises of a lesson. Submitting it finishes the lesson.
-_Avoid_: Assessment, final quiz, test
+**Explanation level**:
+One of three written versions of the same idea: Simple, Standard or In depth. The learner's record picks the first one shown; the learner can change it.
+_Avoid_: Difficulty, track
+
+**Recall**:
+The short adaptive session that ends a lesson, answered with the lesson closed. It asks from memory, then on a new problem, then across ideas. Passing it finishes the lesson; it never locks the next one.
+_Avoid_: Quiz, final test, end-of-lesson check
+
+**Review**:
+An adaptive session on ideas whose memory is fading, across every subject.
+_Avoid_: Revision, flashcards
 
 ## Learner knowledge
 
@@ -116,7 +124,7 @@ A person whose Awaken link is on.
 _Avoid_: Connected user
 
 **Study day**:
-A day, in the learner's timezone, on which they submitted an end-of-lesson check or a review session.
+A day, in the learner's timezone, on which they submitted a recall or a review.
 _Avoid_: Lesson day, streak day
 
 **Missed study day**:

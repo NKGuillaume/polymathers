@@ -60,6 +60,17 @@ describe("publish", () => {
     expect(data!.every((l) => l.status === "published")).toBe(true);
   });
 
+  it("stores a choice without saying which option is right, and keeps every key in answer_key", async () => {
+    const tree = fixtures();
+    await publish(tree, db, { embed: false });
+    const { data } = await learn.from("exercises").select("slug, format, stage, options, answer_key").in("slug", ["sums--q1", "sums--n1", "sums--e1"]).order("slug").throwOnError();
+    const [text, numeric, choice] = data!;
+    expect(choice).toMatchObject({ format: "choice", stage: "recall", options: [{ key: "a", text: "1 + 2 + 3" }, { key: "b", text: "1, 2, 3" }], answer_key: { correct: "a" } });
+    expect(JSON.stringify(choice.options)).not.toMatch(/correct|note/);
+    expect(numeric).toMatchObject({ format: "numeric", stage: "apply", answer_key: { value: 12, tolerance: 0 } });
+    expect(text).toMatchObject({ format: "text", answer_key: null });
+  });
+
   it("stores chunks without embeddings, and never calls embed, for an ai_allowed:false source", async () => {
     const tree = fixtures();
     tree.sources.forEach((s) => (s.ai_allowed = false));

@@ -1,0 +1,326 @@
+---
+slug: lists-and-dictionaries
+title: Keeping data together
+objectives:
+- Predict what changes when two names share one list
+- Choose a dictionary when you look things up by name
+concepts:
+- lists-and-aliasing
+- dictionaries
+exercises:
+- key: lists-and-aliasing-explain
+  concept: lists-and-aliasing
+  kind: check
+  dimension: comprehension
+  prompt: Explain what `b = a` does when `a` is a list, and how to get an independent list instead.
+  rubric:
+  - criterion: Aliasing
+    weight: 0.6
+    description: Says both names refer to one list, so changes are seen through both
+  - criterion: Copying
+    weight: 0.4
+    description: Gives a way to copy
+  reference_answer: It makes b another name for the same list, with no copying. A change made through either name
+    shows up under both. To get an independent list, copy it, for example with a.copy() or a[:].
+  difficulty: 2
+- key: lists-and-aliasing-recall-1
+  concept: lists-and-aliasing
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What is the index of the first item in a Python list?
+  options:
+  - text: '0'
+    correct: true
+  - text: '1'
+    note: Python counts positions from 0. Index 1 is the second item.
+  - text: '-1'
+    note: Index -1 is the last item.
+  reference_answer: An index says how many items come before it. Nothing comes before the first, so its index is
+    0.
+  difficulty: 1
+- key: lists-and-aliasing-recall-2
+  concept: lists-and-aliasing
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: '`a` is a list. After `b = a`, how many lists are there?'
+  options:
+  - text: One
+    correct: true
+  - text: Two
+    note: Assignment never copies. You would need `a.copy()` for a second list.
+  - text: Two, until one of them changes
+    note: Python makes no copy later on either. Both names always refer to one list.
+  reference_answer: Assignment binds another name to the same object.
+  difficulty: 1
+- key: lists-and-aliasing-apply-1
+  concept: lists-and-aliasing
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: |-
+    What does this print?
+
+    ```python
+    a = [1, 2, 3]
+    b = a
+    b[0] = 9
+    print(a[0])
+    ```
+  options:
+  - text: '9'
+    correct: true
+  - text: '1'
+    note: '`b` is not a copy. Changing the list through `b` changes what `a` sees.'
+  - text: '2'
+    note: Index 0 is the first item, not the second.
+  reference_answer: '`a` and `b` name one list, so the change through `b` is visible through `a`.'
+  difficulty: 2
+- key: lists-and-aliasing-apply-2
+  concept: lists-and-aliasing
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: |-
+    What does this print?
+
+    ```python
+    a = [1, 2]
+    b = a
+    b = b + [3]
+    a.append(4)
+    print(len(b), a[-1])
+    ```
+  options:
+  - text: 3 4
+    correct: true
+  - text: 4 4
+    note: '`b + [3]` built a new list, so the later append to `a` does not reach `b`.'
+  - text: 3 3
+    note: 3 was added only to the new list. The last item of `a` is 4.
+  reference_answer: '`b + [3]` makes a new list [1, 2, 3] and `b` moves to it. `a` then becomes [1, 2, 4].'
+  difficulty: 3
+- key: dictionaries-explain
+  concept: dictionaries
+  kind: check
+  dimension: comprehension
+  prompt: You have 50,000 student records and often need one by its ID number. Would you store them in a list or
+    a dictionary? Explain why.
+  rubric:
+  - criterion: Choice
+    weight: 0.4
+    description: Chooses a dictionary with the ID as the key
+  - criterion: Reason
+    weight: 0.6
+    description: Contrasts direct lookup by key with searching through a list
+  reference_answer: A dictionary keyed by ID. It finds the record from the key almost directly, however many there
+    are, while a list would have to be searched item by item, up to 50,000 checks each time.
+  difficulty: 2
+- key: dictionaries-recall-1
+  concept: dictionaries
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What does `"Ana" in phone` check, if `phone` is a dictionary?
+  options:
+  - text: Whether "Ana" is a key
+    correct: true
+  - text: Whether "Ana" is a value
+    note: '`in` looks at keys. For values you would write `in phone.values()`.'
+  - text: Whether "Ana" is a key or a value
+    note: Only the keys are checked.
+  reference_answer: Dictionaries are organised by key, so membership tests look at keys.
+  difficulty: 1
+- key: dictionaries-recall-2
+  concept: dictionaries
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What happens if you assign to a key that already exists?
+  options:
+  - text: Its old value is replaced
+    correct: true
+  - text: A second entry is added
+    note: Keys are unique, so there can never be two entries with one key.
+  - text: Python raises a `KeyError`
+    note: That error comes from reading a missing key, not from writing one.
+  reference_answer: '`d["x"] = 2` creates the key or, if it exists, overwrites its value.'
+  difficulty: 1
+- key: dictionaries-apply-1
+  concept: dictionaries
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: |-
+    What number does this print?
+
+    ```python
+    stock = {"tea": 4, "milk": 2}
+    stock["tea"] = stock["tea"] - 1
+    stock["jam"] = stock.get("jam", 0) + 5
+    print(stock["tea"] + stock["jam"])
+    ```
+  answer: 8
+  tolerance: 0
+  reference_answer: Tea goes from 4 to 3. Jam is missing, so `get` gives 0, and it becomes 5. 3 + 5 = 8.
+  difficulty: 2
+- key: dictionaries-apply-2
+  concept: dictionaries
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: |-
+    What does this print?
+
+    ```python
+    seen = {}
+    for w in ["a", "b", "a", "c", "a"]:
+        seen[w] = seen.get(w, 0) + 1
+    print(len(seen), seen["a"])
+    ```
+  options:
+  - text: 3 3
+    correct: true
+  - text: 5 3
+    note: '`len` counts distinct keys. There are three different letters.'
+  - text: 3 1
+    note: Each repeat of "a" adds one to its count, which reaches 3.
+  reference_answer: The dictionary has one key per distinct letter (a, b, c), and "a" was counted three times.
+  difficulty: 3
+- key: dictionaries-connect-1
+  concept: dictionaries
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: choice
+  prompt: |-
+    Two classes should start with the same marks, then change separately. Ben is changed only in `class_b`. What does this print?
+
+    ```python
+    class_a = {"Ben": [50, 60]}
+    class_b = {"Ben": class_a["Ben"]}
+    class_b["Ben"].append(70)
+    print(len(class_a["Ben"]))
+    ```
+  options:
+  - text: '3'
+    correct: true
+  - text: '2'
+    note: The dictionaries are separate, but both hold the very same list, so the append shows in both.
+  - text: '1'
+    note: The list holds the individual marks, and there are three after the append.
+  reference_answer: 'There are two dictionaries but only one list of marks. Copy the list to separate them: `class_a["Ben"].copy()`.'
+  difficulty: 3
+---
+
+## Lists, and who else can see them {#lists-and-aliasing}
+<!-- locator: Idea 1 -->
+<!-- concept: lists-and-aliasing -->
+<!-- level: beginner -->
+
+A list is a row of numbered lockers. The numbering starts at 0, so the first item is `items[0]`.
+
+```python
+items = ["pen", "book", "map"]
+items[1]      # "book"
+```
+
+Now a surprise. `mine = items` does not build a second row of lockers. It gives the same row a second name. If you swap what is in a locker using one name, you see the change under the other.
+
+When you want your own row, ask for a copy: `mine = items.copy()`.
+
+<!-- level: intermediate -->
+
+Lists are **mutable**: they can be changed in place, with `items[0] = "ink"` or `items.append("key")`. Because assignment never copies, two names can refer to the same list. This is called **aliasing**.
+
+```python
+a = [1, 2]
+b = a
+b.append(3)
+print(a)      # [1, 2, 3]
+```
+
+Two actions look alike but differ:
+
+- `b.append(3)` changes the list, so everyone who shares it sees the change.
+- `b = b + [3]` builds a new list and moves the name `b` to it. `a` is untouched.
+
+The same happens when you pass a list to a function: the parameter is an alias. For an independent list use `a.copy()` or `a[:]`.
+
+<!-- level: advanced -->
+
+`==` asks whether two lists have equal contents. `is` asks whether they are the same object. Aliases satisfy both; copies satisfy only the first.
+
+A copy is **shallow**: it is a new outer list holding the same inner objects.
+
+```python
+grid = [[0, 0], [0, 0]]
+g2 = grid.copy()
+g2[0][0] = 9
+print(grid[0][0])   # 9
+```
+
+Use `copy.deepcopy` for nested data. The same sharing explains why `[[0] * 3] * 2` makes one row that appears twice, and why a default argument such as `def f(x, seen=[])` keeps its contents from one call to the next.
+
+On cost: reading `a[i]` and appending are quick whatever the length, but inserting at the front moves every item along by one.
+
+
+## Finding things by name {#dictionaries}
+<!-- locator: Idea 2 -->
+<!-- concept: dictionaries -->
+<!-- level: beginner -->
+
+A list answers "what is in position 3?". A dictionary answers "what is Ana's phone number?".
+
+```python
+phone = {"Ana": 5551, "Ben": 5552}
+phone["Ana"]          # 5551
+phone["Cy"] = 5553    # add a new entry
+```
+
+Each entry has a key (what you look up) and a value (what you find). Every key appears once. Setting a key that is already there replaces its value.
+
+You do not read a paper dictionary from page one to find a word, and Python does not either. It goes almost straight there.
+
+<!-- level: intermediate -->
+
+A dictionary maps **keys** to **values**. Keys are unique and must be of a type that cannot change, such as text or numbers.
+
+- `d[key]` gives the value, or a `KeyError` if the key is missing.
+- `d.get(key, 0)` gives 0 instead of an error.
+- `key in d` tests the keys, not the values.
+
+The classic use is counting:
+
+```python
+counts = {}
+for letter in "banana":
+    counts[letter] = counts.get(letter, 0) + 1
+# {'b': 1, 'a': 3, 'n': 2}
+```
+
+Choose a list when order or position matters. Choose a dictionary when you will look things up by a name or an ID.
+
+<!-- level: advanced -->
+
+A dictionary is a **hash table**. A hash function turns the key into a number, which says where to look, so a lookup takes about the same time for ten entries as for ten million. `x in some_list` has to walk the list. Swapping a list for a dictionary or a `set` is often the cheapest big speed-up you can make.
+
+It also explains the rule about keys. If a key could change after being stored, its hash would change and the entry would be lost. Hence lists cannot be keys, but tuples of unchanging items can.
+
+Constant time is an average. If many keys land in the same place (a collision), lookups slow down. Python chooses a new random seed for text hashes each time it starts, partly so that nobody can prepare keys that all collide.
+
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+- [Think Python, chapters 9 and 10](https://allendowney.github.io/ThinkPython/) by Allen B. Downey: lists and dictionaries.
+- [Python tutorial: data structures](https://docs.python.org/3/tutorial/datastructures.html): every list and dictionary method.

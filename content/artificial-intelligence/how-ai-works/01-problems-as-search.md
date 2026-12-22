@@ -1,0 +1,269 @@
+---
+slug: problems-as-search
+title: Solving problems by searching
+objectives:
+- Describe a puzzle as states, moves and a goal
+- Say what a good heuristic must do
+concepts:
+- state-space-search
+- heuristic-search
+exercises:
+- key: state-space-search-explain
+  concept: state-space-search
+  kind: check
+  dimension: comprehension
+  prompt: 'Take a problem such as planning a train journey with changes. Describe it as a search problem: what are
+    the states, the actions and the goal?'
+  rubric:
+  - criterion: States
+    weight: 0.4
+    description: Identifies a state such as the current station, perhaps with the time
+  - criterion: Actions
+    weight: 0.3
+    description: Identifies moves such as taking a train or waiting
+  - criterion: Goal
+    weight: 0.3
+    description: Identifies reaching the destination
+  reference_answer: A state is being at a station at a certain time. The actions are taking a train that leaves
+    from there, which leads to another station at a later time, or waiting. The goal is to be at the destination.
+    The cost might be time, money or the number of changes.
+  difficulty: 2
+- key: state-space-search-recall-1
+  concept: state-space-search
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What does breadth-first search explore first?
+  options:
+  - text: The states fewest steps from the start
+    correct: true
+  - text: One path as deep as it goes
+    note: That is depth-first search.
+  - text: The states that look closest to the goal
+    note: That needs an estimate of distance, which plain breadth-first search does not have.
+  reference_answer: It spreads out evenly from the start, like a ripple.
+  difficulty: 1
+- key: state-space-search-recall-2
+  concept: state-space-search
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What is a state, in a search problem?
+  options:
+  - text: One possible situation of the problem
+    correct: true
+  - text: One possible move
+    note: A move is an action. It leads from one state to another.
+  - text: The rule that says when to stop
+    note: That is the goal test.
+  reference_answer: In a sliding puzzle, each arrangement of the tiles is one state.
+  difficulty: 1
+- key: state-space-search-apply-1
+  concept: state-space-search
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: Each position in a puzzle allows 3 moves. Roughly how many different move sequences of length 5 are there?
+  answer: 243
+  tolerance: 0
+  unit: sequences
+  reference_answer: 'There are 3 choices at each of 5 steps: $3^5 = 243$. At 20 steps it would be about 3.5 billion.'
+  difficulty: 2
+- key: state-space-search-apply-2
+  concept: state-space-search
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: You need a route with the fewest changes on a metro map, and memory is not a problem. Which search suits?
+  options:
+  - text: Breadth-first, counting each line as one step
+    correct: true
+  - text: Depth-first, since it reaches the goal sooner
+    note: It might, but the first route it finds can have many needless changes.
+  - text: Either, since both find the shortest route
+    note: Depth-first gives no such guarantee.
+  reference_answer: Breadth-first finds a path with the fewest steps, so choose steps that match what you want to
+    minimise.
+  difficulty: 3
+- key: heuristic-search-explain
+  concept: heuristic-search
+  kind: check
+  dimension: comprehension
+  prompt: Why is straight-line distance a good heuristic for finding the shortest route by road?
+  rubric:
+  - criterion: Guidance
+    weight: 0.5
+    description: Says it directs the search to promising places or is cheap to compute
+  - criterion: Never too high
+    weight: 0.5
+    description: Says that it never overestimates the real distance
+  reference_answer: It is quick to compute and points the search towards the goal, so fewer roads are explored.
+    And it never overestimates, since no road can be shorter than the straight line, so A* still finds a shortest
+    route.
+  difficulty: 2
+- key: heuristic-search-recall-1
+  concept: heuristic-search
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What does a heuristic estimate in search?
+  options:
+  - text: The cost remaining to reach the goal
+    correct: true
+  - text: The cost already spent to get here
+    note: That is $g$, which is known exactly and need not be estimated.
+  - text: The number of states in the problem
+    note: That affects how hard the search is, but it is not what guides it.
+  reference_answer: It is a guess about what lies ahead.
+  difficulty: 1
+- key: heuristic-search-recall-2
+  concept: heuristic-search
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: When is A* guaranteed to find a cheapest path?
+  options:
+  - text: When its heuristic never overestimates
+    correct: true
+  - text: When its heuristic is quick to compute
+    note: Speed helps, but a fast heuristic that overestimates can miss the best path.
+  - text: When there is only one path
+    note: Then any search would do. The guarantee covers problems with many paths.
+  reference_answer: An admissible heuristic is optimistic, so A* never wrongly dismisses the best route.
+  difficulty: 1
+- key: heuristic-search-apply-1
+  concept: heuristic-search
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: State X has cost so far 6 and estimate 5. State Y has cost so far 3 and estimate 9. State Z has cost so
+    far 8 and estimate 2. Which does A* expand first?
+  options:
+  - text: Z
+    correct: true
+  - text: X
+    note: X has $f = 6 + 5 = 11$, but Z has $f = 8 + 2 = 10$.
+  - text: Y
+    note: Y is cheapest so far, but its $f = 3 + 9 = 12$ is the largest.
+  reference_answer: 'A* picks the smallest $g + h$: X is 11, Y is 12 and Z is 10.'
+  difficulty: 2
+- key: heuristic-search-apply-2
+  concept: heuristic-search
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: Someone doubles a perfectly good road-distance heuristic to make A* faster. What is the likely result?
+  options:
+  - text: It explores less, but may return a longer route
+    correct: true
+  - text: It explores less, and still returns the shortest route
+    note: The doubled value can overestimate, so the guarantee is lost.
+  - text: It explores more, since the numbers are larger
+    note: Larger estimates pull the search harder towards the goal, which usually means exploring less.
+  reference_answer: 'This is a known trade: speed for a possibly worse route.'
+  difficulty: 3
+- key: heuristic-search-connect-1
+  concept: heuristic-search
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: choice
+  prompt: A* uses $h = 0$ for every state. How does it behave?
+  options:
+  - text: It is slower, but still finds a best path
+    correct: true
+  - text: It fails, since it needs an estimate
+    note: Zero is an estimate. It never overestimates, so the guarantee holds.
+  - text: It becomes greedy and rushes to the goal
+    note: Greedy search uses $h$ alone. With $h = 0$ only the cost so far matters.
+  reference_answer: 'With no sense of direction, $f = g$, so A* turns into uniform-cost search: correct but slow.'
+  difficulty: 3
+---
+
+## Every puzzle is a map {#state-space-search}
+<!-- locator: Idea 1 -->
+<!-- concept: state-space-search -->
+<!-- level: beginner -->
+
+Think of a maze. You stand somewhere, you can move in a few directions, and you want to reach the exit.
+
+Many problems are mazes in disguise. In a sliding puzzle, each arrangement of tiles is a "place", and each slide is a "step". Solving it means finding a route from the messy place to the tidy one.
+
+Early AI was built on this idea. If a computer can list the places and the steps, it can explore until it finds the way.
+
+The trouble is size. Chess has more possible games than there are atoms in the visible universe.
+
+<!-- level: intermediate -->
+
+To state a problem as search, you need four things:
+
+- the **initial state**
+- the **actions** available in each state
+- a **goal test**
+- a **cost** for each action
+
+The states and actions form a graph. Two basic ways to explore it:
+
+- **Breadth-first**: try everything one step away, then two steps, and so on. It finds a path with the fewest steps, but must remember a great many states.
+- **Depth-first**: follow one path as far as it goes, then back up. It needs little memory but may find a long path, or get lost in an endless one.
+
+If each state has $b$ moves and the goal is $d$ steps away, there are about $b^d$ paths. With 10 moves and 6 steps that is already a million. This **combinatorial explosion** is the central problem of search.
+
+<!-- level: advanced -->
+
+Choosing the representation is often the real work. Describe the eight queens puzzle as placing queens anywhere on the board and there are over four billion arrangements. Place one per column and there are about 16 million; place one per row *and* column and there are 40,320. The puzzle is unchanged.
+
+Breadth-first search keeps a queue and is optimal when all steps cost the same. Uniform-cost search (Dijkstra's algorithm) generalises it to unequal costs. Iterative deepening repeats depth-limited search with growing limits. It has the small memory of depth-first and the optimality of breadth-first, and wastes surprisingly little work, because most states are at the deepest level.
+
+In a game an opponent chooses every second move. Minimax search assumes best play by both sides, and alpha-beta pruning skips branches that cannot affect the result, which in the best case doubles the depth reachable in the same time.
+
+
+## A sense of direction {#heuristic-search}
+<!-- locator: Idea 2 -->
+<!-- concept: heuristic-search -->
+<!-- level: beginner -->
+
+You are walking to a tower that you can see in the distance. You do not try every street equally. You choose streets that head towards the tower.
+
+That sense of direction is a **heuristic**: a quick guess at how far there is left to go. It might be wrong, since a street may be a dead end. But it saves you from exploring the whole town.
+
+A sat nav does this. It explores roads that lead roughly your way first, and hardly looks at the rest of the country.
+
+<!-- level: intermediate -->
+
+A heuristic $h(n)$ estimates the cost from state $n$ to the goal. **A\*** search always expands the state with the smallest
+
+$$
+f(n) = g(n) + h(n)
+$$
+
+where $g(n)$ is the cost *so far*. It balances what you have spent against what you expect still to spend.
+
+If you use $h$ alone (**greedy** search), you rush towards the goal and may take a poor route. If you use $g$ alone, you search evenly in all directions.
+
+A\* is sure to find a cheapest path if $h$ **never overestimates**. On a road map, the straight-line distance works, as no road is shorter than that. Such a heuristic is called **admissible**.
+
+<!-- level: advanced -->
+
+Why does admissibility matter? Suppose that A\* is about to accept a path of cost $C$ when a cheaper one exists. Some state on the cheaper path is waiting, with $f = g + h$ no more than that path's true cost, and so less than $C$. A\* would have expanded that state first. An overestimate breaks this step.
+
+If you keep a record of visited states and never reopen them, you need the stronger condition of **consistency**: $h(n) \le c(n, n') + h(n')$, a form of the triangle inequality.
+
+Good heuristics often come from **relaxed problems**. Drop a rule and solve the easier version exactly. In a sliding puzzle, let tiles pass through one another and you get the Manhattan distance. The closer $h$ is to the true cost, the less you explore.
+
+Modern systems learn the heuristic. AlphaGo combined tree search with neural networks that estimated which moves were promising and who was winning.
+
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+- [AI4K12: Five Big Ideas](https://ai4k12.org/): a map of the field, made for schools.
+- [Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html) by Red Blob Games: interactive diagrams of search on a map.

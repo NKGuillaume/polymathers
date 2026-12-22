@@ -18,12 +18,14 @@ test("enrol in the fixture pathway, then Start, then Continue after lesson 1 is 
   await cleanupLearner(ada);
   try {
     await signIn(page, "ada");
-    await expect(page).toHaveURL(/\/pathways$/); // signed-in users land on Pathways
+    await expect(page).toHaveURL(/\/today$/); // signed-in users land on Today
+    await page.goto("/pathways");
     await expect(page.getByRole("heading", { name: "Pathways", level: 1 })).toBeVisible();
     await page.getByRole("link", { name: /Series Basics/ }).click();
 
     await expect(page.getByRole("heading", { name: "Series Basics", level: 1 })).toBeVisible();
-    await expect(page.getByRole("main").getByRole("listitem")).toHaveText([/Sums/, /Averages/]); // position order, published only
+    await expect(page.getByRole("region", { name: "By the end you can" }).getByRole("listitem")).toHaveText(["Describe a sequence", "Compute a finite sum"]);
+    await expect(page.locator("main ol > li")).toHaveText([/Sums/, /Averages/]); // position order, published only
     await page.getByRole("button", { name: "Enrol" }).click();
     await expect(page.getByText("0 of 2 lessons", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Start", exact: true })).toHaveAttribute("href", "/lesson/sums");

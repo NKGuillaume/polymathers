@@ -1,0 +1,260 @@
+---
+slug: memory-that-lasts
+title: Memory that lasts
+objectives:
+- Work within the limits of working memory
+- Plan study that uses retrieval and spacing
+concepts:
+- working-memory
+- retrieval-practice
+exercises:
+- key: working-memory-explain
+  concept: working-memory
+  kind: check
+  dimension: comprehension
+  prompt: How can chunking let you remember more, if working memory does not get any bigger?
+  rubric:
+  - criterion: Limit
+    weight: 0.5
+    description: Says the limit is on the number of units, which stays the same
+  - criterion: Grouping
+    weight: 0.5
+    description: Says known patterns pack several items into one unit
+  reference_answer: The limit is on the number of chunks, not on the amount in each one. If you know a pattern,
+    several items can be grouped into one meaningful unit. So the same few places hold more information, for example
+    FBI in place of F, B and I.
+  difficulty: 2
+- key: working-memory-recall-1
+  concept: working-memory
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: Roughly how many chunks can most adults hold in working memory?
+  options:
+  - text: About four
+    correct: true
+  - text: About fifteen
+    note: That is far above what people manage without grouping items.
+  - text: No fixed limit, with effort
+    note: Effort does not remove the limit. Chunking works around it.
+  reference_answer: Careful experiments that prevent rehearsal and grouping find a limit of around four.
+  difficulty: 1
+- key: working-memory-recall-2
+  concept: working-memory
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What is a chunk?
+  options:
+  - text: Several items stored as one familiar unit
+    correct: true
+  - text: One letter or digit
+    note: It can be, but a chunk may hold many letters if you know the pattern.
+  - text: A piece of information in long-term memory that has faded
+    note: Fading has nothing to do with it. A chunk is a grouping.
+  reference_answer: '"FBI" is one chunk to somebody who knows it, and three to somebody who does not.'
+  difficulty: 1
+- key: working-memory-apply-1
+  concept: working-memory
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A slide shows a complicated diagram while the teacher reads out a different paragraph. Students learn
+    little. What is the best explanation?
+  options:
+  - text: The two together overload working memory
+    correct: true
+  - text: The students' long-term memory is full
+    note: No practical limit on long-term memory has been found.
+  - text: Diagrams are bad for learning
+    note: Diagrams help when the words that go with them explain them.
+  reference_answer: Two unrelated streams compete for the same few places.
+  difficulty: 2
+- key: working-memory-apply-2
+  concept: working-memory
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: Chess masters recall real game positions far better than beginners, but random positions only slightly
+    better. What does this show?
+  options:
+  - text: Their advantage comes from known patterns
+    correct: true
+  - text: They were born with larger working memories
+    note: A larger memory would help just as much with random positions.
+  - text: Beginners are not trying
+    note: Beginners do equally badly on both, and masters drop only when the patterns disappear.
+  reference_answer: Expertise supplies chunks. Take the familiar patterns away and most of the advantage goes.
+  difficulty: 3
+- key: retrieval-practice-explain
+  concept: retrieval-practice
+  kind: check
+  dimension: comprehension
+  prompt: A friend rereads her notes four times the night before a test and feels well prepared. What would you
+    advise, and why?
+  rubric:
+  - criterion: Advice
+    weight: 0.5
+    description: Recommends self-testing and spacing over days
+  - criterion: Reason
+    weight: 0.5
+    description: Says rereading gives only familiarity, or that retrieval strengthens memory
+  reference_answer: 'Replace rereading with testing herself: close the notes, recall, then check. And spread it
+    over several days. Rereading creates familiarity, which feels like learning, but retrieval and spacing give
+    much better memory after a delay.'
+  difficulty: 2
+- key: retrieval-practice-recall-1
+  concept: retrieval-practice
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What does retrieval practice mean?
+  options:
+  - text: Trying to recall something without looking
+    correct: true
+  - text: Reading something again until it feels familiar
+    note: That is rereading. Familiarity is not the same as being able to recall.
+  - text: Finding information quickly online
+    note: Then the search engine does the retrieving, not your memory.
+  reference_answer: The effort of pulling something from memory is what strengthens it.
+  difficulty: 1
+- key: retrieval-practice-recall-2
+  concept: retrieval-practice
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: Why do people often prefer rereading, though it works less well?
+  options:
+  - text: It feels like it is working
+    correct: true
+  - text: It takes less time than testing
+    note: In the experiments, the time was matched. Rereading simply feels more effective.
+  - text: It works better in the long run
+    note: It gives a small advantage only at very short delays.
+  reference_answer: Fluency is a poor guide to whether you will remember later.
+  difficulty: 1
+- key: retrieval-practice-apply-1
+  concept: retrieval-practice
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: You have four hours to learn some vocabulary for a test in two weeks. Which plan should work best?
+  options:
+  - text: One hour on each of four days, testing yourself
+    correct: true
+  - text: Four hours the night before, testing yourself
+    note: Self-testing is right, but massed practice fades much faster than spaced practice.
+  - text: One hour on each of four days, rereading the list
+    note: Spacing is right, but rereading wastes the time. Recall the words, then check.
+  reference_answer: Spacing and retrieval each help, and together they help most.
+  difficulty: 2
+- key: retrieval-practice-apply-2
+  concept: retrieval-practice
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: In a study, group A rereads and group B self-tests. Right afterwards A scores 81% and B 75%. What would
+    you predict for a week later?
+  options:
+  - text: B scores higher than A
+    correct: true
+  - text: A stays ahead by the same amount
+    note: The early lead comes from short-term familiarity, which fades quickly.
+  - text: They score the same
+    note: Retrieval makes memories last, so the groups drift apart rather than together.
+  reference_answer: This matches the classic result. Judging a study method by how you do straight away points you
+    the wrong way.
+  difficulty: 3
+- key: retrieval-practice-connect-1
+  concept: retrieval-practice
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: choice
+  prompt: 'Which way of learning a hard new topic respects both limits: a small working memory, and forgetting?'
+  options:
+  - text: Small steps with worked examples, then spaced self-tests
+    correct: true
+  - text: One long session that covers everything at once
+    note: That overloads working memory and masses the practice.
+  - text: Self-tests from the very first minute, with no explanation
+    note: With nothing learned yet, there is nothing to retrieve, and unaided problems overload a beginner.
+  reference_answer: First keep the load low while understanding forms, and then use retrieval over time to make
+    it last.
+  difficulty: 3
+---
+
+## A very small desk {#working-memory}
+<!-- locator: Idea 1 -->
+<!-- concept: working-memory -->
+<!-- level: beginner -->
+
+Think of your mind as a huge library with a tiny desk. The library is long-term memory. The desk is what you can think about right now, and it holds only about four things.
+
+Put too much on the desk and something falls off. That is why you lose your place in long instructions.
+
+The trick is to make each thing bigger. The letters F B I C I A are six things. FBI and CIA are two. This is called chunking.
+
+<!-- level: intermediate -->
+
+**Working memory** holds and manipulates information for a few seconds. For most adults the limit is about **four chunks**. An older and famous estimate, "seven plus or minus two", was partly due to people silently rehearsing and grouping items.
+
+A **chunk** is a group that counts as one unit because you already know the pattern. Chess masters can glance at a board from a real game and rebuild it, but do hardly better than beginners when the pieces are placed at random. They do not have bigger desks. They have better chunks.
+
+This matters for learning. If a problem already fills working memory, there is no room left to learn from it. Worked examples, diagrams next to their explanation, and one new idea at a time all leave space.
+
+<!-- level: advanced -->
+
+In Baddeley's model, working memory has a phonological loop for sounds, a visuospatial sketchpad, an episodic buffer that combines them, and a central executive that directs attention. This explains why you can hold a tune and a picture together more easily than two tunes.
+
+Cowan's alternative treats working memory not as a separate store but as the part of long-term memory that is currently activated, with a focus of attention limited to around four items. Whether the limit is a fixed number of slots or a shared pool of precision is still debated.
+
+**Cognitive load theory** applies this to teaching. One striking result is the *expertise reversal effect*: guidance that helps beginners can slow experts, who must match it against what they already know. "Training" working memory with games improves the games, but evidence that it carries over to intelligence or school results is weak.
+
+
+## Remembering is practice {#retrieval-practice}
+<!-- locator: Idea 2 -->
+<!-- concept: retrieval-practice -->
+<!-- level: beginner -->
+
+Most people study by reading their notes again. It feels good, because the words look familiar. But knowing something when you see it is not the same as being able to produce it.
+
+Try this. Close the book and write down what you remember. It feels harder and worse. It works far better.
+
+Each time you pull something out of memory, you make it easier to find next time. And do it again tomorrow, not five times tonight.
+
+<!-- level: intermediate -->
+
+In one well-known experiment, students read a passage. Some then studied it again, and others tried to recall it. After five minutes, those who had studied again did slightly better. **After a week, those who had practised recalling remembered much more**, although the restudiers had been the more confident.
+
+Two methods stand out in reviews of the evidence:
+
+- **Retrieval practice**: test yourself, then check.
+- **Spacing**: spread practice over days rather than massing it.
+
+Rereading and highlighting are popular, and rank low.
+
+Forgetting is steep at first and then levels off. A review just as something starts to slip costs a little effort and flattens the curve. This site schedules your reviews on that principle.
+
+<!-- level: advanced -->
+
+Bjork calls these **desirable difficulties**: conditions that slow performance now but improve later learning. They fool us because we judge learning by how fluent it feels. The difficulty must be one that you can overcome. If you can recall nothing, there is nothing to strengthen, so failed attempts need feedback.
+
+Retrieval also changes memory. Remembering is reconstruction, not playback, and a recalled memory can absorb new details. In Loftus and Palmer's study, people who were asked how fast cars were going when they "smashed" gave higher speeds than those asked about cars that "hit", and later more often "remembered" broken glass that was never there. Confidence is an imperfect guide to accuracy, which matters in court.
+
+The best gap depends on when you need the knowledge. Longer retention calls for longer gaps, and a rough guide from one large study was around 10 to 20 per cent of the delay until the test.
+
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+- [Test-Enhanced Learning](https://pubmed.ncbi.nlm.nih.gov/16507066/), Roediger and Karpicke, Psychological Science (2006).
+- [Strengthening the Student Toolbox](https://www.aft.org/ae/fall2013/dunlosky), John Dunlosky, American Educator (2013): which study methods work, for a general reader.

@@ -1,0 +1,253 @@
+---
+slug: gravity-and-friction
+title: Two everyday forces
+objectives:
+- Tell mass from weight, and work out either one
+- Predict whether an object will slide
+concepts:
+- weight-and-mass
+- friction
+exercises:
+- key: weight-and-mass-explain
+  concept: weight-and-mass
+  kind: check
+  dimension: comprehension
+  prompt: Without air, a heavy ball and a light ball dropped together land together. Explain why, although gravity
+    pulls harder on the heavy one.
+  rubric:
+  - criterion: Two effects
+    weight: 0.5
+    description: Says greater force comes with greater mass or inertia
+  - criterion: Cancelling
+    weight: 0.5
+    description: Says the acceleration is therefore the same, g
+  reference_answer: The heavy ball is pulled with a larger force, but it also has proportionally more mass to accelerate.
+    Acceleration is force divided by mass, mg/m = g, so the mass cancels and both accelerate equally.
+  difficulty: 2
+- key: weight-and-mass-recall-1
+  concept: weight-and-mass
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What happens to your mass and weight on the Moon?
+  options:
+  - text: Mass stays the same; weight decreases
+    correct: true
+  - text: Both decrease
+    note: Your amount of matter does not change on the way. Only the pull on it does.
+  - text: Mass decreases; weight stays the same
+    note: It is the other way round. Weight depends on the local gravity.
+  reference_answer: $W = mg$, and only $g$ is smaller on the Moon.
+  difficulty: 1
+- key: weight-and-mass-recall-2
+  concept: weight-and-mass
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What unit is weight measured in?
+  options:
+  - text: Newtons
+    correct: true
+  - text: Kilograms
+    note: Kilograms measure mass. Shops use them for weight, but in physics weight is a force.
+  - text: Newtons per kilogram
+    note: That is the unit of $g$, the strength of gravity.
+  reference_answer: Weight is a force, so its unit is the newton.
+  difficulty: 1
+- key: weight-and-mass-apply-1
+  concept: weight-and-mass
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: A rover weighs 740 N on Mars, where $g$ is 3.7 N/kg. What is its mass?
+  answer: 200
+  tolerance: 0.1
+  unit: kg
+  reference_answer: $m = W/g = 740 / 3.7 = 200$ kg. It has the same mass on Earth.
+  difficulty: 2
+- key: weight-and-mass-apply-2
+  concept: weight-and-mass
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A 5 kg ball and a 1 kg ball are dropped together from a low balcony. Air resistance is negligible. Which
+    is true?
+  options:
+  - text: They land together, and gravity pulls harder on the 5 kg ball
+    correct: true
+  - text: The 5 kg ball lands well before the other
+    note: It is pulled five times harder, but has five times the mass to accelerate.
+  - text: They land together, as gravity pulls equally on both
+    note: The pull is not equal. The accelerations are.
+  reference_answer: Forces of 49 N and 9.8 N act on masses of 5 kg and 1 kg. Each gives 9.8 m/s².
+  difficulty: 3
+- key: friction-explain
+  concept: friction
+  kind: check
+  dimension: comprehension
+  prompt: You push a parked car with 200 N and it does not move. How large is the friction on it, and how do you
+    know?
+  rubric:
+  - criterion: Size
+    weight: 0.5
+    description: Says friction equals the push, 200 N
+  - criterion: Reason
+    weight: 0.5
+    description: Says the net force is zero, or that static friction adjusts up to a limit
+  reference_answer: It is 200 N, in the opposite direction. The car is at rest and stays at rest, so the net force
+    is zero and friction must match the push. Static friction adjusts to the push until it reaches its maximum.
+  difficulty: 2
+- key: friction-recall-1
+  concept: friction
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: How large is static friction on an object that is not sliding?
+  options:
+  - text: Just enough to stop it sliding
+    correct: true
+  - text: Always its maximum, $\mu_s N$
+    note: That is only the limit. If it always acted in full, a gentle push would send things backwards.
+  - text: Always zero, because nothing is moving
+    note: If you are pushing and nothing moves, friction must be balancing your push.
+  reference_answer: Static friction adjusts to match the other forces, until the limit is reached.
+  difficulty: 1
+- key: friction-recall-2
+  concept: friction
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What two things does kinetic friction mainly depend on?
+  options:
+  - text: The surfaces and the normal force
+    correct: true
+  - text: The speed and the area of contact
+    note: In the simple model neither matters much.
+  - text: The mass and the speed
+    note: Mass matters only through the normal force, and speed hardly at all in this model.
+  reference_answer: '$f_k = \mu_k N$: the coefficient describes the pair of surfaces, and $N$ is how hard they are
+    pressed.'
+  difficulty: 1
+- key: friction-apply-1
+  concept: friction
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: A 10 kg box slides on a level floor with $\mu_k = 0.3$. Using $g = 10$ N/kg, how large is the friction?
+  answer: 30
+  tolerance: 0.1
+  unit: N
+  reference_answer: The normal force equals the weight, 100 N. Friction is 0.3 × 100 = 30 N.
+  difficulty: 2
+- key: friction-apply-2
+  concept: friction
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: A 10 kg box is at rest on a level floor with $\mu_s = 0.6$. You push it sideways with 45 N. Using $g =
+    10$ N/kg, how large is the friction?
+  answer: 45
+  tolerance: 0.1
+  unit: N
+  reference_answer: 'The maximum is 0.6 × 100 = 60 N, which is more than your push. The box stays still, so friction
+    matches the push: 45 N.'
+  difficulty: 3
+- key: friction-connect-1
+  concept: friction
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: choice
+  prompt: A book sits on the seat of a car that speeds up smoothly, and does not slide. Which force makes the book
+    speed up?
+  options:
+  - text: Static friction from the seat, pointing forward
+    correct: true
+  - text: Its inertia, carrying it forward
+    note: Inertia is not a force. On its own it would leave the book behind.
+  - text: No force, because it does not move on the seat
+    note: It is accelerating along with the car, so there must be a net force on it.
+  reference_answer: The book would slip backwards relative to the seat. Static friction opposes that slip, so it
+    acts forward and gives the book its acceleration.
+  difficulty: 3
+---
+
+## Heavy is not the same as massive {#weight-and-mass}
+<!-- locator: Idea 1 -->
+<!-- concept: weight-and-mass -->
+<!-- level: beginner -->
+
+Take a bowling ball to the Moon. It becomes much easier to lift. But kick it, and it hurts your foot just as much.
+
+- **Mass** is how much stuff there is. It is the same everywhere.
+- **Weight** is how hard gravity pulls on that stuff. It depends on where you are.
+
+Mass is measured in kilograms and weight in newtons. On Earth, each kilogram is pulled with about 10 newtons.
+
+<!-- level: intermediate -->
+
+Weight is a force: $W = mg$. On Earth $g \approx 9.8$ N/kg, and on the Moon about 1.6 N/kg.
+
+A 10 kg box weighs 98 N on Earth and 16 N on the Moon. Its mass is 10 kg in both places.
+
+Why do heavy and light things fall together? A heavier object is pulled harder, but it has more mass to move, in exactly the same proportion:
+
+$$
+a = \frac{F}{m} = \frac{mg}{m} = g
+$$
+
+The mass cancels. A feather falls slowly because of air, not because it is light. On the Moon, with no air, a hammer and a feather dropped together land together.
+
+<!-- level: advanced -->
+
+Two different ideas are hiding in the letter $m$. **Inertial mass** resists acceleration, and **gravitational mass** feels gravity. Nothing in Newton's theory says they must be equal, yet experiments agree to about one part in $10^{15}$. Einstein took the equality as a clue. If all things fall alike, then gravity cannot be told apart locally from acceleration, and that principle leads to general relativity.
+
+Newton's law of gravitation, $F = GMm/r^2$, gives $g = GM/r^2$. At 400 km up, $g$ is still almost 90 per cent of its value at the ground. Astronauts there float not because gravity is absent but because they and their craft are falling together. Nothing presses on them, so they have no **apparent** weight.
+
+
+## The force that says no {#friction}
+<!-- locator: Idea 2 -->
+<!-- concept: friction -->
+<!-- level: beginner -->
+
+Try to push a heavy sofa. You push a little, and nothing happens. You push harder: still nothing. Then suddenly it slides, and it is easier to keep it moving than it was to start it.
+
+Friction was matching your push, up to a limit. Beyond that limit it could not hold any longer.
+
+Friction depends mostly on two things: how rough the pair of surfaces is, and how hard they are pressed together. It is not always a nuisance. Without it you could not walk or hold a cup.
+
+<!-- level: intermediate -->
+
+There are two kinds:
+
+- **Static** friction acts when surfaces are not sliding. It takes whatever value prevents sliding, up to a maximum of $\mu_s N$.
+- **Kinetic** friction acts during sliding, with a roughly constant size $\mu_k N$.
+
+$N$ is the normal force, which on level ground (with no other vertical push) equals the weight. $\mu$ is a number that depends on the pair of surfaces. Usually $\mu_k < \mu_s$.
+
+Take a 20 kg crate with $\mu_s = 0.5$ and $g = 10$ N/kg. The maximum static friction is $0.5 \times 200 = 100$ N. If you push with 60 N, it does not move, and friction is **60 N**, not 100. If you push with 120 N, it slides.
+
+<!-- level: advanced -->
+
+The simple law has a surprising feature: the area of contact does not appear in it. Real surfaces touch only at tiny high points. Pressing harder flattens them, so the **true** contact area grows with $N$, however large the visible area is.
+
+It is an empirical rule, not a fundamental law. It fails for sticky, very soft or lubricated surfaces. Racing tyres are wide partly because rubber does not obey it.
+
+On a slope tilted slowly, sliding begins when $mg\sin\theta = \mu_s mg\cos\theta$, that is when $\tan\theta = \mu_s$. The mass cancels, so tilting a plank is an easy way to measure $\mu_s$.
+
+Friction opposes **relative** sliding, not motion as such. When you walk, your foot tries to slip backwards, so static friction pushes you forwards.
+
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+- [The Apollo 15 hammer and feather drop](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html), NASA: heavy and light falling together on the Moon.
+- [Friction](https://phet.colorado.edu/en/simulations/friction) from PhET: a close look at two surfaces rubbing.

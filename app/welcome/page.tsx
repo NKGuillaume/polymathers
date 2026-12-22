@@ -18,7 +18,7 @@ export default async function WelcomePage() {
     .eq("user_id", user.id)
     .maybeSingle();
   if (error) throw new Error(`profile lookup failed: ${error.message}`);
-  if (profile?.username && profile.verified_human) redirect("/pathways");
+  if (profile?.username && profile.verified_human) redirect("/today");
 
   return (
     <main id="main" className="mx-auto w-full max-w-sm px-4 py-12">

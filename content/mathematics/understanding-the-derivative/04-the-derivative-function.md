@@ -71,6 +71,72 @@ exercises:
       $\frac{F(t+h) - F(t)}{h} = \frac{1}{h}\left(\frac{1}{t+h} - \frac{1}{t}\right) = \frac{1}{h} \cdot \frac{t - (t+h)}{t(t+h)} = \frac{-1}{t(t+h)}$
       for $h \ne 0$. So $F'(t) = \lim_{h \to 0} \frac{-1}{t(t+h)} = -\frac{1}{t^2}$, for $t \ne 0$.
     difficulty: 4
+  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
+  - key: recall-derivative-heights
+    concept: derivative-function
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'How are the graphs of $f$ and $f''$ related?'
+    format: choice
+    options:
+      - text: 'The height of $f''$ at $x$ is the slope of $f$ at $x$'
+        correct: true
+      - text: 'The slope of $f''$ at $x$ is the height of $f$ at $x$'
+        note: 'That is the wrong way round: slopes of f become heights of f''.'
+      - text: '$f''$ is the graph of $f$ shifted down'
+        note: 'A shift keeps every slope the same. It does not record them.'
+      - text: 'The height of $f''$ is the height of $f$ divided by $x$'
+        note: 'The derivative depends on how f changes, not on height divided by x.'
+    reference_answer: 'Measure the slope of $f$ at each $x$ and plot it as a height: that graph is $f''$.'
+  - key: apply-derivative-function-value
+    concept: derivative-function
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'Let $f(x) = x^2 + x$. Use the limit definition to find a formula for $f''(x)$. What is $f''(4)$?'
+    format: numeric
+    answer: 9
+    tolerance: 0.001
+    reference_answer: '$\frac{f(x + h) - f(x)}{h} = 2x + 1 + h$, so $f''(x) = 2x + 1$ and $f''(4) = 9$.'
+  - key: apply-derivative-of-line
+    concept: derivative-function
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'The graph of $f$ is the line through $(0, 1)$ and $(2, 7)$. What is the graph of $f''$?'
+    format: choice
+    options:
+      - text: 'The horizontal line $y = 3$'
+        correct: true
+      - text: 'The same line'
+        note: 'The line''s height changes, but its slope does not.'
+      - text: 'The horizontal line $y = 1$'
+        note: '1 is where the line starts, not how steep it is.'
+      - text: 'The line $y = 3x$'
+        note: 'Its height would change with x, but the slope of f is always 3.'
+    reference_answer: 'The slope is $\frac{7 - 1}{2 - 0} = 3$ at every point, so $f''(x) = 3$ for all $x$.'
+  - key: connect-horizontal-tangent
+    concept: derivative-function
+    kind: end_check
+    stage: connect
+    dimension: synthesis
+    difficulty: 3
+    prompt: 'The tangent line to $y = f(x)$ at $x = 2$ is horizontal. What must be true of the graph of $f''$?'
+    format: choice
+    options:
+      - text: 'It meets the $x$-axis at $x = 2$'
+        correct: true
+      - text: 'It has a horizontal tangent line at $x = 2$'
+        note: 'That is about the slope of f''. We only know its height.'
+      - text: 'It has a gap at $x = 2$'
+        note: 'A slope of 0 is a perfectly good value. The derivative exists there.'
+      - text: 'It passes through $(2, f(2))$'
+        note: 'The height of f'' is the slope of f, not the height of f.'
+    reference_answer: 'A horizontal tangent line has slope 0, so $f''(2) = 0$ and the graph of $f''$ meets the $x$-axis there.'
 ---
 
 ## Motivating Questions {#motivating-questions}

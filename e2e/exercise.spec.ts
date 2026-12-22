@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { cleanupLearner, learn, userId } from "./learner";
+import { cleanupLearner, finishRecall, learn, userId } from "./learner";
 
 const PASSWORD = process.env.E2E_PASSWORD!;
 const SHOTS = process.env.E2E_SHOTS;
@@ -21,7 +21,7 @@ const attempts = async (uid: string) =>
   (await learn().from("attempts").select("status, answer").eq("user_id", uid).throwOnError()).data!;
 const box = (page: Page, prompt: RegExp) => page.getByRole("region", { name: prompt });
 
-test("draft survives a reload, grading shows criteria, and both end checks complete the lesson", async ({ page }) => {
+test("draft survives a reload, grading shows criteria, and the recall completes the lesson", async ({ page }) => {
   test.setTimeout(150_000); // three gradings plus reloads on a dev server, beside the other spec files
   const cyd = await userId("cyd"); // its own learner: pathways.spec resets ada, lesson.spec resets bea
   await cleanupLearner(cyd);
@@ -68,11 +68,17 @@ test("draft survives a reload, grading shows criteria, and both end checks compl
     await expect(box(page, /^What is a sequence/).getByRole("status")).toContainText("Fake feedback");
     await expect(box(page, /^What is a sequence/).getByLabel("Your answer")).toHaveValue("A list of numbers in order");
 
-    for (const [prompt, text] of [[/^Explain what a series is/, "The sum of the terms"], [/^Sum the first four terms/, "1 + 2 + 3 + 4 = 10"]] as const) {
-      const b = box(page, prompt);
-      await b.getByLabel("Your answer").fill(text);
-      await b.getByRole("button", { name: "Submit" }).click();
-      await expect(b.getByRole("status")).toContainText("Fake feedback");
+    // end checks are not on the lesson page: they belong to the recall, which finishes the lesson
+    await expect(box(page, /^Explain what a series is/)).toHaveCount(0);
+    await page.getByRole("link", { name: "Start the recall" }).click();
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    await finishRecall(page, { choice: /1 \+ 2 \+ 3/, number: "12" });
+    await expect(page.getByRole("heading", { name: "Lesson complete", level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Next: Averages" })).toBeVisible();
+    for (const colorScheme of ["dark", "light"] as const) {
+      await page.emulateMedia({ colorScheme });
+      const violations = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(violations).toEqual([]);
     }
     await page.goto("/pathways/series-basics");
     await expect(page.getByText("1 of 2 lessons", { exact: true })).toBeVisible();

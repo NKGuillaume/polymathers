@@ -4,7 +4,8 @@ import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { ChatCircleTextIcon } from "@phosphor-icons/react/dist/ssr/ChatCircleText";
-import type { Section } from "@/lib/content/schema";
+import type { Level, Section } from "@/lib/content/schema";
+import { LevelSwitch } from "./LevelSwitch";
 
 // Lesson markdown is a trust boundary: raw HTML is dropped (skipHtml, no rehype-raw) and only http(s) URLs survive.
 export const safeUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : null);
@@ -63,7 +64,8 @@ export function Prose({ markdown, className = "", images = true }: { markdown: s
   );
 }
 
-export function Reading({ sections }: { sections: Section[] }) {
+/** `levels` maps a concept slug to the explanation that fits the learner now. */
+export function Reading({ sections, levels = {} }: { sections: Section[]; levels?: Record<string, Level> }) {
   return sections.map((s) => (
     <section key={s.key} id={`s-${s.key}`} data-section={s.key} aria-labelledby={`h-${s.key}`} className="mt-12 scroll-mt-20 first:mt-0 md:scroll-mt-4">
       <div className="mb-4 flex items-start justify-between gap-4 border-t-2 border-text pt-3">
@@ -80,7 +82,19 @@ export function Reading({ sections }: { sections: Section[] }) {
           Ask<span className="sr-only"> about {s.title}</span>
         </button>
       </div>
-      <Prose markdown={s.markdown} />
+      {s.levels ? (
+        <LevelSwitch
+          start={levels[s.concept ?? ""] ?? "beginner"}
+          title={s.title}
+          versions={{
+            beginner: <Prose markdown={s.levels.beginner ?? s.markdown} />,
+            intermediate: <Prose markdown={s.markdown} />,
+            advanced: <Prose markdown={s.levels.advanced ?? s.markdown} />,
+          }}
+        />
+      ) : (
+        <Prose markdown={s.markdown} />
+      )}
     </section>
   ));
 }

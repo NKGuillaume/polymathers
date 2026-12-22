@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChatCircleTextIcon } from "@phosphor-icons/react/dist/ssr/ChatCircleText";
 import { ClockCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ClockCounterClockwise";
 import { PathIcon } from "@phosphor-icons/react/dist/ssr/Path";
 import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
+import { TreeStructureIcon } from "@phosphor-icons/react/dist/ssr/TreeStructure";
 import { UserCircleIcon } from "@phosphor-icons/react/dist/ssr/UserCircle";
 import { inLesson, isCurrent } from "./Sidebar";
 
-// Below 768px. "You" will hold Profile, Library and Settings.
+// Below 768px. "You" also links to the Library.
 const TABS = [
-  { label: "Today", href: "/soon", Icon: SunHorizonIcon },
+  { label: "Today", href: "/today", Icon: SunHorizonIcon },
   { label: "Pathways", href: "/pathways", Icon: PathIcon },
-  { label: "Review", href: "/soon", Icon: ClockCounterClockwiseIcon },
-  { label: "Tutor", href: "/soon", Icon: ChatCircleTextIcon },
+  { label: "Review", href: "/review", Icon: ClockCounterClockwiseIcon },
+  { label: "Map", href: "/concepts", Icon: TreeStructureIcon },
   { label: "You", href: "/you", Icon: UserCircleIcon },
 ];
 

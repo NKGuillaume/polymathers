@@ -20,7 +20,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   const learn = supabase.schema("learn");
 
   // RLS: curated or own pathways, published lessons, own enrolment and progress
-  const { data: pathway, error } = await learn.from("pathways").select("id, title, subjects(name)").eq("slug", slug).maybeSingle();
+  const { data: pathway, error } = await learn.from("pathways").select("id, title, objectives, subjects(name)").eq("slug", slug).maybeSingle();
   if (error) throw new Error(`pathway lookup failed: ${error.message}`);
   if (!pathway) notFound();
   const [lessonsRes, enrolRes] = await Promise.all([
@@ -86,7 +86,20 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
         )}
       </div>
 
-      <ol className="mt-8 border-t border-line">
+      {!enrolled && !!pathway.objectives?.length && (
+        <section aria-labelledby="objectives" className="mt-12">
+          <h2 id="objectives" className="text-heading">
+            By the end you can
+          </h2>
+          <ul className="mt-3 grid list-disc gap-2 pl-6">
+            {(pathway.objectives as string[]).map((o) => (
+              <li key={o}>{o}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <ol className={`border-t border-line ${enrolled ? "mt-8" : "mt-12"}`}>
         {lessons.map((l) => (
           <li key={l.id} className="border-b border-line">
             <Link href={`/lesson/${l.slug}`} className="flex min-h-11 items-center gap-3 rounded-ui px-2 py-3 hover:bg-surface-2">

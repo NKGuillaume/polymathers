@@ -30,7 +30,7 @@ describe("proxy", () => {
     expect(res.headers.get("cache-control")).toContain("no-store");
   });
   it("only (app) routes are guarded", () => {
-    for (const p of ["/pathways", "/lesson/a", "/welcome"]) expect(APP_ROUTES.test(p)).toBe(true);
+    for (const p of ["/today", "/pathways", "/lesson/a", "/lesson/a/recall", "/review", "/concepts", "/library", "/you", "/welcome"]) expect(APP_ROUTES.test(p)).toBe(true);
     for (const p of ["/", "/sign-in", "/pathways-x", "/welcomes"]) expect(APP_ROUTES.test(p)).toBe(false);
   });
   it("matcher skips api/ and auth/ as whole segments only (R4)", () => {

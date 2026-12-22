@@ -43,7 +43,12 @@ describe("loadContent", () => {
     expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages"]);
     expect(t.lessons[0].sections.map((s) => s.key)).toEqual(["sequence", "adding"]);
     expect(t.lessons[0].sections[0].locator).toBe("Ch 1 §1.1");
-    expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "end_check", "end_check"]);
+    expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "end_check", "end_check", "end_check", "end_check"]);
+    expect(t.lessons[1].sections[0]).toMatchObject({
+      concept: "series",
+      markdown: "The mean is the sum divided by the count.",
+      levels: { beginner: "Share the total out equally.", advanced: "The mean minimises the sum of squared deviations." },
+    });
     expect(t.sources[0]).toMatchObject({ license: "cc-by-sa", ai_allowed: true });
     expect(t.pathways[0].source).toBe("openstax-placeholder");
   });

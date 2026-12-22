@@ -61,12 +61,12 @@ test("a wrong password shows the error; the retry gets a fresh human check and s
 test("at 390px: 5 tabs, each at least 44px tall, and no sidebar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, "ada");
-  await page.goto("/soon");
-  await expect(page.getByRole("heading", { name: "Coming in the next update" })).toBeVisible();
+  await page.goto("/concepts");
+  await expect(page.getByRole("heading", { name: "Concept map" })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav).toHaveCount(1);
   const tabs = nav.getByRole("link");
-  await expect(tabs).toHaveText(["Today", "Pathways", "Review", "Tutor", "You"]);
+  await expect(tabs).toHaveText(["Today", "Pathways", "Review", "Map", "You"]);
   for (const tab of await tabs.all()) expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(page.getByRole("link", { name: "Library" })).toBeHidden();
 });
@@ -74,14 +74,17 @@ test("at 390px: 5 tabs, each at least 44px tall, and no sidebar", async ({ page 
 test("at 1280px: the sidebar is visible, with skip link and main landmark", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await signIn(page, "ada@example.test");
-  await page.goto("/soon");
+  await page.goto("/today");
   const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Tutor", "Library", "Profile", "Settings"]);
+  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Concept map", "Library", "Profile"]);
   await expect(page.getByRole("link", { name: "You" })).toBeHidden();
   await expect(page.getByRole("main")).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
-  expect(await seriousOrCritical(page)).toEqual([]);
+  for (const path of ["/today", "/review", "/concepts", "/library"]) {
+    await page.goto(path);
+    expect(await seriousOrCritical(page), path).toEqual([]);
+  }
 });
 
 test.describe("welcome", () => {
@@ -93,14 +96,14 @@ test.describe("welcome", () => {
     if (error) throw error;
     try {
       await signIn(page, data.user.email!);
-      await page.goto("/soon");
+      await page.goto("/today");
       await expect(page).toHaveURL(/\/welcome$/);
       await page.getByLabel("Username").fill("t12_newcomer");
       const sent = page.waitForRequest("**/api/profile");
       await page.getByRole("button", { name: "Continue", exact: true }).click();
       expect((await sent).postDataJSON()).toMatchObject({ username: "t12_newcomer", timezone: "Europe/Paris" });
       // no invite list: an account made outside the app finishes setup
-      await expect(page).toHaveURL(/\/pathways$/);
+      await expect(page).toHaveURL(/\/today$/);
     } finally {
       await db.auth.admin.deleteUser(data.user.id);
     }

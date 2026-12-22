@@ -24,6 +24,7 @@ wait_for() { # wait_for SECONDS CONDITION: succeeds once a pg_stat_activity row 
 del_fixtures() {
   db <<SQL
 delete from learn.attempts where user_id = '$U';
+delete from learn.assessments where user_id = '$U';
 delete from learn.lesson_progress where user_id = '$U';
 delete from learn.concept_state where user_id = '$U';
 delete from learn.ai_usage where user_id = '$U';
@@ -83,12 +84,14 @@ verdict() { # verdict NAME [PROBLEM...]: PASS when no problem is given
   if [ $# -eq 0 ]; then echo "PASS $name"; else echo "FAIL $name: $*"; FAILED+=("$name"); fi
 }
 
-# (a) last two end_checks saved at once: the lesson must complete
-race a "select learn.save_attempt('$U', (select id from learn.exercises where slug = 'race_e1'), 'a')" \
-       "select learn.save_attempt('$U', (select id from learn.exercises where slug = 'race_e2'), 'b')"
+# (a) a recall finished in two tabs at once: the lesson completes once, with the first tab's outcome
+db -c "insert into learn.assessments (user_id, lesson_id, concepts) select '$U', l.id, array[c.id] from learn.lessons l, learn.concepts c where l.slug = 'race_l' and c.slug = 'race_c'"
+race a "select learn.finish_assessment('$U', (select id from learn.assessments where user_id = '$U'), '{\"by\":\"a\"}')" \
+       "select learn.finish_assessment('$U', (select id from learn.assessments where user_id = '$U'), '{\"by\":\"b\"}')"
 done_n=$(db -c "select count(completed_at) from learn.lesson_progress where user_id = '$U'")
 [ "$done_n" = 1 ] || PROBS+=("completed_at set on $done_n rows, want 1")
-verdict "a: save_attempt completion race" "${PROBS[@]}"
+by=$(db -c "select outcome->>'by' from learn.assessments where user_id = '$U'"); [ "$by" = a ] || PROBS+=("outcome by '$by', want 'a'")
+verdict "a: finish_assessment race" "${PROBS[@]}"
 
 # (b) record_result on one concept with the same expected evidence: one ok, one stale
 race b "select learn.record_result((select id from learn.attempts where user_id = '$U' and answer = 'one'), '{}', 1, 0.5, '{}', now(), 0, 'm')" \

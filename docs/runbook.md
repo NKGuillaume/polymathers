@@ -9,7 +9,7 @@ npx supabase db reset           # polymathers local stack only
 npm run test:db                 # pgTAP
 npm test && npm run lint && npx tsc --noEmit && npm run build
 npm run test:int && npm run test:race
-npm run e2e                     # Playwright on :3100, AI_FAKE
+npm run e2e                     # Playwright on :3100 against a production build it makes itself, AI_FAKE
 npm run publish:content -- --target local --allow-draft   # restore the real lessons after e2e
 ```
 
@@ -19,7 +19,8 @@ npm run publish:content -- --target local --allow-draft   # restore the real les
 2. **Apply `20261217000001_learn_schema.sql`** with Supabase MCP `apply_migration`, then run `get_advisors` (security). Expect no new findings for `learn`.
 3. **Apply `20261217000002_learn_functions.sql`** the same way, then run `get_advisors` (security and performance).
 4. **Expose `learn` to the Data API.** In the dashboard, go to Project Settings → Data API → Exposed schemas and add `learn`; keep `public` and `graphql_public`. Without it, every read fails with `Invalid schema: learn`. This is safe: anon has no grants on `learn`, authenticated reads go through RLS, and every function is service_role only.
-5. **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
+5. **Apply `20261222000001_adaptive_assessment.sql`** the same way, then run `get_advisors`. It must be in place before publishing content that has choice or number questions, and before deploying the app version that uses recall and review.
+6. **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
 
 ## Publish content
 

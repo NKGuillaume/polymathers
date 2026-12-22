@@ -120,6 +120,209 @@ exercises:
       requires the limit to exist and equal $f(a)$. The converse fails: $p(x) = \frac{x^2 - 1}{x - 1}$ has limit
       2 at $x = 1$ but is not defined there, so it is not continuous at 1.
     difficulty: 2
+  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
+  - key: recall-one-sided-agree
+    concept: one-sided-limits
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'When does $\lim_{x \to a} f(x)$ exist?'
+    format: choice
+    options:
+      - text: 'When the left-hand and right-hand limits at $a$ both exist and are equal'
+        correct: true
+      - text: 'When $f(a)$ is defined'
+        note: 'The value at a does not matter to the limit.'
+      - text: 'When at least one of the one-sided limits exists'
+        note: 'Both must exist, and they must agree.'
+      - text: 'Only when $f$ is continuous at $a$'
+        note: 'Continuity asks for more. The limit can exist at a hole.'
+    reference_answer: 'The outputs must head to the same number from both sides.'
+  - key: recall-left-hand
+    concept: one-sided-limits
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'What does $x \to 2^-$ mean?'
+    format: choice
+    options:
+      - text: '$x$ approaches 2 through values less than 2'
+        correct: true
+      - text: '$x$ approaches $-2$'
+        note: 'The minus sign marks the side, not a negative number.'
+      - text: '$x$ approaches 2 through values greater than 2'
+        note: 'That is written with a plus sign.'
+      - text: '$x$ gets smaller without end'
+        note: 'x still heads to 2. It only comes from the left.'
+    reference_answer: 'The raised minus sign means approaching from the left.'
+  - key: apply-left-limit
+    concept: one-sided-limits
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: '$f(x) = x + 1$ for $x < 2$, and $f(x) = 7 - x$ for $x \ge 2$. Find $\lim_{x \to 2^-} f(x)$.'
+    format: numeric
+    answer: 3
+    tolerance: 0.001
+    reference_answer: 'From the left we use $x + 1$, which approaches $2 + 1 = 3$.'
+  - key: apply-jump
+    concept: one-sided-limits
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 3
+    prompt: '$f(x) = x^2$ for $x < 1$, and $f(x) = 3x$ for $x \ge 1$. What is $\lim_{x \to 1} f(x)$?'
+    format: choice
+    options:
+      - text: 'It does not exist'
+        correct: true
+      - text: '1'
+        note: 'That is only the limit from the left.'
+      - text: '3'
+        note: 'That is only the limit from the right.'
+      - text: '2'
+        note: 'A limit is not the average of the two sides.'
+    reference_answer: 'The left-hand limit is 1 and the right-hand limit is 3. They differ, so the limit does not exist.'
+  - key: recall-continuity-conditions
+    concept: continuity
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'What does $f$ need in order to be continuous at $a$?'
+    format: choice
+    options:
+      - text: 'The limit at $a$ exists, $f(a)$ is defined, and the two are equal'
+        correct: true
+      - text: 'Only that $f(a)$ is defined'
+        note: 'The function could still jump at a.'
+      - text: 'Only that the limit at $a$ exists'
+        note: 'The value at a could be missing or somewhere else.'
+      - text: 'That $f''(a)$ exists'
+        note: 'That is more than continuity needs. A corner is continuous.'
+    reference_answer: 'Continuous means the value is exactly where the nearby outputs are heading.'
+  - key: apply-continuity-constant
+    concept: continuity
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 3
+    prompt: '$f(x) = kx$ for $x < 2$, and $f(x) = x + 4$ for $x \ge 2$. Which value of $k$ makes $f$ continuous at 2?'
+    format: numeric
+    answer: 3
+    tolerance: 0.001
+    reference_answer: 'The left-hand limit is $2k$ and $f(2) = 6$. Setting $2k = 6$ gives $k = 3$.'
+  - key: apply-continuity-hole
+    concept: continuity
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: '$g(x) = \frac{x^2 - 1}{x - 1}$ for $x \ne 1$, and $g(1) = 5$. Is $g$ continuous at 1?'
+    format: choice
+    options:
+      - text: 'No: the limit at 1 is 2, but $g(1) = 5$'
+        correct: true
+      - text: 'Yes, because the limit exists'
+        note: 'The limit exists, but it also has to equal the value.'
+      - text: 'Yes, because $g(1)$ is defined'
+        note: 'The value is defined, but it is in the wrong place.'
+      - text: 'No, because the limit at 1 does not exist'
+        note: 'It does exist: the quotient simplifies to x + 1, which approaches 2.'
+    reference_answer: 'For $x \ne 1$, $g(x) = x + 1$, so the limit at 1 is 2. The value there is 5, so the graph has a hole and a stray point.'
+  - key: recall-differentiable-continuous
+    concept: differentiability
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'Which statement is always true?'
+    format: choice
+    options:
+      - text: 'If $f$ is differentiable at $a$, then $f$ is continuous at $a$'
+        correct: true
+      - text: 'If $f$ is continuous at $a$, then $f$ is differentiable at $a$'
+        note: 'A corner is a counterexample: continuous, but with no single slope.'
+      - text: 'Each one guarantees the other'
+        note: 'Only one direction holds.'
+      - text: 'Neither one guarantees the other'
+        note: 'One direction does hold: a derivative cannot exist at a break.'
+    reference_answer: 'Having a slope at a point forces the graph to be unbroken there. An unbroken graph can still have a corner.'
+  - key: recall-not-differentiable
+    concept: differentiability
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 2
+    prompt: 'Where does a continuous function fail to be differentiable?'
+    format: choice
+    options:
+      - text: 'At a corner or a cusp'
+        correct: true
+      - text: 'Wherever its tangent line is horizontal'
+        note: 'The derivative exists there and equals 0.'
+      - text: 'Wherever $f(x) = 0$'
+        note: 'Crossing the axis has nothing to do with the slope existing.'
+      - text: 'Wherever it is concave down'
+        note: 'Smooth concave-down graphs have a slope at every point.'
+    reference_answer: 'At a corner the slopes from the left and the right disagree, so there is no single tangent line.'
+  - key: apply-absolute-value
+    concept: differentiability
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'Let $f(x) = |x - 3|$. Which describes $f$ at $x = 3$?'
+    format: choice
+    options:
+      - text: 'Continuous but not differentiable'
+        correct: true
+      - text: 'Differentiable, with $f''(3) = 0$'
+        note: 'The bottom of the V is a point, not a flat spot.'
+      - text: 'Not continuous'
+        note: 'The two branches meet at height 0, with no break.'
+      - text: 'Differentiable, with $f''(3) = 1$'
+        note: 'The slope is 1 only on the right. On the left it is -1.'
+    reference_answer: 'The graph is a V. Its slope is $-1$ on the left and $1$ on the right of 3, so there is no derivative at the corner.'
+  - key: apply-smooth-join
+    concept: differentiability
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 4
+    prompt: '$f(x) = x^2$ for $x \le 1$, and $f(x) = 2x - 1$ for $x > 1$. Which describes $f$ at $x = 1$?'
+    format: choice
+    options:
+      - text: 'Differentiable, with $f''(1) = 2$'
+        correct: true
+      - text: 'Not differentiable, because the formula changes'
+        note: 'A change of formula is fine if the heights and slopes match.'
+      - text: 'Not continuous'
+        note: 'Both formulas give 1 at x = 1.'
+      - text: 'Continuous, with a corner'
+        note: 'The slopes match: both are 2 at x = 1.'
+    reference_answer: 'Both pieces have height 1 and slope 2 at $x = 1$, so they join smoothly. The second piece is the tangent line of the first.'
+  - key: connect-absolute-quotient
+    concept: differentiability
+    kind: end_check
+    stage: connect
+    dimension: synthesis
+    difficulty: 3
+    prompt: 'Let $f(x) = |x|$. What happens to $\frac{f(0 + h) - f(0)}{h}$ as $h$ approaches 0?'
+    format: choice
+    options:
+      - text: 'It approaches 1 from the right and $-1$ from the left, so $f''(0)$ does not exist'
+        correct: true
+      - text: 'It approaches 0 from both sides, so $f''(0) = 0$'
+        note: 'The change in f is not 0. Divided by h, it is always 1 or -1.'
+      - text: 'It approaches 1 from both sides, so $f''(0) = 1$'
+        note: 'For negative h, the quotient is -h divided by h, which is -1.'
+      - text: 'It grows without bound, so $f$ is not continuous at 0'
+        note: 'The quotient stays at 1 or -1, and the function is continuous.'
+    reference_answer: 'The quotient is $\frac{|h|}{h}$. The one-sided limits differ, so the limit that defines $f''(0)$ does not exist.'
 ---
 
 ## Motivating Questions {#motivating-questions}

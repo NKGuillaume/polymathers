@@ -104,6 +104,137 @@ exercises:
       concave up, so $x = 2$ is an inflection point with $f''(2) = 0$.) On $[2, 2.07]$ the tangent line lies above
       the graph of $f$, so $-0.86$ is an overestimate: $f(2.07)$ is a little less than $-0.86$.
     difficulty: 4
+  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
+  - key: recall-tangent-equation
+    concept: tangent-line
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'Which is the equation of the tangent line to $y = f(x)$ at $x = a$?'
+    format: choice
+    options:
+      - text: '$y = f''(a)(x - a) + f(a)$'
+        correct: true
+      - text: '$y = f''(x)(x - a) + f(a)$'
+        note: 'The slope of a line is one number, so use f''(a).'
+      - text: '$y = f(a)(x - a) + f''(a)$'
+        note: 'The slope and the height have swapped places.'
+      - text: '$y = f''(a)x + f(a)$'
+        note: 'This passes through (a, f(a)) only in special cases, such as a = 0.'
+    reference_answer: 'It is the line with slope $f''(a)$ through the point $(a, f(a))$.'
+  - key: recall-tangent-shares
+    concept: tangent-line
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 2
+    prompt: 'What do $f$ and its tangent line at $x = a$ always share at that point?'
+    format: choice
+    options:
+      - text: 'The same value and the same slope'
+        correct: true
+      - text: 'The same slope, but not always the same value'
+        note: 'The tangent line passes through the point on the graph.'
+      - text: 'The same value, but not always the same slope'
+        note: 'Matching the slope is what makes it the tangent line.'
+      - text: 'The same value, slope and concavity'
+        note: 'A line has no concavity. The graph usually bends away from it.'
+    reference_answer: 'The tangent line goes through $(a, f(a))$ with slope $f''(a)$, so both match.'
+  - key: apply-tangent-value
+    concept: tangent-line
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: '$f(2) = 3$ and $f''(2) = 4$. What is the height of the tangent line at $x = 2$ when it reaches $x = 5$?'
+    format: numeric
+    answer: 15
+    tolerance: 0.001
+    reference_answer: '$y = 4(5 - 2) + 3 = 15$.'
+  - key: apply-tangent-write
+    concept: tangent-line
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: '$f(1) = -2$ and $f''(1) = 3$. Which is the tangent line at $x = 1$?'
+    format: choice
+    options:
+      - text: '$y = 3(x - 1) - 2$'
+        correct: true
+      - text: '$y = -2(x - 1) + 3$'
+        note: 'The slope is 3 and the height is -2. These are swapped.'
+      - text: '$y = 3x - 2$'
+        note: 'At x = 1 this gives 1, but the height there is -2.'
+      - text: '$y = 3(x + 1) - 2$'
+        note: 'The point is x = 1, so the factor is x - 1.'
+    reference_answer: 'Slope 3 through $(1, -2)$ gives $y = 3(x - 1) - 2$.'
+  - key: recall-linearization-near
+    concept: local-linearization
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'When is $L(x) = f(a) + f''(a)(x - a)$ a good approximation of $f(x)$?'
+    format: choice
+    options:
+      - text: 'When $x$ is near $a$'
+        correct: true
+      - text: 'For every $x$'
+        note: 'The graph can bend far away from its tangent line.'
+      - text: 'Only when $x > a$'
+        note: 'It works on both sides of a.'
+      - text: 'Only when $f$ is a line'
+        note: 'For a line it is exact. For other functions it is close near a.'
+    reference_answer: 'Zoomed in near $a$, a differentiable function looks like its tangent line.'
+  - key: recall-linearization-under
+    concept: local-linearization
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 2
+    prompt: '$f$ is concave up near $a$. How does $L(x)$ compare with $f(x)$ for $x$ near, but not equal to, $a$?'
+    format: choice
+    options:
+      - text: '$L(x)$ is too small, because the tangent line lies below the graph'
+        correct: true
+      - text: '$L(x)$ is too large, because the tangent line lies above the graph'
+        note: 'That happens when f is concave down.'
+      - text: '$L(x)$ is too large on the right and too small on the left'
+        note: 'The graph bends up on both sides of a.'
+      - text: '$L(x)$ is exact'
+        note: 'It is exact only at a itself.'
+    reference_answer: 'A concave-up graph bends above its tangent lines, so $L$ under-estimates $f$.'
+  - key: apply-linearization-value
+    concept: local-linearization
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: '$f(4) = 2$ and $f''(4) = 0.25$. Use the local linearization at 4 to approximate $f(4.2)$.'
+    format: numeric
+    answer: 2.05
+    tolerance: 0.0005
+    reference_answer: '$L(4.2) = 2 + 0.25(0.2) = 2.05$.'
+  - key: connect-linearization-concavity
+    concept: local-linearization
+    kind: end_check
+    stage: connect
+    dimension: synthesis
+    difficulty: 3
+    prompt: '$g(3) = 10$, $g''(3) = -2$, and $g''''(x) < 0$ near 3. What does the tangent line give for $g(3.1)$, and how does that compare with the true value?'
+    format: choice
+    options:
+      - text: '9.8, which is an over-estimate'
+        correct: true
+      - text: '9.8, which is an under-estimate'
+        note: 'The graph is concave down, so the tangent line lies above it.'
+      - text: '10.2, which is an over-estimate'
+        note: 'The slope is negative, so the estimate is below 10.'
+      - text: '9.8, which is exact'
+        note: 'It would be exact only if the graph were a line.'
+    reference_answer: '$L(3.1) = 10 - 2(0.1) = 9.8$. With $g'''' < 0$ the graph bends below its tangent line, so 9.8 is too large.'
 ---
 
 ## Motivating Questions {#motivating-questions}

@@ -107,6 +107,127 @@ exercises:
       approaches $-32$, so the instantaneous velocity at $t = 1$ is $-32$ feet per second: the ball is falling
       at 32 feet per second.
     difficulty: 3
+  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
+  - key: recall-av-formula
+    concept: average-velocity
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'An object''s position at time $t$ is $s(t)$. Which expression is its average velocity on $[a, b]$?'
+    format: choice
+    options:
+      - text: '$\frac{s(b) - s(a)}{b - a}$'
+        correct: true
+      - text: '$\frac{s(a) + s(b)}{2}$'
+        note: 'That averages two positions. Velocity needs the change in position.'
+      - text: '$s(b) - s(a)$'
+        note: 'That is the change in position. Divide it by the time taken.'
+      - text: '$\frac{b - a}{s(b) - s(a)}$'
+        note: 'That is upside down: time divided by distance.'
+    reference_answer: 'Average velocity is the change in position divided by the time elapsed.'
+  - key: recall-av-graph
+    concept: average-velocity
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 2
+    prompt: 'On the graph of $y = s(t)$, what does the average velocity on $[a, b]$ measure?'
+    format: choice
+    options:
+      - text: 'The slope of the line through $(a, s(a))$ and $(b, s(b))$'
+        correct: true
+      - text: 'The slope of the curve halfway between $a$ and $b$'
+        note: 'It uses only the two endpoints. The slope halfway can be different.'
+      - text: 'The height of the graph at $b$'
+        note: 'Height is position, not velocity.'
+      - text: 'The area under the curve from $a$ to $b$'
+        note: 'Average velocity is a rise divided by a run, which is a slope.'
+    reference_answer: 'Change in position is the rise and elapsed time is the run, so the quotient is the slope of the line joining the two endpoints.'
+  - key: apply-av-cyclist
+    concept: average-velocity
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'A cyclist is $s(t) = t^2 + 3t$ metres from home after $t$ seconds. What is the cyclist''s average velocity on $[2, 5]$?'
+    format: numeric
+    answer: 10
+    tolerance: 0.01
+    unit: metres per second
+    reference_answer: '$s(5) = 40$ and $s(2) = 10$, so the average velocity is $\frac{40 - 10}{5 - 2} = 10$ metres per second.'
+  - key: apply-av-drone
+    concept: average-velocity
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 3
+    prompt: 'A drone is 20 metres up at $t = 1$, 50 metres up at $t = 3$ and 20 metres up at $t = 5$, with $t$ in seconds. What is its average velocity on $[1, 5]$?'
+    format: numeric
+    answer: 0
+    tolerance: 0.001
+    unit: metres per second
+    reference_answer: 'Only the endpoints count: $\frac{20 - 20}{5 - 1} = 0$. The drone moved, but its overall change in height was zero.'
+  - key: recall-iv-meaning
+    concept: instantaneous-velocity
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'As $h$ gets closer to 0, the average velocity of a train on $[3, 3 + h]$ gets closer to 7 metres per second. What does this tell you?'
+    format: choice
+    options:
+      - text: 'The train''s instantaneous velocity at $t = 3$ is 7 metres per second'
+        correct: true
+      - text: 'The train travels 7 metres during the third second'
+        note: 'That describes a whole second, not the instant.'
+      - text: 'The train''s average velocity on $[0, 3]$ is 7 metres per second'
+        note: 'The shrinking intervals start at 3. They say nothing about the time before.'
+      - text: 'The train''s position at $t = 3$ is 7 metres'
+        note: 'Metres per second measures velocity, not position.'
+    reference_answer: 'Instantaneous velocity at $t = 3$ is the value the average velocities approach as the interval around 3 shrinks.'
+  - key: apply-iv-simplified
+    concept: instantaneous-velocity
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'The average velocity of a toy car on $[2, 2 + h]$ simplifies to $12 - 5h$ metres per second. What is its instantaneous velocity at $t = 2$?'
+    format: numeric
+    answer: 12
+    tolerance: 0.001
+    unit: metres per second
+    reference_answer: 'As $h$ approaches 0, $5h$ approaches 0, so $12 - 5h$ approaches 12.'
+  - key: apply-iv-square
+    concept: instantaneous-velocity
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 3
+    prompt: 'An object''s position is $s(t) = t^2$ metres after $t$ seconds. Find its instantaneous velocity at $t = 4$ by simplifying the average velocity on $[4, 4 + h]$.'
+    format: numeric
+    answer: 8
+    tolerance: 0.001
+    unit: metres per second
+    reference_answer: '$\frac{(4 + h)^2 - 16}{h} = \frac{8h + h^2}{h} = 8 + h$, which approaches 8 as $h$ approaches 0.'
+  - key: connect-constant-velocity
+    concept: instantaneous-velocity
+    kind: end_check
+    stage: connect
+    dimension: synthesis
+    difficulty: 3
+    prompt: 'An object''s position is $s(t) = 5t + 2$ metres. How does its average velocity on $[1, 4]$ compare with its instantaneous velocity at $t = 2$?'
+    format: choice
+    options:
+      - text: 'Both are 5 metres per second, because the position graph is a line'
+        correct: true
+      - text: 'The average velocity is larger, because its interval is longer'
+        note: 'A longer interval does not mean a larger velocity. Here every interval gives the same slope.'
+      - text: 'The instantaneous velocity is 12 metres per second'
+        note: '12 is the position at 2 seconds, not the velocity.'
+      - text: 'They can''t be compared without a table of values'
+        note: 'The formula is enough: a line has one slope everywhere.'
+    reference_answer: 'Average velocity is the slope between two points and instantaneous velocity is the slope at one point. On a line with slope 5, both are 5.'
 ---
 
 ## Motivating Questions {#motivating-questions}

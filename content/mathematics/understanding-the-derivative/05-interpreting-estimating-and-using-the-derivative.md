@@ -99,6 +99,143 @@ exercises:
       liters per kilometer per kilometer per hour. At 90 km/h, each additional 1 km/h of speed increases the
       car's fuel consumption by about 0.0006 liters per kilometer.
     difficulty: 3
+  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
+  - key: recall-units
+    concept: derivative-units
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: '$V(t)$ is the volume of water in a pool in litres, with $t$ in minutes. What are the units of $V''(t)$?'
+    format: choice
+    options:
+      - text: 'Litres per minute'
+        correct: true
+      - text: 'Minutes per litre'
+        note: 'Output units come first: litres per minute.'
+      - text: 'Litres'
+        note: 'Those are the units of V. A rate also needs the time.'
+      - text: 'Litres times minutes'
+        note: 'The derivative comes from dividing, not multiplying.'
+    reference_answer: 'The derivative is a limit of change in output divided by change in input, so its units are output units per input unit.'
+  - key: recall-derivative-meaning
+    concept: derivative-units
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 2
+    prompt: '$C(q)$ is the cost in dollars of making $q$ chairs, and $C''(100) = 12$. Which reading is best?'
+    format: choice
+    options:
+      - text: 'After 100 chairs, one more chair costs about 12 dollars'
+        correct: true
+      - text: 'Making 100 chairs costs 12 dollars'
+        note: 'That would be C(100) = 12.'
+      - text: 'The first 100 chairs cost 12 dollars each on average'
+        note: 'The derivative describes the change at 100, not the average so far.'
+      - text: 'Every chair after the first 100 costs exactly 12 dollars'
+        note: 'The rate can change as q grows. It holds near 100.'
+    reference_answer: '$C''(100)$ estimates how much the cost changes when $q$ goes up by one from 100.'
+  - key: apply-units-cooling
+    concept: derivative-units
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'Tea is at 80 degrees after 5 minutes, and its temperature is changing at $-3$ degrees per minute. Estimate its temperature after 7 minutes.'
+    format: numeric
+    answer: 74
+    tolerance: 0.001
+    unit: degrees
+    reference_answer: 'Two more minutes at about $-3$ degrees per minute is a change of $-6$, so about $80 - 6 = 74$ degrees.'
+  - key: apply-units-half-step
+    concept: derivative-units
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 3
+    prompt: '$f(10) = 50$ and $f''(10) = 4$. Estimate $f(10.5)$.'
+    format: numeric
+    answer: 52
+    tolerance: 0.001
+    reference_answer: 'The input rises by 0.5, so the output changes by about $4 \cdot 0.5 = 2$, giving 52.'
+  - key: recall-central-formula
+    concept: central-difference
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'Which expression is the central difference estimate of $f''(a)$?'
+    format: choice
+    options:
+      - text: '$\frac{f(a + h) - f(a - h)}{2h}$'
+        correct: true
+      - text: '$\frac{f(a + h) - f(a - h)}{h}$'
+        note: 'The two inputs are 2h apart, so divide by 2h.'
+      - text: '$\frac{f(a + h) - f(a)}{h}$'
+        note: 'That is the forward difference. It uses only one side.'
+      - text: '$\frac{f(a + h) + f(a - h)}{2}$'
+        note: 'That averages two heights, not a rate.'
+    reference_answer: 'It is the slope of the secant line through the points a distance $h$ either side of $a$.'
+  - key: recall-central-average
+    concept: central-difference
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 2
+    prompt: 'The central difference at $a$ is the average of which two numbers?'
+    format: choice
+    options:
+      - text: 'The forward difference and the backward difference at $a$'
+        correct: true
+      - text: 'The heights $f(a - h)$ and $f(a + h)$'
+        note: 'Averaging heights gives a height, not a slope.'
+      - text: 'The derivatives $f''(a - h)$ and $f''(a + h)$'
+        note: 'We don''t know those. The estimate uses only values of f.'
+      - text: 'The largest and smallest slopes near $a$'
+        note: 'It uses two particular secant slopes, one on each side.'
+    reference_answer: 'Averaging the slope just before $a$ and the slope just after $a$ gives $\frac{f(a + h) - f(a - h)}{2h}$.'
+  - key: apply-central-table
+    concept: central-difference
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: '$f(1) = 3.2$, $f(2) = 4.0$ and $f(3) = 6.2$. Estimate $f''(2)$ with a central difference.'
+    format: numeric
+    answer: 1.5
+    tolerance: 0.001
+    reference_answer: '$\frac{6.2 - 3.2}{3 - 1} = \frac{3.0}{2} = 1.5$.'
+  - key: apply-central-wide
+    concept: central-difference
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 3
+    prompt: 'A population is 10 thousand in year 0 and 18 thousand in year 4. Estimate its rate of change in year 2 with a central difference.'
+    format: numeric
+    answer: 2
+    tolerance: 0.001
+    unit: thousand per year
+    reference_answer: 'With $h = 2$: $\frac{18 - 10}{2 \cdot 2} = 2$ thousand per year.'
+  - key: connect-tide
+    concept: central-difference
+    kind: end_check
+    stage: connect
+    dimension: synthesis
+    difficulty: 3
+    prompt: 'The water in a harbour is 1.0 metres deep at 2 pm, 1.6 metres at 3 pm and 2.4 metres at 4 pm. Which is the best estimate and meaning of the derivative at 3 pm?'
+    format: choice
+    options:
+      - text: '0.7: the water is rising by about 0.7 metres per hour'
+        correct: true
+      - text: '0.7: the water is about 0.7 metres deep'
+        note: 'The number is right, but a derivative is a rate, not a depth.'
+      - text: '1.4: the water is rising by about 1.4 metres per hour'
+        note: '1.4 is the change over two hours. Divide by 2.'
+      - text: '0.8: the water is about 0.8 metres deeper than at 2 pm'
+        note: '0.8 is the change from 3 to 4 pm, and it uses only one side.'
+    reference_answer: 'The central difference is $\frac{2.4 - 1.0}{2} = 0.7$, in metres per hour.'
 ---
 
 ## Motivating Questions {#motivating-questions}

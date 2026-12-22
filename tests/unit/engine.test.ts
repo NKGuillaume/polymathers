@@ -1,0 +1,94 @@
+import { describe, expect, it } from "vitest";
+import { blocking, evidence, nextItem, outcome, type Answer, type EngineInput, type Item } from "@/lib/assess/engine";
+
+const q = (id: string, conceptId: string, stage: Item["stage"], difficulty = 2, format: Item["format"] = "choice"): Item => ({ id, conceptId, stage, format, difficulty });
+const bank = [
+  q("a-r1", "a", "recall", 1), q("a-r2", "a", "recall"), q("a-r3", "a", "recall", 2, "text"),
+  q("a-p1", "a", "apply", 2), q("a-p2", "a", "apply", 3), q("a-p3", "a", "apply", 4),
+  q("b-r1", "b", "recall"), q("b-p1", "b", "apply"), q("a-c", "a", "connect", 3),
+  q("p-r1", "p", "recall", 1),
+];
+const input = (o: Partial<EngineInput> = {}): EngineInput => ({ mode: "recall", targets: ["a"], bank, answers: [], prior: {}, prereqs: { a: ["p"] }, lastSeen: {}, ...o });
+
+/** Plays a whole session; `score` decides each answer. */
+function play(score: (item: Item, n: number) => number | null, o: Partial<EngineInput> = {}) {
+  const answers: Answer[] = [];
+  const asked: string[] = [];
+  for (;;) {
+    const n = nextItem(input({ ...o, answers }));
+    if (!n) break;
+    asked.push(n.item.id);
+    answers.push({ itemId: n.item.id, score: score(n.item, asked.length) });
+    if (asked.length > 30) throw new Error("never ends");
+  }
+  return { asked, out: outcome(input({ ...o, answers })) };
+}
+
+describe("nextItem", () => {
+  it("goes recall, harder application, connection when everything is right", () => {
+    expect(play(() => 1)).toEqual({ asked: ["a-r1", "a-p3", "a-c"], out: { concepts: { a: "secure" }, connected: true } });
+  });
+  it("asks a different question of the same kind after a miss, then moves on if it passes", () => {
+    expect(play((_, n) => (n === 1 ? 0 : 1)).asked).toEqual(["a-r1", "a-r2", "a-p1", "a-c"]);
+  });
+  it("two misses make a gap, check the weak prerequisite, and skip the connection", () => {
+    const { asked, out } = play((i) => (i.conceptId === "p" ? 1 : 0));
+    expect(asked).toEqual(["a-r1", "a-r2", "p-r1"]);
+    expect(out).toEqual({ concepts: { a: "gap", p: "secure" }, connected: null });
+  });
+  it("does not check a prerequisite the learner already knows", () => {
+    expect(play(() => 0, { prior: { p: 0.8 } }).asked).toEqual(["a-r1", "a-r2"]);
+  });
+  it("mixed answers at the apply stage get one more question", () => {
+    const { asked, out } = play((_, n) => (n === 2 ? 0 : 1));
+    expect(asked).toEqual(["a-r1", "a-p3", "a-p1", "a-p2", "a-c"]);
+    expect(out.concepts.a).toBe("secure");
+  });
+  it("a strong learner skips plain recall", () => {
+    expect(play(() => 1, { prior: { a: 0.9 } }).asked[0]).toBe("a-p3");
+  });
+  it("interleaves concepts", () => {
+    expect(play(() => 1, { targets: ["a", "b"] }).asked.slice(0, 4)).toEqual(["a-r1", "b-r1", "a-p3", "b-p1"]);
+  });
+  it("prefers questions never seen, then the ones seen longest ago", () => {
+    expect(nextItem(input({ lastSeen: { "a-r1": 5, "a-r2": 3 } }))!.item.id).toBe("a-r3");
+    expect(nextItem(input({ lastSeen: { "a-r1": 5, "a-r2": 3, "a-r3": 9 } }))!.item.id).toBe("a-r2");
+  });
+  it("when grading is down it avoids AI-graded questions and still ends, claiming nothing", () => {
+    const { asked, out } = play((i) => (i.format === "text" ? null : 1), { lastSeen: { "a-r1": 2, "a-r2": 1 } });
+    expect(asked.slice(0, 2)).toEqual(["a-r3", "a-r2"]);
+    expect(out.concepts.a).toBe("secure");
+    expect(play(() => null).out).toEqual({ concepts: { a: "unknown" }, connected: null });
+  });
+  it("review: one application per concept, one more after a miss, no connection", () => {
+    expect(play(() => 1, { mode: "review", targets: ["a", "b"] }).asked).toEqual(["a-p1", "b-p1"]);
+    expect(play((i) => (i.id === "a-p1" ? 0 : 1), { mode: "review" }).asked).toEqual(["a-p1", "a-p2"]);
+  });
+  it("always ends, never repeats a question, and never loses a concept, whatever the scores", () => {
+    for (let seed = 1; seed <= 500; seed++) {
+      let s = seed;
+      const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647);
+      const mode = seed % 2 ? "recall" : "review";
+      const { asked, out } = play(() => (rnd() < 0.15 ? null : rnd()), { mode, targets: ["a", "b"] });
+      expect(new Set(asked).size).toBe(asked.length);
+      expect(asked.length).toBeLessThanOrEqual(8);
+      expect(Object.keys(out.concepts)).toEqual(expect.arrayContaining(["a", "b"]));
+    }
+  });
+  it("a concept with no questions is unknown, not an error", () => {
+    expect(play(() => 1, { targets: ["zzz"] })).toEqual({ asked: [], out: { concepts: { zzz: "unknown" }, connected: null } });
+  });
+});
+
+describe("blocking", () => {
+  const prereqs = { c: ["b"], b: ["a"], x: ["y"], y: ["x"] };
+  it("finds gaps the next lesson needs, through other concepts too", () => {
+    expect(blocking(["a", "z"], ["c"], prereqs)).toEqual(["a"]);
+    expect(blocking(["z"], ["c"], prereqs)).toEqual([]);
+  });
+  it("survives a cycle", () => expect(blocking(["y"], ["x"], prereqs)).toEqual(["y"]));
+});
+
+it("evidence: recall alone can't show mastery, and a miss is never softened", () => {
+  expect([evidence(1, "recall"), evidence(1, "apply"), evidence(1, "connect"), evidence(0.2, "recall")]).toEqual([0.7, 0.9, 1, 0.2]);
+});

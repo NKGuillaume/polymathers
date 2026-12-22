@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-export const APP_ROUTES = /^\/(pathways|lesson|welcome)(\/|$)/;
+export const APP_ROUTES = /^\/(today|pathways|lesson|review|concepts|library|you|welcome)(\/|$)/;
 
 export async function proxy(req: NextRequest) {
   let res = NextResponse.next({ request: req });

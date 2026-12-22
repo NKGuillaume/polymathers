@@ -1,0 +1,9 @@
+slug: programming-foundations
+title: How Programs Work
+objectives:
+- Read a short program and say exactly what it will do
+- Break a problem into functions, decisions and repetition
+- Choose between a list and a dictionary, and predict what happens when data is shared
+- Follow a recursive function call by call
+- Compare algorithms by how their work grows
+source: polymathers-programming-foundations

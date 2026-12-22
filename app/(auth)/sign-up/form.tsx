@@ -14,7 +14,7 @@ export function SignUpForm() {
     "/api/auth/sign-up",
     (f) => ({ email: f.get("email"), username: f.get("username"), password: f.get("password") }),
     "Couldn't create that account. Try again.",
-    (body) => (body?.needsConfirmation ? setConfirm(true) : router.push("/pathways")),
+    (body) => (body?.needsConfirmation ? setConfirm(true) : router.push("/today")),
   );
 
   if (confirm)

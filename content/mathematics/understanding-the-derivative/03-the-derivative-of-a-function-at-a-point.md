@@ -85,6 +85,124 @@ exercises:
       The tangent line to $y = f(x)$ at $(-1, 4)$ has slope $-7$: at $x = -1$ the function is decreasing, and its
       value changes by about $-7$ units for each unit increase in $x$.
     difficulty: 3
+  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
+  - key: recall-arc-secant
+    concept: average-rate-of-change
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'What does the average rate of change of $f$ on $[a, b]$ equal?'
+    format: choice
+    options:
+      - text: 'The slope of the secant line through $(a, f(a))$ and $(b, f(b))$'
+        correct: true
+      - text: 'The slope of the tangent line at $a$'
+        note: 'That is the instantaneous rate of change at a.'
+      - text: 'The average of $f(a)$ and $f(b)$'
+        note: 'That averages two heights. A rate needs a change divided by a change.'
+      - text: 'The difference $f(b) - f(a)$'
+        note: 'That is the total change. Divide by the length of the interval.'
+    reference_answer: 'It is $\frac{f(b) - f(a)}{b - a}$: rise over run between two points on the graph.'
+  - key: apply-arc-cube
+    concept: average-rate-of-change
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'Find the average rate of change of $f(x) = x^3$ on $[1, 3]$.'
+    format: numeric
+    answer: 13
+    tolerance: 0.001
+    reference_answer: '$\frac{27 - 1}{3 - 1} = \frac{26}{2} = 13$.'
+  - key: apply-arc-tank
+    concept: average-rate-of-change
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'A tank holds 90 litres at 2 minutes and 60 litres at 8 minutes. What is the average rate of change of its volume over that time?'
+    format: numeric
+    answer: -5
+    tolerance: 0.001
+    unit: litres per minute
+    reference_answer: '$\frac{60 - 90}{8 - 2} = -5$. The negative sign says the tank is emptying.'
+  - key: recall-derivative-limit
+    concept: derivative-at-a-point
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'Which expression defines $f''(a)$, when the limit exists?'
+    format: choice
+    options:
+      - text: '$\lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$'
+        correct: true
+      - text: '$\lim_{h \to 0} \left( f(a + h) - f(a) \right)$'
+        note: 'Without dividing by h this is just a change in height, and it usually heads to 0.'
+      - text: '$\lim_{h \to 0} \frac{f(a + h)}{h}$'
+        note: 'The change in f is missing: subtract f(a) first.'
+      - text: '$\frac{f(a + 1) - f(a)}{1}$'
+        note: 'That is an average rate of change over an interval of length 1.'
+    reference_answer: 'The derivative is the limit of average rates of change on $[a, a + h]$ as the interval shrinks.'
+  - key: recall-derivative-slope
+    concept: derivative-at-a-point
+    kind: end_check
+    stage: recall
+    dimension: recall
+    difficulty: 1
+    prompt: 'On the graph of $y = f(x)$, what is $f''(a)$?'
+    format: choice
+    options:
+      - text: 'The slope of the tangent line at $(a, f(a))$'
+        correct: true
+      - text: 'The height of the graph at $x = a$'
+        note: 'The height is f(a). The derivative measures steepness.'
+      - text: 'The slope of the line from the origin to $(a, f(a))$'
+        note: 'The origin plays no part in the derivative.'
+      - text: 'The point where the tangent line meets the $x$-axis'
+        note: 'The derivative is a slope, not a point.'
+    reference_answer: 'Secant lines turn into the tangent line as $h$ approaches 0, so their slopes approach the tangent line''s slope, $f''(a)$.'
+  - key: apply-derivative-quadratic
+    concept: derivative-at-a-point
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'Let $f(x) = x^2 - 4x$. Use the limit definition to find $f''(3)$.'
+    format: numeric
+    answer: 2
+    tolerance: 0.001
+    reference_answer: '$f(3) = -3$ and $f(3 + h) = -3 + 2h + h^2$, so the quotient is $2 + h$, which approaches 2.'
+  - key: apply-derivative-from-quotient
+    concept: derivative-at-a-point
+    kind: end_check
+    stage: apply
+    dimension: application
+    difficulty: 2
+    prompt: 'For some function $f$, $\frac{f(1 + h) - f(1)}{h}$ simplifies to $h^2 + 6h - 5$. What is $f''(1)$?'
+    format: numeric
+    answer: -5
+    tolerance: 0.001
+    reference_answer: 'As $h$ approaches 0, both $h^2$ and $6h$ approach 0, which leaves $-5$.'
+  - key: connect-average-to-derivative
+    concept: derivative-at-a-point
+    kind: end_check
+    stage: connect
+    dimension: synthesis
+    difficulty: 3
+    prompt: 'Which single step turns the average rate of change of $f$ on $[a, a + h]$ into $f''(a)$?'
+    format: choice
+    options:
+      - text: 'Taking the limit as $h$ approaches 0'
+        correct: true
+      - text: 'Substituting $h = 0$ into the quotient'
+        note: 'That gives 0 divided by 0, which has no value. This is why the limit is needed.'
+      - text: 'Substituting $a = 0$'
+        note: 'That moves the point. It does not shrink the interval.'
+      - text: 'Multiplying the quotient by $h$'
+        note: 'That gives back the change in f, not a rate.'
+    reference_answer: 'The average rate of change is a secant slope. Letting the interval shrink with a limit gives the tangent slope.'
 ---
 
 ## Motivating Questions {#motivating-questions}

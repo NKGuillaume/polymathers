@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(21);
+select plan(25);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -21,6 +21,9 @@ insert into learn.exercises (id, lesson_id, slug, kind, dimension, prompt) value
   ('00000000-0000-0000-0000-0000000000d2', '00000000-0000-0000-0000-0000000000c2', 'pgtap-e2', 'check', 'recall', 'q');
 insert into learn.lesson_progress (user_id, lesson_id) values
   ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000c1');
+insert into learn.assessments (user_id, lesson_id, concepts) values
+  ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array[gen_random_uuid()]),
+  ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000c1', array[gen_random_uuid()]);
 
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
@@ -35,6 +38,10 @@ select throws_ok($$update learn.profiles set verified_human = true$$, '42501');
 select is((select count(*) from learn.lesson_progress), 0::bigint, 'other user progress hidden');
 select throws_ok($$select reference_answer from learn.exercises$$, '42501');
 select is((select count(*) from (select prompt from learn.exercises where slug like 'pgtap-%') x), 1::bigint, 'prompt readable on published exercise');
+select throws_ok($$select answer_key from learn.exercises$$, '42501', null, 'the right answer is server-only');
+select lives_ok($$select format, stage, options, unit from learn.exercises$$, 'the question itself is readable');
+select is((select count(*) from learn.assessments), 1::bigint, 'only own assessments visible');
+select throws_ok($$update learn.assessments set finished_at = now()$$, '42501', null, 'client cannot finish an assessment');
 select throws_ok($$update learn.profiles set timezone = 'Europe/Paris'$$, '42501', null, 'client cannot update timezone');
 select is((select count(*) from learn.pathways where owner_id = '00000000-0000-0000-0000-00000000000a'), 1::bigint, 'owner sees own pathway');
 select is((select count(*) from learn.pathways where owner_id is null and slug = 'pgtap-p'), 1::bigint, 'curated pathway visible');

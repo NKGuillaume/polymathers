@@ -226,6 +226,16 @@
     line-height: var(--text-title--line-height);
     font-weight: 800;
   }
+  /* an argument or example set apart from the text around it */
+  .reading :where(blockquote) {
+    margin-block: 0 1em;
+    padding: var(--s3) var(--s4);
+    border-radius: var(--corner);
+    background: var(--surface-2);
+  }
+  .reading :where(blockquote > :last-child) {
+    margin-bottom: 0;
+  }
   .reading :where(ul) {
     list-style: disc;
     padding-left: 1.5em;

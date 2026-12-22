@@ -1,0 +1,266 @@
+---
+slug: people-around-us
+title: The people around us
+objectives:
+- Say what makes people more or less likely to conform
+- Look for the situation before judging the person
+concepts:
+- conformity
+- attribution
+exercises:
+- key: conformity-explain
+  concept: conformity
+  kind: check
+  dimension: comprehension
+  prompt: In a meeting, everyone seems to support a plan that you think is flawed. Using what you know of conformity,
+    why might others also be staying silent, and what could one person do?
+  rubric:
+  - criterion: Reasons
+    weight: 0.5
+    description: Mentions wanting to fit in, or assuming the others are right
+  - criterion: Ally
+    weight: 0.5
+    description: Says one dissenting voice makes it easier for others to disagree
+  reference_answer: Others may also have doubts but assume that the group knows better, or fear standing out, so
+    silence looks like agreement. One person who speaks up breaks the unanimity, and research shows that a single
+    ally makes it much easier for others to give their own view.
+  difficulty: 2
+- key: conformity-recall-1
+  concept: conformity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: In Asch's studies, about how often did people give the group's wrong answer on critical trials?
+  options:
+  - text: In about one in three
+    correct: true
+  - text: Almost every time
+    note: Most answers were independent. The study is often described as more extreme than it was.
+  - text: Hardly ever
+    note: When alone, people were almost never wrong. With the group, errors rose to about a third.
+  reference_answer: Around a third of critical answers conformed, and around a quarter of people never did.
+  difficulty: 1
+- key: conformity-recall-2
+  concept: conformity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What is normative influence?
+  options:
+  - text: Going along in order to fit in
+    correct: true
+  - text: Going along because others may know better
+    note: That is informational influence.
+  - text: Going along because a law requires it
+    note: Obeying a law is compliance with authority, not a wish to be accepted.
+  reference_answer: Normative influence is about being accepted, and it is strongest when others can see what you
+    do.
+  difficulty: 1
+- key: conformity-apply-1
+  concept: conformity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: Which change would reduce conformity the most in an Asch-type study?
+  options:
+  - text: One other person gives the correct answer
+    correct: true
+  - text: The wrong majority grows from four to eight
+    note: Beyond a handful of people, a larger group adds little.
+  - text: The lines are made harder to compare
+    note: A harder task makes people rely on others more.
+  reference_answer: A single ally breaks the unanimity and cuts conformity sharply.
+  difficulty: 2
+- key: conformity-apply-2
+  concept: conformity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: In a foreign city, you cannot read the signs, so you follow the crowd to the exit. Which influence is
+    this?
+  options:
+  - text: Informational
+    correct: true
+  - text: Normative
+    note: You are not trying to be liked. You are using the crowd as a source of knowledge.
+  - text: Neither, since nobody asked you to
+    note: Social influence rarely needs a request. The crowd's behaviour is enough.
+  reference_answer: The situation is unclear, so other people's behaviour is useful evidence.
+  difficulty: 3
+- key: attribution-explain
+  concept: attribution
+  kind: check
+  dimension: comprehension
+  prompt: A shop assistant is short with you. Give a dispositional and a situational explanation, and say which
+    one people tend to overuse.
+  rubric:
+  - criterion: Two explanations
+    weight: 0.5
+    description: Gives one about character and one about circumstances
+  - criterion: Bias
+    weight: 0.5
+    description: Says character is overused when judging others
+  reference_answer: 'Dispositional: they are a rude person. Situational: they have been on their feet for ten hours,
+    or have just dealt with an angry customer. People tend to overuse the dispositional kind when judging others,
+    because the situation is often hidden from view.'
+  difficulty: 2
+- key: attribution-recall-1
+  concept: attribution
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: What is the fundamental attribution error?
+  options:
+  - text: Overrating character and underrating situation
+    correct: true
+  - text: Blaming the situation for one's own successes
+    note: People usually do the reverse, and take credit for their successes.
+  - text: Believing that personality does not exist
+    note: The error is relying on personality too readily, not denying it.
+  reference_answer: We see the person clearly and the pressures on them poorly.
+  difficulty: 1
+- key: attribution-recall-2
+  concept: attribution
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: choice
+  prompt: Which is a situational explanation for being late?
+  options:
+  - text: The train was cancelled
+    correct: true
+  - text: She does not care about other people
+    note: That refers to her character, so it is dispositional.
+  - text: He is a disorganised man
+    note: That is also a lasting trait of the person.
+  reference_answer: Situational explanations point to circumstances that might affect anyone.
+  difficulty: 1
+- key: attribution-apply-1
+  concept: attribution
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A debate coach tells a student which side to argue. Listeners who know this still believe that she holds
+    the view. What does this show?
+  options:
+  - text: They underuse what they know about the situation
+    correct: true
+  - text: They did not understand that the side was assigned
+    note: They knew. The bias appears even when people have been told.
+  - text: The student argued badly
+    note: If anything, a convincing speech would strengthen the effect.
+  reference_answer: 'This is like the essay study: behaviour is read as sincere even when it is known to have been
+    required.'
+  difficulty: 2
+- key: attribution-apply-2
+  concept: attribution
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: You want to judge fairly why a new employee made a mistake. Which question helps most?
+  options:
+  - text: Would most people have done the same?
+    correct: true
+  - text: Has the employee a careless personality?
+    note: This starts from character, the explanation we already lean on too much.
+  - text: Do I like the employee?
+    note: That affects your judgement but tells you nothing about the cause.
+  reference_answer: 'If most people would have slipped as well, the cause is probably the situation: unclear instructions,
+    say, or too little time.'
+  difficulty: 3
+- key: conformity-connect-1
+  concept: conformity
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: choice
+  prompt: Reading about Asch, someone says, "Those people were just weak." What is the best reply?
+  options:
+  - text: That blames character and ignores the situation
+    correct: true
+  - text: That is right, since a quarter never gave in
+    note: Some differences are personal, but adding one ally changes almost everybody's behaviour, which points
+      to the situation.
+  - text: That is wrong, since nobody conformed on purpose
+    note: Many said that they knew the answer was wrong and went along. The point is why.
+  reference_answer: The comment is itself a fundamental attribution error. Small changes to the setting change the
+    rate enormously.
+  difficulty: 3
+---
+
+## Going along {#conformity}
+<!-- locator: Idea 1 -->
+<!-- concept: conformity -->
+<!-- level: beginner -->
+
+Everyone in the lift faces the back. Do you turn round?
+
+We copy others for two reasons. Sometimes we think that they know something we do not: if everyone runs out of a building, so do you. And sometimes we simply do not want to be the odd one out.
+
+In a famous study, people had to say which of three lines matched another. It was easy. But when everybody else in the room gave the same wrong answer, many people went along with it at least once.
+
+<!-- level: intermediate -->
+
+In Asch's studies, the others in the room were actors who had been told to answer wrongly. Across the critical trials, people gave the wrong group answer about **a third** of the time. About **three quarters** did so at least once.
+
+Two influences are at work:
+
+- **Informational**: "They may be right." Strongest when the task is hard or unclear.
+- **Normative**: "I do not want to stand out." Strongest when answers are public.
+
+What weakens conformity? **One ally.** When a single other person gave the right answer, conformity fell sharply. Answering in private reduces it too.
+
+The other half of the result is often forgotten: most answers were **independent**, and about a quarter of people never gave in.
+
+<!-- level: advanced -->
+
+Milgram's obedience studies belong in the same family. About 65 per cent of people in the best-known version went on to the highest shock when told to by an experimenter, and a partial replication in 2009 found similar rates up to the point where it stopped. But the rate varied enormously between versions, from nearly none to most, and there is debate about how many participants believed that the shocks were real, and whether they were obeying orders or identifying with a scientific cause.
+
+The Stanford prison study should no longer be used as evidence that roles alone turn people cruel. Archive material shows that the guards were coached, and the study had no proper control.
+
+Meta-analysis of Asch-type studies finds that conformity varies between cultures, being higher in more collectivist ones, and that it fell in the United States between the 1950s and 1990s. "Human nature" was partly a time and a place.
+
+
+## Person or situation? {#attribution}
+<!-- locator: Idea 2 -->
+<!-- concept: attribution -->
+<!-- level: beginner -->
+
+A driver cuts in front of you. "What an idiot," you think. Last week you did the same thing, but *you* were late for the hospital.
+
+When we explain what other people do, we jump to what they are *like*. We forget to ask what is happening *to* them.
+
+A useful habit: before you decide what kind of person someone is, think of one ordinary reason why a decent person might have done that.
+
+<!-- level: intermediate -->
+
+An **attribution** is an explanation of behaviour. It can point to the **person** (dispositional) or to the **situation** (situational).
+
+The **fundamental attribution error**, or **correspondence bias**, is giving too much weight to the person and too little to the situation. In a well-known study, people read essays for or against Castro. Even when told that the writer had been *given* the position to argue, they still thought that the essay showed something of the writer's real view.
+
+Why does it happen? The person is right in front of us and the situation is often invisible. Correcting for it takes effort, so we skip it when we are busy.
+
+It has a practical cost. If a pupil fails because they are "lazy", there is nothing to do. If they fail because they work nights, there is.
+
+<!-- level: advanced -->
+
+Textbooks often add that we explain our *own* behaviour by the situation and other people's by character: the actor-observer asymmetry. A meta-analysis of 173 studies found that the average effect was close to **zero**. It did appear for negative events, and reversed for positive ones, which suggests that a wish to look good drives much of it.
+
+"Error" may also be too strong. Behaviour is some evidence about a person even under pressure, since people differ in how much they resist it, and recent modelling argues that many of these judgements are reasonable under uncertainty. The bias also varies with culture: in several studies, East Asian participants gave more weight to the situation.
+
+The debate over whether personality or situations matter more ended in a draw. Traits predict a person's average behaviour across many occasions well, and any single act poorly.
+
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+- [Conformity and obedience](https://nobaproject.com/modules/conformity-and-obedience), Noba Project: a free module.
+- Le Texier, "Debunking the Stanford Prison Experiment", American Psychologist (2019): how a famous study fell apart.
+- Malle, "The actor-observer asymmetry in attribution: a (surprising) meta-analysis", Psychological Bulletin (2006).

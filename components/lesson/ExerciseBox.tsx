@@ -109,7 +109,7 @@ export function ExerciseBox({
 
   return (
     <section aria-labelledby={`${id}-q`} className="mt-6 rounded-ui border-2 border-text p-4 md:p-6">
-      <p className="text-label font-semibold text-text-2">{kind === "end_check" ? "End check" : kind === "check" ? "Check" : "Exercise"}</p>
+      <p className="text-label font-semibold text-text-2">{kind === "check" ? "Check" : "Exercise"}</p>
       <div id={`${id}-q`} className="mt-1 [&_.reading>:last-child]:mb-0">
         {prompt}
       </div>
