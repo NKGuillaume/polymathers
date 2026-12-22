@@ -43,6 +43,8 @@ async function main() {
     if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must both be set in .env.local");
     // the embed provider reads process.env: make it match .env.local, not the shell
     Object.assign(process.env, env);
+    // publishing never serves pages or checks Turnstile: these are required by the app env, not by publish
+    for (const k of ["SUPABASE_ANON_KEY", "TURNSTILE_SECRET_KEY"]) process.env[k] ||= "unused";
   }
   if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required");
 
