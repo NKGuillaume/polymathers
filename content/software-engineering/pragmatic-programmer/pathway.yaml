@@ -1,0 +1,8 @@
+slug: pragmatic-programmer
+title: The Pragmatic Programmer
+objectives:
+- Take responsibility for your work and keep it from decaying
+- 'Write code that is easy to change: one home for each fact, and parts that do not disturb each other'
+- Find your way under uncertainty with tracer bullets and honest estimates
+- Debug by evidence, fail early, and test and refactor as you go
+source: polymathers-pragmatic-programmer

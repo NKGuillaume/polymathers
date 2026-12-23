@@ -8,23 +8,6 @@ concepts:
 - classical-conditioning
 - operant-conditioning
 exercises:
-- key: classical-conditioning-explain
-  concept: classical-conditioning
-  kind: check
-  dimension: comprehension
-  prompt: After a bad bout of food poisoning, someone feels sick at the smell of the dish they had eaten. Explain
-    this with classical conditioning.
-  rubric:
-  - criterion: Pairing
-    weight: 0.5
-    description: Says the smell was linked with illness by coming before it
-  - criterion: Response
-    weight: 0.5
-    description: Says the smell alone now triggers the nausea as a learned response
-  reference_answer: The illness (unconditioned stimulus) naturally caused nausea. The dish's smell came before it,
-    so it became a conditioned stimulus. Now the smell alone brings on nausea, a conditioned response, because the
-    person has learned that the smell signals illness.
-  difficulty: 2
 - key: classical-conditioning-recall-1
   concept: classical-conditioning
   kind: end_check
@@ -91,22 +74,6 @@ exercises:
     note: More food without the tone weakens the link between the two.
   reference_answer: Conditioning follows what a signal predicts. This tone predicts nothing extra.
   difficulty: 3
-- key: operant-conditioning-explain
-  concept: operant-conditioning
-  kind: check
-  dimension: comprehension
-  prompt: Explain why negative reinforcement is not the same as punishment. Give an example of negative reinforcement.
-  rubric:
-  - criterion: Direction
-    weight: 0.5
-    description: Says reinforcement increases behaviour and punishment decreases it
-  - criterion: Example
-    weight: 0.5
-    description: Gives a case where removing something unpleasant increases a behaviour
-  reference_answer: Negative reinforcement makes a behaviour more likely by removing something unpleasant, while
-    punishment makes a behaviour less likely. For example, putting on a seat belt stops the annoying alarm, so you
-    are more likely to buckle up next time.
-  difficulty: 2
 - key: operant-conditioning-recall-1
   concept: operant-conditioning
   kind: end_check
@@ -191,6 +158,97 @@ exercises:
   reference_answer: Classical conditioning created the fear, and negative reinforcement protects it. Exposure therapy
     breaks the loop.
   difficulty: 3
+- key: classical-conditioning-do-1
+  concept: classical-conditioning
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put Pavlov's discovery in order.
+  items:
+  - Food makes the dog drool
+  - A sound comes just before the food, again and again
+  - The dog starts to expect food when it hears the sound
+  - The sound alone makes the dog drool
+  reference_answer: The dog has learned that this means that is coming.
+  difficulty: 2
+- key: classical-conditioning-do-2
+  concept: classical-conditioning
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A song was playing when you got sad news, and now it makes you feel sad.
+  text: The {{news}} made you sad without any learning. The {{song}} meant nothing at first. Because they came {{together}},
+    the song now brings the feeling.
+  decoys:
+  - dog
+  - rewarded
+  - silence
+  reference_answer: One thing that used to signal another now sets off the reaction by itself.
+  difficulty: 2
+- key: classical-conditioning-solve-3
+  concept: classical-conditioning
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: A dentist's drill used to hurt, and now its sound alone makes you tense. Name the parts.
+  groups:
+    Works without learning:
+    - The pain
+    - Tensing because of the pain
+    Works only after learning:
+    - The sound of the drill
+    - Tensing because of the sound
+  reference_answer: Pain leads to tension by itself. The sound gained its power by coming before the pain.
+  difficulty: 2
+- key: operant-conditioning-do-1
+  concept: operant-conditioning
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Positive means something is added. Negative means something is taken away. Sort these.
+  groups:
+    Positive reinforcement:
+    - People laugh, so you tell more jokes
+    Negative reinforcement:
+    - The headache goes, so you take the pill next time
+    Punishment:
+    - The pan burns you, so you do not touch it again
+  reference_answer: Both kinds of reinforcement make you do it again. Punishment makes you do it less.
+  difficulty: 2
+- key: operant-conditioning-do-2
+  concept: operant-conditioning
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Your car beeps until you fasten the seat belt. Complete the analysis.
+  text: Fastening the belt makes the beeping {{stop}}. Something was {{taken away}}, and you will do it {{again}}.
+    So this is negative reinforcement.
+  decoys:
+  - start
+  - added
+  - less
+  reference_answer: Negative does not mean bad. It means that something was removed.
+  difficulty: 2
+- key: operant-conditioning-solve-3
+  concept: operant-conditioning
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line in this description is wrong. Find it and fix it.
+  lines:
+  - A child tidies up and gets a sticker.
+  - The child tidies more often after that.
+  - This is negative reinforcement.
+  - The sticker was added after the behaviour.
+  wrong: 2
+  fix: This is positive reinforcement.
+  decoys:
+  - This is punishment.
+  - This is classical conditioning.
+  reference_answer: Something was added and the behaviour increased, so it is positive reinforcement.
+  difficulty: 2
 ---
 
 ## This means that is coming {#classical-conditioning}

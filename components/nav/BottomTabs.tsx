@@ -20,7 +20,7 @@ const TABS = [
 
 export function BottomTabs() {
   const pathname = usePathname();
-  if (inLesson(pathname)) return null;
+  if (inLesson(pathname) || isCurrent(pathname, "/practice")) return null; // practice fills the phone and has its own way out
   return (
     <nav aria-label="Main" className="sticky bottom-0 grid grid-cols-5 border-t border-line bg-ground px-1 pt-1 pb-6 md:hidden">
       {TABS.map(({ label, href, Icon }) => {

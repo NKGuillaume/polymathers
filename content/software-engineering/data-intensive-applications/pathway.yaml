@@ -1,0 +1,9 @@
+slug: data-intensive-applications
+title: Designing Data-Intensive Applications
+objectives:
+- Judge a data system by its reliability, its response times and how it grows
+- Choose a data model and a storage engine that suit the workload
+- Explain what replication, partitioning and transactions give you, and what they cost
+- Reason about failures, conflicts and time in distributed systems
+- Change a data format while old and new programs run together
+source: polymathers-data-intensive-applications

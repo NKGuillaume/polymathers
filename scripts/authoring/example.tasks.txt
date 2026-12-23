@@ -1,0 +1,190 @@
+@judgment-and-event
+c sort
+? A friend has not replied for a day. Sort the thoughts.
+> Event: There has been no reply for a day | I sent a message yesterday
+> Judgment: They do not care about me | This is an insult
+= Events can be seen by anyone. The judgments were added.
+c blanks
+? Complete the thought from Book 8, section 47.
+: "If thou art pained by any external thing, it is not {{this thing}} that disturbs thee, but thy own {{judgment}} about it. And it is in {{thy power}} to wipe out this judgment now."
+- neighbour | the hands of fate
+= Two claims: judgments disturb us, and judgments are up to us.
+e2 fix
+? Someone tries to describe an evening "without adding anything". Find the line with an added judgment and fix it.
+: I arrived at eight.
+: Three people were already there.
+! Nobody wanted me there. >> Nobody spoke to me for ten minutes.
+: I left at eleven.
+- Everybody was rude to me. | It was the worst evening of my life.
+= What the others wanted is a guess. What they did can be described.
+@in-our-power
+c sort
+? What would a Stoic say is up to you?
+> Up to you: How hard you prepare | Whether you tell the truth
+> Not up to you: What people say about you | Whether it rains
+= Your choices are yours. Results and opinions depend on more than you.
+c blanks
+? Complete the image of the archer.
+: Aiming and shooting {{well}} is up to the archer. {{Hitting}} the target is not, since the {{wind}} may change. So the archer's goal should be to shoot well.
+- quickly | Missing | bow
+= Put the goal where your choices decide it.
+e2 fix
+? A student makes four resolutions. Find the one that a Stoic would change.
+: I will study for an hour each day.
+: I will ask when I do not understand.
+! I will be the best in the class. >> I will do my work as well as I can.
+: I will not copy from anybody.
+- I will be admired by everyone. | I will stop studying, since marks are not up to me.
+= Being the best depends on the others too. Doing your best depends on you.
+@obstacle-as-material
+c order
+? A train is cancelled. Put a Stoic way of dealing with it in order.
+: See plainly what has happened
+: Ask what is still up to you
+: Choose the best action that is now possible
+: Do it, and accept how it turns out
+= The obstacle ends one plan, and is material for the next.
+c sort
+? An obstacle can help us on the road. Whose reading is each of these?
+> Marcus: A delay is a chance to be patient | An insult is a chance to be fair
+> Modern success advice: Setbacks will make you rich | Use your enemies in order to win
+= For Marcus the road leads to acting well, not to winning.
+e2 blanks
+? Complete the reasoning behind Book 5, section 20.
+: Other people can block my {{action}}, but not my {{attitude}}. My real goal is to act {{well}}, and that is possible in every situation.
+- memory | quickly
+= That is why no outside obstacle can fully defeat a Stoic.
+@living-in-the-present
+c order
+? Put the argument of Book 2, section 14, in order.
+: You can lose only what you have
+: Nobody has the past or the future
+: So you can lose only the present
+: So the old and the young lose the same when they die
+= The second step is the one that critics attack.
+c sort
+? Where is the attention in each thought?
+> The past: I should never have said that
+> The present: I will answer this letter now
+> The future: What if they all laugh at me?
+= Only the middle one is something you can do.
+e3 fix
+? A critic answers Marcus's argument. Find the line where the critic misreads him, and fix it.
+: Marcus says that we can lose only what we have.
+! He says that the past and the future do not matter for planning. >> He says that nobody has the past or the future.
+: But a child who dies is deprived of a future that would have been good.
+: So there is a loss that his argument overlooks.
+- He says that only the future can be lost. | He says that death never happens.
+= The objection is Nagel's, and a fair one. It has to start from what Marcus really says.
+@made-for-each-other
+c blanks
+? Complete the line from Book 2, section 1.
+: "For we are made for {{co-operation}}, like feet, like {{hands}}, like eyelids, like the rows of the upper and lower {{teeth}}."
+- battle | stones
+= All of them are pairs or parts that work together.
+c order
+? Put Marcus's morning reasoning in order.
+: Today I shall meet difficult people
+: They act so because they do not know what is good
+: They share reason with me, so we belong together
+: So I will neither hate them nor turn away
+= He expects the worst behaviour, and still draws a friendly conclusion.
+e2 sort
+? What kind of step is each sentence, in the argument from nature to duty?
+> A claim about what is: People share reason | Hands are formed to work together
+> A claim about what ought to be: We should not turn away from each other | One must help others
+= Hume asked how the second kind can follow from the first. The Stoics answered that nature itself is good.
+@answering-anger
+c sort
+? Is it one of Marcus's reasons for calm?
+> Yes: They do not know better | I do wrong things as well | The anger hurts me more than the deed did
+> No: They are too weak to be worth my time
+= The last one is contempt. Marcus asks for understanding, and for gentle correction.
+c fix
+? A plan for talking to someone who treated you badly. Find the step that Marcus would change.
+: Wait until I have calmed down.
+: Ask myself whether I know why they did it.
+! Correct them in front of everybody. >> Correct them gently and in private.
+: Carry on working with them.
+- Say nothing, now or later. | Treat them just as badly.
+= "Gently" is his own word. Shaming a person is a kind of revenge.
+e2 sort
+? Who would say it?
+> Marcus: You can fight injustice without anger
+> Aristotle: A good person is angry at the right time and in the right measure
+= They agree that wrongs must be opposed. They disagree on whether anger can be a part of it.
+@impermanence
+c sort
+? In Book 4, section 33, what is still worth our effort?
+> Worth the effort: Just thoughts | Words that never lie | Acts that serve others
+> Not worth it: Lasting fame
+= Their value does not depend on being remembered.
+c blanks
+? Complete the reasoning.
+: Fame is wanted because it seems to {{last}}. It does not. So it is a poor reason to give up your {{honesty}}. A just act is good {{when it is done}}, whether or not it is remembered.
+- shrink | savings | only if praised
+= Showing that something passes undermines only what was valued for lasting.
+e3 fix
+? Find the step that does not follow, and fix it.
+: Everything I do will be forgotten one day.
+! So nothing I do matters. >> So being remembered is a poor reason for doing it.
+: I can still help somebody today.
+: That help is worth something to them now.
+- So everything I do is wrong. | So I will live for ever.
+= "It will end" does not imply "it does not matter".
+@view-from-above
+c order
+? Do the view from above, step by step, from near to far.
+: The room in which you are worrying
+: Your street, with all its houses
+: The whole city, with its weddings and funerals
+: The Earth, over hundreds of years
+= The worry does not vanish. It takes its place among many other things.
+c sort
+? Is this a good use of the exercise?
+> Good use: Calming down after a small insult | Curing a high opinion of yourself
+> Misuse: Not caring about other people's pain
+= It should shrink vanity, not sympathy.
+e2 blanks
+? Say in Stoic terms why the exercise works.
+: "This is a disaster" is a {{judgment}} about size. The view from above does not change the {{event}}. It changes the {{frame}} in which I judge it.
+- prophecy | weather | law
+= In a wider frame, many judgments of size turn out to be mistaken.
+@duty-and-role
+c sort
+? The work common to all human beings, or a duty of a particular role?
+> Common to all: To think clearly | To act for the good of others
+> Particular role: To judge a court case | To bring up your own child
+= Roles add duties. They do not replace the common work.
+c order
+? Put Marcus's argument for getting up in order.
+: Plants, birds and bees each do their own work
+: Human beings have a work of their own too
+: It is to use reason and to serve others
+: I cannot do that while I lie in bed
+: So I will get up
+= The second step is the one that Sartre would refuse.
+e2 blanks
+? Complete the warning in Book 6, section 30.
+: Marcus tells himself not to be made into a {{Caesar}}. First he is a {{human being}}, and only then an {{emperor}}. Power must not change his character.
+- soldier | actor
+= The role is something he fills. It is not who he is.
+@philosophy-as-practice
+c sort
+? What kind of exercise is it?
+> Preparing: This morning I expect to meet difficult people
+> Describing plainly: This robe is wool dyed with the juice of a shellfish
+> Widening the frame: I look down on the cities from above
+= Marcus describes the emperor's purple robe in just this sober way, to take away its glamour.
+c blanks
+? What kind of book is it?
+: Marcus wrote the Meditations for {{himself}}. It repeats thoughts because it is a set of {{exercises}}. Its first book gives {{thanks}} to those who taught him.
+- the Senate | laws | orders
+= That is why it has no continuous argument.
+e2 order
+? You want to use one thought from the book as an exercise. Put the steps in order.
+: Choose one short thought in the morning
+: Look for a moment in the day when it applies
+: Try it out at that moment
+: In the evening, look back at how it went
+= This is close to what ancient writers describe. The evening review is best known from Seneca.

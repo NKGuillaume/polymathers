@@ -1,0 +1,8 @@
+slug: computer-systems
+title: Computer Systems
+objectives:
+- Predict where integers overflow and where decimals are rounded
+- Follow a function call down to registers, frames and linked files
+- Explain why the same work can run fast or slowly on the same machine
+- Say what the operating system does for a process, its memory and its threads
+source: polymathers-computer-systems

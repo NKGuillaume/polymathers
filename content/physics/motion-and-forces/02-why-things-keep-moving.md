@@ -8,23 +8,6 @@ concepts:
 - inertia
 - net-force
 exercises:
-- key: inertia-explain
-  concept: inertia
-  kind: check
-  dimension: comprehension
-  prompt: A friend says, "The ball keeps moving after I kick it because the force of my kick is still in it." How
-    would you correct them?
-  rubric:
-  - criterion: No stored force
-    weight: 0.5
-    description: Says the kick's force stops when contact ends
-  - criterion: Inertia
-    weight: 0.5
-    description: Says objects keep moving unless a net force acts
-  reference_answer: 'The force of the kick exists only while the foot touches the ball. Afterwards no forward force
-    acts. The ball keeps moving because of inertia: objects keep their velocity unless a net force changes it. It
-    slows because of friction and air resistance.'
-  difficulty: 2
 - key: inertia-recall-1
   concept: inertia
   kind: end_check
@@ -91,23 +74,6 @@ exercises:
   reference_answer: The string's inward pull was bending the path. Without it, the ball keeps the velocity it had,
     along the tangent.
   difficulty: 3
-- key: net-force-explain
-  concept: net-force
-  kind: check
-  dimension: comprehension
-  prompt: A lift is moving upwards at a constant speed. How does the pull of its cable compare with its weight?
-    Explain.
-  rubric:
-  - criterion: Equal
-    weight: 0.4
-    description: Says the pull equals the weight
-  - criterion: Reason
-    weight: 0.6
-    description: Says constant velocity means zero net force
-  reference_answer: They are equal. Constant speed in a straight line means constant velocity, so the net force
-    is zero. The upward pull of the cable must therefore balance the downward weight, even though the lift is moving
-    up.
-  difficulty: 2
 - key: net-force-recall-1
   concept: net-force
   kind: end_check
@@ -184,6 +150,95 @@ exercises:
   reference_answer: At a steady speed friction was 200 N. With 250 N the net force is 50 N forward, so the box accelerates
     for as long as you push that hard.
   difficulty: 3
+- key: inertia-do-1
+  concept: inertia
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the law of inertia.
+  text: With no net force, a still object stays {{still}}, and a moving object keeps moving at the same {{velocity}}.
+    What needs a cause is a {{change}}.
+  decoys:
+  - height
+  - push
+  - slowing by itself
+  reference_answer: Motion does not run out. Something has to act to change it.
+  difficulty: 2
+- key: inertia-do-2
+  concept: inertia
+  kind: check
+  dimension: application
+  format: order
+  prompt: You slide a book with the same push on four surfaces. Put them in order, from where it stops soonest to
+    where it goes furthest.
+  items:
+  - Thick carpet
+  - Wooden table
+  - Ice
+  - Perfectly smooth ice
+  reference_answer: The less friction there is, the further it goes. With none at all, it would never stop.
+  difficulty: 2
+- key: inertia-solve-3
+  concept: inertia
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line in this explanation is a common mistake. Find it and fix it.
+  lines:
+  - You push a book and let go.
+  - The book slides across the table.
+  - It stops because the push runs out.
+  - On ice it would slide much further.
+  wrong: 2
+  fix: It stops because friction acts on it.
+  decoys:
+  - It stops because it is heavy.
+  - It stops because moving things naturally rest.
+  reference_answer: Nothing carries the push along with the book. Friction is a force, and it changes the motion.
+  difficulty: 2
+- key: net-force-do-1
+  concept: net-force
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Two forces act on a box. Does its velocity change?
+  groups:
+    No change:
+    - 50 N left and 50 N right
+    - 30 N up and 30 N down
+    Changes:
+    - 50 N left and 70 N right
+    - 20 N right and 20 N right
+  reference_answer: Only the force left over counts. Equal and opposite forces cancel out.
+  difficulty: 2
+- key: net-force-do-2
+  concept: net-force
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: In a tug of war, one team pulls left with 300 N and the other pulls right with 340 N.
+  text: The net force is {{40 N}} to the {{right}}. So the rope {{speeds up}} that way.
+  decoys:
+  - 640 N
+  - left
+  - stays still
+  reference_answer: 'Subtract forces that point opposite ways: 340 − 300 = 40. The rope goes with the stronger side.'
+  difficulty: 2
+- key: net-force-solve-3
+  concept: net-force
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Put these boxes in order, from the smallest net force to the largest.
+  items:
+  - 60 N left and 60 N right
+  - 10 N left and 30 N right
+  - 20 N right only, plus 15 N right
+  - 50 N left only
+  reference_answer: The net forces are 0 N, 20 N, 35 N and 50 N. Forces the same way add, and opposite ones subtract.
+  difficulty: 2
 ---
 
 ## Motion is not the thing to explain {#inertia}

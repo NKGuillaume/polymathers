@@ -2,336 +2,347 @@
 slug: the-second-derivative
 title: The second derivative
 objectives:
-  - Use the sign of f' to tell where f is increasing or decreasing
-  - Explain the second derivative as the rate of change of the first derivative, with units
-  - Describe concavity with f' and f'', and say how a function is increasing or decreasing
-concepts: [increasing-decreasing, second-derivative, concavity]
+- Use the sign of f' to tell where f is increasing or decreasing
+- Explain the second derivative as the rate of change of the first derivative, with units
+- Describe concavity with f' and f'', and say how a function is increasing or decreasing
+concepts:
+- increasing-decreasing
+- second-derivative
+- concavity
 exercises:
-  - key: check-increasing-decreasing
-    concept: increasing-decreasing
-    kind: check
-    dimension: comprehension
-    prompt: >-
-      The function $f(x) = 4x - x^2$ has derivative $f'(x) = 4 - 2x$. On which interval is $f$ increasing, and on
-      which is it decreasing? Justify your answer with the sign of $f'$.
-    rubric:
-      - criterion: Increasing
-        weight: 0.35
-        description: Says f is increasing for x < 2.
-      - criterion: Decreasing
-        weight: 0.35
-        description: Says f is decreasing for x > 2.
-      - criterion: Justification
-        weight: 0.3
-        description: Uses that f' = 4 - 2x is positive for x < 2 and negative for x > 2.
-    reference_answer: >-
-      $f'(x) = 4 - 2x$ is positive when $x < 2$ and negative when $x > 2$. So $f$ is increasing on
-      $(-\infty, 2)$ and decreasing on $(2, \infty)$; at $x = 2$, the vertex, it changes from increasing to
-      decreasing.
-    difficulty: 2
-  - key: check-second-derivative
-    concept: second-derivative
-    kind: check
-    dimension: application
-    prompt: >-
-      Central differences of the potato data give $F'(20) \approx 3.645$ and $F'(40) \approx 1.515$, both in
-      degrees Fahrenheit per minute. Use a central difference to estimate $F''(30)$, with units, and say what its
-      sign means. (Activity 1.6.3)
-    rubric:
-      - criterion: Method
-        weight: 0.3
-        description: Divides F'(40) - F'(20) by 20.
-      - criterion: Value
-        weight: 0.3
-        description: Gets about -0.1065.
-      - criterion: Units
-        weight: 0.2
-        description: Gives degrees Fahrenheit per minute per minute.
-      - criterion: Meaning
-        weight: 0.2
-        description: Says the rate of warming is decreasing, so the potato heats up more slowly.
-    reference_answer: >-
-      $F''(30) \approx \frac{F'(40) - F'(20)}{40 - 20} = \frac{1.515 - 3.645}{20} = \frac{-2.13}{20} = -0.1065$
-      degrees Fahrenheit per minute per minute. It is negative, so at $t = 30$ the rate at which the potato warms
-      is decreasing: it is still heating up, but more slowly each minute.
-    difficulty: 3
-  - key: check-concavity
-    concept: concavity
-    kind: check
-    dimension: comprehension
-    prompt: >-
-      For a position function $s$ with velocity $v = s'$ and acceleration $a = v' = s''$, complete each sentence
-      with one of increasing, decreasing, constant, concave up, concave down or linear. (1) On an interval where
-      $v$ is positive, $s$ is … (2) On an interval where $a$ is positive, $v$ is … (3) On an interval where $a$
-      is positive, $s$ is … (4) On an interval where $a$ is negative, $s$ is … (5) On an interval where $a$ is
-      zero, $s$ is … (Activity 1.6.2)
-    rubric:
-      - criterion: Sentences 1 and 2
-        weight: 0.3
-        description: Increasing and increasing.
-      - criterion: Sentences 3 and 4
-        weight: 0.4
-        description: Concave up and concave down.
-      - criterion: Sentence 5
-        weight: 0.3
-        description: Linear. (A reason, such as constant velocity, is welcome but not required.)
-    reference_answer: >-
-      (1) increasing; (2) increasing; (3) concave up; (4) concave down; (5) linear, because the velocity is
-      constant there, so the graph of $s$ is a straight line on that interval.
-    difficulty: 2
-  - key: end-potato-concavity
-    concept: concavity
-    kind: end_check
-    dimension: analysis
-    prompt: >-
-      A potato's temperatures, in degrees Fahrenheit after $t$ minutes, are $F(10) = 94.7$, $F(20) = 141.7$,
-      $F(30) = 167.6$ and $F(40) = 182.4$, and central differences give $F'(20) \approx 3.645$ and
-      $F'(40) \approx 1.515$ °F per minute. On $[10, 40]$, is the temperature increasing at an increasing rate, at
-      a constant rate, or at a decreasing rate? Explain with the data, and say whether $F$ is concave up or
-      concave down there. (Activity 1.6.3)
-    rubric:
-      - criterion: Increasing
-        weight: 0.25
-        description: Notes the temperature rises on every step.
-      - criterion: Decreasing rate
-        weight: 0.4
-        description: Cites the shrinking increases (47, 25.9, 14.8) or the falling estimates of F'.
-      - criterion: Concavity
-        weight: 0.35
-        description: Says F is concave down there (F' decreasing, F'' negative).
-    reference_answer: >-
-      The temperature rises on every 10-minute step, by $47$, then $25.9$, then $14.8$ °F, so it is increasing.
-      But the increases get smaller, and the rate of change falls from about 3.645 °F per minute at $t = 20$ to
-      about 1.515 at $t = 40$. So $F'$ is decreasing: the temperature is increasing at a decreasing rate, and $F$
-      is concave down on $[10, 40]$, with $F'' < 0$.
-    difficulty: 3
-  - key: end-acceleration
-    concept: second-derivative
-    kind: end_check
-    dimension: comprehension
-    prompt: >-
-      A car's position $s(t)$ on a straight road is measured in thousands of feet, with $t$ in minutes. Its
-      acceleration $a(t)$ is the instantaneous rate of change of its velocity $v(t)$. How is $a(t)$ computed from
-      $v(t)$, and from $s(t)$? What are the units of $a(t)$? What can you say about the sign of $s''$ on an
-      interval where $s'$ is increasing? (Activity 1.6.2)
-    rubric:
-      - criterion: From velocity
-        weight: 0.25
-        description: Says a(t) = v'(t).
-      - criterion: From position
-        weight: 0.25
-        description: Says a(t) = s''(t), the second derivative of position.
-      - criterion: Units
-        weight: 0.25
-        description: Thousands of feet per minute per minute.
-      - criterion: Sign
-        weight: 0.25
-        description: >-
-          Says s'' is positive, or at least nonnegative (s'' >= 0), where s' is increasing. Either earns full
-          credit. Mentioning that s is concave up is optional.
-    reference_answer: >-
-      $a(t) = v'(t)$, and since $v(t) = s'(t)$, $a(t) = s''(t)$: acceleration is the second derivative of
-      position. Its units are thousands of feet per minute per minute. Where $s'$ is increasing, its rate of
-      change $s''$ is nonnegative, $s'' \ge 0$, and usually positive. It can be $0$ at a single point: $s' = t^3$
-      is increasing, yet $s''(0) = 0$.
-    difficulty: 2
-  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
-  - key: recall-negative-derivative
-    concept: increasing-decreasing
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: '$f''(x) < 0$ for every $x$ in an interval. What must be true of $f$ there?'
-    format: choice
-    options:
-      - text: '$f$ is decreasing'
-        correct: true
-      - text: '$f$ is negative'
-        note: 'A function can fall while staying positive, like a cooling cup of tea.'
-      - text: '$f$ is concave down'
-        note: 'Concavity depends on whether f'' rises or falls, not on its sign.'
-      - text: '$f$ is increasing slowly'
-        note: 'A negative slope means the graph goes down from left to right.'
-    reference_answer: 'The derivative is the slope of the graph. Negative slopes mean the graph falls from left to right.'
-  - key: recall-increasing-definition
-    concept: increasing-decreasing
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'What does it mean for $f$ to be increasing on an interval?'
-    format: choice
-    options:
-      - text: 'Whenever $x_1 < x_2$ in the interval, $f(x_1) < f(x_2)$'
-        correct: true
-      - text: '$f(x) > 0$ throughout the interval'
-        note: 'That says the graph is above the axis, not that it rises.'
-      - text: '$f''$ is increasing throughout the interval'
-        note: 'That describes concave up.'
-      - text: 'The graph bends upward'
-        note: 'Bending is concavity. A graph can rise while bending down.'
-    reference_answer: 'Increasing means larger inputs give larger outputs.'
-  - key: apply-decreasing-below
-    concept: increasing-decreasing
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: '$f''(x) = x - 4$. $f$ is decreasing for all $x$ less than which number?'
-    format: numeric
-    answer: 4
-    tolerance: 0.001
-    reference_answer: '$x - 4 < 0$ exactly when $x < 4$, so $f$ is decreasing for $x < 4$.'
-  - key: apply-decreasing-interval
-    concept: increasing-decreasing
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: '$f''(x) = x^2 - 9$. On which interval is $f$ decreasing?'
-    format: choice
-    options:
-      - text: '$(-3, 3)$'
-        correct: true
-      - text: '$(-\infty, -3)$'
-        note: 'Try x = -4: the derivative is 7, so f is rising there.'
-      - text: '$(3, \infty)$'
-        note: 'Try x = 4: the derivative is 7, so f is rising there.'
-      - text: '$(0, 3)$ only'
-        note: 'The derivative is also negative between -3 and 0. At -1 it is -8.'
-    reference_answer: '$x^2 - 9 < 0$ when $x$ is between $-3$ and $3$.'
-  - key: recall-second-derivative
-    concept: second-derivative
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'What does $f''''$ measure?'
-    format: choice
-    options:
-      - text: 'How fast the slope $f''$ is changing'
-        correct: true
-      - text: 'The square of the slope'
-        note: 'The two marks mean taking the derivative twice, not squaring.'
-      - text: 'How high the graph of $f$ is'
-        note: 'Height is f itself.'
-      - text: 'The average slope of $f$'
-        note: 'It is a rate of change of slope, not an average.'
-    reference_answer: '$f''''$ is the derivative of $f''$: the rate of change of the rate of change.'
-  - key: apply-acceleration
-    concept: second-derivative
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'An object''s velocity is $v(t) = 6t - 2$ metres per second. What is its acceleration, the second derivative of its position?'
-    format: numeric
-    answer: 6
-    tolerance: 0.001
-    unit: metres per second squared
-    reference_answer: 'Acceleration is $v''(t)$. The velocity graph is a line with slope 6, so the acceleration is 6 at every time.'
-  - key: apply-second-estimate
-    concept: second-derivative
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: '$f''(1) = 5$ and $f''(3) = 1$. Estimate $f''''(2)$ with a central difference.'
-    format: numeric
-    answer: -2
-    tolerance: 0.001
-    reference_answer: '$\frac{f''(3) - f''(1)}{3 - 1} = \frac{1 - 5}{2} = -2$. The slope is falling.'
-  - key: recall-concave-up
-    concept: concavity
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: '$f''''(x) > 0$ throughout an interval. What must be true there?'
-    format: choice
-    options:
-      - text: '$f''$ is increasing, so $f$ is concave up'
-        correct: true
-      - text: '$f$ is increasing'
-        note: 'A concave-up graph can fall, like the left half of a parabola that opens upward.'
-      - text: '$f$ is positive'
-        note: 'Concavity says how the graph bends, not where it sits.'
-      - text: '$f''$ is positive'
-        note: 'The second derivative tells you f'' is rising. It could still be negative.'
-    reference_answer: 'A positive second derivative means the slopes are growing, which bends the graph upward.'
-  - key: recall-concave-tangent
-    concept: concavity
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 2
-    prompt: 'A graph is concave down near a point. Where does the tangent line at that point lie, close to the point?'
-    format: choice
-    options:
-      - text: 'Above the graph'
-        correct: true
-      - text: 'Below the graph'
-        note: 'That happens when the graph is concave up.'
-      - text: 'Above on one side and below on the other'
-        note: 'That needs the concavity to change at the point.'
-      - text: 'Exactly on the graph'
-        note: 'Only a straight line matches its tangent line.'
-    reference_answer: 'A concave-down graph bends away beneath its tangent lines.'
-  - key: apply-slowing-sales
-    concept: concavity
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'A shop''s total sales $S(t)$ are still rising, but by less each month than the month before. What are the signs of $S''$ and $S''''$?'
-    format: choice
-    options:
-      - text: '$S'' > 0$ and $S'''' < 0$'
-        correct: true
-      - text: '$S'' < 0$ and $S'''' < 0$'
-        note: 'Sales are still rising, so the first derivative is positive.'
-      - text: '$S'' > 0$ and $S'''' > 0$'
-        note: 'The rise is getting smaller, so the slope is falling.'
-      - text: '$S'' < 0$ and $S'''' > 0$'
-        note: 'That describes sales falling more and more slowly.'
-    reference_answer: 'Rising means a positive slope. Rising by less each time means the slope is decreasing.'
-  - key: apply-slopes-list
-    concept: concavity
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: 'The slopes of a smooth graph at $x = 1, 2, 3, 4$ are $-6, -4, -1, 3$. What do they suggest about the graph?'
-    format: choice
-    options:
-      - text: 'It is concave up throughout, falling first and then rising'
-        correct: true
-      - text: 'It is concave down first and then concave up'
-        note: 'The slopes rise the whole way, so the bend never changes.'
-      - text: 'It is falling throughout'
-        note: 'The last slope is positive, so the graph is rising by then.'
-      - text: 'It is concave up only where the slope is positive'
-        note: 'Concavity depends on the slopes increasing, not on their sign.'
-    reference_answer: 'The slopes keep increasing, so the graph is concave up. They go from negative to positive, so it falls and then rises.'
-  - key: connect-fever
-    concept: concavity
-    kind: end_check
-    stage: connect
-    dimension: synthesis
-    difficulty: 3
-    prompt: 'A patient''s temperature $H(t)$, in degrees after $t$ hours, has $H''(2) = 0.5$ and $H''''(2) = -0.3$. What is happening at $t = 2$?'
-    format: choice
-    options:
-      - text: 'The temperature is rising, but more and more slowly'
-        correct: true
-      - text: 'The temperature is falling, because the second derivative is negative'
-        note: 'The first derivative decides rising or falling, and it is positive.'
-      - text: 'The temperature is rising faster and faster'
-        note: 'That would need a positive second derivative.'
-      - text: 'The temperature is at its highest'
-        note: 'At a smooth peak the first derivative would be 0.'
-    reference_answer: '$H'' > 0$ means rising, by about 0.5 degrees per hour. $H'''' < 0$ means that rate is itself falling.'
+- key: recall-negative-derivative
+  concept: increasing-decreasing
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: $f'(x) < 0$ for every $x$ in an interval. What must be true of $f$ there?
+  format: choice
+  options:
+  - text: $f$ is decreasing
+    correct: true
+  - text: $f$ is negative
+    note: A function can fall while staying positive, like a cooling cup of tea.
+  - text: $f$ is concave down
+    note: Concavity depends on whether f' rises or falls, not on its sign.
+  - text: $f$ is increasing slowly
+    note: A negative slope means the graph goes down from left to right.
+  reference_answer: The derivative is the slope of the graph. Negative slopes mean the graph falls from left to
+    right.
+- key: recall-increasing-definition
+  concept: increasing-decreasing
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: What does it mean for $f$ to be increasing on an interval?
+  format: choice
+  options:
+  - text: Whenever $x_1 < x_2$ in the interval, $f(x_1) < f(x_2)$
+    correct: true
+  - text: $f(x) > 0$ throughout the interval
+    note: That says the graph is above the axis, not that it rises.
+  - text: $f'$ is increasing throughout the interval
+    note: That describes concave up.
+  - text: The graph bends upward
+    note: Bending is concavity. A graph can rise while bending down.
+  reference_answer: Increasing means larger inputs give larger outputs.
+- key: apply-decreasing-below
+  concept: increasing-decreasing
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: $f'(x) = x - 4$. $f$ is decreasing for all $x$ less than which number?
+  format: numeric
+  answer: 4
+  tolerance: 0.001
+  reference_answer: $x - 4 < 0$ exactly when $x < 4$, so $f$ is decreasing for $x < 4$.
+- key: apply-decreasing-interval
+  concept: increasing-decreasing
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: $f'(x) = x^2 - 9$. On which interval is $f$ decreasing?
+  format: choice
+  options:
+  - text: $(-3, 3)$
+    correct: true
+  - text: $(-\infty, -3)$
+    note: 'Try x = -4: the derivative is 7, so f is rising there.'
+  - text: $(3, \infty)$
+    note: 'Try x = 4: the derivative is 7, so f is rising there.'
+  - text: $(0, 3)$ only
+    note: The derivative is also negative between -3 and 0. At -1 it is -8.
+  reference_answer: $x^2 - 9 < 0$ when $x$ is between $-3$ and $3$.
+- key: recall-second-derivative
+  concept: second-derivative
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: What does $f''$ measure?
+  format: choice
+  options:
+  - text: How fast the slope $f'$ is changing
+    correct: true
+  - text: The square of the slope
+    note: The two marks mean taking the derivative twice, not squaring.
+  - text: How high the graph of $f$ is
+    note: Height is f itself.
+  - text: The average slope of $f$
+    note: It is a rate of change of slope, not an average.
+  reference_answer: '$f''''$ is the derivative of $f''$: the rate of change of the rate of change.'
+- key: apply-acceleration
+  concept: second-derivative
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: An object's velocity is $v(t) = 6t - 2$ metres per second. What is its acceleration, the second derivative
+    of its position?
+  format: numeric
+  answer: 6
+  tolerance: 0.001
+  unit: metres per second squared
+  reference_answer: Acceleration is $v'(t)$. The velocity graph is a line with slope 6, so the acceleration is 6
+    at every time.
+- key: apply-second-estimate
+  concept: second-derivative
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: $f'(1) = 5$ and $f'(3) = 1$. Estimate $f''(2)$ with a central difference.
+  format: numeric
+  answer: -2
+  tolerance: 0.001
+  reference_answer: $\frac{f'(3) - f'(1)}{3 - 1} = \frac{1 - 5}{2} = -2$. The slope is falling.
+- key: recall-concave-up
+  concept: concavity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: $f''(x) > 0$ throughout an interval. What must be true there?
+  format: choice
+  options:
+  - text: $f'$ is increasing, so $f$ is concave up
+    correct: true
+  - text: $f$ is increasing
+    note: A concave-up graph can fall, like the left half of a parabola that opens upward.
+  - text: $f$ is positive
+    note: Concavity says how the graph bends, not where it sits.
+  - text: $f'$ is positive
+    note: The second derivative tells you f' is rising. It could still be negative.
+  reference_answer: A positive second derivative means the slopes are growing, which bends the graph upward.
+- key: recall-concave-tangent
+  concept: concavity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 2
+  prompt: A graph is concave down near a point. Where does the tangent line at that point lie, close to the point?
+  format: choice
+  options:
+  - text: Above the graph
+    correct: true
+  - text: Below the graph
+    note: That happens when the graph is concave up.
+  - text: Above on one side and below on the other
+    note: That needs the concavity to change at the point.
+  - text: Exactly on the graph
+    note: Only a straight line matches its tangent line.
+  reference_answer: A concave-down graph bends away beneath its tangent lines.
+- key: apply-slowing-sales
+  concept: concavity
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A shop's total sales $S(t)$ are still rising, but by less each month than the month before. What are the
+    signs of $S'$ and $S''$?
+  format: choice
+  options:
+  - text: $S' > 0$ and $S'' < 0$
+    correct: true
+  - text: $S' < 0$ and $S'' < 0$
+    note: Sales are still rising, so the first derivative is positive.
+  - text: $S' > 0$ and $S'' > 0$
+    note: The rise is getting smaller, so the slope is falling.
+  - text: $S' < 0$ and $S'' > 0$
+    note: That describes sales falling more and more slowly.
+  reference_answer: Rising means a positive slope. Rising by less each time means the slope is decreasing.
+- key: apply-slopes-list
+  concept: concavity
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: The slopes of a smooth graph at $x = 1, 2, 3, 4$ are $-6, -4, -1, 3$. What do they suggest about the graph?
+  format: choice
+  options:
+  - text: It is concave up throughout, falling first and then rising
+    correct: true
+  - text: It is concave down first and then concave up
+    note: The slopes rise the whole way, so the bend never changes.
+  - text: It is falling throughout
+    note: The last slope is positive, so the graph is rising by then.
+  - text: It is concave up only where the slope is positive
+    note: Concavity depends on the slopes increasing, not on their sign.
+  reference_answer: The slopes keep increasing, so the graph is concave up. They go from negative to positive, so
+    it falls and then rises.
+- key: connect-fever
+  concept: concavity
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  difficulty: 3
+  prompt: A patient's temperature $H(t)$, in degrees after $t$ hours, has $H'(2) = 0.5$ and $H''(2) = -0.3$. What
+    is happening at $t = 2$?
+  format: choice
+  options:
+  - text: The temperature is rising, but more and more slowly
+    correct: true
+  - text: The temperature is falling, because the second derivative is negative
+    note: The first derivative decides rising or falling, and it is positive.
+  - text: The temperature is rising faster and faster
+    note: That would need a positive second derivative.
+  - text: The temperature is at its highest
+    note: At a smooth peak the first derivative would be 0.
+  reference_answer: $H' > 0$ means rising, by about 0.5 degrees per hour. $H'' < 0$ means that rate is itself falling.
+- key: increasing-decreasing-do-1
+  concept: increasing-decreasing
+  kind: check
+  dimension: application
+  format: sort
+  prompt: What is $f$ doing in each case?
+  groups:
+    Increasing:
+    - $f'(x) = 3$ on the interval
+    - The graph climbs from left to right
+    Decreasing:
+    - $f'(x) = -0.5$ on the interval
+    - Bigger inputs give smaller outputs
+  reference_answer: The sign of $f'$ decides, not its size.
+  difficulty: 2
+- key: increasing-decreasing-do-2
+  concept: increasing-decreasing
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Suppose $f'(x) = x - 4$.
+  text: For $x < 4$, $f'$ is {{negative}}, so $f$ is {{decreasing}}. For $x > 4$, $f$ is {{increasing}}.
+  decoys:
+  - positive
+  - constant
+  reference_answer: 'Try a value on each side: at 0 the derivative is −4, and at 5 it is 1.'
+  difficulty: 2
+- key: increasing-decreasing-solve-3
+  concept: increasing-decreasing
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line of this reasoning is wrong. Find it and fix it.
+  lines:
+  - $f'(x) < 0$ for every $x$ between 1 and 3.
+  - So $f(x)$ is negative between 1 and 3.
+  - So $f(1)$ is larger than $f(3)$.
+  wrong: 1
+  fix: So $f$ is decreasing between 1 and 3.
+  decoys:
+  - So $f$ is increasing between 1 and 3.
+  - So $f(x)$ is zero between 1 and 3.
+  reference_answer: The derivative tells you the direction, not the height.
+  difficulty: 2
+- key: second-derivative-do-1
+  concept: second-derivative
+  kind: check
+  dimension: application
+  format: order
+  prompt: 'A car''s position is $s(t)$, in metres after $t$ seconds. Put these in order: the function, its derivative,
+    then its second derivative.'
+  items:
+  - Position, in metres
+  - Velocity, in metres per second
+  - Acceleration, in metres per second per second
+  reference_answer: Each derivative asks how fast the one before it is changing.
+  difficulty: 2
+- key: second-derivative-do-2
+  concept: second-derivative
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A car's velocity is 10 m/s, then 13 m/s, then 16 m/s, measured every second.
+  text: The velocity rises by {{3}} m/s every second. So $s''$ is {{positive}}. If the velocity stayed at 16 m/s,
+    $s''$ would be {{0}}.
+  decoys:
+  - '16'
+  - negative
+  - '13'
+  reference_answer: The second derivative is the rate of change of velocity, not the velocity itself.
+  difficulty: 2
+- key: second-derivative-solve-3
+  concept: second-derivative
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: $s(t)$ is the position of a train. Which derivative does each statement describe?
+  groups:
+    $s'$:
+    - The train is doing 80 km/h
+    - The train is standing still
+    $s''$:
+    - The train is braking
+    - The train is picking up speed
+  reference_answer: Velocity is the first derivative. A change of velocity is the second.
+  difficulty: 2
+- key: concavity-do-1
+  concept: concavity
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which way does each one bend?
+  groups:
+    Concave up:
+    - A cup shape
+    - $f'' > 0$
+    - Slopes of 1, then 2, then 4
+    Concave down:
+    - A hill shape
+    - Slopes of 5, then 3, then 1
+  reference_answer: Look at whether the slopes are getting bigger or smaller.
+  difficulty: 2
+- key: concavity-do-2
+  concept: concavity
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A child's height is still going up, but by less each year.
+  text: The height is {{increasing}}, so $f'$ is {{positive}}. The growth is slowing, so $f''$ is {{negative}}.
+  decoys:
+  - zero
+  - decreasing
+  reference_answer: Rising with a falling slope means that the graph is concave down.
+  difficulty: 2
+- key: concavity-solve-3
+  concept: concavity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Each graph rises. Put these sets of slopes in order, from the one that bends down most to the one that
+    bends up most.
+  items:
+  - Slopes of 9, then 5, then 1
+  - Slopes of 6, then 5, then 4
+  - Slopes of 5, then 5, then 5
+  - Slopes of 2, then 5, then 8
+  reference_answer: The slopes change by −4, −1, 0 and +3 each time. Those changes are what $f''$ measures.
+  difficulty: 3
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -674,3 +685,42 @@ For each prompt that follows, sketch a possible graph of a function on the inter
 -   (c) $y = h(x)$ such that $h$ is decreasing on $-3 \lt x \lt 3\text{,}$ concave up on $-3 \lt x \lt -1\text{,}$ neither concave up nor concave down on $-1 \lt x \lt 1\text{,}$ and concave down on $1 \lt x \lt 3\text{.}$
     
 -   (d) $y = p(x)$ such that $p$ is decreasing and concave down on $-3 \lt x \lt 0$ and is increasing and concave down on $0 \lt x \lt 3\text{.}$
+
+## Rising and falling {#short-increasing-decreasing}
+<!-- locator: §1.6.2 -->
+<!-- concept: increasing-decreasing -->
+<!-- short -->
+
+Read a graph from left to right. If it goes up, the function is **increasing**. If it goes down, it is **decreasing**.
+
+The derivative tells you which, without a graph:
+
+- $f' > 0$ on an interval: $f$ is increasing there.
+- $f' < 0$ on an interval: $f$ is decreasing there.
+
+Be careful with one thing. $f' < 0$ does not mean that $f$ is negative. It means that $f$ is going *down*. A lake can hold a lot of water while its level falls.
+
+## The change of the change {#short-second-derivative}
+<!-- locator: §1.6.3 -->
+<!-- concept: second-derivative -->
+<!-- short -->
+
+The derivative is a function, so it has a derivative of its own. This is the **second derivative**, written $f''$.
+
+It says how fast the slope is changing.
+
+If $s(t)$ is position, then $s'(t)$ is velocity and $s''(t)$ is **acceleration**.
+
+A car can move fast with zero acceleration, because its velocity is not changing. A car can also be at rest for an instant and still be accelerating.
+
+## Which way it bends {#short-concavity}
+<!-- locator: §1.6.4 -->
+<!-- concept: concavity -->
+<!-- short -->
+
+Two graphs can both rise and still look different. One bends upwards and gets steeper. The other bends over and levels off.
+
+- **Concave up**: the slope is increasing, so $f'' > 0$. It looks like a cup.
+- **Concave down**: the slope is decreasing, so $f'' < 0$. It looks like a hill.
+
+"Rising" and "bending" are separate questions. A graph can rise while bending down, like the height of a child who is nearly grown up.

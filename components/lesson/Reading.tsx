@@ -64,6 +64,17 @@ export function Prose({ markdown, className = "", images = true }: { markdown: s
   );
 }
 
+/** A short label on one line: a token, an option in a task, a line of an argument. */
+export function Inline({ markdown }: { markdown: string }) {
+  return (
+    <span className="reading [font-size:inherit] [line-height:inherit]">
+      <Markdown skipHtml allowedElements={["p", "span", "em", "strong", "code"]} unwrapDisallowed remarkPlugins={[remarkMath]} rehypePlugins={[[rehypeKatex, KATEX]]} components={{ p: ({ children }) => <>{children}</> }}>
+        {markdown}
+      </Markdown>
+    </span>
+  );
+}
+
 /** `levels` maps a concept slug to the explanation that fits the learner now. */
 export function Reading({ sections, levels = {} }: { sections: Section[]; levels?: Record<string, Level> }) {
   return sections.map((s) => (

@@ -2,141 +2,121 @@
 slug: the-derivative-function
 title: The derivative function
 objectives:
-  - Explain how the derivative of a function is itself a function
-  - Sketch the graph of f' from the graph of f, reading heights of f' as slopes of f
-  - Find a formula for f'(x) with the limit definition
-concepts: [derivative-function]
+- Explain how the derivative of a function is itself a function
+- Sketch the graph of f' from the graph of f, reading heights of f' as slopes of f
+- Find a formula for f'(x) with the limit definition
+concepts:
+- derivative-function
 exercises:
-  - key: check-derivative-formula
-    concept: derivative-function
-    kind: check
-    dimension: application
-    prompt: >-
-      Use the limit definition of the derivative to find a formula for $q'(s)$, where $q(s) = s^3$.
-      (Activity 1.4.3)
-    rubric:
-      - criterion: Setup
-        weight: 0.3
-        description: Writes q'(s) as the limit of ((s+h)^3 - s^3)/h as h approaches 0.
-      - criterion: Expansion
-        weight: 0.4
-        description: Expands (s+h)^3 = s^3 + 3s^2 h + 3s h^2 + h^3 and cancels h.
-      - criterion: Result
-        weight: 0.3
-        description: Gets q'(s) = 3s^2.
-    reference_answer: >-
-      $q'(s) = \lim_{h \to 0} \frac{(s+h)^3 - s^3}{h} = \lim_{h \to 0} \frac{3s^2h + 3sh^2 + h^3}{h} = \lim_{h \to 0} (3s^2 + 3sh + h^2) = 3s^2$.
-    difficulty: 3
-  - key: end-slopes-to-heights
-    concept: derivative-function
-    kind: end_check
-    dimension: comprehension
-    prompt: >-
-      The function $f(x) = 4x - x^2$ has derivative $f'(x) = 4 - 2x$. What does the value $f'(3)$ tell you about
-      the graph of $f$? Where is $f'(x) = 0$, and what is happening on the graph of $f$ there? Explain in general
-      how heights on the graph of $f'$ relate to the graph of $f$.
-    rubric:
-      - criterion: The value f'(3)
-        weight: 0.3
-        description: Gets f'(3) = -2 and says the tangent line to f at (3, 3) has slope -2, so f is falling there.
-      - criterion: Where f' is zero
-        weight: 0.3
-        description: Finds x = 2 and says the tangent line at the vertex (2, 4) is horizontal.
-      - criterion: General rule
-        weight: 0.4
-        description: Says the height of f' at x equals the slope of f at x (positive where f rises, negative where it falls).
-    reference_answer: >-
-      $f'(3) = 4 - 6 = -2$, so the tangent line to $y = f(x)$ at $(3, 3)$ has slope $-2$: the graph is falling
-      there. $f'(x) = 0$ when $x = 2$; at $(2, 4)$, the vertex of the parabola, the tangent line is horizontal. In
-      general, the height of the graph of $f'$ at $x$ equals the slope of the graph of $f$ at the same $x$: $f'$ is
-      positive where $f$ rises, negative where $f$ falls, and zero where the tangent line is horizontal.
-    difficulty: 2
-  - key: end-derivative-reciprocal
-    concept: derivative-function
-    kind: end_check
-    dimension: application
-    prompt: >-
-      Use the limit definition to find a formula for $F'(t)$, where $F(t) = \frac{1}{t}$. (Activity 1.4.3)
-    rubric:
-      - criterion: Common denominator
-        weight: 0.4
-        description: Combines 1/(t+h) - 1/t into -h/(t(t+h)).
-      - criterion: Cancel h
-        weight: 0.3
-        description: Divides by h to get -1/(t(t+h)) for h not 0.
-      - criterion: Limit
-        weight: 0.3
-        description: Takes the limit to get F'(t) = -1/t^2.
-    reference_answer: >-
-      $\frac{F(t+h) - F(t)}{h} = \frac{1}{h}\left(\frac{1}{t+h} - \frac{1}{t}\right) = \frac{1}{h} \cdot \frac{t - (t+h)}{t(t+h)} = \frac{-1}{t(t+h)}$
-      for $h \ne 0$. So $F'(t) = \lim_{h \to 0} \frac{-1}{t(t+h)} = -\frac{1}{t^2}$, for $t \ne 0$.
-    difficulty: 4
-  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
-  - key: recall-derivative-heights
-    concept: derivative-function
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'How are the graphs of $f$ and $f''$ related?'
-    format: choice
-    options:
-      - text: 'The height of $f''$ at $x$ is the slope of $f$ at $x$'
-        correct: true
-      - text: 'The slope of $f''$ at $x$ is the height of $f$ at $x$'
-        note: 'That is the wrong way round: slopes of f become heights of f''.'
-      - text: '$f''$ is the graph of $f$ shifted down'
-        note: 'A shift keeps every slope the same. It does not record them.'
-      - text: 'The height of $f''$ is the height of $f$ divided by $x$'
-        note: 'The derivative depends on how f changes, not on height divided by x.'
-    reference_answer: 'Measure the slope of $f$ at each $x$ and plot it as a height: that graph is $f''$.'
-  - key: apply-derivative-function-value
-    concept: derivative-function
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'Let $f(x) = x^2 + x$. Use the limit definition to find a formula for $f''(x)$. What is $f''(4)$?'
-    format: numeric
-    answer: 9
-    tolerance: 0.001
-    reference_answer: '$\frac{f(x + h) - f(x)}{h} = 2x + 1 + h$, so $f''(x) = 2x + 1$ and $f''(4) = 9$.'
-  - key: apply-derivative-of-line
-    concept: derivative-function
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'The graph of $f$ is the line through $(0, 1)$ and $(2, 7)$. What is the graph of $f''$?'
-    format: choice
-    options:
-      - text: 'The horizontal line $y = 3$'
-        correct: true
-      - text: 'The same line'
-        note: 'The line''s height changes, but its slope does not.'
-      - text: 'The horizontal line $y = 1$'
-        note: '1 is where the line starts, not how steep it is.'
-      - text: 'The line $y = 3x$'
-        note: 'Its height would change with x, but the slope of f is always 3.'
-    reference_answer: 'The slope is $\frac{7 - 1}{2 - 0} = 3$ at every point, so $f''(x) = 3$ for all $x$.'
-  - key: connect-horizontal-tangent
-    concept: derivative-function
-    kind: end_check
-    stage: connect
-    dimension: synthesis
-    difficulty: 3
-    prompt: 'The tangent line to $y = f(x)$ at $x = 2$ is horizontal. What must be true of the graph of $f''$?'
-    format: choice
-    options:
-      - text: 'It meets the $x$-axis at $x = 2$'
-        correct: true
-      - text: 'It has a horizontal tangent line at $x = 2$'
-        note: 'That is about the slope of f''. We only know its height.'
-      - text: 'It has a gap at $x = 2$'
-        note: 'A slope of 0 is a perfectly good value. The derivative exists there.'
-      - text: 'It passes through $(2, f(2))$'
-        note: 'The height of f'' is the slope of f, not the height of f.'
-    reference_answer: 'A horizontal tangent line has slope 0, so $f''(2) = 0$ and the graph of $f''$ meets the $x$-axis there.'
+- key: recall-derivative-heights
+  concept: derivative-function
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: How are the graphs of $f$ and $f'$ related?
+  format: choice
+  options:
+  - text: The height of $f'$ at $x$ is the slope of $f$ at $x$
+    correct: true
+  - text: The slope of $f'$ at $x$ is the height of $f$ at $x$
+    note: 'That is the wrong way round: slopes of f become heights of f''.'
+  - text: $f'$ is the graph of $f$ shifted down
+    note: A shift keeps every slope the same. It does not record them.
+  - text: The height of $f'$ is the height of $f$ divided by $x$
+    note: The derivative depends on how f changes, not on height divided by x.
+  reference_answer: 'Measure the slope of $f$ at each $x$ and plot it as a height: that graph is $f''$.'
+- key: apply-derivative-function-value
+  concept: derivative-function
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: Let $f(x) = x^2 + x$. Use the limit definition to find a formula for $f'(x)$. What is $f'(4)$?
+  format: numeric
+  answer: 9
+  tolerance: 0.001
+  reference_answer: $\frac{f(x + h) - f(x)}{h} = 2x + 1 + h$, so $f'(x) = 2x + 1$ and $f'(4) = 9$.
+- key: apply-derivative-of-line
+  concept: derivative-function
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: The graph of $f$ is the line through $(0, 1)$ and $(2, 7)$. What is the graph of $f'$?
+  format: choice
+  options:
+  - text: The horizontal line $y = 3$
+    correct: true
+  - text: The same line
+    note: The line's height changes, but its slope does not.
+  - text: The horizontal line $y = 1$
+    note: 1 is where the line starts, not how steep it is.
+  - text: The line $y = 3x$
+    note: Its height would change with x, but the slope of f is always 3.
+  reference_answer: The slope is $\frac{7 - 1}{2 - 0} = 3$ at every point, so $f'(x) = 3$ for all $x$.
+- key: connect-horizontal-tangent
+  concept: derivative-function
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  difficulty: 3
+  prompt: The tangent line to $y = f(x)$ at $x = 2$ is horizontal. What must be true of the graph of $f'$?
+  format: choice
+  options:
+  - text: It meets the $x$-axis at $x = 2$
+    correct: true
+  - text: It has a horizontal tangent line at $x = 2$
+    note: That is about the slope of f'. We only know its height.
+  - text: It has a gap at $x = 2$
+    note: A slope of 0 is a perfectly good value. The derivative exists there.
+  - text: It passes through $(2, f(2))$
+    note: The height of f' is the slope of f, not the height of f.
+  reference_answer: A horizontal tangent line has slope 0, so $f'(2) = 0$ and the graph of $f'$ meets the $x$-axis
+    there.
+- key: derivative-function-do-1
+  concept: derivative-function
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You see the graph of $f$. What does it tell you about $f'$?
+  groups:
+    $f'$ is positive:
+    - The graph of $f$ is rising
+    $f'$ is zero:
+    - The top of a smooth hill
+    $f'$ is negative:
+    - The graph of $f$ is falling
+  reference_answer: The height of $f'$ is the slope of $f$.
+  difficulty: 2
+- key: derivative-function-do-2
+  concept: derivative-function
+  kind: check
+  dimension: application
+  format: order
+  prompt: The slopes of $f(x) = x^2$ are given by $f'(x) = 2x$. Put these points in order, from the lowest slope
+    to the highest.
+  items:
+  - $x = -3$
+  - $x = -1$
+  - $x = 0$
+  - $x = 2$
+  reference_answer: The slopes are −6, −2, 0 and 4.
+  difficulty: 2
+- key: derivative-function-solve-3
+  concept: derivative-function
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Find the derivative of $f(x) = x^2$ from the definition.
+  text: $\frac{(x + h)^2 - x^2}{h} =$ {{$\frac{2xh + h^2}{h}$}} $=$ {{$2x + h$}}. As $h \to 0$, this becomes {{$2x$}}.
+  decoys:
+  - $\frac{h^2}{h}$
+  - $x^2$
+  - $2h$
+  reference_answer: Expanding gives $x^2 + 2xh + h^2$. The $x^2$ cancels, and then one $h$ does.
+  difficulty: 3
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -350,3 +330,18 @@ Figure 1.4.5. Axes for plotting $y = g(x)$ and, at right, the graph of $y = g'(x
 -   (c) At which values of $x$ is $g'(x)$ not defined? What behavior does this lead you to expect to see in the graph of $y=g(x)\text{?}$
     
 -   (d) Suppose that $g(0) = 1\text{.}$ On the axes provided at left in Figure 1.4.5, sketch an accurate graph of $y = g(x)\text{.}$
+
+## The derivative is a function too {#short-derivative-function}
+<!-- locator: §1.4.2 -->
+<!-- concept: derivative-function -->
+<!-- short -->
+
+You can find the slope of a curve at any point. Do it at *every* point, and the slopes make a new function, called $f'(x)$.
+
+The rule is simple: **the height of $f'$ is the slope of $f$.**
+
+- Where $f$ rises, $f'$ is positive.
+- Where $f$ falls, $f'$ is negative.
+- Where $f$ is flat for a moment, $f'$ is zero.
+
+For $f(x) = x^2$ the derivative is $f'(x) = 2x$. At $x = 3$ the curve has slope 6. At $x = -1$ it has slope $-2$.

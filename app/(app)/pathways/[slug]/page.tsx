@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import { serverClient } from "@/lib/supabase/server";
 import { enroll } from "./actions";
@@ -20,7 +21,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   const learn = supabase.schema("learn");
 
   // RLS: curated or own pathways, published lessons, own enrolment and progress
-  const { data: pathway, error } = await learn.from("pathways").select("id, title, objectives, subjects(name)").eq("slug", slug).maybeSingle();
+  const { data: pathway, error } = await learn.from("pathways").select("id, title, objectives, subjects(name), sources(title, authors, license, url, attribution)").eq("slug", slug).maybeSingle();
   if (error) throw new Error(`pathway lookup failed: ${error.message}`);
   if (!pathway) notFound();
   const [lessonsRes, enrolRes] = await Promise.all([
@@ -110,6 +111,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
           </li>
         ))}
       </ol>
+      {pathway.sources && <SourceFooter source={pathway.sources as unknown as Source} className="mt-12" />}
     </div>
   );
 }

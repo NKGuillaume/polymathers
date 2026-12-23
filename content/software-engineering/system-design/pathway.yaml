@@ -1,0 +1,9 @@
+slug: system-design
+title: System Design
+objectives:
+- Turn a vague wish into requirements and rough numbers
+- Spread load over several servers, and use caches with care
+- Move slow work into queues that survive repeats
+- Design an API that is easy to use and hard to overload
+- Set a goal for reliability, and work through one design from start to finish
+source: polymathers-system-design

@@ -101,24 +101,6 @@ export function LessonLayout({
   const [selection, setSelection] = useState<{ text: string; key: string } | null>(null);
   const t = useTutor(slug, tutor);
 
-  // phone: an answer box getting focus drops the sheet to peek, and the box is scrolled clear of it
-  useEffect(() => {
-    const onFocus = (e: FocusEvent) => {
-      const box = e.target;
-      if (!(box instanceof HTMLTextAreaElement) || !box.closest("#read") || !window.matchMedia("(width < 48rem)").matches) return;
-      setSheet("peek");
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          const top = sheetRef.current?.getBoundingClientRect().top ?? window.innerHeight;
-          const over = box.getBoundingClientRect().bottom - top + 16;
-          if (over > 0) window.scrollBy(0, over);
-        }),
-      );
-    };
-    document.addEventListener("focusin", onFocus);
-    return () => document.removeEventListener("focusin", onFocus);
-  }, []);
-
   // text selected in the reading offers "Ask about selection"
   useEffect(() => {
     const onSelect = () => {
@@ -311,7 +293,7 @@ export function LessonLayout({
         </button>
       )}
 
-      {/* phone: the tutor as a bottom sheet (peek, half, full); not modal, so the answer boxes stay usable */}
+      {/* phone: the tutor as a bottom sheet (peek, half, full); not modal, so the lesson stays readable */}
       <section
         ref={sheetRef}
         tabIndex={-1}

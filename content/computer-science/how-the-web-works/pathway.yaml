@@ -1,0 +1,9 @@
+slug: how-the-web-works
+title: How the Web Works
+objectives:
+- Follow what happens between typing an address and seeing a page
+- Read HTTP requests and responses
+- Build a small page with HTML, CSS and JavaScript
+- Fetch data from an API and handle errors
+- Explain cookies and sessions, and stop the most common attack on pages
+source: polymathers-how-the-web-works

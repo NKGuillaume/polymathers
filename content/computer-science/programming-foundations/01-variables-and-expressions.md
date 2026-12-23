@@ -8,22 +8,6 @@ concepts:
 - assignment
 - types-and-expressions
 exercises:
-- key: assignment-explain
-  concept: assignment
-  kind: check
-  dimension: comprehension
-  prompt: In your own words, explain why `count = count + 1` is a sensible line of code even though no number equals
-    itself plus one.
-  rubric:
-  - criterion: Order
-    weight: 0.5
-    description: Says the right side is worked out first, using the old value
-  - criterion: Rebinding
-    weight: 0.5
-    description: Says the name is then given the new value, or that = means assign rather than equals
-  reference_answer: The = sign is an instruction, not a claim of equality. Python first evaluates the right side
-    using the current value of count, then binds the name count to the result, so count ends up one larger.
-  difficulty: 2
 - key: assignment-recall-1
   concept: assignment
   kind: end_check
@@ -100,22 +84,6 @@ exercises:
   tolerance: 0
   reference_answer: '`b` starts as 3. `a` becomes 7. Then `b` becomes 3 + 7 = 10.'
   difficulty: 3
-- key: types-and-expressions-explain
-  concept: types-and-expressions
-  kind: check
-  dimension: comprehension
-  prompt: A program asks for two numbers, the user types 2 and 3, and it prints 23. Explain what went wrong and
-    how to fix it.
-  rubric:
-  - criterion: Cause
-    weight: 0.6
-    description: Says the inputs are text and that + joins text end to end
-  - criterion: Fix
-    weight: 0.4
-    description: Says to convert the inputs to numbers before adding
-  reference_answer: The typed values are strings, and + joins strings, so "2" + "3" gives "23". Convert each input
-    to a number first, for example with int(), and then + adds them to give 5.
-  difficulty: 2
 - key: types-and-expressions-recall-1
   concept: types-and-expressions
   kind: end_check
@@ -211,6 +179,110 @@ exercises:
   reference_answer: '`input` returns strings, so `a + b` is "68" and the program prints 34.0. Convert to numbers
     on lines 1 and 2 before the sum on line 3.'
   difficulty: 3
+- key: assignment-do-1
+  concept: assignment
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Fill the gaps so that `score` ends up as 15.
+  code: true
+  text: |-
+    score = 10
+    score = {{score}} + {{5}}
+  decoys:
+  - '10'
+  - '15'
+  reference_answer: The right side uses the old value, 10, and adds 5. Then the label `score` moves to 15.
+  difficulty: 2
+- key: assignment-do-2
+  concept: assignment
+  kind: check
+  dimension: application
+  format: order
+  prompt: Python reaches the line `score = score + 5`. Put what happens in order.
+  items:
+  - Look up the value `score` has now
+  - Add 5 to that value
+  - Move the label `score` to the new value
+  reference_answer: The right side is always worked out first. Only then does the name move.
+  difficulty: 2
+- key: assignment-solve-3
+  concept: assignment
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: This should swap `a` and `b`, but both end up as 2. Find the wrong line and fix it.
+  code: true
+  lines:
+  - a = 1
+  - b = 2
+  - temp = a
+  - a = b
+  - b = a
+  wrong: 4
+  fix: b = temp
+  decoys:
+  - b = b
+  - temp = b
+  reference_answer: After `a = b`, the old value of `a` survives only in `temp`. So `b` must take it from there.
+  difficulty: 2
+- key: types-and-expressions-do-1
+  concept: types-and-expressions
+  kind: check
+  dimension: application
+  format: sort
+  prompt: What type does each expression give?
+  code: true
+  groups:
+    Number:
+    - 5 + 5
+    - int("5")
+    - 7 * 2
+    Text:
+    - '"5" + "5"'
+    - '"7"'
+    - '"a" * 3'
+  reference_answer: Quotes make text, and `+` joins text. `int()` turns text into a number. Text times a number
+    repeats the text.
+  difficulty: 2
+- key: types-and-expressions-do-2
+  concept: types-and-expressions
+  kind: check
+  dimension: application
+  format: fix
+  prompt: A shop adds two prices that someone typed in. It prints 34 instead of 7. Find the line to fix.
+  code: true
+  lines:
+  - first = "3"
+  - second = "4"
+  - total = first + second
+  - print(total)
+  wrong: 2
+  fix: total = int(first) + int(second)
+  decoys:
+  - total = second + first
+  - total = "first" + "second"
+  reference_answer: Typed input is text, so `+` joined it. Converting both to numbers first makes `+` add.
+  difficulty: 2
+- key: types-and-expressions-solve-3
+  concept: types-and-expressions
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Fill the gaps so that this prints 12.
+  code: true
+  text: |-
+    text = "10"
+    number = {{int}}(text)
+    print(number {{+}} 2)
+  decoys:
+  - str
+  - '*'
+  - print
+  reference_answer: '`int` turns the text into the number 10, and `+` then adds 2.'
+  difficulty: 2
 ---
 
 ## A name for a value {#assignment}

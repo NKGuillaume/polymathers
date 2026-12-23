@@ -315,7 +315,7 @@ One spacing scale in 4px steps: 4, 8, 12, 16, 24, 32, 48, 64px (`--s1` to `--s8`
 
 The lesson header (back, cell numeral, h1 with meta line, 5-cell section progress) sits on the construction grid. Below 768px the numeral sits beside the h1 at 3px cells and the progress cells hide, because the top bar already says "Section 2 of 5".
 
-**Today:** sidebar 232px at 768px and wider, a bottom tab bar (Today, Pathways, Review, Tutor, You) below 768px, hidden inside a lesson. The top band (greeting, date, yellow plane, "Counts for Awaken today") sits on the construction grid; everything below sits on plain ground in a two-column grid (main column, 360px side column) that collapses to one column on phones. Lists are rows separated by 1px lines, not card grids.
+**Today:** sidebar 232px at 768px and wider, a bottom tab bar (Today, Pathways, Review, Map, You) below 768px, hidden inside a lesson and in endless practice. The top band (greeting, date, yellow plane, "Counts for Awaken today") sits on the construction grid; everything below sits on plain ground in a two-column grid (main column, 360px side column) that collapses to one column on phones. Lists are rows separated by 1px lines, not card grids.
 
 ### Named Rules
 **The Construction Grid Rule.** The grid (`construction-grid` utility) appears in frames and headers only: the lesson header and the top band of Today. Never behind reading text, the tutor, forms or lists. Text placed on it sits on a `ground` backing.
@@ -409,6 +409,14 @@ Inline in tutor answers: a 32px link chip naming the source ("Active Calculus 1.
 ### Definitions, examples and the check
 Quoted examples (markdown `>`) sit on `surface-2` with an 8px radius and no side border.
 Definitions sit on `surface-2` with an 8px radius and a title in title weight; no side border. Examples are a title plus body, with no container. The check (an exercise with an answer box) has a 2px ink frame, 8px radius and 24px padding: it is an object you act on, so it is allowed to be a box.
+
+### Lesson steps and tasks
+A lesson runs one screen at a time: a card of text, then a task on the same idea, with a close button, a progress bar and "3 / 12" on top, and one yellow button at the bottom. It ends with "Today you learned" and the recall. The full text stays on the reading page.
+
+Tasks use pieces and slots. A piece is a `field`-bordered button at least 44px tall. It can be dragged, or tapped and then placed, and works from the keyboard. After checking, pieces get an ink border and a check or a cross; never red or green. "I don't know yet" shows the answer without marking anything as wrong.
+
+### Endless practice
+A vertical feed under a fixed bar (title, running count, close button). Each exercise fills the space below the bar and snaps into place; a taller one scrolls inside its own stop. It reuses the lesson's tasks and feedback. "Next" scrolls to the following exercise, at once under reduced motion. The count is plain text: no streak, points or goal.
 
 ### Navigation
 - **Sidebar (768px and wider):** 232px, brand in 900, rows 44px with Phosphor icons; the current row fills with `text` and its label turns `ground`; the Review count is a square yellow 24px mark (no radius) with `on-accent` text.

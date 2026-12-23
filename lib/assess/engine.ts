@@ -1,6 +1,7 @@
-import type { Stage } from "@/lib/content/schema";
+import type { Exercise, Stage } from "@/lib/content/schema";
+import { isTask } from "@/lib/content/task";
 
-export type Item = { id: string; conceptId: string; stage: Stage; format: "text" | "choice" | "numeric"; difficulty: number };
+export type Item = { id: string; conceptId: string; stage: Stage; format: Exercise["format"]; difficulty: number };
 /** score null: saved but not graded (AI unavailable), so it is no evidence either way */
 export type Answer = { itemId: string; score: number | null };
 export type Mode = "recall" | "review";
@@ -65,6 +66,7 @@ export function nextItem(i: EngineInput): Next | null {
   // a pending answer means the AI grader is unavailable: prefer questions graded by rule
   const aiDown = seen.some((s) => s.score === null);
 
+  const asked = (format: string) => seen.filter((s) => s.item.format === format).length;
   const pick = (concept: string, stage: Stage, hard: boolean): Item | undefined =>
     i.bank
       .filter((x) => x.conceptId === concept && x.stage === stage && !used.has(x.id))
@@ -73,6 +75,9 @@ export function nextItem(i: EngineInput): Next | null {
           (aiDown ? Number(a.format === "text") - Number(b.format === "text") : 0) ||
           (i.lastSeen[a.id] ?? 0) - (i.lastSeen[b.id] ?? 0) || // never seen first, then longest ago
           (hard ? b.difficulty - a.difficulty : a.difficulty - b.difficulty) ||
+          Number(a.format === "text") - Number(b.format === "text") || // graded by rule beats graded by AI
+          asked(a.format) - asked(b.format) || // keep changing what the learner has to do
+          Number(isTask(b.format)) - Number(isTask(a.format)) ||
           (a.id < b.id ? -1 : 1),
       )[0];
 

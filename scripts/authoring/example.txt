@@ -1,0 +1,440 @@
+SUBJECT philosophy | Philosophy
+PATHWAY meditations | Meditations
+BOOK Meditations, by Marcus Aurelius (quoted from the public domain translation by George Long)
+OBJ Separate an event from your judgment about it
+OBJ Explain what the Stoics thought was in our power, and why it matters
+OBJ Follow Marcus's arguments about other people, time and duty, and say where they can be challenged
+OBJ Tell the everyday picture of Stoicism from what Marcus wrote
+REF the twelve books of the Meditations, in the translation by George Long
+REF the Stanford Encyclopedia of Philosophy articles on Marcus Aurelius and on Stoicism
+
+CONCEPT judgment-and-event | Events and judgments
+The Stoic claim that what upsets us is not the event but the judgment we add to it, and that judgments can be examined.
+CONCEPT in-our-power | What is in our power | judgment-and-event
+For the Stoics only our judgments and choices are fully up to us. Health, wealth and reputation are not.
+CONCEPT obstacle-as-material | The obstacle as material | in-our-power
+Whatever blocks one action becomes the occasion for another good one, such as patience or courage.
+CONCEPT living-in-the-present | Living in the present | judgment-and-event
+Marcus argues that we can only ever live and lose the present, so that is where our attention belongs.
+CONCEPT made-for-each-other | Made for each other
+The view that human beings are parts of one community by nature, so that working against others is working against ourselves.
+CONCEPT answering-anger | Answering anger | made-for-each-other, judgment-and-event
+Marcus's reasons for not being angry: people do wrong out of ignorance, and anger harms the one who feels it more than the wrong did.
+CONCEPT impermanence | Everything passes | living-in-the-present
+The practice of remembering that people, fame and empires all vanish, in order to see what deserves our effort.
+CONCEPT view-from-above | The view from above | impermanence
+An exercise in which you picture your life from a great height or across a long time, so that worries take their real size.
+CONCEPT duty-and-role | Work and duty | made-for-each-other
+The idea that a good life means doing the work that belongs to a human being and to your own place among others.
+CONCEPT philosophy-as-practice | Philosophy as practice | in-our-power, answering-anger
+Treating philosophy as daily exercise: Marcus wrote reminders for himself, not a theory for readers.
+
+LESSON it-is-your-judgment | The event and the story about it
+OBJ Take a complaint apart into fact and judgment
+OBJ Say what is up to you in a given situation
+REF [Meditations, translated by George Long](https://www.gutenberg.org/ebooks/15877), Book 8, section 47, and Book 4, section 7.
+REF [Marcus Aurelius](https://plato.stanford.edu/entries/marcus-aurelius/), Stanford Encyclopedia of Philosophy.
+SEC judgment-and-event | Two layers
+[b] Someone does not answer your message. You feel hurt.
+
+Look closely, and there are two layers. The **event**: no reply for a day. The **judgment**: "They do not care about me."
+
+The first is a fact. The second you added. It may be right or wrong, but it is the second that hurts.
+
+Marcus Aurelius, who ruled Rome in the second century, wrote to himself:
+
+> If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it.
+[i] The passage in Book 8, section 47, goes on: "And it is in thy power to wipe out this judgment now." The claim has two parts.
+
+1. **What disturbs us** is a judgment, not an event. Two people can meet the same event, and only one is upset.
+2. **Judgments are up to us.** We can question a judgment, hold it back or change it.
+
+A practical form of this is to describe a thing in plain words, and add nothing. "He said I was wrong" instead of "he humiliated me". Epictetus, a former slave whose teaching Marcus read, says the same at the start of his Handbook.
+[a] The theory behind this is demanding. For the Stoics, an emotion such as anger or fear *is* a judgment, or follows directly from one: that something good or bad has happened and that a certain reaction is fitting. Since only virtue is truly good and only vice truly bad, the judgments behind most of our distress are false.
+
+You can accept the practice without the theory. Cognitive therapy, whose founders named the Stoics as an influence, works with thoughts that lie between event and feeling. An objection: some judgments are true. If a friend has died, "I have lost something precious" is no error, and it is far from clear that we ought to wipe it out.
+Q r1
+According to Marcus, what is it that disturbs us?
++ Our judgment about what happened
+- The event itself :: He says the opposite: it is "not this thing that disturbs thee".
+- The person who caused the event :: Other people belong to the outside. The disturbance comes from our judgment.
+= Between the event and the feeling lies a judgment.
+Q r1
+What does Marcus say we can do with such a judgment?
++ Wipe it out
+- Nothing, because it comes by itself :: He writes that it is in our power.
+- Hide it from other people :: The aim is to correct it, not to hide it.
+= "It is in thy power to wipe out this judgment now."
+Q a2
+"My boss ignored me in the meeting, because she thinks I'm useless." Which part would Marcus call into question first?
++ That she thinks you are useless
+- That there was a meeting :: This is a plain fact.
+- That she did not reply to your comment :: This too can be observed.
+= The reason is a guess that was added to the facts.
+SEC in-our-power | Where to put your effort
+[b] You are going to play a match tomorrow. What can you control? How you train. Whether you play fair. How hard you try.
+
+What can you not control? The weather, the referee, how good the others are. So not the result either.
+
+The Stoics drew this line everywhere. On one side: what you think, choose and do. On the other: money, health, what people say about you. Put your effort on the first side, and nobody can take your goal away.
+[i] Epictetus puts it at the head of his Handbook: some things are up to us, and others are not. Marcus uses the distinction all the time. He calls the part of us that judges and chooses the **ruling faculty**.
+
+What is not up to us is called **indifferent**. That does not mean that you should not care at all. Health is a *preferred* indifferent: choose it if you can, but your worth does not depend on it.
+
+An archer is a common image. Shooting well is up to the archer. Hitting the target is not, since a gust of wind may come.
+[a] The clean line has been criticised. Much of life is partly up to us, such as our health or a friendship. One reply is to split such things: my effort is up to me and the outcome is not. Another point is that by our choices we also shape what will later be up to us, through habit.
+
+A more serious worry is that the line teaches people to accept what they ought to change. Marcus did not read it that way. He governed, judged cases and fought wars. The point is not to give up on outcomes, but not to stake your character on them.
+Q r1
+Which of these did the Stoics count as fully up to us?
++ Our choices
+- Our health :: We can look after it, but illness may still come.
+- Our reputation :: It depends on what others think.
+= Only our own judgments and choices cannot be taken away.
+Q r1
+What does it mean that health is an "indifferent"?
++ It is worth having, but is no part of being good
+- It has no value, and you should ignore it :: The Stoics thought it reasonable to prefer it.
+- It matters more than your character :: Character is the only thing that they called truly good.
+= "Indifferent" is about your worth as a person, not about whether to see a doctor.
+Q a2
+You have applied for a job. Which goal would a Stoic set?
++ To prepare well and answer honestly
+- To get the job, whatever it takes :: The decision is in other people's hands.
+- To expect nothing and not prepare :: Preparing is up to you, and it is your part to do it well.
+= Set a goal that you can reach by your own choices.
+Q c3 | in-our-power
+"I can't help being angry, he insulted me." How would Marcus put the two ideas of this lesson together in reply?
++ The insult was not up to you, but the judgment about it is
+- The insult was up to you, so you deserve the anger :: What other people say is not up to us.
+- Neither the insult nor the anger is up to you, so wait :: The judgment behind the anger is in our power.
+= "Take away the complaint, 'I have been harmed,' and the harm is taken away" (Book 4, section 7).
+
+LESSON obstacles-and-the-present | Obstacles and the present moment
+OBJ Explain how an obstacle can become material for action
+OBJ Restate Marcus's argument that only the present can be lost
+REF [Meditations, translated by George Long](https://www.gutenberg.org/ebooks/15877), Book 5, section 20, and Book 2, section 14.
+REF [Stoicism](https://plato.stanford.edu/entries/stoicism/), Stanford Encyclopedia of Philosophy.
+SEC obstacle-as-material | What stands in the way
+[b] You planned to run in the park. It is raining hard. What now?
+
+You could be annoyed. Or you could ask: what *can* I do with this? Exercise at home. Practise patience. Call a friend you had been meaning to call.
+
+Marcus says the mind has a talent for this:
+
+> the mind converts and changes every hindrance to its activity into an aid
+
+He does not claim that rain is good. He claims that there is always something good to be done with it.
+[i] The passage is in Book 5, section 20, and it is about *people* who get in our way. They can stop my action, says Marcus, but not my aims and my attitude. So "that which is an obstacle on the road helps us on this road".
+
+Why is this possible? Because the Stoic's real goal is to act well, and there is no situation in which that cannot be done. A delay is an occasion for patience, and an insult is an occasion for fairness.
+
+The Stoics also planned **with a reservation**: "I will travel tomorrow, if nothing prevents it." The plan may fail without the planner failing.
+[a] Today this is often quoted as advice for success: use setbacks to win. That is not Marcus's point. The obstacle helps on the road to *virtue*, not to victory. You may lose the case, the job or the battle, and still have made good use of the obstacle.
+
+Is the claim too strong? Some disasters destroy the very ability to think and choose, such as severe illness of the brain. The Stoics knew of such cases, and argued about whether virtue, once gained, could be lost. For ordinary hindrances the claim is far more plausible than for extreme ones.
+Q r1
+What does Marcus say that the mind can do with a hindrance?
++ Turn it into an aid to acting well
+- Make it disappear :: The rain goes on. What changes is what you do with it.
+- Show that it was a good thing all along :: He does not say that the obstacle itself is good.
+= Every situation offers material for some good action.
+Q r1
+What is it to act "with a reservation"?
++ To plan, knowing it may be prevented
+- To keep your real plans secret :: It is about the outcome, not about secrecy.
+- To put in only part of your effort :: The effort is full. Only the claim on the outcome is held back.
+= "If nothing prevents it" keeps you from being broken by a change.
+Q a2
+A project you led is cancelled. Which reply is closest to Marcus?
++ "What did I learn, and who needs my help now?"
+- "I will make them regret it." :: This hands your aims over to anger.
+- "This will surely make me more successful in the end." :: Marcus promises good action, not later success.
+= The setback is material for fairness and for learning.
+SEC living-in-the-present | All you have is now
+[b] Try to live in yesterday. You can only *remember* it. Try to live in tomorrow. You can only *imagine* it.
+
+Everything you do, you do now.
+
+Marcus drew a comforting thought from this. A hard week looks unbearable when you see all of it at once. But you never have to carry the week. You carry this hour. Can you bear *this hour*? Usually, yes.
+[i] In Book 2, section 14, there is an argument:
+
+1. You can lose only what you have.
+2. You do not have the past or the future.
+3. So the only thing that you can lose is the present.
+
+Marcus concludes that someone who dies old and someone who dies young lose the same: "For the present is the only thing of which a man can be deprived".
+
+This is meant to take away the fear of death. It also has a use for daily life: attend to the task before you as if it were your last.
+[a] Look at step 2. In one sense it is true: the future is not here yet. But we do seem to lose something when a future we could have had is taken away. Thomas Nagel has argued that death is bad because it **deprives** us of the goods of a life that would have continued. On this view the young lose more than the old.
+
+A Stoic could reply that years were never a possession, only a hope. The example shows how a comforting thought and a sound argument can come apart. The exercise may help you even if the argument fails.
+Q r1
+Why, according to Marcus, do the old and the young lose the same when they die?
++ Each loses only the present moment
+- Each has lived a complete life :: He does not claim that every life is complete.
+- Neither of them notices it :: That is closer to the argument of Epicurus.
+= You cannot lose what you do not have, and nobody has the past or the future.
+Q r1
+What is the practical use of attending to the present?
++ Troubles shrink when met one at a time
+- You no longer need to make plans :: Marcus planned campaigns. The point is where your attention rests.
+- The past turns out not to have happened :: It happened. It is just no longer yours to change.
+= You never have to carry all of the future at once.
+Q a2
+Someone says: "A child who dies loses far more than a man of ninety." Which step of Marcus's argument do they reject?
++ That nobody has a future to lose
+- That the past is over :: They need not disagree with that.
+- That everybody dies :: Nobody in this debate denies it.
+= They think that being deprived of a future is a real loss.
+Q c3 | obstacle-as-material
+You break your leg before a long-planned trip. Which answer uses both ideas of this lesson?
++ "What is the best thing to do today?"
+- "When will I be able to travel again?" :: This puts the attention on a time that is not here.
+- "I should have been more careful." :: This is about the past, which cannot be changed.
+= It stays in the present, and treats the situation as material.
+
+LESSON other-people | Living with other people
+OBJ Explain why Marcus thinks we belong together
+OBJ Weigh his reasons against anger
+REF [Meditations, translated by George Long](https://www.gutenberg.org/ebooks/15877), Book 2, section 1; Book 6, section 6; Book 11, section 18.
+REF [Marcus Aurelius](https://plato.stanford.edu/entries/marcus-aurelius/), Stanford Encyclopedia of Philosophy.
+SEC made-for-each-other | Like the rows of teeth
+[b] Marcus gave himself a strange piece of advice for the morning. Tell yourself: today I shall meet people who are nosy, ungrateful, arrogant and dishonest.
+
+That sounds gloomy. But then he adds why he will not hate them:
+
+> For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.
+
+One hand does not fight the other. People are like that: parts of one body. To act against one another is like a foot kicking a foot.
+[i] The Stoics held that human beings share **reason**, and that makes them members of one community. It is larger than any city or empire. Marcus calls himself a citizen of the world as well as a citizen of Rome.
+
+Two things follow for him:
+
+- **Nobody can truly harm me**, since nobody can make me act badly.
+- **I must not turn away**, since caring for others belongs to my nature.
+
+So he expects bad behaviour, and still aims at cooperation. Being prepared takes away the surprise, not the duty.
+[a] The argument goes from nature to duty: we are *made* for cooperation, so we *ought* to cooperate. David Hume pointed out that an "ought" does not follow from an "is" alone. The Stoics would answer that nature is not neutral for them. It is ordered by reason, and to live according to it is what "good" means.
+
+There is a tension in the author as well. The man who wrote about one human community waged long wars at the borders, and accepted slavery as other Romans did. One can ask whether this is a failure of the philosophy or of the philosopher.
+Q r1
+What do the hands, feet and rows of teeth stand for?
++ Parts that are made to work together
+- Parts of which one must be stronger :: The picture is about cooperation, not about rank.
+- Things that wear out with time :: Marcus speaks of that elsewhere, but not here.
+= People are to one another as the parts of a single body.
+Q r1
+Why does Marcus think about difficult people in the morning?
++ So that he is ready and does not hate them
+- So that he can avoid them all day :: To turn away from them would go against nature, he says.
+- So that he can plan how to punish them :: He looks for reasons not to be angry.
+= He expects them, and reminds himself of what they have in common.
+Q a2
+A colleague takes the credit for your work. Which reaction fits the image of the hands?
++ Say what happened, and keep working with them
+- Stop working with them for good :: "To turn away" is one of the things that Marcus rejects.
+- Take the credit for their work next time :: That is one hand striking the other.
+= Working together does not exclude honest words.
+SEC answering-anger | The best revenge
+[b] Someone cuts into the queue in front of you. You are furious. Now ask: who is hurt by the fury? They have not noticed. You are the one with the racing heart.
+
+Marcus's shortest advice on the matter:
+
+> The best way of avenging thyself is not to become like the wrong-doer.
+
+If somebody is unfair to you and you answer unfairly, there are now two unfair people.
+[i] In Book 11, section 18, Marcus gives a long list of reasons for keeping calm. Four of them:
+
+1. People do wrong **out of ignorance**: they take something for good that is not.
+2. You often do not know **why** they acted.
+3. You **do wrong things too**.
+4. "How much more pain is brought on us by the anger" than by the acts that make us angry.
+
+He ends with kindness: "a good disposition is invincible if it be genuine". This does not mean keeping silent. He advises correcting the other person gently and in private.
+[a] Is all anger bad? Aristotle disagreed: a good person is angry at the right things, towards the right people, in the right way. Not to be angry at an outrage would be a fault. Many people who fought injustice have seen their anger as a source of strength and of clear sight.
+
+The Stoic answer is that you can see an injustice and oppose it with full force without anger, and will aim better. Whether that is true of real human beings is partly a question for psychology. The claim that people do wrong *only* from ignorance is also in doubt: it seems possible to know what is right and do the opposite.
+Q r1
+What is the best revenge, according to Marcus?
++ Not to become like the one who did wrong
+- To wait until the wrongdoer is weak :: That is still revenge of the usual kind.
+- To let everybody know about it :: He advises correcting people in private.
+= Answering a wrong with a wrong makes two wrongdoers.
+Q r1
+Why do people do wrong, in the Stoic view?
++ They are mistaken about what is good
+- They are born evil :: The Stoics thought that all people share reason.
+- They enjoy knowing that they do wrong :: On this view they take it to be good in some way.
+= Ignorance calls for teaching rather than hatred.
+Q a2
+How would Aristotle object to Marcus here?
++ Some wrongs deserve anger, in the right measure
+- Anger is always right if the wrong is great :: Aristotle asks for the right measure, not for as much as possible.
+- Nobody should ever correct another person :: Neither of them held this.
+= For Aristotle, gentleness lies between too much anger and too little.
+Q c3 | answering-anger
+Which chain of thought joins "judgment and event" to Marcus's advice about anger?
++ Anger rests on a judgment, which can be tested
+- Anger is an event, so it cannot be changed :: Anger is not an outside event. It rests on a judgment.
+- Other people cause my anger, so they must change first :: This puts the cause outside, which Marcus denies.
+= If my character is unharmed, the judgment "I was harmed" is false, and the anger loses its ground.
+
+LESSON the-long-view | The long view
+OBJ Explain what the thought of impermanence is for
+OBJ Try the view from above, and say what it cannot do
+REF [Meditations, translated by George Long](https://www.gutenberg.org/ebooks/15877), Book 4, section 33, and Book 9, section 30.
+REF [Stoicism](https://plato.stanford.edu/entries/stoicism/), Stanford Encyclopedia of Philosophy.
+SEC impermanence | Nobody remembers the names
+[b] Who was the most famous singer in the world 500 years ago? You probably do not know. Yet in their day, people fought for a place to hear them.
+
+Marcus was the most powerful man in his world. He kept reminding himself that it would all be forgotten: the famous names, those who praised them, and those who remembered the ones who praised.
+
+This is not meant to make you sad. It is a filter. If fame does not last, do not sell your honesty for it.
+[i] Marcus returns to the theme again and again. "Soon, very soon, thou wilt be ashes, or a skeleton, and either a name or not even a name" (Book 5, section 33).
+
+What is the thought for?
+
+- **Against vanity:** praise comes from people who will soon be gone too.
+- **Against fear:** change is how nature works. Nothing could come to be without it.
+- **For urgency:** do the good you can while you can.
+
+What remains worth the effort? In Book 4, section 33, he names just thoughts, social acts, words that never lie, and a disposition that accepts what happens.
+[a] There is a gap to watch. From "this will not last" it does not follow that "this does not matter". A meal does not last, and still feeds you. If nothing mattered because everything ends, then kindness, which Marcus recommends, would not matter either.
+
+The best reading is a contrast. Fame is supposed to be worth having *because* it lasts, so showing that it does not last undermines it. A just act is worth doing for what it is, at the time when it is done. Its value never depended on lasting.
+Q r1
+Why does Marcus remind himself that fame passes?
++ So that he does not act badly to win it
+- So that he can become even more famous :: He is arguing against caring about fame.
+- To show that no action is worth doing :: He goes on to name what is worth doing.
+= The thought sorts what matters from what only glitters.
+Q r1
+What does he say is still worth our effort?
++ Just thoughts and social acts
+- A name that will be remembered :: This is his main example of what is not.
+- Nothing at all :: That is despair, and not his conclusion.
+= Their value lies in doing them, not in their lasting.
+Q a2
+"In a hundred years nobody will care, so I may as well lie." What is wrong with this, on Marcus's own terms?
++ Truthfulness has its worth now, remembered or not
+- Somebody will certainly find out :: Perhaps not. His argument does not depend on that.
+- In a hundred years people will still care :: He says plainly that they will not.
+= Only what was valued for lasting is undermined by the fact that it does not last.
+SEC view-from-above | Seen from very high up
+[b] From an aeroplane, the traffic jam that ruined your morning is a line as thin as a hair.
+
+Marcus used this on purpose, long before aeroplanes. Picture your street from above. Then the city. Then the whole country, with all its weddings, funerals, markets and quarrels. Now look for your problem.
+
+It is still there. But it is the right size.
+[i] In Book 9, section 30, he writes: "Look down from above on the countless herds of men and their countless solemnities". He looks across space, and also across time: at those who lived before, and those who will live after.
+
+Pierre Hadot, a historian of philosophy, called this exercise the **view from above**, and showed that it was common in ancient schools.
+
+It works on judgments. "This is a disaster" is partly a claim about size. Seen in a wider frame, many such claims turn out to be wrong.
+[a] The exercise has a limit. Seen from far enough away, not only my troubles become tiny, but also the suffering of others, and that is not something we should learn to overlook. A tool for my own vanity makes a poor excuse for indifference.
+
+Thomas Nagel describes the clash between two standpoints: from inside, my life matters enormously, and from outside, hardly at all. He thinks that we cannot give up either. Marcus seems to use both: he steps back in order to calm himself, and then returns to the task in front of him and to the people around him.
+Q r1
+What is the view from above?
++ Picturing your life from far away
+- Looking down on people who are less wise :: It is about proportion, not contempt.
+- Imagining what the gods want you to do :: It is an exercise of the imagination, not a message.
+= Distance in space or time corrects what we think is huge.
+Q r1
+On what does the exercise work, in Stoic terms?
++ On our judgment of its size
+- On the event itself :: The traffic jam stays the same.
+- On other people's opinion of us :: That is not in our power.
+= It corrects a judgment by changing the frame.
+Q a2
+For which thought would the view from above be a *misuse*?
++ "Those people suffer, but from space it hardly matters"
+- "I lost my temper over a parking space" :: This is just the kind of thing it helps with.
+- "I am so important that they should have waited for me" :: It is a good remedy for vanity.
+= It is meant to shrink our own vanity, not our care for others.
+Q c3 | view-from-above
+How do the thought of impermanence and the view from above work together?
++ One widens the frame in time, the other in space
+- One is about death, the other about travel :: Both are about proportion.
+- One says that everything matters, the other that nothing does :: Neither says this.
+= Both put a worry in a larger frame, so that its real size shows.
+
+LESSON doing-the-work | Getting up and doing it
+OBJ Explain what Marcus means by the work of a human being
+OBJ Describe the Meditations as an exercise and not as a theory
+REF [Meditations, translated by George Long](https://www.gutenberg.org/ebooks/15877), Book 5, section 1, and Book 2, section 1.
+REF [Marcus Aurelius](https://plato.stanford.edu/entries/marcus-aurelius/), Stanford Encyclopedia of Philosophy.
+SEC duty-and-role | The emperor who did not want to get up
+[b] It is early and cold, and the bed is warm. The Roman emperor does not want to get up either. He writes down what to tell himself:
+
+> I am rising to the work of a human being.
+
+And he asks: was I made for this, to lie under the blankets and keep warm? Look at the plants, the birds, the ants and the bees. Each does its own work. Will you not do yours?
+[i] The passage opens Book 5. The "work of a human being" is not one's job. It is to use reason, and to act for the good of others.
+
+Besides this common work, everybody has particular **roles**: daughter, neighbour, judge, friend. Each brings duties. For Marcus the role was emperor, and he warns himself not to be "made into a Caesar", that is, not to let the role spoil the person (Book 6, section 30).
+
+So there is an order: first a human being, then a holder of an office.
+[a] The argument rests on **function**: bees have a work, so human beings do too. Aristotle uses a similar one in the Nicomachean Ethics. But that a thing has a natural function is easier to see in a bee than in a person. Existentialists such as Sartre denied it: we first exist, and only then make ourselves into something.
+
+There is also a danger. "Do the work of your station" can be used to keep people in stations that are unjust. Whether Stoicism can criticise a role, and not only how it is filled, is a serious question. Its idea of one human community does offer a starting point.
+Q r1
+What is "the work of a human being" for Marcus?
++ To reason and to act for others
+- To do the job for which you are paid :: That is one role among several. The work he means is common to all.
+- To work as many hours as you can :: He writes elsewhere against being busy with needless things.
+= It is what we are made for, as bees are made for their work.
+Q r1
+What does he mean by the warning not to be "made into a Caesar"?
++ Not to let power spoil his character
+- Not to be murdered like Julius Caesar :: The warning is about character, not about safety.
+- To give up the office of emperor :: He stayed in office until his death.
+= The person comes before the role.
+Q a2
+Which objection would Sartre make to the argument from the bees?
++ Humans have no function given to them in advance
+- Bees do not really work :: The debate is about people.
+- Everybody should do the job they were born into :: This is close to the opposite of his view.
+= For Sartre, we choose what we make of ourselves.
+SEC philosophy-as-practice | Notes to himself
+[b] Who was the *Meditations* written for? Not for you. Marcus wrote it for himself, partly in a camp at war. In the text he says "thou", and he means Marcus.
+
+That explains why he repeats himself so often. You do not go to the gym once and say "done". He writes the same thought again because he needs it again.
+
+So the best way to read the book is to do as he did: take one thought, and try it out today.
+[i] The Greek title, if it had one, is uncertain. Later ones mean something like "To himself". Book 1 is a list of thanks to people from whom he learned. The other books have no continuous argument.
+
+Hadot described ancient philosophy as a set of **spiritual exercises**: practices meant to change how one sees and lives. In the *Meditations* you find several kinds:
+
+- preparing in the morning for difficult people
+- describing things plainly
+- the view from above
+- short sayings to keep at hand
+[a] This matters for interpretation. If a passage looks gloomy or contradicts another, it may be a remedy for a particular mood and not a doctrine. Scholars differ on how far this goes. Some, following Hadot, find a strict Stoic system behind the notes. Others stress that Marcus is open to several schools, as when he weighs whether the world is ruled by providence or is only atoms.
+
+It also sets a standard. A theory is judged by whether it is true. An exercise is judged in addition by whether it works. The question whether a false but helpful thought should be practised is one that Marcus, who cared about truth, would hardly have answered with yes.
+Q r1
+For whom did Marcus write the Meditations?
++ For himself
+- For his students :: He had none, as far as we know.
+- For the Roman people :: Nothing suggests that he meant to publish it.
+= The "thou" in the text is Marcus.
+Q r1
+Why does the book repeat the same thoughts so often?
++ It is a record of exercises, and exercises are repeated
+- Because pages from several authors were mixed up :: The work is by one author.
+- To convince readers who disagree :: He was not writing for readers.
+= A thought has to be practised again each time it is needed.
+Q a2
+Two passages of the Meditations seem to pull in different directions. What should a careful reader consider first?
++ That each may answer a different mood
+- That one of them must be a forgery :: There is no need for so drastic an answer.
+- That Marcus did not understand Stoicism :: He had studied it since his youth.
+= Notes to oneself answer the need of the day.
+Q c3 | philosophy-as-practice
+Which morning exercise uses the most ideas from this pathway?
++ "Difficult people will come. How I act is up to me."
+- "Today everything will go well for me." :: Marcus prepares for what may go badly.
+- "I will not think about today at all." :: He faces the day in advance, on purpose.
+= It prepares, separates what is in our power, and remembers that we work together.

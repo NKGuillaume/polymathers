@@ -8,22 +8,6 @@ concepts:
 - mind-body
 - free-will
 exercises:
-- key: mind-body-explain
-  concept: mind-body
-  kind: check
-  dimension: comprehension
-  prompt: Explain one reason for believing that the mind is physical, and one reason for doubting it.
-  rubric:
-  - criterion: For
-    weight: 0.5
-    description: Gives a relevant reason, such as the brain's effects on the mind or causal closure
-  - criterion: Against
-    weight: 0.5
-    description: Gives a relevant reason, such as subjective experience or Mary
-  reference_answer: 'For: changes to the brain, such as injury or drugs, change the mind, and physical events seem
-    to have only physical causes. Against: a full physical description seems to leave out what experiences feel
-    like, as when Mary, who knows all the physical facts, first sees red.'
-  difficulty: 2
 - key: mind-body-recall-1
   concept: mind-body
   kind: end_check
@@ -90,22 +74,6 @@ exercises:
     note: The argument concerns her knowledge of experience, not where colours are.
   reference_answer: If she learns something on seeing red, there was a fact that the physical story did not contain.
   difficulty: 3
-- key: free-will-explain
-  concept: free-will
-  kind: check
-  dimension: comprehension
-  prompt: Explain the difference between determinism and fatalism, using the example of studying for an exam.
-  rubric:
-  - criterion: Fatalism
-    weight: 0.5
-    description: Says the outcome is the same whatever you do
-  - criterion: Determinism
-    weight: 0.5
-    description: Says your actions have causes but still make a difference
-  reference_answer: Fatalism says that you will pass or fail whatever you do, so studying is pointless. Determinism
-    says that every event has prior causes, but your studying is one of the causes of the result. The outcome still
-    depends on what you do.
-  difficulty: 2
 - key: free-will-recall-1
   concept: free-will
   kind: end_check
@@ -191,6 +159,96 @@ exercises:
   reference_answer: The remark treats the brain as an outsider that pushes you about. If you are not something separate
     from it, what matters is whether the act came from your own reasons.
   difficulty: 3
+- key: mind-body-do-1
+  concept: mind-body
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which view says each of these?
+  groups:
+    Dualism:
+    - The mind is something over and above the brain
+    - A mind might exist without a body
+    Physicalism:
+    - Pain is something the brain does
+    - Everything about the mind is physical in the end
+  reference_answer: Dualists count two kinds of thing. Physicalists count one.
+  difficulty: 2
+- key: mind-body-do-2
+  concept: mind-body
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the puzzle.
+  text: Science can describe the {{signals}} in your nerves. But it seems to leave out that it {{hurts}}. This is
+    why experience is hard to fit into a world made of {{atoms}}.
+  decoys:
+  - dreams
+  - heals
+  - words
+  reference_answer: The description is of the outside. The feeling is from the inside. How they are linked is the
+    mind and body problem.
+  difficulty: 2
+- key: mind-body-solve-3
+  concept: mind-body
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Put this challenge to dualism in order.
+  items:
+  - Suppose the mind is not physical at all
+  - Yet deciding to wave makes your arm move
+  - Your arm moves because of physical causes in nerves and muscles
+  - So how could something that is not physical move it?
+  reference_answer: This is the interaction problem. Princess Elisabeth of Bohemia put it to Descartes in 1643.
+  difficulty: 2
+- key: free-will-do-1
+  concept: free-will
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Three people hear that every choice has earlier causes. Which view does each hold?
+  groups:
+    Hard determinism:
+    - Then nobody is ever free
+    Libertarianism:
+    - Some choices are not fixed by the past
+    Compatibilism:
+    - You are free if you act on your own wishes and nobody forces you
+  reference_answer: The first two agree that freedom and complete causation cannot go together. The third says they
+    can. Libertarianism here has nothing to do with politics.
+  difficulty: 2
+- key: free-will-do-2
+  concept: free-will
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the argument against free will in order.
+  items:
+  - Your choice came from your tastes and your mood
+  - Those came from your genes and your past
+  - You did not choose your genes or your past
+  - So, the argument goes, your choice was not really up to you
+  reference_answer: Each view of free will answers this by rejecting a different step, or by accepting them all.
+  difficulty: 2
+- key: free-will-solve-3
+  concept: free-will
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: A compatibilist asks whether each choice was free. What do they say?
+  groups:
+    Free:
+    - You chose tea because you like it
+    - You left a job you disliked
+    Not free:
+    - You handed over your wallet at gunpoint
+    - You were hypnotised into singing
+  reference_answer: For a compatibilist, it is not whether the choice had causes that matters. It is whether you
+    acted on your own wishes.
+  difficulty: 2
 ---
 
 ## Where is the pain? {#mind-body}

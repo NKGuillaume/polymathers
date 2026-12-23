@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { blanksIn } from "./task";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a lowercase slug");
 
@@ -49,6 +50,9 @@ const exerciseBase = {
   reference_answer: z.string().min(1), // for choice and numeric: the explanation shown after answering
   difficulty: z.number().int().min(1).max(5),
 };
+const words = z.array(z.string().min(1));
+const differ = (xs: string[]) => new Set(xs).size === xs.length;
+const taskBase = { ...exerciseBase, code: z.boolean().default(false) }; // code: shown with its spacing, no markdown
 export const ExerciseSchema = z.preprocess(
   (e) => (e && typeof e === "object" && !("format" in e) ? { ...e, format: "text" } : e),
   z.discriminatedUnion("format", [
@@ -65,13 +69,27 @@ export const ExerciseSchema = z.preprocess(
         .refine((o) => new Set(o.map((x) => x.text)).size === o.length, "options must differ"),
     }),
     z.object({ ...exerciseBase, format: z.literal("numeric"), answer: z.number(), tolerance: z.number().min(0), unit: z.string().optional() }),
+    z
+      .object({ ...taskBase, format: z.literal("blanks"), text: z.string().min(1), decoys: words.default([]) }) // text: each {{answer}} is a gap
+      .refine((e) => blanksIn(e.text).length > 0 && blanksIn(e.text).every((w) => w.trim()), "blanks needs at least one {{answer}}")
+      .refine((e) => differ([...blanksIn(e.text), ...e.decoys]), "answers and decoys must differ"),
+    z
+      .object({ ...taskBase, format: z.literal("fix"), lines: words.min(2).max(8), wrong: z.number().int().min(0), fix: z.string().min(1), decoys: words.min(1) }) // wrong: index of the mistaken line
+      .refine((e) => e.wrong < e.lines.length, "wrong must be the index of a line")
+      .refine((e) => differ([e.fix, ...e.decoys]) && e.lines[e.wrong] !== e.fix, "the fix, the decoys and the wrong line must differ"),
+    z.object({ ...taskBase, format: z.literal("order"), items: words.min(3).max(7).refine(differ, "items must differ") }),
+    z
+      .object({ ...taskBase, format: z.literal("sort"), groups: z.record(z.string(), words.min(1)) })
+      .refine((e) => Object.keys(e.groups).length >= 2 && Object.keys(e.groups).length <= 3, "sort needs 2 or 3 groups")
+      .refine((e) => differ(Object.values(e.groups).flat()), "items must differ"),
   ]),
 );
 export type Exercise = z.infer<typeof ExerciseSchema>;
 export type Stage = "recall" | "apply" | "connect";
-/** Book exercises carry no stage: explaining an idea is recall, using it is apply. */
-export const stageOf = (e: Pick<Exercise, "stage" | "dimension">): Stage =>
-  e.stage ?? (e.dimension === "recall" || e.dimension === "comprehension" ? "recall" : "apply");
+/** Book exercises carry no stage: explaining an idea is recall, using it is apply.
+ * A lesson's own tasks come minutes after the text, so they never show more than recall, whatever they ask. */
+export const stageOf = (e: Pick<Exercise, "stage" | "dimension" | "kind">): Stage =>
+  e.kind === "check" ? "recall" : (e.stage ?? (e.dimension === "recall" || e.dimension === "comprehension" ? "recall" : "apply"));
 
 export const LessonFrontMatterSchema = z.object({
   slug,
@@ -83,8 +101,9 @@ export const LessonFrontMatterSchema = z.object({
 
 export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
 export type Level = (typeof LEVELS)[number];
-/** markdown is the intermediate text; a section can also hold a beginner and an advanced version of the same idea. */
-export type Section = { key: string; title: string; locator: string; markdown: string; concept?: string; levels?: Partial<Record<Level, string>> };
+/** markdown is the intermediate text; a section can also hold a beginner and an advanced version of the same idea.
+ * short: a brief version for the step-by-step lesson only; the full reading page leaves it out. */
+export type Section = { key: string; title: string; locator: string; markdown: string; concept?: string; short?: true; levels?: Partial<Record<Level, string>> };
 export type LessonDoc = z.infer<typeof LessonFrontMatterSchema> & {
   subject: string;
   pathway: string;

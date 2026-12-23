@@ -8,22 +8,6 @@ concepts:
 - gradient-descent
 - overfitting
 exercises:
-- key: gradient-descent-explain
-  concept: gradient-descent
-  kind: check
-  dimension: comprehension
-  prompt: Explain what the learning rate does, and what goes wrong if it is too large or too small.
-  rubric:
-  - criterion: Role
-    weight: 0.4
-    description: Says it controls the size of each step
-  - criterion: Extremes
-    weight: 0.6
-    description: Says too small is slow, and too large overshoots or diverges
-  reference_answer: It sets how far the parameters move on each step in the downhill direction. If it is too small,
-    training is very slow. If it is too large, steps overshoot the lowest point, and the loss may bounce around
-    or even grow.
-  difficulty: 2
 - key: gradient-descent-recall-1
   concept: gradient-descent
   kind: end_check
@@ -81,23 +65,6 @@ exercises:
   reference_answer: The first step gives 4 - 2 = 2, and the second gives 2 + 2 = 4. The rate is too large, so it
     jumps back and forth across the minimum at 3 for ever.
   difficulty: 3
-- key: overfitting-explain
-  concept: overfitting
-  kind: check
-  dimension: comprehension
-  prompt: A model has almost no error on its training data and a large error on new data. What has happened, and
-    what would you try?
-  rubric:
-  - criterion: Diagnosis
-    weight: 0.5
-    description: Says it overfitted or memorised its training examples
-  - criterion: Remedy
-    weight: 0.5
-    description: Suggests a suitable remedy such as more data, a simpler model, or early stopping
-  reference_answer: 'It has overfitted: it learned details particular to the training examples, not the general
-    pattern. I would try more training data, a simpler model, regularisation, or stopping training when the validation
-    error starts to rise.'
-  difficulty: 2
 - key: overfitting-recall-1
   concept: overfitting
   kind: end_check
@@ -183,6 +150,96 @@ exercises:
   reference_answer: Minimising training loss is only a means. Once the two curves separate, go back to the model
     at the lowest validation loss.
   difficulty: 3
+- key: gradient-descent-do-1
+  concept: gradient-descent
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put one step of gradient descent in order.
+  items:
+  - Measure how wrong the model is now
+  - Work out which way the loss slopes
+  - Change each weight a little, downhill
+  - Measure again and repeat
+  reference_answer: 'It is walking downhill in fog: feel the slope, take a small step, feel again.'
+  difficulty: 2
+- key: gradient-descent-do-2
+  concept: gradient-descent
+  kind: check
+  dimension: application
+  format: sort
+  prompt: What happens with each step size?
+  groups:
+    Far too small:
+    - Learning takes a very long time
+    - The loss barely moves
+    Far too big:
+    - You leap past the valley
+    - The loss jumps up and down
+  reference_answer: The step size is called the learning rate. A good one is big enough to move and small enough
+    not to overshoot.
+  difficulty: 2
+- key: gradient-descent-solve-3
+  concept: gradient-descent
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: The slope of the loss for one weight is positive. Complete the reasoning.
+  text: A positive slope means that raising the weight makes the loss go {{up}}. So the step should make the weight
+    {{smaller}}. That moves the loss {{down}}.
+  decoys:
+  - larger
+  - sideways
+  reference_answer: Gradient descent always steps against the slope.
+  difficulty: 2
+- key: overfitting-do-1
+  concept: overfitting
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which sign belongs to which model?
+  groups:
+    Overfitting:
+    - Perfect on training data, poor on new data
+    - It has memorised accidents in the examples
+    Learning well:
+    - Nearly as good on new data as on training data
+    - It has picked up the general pattern
+  reference_answer: The gap between old and new examples is the sign to look for.
+  difficulty: 2
+- key: overfitting-do-2
+  concept: overfitting
+  kind: check
+  dimension: application
+  format: fix
+  prompt: One line of this advice about overfitting is wrong. Find it and fix it.
+  lines:
+  - Compare the scores on training data and on new data.
+  - A big gap suggests overfitting.
+  - Making the model more flexible usually closes the gap.
+  - What counts is how it does on new examples.
+  wrong: 2
+  fix: More varied examples usually help to close the gap.
+  decoys:
+  - Testing on the training data closes the gap.
+  - Training for longer always closes the gap.
+  reference_answer: A more flexible model can memorise even more. More varied examples make memorising harder and
+    the real pattern easier to find.
+  difficulty: 2
+- key: overfitting-solve-3
+  concept: overfitting
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: A model keeps training for a very long time. Put the usual story in order.
+  items:
+  - It is poor on both old and new examples
+  - It improves on both
+  - It keeps improving on old examples, but gets worse on new ones
+  reference_answer: The best moment to stop is just before the new examples start to get worse.
+  difficulty: 2
 ---
 
 ## Walk downhill {#gradient-descent}

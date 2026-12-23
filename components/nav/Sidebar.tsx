@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BooksIcon } from "@phosphor-icons/react/dist/ssr/Books";
+import { ListChecksIcon } from "@phosphor-icons/react/dist/ssr/ListChecks";
 import { ClockCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ClockCounterClockwise";
 import { PathIcon } from "@phosphor-icons/react/dist/ssr/Path";
+import { ShuffleIcon } from "@phosphor-icons/react/dist/ssr/Shuffle";
 import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
 import { TreeStructureIcon } from "@phosphor-icons/react/dist/ssr/TreeStructure";
 import { UserFocusIcon } from "@phosphor-icons/react/dist/ssr/UserFocus";
@@ -18,6 +20,8 @@ const STUDY = [
   { label: "Today", href: "/today", Icon: SunHorizonIcon },
   { label: "Pathways", href: "/pathways", Icon: PathIcon },
   { label: "Review", href: "/review", Icon: ClockCounterClockwiseIcon },
+  { label: "Practice", href: "/practice", Icon: ShuffleIcon },
+  { label: "Assessments", href: "/assessments", Icon: ListChecksIcon },
   { label: "Concept map", href: "/concepts", Icon: TreeStructureIcon },
 ];
 const ACCOUNT = [

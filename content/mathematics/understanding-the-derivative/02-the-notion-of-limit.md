@@ -2,178 +2,134 @@
 slug: the-notion-of-limit
 title: The notion of limit
 objectives:
-  - Explain what the limit of f(x) as x approaches a means, and why the value f(a) does not decide it
-  - Estimate a limit from a graph or a table of values, and find it exactly with algebra
-  - Compute an instantaneous velocity as a limit of average velocities
-concepts: [limit, instantaneous-velocity]
+- Explain what the limit of f(x) as x approaches a means, and why the value f(a) does not decide it
+- Estimate a limit from a graph or a table of values, and find it exactly with algebra
+- Compute an instantaneous velocity as a limit of average velocities
+concepts:
+- limit
+- instantaneous-velocity
 exercises:
-  - key: check-limit-algebra
-    concept: limit
-    kind: check
-    dimension: application
-    prompt: >-
-      Find $\lim_{x \to 0} \frac{(2+x)^3 - 8}{x}$ exactly by simplifying the function algebraically. Why can't
-      you just substitute $x = 0$? (Activity 1.2.2)
-    rubric:
-      - criterion: Why not substitute
-        weight: 0.2
-        description: Notes that x = 0 gives 0/0, so the function is undefined there and nearby values must be used.
-      - criterion: Simplification
-        weight: 0.5
-        description: Expands (2+x)^3 - 8 = 12x + 6x^2 + x^3 and cancels x to get 12 + 6x + x^2 for x not 0.
-      - criterion: Limit
-        weight: 0.3
-        description: Concludes the limit is 12.
-    reference_answer: >-
-      Substituting $x = 0$ gives $\frac{0}{0}$, which is undefined, so we must study values of $x$ near 0
-      instead. For $x \ne 0$, $(2+x)^3 - 8 = 8 + 12x + 6x^2 + x^3 - 8 = 12x + 6x^2 + x^3$, so
-      $\frac{(2+x)^3 - 8}{x} = 12 + 6x + x^2$. As $x \to 0$ this approaches $12$, so the limit is $12$.
-    difficulty: 3
-  - key: check-velocity-as-limit
-    concept: instantaneous-velocity
-    kind: check
-    dimension: application
-    prompt: >-
-      An object's position is $s(t) = t^2$, with $s$ in meters and $t$ in minutes. Find the most simplified
-      expression for its average velocity on $[3, 3+h]$, use it to find the average velocity on $[3, 3.2]$, and
-      then find the instantaneous velocity at $t = 3$ as a limit. Include units. (Activity 1.2.3)
-    rubric:
-      - criterion: Expression
-        weight: 0.4
-        description: Simplifies ((3+h)^2 - 9)/h to 6 + h.
-      - criterion: Average on [3, 3.2]
-        weight: 0.25
-        description: Gets 6.2 meters per minute.
-      - criterion: Limit
-        weight: 0.35
-        description: Takes the limit as h approaches 0 to get 6 meters per minute.
-    reference_answer: >-
-      $AV_{[3,3+h]} = \frac{(3+h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h$ for $h \ne 0$. On $[3, 3.2]$,
-      $h = 0.2$, so the average velocity is $6.2$ meters per minute. The instantaneous velocity at $t = 3$ is
-      $\lim_{h \to 0} (6 + h) = 6$ meters per minute.
-    difficulty: 3
-  - key: end-limit-meaning
-    concept: limit
-    kind: end_check
-    dimension: comprehension
-    prompt: >-
-      A function $g$ has $g(0) = 1$, but as $x$ gets closer and closer to $0$ from either side (never equal to
-      $0$), the values $g(x)$ get as close as we like to $4$. What is $\lim_{x \to 0} g(x)$? Explain why the value
-      $g(0) = 1$ does not change your answer. (Preview Activity 1.2.1)
-    rubric:
-      - criterion: Value
-        weight: 0.4
-        description: Says the limit is 4.
-      - criterion: Meaning of a limit
-        weight: 0.4
-        description: Explains that a limit describes g(x) for x near 0 but not equal to 0.
-      - criterion: Role of g(0)
-        weight: 0.2
-        description: Says the single value g(0) is never used, so it does not affect the limit.
-    reference_answer: >-
-      $\lim_{x \to 0} g(x) = 4$. A limit describes the values of $g(x)$ for $x$ near $0$ but not equal to $0$:
-      we can make $g(x)$ as close to 4 as we like by taking $x$ close enough to 0. The value $g(0) = 1$ is never
-      used, so it does not affect the limit. On the graph there is a hole at $(0, 4)$ and a separate point at
-      $(0, 1)$.
-    difficulty: 2
-  - key: end-limit-conjugate
-    concept: limit
-    kind: end_check
-    dimension: application
-    prompt: >-
-      Estimate $\lim_{x \to 0} \frac{\sqrt{x+1} - 1}{x}$ with a small table of values on both sides of $0$, then
-      find its exact value with algebra. (Activity 1.2.2)
-    rubric:
-      - criterion: Numerical estimate
-        weight: 0.25
-        description: Uses values on both sides of 0 (such as 0.1, 0.01, -0.01, -0.1) that point to about 0.5.
-      - criterion: Algebra
-        weight: 0.5
-        description: >-
-          Uses valid algebra, such as multiplying by the conjugate sqrt(x+1) + 1 or substituting u = sqrt(x+1),
-          to rewrite the quotient for x not equal to 0 as 1/(sqrt(x+1) + 1), or as 1/(u + 1).
-      - criterion: Exact value
-        weight: 0.25
-        description: Concludes the limit is 1/2.
-    reference_answer: >-
-      A table suggests $0.5$: $x = 0.1$ gives about $0.488$, $x = 0.01$ about $0.499$, $x = -0.01$ about
-      $0.501$ and $x = -0.1$ about $0.513$. Exactly, multiply by the conjugate:
-      $\frac{\sqrt{x+1} - 1}{x} \cdot \frac{\sqrt{x+1} + 1}{\sqrt{x+1} + 1} = \frac{x}{x(\sqrt{x+1} + 1)} = \frac{1}{\sqrt{x+1} + 1}$
-      for $x \ne 0$, which approaches $\frac{1}{1 + 1} = \frac{1}{2}$ as $x \to 0$. The limit is $\frac{1}{2}$.
-      (Substituting $u = \sqrt{x+1}$, so $x = u^2 - 1$ and $u \to 1$, works too: the quotient is
-      $\frac{u - 1}{u^2 - 1} = \frac{1}{u + 1}$, which approaches $\frac{1}{2}$.)
-    difficulty: 4
-  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
-  - key: recall-limit-definition
-    concept: limit
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'What does $\lim_{x \to 2} f(x) = 5$ say?'
-    format: choice
-    options:
-      - text: '$f(x)$ is as close to 5 as we like once $x$ is close enough, but not equal, to 2'
-        correct: true
-      - text: '$f(2) = 5$'
-        note: 'The limit never looks at the value at 2, only at values nearby.'
-      - text: '$f(x)$ gets close to 5 but can never equal 5'
-        note: 'It may equal 5. A constant function that is always 5 has this limit.'
-      - text: '$f(5) = 2$'
-        note: 'That swaps the input and the output.'
-    reference_answer: 'A limit describes where the outputs head as the inputs close in on 2. The value at 2 itself does not matter.'
-  - key: recall-limit-undefined
-    concept: limit
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 2
-    prompt: 'Suppose $f(3)$ is undefined. What can you say about $\lim_{x \to 3} f(x)$?'
-    format: choice
-    options:
-      - text: 'It may still exist, because it depends only on values of $f$ near 3'
-        correct: true
-      - text: 'It can''t exist'
-        note: 'A function can have a hole at 3 and still head to one value there.'
-      - text: 'It must be 0'
-        note: 'Undefined is not the same as zero.'
-      - text: 'It is undefined until someone chooses a value for $f(3)$'
-        note: 'Choosing a value for f(3) changes nothing about the limit.'
-    reference_answer: 'The limit ignores what happens exactly at 3. For example $\frac{x^2 - 9}{x - 3}$ is undefined at 3 but has limit 6 there.'
-  - key: apply-limit-factor
-    concept: limit
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'Evaluate $\lim_{x \to 5} \frac{x^2 - 25}{x - 5}$.'
-    format: numeric
-    answer: 10
-    tolerance: 0.001
-    reference_answer: 'For $x \ne 5$ the quotient is $\frac{(x - 5)(x + 5)}{x - 5} = x + 5$, which approaches 10.'
-  - key: apply-limit-quotient
-    concept: limit
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: 'Evaluate $\lim_{h \to 0} \frac{(3 + h)^2 - 9}{h}$.'
-    format: numeric
-    answer: 6
-    tolerance: 0.001
-    reference_answer: '$\frac{(3 + h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h$ for $h \ne 0$, which approaches 6.'
-  - key: connect-velocity-limit
-    concept: limit
-    kind: end_check
-    stage: connect
-    dimension: synthesis
-    difficulty: 3
-    prompt: 'An object''s position is $s(t) = 3t^2$ metres after $t$ seconds. Write its instantaneous velocity at $t = 2$ as a limit of average velocities, then evaluate that limit.'
-    format: numeric
-    answer: 12
-    tolerance: 0.001
-    unit: metres per second
-    reference_answer: '$\lim_{h \to 0} \frac{3(2 + h)^2 - 12}{h} = \lim_{h \to 0} \frac{12h + 3h^2}{h} = \lim_{h \to 0} (12 + 3h) = 12$.'
+- key: recall-limit-definition
+  concept: limit
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: What does $\lim_{x \to 2} f(x) = 5$ say?
+  format: choice
+  options:
+  - text: $f(x)$ is as close to 5 as we like once $x$ is close enough, but not equal, to 2
+    correct: true
+  - text: $f(2) = 5$
+    note: The limit never looks at the value at 2, only at values nearby.
+  - text: $f(x)$ gets close to 5 but can never equal 5
+    note: It may equal 5. A constant function that is always 5 has this limit.
+  - text: $f(5) = 2$
+    note: That swaps the input and the output.
+  reference_answer: A limit describes where the outputs head as the inputs close in on 2. The value at 2 itself
+    does not matter.
+- key: recall-limit-undefined
+  concept: limit
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 2
+  prompt: Suppose $f(3)$ is undefined. What can you say about $\lim_{x \to 3} f(x)$?
+  format: choice
+  options:
+  - text: It may still exist, because it depends only on values of $f$ near 3
+    correct: true
+  - text: It can't exist
+    note: A function can have a hole at 3 and still head to one value there.
+  - text: It must be 0
+    note: Undefined is not the same as zero.
+  - text: It is undefined until someone chooses a value for $f(3)$
+    note: Choosing a value for f(3) changes nothing about the limit.
+  reference_answer: The limit ignores what happens exactly at 3. For example $\frac{x^2 - 9}{x - 3}$ is undefined
+    at 3 but has limit 6 there.
+- key: apply-limit-factor
+  concept: limit
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: Evaluate $\lim_{x \to 5} \frac{x^2 - 25}{x - 5}$.
+  format: numeric
+  answer: 10
+  tolerance: 0.001
+  reference_answer: For $x \ne 5$ the quotient is $\frac{(x - 5)(x + 5)}{x - 5} = x + 5$, which approaches 10.
+- key: apply-limit-quotient
+  concept: limit
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: Evaluate $\lim_{h \to 0} \frac{(3 + h)^2 - 9}{h}$.
+  format: numeric
+  answer: 6
+  tolerance: 0.001
+  reference_answer: $\frac{(3 + h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h$ for $h \ne 0$, which approaches 6.
+- key: connect-velocity-limit
+  concept: limit
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  difficulty: 3
+  prompt: An object's position is $s(t) = 3t^2$ metres after $t$ seconds. Write its instantaneous velocity at $t
+    = 2$ as a limit of average velocities, then evaluate that limit.
+  format: numeric
+  answer: 12
+  tolerance: 0.001
+  unit: metres per second
+  reference_answer: $\lim_{h \to 0} \frac{3(2 + h)^2 - 12}{h} = \lim_{h \to 0} \frac{12h + 3h^2}{h} = \lim_{h \to
+    0} (12 + 3h) = 12$.
+- key: limit-do-1
+  concept: limit
+  kind: check
+  dimension: application
+  format: order
+  prompt: Find $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$. Put the steps in order.
+  items:
+  - Notice that putting in $x = 3$ gives $\frac{0}{0}$
+  - 'Factor the top: $\frac{(x - 3)(x + 3)}{x - 3}$'
+  - Cancel $x - 3$, which is allowed because $x \neq 3$
+  - Let $x$ approach 3 in $x + 3$
+  - The limit is 6
+  reference_answer: A result of 0/0 does not mean that there is no limit. It means that you need to look more closely.
+  difficulty: 2
+- key: limit-do-2
+  concept: limit
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A graph has a hole at $(2, 5)$ and a separate dot at $(2, 1)$.
+  text: The value $f(2)$ is {{1}}. The limit as $x \to 2$ is {{5}}. The limit looks at the points {{near}} $x =
+    2$.
+  decoys:
+  - '2'
+  - exactly at
+  - far from
+  reference_answer: The limit follows the curve towards the hole. The dot does not affect it.
+  difficulty: 2
+- key: limit-solve-3
+  concept: limit
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: Find the wrong line in this working for $\lim_{x \to 1} \frac{x^2 - 1}{x - 1}$, and fix it.
+  lines:
+  - At $x = 1$ the fraction is $\frac{0}{0}$
+  - So the limit does not exist
+  - The fraction equals $x + 1$ when $x \neq 1$
+  - As $x \to 1$, this approaches 2
+  wrong: 1
+  fix: So simplify the fraction first
+  decoys:
+  - So the limit is 0
+  - So the limit is 1
+  reference_answer: 0/0 at the point says nothing about the values nearby, and here they approach 2.
+  difficulty: 2
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -561,3 +517,16 @@ A bungee jumper dives from a tower at time $t=0\text{.}$ Her height $s$ in feet 
 -   (b) Use computing technology to estimate the value of the limit as $h \to 0$ of the quantity you found in (a).
     
 -   (c) What is the meaning of the value of the limit in (b)? What are its units?
+
+## The idea of a limit {#short-limit}
+<!-- locator: §1.2.2 -->
+<!-- concept: limit -->
+<!-- short -->
+
+A **limit** asks: as $x$ gets close to $a$, what does $f(x)$ get close to?
+
+It does not matter what happens *at* $a$. The function may have a hole there, or a different value.
+
+Look at $f(x) = \frac{x^2 - 4}{x - 2}$. At $x = 2$ it is $\frac{0}{0}$, which means nothing. But near 2 it gives 3.9, 3.99, 4.01, 4.1.
+
+So $\lim_{x \to 2} f(x) = 4$. Algebra agrees: for $x \neq 2$ the fraction simplifies to $x + 2$.

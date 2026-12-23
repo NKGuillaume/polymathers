@@ -32,25 +32,29 @@ export default async function PathwaysPage() {
     })
     .filter((p) => p.total > 0); // a pathway with no published lessons has nothing to study
 
+  const groups = Map.groupBy(rows, (p) => p.subject ?? "Your own");
+
   return (
     <div className="max-w-(--measure) px-4 py-12 md:px-12">
       <h1 className="text-lesson-title-sm md:text-lesson-title">Pathways</h1>
       {rows.length === 0 ? (
         <p className="mt-3 text-text-2">No pathways yet.</p>
       ) : (
-        <ul className="mt-8 border-t border-line">
-          {rows.map((p) => (
-            <li key={p.id} className="border-b border-line">
-              <Link href={`/pathways/${p.slug}`} className="grid min-h-11 gap-1 rounded-ui px-2 py-4 hover:bg-surface-2">
-                <span className="text-title">{p.title}</span>
-                <span className="text-small text-text-2 tabular-nums">
-                  {p.subject && `${p.subject} · `}
-                  {enrolled.has(p.id) ? `${p.done} of ${p.total} lessons` : `${p.total} lessons`}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([subject, list]) => (
+          <section key={subject} className="mt-10">
+            <h2 className="text-heading">{subject}</h2>
+            <ul className="mt-3 border-t border-line">
+              {list.map((p) => (
+                <li key={p.id} className="border-b border-line">
+                  <Link href={`/pathways/${p.slug}`} className="grid min-h-11 gap-1 rounded-ui px-2 py-3 hover:bg-surface-2">
+                    <span className="font-semibold">{p.title}</span>
+                    <span className="text-small text-text-2 tabular-nums">{enrolled.has(p.id) ? `${p.done} of ${p.total} lessons` : `${p.total} lessons`}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       )}
     </div>
   );

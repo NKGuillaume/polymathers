@@ -74,3 +74,459 @@
     and smaller terms.
   prereqs:
   - binary-search
+- slug: tables-and-rows
+  name: Tables, rows and types
+  definition: A table holds one kind of thing. Each row is one of them, and each column is one fact about it, with
+    a type.
+  prereqs: []
+- slug: primary-and-foreign-keys
+  name: Primary and foreign keys
+  definition: A primary key identifies one row and never repeats. A foreign key holds the primary key of a row in
+    another table.
+  prereqs:
+  - tables-and-rows
+- slug: select-and-where
+  name: SELECT and WHERE
+  definition: SELECT names the columns you want, FROM names the table, and WHERE keeps only the rows for which a
+    condition is true.
+  prereqs:
+  - tables-and-rows
+- slug: null-values
+  name: 'NULL'
+  definition: NULL marks a missing value. A comparison with it is neither true nor false, so you test for it with
+    IS NULL.
+  prereqs:
+  - select-and-where
+- slug: aggregate-functions
+  name: Counting and adding up
+  definition: COUNT, SUM, AVG, MIN and MAX turn many rows into one value. Apart from COUNT(*), they skip NULL.
+  prereqs:
+  - select-and-where
+  - null-values
+- slug: group-by-having
+  name: GROUP BY and HAVING
+  definition: GROUP BY makes one result row per group. WHERE filters rows before the grouping, and HAVING filters
+    the groups after it.
+  prereqs:
+  - aggregate-functions
+- slug: inner-joins
+  name: Inner joins
+  definition: A join puts rows of two tables side by side where a condition holds. An inner join drops rows without
+    a partner.
+  prereqs:
+  - primary-and-foreign-keys
+  - select-and-where
+- slug: outer-joins
+  name: Outer joins
+  definition: A left join keeps every row of the left table. Where there is no partner, the columns of the right
+    table are NULL.
+  prereqs:
+  - inner-joins
+  - null-values
+  - group-by-having
+- slug: subqueries
+  name: Subqueries
+  definition: A query inside another one. Its result is used as a value, as a list, or as a table.
+  prereqs:
+  - inner-joins
+  - aggregate-functions
+- slug: table-constraints
+  name: Constraints
+  definition: Rules stored with the table, such as NOT NULL, UNIQUE and CHECK. The database refuses any change that
+    breaks one.
+  prereqs:
+  - primary-and-foreign-keys
+  - null-values
+- slug: query-plans
+  name: Query plans
+  definition: The steps that the database has chosen to answer a query. The plan shows whether it reads a whole
+    table or uses an index.
+  prereqs:
+  - inner-joins
+  - big-o
+- slug: sql-injection
+  name: SQL injection
+  definition: An attack in which input from a user becomes part of the SQL. Placeholders prevent it, since they
+    keep code and data apart.
+  prereqs:
+  - select-and-where
+- slug: urls
+  name: URLs
+  definition: The address of something on the web. It says how to reach it, on which host, and which path to ask
+    for.
+  prereqs: []
+- slug: domain-name-system
+  name: DNS
+  definition: The system that turns a name such as example.com into the number (IP address) of a computer. Answers
+    are kept for a while.
+  prereqs:
+  - urls
+- slug: http-requests
+  name: HTTP requests
+  definition: 'The message that a browser sends to a server: a method such as GET, a path, headers, and sometimes
+    a body.'
+  prereqs:
+  - urls
+- slug: http-responses
+  name: HTTP responses and status codes
+  definition: 'The server''s answer: a status code that says how it went, headers about the content, and the content
+    itself.'
+  prereqs:
+  - http-requests
+- slug: html-structure
+  name: HTML
+  definition: The language for the content and structure of a page. Elements say what each part is, and can lie
+    inside each other.
+  prereqs: []
+- slug: css-rules
+  name: CSS
+  definition: The language for the look of a page. A rule picks elements with a selector and sets properties. If
+    rules conflict, the more specific one wins.
+  prereqs:
+  - html-structure
+- slug: dom-manipulation
+  name: The DOM
+  definition: The page as a tree of objects in the browser's memory. JavaScript reads and changes it, and the screen
+    follows.
+  prereqs:
+  - html-structure
+  - functions
+- slug: event-listeners
+  name: Events
+  definition: Telling the browser to run a function when something happens, such as a click. The function is not
+    run before that.
+  prereqs:
+  - dom-manipulation
+- slug: web-apis-and-json
+  name: Web APIs and JSON
+  definition: 'A web API answers programs with data rather than pages, mostly as JSON: text made of objects, lists,
+    strings and numbers.'
+  prereqs:
+  - http-responses
+  - dictionaries
+- slug: async-fetch
+  name: Fetching data
+  definition: Asking a server for data without freezing the page. The code waits for a promise, and has to check
+    that the answer is a success.
+  prereqs:
+  - web-apis-and-json
+  - event-listeners
+- slug: cookies-and-sessions
+  name: Cookies and sessions
+  definition: HTTP forgets each request. A cookie is a small value that the browser sends back every time, so that
+    the server can recognise you.
+  prereqs:
+  - http-responses
+- slug: cross-site-scripting
+  name: Cross-site scripting
+  definition: An attack in which text from a user is run as code in other people's browsers. The cure is to treat
+    such text as text.
+  prereqs:
+  - dom-manipulation
+  - cookies-and-sessions
+- slug: contiguous-arrays
+  name: Arrays
+  definition: Items stored side by side in memory. Jumping to a position is instant, but inserting near the front
+    moves everything behind it.
+  prereqs:
+  - lists-and-aliasing
+  - big-o
+- slug: linked-lists
+  name: Linked lists
+  definition: A chain of nodes, each holding a value and a reference to the next. Joining a node is cheap once you
+    are there, but getting there means walking.
+  prereqs:
+  - contiguous-arrays
+- slug: stacks
+  name: Stacks
+  definition: A structure where the last item in is the first one out. You only touch the top.
+  prereqs:
+  - contiguous-arrays
+  - call-stack
+- slug: queues
+  name: Queues
+  definition: A structure where the first item in is the first one out. You add at one end and take from the other.
+  prereqs:
+  - stacks
+  - linked-lists
+- slug: hash-tables
+  name: Hash tables
+  definition: A table that computes from the key where to look, so that a lookup does not have to search all the
+    entries.
+  prereqs:
+  - dictionaries
+  - contiguous-arrays
+- slug: hash-collisions
+  name: Collisions and resizing
+  definition: Two keys can land in the same slot. A table handles this by keeping both and by growing before it
+    gets too full.
+  prereqs:
+  - hash-tables
+  - linked-lists
+- slug: binary-search-trees
+  name: Binary search trees
+  definition: A tree where smaller keys go left and larger keys go right, so each step down can rule out a whole
+    branch.
+  prereqs:
+  - binary-search
+  - linked-lists
+  - base-case
+- slug: heaps
+  name: Heaps and priority queues
+  definition: A tree kept in an array where no parent is larger than its children, so the smallest item is always
+    at the top.
+  prereqs:
+  - binary-search-trees
+  - queues
+- slug: merge-sort
+  name: Merge sort
+  definition: Split the data in half, sort each half the same way, and merge the two sorted halves.
+  prereqs:
+  - base-case
+  - big-o
+- slug: breadth-first-search
+  name: Graphs and breadth-first search
+  definition: A graph is a set of points with links. Breadth-first search visits the points nearest the start first,
+    and never visits one twice.
+  prereqs:
+  - queues
+  - hash-tables
+- slug: greedy-algorithms
+  name: Greedy algorithms
+  definition: Taking the choice that looks best now and never going back. Fast, but only right for problems with
+    a suitable structure.
+  prereqs:
+  - merge-sort
+- slug: dynamic-programming
+  name: Dynamic programming
+  definition: Solving each smaller problem once, storing its answer, and building the full answer from the stored
+    ones.
+  prereqs:
+  - greedy-algorithms
+  - base-case
+  - dictionaries
+- slug: codes-from-bits
+  name: Codes made of bits
+  definition: A bit is a choice between two values. A code is an agreement on what each pattern of bits stands for.
+  prereqs: []
+- slug: binary-place-value
+  name: Binary numbers
+  definition: Numbers written with 0 and 1 only. Each place is worth twice as much as the place to its right.
+  prereqs:
+  - codes-from-bits
+- slug: character-encoding
+  name: Text as numbers
+  definition: Each character has an agreed number. An encoding such as UTF-8 says how that number becomes bytes.
+  prereqs:
+  - binary-place-value
+- slug: switch-logic
+  name: Logic with switches
+  definition: Switches in a row act as AND, switches side by side act as OR, and a switch that opens when pressed
+    acts as NOT.
+  prereqs:
+  - codes-from-bits
+- slug: logic-gate-circuits
+  name: Logic gates
+  definition: Small circuits with bits going in and one bit coming out. The output of one can be the input of the
+    next.
+  prereqs:
+  - switch-logic
+- slug: half-and-full-adders
+  name: Binary adders
+  definition: Gates that add one column of a binary sum. A full adder also takes in the carry from the column to
+    its right.
+  prereqs:
+  - logic-gate-circuits
+  - binary-place-value
+- slug: flip-flop-memory
+  name: Feedback and flip-flops
+  definition: When the output of a gate circuit returns to its input, the circuit can hold a bit. A flip-flop takes
+    in a new bit only at a clock edge.
+  prereqs:
+  - logic-gate-circuits
+- slug: clocked-counters
+  name: Clocks and counters
+  definition: A clock is a steady beat of 0 and 1. A chain of flip-flops that change on the beat counts in binary.
+  prereqs:
+  - flip-flop-memory
+  - binary-place-value
+- slug: memory-addressing
+  name: Addresses and RAM
+  definition: Memory is an array of numbered cells. The address says which cell, and the data is what the cell holds.
+  prereqs:
+  - flip-flop-memory
+  - binary-place-value
+- slug: fetch-execute-cycle
+  name: Fetch and execute
+  definition: 'A processor repeats one short routine: fetch the instruction at the program counter, work out what
+    it asks, and do it.'
+  prereqs:
+  - memory-addressing
+  - clocked-counters
+  - half-and-full-adders
+- slug: machine-code-and-assembly
+  name: Machine code and assembly
+  definition: Machine code is instructions as numbers. Assembly writes the same instructions with names, and an
+    assembler translates them.
+  prereqs:
+  - fetch-execute-cycle
+- slug: systems-and-languages
+  name: Operating systems and languages
+  definition: An operating system runs programs and shares the hardware between them. A higher language lets people
+    write ideas, and a translator produces the instructions.
+  prereqs:
+  - machine-code-and-assembly
+- slug: fixed-width-integers
+  name: Integers of fixed size
+  definition: An integer type with n bits has a smallest and a largest value. A result outside this range does not
+    fit, and that is overflow.
+  prereqs:
+  - types-and-expressions
+- slug: floating-point-rounding
+  name: Floating-point rounding
+  definition: A float keeps a fixed number of significant bits. A result that falls between two floats is rounded,
+    normally to the nearest one.
+  prereqs:
+  - fixed-width-integers
+- slug: registers-and-stack-frames
+  name: Registers and stack frames
+  definition: Registers are the few storage places inside the processor. A stack frame is the piece of memory that
+    one function call uses for what does not fit there, and for the way back.
+  prereqs:
+  - call-stack
+  - fixed-width-integers
+- slug: buffer-overflows
+  name: Buffer overflows
+  definition: Writing past the end of an array, into memory that belongs to something else. Checked bounds prevent
+    it.
+  prereqs:
+  - registers-and-stack-frames
+  - contiguous-arrays
+- slug: symbol-linking
+  name: Linking
+  definition: Joining separately compiled files into one program, by matching each name that is used with the one
+    place that defines it.
+  prereqs:
+  - functions
+- slug: instruction-pipelining
+  name: Pipelining
+  definition: The processor starts new instructions before earlier ones are finished. Steps that depend on each
+    other, and wrongly guessed branches, hold it up.
+  prereqs:
+  - registers-and-stack-frames
+  - loops
+- slug: memory-locality
+  name: Locality
+  definition: Programs run faster if they use the same data again soon, or data that lies close by, because fast
+    memory is small.
+  prereqs:
+  - contiguous-arrays
+  - big-o
+- slug: cache-lines
+  name: Cache lines
+  definition: The processor's cache copies memory in small blocks of fixed size, often 64 bytes. One slow access
+    brings in the neighbours as well.
+  prereqs:
+  - memory-locality
+  - caching
+- slug: processes-and-signals
+  name: Processes and signals
+  definition: A process is a running program with its own state. Interrupts, faults and system calls hand control
+    to the kernel, and signals tell a process that something happened.
+  prereqs:
+  - call-stack
+- slug: virtual-memory
+  name: Virtual memory
+  definition: Each process uses its own addresses. The hardware and the kernel translate them, page by page, to
+    places in real memory.
+  prereqs:
+  - processes-and-signals
+  - cache-lines
+- slug: heap-allocation
+  name: Heap allocation
+  definition: Asking for blocks of memory while the program runs, and giving them back. The heap serves data that
+    must outlive one function call.
+  prereqs:
+  - virtual-memory
+  - linked-lists
+- slug: data-races
+  name: Threads and data races
+  definition: Threads of one process share memory. If two use the same data at once, at least one of them writes,
+    and nothing coordinates them, the result can be wrong.
+  prereqs:
+  - heap-allocation
+  - processes-and-signals
+- slug: algorithm-jobs
+  name: Four jobs for algorithms
+  definition: Most algorithms we meet put things in order, put them into classes, link them, or filter them.
+  prereqs: []
+- slug: rules-or-learning
+  name: Written rules and learned rules
+  definition: In some algorithms people wrote each rule. In others the rules were found in examples. They fail and
+    are explained in different ways.
+  prereqs:
+  - algorithm-jobs
+  - supervised-learning
+- slug: calibrated-reliance
+  name: Trusting a machine the right amount
+  definition: Following a machine when it is likely to be right, and not when it is likely to be wrong. Too much
+    and too little trust both cost something.
+  prereqs:
+  - rules-or-learning
+- slug: automation-irony
+  name: The irony of automation
+  definition: The more a machine does, the less practice people get, and the harder the moments that are left to
+    them.
+  prereqs:
+  - calibrated-reliance
+- slug: inferred-profiles
+  name: Profiles and inferred facts
+  definition: Facts that nobody told a system, but that it guesses from other data about a person and about people
+    like them.
+  prereqs:
+  - rules-or-learning
+  - correlation
+- slug: re-identification
+  name: Finding the person in anonymous data
+  definition: Data without names can still point to one person, once a few ordinary details are combined.
+  prereqs:
+  - inferred-profiles
+- slug: screening-errors
+  name: Two error rates in screening
+  definition: Sensitivity is the share of ill people who are found. Specificity is the share of healthy people who
+    are cleared. Screening needs both.
+  prereqs:
+  - bayes-rule
+  - precision-recall
+- slug: fairness-trade-offs
+  name: Fairness measures that conflict
+  definition: If an outcome is more common in one group than in another, an imperfect score cannot meet all the
+    usual tests of fairness at once.
+  prereqs:
+  - screening-errors
+  - dataset-bias
+- slug: predictive-feedback-loops
+  name: Predictions that feed themselves
+  definition: A prediction changes what people do, and this changes the data that the next prediction learns from.
+  prereqs:
+  - fairness-trade-offs
+- slug: popularity-cascades
+  name: Popularity, luck and taste
+  definition: When people see what others chose, early luck can grow into a hit. Popularity is then a poor measure
+    of quality.
+  prereqs:
+  - predictive-feedback-loops
+  - conformity
+- slug: human-machine-teams
+  name: People and machines as a team
+  definition: Dividing the work so that each side covers errors of the other, and checking that the team really
+    beats both.
+  prereqs:
+  - calibrated-reliance
+  - automation-irony
+- slug: contestable-decisions
+  name: Decisions you can challenge
+  definition: A decision is contestable if people learn of it, get a reason, and reach someone who is able to change
+    it.
+  prereqs:
+  - human-machine-teams

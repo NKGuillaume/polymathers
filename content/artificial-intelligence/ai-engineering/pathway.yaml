@@ -1,0 +1,8 @@
+slug: ai-engineering
+title: AI Engineering
+objectives:
+- Decide when to build on an existing model, and how far to adapt it
+- Evaluate open answers with checks, comparisons and your own test cases
+- Give a model the right context, tools and limits
+- Weigh fine-tuning, speed, cost and safety in a running system
+source: polymathers-ai-engineering

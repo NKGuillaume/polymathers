@@ -1,0 +1,8 @@
+slug: philosophy-of-software-design
+title: A Philosophy of Software Design
+objectives:
+- Recognise complexity by its symptoms, and name its causes
+- Judge a module by its interface as well as by its size
+- Hide information, separate layers and reduce special cases
+- Write names and comments that say what the code cannot
+source: polymathers-philosophy-of-software-design

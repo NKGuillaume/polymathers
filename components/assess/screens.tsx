@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
-import { Prose } from "@/components/lesson/Reading";
+import { Inline, Prose } from "@/components/lesson/Reading";
 import type { Status } from "@/lib/assess/engine";
-import type { Assessment, Turn } from "@/lib/assess/session";
+import type { Assessment, Question, Turn } from "@/lib/assess/session";
+import { isTask, type TaskData } from "@/lib/content/task";
+import type { QuestionView } from "./QuestionForm";
 import { Runner } from "./Runner";
 
 // the same order for one learner's session, a different one the next time
@@ -16,6 +18,33 @@ function order(seed: string): number {
 // an option that is one formula is set full size, so its fractions stay readable
 const full = (text: string) => text.replace(/^\$([^$]+)\$$/, "$\\displaystyle $1$$");
 
+const Label = ({ text, code }: { text: string; code?: boolean }) => (code ? <>{text}</> : <Inline markdown={text} />);
+
+/** A question ready to show: markdown rendered here, on the server. `seed` fixes the order of a choice's options. */
+export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "options" | "unit">, seed: string): QuestionView {
+  const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} />, options: [], task: null };
+  if (isTask(q.format)) {
+    const d = q.options as TaskData;
+    const label = (text: string) => <Label text={text} code={d.code} />;
+    return {
+      ...base,
+      format: "task",
+      task: {
+        format: q.format,
+        code: d.code,
+        parts: d.text?.split("{{}}").map(label),
+        lines: d.lines?.map(label),
+        bins: d.bins?.map((b) => <Label key={b} text={b} />),
+        bank: d.bank.map((t) => ({ key: t.key, label: label(t.text) })),
+      },
+    };
+  }
+  const options = ((q.options as { key: string; text: string }[] | null) ?? [])
+    .toSorted((x, y) => order(seed + q.slug + x.key) - order(seed + q.slug + y.key))
+    .map((o) => ({ key: o.key, label: <Prose markdown={full(o.text)} images={false} /> }));
+  return { ...base, format: q.format, options };
+}
+
 export function QuestionScreen({ a, turn, title, exitHref, doneHref }: { a: Assessment; turn: Turn; title: string; exitHref: string; doneHref: string }) {
   const { question: q, reason } = turn.next!;
   return (
@@ -24,17 +53,7 @@ export function QuestionScreen({ a, turn, title, exitHref, doneHref }: { a: Asse
       title={title}
       exitHref={exitHref}
       doneHref={doneHref}
-      question={{
-        slug: q.slug,
-        format: q.format,
-        reason,
-        unit: q.unit,
-        answered: turn.answered,
-        prompt: <Prose markdown={q.prompt} />,
-        options: (q.options ?? [])
-          .toSorted((x, y) => order(a.id + q.slug + x.key) - order(a.id + q.slug + y.key))
-          .map((o) => ({ key: o.key, label: <Prose markdown={full(o.text)} images={false} /> })),
-      }}
+      question={{ ...questionView(q, a.id), reason, answered: turn.answered }}
     />
   );
 }

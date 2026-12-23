@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { TaskData } from "@/lib/content/task";
 import type { Stage } from "@/lib/content/schema";
 import { nextItem, outcome, type EngineInput, type Item, type Outcome, type Reason } from "./engine";
 
@@ -9,7 +10,7 @@ export const REVIEW_MAX = 10;
 
 export type Assessment = { id: string; lesson_id: string | null; concepts: string[]; prior: Record<string, number>; started_at: string; finished_at: string | null; outcome: Outcome | null };
 export type Option = { key: string; text: string };
-export type Question = Item & { slug: string; prompt: string; options: Option[] | null; unit: string | null };
+export type Question = Item & { slug: string; prompt: string; options: Option[] | TaskData | null; unit: string | null };
 export type Turn = { answered: number; next: { question: Question; reason: Reason } | null; outcome: Outcome };
 
 const COLS = "id, lesson_id, concepts, prior, started_at, finished_at, outcome";

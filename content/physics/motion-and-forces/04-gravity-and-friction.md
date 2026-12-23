@@ -8,22 +8,6 @@ concepts:
 - weight-and-mass
 - friction
 exercises:
-- key: weight-and-mass-explain
-  concept: weight-and-mass
-  kind: check
-  dimension: comprehension
-  prompt: Without air, a heavy ball and a light ball dropped together land together. Explain why, although gravity
-    pulls harder on the heavy one.
-  rubric:
-  - criterion: Two effects
-    weight: 0.5
-    description: Says greater force comes with greater mass or inertia
-  - criterion: Cancelling
-    weight: 0.5
-    description: Says the acceleration is therefore the same, g
-  reference_answer: The heavy ball is pulled with a larger force, but it also has proportionally more mass to accelerate.
-    Acceleration is force divided by mass, mg/m = g, so the mass cancels and both accelerate equally.
-  difficulty: 2
 - key: weight-and-mass-recall-1
   concept: weight-and-mass
   kind: end_check
@@ -85,22 +69,6 @@ exercises:
     note: The pull is not equal. The accelerations are.
   reference_answer: Forces of 49 N and 9.8 N act on masses of 5 kg and 1 kg. Each gives 9.8 m/s².
   difficulty: 3
-- key: friction-explain
-  concept: friction
-  kind: check
-  dimension: comprehension
-  prompt: You push a parked car with 200 N and it does not move. How large is the friction on it, and how do you
-    know?
-  rubric:
-  - criterion: Size
-    weight: 0.5
-    description: Says friction equals the push, 200 N
-  - criterion: Reason
-    weight: 0.5
-    description: Says the net force is zero, or that static friction adjusts up to a limit
-  reference_answer: It is 200 N, in the opposite direction. The car is at rest and stays at rest, so the net force
-    is zero and friction must match the push. Static friction adjusts to the push until it reaches its maximum.
-  difficulty: 2
 - key: friction-recall-1
   concept: friction
   kind: end_check
@@ -178,6 +146,93 @@ exercises:
   reference_answer: The book would slip backwards relative to the seat. Static friction opposes that slip, so it
     acts forward and gives the book its acceleration.
   difficulty: 3
+- key: weight-and-mass-do-1
+  concept: weight-and-mass
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Mass or weight?
+  groups:
+    Mass:
+    - Measured in kilograms
+    - The same on Earth and on the Moon
+    Weight:
+    - Measured in newtons
+    - Smaller on the Moon than on Earth
+  reference_answer: Mass is how much stuff there is. Weight is how hard gravity pulls on it.
+  difficulty: 2
+- key: weight-and-mass-do-2
+  concept: weight-and-mass
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A 6 kg bowling ball is taken to the Moon. On Earth, gravity pulls with about 10 N on each kilogram.
+  text: On Earth it weighs about {{60 N}}. On the Moon its mass is {{6 kg}} and its weight is {{less}}.
+  decoys:
+  - 1 kg
+  - 6 N
+  - more
+  reference_answer: The stuff in the ball does not change. The pull on it does.
+  difficulty: 2
+- key: weight-and-mass-solve-3
+  concept: weight-and-mass
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Put these in order, from the smallest weight to the largest. Gravity is about 1.6 N/kg on the Moon, 3.7
+    N/kg on Mars and 10 N/kg on Earth.
+  items:
+  - 10 kg on the Moon
+  - 10 kg on Mars
+  - 5 kg on Earth
+  - 10 kg on Earth
+  reference_answer: The weights are 16 N, 37 N, 50 N and 100 N. Multiply the mass by the local pull.
+  difficulty: 2
+- key: friction-do-1
+  concept: friction
+  kind: check
+  dimension: application
+  format: order
+  prompt: You push a heavy sofa harder and harder. Put what happens in order.
+  items:
+  - You push gently, and friction matches your push
+  - You push harder, and friction still matches it
+  - Your push passes the limit, and the sofa starts to slide
+  - It keeps sliding with less effort than it took to start
+  reference_answer: Friction on a still object adjusts itself up to a limit. Sliding friction is usually smaller
+    than that limit.
+  difficulty: 2
+- key: friction-do-2
+  concept: friction
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Does each change increase friction or reduce it?
+  groups:
+    Increases it:
+    - Putting a heavy box on the sofa
+    - Sliding on rubber instead of ice
+    Reduces it:
+    - Oiling the surface
+    - Lifting some of the weight
+  reference_answer: Friction depends mostly on the two surfaces and on how hard they are pressed together.
+  difficulty: 2
+- key: friction-solve-3
+  concept: friction
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: A crate stays still while you push with 80 N. The most friction it can have before it slides is 120 N.
+  text: The friction right now is {{80 N}}. The net force is {{0 N}}. To make it slide, push with more than {{120
+    N}}.
+  decoys:
+  - 40 N
+  - 200 N
+  reference_answer: A crate at rest has no net force, so friction exactly matches the push. 120 N is the limit,
+    not the present value.
+  difficulty: 2
 ---
 
 ## Heavy is not the same as massive {#weight-and-mass}

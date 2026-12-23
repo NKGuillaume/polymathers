@@ -55,14 +55,18 @@ On 2026-12-22 the owner asked for predefined lessons, difficulty levels and asse
 Rules every lesson follows:
 
 - Two ideas per lesson. Each idea is written three times (Simple, Standard, In depth), never generated during a session.
-- Per idea: one written practice question, at least two recall and two apply questions; per lesson, at least one question that connects ideas.
+- Per idea: two hands-on tasks inside the lesson (fill in the gaps, find and fix the mistake, put in order, sort), at least two recall and two apply questions. No essay boxes (owner, 2026-12-22); per lesson, at least one question that connects ideas.
 - Each wrong option is a real misconception with its own explanation. The right option is not reliably the longest.
 - Contested findings are reported as contested (for example the actor-observer asymmetry, the Stanford prison study, infant object permanence).
 - No text is copied. Sources are linked under "Go deeper". The lessons are released under CC BY-SA 4.0, and the page says they were drafted with AI.
 
 **These are drafts written by Claude and no subject expert has read them. They are not published to the remote project until the owner approves.** Numbers were checked by computation and links by request; the facts were checked against sources only in part.
 
-Mathematics has no Simple or In depth versions yet.
+The lessons from Active Calculus have no Simple or In depth versions yet.
+
+## Book pathways (2026-12-22)
+
+The owner asked for one pathway per book and per concept. The list, the status of each and the rules are in `curriculum.md`. Built first: `how-to-prove-it` (8 lessons, 16 ideas), `data-intensive-applications` (8, 16; now 12, 24, after a check against the table of contents) and `meditations` (5, 10). Then `pragmatic-programmer`, `philosophy-of-software-design` and `the-republic` (6 lessons and 12 ideas each). General pathways, 6 lessons and 12 ideas each: `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works`, `system-design`, `algebra` and `probability-and-statistics`. They follow the rules above. They are also AI-written drafts that no subject expert has read.
 
 ## Pending owner review (Task 8 drafts)
 

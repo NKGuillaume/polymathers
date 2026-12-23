@@ -8,23 +8,6 @@ concepts:
 - heuristics
 - confirmation-bias
 exercises:
-- key: heuristics-explain
-  concept: heuristics
-  kind: check
-  dimension: comprehension
-  prompt: After news of a plane crash, many people drive instead of flying. Explain this choice using the idea of
-    a heuristic, and say why it may be a mistake.
-  rubric:
-  - criterion: Availability
-    weight: 0.5
-    description: Says the crash seems likely because it comes to mind easily
-  - criterion: Actual risk
-    weight: 0.5
-    description: Says the real or base rate risk of driving is higher
-  reference_answer: It is the availability heuristic. The crash is vivid and recent, so it comes to mind easily
-    and feels likely. In fact, flying is far safer per kilometre than driving, so switching to the car raises the
-    risk.
-  difficulty: 2
 - key: heuristics-recall-1
   concept: heuristics
   kind: end_check
@@ -87,23 +70,6 @@ exercises:
     note: That is about resemblance to a type.
   reference_answer: The first number sets a starting point, and people adjust away from it too little.
   difficulty: 3
-- key: confirmation-bias-explain
-  concept: confirmation-bias
-  kind: check
-  dimension: comprehension
-  prompt: You believe that a new diet gives you more energy. Describe how confirmation bias might mislead you, and
-    one way to guard against it.
-  rubric:
-  - criterion: Bias
-    weight: 0.5
-    description: Describes noticing or remembering only what fits the belief
-  - criterion: Guard
-    weight: 0.5
-    description: Gives a method that could reveal evidence against the belief
-  reference_answer: I would notice and remember energetic days and explain away the tired ones. To guard against
-    this, I could decide in advance what would count against the diet and record my energy every day, including
-    the days before starting, so that the misses are counted as well.
-  difficulty: 2
 - key: confirmation-bias-recall-1
   concept: confirmation-bias
   kind: end_check
@@ -189,6 +155,101 @@ exercises:
     note: The base rate says that the illness is rare, and so points the other way.
   reference_answer: One bias often hands over to another. Asking "what else could this be?" interrupts both.
   difficulty: 3
+- key: heuristics-do-1
+  concept: heuristics
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: 'Sharks or falling out of bed: which kills more people? Complete what the mind does.'
+  text: 'The hard question is "how {{common}} is it?" The mind swaps it for an easy one: "how easily can I {{think}}
+    of one?" Sharks win, because they make the {{news}}.'
+  decoys:
+  - painful
+  - dream
+  - rules
+  reference_answer: This shortcut is called the availability heuristic.
+  difficulty: 2
+- key: heuristics-do-2
+  concept: heuristics
+  kind: check
+  dimension: application
+  format: sort
+  prompt: When is a mental shortcut good enough, and when should you slow down and count?
+  groups:
+    Good enough:
+    - Choosing a sandwich
+    - Guessing which queue is shorter
+    Slow down:
+    - Judging how risky a treatment is
+    - Deciding whether flying is safe
+  reference_answer: Shortcuts are fast and usually fine. Slow down when it matters and when vivid stories could
+    mislead you.
+  difficulty: 2
+- key: heuristics-solve-3
+  concept: heuristics
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One step in this reasoning is a mistake. Find it and fix it.
+  lines:
+  - I saw three news stories about plane crashes this month.
+  - So flying has become very dangerous.
+  - I should look up how many flights land safely.
+  wrong: 1
+  fix: So plane crashes are in the news a lot.
+  decoys:
+  - So driving is safer than flying.
+  - So I should watch more news.
+  reference_answer: News shows what is unusual. What is easy to recall is not always what is common.
+  difficulty: 2
+- key: confirmation-bias-do-1
+  concept: confirmation-bias
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You believe that a colleague is rude. Which would only confirm it, and which would test it?
+  groups:
+    Only confirms:
+    - Remembering each time they were short with you
+    - Asking someone who dislikes them
+    Tests it:
+    - Noting every meeting, good and bad
+    - Looking for times they were kind
+  reference_answer: A real test is one that could prove you wrong.
+  difficulty: 2
+- key: confirmation-bias-do-2
+  concept: confirmation-bias
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the slide into confirmation bias in order.
+  items:
+  - You hear that someone is rude
+  - You notice the times that fit
+  - The times that do not fit slip by
+  - You become surer than the evidence allows
+  reference_answer: Nobody decides to be unfair. The mind collects what fits.
+  difficulty: 2
+- key: confirmation-bias-solve-3
+  concept: confirmation-bias
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A team checks its new idea. Find the step that shows bias, and fix it.
+  lines:
+  - We think customers will love the new design.
+  - We asked five customers who had already praised it.
+  - We wrote down every answer.
+  - Then we decided what to do.
+  wrong: 1
+  fix: We asked twenty customers chosen at random.
+  decoys:
+  - We asked the designers.
+  - We asked five customers who had already praised it, twice.
+  reference_answer: Asking only fans can only give you good news. Look where you might find that you are wrong.
+  difficulty: 2
 ---
 
 ## Fast answers {#heuristics}

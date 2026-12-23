@@ -25,8 +25,16 @@ The text lessons use, with its license and attribution: a book, or Polymathers' 
 _Avoid_: Reference, material, resource
 
 **Exercise**:
-A question about one concept, graded by a fixed rule (one right option or number) or against a rubric.
+A question about one concept, graded by a fixed rule (one right option, number or arrangement) or against a rubric.
 _Avoid_: Question, problem, quiz item
+
+**Task**:
+A hands-on exercise: fill in the gaps, find and fix the mistake, put in order, or sort. Tasks inside a lesson are practice and count as recall at most.
+_Avoid_: Game, widget, activity
+
+**Companion pathway**:
+A pathway of original lessons on the ideas a named book teaches. It is independent of the book's author and does not replace the book.
+_Avoid_: Summary, book notes
 
 **Explanation level**:
 One of three written versions of the same idea: Simple, Standard or In depth. The learner's record picks the first one shown; the learner can change it.
@@ -39,6 +47,10 @@ _Avoid_: Quiz, final test, end-of-lesson check
 **Review**:
 An adaptive session on ideas whose memory is fading, across every subject.
 _Avoid_: Revision, flashcards
+
+**Endless practice**:
+A feed of random rule-graded exercises from lessons the learner has started, with recall exercises only from lessons they have finished. Nothing in it is saved, so it never changes mastery or reviews.
+_Avoid_: Quiz, drill, review
 
 ## Learner knowledge
 

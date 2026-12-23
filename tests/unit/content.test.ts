@@ -43,7 +43,7 @@ describe("loadContent", () => {
     expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages"]);
     expect(t.lessons[0].sections.map((s) => s.key)).toEqual(["sequence", "adding"]);
     expect(t.lessons[0].sections[0].locator).toBe("Ch 1 §1.1");
-    expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "end_check", "end_check", "end_check", "end_check"]);
+    expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "check", "check", "check", "end_check", "end_check", "end_check", "end_check"]);
     expect(t.lessons[1].sections[0]).toMatchObject({
       concept: "series",
       markdown: "The mean is the sum divided by the count.",

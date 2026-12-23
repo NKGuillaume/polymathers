@@ -8,22 +8,6 @@ concepts:
 - next-token-prediction
 - attention
 exercises:
-- key: next-token-prediction-explain
-  concept: next-token-prediction
-  kind: check
-  dimension: comprehension
-  prompt: Describe how a language model writes a sentence, from the first token to the last.
-  rubric:
-  - criterion: Prediction
-    weight: 0.5
-    description: Says it gives probabilities for the next token from the text so far
-  - criterion: Repetition
-    weight: 0.5
-    description: Says one is chosen, added, and the process repeats
-  reference_answer: It takes the text so far, split into tokens, and gives each possible next token a probability.
-    It chooses one, for example by sampling, adds it to the text, and repeats with the longer text until it produces
-    an end marker or reaches a limit.
-  difficulty: 2
 - key: next-token-prediction-recall-1
   concept: next-token-prediction
   kind: end_check
@@ -89,23 +73,6 @@ exercises:
     note: Temperature only changes how the next token is picked from the probabilities.
   reference_answer: Use low values for consistency, and higher ones for brainstorming.
   difficulty: 3
-- key: attention-explain
-  concept: attention
-  kind: check
-  dimension: comprehension
-  prompt: What problem does attention solve in understanding a sentence such as "The cat that chased the mice was
-    tired"?
-  rubric:
-  - criterion: Distant links
-    weight: 0.5
-    description: Says words that belong together may be far apart
-  - criterion: Mechanism
-    weight: 0.5
-    description: Says attention weights the relevant words wherever they are
-  reference_answer: To see that "was tired" goes with "cat" and not with the nearer word "mice", the model has to
-    link words that are far apart. Attention lets each token draw directly on whichever tokens matter most to it,
-    however far away they are.
-  difficulty: 2
 - key: attention-recall-1
   concept: attention
   kind: end_check
@@ -180,6 +147,93 @@ exercises:
   reference_answer: Being in the context does not ensure that a passage is used. Quoting the relevant page in your
     question helps.
   difficulty: 3
+- key: next-token-prediction-do-1
+  concept: next-token-prediction
+  kind: check
+  dimension: application
+  format: order
+  prompt: A language model writes a sentence. Put the loop in order.
+  items:
+  - Read all the text so far
+  - Give every possible next piece a probability
+  - Pick one piece
+  - Add it to the text and start again
+  reference_answer: The model writes one piece at a time, and each new piece becomes part of what it reads next.
+  difficulty: 2
+- key: next-token-prediction-do-2
+  concept: next-token-prediction
+  kind: check
+  dimension: application
+  format: order
+  prompt: '"I take my coffee with milk and..." Put these endings in order, from the most likely to the least likely.'
+  items:
+  - sugar
+  - honey
+  - gravel
+  reference_answer: The model has no taste for coffee. It has seen which words tend to follow.
+  difficulty: 2
+- key: next-token-prediction-solve-3
+  concept: next-token-prediction
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line in this description of a language model is wrong. Find it and fix it.
+  lines:
+  - It was trained on a huge amount of text.
+  - It predicts what is likely to come next.
+  - It looks up each answer in a store of checked facts.
+  - The same question can get different answers.
+  wrong: 2
+  fix: It produces likely text, which may or may not be true.
+  decoys:
+  - It copies each answer from one web page.
+  - It asks a person when it is unsure.
+  reference_answer: On its own, a model has learned patterns, not a table of facts. Some products add a search tool,
+    but that is an extra part.
+  difficulty: 2
+- key: attention-do-1
+  concept: attention
+  kind: check
+  dimension: application
+  format: sort
+  prompt: What does "it" mean in each sentence?
+  groups:
+    The trophy:
+    - The trophy did not fit in the suitcase because it was too big
+    The suitcase:
+    - The trophy did not fit in the suitcase because it was too small
+  reference_answer: One word at the end changes the answer. To understand "it", you have to look at the other words.
+  difficulty: 2
+- key: attention-do-2
+  concept: attention
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the idea of attention.
+  text: For each word, the model works out how much every {{other word}} matters to it. Then it {{mixes in}} information,
+    mostly from the {{important}} ones.
+  decoys:
+  - letter
+  - deletes
+  - nearest
+  reference_answer: The words that matter most may be far away in the text, not just next door.
+  difficulty: 2
+- key: attention-solve-3
+  concept: attention
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: '"The cat that chased the dogs was tired." To work out who was tired, order these words from the most
+    helpful to the least helpful.'
+  items:
+  - cat
+  - dogs
+  - The
+  reference_answer: '"Was tired" belongs to the cat, even though "dogs" is closer. Attention can reach over the
+    nearer word.'
+  difficulty: 2
 ---
 
 ## One piece at a time {#next-token-prediction}

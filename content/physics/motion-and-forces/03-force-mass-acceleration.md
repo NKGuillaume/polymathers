@@ -8,22 +8,6 @@ concepts:
 - newtons-second-law
 - action-reaction
 exercises:
-- key: newtons-second-law-explain
-  concept: newtons-second-law
-  kind: check
-  dimension: comprehension
-  prompt: The same net force acts on an empty lorry and on a fully loaded one. What differs, and why?
-  rubric:
-  - criterion: Effect
-    weight: 0.5
-    description: Says the loaded one accelerates less
-  - criterion: Reason
-    weight: 0.5
-    description: Uses a = F/m or says greater mass resists change more
-  reference_answer: The loaded lorry accelerates less. By Newton's second law acceleration is net force divided
-    by mass, so with the same force, the greater mass has the smaller acceleration, and its velocity changes more
-    slowly.
-  difficulty: 2
 - key: newtons-second-law-recall-1
   concept: newtons-second-law
   kind: end_check
@@ -81,23 +65,6 @@ exercises:
   unit: N
   reference_answer: The acceleration is 20 / 0.01 = 2,000 m/s². The force is 0.5 × 2,000 = 1,000 N.
   difficulty: 3
-- key: action-reaction-explain
-  concept: action-reaction
-  kind: check
-  dimension: comprehension
-  prompt: A lorry and a small car collide. Compare the forces they exert on each other, and explain why the car's
-    passengers are usually hurt more.
-  rubric:
-  - criterion: Equal forces
-    weight: 0.5
-    description: Says the forces are equal and opposite
-  - criterion: Different effect
-    weight: 0.5
-    description: Says the smaller mass has the larger acceleration
-  reference_answer: The forces are equal in size and opposite in direction, by Newton's third law. The car has much
-    less mass, so the same size of force gives it a much greater acceleration. Its passengers therefore undergo
-    a larger and quicker change in velocity.
-  difficulty: 2
 - key: action-reaction-recall-1
   concept: action-reaction
   kind: end_check
@@ -177,6 +144,99 @@ exercises:
   reference_answer: The scales show how hard they push you, which by the third law is how hard you push them. To
     accelerate upwards, their push must exceed your weight.
   difficulty: 3
+- key: newtons-second-law-do-1
+  concept: newtons-second-law
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A push of 10 N acts on a 2 kg trolley.
+  text: Acceleration is {{force}} divided by {{mass}}. So a = 10 ÷ 2 = {{5 m/s²}}.
+  decoys:
+  - 20 m/s²
+  - speed
+  - weight
+  reference_answer: The same force on 10 kg would give only 1 m/s².
+  difficulty: 2
+- key: newtons-second-law-do-2
+  concept: newtons-second-law
+  kind: check
+  dimension: application
+  format: order
+  prompt: The same push acts on four trolleys. Put them in order, from the smallest acceleration to the biggest.
+  items:
+  - A full trolley, 40 kg
+  - A half-full trolley, 20 kg
+  - An empty trolley, 10 kg
+  - A toy trolley, 1 kg
+  reference_answer: More mass means less acceleration for the same force.
+  difficulty: 2
+- key: newtons-second-law-solve-3
+  concept: newtons-second-law
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A 4 kg box is pushed with 30 N against 10 N of friction. Find the wrong line and fix it.
+  lines:
+  - Push = 30 N
+  - Friction = 10 N, the other way
+  - Net force = 40 N
+  - a = net force ÷ mass, with mass 4 kg
+  wrong: 2
+  fix: Net force = 20 N
+  decoys:
+  - Net force = 30 N
+  - Net force = 3 N
+  reference_answer: 'Friction acts against the push, so subtract: 30 − 10 = 20 N. Then a = 20 ÷ 4 = 5 m/s².'
+  difficulty: 2
+- key: action-reaction-do-1
+  concept: action-reaction
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Find the partner of each force. What does the other half of the pair act on?
+  groups:
+    Acts on you:
+    - You push a wall
+    - Your foot pushes the ground
+    Acts on the rocket:
+    - The rocket pushes gas backwards
+  reference_answer: The partner force always acts on whatever did the pushing.
+  difficulty: 2
+- key: action-reaction-do-2
+  concept: action-reaction
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the law.
+  text: When A pushes B, B pushes A {{equally hard}} in the {{opposite}} direction. The two forces act on {{different}}
+    objects, so they do not cancel out.
+  decoys:
+  - a little less
+  - same
+  - heavier
+  reference_answer: Forces cancel only when they act on the same object.
+  difficulty: 2
+- key: action-reaction-solve-3
+  concept: action-reaction
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A lorry hits a small car. Find the wrong line and fix it.
+  lines:
+  - The lorry pushes the car.
+  - The car pushes the lorry.
+  - The lorry pushes harder, because it is heavier.
+  - The car's motion changes more, because it has less mass.
+  wrong: 2
+  fix: Both pushes are equally strong.
+  decoys:
+  - The car pushes harder, because it is damaged more.
+  - Only the lorry pushes.
+  reference_answer: The forces are equal. The effects differ, because the same force gives a smaller mass a bigger
+    acceleration.
+  difficulty: 2
 ---
 
 ## How much does it change? {#newtons-second-law}

@@ -114,6 +114,12 @@ export default async function TodayPage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-3 px-2 text-small text-text-2">
+                <Link href="/practice" className="inline-flex min-h-11 items-center font-semibold text-text underline">
+                  Endless practice
+                </Link>
+                <p>Random questions from lessons you have started.</p>
+              </div>
             </section>
           )}
           {others.length > 0 && (

@@ -3,6 +3,7 @@ import { aiProvider } from "@/lib/ai/provider";
 import { chunkSection } from "./chunk";
 import { IN_BATCH, readAll, readIn } from "./paginate";
 import type { ContentTree } from "./load";
+import { toTask } from "./task";
 import { exerciseSlug, stageOf, type Exercise } from "./schema";
 
 export type PublishReport = { upserted: Record<string, number>; embeddedChunks: number };
@@ -24,10 +25,14 @@ const ok = <T>(r: { data: T; error: { message: string } | null }, what: string):
 
 const KEYS = "abcdef";
 /** Each format's own columns. Every row sets them all, so changing a question's format leaves nothing stale. */
-function answerColumns(e: Exercise): Row {
+function answerColumns(e: Exercise, slug: string): Row {
   const none = { format: e.format, rubric: null, options: null, unit: null, answer_key: null };
   if (e.format === "text") return { ...none, rubric: e.rubric };
   if (e.format === "numeric") return { ...none, unit: e.unit ?? null, answer_key: { value: e.answer, tolerance: e.tolerance } };
+  if (e.format !== "choice") {
+    const { data, solution } = toTask(e, slug);
+    return { ...none, options: data, answer_key: { solution } };
+  }
   return {
     ...none,
     options: e.options.map((o, i) => ({ key: KEYS[i], text: o.text })),
@@ -142,7 +147,7 @@ export async function publish(
   const exRows = tree.lessons.flatMap((l) => l.exercises.map((e) => ({
     slug: exerciseSlug(l.slug, e.key), lesson_id: lessons.get(l.slug), concept_id: concepts.get(e.concept),
     kind: e.kind, stage: stageOf(e), dimension: e.dimension, prompt: e.prompt, reference_answer: e.reference_answer, difficulty: e.difficulty,
-    ...answerColumns(e),
+    ...answerColumns(e, exerciseSlug(l.slug, e.key)),
   })));
   await upsert("exercises", exRows, "slug");
   upserted.exercises = exRows.length;
@@ -155,6 +160,7 @@ export async function publish(
   const pathwaySource = new Map(tree.pathways.map((w) => [w.slug, w.source]));
   for (const l of tree.lessons)
     for (const s of l.sections) {
+      if (s.short) continue; // a summary of text that is already indexed
       const src = pathwaySource.get(l.pathway)!;
       const byLoc = wanted.get(src) ?? wanted.set(src, new Map()).get(src)!;
       byLoc.set(s.locator, [...(byLoc.get(s.locator) ?? []), ...chunkSection([s.levels?.beginner, s.markdown, s.levels?.advanced].filter(Boolean).join("\n\n"))]);

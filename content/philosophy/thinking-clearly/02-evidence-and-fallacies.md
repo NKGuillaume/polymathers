@@ -8,22 +8,6 @@ concepts:
 - induction
 - fallacies
 exercises:
-- key: induction-explain
-  concept: induction
-  kind: check
-  dimension: comprehension
-  prompt: Why can new information weaken an inductive argument but not a valid deductive one?
-  rubric:
-  - criterion: Deductive
-    weight: 0.5
-    description: Says the conclusion is guaranteed by the premises whatever is added
-  - criterion: Inductive
-    weight: 0.5
-    description: Says the support is only probable, so more facts can reduce it
-  reference_answer: In a valid deductive argument the conclusion must be true if the premises are, so nothing added
-    can change that. An inductive argument only makes its conclusion probable, given what is known. Further facts,
-    such as learning that the sample was biased, can lower that probability.
-  difficulty: 2
 - key: induction-recall-1
   concept: induction
   kind: end_check
@@ -89,23 +73,6 @@ exercises:
     note: Polls of representative samples give good inductive evidence.
   reference_answer: People who read a cycling magazine are much more likely to want cycle lanes than others are.
   difficulty: 3
-- key: fallacies-explain
-  concept: fallacies
-  kind: check
-  dimension: comprehension
-  prompt: '"We can''t trust Dr Lee''s study of sugar, because Dr Lee is overweight." Explain what is wrong with
-    this reasoning.'
-  rubric:
-  - criterion: Diagnosis
-    weight: 0.5
-    description: Says it attacks the person, not the argument or evidence
-  - criterion: Relevance
-    weight: 0.5
-    description: Explains that the feature is irrelevant to the quality of the study
-  reference_answer: It attacks the person rather than the evidence (ad hominem). Dr Lee's weight has no bearing
-    on whether the study was well designed or its data support the conclusion. To criticise the study, you would
-    have to point to a flaw in its methods or evidence.
-  difficulty: 2
 - key: fallacies-recall-1
   concept: fallacies
   kind: end_check
@@ -190,6 +157,101 @@ exercises:
   reference_answer: Books are written about those who succeeded. A biased sample gives weak inductive support, however
     true the examples are.
   difficulty: 3
+- key: induction-do-1
+  concept: induction
+  kind: check
+  dimension: application
+  format: order
+  prompt: You want to know whether the people of a town are friendly. Put this evidence in order, from the weakest
+    to the strongest.
+  items:
+  - One person was rude to you at the station
+  - Three people at one party were friendly
+  - Hundreds of visitors, all year round, say people were friendly
+  reference_answer: More cases make a better bet, and so do more varied ones.
+  difficulty: 2
+- key: induction-do-2
+  concept: induction
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which conclusions are guaranteed by their reasons, and which are only good bets?
+  groups:
+    Guaranteed:
+    - All squares have four sides, and this is a square, so it has four sides
+    A good bet:
+    - The sun has always risen, so it will rise tomorrow
+    - Every swan I have seen is white, so the next one will be
+  reference_answer: Inductive reasoning goes from what we have seen to what we have not. It can be very strong without
+    being certain.
+  difficulty: 2
+- key: induction-solve-3
+  concept: induction
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One step in this survey ruins the conclusion. Find it and fix it.
+  lines:
+  - We want to know how many adults in the city exercise.
+  - We asked 500 people as they left a gym.
+  - 90% said that they exercise every week.
+  - So most adults in the city exercise.
+  wrong: 1
+  fix: We asked 500 people picked at random from the whole city.
+  decoys:
+  - We asked 5,000 people as they left a gym.
+  - We asked 500 people twice.
+  reference_answer: People leaving a gym are not typical. Asking more of them does not help. A random sample does.
+  difficulty: 2
+- key: fallacies-do-1
+  concept: fallacies
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which bad move is each one?
+  groups:
+    Straw man:
+    - You want fewer cars? So you want everyone to stay at home!
+    Ad hominem:
+    - You can't be right about tax. You're divorced.
+    False dilemma:
+    - Either you support the plan or you don't care.
+  reference_answer: The first attacks something nobody said, the second attacks the person, and the third hides
+    the other options.
+  difficulty: 2
+- key: fallacies-do-2
+  concept: fallacies
+  kind: check
+  dimension: application
+  format: fix
+  prompt: One reply here is a straw man. Find it and replace it with a fair one.
+  lines:
+  - 'Ana: "I think we should have less homework."'
+  - 'Ben: "So you think school is a waste of time?"'
+  - 'Ana: "No. I think an hour is enough."'
+  wrong: 1
+  fix: 'Ben: "How much less, and why?"'
+  decoys:
+  - 'Ben: "You''re just lazy."'
+  - 'Ben: "Either we have homework or we learn nothing."'
+  reference_answer: A fair reply answers what was said. The other two replies are an ad hominem and a false dilemma.
+  difficulty: 2
+- key: fallacies-solve-3
+  concept: fallacies
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Say what went wrong, in plain words.
+  text: '"You can''t trust her on climate. She drives a car." This attacks the {{person}}, not the {{claim}}. Her
+    driving does not show that what she says is {{false}}.'
+  decoys:
+  - evidence
+  - 'true'
+  - weather
+  reference_answer: This is an ad hominem. Somebody can act badly and still be right.
+  difficulty: 2
 ---
 
 ## Probably, not certainly {#induction}

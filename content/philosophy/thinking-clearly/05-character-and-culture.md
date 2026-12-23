@@ -8,22 +8,6 @@ concepts:
 - virtue-ethics
 - moral-relativism
 exercises:
-- key: virtue-ethics-explain
-  concept: virtue-ethics
-  kind: check
-  dimension: comprehension
-  prompt: Explain what Aristotle meant by calling a virtue a mean, using generosity as an example.
-  rubric:
-  - criterion: Two extremes
-    weight: 0.5
-    description: Places generosity between meanness and wastefulness or similar
-  - criterion: Fitting
-    weight: 0.5
-    description: Says the right amount depends on the situation, not on an average
-  reference_answer: A virtue lies between two vices, one of too little and one of too much. Generosity lies between
-    meanness and wastefulness. It is not an exact midpoint but giving what is appropriate, to the right person,
-    at the right time, which takes judgement.
-  difficulty: 2
 - key: virtue-ethics-recall-1
   concept: virtue-ethics
   kind: end_check
@@ -90,23 +74,6 @@ exercises:
     note: Virtue is about character, not just the outward act.
   reference_answer: A virtuous person wants to do what is right. Self-control is a step on the way there.
   difficulty: 3
-- key: moral-relativism-explain
-  concept: moral-relativism
-  kind: check
-  dimension: comprehension
-  prompt: '"Different cultures have different moral beliefs, so there is no universal right and wrong." Explain
-    why the conclusion does not follow.'
-  rubric:
-  - criterion: Gap
-    weight: 0.6
-    description: Says disagreement in belief does not show there is no truth
-  - criterion: Support
-    weight: 0.4
-    description: Gives a parallel case or notes that the conclusion needs another argument
-  reference_answer: The premise is about what people believe, and the conclusion is about what is true. People can
-    disagree because some are mistaken, just as they once disagreed about the shape of the Earth. The conclusion
-    may still be true, but disagreement on its own does not prove it.
-  difficulty: 2
 - key: moral-relativism-recall-1
   concept: moral-relativism
   kind: end_check
@@ -190,6 +157,97 @@ exercises:
     note: Virtues are learned in communities, so culture plainly shapes them.
   reference_answer: One can hold that virtues answer to needs that all people share, while the fitting expression
     varies with the setting.
+  difficulty: 3
+- key: virtue-ethics-do-1
+  concept: virtue-ethics
+  kind: check
+  dimension: application
+  format: order
+  prompt: Courage is a balance. Put these in order, from too little to too much.
+  items:
+  - Cowardice
+  - Courage
+  - Recklessness
+  reference_answer: Aristotle saw each virtue as a mean between two faults, one of too little and one of too much.
+  difficulty: 2
+- key: virtue-ethics-do-2
+  concept: virtue-ethics
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which question belongs to which theory?
+  groups:
+    Virtue:
+    - What sort of person do I want to be?
+    - What would a kind person do here?
+    Results:
+    - Which choice does the most good?
+    Duty:
+    - Which rule must I not break?
+  reference_answer: Virtue ethics starts from character, and works out from there to actions.
+  difficulty: 2
+- key: virtue-ethics-solve-3
+  concept: virtue-ethics
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Complete the account of how a virtue grows.
+  text: Nobody is {{born}} generous. You become generous by {{doing}} generous things, until it becomes a {{habit}}
+    and feels right.
+  decoys:
+  - paid to be
+  - reading about
+  - secret
+  reference_answer: Virtues are learned like an instrument, by practice. The feeling matters as well as the act.
+  difficulty: 2
+- key: moral-relativism-do-1
+  concept: moral-relativism
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Two different questions are easily confused. Sort these claims.
+  groups:
+    What people believe:
+    - Cultures disagree about eating dogs
+    - Some societies accepted slavery
+    What is right:
+    - Slavery was wrong even where it was accepted
+    - No society can be mistaken about right and wrong
+  reference_answer: That cultures disagree is a fact to observe. Whether anyone is mistaken is a separate question.
+  difficulty: 2
+- key: moral-relativism-do-2
+  concept: moral-relativism
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put this objection to relativism in order.
+  items:
+  - Suppose "right" means "approved of by my society"
+  - A society approves of slavery
+  - Then somebody there who fights slavery is doing wrong
+  - That seems absurd, so the starting idea is in trouble
+  reference_answer: The argument takes the idea seriously, follows where it leads, and finds a result few would
+    accept.
+  difficulty: 2
+- key: moral-relativism-solve-3
+  concept: moral-relativism
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One step in this argument does not follow. Find it and fix it.
+  lines:
+  - Cultures disagree about what is right.
+  - So nobody can ever be mistaken about it.
+  - We should listen before we judge.
+  wrong: 1
+  fix: So some of them may be mistaken about it.
+  decoys:
+  - So every culture is right.
+  - So no culture has any morals.
+  reference_answer: People once disagreed about the shape of the Earth, and some were wrong. Disagreement alone
+    does not show that there is nothing to be mistaken about.
   difficulty: 3
 ---
 

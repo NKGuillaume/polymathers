@@ -1,0 +1,10 @@
+slug: polymathers-databases-and-sql
+title: Databases and SQL
+authors:
+- Polymathers
+license: cc-by-sa
+attribution: 'Original lessons and questions, drafted with AI for Polymathers and released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  No text was copied from other books. The order of topics was informed by the order of the PostgreSQL tutorial:
+  tables, queries, joins, aggregates, then constraints; the documentation of SQLite, in which all the examples were
+  run.'
+ai_allowed: true

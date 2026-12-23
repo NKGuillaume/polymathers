@@ -9,11 +9,41 @@ exercises:
     concept: sequence
     kind: check
     dimension: recall
-    prompt: What is a sequence?
-    rubric:
-      - { criterion: Ordered, weight: 0.5, description: Mentions order }
-      - { criterion: Numbers, weight: 0.5, description: Mentions a list of numbers }
+    format: blanks
+    prompt: Say what a sequence is.
+    text: "A sequence is a {{list}} of numbers in a fixed {{order}}."
+    decoys: [sum]
     reference_answer: An ordered list of numbers.
+    difficulty: 1
+  - key: c2
+    concept: sequence
+    kind: check
+    dimension: application
+    format: fix
+    prompt: This list should count up by two. Find the mistake.
+    lines: ["First: 2", "Second: 5", "Third: 6"]
+    wrong: 1
+    fix: "Second: 4"
+    decoys: ["Second: 3"]
+    reference_answer: 2 plus 2 is 4.
+    difficulty: 1
+  - key: c3
+    concept: series
+    kind: check
+    dimension: application
+    format: order
+    prompt: Put the steps of adding 1, 2 and 3 in order.
+    items: ["Start with 1", "Add 2 to get 3", "Add 3 to get 6"]
+    reference_answer: The running total grows one term at a time.
+    difficulty: 1
+  - key: c4
+    concept: series
+    kind: check
+    dimension: application
+    format: sort
+    prompt: Sequence or series?
+    groups: { Sequence: ["4, 5, 6"], Series: ["4 + 5 + 6", "7 + 8"] }
+    reference_answer: A series adds the terms.
     difficulty: 1
   - key: e1
     concept: series

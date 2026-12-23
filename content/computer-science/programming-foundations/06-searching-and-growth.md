@@ -8,21 +8,6 @@ concepts:
 - binary-search
 - big-o
 exercises:
-- key: binary-search-explain
-  concept: binary-search
-  kind: check
-  dimension: comprehension
-  prompt: Why does binary search need its data to be sorted?
-  rubric:
-  - criterion: Discarding
-    weight: 0.5
-    description: Says one half is discarded after each comparison
-  - criterion: Guarantee
-    weight: 0.5
-    description: Says order guarantees that the target is not in the discarded half
-  reference_answer: It compares the target with the middle item and throws away one half. That is safe only if every
-    item on that side is known to be too small or too big, which is what sorted order guarantees.
-  difficulty: 2
 - key: binary-search-recall-1
   concept: binary-search
   kind: end_check
@@ -87,23 +72,6 @@ exercises:
   reference_answer: Halving 1,000 again and again leaves 500, 250, 125, 62, 31, 15, 7, 3, 1. The first check and
     nine more make 10. In general $2^{10} = 1024$ is the first power of 2 above 1,000.
   difficulty: 3
-- key: big-o-explain
-  concept: big-o
-  kind: check
-  dimension: comprehension
-  prompt: A friend says their $O(n^2)$ program beat an $O(n)$ one on ten items, so Big O is useless. How would you
-    reply?
-  rubric:
-  - criterion: Growth
-    weight: 0.5
-    description: Says Big O is about growth for large inputs, not time on small ones
-  - criterion: Crossover
-    weight: 0.5
-    description: Says constants matter for small n but the linear program wins eventually
-  reference_answer: Big O describes how work grows as the input gets large, not the speed on a small input, where
-    constant costs dominate. As n grows, the quadratic program's work grows with the square, so beyond some size
-    the linear one wins and keeps winning.
-  difficulty: 2
 - key: big-o-recall-1
   concept: big-o
   kind: end_check
@@ -192,6 +160,106 @@ exercises:
   reference_answer: 'Building the dictionary takes one pass, and each lookup is about constant time: roughly 200,000
     steps in all. Sorting once and then using binary search would also be good.'
   difficulty: 3
+- key: binary-search-do-1
+  concept: binary-search
+  kind: check
+  dimension: application
+  format: order
+  prompt: You look for 70 in a sorted list from 1 to 100. Put the steps in order.
+  items:
+  - Look at the middle, 50
+  - 70 is bigger, so forget the left half
+  - Look at the middle of what is left, 75
+  - 70 is smaller, so forget the right part
+  - Keep halving until you land on 70
+  reference_answer: Every look throws away half of what is left.
+  difficulty: 2
+- key: binary-search-do-2
+  concept: binary-search
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Can binary search be used on each of these?
+  groups:
+    'Yes':
+    - Names in alphabetical order
+    - Page numbers in a book
+    - Prices from low to high
+    'No':
+    - A shuffled pack of cards
+    - Songs in the order you added them
+  reference_answer: It works only when the list is in order of the thing you search by. Otherwise the middle tells
+    you nothing.
+  difficulty: 2
+- key: binary-search-solve-3
+  concept: binary-search
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: The search should drop the left half when the middle is too small. It gets stuck instead. Find the line
+    to fix.
+  code: true
+  lines:
+  - 'while low <= high:'
+  - '    mid = (low + high) // 2'
+  - '    if items[mid] == target:'
+  - '        return mid'
+  - '    if items[mid] < target:'
+  - '        low = mid'
+  - '    else:'
+  - '        high = mid - 1'
+  wrong: 5
+  fix: '        low = mid + 1'
+  decoys:
+  - '        low = mid - 1'
+  - '        high = mid + 1'
+  reference_answer: '`mid` has already been checked, so skip past it. With `low = mid`, the range can stop shrinking
+    and the loop never ends.'
+  difficulty: 2
+- key: big-o-do-1
+  concept: big-o
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You double the amount of data. How much more work is each job?
+  groups:
+    About the same:
+    - Opening a locker by its number
+    One more step:
+    - Binary search in a sorted list
+    About double:
+    - Reading every name on a list
+  reference_answer: These are $O(1)$, $O(\log n)$ and $O(n)$.
+  difficulty: 2
+- key: big-o-do-2
+  concept: big-o
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put these in order, from the slowest growing to the fastest growing.
+  items:
+  - $O(1)$
+  - $O(\log n)$
+  - $O(n)$
+  - $O(n^2)$
+  reference_answer: Constant, one more step per doubling, double, then four times as much.
+  difficulty: 2
+- key: big-o-solve-3
+  concept: big-o
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Complete the reasoning about a loop inside a loop.
+  text: The outer loop runs n times. For each turn, the inner loop runs {{n times}}. Together that is {{$O(n^2)$}}.
+    Double the data and the work grows {{four times}}.
+  decoys:
+  - once
+  - $O(n)$
+  - two times
+  reference_answer: n turns of n steps is n × n. Doubling n gives 2 × 2 = 4 times the work.
+  difficulty: 2
 ---
 
 ## Throw half away {#binary-search}

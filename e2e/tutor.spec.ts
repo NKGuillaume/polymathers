@@ -22,7 +22,7 @@ const messages = async (uid: string) => {
 
 test.describe.configure({ mode: "serial" });
 // progress isn't under test here: block the page's server actions so no late markSection outlives the cleanup
-test.beforeEach(({ page }) => page.route("**/lesson/sums", (r) => (r.request().method() === "POST" ? r.abort() : r.continue())));
+test.beforeEach(({ page }) => page.route("**/lesson/sums/read", (r) => (r.request().method() === "POST" ? r.abort() : r.continue())));
 test.afterAll(async () => cleanupLearner(await userId("eve")));
 
 test("asking streams the answer, then a citation chip names the source", async ({ page }) => {
@@ -31,7 +31,7 @@ test("asking streams the answer, then a citation chip names the source", async (
   await cleanupLearner(eve);
   await page.setViewportSize({ width: 1280, height: 900 });
   await signIn(page, "eve");
-  await page.goto("/lesson/sums");
+  await page.goto("/lesson/sums/read");
   const tutor = page.getByRole("complementary", { name: "Tutor" });
 
   // empty: three suggested questions for the section
@@ -85,7 +85,7 @@ test("Stop keeps the partial answer, marked Stopped", async ({ page }) => {
   await cleanupLearner(eve);
   await page.setViewportSize({ width: 1280, height: 900 });
   await signIn(page, "eve");
-  await page.goto("/lesson/sums");
+  await page.goto("/lesson/sums/read");
   const tutor = page.getByRole("complementary", { name: "Tutor" });
   await tutor.getByRole("list", { name: "Try asking" }).getByRole("button").first().click();
   const log = tutor.getByRole("log");
@@ -104,7 +104,7 @@ test("at the tutor limit the panel says when it comes back", async ({ page }) =>
   // bea belongs to lesson.spec: beforeEach blocks the page's server actions, so this visit writes no progress
   await page.setViewportSize({ width: 1280, height: 900 });
   await signIn(page, "bea");
-  await page.goto("/lesson/sums");
+  await page.goto("/lesson/sums/read");
   const tutor = page.getByRole("complementary", { name: "Tutor" });
   await expect(tutor.getByText("Back at midnight (your time)")).toBeVisible();
   await expect(tutor.getByText("Lessons and reading still work.")).toBeVisible();
@@ -112,12 +112,12 @@ test("at the tutor limit the panel says when it comes back", async ({ page }) =>
   if (SHOTS) await tutor.screenshot({ path: `${SHOTS}/limit.png` });
 });
 
-test("at 390px the tutor is a bottom sheet that drops to peek for the answer box", async ({ page }) => {
+test("at 390px the tutor is a bottom sheet", async ({ page }) => {
   const eve = await userId("eve");
   await cleanupLearner(eve);
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, "eve");
-  await page.goto("/lesson/sums");
+  await page.goto("/lesson/sums/read");
   const sheet = page.getByRole("region", { name: "Tutor" });
   await expect(sheet).toHaveAttribute("data-state", "peek");
 
@@ -136,18 +136,6 @@ test("at 390px the tutor is a bottom sheet that drops to peek for the answer box
   await page.locator("#read").getByRole("button", { name: "Ask about Adding terms" }).click();
   await expect(sheet).toHaveAttribute("data-state", "half");
   await expect(sheet.getByText(/Adding terms/).first()).toBeVisible();
-
-  const answer = page.getByRole("region", { name: /^What is a sequence/ }).getByLabel("Your answer");
-  await answer.focus();
-  await expect(sheet).toHaveAttribute("data-state", "peek");
-  await expect
-    .poll(async () => {
-      const a = (await answer.boundingBox())!;
-      const s = (await sheet.boundingBox())!;
-      return a.y >= 0 && a.y + a.height <= s.y;
-    })
-    .toBe(true);
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/sheet-peek-answer.png` });
   const { sw, cw } = await page.evaluate(() => ({ sw: document.scrollingElement!.scrollWidth, cw: document.scrollingElement!.clientWidth }));
   expect(sw).toBeLessThanOrEqual(cw);
 });

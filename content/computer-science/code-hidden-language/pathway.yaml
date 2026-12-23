@@ -1,0 +1,8 @@
+slug: code-hidden-language
+title: Code
+objectives:
+- Turn numbers and text into bits, and read them back
+- Build decisions, sums and memory from simple switches
+- Follow a processor step by step as it runs a program
+- Explain how assembly, compilers and operating systems rest on the machine below
+source: polymathers-code-hidden-language

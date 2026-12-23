@@ -8,22 +8,6 @@ concepts:
 - functions
 - scope
 exercises:
-- key: functions-explain
-  concept: functions
-  kind: check
-  dimension: comprehension
-  prompt: Explain the difference between a function that prints its answer and one that returns it, and why it matters.
-  rubric:
-  - criterion: Difference
-    weight: 0.5
-    description: Says print displays, while return gives the value back to the caller
-  - criterion: Consequence
-    weight: 0.5
-    description: Says a returned value can be used further and a printed one cannot
-  reference_answer: Printing shows a value on the screen, but the call itself gives None. Returning hands the value
-    back to the caller, so it can be stored, combined or tested. A function that only prints cannot be used inside
-    a larger calculation.
-  difficulty: 2
 - key: functions-recall-1
   concept: functions
   kind: end_check
@@ -102,22 +86,6 @@ exercises:
   tolerance: 0
   reference_answer: '`f(8)` returns 3 and stops there. `f(3)` skips the `if` and returns 6. The sum is 9.'
   difficulty: 3
-- key: scope-explain
-  concept: scope
-  kind: check
-  dimension: comprehension
-  prompt: Explain why two different functions can each have a variable called `total` without interfering with each
-    other.
-  rubric:
-  - criterion: Local names
-    weight: 0.6
-    description: Says each function or call has its own separate names
-  - criterion: Lifetime
-    weight: 0.4
-    description: Says the names are not visible outside, or vanish when the call ends
-  reference_answer: A name assigned inside a function is local to that call. Each call has its own set of names,
-    created when it starts and discarded when it ends, so the two totals are separate variables that share a spelling.
-  difficulty: 2
 - key: scope-recall-1
   concept: scope
   kind: end_check
@@ -228,6 +196,109 @@ exercises:
     note: Every call changes only its own local name.
   reference_answer: The assignment inside `add` makes a local `total` that vanishes. Returning the value and assigning
     it outside passes the result through the proper door.
+  difficulty: 3
+- key: functions-do-1
+  concept: functions
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Build a function that gives back the area of a rectangle.
+  code: true
+  text: |-
+    {{def}} area(width, height):
+        {{return}} width * height
+  decoys:
+  - print
+  - call
+  - if
+  reference_answer: '`def` creates the function. `return` hands the answer back to whoever called it. `print` would
+    only show it.'
+  difficulty: 2
+- key: functions-do-2
+  concept: functions
+  kind: check
+  dimension: application
+  format: fix
+  prompt: This should print 12, but it prints 10 and then stops with an error. Find the line to fix.
+  code: true
+  lines:
+  - 'def double(n):'
+  - '    print(n * 2)'
+  - result = double(5)
+  - print(result + 2)
+  wrong: 1
+  fix: '    return n * 2'
+  decoys:
+  - '    n * 2'
+  - '    return n'
+  reference_answer: The function showed 10 but gave back `None`, and `None + 2` is an error. Returning the value
+    fixes it.
+  difficulty: 2
+- key: functions-solve-3
+  concept: functions
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Put the lines in order so that the program prints 9.
+  code: true
+  items:
+  - 'def square(n):'
+  - '    return n * n'
+  - answer = square(3)
+  - print(answer)
+  reference_answer: The function must exist before it is called, and the result must be stored before it is printed.
+  difficulty: 2
+- key: scope-do-1
+  concept: scope
+  kind: check
+  dimension: application
+  format: sort
+  prompt: '`make_tea` contains the line `sugar = 2`. Which of these work, and which cause an error?'
+  groups:
+    Works:
+    - Using `sugar` inside `make_tea`
+    - Returning `sugar` from `make_tea`
+    - Using another `sugar` in a different function
+    Error:
+    - Printing `sugar` after `make_tea()` ends
+  reference_answer: The name lives only while the call runs. Inside it you can use it or return it. Other functions
+    have their own names.
+  difficulty: 2
+- key: scope-do-2
+  concept: scope
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the rule about names in functions.
+  text: A name created inside a function is {{local}}. It disappears when the call {{ends}}. To get the value out,
+    {{return}} it.
+  decoys:
+  - global
+  - starts
+  - print
+  reference_answer: Each call gets its own names and throws them away at the end. `return` passes a value out.
+  difficulty: 2
+- key: scope-solve-3
+  concept: scope
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: This should print 30, but prints 10. Find the line to fix.
+  code: true
+  lines:
+  - total = 10
+  - 'def add(amount):'
+  - '    return total + amount'
+  - add(20)
+  - print(total)
+  wrong: 3
+  fix: total = add(20)
+  decoys:
+  - add(total)
+  - print(add)
+  reference_answer: The function returned 30, but nobody kept it. Storing the result in `total` does.
   difficulty: 3
 ---
 

@@ -8,22 +8,6 @@ concepts:
 - knowledge
 - scepticism
 exercises:
-- key: knowledge-explain
-  concept: knowledge
-  kind: check
-  dimension: comprehension
-  prompt: Use the stopped clock to explain why justified true belief may not be enough for knowledge.
-  rubric:
-  - criterion: Conditions met
-    weight: 0.5
-    description: Says the belief is true and justified
-  - criterion: Luck
-    weight: 0.5
-    description: Says it is true only by luck, so it is not knowledge
-  reference_answer: You believe that it is 3:00, it is 3:00, and trusting a clock is reasonable, so the belief is
-    justified and true. But the clock had stopped, so it was only luck that it showed the right time. Knowledge
-    seems to require that your reason be properly connected to the truth.
-  difficulty: 2
 - key: knowledge-recall-1
   concept: knowledge
   kind: end_check
@@ -90,23 +74,6 @@ exercises:
     note: It looked just like a sheep, which is a good reason to believe it.
   reference_answer: This is a Gettier case. All three conditions are met, but only by luck.
   difficulty: 3
-- key: scepticism-explain
-  concept: scepticism
-  kind: check
-  dimension: comprehension
-  prompt: Set out, in your own words, an argument that you cannot know you are not dreaming. Then say which step
-    you would challenge.
-  rubric:
-  - criterion: Argument
-    weight: 0.5
-    description: Gives a reason why dreaming cannot be ruled out, leading to lack of knowledge
-  - criterion: Challenge
-    weight: 0.5
-    description: Identifies a specific premise and gives a reason to doubt it
-  reference_answer: 'To know that I am awake, I would have to rule out that I am dreaming. Any test I do could itself
-    be part of a dream, so I cannot rule it out. So I do not know that I am awake. I would challenge the first step:
-    knowledge may need only good grounds and no real reason for doubt, not the exclusion of every possibility.'
-  difficulty: 2
 - key: scepticism-recall-1
   concept: scepticism
   kind: end_check
@@ -190,6 +157,93 @@ exercises:
   reference_answer: The traditional analysis asks for justification, not certainty. Reject that assumption and the
     conclusion no longer follows.
   difficulty: 3
+- key: knowledge-do-1
+  concept: knowledge
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the classic account of knowledge.
+  text: To know something, you must {{believe}} it, it must be {{true}}, and you need a good {{reason}}.
+  decoys:
+  - say
+  - popular
+  - memory
+  reference_answer: This is often called justified true belief. The stopped clock shows that even these three may
+    not be enough.
+  difficulty: 2
+- key: knowledge-do-2
+  concept: knowledge
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Is each one a case of knowing?
+  groups:
+    Knows:
+    - You counted five chairs in good light, and there are five
+    Only lucky:
+    - You guessed heads, and it was heads
+    - A stopped clock said 3:00, and it was 3:00
+  reference_answer: Being right by luck is not knowledge, even when, as with the clock, you had a reason.
+  difficulty: 2
+- key: knowledge-solve-3
+  concept: knowledge
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Build the stopped-clock example, step by step.
+  items:
+  - A clock stopped at 3:00 twelve hours ago
+  - You look at it and believe that it is 3:00
+  - Clocks are usually right, so your reason is good
+  - By chance, it really is 3:00
+  - So a true belief with a good reason can still be luck
+  reference_answer: Edmund Gettier made cases like this famous in 1963. They show that something is missing from
+    the simple account.
+  difficulty: 3
+- key: scepticism-do-1
+  concept: scepticism
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the sceptic's argument in order.
+  items:
+  - If I were dreaming, everything might seem just as it does now
+  - So I cannot tell from how things seem that I am awake
+  - If I cannot tell that I am awake, I do not know that there is a page in front of me
+  - So I do not know that there is a page in front of me
+  reference_answer: To resist the conclusion, you have to say which step goes wrong.
+  difficulty: 2
+- key: scepticism-do-2
+  concept: scepticism
+  kind: check
+  dimension: application
+  format: sort
+  prompt: What does the sceptic claim, and what do they not claim?
+  groups:
+    Claims:
+    - You cannot tell for sure that you are awake
+    Does not claim:
+    - You are dreaming right now
+    - Nothing exists
+  reference_answer: The sceptic asks how you could tell. That is a point about knowledge, not a story about what
+    is real.
+  difficulty: 2
+- key: scepticism-solve-3
+  concept: scepticism
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Here is one common reply to the sceptic. Complete it.
+  text: The sceptic assumes that knowing means being {{certain}}. But in daily life we need only {{good reasons}}.
+    So I can know something and still, in principle, be {{wrong}}.
+  decoys:
+  - lucky
+  - asleep
+  - nothing
+  reference_answer: This reply is called fallibilism. It rejects the demand for certainty instead of answering it.
+  difficulty: 2
 ---
 
 ## More than being right {#knowledge}

@@ -8,22 +8,6 @@ concepts:
 - cognitive-development
 - stress
 exercises:
-- key: cognitive-development-explain
-  concept: cognitive-development
-  kind: check
-  dimension: comprehension
-  prompt: Why might a baby fail to search for a hidden toy, even if the baby knows that it still exists?
-  rubric:
-  - criterion: Other demands
-    weight: 0.6
-    description: Says the task also needs planning, movement or memory
-  - criterion: Evidence
-    weight: 0.4
-    description: Mentions looking-time studies, or that failing a task does not prove a lack of knowledge
-  reference_answer: Searching needs more than knowing. The baby must also remember where the toy is, plan a movement
-    and control its arms. Failure may come from any of these. Studies that measure only looking time suggest that
-    babies expect hidden objects to persist earlier than searching shows.
-  difficulty: 2
 - key: cognitive-development-recall-1
   concept: cognitive-development
   kind: end_check
@@ -90,23 +74,6 @@ exercises:
     note: Mastery would mean solving it without help.
   reference_answer: The puzzle lies in her zone of proximal development.
   difficulty: 3
-- key: stress-explain
-  concept: stress
-  kind: check
-  dimension: comprehension
-  prompt: Two students face the same exam. One is energised, and the other is overwhelmed. Use the idea of appraisal
-    to explain the difference.
-  rubric:
-  - criterion: Appraisal
-    weight: 0.5
-    description: Says stress depends on how the situation is judged
-  - criterion: Resources
-    weight: 0.5
-    description: Compares the demands with the ability to cope
-  reference_answer: Stress depends on how a person judges the demand and their means of meeting it. The first student
-    sees a challenge that they have the resources to handle. The second judges that the demands exceed what they
-    can do. Same event, different appraisal, different response.
-  difficulty: 2
 - key: stress-recall-1
   concept: stress
   kind: end_check
@@ -192,6 +159,97 @@ exercises:
   reference_answer: Work in the zone of proximal development stretches pupils, and the support keeps their resources
     equal to the demand.
   difficulty: 3
+- key: cognitive-development-do-1
+  concept: cognitive-development
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You pour juice from a short wide glass into a tall thin one. Who is likely to say each thing?
+  groups:
+    A typical four-year-old:
+    - There is more now, because it is taller
+    A typical nine-year-old:
+    - It is the same, because you only poured it
+    - You could pour it back
+  reference_answer: Piaget called this conservation. Older children can undo the pouring in their minds.
+  difficulty: 2
+- key: cognitive-development-do-2
+  concept: cognitive-development
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put these in the order in which children usually manage them.
+  items:
+  - Look for a toy that is hidden under a cloth
+  - Use words and pretend that a box is a car
+  - See that poured juice is still the same amount
+  - Reason about "what if" cases that are not real
+  reference_answer: The order is fairly steady. The ages vary a lot, and depend on how you test.
+  difficulty: 2
+- key: cognitive-development-solve-3
+  concept: cognitive-development
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line about children is out of date. Find it and fix it.
+  lines:
+  - Children do not simply know less than adults.
+  - They learn by acting on the world.
+  - Every child reaches each stage at the same age.
+  - The way you ask changes what a child can show.
+  wrong: 2
+  fix: The ages vary, and skills often appear bit by bit.
+  decoys:
+  - Children learn nothing before school.
+  - Children think exactly as adults do.
+  reference_answer: Later research found more gradual change, and earlier abilities, than strict stages suggest.
+  difficulty: 2
+- key: stress-do-1
+  concept: stress
+  kind: check
+  dimension: application
+  format: order
+  prompt: A car swerves towards you. Put what happens in order.
+  items:
+  - You see the danger
+  - Your brain raises the alarm
+  - Your heart pounds and your muscles tighten
+  - You jump out of the way
+  - Your body calms down
+  reference_answer: Short stress is useful. It becomes harmful when the last step never comes.
+  difficulty: 2
+- key: stress-do-2
+  concept: stress
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Short-term or long-term stress?
+  groups:
+    Short and often useful:
+    - Nerves before a race
+    - Jumping away from a car
+    Long and wearing:
+    - Months of money worries
+    - A job you dread every day
+  reference_answer: It is the same alarm system. What wears you down is that it never switches off.
+  difficulty: 2
+- key: stress-solve-3
+  concept: stress
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Complete the two questions behind stress.
+  text: First you ask, "How {{bad}} is this?" Then you ask, "Can I {{handle}} it?" Help, a plan or practice can
+    change the {{second}} answer.
+  decoys:
+  - common
+  - forget
+  - weather
+  reference_answer: Lazarus and Folkman called these the two appraisals. Two people can face the same event and
+    feel very different stress.
+  difficulty: 2
 ---
 
 ## How children come to think {#cognitive-development}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { cleanupLearner, finishRecall, learn, userId } from "./learner";
+import { cleanupLearner, finishLesson, finishRecall, learn, userId } from "./learner";
 
 const PASSWORD = process.env.E2E_PASSWORD!;
 
@@ -27,13 +27,15 @@ test("M1 path: sign in, enrol, open lesson 1, ask the tutor, finish the recall, 
     await expect(page).toHaveURL(/\/lesson\/sums$/);
     await expect(page.getByRole("heading", { name: "Sums", level: 1 })).toBeVisible();
 
+    await page.getByRole("link", { name: "Read more or ask the tutor" }).click();
     const tutor = page.getByRole("complementary", { name: "Tutor" });
     await tutor.getByLabel("Ask about this section").fill("What is a sequence?");
     await tutor.getByRole("button", { name: "Ask", exact: true }).click();
     await expect(tutor.getByRole("log").getByRole("link", { name: /Placeholder Open Algebra/ })).toBeVisible({ timeout: 15_000 });
 
-    await page.getByRole("link", { name: "Start the recall" }).click();
-    await page.getByRole("button", { name: "Start", exact: true }).click();
+    await page.goto("/lesson/sums");
+    await finishLesson(page);
+    await page.getByRole("button", { name: "Start the checkpoint" }).click();
     await finishRecall(page, { choice: /1 \+ 2 \+ 3/, number: "12" });
     await expect(page.getByRole("heading", { name: "Lesson complete", level: 1 })).toBeVisible();
 
@@ -44,13 +46,13 @@ test("M1 path: sign in, enrol, open lesson 1, ask the tutor, finish the recall, 
     // once it is due, Today leads with the review, and the review can be done
     await learn().from("concept_state").update({ due: new Date(Date.now() - 60_000).toISOString() }).eq("user_id", fay).throwOnError();
     await page.goto("/today");
-    await page.getByRole("link", { name: /^Review 1/ }).click();
+    await page.getByRole("link", { name: /^Review 2/ }).click();
     await page.getByRole("button", { name: "Start review" }).click();
     await finishRecall(page, { choice: /1 \+ 2 \+ 3/, number: "12" });
     await expect(page.getByRole("heading", { name: "Review complete", level: 1 })).toBeVisible();
 
     // the section with three levels opens on one of them and can be switched
-    await page.goto("/lesson/averages");
+    await page.goto("/lesson/averages/read");
     await page.getByRole("radio", { name: "In depth" }).check({ force: true });
     await expect(page.getByText("squared deviations")).toBeVisible();
   } finally {

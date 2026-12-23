@@ -8,26 +8,6 @@ concepts:
 - state-space-search
 - heuristic-search
 exercises:
-- key: state-space-search-explain
-  concept: state-space-search
-  kind: check
-  dimension: comprehension
-  prompt: 'Take a problem such as planning a train journey with changes. Describe it as a search problem: what are
-    the states, the actions and the goal?'
-  rubric:
-  - criterion: States
-    weight: 0.4
-    description: Identifies a state such as the current station, perhaps with the time
-  - criterion: Actions
-    weight: 0.3
-    description: Identifies moves such as taking a train or waiting
-  - criterion: Goal
-    weight: 0.3
-    description: Identifies reaching the destination
-  reference_answer: A state is being at a station at a certain time. The actions are taking a train that leaves
-    from there, which leads to another station at a later time, or waiting. The goal is to be at the destination.
-    The cost might be time, money or the number of changes.
-  difficulty: 2
 - key: state-space-search-recall-1
   concept: state-space-search
   kind: end_check
@@ -89,22 +69,6 @@ exercises:
   reference_answer: Breadth-first finds a path with the fewest steps, so choose steps that match what you want to
     minimise.
   difficulty: 3
-- key: heuristic-search-explain
-  concept: heuristic-search
-  kind: check
-  dimension: comprehension
-  prompt: Why is straight-line distance a good heuristic for finding the shortest route by road?
-  rubric:
-  - criterion: Guidance
-    weight: 0.5
-    description: Says it directs the search to promising places or is cheap to compute
-  - criterion: Never too high
-    weight: 0.5
-    description: Says that it never overestimates the real distance
-  reference_answer: It is quick to compute and points the search towards the goal, so fewer roads are explored.
-    And it never overestimates, since no road can be shorter than the straight line, so A* still finds a shortest
-    route.
-  difficulty: 2
 - key: heuristic-search-recall-1
   concept: heuristic-search
   kind: end_check
@@ -186,6 +150,98 @@ exercises:
     note: Greedy search uses $h$ alone. With $h = 0$ only the cost so far matters.
   reference_answer: 'With no sense of direction, $f = g$, so A* turns into uniform-cost search: correct but slow.'
   difficulty: 3
+- key: state-space-search-do-1
+  concept: state-space-search
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Turn a sliding puzzle into a map.
+  text: Each arrangement of tiles is a {{place}}. Each slide is a {{step}}. Solving the puzzle means finding a {{route}}
+    to the tidy arrangement.
+  decoys:
+  - tile
+  - guess
+  - score
+  reference_answer: AI people call these states, actions and paths. The words change but the map is the same.
+  difficulty: 2
+- key: state-space-search-do-2
+  concept: state-space-search
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the steps of a simple search in order.
+  items:
+  - Start from where you are now
+  - List the places one step away
+  - Check whether one of them is the goal
+  - If not, explore onwards from those places
+  reference_answer: Search repeats the same small routine until it reaches the goal or runs out of places.
+  difficulty: 2
+- key: state-space-search-solve-3
+  concept: state-space-search
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: A robot has to cross a room to a door. What is each of these in the search?
+  groups:
+    A state:
+    - The robot at square B4
+    - The robot at the door
+    An action:
+    - Move one square left
+    - Turn to face north
+  reference_answer: States are the situations you can be in. Actions take you from one to another.
+  difficulty: 2
+- key: heuristic-search-do-1
+  concept: heuristic-search
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You are driving to a town in the north. Which are useful heuristics, and which are not?
+  groups:
+    Useful guess:
+    - Straight-line distance to the town
+    - Number of junctions left on the map
+    No help:
+    - The colour of the road signs
+    - How long you have owned the car
+  reference_answer: A heuristic estimates how far there is left to go. It can be rough, but it has to say something
+    about the goal.
+  difficulty: 2
+- key: heuristic-search-do-2
+  concept: heuristic-search
+  kind: check
+  dimension: application
+  format: fix
+  prompt: One line in this description of heuristics is wrong. Find it and fix it.
+  lines:
+  - A heuristic guesses how far there is left to go.
+  - It helps the search try promising routes first.
+  - It is always exactly right.
+  - It cuts down how much has to be explored.
+  wrong: 2
+  fix: It can be wrong, but it usually saves work.
+  decoys:
+  - It has to be worked out by hand.
+  - It works only for mazes.
+  reference_answer: A guess that was always exact would mean that you already knew the way.
+  difficulty: 2
+- key: heuristic-search-solve-3
+  concept: heuristic-search
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: A search must reach the tower. These are the straight-line distances left from four streets. In what order
+    should it try them?
+  items:
+  - Mill Street, 200 m left
+  - Park Road, 450 m left
+  - High Street, 600 m left
+  - Bridge Lane, 900 m left
+  reference_answer: A search guided by a heuristic tries the place that looks closest to the goal first.
+  difficulty: 2
 ---
 
 ## Every puzzle is a map {#state-space-search}

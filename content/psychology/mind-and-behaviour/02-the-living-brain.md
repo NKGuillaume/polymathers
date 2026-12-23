@@ -8,22 +8,6 @@ concepts:
 - neurons
 - brain-plasticity
 exercises:
-- key: neurons-explain
-  concept: neurons
-  kind: check
-  dimension: comprehension
-  prompt: Describe how a message passes from one neuron to the next.
-  rubric:
-  - criterion: Electrical
-    weight: 0.5
-    description: Describes the pulse travelling along the neuron or axon
-  - criterion: Chemical
-    weight: 0.5
-    description: Says neurotransmitters cross the gap and affect the next cell
-  reference_answer: When its input passes a threshold, a neuron fires an electrical pulse along its axon. At the
-    synapse, the pulse causes the release of neurotransmitters, which cross the gap, bind to receptors on the next
-    cell, and make it more or less likely to fire.
-  difficulty: 2
 - key: neurons-recall-1
   concept: neurons
   kind: end_check
@@ -89,23 +73,6 @@ exercises:
     note: The first cell does fire, but its message is not received.
   reference_answer: The excitatory message cannot get through, so the cell is less likely to reach its threshold.
   difficulty: 3
-- key: brain-plasticity-explain
-  concept: brain-plasticity
-  kind: check
-  dimension: comprehension
-  prompt: Why does scanning the same trainee taxi drivers before and after training tell us more than comparing
-    drivers with other people once?
-  rubric:
-  - criterion: Problem
-    weight: 0.5
-    description: Says a one-time comparison could reflect differences that existed already
-  - criterion: Solution
-    weight: 0.5
-    description: Says before and after measurement shows change in the same people
-  reference_answer: A single comparison cannot say whether training changed the brain or whether people with such
-    brains became drivers. Scanning the same people before and after shows a change within each person during the
-    training, which makes training a more likely cause.
-  difficulty: 2
 - key: brain-plasticity-recall-1
   concept: brain-plasticity
   kind: end_check
@@ -188,6 +155,100 @@ exercises:
     note: Pulses are all-or-nothing. What changes is how neurons are connected.
   reference_answer: Repeated firing together strengthens synapses, so the network does the job faster and more reliably.
   difficulty: 3
+- key: neurons-do-1
+  concept: neurons
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the message in order, from one cell to the next.
+  items:
+  - Neighbouring cells excite the neuron
+  - An electrical pulse runs along it
+  - Chemicals are released into the gap
+  - They excite or calm the next cell
+  reference_answer: Electrical along the cell, chemical between cells.
+  difficulty: 2
+- key: neurons-do-2
+  concept: neurons
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the description.
+  text: Along a nerve cell, the signal is {{electrical}}. Between cells there is a tiny {{gap}}, called a synapse.
+    The signal crosses it as a {{chemical}}.
+  decoys:
+  - mechanical
+  - wire
+  - sound
+  reference_answer: The pulse cannot jump across, so the cell releases a chemical messenger.
+  difficulty: 2
+- key: neurons-solve-3
+  concept: neurons
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line about nerve cells is wrong. Find it and fix it.
+  lines:
+  - A neuron adds up the signals from many neighbours.
+  - If the total passes a threshold, it fires.
+  - A stronger input makes a bigger pulse.
+  - The pulse always travels at full size.
+  wrong: 2
+  fix: A stronger input makes it fire more often.
+  decoys:
+  - A stronger input makes the cell grow.
+  - A stronger input stops the pulse.
+  reference_answer: A pulse is all or nothing. Strength is carried by how often the cell fires.
+  difficulty: 2
+- key: brain-plasticity-do-1
+  concept: brain-plasticity
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which jobs are these parts of the brain best known for?
+  groups:
+    The back:
+    - Seeing
+    Near the middle:
+    - Helping to store new memories
+    The front:
+    - Planning
+    - Holding back an impulse
+  reference_answer: Each has a speciality, but every real task uses many areas at once.
+  difficulty: 2
+- key: brain-plasticity-do-2
+  concept: brain-plasticity
+  kind: check
+  dimension: application
+  format: fix
+  prompt: One line is a myth. Find it and fix it.
+  lines:
+  - Reading a word uses many parts of the brain.
+  - Practice strengthens connections.
+  - After childhood, the brain can no longer change.
+  - Different areas have different jobs.
+  wrong: 2
+  fix: The brain keeps changing throughout life.
+  decoys:
+  - After childhood, the brain changes only during sleep.
+  - We use only 10% of the brain.
+  reference_answer: Plasticity is greater in childhood, but it never stops. The "10%" claim is a myth too.
+  difficulty: 2
+- key: brain-plasticity-solve-3
+  concept: brain-plasticity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Someone learns to juggle. Put the story in order.
+  items:
+  - The movements are clumsy and need full attention
+  - They practise a little every day
+  - The connections used in juggling grow stronger
+  - It becomes smooth and needs little thought
+  reference_answer: The path through the grass gets clearer the more it is walked.
+  difficulty: 2
 ---
 
 ## Cells that talk {#neurons}

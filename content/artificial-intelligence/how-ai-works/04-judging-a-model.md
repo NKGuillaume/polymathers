@@ -8,22 +8,6 @@ concepts:
 - held-out-testing
 - precision-recall
 exercises:
-- key: held-out-testing-explain
-  concept: held-out-testing
-  kind: check
-  dimension: comprehension
-  prompt: Why should the test set be used only once, at the very end?
-  rubric:
-  - criterion: Purpose
-    weight: 0.5
-    description: Says it must stand for unseen data
-  - criterion: Repeated use
-    weight: 0.5
-    description: Says that tuning against it makes the score unreliable or too high
-  reference_answer: The test set estimates performance on new data because it played no part in building the model.
-    If you look at the score, adjust the model and test again, your choices begin to fit that set, and the score
-    becomes too optimistic.
-  difficulty: 2
 - key: held-out-testing-recall-1
   concept: held-out-testing
   kind: end_check
@@ -91,22 +75,6 @@ exercises:
   reference_answer: The feature is recorded after the outcome is known, so it leaks the answer. It would not be
     there at the time of prediction.
   difficulty: 3
-- key: precision-recall-explain
-  concept: precision-recall
-  kind: check
-  dimension: comprehension
-  prompt: For screening for a serious but treatable disease, would you care more about precision or recall? Explain.
-  rubric:
-  - criterion: Choice
-    weight: 0.5
-    description: Chooses recall, or defends another choice by comparing costs
-  - criterion: Reason
-    weight: 0.5
-    description: Compares the cost of a miss with the cost of a false alarm
-  reference_answer: Recall, because a missed case could mean that someone goes untreated and dies. False alarms
-    are a lesser cost, since a follow-up test can rule them out, though too many would cause worry and expense,
-    so precision still matters to some extent.
-  difficulty: 2
 - key: precision-recall-recall-1
   concept: precision-recall
   kind: end_check
@@ -186,6 +154,96 @@ exercises:
     note: Testing on training data tells you about memory, not about new patients.
   reference_answer: Ask for precision and recall on patients that the model has never seen, and preferably from
     another clinic.
+  difficulty: 3
+- key: held-out-testing-do-1
+  concept: held-out-testing
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put these steps in order, so that the final score can be trusted.
+  items:
+  - Seal part of the data away as a test set
+  - Train the model on the rest
+  - Choose and tune your settings without the test set
+  - Open the test set once and report the score
+  reference_answer: The test set is a secret exam. It stays honest only if nothing you did was shaped by it.
+  difficulty: 2
+- key: held-out-testing-do-2
+  concept: held-out-testing
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Is each of these fair, or does it leak the exam?
+  groups:
+    Fair:
+    - Tuning on a separate validation set
+    - Testing once at the end
+    Leaks the exam:
+    - Testing, tweaking, then testing again
+    - The same photo in both the training and test sets
+  reference_answer: Anything that lets the test data shape the model makes the score look better than it is.
+  difficulty: 2
+- key: held-out-testing-solve-3
+  concept: held-out-testing
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A team claims 99% accuracy. Find the step that makes the claim unsafe, and fix it.
+  lines:
+  - They collected 10,000 labelled photos.
+  - They trained on all 10,000.
+  - They tested on 2,000 of the photos.
+  - They reported 99%.
+  wrong: 1
+  fix: They set 2,000 aside and trained on the other 8,000.
+  decoys:
+  - They trained on all 10,000 twice.
+  - They removed the labels first.
+  reference_answer: The test photos had already been seen in training, so 99% could be pure memory.
+  difficulty: 2
+- key: precision-recall-do-1
+  concept: precision-recall
+  kind: check
+  dimension: application
+  format: sort
+  prompt: A smoke alarm can be wrong in two ways. Sort the cases.
+  groups:
+    False alarm:
+    - It rings for burnt toast
+    - A good email is sent to spam
+    Miss:
+    - It stays silent in a real fire
+    - A medical scan overlooks a tumour
+  reference_answer: A false alarm says yes when the truth is no. A miss says no when the truth is yes.
+  difficulty: 2
+- key: precision-recall-do-2
+  concept: precision-recall
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: You turn up an alarm's sensitivity. What happens?
+  text: There are {{fewer}} misses and {{more}} false alarms. To cut both, you need a {{better detector}}, not a
+    different setting.
+  decoys:
+  - 'no'
+  - the same number of
+  - louder bell
+  reference_answer: The dial trades one mistake for the other. It cannot remove both.
+  difficulty: 2
+- key: precision-recall-solve-3
+  concept: precision-recall
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: A test flags 10 people. 8 of them are ill. There are 16 ill people in total. Fill in the numbers.
+  text: Precision, the share of flagged people who are ill, is {{8 out of 10}}. Recall, the share of ill people
+    who were flagged, is {{8 out of 16}}.
+  decoys:
+  - 10 out of 16
+  - 2 out of 10
+  reference_answer: Precision looks at the flags. Recall looks at everyone who should have been flagged.
   difficulty: 3
 ---
 

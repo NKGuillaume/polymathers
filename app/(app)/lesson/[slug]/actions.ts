@@ -1,7 +1,5 @@
 "use server";
 
-import { aiProvider } from "@/lib/ai/provider";
-import { cleanAnswer, gradeAttempt, type Rejected, type SubmitResult } from "@/lib/grading/submit";
 import { visibleLesson } from "@/lib/lesson";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
@@ -47,59 +45,4 @@ export async function markSection(lessonSlug: string, key: string): Promise<void
     if (error) throw new Error(`markSection: ${error.message}`);
     if (data.length) return;
   }
-}
-
-export type { SubmitResult };
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-// save_attempt's raised errors, as clean results; anything else is "Not sent" on the client
-const SAVE_ERRORS: Record<string, Rejected> = { answer_too_long: "too_long", not_enrolled: "not_enrolled", exercise_not_found: "not_found" };
-
-async function sessionUser() {
-  const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  return { supabase, user };
-}
-
-async function grade(attemptId: string, userId: string): Promise<SubmitResult> {
-  try {
-    return await gradeAttempt(attemptId, { db: adminClient(), ai: aiProvider(), now: () => new Date(), userId });
-  } catch (e) {
-    console.error("grade:", e);
-    return { status: "pending", reason: "error", attemptId }; // the attempt is saved; Retry grades it later
-  }
-}
-
-/** Saves the session user's answer to an exercise in a lesson they can see, then grades it (or leaves it pending). */
-export async function submitAnswer(exerciseSlug: string, answer: string): Promise<SubmitResult> {
-  if (typeof exerciseSlug !== "string" || exerciseSlug.length > 200) return { status: "rejected", reason: "not_found" };
-  const clean = cleanAnswer(answer);
-  if (typeof clean !== "string") return { status: "rejected", reason: clean.reason };
-  const { supabase, user } = await sessionUser();
-  if (!user) return { status: "rejected", reason: "signed_out" };
-
-  const { data: ex, error } = await supabase.schema("learn").from("exercises").select("id, lessons(slug)").eq("slug", exerciseSlug).maybeSingle();
-  if (error) throw new Error(`submitAnswer: exercise lookup failed: ${error.message}`);
-  const lesson = ex?.lessons as unknown as { slug: string } | null;
-  if (!ex || !lesson || !(await visibleLesson(supabase, user.id, lesson.slug))) return { status: "rejected", reason: "not_found" };
-
-  const { data: attemptId, error: serr } = await adminClient()
-    .schema("learn")
-    .rpc("save_attempt", { p_user: user.id, p_exercise: ex.id, p_answer: clean });
-  if (serr) {
-    const reason = SAVE_ERRORS[serr.message];
-    if (reason) return { status: "rejected", reason };
-    throw new Error(`submitAnswer: save failed: ${serr.message}`);
-  }
-  return grade(attemptId as string, user.id);
-}
-
-/** Grades the session user's pending attempt again (the Retry on "Saved · grading delayed"). */
-export async function gradePending(attemptId: string): Promise<SubmitResult> {
-  if (typeof attemptId !== "string" || !UUID.test(attemptId)) return { status: "rejected", reason: "not_found" };
-  const { user } = await sessionUser();
-  if (!user) return { status: "rejected", reason: "signed_out" };
-  return grade(attemptId, user.id); // gradeAttempt checks ownership and visibility
 }

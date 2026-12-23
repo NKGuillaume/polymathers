@@ -8,22 +8,6 @@ concepts:
 - impulse-and-momentum
 - momentum-conservation
 exercises:
-- key: impulse-and-momentum-explain
-  concept: impulse-and-momentum
-  kind: check
-  dimension: comprehension
-  prompt: Use impulse to explain why an airbag reduces injuries in a crash.
-  rubric:
-  - criterion: Fixed change
-    weight: 0.4
-    description: Says the change in momentum is the same with or without the airbag
-  - criterion: Time and force
-    weight: 0.6
-    description: Says longer stopping time means smaller force
-  reference_answer: In the crash your momentum must drop to zero, so the impulse is fixed. An airbag makes you stop
-    over a longer time. Since force times time equals the change in momentum, a longer time means a smaller average
-    force on your body.
-  difficulty: 2
 - key: impulse-and-momentum-recall-1
   concept: impulse-and-momentum
   kind: end_check
@@ -83,22 +67,6 @@ exercises:
   reference_answer: The velocity changes from +6 to -4, a change of 10 m/s. 0.5 × 10 = 5 kg·m/s. Reversing takes
     more impulse than just stopping.
   difficulty: 3
-- key: momentum-conservation-explain
-  concept: momentum-conservation
-  kind: check
-  dimension: comprehension
-  prompt: An astronaut floating at rest in space throws a wrench. What happens to the astronaut, and why?
-  rubric:
-  - criterion: Recoil
-    weight: 0.4
-    description: Says the astronaut moves the opposite way
-  - criterion: Conservation
-    weight: 0.6
-    description: Says total momentum stays zero, or uses equal and opposite forces
-  reference_answer: The astronaut drifts in the opposite direction. Total momentum was zero and no outside force
-    acts, so it must stay zero. The wrench's momentum one way is balanced by equal momentum of the astronaut the
-    other way, at a lower speed, because the astronaut has more mass.
-  difficulty: 2
 - key: momentum-conservation-recall-1
   concept: momentum-conservation
   kind: end_check
@@ -176,6 +144,96 @@ exercises:
   reference_answer: 'The impact is brief and inelastic: momentum is conserved, kinetic energy is not. The swing
     afterwards has almost no friction: energy is conserved, momentum is not.'
   difficulty: 3
+- key: impulse-and-momentum-do-1
+  concept: impulse-and-momentum
+  kind: check
+  dimension: application
+  format: order
+  prompt: Momentum is mass × velocity. Put these in order, from the easiest to stop to the hardest.
+  items:
+  - A 1 kg ball at 2 m/s
+  - A 1 kg ball at 10 m/s
+  - A 50 kg person at 2 m/s
+  - A 10,000 kg lorry at 2 m/s
+  reference_answer: The momenta are 2, 10, 100 and 20,000 kg m/s.
+  difficulty: 2
+- key: impulse-and-momentum-do-2
+  concept: impulse-and-momentum
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You must lose the same momentum either way. Which make the force on you smaller?
+  groups:
+    Smaller force:
+    - Bending your knees when you land
+    - An airbag
+    - Foam inside a helmet
+    Bigger force:
+    - Landing with straight legs
+    - Hitting a hard dashboard
+  reference_answer: Stretching the stop over more time makes the force smaller.
+  difficulty: 2
+- key: impulse-and-momentum-solve-3
+  concept: impulse-and-momentum
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: A 2 kg ball moving at 6 m/s is caught and stops in 0.5 s.
+  text: Its momentum was {{12 kg m/s}}. All of it is lost in 0.5 s. So the average force was {{24 N}}. If the catch
+    took longer, the force would be {{smaller}}.
+  decoys:
+  - 6 N
+  - 3 kg m/s
+  - bigger
+  reference_answer: 2 × 6 = 12, and 12 ÷ 0.5 = 24. More time means less force for the same change.
+  difficulty: 2
+- key: momentum-conservation-do-1
+  concept: momentum-conservation
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Two skaters stand still, then push off from each other.
+  text: Before the push, the total momentum is {{zero}}. After it, one goes left and the other goes {{right}}. The
+    total is {{still zero}}.
+  decoys:
+  - left as well
+  - doubled
+  - the heavier one's
+  reference_answer: Left and right momentum cancel out exactly.
+  difficulty: 2
+- key: momentum-conservation-do-2
+  concept: momentum-conservation
+  kind: check
+  dimension: application
+  format: order
+  prompt: Three pairs of skaters push off with the same momentum, 60 kg m/s each. Put these skaters in order, from
+    the slowest to the fastest.
+  items:
+  - The 120 kg skater
+  - The 60 kg skater
+  - The 30 kg skater
+  reference_answer: 'With the same momentum, less mass needs more speed: 0.5, 1 and 2 m/s.'
+  difficulty: 2
+- key: momentum-conservation-solve-3
+  concept: momentum-conservation
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A 60 kg skater and a 30 kg skater push off from rest. Find the wrong line and fix it.
+  lines:
+  - Total momentum before = 0
+  - The 60 kg skater moves left at 1 m/s
+  - The 30 kg skater moves right at 1 m/s
+  - Total momentum after = 0
+  wrong: 2
+  fix: The 30 kg skater moves right at 2 m/s
+  decoys:
+  - The 30 kg skater moves left at 2 m/s
+  - The 30 kg skater stays still
+  reference_answer: 'The left momentum is 60 × 1 = 60, so the right must be 60 too: 30 × 2.'
+  difficulty: 2
 ---
 
 ## Hard to stop {#impulse-and-momentum}

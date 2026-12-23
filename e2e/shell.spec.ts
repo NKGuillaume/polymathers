@@ -34,7 +34,7 @@ test("sign-in: one visible 'Email or username' label, password, human check and 
 
 test("a failed Google sign-in (callback error) is announced on /sign-in", async ({ page }) => {
   await page.goto("/sign-in?error=callback");
-  await expect(alertOn(page)).toHaveText("Couldn't finish Google sign-in. Try again.");
+  await expect(alertOn(page)).toHaveText("Couldn't finish signing you in. If you used an email link, try signing in below.");
 });
 
 for (const colorScheme of ["dark", "light"] as const) {
@@ -76,12 +76,12 @@ test("at 1280px: the sidebar is visible, with skip link and main landmark", asyn
   await signIn(page, "ada@example.test");
   await page.goto("/today");
   const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Concept map", "Library", "Profile"]);
+  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Practice", "Assessments", "Concept map", "Library", "Profile"]);
   await expect(page.getByRole("link", { name: "You" })).toBeHidden();
   await expect(page.getByRole("main")).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
-  for (const path of ["/today", "/review", "/concepts", "/library"]) {
+  for (const path of ["/today", "/pathways", "/review", "/practice", "/assessments", "/concepts", "/library"]) {
     await page.goto(path);
     expect(await seriousOrCritical(page), path).toEqual([]);
   }

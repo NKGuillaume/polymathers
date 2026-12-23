@@ -22,7 +22,7 @@ export async function resultRows(db: SupabaseClient, a: Assessment): Promise<Con
       // the lesson that introduces it is the first one that lists it
       const l = taught.filter((t) => t.concept === c.id).sort((x, y) => x.position - y.position)[0];
       const section = l?.sections?.find((s) => s.concept === c.slug);
-      return { id: c.id, name: c.name, definition: c.definition, status: status[c.id], href: l ? `/lesson/${l.slug}${section ? `#s-${section.key}` : ""}` : null };
+      return { id: c.id, name: c.name, definition: c.definition, status: status[c.id], href: l ? `/lesson/${l.slug}/read${section && !section.short ? `#s-${section.key}` : ""}` : null };
     })
     .sort((x, y) => rank[x.status] - rank[y.status] || x.name.localeCompare(y.name));
 }

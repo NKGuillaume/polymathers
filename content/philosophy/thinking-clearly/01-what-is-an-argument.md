@@ -8,22 +8,6 @@ concepts:
 - arguments
 - validity
 exercises:
-- key: arguments-explain
-  concept: arguments
-  kind: check
-  dimension: comprehension
-  prompt: What is the difference between an argument and an explanation? Give a short example of each.
-  rubric:
-  - criterion: Purpose
-    weight: 0.5
-    description: Says an argument supports a claim in question and an explanation accounts for an accepted one
-  - criterion: Examples
-    weight: 0.5
-    description: Gives a suitable example of each
-  reference_answer: 'An argument gives reasons to believe that something is true: "The streets are wet, so it must
-    have rained." An explanation takes something as already accepted and says why it is so: "The streets are wet
-    because it rained."'
-  difficulty: 2
 - key: arguments-recall-1
   concept: arguments
   kind: end_check
@@ -90,22 +74,6 @@ exercises:
   reference_answer: The missing step must lead from "trained at a famous hospital" to "good doctor". Once it is
     stated, you can ask whether it is true.
   difficulty: 3
-- key: validity-explain
-  concept: validity
-  kind: check
-  dimension: comprehension
-  prompt: Can a valid argument have a false conclusion? Explain with an example.
-  rubric:
-  - criterion: Yes, with reason
-    weight: 0.5
-    description: Says it can, when a premise is false, as validity concerns only what follows
-  - criterion: Example
-    weight: 0.5
-    description: Gives a valid argument with a false premise and a false conclusion
-  reference_answer: Yes, if at least one premise is false. "All birds can fly; penguins are birds; so penguins can
-    fly" is valid, because the conclusion would have to be true if the premises were. But the first premise is false,
-    so the argument is not sound and its conclusion can be false.
-  difficulty: 2
 - key: validity-recall-1
   concept: validity
   kind: end_check
@@ -187,6 +155,95 @@ exercises:
     note: If the premises are true, so is the conclusion. Accepting them all and denying it is a contradiction.
   reference_answer: Validity means that the premises cannot all be true while the conclusion is false. So you owe
     an account of which one is false.
+  difficulty: 3
+- key: arguments-do-1
+  concept: arguments
+  kind: check
+  dimension: application
+  format: sort
+  prompt: '"We should take an umbrella, because it is going to rain and we have a long walk." Sort the parts.'
+  groups:
+    Premise:
+    - It is going to rain
+    - We have a long walk
+    Conclusion:
+    - We should take an umbrella
+  reference_answer: The conclusion is what you are asked to believe. The premises are the reasons, and here they
+    follow "because".
+  difficulty: 2
+- key: arguments-do-2
+  concept: arguments
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Name the parts of an argument.
+  text: The reasons are called {{premises}}. What they support is the {{conclusion}}. A word such as "because" usually
+    comes just before a {{reason}}.
+  decoys:
+  - quarrels
+  - question
+  - proof
+  reference_answer: '"Because" and "since" point to reasons. "So" and "therefore" point to conclusions.'
+  difficulty: 2
+- key: arguments-solve-3
+  concept: arguments
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Rebuild this argument with the reasons first and the conclusion last.
+  items:
+  - The museum closes at five.
+  - It is half past four now, and the walk takes forty minutes.
+  - So we cannot get there before it closes.
+  reference_answer: The first two are reasons. "So" marks the conclusion they support.
+  difficulty: 2
+- key: validity-do-1
+  concept: validity
+  kind: check
+  dimension: application
+  format: sort
+  prompt: What is wrong with each argument?
+  groups:
+    A premise is false:
+    - All birds can fly. Penguins are birds. So penguins can fly.
+    The reasoning fails:
+    - All cats are animals. Dogs are animals. So dogs are cats.
+  reference_answer: In the first, the conclusion would follow if the premises were true. In the second, true premises
+    still do not lead to the conclusion.
+  difficulty: 2
+- key: validity-do-2
+  concept: validity
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the two tests.
+  text: An argument is {{valid}} if the conclusion must be true whenever the premises are. It is {{sound}} if it
+    is valid and its premises are {{true}}.
+  decoys:
+  - popular
+  - strong
+  - long
+  reference_answer: 'Test one: does it follow? Test two: are the premises true? A sound argument passes both.'
+  difficulty: 2
+- key: validity-solve-3
+  concept: validity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: This argument is not valid. Change one line so that the conclusion has to follow.
+  lines:
+  - All poets are readers.
+  - Mina is a reader.
+  - So Mina is a poet.
+  wrong: 0
+  fix: All readers are poets.
+  decoys:
+  - Some poets are readers.
+  - Mina likes poets.
+  reference_answer: '"All poets are readers" leaves room for readers who are not poets. "All readers are poets"
+    leaves no room, so the conclusion follows. It is valid now, though the premise is false.'
   difficulty: 3
 ---
 

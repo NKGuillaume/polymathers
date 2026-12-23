@@ -31,6 +31,7 @@ export class ContentError extends Error {
 const HEADING = /^##\s+(.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
 const LOCATOR = /<!--\s*locator:\s*(.+?)\s*-->/;
 const CONCEPT = /<!--\s*concept:\s*([a-z0-9-]+)\s*-->/;
+const SHORT = /<!--\s*short\s*-->/;
 const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m; // the text after it, up to the next marker, is that level's version
 const NO_ALT_IMG = /!\[\s*\]\(/;
 
@@ -131,7 +132,7 @@ export function loadContent(root: string): ContentTree {
       });
       const concept = CONCEPT.exec(text)?.[1];
       // split keeps the captured names: [text before any marker, name, text, name, text, ...]
-      const [common, ...parts] = text.replace(LOCATOR, "").replace(CONCEPT, "").split(LEVEL);
+      const [common, ...parts] = text.replace(LOCATOR, "").replace(CONCEPT, "").replace(SHORT, "").split(LEVEL);
       const levels: Partial<Record<Level, string>> = {};
       for (let i = 0; i < parts.length; i += 2) {
         const name = parts[i] as Level;
@@ -140,7 +141,7 @@ export function loadContent(root: string): ContentTree {
         else levels[name] = parts[i + 1].trim();
       }
       const base = { key: cur.key, title: cur.title, locator: loc?.[1] ?? "" };
-      if (!parts.length) sections.push({ ...base, markdown: common.trim(), ...(concept && { concept }) });
+      if (!parts.length) sections.push({ ...base, markdown: common.trim(), ...(concept && { concept }), ...(SHORT.test(text) && { short: true as const }) });
       else {
         const gap = LEVELS.filter((l) => !levels[l]);
         if (gap.length) fail(file, `section "${cur.key}" has no ${gap.join(" or ")} version`, cur.line);

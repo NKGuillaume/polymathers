@@ -8,22 +8,6 @@ concepts:
 - neural-networks
 - backpropagation
 exercises:
-- key: neural-networks-explain
-  concept: neural-networks
-  kind: check
-  dimension: comprehension
-  prompt: Why does a neural network need a nonlinear activation function between its layers?
-  rubric:
-  - criterion: Collapse
-    weight: 0.5
-    description: Says stacked linear layers equal one linear layer
-  - criterion: Benefit
-    weight: 0.5
-    description: Says nonlinearity allows more complex patterns
-  reference_answer: Without one, each layer only takes weighted sums, and weighted sums of weighted sums are still
-    weighted sums. So the whole network would be no more powerful than a single linear layer. The nonlinear step
-    lets it represent curved boundaries and combinations of features.
-  difficulty: 2
 - key: neural-networks-recall-1
   concept: neural-networks
   kind: end_check
@@ -78,22 +62,6 @@ exercises:
   tolerance: 0.001
   reference_answer: 2 - 5 - 3 = -6. ReLU turns negative values into 0.
   difficulty: 3
-- key: backpropagation-explain
-  concept: backpropagation
-  kind: check
-  dimension: comprehension
-  prompt: What does backpropagation compute, and how does it differ from gradient descent?
-  rubric:
-  - criterion: Computes slopes
-    weight: 0.5
-    description: Says it finds the effect of each weight on the loss, working backwards
-  - criterion: Uses slopes
-    weight: 0.5
-    description: Says gradient descent is the step that updates the weights
-  reference_answer: Backpropagation computes how much the loss would change with each weight, by working backwards
-    from the output with the chain rule. Gradient descent then uses those slopes to change the weights a little
-    in the direction that lowers the loss.
-  difficulty: 2
 - key: backpropagation-recall-1
   concept: backpropagation
   kind: end_check
@@ -169,6 +137,94 @@ exercises:
   reference_answer: Multiplying many small slopes leaves little for the early layers. Residual connections give
     the signal a shorter way back.
   difficulty: 3
+- key: neural-networks-do-1
+  concept: neural-networks
+  kind: check
+  dimension: application
+  format: order
+  prompt: A network looks at a photo of a cat. Put what it builds in order, from the first layers to the last.
+  items:
+  - Edges and spots of colour
+  - Curves and corners
+  - Ears and whiskers
+  - '"This is a cat"'
+  reference_answer: Each layer combines what the one before it found.
+  difficulty: 2
+- key: neural-networks-do-2
+  concept: neural-networks
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the picture of one artificial neuron.
+  text: It takes several {{inputs}}, multiplies each by a {{weight}}, adds them up, and passes on a {{score}}.
+  decoys:
+  - photos
+  - rule
+  - judge
+  reference_answer: A weight says how much a clue matters. Learning changes the weights.
+  difficulty: 2
+- key: neural-networks-solve-3
+  concept: neural-networks
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: Which parts are learned from data, and which are chosen by the people who build the network?
+  groups:
+    Learned:
+    - The weights
+    - What each hidden neuron responds to
+    Chosen:
+    - The number of layers
+    - How big each training step is
+  reference_answer: People set up the structure. Training fills in the weights, and with them what each neuron does.
+  difficulty: 2
+- key: backpropagation-do-1
+  concept: backpropagation
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put one round of learning in order.
+  items:
+  - The network makes a guess
+  - The loss measures how wrong it was
+  - Blame is passed back, layer by layer
+  - Each weight is nudged by its share
+  reference_answer: The guess goes forwards and the blame goes backwards. Then the weights move.
+  difficulty: 2
+- key: backpropagation-do-2
+  concept: backpropagation
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the description.
+  text: Backpropagation starts at the {{mistake}} and works {{backwards}}. It tells each {{weight}} how much it
+    added to the error.
+  decoys:
+  - first layer
+  - forwards
+  - photo
+  reference_answer: Like tracing a bad cake back from the oven to the shop, it follows the chain in reverse.
+  difficulty: 2
+- key: backpropagation-solve-3
+  concept: backpropagation
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line in this account of training is wrong. Find it and fix it.
+  lines:
+  - The network makes a prediction and the loss is measured.
+  - Backpropagation works out each weight's share of the error.
+  - Every weight is then changed by the same amount.
+  - The next example starts the cycle again.
+  wrong: 2
+  fix: Each weight is then changed according to its own share.
+  decoys:
+  - The biggest weights are then deleted.
+  - The weights are then reset to zero.
+  reference_answer: The whole point of sharing out the blame is that different weights deserve different changes.
+  difficulty: 2
 ---
 
 ## Many small votes {#neural-networks}

@@ -8,22 +8,6 @@ concepts:
 - consequentialism
 - deontology
 exercises:
-- key: consequentialism-explain
-  concept: consequentialism
-  kind: check
-  dimension: comprehension
-  prompt: Give one strength of utilitarianism and one serious objection to it.
-  rubric:
-  - criterion: Strength
-    weight: 0.5
-    description: Gives a relevant strength with a reason
-  - criterion: Objection
-    weight: 0.5
-    description: Gives a relevant objection with a reason or case
-  reference_answer: 'Strength: it is impartial and takes everyone''s wellbeing seriously, so it gives clear guidance
-    in cases such as public health. Objection: it seems to allow injustice to one person, such as punishing an innocent,
-    whenever this produces a greater total benefit.'
-  difficulty: 2
 - key: consequentialism-recall-1
   concept: consequentialism
   kind: end_check
@@ -88,23 +72,6 @@ exercises:
   reference_answer: If officials could frame people, nobody could trust the law. Judged by its general effects,
     the rule is a bad one.
   difficulty: 3
-- key: deontology-explain
-  concept: deontology
-  kind: check
-  dimension: comprehension
-  prompt: What does Kant mean by saying that we must never treat people merely as a means? Give an example of doing
-    so.
-  rubric:
-  - criterion: Meaning
-    weight: 0.5
-    description: Says others must be respected as having their own aims or able to consent
-  - criterion: Example
-    weight: 0.5
-    description: Gives a case such as deceit or coercion
-  reference_answer: We may use others' help, but we must also respect them as people with their own aims, who could
-    agree to how they are treated. Tricking someone into a loan that you will never repay treats them merely as
-    a means, since they could not consent to it if they knew.
-  difficulty: 2
 - key: deontology-recall-1
   concept: deontology
   kind: end_check
@@ -187,6 +154,97 @@ exercises:
   reference_answer: Most people's judgements mix the two approaches. The challenge is to say what the relevant difference
     between the cases is.
   difficulty: 3
+- key: consequentialism-do-1
+  concept: consequentialism
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the consequentialist's rule.
+  text: What makes an action right is its {{results}}. They count for {{everyone}} equally, not only for {{you}}.
+  decoys:
+  - intentions
+  - rules
+  - nobody
+  reference_answer: Look forward to what happens, and count each person the same.
+  difficulty: 2
+- key: consequentialism-do-2
+  concept: consequentialism
+  kind: check
+  dimension: application
+  format: order
+  prompt: A consequentialist decides what to do. Put the steps in order.
+  items:
+  - List the things you could do
+  - Work out what each would lead to, for everyone
+  - Compare how good the results are
+  - Choose the one with the best results
+  reference_answer: The method is simple to state. The hard part is predicting the results and comparing them.
+  difficulty: 2
+- key: consequentialism-solve-3
+  concept: consequentialism
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: Which reasons would a consequentialist give for telling the truth?
+  groups:
+    Consequentialist:
+    - Lies usually hurt people later
+    - Trust makes everyone's life go better
+    Not consequentialist:
+    - Lying is wrong whatever happens
+    - An honest person would not lie
+  reference_answer: The first two point to results. The others point to a duty and to character.
+  difficulty: 2
+- key: deontology-do-1
+  concept: deontology
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which way of thinking is behind each reason?
+  groups:
+    Results:
+    - Killing one would save five
+    Duty:
+    - You may not use a person as spare parts
+    - A promise is a promise, even if breaking it helps
+  reference_answer: Duty-based ethics says that some acts are wrong in themselves, even when they would turn out
+    well.
+  difficulty: 2
+- key: deontology-do-2
+  concept: deontology
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the idea.
+  text: Immanuel Kant said that we must never treat people {{only}} as a {{means}}. Each person is an {{end}} in
+    themselves.
+  decoys:
+  - always
+  - accident
+  - number
+  reference_answer: Using somebody's help is fine. Using somebody as a mere tool, with no regard for their own aims,
+    is not.
+  difficulty: 2
+- key: deontology-solve-3
+  concept: deontology
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line of this duty-based argument really belongs to a consequentialist. Find it and fix it.
+  lines:
+  - You promised to help your friend move house.
+  - Breaking the promise is wrong because your friend would be sad.
+  - So you should help, even if something better comes up.
+  wrong: 1
+  fix: Breaking the promise is wrong because you gave your word.
+  decoys:
+  - Breaking the promise is wrong if you get caught.
+  - Breaking the promise is fine if most people gain.
+  reference_answer: '"Your friend would be sad" is a result. For a duty-based thinker, giving your word is reason
+    enough.'
+  difficulty: 2
 ---
 
 ## Judge it by what happens {#consequentialism}

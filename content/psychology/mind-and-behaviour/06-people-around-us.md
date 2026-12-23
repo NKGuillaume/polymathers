@@ -8,23 +8,6 @@ concepts:
 - conformity
 - attribution
 exercises:
-- key: conformity-explain
-  concept: conformity
-  kind: check
-  dimension: comprehension
-  prompt: In a meeting, everyone seems to support a plan that you think is flawed. Using what you know of conformity,
-    why might others also be staying silent, and what could one person do?
-  rubric:
-  - criterion: Reasons
-    weight: 0.5
-    description: Mentions wanting to fit in, or assuming the others are right
-  - criterion: Ally
-    weight: 0.5
-    description: Says one dissenting voice makes it easier for others to disagree
-  reference_answer: Others may also have doubts but assume that the group knows better, or fear standing out, so
-    silence looks like agreement. One person who speaks up breaks the unanimity, and research shows that a single
-    ally makes it much easier for others to give their own view.
-  difficulty: 2
 - key: conformity-recall-1
   concept: conformity
   kind: end_check
@@ -91,23 +74,6 @@ exercises:
     note: Social influence rarely needs a request. The crowd's behaviour is enough.
   reference_answer: The situation is unclear, so other people's behaviour is useful evidence.
   difficulty: 3
-- key: attribution-explain
-  concept: attribution
-  kind: check
-  dimension: comprehension
-  prompt: A shop assistant is short with you. Give a dispositional and a situational explanation, and say which
-    one people tend to overuse.
-  rubric:
-  - criterion: Two explanations
-    weight: 0.5
-    description: Gives one about character and one about circumstances
-  - criterion: Bias
-    weight: 0.5
-    description: Says character is overused when judging others
-  reference_answer: 'Dispositional: they are a rude person. Situational: they have been on their feet for ten hours,
-    or have just dealt with an angry customer. People tend to overuse the dispositional kind when judging others,
-    because the situation is often hidden from view.'
-  difficulty: 2
 - key: attribution-recall-1
   concept: attribution
   kind: end_check
@@ -193,6 +159,100 @@ exercises:
   reference_answer: The comment is itself a fundamental attribution error. Small changes to the setting change the
     rate enormously.
   difficulty: 3
+- key: conformity-do-1
+  concept: conformity
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Why do people go along in each case?
+  groups:
+    They think others know something:
+    - Everybody runs out of a building
+    - You pick the busy restaurant in a strange town
+    They want to fit in:
+    - You laugh at a joke you did not get
+    - You agree with a group that you think is wrong
+  reference_answer: The first is informational influence and the second is normative influence.
+  difficulty: 2
+- key: conformity-do-2
+  concept: conformity
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the story of Asch's line study.
+  text: The question was {{easy}}. The others in the room gave the same {{wrong}} answer. Many people went along
+    {{at least once}}, though most of their answers were still independent.
+  decoys:
+  - impossible
+  - every time
+  - clever
+  reference_answer: 'People told researchers different reasons: some doubted their eyes, and others did not want
+    to stand out.'
+  difficulty: 2
+- key: conformity-solve-3
+  concept: conformity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: Several people face pressure to agree with a wrong answer. Put them in order, from the least pressure
+    to the most.
+  items:
+  - You write your answer in private
+  - You answer aloud, and one other person agrees with you
+  - You answer aloud, and everyone else disagrees with you
+  reference_answer: Privacy lowers the pressure, and a single ally helps a lot.
+  difficulty: 2
+- key: attribution-do-1
+  concept: attribution
+  kind: check
+  dimension: application
+  format: sort
+  prompt: A driver cuts in front of you. Is each explanation about the person or about the situation?
+  groups:
+    Person:
+    - They are an idiot
+    - They are selfish
+    Situation:
+    - They are late for the hospital
+    - The sun was in their eyes
+  reference_answer: We tend to jump to the first kind for other people, and allow ourselves the second kind.
+  difficulty: 2
+- key: attribution-do-2
+  concept: attribution
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the pattern.
+  text: When others do something bad, we tend to blame their {{character}} and overlook their {{situation}}. A useful
+    habit is to think of one {{ordinary reason}} before you judge.
+  decoys:
+  - clothes
+  - luck
+  - punishment
+  reference_answer: This tendency is called the fundamental attribution error. Its strength varies between cultures
+    and situations.
+  difficulty: 2
+- key: attribution-solve-3
+  concept: attribution
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A manager writes a note. Find the line that jumps to conclusions, and fix it.
+  lines:
+  - Sam missed two deadlines this month.
+  - Sam is lazy.
+  - I will ask Sam what happened.
+  - Then we will agree on a plan.
+  wrong: 1
+  fix: Something may be getting in Sam's way.
+  decoys:
+  - Sam does not care.
+  - Everybody is lazy.
+  reference_answer: Two missed deadlines are a fact. "Lazy" is a guess about character, made before asking about
+    the situation.
+  difficulty: 2
 ---
 
 ## Going along {#conformity}

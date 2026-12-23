@@ -8,22 +8,6 @@ concepts:
 - supervised-learning
 - loss-function
 exercises:
-- key: supervised-learning-explain
-  concept: supervised-learning
-  kind: check
-  dimension: comprehension
-  prompt: Why might someone use machine learning, rather than hand-written rules, to recognise handwriting?
-  rubric:
-  - criterion: Rules fail
-    weight: 0.5
-    description: Says the variation is too great to write rules for
-  - criterion: Examples
-    weight: 0.5
-    description: Says labelled examples allow a model to learn a pattern that works on new cases
-  reference_answer: People write each letter in endlessly varied ways, so no manageable set of rules covers them.
-    It is easy, though, to collect many examples labelled with the right letter, and a model can find patterns in
-    them that also work for new handwriting.
-  difficulty: 2
 - key: supervised-learning-recall-1
   concept: supervised-learning
   kind: end_check
@@ -88,23 +72,6 @@ exercises:
     note: It may have been excellent for 2010. The trouble is using it on different conditions.
   reference_answer: This is distribution shift. The past examples no longer represent present cases.
   difficulty: 3
-- key: loss-function-explain
-  concept: loss-function
-  kind: check
-  dimension: comprehension
-  prompt: A firm trains a system to maximise the time people spend in its app, hoping to make them happy. Explain
-    the problem, using the idea of a loss.
-  rubric:
-  - criterion: Optimises the measure
-    weight: 0.5
-    description: Says the system pursues the stated number and nothing else
-  - criterion: Gap
-    weight: 0.5
-    description: Says the measure can differ from the real goal, with an example
-  reference_answer: 'The system optimises exactly the number it is given, which is time spent, not happiness. The
-    two can come apart: content that provokes or addicts can keep people there while making them unhappy. The measure
-    is only a stand-in for the real goal.'
-  difficulty: 2
 - key: loss-function-recall-1
   concept: loss-function
   kind: end_check
@@ -184,6 +151,95 @@ exercises:
     note: Squaring does the opposite. It makes those few stays dominate.
   reference_answer: The answer is a number, so this is regression. Absolute error treats outliers more gently.
   difficulty: 3
+- key: supervised-learning-do-1
+  concept: supervised-learning
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the steps of supervised learning in order.
+  items:
+  - Collect examples with the right answers attached
+  - The model guesses an answer for each one
+  - Compare the guesses with the right answers
+  - Adjust the model so that it is less wrong
+  - Try it on an example it has never seen
+  reference_answer: The answers do the supervising. The last step shows whether it learned a pattern or only the
+    examples.
+  difficulty: 2
+- key: supervised-learning-do-2
+  concept: supervised-learning
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You want to train a model to spot spam. Which data could it learn from in a supervised way?
+  groups:
+    Has the answers:
+    - Emails marked "spam" or "not spam"
+    - Messages that users moved to the spam folder
+    No answers:
+    - A million unread emails
+    - A list of email addresses
+  reference_answer: Supervised learning needs the right answer next to each example.
+  difficulty: 2
+- key: supervised-learning-solve-3
+  concept: supervised-learning
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Complete the plan for a model that predicts house prices.
+  text: The {{input}} is the size and place of the house. The {{label}} is the price it sold for. The goal is to
+    predict well for houses that are {{new}}.
+  decoys:
+  - loss
+  - old
+  - rule
+  reference_answer: The label is the known answer. A model is useful only if it works on cases it has not seen.
+  difficulty: 2
+- key: loss-function-do-1
+  concept: loss-function
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the idea of loss.
+  text: The loss is one number that says how {{wrong}} the model was. Learning means changing the settings so that
+    it goes {{down}}. A perfect round scores {{zero}}.
+  decoys:
+  - fast
+  - up
+  - one hundred
+  reference_answer: Unlike marks in an exam, a loss is better when it is smaller.
+  difficulty: 2
+- key: loss-function-do-2
+  concept: loss-function
+  kind: check
+  dimension: application
+  format: order
+  prompt: The right answer is 10. Put these guesses in order, from the smallest loss to the biggest.
+  items:
+  - '10'
+  - '11'
+  - '7'
+  - '20'
+  reference_answer: 'The loss grows with the distance from the right answer: 0, 1, 3, then 10 away.'
+  difficulty: 2
+- key: loss-function-solve-3
+  concept: loss-function
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: A company tells a system to raise one number. What does the machine chase, and what did the company hope
+    for?
+  groups:
+    What it chases:
+    - Minutes spent on the app
+    - Clicks on a headline
+    What was hoped for:
+    - People enjoying the app
+    - Readers who are well informed
+  reference_answer: A machine follows the number you give it, even when that number and your real goal come apart.
+  difficulty: 2
 ---
 
 ## Show, don't tell {#supervised-learning}

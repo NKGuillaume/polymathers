@@ -8,6 +8,7 @@ const m = vi.hoisted(() => ({
   ts: true,
   signUp: vi.fn(),
   signIn: vi.fn(),
+  resend: vi.fn(),
   insert: vi.fn(),
   del: vi.fn(),
   signupsOpen: true,
@@ -27,6 +28,7 @@ vi.mock("@supabase/ssr", () => ({
         exchangeCodeForSession: m.exchange,
         signUp: m.signUp,
         signInWithPassword: m.signIn,
+        resend: m.resend,
       },
     };
   },
@@ -184,6 +186,23 @@ describe("sign-up", () => {
 });
 
 describe("password sign-in", () => {
+  it("an unconfirmed email is named as such and gets a new link; a failed resend doesn't claim one was sent", async () => {
+    m.signIn.mockResolvedValue({ error: { status: 400, code: "email_not_confirmed" } });
+    m.resend.mockResolvedValueOnce({ error: null }).mockResolvedValueOnce({ error: { status: 429 } });
+    const send = () => password(req("/api/auth/password", { identifier: "a@b.co", password: "x" }));
+    const sent = await send();
+    expect(sent.status).toBe(403);
+    expect((await sent.json()).error).toMatch(/just sent you a new link/);
+    expect(m.resend).toHaveBeenCalledWith({ type: "signup", email: "a@b.co", options: { emailRedirectTo: "http://localhost/auth/callback" } });
+    const unsent = await send();
+    expect(unsent.status).toBe(403);
+    expect((await unsent.json()).error).not.toMatch(/just sent/);
+  });
+  it("a wrong password never triggers a resend", async () => {
+    m.signIn.mockResolvedValue({ error: { status: 400, code: "invalid_credentials" } });
+    expect((await password(req("/api/auth/password", { identifier: "a@b.co", password: "x" }))).status).toBe(401);
+    expect(m.resend).not.toHaveBeenCalled();
+  });
   it("R9: a GoTrue rate limit is 429, not 401", async () => {
     m.signIn.mockResolvedValue({ error: { status: 429, code: "over_request_rate_limit", message: "x" } });
     const res = await password(req("/api/auth/password", { identifier: "a@example.test", password: "p" }));

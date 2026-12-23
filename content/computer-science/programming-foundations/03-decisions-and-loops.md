@@ -8,22 +8,6 @@ concepts:
 - conditionals
 - loops
 exercises:
-- key: conditionals-explain
-  concept: conditionals
-  kind: check
-  dimension: comprehension
-  prompt: Explain why the order of the conditions matters in an if, elif, else chain. Give a short example.
-  rubric:
-  - criterion: First match
-    weight: 0.5
-    description: Says only the first true branch runs, tested in order
-  - criterion: Example
-    weight: 0.5
-    description: Gives a case where a broad condition hides a narrower one
-  reference_answer: Python tests the conditions from top to bottom and runs only the first branch that is true.
-    If a broad condition such as mark >= 50 comes before a narrow one such as mark >= 80, the broad one catches
-    every case and the narrow branch never runs.
-  difficulty: 2
 - key: conditionals-recall-1
   concept: conditionals
   kind: end_check
@@ -108,22 +92,6 @@ exercises:
   reference_answer: The two `if` statements are separate. The first adds 1. The second is true and adds 10, so its
     `elif` is skipped. The total is 11.
   difficulty: 3
-- key: loops-explain
-  concept: loops
-  kind: check
-  dimension: comprehension
-  prompt: How would you decide between a `for` loop and a `while` loop? Give one example of each.
-  rubric:
-  - criterion: Rule
-    weight: 0.5
-    description: Links for to a known collection or count, and while to a condition
-  - criterion: Examples
-    weight: 0.5
-    description: Gives a sensible example of each
-  reference_answer: Use for when there is a known collection or number of repeats, such as going through every name
-    in a list. Use while when you repeat until something changes and cannot say how many times in advance, such
-    as asking for a password until it is right.
-  difficulty: 2
 - key: loops-recall-1
   concept: loops
   kind: end_check
@@ -224,6 +192,116 @@ exercises:
   reference_answer: The accumulator is reset on every pass, so only the last mark counts. Move `count = 0` above
     the loop.
   difficulty: 3
+- key: conditionals-do-1
+  concept: conditionals
+  kind: check
+  dimension: application
+  format: order
+  prompt: Build a grade checker. Each score must get the highest grade it has earned.
+  code: true
+  items:
+  - 'if score >= 90:'
+  - '    grade = "A"'
+  - 'elif score >= 70:'
+  - '    grade = "B"'
+  - 'else:'
+  - '    grade = "C"'
+  reference_answer: Python takes the first true branch, so the hardest test has to come first. Otherwise 95 would
+    stop at "B".
+  difficulty: 2
+- key: conditionals-do-2
+  concept: conditionals
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Fill the gaps so that exactly one ticket is printed.
+  code: true
+  text: |-
+    {{if}} age >= 18:
+        print("Adult")
+    {{else}}:
+        print("Child")
+  decoys:
+  - while
+  - for
+  - elif
+  reference_answer: '`else` catches everything the `if` let through, so one branch always runs and never both.'
+  difficulty: 2
+- key: conditionals-solve-3
+  concept: conditionals
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A score of 95 prints "Pass" instead of "Distinction". Find the line that has to change.
+  code: true
+  lines:
+  - 'if score >= 50:'
+  - '    print("Pass")'
+  - 'elif score >= 90:'
+  - '    print("Distinction")'
+  wrong: 0
+  fix: 'if 50 <= score < 90:'
+  decoys:
+  - 'if score <= 50:'
+  - 'if score >= 95:'
+  reference_answer: 95 is at least 50, so the first branch took it and the second was never asked. Limiting the
+    first branch to scores below 90 lets 95 through.
+  difficulty: 2
+- key: loops-do-1
+  concept: loops
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which kind of loop fits each job?
+  groups:
+    for:
+    - Crack each egg in the box
+    - Print every name in a list
+    while:
+    - Heat the soup until it is hot
+    - Ask again until the password is right
+  reference_answer: Use `for` when the items tell you when to stop. Use `while` when only a condition can.
+  difficulty: 2
+- key: loops-do-2
+  concept: loops
+  kind: check
+  dimension: application
+  format: fix
+  prompt: This loop never ends. Find the line to fix.
+  code: true
+  lines:
+  - count = 3
+  - 'while count > 0:'
+  - '    print(count)'
+  - '    count = count + 1'
+  wrong: 3
+  fix: '    count = count - 1'
+  decoys:
+  - '    count = 3'
+  - '    print(count - 1)'
+  reference_answer: The loop stops when `count` reaches 0, so each turn has to bring it closer. Adding moves it
+    away.
+  difficulty: 2
+- key: loops-solve-3
+  concept: loops
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Fill the gaps so that this prints 12, the sum of the list.
+  code: true
+  text: |-
+    total = {{0}}
+    for n in [2, 4, 6]:
+        total = {{total + n}}
+    print(total)
+  decoys:
+  - n
+  - '12'
+  - total + 1
+  reference_answer: 'Start from nothing, then add each item to the running total: 2, 6, 12.'
+  difficulty: 2
 ---
 
 ## Choosing what runs {#conditionals}

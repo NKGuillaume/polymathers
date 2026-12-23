@@ -8,22 +8,6 @@ concepts:
 - base-case
 - call-stack
 exercises:
-- key: base-case-explain
-  concept: base-case
-  kind: check
-  dimension: comprehension
-  prompt: What is a base case, and what goes wrong without one?
-  rubric:
-  - criterion: Meaning
-    weight: 0.5
-    description: Says it is an input answered without another recursive call
-  - criterion: Failure
-    weight: 0.5
-    description: Says the calls would never end, or cause a recursion or stack error
-  reference_answer: The base case is the simplest input, which the function answers directly without calling itself.
-    Without it, or if it is never reached, the calls never stop, and the program runs out of room and fails with
-    an error.
-  difficulty: 2
 - key: base-case-recall-1
   concept: base-case
   kind: end_check
@@ -101,21 +85,6 @@ exercises:
     note: 0 is the base case, so it returns at once.
   reference_answer: From 7 the values are 5, 3, 1, -1 and so on, which skip 0. Testing `n <= 0` would fix it.
   difficulty: 3
-- key: call-stack-explain
-  concept: call-stack
-  kind: check
-  dimension: comprehension
-  prompt: Function `a` calls `b`, and `b` calls `c`. In what order do they finish, and why?
-  rubric:
-  - criterion: Order
-    weight: 0.5
-    description: Gives c, b, a
-  - criterion: Reason
-    weight: 0.5
-    description: Says a caller waits for the call it made, or describes the stack as last in, first out
-  reference_answer: c finishes first, then b, then a. Each function waits for the one it called, and the calls are
-    kept on a stack where the most recent is always completed first.
-  difficulty: 2
 - key: call-stack-recall-1
   concept: call-stack
   kind: end_check
@@ -224,6 +193,107 @@ exercises:
   reference_answer: 'The base case is the empty list. Each call handles one item and trusts the call on the rest.
     It counts the items over 10: 12, 30 and 11.'
   difficulty: 3
+- key: base-case-do-1
+  concept: base-case
+  kind: check
+  dimension: application
+  format: order
+  prompt: You ask "what number am I in the queue?" and pass the question forward. Put the steps in order.
+  items:
+  - You ask the person in front of you
+  - The question reaches the first person
+  - The first person answers "1"
+  - Each person adds one and passes it back
+  - You get your number
+  reference_answer: Questions travel forward until somebody can answer without asking. Then the answers come back.
+  difficulty: 2
+- key: base-case-do-2
+  concept: base-case
+  kind: check
+  dimension: application
+  format: fix
+  prompt: This never stops calling itself. Find the line to fix.
+  code: true
+  lines:
+  - 'def countdown(n):'
+  - '    if n == 0:'
+  - '        return "Go"'
+  - '    return countdown(n)'
+  wrong: 3
+  fix: '    return countdown(n - 1)'
+  decoys:
+  - '    return countdown(n + 1)'
+  - '    return n'
+  reference_answer: Each call must move closer to the base case. `countdown(n)` asks the same question for ever.
+  difficulty: 2
+- key: base-case-solve-3
+  concept: base-case
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Fill the gaps so that `factorial(4)` gives 24.
+  code: true
+  text: |-
+    def factorial(n):
+        if n == {{1}}:
+            return 1
+        return n * factorial({{n - 1}})
+  decoys:
+  - n
+  - n + 1
+  - '24'
+  reference_answer: The base case answers directly at 1. Every other call multiplies `n` by the answer for a smaller
+    number.
+  difficulty: 2
+- key: call-stack-do-1
+  concept: call-stack
+  kind: check
+  dimension: application
+  format: order
+  prompt: '`f` calls `g`, and `g` calls `h`. Put the events in order.'
+  items:
+  - '`f` starts'
+  - '`g` starts, and `f` waits'
+  - '`h` starts, and `g` waits'
+  - '`h` finishes'
+  - '`g` finishes'
+  - '`f` finishes'
+  reference_answer: The last one to start is the first to finish, like plates on a pile.
+  difficulty: 2
+- key: call-stack-do-2
+  concept: call-stack
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the picture of the pile of plates.
+  text: Each call puts a plate on the {{top}}. When a call ends, its plate {{comes off}}. The function underneath
+    has been {{waiting}}.
+  decoys:
+  - bottom
+  - stays on
+  - finished
+  reference_answer: Only the top call is running. The ones below wait for it.
+  difficulty: 2
+- key: call-stack-solve-3
+  concept: call-stack
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: '`total(3)` calls `total(2)`, which calls `total(1)`, the base case. While `total(1)` is running, which
+    calls are where?'
+  groups:
+    On the pile, waiting:
+    - total(3)
+    - total(2)
+    On the pile, running:
+    - total(1)
+    Not on the pile:
+    - total(0)
+  reference_answer: Two calls wait for an answer and one runs. `total(0)` is never called, because the base case
+    stops at 1.
+  difficulty: 2
 ---
 
 ## Smaller, smaller, stop {#base-case}

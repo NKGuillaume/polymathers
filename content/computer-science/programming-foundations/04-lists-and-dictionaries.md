@@ -8,21 +8,6 @@ concepts:
 - lists-and-aliasing
 - dictionaries
 exercises:
-- key: lists-and-aliasing-explain
-  concept: lists-and-aliasing
-  kind: check
-  dimension: comprehension
-  prompt: Explain what `b = a` does when `a` is a list, and how to get an independent list instead.
-  rubric:
-  - criterion: Aliasing
-    weight: 0.6
-    description: Says both names refer to one list, so changes are seen through both
-  - criterion: Copying
-    weight: 0.4
-    description: Gives a way to copy
-  reference_answer: It makes b another name for the same list, with no copying. A change made through either name
-    shows up under both. To get an independent list, copy it, for example with a.copy() or a[:].
-  difficulty: 2
 - key: lists-and-aliasing-recall-1
   concept: lists-and-aliasing
   kind: end_check
@@ -105,22 +90,6 @@ exercises:
     note: 3 was added only to the new list. The last item of `a` is 4.
   reference_answer: '`b + [3]` makes a new list [1, 2, 3] and `b` moves to it. `a` then becomes [1, 2, 4].'
   difficulty: 3
-- key: dictionaries-explain
-  concept: dictionaries
-  kind: check
-  dimension: comprehension
-  prompt: You have 50,000 student records and often need one by its ID number. Would you store them in a list or
-    a dictionary? Explain why.
-  rubric:
-  - criterion: Choice
-    weight: 0.4
-    description: Chooses a dictionary with the ID as the key
-  - criterion: Reason
-    weight: 0.6
-    description: Contrasts direct lookup by key with searching through a list
-  reference_answer: A dictionary keyed by ID. It finds the record from the key almost directly, however many there
-    are, while a list would have to be searched item by item, up to 50,000 checks each time.
-  difficulty: 2
 - key: dictionaries-recall-1
   concept: dictionaries
   kind: end_check
@@ -220,6 +189,113 @@ exercises:
     note: The list holds the individual marks, and there are three after the append.
   reference_answer: 'There are two dictionaries but only one list of marks. Copy the list to separate them: `class_a["Ben"].copy()`.'
   difficulty: 3
+- key: lists-and-aliasing-do-1
+  concept: lists-and-aliasing
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Fill the gaps. `mine` should be a separate list, and the last line should print "pen".
+  code: true
+  text: |-
+    items = ["pen", "book", "map"]
+    mine = items{{.copy()}}
+    print(mine[{{0}}])
+  decoys:
+  - '1'
+  - .same()
+  - '3'
+  reference_answer: Counting starts at 0. Without `.copy()`, `mine` would be a second name for the same list.
+  difficulty: 2
+- key: lists-and-aliasing-do-2
+  concept: lists-and-aliasing
+  kind: check
+  dimension: application
+  format: fix
+  prompt: The original list should stay as it is, but it changes too. Find the line to fix.
+  code: true
+  lines:
+  - original = [1, 2, 3]
+  - backup = original
+  - backup[0] = 99
+  - print(original)
+  wrong: 1
+  fix: backup = original.copy()
+  decoys:
+  - original = backup
+  - backup = [original]
+  reference_answer: '`backup = original` gives the same list a second name. A copy is a separate list.'
+  difficulty: 2
+- key: lists-and-aliasing-solve-3
+  concept: lists-and-aliasing
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: After `a = [1, 2]`, does each line change the list that `a` names?
+  code: true
+  groups:
+    Changes it:
+    - a.append(3)
+    - a[0] = 9
+    Leaves it alone:
+    - c = a.copy()
+    - n = len(a)
+  reference_answer: Appending and assigning to a position change the list itself. Copying and measuring only read
+    it.
+  difficulty: 2
+- key: dictionaries-do-1
+  concept: dictionaries
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Fill the gaps to look up Ana's number and then add Cy.
+  code: true
+  text: |-
+    phone = {"Ana": 5551}
+    print(phone[{{"Ana"}}])
+    phone[{{"Cy"}}] = 5553
+  decoys:
+  - '5551'
+  - '0'
+  - '5553'
+  reference_answer: You look things up by key, not by position or value. Setting a new key adds an entry.
+  difficulty: 2
+- key: dictionaries-do-2
+  concept: dictionaries
+  kind: check
+  dimension: application
+  format: sort
+  prompt: List or dictionary? Choose the better fit.
+  groups:
+    List:
+    - Runners in the order they finished
+    - Steps of a recipe
+    Dictionary:
+    - A price for each product name
+    - A capital city for each country
+  reference_answer: If the question is "which position?", use a list. If it is "what goes with this name?", use
+    a dictionary.
+  difficulty: 2
+- key: dictionaries-solve-3
+  concept: dictionaries
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: 'This should count the letters, giving {"a": 2, "b": 1}. It gives 1 for both. Find the line to fix.'
+  code: true
+  lines:
+  - counts = {}
+  - 'for letter in "aba":'
+  - '    old = counts.get(letter, 0)'
+  - '    counts[letter] = 1'
+  wrong: 3
+  fix: '    counts[letter] = old + 1'
+  decoys:
+  - '    counts[old] = letter'
+  - '    counts = old + 1'
+  reference_answer: Setting a key that already exists replaces its value. To count, store the old number plus one.
+  difficulty: 2
 ---
 
 ## Lists, and who else can see them {#lists-and-aliasing}

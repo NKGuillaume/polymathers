@@ -22,7 +22,10 @@ export default async function YouPage() {
       <p className="mt-3 text-text-2">
         Signed in as <span className="font-semibold text-text">{profile?.username ?? user.email}</span>
       </p>
-      <Link href="/library" className="mt-6 flex min-h-11 w-fit items-center font-semibold underline">
+      <Link href="/assessments" className="mt-6 flex min-h-11 w-fit items-center font-semibold underline">
+        Assessments
+      </Link>
+      <Link href="/library" className="flex min-h-11 w-fit items-center font-semibold underline">
         Library
       </Link>
       <SignOutButton className={`${BUTTON} ${GHOST} mt-6`} />

@@ -1,0 +1,344 @@
+- slug: owning-your-work
+  name: Owning your work
+  definition: 'Taking responsibility for the result: when something goes wrong, you say so early and bring options,
+    not excuses.'
+  prereqs: []
+- slug: software-entropy
+  name: Software entropy
+  definition: The tendency of a code base to decay. One neglected flaw makes the next one seem acceptable.
+  prereqs:
+  - owning-your-work
+- slug: dont-repeat-yourself
+  name: Don't repeat yourself
+  definition: Each piece of knowledge should have one clear home in a system. It is about knowledge, not about lines
+    that look alike.
+  prereqs:
+  - functions
+- slug: orthogonality
+  name: Orthogonality
+  definition: Two parts are orthogonal if you can change one without affecting the other.
+  prereqs:
+  - functions
+- slug: tracer-bullets
+  name: Tracer bullets and prototypes
+  definition: A tracer bullet is a thin but real slice through the whole system. A prototype is a throwaway that
+    answers one question.
+  prereqs: []
+- slug: estimating
+  name: Estimating
+  definition: Giving a range that fits what you know, saying what it assumes, and correcting it as you learn.
+  prereqs:
+  - tracer-bullets
+- slug: systematic-debugging
+  name: Debugging by evidence
+  definition: Reproduce the fault, read the message, form one guess, test it, and only then change the code.
+  prereqs:
+  - conditionals
+- slug: fail-early
+  name: Contracts and failing early
+  definition: Say what a routine needs and promises, and stop at once when that is broken, close to the cause.
+  prereqs:
+  - systematic-debugging
+  - functions
+- slug: decoupling
+  name: Decoupling
+  definition: Letting parts know as little as possible about each other, so that a change in one does not spread.
+  prereqs:
+  - orthogonality
+- slug: deliberate-programming
+  name: Programming on purpose
+  definition: Knowing why your code works, instead of keeping whatever happened to work.
+  prereqs:
+  - systematic-debugging
+- slug: refactoring
+  name: Refactoring
+  definition: Changing the structure of code in small steps without changing what it does.
+  prereqs:
+  - dont-repeat-yourself
+  - deliberate-programming
+- slug: testing-as-feedback
+  name: Tests as feedback
+  definition: Tests are the first users of your code. They show early whether it works and whether it is easy to
+    use.
+  prereqs:
+  - refactoring
+  - fail-early
+- slug: software-complexity
+  name: Complexity in software
+  definition: Anything in the structure of a system that makes it hard to understand or to change.
+  prereqs: []
+- slug: strategic-programming
+  name: Strategic programming
+  definition: Spending a little time on good design all along, instead of taking the quickest way to working code
+    each time.
+  prereqs:
+  - software-complexity
+- slug: deep-modules
+  name: Deep modules
+  definition: A deep module does a lot behind a simple interface. A shallow one costs almost as much to learn as
+    it saves.
+  prereqs:
+  - software-complexity
+- slug: information-hiding
+  name: Information hiding
+  definition: Each module keeps a design decision to itself, so that the decision can change without others noticing.
+  prereqs:
+  - deep-modules
+- slug: general-purpose-interfaces
+  name: Somewhat general interfaces
+  definition: An interface shaped by the kind of task and not by one caller. It is often simpler than one made for
+    a special case.
+  prereqs:
+  - deep-modules
+- slug: layers-of-abstraction
+  name: Different layer, different abstraction
+  definition: Each layer should offer another way of thinking than the ones next to it. A layer that only passes
+    calls on adds cost.
+  prereqs:
+  - information-hiding
+- slug: pulling-complexity-down
+  name: Pulling complexity down
+  definition: It is better for a module to be hard to write than hard to use, as it is written once and used many
+    times.
+  prereqs:
+  - deep-modules
+  - layers-of-abstraction
+- slug: defining-errors-away
+  name: Defining errors away
+  definition: Choosing what an operation means so that a case is no longer an error at all.
+  prereqs:
+  - pulling-complexity-down
+- slug: useful-comments
+  name: Useful comments
+  definition: 'Comments that say what the code cannot: why, what is promised, and what is not obvious.'
+  prereqs:
+  - information-hiding
+- slug: precise-names
+  name: Precise names
+  definition: A good name creates a clear picture of the thing, and is used for that thing only.
+  prereqs:
+  - useful-comments
+- slug: design-it-twice
+  name: Designing it twice
+  definition: Sketching at least two really different designs before choosing one.
+  prereqs:
+  - strategic-programming
+- slug: obvious-code
+  name: Consistency and obvious code
+  definition: Code is obvious if a reader's first quick guess about it is right.
+  prereqs:
+  - precise-names
+  - software-complexity
+- slug: system-requirements
+  name: Requirements
+  definition: What a system must do (functional) and how well it must do it (quality), written so that you could
+    check it.
+  prereqs: []
+- slug: capacity-estimates
+  name: Rough numbers
+  definition: Quick sums for requests per second, storage and traffic. They only have to be right to within a factor
+    of a few.
+  prereqs:
+  - system-requirements
+- slug: load-balancing
+  name: Load balancing
+  definition: Sharing requests among several servers, and leaving out the ones that do not answer health checks.
+  prereqs:
+  - capacity-estimates
+  - reliability
+- slug: stateless-servers
+  name: Stateless servers
+  definition: Servers that keep nothing of their own between requests. Any of them can then serve anybody, and can
+    be added or removed.
+  prereqs:
+  - load-balancing
+- slug: caching
+  name: Caching
+  definition: Keeping a copy of an answer in a faster place, so that most requests never reach the slow one.
+  prereqs:
+  - capacity-estimates
+  - dictionaries
+- slug: cache-invalidation
+  name: Stale copies
+  definition: A cached copy can be out of date. Decide how old it may be, and when to throw it away.
+  prereqs:
+  - caching
+- slug: message-queues
+  name: Work queues
+  definition: A waiting line between the part that accepts work and the part that does it. The user need not wait,
+    and peaks are smoothed.
+  prereqs:
+  - stateless-servers
+- slug: idempotent-operations
+  name: Safe repeats
+  definition: An operation that can be done twice with the same effect as once. It makes retries harmless.
+  prereqs:
+  - message-queues
+  - partial-failure
+- slug: api-contracts
+  name: API design
+  definition: 'The promise that a service makes to its callers: names, fields, errors and paging. Changes must not
+    break those who rely on it.'
+  prereqs:
+  - system-requirements
+- slug: rate-limiting
+  name: Rate limiting
+  definition: Allowing each caller only so many requests in a given time, so that one of them cannot use up everything.
+  prereqs:
+  - api-contracts
+  - capacity-estimates
+- slug: service-level-objectives
+  name: Goals and monitoring
+  definition: A measurable goal for a service, such as 99.9% good requests in 30 days. What is left over is the
+    error budget.
+  prereqs:
+  - tail-latency
+  - reliability
+- slug: design-walkthrough
+  name: A design, step by step
+  definition: Going from needs to numbers to a simple design, then finding the weakest part and improving only that.
+  prereqs:
+  - caching
+  - load-balancing
+  - message-queues
+- slug: reliability
+  name: Faults and failures
+  definition: A fault is one part going wrong. A failure is the whole system no longer doing its job. A reliable
+    system keeps faults from becoming failures.
+  prereqs: []
+- slug: tail-latency
+  name: Response time percentiles
+  definition: The p95 is the time that 95% of requests stay under. High percentiles show what the slowest requests
+    feel like, which an average hides.
+  prereqs: []
+- slug: relational-and-document-models
+  name: Relational and document models
+  definition: The relational model keeps facts in tables that are joined. The document model keeps a whole record
+    together as one nested unit.
+  prereqs: []
+- slug: normalisation
+  name: Normalisation
+  definition: Storing each fact in one place and referring to it by an id. Copies make reading quicker and updating
+    harder.
+  prereqs:
+  - relational-and-document-models
+- slug: log-structured-storage
+  name: Log-structured storage
+  definition: Writing by adding to the end of files, and merging the files later. It suits workloads with many writes.
+  prereqs:
+  - dictionaries
+- slug: b-tree-indexes
+  name: Indexes and B-trees
+  definition: An index is extra data that makes lookups fast and writes a little slower. A B-tree keeps keys sorted
+    in fixed-size pages.
+  prereqs:
+  - binary-search
+  - big-o
+- slug: leader-replication
+  name: Replication with a leader
+  definition: All writes go to one leader, which sends them to followers that hold copies. Reads can be served by
+    any copy.
+  prereqs:
+  - reliability
+- slug: replication-lag
+  name: Replication lag
+  definition: With asynchronous replication, followers are a little behind the leader, so a reader may see old data.
+  prereqs:
+  - leader-replication
+- slug: partitioning
+  name: Partitioning
+  definition: Splitting data across machines so that each holds a part, and none has to hold or serve it all. Also
+    called sharding.
+  prereqs:
+  - leader-replication
+- slug: hot-spots
+  name: Skew and hot spots
+  definition: A partition that gets far more load than the others. It limits the whole system, however many machines
+    you add.
+  prereqs:
+  - partitioning
+- slug: atomic-transactions
+  name: Transactions and atomicity
+  definition: A transaction groups several operations into one unit. Either all of them take effect or none does.
+  prereqs:
+  - reliability
+- slug: isolation-levels
+  name: Isolation levels
+  definition: How far transactions that run at the same time are kept from affecting each other. Weaker levels are
+    faster but allow certain errors.
+  prereqs:
+  - atomic-transactions
+- slug: partial-failure
+  name: Partial failure
+  definition: In a distributed system some parts can fail while others work, and a missing reply does not tell you
+    which.
+  prereqs:
+  - reliability
+- slug: consensus
+  name: Consensus and quorums
+  definition: Getting several machines to agree on one decision, for example who the leader is, even if some of
+    them fail.
+  prereqs:
+  - partial-failure
+  - leader-replication
+- slug: batch-processing
+  name: Batch processing
+  definition: Reading a large, fixed input and producing an output from it, without changing the input. It can be
+    run again safely.
+  prereqs:
+  - big-o
+- slug: event-streams
+  name: Event streams
+  definition: An unending series of events, handled as they arrive. A log of events can feed many other systems.
+  prereqs:
+  - batch-processing
+  - replication-lag
+- slug: graph-data-models
+  name: Graph data models
+  definition: Storing data as things (vertices) and the links between them (edges). It suits questions that follow
+    links for an unknown number of steps.
+  prereqs:
+  - relational-and-document-models
+- slug: column-oriented-storage
+  name: Column-oriented storage
+  definition: Keeping all values of one column together on disk, in place of whole rows. Reports that read few columns
+    of many rows become much faster.
+  prereqs:
+  - b-tree-indexes
+- slug: data-encoding
+  name: Encoding data
+  definition: Turning data in memory into a sequence of bytes that can be stored or sent, and back again. JSON is
+    one format for this, and Protocol Buffers is another.
+  prereqs:
+  - relational-and-document-models
+- slug: schema-evolution
+  name: Schema evolution
+  definition: Changing the format of data while old and new programs run side by side. New code must read old data,
+    and old code must cope with new data.
+  prereqs:
+  - data-encoding
+- slug: write-conflicts
+  name: Write conflicts
+  definition: Two changes to the same data, made on different copies, where neither knew of the other. The copies
+    must settle on one result.
+  prereqs:
+  - replication-lag
+- slug: quorum-reads-and-writes
+  name: Quorum reads and writes
+  definition: Without a leader, a client writes to several copies and reads from several. If the two groups overlap,
+    a read meets the latest write.
+  prereqs:
+  - replication-lag
+- slug: unreliable-clocks
+  name: Unreliable clocks
+  definition: The clocks of two machines never agree exactly, and a clock can jump. Counters that follow cause and
+    effect are a safer way to order events.
+  prereqs:
+  - partial-failure
+- slug: linearizability
+  name: Linearizability
+  definition: A replicated system behaves as if there were a single copy. Once anybody has seen the new value, nobody
+    sees the old one again.
+  prereqs:
+  - consensus
+  - unreliable-clocks

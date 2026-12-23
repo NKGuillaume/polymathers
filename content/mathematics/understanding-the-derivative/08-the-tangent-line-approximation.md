@@ -2,239 +2,234 @@
 slug: the-tangent-line-approximation
 title: The tangent line approximation
 objectives:
-  - Find the equation of the tangent line to a function at a point
-  - Use the local linearization to estimate values of a function near a point
-  - Use concavity to tell whether the local linearization over- or under-estimates the function
-concepts: [tangent-line, local-linearization]
+- Find the equation of the tangent line to a function at a point
+- Use the local linearization to estimate values of a function near a point
+- Use concavity to tell whether the local linearization over- or under-estimates the function
+concepts:
+- tangent-line
+- local-linearization
 exercises:
-  - key: check-tangent-line
-    concept: tangent-line
-    kind: check
-    dimension: application
-    prompt: >-
-      The function $f(x) = 4x - x^2$ has derivative $f'(x) = 4 - 2x$. Find an equation of the tangent line to
-      $y = f(x)$ at the point where $a = 3$.
-    rubric:
-      - criterion: Point
-        weight: 0.3
-        description: Finds f(3) = 3.
-      - criterion: Slope
-        weight: 0.3
-        description: Finds f'(3) = -2.
-      - criterion: Equation
-        weight: 0.4
-        description: Writes y - 3 = -2(x - 3), or y = -2x + 9.
-    reference_answer: >-
-      $f(3) = 12 - 9 = 3$ and $f'(3) = 4 - 6 = -2$. In point-slope form the tangent line is $y - 3 = -2(x - 3)$,
-      that is $y = -2x + 9$.
-    difficulty: 2
-  - key: check-local-linearization
-    concept: local-linearization
-    kind: check
-    dimension: application
-    prompt: >-
-      A differentiable function $g$ has local linearization $L(x) = -2 + 3(x+1)$ at $a = -1$. What are $g(-1)$
-      and $g'(-1)$? Use $L$ to estimate $g(-1.03)$, and say whether $g(-1.03)$ should be greater or less than
-      $g(-1)$. (Activity 1.8.2)
-    rubric:
-      - criterion: Values at -1
-        weight: 0.35
-        description: g(-1) = L(-1) = -2 and g'(-1) = 3, the slope of L.
-      - criterion: Estimate
-        weight: 0.35
-        description: Gets L(-1.03) = -2.09.
-      - criterion: Comparison
-        weight: 0.3
-        description: Says g(-1.03) is less than g(-1) because g is increasing near -1 (g'(-1) > 0).
-    reference_answer: >-
-      $L(-1) = -2$ and $L$ has slope 3, so $g(-1) = -2$ and $g'(-1) = 3$: the local linearization has the same
-      value and slope as $g$ at $a = -1$. Then $g(-1.03) \approx L(-1.03) = -2 + 3(-0.03) = -2.09$. Since
-      $g'(-1) = 3 > 0$, $g$ is increasing near $-1$, so moving left to $-1.03$ gives a smaller value:
-      $g(-1.03) < g(-1)$.
-    difficulty: 3
-  - key: end-over-or-under
-    concept: local-linearization
-    kind: end_check
-    dimension: analysis
-    prompt: >-
-      For the same $g$, with $L(x) = -2 + 3(x+1)$ at $a = -1$, suppose you also know $g''(-1) = 2$. What does
-      this tell you about the graph of $g$ near $x = -1$? Is the estimate $L(-1.03) = -2.09$ too high or too low?
-      Explain. (Activity 1.8.2)
-    rubric:
-      - criterion: Concavity
-        weight: 0.35
-        description: Says g is concave up near -1 because g''(-1) > 0.
-      - criterion: Tangent line position
-        weight: 0.35
-        description: Says the tangent line lies below a concave-up graph.
-      - criterion: Verdict
-        weight: 0.3
-        description: Says -2.09 is an underestimate, so g(-1.03) is slightly greater than -2.09.
-    reference_answer: >-
-      $g''(-1) = 2 > 0$, so, assuming $g''$ stays positive near $-1$, $g$ is concave up near $x = -1$: its graph
-      bends upward and lies above its tangent line there. Because $L$ is the tangent line, $L(x) \le g(x)$ for $x$
-      near $-1$, so $L(-1.03) = -2.09$ is an underestimate: $g(-1.03)$ is slightly greater than $-2.09$.
-    difficulty: 3
-  - key: end-linearization-estimate
-    concept: local-linearization
-    kind: end_check
-    dimension: analysis
-    prompt: >-
-      A differentiable function $f$ has $f(2) = -1$. The graph of its derivative $y = f'(x)$ is a parabola that
-      opens down, with vertex $(2, 2)$, passing through $(0, 0)$ and $(4, 0)$. Find the local linearization $L(x)$
-      of $f$ at $a = 2$, use it to estimate $f(2.07)$, and decide whether your estimate is too high or too low.
-      (Activity 1.8.3)
-    rubric:
-      - criterion: Linearization
-        weight: 0.3
-        description: Reads f'(2) = 2 and writes L(x) = -1 + 2(x - 2).
-      - criterion: Estimate
-        weight: 0.2
-        description: Gets L(2.07) = -0.86.
-      - criterion: Concavity right of 2
-        weight: 0.3
-        description: Says f' is decreasing for x > 2, so f is concave down just right of 2 (x = 2 is an inflection point).
-      - criterion: Verdict
-        weight: 0.2
-        description: Says -0.86 is an overestimate because the tangent line lies above the graph there.
-    reference_answer: >-
-      $f'(2) = 2$, the vertex of the graph of $f'$, so $L(x) = -1 + 2(x - 2)$ and
-      $f(2.07) \approx L(2.07) = -1 + 2(0.07) = -0.86$. For $x > 2$ the graph of $f'$ is falling, so $f'$ is
-      decreasing and $f$ is concave down just to the right of $2$. (To the left, $f'$ is increasing and $f$ is
-      concave up, so $x = 2$ is an inflection point with $f''(2) = 0$.) On $[2, 2.07]$ the tangent line lies above
-      the graph of $f$, so $-0.86$ is an overestimate: $f(2.07)$ is a little less than $-0.86$.
-    difficulty: 4
-  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
-  - key: recall-tangent-equation
-    concept: tangent-line
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'Which is the equation of the tangent line to $y = f(x)$ at $x = a$?'
-    format: choice
-    options:
-      - text: '$y = f''(a)(x - a) + f(a)$'
-        correct: true
-      - text: '$y = f''(x)(x - a) + f(a)$'
-        note: 'The slope of a line is one number, so use f''(a).'
-      - text: '$y = f(a)(x - a) + f''(a)$'
-        note: 'The slope and the height have swapped places.'
-      - text: '$y = f''(a)x + f(a)$'
-        note: 'This passes through (a, f(a)) only in special cases, such as a = 0.'
-    reference_answer: 'It is the line with slope $f''(a)$ through the point $(a, f(a))$.'
-  - key: recall-tangent-shares
-    concept: tangent-line
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 2
-    prompt: 'What do $f$ and its tangent line at $x = a$ always share at that point?'
-    format: choice
-    options:
-      - text: 'The same value and the same slope'
-        correct: true
-      - text: 'The same slope, but not always the same value'
-        note: 'The tangent line passes through the point on the graph.'
-      - text: 'The same value, but not always the same slope'
-        note: 'Matching the slope is what makes it the tangent line.'
-      - text: 'The same value, slope and concavity'
-        note: 'A line has no concavity. The graph usually bends away from it.'
-    reference_answer: 'The tangent line goes through $(a, f(a))$ with slope $f''(a)$, so both match.'
-  - key: apply-tangent-value
-    concept: tangent-line
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: '$f(2) = 3$ and $f''(2) = 4$. What is the height of the tangent line at $x = 2$ when it reaches $x = 5$?'
-    format: numeric
-    answer: 15
-    tolerance: 0.001
-    reference_answer: '$y = 4(5 - 2) + 3 = 15$.'
-  - key: apply-tangent-write
-    concept: tangent-line
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: '$f(1) = -2$ and $f''(1) = 3$. Which is the tangent line at $x = 1$?'
-    format: choice
-    options:
-      - text: '$y = 3(x - 1) - 2$'
-        correct: true
-      - text: '$y = -2(x - 1) + 3$'
-        note: 'The slope is 3 and the height is -2. These are swapped.'
-      - text: '$y = 3x - 2$'
-        note: 'At x = 1 this gives 1, but the height there is -2.'
-      - text: '$y = 3(x + 1) - 2$'
-        note: 'The point is x = 1, so the factor is x - 1.'
-    reference_answer: 'Slope 3 through $(1, -2)$ gives $y = 3(x - 1) - 2$.'
-  - key: recall-linearization-near
-    concept: local-linearization
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'When is $L(x) = f(a) + f''(a)(x - a)$ a good approximation of $f(x)$?'
-    format: choice
-    options:
-      - text: 'When $x$ is near $a$'
-        correct: true
-      - text: 'For every $x$'
-        note: 'The graph can bend far away from its tangent line.'
-      - text: 'Only when $x > a$'
-        note: 'It works on both sides of a.'
-      - text: 'Only when $f$ is a line'
-        note: 'For a line it is exact. For other functions it is close near a.'
-    reference_answer: 'Zoomed in near $a$, a differentiable function looks like its tangent line.'
-  - key: recall-linearization-under
-    concept: local-linearization
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 2
-    prompt: '$f$ is concave up near $a$. How does $L(x)$ compare with $f(x)$ for $x$ near, but not equal to, $a$?'
-    format: choice
-    options:
-      - text: '$L(x)$ is too small, because the tangent line lies below the graph'
-        correct: true
-      - text: '$L(x)$ is too large, because the tangent line lies above the graph'
-        note: 'That happens when f is concave down.'
-      - text: '$L(x)$ is too large on the right and too small on the left'
-        note: 'The graph bends up on both sides of a.'
-      - text: '$L(x)$ is exact'
-        note: 'It is exact only at a itself.'
-    reference_answer: 'A concave-up graph bends above its tangent lines, so $L$ under-estimates $f$.'
-  - key: apply-linearization-value
-    concept: local-linearization
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: '$f(4) = 2$ and $f''(4) = 0.25$. Use the local linearization at 4 to approximate $f(4.2)$.'
-    format: numeric
-    answer: 2.05
-    tolerance: 0.0005
-    reference_answer: '$L(4.2) = 2 + 0.25(0.2) = 2.05$.'
-  - key: connect-linearization-concavity
-    concept: local-linearization
-    kind: end_check
-    stage: connect
-    dimension: synthesis
-    difficulty: 3
-    prompt: '$g(3) = 10$, $g''(3) = -2$, and $g''''(x) < 0$ near 3. What does the tangent line give for $g(3.1)$, and how does that compare with the true value?'
-    format: choice
-    options:
-      - text: '9.8, which is an over-estimate'
-        correct: true
-      - text: '9.8, which is an under-estimate'
-        note: 'The graph is concave down, so the tangent line lies above it.'
-      - text: '10.2, which is an over-estimate'
-        note: 'The slope is negative, so the estimate is below 10.'
-      - text: '9.8, which is exact'
-        note: 'It would be exact only if the graph were a line.'
-    reference_answer: '$L(3.1) = 10 - 2(0.1) = 9.8$. With $g'''' < 0$ the graph bends below its tangent line, so 9.8 is too large.'
+- key: recall-tangent-equation
+  concept: tangent-line
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: Which is the equation of the tangent line to $y = f(x)$ at $x = a$?
+  format: choice
+  options:
+  - text: $y = f'(a)(x - a) + f(a)$
+    correct: true
+  - text: $y = f'(x)(x - a) + f(a)$
+    note: The slope of a line is one number, so use f'(a).
+  - text: $y = f(a)(x - a) + f'(a)$
+    note: The slope and the height have swapped places.
+  - text: $y = f'(a)x + f(a)$
+    note: This passes through (a, f(a)) only in special cases, such as a = 0.
+  reference_answer: It is the line with slope $f'(a)$ through the point $(a, f(a))$.
+- key: recall-tangent-shares
+  concept: tangent-line
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 2
+  prompt: What do $f$ and its tangent line at $x = a$ always share at that point?
+  format: choice
+  options:
+  - text: The same value and the same slope
+    correct: true
+  - text: The same slope, but not always the same value
+    note: The tangent line passes through the point on the graph.
+  - text: The same value, but not always the same slope
+    note: Matching the slope is what makes it the tangent line.
+  - text: The same value, slope and concavity
+    note: A line has no concavity. The graph usually bends away from it.
+  reference_answer: The tangent line goes through $(a, f(a))$ with slope $f'(a)$, so both match.
+- key: apply-tangent-value
+  concept: tangent-line
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: $f(2) = 3$ and $f'(2) = 4$. What is the height of the tangent line at $x = 2$ when it reaches $x = 5$?
+  format: numeric
+  answer: 15
+  tolerance: 0.001
+  reference_answer: $y = 4(5 - 2) + 3 = 15$.
+- key: apply-tangent-write
+  concept: tangent-line
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: $f(1) = -2$ and $f'(1) = 3$. Which is the tangent line at $x = 1$?
+  format: choice
+  options:
+  - text: $y = 3(x - 1) - 2$
+    correct: true
+  - text: $y = -2(x - 1) + 3$
+    note: The slope is 3 and the height is -2. These are swapped.
+  - text: $y = 3x - 2$
+    note: At x = 1 this gives 1, but the height there is -2.
+  - text: $y = 3(x + 1) - 2$
+    note: The point is x = 1, so the factor is x - 1.
+  reference_answer: Slope 3 through $(1, -2)$ gives $y = 3(x - 1) - 2$.
+- key: recall-linearization-near
+  concept: local-linearization
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: When is $L(x) = f(a) + f'(a)(x - a)$ a good approximation of $f(x)$?
+  format: choice
+  options:
+  - text: When $x$ is near $a$
+    correct: true
+  - text: For every $x$
+    note: The graph can bend far away from its tangent line.
+  - text: Only when $x > a$
+    note: It works on both sides of a.
+  - text: Only when $f$ is a line
+    note: For a line it is exact. For other functions it is close near a.
+  reference_answer: Zoomed in near $a$, a differentiable function looks like its tangent line.
+- key: recall-linearization-under
+  concept: local-linearization
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 2
+  prompt: $f$ is concave up near $a$. How does $L(x)$ compare with $f(x)$ for $x$ near, but not equal to, $a$?
+  format: choice
+  options:
+  - text: $L(x)$ is too small, because the tangent line lies below the graph
+    correct: true
+  - text: $L(x)$ is too large, because the tangent line lies above the graph
+    note: That happens when f is concave down.
+  - text: $L(x)$ is too large on the right and too small on the left
+    note: The graph bends up on both sides of a.
+  - text: $L(x)$ is exact
+    note: It is exact only at a itself.
+  reference_answer: A concave-up graph bends above its tangent lines, so $L$ under-estimates $f$.
+- key: apply-linearization-value
+  concept: local-linearization
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: $f(4) = 2$ and $f'(4) = 0.25$. Use the local linearization at 4 to approximate $f(4.2)$.
+  format: numeric
+  answer: 2.05
+  tolerance: 0.0005
+  reference_answer: $L(4.2) = 2 + 0.25(0.2) = 2.05$.
+- key: connect-linearization-concavity
+  concept: local-linearization
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  difficulty: 3
+  prompt: $g(3) = 10$, $g'(3) = -2$, and $g''(x) < 0$ near 3. What does the tangent line give for $g(3.1)$, and
+    how does that compare with the true value?
+  format: choice
+  options:
+  - text: 9.8, which is an over-estimate
+    correct: true
+  - text: 9.8, which is an under-estimate
+    note: The graph is concave down, so the tangent line lies above it.
+  - text: 10.2, which is an over-estimate
+    note: The slope is negative, so the estimate is below 10.
+  - text: 9.8, which is exact
+    note: It would be exact only if the graph were a line.
+  reference_answer: $L(3.1) = 10 - 2(0.1) = 9.8$. With $g'' < 0$ the graph bends below its tangent line, so 9.8
+    is too large.
+- key: tangent-line-do-1
+  concept: tangent-line
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: $f(1) = 4$ and $f'(1) = -2$. Build the tangent line at $x = 1$.
+  text: $y =$ {{4}} $+$ {{$(-2)$}} $\cdot (x -$ {{1}}$)$
+  decoys:
+  - $2$
+  - $x$
+  - $f$
+  reference_answer: The height comes first, then the slope times the distance from the point.
+  difficulty: 2
+- key: tangent-line-do-2
+  concept: tangent-line
+  kind: check
+  dimension: application
+  format: order
+  prompt: You want the tangent line to $f(x) = x^2$ at $x = 3$. Put the steps in order.
+  items:
+  - 'Find the height: $f(3) = 9$'
+  - 'Find the slope: $f''(3) = 6$'
+  - Put both into $y = f(a) + f'(a)(x - a)$
+  - Write $y = 9 + 6(x - 3)$
+  reference_answer: A point and a slope are all a line needs.
+  difficulty: 2
+- key: tangent-line-solve-3
+  concept: tangent-line
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: Find the wrong line in this working for the tangent to $f(x) = x^2$ at $x = 1$, and fix it.
+  lines:
+  - The height is $f(1) = 1$
+  - The derivative is $f'(x) = 2x$
+  - The slope is $f'(1) = 2x$
+  - So the line is $y = 1 + \text{slope} \cdot (x - 1)$
+  wrong: 2
+  fix: The slope is $f'(1) = 2$
+  decoys:
+  - The slope is $f'(1) = 1$
+  - The slope is $f'(1) = 0$
+  reference_answer: A tangent line has one fixed slope, so put $x = 1$ into the derivative. The line is $y = 1 +
+    2(x - 1)$.
+  difficulty: 2
+- key: local-linearization-do-1
+  concept: local-linearization
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: $f(3) = 20$ and $f'(3) = 5$. Estimate $f(3.2)$.
+  text: The distance from 3 is {{0.2}}. The line goes up by {{$5 \times 0.2 = 1$}}. So $f(3.2) \approx$ {{21}}.
+  decoys:
+  - '3.2'
+  - $5 \times 3.2 = 16$
+  - '36'
+  reference_answer: Start at the known height and add the slope times the small step.
+  difficulty: 2
+- key: local-linearization-do-2
+  concept: local-linearization
+  kind: check
+  dimension: application
+  format: order
+  prompt: You know the tangent line at $x = 5$. Put these estimates in order, from the one to trust most to the
+    one to trust least.
+  items:
+  - $f(5.01)$
+  - $f(5.2)$
+  - $f(6)$
+  - $f(20)$
+  reference_answer: The line stays close to the curve only near the point where it touches.
+  difficulty: 2
+- key: local-linearization-solve-3
+  concept: local-linearization
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: Is the estimate from the tangent line too low or too high?
+  groups:
+    Too low:
+    - The graph is concave up
+    - $f'' > 0$ near the point
+    Too high:
+    - The graph is concave down
+    - $f'' < 0$ near the point
+  reference_answer: A curve that bends up lies above its tangent line, so the line underestimates it.
+  difficulty: 2
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -568,3 +563,37 @@ For a certain function $f\text{,}$ its derivative is known to be $f'(x) = (x-1)e
 -   (b) Reasoning graphically, for what intervals of $x$\-values is $f''(x) \gt 0\text{?}$ What does this tell you about the behavior of the original function $f\text{?}$ Explain.
     
 -   (c) Assuming that $f(2) = -3\text{,}$ estimate the value of $f(1.88)$ by finding and using the tangent line approximation to $f$ at $x=2\text{.}$ Is your estimate larger or smaller than the true value of $f(1.88)\text{?}$ Justify your answer.
+
+## The line that just touches {#short-tangent-line}
+<!-- locator: §1.8.2 -->
+<!-- concept: tangent-line -->
+<!-- short -->
+
+Zoom in on a smooth curve and it looks straight. The line it looks like is the **tangent line**.
+
+You need two things to write it down: the point $(a, f(a))$ and the slope $f'(a)$.
+
+$$
+y = f(a) + f'(a)(x - a)
+$$
+
+Suppose $f(2) = 5$ and $f'(2) = 3$. The tangent line at 2 is $y = 5 + 3(x - 2)$.
+
+Check it: at $x = 2$ you get 5. One step to the right, the line has gone up by 3.
+
+## Using the line to estimate {#short-local-linearization}
+<!-- locator: §1.8.3 -->
+<!-- concept: local-linearization -->
+<!-- short -->
+
+Near the point where it touches, the tangent line is almost the same as the curve. So you can use the line, which is easy, to estimate the curve, which may be hard.
+
+Written as a function, it is called the **local linearization**:
+
+$$
+L(x) = f(a) + f'(a)(x - a)
+$$
+
+If $f(10) = 50$ and $f'(10) = 4$, then $f(10.5) \approx 50 + 4(0.5) = 52$.
+
+Stay close. The further you go, the more the curve bends away. If it is concave up, the line lies below it and your estimate is too low.

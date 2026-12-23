@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { localDb } from "../tests/integration/db";
 
 let db: ReturnType<typeof localDb> | undefined;
@@ -29,4 +29,40 @@ export async function finishRecall(page: Page, right: { choice: RegExp; number: 
     if (last) return;
   }
   throw new Error("the recall never ended");
+}
+
+/** Works through the fixture lesson "sums" to its recap, answering every task correctly with clicks alone. */
+export async function finishLesson(page: Page, onScreen = async () => {}) {
+  const go = page.getByRole("button", { name: "Continue", exact: true });
+  const check = page.getByRole("button", { name: "Check", exact: true });
+  for (let n = 0; n < 20; n++) {
+    await expect(go.or(check).or(page.getByRole("heading", { name: "Today you learned" }))).toBeVisible();
+    await onScreen();
+    if (await page.getByRole("heading", { name: "Today you learned" }).count()) return;
+    if (await check.count()) await solve(page);
+    if (await check.count()) await check.click();
+    await go.click();
+  }
+  throw new Error("the lesson never ended");
+}
+
+export async function solve(page: Page | Locator) {
+  const tap = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  const task = page.getByRole("group").first();
+  const prompt = (await task.getAttribute("aria-labelledby"))!;
+  const q = await page.locator(`[id="${prompt}"]`).innerText();
+  if (/what a sequence is/.test(q)) for (const t of ["list", "order"]) await tap(t);
+  else if (/count up by two/.test(q)) {
+    await page.getByRole("button", { name: /Second: 5/ }).click();
+    await tap("Second: 4");
+  }
+  else if (/in order/.test(q)) {
+    const want = ["Start with 1", "Add 2 to get 3", "Add 3 to get 6"];
+    for (const [i, w] of want.entries())
+      for (let k = 0; k < 3 && !(await task.getByRole("listitem").nth(i).innerText()).includes(w); k++) await tap(`Move up: ${w}`);
+  } else
+    for (const [t, bin] of [["4, 5, 6", "Sequence"], ["4 + 5 + 6", "Series"], ["7 + 8", "Series"]]) {
+      await tap(t);
+      await tap(`Put it in ${bin}`);
+    }
 }

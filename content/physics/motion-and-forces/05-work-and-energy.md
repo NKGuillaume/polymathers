@@ -8,21 +8,6 @@ concepts:
 - work
 - energy-conservation
 exercises:
-- key: work-explain
-  concept: work
-  kind: check
-  dimension: comprehension
-  prompt: You hold a heavy bag still for five minutes. Have you done work on the bag, in the physics sense? Explain.
-  rubric:
-  - criterion: No work
-    weight: 0.6
-    description: Says there is no displacement, so no work is done on the bag
-  - criterion: Meaning
-    weight: 0.4
-    description: Links work to energy transferred, or explains the tiredness separately
-  reference_answer: No. Work is force times the distance moved in the direction of the force. The bag does not move,
-    so the work on it is zero and it gains no energy. You feel tired because your muscles use energy internally.
-  difficulty: 2
 - key: work-recall-1
   concept: work
   kind: end_check
@@ -81,22 +66,6 @@ exercises:
   reference_answer: The force equals the weight, 5,000 N. The work is 5,000 × 12 = 60,000 J, and 60,000 / 20 = 3,000
     W.
   difficulty: 3
-- key: energy-conservation-explain
-  concept: energy-conservation
-  kind: check
-  dimension: comprehension
-  prompt: A swinging pendulum gradually comes to rest. Does this break the conservation of energy? Explain.
-  rubric:
-  - criterion: Still conserved
-    weight: 0.4
-    description: Says the total energy does not change
-  - criterion: Where it goes
-    weight: 0.6
-    description: Says it becomes thermal energy through friction or air resistance
-  reference_answer: No. As it swings, energy moves back and forth between potential and kinetic. Air resistance
-    and friction at the pivot gradually turn it into thermal energy in the air and the pivot. The total is unchanged.
-    It has only spread out into a less useful form.
-  difficulty: 2
 - key: energy-conservation-recall-1
   concept: energy-conservation
   kind: end_check
@@ -174,6 +143,101 @@ exercises:
   reference_answer: The brakes must do work equal to the kinetic energy. Three times the speed is nine times the
     energy, and the same force needs nine times the distance.
   difficulty: 3
+- key: work-do-1
+  concept: work
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Is work done on the box?
+  groups:
+    Work is done:
+    - Lifting it onto a shelf
+    - Pushing it across the floor
+    No work is done:
+    - Holding it still for an hour
+    - Pushing it against a wall when it does not move
+  reference_answer: Work needs a force and movement in the direction of the force. Feeling tired does not count.
+  difficulty: 2
+- key: work-do-2
+  concept: work
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: You lift a box that weighs 10 N onto a shelf 2 m high.
+  text: Work = {{force}} × {{distance}} = {{20 J}}
+  decoys:
+  - time
+  - 5 J
+  - 12 J
+  reference_answer: 10 × 2 = 20 joules. Twice the height would be twice the work.
+  difficulty: 2
+- key: work-solve-3
+  concept: work
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A box that weighs 100 N goes up a 4 m ramp to a height of 1 m, with no friction. Find the wrong line and
+    fix it.
+  lines:
+  - Lifting it straight up takes 100 N × 1 m = 100 J
+  - Up the ramp takes the same work, 100 J
+  - So the push along the ramp is 100 N
+  - The ramp swaps force for distance
+  wrong: 2
+  fix: So the push along the ramp is 25 N
+  decoys:
+  - So the push along the ramp is 400 N
+  - So the push along the ramp is 4 N
+  reference_answer: 100 J spread over 4 m is 25 N. You push less hard, but for four times as far.
+  difficulty: 2
+- key: energy-conservation-do-1
+  concept: energy-conservation
+  kind: check
+  dimension: application
+  format: order
+  prompt: You lift a ball and let it go. Follow the energy.
+  items:
+  - Your muscles give energy to the ball
+  - It is stored as height energy at the top
+  - It turns into motion energy as the ball falls
+  - It spreads out as warmth after the ball has stopped bouncing
+  reference_answer: The total never changes. It only moves from one pocket to another.
+  difficulty: 2
+- key: energy-conservation-do-2
+  concept: energy-conservation
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A ball has 50 J of height energy at the top of its fall. There is no air resistance.
+  text: Halfway down, it has {{25 J}} of height energy and 25 J of motion energy. Just before the ground, it has
+    {{50 J}} of motion energy. The total was always the same, so none was {{lost}}.
+  decoys:
+  - 100 J
+  - 0 J
+  - stored
+  reference_answer: Height energy falls evenly with height, and the motion energy makes up the difference.
+  difficulty: 2
+- key: energy-conservation-solve-3
+  concept: energy-conservation
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One line in this account is wrong. Find it and fix it.
+  lines:
+  - A swing starts high, with height energy.
+  - At the bottom, most of it is motion energy.
+  - In the end the swing stops, so the energy is gone.
+  - The total amount never changed.
+  wrong: 2
+  fix: In the end the swing stops, and the energy has become warmth.
+  decoys:
+  - In the end the swing stops, so the energy went back into height.
+  - In the end the swing stops, so new energy is made.
+  reference_answer: Air and friction turn the motion into a little warmth. It is hard to collect again, but it has
+    not vanished.
+  difficulty: 2
 ---
 
 ## Force over a distance {#work}

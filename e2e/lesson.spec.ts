@@ -20,7 +20,7 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
   try {
     await page.setViewportSize({ width: 1280, height: 800 });
     await signIn(page, "bea");
-    await page.goto("/lesson/sums");
+    await page.goto("/lesson/sums/read");
 
     await expect(page.getByRole("heading", { name: "Sums", level: 1 })).toBeVisible();
     const read = page.locator("#read");
@@ -71,7 +71,7 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
 test("at 390 the page never scrolls sideways and the top bar opens the section list", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, "bea");
-  await page.goto("/lesson/sums");
+  await page.goto("/lesson/sums/read");
   await expect(page.getByRole("heading", { name: "Sums", level: 1 })).toBeVisible();
   await expect(page.locator(".katex").first()).toBeVisible();
   const { sw, cw } = await page.evaluate(() => ({ sw: document.scrollingElement!.scrollWidth, cw: document.scrollingElement!.clientWidth }));
@@ -86,7 +86,7 @@ test("at 390 the page never scrolls sideways and the top bar opens the section l
 test("at 1100 the section list opens from a Sections button", async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 800 });
   await signIn(page, "bea");
-  await page.goto("/lesson/sums");
+  await page.goto("/lesson/sums/read");
   await expect(page.getByRole("navigation", { name: "Lesson sections" })).toBeHidden();
   await page.getByRole("button", { name: "Sections" }).click();
   const nav = page.getByRole("dialog").getByRole("navigation", { name: "Lesson sections" });
@@ -99,7 +99,7 @@ test("at 1100 the section list opens from a Sections button", async ({ page }) =
 test("in dark mode a book figure (transparent, black ink) sits on the light surface", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await signIn(page, "bea");
-  await page.goto("/lesson/sums");
+  await page.goto("/lesson/sums/read");
   const ground = await page.locator("#read .reading").first().evaluate((r) => {
     const img = r.appendChild(document.createElement("img"));
     const s = getComputedStyle(img);

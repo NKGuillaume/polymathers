@@ -8,22 +8,6 @@ concepts:
 - working-memory
 - retrieval-practice
 exercises:
-- key: working-memory-explain
-  concept: working-memory
-  kind: check
-  dimension: comprehension
-  prompt: How can chunking let you remember more, if working memory does not get any bigger?
-  rubric:
-  - criterion: Limit
-    weight: 0.5
-    description: Says the limit is on the number of units, which stays the same
-  - criterion: Grouping
-    weight: 0.5
-    description: Says known patterns pack several items into one unit
-  reference_answer: The limit is on the number of chunks, not on the amount in each one. If you know a pattern,
-    several items can be grouped into one meaningful unit. So the same few places hold more information, for example
-    FBI in place of F, B and I.
-  difficulty: 2
 - key: working-memory-recall-1
   concept: working-memory
   kind: end_check
@@ -90,23 +74,6 @@ exercises:
     note: Beginners do equally badly on both, and masters drop only when the patterns disappear.
   reference_answer: Expertise supplies chunks. Take the familiar patterns away and most of the advantage goes.
   difficulty: 3
-- key: retrieval-practice-explain
-  concept: retrieval-practice
-  kind: check
-  dimension: comprehension
-  prompt: A friend rereads her notes four times the night before a test and feels well prepared. What would you
-    advise, and why?
-  rubric:
-  - criterion: Advice
-    weight: 0.5
-    description: Recommends self-testing and spacing over days
-  - criterion: Reason
-    weight: 0.5
-    description: Says rereading gives only familiarity, or that retrieval strengthens memory
-  reference_answer: 'Replace rereading with testing herself: close the notes, recall, then check. And spread it
-    over several days. Rereading creates familiarity, which feels like learning, but retrieval and spacing give
-    much better memory after a delay.'
-  difficulty: 2
 - key: retrieval-practice-recall-1
   concept: retrieval-practice
   kind: end_check
@@ -190,6 +157,98 @@ exercises:
   reference_answer: First keep the load low while understanding forms, and then use retrieval over time to make
     it last.
   difficulty: 3
+- key: working-memory-do-1
+  concept: working-memory
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which belongs to the tiny desk, and which to the huge library?
+  groups:
+    The desk (working memory):
+    - Holds about four things
+    - What you are thinking about right now
+    The library (long-term memory):
+    - Holds a lifetime of facts
+    - Your first day at school
+  reference_answer: Working memory is small and short. Long-term memory is vast.
+  difficulty: 2
+- key: working-memory-do-2
+  concept: working-memory
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Use chunking on the letters F B I C I A.
+  text: Letter by letter, that is {{six}} things. Grouped as FBI and CIA, it is only {{two}}. The desk did not get
+    bigger. The {{chunks}} did.
+  decoys:
+  - three
+  - one
+  - letters
+  reference_answer: Grouping works because you already know what the groups mean.
+  difficulty: 2
+- key: working-memory-solve-3
+  concept: working-memory
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A teacher plans a lesson for beginners. Find the step that will overload them, and fix it.
+  lines:
+  - Start with one worked example.
+  - Give all nine rules at once, spoken aloud.
+  - Leave the example on the board.
+  - Check what they remember before going on.
+  wrong: 1
+  fix: Give two rules, then practise them.
+  decoys:
+  - Give all nine rules twice as fast.
+  - Give all nine rules without examples.
+  reference_answer: Nine new things do not fit on the desk. Fewer at a time, with practice, do.
+  difficulty: 2
+- key: retrieval-practice-do-1
+  concept: retrieval-practice
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Which study methods make you pull things out of memory?
+  groups:
+    Retrieval:
+    - Writing down what you remember with the book closed
+    - Answering flashcards
+    - Explaining it to a friend without notes
+    Not retrieval:
+    - Reading your notes again
+    - Highlighting
+  reference_answer: Reading again makes things look familiar. Producing them is what makes them stay.
+  difficulty: 2
+- key: retrieval-practice-do-2
+  concept: retrieval-practice
+  kind: check
+  dimension: application
+  format: order
+  prompt: The exam is in two weeks. Put a good plan in order.
+  items:
+  - Read the chapter once, carefully
+  - Close the book and write down what you remember
+  - Check what you missed
+  - Test yourself again a few days later
+  reference_answer: Recall, check, then wait a while. Spacing the practice out beats doing it all in one night.
+  difficulty: 2
+- key: retrieval-practice-solve-3
+  concept: retrieval-practice
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: Two students study for the same time. Complete the prediction.
+  text: One rereads and the other tests themselves. Right after, the one who {{reread}} feels more confident. A
+    week later, the one who {{was tested}} usually remembers more. What felt {{harder}} worked better.
+  decoys:
+  - slept
+  - easier
+  - louder
+  reference_answer: Ease while studying is a poor guide to what will last.
+  difficulty: 2
 ---
 
 ## A very small desk {#working-memory}

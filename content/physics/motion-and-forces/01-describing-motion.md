@@ -8,23 +8,6 @@ concepts:
 - velocity-and-speed
 - acceleration
 exercises:
-- key: velocity-and-speed-explain
-  concept: velocity-and-speed
-  kind: check
-  dimension: comprehension
-  prompt: Can someone have an average speed of 5 m/s and an average velocity of zero over the same trip? Explain
-    with an example.
-  rubric:
-  - criterion: Reason
-    weight: 0.5
-    description: Says velocity depends on displacement, which is zero for a round trip
-  - criterion: Example
-    weight: 0.5
-    description: Gives a trip that returns to its start with a non-zero speed
-  reference_answer: Yes. Average velocity uses displacement, so any trip that ends where it began has zero average
-    velocity. A runner who completes a 400 m lap in 80 s has an average speed of 5 m/s, but zero displacement and
-    so zero average velocity.
-  difficulty: 2
 - key: velocity-and-speed-recall-1
   concept: velocity-and-speed
   kind: end_check
@@ -88,23 +71,6 @@ exercises:
   reference_answer: Height gives position and slope gives velocity. Equal heights mean the same place, and a steeper
     slope means a greater speed.
   difficulty: 3
-- key: acceleration-explain
-  concept: acceleration
-  kind: check
-  dimension: comprehension
-  prompt: A ball is thrown straight up. What are its velocity and its acceleration at the very top? Explain why
-    they are not both zero.
-  rubric:
-  - criterion: Velocity
-    weight: 0.4
-    description: Says the velocity is zero at the top
-  - criterion: Acceleration
-    weight: 0.6
-    description: Says it is still g downward, because velocity is still changing or gravity still acts
-  reference_answer: At the top its velocity is zero for an instant, but its acceleration is still about 9.8 m/s²
-    downward, because gravity still acts and the velocity is changing from upward to downward. If the acceleration
-    were also zero, the ball would hang there.
-  difficulty: 2
 - key: acceleration-recall-1
   concept: acceleration
   kind: end_check
@@ -184,6 +150,95 @@ exercises:
   reference_answer: The acceleration always points down the ramp. It reduces the upward velocity to zero, then builds
     velocity downwards.
   difficulty: 3
+- key: velocity-and-speed-do-1
+  concept: velocity-and-speed
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Speed or velocity?
+  groups:
+    Speed:
+    - 60 kilometres an hour
+    - 5 metres per second
+    Velocity:
+    - 60 kilometres an hour north
+    - 5 metres per second downwards
+  reference_answer: Velocity is speed with a direction attached.
+  difficulty: 2
+- key: velocity-and-speed-do-2
+  concept: velocity-and-speed
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: You walk 10 steps forward and 10 steps back.
+  text: The distance is {{20 steps}}. The displacement is {{0 steps}}. So your average velocity is {{zero}}, although
+    you were moving.
+  decoys:
+  - 10 steps
+  - twice your speed
+  reference_answer: Distance counts every step. Displacement asks only how far you ended from the start.
+  difficulty: 2
+- key: velocity-and-speed-solve-3
+  concept: velocity-and-speed
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A runner does one 400 m lap in 80 s and ends where they started. Find the wrong line and fix it.
+  lines:
+  - Distance = 400 m
+  - Average speed = 400 ÷ 80 = 5 m/s
+  - Displacement = 400 m
+  - Average velocity = 0 m/s
+  wrong: 2
+  fix: Displacement = 0 m
+  decoys:
+  - Displacement = 80 m
+  - Displacement = 5 m
+  reference_answer: The lap ends where it began, so the displacement is zero, and so is the average velocity.
+  difficulty: 2
+- key: acceleration-do-1
+  concept: acceleration
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Is each of these accelerating?
+  groups:
+    Accelerating:
+    - A bicycle setting off
+    - A car turning a corner at a steady speed
+    - A train slowing down
+    Not accelerating:
+    - An airliner at a steady 900 km/h in a straight line
+  reference_answer: 'Acceleration is any change of velocity: faster, slower or in a new direction.'
+  difficulty: 2
+- key: acceleration-do-2
+  concept: acceleration
+  kind: check
+  dimension: application
+  format: order
+  prompt: Each car speeds up from rest to 20 m/s. Put them in order, from the smallest acceleration to the biggest.
+  items:
+  - It takes 20 seconds
+  - It takes 10 seconds
+  - It takes 5 seconds
+  reference_answer: 'The change is the same, so the less time it takes, the bigger the acceleration: 1, 2 and 4
+    m/s².'
+  difficulty: 2
+- key: acceleration-solve-3
+  concept: acceleration
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: A car goes from 10 m/s to 22 m/s in 4 seconds. Fill in the working.
+  text: Change of velocity = {{12 m/s}}. Time = {{4 s}}. Acceleration = {{3 m/s²}}.
+  decoys:
+  - 22 m/s
+  - 5.5 m/s²
+  - 32 m/s
+  reference_answer: 22 − 10 = 12, and 12 ÷ 4 = 3. The velocity rises by 3 m/s every second.
+  difficulty: 2
 ---
 
 ## How fast, and which way {#velocity-and-speed}

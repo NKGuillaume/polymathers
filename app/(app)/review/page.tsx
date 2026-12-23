@@ -66,6 +66,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
         <Link href="/today" className={`${BUTTON} ${PRIMARY} mt-6`}>
           Go to Today
         </Link>
+        <PracticeLink />
       </Page>
     );
   return (
@@ -78,9 +79,19 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
       <form action={startReview} className="mt-6">
         <SubmitButton primary={due.dueCount > 0}>{due.dueCount ? "Start review" : "Review ahead"}</SubmitButton>
       </form>
+      <PracticeLink />
     </Page>
   );
 }
+
+const PracticeLink = () => (
+  <div className="mt-6 text-small text-text-2">
+    <Link href="/practice" className="inline-flex min-h-11 items-center font-semibold text-text underline">
+      Endless practice
+    </Link>
+    <p>Random questions from lessons you have started. It does not change your reviews.</p>
+  </div>
+);
 
 const Page = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="max-w-(--measure) px-4 py-12 md:px-12">

@@ -8,22 +8,6 @@ concepts:
 - hallucination
 - dataset-bias
 exercises:
-- key: hallucination-explain
-  concept: hallucination
-  kind: check
-  dimension: comprehension
-  prompt: A language model gives you a quotation with a book title and page number. Why should you still check it?
-  rubric:
-  - criterion: Reason
-    weight: 0.5
-    description: Says models generate likely text and may invent references
-  - criterion: Check
-    weight: 0.5
-    description: Says to confirm it in an independent source
-  reference_answer: The model produces text that is likely, not text that has been verified. A reference has a familiar
-    form, so it can generate a convincing one that does not exist. Fluency and detail are not evidence, so look
-    the quotation up in the actual book.
-  difficulty: 2
 - key: hallucination-recall-1
   concept: hallucination
   kind: end_check
@@ -89,23 +73,6 @@ exercises:
     note: Models do not normally learn from one conversation to the next.
   reference_answer: Stable answers are not proof of truth, but unstable ones are a strong warning.
   difficulty: 3
-- key: dataset-bias-explain
-  concept: dataset-bias
-  kind: check
-  dimension: comprehension
-  prompt: A bank trains a loan model on 20 years of its own decisions, leaving out ethnicity. Explain why the model
-    might still be unfair.
-  rubric:
-  - criterion: History
-    weight: 0.5
-    description: Says the training decisions themselves may be biased, or incomplete
-  - criterion: Proxies
-    weight: 0.5
-    description: Says other features can stand in for the one removed
-  reference_answer: The past decisions may have been unfair, and the model learns to copy them. Removing ethnicity
-    does not remove its traces, because features such as postcode or school stand in for it. And if some groups
-    were seldom given loans, there is little data on how they would have repaid.
-  difficulty: 2
 - key: dataset-bias-recall-1
   concept: dataset-bias
   kind: end_check
@@ -187,6 +154,99 @@ exercises:
   reference_answer: One part limits false statements, and the other finds out who is being served badly. A clear
     route to a human covers what remains.
   difficulty: 3
+- key: hallucination-do-1
+  concept: hallucination
+  kind: check
+  dimension: application
+  format: sort
+  prompt: A model gives you four statements. Which are most important to check before you rely on them?
+  groups:
+    Check carefully:
+    - A book title with a page number
+    - A dose of a medicine
+    - A quotation from a judge
+    Low risk:
+    - A rhyme for a birthday card
+  reference_answer: Exact details are easy to invent and costly to get wrong. A confident tone tells you nothing.
+  difficulty: 2
+- key: hallucination-do-2
+  concept: hallucination
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the explanation.
+  text: A model writes what sounds {{likely}}. That is often {{true}}, but not always. When it does not know, it
+    may still sound {{confident}}.
+  decoys:
+  - impossible
+  - silent
+  - short
+  reference_answer: Fluency and truth are two different things, and the model was trained mainly on the first.
+  difficulty: 2
+- key: hallucination-solve-3
+  concept: hallucination
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: A model cites a study you need for your essay. Put a sensible check in order.
+  items:
+  - Search for the study by title and author
+  - Open it and confirm that it exists
+  - Find the passage that is supposed to support the claim
+  - Cite it, using what you read yourself
+  reference_answer: A reference can be invented, or it can be real and say something else. You need to rule out
+    both.
+  difficulty: 2
+- key: dataset-bias-do-1
+  concept: dataset-bias
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Where does each problem come from?
+  groups:
+    Who is in the data:
+    - Faces of mostly one skin tone
+    - Voices from only one region
+    What counted as right:
+    - Past hiring decisions that were unfair
+    - Arrests used as if they measured crime
+  reference_answer: A model can go wrong because people are missing, or because the "right answers" were themselves
+    unfair.
+  difficulty: 2
+- key: dataset-bias-do-2
+  concept: dataset-bias
+  kind: check
+  dimension: application
+  format: fix
+  prompt: One line of this reasoning is wrong. Find it and fix it.
+  lines:
+  - The model was trained on ten years of hiring decisions.
+  - Those decisions favoured one group.
+  - The model is a machine, so its choices are neutral.
+  - It should be tested on each group separately.
+  wrong: 2
+  fix: The model learned to repeat the same preference.
+  decoys:
+  - The model corrected the unfair decisions by itself.
+  - The model ignores past decisions.
+  reference_answer: A model copies the patterns it is shown, including the unfair ones.
+  difficulty: 2
+- key: dataset-bias-solve-3
+  concept: dataset-bias
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: A skin app was trained mostly on photos of light skin. Complete the check.
+  text: The average score can hide the problem. So measure the errors {{for each group}}. To fix the cause, add
+    {{more varied photos}}, then {{test again}}.
+  decoys:
+  - only once
+  - a louder warning
+  - in total
+  reference_answer: One average can look fine while a smaller group gets much worse results.
+  difficulty: 2
 ---
 
 ## Fluent is not the same as true {#hallucination}

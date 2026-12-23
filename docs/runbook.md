@@ -20,7 +20,8 @@ npm run publish:content -- --target local --allow-draft   # restore the real les
 3. **Apply `20261217000002_learn_functions.sql`** the same way, then run `get_advisors` (security and performance).
 4. **Expose `learn` to the Data API.** In the dashboard, go to Project Settings → Data API → Exposed schemas and add `learn`; keep `public` and `graphql_public`. Without it, every read fails with `Invalid schema: learn`. This is safe: anon has no grants on `learn`, authenticated reads go through RLS, and every function is service_role only.
 5. **Apply `20261222000001_adaptive_assessment.sql`** the same way, then run `get_advisors`. It must be in place before publishing content that has choice or number questions, and before deploying the app version that uses recall and review.
-6. **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
+6. **Apply `20261222000002_task_formats.sql`** the same way. It must be in place before publishing lessons that have tasks (blanks, fix, order, sort). Then deploy the app, then publish the lessons: an older app cannot show the new formats.
+7. **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
 
 ## Publish content
 

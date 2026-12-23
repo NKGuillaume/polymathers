@@ -2,232 +2,234 @@
 slug: how-do-we-measure-velocity
 title: How do we measure velocity?
 objectives:
-  - Compute the average velocity of a moving object from its position function, with units
-  - Interpret average velocity as the slope of a line through two points on the position graph
-  - Estimate instantaneous velocity from average velocities on shorter and shorter intervals
-concepts: [average-velocity, instantaneous-velocity]
+- Compute the average velocity of a moving object from its position function, with units
+- Interpret average velocity as the slope of a line through two points on the position graph
+- Estimate instantaneous velocity from average velocities on shorter and shorter intervals
+concepts:
+- average-velocity
+- instantaneous-velocity
 exercises:
-  - key: check-average-velocity
-    concept: average-velocity
-    kind: check
-    dimension: application
-    prompt: >-
-      A ball's height in feet after $t$ seconds is $s(t) = 64 - 16(t-1)^2$. Compute the ball's average velocity
-      on the interval $[0.4, 0.8]$, with units. What does this number measure on the graph of $s$? (Activity 1.1.2)
-    rubric:
-      - criterion: Positions
-        weight: 0.3
-        description: Finds s(0.4) = 58.24 ft and s(0.8) = 63.36 ft, or the change in height of 5.12 ft.
-      - criterion: Average velocity
-        weight: 0.4
-        description: Divides the change in position by the 0.4 s elapsed to get 12.8 feet per second.
-      - criterion: Meaning on the graph
-        weight: 0.3
-        description: Says it is the slope of the line through the points (0.4, s(0.4)) and (0.8, s(0.8)).
-    reference_answer: >-
-      $s(0.4) = 64 - 16(-0.6)^2 = 58.24$ and $s(0.8) = 64 - 16(-0.2)^2 = 63.36$, so
-      $AV_{[0.4,0.8]} = \frac{63.36 - 58.24}{0.8 - 0.4} = \frac{5.12}{0.4} = 12.8$ feet per second. On the graph of
-      $s$ this is the slope of the line through $(0.4, 58.24)$ and $(0.8, 63.36)$: on average the ball rises 12.8
-      feet per second over that interval.
-    difficulty: 2
-  - key: check-instantaneous-velocity
-    concept: instantaneous-velocity
-    kind: check
-    dimension: application
-    prompt: >-
-      For the same ball, $s(t) = 64 - 16(t-1)^2$, find the most simplified expression you can for the average
-      velocity on the interval $[2, 2+h]$, where $h \ne 0$. Use it to compute the average velocity on $[1.5, 2]$
-      and to estimate the instantaneous velocity at $t = 2$. Include units, and say what the sign of the
-      instantaneous velocity tells you about the ball. (Activity 1.1.4)
-    rubric:
-      - criterion: Expression
-        weight: 0.4
-        description: Expands s(2+h) = 48 - 32h - 16h^2 and simplifies the average velocity to -32 - 16h.
-      - criterion: Interval [1.5, 2]
-        weight: 0.2
-        description: Uses h = -0.5 (or the two positions) to get -24 feet per second.
-      - criterion: Instantaneous velocity
-        weight: 0.4
-        description: Lets h get close to 0 to estimate -32 feet per second, and says the negative sign means the ball is falling.
-    reference_answer: >-
-      $s(2+h) = 64 - 16(1+h)^2 = 48 - 32h - 16h^2$ and $s(2) = 48$, so
-      $AV_{[2,2+h]} = \frac{s(2+h) - s(2)}{h} = \frac{-32h - 16h^2}{h} = -32 - 16h$. The interval $[1.5, 2]$ has
-      $h = -0.5$, giving $-32 + 8 = -24$ feet per second. As $h$ gets closer to 0 the average velocity gets
-      closer to $-32$, so the instantaneous velocity at $t = 2$ is about $-32$ feet per second: the ball is falling
-      at 32 feet per second.
-    difficulty: 3
-  - key: end-average-vs-instantaneous
-    concept: instantaneous-velocity
-    kind: end_check
-    dimension: comprehension
-    prompt: >-
-      In your own words, explain how the instantaneous velocity of a moving object at $t = a$ is connected to
-      its average velocity. What does each one mean on the graph of the position function $y = s(t)$?
-    rubric:
-      - criterion: Average velocity
-        weight: 0.3
-        description: Defines average velocity as the change in position divided by the elapsed time.
-      - criterion: Shrinking intervals
-        weight: 0.4
-        description: Says instantaneous velocity is the value average velocities approach on shorter and shorter intervals containing a.
-      - criterion: Graph
-        weight: 0.3
-        description: Average velocity is the slope of a line through two points; instantaneous velocity is the slope of the graph at the point.
-    reference_answer: >-
-      The average velocity on $[a, b]$ is $\frac{s(b) - s(a)}{b - a}$, the change in position divided by the
-      elapsed time; on the graph it is the slope of the line through $(a, s(a))$ and $(b, s(b))$. The
-      instantaneous velocity at $t = a$ is the single number that these average velocities approach as we take
-      shorter and shorter intervals containing $a$, such as $[a, a+h]$ with $h$ near 0. On the graph, the lines
-      through two nearby points approach the line that the graph looks like when we zoom in at $(a, s(a))$, so the
-      instantaneous velocity is the slope of the graph at that point.
-    difficulty: 2
-  - key: end-falling-ball
-    concept: instantaneous-velocity
-    kind: end_check
-    dimension: application
-    prompt: >-
-      A ball is dropped from the roof of a building, and its height is $s(t) = 100 - 16t^2$, with $s$ in feet and
-      $t$ in seconds. Find an expression for its average velocity on $[1, 1+h]$, where $h \ne 0$. Use it to compute
-      the average velocity on $[1, 1.5]$ and on $[0.9, 1]$, then make a conjecture about the instantaneous velocity
-      at $t = 1$.
-    rubric:
-      - criterion: Expression
-        weight: 0.4
-        description: Simplifies the average velocity to -32 - 16h, with correct algebra.
-      - criterion: Two averages
-        weight: 0.3
-        description: Gets -40 ft/s on [1, 1.5] and -30.4 ft/s on [0.9, 1].
-      - criterion: Conjecture
-        weight: 0.3
-        description: Concludes the instantaneous velocity at t = 1 is -32 ft/s by letting h approach 0.
-    reference_answer: >-
-      $s(1+h) = 100 - 16(1 + 2h + h^2) = 84 - 32h - 16h^2$ and $s(1) = 84$, so
-      $AV_{[1,1+h]} = \frac{-32h - 16h^2}{h} = -32 - 16h$. On $[1, 1.5]$, $h = 0.5$, giving $-40$ feet per
-      second. On $[0.9, 1]$, $h = -0.1$, giving $-30.4$ feet per second. As $h \to 0$ the average velocity
-      approaches $-32$, so the instantaneous velocity at $t = 1$ is $-32$ feet per second: the ball is falling
-      at 32 feet per second.
-    difficulty: 3
-  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
-  - key: recall-av-formula
-    concept: average-velocity
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'An object''s position at time $t$ is $s(t)$. Which expression is its average velocity on $[a, b]$?'
-    format: choice
-    options:
-      - text: '$\frac{s(b) - s(a)}{b - a}$'
-        correct: true
-      - text: '$\frac{s(a) + s(b)}{2}$'
-        note: 'That averages two positions. Velocity needs the change in position.'
-      - text: '$s(b) - s(a)$'
-        note: 'That is the change in position. Divide it by the time taken.'
-      - text: '$\frac{b - a}{s(b) - s(a)}$'
-        note: 'That is upside down: time divided by distance.'
-    reference_answer: 'Average velocity is the change in position divided by the time elapsed.'
-  - key: recall-av-graph
-    concept: average-velocity
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 2
-    prompt: 'On the graph of $y = s(t)$, what does the average velocity on $[a, b]$ measure?'
-    format: choice
-    options:
-      - text: 'The slope of the line through $(a, s(a))$ and $(b, s(b))$'
-        correct: true
-      - text: 'The slope of the curve halfway between $a$ and $b$'
-        note: 'It uses only the two endpoints. The slope halfway can be different.'
-      - text: 'The height of the graph at $b$'
-        note: 'Height is position, not velocity.'
-      - text: 'The area under the curve from $a$ to $b$'
-        note: 'Average velocity is a rise divided by a run, which is a slope.'
-    reference_answer: 'Change in position is the rise and elapsed time is the run, so the quotient is the slope of the line joining the two endpoints.'
-  - key: apply-av-cyclist
-    concept: average-velocity
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'A cyclist is $s(t) = t^2 + 3t$ metres from home after $t$ seconds. What is the cyclist''s average velocity on $[2, 5]$?'
-    format: numeric
-    answer: 10
-    tolerance: 0.01
-    unit: metres per second
-    reference_answer: '$s(5) = 40$ and $s(2) = 10$, so the average velocity is $\frac{40 - 10}{5 - 2} = 10$ metres per second.'
-  - key: apply-av-drone
-    concept: average-velocity
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: 'A drone is 20 metres up at $t = 1$, 50 metres up at $t = 3$ and 20 metres up at $t = 5$, with $t$ in seconds. What is its average velocity on $[1, 5]$?'
-    format: numeric
-    answer: 0
-    tolerance: 0.001
-    unit: metres per second
-    reference_answer: 'Only the endpoints count: $\frac{20 - 20}{5 - 1} = 0$. The drone moved, but its overall change in height was zero.'
-  - key: recall-iv-meaning
-    concept: instantaneous-velocity
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'As $h$ gets closer to 0, the average velocity of a train on $[3, 3 + h]$ gets closer to 7 metres per second. What does this tell you?'
-    format: choice
-    options:
-      - text: 'The train''s instantaneous velocity at $t = 3$ is 7 metres per second'
-        correct: true
-      - text: 'The train travels 7 metres during the third second'
-        note: 'That describes a whole second, not the instant.'
-      - text: 'The train''s average velocity on $[0, 3]$ is 7 metres per second'
-        note: 'The shrinking intervals start at 3. They say nothing about the time before.'
-      - text: 'The train''s position at $t = 3$ is 7 metres'
-        note: 'Metres per second measures velocity, not position.'
-    reference_answer: 'Instantaneous velocity at $t = 3$ is the value the average velocities approach as the interval around 3 shrinks.'
-  - key: apply-iv-simplified
-    concept: instantaneous-velocity
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'The average velocity of a toy car on $[2, 2 + h]$ simplifies to $12 - 5h$ metres per second. What is its instantaneous velocity at $t = 2$?'
-    format: numeric
-    answer: 12
-    tolerance: 0.001
-    unit: metres per second
-    reference_answer: 'As $h$ approaches 0, $5h$ approaches 0, so $12 - 5h$ approaches 12.'
-  - key: apply-iv-square
-    concept: instantaneous-velocity
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: 'An object''s position is $s(t) = t^2$ metres after $t$ seconds. Find its instantaneous velocity at $t = 4$ by simplifying the average velocity on $[4, 4 + h]$.'
-    format: numeric
-    answer: 8
-    tolerance: 0.001
-    unit: metres per second
-    reference_answer: '$\frac{(4 + h)^2 - 16}{h} = \frac{8h + h^2}{h} = 8 + h$, which approaches 8 as $h$ approaches 0.'
-  - key: connect-constant-velocity
-    concept: instantaneous-velocity
-    kind: end_check
-    stage: connect
-    dimension: synthesis
-    difficulty: 3
-    prompt: 'An object''s position is $s(t) = 5t + 2$ metres. How does its average velocity on $[1, 4]$ compare with its instantaneous velocity at $t = 2$?'
-    format: choice
-    options:
-      - text: 'Both are 5 metres per second, because the position graph is a line'
-        correct: true
-      - text: 'The average velocity is larger, because its interval is longer'
-        note: 'A longer interval does not mean a larger velocity. Here every interval gives the same slope.'
-      - text: 'The instantaneous velocity is 12 metres per second'
-        note: '12 is the position at 2 seconds, not the velocity.'
-      - text: 'They can''t be compared without a table of values'
-        note: 'The formula is enough: a line has one slope everywhere.'
-    reference_answer: 'Average velocity is the slope between two points and instantaneous velocity is the slope at one point. On a line with slope 5, both are 5.'
+- key: recall-av-formula
+  concept: average-velocity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: An object's position at time $t$ is $s(t)$. Which expression is its average velocity on $[a, b]$?
+  format: choice
+  options:
+  - text: $\frac{s(b) - s(a)}{b - a}$
+    correct: true
+  - text: $\frac{s(a) + s(b)}{2}$
+    note: That averages two positions. Velocity needs the change in position.
+  - text: $s(b) - s(a)$
+    note: That is the change in position. Divide it by the time taken.
+  - text: $\frac{b - a}{s(b) - s(a)}$
+    note: 'That is upside down: time divided by distance.'
+  reference_answer: Average velocity is the change in position divided by the time elapsed.
+- key: recall-av-graph
+  concept: average-velocity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 2
+  prompt: On the graph of $y = s(t)$, what does the average velocity on $[a, b]$ measure?
+  format: choice
+  options:
+  - text: The slope of the line through $(a, s(a))$ and $(b, s(b))$
+    correct: true
+  - text: The slope of the curve halfway between $a$ and $b$
+    note: It uses only the two endpoints. The slope halfway can be different.
+  - text: The height of the graph at $b$
+    note: Height is position, not velocity.
+  - text: The area under the curve from $a$ to $b$
+    note: Average velocity is a rise divided by a run, which is a slope.
+  reference_answer: Change in position is the rise and elapsed time is the run, so the quotient is the slope of
+    the line joining the two endpoints.
+- key: apply-av-cyclist
+  concept: average-velocity
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A cyclist is $s(t) = t^2 + 3t$ metres from home after $t$ seconds. What is the cyclist's average velocity
+    on $[2, 5]$?
+  format: numeric
+  answer: 10
+  tolerance: 0.01
+  unit: metres per second
+  reference_answer: $s(5) = 40$ and $s(2) = 10$, so the average velocity is $\frac{40 - 10}{5 - 2} = 10$ metres
+    per second.
+- key: apply-av-drone
+  concept: average-velocity
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: A drone is 20 metres up at $t = 1$, 50 metres up at $t = 3$ and 20 metres up at $t = 5$, with $t$ in seconds.
+    What is its average velocity on $[1, 5]$?
+  format: numeric
+  answer: 0
+  tolerance: 0.001
+  unit: metres per second
+  reference_answer: 'Only the endpoints count: $\frac{20 - 20}{5 - 1} = 0$. The drone moved, but its overall change
+    in height was zero.'
+- key: recall-iv-meaning
+  concept: instantaneous-velocity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: As $h$ gets closer to 0, the average velocity of a train on $[3, 3 + h]$ gets closer to 7 metres per second.
+    What does this tell you?
+  format: choice
+  options:
+  - text: The train's instantaneous velocity at $t = 3$ is 7 metres per second
+    correct: true
+  - text: The train travels 7 metres during the third second
+    note: That describes a whole second, not the instant.
+  - text: The train's average velocity on $[0, 3]$ is 7 metres per second
+    note: The shrinking intervals start at 3. They say nothing about the time before.
+  - text: The train's position at $t = 3$ is 7 metres
+    note: Metres per second measures velocity, not position.
+  reference_answer: Instantaneous velocity at $t = 3$ is the value the average velocities approach as the interval
+    around 3 shrinks.
+- key: apply-iv-simplified
+  concept: instantaneous-velocity
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: The average velocity of a toy car on $[2, 2 + h]$ simplifies to $12 - 5h$ metres per second. What is its
+    instantaneous velocity at $t = 2$?
+  format: numeric
+  answer: 12
+  tolerance: 0.001
+  unit: metres per second
+  reference_answer: As $h$ approaches 0, $5h$ approaches 0, so $12 - 5h$ approaches 12.
+- key: apply-iv-square
+  concept: instantaneous-velocity
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: An object's position is $s(t) = t^2$ metres after $t$ seconds. Find its instantaneous velocity at $t =
+    4$ by simplifying the average velocity on $[4, 4 + h]$.
+  format: numeric
+  answer: 8
+  tolerance: 0.001
+  unit: metres per second
+  reference_answer: $\frac{(4 + h)^2 - 16}{h} = \frac{8h + h^2}{h} = 8 + h$, which approaches 8 as $h$ approaches
+    0.
+- key: connect-constant-velocity
+  concept: instantaneous-velocity
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  difficulty: 3
+  prompt: An object's position is $s(t) = 5t + 2$ metres. How does its average velocity on $[1, 4]$ compare with
+    its instantaneous velocity at $t = 2$?
+  format: choice
+  options:
+  - text: Both are 5 metres per second, because the position graph is a line
+    correct: true
+  - text: The average velocity is larger, because its interval is longer
+    note: A longer interval does not mean a larger velocity. Here every interval gives the same slope.
+  - text: The instantaneous velocity is 12 metres per second
+    note: 12 is the position at 2 seconds, not the velocity.
+  - text: They can't be compared without a table of values
+    note: 'The formula is enough: a line has one slope everywhere.'
+  reference_answer: Average velocity is the slope between two points and instantaneous velocity is the slope at
+    one point. On a line with slope 5, both are 5.
+- key: average-velocity-do-1
+  concept: average-velocity
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: A ball is at $s(1) = 20$ feet and at $s(3) = 8$ feet. Find its average velocity on $[1, 3]$.
+  text: 'Change in position: {{$8 - 20 = -12$}} feet. Change in time: {{$3 - 1 = 2$}} seconds. Average velocity:
+    {{$-6$}} feet per second.'
+  decoys:
+  - $6$
+  - $20 - 8 = 12$
+  - $-12$
+  reference_answer: Take the later value minus the earlier one, top and bottom. The negative sign means that the
+    ball moved down.
+  difficulty: 2
+- key: average-velocity-do-2
+  concept: average-velocity
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the steps for finding an average velocity on $[a, b]$ in order.
+  items:
+  - Find the positions $s(a)$ and $s(b)$
+  - Subtract to get the change in position, $s(b) - s(a)$
+  - Subtract to get the change in time, $b - a$
+  - Divide the change in position by the change in time
+  reference_answer: It is always change in position over change in time.
+  difficulty: 2
+- key: average-velocity-solve-3
+  concept: average-velocity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A car is at 10 km at 2 o'clock and at 130 km at 4 o'clock. Find the wrong line and fix it.
+  lines:
+  - Change in position = 130 − 10 = 120 km
+  - Change in time = 4 hours
+  - Average velocity = change in position ÷ change in time
+  wrong: 1
+  fix: Change in time = 2 hours
+  decoys:
+  - Change in time = 6 hours
+  - Change in time = 3 hours
+  reference_answer: From 2 to 4 o'clock is 4 − 2 = 2 hours. So the average velocity is 120 ÷ 2 = 60 km/h.
+  difficulty: 2
+- key: instantaneous-velocity-do-1
+  concept: instantaneous-velocity
+  kind: check
+  dimension: application
+  format: order
+  prompt: You want the velocity at exactly $t = 1$. Put these estimates in order, from the roughest to the best.
+  items:
+  - Average velocity on $[1, 2]$
+  - Average velocity on $[1, 1.5]$
+  - Average velocity on $[1, 1.1]$
+  - Average velocity on $[1, 1.001]$
+  reference_answer: The shorter the interval, the closer the average comes to the velocity at that moment.
+  difficulty: 2
+- key: instantaneous-velocity-do-2
+  concept: instantaneous-velocity
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Average velocities near $t = 2$ come out as follows.
+  text: 'On $[2, 2.1]$: 32.8. On $[2, 2.01]$: 32.08. On $[2, 2.001]$: 32.008. They are heading for {{32}}. This
+    number is the {{instantaneous}} velocity at $t = 2$. We never use an interval of length {{0}}.'
+  decoys:
+  - '32.8'
+  - average
+  - '1'
+  reference_answer: The averages approach 32. An interval of length 0 would mean dividing by zero.
+  difficulty: 2
+- key: instantaneous-velocity-solve-3
+  concept: instantaneous-velocity
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: Average or instantaneous?
+  groups:
+    Average:
+    - 300 km in 4 hours
+    - The time a runner took for a whole race, used to find a speed
+    Instantaneous:
+    - The reading on a speedometer
+    - The speed of a ball as it hits the ground
+  reference_answer: An average covers an interval of time. An instantaneous velocity belongs to one moment.
+  difficulty: 2
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -513,3 +515,33 @@ According to the U.S. census, the population of the city of Grand Rapids, MI, wa
     Use this formula to compute the average rate of change of the population on the intervals $[5,10]\text{,}$ $[5,9]\text{,}$ $[5,8]\text{,}$ $[5,7]\text{,}$ and $[5,6]\text{.}$
     
 -   (f) How fast do you think the population of Grand Rapids was changing on January 1, 1985? Said differently, at what rate do you think people were being added to the population of Grand Rapids as of January 1, 1985? How many additional people should the city have expected in the following year? Why?
+
+## Average velocity {#short-average-velocity}
+<!-- locator: §1.1.2 -->
+<!-- concept: average-velocity -->
+<!-- short -->
+
+A ball is thrown up. You know its height at two moments. How fast did it move between them?
+
+Divide the change in position by the change in time:
+
+$$
+AV_{[a,b]} = \frac{s(b) - s(a)}{b - a}
+$$
+
+Say the ball is at 16 feet after 0.5 seconds and at 20 feet after 1 second. It rose 4 feet in half a second, so the average velocity is $\frac{20 - 16}{1 - 0.5} = 8$ feet per second.
+
+On a graph of position against time, this is the slope of the straight line between the two points.
+
+## Instantaneous velocity {#short-instantaneous-velocity}
+<!-- locator: §1.1.3 -->
+<!-- concept: instantaneous-velocity -->
+<!-- short -->
+
+A speedometer shows how fast you are going *right now*. But velocity needs two moments, so what can "right now" mean?
+
+Take average velocities over shorter and shorter intervals around the moment. If they settle on one number, that number is the **instantaneous velocity**.
+
+For example, the averages might be 17.6, then 16.16, then 16.016. They are closing in on 16.
+
+You never let the interval be zero, because that would mean dividing by zero. You ask what the averages are heading for.

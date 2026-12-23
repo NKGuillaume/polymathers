@@ -8,23 +8,6 @@ concepts:
 - correlation
 - experiments
 exercises:
-- key: correlation-explain
-  concept: correlation
-  kind: check
-  dimension: comprehension
-  prompt: A newspaper reports that people who own more books live longer, and advises buying books. What is wrong
-    with this advice?
-  rubric:
-  - criterion: Not cause
-    weight: 0.5
-    description: Says correlation does not show that books cause longer life
-  - criterion: Alternative
-    weight: 0.5
-    description: Gives a plausible third variable or reverse explanation
-  reference_answer: The finding is a correlation. A third variable such as wealth or education could lead people
-    both to own books and to live longer. Buying books would then change nothing. To support the advice, you would
-    need evidence that adding books itself lengthens life.
-  difficulty: 2
 - key: correlation-recall-1
   concept: correlation
   kind: end_check
@@ -91,22 +74,6 @@ exercises:
   reference_answer: This is reverse causation. Town size is another possible culprit, since big towns have more
     of both.
   difficulty: 3
-- key: experiments-explain
-  concept: experiments
-  kind: check
-  dimension: comprehension
-  prompt: Why does assigning people to groups at random allow a researcher to talk about cause?
-  rubric:
-  - criterion: Equal groups
-    weight: 0.5
-    description: Says randomness evens out other differences between groups
-  - criterion: Isolates cause
-    weight: 0.5
-    description: Says the only systematic difference is the one manipulated
-  reference_answer: Random assignment makes the groups alike on average in every other respect, known or unknown.
-    The only systematic difference left is the thing the researcher changed, so if the results differ by more than
-    chance, that change is the likely cause.
-  difficulty: 2
 - key: experiments-recall-1
   concept: experiments
   kind: end_check
@@ -192,6 +159,105 @@ exercises:
   reference_answer: One small study is weak evidence. Chance is large, and surprising results are more likely to
     be published. Replication is what builds confidence.
   difficulty: 3
+- key: correlation-do-1
+  concept: correlation
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Ice cream sales and drownings rise together. Sort the possible stories.
+  groups:
+    A causes B:
+    - Ice cream makes people drown
+    B causes A:
+    - News of drownings makes people buy ice cream
+    Something else causes both:
+    - Hot days bring out ice cream and swimmers
+  reference_answer: A link by itself fits all of these. Here the third is by far the most likely.
+  difficulty: 2
+- key: correlation-do-2
+  concept: correlation
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Complete the rule.
+  text: When two things rise and fall together, they are {{correlated}}. That alone does not show that one {{causes}}
+    the other. A third {{factor}} may drive both.
+  decoys:
+  - identical
+  - follows
+  - headline
+  reference_answer: A link is a reason to look further, not the answer.
+  difficulty: 2
+- key: correlation-solve-3
+  concept: correlation
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: One step in this news story goes too far. Find it and fix it.
+  lines:
+  - A survey asked 2,000 teenagers about sleep and phones.
+  - Those who used phones more slept less.
+  - So phones make teenagers sleep badly.
+  - More research is needed to find out why.
+  wrong: 2
+  fix: So phone use and poor sleep are linked.
+  decoys:
+  - So poor sleep causes phone use.
+  - So phones have nothing to do with sleep.
+  reference_answer: A survey shows a link. It could be the phones, or people who cannot sleep reaching for them,
+    or worry behind both.
+  difficulty: 2
+- key: experiments-do-1
+  concept: experiments
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put an experiment on music and studying in order.
+  items:
+  - Gather a group of volunteers
+  - Flip a coin for each one to choose the group
+  - One group studies with music, the other in silence
+  - Give everybody the same test
+  - Compare the average scores
+  reference_answer: The coin flip makes the groups alike on average, so music is the only planned difference.
+  difficulty: 2
+- key: experiments-do-2
+  concept: experiments
+  kind: check
+  dimension: application
+  format: fix
+  prompt: One step in this study of a memory pill ruins it. Find it and fix it.
+  lines:
+  - A hundred people agreed to take part.
+  - People chose whether to take the pill or not.
+  - After a month, everyone took the same memory test.
+  - The pill group scored higher.
+  wrong: 1
+  fix: A coin flip decided who took the pill.
+  decoys:
+  - The oldest people took the pill.
+  - Everybody took the pill.
+  reference_answer: Those who chose the pill may have been more worried or more motivated. Random assignment removes
+    that difference.
+  difficulty: 2
+- key: experiments-solve-3
+  concept: experiments
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: An experiment tests whether coffee improves reaction time. What is each part?
+  groups:
+    What is changed:
+    - Coffee or no coffee
+    What is measured:
+    - Reaction time in milliseconds
+    What is kept the same:
+    - The time of day
+    - The test itself
+  reference_answer: Change one thing, measure one thing and hold the rest steady.
+  difficulty: 2
 ---
 
 ## Going together is not causing {#correlation}

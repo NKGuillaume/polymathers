@@ -2,240 +2,249 @@
 slug: interpreting-estimating-and-using-the-derivative
 title: Interpreting, estimating, and using the derivative
 objectives:
-  - State the units of a derivative and interpret a derivative value in context
-  - Use f'(a) to predict the change in f when the input increases by one unit
-  - Estimate a derivative from data with a central difference
-concepts: [derivative-units, central-difference]
+- State the units of a derivative and interpret a derivative value in context
+- Use f'(a) to predict the change in f when the input increases by one unit
+- Estimate a derivative from data with a central difference
+concepts:
+- derivative-units
+- central-difference
 exercises:
-  - key: check-derivative-units
-    concept: derivative-units
-    kind: check
-    dimension: comprehension
-    prompt: >-
-      $V(m)$ is the value of a car in dollars after it has been driven $m$ miles. Explain the statement
-      $V'(10250) = -0.89$ in two sentences: first what it says about the instantaneous rate of change, with units,
-      then how much the car's value should change if it is driven one more mile. (Activity 1.5.2)
-    rubric:
-      - criterion: Rate with units
-        weight: 0.5
-        description: Says that at 10,250 miles the value is changing at -0.89 dollars per mile.
-      - criterion: One more mile
-        weight: 0.5
-        description: Says one more mile should lower the value by about 0.89 dollars (89 cents).
-    reference_answer: >-
-      When the car has been driven 10,250 miles, its value is changing at an instantaneous rate of $-0.89$ dollars
-      per mile, so it is losing value. If it is driven one more mile, from 10,250 to 10,251 miles, we expect its
-      value to decrease by about 0.89 dollars, that is about 89 cents.
-    difficulty: 2
-  - key: check-central-difference
-    concept: central-difference
-    kind: check
-    dimension: application
-    prompt: >-
-      A potato's temperature $F$, in degrees Fahrenheit, after $t$ minutes in an oven is $F(0) = 65$,
-      $F(10) = 94.7$, $F(20) = 141.7$, $F(30) = 167.6$, $F(40) = 182.4$, $F(50) = 197.9$ and $F(60) = 209.3$.
-      Use a central difference to estimate $F'(20)$, with units. (Activity 1.5.3)
-    rubric:
-      - criterion: Points used
-        weight: 0.3
-        description: Uses F(30) and F(10), the values on both sides of t = 20.
-      - criterion: Value
-        weight: 0.4
-        description: Computes 72.9 / 20 = 3.645.
-      - criterion: Units
-        weight: 0.3
-        description: Gives the units as degrees Fahrenheit per minute.
-    reference_answer: >-
-      $F'(20) \approx \frac{F(30) - F(10)}{30 - 10} = \frac{167.6 - 94.7}{20} = \frac{72.9}{20} = 3.645$ degrees
-      Fahrenheit per minute. At $t = 20$ the potato is warming at about 3.645 °F per minute.
-    difficulty: 2
-  - key: end-potato-prediction
-    concept: derivative-units
-    kind: end_check
-    dimension: application
-    prompt: >-
-      For the same potato, suppose $F(46) = 192.5$ and $F'(46) = 1.39$. What are the units of each value?
-      Estimate the potato's temperature at $t = 47$ and at $t = 48$, and explain your reasoning. (Activity 1.5.3)
-    rubric:
-      - criterion: Units
-        weight: 0.3
-        description: F(46) is in degrees Fahrenheit and F'(46) in degrees Fahrenheit per minute.
-      - criterion: Estimates
-        weight: 0.4
-        description: Gets about 193.89 °F at t = 47 and about 195.28 °F at t = 48.
-      - criterion: Reasoning
-        weight: 0.3
-        description: Explains that F'(46) predicts the change for each extra minute, and that these are approximations.
-    reference_answer: >-
-      $F(46) = 192.5$ is in degrees Fahrenheit: the potato is at 192.5 °F after 46 minutes. $F'(46) = 1.39$ is in
-      degrees Fahrenheit per minute: at that moment the temperature is rising 1.39 °F per minute. Each extra
-      minute adds about 1.39 °F, so $F(47) \approx 192.5 + 1.39 = 193.89$ °F and
-      $F(48) \approx 192.5 + 2(1.39) = 195.28$ °F. These estimates assume the rate stays about the same; since the
-      potato's warming is slowing down, the true values are probably a little lower.
-    difficulty: 3
-  - key: end-fuel-consumption
-    concept: central-difference
-    kind: end_check
-    dimension: application
-    prompt: >-
-      A car's fuel consumption $C = f(s)$, in liters per kilometer, depends on its speed $s$ in kilometers per
-      hour. Given $f(80) = 0.015$, $f(90) = 0.02$ and $f(100) = 0.027$, estimate $f'(90)$ as accurately as you
-      can, with units, and write a sentence explaining what it means. (Activity 1.5.4)
-    rubric:
-      - criterion: Method
-        weight: 0.3
-        description: Uses a central difference with f(100) and f(80).
-      - criterion: Value
-        weight: 0.3
-        description: Gets 0.012 / 20 = 0.0006.
-      - criterion: Units
-        weight: 0.2
-        description: Gives liters per kilometer per kilometer per hour, without simplifying.
-      - criterion: Meaning
-        weight: 0.2
-        description: Says each extra 1 km/h near 90 km/h raises consumption by about 0.0006 liters per kilometer.
-    reference_answer: >-
-      A central difference gives $f'(90) \approx \frac{f(100) - f(80)}{100 - 80} = \frac{0.027 - 0.015}{20} = 0.0006$
-      liters per kilometer per kilometer per hour. At 90 km/h, each additional 1 km/h of speed increases the
-      car's fuel consumption by about 0.0006 liters per kilometer.
-    difficulty: 3
-  # Lesson recall bank: rule-graded, drafted by AI on 2026-12-22, pending owner review (docs/content-decisions.md)
-  - key: recall-units
-    concept: derivative-units
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: '$V(t)$ is the volume of water in a pool in litres, with $t$ in minutes. What are the units of $V''(t)$?'
-    format: choice
-    options:
-      - text: 'Litres per minute'
-        correct: true
-      - text: 'Minutes per litre'
-        note: 'Output units come first: litres per minute.'
-      - text: 'Litres'
-        note: 'Those are the units of V. A rate also needs the time.'
-      - text: 'Litres times minutes'
-        note: 'The derivative comes from dividing, not multiplying.'
-    reference_answer: 'The derivative is a limit of change in output divided by change in input, so its units are output units per input unit.'
-  - key: recall-derivative-meaning
-    concept: derivative-units
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 2
-    prompt: '$C(q)$ is the cost in dollars of making $q$ chairs, and $C''(100) = 12$. Which reading is best?'
-    format: choice
-    options:
-      - text: 'After 100 chairs, one more chair costs about 12 dollars'
-        correct: true
-      - text: 'Making 100 chairs costs 12 dollars'
-        note: 'That would be C(100) = 12.'
-      - text: 'The first 100 chairs cost 12 dollars each on average'
-        note: 'The derivative describes the change at 100, not the average so far.'
-      - text: 'Every chair after the first 100 costs exactly 12 dollars'
-        note: 'The rate can change as q grows. It holds near 100.'
-    reference_answer: '$C''(100)$ estimates how much the cost changes when $q$ goes up by one from 100.'
-  - key: apply-units-cooling
-    concept: derivative-units
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: 'Tea is at 80 degrees after 5 minutes, and its temperature is changing at $-3$ degrees per minute. Estimate its temperature after 7 minutes.'
-    format: numeric
-    answer: 74
-    tolerance: 0.001
-    unit: degrees
-    reference_answer: 'Two more minutes at about $-3$ degrees per minute is a change of $-6$, so about $80 - 6 = 74$ degrees.'
-  - key: apply-units-half-step
-    concept: derivative-units
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: '$f(10) = 50$ and $f''(10) = 4$. Estimate $f(10.5)$.'
-    format: numeric
-    answer: 52
-    tolerance: 0.001
-    reference_answer: 'The input rises by 0.5, so the output changes by about $4 \cdot 0.5 = 2$, giving 52.'
-  - key: recall-central-formula
-    concept: central-difference
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 1
-    prompt: 'Which expression is the central difference estimate of $f''(a)$?'
-    format: choice
-    options:
-      - text: '$\frac{f(a + h) - f(a - h)}{2h}$'
-        correct: true
-      - text: '$\frac{f(a + h) - f(a - h)}{h}$'
-        note: 'The two inputs are 2h apart, so divide by 2h.'
-      - text: '$\frac{f(a + h) - f(a)}{h}$'
-        note: 'That is the forward difference. It uses only one side.'
-      - text: '$\frac{f(a + h) + f(a - h)}{2}$'
-        note: 'That averages two heights, not a rate.'
-    reference_answer: 'It is the slope of the secant line through the points a distance $h$ either side of $a$.'
-  - key: recall-central-average
-    concept: central-difference
-    kind: end_check
-    stage: recall
-    dimension: recall
-    difficulty: 2
-    prompt: 'The central difference at $a$ is the average of which two numbers?'
-    format: choice
-    options:
-      - text: 'The forward difference and the backward difference at $a$'
-        correct: true
-      - text: 'The heights $f(a - h)$ and $f(a + h)$'
-        note: 'Averaging heights gives a height, not a slope.'
-      - text: 'The derivatives $f''(a - h)$ and $f''(a + h)$'
-        note: 'We don''t know those. The estimate uses only values of f.'
-      - text: 'The largest and smallest slopes near $a$'
-        note: 'It uses two particular secant slopes, one on each side.'
-    reference_answer: 'Averaging the slope just before $a$ and the slope just after $a$ gives $\frac{f(a + h) - f(a - h)}{2h}$.'
-  - key: apply-central-table
-    concept: central-difference
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 2
-    prompt: '$f(1) = 3.2$, $f(2) = 4.0$ and $f(3) = 6.2$. Estimate $f''(2)$ with a central difference.'
-    format: numeric
-    answer: 1.5
-    tolerance: 0.001
-    reference_answer: '$\frac{6.2 - 3.2}{3 - 1} = \frac{3.0}{2} = 1.5$.'
-  - key: apply-central-wide
-    concept: central-difference
-    kind: end_check
-    stage: apply
-    dimension: application
-    difficulty: 3
-    prompt: 'A population is 10 thousand in year 0 and 18 thousand in year 4. Estimate its rate of change in year 2 with a central difference.'
-    format: numeric
-    answer: 2
-    tolerance: 0.001
-    unit: thousand per year
-    reference_answer: 'With $h = 2$: $\frac{18 - 10}{2 \cdot 2} = 2$ thousand per year.'
-  - key: connect-tide
-    concept: central-difference
-    kind: end_check
-    stage: connect
-    dimension: synthesis
-    difficulty: 3
-    prompt: 'The water in a harbour is 1.0 metres deep at 2 pm, 1.6 metres at 3 pm and 2.4 metres at 4 pm. Which is the best estimate and meaning of the derivative at 3 pm?'
-    format: choice
-    options:
-      - text: '0.7: the water is rising by about 0.7 metres per hour'
-        correct: true
-      - text: '0.7: the water is about 0.7 metres deep'
-        note: 'The number is right, but a derivative is a rate, not a depth.'
-      - text: '1.4: the water is rising by about 1.4 metres per hour'
-        note: '1.4 is the change over two hours. Divide by 2.'
-      - text: '0.8: the water is about 0.8 metres deeper than at 2 pm'
-        note: '0.8 is the change from 3 to 4 pm, and it uses only one side.'
-    reference_answer: 'The central difference is $\frac{2.4 - 1.0}{2} = 0.7$, in metres per hour.'
+- key: recall-units
+  concept: derivative-units
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: $V(t)$ is the volume of water in a pool in litres, with $t$ in minutes. What are the units of $V'(t)$?
+  format: choice
+  options:
+  - text: Litres per minute
+    correct: true
+  - text: Minutes per litre
+    note: 'Output units come first: litres per minute.'
+  - text: Litres
+    note: Those are the units of V. A rate also needs the time.
+  - text: Litres times minutes
+    note: The derivative comes from dividing, not multiplying.
+  reference_answer: The derivative is a limit of change in output divided by change in input, so its units are output
+    units per input unit.
+- key: recall-derivative-meaning
+  concept: derivative-units
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 2
+  prompt: $C(q)$ is the cost in dollars of making $q$ chairs, and $C'(100) = 12$. Which reading is best?
+  format: choice
+  options:
+  - text: After 100 chairs, one more chair costs about 12 dollars
+    correct: true
+  - text: Making 100 chairs costs 12 dollars
+    note: That would be C(100) = 12.
+  - text: The first 100 chairs cost 12 dollars each on average
+    note: The derivative describes the change at 100, not the average so far.
+  - text: Every chair after the first 100 costs exactly 12 dollars
+    note: The rate can change as q grows. It holds near 100.
+  reference_answer: $C'(100)$ estimates how much the cost changes when $q$ goes up by one from 100.
+- key: apply-units-cooling
+  concept: derivative-units
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: Tea is at 80 degrees after 5 minutes, and its temperature is changing at $-3$ degrees per minute. Estimate
+    its temperature after 7 minutes.
+  format: numeric
+  answer: 74
+  tolerance: 0.001
+  unit: degrees
+  reference_answer: Two more minutes at about $-3$ degrees per minute is a change of $-6$, so about $80 - 6 = 74$
+    degrees.
+- key: apply-units-half-step
+  concept: derivative-units
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: $f(10) = 50$ and $f'(10) = 4$. Estimate $f(10.5)$.
+  format: numeric
+  answer: 52
+  tolerance: 0.001
+  reference_answer: The input rises by 0.5, so the output changes by about $4 \cdot 0.5 = 2$, giving 52.
+- key: recall-central-formula
+  concept: central-difference
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 1
+  prompt: Which expression is the central difference estimate of $f'(a)$?
+  format: choice
+  options:
+  - text: $\frac{f(a + h) - f(a - h)}{2h}$
+    correct: true
+  - text: $\frac{f(a + h) - f(a - h)}{h}$
+    note: The two inputs are 2h apart, so divide by 2h.
+  - text: $\frac{f(a + h) - f(a)}{h}$
+    note: That is the forward difference. It uses only one side.
+  - text: $\frac{f(a + h) + f(a - h)}{2}$
+    note: That averages two heights, not a rate.
+  reference_answer: It is the slope of the secant line through the points a distance $h$ either side of $a$.
+- key: recall-central-average
+  concept: central-difference
+  kind: end_check
+  stage: recall
+  dimension: recall
+  difficulty: 2
+  prompt: The central difference at $a$ is the average of which two numbers?
+  format: choice
+  options:
+  - text: The forward difference and the backward difference at $a$
+    correct: true
+  - text: The heights $f(a - h)$ and $f(a + h)$
+    note: Averaging heights gives a height, not a slope.
+  - text: The derivatives $f'(a - h)$ and $f'(a + h)$
+    note: We don't know those. The estimate uses only values of f.
+  - text: The largest and smallest slopes near $a$
+    note: It uses two particular secant slopes, one on each side.
+  reference_answer: Averaging the slope just before $a$ and the slope just after $a$ gives $\frac{f(a + h) - f(a
+    - h)}{2h}$.
+- key: apply-central-table
+  concept: central-difference
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: $f(1) = 3.2$, $f(2) = 4.0$ and $f(3) = 6.2$. Estimate $f'(2)$ with a central difference.
+  format: numeric
+  answer: 1.5
+  tolerance: 0.001
+  reference_answer: $\frac{6.2 - 3.2}{3 - 1} = \frac{3.0}{2} = 1.5$.
+- key: apply-central-wide
+  concept: central-difference
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 3
+  prompt: A population is 10 thousand in year 0 and 18 thousand in year 4. Estimate its rate of change in year 2
+    with a central difference.
+  format: numeric
+  answer: 2
+  tolerance: 0.001
+  unit: thousand per year
+  reference_answer: 'With $h = 2$: $\frac{18 - 10}{2 \cdot 2} = 2$ thousand per year.'
+- key: connect-tide
+  concept: central-difference
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  difficulty: 3
+  prompt: The water in a harbour is 1.0 metres deep at 2 pm, 1.6 metres at 3 pm and 2.4 metres at 4 pm. Which is
+    the best estimate and meaning of the derivative at 3 pm?
+  format: choice
+  options:
+  - text: '0.7: the water is rising by about 0.7 metres per hour'
+    correct: true
+  - text: '0.7: the water is about 0.7 metres deep'
+    note: The number is right, but a derivative is a rate, not a depth.
+  - text: '1.4: the water is rising by about 1.4 metres per hour'
+    note: 1.4 is the change over two hours. Divide by 2.
+  - text: '0.8: the water is about 0.8 metres deeper than at 2 pm'
+    note: 0.8 is the change from 3 to 4 pm, and it uses only one side.
+  reference_answer: The central difference is $\frac{2.4 - 1.0}{2} = 0.7$, in metres per hour.
+- key: derivative-units-do-1
+  concept: derivative-units
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: $C(q)$ is the cost in euros of making $q$ chairs. $C(50) = 2000$ and $C'(50) = 30$.
+  text: $C'$ is measured in {{euros per chair}}. Making the 51st chair costs about {{30 euros}} more. So $C(51)$
+    is about {{2030 euros}}.
+  decoys:
+  - chairs per euro
+  - 2000 euros
+  - 1970 euros
+  reference_answer: The derivative estimates the change in cost for one more chair.
+  difficulty: 2
+- key: derivative-units-do-2
+  concept: derivative-units
+  kind: check
+  dimension: application
+  format: sort
+  prompt: $T(t)$ is the temperature in degrees after $t$ minutes. What does each statement describe?
+  groups:
+    $T(10) = 60$:
+    - After 10 minutes it is at 60 degrees
+    $T'(10) = -3$:
+    - After 10 minutes it is cooling by 3 degrees per minute
+  reference_answer: $T$ gives the temperature. $T'$ says how fast it is changing.
+  difficulty: 2
+- key: derivative-units-solve-3
+  concept: derivative-units
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: $h(t)$ is the height of a plant in cm after $t$ days. $h(20) = 40$ and $h'(20) = 1.5$. Find the wrong
+    line and fix it.
+  lines:
+  - On day 20 the plant is 40 cm tall.
+  - On day 20 the plant has grown 1.5 cm in total.
+  - On day 22 it should be about 43 cm tall.
+  wrong: 1
+  fix: On day 20 it is growing by about 1.5 cm per day.
+  decoys:
+  - On day 20 the plant grows once every 1.5 days.
+  - On day 20 the plant is 1.5 cm tall.
+  reference_answer: The derivative is a rate, in cm per day. Two more days at that rate add about 3 cm.
+  difficulty: 2
+- key: central-difference-do-1
+  concept: central-difference
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: The table gives $f(1) = 4$, $f(2) = 7$ and $f(3) = 12$. Estimate $f'(2)$ with a central difference.
+  text: $\frac{f(3) - f(1)}{3 - 1} =$ {{$\frac{12 - 4}{2}$}} $=$ {{4}}
+  decoys:
+  - $\frac{12 - 7}{1}$
+  - '5'
+  - '8'
+  reference_answer: 'Use the points on both sides of 2, which are 2 units apart: 8 ÷ 2 = 4.'
+  difficulty: 2
+- key: central-difference-do-2
+  concept: central-difference
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You want to estimate $f'(10)$ from a table. Which difference is which?
+  groups:
+    Forward:
+    - Uses $f(10)$ and $f(12)$
+    Backward:
+    - Uses $f(8)$ and $f(10)$
+    Central:
+    - Uses $f(8)$ and $f(12)$
+  reference_answer: The central difference puts the point in the middle.
+  difficulty: 2
+- key: central-difference-solve-3
+  concept: central-difference
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: A potato is at 141.7 degrees after 15 minutes and at 182.4 degrees after 45 minutes. Estimate $F'(30)$.
+    Find the wrong line and fix it.
+  lines:
+  - $F(45) - F(15) = 182.4 - 141.7 = 40.7$
+  - Divide by the step, 15 minutes
+  - The answer is in degrees per minute
+  wrong: 1
+  fix: Divide by the whole distance, 30 minutes
+  decoys:
+  - Divide by the time, 45 minutes
+  - Multiply by 30 minutes
+  reference_answer: From 15 to 45 is 30 minutes, which is 2h. So the estimate is 40.7 ÷ 30, or about 1.36 degrees
+    per minute.
+  difficulty: 2
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -649,3 +658,33 @@ The value, $V\text{,}$ of a particular automobile (in dollars) depends on the nu
 -   (c) Which value do you expect to be greater: $h'(30000)$ or $h'(80000)\text{?}$ Why?
     
 -   (d) Write a sentence to describe the long-term behavior of the function $V = h(m)\text{,}$ plus another sentence to describe the long-term behavior of $h'(m)\text{.}$ Provide your discussion in practical terms regarding the value of the car and the rate at which that value is changing.
+
+## What a derivative means {#short-derivative-units}
+<!-- locator: §1.5.2 -->
+<!-- concept: derivative-units -->
+<!-- short -->
+
+A derivative always has units: **output units per input unit**.
+
+Let $F(t)$ be the temperature of a potato in degrees, $t$ minutes after it goes in the oven. Then $F'(t)$ is in degrees per minute.
+
+If $F(15) = 100$ and $F'(15) = 2$, then after 15 minutes the potato is at 100 degrees and is warming by about 2 degrees per minute.
+
+So one minute later it should be at about 102 degrees. A derivative lets you predict a little way ahead.
+
+## Estimating a derivative from a table {#short-central-difference}
+<!-- locator: §1.5.3 -->
+<!-- concept: central-difference -->
+<!-- short -->
+
+Often you have no formula, only a table of values. You can still estimate the slope.
+
+Take the value a step *after* the point and the value a step *before* it. Divide by the whole distance between them:
+
+$$
+f'(a) \approx \frac{f(a + h) - f(a - h)}{2h}
+$$
+
+This is called a **central difference**.
+
+It is usually better than looking only forwards or only backwards, because the errors on the two sides partly cancel out.
