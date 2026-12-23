@@ -56,13 +56,13 @@ describe("steps", () => {
   const figure = FigureSchema.parse({ kind: "flow", alt: "One step leads down to the next step, and nothing else.", caption: "a figure", steps: [{ t: "one" }, { t: "two" }] });
   it("puts each idea's tasks after it, at the learner's level, and leaves unmarked sections to the reading page", () => {
     const steps = lessonSteps([{ ...sec("a", "ca"), figures: [figure] }, sec("b", "cb"), sec("sources")], { cb: "advanced" }, [{ slug: "t2", concept: "cb" }, { slug: "t1", concept: "ca" }]);
-    expect(steps.map((s) => (s.kind === "card" ? s.markdown : s.kind === "task" ? s.slug : s.figure.caption))).toEqual(["mid", "a figure", "t1", "hard", "t2"]);
+    expect(steps.map((s) => (s.kind === "card" ? s.markdown : s.kind === "task" ? s.slug : `${s.lead}, ${s.figure.caption}`))).toEqual(["mid, a figure", "t1", "hard", "t2"]);
   });
-  it("puts a short last card on the screen of its figure", () => {
-    const long = "word ".repeat(50).trim();
+  it("puts the words that lead into a figure on the same screen, unless they are many", () => {
+    const long = "word ".repeat(60).trim();
     const run = (markdown: string) => lessonSteps([{ ...sec("a", "ca"), markdown, figures: [figure, figure] }], {}, []).map((s) => (s.kind === "figure" ? (s.lead ?? "figure") : s.kind));
     expect(run(`${long}\n\nA short end of a few more words.`)).toEqual(["card", "A short end of a few more words.", "figure"]);
     expect(run(`${long}\n\n${long}`)).toEqual(["card", "card", "figure", "figure"]);
-    expect(run("Only a short text.")).toEqual(["card", "figure", "figure"]);
+    expect(run("Only a short text.")).toEqual(["Only a short text.", "figure"]);
   });
 });

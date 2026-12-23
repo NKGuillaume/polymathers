@@ -27,17 +27,36 @@ const REJECTED: Record<Extract<AnswerResult, { status: "rejected" }>["reason"], 
 };
 
 /** One question: the answer, its check, and what came back. Mount it with a key per question. */
-export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMoved }: { question: QuestionView; submit: (answer: string) => Promise<AnswerResult>; onNext: () => void; nextLabel: (f: Feedback) => string; onMoved?: () => void }) {
+export function QuestionForm({
+  question: shown,
+  intro,
+  submit,
+  onNext,
+  nextLabel,
+  onMoved,
+  verdictNote,
+  secondaryAction,
+}: {
+  question: QuestionView;
+  intro?: string;
+  submit: (answer: string) => Promise<AnswerResult>;
+  onNext: () => void;
+  nextLabel: (f: Feedback) => string;
+  onMoved?: () => void;
+  verdictNote?: React.ReactNode;
+  secondaryAction?: React.ReactNode;
+}) {
   const id = useId();
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, startTransition] = useTransition();
   const result = useRef<HTMLDivElement>(null);
+  const topOfVerdict = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (!feedback) return;
     result.current?.focus({ preventScroll: true });
-    result.current?.scrollIntoView({ block: "nearest" });
+    topOfVerdict.current?.scrollIntoView({ block: "nearest" });
   }, [feedback]);
 
   const send = (value: string) => {
@@ -68,8 +87,9 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
         e.preventDefault();
         send(answer);
       }}
-      className="flex flex-1 flex-col pt-6 md:pt-12"
+      className="flex flex-1 flex-col pt-6 md:pt-14"
     >
+      {intro && <p className="mb-3 text-text-2">{intro}</p>}
       <div id={`${id}-q`} className="font-semibold [&_.reading>:last-child]:mb-0">
         {shown.prompt}
       </div>
@@ -156,7 +176,6 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
       )}
 
       {feedback && (
-        // the scroll margin brings the button below it into view too
         <div
           ref={result}
           tabIndex={-1}
@@ -169,17 +188,19 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
             e.preventDefault();
             onNext();
           }}
-          className="mt-8 mb-6 scroll-mb-[88px] animate-verdict border-t-2 border-text pt-4 outline-none"
+          className="relative mt-8 mb-6 animate-verdict border-t-2 border-text pt-4 outline-none"
         >
+          <span ref={topOfVerdict} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-full max-h-[38dvh] scroll-mb-[92px]" />
           <h2 className="flex items-center gap-3 text-heading">
             {/* the verdict is a mark: ink when it is right, half ink when it is partly right */}
             {!feedback.skipped && (
-              <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center border-[1.5px] border-text ${right ? "bg-text text-ground" : partly ? "bg-linear-to-t from-text from-50% to-transparent to-50%" : ""}`}>
-                {feedback.score === null ? <ClockIcon size={20} /> : right ? <CheckIcon size={20} weight="bold" /> : partly ? null : <XIcon size={20} />}
+              <span aria-hidden="true" className={`grid size-9 shrink-0 animate-cell place-items-center border-[1.5px] border-text ${right ? "bg-text text-ground" : partly ? "bg-linear-to-t from-text from-50% to-transparent to-50%" : ""}`}>
+                {feedback.score === null ? <ClockIcon size={24} /> : right ? <CheckIcon size={24} weight="bold" /> : partly ? null : <XIcon size={24} />}
               </span>
             )}
             {verdict}
           </h2>
+          {verdictNote && <p className="mt-2">{verdictNote}</p>}
           {feedback.score === null && <p className="mt-2 text-small text-text-2">Your answer is safe. It will be graded the next time you study.</p>}
           {shown.format === "numeric" && !right && feedback.correct && (
             <p className="mt-2 font-semibold tabular-nums">
@@ -206,12 +227,15 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
       {/* the buttons swap in place, so nothing jumps */}
       <div data-bar className={BAR}>
         {feedback ? (
-          <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
-            {nextLabel(feedback)}
-          </button>
+          <>
+            {secondaryAction}
+            <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
+              {nextLabel(feedback)}
+            </button>
+          </>
         ) : (
           <>
-            <button type="button" onClick={() => send(SKIP)} aria-disabled={busy} className={`${BUTTON} ${GHOST}`}>
+            <button type="button" onClick={() => send(SKIP)} aria-disabled={busy} className={`${BUTTON} ${GHOST} min-h-12`}>
               I don&apos;t know yet
             </button>
             <button type="submit" aria-disabled={busy || !answer.trim()} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>

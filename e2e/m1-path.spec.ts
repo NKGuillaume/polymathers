@@ -25,6 +25,7 @@ test("M1 path: sign in, start a pathway, open lesson 1, ask the tutor, finish th
     await expect(page).toHaveURL(/\/lesson\/sums$/);
     await expect(page.getByRole("heading", { name: "Sums", level: 1 })).toBeVisible();
 
+    await page.getByRole("button", { name: "I don't know yet" }).click();
     await page.getByRole("link", { name: "Read more or ask the tutor" }).click();
     const tutor = page.getByRole("complementary", { name: "Tutor" });
     await tutor.getByLabel("Ask about this section").fill("What is a sequence?");

@@ -73,3 +73,127 @@
     bursts and harms when it does not let up.
   prereqs:
   - neurons
+- slug: information-processing-view
+  name: Thinking as information processing
+  definition: The view that thinking can be described as simple steps that read, compare and change symbols, precisely
+    enough to be written as a program.
+  prereqs: []
+- slug: solver-memories
+  name: The memories of a problem solver
+  definition: A small, quick short-term memory, a vast long-term memory that is slow to write to, and outside aids
+    such as paper.
+  prereqs:
+  - information-processing-view
+  - working-memory
+- slug: task-environment
+  name: Task environment
+  definition: The task as it really is, with its rules, possible moves and goal, whoever tries to solve it.
+  prereqs:
+  - information-processing-view
+- slug: problem-space
+  name: Problem space
+  definition: 'The solver''s own version of the task: the states they can think of, the operators that lead from
+    one to the next, and the goal.'
+  prereqs:
+  - task-environment
+- slug: search-explosion
+  name: Why trying everything fails
+  definition: Each further step multiplies the number of paths, so most problems are far too large to search completely.
+  prereqs:
+  - problem-space
+- slug: selective-search
+  name: Selective search
+  definition: Using rules of thumb to look at a small, promising part of the space and to ignore the rest.
+  prereqs:
+  - search-explosion
+  - heuristics
+- slug: hill-climbing
+  name: Hill climbing
+  definition: Always taking the step that seems to bring you closer. It is simple, but can stop at a point that
+    is only the best nearby.
+  prereqs:
+  - selective-search
+- slug: means-ends-analysis
+  name: Means-ends analysis
+  definition: Finding the main difference between where you are and the goal, and choosing an operator that reduces
+    this difference.
+  prereqs:
+  - hill-climbing
+- slug: subgoals
+  name: Subgoals
+  definition: Smaller goals that must be reached first, because an operator you want to use cannot be used yet.
+  prereqs:
+  - means-ends-analysis
+  - solver-memories
+- slug: general-problem-solver
+  name: The General Problem Solver
+  definition: An early program that kept a general method, means-ends analysis, apart from the knowledge about each
+    task.
+  prereqs:
+  - subgoals
+- slug: most-constrained-first
+  name: Most constrained first
+  definition: Working first on the part of a problem that leaves the fewest choices, so that certain facts replace
+    guesses.
+  prereqs:
+  - selective-search
+- slug: progressive-deepening
+  name: Progressive deepening
+  definition: Following one line of thought a few steps ahead, returning to the starting position, and then following
+    another.
+  prereqs:
+  - most-constrained-first
+  - solver-memories
+- slug: think-aloud-protocols
+  name: Thinking aloud
+  definition: A record of what people say while they solve a problem. It shows the order of their thoughts without
+    asking for explanations.
+  prereqs:
+  - solver-memories
+- slug: problem-behaviour-graphs
+  name: Problem behaviour graphs
+  definition: A drawing of one person's path through the problem space, with each state of knowledge, each step
+    and each return.
+  prereqs:
+  - think-aloud-protocols
+  - problem-space
+- slug: production-systems
+  name: Production systems
+  definition: A set of if-then rules that act on what is in short-term memory. Each action changes the memory, and
+    so decides which rule fits next.
+  prereqs:
+  - solver-memories
+  - conditionals
+- slug: expert-chunks
+  name: Recognition in experts
+  definition: Experts know very many patterns of their field. A familiar pattern counts as one item and brings a
+    likely next step to mind.
+  prereqs:
+  - production-systems
+  - working-memory
+- slug: problem-representation
+  name: Changing the representation
+  definition: Describing the same task in another way, which can make a long search short or unnecessary.
+  prereqs:
+  - problem-space
+- slug: ill-defined-problems
+  name: Well and ill defined problems
+  definition: A well-defined problem says where you start, what you may do and how to recognise success. An ill-defined
+    one leaves some of this open.
+  prereqs:
+  - problem-representation
+- slug: theory-scope
+  name: What the theory explains today
+  definition: Selective search in a problem space is still a central idea, but the theory says little about where
+    the space comes from, about insight and about years of learning.
+  prereqs:
+  - expert-chunks
+  - ill-defined-problems
+  - heuristic-search
+- slug: debugging-as-search
+  name: Debugging as problem solving
+  definition: 'Treating a bug as a search through what you know: choose tests that rule out much, note results,
+    and change your view when stuck.'
+  prereqs:
+  - theory-scope
+  - means-ends-analysis

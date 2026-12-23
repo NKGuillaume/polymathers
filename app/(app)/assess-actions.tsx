@@ -6,6 +6,7 @@ import type { QuestionView } from "@/components/assess/QuestionForm";
 import { questionView } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
+import { PASS } from "@/lib/assess/engine";
 import { dueConcepts, start, turn, type Assessment, type Question } from "@/lib/assess/session";
 import { isTask, readAnswer, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, type AnswerKey } from "@/lib/assess/rule";
@@ -126,7 +127,7 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
 }
 
 /** An answer to one of the lesson's own tasks, graded on the spot. The lesson itself is finished by its recall. */
-export async function answerTask(exerciseSlug: string, raw: string): Promise<AnswerResult> {
+export async function answerTask(exerciseSlug: string, raw: string, guess = false): Promise<AnswerResult> {
   if (typeof exerciseSlug !== "string" || exerciseSlug.length > 200) return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
@@ -139,6 +140,12 @@ export async function answerTask(exerciseSlug: string, raw: string): Promise<Ans
   if (!q || !lesson || !(await visibleLesson(supabase, user.id, lesson.slug))) return { status: "moved" };
   const bad = unusable(q as Asked, answer);
   if (bad) return { status: "rejected", reason: bad };
+  if (guess === true) {
+    const { data: key, error: kerr } = await adminClient().schema("learn").from("exercises").select("answer_key").eq("id", q.id).single<{ answer_key: AnswerKey | null }>();
+    if (kerr) throw new Error(`answerTask: ${kerr.message}`);
+    const score = gradeByRule(q.format, answer, key.answer_key, "")?.score ?? 0;
+    if (score < PASS) return { status: "ok", feedback: { score, skipped: answer === SKIP, correct: null, note: null, explanation: null, criteria: [], last: false } };
+  }
   const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer });
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {

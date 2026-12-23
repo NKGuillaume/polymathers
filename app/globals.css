@@ -35,10 +35,10 @@
   --subject-physics: light-dark(#0a7458, #46c79b);
   --subject-philosophy: light-dark(#772ead, #c08cf0);
   --subject-psychology: light-dark(#bf1859, #ff7aa8);
-  --subject-finance: light-dark(#5a6618, #b6c46b);
+  --subject-software-engineering: light-dark(#5a6618, #b6c46b);
   --subject-business: light-dark(#9a5800, #f0a24a);
   --subject-computer-science: light-dark(#006a8a, #4fc3e6);
-  --subject-politics: light-dark(#c02c1e, #ff8270);
+  --subject-artificial-intelligence: light-dark(#c02c1e, #ff8270);
 
   /* space: one scale, 4px steps (Tailwind 1 2 3 4 6 8 12 16) */
   --s1: 4px;
@@ -89,14 +89,6 @@
   --color-accent-edge: var(--accent-edge);
   --color-focus: var(--focus);
   --color-field-error: var(--field-error-border);
-  --color-subject-mathematics: var(--subject-mathematics);
-  --color-subject-physics: var(--subject-physics);
-  --color-subject-philosophy: var(--subject-philosophy);
-  --color-subject-psychology: var(--subject-psychology);
-  --color-subject-finance: var(--subject-finance);
-  --color-subject-business: var(--subject-business);
-  --color-subject-computer-science: var(--subject-computer-science);
-  --color-subject-politics: var(--subject-politics);
 
   --font-sans: var(--font-schibsted), Arial, sans-serif;
   --font-math: "KaTeX_Main", "Cambria Math", "STIX Two Math", math;
@@ -139,10 +131,20 @@
   --text-display--line-height: 1;
   --text-display--font-weight: 900;
   --text-display--letter-spacing: -0.03em;
+  --text-poster: 3.75rem;
+  --text-poster--line-height: 0.95;
+  --text-poster--font-weight: 900;
+  --text-poster--letter-spacing: -0.035em;
+  --text-say-sm: 1.4375rem;
+  --text-say-sm--line-height: 1.45;
+  --text-say: 1.8125rem;
+  --text-say--line-height: 1.42;
+  --text-say--letter-spacing: -0.01em;
 
   --ease-out: var(--ease);
   --animate-cell: cell 280ms var(--ease) both;
   --animate-verdict: verdict 200ms var(--ease);
+  --animate-ink: ink 700ms 250ms var(--ease) backwards;
 
   @keyframes cell {
     from {
@@ -169,6 +171,23 @@
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
   background-position: -1px -1px;
+}
+
+@layer components {
+  .plate {
+    background: color-mix(in oklab, var(--subject) 15%, var(--ground));
+    color: var(--subject);
+  }
+  .plate-ink {
+    background: var(--subject);
+    color: var(--ground);
+    clip-path: inset(0 var(--left) 0 0);
+  }
+}
+@keyframes ink {
+  from {
+    clip-path: inset(0 var(--was) 0 0);
+  }
 }
 
 @layer base {

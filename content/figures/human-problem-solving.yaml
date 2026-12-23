@@ -1,0 +1,291 @@
+information-processing-view:
+  kind: compare
+  alt: Two columns for the sum 17 plus 25. Tom adds 7 and 5, carries 1, and adds the tens. Ana adds 20 and 25 and takes away 3. Both end with 42.
+  caption: The same task and the same answer, but different steps. A theory of thinking has to get the steps right.
+  columns:
+  - t: Tom
+    lines: [7 + 5 = 12, write 2, 'carry 1', 1 + 2 + 1 = 4, 'says **42**']
+  - t: Ana
+    lines: [20 + 25 = 45, 17 is 3 less, 45 - 3 = 42, 'says **42**']
+solver-memories:
+  kind: table
+  alt: A table of three memories. Short-term memory is quick to read and write but holds a few items. Long-term memory has no known limit, is quick to read and slow to write. Paper holds as much as you like, and you have to look at it.
+  caption: Short-term memory, long-term memory and paper. The first is too small, and the second is too slow to write to.
+  head: ['', Holds, Read, Write]
+  rows:
+  - [Short, a few items, at once, at once]
+  - [Long, no known limit, quick, 5 to 10 s per item]
+  - [Paper, as much as you like, by eye, by hand]
+  marks:
+  - [0, 1]
+  - [1, 3]
+task-environment:
+  kind: plot
+  alt: Five tracks run from left to right through a park. Four of them bend round a round pond in the middle, above or below it. One track, highlighted, turns off upwards to a bench.
+  caption: Four tracks bend because of the pond. Only the fifth tells you something about the person who made it.
+  x: [0, 100]
+  y: [0, 64]
+  axes: false
+  marks:
+  - area: [[40, 30], [42, 36], [47, 40], [53, 40], [58, 36], [60, 30], [58, 24], [53, 20], [47, 20], [42, 24]]
+    t: pond
+    at: [50, 30]
+  - line: [[2, 34], [25, 36], [40, 43], [50, 45], [60, 43], [75, 36], [98, 34]]
+  - line: [[2, 31], [25, 33], [38, 40], [50, 42.5], [62, 40], [75, 33], [98, 31]]
+  - line: [[2, 28], [25, 26], [38, 19], [50, 17], [62, 19], [75, 26], [98, 28]]
+  - line: [[2, 25], [25, 23], [38, 16.5], [50, 14.5], [62, 16.5], [75, 23], [98, 25]]
+  - line: [[2, 37], [14, 40], [22, 48], [26, 56]]
+    mark: true
+  - dots: [[26, 56]]
+    mark: true
+    t: bench
+    at: [36, 57]
+problem-space:
+  kind: graph
+  alt: A path through five states of the two jugs, written as large jug, small jug. From 0, 0 fill the small one to 0, 3, pour over to 3, 0, fill again to 3, 3, pour until full to 4, 2, which is the goal. A dashed arrow leads from 0, 0 to 4, 0, a way not taken.
+  caption: Each box is a state (litres in the large jug, in the small jug). Each arrow is an operator. The dashed way is another one that you could try.
+  height: 116
+  nodes:
+  - {id: a, x: 30, y: 8, t: '0, 0'}
+  - {id: x, x: 82, y: 8, t: '4, 0', ghost: true}
+  - {id: b, x: 30, y: 33, t: '0, 3'}
+  - {id: c, x: 30, y: 58, t: '3, 0'}
+  - {id: d, x: 30, y: 83, t: '3, 3'}
+  - {id: e, x: 30, y: 108, t: '4, 2', mark: true}
+  edges:
+  - {a: a, b: x, t: fill large, dashed: true}
+  - {a: a, b: b, t: fill small}
+  - {a: b, b: c, t: pour over}
+  - {a: c, b: d, t: fill small}
+  - {a: d, b: e, t: pour until full}
+search-explosion:
+  kind: bars
+  alt: Five bars for locks with ten codes tested per minute. Two dials take 10 minutes, three take 100, four take 1,000 and five take 10,000 minutes. The last bar dwarfs all the others.
+  caption: The time to try every code of a lock, at ten codes a minute. Each dial makes it ten times as long. 10,000 minutes are almost a week.
+  unit: ' min'
+  bars:
+  - {t: 2 dials, v: 10}
+  - {t: 3 dials, v: 100}
+  - {t: 4 dials, v: 1000, s: '1,000 min'}
+  - {t: 5 dials, v: 10000, s: '10,000 min', mark: true}
+selective-search:
+  kind: graph
+  alt: A tree that branches from a start into three ways and then into six ends. Only one way from the start and one of its ends, the goal, are drawn in full. All the others are dashed because they were never visited.
+  caption: A clue points to the middle branch. The dashed parts are never looked at. That is where the time is saved.
+  height: 84
+  nodes:
+  - {id: s, x: 50, y: 8, t: start}
+  - {id: a, x: 17, y: 42, t: '', shape: circle, ghost: true}
+  - {id: b, x: 50, y: 42, t: '', shape: circle}
+  - {id: c, x: 83, y: 42, t: '', shape: circle, ghost: true}
+  - {id: a1, x: 8, y: 76, t: '', shape: circle, ghost: true}
+  - {id: a3, x: 25, y: 76, t: '', shape: circle, ghost: true}
+  - {id: b1, x: 41, y: 76, t: '', shape: circle}
+  - {id: b2, x: 59, y: 76, t: goal, mark: true}
+  - {id: c1, x: 76, y: 76, t: '', shape: circle, ghost: true}
+  - {id: c3, x: 92, y: 76, t: '', shape: circle, ghost: true}
+  edges:
+  - {a: s, b: a, dashed: true}
+  - {a: s, b: b}
+  - {a: s, b: c, dashed: true}
+  - {a: a, b: a1, dashed: true}
+  - {a: a, b: a3, dashed: true}
+  - {a: b, b: b1}
+  - {a: b, b: b2}
+  - {a: c, b: c1, dashed: true}
+  - {a: c, b: c3, dashed: true}
+hill-climbing:
+  kind: plot
+  alt: A line of heights 1, 4, 6, 5, 3, 9, 8. The climb starts at the left and stops at the small top of 6, highlighted. The highest point, 9, lies beyond a dip.
+  caption: The heights from the program. The climb stops at 6, as each neighbour is lower. The way to 9 leads down first.
+  x: [-0.3, 6.6]
+  y: [0, 11]
+  xlabel: position
+  ylabel: height
+  xticks: [0, 1, 2, 3, 4, 5, 6]
+  yticks: [0, 3, 6, 9]
+  marks:
+  - line: [[0, 1], [1, 4], [2, 6], [3, 5], [4, 3], [5, 9], [6, 8]]
+  - dots: [[2, 6]]
+    mark: true
+    t: stops here
+    at: [2, 7.4]
+  - dots: [[5, 9]]
+    hollow: true
+    t: highest
+    at: [5, 10.4]
+means-ends-analysis:
+  kind: flow
+  alt: 'An equation solved in four steps. 5x + 2 = 3x + 10, then 2x + 2 = 10, then 2x = 8, then x = 4. Beside each arrow stands the difference and the step that removes it.'
+  caption: Beside each arrow, the difference from the goal and the operator that removes it.
+  steps:
+  - {t: 5x + 2 = 3x + 10}
+  - {t: 2x + 2 = 10}
+  - {t: 2x = 8}
+  - {t: x = 4, n: 'the goal: x = a number', mark: true}
+  links:
+  - 'x on the right: subtract 3x'
+  - '2 on the left: subtract 2'
+  - '2 before the x: divide by 2'
+subgoals:
+  kind: layers
+  alt: A stack of four goals. On top, pump up the tyre, highlighted. Below it, get to the office, then fetch the charger, and at the bottom, the interview.
+  caption: The open goals form a stack. You work on the top one. The one at the bottom is the reason for all of it, and the easiest to forget.
+  layers:
+  - {t: Pump up the tyre, n: now, mark: true}
+  - {t: Ride to the office, n: waits for the tyre}
+  - {t: Fetch the charger, n: waits for the ride}
+  - {t: Be ready for the interview, n: waits for the charger}
+general-problem-solver:
+  kind: graph
+  alt: Three boxes on the left with knowledge about logic, about a puzzle and about making tea. Each has an arrow to one box on the right, the general method, highlighted.
+  caption: One method, many tasks. For a new task you write a new box on the left and leave the right side as it is.
+  height: 76
+  nodes:
+  - {id: a, x: 20, y: 10, t: rules of logic}
+  - {id: b, x: 20, y: 38, t: rules of a puzzle}
+  - {id: c, x: 20, y: 66, t: making tea}
+  - {id: m, x: 80, y: 38, t: 'find and reduce|differences', mark: true}
+  edges:
+  - {a: a, b: m}
+  - {a: b, b: m}
+  - {a: c, b: m}
+most-constrained-first:
+  kind: cells
+  alt: The sum EGG plus EGG equals CAKE in columns. In the result, C is known to be 1 and is highlighted. The other letters are still open.
+  caption: The first digit of the result is forced, and all the others are still open. So you begin on the left, with C.
+  rows:
+  - cells: ['', E, G, G]
+    ghosts: [0]
+  - cells: [+, E, G, G]
+    ghosts: [0]
+  - cells: [C = 1, A, K, E]
+    marks: [0]
+    note: two numbers below 1,000 stay below 2,000
+progressive-deepening:
+  kind: graph
+  alt: A tree for the sum EGG + EGG = CAKE. E = 6 leads to G = 3, a dead end since K is also 6, and to G = 8, the solution 1376. E = 8 leads to G = 4 and G = 9, both dead ends, drawn dashed.
+  caption: With E = 6, G is 3 or 8. The first fails, so you go back to E = 6 and try the other. The dashed side fails as well, if you check it.
+  height: 94
+  nodes:
+  - {id: s, x: 50, y: 8, t: C = 1}
+  - {id: a, x: 26, y: 38, t: E = 6}
+  - {id: b, x: 76, y: 38, t: E = 8, ghost: true}
+  - {id: a1, x: 12, y: 68, t: G = 3}
+  - {id: a2, x: 38, y: 68, t: G = 8, mark: true}
+  - {id: b1, x: 64, y: 68, t: G = 4, ghost: true}
+  - {id: b2, x: 89, y: 68, t: G = 9, ghost: true}
+  - {id: t1, x: 12, y: 86, t: K = E, shape: text}
+  - {id: t2, x: 38, y: 86, t: '1376', shape: text}
+  - {id: t3, x: 64, y: 86, t: K = E, shape: text}
+  - {id: t4, x: 89, y: 86, t: K = G, shape: text}
+  edges:
+  - {a: s, b: a}
+  - {a: s, b: b, dashed: true}
+  - {a: a, b: a1}
+  - {a: a, b: a2}
+  - {a: b, b: b1, dashed: true}
+  - {a: b, b: b2, dashed: true}
+think-aloud-protocols:
+  kind: sequence
+  alt: 'A session between a researcher and a solver. The researcher asks the solver to say what goes through their mind. The solver says: five and five, ten. Then: so a zero here. After a silence the researcher says: please keep talking. The solver says: carry one.'
+  caption: The researcher says as little as possible. The only reminder gives nothing away about the puzzle.
+  who: [Researcher, Solver]
+  steps:
+  - {a: 0, b: 1, t: say what you think}
+  - {a: 1, b: 0, t: '"five and five, ten"'}
+  - {a: 1, b: 0, t: '"so a zero here"'}
+  - {at: 1, note: silence}
+  - {a: 0, b: 1, t: please keep talking, mark: true}
+  - {a: 1, b: 0, t: '"carry one..."'}
+problem-behaviour-graphs:
+  kind: graph
+  alt: Two lines of boxes. In the first line, an arrow leads from the crossing to the left passage and on to a dead end. A line leads down from the crossing to the crossing again, and from there an arrow leads to the door, highlighted.
+  caption: Read each line to the right, then go down. The crossing appears twice, because the person came back to it.
+  height: 68
+  nodes:
+  - {id: a, x: 18, y: 12, t: crossing}
+  - {id: b, x: 80, y: 12, t: dead end}
+  - {id: c, x: 18, y: 56, t: crossing}
+  - {id: d, x: 80, y: 56, t: door, mark: true}
+  edges:
+  - {a: a, b: b, t: left}
+  - {a: a, b: c, t: back, dashed: true}
+  - {a: c, b: d, t: right}
+production-systems:
+  kind: flow
+  alt: Three steps in a loop. Look at short-term memory, find a rule whose condition fits, carry out its action. The action changes the memory, and the loop starts again.
+  caption: There is no plan that lists the order. It comes about because each action changes what the next look finds.
+  steps:
+  - {t: Look at the memory, n: the water is cold}
+  - {t: Find a rule that fits, n: 'if the water is cold, boil it', mark: true}
+  - {t: Carry out the action, n: now the water is hot}
+  loop: memory has changed
+expert-chunks:
+  kind: cells
+  alt: The same nine letters twice. In the first row they are single items, C A T D O G S U N shuffled into nine separate boxes. In the second row they form three boxes, CAT, DOG and SUN.
+  caption: The same nine letters. Shuffled, they are nine items. As words you know, they are three. For a master, pieces on a board form such words.
+  rows:
+  - label: What a beginner has to keep
+    cells: [T, O, N, G, A, S, C, U, D]
+    note: 9 items
+  - label: What somebody who knows the words has to keep
+    cells: [CAT, DOG, SUN]
+    marks: [0, 1, 2]
+    note: 3 items
+problem-representation:
+  kind: cells
+  alt: A board of 4 by 4 squares, coloured like a chessboard with d for dark and l for light. The first and the last square are cut off. Both were light. 8 dark squares are highlighted, and 6 light ones are left.
+  caption: Both missing corners were light (l). 8 dark squares (d) and 6 light ones are left, and each domino needs one of each.
+  rows:
+  - cells: ['', d, l, d]
+    ghosts: [0]
+    marks: [1, 3]
+  - cells: [d, l, d, l]
+    marks: [0, 2]
+  - cells: [l, d, l, d]
+    marks: [1, 3]
+  - cells: [d, l, d, '']
+    ghosts: [3]
+    marks: [0, 2]
+ill-defined-problems:
+  kind: table
+  alt: A table that compares two tasks. Solving 3x = 12 has a clear start, clear steps and a clear test. Making the app faster has a start that must be measured, steps that must be agreed on, and an open goal.
+  caption: The highlighted fields are open. The first work is to fill them in.
+  head: ['', Solve 3x = 12, Make the app faster]
+  rows:
+  - [Start, the equation, how slow is it now?]
+  - [Steps, rules of algebra, what may we change?]
+  - [Goal, x = a number, what is fast enough?]
+  marks:
+  - [0, 2]
+  - [1, 2]
+  - [2, 2]
+theory-scope:
+  kind: compare
+  alt: Two columns. What the theory explains well, such as new problems with clear rules, selective search and dead ends. What it leaves open, such as where the problem space comes from, sudden insight, years of practice and work in teams.
+  caption: The left side has lasted. The right side is where later research had to begin.
+  columns:
+  - t: Explains well
+    mark: true
+    lines: [new problems with clear rules, selective search, effects of a small memory, dead ends and returns]
+  - t: Leaves open
+    lines: [where the problem space comes from, sudden insight, years of practice, teams and tools]
+debugging-as-search:
+  kind: cells
+  alt: Three rows of eight changes. Test 1 with 4 changes works, so changes 5 to 8 are left. Test 2 with 6 changes fails, so 5 and 6 are left. Test 3 with 5 changes works, so 6 is the bad one.
+  caption: Three tests instead of eight. Dashed changes are cleared, and yellow ones are still suspects.
+  rows:
+  - label: 'Test 1: the first 4 changes work'
+    cells: ['1', '2', '3', '4', '5', '6', '7', '8']
+    ghosts: [0, 1, 2, 3]
+    marks: [4, 5, 6, 7]
+  - label: 'Test 2: the first 6 changes fail'
+    cells: ['1', '2', '3', '4', '5', '6', '7', '8']
+    ghosts: [0, 1, 2, 3, 6, 7]
+    marks: [4, 5]
+  - label: 'Test 3: the first 5 changes work'
+    cells: ['1', '2', '3', '4', '5', '6', '7', '8']
+    ghosts: [0, 1, 2, 3, 4, 6, 7]
+    marks: [5]
+    note: change 6 broke the program

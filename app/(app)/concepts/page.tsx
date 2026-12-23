@@ -67,7 +67,7 @@ export default async function ConceptsPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="px-4 py-8 md:px-12 md:py-12">
-      <h1 className="text-lesson-title-sm md:text-lesson-title">Concept map</h1>
+      <h1 className="text-display-sm md:text-display">Concept map</h1>
       <p className="mt-3 max-w-(--measure) text-text-2">Each idea sits below the ones it builds on. Your level comes only from answers you have given, and it changes as you show more.</p>
       <nav aria-label="Subjects" className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0">
         {tabs.map((s) => (

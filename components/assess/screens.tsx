@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
-import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { Inline, Prose } from "@/components/lesson/Prose";
 import type { Status } from "@/lib/assess/engine";
 import type { Assessment, Question, Turn } from "@/lib/assess/session";
+import { isShortPlainText } from "@/lib/content/steps";
 import { isTask, type TaskData } from "@/lib/content/task";
 import type { QuestionView } from "./QuestionForm";
 import { Runner } from "./Runner";
@@ -22,7 +22,7 @@ const Label = ({ text, code }: { text: string; code?: boolean }) => (code ? <>{t
 
 /** A question ready to show: markdown rendered here, on the server. `seed` fixes the order of a choice's options. */
 export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "options" | "unit">, seed: string): QuestionView {
-  const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} />, options: [], task: null };
+  const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} className={isShortPlainText(q.prompt, 26) ? "text-lesson-title-sm font-bold md:text-heading" : ""} />, options: [], task: null };
   if (isTask(q.format)) {
     const d = q.options as TaskData;
     const label = (text: string, i?: number) => <Label key={i} text={text} code={d.code} />;
@@ -70,19 +70,20 @@ const SAYS: Record<Status, string> = { secure: "Shown", gap: "Needs practice", u
 export function ResultRows({ rows }: { rows: ConceptRow[] }) {
   return (
     <ul className="mt-8 border-t border-line">
-      {rows.map((r) => (
+      {rows.map((r, i) => (
         <li key={r.id} className="border-b border-line py-4">
           <p className="flex items-start justify-between gap-4">
-            <span className="font-semibold">{r.name}</span>
-            <span className="flex shrink-0 items-center gap-1 text-small">
-              {r.status === "secure" && <CheckIcon size={16} aria-hidden="true" />}
-              {r.status === "gap" && <WarningIcon size={16} aria-hidden="true" />}
-              {SAYS[r.status]}
+            <span className="flex min-w-0 items-start gap-3">
+              <span aria-hidden="true" className={`grid size-7 shrink-0 animate-cell place-items-center border-[1.5px] ${r.status === "secure" ? "border-text bg-text text-ground" : "border-field"}`} style={{ animationDelay: `${i * 90}ms` }}>
+                {r.status === "secure" && <CheckIcon size={20} weight="bold" />}
+              </span>
+              <span className="text-title">{r.name}</span>
             </span>
+            <span className="shrink-0 pt-0.5 text-small text-text-2">{SAYS[r.status]}</span>
           </p>
           {r.status === "gap" && (
             <>
-              {r.definition && <Prose markdown={r.definition} className="mt-2 text-ui text-text-2 [&>:last-child]:mb-0" />}
+              {r.definition && <Prose markdown={r.definition} className="mt-2 text-ui [&>:last-child]:mb-0" />}
               {r.href && (
                 <Link href={r.href} className="mt-1 inline-flex min-h-11 items-center text-small font-semibold underline">
                   Read it again<span className="sr-only">: {r.name}</span>

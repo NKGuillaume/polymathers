@@ -78,7 +78,7 @@ export function SignUpForm() {
         type="submit"
         aria-disabled={!token || busy}
         aria-describedby={token ? undefined : "human-wait"}
-        className={`${BUTTON} ${PRIMARY} w-full`}
+        className={`${BUTTON} ${PRIMARY} min-h-12 w-full`}
       >
         {busy ? "Creating your account…" : "Create account"}
       </button>

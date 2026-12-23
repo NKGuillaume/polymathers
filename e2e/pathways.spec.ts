@@ -62,22 +62,18 @@ test("a new learner's Today starts the first lesson in one press, and the lesson
     await page.goto("/today");
     await page.getByRole("button", { name: /^Start: Series Basics/ }).click();
     await expect(page).toHaveURL(/\/lesson\/sums$/);
-    const at = (n: number) => expect(page.getByText(new RegExp(`^Screen ${n} / \\d+$`))).toBeVisible();
-    await at(1);
+    const skip = page.getByRole("button", { name: "I don't know yet" });
+    const reading = page.getByRole("heading", { name: "What is a sequence", level: 2 });
+    await skip.click();
+    await expect(reading).toBeVisible();
     await page.keyboard.press("ArrowRight");
-    await at(2);
-    await page.keyboard.press("ArrowLeft");
-    await at(1);
-    await page.keyboard.press("Enter");
-    await at(2);
+    await expect(page.getByText("Now try it again.")).toBeVisible();
+    await expect(reading).toHaveCount(0);
     // Enter goes on from a verdict too, one screen for one press
-    const check = page.getByRole("button", { name: "Check", exact: true });
-    for (let i = 0; i < 9 && !(await check.count()); i++) await page.getByRole("button", { name: "Continue", exact: true }).click();
-    const n = Number(/Screen (\d+)/.exec((await page.locator("header p").textContent())!)![1]);
-    await page.getByRole("button", { name: "I don't know yet" }).click();
+    await skip.click();
     await expect(page.getByRole("group", { name: "Here is how it works" })).toBeFocused();
     await page.keyboard.press("Enter");
-    await at(n + 1);
+    await expect(page.getByText("This list should count up by two. Find the mistake.")).toBeVisible();
   } finally {
     await cleanupLearner(hal);
   }
@@ -93,7 +89,7 @@ test("a lesson opened before its pathway was started can be begun from its full 
     await expect(page.getByRole("link", { name: "Back to the pathway" }).first()).toHaveAttribute("href", "/pathways/series-basics");
     await page.getByRole("button", { name: "Do the lesson step by step" }).click();
     await expect(page).toHaveURL(/\/lesson\/averages$/);
-    await expect(page.getByText(/^Screen 1 \/ \d+$/)).toBeVisible();
+    await expect(page.getByText(/^Idea 1 of \d+$/)).toBeVisible();
   } finally {
     await cleanupLearner(hal);
   }

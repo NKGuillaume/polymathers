@@ -89,11 +89,13 @@ exercises:
 
 ## What is a sequence {#sequence}
 <!-- locator: Ch 1 §1.1 -->
+<!-- concept: sequence -->
 
 A sequence is a list of numbers in a fixed order. Read more in [the original](https://example.org/open-algebra), not [here](javascript:alert(1)). <b>raw</b>
 
 ## Adding terms {#adding}
 <!-- locator: Ch 1 §1.2 -->
+<!-- concept: series -->
 
 A long sum, written out term by term:
 

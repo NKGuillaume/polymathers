@@ -68,6 +68,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | | Don't Believe Everything You Think (Nguyen) | |
 | | Emotional Alchemy (Ochsner) | |
 | | Full Catastrophe Living (Kabat-Zinn) | |
+| | Human Problem Solving (Newell, Simon) | **built**: `human-problem-solving`, 10 lessons |
 | | In Extremis Leadership (Kolditz) | |
 | | On Combat (Grossman, Christensen) | |
 | | Psycho-Cybernetics (Maltz) | |

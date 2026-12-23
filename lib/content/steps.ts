@@ -2,7 +2,9 @@ import type { Figure } from "./figure";
 import type { Level, Section } from "./schema";
 
 const CARD_WORDS = 55;
-const LEAD_WORDS = 35;
+const words = (b: string) => b.split(/\s+/).length;
+
+export const isShortPlainText = (markdown: string, max = CARD_WORDS) => words(markdown) <= max && !/```|\$\$|^\s*([-*|>#]|\d+\.)\s/m.test(markdown);
 
 /** Cuts lesson text into small cards. Code, lists, tables and maths stay whole, on the card of the text that leads into them. */
 export function splitCards(markdown: string): string[] {
@@ -23,7 +25,6 @@ export function splitCards(markdown: string): string[] {
   flush();
   const plain = (b: string) => !/^\s*(```|\$\$|[-*|>]|\d+\.)/.test(b);
   const code = (b: string) => b.trimEnd().endsWith("```");
-  const words = (b: string) => b.split(/\s+/).length;
   const cards: string[] = [];
   for (const b of blocks) {
     const last = cards.at(-1);
@@ -39,7 +40,7 @@ export type Step =
   | { kind: "figure"; section: string; title: string; locator: string; figure: Figure; lead?: string }
   | { kind: "task"; section: string; slug: string };
 
-/** The lesson as a run of screens: each idea in small cards, then its figures, then its tasks. A short last card would leave an empty screen, so it leads into the figure. */
+/** The lesson as a run of screens: each idea in small cards, then its figures, then its tasks. */
 export function lessonSteps(sections: Section[], levels: Record<string, Level>, tasks: { slug: string; concept: string }[]): Step[] {
   // sections without levels or a short version (sources, the book's full text) belong to the reading page
   const stepped = sections.filter((s) => s.levels || s.short);
@@ -50,7 +51,7 @@ export function lessonSteps(sections: Section[], levels: Record<string, Level>, 
     const own = left.filter((t) => t.concept === s.concept);
     own.forEach((t) => left.splice(left.indexOf(t), 1));
     const cards = splitCards(text);
-    const lead = s.figures?.length && cards.length > 1 && !cards.at(-1)!.includes("```") && cards.at(-1)!.split(/\s+/).length <= LEAD_WORDS ? cards.pop() : undefined;
+    const lead = s.figures?.length && !cards.at(-1)?.includes("```") && words(cards.at(-1) ?? "") <= CARD_WORDS ? cards.pop() : undefined;
     return [
       ...cards.map((markdown): Step => ({ kind: "card", section: s.key, title: s.title, locator: s.locator, markdown })),
       ...(s.figures ?? []).map((figure, i): Step => ({ kind: "figure", section: s.key, title: s.title, locator: s.locator, figure, lead: i ? undefined : lead })),

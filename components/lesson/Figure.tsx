@@ -8,16 +8,16 @@ const BOX = "rounded-ui border-[1.5px] px-3 py-2";
 const tone = (mark?: boolean) => (mark ? "border-accent-edge bg-accent text-on-accent" : "border-field bg-surface");
 
 /** A lesson figure: a drawing of the mechanism, its caption, and for pictures the credit. */
-export function Figure({ figure: f }: { figure: Fig }) {
+export function Figure({ figure: f, captionBeside = false }: { figure: Fig; captionBeside?: boolean }) {
   return (
-    <figure className="w-full max-w-[420px]">
+    <figure className={`w-full max-w-[420px] ${captionBeside ? "md:grid md:max-w-none md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-center md:gap-12" : ""}`}>
       <div role="img" aria-label={f.alt}>
         <div aria-hidden="true">{draw(f)}</div>
       </div>
-      <figcaption className="mt-4 text-small text-text-2">
+      <figcaption className={`mt-4 text-small text-text-2 ${captionBeside ? "md:mt-0 md:text-card md:text-text" : ""}`}>
         <Inline markdown={f.caption} />
         {f.kind === "image" && (
-          <span className="mt-1 block text-label font-normal">
+          <span className="mt-1 block text-label font-normal text-text-2">
             {f.credit}, {f.license}.{" "}
             <a href={f.source} rel="noreferrer" target="_blank" className="underline">
               Source<span className="sr-only"> of the picture, opens in a new tab</span>

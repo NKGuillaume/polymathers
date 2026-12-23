@@ -13,9 +13,9 @@ export type TaskView = { format: TaskFormat; code: boolean; parts?: { glued: str
 type Slot = string | number | null;
 type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; onAnswer: (answer: string) => void };
 
-const TOKEN = "inline-flex min-h-11 max-w-full items-center rounded-ui border-[1.5px] px-3 py-2 text-left text-ui font-semibold";
+const TOKEN = "inline-flex min-h-11 max-w-full wrap-anywhere items-center rounded-ui border-[1.5px] px-3 py-2 text-left text-ui font-semibold";
 const LOOSE = `${TOKEN} touch-none cursor-grab border-field bg-surface select-none hover:bg-surface-2 active:cursor-grabbing`;
-const CODE = "font-[ui-monospace,Consolas,monospace] whitespace-pre-wrap";
+const CODE = "font-[ui-monospace,Consolas,monospace] whitespace-pre-wrap wrap-anywhere";
 // where the learner had put a piece that belongs elsewhere
 const Had = ({ children }: { children: React.ReactNode }) => (
   <span className="flex shrink-0 items-center gap-2 text-label font-normal text-text-2">
@@ -280,7 +280,7 @@ function Order({ view, solution, skipped, onAnswer }: Props) {
                   {i + 1}
                 </span>
               )}
-              <span className={`min-w-0 flex-1 py-2 text-ui ${view.code ? CODE : ""}`}>{label(k)}</span>
+              <span className={`min-w-0 flex-1 wrap-anywhere py-2 text-ui ${view.code ? CODE : ""}`}>{label(k)}</span>
               {solution ? (
                 <span className="pr-3">{!skipped && (keys[i] === k ? <Mark right /> : <Had>{keys.indexOf(k) + 1}</Had>)}</span>
               ) : (

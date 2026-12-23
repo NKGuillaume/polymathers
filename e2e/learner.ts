@@ -35,10 +35,11 @@ export async function finishRecall(page: Page, right: { choice: RegExp; number: 
 export async function finishLesson(page: Page, onScreen = async () => {}) {
   const go = page.getByRole("button", { name: "Continue", exact: true });
   const check = page.getByRole("button", { name: "Check", exact: true });
+  const recap = page.getByRole("button", { name: "Start the checkpoint" });
   for (let n = 0; n < 20; n++) {
-    await expect(go.or(check).or(page.getByRole("heading", { name: "Today you learned" }))).toBeVisible();
+    await expect(go.or(check).or(recap)).toBeVisible();
     await onScreen();
-    if (await page.getByRole("heading", { name: "Today you learned" }).count()) return;
+    if (await recap.count()) return;
     if (await check.count()) await solve(page);
     if (await check.count()) await check.click();
     await go.click();

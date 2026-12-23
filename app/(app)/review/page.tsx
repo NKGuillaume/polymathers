@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { finishSession, startReview } from "@/app/(app)/assess-actions";
 import { QuestionScreen, ResultRows } from "@/components/assess/screens";
+import { Plate } from "@/components/Plate";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import { resultRows } from "@/lib/assess/result";
@@ -73,7 +74,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
     <Page title={due.dueCount ? "Review" : "All caught up"}>
       <p className="mt-4">
         {due.dueCount
-          ? `${due.dueCount} ${due.dueCount === 1 ? "idea is" : "ideas are"} due. Questions are mixed on purpose: switching between ideas helps you tell them apart.`
+          ? `${due.dueCount} ${due.dueCount === 1 ? "idea is" : "ideas are"} due${due.dueCount > due.concepts.length ? `, and this review asks about ${due.concepts.length} of them` : ""}. Questions are mixed on purpose: switching between ideas helps you tell them apart.`
           : `Next review ${when}. You can go early, though waiting makes each review count for more.`}
       </p>
       <form action={startReview} className="mt-6">
@@ -94,8 +95,14 @@ const PracticeLink = () => (
 );
 
 const Page = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
-    <h1 className="text-lesson-title-sm md:text-lesson-title">{title}</h1>
-    {children}
+  <div className="grid max-w-[1056px] items-start gap-x-12 gap-y-6 px-4 py-6 md:px-12 md:py-12 lg:grid-cols-[6fr_5fr]">
+    <div className="[&_button]:min-h-12">
+      <h1 className="text-display-sm md:text-display">{title}</h1>
+      {children}
+    </div>
+    <figure className="order-first lg:order-none">
+      <Plate slug="review" className="aspect-[5/2] lg:aspect-[4/3]" />
+      <figcaption className="mt-3 text-small text-text-2">Memory fades. After each review it fades more slowly.</figcaption>
+    </figure>
   </div>
 );

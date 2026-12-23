@@ -29,7 +29,7 @@ export default async function AssessmentsPage() {
 
   return (
     <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
-      <h1 className="text-lesson-title-sm md:text-lesson-title">Assessments</h1>
+      <h1 className="text-display-sm md:text-display">Assessments</h1>
       <p className="mt-3 text-text-2">Every recall and review you have taken{rows.length === SHOWN ? `, latest ${SHOWN}` : ""}. They show what to practise next. None of them is a grade.</p>
       {rows.length === 0 ? (
         <p className="mt-8">
@@ -50,9 +50,16 @@ export default async function AssessmentsPage() {
             const href = withdrawn ? null : slug ? (older ? null : `/lesson/${slug}/recall`) : r.finished_at ? `/review?done=${r.id}` : "/review";
             const body = (
               <>
-                <span className="font-semibold">{r.lessons?.title ?? (withdrawn ? "A lesson that is no longer available" : "Review")}</span>
+                <span className="text-title">{r.lessons?.title ?? (withdrawn ? "A lesson that is no longer available" : "Review")}</span>
+                {states.length > 0 && (
+                  <span aria-hidden="true" className="flex flex-wrap gap-1 py-0.5">
+                    {states.toSorted((x, y) => Number(y === "secure") - Number(x === "secure")).map((s, i) => (
+                      <span key={i} className={`size-3.5 border-[1.5px] ${s === "secure" ? "border-text bg-text" : "border-field"}`} />
+                    ))}
+                  </span>
+                )}
                 <span className="text-small text-text-2 tabular-nums">
-                  {day(r.finished_at ?? r.started_at)} · {r.finished_at ? `${clear} of ${states.length} ideas clear` : "Not finished"}
+                  {day(r.finished_at ?? r.started_at)}, {r.finished_at ? `${clear} of ${states.length} ideas shown` : "not finished"}
                 </span>
               </>
             );

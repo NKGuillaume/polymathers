@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { finishSession, startRecall } from "@/app/(app)/assess-actions";
 import { QuestionScreen, ResultRows } from "@/components/assess/screens";
+import { Plate } from "@/components/Plate";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { blocking } from "@/lib/assess/engine";
@@ -55,13 +56,20 @@ export default async function RecallPage({ params }: { params: Promise<{ slug: s
     );
 
   const learn = supabase.schema("learn");
-  const [rows, prereqs, nextRes] = await Promise.all([
+  const [rows, prereqs, nextRes, partsRes, doneRes, subjectRes] = await Promise.all([
     resultRows(supabase, done),
     prereqMap(supabase),
     learn.from("lessons").select("slug, title, lesson_concepts(concept_id)").eq("pathway_id", pathway.id).eq("status", "published")
       .gt("position", lesson.position).order("position").limit(1).maybeSingle(),
+    learn.from("lessons").select("id").eq("pathway_id", pathway.id).eq("status", "published"),
+    learn.from("lesson_progress").select("lesson_id, completed_at, lessons!inner(pathway_id, status)").eq("user_id", user.id).eq("lessons.pathway_id", pathway.id).eq("lessons.status", "published").not("completed_at", "is", null),
+    learn.from("subjects").select("slug").eq("id", pathway.subject_id).maybeSingle(),
   ]);
-  if (nextRes.error) throw new Error(`next lesson lookup failed: ${nextRes.error.message}`);
+  for (const r of [nextRes, partsRes, doneRes, subjectRes]) if (r.error) throw new Error(`result lookup failed: ${r.error.message}`);
+  const total = partsRes.data!.length;
+  const finished = doneRes.data!.length;
+  const mine = doneRes.data!.find((d) => d.lesson_id === lesson.id);
+  const finishedJustNow = !!mine && new Date().getTime() - Date.parse(mine.completed_at) < 120_000;
   const next = nextRes.data as { slug: string; title: string; lesson_concepts: { concept_id: string }[] } | null;
   const gaps = rows.filter((r) => r.status === "gap");
   const holds = next ? blocking(gaps.map((g) => g.id), next.lesson_concepts.map((c) => c.concept_id), prereqs) : [];
@@ -82,31 +90,54 @@ export default async function RecallPage({ params }: { params: Promise<{ slug: s
       <SubmitButton primary={primary}>Try again with new questions</SubmitButton>
     </form>
   );
+  const title = held.length ? "Practise a little first" : finished === total ? "Pathway complete" : "Lesson complete";
   return (
-    <Frame title={held.length ? "Practise a little first" : "Lesson complete"} back={back}>
-      <p className="mt-4">{says}</p>
-      <ResultRows rows={rows} />
-      <div className="mt-8 flex flex-wrap gap-3">
-        {held.length > 0 && retry(true)}
-        <Link href={goOn.href} className={`${BUTTON} ${held.length ? GHOST : PRIMARY}`}>
-          {held.length ? "Go on anyway" : goOn.label}
-        </Link>
-        {gaps.length > 0 && !held.length && retry(false)}
+    <div className="mx-auto max-w-[1080px] px-4 py-6 md:px-8 md:py-12">
+      <BackLink href={back} />
+      <div className="grid items-start gap-x-12 gap-y-6 md:grid-cols-[5fr_6fr]">
+        <figure className="md:sticky md:top-10">
+          <Plate slug={pathway.slug} subject={subjectRes.data?.slug} done={finished} total={total} showNewStrip={finishedJustNow} className="aspect-[2/1] md:aspect-[4/3]" />
+          <figcaption className="mt-3 flex justify-between gap-4 text-small">
+            <span className="font-semibold">{pathway.title}</span>
+            <span className="shrink-0 text-text-2 tabular-nums">
+              {finished} of {total} lessons
+            </span>
+          </figcaption>
+        </figure>
+        <div>
+          <h1 className="text-display-sm text-balance md:text-poster">{title}</h1>
+          <p className="mt-4 text-read">{says}</p>
+          <ResultRows rows={rows} />
+          <div className="mt-8 flex flex-wrap gap-3 [&_a]:min-h-12 [&_button]:min-h-12">
+            {held.length > 0 && retry(true)}
+            <Link href={goOn.href} className={`${BUTTON} ${held.length ? GHOST : PRIMARY}`}>
+              {held.length ? "Go on anyway" : goOn.label}
+            </Link>
+            {gaps.length > 0 && !held.length && retry(false)}
+          </div>
+        </div>
       </div>
-    </Frame>
+    </div>
   );
 }
 
 const list = (names: string[]) => new Intl.ListFormat("en").format(names.map((n) => n.toLowerCase()));
 
+const BackLink = ({ href }: { href: string }) => (
+  <Link href={href} className="mb-4 inline-flex min-h-11 items-center text-small font-semibold underline">
+    Back to the lesson
+  </Link>
+);
+
 function Frame({ title, back, children }: { title: string; back: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto max-w-[720px] px-4 py-8 md:px-6 md:py-12">
-      <Link href={back} className="mb-6 inline-flex min-h-11 items-center text-small font-semibold underline">
-        Back to the lesson
-      </Link>
-      <h1 className="text-lesson-title-sm md:text-lesson-title">{title}</h1>
-      {children}
+    <div className="mx-auto grid max-w-[1080px] items-center gap-x-12 gap-y-6 px-4 py-6 md:min-h-[min(100dvh,820px)] md:grid-cols-[6fr_5fr] md:px-8 md:py-12">
+      <div>
+        <BackLink href={back} />
+        <h1 className="text-display-sm text-balance md:text-display">{title}</h1>
+        {children}
+      </div>
+      <Plate slug="review" className="order-first aspect-[2/1] md:order-none md:aspect-[4/3]" />
     </div>
   );
 }

@@ -7,5 +7,5 @@ export const PRIMARY = "border-accent-edge bg-accent text-on-accent";
 // the bottom bar of every lesson, question and practice screen: the way on is always in the same place, in thumb reach.
 // It spans the column's side padding (px-4 md:px-6). On phones the primary button takes the width that is left.
 export const BAR = "sticky bottom-0 z-5 -mx-4 mt-auto flex justify-end gap-3 border-t border-line bg-ground px-4 py-3 md:-mx-6 md:px-6";
-export const ONWARD = "min-w-36 flex-1 sm:flex-none";
+export const ONWARD = "min-h-12 min-w-40 flex-1 sm:flex-none";
 export const GHOST = "border-field hover:bg-surface-2";
