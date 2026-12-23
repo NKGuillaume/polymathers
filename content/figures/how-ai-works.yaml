@@ -1,0 +1,403 @@
+state-space-search:
+  kind: graph
+  alt: 'A tree of seven states, numbered in the order in which breadth-first search looks at them: 1 at the top, then 2 and 3, then the lowest row. The goal is number 6, two steps from the start, so 7 is never looked at.'
+  caption: Breadth-first looks at everything one step away, then two steps. It meets the goal by a shortest path, after 5 other states.
+  height: 78
+  nodes:
+  - {id: n1, x: 50, y: 8, t: '1', shape: circle}
+  - {id: n2, x: 27, y: 34, t: '2', shape: circle}
+  - {id: n3, x: 73, y: 34, t: '3', shape: circle}
+  - {id: n4, x: 14, y: 62, t: '4', shape: circle}
+  - {id: n5, x: 38, y: 62, t: '5', shape: circle}
+  - {id: n6, x: 62, y: 62, t: '6', shape: circle, mark: true}
+  - {id: n7, x: 86, y: 62, t: '7', shape: circle, ghost: true}
+  - {id: s, x: 30, y: 8, t: start, shape: text}
+  - {id: g, x: 62, y: 75, t: goal, shape: text}
+  edges:
+  - {a: n1, b: n2, plain: true}
+  - {a: n1, b: n3, plain: true}
+  - {a: n2, b: n4, plain: true}
+  - {a: n2, b: n5, plain: true}
+  - {a: n3, b: n6, plain: true}
+  - {a: n3, b: n7, plain: true}
+heuristic-search:
+  kind: plot
+  alt: A grid of places with a start on the left, a goal on the right and a wall between. Search without a guess looks at 81 places in all directions. A* looks at only 27, most of them on the way to the goal.
+  caption: 'Yellow: the 27 places that A* looks at. Without a guess of the distance, the hollow ones are looked at too, 81 in all. The path is equally short.'
+  x: [-2, 13]
+  y: [-0.6, 6.6]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [5.6, 1.6]
+    - [6.4, 1.6]
+    - [6.4, 4.4]
+    - [5.6, 4.4]
+  - line:
+    - [11, 3]
+    - [11, 4]
+    - [11, 5]
+    - [10, 5]
+    - [9, 5]
+    - [8, 5]
+    - [7, 5]
+    - [6, 5]
+    - [5, 5]
+    - [5, 4]
+    - [5, 3]
+    - [4, 3]
+    - [3, 3]
+    - [2, 3]
+    - [1, 3]
+    - [0, 3]
+  - dots:
+    - [0, 5]
+    - [0, 1]
+    - [1, 5]
+    - [1, 1]
+    - [0, 6]
+    - [0, 0]
+    - [2, 5]
+    - [2, 1]
+    - [1, 6]
+    - [1, 0]
+    - [3, 5]
+    - [3, 1]
+    - [2, 6]
+    - [2, 0]
+    - [4, 5]
+    - [4, 1]
+    - [3, 6]
+    - [3, 0]
+    - [5, 1]
+    - [4, 6]
+    - [4, 0]
+    - [5, 6]
+    - [6, 1]
+    - [5, 0]
+    - [6, 6]
+    - [7, 1]
+    - [6, 0]
+    - [7, 6]
+    - [7, 4]
+    - [8, 1]
+    - [7, 2]
+    - [7, 0]
+    - [8, 6]
+    - [8, 4]
+    - [7, 3]
+    - [9, 1]
+    - [8, 2]
+    - [8, 0]
+    - [9, 6]
+    - [9, 4]
+    - [8, 3]
+    - [10, 1]
+    - [9, 2]
+    - [9, 0]
+    - [10, 6]
+    - [10, 4]
+    - [9, 3]
+    - [11, 1]
+    - [10, 2]
+    - [10, 0]
+    - [11, 6]
+    - [10, 3]
+    - [11, 2]
+    - [11, 0]
+    hollow: true
+  - dots:
+    - [0, 3]
+    - [1, 3]
+    - [2, 3]
+    - [3, 3]
+    - [4, 3]
+    - [5, 3]
+    - [5, 4]
+    - [5, 2]
+    - [4, 4]
+    - [4, 2]
+    - [3, 4]
+    - [3, 2]
+    - [2, 4]
+    - [2, 2]
+    - [1, 4]
+    - [1, 2]
+    - [0, 4]
+    - [0, 2]
+    - [5, 5]
+    - [6, 5]
+    - [7, 5]
+    - [8, 5]
+    - [9, 5]
+    - [10, 5]
+    - [11, 5]
+    - [11, 4]
+    - [11, 3]
+    mark: true
+  - text: start
+    at: [-1.35, 3]
+  - text: goal
+    at: [12.35, 3]
+supervised-learning:
+  kind: plot
+  alt: Six flats as dots, with size across and price upwards. A line runs through the middle of them. For a new flat of 80 square metres the line gives a price of about 221 thousand.
+  caption: Six flats with known prices fix the line. The line then answers for a flat of 80 m² that it has never seen.
+  x: [30, 118]
+  y: [100, 310]
+  xlabel: size, m²
+  ylabel: price, thousands
+  xticks: [40, 60, 80, 100]
+  yticks: [100, 200]
+  marks:
+  - line:
+    - [35, 114.5]
+    - [108, 287.7]
+  - dots:
+    - [40, 130]
+    - [55, 150]
+    - [60, 185]
+    - [75, 200]
+    - [90, 255]
+    - [100, 265]
+  - dots:
+    - [80, 221.2]
+    mark: true
+    t: new flat
+    at: [94, 190]
+loss-function:
+  kind: plot
+  alt: Two errors drawn as squares. The prediction 4 for the true value 3 gives a square of area 1. The prediction 8 for the true value 5 gives a square of area 9.
+  caption: 'The second error is 3 times as long, but it counts 9 times as much. The loss is the mean of the areas: 10 / 2 = 5.'
+  x: [0, 9]
+  y: [2, 9]
+  equal: true
+  ylabel: value
+  yticks: [3, 4, 5, 8]
+  marks:
+  - area:
+    - [1, 3]
+    - [2, 3]
+    - [2, 4]
+    - [1, 4]
+  - area:
+    - [4, 5]
+    - [7, 5]
+    - [7, 8]
+    - [4, 8]
+    mark: true
+  - dots:
+    - [1, 3]
+    - [4, 5]
+  - dots:
+    - [1, 4]
+    - [4, 8]
+    hollow: true
+  - text: '1'
+    at: [2.5, 3.5]
+  - text: 9 = 3 × 3
+    at: [8, 6.5]
+  - text: 'true'
+    at: [4, 4.4]
+  - text: predicted
+    at: [4, 8.6]
+gradient-descent:
+  kind: plot
+  alt: A valley-shaped curve of the loss with its lowest point at w = 3. Dots start at w = 0 and move down the curve, with steps that get shorter near the bottom.
+  caption: 'Seven positions with the learning rate 0.1: from 0 to 0.6, then 1.08, and so on. The slope gets flatter, so the steps get shorter.'
+  x: [-0.5, 6.5]
+  y: [0, 12]
+  xlabel: w
+  ylabel: loss
+  xticks: [0, 3, 6]
+  yticks: [0, 3, 6, 9]
+  marks:
+  - line:
+    - [-0.4, 11.56]
+    - [-0.287, 10.8022]
+    - [-0.173, 10.07]
+    - [-0.06, 9.3636]
+    - [0.053, 8.6828]
+    - [0.167, 8.0278]
+    - [0.28, 7.3984]
+    - [0.393, 6.7947]
+    - [0.507, 6.2167]
+    - [0.62, 5.6644]
+    - [0.733, 5.1378]
+    - [0.847, 4.6368]
+    - [0.96, 4.1616]
+    - [1.073, 3.712]
+    - [1.187, 3.2882]
+    - [1.3, 2.89]
+    - [1.413, 2.5175]
+    - [1.527, 2.1707]
+    - [1.64, 1.8496]
+    - [1.753, 1.5542]
+    - [1.867, 1.2844]
+    - [1.98, 1.0404]
+    - [2.093, 0.822]
+    - [2.207, 0.6294]
+    - [2.32, 0.4624]
+    - [2.433, 0.3211]
+    - [2.547, 0.2055]
+    - [2.66, 0.1156]
+    - [2.773, 0.0514]
+    - [2.887, 0.0128]
+    - [3.0, 0.0]
+    - [3.113, 0.0128]
+    - [3.227, 0.0514]
+    - [3.34, 0.1156]
+    - [3.453, 0.2055]
+    - [3.567, 0.3211]
+    - [3.68, 0.4624]
+    - [3.793, 0.6294]
+    - [3.907, 0.822]
+    - [4.02, 1.0404]
+    - [4.133, 1.2844]
+    - [4.247, 1.5542]
+    - [4.36, 1.8496]
+    - [4.473, 2.1707]
+    - [4.587, 2.5175]
+    - [4.7, 2.89]
+    - [4.813, 3.2882]
+    - [4.927, 3.712]
+    - [5.04, 4.1616]
+    - [5.153, 4.6368]
+    - [5.267, 5.1378]
+    - [5.38, 5.6644]
+    - [5.493, 6.2167]
+    - [5.607, 6.7947]
+    - [5.72, 7.3984]
+    - [5.833, 8.0278]
+    - [5.947, 8.6828]
+    - [6.06, 9.3636]
+    - [6.173, 10.07]
+    - [6.287, 10.8022]
+    - [6.4, 11.56]
+  - dots:
+    - [0.0, 9.0]
+    - [0.6, 5.76]
+    - [1.08, 3.686]
+    - [1.464, 2.359]
+    - [1.771, 1.51]
+    - [2.017, 0.966]
+    - [2.214, 0.618]
+    mark: true
+  - text: start
+    at: [0.75, 9.5]
+  - text: lowest at w = 3
+    at: [3, 3.6]
+overfitting:
+  kind: plot
+  alt: Two error curves against the flexibility of a curve. The error on seen examples falls all the way. The error on new examples is lowest at 3 and then rises steeply.
+  caption: 14 noisy points, fitted with ever more flexible curves (600 runs). Beyond degree 3, the curve starts to memorise the noise.
+  x: [1, 10.3]
+  y: [0, 1.15]
+  xlabel: flexibility (degree of the curve)
+  ylabel: typical error
+  xticks: [2, 4, 6, 8, 10]
+  yticks: [0, 0.5, 1]
+  marks:
+  - line:
+    - [1, 0.594]
+    - [2, 0.539]
+    - [3, 0.235]
+    - [4, 0.214]
+    - [5, 0.182]
+    - [6, 0.17]
+    - [7, 0.157]
+    - [8, 0.143]
+    - [9, 0.124]
+    - [10, 0.105]
+    t: seen examples
+    at: [4.2, 0.08]
+  - line:
+    - [1, 0.668]
+    - [2, 0.703]
+    - [3, 0.328]
+    - [4, 0.357]
+    - [5, 0.33]
+    - [6, 0.397]
+    - [7, 0.521]
+    - [8, 1.019]
+    mark: true
+    t: new examples
+    at: [5.6, 0.8]
+  - dots:
+    - [3, 0.328]
+held-out-testing:
+  kind: bars
+  alt: Two bars. The best of 100 guessing models scores about 62 percent on the validation set. The same model scores 50 percent on a fresh test set.
+  caption: 100 models that only toss a coin, checked on 100 cases. The best one looks good by luck. Sealed data show what it can really do.
+  unit: '%'
+  bars:
+  - {t: 'Best of 100, on the validation set', v: 62, s: about 62%}
+  - {t: 'The same model, on the test set', v: 50, s: about 50%, mark: true}
+precision-recall: {kind: sets, alt: 'Two overlapping circles, flagged and really fraud. 10 payments are only flagged, 30 are in both, and 20 frauds are not flagged.', caption: 'Precision asks about the left circle: 30 of 40 flagged, 75%. Recall asks about the right one: 30 of 50 frauds, 60%.', a: Flagged, b: Really fraud, onlyA: 10|false|alarms, both: 30|found, onlyB: 20|missed, outside: 'all other payments, rightly left alone', mark: both}
+neural-networks:
+  kind: graph
+  alt: One unit. The input 2 is multiplied by 3, the input 1 by minus 4, and a bias of 1 is added. The sum is 3, and ReLU passes on 3.
+  caption: 6 − 4 + 1 = 3. With a sum below zero, ReLU would pass on 0 and this unit would stay silent.
+  height: 66
+  nodes:
+  - {id: a, x: 8, y: 12, t: '2', shape: circle}
+  - {id: b, x: 8, y: 52, t: '1', shape: circle}
+  - {id: s, x: 46, y: 32, t: sum|3, mark: true}
+  - {id: r, x: 74, y: 32, t: ReLU}
+  - {id: o, x: 95, y: 32, t: '3', shape: text}
+  - {id: c, x: 46, y: 60, t: bias 1, shape: text}
+  edges:
+  - {a: a, b: s, t: ×3}
+  - {a: b, b: s, t: ×−4}
+  - {a: c, b: s}
+  - {a: s, b: r}
+  - {a: r, b: o}
+backpropagation:
+  kind: graph
+  alt: 'Three boxes: the weight 3, the output 6 and the loss 1. Arrows above run forwards. Arrows below run backwards from the loss with the slopes 2 and 2.'
+  caption: 'Input 2, right answer 5. Forwards: 6, then loss (6 − 5)² = 1. Backwards the slopes multiply: 2 × 2 = 4 for the weight.'
+  height: 46
+  nodes:
+  - {id: w, x: 10, y: 24, t: weight|3, mark: true}
+  - {id: a, x: 51, y: 24, t: output|6}
+  - {id: l, x: 92, y: 24, t: loss|1}
+  - {id: s, x: 10, y: 42, t: slope 4, shape: text}
+  edges:
+  - {a: w, b: a, t: ×2, bend: -14}
+  - {a: a, b: l, t: error², bend: -14}
+  - {a: l, b: a, t: slope 2, bend: -18}
+  - {a: a, b: w, t: slope 2, bend: -18}
+next-token-prediction:
+  kind: table
+  alt: A table made from the sentence the cat sat on the mat. Each row shows the text so far and the word that really came next, from the, cat to the cat sat on the, mat.
+  caption: One plain sentence already gives five exercises with answers. Nobody had to label anything.
+  head: [The model sees, Right answer]
+  rows:
+  - [the, cat]
+  - [the cat, sat]
+  - [the cat sat, 'on']
+  - [the cat sat on, the]
+  - [the cat sat on the, mat]
+  marks:
+  - [4, 1]
+attention:
+  kind: graph
+  alt: The token bank looks at two tokens. River has the value 8 and gets the weight 0.75. The token the has the value 4 and gets the weight 0.25. Bank receives 7.
+  caption: 'To read "bank", the model looks mostly at "river": 0.75 × 8 + 0.25 × 4 = 7. The weights add up to 1.'
+  height: 64
+  nodes:
+  - {id: r, x: 24, y: 10, t: river|value 8}
+  - {id: t, x: 76, y: 10, t: the|value 4}
+  - {id: b, x: 50, y: 54, t: bank|receives 7, mark: true}
+  edges:
+  - {a: r, b: b, t: ×0.75}
+  - {a: t, b: b, t: ×0.25}
+hallucination: {kind: sets, alt: 'Two overlapping circles: sounds likely, and is true. In both lies Paris is in France. Only likely is an invented source. Only true is a rare fact.', caption: Training pulls the text into the left circle. Nothing in it says whether a sentence also lies in the right one., a: Sounds likely, b: Is true, onlyA: a source|that does|not exist, both: Paris is|in France, onlyB: a rare|fact, mark: onlyA}
+dataset-bias:
+  kind: bars
+  alt: Two bars of error rates in a study of 2018. Up to about 35 percent for darker-skinned women, under 1 percent for lighter-skinned men.
+  caption: 'The same commercial systems, the same task: telling gender from a face. One overall score would hide the first bar.'
+  bars:
+  - {t: Darker-skinned women, v: 34.7, s: up to about 35%, mark: true}
+  - {t: Lighter-skinned men, v: 0.8, s: under 1%}

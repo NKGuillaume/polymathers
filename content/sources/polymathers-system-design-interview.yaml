@@ -1,0 +1,10 @@
+slug: polymathers-system-design-interview
+title: System Design Interview Prep
+authors:
+- Polymathers
+license: cc-by-sa
+attribution: Original lessons and questions, drafted with AI for Polymathers and released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  Adapted in part from The System Design Primer by Donne Martin, CC BY 4.0 (https://github.com/donnemartin/system-design-primer,
+  http://creativecommons.org/licenses/by/4.0/), with changes. The order of topics was informed by the interview
+  section and the worked solutions of the primer.
+ai_allowed: true

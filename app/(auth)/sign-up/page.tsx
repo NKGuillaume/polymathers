@@ -14,7 +14,8 @@ export default async function SignUpPage() {
       <p className="text-title font-black">Polymathers</p>
       {open ? (
         <>
-          <h1 className="mt-8 mb-6 text-display-sm">Create an account</h1>
+          <h1 className="mt-8 mb-2 text-display-sm">Create an account</h1>
+          <p className="mb-6 text-text-2">Short, hands-on lessons in computer science, maths and more.</p>
           <SignUpForm />
         </>
       ) : (

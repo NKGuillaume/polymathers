@@ -50,8 +50,8 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[720px] flex-col px-4 md:px-6">
-      <header className="flex items-center gap-4 border-b border-line py-4">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[720px] flex-col px-4 md:min-h-[min(100dvh,760px)] md:px-6">
+      <header className="sticky top-0 z-5 -mx-4 flex items-center gap-4 border-b border-line bg-ground px-4 py-2 md:-mx-6 md:px-6 md:py-3">
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-title">{title}</h1>
           <p className="text-small text-text-2">

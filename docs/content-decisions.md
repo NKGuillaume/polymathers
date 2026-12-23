@@ -54,7 +54,7 @@ On 2026-12-22 the owner asked for predefined lessons, difficulty levels and asse
 
 Rules every lesson follows:
 
-- Two ideas per lesson. Each idea is written three times (Simple, Standard, In depth), never generated during a session.
+- Two ideas per lesson. Each idea is written three times (Simple, Standard, In depth), never generated during a session. Lessons are pitched at college students and people learning to code (owner, 2026-12-22): everybody starts at Standard, and Simple is offered after repeated trouble with an idea.
 - Per idea: two hands-on tasks inside the lesson (fill in the gaps, find and fix the mistake, put in order, sort), at least two recall and two apply questions. No essay boxes (owner, 2026-12-22); per lesson, at least one question that connects ideas.
 - Each wrong option is a real misconception with its own explanation. The right option is not reliably the longest.
 - Contested findings are reported as contested (for example the actor-observer asymmetry, the Stanford prison study, infant object permanence).
@@ -66,7 +66,7 @@ The lessons from Active Calculus have no Simple or In depth versions yet.
 
 ## Book pathways (2026-12-22)
 
-The owner asked for one pathway per book and per concept. The list, the status of each and the rules are in `curriculum.md`. Built first: `how-to-prove-it` (8 lessons, 16 ideas), `data-intensive-applications` (8, 16; now 12, 24, after a check against the table of contents) and `meditations` (5, 10). Then `pragmatic-programmer`, `philosophy-of-software-design` and `the-republic` (6 lessons and 12 ideas each). General pathways, 6 lessons and 12 ideas each: `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works`, `system-design`, `algebra` and `probability-and-statistics`. They follow the rules above. They are also AI-written drafts that no subject expert has read.
+The owner asked for one pathway per book and per concept. The list, the status of each and the rules are in `curriculum.md`. Built first: `how-to-prove-it` (8 lessons, 16 ideas), `data-intensive-applications` (8, 16; now 12, 24, after a check against the table of contents) and `meditations` (5, 10). Then `pragmatic-programmer`, `philosophy-of-software-design` and `the-republic` (6 lessons and 12 ideas each). General pathways, 6 lessons and 12 ideas each: `data-structures-and-algorithms` (now 8, 15), `databases-and-sql`, `how-the-web-works`, `system-design`, `algebra` and `probability-and-statistics`. They follow the rules above. They are also AI-written drafts that no subject expert has read.
 
 ## Pending owner review (Task 8 drafts)
 

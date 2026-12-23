@@ -1,0 +1,206 @@
+judgment-and-event:
+- kind: graph
+  alt: One event, he said I was wrong, splits into two paths. The judgment he humiliated me leads to hurt. The judgment he may have a point leads to calm.
+  caption: One event, two judgments, two feelings. The judgment in the middle is the part you can change.
+  height: 96
+  nodes:
+  - {id: e, x: 50, y: 9, t: He said|I was wrong}
+  - {id: a, x: 24, y: 48, t: He humiliated|me, mark: true}
+  - {id: b, x: 77, y: 48, t: He may have|a point, mark: true}
+  - {id: h, x: 24, y: 87, t: Hurt}
+  - {id: c, x: 77, y: 87, t: Calm}
+  edges:
+  - {a: e, b: a}
+  - {a: e, b: b}
+  - {a: a, b: h}
+  - {a: b, b: c}
+- kind: image
+  alt: Marble bust of a bearded man with thick curly hair and a calm face. He wears a military cloak pinned at the shoulder.
+  caption: Marcus Aurelius, Roman emperor from 161 to 180 AD, who wrote these notes to himself. Ancient marble bust in the Glyptothek, Munich.
+  src: /figures/meditations-marcus-aurelius.webp
+  width: 1000
+  height: 1000
+  credit: Bibi Saint-Pol
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Glyptothek_M%C3%BCnchen.jpg
+in-our-power:
+  kind: plot
+  alt: An archer's arrow. Up to the release, marked on the left, everything is up to the archer. Then a gust of wind bends the path down, away from the dashed line that would hit the target.
+  caption: Aim, draw and release belong to the archer. After that the wind has a say, so a good shot can still miss.
+  x: [0, 100]
+  y: [-2, 66]
+  marks:
+  - line: [[24.0, 0.0], [24.0, 62.0]]
+    dashed: true
+  - arrow: [[5.0, 24.0], [24.0, 34.0]]
+    mark: true
+  - line: [[24.0, 34.0], [26.0, 35.069], [28.0, 36.075], [30.0, 37.019], [32.0, 37.901], [34.0, 38.72], [36.0, 39.477], [38.0, 40.171], [40.0, 40.803], [42.0, 41.373], [44.0, 41.88], [46.0, 42.325], [48.0, 42.707], [50.0, 43.027], [52.0, 43.285], [54.0, 43.48], [56.0, 43.613], [58.0, 43.683], [60.0, 43.691], [62.0, 43.637], [64.0, 43.52], [66.0, 43.341], [68.0, 43.099], [70.0, 42.795], [72.0, 42.429], [74.0, 42.0], [76.0, 41.509], [78.0, 40.955], [80.0, 40.339], [82.0, 39.661], [84.0, 38.92], [86.0, 38.117], [88.0, 37.251], [90.0, 36.323], [92.0, 35.333], [94.0, 34.28]]
+    dashed: true
+  - line: [[24.0, 34.0], [26.0, 35.069], [28.0, 36.075], [30.0, 37.019], [32.0, 37.901], [34.0, 38.72], [36.0, 39.477], [38.0, 40.171], [40.0, 40.803], [42.0, 41.373], [44.0, 41.88], [46.0, 42.325], [48.0, 42.707], [50.0, 43.027], [52.0, 43.285], [54.0, 43.48], [56.0, 43.613], [58.0, 43.683], [60.0, 43.603], [62.0, 43.285], [64.0, 42.728], [66.0, 41.933], [68.0, 40.899], [70.0, 39.627], [72.0, 38.117], [74.0, 36.368], [76.0, 34.381], [78.0, 32.155], [80.0, 29.691], [82.0, 26.989], [84.0, 24.048], [86.0, 20.869], [88.0, 17.451], [90.0, 13.795], [92.0, 9.901], [94.0, 5.768]]
+  - arrow: [[60.0, 60.0], [60.0, 50.0]]
+  - line: [[94.0, 27.28], [94.0, 41.28]]
+  - dots: [[94.0, 34.28]]
+  - text: up to you
+    at: [11, 60]
+  - text: not up to you
+    at: [41, 60]
+  - text: gust
+    at: [69, 57]
+  - text: aim,|draw,|release
+    at: [11, 9]
+  - text: target
+    at: [92, 51]
+  - text: where|it goes
+    at: [73, 18]
+  axes: false
+obstacle-as-material:
+  kind: graph
+  alt: The aim, to act well, can be reached by several roads. The road through a run in the park is dashed and blocked by rain. Exercising at home and calling a friend still lead to the aim.
+  caption: Rain blocks one road to the aim. It cannot block the aim, because every situation offers some good act.
+  height: 92
+  nodes:
+  - {id: y, x: 50, y: 8, t: Today}
+  - {id: r, x: 17, y: 46, t: Run in|the park, ghost: true}
+  - {id: h, x: 50, y: 46, t: Exercise|at home}
+  - {id: c, x: 84, y: 46, t: Call|a friend}
+  - {id: g, x: 50, y: 84, t: Act well, mark: true}
+  edges:
+  - {a: y, b: r, t: rain, dashed: true, plain: true}
+  - {a: y, b: h}
+  - {a: y, b: c}
+  - {a: h, b: g}
+  - {a: c, b: g}
+living-in-the-present:
+  kind: cells
+  alt: Two rows of three boxes, past, now and future, for a person who dies at 30 and one who dies at 90. In both rows past and future are dashed and only the box now is solid and marked.
+  caption: The dashed parts are nobody's possession. What death takes away is the same single box in both rows.
+  rows:
+  - label: Dies at 30
+    cells: [past, now, future]
+    marks: [1]
+    ghosts: [0, 2]
+  - label: Dies at 90
+    cells: [past, now, future]
+    marks: [1]
+    ghosts: [0, 2]
+    note: 'past: only remembered. future: only imagined.'
+made-for-each-other:
+  kind: plot
+  alt: Circles inside one another. You stand at the centre, then family, then fellow citizens, and the widest circle holds all human beings. An arrow points from the outermost circle inwards.
+  caption: The Stoic Hierocles drew each person inside wider and wider circles. The task is to pull the outer ones closer.
+  x: [0, 100]
+  y: [0, 100]
+  marks:
+  - area: [[99.0, 50.0], [98.732, 55.122], [97.929, 60.188], [96.602, 65.142], [94.764, 69.93], [92.435, 74.5], [89.642, 78.801], [86.414, 82.787], [82.787, 86.414], [78.801, 89.642], [74.5, 92.435], [69.93, 94.764], [65.142, 96.602], [60.188, 97.929], [55.122, 98.732], [50.0, 99.0], [44.878, 98.732], [39.812, 97.929], [34.858, 96.602], [30.07, 94.764], [25.5, 92.435], [21.199, 89.642], [17.213, 86.414], [13.586, 82.787], [10.358, 78.801], [7.565, 74.5], [5.236, 69.93], [3.398, 65.142], [2.071, 60.188], [1.268, 55.122], [1.0, 50.0], [1.268, 44.878], [2.071, 39.812], [3.398, 34.858], [5.236, 30.07], [7.565, 25.5], [10.358, 21.199], [13.586, 17.213], [17.213, 13.586], [21.199, 10.358], [25.5, 7.565], [30.07, 5.236], [34.858, 3.398], [39.812, 2.071], [44.878, 1.268], [50.0, 1.0], [55.122, 1.268], [60.188, 2.071], [65.142, 3.398], [69.93, 5.236], [74.5, 7.565], [78.801, 10.358], [82.787, 13.586], [86.414, 17.213], [89.642, 21.199], [92.435, 25.5], [94.764, 30.07], [96.602, 34.858], [97.929, 39.812], [98.732, 44.878]]
+  - area: [[87.0, 43.0], [86.797, 46.868], [86.191, 50.693], [85.189, 54.434], [83.801, 58.049], [82.043, 61.5], [79.934, 64.748], [77.496, 67.758], [74.758, 70.496], [71.748, 72.934], [68.5, 75.043], [65.049, 76.801], [61.434, 78.189], [57.693, 79.191], [53.868, 79.797], [50.0, 80.0], [46.132, 79.797], [42.307, 79.191], [38.566, 78.189], [34.951, 76.801], [31.5, 75.043], [28.252, 72.934], [25.242, 70.496], [22.504, 67.758], [20.066, 64.748], [17.957, 61.5], [16.199, 58.049], [14.811, 54.434], [13.809, 50.693], [13.203, 46.868], [13.0, 43.0], [13.203, 39.132], [13.809, 35.307], [14.811, 31.566], [16.199, 27.951], [17.957, 24.5], [20.066, 21.252], [22.504, 18.242], [25.242, 15.504], [28.252, 13.066], [31.5, 10.957], [34.951, 9.199], [38.566, 7.811], [42.307, 6.809], [46.132, 6.203], [50.0, 6.0], [53.868, 6.203], [57.693, 6.809], [61.434, 7.811], [65.049, 9.199], [68.5, 10.957], [71.748, 13.066], [74.758, 15.504], [77.496, 18.242], [79.934, 21.252], [82.043, 24.5], [83.801, 27.951], [85.189, 31.566], [86.191, 35.307], [86.797, 39.132]]
+  - area: [[74.0, 36.0], [73.869, 38.509], [73.476, 40.99], [72.825, 43.416], [71.925, 45.762], [70.785, 48.0], [69.416, 50.107], [67.835, 52.059], [66.059, 53.835], [64.107, 55.416], [62.0, 56.785], [59.762, 57.925], [57.416, 58.825], [54.99, 59.476], [52.509, 59.869], [50.0, 60.0], [47.491, 59.869], [45.01, 59.476], [42.584, 58.825], [40.238, 57.925], [38.0, 56.785], [35.893, 55.416], [33.941, 53.835], [32.165, 52.059], [30.584, 50.107], [29.215, 48.0], [28.075, 45.762], [27.175, 43.416], [26.524, 40.99], [26.131, 38.509], [26.0, 36.0], [26.131, 33.491], [26.524, 31.01], [27.175, 28.584], [28.075, 26.238], [29.215, 24.0], [30.584, 21.893], [32.165, 19.941], [33.941, 18.165], [35.893, 16.584], [38.0, 15.215], [40.238, 14.075], [42.584, 13.175], [45.01, 12.524], [47.491, 12.131], [50.0, 12.0], [52.509, 12.131], [54.99, 12.524], [57.416, 13.175], [59.762, 14.075], [62.0, 15.215], [64.107, 16.584], [66.059, 18.165], [67.835, 19.941], [69.416, 21.893], [70.785, 24.0], [71.925, 26.238], [72.825, 28.584], [73.476, 31.01], [73.869, 33.491]]
+  - dots: [[50.0, 24.0]]
+    mark: true
+    t: you
+    at: [50, 33]
+  - text: all human beings
+    at: [50, 89]
+  - text: fellow citizens
+    at: [50, 70]
+  - text: family
+    at: [50, 51]
+  - arrow: [[17.0, 78.0], [28.0, 63.0]]
+  axes: false
+  equal: true
+answering-anger:
+  kind: graph
+  alt: Somebody is unfair to you. If you pay it back, there are two unfair people. If you stay fair and talk to them in private, there is still one.
+  caption: The first wrong is done either way. Your answer decides only how many wrongdoers there are.
+  height: 92
+  nodes:
+  - {id: w, x: 50, y: 8, t: Somebody|is unfair to you}
+  - {id: p, x: 24, y: 47, t: You pay|it back}
+  - {id: f, x: 77, y: 47, t: You stay fair, mark: true}
+  - {id: '2', x: 24, y: 84, t: 2 unfair|people}
+  - {id: '1', x: 77, y: 84, t: 1 unfair|person}
+  edges:
+  - {a: w, b: p}
+  - {a: w, b: f}
+  - {a: p, b: '2'}
+  - {a: f, b: '1'}
+impermanence:
+  kind: plot
+  alt: Three life spans on a time line of 250 years. The famous singer lives from year 0 to 80, a listener from 50 to 130 and somebody who heard the listener's stories from 110 to 190. After that nobody remembers.
+  caption: Suppose each lives 80 years. In two centuries "the rememberer and the remembered" (Book 8, section 21) are both gone.
+  x: [0, 250]
+  y: [0, 44]
+  marks:
+  - area: [[0.0, 32.0], [80.0, 32.0], [80.0, 39.0], [0.0, 39.0]]
+  - area: [[50.0, 20.0], [130.0, 20.0], [130.0, 27.0], [50.0, 27.0]]
+  - area: [[110.0, 8.0], [190.0, 8.0], [190.0, 15.0], [110.0, 15.0]]
+  - arrow: [[190.0, 4.0], [248.0, 4.0]]
+    mark: true
+  - text: the singer
+    at: [118, 35.5]
+  - text: a listener
+    at: [168, 23.5]
+  - text: heard the|stories
+    at: [222, 13]
+  - text: nobody
+    at: [150, 4]
+  xlabel: years
+  xticks: [0, 50, 100, 150, 200]
+view-from-above:
+- kind: bars
+  alt: Bars for the distance to the horizon. From the street you see 5 kilometres, from a hill of 300 metres 62 kilometres, and from an aeroplane at 10 kilometres height 357 kilometres.
+  caption: The higher you stand, the more the frame holds. The traffic jam keeps its length and becomes a small part of the view.
+  unit: ' km'
+  bars:
+  - {t: Horizon from the street, v: 5}
+  - {t: 'From a hill, 300 m high', v: 62}
+  - {t: 'From an aeroplane, 10 km high', v: 357, mark: true}
+- kind: image
+  alt: Photograph of the whole Earth against black space. Africa and Arabia are at the top, Antarctica is white at the bottom, and clouds swirl over blue oceans.
+  caption: Marcus could only imagine this view. Every city and every quarrel of his time happened on this ball. The Blue Marble, taken from Apollo 17 on 7 December 1972.
+  src: /figures/meditations-blue-marble.webp
+  width: 1000
+  height: 1000
+  credit: Harrison Schmitt / Apollo 17, NASA
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:The_Blue_Marble,_AS17-148-22727.jpg
+duty-and-role:
+  kind: graph
+  alt: 'Tree with human being at the root, marked, and the work use reason and help others. Below it hang four roles: emperor, judge, neighbour and daughter.'
+  caption: The common work comes first. A role adds duties to it and never replaces it, not even the role of emperor.
+  height: 62
+  nodes:
+  - {id: h, x: 50, y: 10, t: 'Human being:|reason, for the good of all', mark: true}
+  - {id: e, x: 12, y: 52, t: Emperor}
+  - {id: j, x: 37, y: 52, t: Judge}
+  - {id: n, x: 60, y: 52, t: Friend}
+  - {id: d, x: 88, y: 52, t: Daughter}
+  edges:
+  - {a: h, b: e}
+  - {a: h, b: j}
+  - {a: h, b: n}
+  - {a: h, b: d}
+philosophy-as-practice:
+- kind: plot
+  alt: Dots above the numbers of the twelve books of the Meditations. Books 2, 3, 5 and 9 have one passage on forgotten fame each, book 7 has two, book 8 three and book 4 four.
+  caption: 'Each dot is a passage that says fame is soon forgotten: at least 13, in seven of the twelve books. He repeats it as one repeats an exercise.'
+  x: [0.3, 12.7]
+  y: [0, 5]
+  marks:
+  - dots: [[2.0, 1.0], [3.0, 1.0], [5.0, 1.0], [7.0, 1.0], [7.0, 2.0], [8.0, 1.0], [8.0, 2.0], [8.0, 3.0], [9.0, 1.0]]
+  - dots: [[4.0, 1.0], [4.0, 2.0], [4.0, 3.0], [4.0, 4.0]]
+    mark: true
+  - text: 'Book 4: "Everything is|only for a day"'
+    at: [8.2, 4.3]
+  xlabel: book
+  ylabel: passages
+  xticks: [1, 3, 5, 7, 9, 11]
+  yticks: [1, 2, 3, 4]
+- kind: image
+  alt: 'Old title page in Latin capitals and italics: M. Antonini Imperatoris Romani et philosophi De seipso seu vita sua libri XII, in Greek and Latin, with the printer Andreas Gesner in Zurich.'
+  caption: First printed edition, Zurich, 1558, by Wilhelm Xylander. The title calls the twelve books "De seipso", about himself. The author gave no title that we know.
+  src: /figures/meditations-first-edition.webp
+  width: 603
+  height: 1000
+  credit: Bayerische Staatsbibliothek
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Marcus_Aurelius._De_seipso,_seu_vita_sua_(Xylander,_1558).jpg

@@ -1,5 +1,5 @@
 """tasks/<x>.txt -> front matter (tasks) and short sections. tasks.py <repo> <tasks.txt> <subject> <pathway>; replaces every written (text) question."""
-import sys,re,glob,yaml
+import sys,re,glob,yaml,io,contextlib,itertools
 repo,src,subject,pathway=sys.argv[1:]
 T={};S={};cur=ex=None;short=None
 def new(h):
@@ -24,7 +24,28 @@ for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     elif k=='>': a,b=v.split(': ',1); ex['g'][a]=[x.strip() for x in b.split(' | ')]
     elif k=='=': ex['ref']=v
     else: raise SystemExit(f'{src}:{n}: {l}')
+def check(c,e):
+    """mistakes that came back: see AGENTS.md"""
+    f=e['format']
+    if f=='sort' and not 2<=len(e['g'])<=3: raise SystemExit(f'{c}: a sort task needs 2 or 3 groups, not {len(e["g"])}')
+    for t in [e['prompt'],e.get('ref','')]+e['L']:
+        if re.search(r'\bdecoys?\b',t,re.I): raise SystemExit(f'{c}: learners do not know the word "decoy": {t}')
+    if f!='blanks' or not e['code']: return
+    text='\n'.join(e['L']); right=re.findall(r'\{\{(.*?)\}\}',text); parts=re.split(r'\{\{.*?\}\}',text)
+    if 'print(' not in text or re.search(r'\b(while|open|input|requests|subprocess|os)\b',text): return  # only short programs that surely end
+    def run(ws):
+        src=''.join(p+w for p,w in zip(parts,list(ws)+['']))
+        o=io.StringIO()
+        try:
+            with contextlib.redirect_stdout(o): exec(src,{'__name__':'task'})
+        except BaseException: return None
+        return o.getvalue()
+    want=run(right)
+    if not want: return  # not Python, or it prints nothing here
+    for ws in itertools.islice(itertools.permutations(right+[x.strip() for x in e['dec']],len(right)),900):
+        if list(ws)!=right and run(ws)==want: raise SystemExit(f'{c}: a second answer is also right: {ws} prints the same as {right}')
 def out(c,i,e):
+    check(c,e)
     chk=e['kind']=='check'; r=e['d']==1
     o={'key':f"{c}-{'do' if chk else 'solve'}-{i}",'concept':c,'kind':e['kind']}
     if not chk: o['stage']='recall' if r else 'apply'
@@ -35,9 +56,6 @@ def out(c,i,e):
     if f=='fix': o|={'lines':e['L'],'wrong':e['wrong'],'fix':e['fix'],'decoys':e['dec']}
     if f=='order': o['items']=e['L']
     if f=='sort': o['groups']=e['g']
-    if f=='blanks' and not e['code']:
-        for p in re.split(r'\{\{.*?\}\}',o['text']):
-            if re.match(r'\s*([-+*#>]|\d+\.)(\s|$)',p): raise SystemExit(f'{c}: gap text would parse as a list: {p!r}')
     return o|{'reference_answer':e['ref'],'difficulty':e['d']}
 class D(yaml.SafeDumper): pass
 D.add_representer(str,lambda d,s:d.represent_scalar('tag:yaml.org,2002:str',s,style='|' if '\n' in s else None))

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Figure } from "./figure";
 import { blanksIn } from "./task";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a lowercase slug");
@@ -51,7 +52,11 @@ const exerciseBase = {
   difficulty: z.number().int().min(1).max(5),
 };
 const words = z.array(z.string().min(1));
-const differ = (xs: string[]) => new Set(xs).size === xs.length;
+const same = (x: string) => (x.trim() && Number.isFinite(Number(x)) ? String(Number(x)) : x.trim()); // 2 and 2.0 are one answer
+const differ = (xs: string[]) => new Set(xs.map(same)).size === xs.length;
+const DOTS = /^\s*(\.|·)(\s|·|$)/m;
+const indented = (e: { code: boolean }, ...xs: string[]) => !e.code || !xs.some((x) => DOTS.test(x));
+const SPACES = "code is indented with a dot, which learners would see: use real spaces after the marker";
 const taskBase = { ...exerciseBase, code: z.boolean().default(false) }; // code: shown with its spacing, no markdown
 export const ExerciseSchema = z.preprocess(
   (e) => (e && typeof e === "object" && !("format" in e) ? { ...e, format: "text" } : e),
@@ -72,12 +77,14 @@ export const ExerciseSchema = z.preprocess(
     z
       .object({ ...taskBase, format: z.literal("blanks"), text: z.string().min(1), decoys: words.default([]) }) // text: each {{answer}} is a gap
       .refine((e) => blanksIn(e.text).length > 0 && blanksIn(e.text).every((w) => w.trim()), "blanks needs at least one {{answer}}")
-      .refine((e) => differ([...blanksIn(e.text), ...e.decoys]), "answers and decoys must differ"),
+      .refine((e) => differ([...blanksIn(e.text), ...e.decoys]), "answers and decoys must differ (2 and 2.0 count as the same)")
+      .refine((e) => indented(e, e.text), SPACES),
     z
       .object({ ...taskBase, format: z.literal("fix"), lines: words.min(2).max(8), wrong: z.number().int().min(0), fix: z.string().min(1), decoys: words.min(1) }) // wrong: index of the mistaken line
       .refine((e) => e.wrong < e.lines.length, "wrong must be the index of a line")
-      .refine((e) => differ([e.fix, ...e.decoys]) && e.lines[e.wrong] !== e.fix, "the fix, the decoys and the wrong line must differ"),
-    z.object({ ...taskBase, format: z.literal("order"), items: words.min(3).max(7).refine(differ, "items must differ") }),
+      .refine((e) => differ([e.fix, ...e.decoys]) && e.lines[e.wrong] !== e.fix, "the fix, the decoys and the wrong line must differ")
+      .refine((e) => indented(e, ...e.lines, e.fix, ...e.decoys), SPACES),
+    z.object({ ...taskBase, format: z.literal("order"), items: words.min(3).max(7).refine(differ, "items must differ") }).refine((e) => indented(e, ...e.items), SPACES),
     z
       .object({ ...taskBase, format: z.literal("sort"), groups: z.record(z.string(), words.min(1)) })
       .refine((e) => Object.keys(e.groups).length >= 2 && Object.keys(e.groups).length <= 3, "sort needs 2 or 3 groups")
@@ -103,7 +110,7 @@ export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
 export type Level = (typeof LEVELS)[number];
 /** markdown is the intermediate text; a section can also hold a beginner and an advanced version of the same idea.
  * short: a brief version for the step-by-step lesson only; the full reading page leaves it out. */
-export type Section = { key: string; title: string; locator: string; markdown: string; concept?: string; short?: true; levels?: Partial<Record<Level, string>> };
+export type Section = { key: string; title: string; locator: string; markdown: string; concept?: string; short?: true; levels?: Partial<Record<Level, string>>; figures?: Figure[] };
 export type LessonDoc = z.infer<typeof LessonFrontMatterSchema> & {
   subject: string;
   pathway: string;

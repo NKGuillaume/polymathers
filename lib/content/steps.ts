@@ -1,6 +1,8 @@
+import type { Figure } from "./figure";
 import type { Level, Section } from "./schema";
 
 const CARD_WORDS = 55;
+const LEAD_WORDS = 35;
 
 /** Cuts lesson text into small cards. Code, lists, tables and maths stay whole, on the card of the text that leads into them. */
 export function splitCards(markdown: string): string[] {
@@ -34,20 +36,24 @@ export function splitCards(markdown: string): string[] {
 
 export type Step =
   | { kind: "card"; section: string; title: string; locator: string; markdown: string }
+  | { kind: "figure"; section: string; title: string; locator: string; figure: Figure; lead?: string }
   | { kind: "task"; section: string; slug: string };
 
-/** The lesson as a run of screens: each idea in small cards, then its tasks. */
+/** The lesson as a run of screens: each idea in small cards, then its figures, then its tasks. A short last card would leave an empty screen, so it leads into the figure. */
 export function lessonSteps(sections: Section[], levels: Record<string, Level>, tasks: { slug: string; concept: string }[]): Step[] {
   // sections without levels or a short version (sources, the book's full text) belong to the reading page
   const stepped = sections.filter((s) => s.levels || s.short);
   const left = [...tasks];
   const steps = (stepped.length ? stepped : sections).flatMap((s): Step[] => {
-    const level = levels[s.concept ?? ""] ?? "beginner";
+    const level = levels[s.concept ?? ""] ?? "intermediate";
     const text = level === "intermediate" ? s.markdown : (s.levels?.[level] ?? s.markdown);
     const own = left.filter((t) => t.concept === s.concept);
     own.forEach((t) => left.splice(left.indexOf(t), 1));
+    const cards = splitCards(text);
+    const lead = s.figures?.length && cards.length > 1 && !cards.at(-1)!.includes("```") && cards.at(-1)!.split(/\s+/).length <= LEAD_WORDS ? cards.pop() : undefined;
     return [
-      ...splitCards(text).map((markdown): Step => ({ kind: "card", section: s.key, title: s.title, locator: s.locator, markdown })),
+      ...cards.map((markdown): Step => ({ kind: "card", section: s.key, title: s.title, locator: s.locator, markdown })),
+      ...(s.figures ?? []).map((figure, i): Step => ({ kind: "figure", section: s.key, title: s.title, locator: s.locator, figure, lead: i ? undefined : lead })),
       ...own.map((t): Step => ({ kind: "task", section: s.key, slug: t.slug })),
     ];
   });

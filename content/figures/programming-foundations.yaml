@@ -1,0 +1,317 @@
+assignment:
+  kind: table
+  alt: A table with one row for each line of code. After price = 20, price is 20. After total = price * 2, total is 40. After price = 50, total is still 40.
+  caption: '`total` got the number 40, not the formula. Changing `price` later does not reach it.'
+  head: [Line that ran, price, total]
+  rows:
+  - ['`price = 20`', '20', '']
+  - ['`total = price * 2`', '20', '40']
+  - ['`price = 50`', '50', '40']
+  marks:
+  - [2, 2]
+types-and-expressions:
+  kind: table
+  alt: A table of three additions. The number 20 plus the number 5 is 25. The text "20" plus the text "5" is the text "205". The text "20" plus the number 5 is a TypeError.
+  caption: '`+` looks at the types on both sides before it does anything.'
+  head: [Left, Right, Left + Right]
+  rows:
+  - ['`20` (int)', '`5` (int)', '`25`']
+  - ['`"20"` (str)', '`"5"` (str)', '`"205"`']
+  - ['`"20"` (str)', '`5` (int)', '`TypeError`']
+  marks:
+  - [1, 2]
+functions:
+  kind: graph
+  alt: Two calls of the same function. area(3, 4) returns 12 and area(2, 5) returns 10. Both values go into a plus, and the total is 22.
+  caption: '`area` is written once and called twice. Each call turns into the value it returns, so the results can be added.'
+  height: 74
+  nodes:
+  - {id: a, x: 24, y: 8, t: 'area(3, 4)', mark: true}
+  - {id: b, x: 76, y: 8, t: 'area(2, 5)', mark: true}
+  - {id: p, x: 50, y: 43, t: +, shape: circle}
+  - {id: t, x: 50, y: 69, t: total = 22, shape: text}
+  edges:
+  - {a: a, b: p, t: '12'}
+  - {a: b, b: p, t: '10'}
+  - {a: p, b: t}
+scope:
+  kind: cells
+  alt: 'Two rows over three moments: before, during and after the call. The global x is 1 all the time. A second x, with the value 99, exists only during the call.'
+  caption: Two different names, both written `x`. The local one lives only while `change()` runs.
+  rows:
+  - label: Global names
+    cells: [x = 1, x = 1, x = 1]
+    index: [before, during, after]
+  - label: Names of `change()`
+    cells: ['', x = 99, '']
+    marks: [1]
+    ghosts: [0, 2]
+    index: [before, during, after]
+conditionals:
+  kind: plot
+  alt: A scale of marks from 0 to 100. The first test covers everything from 50 to 100. The second covers 80 to 100, which lies completely below the first. A mark of 90 falls into the first.
+  caption: The first test already catches every mark of 80 or more. Python then skips the second, so nobody gets a distinction.
+  x: [0, 104]
+  y: [0, 10]
+  xlabel: mark
+  xticks: [0, 50, 80, 100]
+  marks:
+  - area:
+    - [50, 6]
+    - [100, 6]
+    - [100, 8.6]
+    - [50, 8.6]
+    mark: true
+  - area:
+    - [80, 1.6]
+    - [100, 1.6]
+    - [100, 4.2]
+    - [80, 4.2]
+  - text: asked first:|mark >= 50
+    at: [24, 7.3]
+  - text: asked second:|mark >= 80
+    at: [52, 2.9]
+  - arrow:
+    - [90, 10]
+    - [90, 7]
+  - text: '90'
+    at: [96, 9.5]
+loops:
+  kind: table
+  alt: A table with one row for each pass of the loop. n goes 1, 2, 3, 4. The total goes 1, 3, 6, 10.
+  caption: One row for each pass. The total of one row is the start of the next. After `n = 4` the range is used up.
+  head: [n, total + n, new total]
+  rows:
+  - ['1', 0 + 1, '1']
+  - ['2', 1 + 2, '3']
+  - ['3', 3 + 3, '6']
+  - ['4', 6 + 4, '10']
+  marks:
+  - [3, 2]
+lists-and-aliasing:
+  kind: graph
+  alt: Two pictures. After b.append(3), the names a and b both point to one list 1, 2, 3. After b = b + [3], a still points to the list 1, 2 and b points to a new list 1, 2, 3.
+  caption: Both names start on one list, `[1, 2]`. `append` changes it for both. `b + [3]` builds a second list and moves only `b`.
+  height: 66
+  nodes:
+  - {id: h1, x: 19, y: 4, t: b.append(3), shape: text}
+  - {id: h2, x: 75, y: 4, t: 'b = b + [3]', shape: text}
+  - {id: a, x: 8, y: 26, t: a, shape: circle}
+  - {id: b, x: 30, y: 26, t: b, shape: circle}
+  - {id: l, x: 19, y: 58, t: '[1, 2, 3]', mark: true}
+  - {id: a2, x: 57, y: 26, t: a, shape: circle}
+  - {id: b2, x: 90, y: 26, t: b, shape: circle}
+  - {id: m, x: 57, y: 58, t: '[1, 2]'}
+  - {id: n, x: 90, y: 58, t: '[1, 2, 3]'}
+  edges:
+  - {a: a, b: l}
+  - {a: b, b: l}
+  - {a: a2, b: m}
+  - {a: b2, b: n}
+dictionaries:
+  kind: table
+  alt: A table that follows the counting of letters in banana. After b there is one entry. After ban there are three entries with 1. At the end b is 1, a is 3 and n is 2.
+  caption: A new letter adds a key. A letter seen before finds its key and raises the count.
+  head: [Read so far, b, a, n]
+  rows:
+  - ['`b`', '1', '', '']
+  - ['`ba`', '1', '1', '']
+  - ['`ban`', '1', '1', '1']
+  - ['`bana`', '1', '2', '1']
+  - ['`banana`', '1', '3', '2']
+  marks:
+  - [4, 2]
+base-case:
+  kind: cells
+  alt: Two rows of calls. With a base case the calls are for 3, 2, 1 and 0, and they stop at 0. Without a base case they go on to minus 1, minus 2 and further.
+  caption: The base case at 0 answers without another call. Without it, `factorial` never stops calling itself.
+  rows:
+  - label: '`factorial(3)` with a base case'
+    cells: ['3', '2', '1', '0']
+    marks: [3]
+    note: '`0` returns 1, and the answers go back'
+  - label: Without a base case
+    cells: ['3', '2', '1', '0', −1, −2, '...']
+    ghosts: [4, 5, 6]
+    note: until Python stops with a `RecursionError`
+call-stack:
+  kind: cells
+  alt: Four rows, one for each call, over seven moments. factorial(3) is there from start to end. factorial(0) is there only in the middle. The calls return 1, 1, 2 and 6, from top to bottom.
+  caption: Time runs to the right, dots mean waiting. The last call to start is the first to return, and each result frees the call below.
+  rows:
+  - label: '`factorial(0)`'
+    cells: ['', '', '', '1', '', '', '']
+    ghosts: [0, 1, 2, 4, 5, 6]
+    marks: [3]
+  - label: '`factorial(1)`'
+    cells: ['', '', '...', '...', '1', '', '']
+    ghosts: [0, 1, 5, 6]
+  - label: '`factorial(2)`'
+    cells: ['', '...', '...', '...', '...', '2', '']
+    ghosts: [0, 6]
+  - label: '`factorial(3)`'
+    cells: ['...', '...', '...', '...', '...', '...', '6']
+    ghosts: []
+binary-search:
+  kind: cells
+  alt: A sorted list of nine numbers, three times. Looking for 58, the search looks at 27, then at 45, then at 58. After each look the numbers on the wrong side are out.
+  caption: Looking for 58. Each look at a middle throws out everything on the wrong side, unread.
+  rows:
+  - label: 'Look 1: 27 is too small'
+    cells: ['3', '8', '12', '20', '27', '31', '45', '58', '70']
+    marks: [4]
+    ghosts: []
+  - label: 'Look 2: 45 is too small'
+    cells: ['3', '8', '12', '20', '27', '31', '45', '58', '70']
+    marks: [6]
+    ghosts: [0, 1, 2, 3, 4]
+  - label: 'Look 3: 58 is it'
+    cells: ['3', '8', '12', '20', '27', '31', '45', '58', '70']
+    marks: [7]
+    ghosts: [0, 1, 2, 3, 4, 5, 6]
+    index: true
+big-o:
+  kind: plot
+  alt: Three curves of steps against input size. n squared shoots up and leaves the picture before 8. n rises as a straight line to 60. log n stays below 6.
+  caption: At 60 items, `log n` needs about 6 steps and `n` needs 60. The square would need 3,600, far above this picture.
+  x: [0, 60]
+  y: [0, 60]
+  xlabel: n, the size of the input
+  ylabel: steps
+  xticks: [0, 20, 40, 60]
+  yticks: [0, 20, 40, 60]
+  marks:
+  - line:
+    - [0.0, 0.0]
+    - [0.129, 0.0166]
+    - [0.258, 0.0666]
+    - [0.387, 0.1498]
+    - [0.516, 0.2663]
+    - [0.645, 0.416]
+    - [0.774, 0.5991]
+    - [0.903, 0.8154]
+    - [1.032, 1.065]
+    - [1.161, 1.3479]
+    - [1.29, 1.6641]
+    - [1.419, 2.0136]
+    - [1.548, 2.3963]
+    - [1.677, 2.8123]
+    - [1.806, 3.2616]
+    - [1.935, 3.7442]
+    - [2.064, 4.2601]
+    - [2.193, 4.8092]
+    - [2.322, 5.3917]
+    - [2.451, 6.0074]
+    - [2.58, 6.6564]
+    - [2.709, 7.3387]
+    - [2.838, 8.0542]
+    - [2.967, 8.8031]
+    - [3.096, 9.5852]
+    - [3.225, 10.4006]
+    - [3.354, 11.2493]
+    - [3.483, 12.1313]
+    - [3.612, 13.0465]
+    - [3.741, 13.9951]
+    - [3.87, 14.9769]
+    - [3.999, 15.992]
+    - [4.128, 17.0404]
+    - [4.257, 18.122]
+    - [4.386, 19.237]
+    - [4.515, 20.3852]
+    - [4.644, 21.5667]
+    - [4.773, 22.7815]
+    - [4.902, 24.0296]
+    - [5.031, 25.311]
+    - [5.16, 26.6256]
+    - [5.289, 27.9735]
+    - [5.418, 29.3547]
+    - [5.547, 30.7692]
+    - [5.676, 32.217]
+    - [5.805, 33.698]
+    - [5.934, 35.2124]
+    - [6.063, 36.76]
+    - [6.192, 38.3409]
+    - [6.321, 39.955]
+    - [6.45, 41.6025]
+    - [6.579, 43.2832]
+    - [6.708, 44.9973]
+    - [6.837, 46.7446]
+    - [6.966, 48.5252]
+    - [7.095, 50.339]
+    - [7.224, 52.1862]
+    - [7.353, 54.0666]
+    - [7.482, 55.9803]
+    - [7.611, 57.9273]
+    - [7.74, 59.9076]
+    t: n²
+    at: [12, 54]
+  - line:
+    - [0, 0]
+    - [60, 60]
+    t: n
+    at: [36, 44]
+  - line:
+    - [1.0, 0.0]
+    - [1.983, 0.9879]
+    - [2.967, 1.5688]
+    - [3.95, 1.9819]
+    - [4.933, 2.3026]
+    - [5.917, 2.5648]
+    - [6.9, 2.7866]
+    - [7.883, 2.9788]
+    - [8.867, 3.1484]
+    - [9.85, 3.3001]
+    - [10.833, 3.4374]
+    - [11.817, 3.5628]
+    - [12.8, 3.6781]
+    - [13.783, 3.7849]
+    - [14.767, 3.8843]
+    - [15.75, 3.9773]
+    - [16.733, 4.0647]
+    - [17.717, 4.147]
+    - [18.7, 4.225]
+    - [19.683, 4.2989]
+    - [20.667, 4.3692]
+    - [21.65, 4.4363]
+    - [22.633, 4.5004]
+    - [23.617, 4.5617]
+    - [24.6, 4.6206]
+    - [25.583, 4.6771]
+    - [26.567, 4.7315]
+    - [27.55, 4.784]
+    - [28.533, 4.8346]
+    - [29.517, 4.8835]
+    - [30.5, 4.9307]
+    - [31.483, 4.9765]
+    - [32.467, 5.0209]
+    - [33.45, 5.0639]
+    - [34.433, 5.1057]
+    - [35.417, 5.1464]
+    - [36.4, 5.1859]
+    - [37.383, 5.2243]
+    - [38.367, 5.2618]
+    - [39.35, 5.2983]
+    - [40.333, 5.3339]
+    - [41.317, 5.3687]
+    - [42.3, 5.4026]
+    - [43.283, 5.4357]
+    - [44.267, 5.4681]
+    - [45.25, 5.4998]
+    - [46.233, 5.5309]
+    - [47.217, 5.5612]
+    - [48.2, 5.591]
+    - [49.183, 5.6201]
+    - [50.167, 5.6487]
+    - [51.15, 5.6767]
+    - [52.133, 5.7041]
+    - [53.117, 5.7311]
+    - [54.1, 5.7576]
+    - [55.083, 5.7835]
+    - [56.067, 5.8091]
+    - [57.05, 5.8342]
+    - [58.033, 5.8588]
+    - [59.017, 5.8831]
+    - [60.0, 5.9069]
+    mark: true
+    t: log n
+    at: [48, 12]

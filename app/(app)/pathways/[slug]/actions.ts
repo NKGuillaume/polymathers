@@ -5,9 +5,10 @@ import { redirect } from "next/navigation";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
 
-/** Enrols the session user (never a client-supplied id) in a pathway they can see that has published lessons. */
-export async function enroll(pathwaySlug: string): Promise<void> {
+/** Enrols the session user (never a client-supplied id) in a pathway they can see, and opens the given lesson of it, or its first. */
+export async function enroll(pathwaySlug: string, lessonSlug: string | null): Promise<void> {
   if (typeof pathwaySlug !== "string" || pathwaySlug.length > 200) throw new Error("enroll: bad pathway slug");
+  if (lessonSlug !== null && (typeof lessonSlug !== "string" || lessonSlug.length > 200)) throw new Error("enroll: bad lesson slug");
   const supabase = await serverClient();
   const {
     data: { user },
@@ -28,13 +29,10 @@ export async function enroll(pathwaySlug: string): Promise<void> {
     .maybeSingle();
   if (werr) throw new Error(`enroll: pathway lookup failed: ${werr.message}`);
   if (!pathway) throw new Error("enroll: pathway not found");
-  const { count, error: lerr } = await learn
-    .from("lessons")
-    .select("id", { count: "exact", head: true })
-    .eq("pathway_id", pathway.id)
-    .eq("status", "published");
+  const published = learn.from("lessons").select("slug").eq("pathway_id", pathway.id).eq("status", "published");
+  const { data: first, error: lerr } = await (lessonSlug === null ? published : published.eq("slug", lessonSlug)).order("position").limit(1).maybeSingle();
   if (lerr) throw new Error(`enroll: lesson lookup failed: ${lerr.message}`);
-  if (!count) throw new Error("enroll: pathway has no published lessons");
+  if (!first) throw new Error("enroll: no such published lesson");
 
   // clients have no write privilege on learn; ignoreDuplicates keeps the first started_at
   const { error } = await adminClient()
@@ -43,4 +41,5 @@ export async function enroll(pathwaySlug: string): Promise<void> {
     .upsert({ user_id: user.id, pathway_id: pathway.id }, { onConflict: "user_id,pathway_id", ignoreDuplicates: true });
   if (error) throw new Error(`enroll: ${error.message}`);
   revalidatePath(`/pathways/${pathwaySlug}`);
+  redirect(`/lesson/${first.slug}`);
 }

@@ -1,0 +1,10 @@
+slug: polymathers-linear-algebra
+title: Linear Algebra
+authors:
+- Polymathers
+license: cc-by-sa
+attribution: Original lessons and questions, drafted with AI for Polymathers and released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  No text was copied from other books. The order of topics was informed by the order of topics in open textbooks
+  such as Understanding Linear Algebra by David Austin and Interactive Linear Algebra by Dan Margalit and Joseph
+  Rabinoff.
+ai_allowed: true

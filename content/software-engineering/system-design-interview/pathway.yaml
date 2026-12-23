@@ -1,0 +1,9 @@
+slug: system-design-interview
+title: System Design Interview Prep
+objectives:
+- Lead an open design question through four steps in the time you have
+- Turn monthly totals into requests per second and storage, out loud
+- Defend a choice with a number, and say what it costs
+- Work through eight complete designs, from a paste service to a system for millions of users
+- Find the first part that fails when the load grows, and fix only that part
+source: polymathers-system-design-interview

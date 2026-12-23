@@ -11,6 +11,8 @@ import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
 import { TreeStructureIcon } from "@phosphor-icons/react/dist/ssr/TreeStructure";
 import { UserFocusIcon } from "@phosphor-icons/react/dist/ssr/UserFocus";
 
+import { Pending } from "@/components/ui/Pending";
+
 // a lesson has its own top bar and back link, so neither nav shows there
 export const inLesson = (pathname: string) => pathname.startsWith("/lesson/");
 
@@ -47,6 +49,7 @@ export function Sidebar() {
             >
               <Icon size={20} aria-hidden="true" />
               {label}
+              <Pending />
             </Link>
           </li>
         );

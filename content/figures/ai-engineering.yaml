@@ -1,0 +1,293 @@
+building-on-foundation-models:
+  kind: layers
+  alt: A stack of four layers for a clinic that explains letters. On top the test on 50 real letters, then the instructions, then the facts of the clinic. At the bottom the foundation model.
+  caption: A clinic explains its letters in plain words. The bottom layer is bought. The clinic writes the three above it.
+  layers:
+  - {t: Test, n: '50 real letters, checked'}
+  - {t: Instructions, n: 'plain words, one page'}
+  - {t: Facts, n: 'doctors, opening hours'}
+  - {t: Foundation model, n: 'language, general knowledge', mark: true}
+token-sampling:
+  kind: table
+  alt: A table of tea, coffee, juice and soup at three temperatures. At 0.5 tea has 68 percent and soup 1. At 1 tea has 50 and soup 5. At 2 tea has 38 and soup 12.
+  caption: The same scores, three temperatures. A low one makes tea stronger. A high one raises soup from 1% to 12%.
+  head: [Token, T = 0.5, T = 1, T = 2]
+  rows:
+  - [tea, 68%, 50%, 38%]
+  - [coffee, 25%, 30%, 29%]
+  - [juice, 6%, 15%, 21%]
+  - [soup, 1%, 5%, 12%]
+  marks:
+  - [0, 1]
+  - [3, 3]
+structured-model-output:
+  kind: cells
+  alt: The reply so far is an open brace, the name age and a colon. Of four possible next tokens, 34 and 340 are allowed. The word about and a closing brace are blocked.
+  caption: Tokens that break the format get probability zero. The impossible age 340 still gets through, so check the content too.
+  rows:
+  - label: The reply so far
+    cells: ['`{`', '`"age"`', '`:`', '?']
+    marks: [3]
+  - label: What may come next
+    cells: ['34', '340', about, '`}`']
+    ghosts: [2, 3]
+    index: [allowed, allowed, blocked, blocked]
+evaluating-open-answers:
+  kind: bars
+  alt: Three bars of failures in 100 answers. 2 have a broken format, 9 are not supported by the source and 1 is impolite.
+  caption: Measured one by one, the criteria show what to repair first. A single total would hide it.
+  unit: ' of 100'
+  bars:
+  - {t: Broken format, v: 2}
+  - {t: Not supported by the source, v: 9, mark: true}
+  - {t: Impolite, v: 1}
+ai-as-judge:
+  kind: table
+  alt: A table of two pairs of answers, each shown in both orders. For A and B the judge picks whichever comes first. For C and D it picks C both times.
+  caption: Swap the order and ask again. A against B was decided by the place. Only the win of C survives.
+  head: [First, Second, Judge picks]
+  rows:
+  - [A, B, A]
+  - [B, A, B]
+  - [C, D, C]
+  - [D, C, C]
+  marks:
+  - [2, 2]
+  - [3, 2]
+own-evaluation-sets:
+  kind: table
+  alt: A table of four models. P passes 96 percent but may not see private data. Q passes 93 at 8 cents, R passes 91 at 2 cents, S passes 70 at 1 cent. R is marked as the choice.
+  caption: 'Needed: private data allowed, and 90% of your own cases passed. Q and R are good enough, and R costs less.'
+  head: [Model, Private data, Your cases, Price]
+  rows:
+  - [P, not allowed, 96%, 3 ct]
+  - [Q, allowed, 93%, 8 ct]
+  - [R, allowed, 91%, 2 ct]
+  - [S, allowed, 70%, 1 ct]
+  marks:
+  - [2, 0]
+prompt-and-context-design:
+  kind: layers
+  alt: A prompt in four parts. The instruction to choose a label and what to do when unsure, an example, the context with the labels in use, and the message itself.
+  caption: Four parts, each with its own job. Because they are separate, you can change one and test again.
+  layers:
+  - {t: Instruction, n: 'Choose one label. If unsure: `other`.', mark: true}
+  - {t: Example, n: '"It never came" → `delivery`'}
+  - {t: Context, n: 'Labels in use: `delivery`, `refund`'}
+  - {t: Input, n: '"I want my money back"'}
+prompt-injection:
+  kind: graph
+  alt: Your rules and a web page both flow into one text that the model reads. The model asks for an action. A check in code stands between the model and the action.
+  caption: Your rules and a hidden order arrive as one text. The model cannot reliably tell them apart. The check in code takes no orders from the text.
+  height: 104
+  nodes:
+  - {id: r, x: 20, y: 10, t: your rules}
+  - {id: w, x: 78, y: 10, t: web page with|hidden order}
+  - {id: t, x: 50, y: 38, t: one text}
+  - {id: m, x: 50, y: 58, t: model}
+  - {id: c, x: 50, y: 79, t: check in code, mark: true}
+  - {id: a, x: 50, y: 99, t: action}
+  edges:
+  - {a: r, b: t}
+  - {a: w, b: t}
+  - {a: t, b: m}
+  - {a: m, b: c}
+  - {a: c, b: a}
+retrieval-augmented-generation:
+  kind: plot
+  alt: 'A text of 500 words cut into three chunks: words 0 to 200, 150 to 350 and 300 to 500. Neighbouring chunks share 50 words.'
+  caption: Chunks of 200 words with an overlap of 50. A short sentence that is cut at one border is whole in the neighbouring chunk.
+  x: [0, 520]
+  y: [0, 10]
+  xlabel: words
+  xticks: [0, 150, 300, 500]
+  marks:
+  - area:
+    - [150, 0]
+    - [200, 0]
+    - [200, 9.6]
+    - [150, 9.6]
+    mark: true
+  - area:
+    - [300, 0]
+    - [350, 0]
+    - [350, 9.6]
+    - [300, 9.6]
+    mark: true
+  - area:
+    - [0, 7.2]
+    - [200, 7.2]
+    - [200, 9]
+    - [0, 9]
+    t: chunk 1
+    at: [100.0, 8.1]
+  - area:
+    - [150, 4.2]
+    - [350, 4.2]
+    - [350, 6]
+    - [150, 6]
+    t: chunk 2
+    at: [250.0, 5.1]
+  - area:
+    - [300, 1.2000000000000002]
+    - [500, 1.2000000000000002]
+    - [500, 3]
+    - [300, 3]
+    t: chunk 3
+    at: [400.0, 2.0999999999999996]
+keyword-and-embedding-search:
+  kind: plot
+  alt: Three arrows from one point. The question sore knees and the book Joint Pain in Runners point almost the same way. The text Sore Losers points elsewhere.
+  caption: Invented vectors. The cosine with the question is 0.98 for the book and 0.56 for "Sore losers", though that one shares a word.
+  x: [0, 7.4]
+  y: [-2.4, 4.6]
+  equal: true
+  axes: false
+  marks:
+  - arrow:
+    - [0, 0]
+    - [4, 3]
+    mark: true
+    t: question:|sore knees
+    at: [5.4, 2.9]
+  - arrow:
+    - [0, 0]
+    - [3.2, 3.5]
+    t: Joint Pain|in Runners
+    at: [1.3, 3.4]
+  - arrow:
+    - [0, 0]
+    - [4.6, -1.6]
+    t: Sore Losers
+    at: [5.6, -2.05]
+tool-using-agents:
+  kind: plot
+  alt: A falling curve. With one step the chance of success is 95 percent, with ten steps 60 percent, with twenty steps 36 percent.
+  caption: Each step works 95 times in 100. After ten steps in a row, only 60 runs in 100 are still right.
+  x: [0, 21]
+  y: [0, 100]
+  xlabel: steps
+  ylabel: all steps right, %
+  xticks: [0, 5, 10, 15, 20]
+  yticks: [0, 50, 100]
+  marks:
+  - line:
+    - [0, 100.0]
+    - [1, 95.0]
+    - [2, 90.2]
+    - [3, 85.7]
+    - [4, 81.5]
+    - [5, 77.4]
+    - [6, 73.5]
+    - [7, 69.8]
+    - [8, 66.3]
+    - [9, 63.0]
+    - [10, 59.9]
+    - [11, 56.9]
+    - [12, 54.0]
+    - [13, 51.3]
+    - [14, 48.8]
+    - [15, 46.3]
+    - [16, 44.0]
+    - [17, 41.8]
+    - [18, 39.7]
+    - [19, 37.7]
+    - [20, 35.8]
+  - dots:
+    - [10, 59.9]
+    mark: true
+    t: '10 steps: 60%'
+    at: [13.8, 73]
+  - dots:
+    - [20, 35.8]
+    t: 36%
+    at: [19.4, 49]
+agent-permissions: {kind: sets, alt: 'Two overlapping circles: what the agent can do and what the job needs. Reading and adding dates lies in both. Deleting dates and seeing all calendars lies only in what it can do.', caption: 'An assistant that books meetings. The job never needs the yellow part, but a mistake or an attacker can use it.', a: It can do, b: Job needs, onlyA: 'delete,|see all|calendars', both: 'read,|add dates', onlyB: '', mark: onlyA}
+when-to-fine-tune:
+  kind: plot
+  alt: A large square for the frozen weights W, with 1,000 rows and columns. Beside it a thin upright strip B and a thin flat strip A, each 8 wide and drawn a little too thick so that they can be seen.
+  caption: LoRA leaves the large matrix as it is and trains only `B` and `A`. At rank 8 both are even thinner than drawn here.
+  x: [0, 212]
+  y: [0, 108]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [2, 4]
+    - [102, 4]
+    - [102, 104]
+    - [2, 104]
+    t: W, frozen|1,000 × 1,000
+    at: [52, 54]
+  - text: +
+    at: [117, 54]
+  - line:
+    - [126, 4]
+    - [126, 104]
+    mark: true
+  - text: B
+    at: [134, 54]
+  - line:
+    - [138, 103]
+    - [208, 103]
+    mark: true
+  - text: A
+    at: [178, 94]
+fine-tuning-data:
+  kind: cells
+  alt: Two rows of examples. The training part holds A, B, C, D, E. The test part holds B, F, C. The examples B and C are in both.
+  caption: B and C were in the data twice, and the split put one copy on each side. On these two the test measures memory.
+  rows:
+  - label: Training part
+    cells: [A, B, C, D, E]
+    marks: [1, 2]
+  - label: Test part
+    cells: [B, F, C]
+    marks: [0, 2]
+inference-speed-and-cost:
+  kind: plot
+  alt: Two bars on a time axis. Both start with half a second until the first token. The reply of 300 tokens ends at 6.5 seconds, the reply of 100 tokens at 2.5 seconds.
+  caption: The first token comes after 0.5 s in both cases. After that, each token adds 0.02 s, so a shorter reply is a faster one.
+  x: [0, 7.2]
+  y: [0, 10]
+  xlabel: seconds
+  xticks: [0.5, 2.5, 4.5, 6.5]
+  marks:
+  - area:
+    - [0, 5.6]
+    - [0.5, 5.6]
+    - [0.5, 7.8]
+    - [0, 7.8]
+    mark: true
+  - area:
+    - [0.5, 5.6]
+    - [6.5, 5.6]
+    - [6.5, 7.8]
+    - [0.5, 7.8]
+    t: 300 tokens
+    at: [3.5, 6.7]
+  - area:
+    - [0, 1.2]
+    - [0.5, 1.2]
+    - [0.5, 3.4]
+    - [0, 3.4]
+    mark: true
+  - area:
+    - [0.5, 1.2]
+    - [2.5, 1.2]
+    - [2.5, 3.4]
+    - [0.5, 3.4]
+  - text: 100 tokens
+    at: [4, 2.3]
+  - text: first token
+    at: [1, 9.3]
+guardrails-and-feedback:
+  kind: flow
+  alt: Four steps with a way back. An answer fails in real use, the case goes into the evaluation set, the prompt is changed, the whole set is run again. Then the new version goes to the users.
+  caption: Each failure from real use becomes a test case, so the same mistake cannot come back unnoticed.
+  steps:
+  - {t: A user reports a wrong answer}
+  - {t: The case joins the evaluation set, mark: true}
+  - {t: You change the prompt}
+  - {t: The whole set runs again}
+  loop: new version

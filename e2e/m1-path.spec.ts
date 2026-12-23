@@ -13,7 +13,7 @@ async function signIn(page: Page, identifier: string) {
 
 // fay is this spec's own learner
 
-test("M1 path: sign in, enrol, open lesson 1, ask the tutor, finish the recall, review when due", async ({ page }) => {
+test("M1 path: sign in, start a pathway, open lesson 1, ask the tutor, finish the recall, review when due", async ({ page }) => {
   test.setTimeout(150_000);
   const fay = await userId("fay");
   await cleanupLearner(fay);
@@ -21,9 +21,7 @@ test("M1 path: sign in, enrol, open lesson 1, ask the tutor, finish the recall, 
     await page.setViewportSize({ width: 1280, height: 900 });
     await signIn(page, "fay");
     await page.goto("/pathways/series-basics");
-    await page.getByRole("button", { name: "Enrol" }).click();
-    await expect(page.getByText("0 of 2 lessons", { exact: true })).toBeVisible();
-    await page.getByRole("link", { name: "Start", exact: true }).click();
+    await page.getByRole("button", { name: "Start lesson 1" }).click(); // enrols and opens the lesson
     await expect(page).toHaveURL(/\/lesson\/sums$/);
     await expect(page.getByRole("heading", { name: "Sums", level: 1 })).toBeVisible();
 

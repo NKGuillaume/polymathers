@@ -10,3 +10,6 @@ test-results
 playwright-report
 *.tsbuildinfo
 .impeccable/hook.cache.json
+
+# knowledge graph of this repo, rebuilt with /graphify
+graphify-out/

@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import YAML from "yaml";
 import type { z } from "zod";
+import { FiguresSchema, type Figure } from "./figure";
 import {
   ConceptSchema, LessonFrontMatterSchema, PathwaySchema, SourceSchema, SubjectSchema,
   LEVELS, type Concept, type LessonDoc, type Level, type Pathway, type Section, type Source, type Subject,
@@ -68,9 +69,23 @@ export function loadContent(root: string): ContentTree {
     else invalidSources.add(f.replace(/\.yaml$/, ""));
   }
 
+  // figures/<pathway>.yaml: { <concept slug>: figure or [figure, figure] }, shown with the section that teaches the concept
+  const figures = new Map<string, { figures: Figure[]; file: string; used: boolean }>();
+  const figDir = path.join(root, "figures");
+  for (const f of fs.existsSync(figDir) ? fs.readdirSync(figDir).sort() : []) {
+    if (!f.endsWith(".yaml")) continue;
+    for (const [concept, raw] of Object.entries((yaml(path.join(figDir, f)) ?? {}) as Record<string, unknown>)) {
+      const file = `figures/${f} (${concept})`;
+      if (figures.has(concept)) fail(file, "this concept is already in another file");
+      const list = parse(FiguresSchema, Array.isArray(raw) ? raw : [raw], file);
+      if (list) figures.set(concept, { figures: list, file, used: false });
+      for (const f of list ?? []) if (f.kind === "image" && !fs.existsSync(path.join(root, "..", "public", f.src))) fail(file, `no such picture: public${f.src}`);
+    }
+  }
+
   type RawLesson = { doc: LessonDoc; file: string };
   const raws: RawLesson[] = [];
-  for (const sub of dirs(root).filter((d) => d !== "sources")) {
+  for (const sub of dirs(root).filter((d) => d !== "sources" && d !== "figures")) {
     const sd = path.join(root, sub);
     if (!fs.existsSync(path.join(sd, "subject.yaml"))) { fail(sub, "not a subject (no subject.yaml)"); continue; }
     const subject = parse(SubjectSchema, yaml(path.join(sd, "subject.yaml")), `${sub}/subject.yaml`);
@@ -201,8 +216,13 @@ export function loadContent(root: string): ContentTree {
       keys.add(ex.key);
     }
     if (!doc.exercises.some((e) => e.kind === "end_check")) fail(file, "lesson needs at least one end_check exercise");
+    for (const s of doc.sections) {
+      const f = s.concept && (s.levels || s.short) ? figures.get(s.concept) : undefined;
+      if (f) { s.figures = f.figures; f.used = true; }
+    }
     tree.lessons.push(doc);
   }
+  for (const f of figures.values()) if (!f.used) fail(f.file, "no lesson teaches this concept");
   tree.lessons.sort((a, b) => a.subject.localeCompare(b.subject) || a.pathway.localeCompare(b.pathway) || a.position - b.position);
 
   if (bad.length) throw new ContentError(bad);

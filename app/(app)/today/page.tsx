@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { enroll } from "@/app/(app)/pathways/[slug]/actions";
+import { Pending, RowLink } from "@/components/ui/Pending";
 import { dueConcepts } from "@/lib/assess/session";
 import { fading, masteryLevel, type ConceptState, type MasteryLevel } from "@/lib/pks/level";
+import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn, dueLabel } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Today · Polymathers" };
 
 const MIN_PER_REVIEW = 1.5;
+const SHOWN = 4; // pathways listed here; the Pathways page has them all
+const PLANE = "mt-6 flex min-h-24 w-full max-w-[720px] flex-wrap items-end justify-between gap-x-6 gap-y-1 rounded-ui border-[1.5px] border-accent-edge bg-accent px-6 py-4 text-left text-on-accent transition-transform duration-(--duration) ease-out hover:-translate-y-0.5 active:translate-y-0 md:min-h-[120px]";
 const LEVELS: MasteryLevel[] = ["Mastered", "Solid", "Learning"];
 type Lesson = { id: string; slug: string; title: string; position: number; status: string };
 
@@ -46,13 +51,13 @@ export default async function TodayPage() {
   // one thing to do, by rule: finish what is open, then reviews, then the next lesson where they last studied
   const open = recent.find((s) => !s.finished_at);
   const last = recent.find((s) => s.lesson)?.lesson?.pathway_id;
-  const lead = pathways.find((p) => p.id === last && p.next) ?? pathways.find((p) => p.next);
+  const lead = pathways.find((p) => p.id === last && p.next) ?? pathways.find((p) => p.next && p.done) ?? pathways.find((p) => p.next);
   const plane = open
     ? { href: open.lesson ? `/lesson/${open.lesson.slug}/recall` : "/review", label: open.lesson ? `Finish: ${open.lesson.title}` : "Finish your review", side: null }
     : due.dueCount
       ? { href: "/review", label: `Review ${due.dueCount}`, side: `(~${Math.max(1, Math.round(due.concepts.length * MIN_PER_REVIEW))} min)` }
       : lead?.next
-        ? { href: `/lesson/${lead.next.slug}`, label: `${lead.done ? "Continue" : "Start"}: ${lead.next.title}`, side: `Lesson ${lead.next.position}` }
+        ? { href: `/lesson/${lead.next.slug}`, label: `${lead.done ? "Continue" : "Start"}: ${lead.next.title}`, side: `${lead.title}, lesson ${lead.next.position}` }
         : null;
 
   const studied = new Set(recent.filter((s) => s.finished_at).map((s) => dayIn(tz, new Date(s.finished_at!))));
@@ -65,6 +70,11 @@ export default async function TodayPage() {
     if (name) subjects.set(name, [...(subjects.get(name) ?? []), s as ConceptState]);
   }
   const others = catalog.data!.filter((p) => !pathways.some((m) => m.id === p.id));
+  // the pathway of the last session first, then the ones under way, then the untouched, then the finished
+  const rank = (p: (typeof pathways)[number]) => (!p.next ? 3 : p === lead ? 0 : p.done ? 1 : 2);
+  const mine = pathways.toSorted((a, b) => rank(a) - rank(b)).slice(0, SHOWN);
+  const [first, ...alternatives] = pathways.length ? [] : starts(others); // a new learner gets one place to begin
+  const more = catalog.data!.length - mine.length - (first ? 1 + alternatives.length : 0);
   const date = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(dayIn(tz, now)));
 
   return (
@@ -73,31 +83,35 @@ export default async function TodayPage() {
         <h1 className="w-fit bg-ground text-display-sm md:text-display">{profile.data?.username ? `Hello, ${profile.data.username}` : "Today"}</h1>
         <p className="mt-2 w-fit bg-ground text-text-2">{date}</p>
         {plane ? (
-          <Link
-            href={plane.href}
-            className="mt-6 flex min-h-24 max-w-[720px] flex-wrap items-end justify-between gap-x-6 gap-y-1 rounded-ui border-[1.5px] border-accent-edge bg-accent px-6 py-4 text-on-accent transition-transform duration-(--duration) ease-out hover:-translate-y-0.5 active:translate-y-0 md:min-h-[120px]"
-          >
+          <Link href={plane.href} className={PLANE}>
             <span className="min-w-0 text-lesson-title md:text-display-sm">{plane.label}</span>
-            {plane.side && <span className="font-semibold tabular-nums">{plane.side}</span>}
+            {plane.side && <span className="font-semibold">{plane.side}</span>}
+            <Pending />
           </Link>
+        ) : first ? (
+          <form action={enroll.bind(null, first.slug, null)}>
+            <button type="submit" className={PLANE}>
+              <span className="min-w-0 text-lesson-title md:text-display-sm">Start: {first.title}</span>
+              <span className="font-semibold">{STARTS[first.slug] ?? "Lesson 1"}</span>
+              <Pending />
+            </button>
+          </form>
         ) : (
-          pathways.length > 0 && (
-            <p className="mt-6 w-fit bg-ground text-title">All caught up{due.nextDue ? ` · next review ${dueLabel(tz, new Date(due.nextDue), now)}` : ""}</p>
-          )
+          pathways.length > 0 && <p className="mt-6 w-fit bg-ground text-title">All caught up{due.nextDue ? ` · next review ${dueLabel(tz, new Date(due.nextDue), now)}` : ""}</p>
         )}
       </header>
 
       <div className="grid gap-12 px-4 py-8 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0">
           {pathways.length > 0 && (
-            <section aria-labelledby="mine" className="mb-12">
+            <section aria-labelledby="mine">
               <h2 id="mine" className="text-title">
                 Your pathways
               </h2>
               <ul className="mt-3 border-t border-line">
-                {pathways.map((p) => (
+                {mine.map((p) => (
                   <li key={p.id} className="border-b border-line">
-                    <Link href={p.next ? `/lesson/${p.next.slug}` : `/pathways/${p.slug}`} className="grid gap-2 rounded-ui px-2 py-4 hover:bg-surface-2">
+                    <RowLink href={p.next ? `/lesson/${p.next.slug}` : `/pathways/${p.slug}`} className="grid gap-2 py-4">
                       <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                         <span className="font-semibold">{p.title}</span>
                         <span className="text-small text-text-2 tabular-nums">
@@ -110,78 +124,89 @@ export default async function TodayPage() {
                         ))}
                       </span>
                       <span className="text-small text-text-2">{p.next ? `Next: ${p.next.title}` : "Finished. Reviews keep it fresh."}</span>
-                    </Link>
+                    </RowLink>
                   </li>
                 ))}
               </ul>
-              <div className="mt-3 px-2 text-small text-text-2">
-                <Link href="/practice" className="inline-flex min-h-11 items-center font-semibold text-text underline">
-                  Endless practice
-                </Link>
-                <p>Random questions from lessons you have started.</p>
-              </div>
             </section>
           )}
-          {others.length > 0 && (
+          {alternatives.length > 0 && (
             <section aria-labelledby="more">
               <h2 id="more" className="text-title">
-                {pathways.length ? "Add another subject" : "Pick a pathway to begin"}
+                Or begin with
               </h2>
-              <p className="mt-1 text-small text-text-2">You can study several at once. Ideas from one often make another easier.</p>
               <ul className="mt-3 border-t border-line">
-                {others.map((p) => (
+                {alternatives.map((p) => (
                   <li key={p.id} className="border-b border-line">
-                    <Link href={`/pathways/${p.slug}`} className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 rounded-ui px-2 py-3 hover:bg-surface-2">
+                    <RowLink href={`/pathways/${p.slug}`} className="grid min-h-11 gap-1 py-3">
                       <span className="font-semibold">{p.title}</span>
-                      <span className="text-small text-text-2">{(p.subjects as unknown as { name: string } | null)?.name}</span>
-                    </Link>
+                      <span className="text-small text-text-2">{STARTS[p.slug] ?? (p.subjects as unknown as { name: string } | null)?.name}</span>
+                    </RowLink>
                   </li>
                 ))}
               </ul>
             </section>
           )}
+          <p className="mt-3 flex flex-wrap gap-x-6 px-2 text-small font-semibold">
+            {more > 0 && (
+              <Link href="/pathways" className="inline-flex min-h-11 items-center underline">
+                All pathways
+              </Link>
+            )}
+            {pathways.length > 0 && (
+              <Link href="/practice" className="inline-flex min-h-11 items-center underline">
+                Endless practice
+              </Link>
+            )}
+          </p>
         </div>
 
-        <aside aria-label="Your progress" className="grid content-start gap-12">
-          <section aria-labelledby="week">
-            <h2 id="week" className="text-title">
-              {active} of 7 days this week
-            </h2>
-            <ol className="mt-3 flex gap-1">
-              {week.map((d, i) => (
-                <li key={d} className="grid justify-items-center gap-1 text-label text-text-2">
-                  <span aria-hidden="true" className={`size-10 border-[1.5px] ${studied.has(d) ? "border-text bg-text" : i === 6 ? "border-dashed border-text" : "border-field"}`} />
-                  {new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short" }).format(new Date(d))}
-                  <span className="sr-only">{studied.has(d) ? ", studied" : i === 6 ? ", today, not yet" : ", no study"}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-          <section aria-labelledby="mastery">
-            <h2 id="mastery" className="text-title">
-              What you know
-            </h2>
-            {subjects.size === 0 ? (
-              <p className="mt-2 text-small text-text-2">Fills in as you answer questions.</p>
-            ) : (
-              <ul className="mt-3 border-t border-line">
-                {[...subjects].map(([name, list]) => {
-                  const counts = [...LEVELS.map((l) => [list.filter((s) => masteryLevel(s) === l).length, l.toLowerCase()] as const), [list.filter((s) => fading(s, now)).length, "fading"] as const];
-                  return (
-                    <li key={name} className="border-b border-line">
-                      <Link href="/concepts" className="block rounded-ui px-2 py-3 hover:bg-surface-2">
-                        <span className="font-semibold">{name}</span>
-                        <span className="block text-small text-text-2 tabular-nums">
-                          {counts.filter(([n]) => n > 0).map(([n, l]) => `${n} ${l}`).join(" · ")}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-        </aside>
+        {/* nothing to show a new learner yet, so nothing is shown */}
+        {pathways.length > 0 && (
+          <aside aria-label="Your progress" className="grid content-start gap-12">
+            <section aria-labelledby="week">
+              <h2 id="week" className="text-title">
+                {active} of 7 days this week
+              </h2>
+              <ol className="mt-3 grid max-w-[304px] grid-cols-7 gap-1">
+                {week.map((d, i) => (
+                  <li key={d} className="grid justify-items-center gap-1 text-label text-text-2">
+                    <span aria-hidden="true" className={`aspect-square w-full border-[1.5px] ${studied.has(d) ? "border-text bg-text" : i === 6 ? "border-dashed border-text" : "border-field"}`} />
+                    {new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short" }).format(new Date(d))}
+                    <span className="sr-only">{studied.has(d) ? ", studied" : i === 6 ? ", today, not yet" : ", no study"}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section aria-labelledby="mastery">
+              <h2 id="mastery" className="text-title">
+                What you know
+              </h2>
+              {subjects.size === 0 ? (
+                <p className="mt-2 text-small text-text-2">Fills in as you answer questions.</p>
+              ) : (
+                <ul className="mt-3 border-t border-line">
+                  {[...subjects].map(([name, list]) => {
+                    const counts = [...LEVELS.map((l) => [list.filter((s) => masteryLevel(s) === l).length, l.toLowerCase()] as const), [list.filter((s) => fading(s, now)).length, "fading"] as const];
+                    return (
+                      <li key={name} className="border-b border-line">
+                        <Link href="/concepts" className="block rounded-ui px-2 py-3 hover:bg-surface-2">
+                          <span className="font-semibold">{name}</span>
+                          <span className="block text-small text-text-2 tabular-nums">
+                            {counts
+                              .filter(([n]) => n > 0)
+                              .map(([n, l]) => `${n} ${l}`)
+                              .join(" · ")}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          </aside>
+        )}
       </div>
     </div>
   );

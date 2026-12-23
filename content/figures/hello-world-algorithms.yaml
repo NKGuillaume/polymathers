@@ -1,0 +1,382 @@
+algorithm-jobs:
+  kind: table
+  alt: A table of four weights for a star. With 1 or 2 points for a star, hotel B is first. With 3 or 4 points, hotel A is first.
+  caption: A has 4 stars and is 3 km away, B has 3 stars and is 0.5 km away. The weight alone decides who is first.
+  head: [Points for a star, Score of A, Score of B, First]
+  rows:
+  - ['1', '1', '2.5', B]
+  - ['2', '5', '5.5', B]
+  - ['3', '9', '8.5', A]
+  - ['4', '13', '11.5', A]
+  marks:
+  - [1, 3]
+  - [2, 3]
+rules-or-learning:
+  kind: table
+  alt: A table of photos. In the examples, each wolf stands in snow and each dog on grass. A new photo shows a dog in snow, and the program says wolf.
+  caption: Every wolf in the examples stood in snow, so the program learned the snow. No written rule shows you the mistake.
+  head: [Photo, Background, Program says]
+  rows:
+  - ['Example: wolf', snow, wolf]
+  - ['Example: wolf', snow, wolf]
+  - ['Example: dog', grass, dog]
+  - ['New: **dog**', snow, wolf]
+  marks:
+  - [3, 2]
+calibrated-reliance:
+  kind: plot
+  alt: A square with the reliability of the machine across and your trust upwards. A diagonal line marks trust that fits. The map app at the lake lies far above it, the weather app after one error far below.
+  caption: On the line, trust fits the machine. Above it you follow bad advice. Below it you waste good advice.
+  x: [0, 106]
+  y: [0, 100]
+  equal: true
+  xlabel: right in cases like this, %
+  ylabel: how often you follow it, %
+  xticks: [0, 50, 100]
+  yticks: [0, 50, 100]
+  marks:
+  - line:
+    - [0, 0]
+    - [100, 100]
+    mark: true
+    t: fits
+    at: [60, 49]
+  - dots:
+    - [12, 92]
+    t: too much:|the lake
+    at: [36, 88]
+  - dots:
+    - [90, 10]
+    t: too little:|weather app
+    at: [64, 18]
+automation-irony:
+  kind: cells
+  alt: Five boxes in a row. In seconds 1 to 4 the car covers 25, 50, 75 and 100 metres while the driver looks up and understands. Only then does the driver act.
+  caption: At 90 km/h the car is 100 metres further on before the driver does anything.
+  rows:
+  - label: Metres driven since the alarm
+    cells: ['25', '50', '75', '100', acts]
+    marks: [4]
+    ghosts: [0, 1, 2, 3]
+    index: [1 s, 2 s, 3 s, 4 s, after]
+    note: looking up and understanding takes 4 seconds
+inferred-profiles:
+  kind: bars
+  alt: Two bars. Of all customers 4 percent own a horse. Of those who buy hoof oil, 60 percent do.
+  caption: One purchase makes a horse 15 times as likely. For the other 40% of the buyers the guess is still wrong.
+  unit: '%'
+  bars:
+  - {t: Horse owners among all customers, v: 4}
+  - {t: Horse owners among buyers of hoof oil, v: 60, mark: true}
+re-identification:
+  kind: plot
+  alt: A falling line. 40,000 people are left at the start, 20,000 after the sex, 250 after the year of birth, 10 after the district and 1 after the birthday.
+  caption: Each clue alone fits hundreds or thousands. Together they leave one person. Each mark on the scale is ten times the one below.
+  x: [-0.45, 4.3]
+  y: [-0.35, 5]
+  ylabel: people left
+  xticks:
+  - [0, town]
+  - [1, sex]
+  - [2, year]
+  - [3, district]
+  - [4, day]
+  yticks:
+  - [0, '1']
+  - [1, '10']
+  - [2, '100']
+  - [3, '1,000']
+  - [4, '10,000']
+  marks:
+  - line:
+    - [0, 4.602]
+    - [1, 4.301]
+    - [2, 2.398]
+    - [3, 1.0]
+    - [4, 0.0]
+  - dots:
+    - [0, 4.602]
+    - [1, 4.301]
+    - [2, 2.398]
+    - [3, 1.0]
+  - dots:
+    - [4, 0]
+    mark: true
+  - text: 40,000
+    at: [0.62, 4.9]
+  - text: 20,000
+    at: [1.62, 4.45]
+  - text: '250'
+    at: [2.42, 2.6]
+  - text: '10'
+    at: [3.3, 1.35]
+  - text: you
+    at: [4.02, 0.6]
+screening-errors:
+  kind: bars
+  alt: Three bars for 10,000 people screened. 45 ill people are found, 5 are missed, and 398 healthy people get a false alarm.
+  caption: 10,000 people screened, 50 of them ill. The healthy are so many that a small error rate still gives most of the letters.
+  bars:
+  - {t: Ill and found, v: 45}
+  - {t: Ill and missed, v: 5}
+  - {t: 'Healthy, false alarm', v: 398, mark: true}
+fairness-trade-offs:
+  kind: table
+  alt: 'A table of two groups with base rates of 50 and 20 percent. Warnings that are right: 60 percent in both. Misses: 40 percent in both. Warned among those who come: 40 percent in A, 10 percent in B.'
+  caption: Right warnings and misses are equal in both groups. Because the base rates differ, the last one cannot be equal as well.
+  head: ['', Group A, Group B]
+  rows:
+  - [Miss court, 50%, 20%]
+  - [Warnings that are right, 60%, 60%]
+  - [Misses, 40%, 40%]
+  - ['Come, but were warned', 40%, 10%]
+  marks:
+  - [3, 1]
+  - [3, 2]
+predictive-feedback-loops:
+  kind: plot
+  alt: Two lines of recorded cases over three weeks. North rises from 12 to 27. South stays at 10.
+  caption: Both districts have the same amount of crime. Only the patrol goes North, so only the records of North grow.
+  x: [0, 3]
+  y: [0, 30]
+  xlabel: week
+  ylabel: cases in the records
+  xticks: [0, 1, 2, 3]
+  yticks: [0, 10, 20, 30]
+  marks:
+  - line:
+    - [0, 12]
+    - [1, 17]
+    - [2, 22]
+    - [3, 27]
+    mark: true
+    t: North
+    at: [1.7, 25]
+  - line:
+    - [0, 10]
+    - [3, 10]
+    t: South, no patrol
+    at: [2.1, 6]
+popularity-cascades:
+  kind: plot
+  alt: Three wavy lines, one for each simulated evening. All start at one half. One evening ends with nearly all guests at stall A, one with few, one with about two thirds. The lines settle early.
+  caption: 'A simulation: two equally good stalls, and each guest tends to join the longer queue. The first few guests decide the evening.'
+  x: [0, 212]
+  y: [0, 100]
+  xlabel: guests so far
+  ylabel: share of stall A, %
+  xticks: [0, 50, 100, 150, 200]
+  yticks: [0, 50, 100]
+  marks:
+  - line:
+    - [0, 50]
+    - [1, 66.7]
+    - [2, 75.0]
+    - [3, 80.0]
+    - [4, 83.3]
+    - [5, 85.7]
+    - [6, 87.5]
+    - [7, 88.9]
+    - [8, 90.0]
+    - [9, 90.9]
+    - [10, 91.7]
+    - [11, 84.6]
+    - [12, 85.7]
+    - [16, 88.9]
+    - [20, 90.9]
+    - [24, 92.3]
+    - [28, 93.3]
+    - [32, 94.1]
+    - [36, 94.7]
+    - [40, 95.2]
+    - [44, 93.5]
+    - [48, 94.0]
+    - [52, 94.4]
+    - [56, 93.1]
+    - [60, 91.9]
+    - [64, 92.4]
+    - [68, 91.4]
+    - [72, 91.9]
+    - [76, 92.3]
+    - [80, 92.7]
+    - [84, 90.7]
+    - [88, 91.1]
+    - [92, 91.5]
+    - [96, 90.8]
+    - [100, 91.2]
+    - [104, 91.5]
+    - [108, 90.9]
+    - [112, 90.4]
+    - [116, 90.7]
+    - [120, 91.0]
+    - [124, 91.3]
+    - [128, 91.5]
+    - [132, 91.0]
+    - [136, 91.3]
+    - [140, 91.5]
+    - [144, 91.8]
+    - [148, 92.0]
+    - [152, 92.2]
+    - [156, 92.4]
+    - [160, 92.6]
+    - [164, 92.8]
+    - [168, 92.9]
+    - [172, 93.1]
+    - [176, 93.3]
+    - [180, 93.4]
+    - [184, 93.5]
+    - [188, 92.6]
+    - [192, 91.8]
+    - [196, 91.9]
+    - [200, 92.1]
+    mark: true
+    t: evening 1
+    at: [110, 82]
+  - line:
+    - [0, 50]
+    - [1, 66.7]
+    - [2, 75.0]
+    - [3, 80.0]
+    - [4, 83.3]
+    - [5, 85.7]
+    - [6, 87.5]
+    - [7, 77.8]
+    - [8, 70.0]
+    - [9, 63.6]
+    - [10, 66.7]
+    - [11, 69.2]
+    - [12, 71.4]
+    - [16, 72.2]
+    - [20, 63.6]
+    - [24, 61.5]
+    - [28, 60.0]
+    - [32, 64.7]
+    - [36, 63.2]
+    - [40, 59.5]
+    - [44, 63.0]
+    - [48, 64.0]
+    - [52, 66.7]
+    - [56, 67.2]
+    - [60, 69.4]
+    - [64, 69.7]
+    - [68, 70.0]
+    - [72, 70.3]
+    - [76, 71.8]
+    - [80, 68.3]
+    - [84, 67.4]
+    - [88, 66.7]
+    - [92, 68.1]
+    - [96, 68.4]
+    - [100, 68.6]
+    - [104, 68.9]
+    - [108, 70.0]
+    - [112, 71.1]
+    - [116, 71.2]
+    - [120, 70.5]
+    - [124, 71.4]
+    - [128, 70.8]
+    - [132, 71.6]
+    - [136, 71.7]
+    - [140, 71.1]
+    - [144, 69.9]
+    - [148, 70.0]
+    - [152, 69.5]
+    - [156, 69.0]
+    - [160, 69.1]
+    - [164, 68.1]
+    - [168, 68.2]
+    - [172, 68.4]
+    - [176, 68.0]
+    - [180, 68.1]
+    - [184, 67.2]
+    - [188, 66.8]
+    - [192, 66.0]
+    - [196, 66.7]
+    - [200, 66.8]
+    t: evening 2
+    at: [150, 57.8]
+  - line:
+    - [0, 50]
+    - [1, 33.3]
+    - [2, 25.0]
+    - [3, 20.0]
+    - [4, 16.7]
+    - [5, 14.3]
+    - [6, 12.5]
+    - [7, 11.1]
+    - [8, 10.0]
+    - [9, 9.1]
+    - [10, 8.3]
+    - [11, 7.7]
+    - [12, 7.1]
+    - [16, 5.6]
+    - [20, 4.5]
+    - [24, 3.8]
+    - [28, 3.3]
+    - [32, 2.9]
+    - [36, 5.3]
+    - [40, 4.8]
+    - [44, 6.5]
+    - [48, 6.0]
+    - [52, 5.6]
+    - [56, 5.2]
+    - [60, 4.8]
+    - [64, 4.5]
+    - [68, 4.3]
+    - [72, 4.1]
+    - [76, 3.8]
+    - [80, 3.7]
+    - [84, 3.5]
+    - [88, 3.3]
+    - [92, 3.2]
+    - [96, 3.1]
+    - [100, 2.9]
+    - [104, 2.8]
+    - [108, 2.7]
+    - [112, 2.6]
+    - [116, 2.5]
+    - [120, 2.5]
+    - [124, 2.4]
+    - [128, 3.1]
+    - [132, 3.0]
+    - [136, 3.6]
+    - [140, 3.5]
+    - [144, 3.4]
+    - [148, 3.3]
+    - [152, 3.2]
+    - [156, 3.2]
+    - [160, 3.1]
+    - [164, 3.0]
+    - [168, 2.9]
+    - [172, 3.4]
+    - [176, 3.4]
+    - [180, 3.3]
+    - [184, 3.2]
+    - [188, 3.7]
+    - [192, 3.6]
+    - [196, 3.5]
+    - [200, 3.5]
+    t: evening 3
+    at: [150, 12.5]
+human-machine-teams:
+  kind: bars
+  alt: Three bars of errors in 1,000 letters. The machine alone makes 68, the person alone 50, both together 18.
+  caption: The machine keeps the 800 letters it is sure about. The person takes the 200 where the machine is weak.
+  unit: ' errors'
+  bars:
+  - {t: Machine alone, v: 68.0}
+  - {t: Person alone, v: 50.0}
+  - {t: 'Machine 800, person 200', v: 18.0, mark: true}
+contestable-decisions:
+  kind: graph
+  alt: A circle of three. The system tells you that you were refused and why. You send proof to Kim. Kim has the power to change the decision and to correct the system.
+  caption: The way back exists only because you know the reason, and because Kim may change the result.
+  height: 78
+  nodes:
+  - {id: s, x: 14, y: 12, t: System}
+  - {id: y, x: 86, y: 12, t: You}
+  - {id: k, x: 50, y: 70, t: 'Kim, with|the power', mark: true}
+  edges:
+  - {a: s, b: y, t: 'refused: no address'}
+  - {a: y, b: k, t: here is|the proof}
+  - {a: k, b: s, t: corrected}

@@ -7,6 +7,7 @@ import { PathIcon } from "@phosphor-icons/react/dist/ssr/Path";
 import { SunHorizonIcon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
 import { TreeStructureIcon } from "@phosphor-icons/react/dist/ssr/TreeStructure";
 import { UserCircleIcon } from "@phosphor-icons/react/dist/ssr/UserCircle";
+import { Pending } from "@/components/ui/Pending";
 import { inLesson, isCurrent } from "./Sidebar";
 
 // Below 768px. "You" also links to the Library.
@@ -37,6 +38,7 @@ export function BottomTabs() {
               <Icon size={20} aria-hidden="true" />
             </span>
             {label}
+            <Pending />
           </Link>
         );
       })}

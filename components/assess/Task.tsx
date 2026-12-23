@@ -9,13 +9,20 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import type { Solution, TaskFormat } from "@/lib/content/task";
 
 type Tok = { key: string; label: React.ReactNode };
-export type TaskView = { format: TaskFormat; code: boolean; parts?: React.ReactNode[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
+export type TaskView = { format: TaskFormat; code: boolean; parts?: { glued: string; body: React.ReactNode }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
 type Slot = string | number | null;
 type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; onAnswer: (answer: string) => void };
 
 const TOKEN = "inline-flex min-h-11 max-w-full items-center rounded-ui border-[1.5px] px-3 py-2 text-left text-ui font-semibold";
 const LOOSE = `${TOKEN} touch-none cursor-grab border-field bg-surface select-none hover:bg-surface-2 active:cursor-grabbing`;
 const CODE = "font-[ui-monospace,Consolas,monospace] whitespace-pre-wrap";
+// where the learner had put a piece that belongs elsewhere
+const Had = ({ children }: { children: React.ReactNode }) => (
+  <span className="flex shrink-0 items-center gap-2 text-label font-normal text-text-2">
+    <span>You: {children}</span>
+    <Mark right={false} />
+  </span>
+);
 const HINT = "mt-6 text-small text-text-2";
 
 /**
@@ -43,7 +50,10 @@ function useDrag(onDrop: (key: string, target: string) => void, locked: boolean)
         window.removeEventListener("pointercancel", end);
         setDrag(null);
         if (u.type === "pointercancel" || !moved.current) return;
-        const target = document.elementsFromPoint(u.clientX, u.clientY).map((el) => el.closest<HTMLElement>("[data-drop]")).find(Boolean);
+        const target = document
+          .elementsFromPoint(u.clientX, u.clientY)
+          .map((el) => el.closest<HTMLElement>("[data-drop]"))
+          .find(Boolean);
         if (target) onDrop(key, target.dataset.drop!);
       };
       window.addEventListener("pointermove", move);
@@ -62,8 +72,7 @@ function useDrag(onDrop: (key: string, target: string) => void, locked: boolean)
   return { source, dragging: drag !== null };
 }
 
-const Mark = ({ right }: { right: boolean }) =>
-  right ? <CheckIcon size={16} aria-label="Right" className="shrink-0" /> : <XIcon size={16} aria-label="Not right" className="shrink-0" />;
+const Mark = ({ right }: { right: boolean }) => (right ? <CheckIcon size={16} aria-label="Right" className="shrink-0" /> : <XIcon size={16} aria-label="Not right" className="shrink-0" />);
 
 export function Task(p: Props) {
   const Body = { blanks: Blanks, fix: Fix, order: Order, sort: Sort }[p.view.format];
@@ -99,27 +108,39 @@ function Blanks({ view, solution, skipped, onAnswer }: Props) {
           const right = solution ? has === solution[i] : null;
           return (
             <Fragment key={i}>
-              {part}
-              {i < parts.length - 1 &&
-                (solution ? (
-                  <span className="mx-1 inline-flex items-center gap-2 rounded-ui border-[1.5px] border-text bg-surface px-3 py-2 align-middle leading-normal font-semibold">
-                    {has !== null && !right && <s className="font-normal text-text-2">{label(has)}</s>}
-                    {label(solution[i])}
-                    {!skipped && <Mark right={!!right} />}
+              {part.body}
+              {i < parts.length - 1 && (
+                <>
+                  <span className="whitespace-nowrap">
+                    {solution ? (
+                      <span className="mx-1 inline-flex max-w-[calc(100%-1rem)] flex-wrap items-center gap-x-2 whitespace-pre-wrap rounded-ui border-[1.5px] border-text bg-surface px-3 py-2 align-middle leading-normal font-semibold">
+                        {has !== null && !right && (
+                          <>
+                            <Mark right={false} />
+                            <s className="font-normal text-text-2">{label(has)}</s>
+                          </>
+                        )}
+                        {label(solution[i])}
+                        {!skipped && right && <Mark right />}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        data-drop={i}
+                        onClick={() => has !== null && put(slots.map((s, j) => (j === i ? null : s)))}
+                        className={`mx-1 inline-flex min-h-11 max-w-[calc(100%-1rem)] min-w-20 whitespace-pre-wrap items-center justify-center rounded-ui border-[1.5px] px-3 py-1 align-middle leading-normal font-semibold ${
+                          has !== null ? "border-text bg-surface" : `border-dashed border-field ${dragging ? "bg-surface" : ""}`
+                        }`}
+                      >
+                        <span className="sr-only">Gap {i + 1}: </span>
+                        {has !== null ? label(has) : <span className="sr-only">empty</span>}
+                      </button>
+                    )}
+                    {parts[i + 1].glued}
                   </span>
-                ) : (
-                  <button
-                    type="button"
-                    data-drop={i}
-                    onClick={() => has !== null && put(slots.map((s, j) => (j === i ? null : s)))}
-                    className={`mx-1 inline-flex min-h-11 min-w-20 items-center justify-center rounded-ui border-[1.5px] px-3 py-1 align-middle leading-normal font-semibold ${
-                      has !== null ? "border-text bg-surface" : `border-dashed border-field ${dragging ? "bg-surface" : ""}`
-                    }`}
-                  >
-                    <span className="sr-only">Gap {i + 1}: </span>
-                    {has !== null ? label(has) : <span className="sr-only">empty</span>}
-                  </button>
-                ))}
+                  {parts[i + 1].glued && " "}
+                </>
+              )}
             </Fragment>
           );
         })}
@@ -173,7 +194,9 @@ function Fix({ view, solution, skipped, onAnswer }: Props) {
                   wrong ? "border-text bg-surface" : `border-transparent ${solution ? "" : "hover:border-field"} ${dragging ? "border-dashed border-field" : ""}`
                 }`}
               >
-                <span aria-hidden="true" className="w-4 shrink-0 text-text-2 tabular-nums">{i + 1}</span>
+                <span aria-hidden="true" className="w-4 shrink-0 text-text-2 tabular-nums">
+                  {i + 1}
+                </span>
                 <span className={`min-w-0 flex-1 ${view.code ? CODE : ""}`}>
                   {wrong && shownFix !== null ? (
                     <>
@@ -187,7 +210,7 @@ function Fix({ view, solution, skipped, onAnswer }: Props) {
                     text
                   )}
                 </span>
-                {solution && !skipped && (wrong ? <Mark right={line === i} /> : line === i && <Mark right={false} />)}
+                {solution && !skipped && line === i && <Mark right={wrong} />}
               </button>
             </li>
           );
@@ -202,7 +225,14 @@ function Fix({ view, solution, skipped, onAnswer }: Props) {
               {t.key === solution[1] ? <Mark right /> : t.key === fix && <Mark right={false} />}
             </span>
           ) : (
-            <button key={t.key} type="button" {...source(t.key)} aria-pressed={fix === t.key} onClick={() => put([line, t.key])} className={`${LOOSE} ${view.code ? CODE : ""} ${fix === t.key ? "border-text bg-surface-2" : ""}`}>
+            <button
+              key={t.key}
+              type="button"
+              {...source(t.key)}
+              aria-pressed={fix === t.key}
+              onClick={() => put([line, t.key])}
+              className={`${LOOSE} ${view.code ? CODE : ""} ${fix === t.key ? "border-text bg-surface-2" : ""}`}
+            >
               {t.label}
             </button>
           ),
@@ -245,10 +275,14 @@ function Order({ view, solution, skipped, onAnswer }: Props) {
                   <DotsSixVerticalIcon size={20} />
                 </span>
               )}
-              <span aria-hidden="true" className="shrink-0 text-text-2 tabular-nums">{i + 1}</span>
+              {solution && (
+                <span aria-hidden="true" className="shrink-0 text-text-2 tabular-nums">
+                  {i + 1}
+                </span>
+              )}
               <span className={`min-w-0 flex-1 py-2 text-ui ${view.code ? CODE : ""}`}>{label(k)}</span>
               {solution ? (
-                <span className="pr-3">{!skipped && <Mark right={keys[i] === k} />}</span>
+                <span className="pr-3">{!skipped && (keys[i] === k ? <Mark right /> : <Had>{keys.indexOf(k) + 1}</Had>)}</span>
               ) : (
                 <>
                   <button type="button" aria-disabled={i === 0} onClick={() => i > 0 && moveTo(k, i - 1)} className={arrow}>
@@ -308,7 +342,7 @@ function Sort({ view, solution, skipped, onAnswer }: Props) {
                     solution[i] === b ? (
                       <span key={t.key} className={`${TOKEN} gap-2 border-text ${view.code ? CODE : ""}`}>
                         {t.label}
-                        {!skipped && <Mark right={slots[i] === b} />}
+                        {!skipped && (slots[i] === b ? <Mark right /> : <Had>{view.bins![slots[i] as number]}</Had>)}
                       </span>
                     ) : null,
                   )

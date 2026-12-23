@@ -322,6 +322,8 @@ Write to the database first, then delete the copy. Choose the TTL by the harm: a
 
 Even "write, then delete" leaves a small gap. A reader misses, reads the old value, and is delayed. Meanwhile a writer updates and deletes. Then the slow reader puts the old value into the cache. A TTL as a safety net limits the damage, so use both.
 
+*What* you cache matters too. A cached query result is hard to clear, since one changed row can affect hundreds of queries. A cached object, such as "user 17", has one key, and you know when it changes.
+
 When a popular copy runs out, a thousand requests may all miss together and hit the database: a **cache stampede**. Let one request fetch while the others wait or get the old copy, and add a random part to each TTL so that copies do not all run out together.
 
 For files, the neatest way is never to change them. Put a fingerprint into the name, such as `app.3f9c.js`, and cache it for a year. A new version has a new name.
@@ -332,3 +334,4 @@ For files, the neatest way is never to change them. Put a fingerprint into the n
 
 - [Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/), in the Amazon Builders' Library.
 - [Key eviction](https://redis.io/docs/latest/develop/reference/eviction/), in the Redis documentation.
+- [Cache](https://github.com/donnemartin/system-design-primer#cache), in The System Design Primer by Donne Martin (CC BY 4.0), adapted.

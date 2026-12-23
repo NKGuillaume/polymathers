@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
+import { Pending, RowLink } from "@/components/ui/Pending";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import { serverClient } from "@/lib/supabase/server";
 import { enroll } from "./actions";
-import { EnrollButton } from "./enroll-button";
 
 export const metadata: Metadata = { title: "Pathway · Polymathers" };
 
@@ -47,41 +48,23 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   const count = `${done.size} of ${lessons.length} lessons`;
 
   return (
-    <div className="max-w-(--measure) px-4 py-12 md:px-12">
+    <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
       <h1 className="text-lesson-title-sm md:text-lesson-title">{pathway.title}</h1>
       <p className="mt-2 text-small text-text-2">
         {subject && `${subject} · `}
-        <span className="tabular-nums">{lessons.length}</span> lessons
+        <span className="tabular-nums">{enrolled ? count : `${lessons.length} lessons`}</span>
       </p>
-
-      {enrolled && (
-        <div className="mt-8">
-          {/* state is a mark: ink done, yellow here, outline to come (DESIGN.md Progress cells) */}
-          <div role="img" aria-label={count} className="flex flex-wrap gap-1">
-            {lessons.map((l) => (
-              <span
-                key={l.id}
-                className={`grid size-9 place-items-center border-[1.5px] text-label font-bold tabular-nums ${
-                  done.has(l.id) ? "border-text bg-text text-ground" : l === next ? "border-accent-edge bg-accent text-on-accent" : "border-field text-text-2"
-                }`}
-              >
-                {l.position}
-              </span>
-            ))}
-          </div>
-          <p className="mt-2 text-small text-text-2 tabular-nums">{count}</p>
-        </div>
-      )}
 
       <div className="mt-6">
         {!enrolled ? (
-          <form action={enroll.bind(null, slug)}>
-            <EnrollButton />
+          <form action={enroll.bind(null, slug, null)}>
+            <SubmitButton>Start lesson 1</SubmitButton>
           </form>
         ) : (
           next && (
             <Link href={`/lesson/${next.slug}`} className={`${BUTTON} ${PRIMARY}`}>
               {done.size ? "Continue" : "Start"}
+              <Pending />
             </Link>
           )
         )}
@@ -103,11 +86,18 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
       <ol className={`border-t border-line ${enrolled ? "mt-8" : "mt-12"}`}>
         {lessons.map((l) => (
           <li key={l.id} className="border-b border-line">
-            <Link href={`/lesson/${l.slug}`} className="flex min-h-11 items-center gap-3 rounded-ui px-2 py-3 hover:bg-surface-2">
-              <span className="w-6 text-text-2 tabular-nums">{l.position}</span>
-              <span className="flex-1">{l.title}</span>
+            <RowLink href={`/lesson/${l.slug}`} className="flex min-h-14 items-center gap-4 py-3">
+              {/* state is a mark: ink done, yellow here, outline to come (DESIGN.md Progress cells) */}
+              <span
+                className={`grid size-7 shrink-0 place-items-center border-[1.5px] text-label font-bold tabular-nums ${
+                  done.has(l.id) ? "border-text bg-text text-ground" : enrolled && l === next ? "border-accent-edge bg-accent text-on-accent" : "border-field text-text-2"
+                }`}
+              >
+                {l.position}
+              </span>
+              <span className={`min-w-0 flex-1 ${enrolled && l === next ? "font-semibold" : ""}`}>{l.title}</span>
               {done.has(l.id) && <span className="text-label text-text-2">Done</span>}
-            </Link>
+            </RowLink>
           </li>
         ))}
       </ol>

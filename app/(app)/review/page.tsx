@@ -94,7 +94,7 @@ const PracticeLink = () => (
 );
 
 const Page = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="max-w-(--measure) px-4 py-12 md:px-12">
+  <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
     <h1 className="text-lesson-title-sm md:text-lesson-title">{title}</h1>
     {children}
   </div>

@@ -1,0 +1,8 @@
+slug: art-of-computer-programming
+title: The Art of Computer Programming
+objectives:
+- Show that a small program is right for every input, and not only for the ones you tried
+- Count the steps of an algorithm in the best, worst and average case
+- Judge random numbers and shuffles by counting
+- Know when a limit is real, and when a different idea gets round it
+source: polymathers-art-of-computer-programming

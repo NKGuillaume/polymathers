@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
-import { Inline, Prose } from "@/components/lesson/Reading";
+import { Inline, Prose } from "@/components/lesson/Prose";
 import type { Status } from "@/lib/assess/engine";
 import type { Assessment, Question, Turn } from "@/lib/assess/session";
 import { isTask, type TaskData } from "@/lib/content/task";
@@ -25,14 +25,18 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
   const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} />, options: [], task: null };
   if (isTask(q.format)) {
     const d = q.options as TaskData;
-    const label = (text: string) => <Label text={text} code={d.code} />;
+    const label = (text: string, i?: number) => <Label key={i} text={text} code={d.code} />;
     return {
       ...base,
       format: "task",
       task: {
         format: q.format,
         code: d.code,
-        parts: d.text?.split("{{}}").map(label),
+        // the full stop after a gap travels with the gap, or it can start the next line
+        parts: d.text?.split("{{}}").map((text, i) => {
+          const glued = (i && !d.code && /^[.,;:!?)]+(?=\s|$)/.exec(text)?.[0]) || "";
+          return { glued, body: label(text.slice(glued.length), i) };
+        }),
         lines: d.lines?.map(label),
         bins: d.bins?.map((b) => <Label key={b} text={b} />),
         bank: d.bank.map((t) => ({ key: t.key, label: label(t.text) })),

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check": "tsc --noEmit && eslint . && vitest run",
     "test": "vitest run",
     "test:int": "vitest run -c vitest.integration.config.ts",
     "test:db": "supabase test db",

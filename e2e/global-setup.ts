@@ -2,7 +2,7 @@ import { execSync } from "node:child_process";
 import { localDb } from "../tests/integration/db";
 import { cleanupLearner, userId } from "./learner";
 
-const USERS = ["ada", "bea", "cyd", "dee", "eve", "fay", "gus"];
+const USERS = ["ada", "bea", "cyd", "dee", "eve", "fay", "gus", "hal"];
 
 // Publishes the fixture content to the LOCAL stack and recreates the e2e users from scratch (no enrolments, no progress).
 export default async function globalSetup() {

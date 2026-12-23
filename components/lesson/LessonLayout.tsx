@@ -205,7 +205,7 @@ export function LessonLayout({
       </a>
       {/* phone top bar: back and "Section n of N", which opens the list */}
       <div className="sticky top-0 z-10 grid grid-cols-[44px_1fr_44px] items-center gap-3 border-b border-line bg-ground px-3 py-2 md:hidden">
-        <Link href={backHref} aria-label={`Back to ${backLabel}`} className="grid size-11 place-items-center rounded-ui hover:bg-surface-2">
+        <Link href={backHref} aria-label={backLabel} className="grid size-11 place-items-center rounded-ui hover:bg-surface-2">
           <CaretLeftIcon size={20} aria-hidden="true" />
         </Link>
         <button
@@ -240,7 +240,7 @@ export function LessonLayout({
           </h1>
           <p className="hidden bg-ground px-0.5 text-small text-text-2 md:block">{meta}</p>
         </div>
-        <div className="hidden flex-col items-end gap-1.5 md:flex">
+        <div className="hidden flex-col items-end gap-1.5 lg:flex">
           <div role="img" aria-label={progress} className="flex gap-1">
             {sections.map((s, i) => (
               <span

@@ -1,0 +1,191 @@
+contiguous-arrays:
+  kind: cells
+  alt: An array with 10, 20 and 30 at the addresses 1000, 1008 and 1016. After inserting 5 at the front, all three have moved one place to the right, and 5 stands at address 1000.
+  caption: No gaps are allowed, so one new item at the front moves all the others. At the end it would move none.
+  rows:
+    - { label: "`a = [10, 20, 30]`", cells: ["10", "20", "30", ""], ghosts: [3], index: ["1000", "1008", "1016", "1024"], note: "the place of item i is 1000 + i × 8" }
+    - { label: "`a.insert(0, 5)`", cells: ["5", "10", "20", "30"], marks: [0], index: ["1000", "1008", "1016", "1024"], note: "10, 20 and 30 have all moved" }
+linked-lists:
+  kind: graph
+  height: 58
+  alt: A chain in which a pointed straight to c, shown as a dashed line. The new node b hangs below. Now a points to b and b points to c. The nodes a and c have not moved.
+  caption: Only two arrows are set. No node moves, however long the chain is.
+  nodes:
+    - { id: h, x: 7, y: 12, t: head, shape: text }
+    - { id: a, x: 30, y: 12, t: a }
+    - { id: c, x: 88, y: 12, t: c }
+    - { id: b, x: 59, y: 50, t: "b, new", mark: true }
+  edges:
+    - { a: h, b: a }
+    - { a: a, b: c, t: before, dashed: true }
+    - { a: a, b: b, t: next }
+    - { a: b, b: c, t: next }
+stacks:
+  kind: cells
+  alt: Checking the brackets of round open, square open, round close, square close. Two opening brackets are pushed. At the round closing bracket the top of the stack is a square one, so they do not fit.
+  caption: The last bracket opened must be the first one closed. A stack has exactly that one on top.
+  rows:
+    - { label: The text to check, cells: ["(", "[", ")", "]"], marks: [2] }
+    - { label: "Stack after `(`", cells: ["("] }
+    - { label: "Stack after `[`", cells: ["(", "["], note: the top is on the right }
+    - { label: "At `)` the top is popped", cells: ["(", "["], marks: [1], note: "`[` does not fit `)`, so the text is wrong" }
+queues:
+  kind: cells
+  alt: A line of Ana, Ben, Cy and Dev. When a deque serves Ana, the other three stay in their places. When a list does it with pop 0, all three move one place forward.
+  caption: Ana came first and leaves first in both. The deque only moves its front, the list moves everybody.
+  rows:
+    - { label: The line, cells: [Ana, Ben, Cy, Dev], index: [front, " ", " ", back] }
+    - { label: "`deque`: `q.popleft()`", cells: ["", Ben, Cy, Dev], ghosts: [0], index: [" ", front, " ", back] }
+    - { label: "`list`: `q.pop(0)`", cells: [Ben, Cy, Dev, ""], ghosts: [3], marks: [0, 1, 2], note: "three moves here, a million in a long line" }
+hash-tables:
+  kind: cells
+  alt: The letters of cab have the numbers 99, 97 and 98, together 294. The remainder after division by 8 is 6, so cab lies in slot 6 of eight. The word dog lies in slot 2.
+  caption: To find `cab`, calculate its slot and look there. The other slots are not searched.
+  rows:
+    - { label: "The key `cab` as numbers", cells: ["99", "97", "98"], index: [c, a, b], note: "sum 294, and 294 % 8 = 6" }
+    - { label: The table, cells: ["", "", dog, "", "", "", cab, ""], marks: [6], index: true }
+hash-collisions:
+  kind: cells
+  alt: In a table of 8 slots the keys 13 and 21 share slot 5. In a table of 16 slots, 21 is in slot 5 and 13 in slot 13.
+  caption: Growing the table changes the rule from % 8 to % 16. Keys that shared a slot can now part.
+  rows:
+    - { label: "8 slots, key % 8", cells: ["", "", "", "", "", "13 21", "", ""], marks: [5], index: true }
+    - { label: "16 slots, key % 16", cells: ["", "", "", "", "", "21", "", ""], marks: [5], index: true }
+    - { cells: ["", "", "", "", "", "13", "", ""], marks: [5], index: ["8", "9", "10", "11", "12", "13", "14", "15"] }
+binary-search-trees:
+  kind: graph
+  height: 74
+  alt: A search tree with 40 at the top, 20 and 60 below, and 10, 25, 50 and 70 at the bottom. The search for 25 goes left to 20 and right to 25. The branch below 60 is not looked at.
+  caption: Looking for 25. The first comparison already rules out the whole right half (dashed).
+  nodes:
+    - { id: r, x: 50, y: 7, t: "40", shape: circle }
+    - { id: a, x: 25, y: 36, t: "20", shape: circle }
+    - { id: b, x: 75, y: 36, t: "60", shape: circle, ghost: true }
+    - { id: c, x: 10, y: 66, t: "10", shape: circle, ghost: true }
+    - { id: d, x: 40, y: 66, t: "25", shape: circle, mark: true }
+    - { id: e, x: 63, y: 66, t: "50", shape: circle, ghost: true }
+    - { id: f, x: 90, y: 66, t: "70", shape: circle, ghost: true }
+  edges:
+    - { a: r, b: a, t: smaller }
+    - { a: r, b: b, dashed: true, plain: true }
+    - { a: a, b: c, dashed: true, plain: true }
+    - { a: a, b: d, t: larger }
+    - { a: b, b: e, dashed: true, plain: true }
+    - { a: b, b: f, dashed: true, plain: true }
+heaps:
+  kind: graph
+  height: 78
+  alt: A min-heap with 1 at the top, 3 and 8 below, and 5 and the new item 2 below the 3. The 2 is smaller than its parent 3, so the two change places. The 8 and the 5 are not touched.
+  caption: The new 2 is smaller than its parent 3, so they swap. Under the 1 it stops. It is never compared with the 8 or the 5.
+  nodes:
+    - { id: a, x: 55, y: 10, t: "1|h[0]" }
+    - { id: b, x: 32, y: 39, t: "3|h[1]" }
+    - { id: c, x: 80, y: 39, t: "8|h[2]" }
+    - { id: d, x: 12, y: 70, t: "5|h[3]" }
+    - { id: e, x: 54, y: 70, t: "2|h[4]", mark: true }
+  edges:
+    - { a: a, b: b, plain: true }
+    - { a: a, b: c, plain: true }
+    - { a: b, b: d, plain: true }
+    - { a: b, b: e, t: swap, both: true }
+merge-sort:
+  kind: graph
+  height: 78
+  alt: Four single items 5, 2, 9 and 1. They are merged to the pairs 2 5 and 1 9, and the pairs are merged to 1 2 5 9.
+  caption: A single item is always sorted. Four items need two rounds of merging, and eight would need only three.
+  nodes:
+    - { id: a, x: 10, y: 7, t: "5" }
+    - { id: b, x: 34, y: 7, t: "2" }
+    - { id: c, x: 66, y: 7, t: "9" }
+    - { id: d, x: 90, y: 7, t: "1" }
+    - { id: e, x: 22, y: 39, t: "2 · 5" }
+    - { id: f, x: 78, y: 39, t: "1 · 9" }
+    - { id: g, x: 50, y: 71, t: "1 · 2 · 5 · 9", mark: true }
+  edges:
+    - { a: a, b: e }
+    - { a: b, b: e }
+    - { a: c, b: f }
+    - { a: d, b: f }
+    - { a: e, b: g, t: merge }
+    - { a: f, b: g, t: merge }
+breadth-first-search:
+  kind: graph
+  height: 84
+  alt: A map of eight stations. The number on each is its distance from the start. Three stations are one stop away, three are two stops away, and the goal is three stops away.
+  caption: "The numbers count the stops from the start. All the 1s come before any 2, so the first way found to the goal is a shortest one."
+  nodes:
+    - { id: s, x: 50, y: 7, t: "0", shape: circle }
+    - { id: a, x: 17, y: 30, t: "1", shape: circle }
+    - { id: b, x: 50, y: 30, t: "1", shape: circle }
+    - { id: c, x: 83, y: 30, t: "1", shape: circle }
+    - { id: d, x: 17, y: 54, t: "2", shape: circle }
+    - { id: e, x: 50, y: 54, t: "2", shape: circle }
+    - { id: f, x: 83, y: 54, t: "2", shape: circle }
+    - { id: g, x: 50, y: 77, t: "3", shape: circle, mark: true }
+  edges:
+    - { a: s, b: a, plain: true }
+    - { a: s, b: b, plain: true }
+    - { a: s, b: c, plain: true }
+    - { a: a, b: b, plain: true }
+    - { a: a, b: d, plain: true }
+    - { a: b, b: e, plain: true }
+    - { a: c, b: f, plain: true }
+    - { a: d, b: e, plain: true }
+    - { a: e, b: g, plain: true }
+greedy-algorithms:
+  kind: plot
+  alt: Four meetings as bars on a time axis. The meetings 9 to 10, 10 to 11 and 11 to 13 are chosen. The meeting from 9 to 12 overlaps with the first one and is dropped.
+  caption: Take the meeting that ends first, drop what overlaps, repeat. An early end leaves the most room for the rest.
+  x: [8.6, 13.2]
+  y: [0, 5]
+  xlabel: "o'clock"
+  xticks: [9, 10, 11, 12, 13]
+  marks:
+    - { line: [[9, 4], [10, 4]], mark: true, t: 9 to 10, at: [10.6, 4] }
+    - { line: [[10, 3], [11, 3]], mark: true, t: 10 to 11, at: [11.65, 3] }
+    - { line: [[9, 2], [12, 2]], dashed: true }
+    - { text: overlaps, at: [12.6, 2] }
+    - { line: [[11, 1], [13, 1]], mark: true, t: 11 to 13, at: [10.35, 1] }
+dynamic-programming:
+  kind: cells
+  alt: A row of stored answers for the coins 1, 3 and 4. The amounts 0 to 6 need 0, 1, 2, 1, 1, 2 and 2 coins. The answer for 6 is one more than the stored answer for 3.
+  caption: For amount 6 nothing is solved again. Three stored answers are looked up, and the best one gets one more coin.
+  rows:
+    - { label: "Fewest coins with 1, 3 and 4", cells: ["0", "1", "2", "1", "1", "2", "2"], marks: [3, 6], index: ["for 0", "for 1", "for 2", "for 3", "for 4", "for 5", "for 6"] }
+    - { label: "The last coin of 6 is 1, 3 or 4", cells: ["1 + 2", "1 + 1", "1 + 2"], marks: [1], index: [5 is left, 3 is left, 2 is left], note: "the smallest is 1 + 1 = 2" }
+bit-masks:
+  kind: cells
+  alt: The pizza 1101 has onions, ham and cheese. The mask 0100 has a 1 only at ham. AND gives 0100, so ham is on the pizza, and all the other places are 0.
+  caption: Is there ham? AND lets a bit through only where the mask has a 1. The other places become 0, whatever they were.
+  rows:
+    - { label: "The pizza, `x`", cells: ["1", "1", "0", "1"], marks: [1], index: [onions, ham, olives, cheese] }
+    - { label: "The mask, `1 << 2`", cells: ["0", "1", "0", "0"] }
+    - { label: "`x & mask`", cells: ["0", "1", "0", "0"], marks: [1], note: "not 0, so there is ham" }
+generating-permutations:
+  kind: cells
+  alt: From 1 3 5 4 2 to the next order. The end 5 4 2 only falls. The 3 before it changes places with the 4, which gives 1 4 5 3 2. Then the end is turned round, which gives 1 4 2 3 5.
+  caption: The end that only falls is already as large as it can be. So the item before it must grow, by as little as possible.
+  rows:
+    - { label: The end only falls (dashed), cells: ["1", "3", "5", "4", "2"], marks: [1], ghosts: [2, 3, 4] }
+    - { label: 3 and 4 change places, cells: ["1", "4", "5", "3", "2"], marks: [1, 3] }
+    - { label: The end is turned round, cells: ["1", "4", "2", "3", "5"], marks: [2, 3, 4] }
+backtracking-search:
+  kind: graph
+  height: 100
+  alt: A search tree that begins with 2. The rows 2 1 and 2 3 are forbidden and dropped. The row 2 4 goes on. There 2 4 3 is dropped, and 2 4 1 leads to the complete row 2 4 1 3.
+  caption: A forbidden start is dropped at once (dashed), with everything that could have grown below it.
+  nodes:
+    - { id: r, x: 50, y: 7, t: "2" }
+    - { id: a, x: 15, y: 36, t: 2 1, ghost: true }
+    - { id: b, x: 50, y: 36, t: 2 3, ghost: true }
+    - { id: c, x: 83, y: 36, t: 2 4 }
+    - { id: d, x: 59, y: 65, t: 2 4 1 }
+    - { id: e, x: 91, y: 65, t: 2 4 3, ghost: true }
+    - { id: f, x: 59, y: 93, t: 2 4 1 3, mark: true }
+  edges:
+    - { a: r, b: a, dashed: true }
+    - { a: r, b: b, dashed: true }
+    - { a: r, b: c }
+    - { a: c, b: d }
+    - { a: c, b: e, dashed: true }
+    - { a: d, b: f }

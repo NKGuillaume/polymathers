@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { startRecall } from "@/app/(app)/assess-actions";
 import { questionView } from "@/components/assess/screens";
+import { Figure } from "@/components/lesson/Figure";
 import { Player, type Screen } from "@/components/lesson/Player";
-import { Prose } from "@/components/lesson/Reading";
+import { Prose } from "@/components/lesson/Prose";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST } from "@/components/ui/styles";
 import type { Question } from "@/lib/assess/session";
@@ -45,8 +46,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const steps = lessonSteps(lesson.sections, levels, tasks);
   if (!steps.length) throw new Error("lesson has no steps");
   const screens = steps.map((s): Screen =>
-    s.kind === "card"
-      ? { kind: "card", section: s.section, title: s.title, locator: s.locator, body: <Prose markdown={s.markdown} /> }
+    s.kind !== "task"
+      ? { kind: "card", section: s.section, title: s.title, locator: s.locator, body: s.kind === "figure" ? <>{s.lead && <Prose markdown={s.lead} className="mb-6" />}<Figure figure={s.figure} /></> : <Prose markdown={s.markdown} /> }
       : { kind: "task", section: s.section, question: questionView(tasks.find((t) => t.slug === s.slug) as unknown as Question, user.id) },
   );
   // an unfinished lesson opens at the idea the learner had reached

@@ -1,0 +1,769 @@
+system-requirements:
+  kind: plot
+  alt: Two rising curves show the share of page views that are finished after a given time. Version A reaches 98% at 300 ms, above the required 95%. Version B reaches only 83%.
+  caption: 'Both versions could be called fast. The requirement "95% in less than 300 ms" tells them apart: A has 98%, B only 83%. The curves are invented.'
+  x: [0, 520]
+  y: [0, 105]
+  xlabel: milliseconds
+  ylabel: '% of page views finished'
+  xticks: [0, 100, 200, 300, 400, 500]
+  yticks: [0, 50, 95]
+  marks:
+  - line:
+    - [0, 95]
+    - [500, 95]
+    dashed: true
+  - line:
+    - [300, 0]
+    - [300, 95]
+    dashed: true
+  - line:
+    - [0, 0]
+    - [12.5, 1.232e-06]
+    - [25, 0.00433]
+    - [37.5, 0.1538]
+    - [50, 1.145]
+    - [62.5, 4.06]
+    - [75, 9.516]
+    - [87.5, 17.29]
+    - [100, 26.61]
+    - [112.5, 36.53]
+    - [125, 46.28]
+    - [137.5, 55.31]
+    - [150, 63.33]
+    - [162.5, 70.24]
+    - [175, 76.04]
+    - [187.5, 80.84]
+    - [200, 84.75]
+    - [212.5, 87.9]
+    - [225, 90.42]
+    - [237.5, 92.43]
+    - [250, 94.03]
+    - [262.5, 95.28]
+    - [275, 96.28]
+    - [287.5, 97.06]
+    - [300, 97.68]
+    - [312.5, 98.16]
+    - [325, 98.54]
+    - [337.5, 98.84]
+    - [350, 99.08]
+    - [362.5, 99.27]
+    - [375, 99.42]
+    - [387.5, 99.53]
+    - [400, 99.63]
+    - [412.5, 99.7]
+    - [425, 99.76]
+    - [437.5, 99.81]
+    - [450, 99.84]
+    - [462.5, 99.87]
+    - [475, 99.9]
+    - [487.5, 99.92]
+    - [500, 99.93]
+    t: A
+    at: [125, 68]
+  - line:
+    - [0, 0]
+    - [12.5, 0.0279]
+    - [25, 0.6413]
+    - [37.5, 2.709]
+    - [50, 6.352]
+    - [62.5, 11.2]
+    - [75, 16.78]
+    - [87.5, 22.7]
+    - [100, 28.67]
+    - [112.5, 34.47]
+    - [125, 40]
+    - [137.5, 45.19]
+    - [150, 50]
+    - [162.5, 54.43]
+    - [175, 58.48]
+    - [187.5, 62.17]
+    - [200, 65.53]
+    - [212.5, 68.57]
+    - [225, 71.33]
+    - [237.5, 73.83]
+    - [250, 76.1]
+    - [262.5, 78.15]
+    - [275, 80.01]
+    - [287.5, 81.69]
+    - [300, 83.22]
+    - [312.5, 84.6]
+    - [325, 85.86]
+    - [337.5, 87]
+    - [350, 88.04]
+    - [362.5, 88.98]
+    - [375, 89.84]
+    - [387.5, 90.63]
+    - [400, 91.34]
+    - [412.5, 92]
+    - [425, 92.6]
+    - [437.5, 93.15]
+    - [450, 93.65]
+    - [462.5, 94.11]
+    - [475, 94.53]
+    - [487.5, 94.92]
+    - [500, 95.28]
+    t: B
+    at: [235, 62]
+  - dots:
+    - [300, 97.68]
+  - dots:
+    - [300, 83.22]
+    mark: true
+    t: 'B: 83%'
+    at: [355, 72]
+capacity-estimates:
+  kind: plot
+  alt: Page views per second over one day. The curve is low at night and climbs to 694 at 19:00. A dashed line marks the average of 231.
+  caption: 20 million views a day are 231 a second on average. Servers built for 231 would fail each evening. The factor of 3 and the shape are assumptions.
+  x: [0, 24]
+  y: [0, 780]
+  xlabel: hour of the day
+  ylabel: page views per second
+  xticks: [0, 6, 12, 19, 24]
+  yticks: [0, 231, 694]
+  marks:
+  - line:
+    - [0, 231]
+    - [24, 231]
+    dashed: true
+    t: average
+    at: [4, 285]
+  - line:
+    - [0, 180.6]
+    - [0.3333, 152.7]
+    - [0.6667, 128.8]
+    - [1, 108.4]
+    - [1.333, 91.51]
+    - [1.667, 77.61]
+    - [2, 66.39]
+    - [2.333, 57.48]
+    - [2.667, 50.5]
+    - [3, 45.12]
+    - [3.333, 41.03]
+    - [3.667, 37.97]
+    - [4, 35.71]
+    - [4.333, 34.08]
+    - [4.667, 32.9]
+    - [5, 32.08]
+    - [5.333, 31.5]
+    - [5.667, 31.12]
+    - [6, 30.86]
+    - [6.333, 30.7]
+    - [6.667, 30.61]
+    - [7, 30.59]
+    - [7.333, 30.61]
+    - [7.667, 30.7]
+    - [8, 30.86]
+    - [8.333, 31.12]
+    - [8.667, 31.5]
+    - [9, 32.08]
+    - [9.333, 32.9]
+    - [9.667, 34.08]
+    - [10, 35.71]
+    - [10.33, 37.97]
+    - [10.67, 41.03]
+    - [11, 45.12]
+    - [11.33, 50.5]
+    - [11.67, 57.48]
+    - [12, 66.39]
+    - [12.33, 77.61]
+    - [12.67, 91.51]
+    - [13, 108.4]
+    - [13.33, 128.8]
+    - [13.67, 152.7]
+    - [14, 180.6]
+    - [14.33, 212.3]
+    - [14.67, 247.8]
+    - [15, 286.9]
+    - [15.33, 328.9]
+    - [15.67, 373.4]
+    - [16, 419.3]
+    - [16.33, 465.5]
+    - [16.67, 510.8]
+    - [17, 553.9]
+    - [17.33, 593.3]
+    - [17.67, 627.8]
+    - [18, 656.1]
+    - [18.33, 677.1]
+    - [18.67, 690.1]
+    - [19, 694.4]
+    - [19.33, 690.1]
+    - [19.67, 677.1]
+    - [20, 656.1]
+    - [20.33, 627.8]
+    - [20.67, 593.3]
+    - [21, 553.9]
+    - [21.33, 510.8]
+    - [21.67, 465.5]
+    - [22, 419.3]
+    - [22.33, 373.4]
+    - [22.67, 328.9]
+    - [23, 286.9]
+    - [23.33, 247.8]
+    - [23.67, 212.3]
+    - [24, 180.6]
+  - dots:
+    - [19, 694]
+    mark: true
+    t: 'peak: 3 × 231'
+    at: [12.6, 694]
+latency-and-throughput:
+  kind: plot
+  alt: Two timelines of 400 milliseconds. One server handles requests 1 to 4, one after another, 100 ms each. Two servers handle requests 1 to 8 in the same time, also 100 ms each.
+  caption: One block is the latency, 100 ms in this example. A second server does not shorten it. It doubles the throughput, from 10 to 20 requests per second.
+  x: [0, 415]
+  y: [0.3, 5.2]
+  xlabel: milliseconds
+  xticks: [0, 100, 200, 300, 400]
+  marks:
+  - area:
+    - [4, 3.6]
+    - [96, 3.6]
+    - [96, 4.4]
+    - [4, 4.4]
+    t: '1'
+    mark: true
+  - area:
+    - [104, 3.6]
+    - [196, 3.6]
+    - [196, 4.4]
+    - [104, 4.4]
+    t: '2'
+  - area:
+    - [204, 3.6]
+    - [296, 3.6]
+    - [296, 4.4]
+    - [204, 4.4]
+    t: '3'
+  - area:
+    - [304, 3.6]
+    - [396, 3.6]
+    - [396, 4.4]
+    - [304, 4.4]
+    t: '4'
+  - area:
+    - [4, 1.6]
+    - [96, 1.6]
+    - [96, 2.4000000000000004]
+    - [4, 2.4000000000000004]
+    t: '1'
+  - area:
+    - [104, 1.6]
+    - [196, 1.6]
+    - [196, 2.4000000000000004]
+    - [104, 2.4000000000000004]
+    t: '3'
+  - area:
+    - [204, 1.6]
+    - [296, 1.6]
+    - [296, 2.4000000000000004]
+    - [204, 2.4000000000000004]
+    t: '5'
+  - area:
+    - [304, 1.6]
+    - [396, 1.6]
+    - [396, 2.4000000000000004]
+    - [304, 2.4000000000000004]
+    t: '7'
+  - area:
+    - [4, 0.6]
+    - [96, 0.6]
+    - [96, 1.4]
+    - [4, 1.4]
+    t: '2'
+  - area:
+    - [104, 0.6]
+    - [196, 0.6]
+    - [196, 1.4]
+    - [104, 1.4]
+    t: '4'
+  - area:
+    - [204, 0.6]
+    - [296, 0.6]
+    - [296, 1.4]
+    - [204, 1.4]
+    t: '6'
+  - area:
+    - [304, 0.6]
+    - [396, 0.6]
+    - [396, 1.4]
+    - [304, 1.4]
+    t: '8'
+  - text: 'one server: 4 requests done'
+    at: [142, 4.85]
+  - text: 'two servers: 8 requests done'
+    at: [146, 2.85]
+availability-arithmetic:
+  kind: graph
+  alt: 'Left: a request must pass part A and then part B, each 99.9% available. Together 99.8%, down 17.5 hours a year. Right: a request needs only A or B. Together 99.9999%, down 32 seconds a year.'
+  caption: The same two parts, each down 8.76 hours a year. If both are needed, the hours nearly add up. If one is enough, both must fail at once.
+  height: 94
+  nodes:
+  - {id: h1, x: 22, y: 4, t: both are needed, shape: text}
+  - {id: h2, x: 76, y: 4, t: one is enough, shape: text}
+  - {id: a, x: 22, y: 26, t: A 99.9%}
+  - {id: b, x: 22, y: 56, t: B 99.9%}
+  - {id: c, x: 62, y: 41, t: A 99.9%}
+  - {id: d, x: 90, y: 41, t: B 99.9%}
+  - {id: r1, x: 22, y: 86, t: 99.8%|down 17.5 hours, shape: text}
+  - {id: r2, x: 76, y: 86, t: 99.9999%|down 32 seconds, shape: text}
+  edges:
+  - {a: h1, b: a}
+  - {a: a, b: b}
+  - {a: b, b: r1}
+  - {a: h2, b: c}
+  - {a: h2, b: d}
+  - {a: c, b: r2}
+  - {a: d, b: r2}
+load-balancing:
+  kind: cells
+  alt: Nine requests in turn go to servers A, B, C, A, then C, A, C, A, C, because B missed its health check after request 4. Of 900 requests a second, each server first gets 300. Without B, A and C get 450 each.
+  caption: After request 4, B misses its health check and is skipped. A and C now carry its share too, so each needs room for 450 from the start.
+  rows:
+  - label: 'Round robin: the server of each request'
+    cells: [A, B, C, A, C, A, C, A, C]
+    index: ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+  - label: 900 requests a second, all healthy
+    cells: ['300', '300', '300']
+    index: [A, B, C]
+  - label: The same 900, B is out
+    cells: ['450', '0', '450']
+    marks: [0, 2]
+    ghosts: [1]
+    index: [A, B, C]
+stateless-servers:
+  kind: sequence
+  alt: Ana logs in at server 1, which saves the session in a shared store. The next request reaches server 2, which asks the store who this is, gets Ana, and shows the page.
+  caption: Server 2 has never seen Ana. It can answer all the same, because the session is in the store and not in server 1.
+  who: [Ana, Server 1, Server 2, Store]
+  steps:
+  - {a: 0, b: 1, t: log in}
+  - {a: 1, b: 3, t: 'save session 81: Ana'}
+  - {a: 0, b: 2, t: 'next page, session 81'}
+  - {a: 2, b: 3, t: 'who is|81?'}
+  - {a: 3, b: 2, t: Ana, dashed: true, mark: true}
+  - {a: 2, b: 0, t: the page, dashed: true}
+reverse-proxy-layers:
+  kind: table
+  alt: The same request seen by two proxies. Both see the address 203.0.113.5 and port 443. For layer 4 the host and the path are encrypted. Layer 7 has decrypted them and sees shop.com and /pay/17.
+  caption: The same request twice. Layer 4 reads only the outside. Layer 7 ends the encryption, so it can send `/pay` to the payment pool.
+  head: ['', Layer 4 sees, Layer 7 sees]
+  rows:
+  - [address, 203.0.113.5, 203.0.113.5]
+  - [port, '443', '443']
+  - [host, encrypted, shop.com]
+  - [path, encrypted, /pay/17]
+  marks:
+  - [3, 2]
+service-discovery:
+  kind: plot
+  alt: Heartbeats of two instances over 100 seconds. Instance 10.0.0.4 sent its last beat at 98, inside the last 15 seconds. The beats of 10.0.0.7 stopped at 62, so it is dropped from the list.
+  caption: The registry looks at the last 15 seconds only (yellow). 10.0.0.4 has a beat there. 10.0.0.7 fell silent at 62, so callers no longer get its address.
+  x: [0, 102]
+  y: [0, 10]
+  xlabel: seconds
+  xticks: [0, 62, 85, 100]
+  marks:
+  - area:
+    - [85, 0.3]
+    - [100, 0.3]
+    - [100, 9.6]
+    - [85, 9.6]
+    mark: true
+  - dots:
+    - [2, 6.6]
+    - [14, 6.6]
+    - [26, 6.6]
+    - [38, 6.6]
+    - [50, 6.6]
+    - [62, 6.6]
+    - [74, 6.6]
+    - [86, 6.6]
+    - [98, 6.6]
+  - dots:
+    - [2, 2.2]
+    - [14, 2.2]
+    - [26, 2.2]
+    - [38, 2.2]
+    - [50, 2.2]
+    - [62, 2.2]
+  - text: 10.0.0.4
+    at: [11.5, 8]
+  - text: 10.0.0.7
+    at: [11.5, 3.6]
+  - text: silence
+    at: [73.5, 2.2]
+caching:
+  kind: cells
+  alt: Ten requests. Without a cache each takes 50 ms, 500 ms in total. With a cache nine are hits of 1 ms and one is a miss of 50 ms, 59 ms in total, or 5.9 ms on average.
+  caption: The average falls from 50 ms to 5.9 ms. Of the 59 ms that are left, the single miss takes 50.
+  rows:
+  - label: Ten requests without a cache, ms
+    cells: ['50', '50', '50', '50', '50', '50', '50', '50', '50', '50']
+    note: 500 ms together
+  - label: The same ten with a cache, 90% hits
+    cells: ['1', '1', '1', '1', '50', '1', '1', '1', '1', '1']
+    marks: [4]
+    note: 59 ms together
+cache-invalidation:
+  kind: plot
+  alt: The price in the database rises from 30 to 35 at second 20. The cached copy, taken at second 0 with a TTL of 60 seconds, stays at 30 until second 60. Between 20 and 60 it is stale.
+  caption: With a TTL of 60 seconds alone, readers can see the old price for 40 seconds here. Deleting the copy at second 20 would close the gap.
+  x: [0, 80]
+  y: [28, 37.5]
+  xlabel: seconds
+  ylabel: price
+  xticks: [0, 20, 60, 80]
+  yticks: [30, 35]
+  marks:
+  - area:
+    - [20, 30]
+    - [60, 30]
+    - [60, 35]
+    - [20, 35]
+    mark: true
+    t: stale
+  - line:
+    - [0, 30]
+    - [20, 30]
+    - [20, 35]
+    - [80, 35]
+    t: database
+    at: [31, 36.3]
+  - line:
+    - [0, 30]
+    - [60, 30]
+    - [60, 35]
+    dashed: true
+    t: cached copy
+    at: [40, 29]
+content-delivery-networks:
+  kind: sequence
+  alt: The first visitor in Sydney asks the edge in Sydney for a photo. The edge has none and asks the origin in London, which takes at least 170 ms. The second visitor gets the copy straight from the edge.
+  caption: 'A pull CDN: only the first visitor waits for the trip to London and back. The second gets the copy that the edge has kept.'
+  who: [Visitors, 'Edge, Sydney', Origin]
+  steps:
+  - {a: 0, b: 1, t: 'first: photo?'}
+  - {a: 1, b: 2, t: 'photo?'}
+  - {a: 2, b: 1, t: 170 ms|or more, dashed: true}
+  - {a: 1, b: 0, t: photo, dashed: true}
+  - {at: 1, note: keeps a copy, mark: true}
+  - {a: 0, b: 1, t: 'second: photo?'}
+  - {a: 1, b: 0, t: photo, dashed: true}
+cache-update-strategies:
+  kind: plot
+  alt: Write-behind over 14 seconds. The count in the cache climbs steadily and is at 1,000 at second 10. The count in the database stays at 0 and then jumps to 1,000 in one write.
+  caption: 'Write-behind: 1,000 views become one write to the database. Until then, a crash of the cache loses the gap. The ten seconds are an example.'
+  x: [0, 14.5]
+  y: [0, 1500]
+  xlabel: seconds
+  ylabel: views counted
+  xticks: [0, 7, 10]
+  yticks: [0, 500, 1000]
+  marks:
+  - line:
+    - [0, 0]
+    - [14, 1400]
+    t: cache
+    at: [4.6, 740]
+  - line:
+    - [0, 0]
+    - [10, 0]
+    - [10, 1000]
+    - [14, 1000]
+    dashed: true
+    t: database
+    at: [12.2, 500]
+  - arrow:
+    - [7, 700]
+    - [7, 20]
+    mark: true
+    t: 700 lost|in a crash
+    at: [4.75, 190]
+sql-or-nosql:
+  kind: table
+  alt: A wide-column store with one row per device and the readings sorted by time. The row for device 7 holds 21, 22 and 24 degrees at 9:00, 9:20 and 9:40, side by side.
+  caption: '"The last hour of device 7" is one row, found by its key. "Which devices were above 30°?" has no key here, so it reads every row. Invented readings.'
+  head: [device, '9:00', '9:20', '9:40']
+  rows:
+  - ['3', 18°, 18°, 19°]
+  - ['7', 21°, 22°, 24°]
+  - ['9', 30°, 31°, 31°]
+  marks:
+  - [1, 1]
+  - [1, 2]
+  - [1, 3]
+federation-and-denormalisation:
+  kind: plot
+  alt: Database work for each write, plotted against the reads for each write. The join line starts at 2 ms and climbs by 20 ms per read. The copy line starts at 10 ms and climbs by 2 ms per read. They cross at about 0.4 reads.
+  caption: The copy costs more only left of the dot, below about one read for every two writes. Each read after that saves 18 ms.
+  x: [0, 3]
+  y: [0, 66]
+  xlabel: reads for each write
+  ylabel: ms of work
+  xticks: [0, 1, 2, 3]
+  yticks: [0, 20, 40, 60]
+  marks:
+  - line:
+    - [0, 2]
+    - [3, 62]
+    t: join each time
+    at: [1.42, 48]
+  - line:
+    - [0, 10]
+    - [3, 16]
+    t: keep a copy
+    at: [2.35, 7]
+  - dots:
+    - [0.4444, 10.89]
+    mark: true
+failover-patterns:
+  kind: plot
+  alt: A timeline of a takeover. The active server beats at seconds 0, 5 and 10 and then fails. The beats at 15, 20 and 25 are missing. The switch takes 20 more seconds, and the standby answers from second 45.
+  caption: Three missing beats take 15 seconds, the switch 20 more. So the service is down for about 35 seconds.
+  x: [0, 55]
+  y: [0, 10]
+  xlabel: seconds
+  xticks: [0, 10, 25, 45, 55]
+  marks:
+  - area:
+    - [10, 3]
+    - [45, 3]
+    - [45, 5]
+    - [10, 5]
+    mark: true
+    t: 'down: about 35 seconds'
+  - dots:
+    - [0, 8]
+    - [5, 8]
+    - [10, 8]
+  - text: heartbeats
+    at: [7, 9.5]
+  - dots:
+    - [15, 8]
+    - [20, 8]
+    - [25, 8]
+    hollow: true
+  - text: missing
+    at: [20, 9.5]
+  - arrow:
+    - [27, 8]
+    - [44.5, 8]
+  - text: switch
+    at: [36, 9.5]
+  - line:
+    - [0, 1.4]
+    - [10, 1.4]
+  - line:
+    - [45, 1.4]
+    - [55, 1.4]
+  - text: active
+    at: [5, 2.4]
+  - text: standby
+    at: [49.8, 2.4]
+consistency-choices:
+  kind: sequence
+  alt: Copy A sells the last room. The message to copy B is lost, because the network has failed. A guest asks copy B if a room is free. A CP copy answers with an error, an AP copy says one room is free, which is old.
+  caption: B cannot know that it is behind. It only knows that it cannot reach A. Refusing or answering anyway is the whole choice.
+  who: [Copy A, Copy B, Guest]
+  steps:
+  - {at: 0, note: sells the|last room}
+  - {a: 0, b: 1, t: 0 rooms left, lost: true}
+  - {a: 2, b: 1, t: 'a room free?'}
+  - {at: 1, note: 'CP: error, ask later|AP: yes, 1 room (old)', mark: true}
+message-queues:
+  kind: plot
+  alt: The length of a queue over one minute. With 100 jobs a second arriving and 80 done, it grows to 1,200. If the rush ends after 20 seconds, the queue peaks at 400 and is empty again at second 40.
+  caption: The workers do 80 jobs a second. After a rush of 100 for 20 seconds, 60 a second arrive and the queue drains. If the rush goes on, it only grows.
+  x: [0, 60]
+  y: [0, 1300]
+  xlabel: seconds
+  ylabel: jobs waiting
+  xticks: [0, 20, 40, 60]
+  yticks: [0, 400, 800, 1200]
+  marks:
+  - line:
+    - [0, 0]
+    - [60, 1200]
+    mark: true
+    t: 100 a second,|without end
+    at: [27, 1010]
+  - line:
+    - [20, 400]
+    - [40, 0]
+    - [60, 0]
+    t: a short rush
+    at: [45, 250]
+idempotent-operations:
+  kind: sequence
+  alt: An app sends the payment k1 of 50. The server books it, the balance is 50, but the answer is lost. The app sends k1 again. The server knows the key, books nothing, and answers paid. The balance is still 50.
+  caption: The app cannot tell a lost request from a lost answer, so it sends the same key again. The server knows `k1` and does not book it twice.
+  who: [App, Server]
+  steps:
+  - {a: 0, b: 1, t: 'pay k1, 50 euros'}
+  - {at: 1, note: 'k1 is new|balance: 50'}
+  - {a: 1, b: 0, t: paid, dashed: true, lost: true}
+  - {a: 0, b: 1, t: 'pay k1, 50 euros'}
+  - {at: 1, note: 'k1 is known|balance: still 50', mark: true}
+  - {a: 1, b: 0, t: paid, dashed: true}
+tcp-and-udp:
+  kind: cells
+  alt: Six packets are sent, one in each time slot, and packet 2 is lost. The UDP program gets 1, 3, 4, 5 and 6 on time and never gets 2. The TCP program gets 1, then nothing for three slots, then 2 to 5 together, then 6.
+  caption: TCP holds back 3 and 4 until 2 has been sent again, so nothing is missing, but it is late. UDP goes on without 2. The timing is an example.
+  rows:
+  - label: Sent, one packet in each time slot
+    cells: ['1', '2', '3', '4', '5', '6']
+    marks: [1]
+    note: Packet 2 is lost on the way.
+  - label: What the program gets with UDP
+    cells: ['1', '', '3', '4', '5', '6']
+    ghosts: [1]
+  - label: What the program gets with TCP
+    cells: ['1', '', '', '', 2 to 5, '6']
+    ghosts: [1, 2, 3]
+    marks: [4]
+rpc-and-rest:
+  kind: sequence
+  alt: An app calls the order service with POST /orders and waits 500 ms at most. The service uses 320 ms. It then calls the stock service with ReserveItem and passes on the 180 ms that are left.
+  caption: The public call is REST, the call between your own services is RPC. Both cross the network, so the rest of the deadline is passed on.
+  who: [App, Orders, Stock]
+  steps:
+  - {a: 0, b: 1, t: POST /orders|500 ms left}
+  - {at: 1, note: uses 320 ms}
+  - {a: 1, b: 2, t: ReserveItem|180 ms left, mark: true}
+  - {a: 2, b: 1, t: reserved, dashed: true}
+  - {a: 1, b: 0, t: order 17, dashed: true}
+api-contracts:
+  kind: cells
+  alt: A list 9, 8, 7, 6, 5. Page 1 shows 9 and 8. Then 10 is inserted in front. Skipping 2 and taking 2 now gives 8 and 7, so 8 appears a second time.
+  caption: The offset counts places, and the new 10 moved every row by one place. So the reader sees the 8 again.
+  rows:
+  - label: 'Page 1: skip 0, take 2'
+    cells: ['9', '8', '7', '6', '5']
+    marks: [0, 1]
+  - label: '10 arrives. Page 2: skip 2, take 2'
+    cells: ['10', '9', '8', '7', '6', '5']
+    marks: [2, 3]
+    index: [skip, skip, again, '', '', '']
+rate-limiting:
+  kind: plot
+  alt: Tokens in a bucket of size 2 with one new token a second. Two requests at second 0 empty it and a third is refused. At second 1 a token is back and is used. Then the level climbs to 2 at second 3 and stays there.
+  caption: The size, 2, is the largest burst. The slope, one token a second, is the long-term limit. A long pause saves up no more than 2.
+  x: [-0.35, 5]
+  y: [0, 2.6]
+  xlabel: seconds
+  ylabel: tokens in the bucket
+  xticks: [0, 1, 2, 3, 4, 5]
+  yticks: [0, 1, 2]
+  marks:
+  - line:
+    - [0, 2]
+    - [0, 2]
+    - [0, 1]
+    - [0, 1]
+    - [0, 0]
+    - [0, 0]
+    - [1, 1]
+    - [1, 0]
+    - [3, 2]
+    - [5, 2]
+  - dots:
+    - [0, 2]
+    - [0, 1]
+    - [1, 1]
+  - dots:
+    - [0, 0]
+    mark: true
+    t: 'third request: refused'
+    at: [2.95, 0.2]
+  - text: full
+    at: [4, 2.2]
+  - text: one passes
+    at: [1.05, 1.3]
+back-pressure:
+  kind: plot
+  alt: Waiting time against the length of the queue at 50 jobs a second. 100 jobs mean 2 seconds and 250 jobs mean 5 seconds. Beyond 250, the caller has given up before the job is done.
+  caption: At 50 jobs a second, job number 250 is done after 5 seconds. Whoever stands behind it has gone by then, so refuse them at once.
+  x: [0, 415]
+  y: [0, 9]
+  xlabel: jobs in the queue
+  ylabel: seconds of waiting
+  xticks: [0, 100, 250, 400]
+  yticks: [0, 2, 5, 8]
+  marks:
+  - area:
+    - [250, 0]
+    - [400, 0]
+    - [400, 8]
+    - [250, 5]
+    mark: true
+    t: callers|have gone
+    at: [325, 2.6]
+  - line:
+    - [0, 0]
+    - [400, 8]
+  - line:
+    - [0, 5]
+    - [250, 5]
+    dashed: true
+    t: callers give up
+    at: [95, 5.6]
+  - dots:
+    - [100, 2]
+service-security-basics:
+  kind: table
+  alt: A table of requests. Ana may read order 17, which is hers, and gets 404 for order 18. Ben gets 404 for 17 and may read 18. A visitor without a log-in is asked to log in for both.
+  caption: Authentication picks the row, authorisation picks the cell. Ana is logged in, and order 18 is still not hers to read.
+  head: ['Who asks?', 'order 17, of Ana', 'order 18, of Ben']
+  rows:
+  - [nobody known, log in first, log in first]
+  - [Ana, '200', '404']
+  - [Ben, '404', '200']
+  marks:
+  - [1, 2]
+service-level-objectives:
+  kind: plot
+  alt: The error budget of 43.2 minutes over 30 days. An outage of 10 minutes on day 6 leaves 33.2. One of 25 minutes on day 19 leaves 8.2 for the last 11 days.
+  caption: 99.9% over 30 days allows 43.2 minutes of outage. After two outages (invented here), 8.2 minutes are left, so risky changes should wait.
+  x: [0, 30]
+  y: [0, 50]
+  xlabel: day
+  ylabel: minutes of budget left
+  xticks: [0, 6, 19, 30]
+  yticks: [0, 20, 43.2]
+  marks:
+  - line:
+    - [0, 43.2]
+    - [6, 43.2]
+    - [6, 33.2]
+    - [19, 33.2]
+    - [19, 8.2]
+    - [30, 8.2]
+  - text: 10 min outage
+    at: [11.7, 38.5]
+  - text: 25 min|outage
+    at: [23.2, 24]
+  - dots:
+    - [30, 8.2]
+    mark: true
+    t: 8.2 left
+    at: [26, 13]
+design-walkthrough:
+  kind: graph
+  alt: The design of the link service. Browsers send 1,157 openings a second to a load balancer, which passes them to several servers. The servers ask the cache first and the table of links after a miss. Clicks go into a queue.
+  caption: The table could easily take 12 new links a second. The 1,157 openings are the reason for the cache. Clicks are counted later, from the queue.
+  height: 112
+  nodes:
+  - {id: b, x: 50, y: 7, t: Browsers}
+  - {id: l, x: 50, y: 37, t: Load balancer}
+  - {id: s, x: 50, y: 64, t: Servers}
+  - {id: q, x: 14, y: 98, t: Queue|of clicks}
+  - {id: c, x: 50, y: 98, t: Cache, mark: true}
+  - {id: t, x: 86, y: 98, t: Table|of links}
+  edges:
+  - {a: b, b: l, t: '1,157 openings a second'}
+  - {a: l, b: s}
+  - {a: s, b: q, dashed: true}
+  - {a: s, b: c, t: first}
+  - {a: s, b: t, t: after|a miss}

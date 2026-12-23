@@ -1,0 +1,260 @@
+software-complexity:
+  kind: graph
+  alt: Two systems of five modules. In the first, the yellow module has one link. In the second, all five are linked with each other by ten links, and the yellow module touches four others.
+  caption: 'Both systems have five modules. Change the yellow one: on the left you check one neighbour, on the right all four.'
+  height: 52
+  nodes:
+  - {id: h1, x: 22, y: 3, t: 4 links, shape: text}
+  - {id: h2, x: 76, y: 3, t: 10 links, shape: text}
+  - {id: a0, x: 22.0, y: 14.0, t: '', shape: circle, mark: true}
+  - {id: a1, x: 38.2, y: 25.7, t: '', shape: circle}
+  - {id: a2, x: 32.0, y: 44.8, t: '', shape: circle}
+  - {id: a3, x: 12.0, y: 44.8, t: '', shape: circle}
+  - {id: a4, x: 5.8, y: 25.7, t: '', shape: circle}
+  - {id: b0, x: 76.0, y: 14.0, t: '', shape: circle, mark: true}
+  - {id: b1, x: 92.2, y: 25.7, t: '', shape: circle}
+  - {id: b2, x: 86.0, y: 44.8, t: '', shape: circle}
+  - {id: b3, x: 66.0, y: 44.8, t: '', shape: circle}
+  - {id: b4, x: 59.8, y: 25.7, t: '', shape: circle}
+  edges:
+  - {a: a0, b: a1, plain: true}
+  - {a: a1, b: a2, plain: true}
+  - {a: a2, b: a3, plain: true}
+  - {a: a3, b: a4, plain: true}
+  - {a: b0, b: b1, plain: true}
+  - {a: b0, b: b2, plain: true}
+  - {a: b0, b: b3, plain: true}
+  - {a: b0, b: b4, plain: true}
+  - {a: b1, b: b2, plain: true}
+  - {a: b1, b: b3, plain: true}
+  - {a: b1, b: b4, plain: true}
+  - {a: b2, b: b3, plain: true}
+  - {a: b2, b: b4, plain: true}
+  - {a: b3, b: b4, plain: true}
+strategic-programming:
+  kind: plot
+  alt: Two curves of features against time. The tactical one rises fast and flattens. The strategic one rises steadily, a little slower at first, and passes the other after a while.
+  caption: A sketch, not a measurement. The tactical team slows down with each shortcut. The other pays a little all the time and keeps its pace.
+  x: [0, 20]
+  y: [0, 15]
+  xlabel: time
+  ylabel: features done
+  marks:
+  - line:
+    - [0.0, 0.0]
+    - [0.5, 0.4897]
+    - [1.0, 0.9595]
+    - [1.5, 1.41]
+    - [2.0, 1.8422]
+    - [2.5, 2.2568]
+    - [3.0, 2.6544]
+    - [3.5, 3.0358]
+    - [4.0, 3.4016]
+    - [4.5, 3.7525]
+    - [5.0, 4.0891]
+    - [5.5, 4.412]
+    - [6.0, 4.7216]
+    - [6.5, 5.0187]
+    - [7.0, 5.3036]
+    - [7.5, 5.5769]
+    - [8.0, 5.839]
+    - [8.5, 6.0904]
+    - [9.0, 6.3316]
+    - [9.5, 6.5629]
+    - [10.0, 6.7848]
+    - [10.5, 6.9977]
+    - [11.0, 7.2018]
+    - [11.5, 7.3976]
+    - [12.0, 7.5854]
+    - [12.5, 7.7656]
+    - [13.0, 7.9384]
+    - [13.5, 8.1042]
+    - [14.0, 8.2632]
+    - [14.5, 8.4157]
+    - [15.0, 8.5619]
+    - [15.5, 8.7023]
+    - [16.0, 8.8368]
+    - [16.5, 8.9659]
+    - [17.0, 9.0897]
+    - [17.5, 9.2085]
+    - [18.0, 9.3224]
+    - [18.5, 9.4317]
+    - [19.0, 9.5365]
+    - [19.5, 9.6371]
+    - [20.0, 9.7335]
+    t: tactical
+    at: [16, 7.4]
+  - line:
+    - [0, 0]
+    - [20, 14.4]
+    mark: true
+    t: strategic
+    at: [12, 12.2]
+  - dots:
+    - [8.37, 6.03]
+deep-modules:
+  kind: plot
+  alt: Two boxes. The deep module has a short top edge and is tall. The shallow module has a long top edge and is flat. The top edge stands for the interface, the area for what it does.
+  caption: The yellow edge is what you must learn. The box below it is what the module does for you.
+  x: [0, 100]
+  y: [-9, 72]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [8, 2]
+    - [32, 2]
+    - [32, 58]
+    - [8, 58]
+    t: disks,|folders,|caching
+    at: [20, 30]
+  - line:
+    - [8, 58]
+    - [32, 58]
+    mark: true
+  - area:
+    - [46, 48]
+    - [98, 48]
+    - [98, 58]
+    - [46, 58]
+  - line:
+    - [46, 58]
+    - [98, 58]
+    mark: true
+  - text: one line of code
+    at: [72, 52.5]
+  - text: 5 file calls
+    at: [20, 65]
+  - text: 60 buttons
+    at: [72, 65]
+  - text: deep
+    at: [20, -5]
+  - text: shallow
+    at: [72, 41]
+information-hiding:
+  kind: graph
+  alt: 'Before: read, change and write are three classes, and both read and write depend on the file format. After: one class, file, holds reading, writing and the format. Change depends only on that class.'
+  caption: A new format touches two classes on the left and one on the right. The right design keeps everything that knows the format in one class.
+  height: 66
+  nodes:
+  - {id: h1, x: 27, y: 3, t: split by time, shape: text}
+  - {id: h2, x: 82, y: 3, t: split by knowledge, shape: text}
+  - {id: r, x: 7.6, y: 20, t: read}
+  - {id: c, x: 27, y: 20, t: change}
+  - {id: w, x: 47, y: 20, t: write}
+  - {id: f, x: 27, y: 56, t: format, mark: true}
+  - {id: c2, x: 82, y: 20, t: change}
+  - {id: k, x: 82, y: 56, t: 'file|read, write,|format', mark: true}
+  edges:
+  - {a: r, b: f}
+  - {a: w, b: f}
+  - {a: c2, b: k}
+general-purpose-interfaces:
+  kind: table
+  alt: 'A table of three keys. With special methods each key needs its own: backspace, delete and cut. With the general interface all three call delete with a start and an end.'
+  caption: The cursor is at 5, the selection runs from 2 to 9. On the right one method serves all three keys, and the text class knows no keys.
+  head: [Key, Special, General]
+  rows:
+  - [Erase left, '`backspace(5)`', '`delete(4, 5)`']
+  - [Erase right, '`delete(5)`', '`delete(5, 6)`']
+  - [Cut, '`cut(2, 9)`', '`delete(2, 9)`']
+  marks:
+  - [0, 2]
+  - [1, 2]
+layers-of-abstraction:
+  kind: graph
+  alt: 'Before: a form calls shop.save, which only calls store.save. After: the form calls store.save directly.'
+  caption: '`shop.save` hands the same call on and adds nothing. Without it there is one name less to learn and nothing is lost.'
+  height: 84
+  nodes:
+  - {id: h1, x: 24, y: 3, t: before, shape: text}
+  - {id: h2, x: 76, y: 3, t: after, shape: text}
+  - {id: f, x: 24, y: 17, t: form}
+  - {id: p, x: 24, y: 46, t: shop.save(x), mark: true}
+  - {id: s, x: 24, y: 76, t: store.save(x)}
+  - {id: f2, x: 76, y: 17, t: form}
+  - {id: s2, x: 76, y: 76, t: store.save(x)}
+  edges:
+  - {a: f, b: p, t: save x}
+  - {a: p, b: s, t: save x}
+  - {a: f2, b: s2, t: save x}
+pulling-complexity-down:
+  kind: graph
+  alt: 'Before: three callers each pass their own waiting time to a module: 3, 30 and 1 seconds. After: the callers pass nothing, and the module measures the network and picks the time.'
+  caption: On the left three people guess a number. On the right the module, which can measure the network, works it out once.
+  height: 72
+  nodes:
+  - {id: h1, x: 22, y: 3, t: a setting, shape: text}
+  - {id: h2, x: 78, y: 3, t: no setting, shape: text}
+  - {id: a0, x: 6, y: 19, t: A|3 s}
+  - {id: a1, x: 22, y: 19, t: B|30 s}
+  - {id: a2, x: 38, y: 19, t: C|1 s}
+  - {id: b0, x: 62, y: 19, t: A}
+  - {id: b1, x: 78, y: 19, t: B}
+  - {id: b2, x: 94, y: 19, t: C}
+  - {id: m, x: 22, y: 62, t: fetch|waits as told}
+  - {id: n, x: 78, y: 62, t: fetch|measures, mark: true}
+  edges:
+  - {a: a0, b: m}
+  - {a: a1, b: m}
+  - {a: a2, b: m}
+  - {a: b0, b: n}
+  - {a: b1, b: n}
+  - {a: b2, b: n}
+defining-errors-away:
+  kind: table
+  alt: A table with two meanings of remove. If the file is there, both meanings end with no file. If it is missing, Delete this file gives an error, while Make sure it is gone is content.
+  caption: Only the meaning of `remove` has changed. The yellow case and the code for it in each caller are gone on the right.
+  head: [The file is, '"Delete this file"', '"Make sure it is gone"']
+  rows:
+  - [there, done, done]
+  - [missing, 'error, each caller must handle it', done]
+  marks:
+  - [1, 1]
+useful-comments:
+  kind: table
+  alt: A table of three comments for the line wait(250). Wait for 250 repeats the code. In milliseconds gives the unit. The printer needs time to wake up gives the reason.
+  caption: All three stand beside the same line, `wait(250)`. Cover the code and ask what each one tells you that it did not.
+  head: [Comment, What it adds]
+  rows:
+  - [wait for 250, nothing]
+  - [in milliseconds, the unit]
+  - [the printer needs time to wake up, the reason]
+  marks:
+  - [2, 1]
+precise-names:
+  kind: cells
+  alt: A file of four blocks, A to D, numbered 0 to 3. On a disk of eight blocks they lie scattered. Block 2 of the file is C. Block 2 on the disk belongs to another file.
+  caption: '"Read block 2": in the file that is C, on the disk it is a piece of another file. `file_block` and `disk_block` leave no doubt.'
+  rows:
+  - label: The file, by `file_block`
+    cells: [A, B, C, D]
+    marks: [2]
+    index: true
+  - label: The disk, by `disk_block`
+    cells: [D, '', x, A, C, '', B, '']
+    marks: [2]
+    index: true
+    note: x belongs to another file
+design-it-twice:
+  kind: table
+  alt: 'A table of calls needed. To delete 3 lines of 40 characters: 3 calls with lines, 120 with characters, 1 with ranges. To delete half a line of 20 characters: 2, 20 and 1.'
+  caption: Calls that the user of a text class must make. Each of the first two sketches is weak somewhere, and that points to the third.
+  head: [Task, Lines, Characters, Ranges]
+  rows:
+  - [delete 3 lines of 40, '3', '120', '1']
+  - [delete half a line, '2', '20', '1']
+  marks:
+  - [0, 3]
+  - [1, 3]
+obvious-code:
+  kind: table
+  alt: A table of three calls that look alike. users.find and orders.find return None for a missing id, as you would guess. prices.find raises an error instead.
+  caption: After two calls you stop looking things up and guess. The third breaks the pattern, so a good guess becomes a bug.
+  head: ['Call, id missing', You guess, It does]
+  rows:
+  - ['`users.find(7)`', '`None`', '`None`']
+  - ['`orders.find(7)`', '`None`', '`None`']
+  - ['`prices.find(7)`', '`None`', raises an error]
+  marks:
+  - [2, 2]

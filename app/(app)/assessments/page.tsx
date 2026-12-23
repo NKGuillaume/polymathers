@@ -28,7 +28,7 @@ export default async function AssessmentsPage() {
   const latest = new Set<string>(); // a lesson's page shows its latest result only, so older ones are not links
 
   return (
-    <div className="max-w-(--measure) px-4 py-12 md:px-12">
+    <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
       <h1 className="text-lesson-title-sm md:text-lesson-title">Assessments</h1>
       <p className="mt-3 text-text-2">Every recall and review you have taken{rows.length === SHOWN ? `, latest ${SHOWN}` : ""}. They show what to practise next. None of them is a grade.</p>
       {rows.length === 0 ? (

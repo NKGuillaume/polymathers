@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { redirect } from "next/navigation";
 import type { QuestionView } from "@/components/assess/QuestionForm";
 import { questionView } from "@/components/assess/screens";
-import { Prose } from "@/components/lesson/Reading";
+import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
 import { dueConcepts, start, turn, type Assessment, type Question } from "@/lib/assess/session";
 import { isTask, readAnswer, type TaskData } from "@/lib/content/task";

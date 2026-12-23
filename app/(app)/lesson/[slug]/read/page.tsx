@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { enroll } from "@/app/(app)/pathways/[slug]/actions";
 import { LessonLayout } from "@/components/lesson/LessonLayout";
 import { Reading } from "@/components/lesson/Reading";
 import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
 import type { TutorStart } from "@/components/lesson/TutorPanel";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import type { Level } from "@/lib/content/schema";
 import { explanationLevel, type ConceptState } from "@/lib/pks/level";
@@ -27,7 +29,7 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
   const found = await visibleLesson(supabase, user.id, slug);
   if (!found) notFound();
   const { lesson, pathway } = found;
-  const [sourceRes, countRes, progressRes, profileRes, usageRes, stateRes] = await Promise.all([
+  const [sourceRes, countRes, progressRes, profileRes, usageRes, stateRes, enrolRes] = await Promise.all([
     pathway.source_id
       ? learn.from("sources").select("title, authors, license, url, attribution, ai_allowed").eq("id", pathway.source_id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
@@ -36,7 +38,10 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
     learn.from("profiles").select("verified_human, timezone").eq("user_id", user.id).maybeSingle(),
     learn.from("ai_usage").select("day, tutor_calls").eq("user_id", user.id).order("day", { ascending: false }).limit(1).maybeSingle(),
     learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id),
+    learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", pathway.id).maybeSingle(),
   ]);
+  if (enrolRes.error) throw new Error(`enrolment lookup failed: ${enrolRes.error.message}`);
+  const enrolled = !!enrolRes.data;
   if (sourceRes.error) throw new Error(`source lookup failed: ${sourceRes.error.message}`);
   if (countRes.error) throw new Error(`lesson count failed: ${countRes.error.message}`);
   if (progressRes.error) throw new Error(`progress lookup failed: ${progressRes.error.message}`);
@@ -68,8 +73,9 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
       title={lesson.title}
       number={number}
       meta={`${pathway.title}, lesson ${lesson.position} of ${countRes.count ?? lesson.position}`}
-      backHref={`/lesson/${lesson.slug}`}
-      backLabel="Back to the lesson"
+      // the step-by-step lesson sends a learner who has not started the pathway back here
+      backHref={enrolled ? `/lesson/${lesson.slug}` : `/pathways/${pathway.slug}`}
+      backLabel={enrolled ? "Back to the lesson" : "Back to the pathway"}
       objectives={lesson.objectives ?? []}
       sections={sections.map(({ key, title, locator }) => ({ key, title, locator }))}
       reachedKey={progressRes.data?.section_reached ?? null}
@@ -82,11 +88,15 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
         </p>
       )}
       <Reading sections={sections} levels={levels} />
-      <p className="mt-12 border-t-2 border-text pt-6">
-        <Link href={`/lesson/${lesson.slug}`} className={`${BUTTON} ${PRIMARY}`}>
+      <div className="mt-12 border-t-2 border-text pt-6">
+        {enrolled ? <Link href={`/lesson/${lesson.slug}`} className={`${BUTTON} ${PRIMARY}`}>
           {finished ? "Do the lesson again" : "Do the lesson step by step"}
-        </Link>
-      </p>
+        </Link> : (
+          <form action={enroll.bind(null, pathway.slug, lesson.slug)}>
+            <SubmitButton>Do the lesson step by step</SubmitButton>
+          </form>
+        )}
+      </div>
       {source && <SourceFooter source={source} />}
     </LessonLayout>
   );

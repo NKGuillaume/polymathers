@@ -5,4 +5,5 @@ objectives:
 - Use stacks, queues, hash tables, trees and heaps in short programs
 - Sort data and search a graph, and say what each costs
 - Tell when a greedy choice is safe and when to store partial results
+- Search every possibility once, and give up early on dead ends
 source: polymathers-data-structures-and-algorithms

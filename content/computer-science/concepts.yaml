@@ -224,87 +224,6 @@
   prereqs:
   - dom-manipulation
   - cookies-and-sessions
-- slug: contiguous-arrays
-  name: Arrays
-  definition: Items stored side by side in memory. Jumping to a position is instant, but inserting near the front
-    moves everything behind it.
-  prereqs:
-  - lists-and-aliasing
-  - big-o
-- slug: linked-lists
-  name: Linked lists
-  definition: A chain of nodes, each holding a value and a reference to the next. Joining a node is cheap once you
-    are there, but getting there means walking.
-  prereqs:
-  - contiguous-arrays
-- slug: stacks
-  name: Stacks
-  definition: A structure where the last item in is the first one out. You only touch the top.
-  prereqs:
-  - contiguous-arrays
-  - call-stack
-- slug: queues
-  name: Queues
-  definition: A structure where the first item in is the first one out. You add at one end and take from the other.
-  prereqs:
-  - stacks
-  - linked-lists
-- slug: hash-tables
-  name: Hash tables
-  definition: A table that computes from the key where to look, so that a lookup does not have to search all the
-    entries.
-  prereqs:
-  - dictionaries
-  - contiguous-arrays
-- slug: hash-collisions
-  name: Collisions and resizing
-  definition: Two keys can land in the same slot. A table handles this by keeping both and by growing before it
-    gets too full.
-  prereqs:
-  - hash-tables
-  - linked-lists
-- slug: binary-search-trees
-  name: Binary search trees
-  definition: A tree where smaller keys go left and larger keys go right, so each step down can rule out a whole
-    branch.
-  prereqs:
-  - binary-search
-  - linked-lists
-  - base-case
-- slug: heaps
-  name: Heaps and priority queues
-  definition: A tree kept in an array where no parent is larger than its children, so the smallest item is always
-    at the top.
-  prereqs:
-  - binary-search-trees
-  - queues
-- slug: merge-sort
-  name: Merge sort
-  definition: Split the data in half, sort each half the same way, and merge the two sorted halves.
-  prereqs:
-  - base-case
-  - big-o
-- slug: breadth-first-search
-  name: Graphs and breadth-first search
-  definition: A graph is a set of points with links. Breadth-first search visits the points nearest the start first,
-    and never visits one twice.
-  prereqs:
-  - queues
-  - hash-tables
-- slug: greedy-algorithms
-  name: Greedy algorithms
-  definition: Taking the choice that looks best now and never going back. Fast, but only right for problems with
-    a suitable structure.
-  prereqs:
-  - merge-sort
-- slug: dynamic-programming
-  name: Dynamic programming
-  definition: Solving each smaller problem once, storing its answer, and building the full answer from the stored
-    ones.
-  prereqs:
-  - greedy-algorithms
-  - base-case
-  - dictionaries
 - slug: codes-from-bits
   name: Codes made of bits
   definition: A bit is a choice between two values. A code is an agreement on what each pattern of bits stands for.
@@ -530,3 +449,103 @@
     it.
   prereqs:
   - human-machine-teams
+- slug: contiguous-arrays
+  name: Arrays
+  definition: Items stored side by side in memory. Jumping to a position is instant, but inserting near the front
+    moves everything behind it.
+  prereqs:
+  - lists-and-aliasing
+  - big-o
+- slug: linked-lists
+  name: Linked lists
+  definition: A chain of nodes, each holding a value and a reference to the next. Joining a node is cheap once you
+    are there, but getting there means walking.
+  prereqs:
+  - contiguous-arrays
+- slug: stacks
+  name: Stacks
+  definition: A structure where the last item in is the first one out. You only touch the top.
+  prereqs:
+  - contiguous-arrays
+  - call-stack
+- slug: queues
+  name: Queues
+  definition: A structure where the first item in is the first one out. You add at one end and take from the other.
+  prereqs:
+  - stacks
+  - linked-lists
+- slug: hash-tables
+  name: Hash tables
+  definition: A table that computes from the key where to look, so that a lookup does not have to search all the
+    entries.
+  prereqs:
+  - dictionaries
+  - contiguous-arrays
+- slug: hash-collisions
+  name: Collisions and resizing
+  definition: Two keys can land in the same slot. A table handles this by keeping both and by growing before it
+    gets too full.
+  prereqs:
+  - hash-tables
+  - linked-lists
+- slug: binary-search-trees
+  name: Binary search trees
+  definition: A tree where smaller keys go left and larger keys go right, so each step down can rule out a whole
+    branch.
+  prereqs:
+  - binary-search
+  - linked-lists
+  - base-case
+- slug: heaps
+  name: Heaps and priority queues
+  definition: A tree kept in an array where no parent is larger than its children, so the smallest item is always
+    at the top.
+  prereqs:
+  - binary-search-trees
+  - queues
+- slug: merge-sort
+  name: Merge sort
+  definition: Split the data in half, sort each half the same way, and merge the two sorted halves.
+  prereqs:
+  - base-case
+  - big-o
+- slug: breadth-first-search
+  name: Graphs and breadth-first search
+  definition: A graph is a set of points with links. Breadth-first search visits the points nearest the start first,
+    and never visits one twice.
+  prereqs:
+  - queues
+  - hash-tables
+- slug: greedy-algorithms
+  name: Greedy algorithms
+  definition: Taking the choice that looks best now and never going back. Fast, but only right for problems with
+    a suitable structure.
+  prereqs:
+  - merge-sort
+- slug: dynamic-programming
+  name: Dynamic programming
+  definition: Solving each smaller problem once, storing its answer, and building the full answer from the stored
+    ones.
+  prereqs:
+  - greedy-algorithms
+  - base-case
+  - dictionaries
+- slug: bit-masks
+  name: Bit masks
+  definition: A number used as a stencil, to read or change chosen bits of another number.
+  prereqs:
+  - binary-place-value
+- slug: generating-permutations
+  name: Generating all orders
+  definition: Stepping through every order of some items, each exactly once, by a rule that turns one order into
+    the next.
+  prereqs:
+  - contiguous-arrays
+  - big-o
+- slug: backtracking-search
+  name: Backtracking
+  definition: Building a solution piece by piece, and stepping back as soon as the part you have cannot be completed.
+  prereqs:
+  - base-case
+  - call-stack
+  - generating-permutations

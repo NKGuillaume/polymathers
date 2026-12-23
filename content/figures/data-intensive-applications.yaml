@@ -1,0 +1,274 @@
+reliability:
+  kind: graph
+  height: 84
+  alt: Users reach two web servers. One server has crashed, the other answers. Both servers depend on a single database, which has no spare and is highlighted.
+  caption: A dead server has a spare, so nobody notices. The database has none, so its fault would stop everything.
+  nodes:
+    - { id: u, x: 50, y: 7, t: Users }
+    - { id: a, x: 20, y: 40, t: "Server 1|crashed", ghost: true }
+    - { id: b, x: 80, y: 40, t: "Server 2|answers" }
+    - { id: d, x: 50, y: 76, t: The only database, mark: true }
+  edges:
+    - { a: u, b: a, dashed: true }
+    - { a: u, b: b }
+    - { a: a, b: d, dashed: true }
+    - { a: b, b: d }
+tail-latency:
+  kind: plot
+  alt: Ten people sorted by waiting time. Nine dots lie at 1 minute and the last at 41 minutes. A dashed line for the average lies at 5 minutes, where there is no dot.
+  caption: Nine wait 1 minute and one waits 41. The average, 5 minutes, describes nobody, and it hides the long wait.
+  x: [0, 11]
+  y: [0, 45]
+  xlabel: "people, quickest first"
+  ylabel: minutes
+  xticks: [1, 5, 10]
+  yticks: [0, 20, 40]
+  marks:
+    - { line: [[0, 5], [11, 5]], dashed: true, t: "average 5", at: [3, 9.5] }
+    - { dots: [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [9, 1]] }
+    - { dots: [[10, 41]], mark: true, t: "the tail: 41", at: [7.6, 41] }
+relational-and-document-models:
+  kind: graph
+  height: 80
+  alt: On the left a document, the CV of Ana, holds its own job and school. On the right, in the relational model, Ana and Ben are separate records that both point to one school record.
+  caption: A document holds its whole tree, ready to load. Related records share one school, so asking who went there is easy.
+  nodes:
+    - { id: dt, x: 21, y: 5, t: Document, shape: text }
+    - { id: cv, x: 21, y: 28, t: CV of Ana }
+    - { id: j, x: 9, y: 66, t: "job:|nurse" }
+    - { id: s, x: 34, y: 66, t: "school:|Ulm" }
+    - { id: rt, x: 77, y: 5, t: Relational, shape: text }
+    - { id: a, x: 64, y: 28, t: Ana }
+    - { id: b, x: 91, y: 28, t: Ben }
+    - { id: u, x: 77, y: 66, t: "School 3:|Ulm", mark: true }
+  edges:
+    - { a: cv, b: j }
+    - { a: cv, b: s }
+    - { a: a, b: u }
+    - { a: b, b: u }
+normalisation:
+  kind: cells
+  alt: Five notebooks each hold a copy of an address. After the move four say 9 Elm Road and one still says 2 Oak Street. Below, five notebooks only refer to entry 7, and the address is stored once.
+  caption: With five copies, one missed update leaves two answers. With one entry, there is only one place to change.
+  rows:
+    - { label: Copied into five notebooks, cells: [9 Elm Rd, 9 Elm Rd, 9 Elm Rd, 2 Oak St, 9 Elm Rd], marks: [3], note: "which address is right?" }
+    - { label: Five notebooks with a reference, cells: [see 7, see 7, see 7, see 7, see 7] }
+    - { label: The address book, cells: ["7", 9 Elm Rd], note: written once }
+log-structured-storage:
+  kind: cells
+  alt: Three places are searched from top to bottom. The table in memory holds mew 3. The newest file holds mew 2 and purr 7. The older file holds mew 1, owl 4 and purr 5. After merging the two files, mew 2, owl 4 and purr 7 remain.
+  caption: A read of `mew` starts at the top and stops at the first match, 3. Merging drops the outdated values (dashed).
+  rows:
+    - { label: "In memory, sorted", cells: [mew 3], marks: [0] }
+    - { label: Newest file, cells: [mew 2, purr 7] }
+    - { label: Older file, cells: [mew 1, owl 4, purr 5], ghosts: [0, 2] }
+    - { label: "The two files, merged", cells: [mew 2, owl 4, purr 7] }
+b-tree-indexes:
+  kind: graph
+  height: 66
+  alt: A tree of pages. The top page holds the keys 20 and 40 and points to three pages below. The search for 27 goes to the middle page with 21 and 27. The other two pages are not read.
+  caption: "Looking for 27: it lies between 20 and 40, so one of the three pages below is read and the others are skipped."
+  nodes:
+    - { id: r, x: 50, y: 8, t: "20 · 40" }
+    - { id: a, x: 14, y: 56, t: "5 · 12", ghost: true }
+    - { id: b, x: 50, y: 56, t: "21 · 27", mark: true }
+    - { id: c, x: 86, y: 56, t: "44 · 58", ghost: true }
+  edges:
+    - { a: r, b: a, t: "below|20", dashed: true }
+    - { a: r, b: b }
+    - { a: r, b: c, t: "above|40", dashed: true }
+graph-data-models:
+  kind: graph
+  height: 92
+  alt: A family graph. Edda is a parent of Karl and Lena, Karl of Pia, and Pia of Tom. Tom is reached after three steps from Edda.
+  caption: Follow PARENT_OF until no arrow is left. How many steps that takes is known only at the end.
+  nodes:
+    - { id: e, x: 40, y: 6, t: Edda }
+    - { id: k, x: 22, y: 33, t: Karl }
+    - { id: l, x: 58, y: 33, t: Lena }
+    - { id: p, x: 22, y: 60, t: Pia }
+    - { id: t, x: 22, y: 86, t: Tom, mark: true }
+    - { id: s1, x: 88, y: 33, t: 1 step, shape: text }
+    - { id: s2, x: 88, y: 60, t: 2 steps, shape: text }
+    - { id: s3, x: 88, y: 86, t: 3 steps, shape: text }
+  edges:
+    - { a: e, b: k }
+    - { a: e, b: l }
+    - { a: k, b: p }
+    - { a: p, b: t }
+column-oriented-storage:
+  kind: cells
+  alt: The same three pupils stored in two ways. Row by row, the shoe sizes 37, 42 and 39 are spread among names and countries. Column by column, the three sizes stand side by side.
+  caption: "Adding up shoe sizes: stored by row, the sizes are spread over all nine cells. Stored by column, you read three cells side by side."
+  rows:
+    - { label: Stored row by row, cells: [Al, "37", DE, Bo, "42", FR, Cy, "39", IT], marks: [1, 4, 7] }
+    - { label: Stored column by column, cells: [Al, Bo, Cy, "37", "42", "39", DE, FR, IT], marks: [3, 4, 5] }
+data-encoding:
+  kind: cells
+  alt: The record Ada, 36 in two encodings. JSON takes 26 bytes and contains the words name and age. Protocol Buffers takes 7 bytes, where field numbers 1 and 2 stand in place of the names.
+  caption: JSON carries the field names in every record. With a shared schema, a number is enough to say which field comes next.
+  rows:
+    - { label: "JSON: 26 bytes, with quotes and spaces", cells: ['"name"', '"Ada"', '"age"', "36"], marks: [0, 2] }
+    - { label: "Protocol Buffers: 7 bytes", cells: ["0A", "03", "41", "64", "61", "10", "24"], marks: [0, 5], index: [field 1, 3 long, A, d, a, field 2, "36"] }
+schema-evolution:
+  kind: cells
+  alt: Two records with numbered fields. Old code reads a new record with fields 1, 2 and 3 and skips field 3. New code reads an old record with fields 1 and 2 and fills field 3 with a default.
+  caption: While servers are updated one by one, records cross in both directions. The field numbers tell each side what to skip or fill in.
+  rows:
+    - { label: "New record, read by old code", cells: [Ada, "36", 555 0199], ghosts: [2], index: [field 1, field 2, field 3], note: Field 3 is unknown here. Skip it. }
+    - { label: "Old record, read by new code", cells: [Ben, "41", none], marks: [2], index: [field 1, field 2, field 3], note: Field 3 is missing. Use the default. }
+leader-replication:
+  kind: cells
+  alt: Three logs. The leader has writes 1 to 5. The synchronous follower also has 1 to 5. The asynchronous follower has only 1 to 3, and writes 4 and 5 have not arrived.
+  caption: All copies apply the same log in the same order. If the leader dies now, only follower A can take over without a loss.
+  rows:
+    - { label: The leader's log, cells: ["1", "2", "3", "4", "5"] }
+    - { label: "Follower A, synchronous", cells: ["1", "2", "3", "4", "5"], marks: [3, 4], note: the leader waited for it }
+    - { label: "Follower B, asynchronous", cells: ["1", "2", "3", "4", "5"], ghosts: [3, 4], note: 4 and 5 are still on their way }
+replication-lag:
+  kind: sequence
+  alt: Sequence between you, the leader and a follower. You post a comment to the leader, which says saved. You read from the follower, which has no comment yet. Only then does the copy reach the follower.
+  caption: You wrote to one copy and read from another that did not have the new comment yet.
+  who: [You, Leader, Follower]
+  steps:
+    - { a: 0, b: 1, t: post }
+    - { a: 1, b: 0, t: saved, dashed: true }
+    - { a: 0, b: 2, t: reload the page }
+    - { a: 2, b: 0, t: no comment, dashed: true, mark: true }
+    - { a: 1, b: 2, t: "the copy,|too late" }
+write-conflicts:
+  kind: graph
+  height: 84
+  alt: One entry, tent, is changed on two phones at the same time. Phone A makes it big tent, phone B makes it two tents. Both changes meet when the phones are online again, and it is open which one counts.
+  caption: Both changes start from "tent", and neither knew of the other. No clock can say which one is right.
+  nodes:
+    - { id: o, x: 50, y: 6, t: tent }
+    - { id: a, x: 18, y: 42, t: big tent }
+    - { id: b, x: 82, y: 42, t: two tents }
+    - { id: c, x: 50, y: 76, t: "conflict", mark: true }
+  edges:
+    - { a: o, b: a, t: "phone A,|offline" }
+    - { a: o, b: b, t: "phone B,|offline" }
+    - { a: a, b: c, t: online }
+    - { a: b, b: c, t: online }
+quorum-reads-and-writes:
+  kind: cells
+  alt: Five copies. A write of version 2 reached copies 1, 2 and 3, while copies 4 and 5 still have version 1. A read asks copies 3, 4 and 5. Copy 3 is in both groups and returns version 2.
+  caption: Three written plus three read is more than five, so one copy must be in both groups. That copy returns the new version.
+  rows:
+    - { label: "A write is confirmed by 1, 2 and 3", cells: [v2, v2, v2, v1, v1], index: [copy 1, copy 2, copy 3, copy 4, copy 5] }
+    - { label: "A read asks 3, 4 and 5", cells: ["", "", v2, v1, v1], ghosts: [0, 1], marks: [2], index: [copy 1, copy 2, copy 3, copy 4, copy 5], note: "the highest version wins: v2" }
+partitioning:
+  kind: cells
+  alt: Nine keys A to I on three machines. Split by range, D, E and F are all on machine 2. Split by hash, D is on machine 1, E on machine 3 and F on machine 2.
+  caption: "Reading D to F: with ranges one machine has it all. With a hash the load is even, but all three machines must answer."
+  rows:
+    - { label: "By key range: the machine of each key", cells: ["1", "1", "1", "2", "2", "2", "3", "3", "3"], marks: [3, 4, 5], index: [A, B, C, D, E, F, G, H, I] }
+    - { label: "By hash: the machine of each key", cells: ["2", "3", "1", "1", "3", "2", "3", "1", "2"], marks: [3, 4, 5], index: [A, B, C, D, E, F, G, H, I] }
+hot-spots:
+  kind: bars
+  alt: Bar chart of new writes per minute on four partitions that are split by day. The partitions for Monday, Tuesday and Wednesday get none. The partition for today gets all 12,000.
+  caption: "Split by time, every new event goes to the machine for today. The other three have nothing to do."
+  bars:
+    - { t: "Machine 1, Monday", v: 0, s: 0 writes a minute }
+    - { t: "Machine 2, Tuesday", v: 0, s: "0" }
+    - { t: "Machine 3, Wednesday", v: 0, s: "0" }
+    - { t: "Machine 4, today", v: 12000, s: "12,000", mark: true }
+atomic-transactions:
+  kind: table
+  alt: A table of balances while 100 euros move. Before, savings 500 and current 200, together 700. After the first write 400 and 200, together 600. After the second write 400 and 300, together 700.
+  caption: In the middle, 100 euros exist nowhere. If the power fails there, the database goes back to the first line.
+  head: [Moment, Savings, Current, Total]
+  rows:
+    - [Before, "500", "200", "700"]
+    - [After one write, "400", "200", "600"]
+    - [After both, "400", "300", "700"]
+  marks: [[1, 3]]
+isolation-levels:
+  kind: sequence
+  alt: A report reads that 5 seats are free. Then a booking sets the number to 4 and commits. The report reads again. With read committed it gets 4, with snapshot isolation it still gets 5.
+  caption: The same question, asked twice in one transaction. A snapshot keeps the answer steady, a weaker level lets it change.
+  who: [Report, Database, Booking]
+  steps:
+    - { a: 0, b: 1, t: "free seats?" }
+    - { a: 1, b: 0, t: "5", dashed: true }
+    - { a: 2, b: 1, t: "set to 4,|commit" }
+    - { a: 0, b: 1, t: "free seats?" }
+    - { at: 0, note: "read committed: 4|snapshot: still 5", mark: true }
+partial-failure:
+  kind: sequence
+  alt: Two cases between you and a hotel. In the first the request is lost and no room is booked. In the second the room is booked but the answer is lost. In both cases you only see that no answer comes.
+  caption: One time no room is booked, the other time it is. From your side the two look exactly the same.
+  who: [You, Hotel]
+  steps:
+    - { a: 0, b: 1, t: book a room, lost: true }
+    - { at: 0, note: no answer, mark: true }
+    - { a: 0, b: 1, t: book a room }
+    - { at: 1, note: room booked }
+    - { a: 1, b: 0, t: done, dashed: true, lost: true }
+    - { at: 0, note: no answer, mark: true }
+consensus:
+  kind: sequence
+  alt: Three nodes. Node A asks B and C for their vote. The message to C is lost. B says yes. With its own vote, A has 2 of 3 votes and becomes the leader.
+  caption: A does not need everybody. With its own vote and one more it has a majority, and no other node can get one too.
+  who: [Node B, Node A, Node C]
+  steps:
+    - { a: 1, b: 0, t: "vote for me?" }
+    - { a: 1, b: 2, t: "vote for me?", lost: true }
+    - { a: 0, b: 1, t: "yes", dashed: true }
+    - { at: 1, note: "2 of 3 votes:|A is the leader", mark: true }
+unreliable-clocks:
+  kind: plot
+  alt: The error of a computer clock over two days. It grows steadily to 4.3 seconds in 24 hours. Then the network time corrects it and it drops to zero at once, before it grows again.
+  caption: An error of 50 millionths grows to 4.3 seconds a day. When NTP corrects it, the time of day jumps backwards.
+  x: [0, 48]
+  y: [0, 5]
+  xlabel: hours
+  ylabel: seconds ahead of the true time
+  xticks: [0, 12, 24, 36, 48]
+  yticks: [0, 2, 4]
+  marks:
+    - { line: [[0, 0], [24, 4.32]] }
+    - { line: [[24, 0], [48, 4.32]] }
+    - { arrow: [[24, 4.32], [24, 0.1]], mark: true, t: "NTP sets|it back", at: [30.5, 3.5] }
+linearizability:
+  kind: plot
+  axes: false
+  alt: A timeline with three operations. A write of new lasts from 1 to 6. A first read inside this time returns new. A second read that starts after the first has ended must also return new.
+  caption: The write takes effect at one moment (the dot). Once a read has returned the new value, every later read must too.
+  x: [0, 10]
+  y: [0, 10]
+  marks:
+    - { line: [[4, 0.9], [4, 9.6]], dashed: true }
+    - { line: [[1, 8], [7, 8]], t: write "new", at: [2.3, 9] }
+    - { dots: [[4, 8]], mark: true }
+    - { line: [[4.6, 5], [6.2, 5]], t: "read 1: new", at: [5.8, 6] }
+    - { line: [[7.4, 2.3], [9.3, 2.3]], t: "read 2: new", at: [8.2, 3.3] }
+    - { text: "still old", at: [2.6, 2.3] }
+    - { arrow: [[0.3, 0.5], [9.8, 0.5]], t: time, at: [1, 1.2] }
+batch-processing:
+  kind: graph
+  height: 92
+  alt: A word count. File 1 contains red and blue, file 2 contains red twice. Each word is sent as a pair to the group for that word. The groups are added up to red 3 and blue 1.
+  caption: All pairs with the same word travel to the same place. Then each word can be added up on its own.
+  nodes:
+    - { id: a, x: 24, y: 7, t: "File 1:|red blue" }
+    - { id: b, x: 76, y: 7, t: "File 2:|red red" }
+    - { id: r, x: 76, y: 52, t: "red: 1, 1, 1", mark: true }
+    - { id: l, x: 24, y: 52, t: "blue: 1" }
+    - { id: r3, x: 76, y: 85, t: red 3 }
+    - { id: l1, x: 24, y: 85, t: blue 1 }
+  edges:
+    - { a: a, b: l, t: "(blue, 1)" }
+    - { a: a, b: r, t: "(red, 1)" }
+    - { a: b, b: r, t: "(red, 1)|twice" }
+    - { a: r, b: r3, t: add }
+    - { a: l, b: l1, t: add }
+event-streams:
+  kind: cells
+  alt: One log of six events, numbered 0 to 5. The fraud check has read up to offset 4, the search index only up to offset 1. The events that each has not read yet are dashed, and nothing is deleted.
+  caption: Each consumer keeps only its own place in the log. Reading removes nothing, so a slow one holds nobody up.
+  rows:
+    - { label: The log, cells: [buy, click, buy, view, click, buy], index: true }
+    - { label: "Fraud check, offset 4", cells: ["0", "1", "2", "3", "4", "5"], marks: [4], ghosts: [5] }
+    - { label: "Search index, offset 1", cells: ["0", "1", "2", "3", "4", "5"], marks: [1], ghosts: [2, 3, 4, 5] }

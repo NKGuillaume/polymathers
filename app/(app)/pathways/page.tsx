@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { RowLink } from "@/components/ui/Pending";
+import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
+import { PathwayList } from "./PathwayList";
 
 export const metadata: Metadata = { title: "Pathways · Polymathers" };
 
@@ -16,8 +18,8 @@ export default async function PathwaysPage() {
   // RLS: curated or own pathways, published lessons, own enrolments and progress
   const [pathways, lessons, enrolments, progress] = await Promise.all([
     learn.from("pathways").select("id, slug, title, subjects(name)").order("title"),
-    // shortcut: reads every published lesson to count them; fine for the M1 catalog, use a count view when it grows
-    learn.from("lessons").select("id, pathway_id").eq("status", "published"),
+    // shortcut: reads every published lesson to count and search them; use a search index when the catalog grows past a few hundred
+    learn.from("lessons").select("id, title, pathway_id").eq("status", "published").order("position"),
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id),
     learn.from("lesson_progress").select("lesson_id").eq("user_id", user.id).not("completed_at", "is", null),
   ]);
@@ -28,34 +30,41 @@ export default async function PathwaysPage() {
   const rows = pathways
     .data!.map((p) => {
       const own = lessons.data!.filter((l) => l.pathway_id === p.id);
-      return { ...p, total: own.length, done: own.filter((l) => done.has(l.id)).length, subject: (p.subjects as unknown as { name: string } | null)?.name };
+      return {
+        slug: p.slug as string,
+        title: p.title as string,
+        subject: (p.subjects as unknown as { name: string } | null)?.name ?? "Your own",
+        lessons: own.map((l) => l.title as string),
+        done: own.filter((l) => done.has(l.id)).length,
+        enrolled: enrolled.has(p.id),
+      };
     })
-    .filter((p) => p.total > 0); // a pathway with no published lessons has nothing to study
+    .filter((p) => p.lessons.length > 0); // a pathway with no published lessons has nothing to study
+  const going = rows.filter((p) => p.enrolled && p.done < p.lessons.length).sort((a, b) => b.done - a.done);
+  const first = going.length ? going.slice(0, 4) : starts(rows); // a few; the rest are under their subject
 
-  const groups = Map.groupBy(rows, (p) => p.subject ?? "Your own");
+  const begin = (
+    <section aria-labelledby="first" className="mt-8">
+      <h2 id="first" className="text-heading">
+        {going.length ? "In progress" : "Good places to start"}
+      </h2>
+      <ul className="mt-3 border-t border-line">
+        {first.map((p) => (
+          <li key={p.slug} className="border-b border-line">
+            <RowLink href={`/pathways/${p.slug}`} className="grid min-h-11 gap-1 py-3">
+              <span className="font-semibold">{p.title}</span>
+              <span className="text-small text-text-2">{going.length ? `${p.done} of ${p.lessons.length} lessons` : (STARTS[p.slug] ?? p.subject)}</span>
+            </RowLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 
   return (
-    <div className="max-w-(--measure) px-4 py-12 md:px-12">
+    <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
       <h1 className="text-lesson-title-sm md:text-lesson-title">Pathways</h1>
-      {rows.length === 0 ? (
-        <p className="mt-3 text-text-2">No pathways yet.</p>
-      ) : (
-        [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([subject, list]) => (
-          <section key={subject} className="mt-10">
-            <h2 className="text-heading">{subject}</h2>
-            <ul className="mt-3 border-t border-line">
-              {list.map((p) => (
-                <li key={p.id} className="border-b border-line">
-                  <Link href={`/pathways/${p.slug}`} className="grid min-h-11 gap-1 rounded-ui px-2 py-3 hover:bg-surface-2">
-                    <span className="font-semibold">{p.title}</span>
-                    <span className="text-small text-text-2 tabular-nums">{enrolled.has(p.id) ? `${p.done} of ${p.total} lessons` : `${p.total} lessons`}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
+      {rows.length === 0 ? <p className="mt-3 text-text-2">No pathways yet.</p> : rows.length > first.length ? <PathwayList rows={rows}>{begin}</PathwayList> : begin}
     </div>
   );
 }

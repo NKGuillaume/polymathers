@@ -1,0 +1,232 @@
+might-is-right:
+- kind: table
+  alt: Table asking whose good each craft serves. For the doctor, both say the patient. For the shepherd, Socrates says the sheep and Thrasymachus the master's table. For the ruler, Socrates says the ruled and Thrasymachus the ruler.
+  caption: Whose good does each craft serve? The quarrel is about the last row. Is ruling like medicine, or like fattening sheep for the table?
+  head: [Craft, Socrates, Thrasymachus]
+  rows: [[Healing, patient, patient], [Herding, sheep, master's table], [Ruling, the ruled, ruler]]
+  marks: [[2, 1], [2, 2]]
+- kind: image
+  alt: Torn brown papyrus fragments on a white ground, with about fifteen lines of Greek capital letters in black ink. Many holes interrupt the text.
+  caption: Pieces of the Republic on papyrus, copied by hand in the 3rd century AD, some 600 years after Plato. Found at Oxyrhynchus, Egypt.
+  src: /figures/the-republic-papyrus.webp
+  width: 920
+  height: 970
+  credit: The Oxyrhynchus Papyri, P. Oxy. LII 3679
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:P._Oxy._LII_3679.jpg
+ring-of-gyges:
+  kind: sets
+  alt: 'Two overlapping circles of goods. Good for its own sake only: harmless pleasures. Good for its results only: medicine. In the marked overlap, good for both: health.'
+  caption: Take the results away, as the ring does, and the right circle is empty. Most people put justice there. Socrates must show it is in the middle.
+  a: Own sake
+  b: Results
+  onlyA: harmless|pleasures
+  both: health
+  onlyB: medicine
+  mark: both
+city-and-soul:
+  kind: graph
+  alt: 'On the left a city with three classes from top to bottom: rulers, auxiliaries, producers. Dashed lines lead from each to a box with a question mark on the right, one person.'
+  caption: 'Read the large letters first: three classes in the city. Then look for the same three in the small letters.'
+  height: 88
+  nodes:
+  - {id: c, x: 25, y: 5, t: The city, shape: text}
+  - {id: s, x: 85, y: 5, t: One person, shape: text}
+  - {id: r, x: 25, y: 22, t: Rulers|decide}
+  - {id: a, x: 25, y: 48, t: Auxiliaries|defend}
+  - {id: p, x: 25, y: 75, t: 'Producers|farm, build, trade'}
+  - {id: x, x: 85, y: 22, t: '?'}
+  - {id: y, x: 85, y: 48, t: '?'}
+  - {id: z, x: 85, y: 75, t: '?'}
+  edges:
+  - {a: r, b: x, dashed: true}
+  - {a: a, b: y, dashed: true}
+  - {a: p, b: z, dashed: true}
+justice-as-own-work:
+  kind: graph
+  alt: 'Three classes, each with an arrow to its own work: rulers to deciding, auxiliaries to defending, producers to providing. A dashed arrow from producers to defending is labelled meddling.'
+  caption: The city is just while the solid arrows hold. Plato's own example of the dashed one is a shoemaker who pushes in among the soldiers.
+  height: 80
+  nodes:
+  - {id: r, x: 18, y: 10, t: Rulers}
+  - {id: a, x: 18, y: 40, t: Auxiliaries}
+  - {id: p, x: 18, y: 70, t: Producers}
+  - {id: d, x: 84, y: 10, t: Decide}
+  - {id: f, x: 84, y: 40, t: Defend, mark: true}
+  - {id: g, x: 84, y: 70, t: Provide}
+  edges:
+  - {a: r, b: d}
+  - {a: a, b: f}
+  - {a: p, b: g}
+  - {a: p, b: f, t: meddling, dashed: true}
+three-part-soul:
+  kind: graph
+  alt: A thirsty person at the top is pulled two ways. Appetite says drink and reason says do not. Spirit, marked, joins the side of reason with a dashed arrow.
+  caption: One thing cannot pull both ways at once, so there are at least two. Anger at yourself shows a third, which sides with reason.
+  height: 78
+  nodes:
+  - {id: m, x: 50, y: 9, t: 'Thirsty, and|the water is dirty'}
+  - {id: a, x: 17, y: 48, t: Appetite}
+  - {id: r, x: 83, y: 48, t: Reason}
+  - {id: s, x: 50, y: 70, t: Spirit, mark: true}
+  edges:
+  - {a: a, b: m, t: '"drink!"'}
+  - {a: r, b: m, t: '"don''t!"'}
+  - {a: s, b: r, t: ally, dashed: true}
+justice-as-health:
+  kind: graph
+  alt: Two orders of the soul. In the just person reason leads, spirit helps it and appetite follows. In the unjust person appetite leads, spirit serves it and reason is at the bottom, starved.
+  caption: The same three parts in both people. What differs is who leads, as in a healthy and a sick body.
+  height: 92
+  nodes:
+  - {id: h, x: 22, y: 5, t: In order, shape: text}
+  - {id: k, x: 78, y: 5, t: Out of order, shape: text}
+  - {id: a, x: 22, y: 22, t: Reason, mark: true}
+  - {id: b, x: 22, y: 51, t: Spirit}
+  - {id: c, x: 22, y: 81, t: Appetite}
+  - {id: d, x: 78, y: 22, t: Appetite, mark: true}
+  - {id: e, x: 78, y: 51, t: Spirit}
+  - {id: f, x: 78, y: 81, t: Reason, ghost: true}
+  edges:
+  - {a: a, b: b, t: ally}
+  - {a: b, b: c, t: holds}
+  - {a: d, b: e, t: uses}
+  - {a: e, b: f, t: silences, dashed: true}
+philosopher-rulers:
+- kind: plot
+  alt: Time line of the training of rulers by age. Music and sport up to 20, mathematics from 20 to 30, dialectic from 30 to 35, public office from 35 to 50, and ruling from 50 on, which is marked.
+  caption: Nobody rules before fifty. Education lasts until thirty-five, then come fifteen years of practical work (Republic, Book 7).
+  x: [0, 65]
+  y: [0, 50]
+  marks:
+  - area: [[0.0, 42.0], [20.0, 42.0], [20.0, 48.0], [0.0, 48.0]]
+  - area: [[20.0, 33.0], [30.0, 33.0], [30.0, 39.0], [20.0, 39.0]]
+  - area: [[30.0, 24.0], [35.0, 24.0], [35.0, 30.0], [30.0, 30.0]]
+  - area: [[35.0, 15.0], [50.0, 15.0], [50.0, 21.0], [35.0, 21.0]]
+  - area: [[50.0, 6.0], [62.0, 6.0], [62.0, 12.0], [50.0, 12.0]]
+    mark: true
+  - text: music, sport
+    at: [31, 45]
+  - text: mathematics
+    at: [42, 36]
+  - text: dialectic
+    at: [44, 27]
+  - text: public office
+    at: [24.5, 18]
+  - text: rule
+    at: [56, 2.8]
+  xlabel: age
+  xticks: [0, 20, 30, 35, 50]
+- kind: image
+  alt: Marble head of an older man with a long beard, a lined forehead and hair combed forward. The tip of the nose is damaged.
+  caption: Plato, about 428 to 348 BC. Roman marble copy of a Greek portrait that stood in his school, the Academy. Glyptothek, Munich.
+  src: /figures/the-republic-plato.webp
+  width: 719
+  height: 1000
+  credit: Bibi Saint-Pol
+  license: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Head_Platon_Glyptothek_Munich_548.jpg
+noble-lie:
+  kind: graph
+  alt: 'Tree of the myth. The earth is the mother of three groups: gold for rulers, silver for auxiliaries, iron and brass for producers. A dashed arrow leads from brass up to gold for a golden child.'
+  caption: One mother makes them a family, three metals make them classes. A gifted child moves up, so birth does not settle the class.
+  height: 92
+  nodes:
+  - {id: e, x: 16, y: 46, t: 'The earth,|mother of all', mark: true}
+  - {id: g, x: 78, y: 10, t: 'Gold:|rulers'}
+  - {id: s, x: 58, y: 46, t: 'Silver:|auxiliaries'}
+  - {id: b, x: 78, y: 82, t: 'Iron, brass:|producers'}
+  edges:
+  - {a: e, b: g}
+  - {a: e, b: s}
+  - {a: e, b: b}
+  - {a: b, b: g, dashed: true}
+platonic-forms:
+  kind: plot
+  alt: An uneven circle drawn with a solid line over a perfect circle with a dashed line. The drawn one runs sometimes inside and sometimes outside the perfect one.
+  caption: You see the uneven line. You judge it by the dashed one, which nobody has ever seen, only thought.
+  x: [0, 100]
+  y: [0, 84]
+  marks:
+  - line: [[86.0, 42.0], [85.912, 44.511], [85.65, 47.01], [85.213, 49.485], [84.605, 51.923], [83.829, 54.313], [82.888, 56.643], [81.786, 58.901], [80.53, 61.077], [79.125, 63.16], [77.578, 65.14], [75.896, 67.008], [74.089, 68.753], [72.164, 70.368], [70.131, 71.845], [68.0, 73.177], [65.781, 74.357], [63.486, 75.379], [61.125, 76.238], [58.709, 76.931], [56.251, 77.453], [53.763, 77.803], [51.256, 77.978], [48.744, 77.978], [46.237, 77.803], [43.749, 77.453], [41.291, 76.931], [38.875, 76.238], [36.514, 75.379], [34.219, 74.357], [32.0, 73.177], [29.869, 71.845], [27.836, 70.368], [25.911, 68.753], [24.104, 67.008], [22.422, 65.14], [20.875, 63.16], [19.47, 61.077], [18.214, 58.901], [17.112, 56.643], [16.171, 54.313], [15.395, 51.923], [14.787, 49.485], [14.35, 47.01], [14.088, 44.511], [14.0, 42.0], [14.088, 39.489], [14.35, 36.99], [14.787, 34.515], [15.395, 32.077], [16.171, 29.687], [17.112, 27.357], [18.214, 25.099], [19.47, 22.923], [20.875, 20.84], [22.422, 18.86], [24.104, 16.992], [25.911, 15.247], [27.836, 13.632], [29.869, 12.155], [32.0, 10.823], [34.219, 9.643], [36.514, 8.621], [38.875, 7.762], [41.291, 7.069], [43.749, 6.547], [46.237, 6.197], [48.744, 6.022], [51.256, 6.022], [53.763, 6.197], [56.251, 6.547], [58.709, 7.069], [61.125, 7.762], [63.486, 8.621], [65.781, 9.643], [68.0, 10.823], [70.131, 12.155], [72.164, 13.632], [74.089, 15.247], [75.896, 16.992], [77.578, 18.86], [79.125, 20.84], [80.53, 22.923], [81.786, 25.099], [82.888, 27.357], [83.829, 29.687], [84.605, 32.077], [85.213, 34.515], [85.65, 36.99], [85.912, 39.489], [86.0, 42.0]]
+    dashed: true
+    mark: true
+  - line: [[86.594, 42.0], [86.875, 44.579], [86.775, 47.168], [86.233, 49.702], [85.295, 52.121], [84.096, 54.41], [82.811, 56.608], [81.588, 58.796], [80.488, 61.051], [79.465, 63.408], [78.387, 65.82], [77.095, 68.165], [75.462, 70.278], [73.447, 72.011], [71.103, 73.286], [68.549, 74.128], [65.925, 74.65], [63.336, 75.007], [60.83, 75.332], [58.398, 75.685], [56.002, 76.036], [53.604, 76.292], [51.199, 76.345], [48.808, 76.138], [46.458, 75.7], [44.157, 75.139], [41.872, 74.601], [39.537, 74.201], [37.083, 73.971], [34.474, 73.832], [31.748, 73.614], [29.013, 73.115], [26.426, 72.173], [24.141, 70.72], [22.25, 68.797], [20.757, 66.538], [19.573, 64.106], [18.565, 61.643], [17.608, 59.223], [16.646, 56.85], [15.71, 54.481], [14.903, 52.064], [14.348, 49.578], [14.127, 47.042], [14.239, 44.501], [14.594, 42.0], [15.051, 39.556], [15.475, 37.148], [15.807, 34.732], [16.085, 32.275], [16.438, 29.785], [17.036, 27.323], [18.016, 24.994], [19.429, 22.897], [21.216, 21.087], [23.232, 19.539], [25.302, 18.15], [27.284, 16.772], [29.119, 15.274], [30.841, 13.596], [32.549, 11.775], [34.362, 9.937], [36.364, 8.25], [38.581, 6.856], [40.98, 5.823], [43.499, 5.13], [46.078, 4.686], [48.687, 4.389], [51.321, 4.182], [53.984, 4.095], [56.659, 4.233], [59.29, 4.739], [61.786, 5.725], [64.054, 7.214], [66.037, 9.119], [67.748, 11.26], [69.274, 13.424], [70.754, 15.437], [72.318, 17.213], [74.043, 18.782], [75.912, 20.257], [77.823, 21.786], [79.624, 23.489], [81.18, 25.421], [82.421, 27.565], [83.368, 29.855], [84.114, 32.218], [84.774, 34.608], [85.426, 37.021], [86.064, 39.478], [86.594, 42.0]]
+  - text: 'solid: the drawing|dashed: the circle itself'
+    at: [50, 42]
+  axes: false
+  equal: true
+allegory-of-the-cave:
+- kind: plot
+  alt: Side view of the cave. A fire on the right throws the shadow of a carried object on the wall at the left. Prisoners between them face the wall. A path leads up and out to the sun.
+  caption: The prisoners face left and see only the shadow. To learn, they must turn round, towards the fire and then the sun.
+  x: [0, 100]
+  y: [-12, 66]
+  marks:
+  - line: [[9.0, 50.0], [9.0, -10.0], [84.0, -10.0], [98.0, 40.0]]
+  - line: [[9.0, 50.0], [78.0, 50.0]]
+  - line: [[80.0, 36.0], [9.0, 24.167]]
+    dashed: true
+  - line: [[80.0, 36.0], [9.0, 7.6]]
+    dashed: true
+  - line: [[9.0, 7.6], [9.0, 24.167]]
+    mark: true
+  - area: [[48.5, 24.0], [51.5, 24.0], [51.5, 31.0], [48.5, 31.0]]
+  - line: [[50.0, -10.0], [50.0, 20.0]]
+  - dots: [[80.0, 36.0]]
+  - dots: [[31.0, -5.0], [38.0, -5.0]]
+  - text: shadow
+    at: [19, 34]
+  - text: prisoners
+    at: [33, 5]
+  - text: object
+    at: [50, 40]
+  - text: fire
+    at: [80, 44]
+  - arrow: [[82.0, -2.0], [91.0, 30.0]]
+  - text: way out
+    at: [69, -3]
+  - dots: [[93.0, 60.0]]
+    mark: true
+    t: sun
+    at: [84, 60]
+  axes: false
+- kind: image
+  alt: Dark engraving of a vault. On the right a crowd behind a wall looks at shadows cast by small figures and a lamp. On the left people talk in the light, and a tunnel leads out to the day.
+  caption: Plato's Cave, engraved by Jan Saenredam in 1604 after Cornelis van Haarlem. The crowd on the right argues about shadows. The way out is at the top left.
+  src: /figures/the-republic-cave-1604.webp
+  width: 840
+  height: 629
+  credit: Jan Saenredam after Cornelis van Haarlem
+  license: CC0
+  source: https://commons.wikimedia.org/wiki/File:Jan_Pietersz_Saenredam_after_Cornelis_Cornelisz_van_Haarlem,_Plato's_Cave,_1604,_NGA_62542.jpg
+decline-of-cities:
+  kind: plot
+  alt: Staircase of five steps going down. Aristocracy, led by reason; timocracy, by honour; oligarchy, by money; democracy, by all desires; and at the bottom tyranny, marked, by one lust.
+  caption: At each step down, something worse takes the lead. The last step comes from the freedom of the one before.
+  x: [0, 100]
+  y: [2, 68]
+  marks:
+  - line: [[0.0, 58.0], [11.0, 58.0], [11.0, 46.0], [22.0, 46.0], [22.0, 34.0], [33.0, 34.0], [33.0, 22.0], [44.0, 22.0], [44.0, 10.0], [55.0, 10.0]]
+  - line: [[44.0, 10.0], [55.0, 10.0]]
+    mark: true
+  - text: 'aristocracy: reason'
+    at: [24.229999999999997, 63.3]
+  - text: 'timocracy: honour'
+    at: [32.89, 51.3]
+  - text: 'oligarchy: money'
+    at: [42.72, 39.3]
+  - text: 'democracy: all desires'
+    at: [60.739999999999995, 27.299999999999997]
+  - text: 'tyranny: one lust'
+    at: [65.89, 15.299999999999997]
+  axes: false
+imitation-and-poetry:
+  kind: flow
+  alt: Three steps away from the truth. First the Form of the bed, then the bed that a carpenter makes, then the painted bed, which shows one side of it.
+  caption: Each copy leaves something out. The painter needs no knowledge of beds, only of how one looks from one side.
+  steps:
+  - {t: The Form of the bed, n: 'one, and never changes'}
+  - {t: A carpenter's bed, n: 'many, and you can sleep in them'}
+  - {t: A painted bed, n: one side of one bed, mark: true}
+  links: [the carpenter copies it, the painter copies how it looks]

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -11,6 +11,14 @@ const schibsted = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = { title: "Polymathers" };
+
+// the browser's own bars take the ground colour (--ground)
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ebece9" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1d20" },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

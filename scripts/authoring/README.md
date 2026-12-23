@@ -8,3 +8,15 @@ python scripts/authoring/tasks.py . draft.tasks.txt <subject> <pathway>  # hands
 ```
 
 Run both, in this order. `build.py` checks number answers and code output, the size of each question bank, sources and long dashes, and refuses a concept another pathway already teaches. It overwrites that pathway's lessons, so edit the draft, not the output. Needs Python 3 and PyYAML.
+
+A pathway that adapts an openly licensed work needs a line `ADAPTED <title> by <maker>, <licence> (<link>)` under `PATHWAY`: it puts the credit that the licence asks for in the source, in place of "No text was copied".
+
+## Figures
+
+`content/figures/<pathway>.yaml` maps a concept slug to a figure, or to a list of two (a diagram and a picture). Figures are data: the kinds and their fields are in `lib/content/figure.ts`, and `components/lesson/Figure.tsx` draws them in both themes. Each is shown on its own screen after the text of the idea, and on the reading page.
+
+    npx tsx scripts/authoring/figures.cts content/figures/algebra.yaml --out <folder>
+
+draws them in a browser at three widths, reports text that overflows or collides, and writes contact sheets. Look at the sheets too: the script cannot tell whether a drawing is right.
+
+Pictures live in `public/figures/` with their maker, licence and source page in the YAML. Use only public domain, CC0, CC BY or CC BY-SA files, and check the licence on the source page.

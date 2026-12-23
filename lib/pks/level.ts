@@ -15,8 +15,9 @@ export function masteryLevel(s: ConceptState | undefined): MasteryLevel {
 /** Overdue by more than a day: the learner is probably starting to forget it. */
 export const fading = (s: ConceptState | undefined, now: Date) => !!s?.due && now.getTime() - Date.parse(s.due) > DAY;
 
-/** Which written explanation to open with. The learner can always pick another. */
+/** Which written explanation to open with. Lessons are pitched at college students, so everybody starts at the standard one;
+ * the simple one is for an idea that has gone wrong more than once. The learner can always pick another. */
 export function explanationLevel(s: ConceptState | undefined): Level {
-  const l = masteryLevel(s);
-  return l === "New" || l === "Learning" ? "beginner" : l === "Solid" ? "intermediate" : "advanced";
+  if (masteryLevel(s) === "Mastered") return "advanced";
+  return s && s.evidence_count >= 2 && Number(s.mastery) < 0.4 ? "beginner" : "intermediate";
 }

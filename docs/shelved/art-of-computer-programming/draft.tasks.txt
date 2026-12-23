@@ -1,0 +1,273 @@
+@euclids-algorithm
+c blanks code
+? Follow gcd(48, 20) step by step.
+: a, b = 48, 20
+: a, b = 20, {{8}}
+: a, b = 8, {{4}}
+: a, b = 4, {{0}}
+- 12 | 2 | 28
+= Each new b is the remainder of the old pair. When it is 0, the answer is a, which is 4.
+c sort
+? Is each recipe an algorithm? If not, what is missing?
+> All in order: Subtract 5 from 23 until the result is below 5
+> It never ends: Start at 1, and add 2 until you have exactly 10
+> A step is not clear: Add a suitable amount of salt
+= 1, 3, 5, 7, 9, 11: the second recipe jumps over the 10 and goes on for ever.
+e2 fix code
+? This function should return the greatest common divisor of two positive numbers. Find the wrong line and fix it.
+: def gcd(a, b):
+:     while b != 0:
+!         a, b = b, a - b >>         a, b = b, a % b
+:     return a
+-         a, b = b, a // b |         a, b = a % b, b
+= The remainder is always smaller than b and never negative. A single difference is neither for sure.
+@loop-invariants
+c blanks code
+? Divide 17 by 5 with subtractions. Keep 17 == q * 5 + r true in every line.
+: q = 0   r = 17
+: q = 1   r = {{12}}
+: q = 2   r = {{7}}
+: q = 3   r = {{2}}
+- 5 | 3 | 0
+= Now r is smaller than 5, so the loop stops: 17 divided by 5 is 3, remainder 2.
+c order
+? Put the proof that a loop works in order.
+: The claim is true before the first round
+: If it is true before a round, it is true after it
+: So it is true after the last round
+: With the reason for stopping, this gives the result
+= It is induction: a first case, a step, and then the conclusion.
+e2 fix code
+? Multiply by adding, for b at least 0. After each round, total + a * n should equal a * b. Find the line that breaks this, and fix it.
+: def times(a, b):
+:     total, n = 0, b
+:     while n > 0:
+!         total += n >>         total += a
+:         n -= 1
+:     return total
+-         total += b |         total *= a
+= n falls by 1, so a * n falls by a. The total has to rise by the same amount.
+@exact-step-counts
+c blanks
+? Insertion sort with 5 different items, all orders equally likely. Count the swaps.
+: Best case: {{0}}. Worst case: {{10}}. Average: {{5}}.
+- 25 | 1 | 20
+= There are $\frac{5 \cdot 4}{2} = 10$ pairs. None, all, or on average half of them are the wrong way round.
+c sort
+? Count the pairs that stand the wrong way round. How many swaps does insertion sort make?
+> 1 swap: 1 3 2 4 | 2 1 3 4
+> 3 swaps: 4 1 2 3 | 2 3 4 1
+> 6 swaps: 4 3 2 1
+= In 4 1 2 3 the 4 is wrong with three others. In 2 3 4 1 the 1 is.
+e2 fix code
+? This version sorts the list a. At the end, count should be the number of swaps. Find the wrong line and fix it.
+: count = 0
+: for i in range(1, len(a)):
+:     j = i
+:     while j > 0 and a[j-1] > a[j]:
+:         a[j-1], a[j] = a[j], a[j-1]
+!         count = 1 >>         count += 1
+:         j -= 1
+-         count += j |         count = i
+= The count has to go up by one for each swap, whatever i and j are.
+@harmonic-numbers
+c blanks
+? Rainfall on days in a random order, without ties. What is the chance that this day sets a new record?
+: Day 1: {{1}}. Day 2: {{1/2}}. Day 4: {{1/4}}.
+- 0 | 3/4 | 2/3
+= Day 4 is a record if it is the wettest of four days, and each of the four has the same chance.
+c order
+? Put these in order for $n = 100$, from the smallest to the largest.
+: $H_{100}$
+: $\sqrt{100}$
+: $100 \cdot H_{100}$
+: $100^2$
+= They are about 5.2, 10, 519 and 10,000.
+e2 fix
+? A series has 4 stickers, with one at random in each pack. How long do you wait for each new one, on average? Find the wrong line and fix it.
+: The first new sticker takes 1 pack.
+: The second takes $\frac{4}{3}$ packs.
+! The third takes 3 packs. >> The third takes 2 packs.
+: The fourth takes 4 packs.
+- The third takes half a pack. | The third takes $\frac{3}{2}$ packs.
+= Two kinds are still missing, so the chance is 2 in 4, and the wait is $\frac{4}{2} = 2$. The sum is $4 \cdot H_4$, about 8.3.
+@linear-congruential-generators
+c blanks code
+? Follow the rule x = (5 * x + 3) % 16.
+: start      x = 1
+: 1st round  x = {{8}}
+: 2nd round  x = {{11}}
+: 3rd round  x = {{10}}
+- 43 | 5 | 2
+= 8, then 43 - 32 = 11, then 58 - 48 = 10.
+c sort
+? The rule is $x \to (a \cdot x + c) \bmod 16$. Does it visit all 16 values before it repeats?
+> All 16: $a = 5$, $c = 3$ | $a = 13$, $c = 5$
+> Fewer: $a = 5$, $c = 2$ | $a = 3$, $c = 3$ | $a = 4$, $c = 3$
+= 4 must divide $a - 1$, and $c$ must be odd. $a = 3$ and $a = 4$ fail the first test, $c = 2$ the second.
+e3 fix code
+? Each number should come from the one before, and lie between 0 and 15. Find the wrong line and fix it.
+: x = 7
+: for i in range(5):
+!     x = (5 * i + 3) % 16 >>     x = (5 * x + 3) % 16
+:     print(x)
+-     x = 5 * x + 3 |     x = (5 * 7 + 3) % 16
+= With i in the formula, the seed 7 would play no part at all.
+@unbiased-shuffling
+c blanks
+? Someone swaps each of 4 places with any of the 4 places, chosen at random.
+: There are {{256}} equally likely paths, but {{24}} orders. If you share out the paths equally, {{16}} are left over.
+- 12 | 64 | 0
+= $4^4 = 256$ and $4! = 24$. The rest is $256 - 240 = 16$, so some orders come up more often.
+c sort
+? Three cards. Is the shuffle fair?
+> Fair: Draw them blindly from a bag, one at a time | Pick one of the 6 orders with a fair die
+> Not fair: Swap each place with any of the three | Swap two neighbours or leave them, once
+= 27 paths cannot be shared by 6 orders, and a single swap of neighbours cannot reach them all.
+e2 fix code
+? This shuffle should give every order the same chance. Find the wrong line and fix it.
+: def shuffle(a):
+:     for i in range(len(a) - 1, 0, -1):
+!         j = random.randint(0, len(a) - 1) >>         j = random.randint(0, i)
+:         a[i], a[j] = a[j], a[i]
+-         j = random.randint(0, i - 1) |         j = random.randint(1, i)
+= Place i chooses among the cards that have no final place yet, itself included.
+@bit-masks
+c blanks code
+? Start each time with x = 0b1010. Complete the results.
+: x | 0b0001  gives  {{0b1011}}
+: x & 0b0010  gives  {{0b0010}}
+: x ^ 0b1111  gives  {{0b0101}}
+- 0b1000 | 0b1111 | 0b0000
+= OR switches on, AND keeps what is in both, and XOR turns over.
+c sort
+? Which operator does the job?
+> AND: Find out whether one bit is on | Keep the lowest 4 bits, and clear the rest
+> OR: Make sure that a bit is on, whatever it was
+> XOR: Turn a bit over, from on to off or from off to on
+= Read with AND, set with OR, flip with XOR.
+e2 fix code
+? The guest does not want olives after all. Find the wrong line and fix it.
+: CHEESE, OLIVES, HAM = 1, 2, 4
+: pizza = CHEESE + OLIVES
+! pizza = pizza & OLIVES >> pizza = pizza & ~OLIVES
+: print(pizza)  # only the cheese is left
+- pizza = pizza ^ HAM | pizza = pizza & HAM
+= The mask for "all but olives" is ~OLIVES. With & OLIVES, only the olives would stay.
+@square-and-multiply
+c blanks
+? Compute $x^{20}$ by squaring and multiplying.
+: 20 in binary is {{10100}}. You need {{4}} squarings to reach the power 16, and then {{1}} more multiplication.
+- 10010 | 19 | 3
+= $x^{16} \cdot x^4 = x^{20}$. That is 5 multiplications in place of 19.
+c order code
+? The function power(3, 5) keeps three values. Put the states in order.
+: result = 1    x = 3     n = 5
+: result = 3    x = 9     n = 2
+: result = 3    x = 81    n = 1
+: result = 243  x = 6561  n = 0
+= n is halved in each round. When n is odd, x is multiplied into the result first.
+e2 fix code
+? This function should return x to the power n. Find the wrong line and fix it.
+: def power(x, n):
+:     result = 1
+:     while n > 0:
+:         if n % 2 == 1:
+:             result *= x
+!         x *= 2 >>         x *= x
+:         n //= 2
+:     return result
+-         x *= n |         x *= result
+= Halving n has to be balanced by squaring x, so that result times x to the power n stays the same.
+@comparison-sort-bound
+c blanks
+? Can 4 comparisons always sort 4 different items?
+: There are {{24}} orders. 4 comparisons tell apart at most {{16}} cases. So you may need at least {{5}} comparisons.
+- 8 | 12 | 3
+= $2^4 = 16$ is less than 24, and $2^5 = 32$ is enough room.
+c sort
+? Does counting the orders rule out the claim "This always sorts them"?
+> Ruled out: 3 items, 2 comparisons | 5 items, 6 comparisons
+> Not ruled out: 3 items, 3 comparisons | 4 items, 5 comparisons | 5 items, 7 comparisons
+= Compare $2^k$ with $n!$: 4 is less than 6, and 64 is less than 120.
+e2 fix
+? How many comparisons do 6 items need? Find the wrong line and fix it.
+: 6 items can stand in 720 orders.
+: Each comparison has two outcomes.
+! 9 comparisons are enough, as $2^9 = 512$. >> 9 comparisons are too few, as $2^9 = 512$.
+: So in the worst case you need at least 10.
+- 9 comparisons are enough, as 9 is more than 6. | 10 comparisons are too few, as $2^{10} = 1024$.
+= 512 is less than 720, but 1024 is not.
+@sorting-without-comparing
+c blanks code
+? Counting sort for the list [3, 1, 3, 0, 3, 1]. How often does each value occur?
+: counts[0] = {{1}}
+: counts[1] = {{2}}
+: counts[2] = {{0}}
+: counts[3] = {{3}}
+- 6 | 4
+= Now write one 0, two 1s and three 3s: [0, 1, 1, 3, 3, 3].
+c order
+? Radix sort, beginning with the last digit. Put the stages in order.
+: 215, 321, 125, 311
+: 321, 311, 215, 125
+: 311, 215, 321, 125
+: 125, 215, 311, 321
+= Sorted by the last digit, then by the middle one, then by the first. Equal digits keep their order.
+e2 fix code
+? This function should sort whole numbers from 0 to k - 1. Find the wrong line and fix it.
+: def counting_sort(xs, k):
+:     counts = [0] * k
+:     for x in xs:
+!         counts[x] = 1 >>         counts[x] += 1
+:     out = []
+:     for v in range(k):
+:         out += [v] * counts[v]
+:     return out
+-         counts[x] += x |         counts[x] = x
+= With = 1, a value that occurs three times would come out only once.
+@generating-permutations
+c order
+? Put these rows in dictionary order.
+: 1 2 4 3
+: 1 3 2 4
+: 1 3 4 2
+: 1 4 2 3
+= They follow each other directly. The left end changes as late as possible.
+c blanks
+? Find the row that follows 2 4 3 1 in dictionary order.
+: The end 4 3 1 only falls, so the {{2}} has to go up. It changes places with the {{3}}. Then turn the end round. The new row is {{3 1 2 4}}.
+- 4 | 3 4 2 1 | 4 1 2 3
+= After the swap the row is 3 4 2 1. Turning round 4 2 1 gives 1 2 4.
+e3 fix code
+? Turn the list a into the next one in dictionary order. The place i of the item that has to go up is already known. Find the wrong line and fix it.
+: j = len(a) - 1
+: while a[j] <= a[i]:
+:     j -= 1
+: a[i], a[j] = a[j], a[i]
+! a.reverse() >> a[i+1:] = reversed(a[i+1:])
+- a[i:] = reversed(a[i:]) | a[:i] = reversed(a[:i])
+= Only the part after place i has to start again from its smallest order.
+@backtracking-search
+c blanks
+? Four people, numbers 1 to 4. Neighbours in number may not sit side by side. The row begins with 1.
+: Next to 1 you may put {{3}} or 4. The row 1, 4 can go on with {{2}}. In the end, {{0}} complete rows begin with 1.
+- 1 | 5
+= 1, 3 is a dead end at once, and 1, 4, 2 fails as 3 is a neighbour of 2.
+c sort
+? Five people, the same rule. Should the search go on from here, or turn back?
+> Go on: 2, 4, 1 | 3, 5
+> Turn back: 4, 5 | 3, 1, 2 | 5, 3, 4
+= The last pair decides: 4 and 5, 1 and 2, 3 and 4 are neighbours in number.
+e2 fix code
+? The search should print every allowed row. Find the wrong line and fix it.
+: def seat(row, n):
+:     if len(row) == n:
+:         print(row)
+:     for p in range(1, n + 1):
+:         if p not in row and (not row or abs(p - row[-1]) > 1):
+:             row.append(p)
+:             seat(row, n)
+!             row.clear() >>             row.pop()
+-             row.pop(0) |             row.remove(n)
+= Undo exactly the last step. Clearing the row throws away the earlier steps too.

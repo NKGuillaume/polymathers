@@ -254,8 +254,6 @@ Alert a person only if users are affected or soon will be, and there is somethin
 
 Each extra nine costs far more than the last, and at some point nobody notices it. If a phone's network fails 1% of the time, your fifth nine is invisible. So the right goal is rarely 100%, which would also forbid every change.
 
-Parts in a row multiply. Two services that are each up 99% of the time, and both needed, give 98.01%. Two copies of which one is enough give 99.99%, *if* they fail independently. They rarely do: the same bad release or the same power cut hits both.
-
 Good alerts look at the **burn rate**: how fast the budget is being used up. A rate of 1 uses it exactly by the end of the period. At a rate of 14.4 over 30 days, 2% of it is gone in one hour, which is worth waking somebody for.
 
 

@@ -1,0 +1,861 @@
+sample-spaces:
+  kind: plot
+  alt: A square grid of 36 dots, one for each result of two dice. The six results with the sum 7 are marked and lie on one diagonal.
+  caption: Each dot is one of 36 equally likely results. Six of them have the sum 7, so its probability is $\frac{6}{36} = \frac{1}{6}$.
+  x: [0.4, 6.6]
+  y: [0.4, 6.6]
+  xlabel: first dice
+  ylabel: second dice
+  xticks: [1, 2, 3, 4, 5, 6]
+  yticks: [1, 2, 3, 4, 5, 6]
+  marks:
+  - dots:
+    - [1, 1]
+    - [1, 2]
+    - [1, 3]
+    - [1, 4]
+    - [1, 5]
+    - [2, 1]
+    - [2, 2]
+    - [2, 3]
+    - [2, 4]
+    - [2, 6]
+    - [3, 1]
+    - [3, 2]
+    - [3, 3]
+    - [3, 5]
+    - [3, 6]
+    - [4, 1]
+    - [4, 2]
+    - [4, 4]
+    - [4, 5]
+    - [4, 6]
+    - [5, 1]
+    - [5, 3]
+    - [5, 4]
+    - [5, 5]
+    - [5, 6]
+    - [6, 2]
+    - [6, 3]
+    - [6, 4]
+    - [6, 5]
+    - [6, 6]
+  - dots:
+    - [1, 6]
+    - [2, 5]
+    - [3, 4]
+    - [4, 3]
+    - [5, 2]
+    - [6, 1]
+    mark: true
+independent-events:
+  kind: graph
+  alt: A tree for two tosses. From the start, heads and tails each have the chance one half. From each of these, heads and tails again have the chance one half. The
+    path heads, heads is marked and has the chance one quarter.
+  caption: 'After heads the second toss still has $\frac{1}{2}$ on each side. So you multiply along the path: $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.'
+  height: 78
+  nodes:
+  - {id: s, x: 50, y: 5, t: start}
+  - {id: h, x: 26, y: 37, t: heads}
+  - {id: t, x: 74, y: 37, t: tails}
+  - {id: hh, x: 12, y: 70, t: HH|1/4, mark: true}
+  - {id: ht, x: 38, y: 70, t: HT|1/4}
+  - {id: th, x: 62, y: 70, t: TH|1/4}
+  - {id: tt, x: 88, y: 70, t: TT|1/4}
+  edges:
+  - {a: s, b: h, t: 1/2}
+  - {a: s, b: t, t: 1/2}
+  - {a: h, b: hh, t: 1/2}
+  - {a: h, b: ht, t: 1/2}
+  - {a: t, b: th, t: 1/2}
+  - {a: t, b: tt, t: 1/2}
+conditional-probability: {kind: sets, alt: 'Two overlapping circles for 100 pupils. 30 only play football, 10 play football and chess, 10 only play chess, and 50
+    do neither. The whole football circle is marked.', caption: 'Once you know "plays football", only the marked circle counts. It holds 40 pupils, and 10 of them
+    play chess.', a: 'Football, 40', b: 'Chess, 20', onlyA: '30', both: '10', onlyB: '10', outside: 50 play neither, mark: a}
+bayes-rule:
+  kind: graph
+  alt: A tree of 1,000 people. 10 are sick, and 9 of them test positive. 990 are healthy, and 99 of them test positive.
+  caption: Of the 108 positive tests only 9 belong to sick people. The healthy group is so large that its few false alarms outnumber them.
+  height: 78
+  nodes:
+  - {id: a, x: 50, y: 6, t: '1,000 people'}
+  - {id: s, x: 24, y: 38, t: 10 sick}
+  - {id: h, x: 76, y: 38, t: 990 healthy}
+  - {id: sp, x: 24, y: 70, t: 9 positive, mark: true}
+  - {id: hp, x: 76, y: 70, t: 99 positive}
+  edges:
+  - {a: a, b: s}
+  - {a: a, b: h}
+  - {a: s, b: sp, t: 9 in 10}
+  - {a: h, b: hp, t: 1 in 10}
+expected-value:
+  kind: plot
+  alt: A beam with six equal weights at 1, 2, 3, 4, 5 and 6. It balances on a support at 3.5. An arrow shows the price of the game at 3.
+  caption: With equal weights at 1 to 6 the beam balances at 3.5. That is above the price of 3, so the game pays on average.
+  x: [0.5, 6.5]
+  y: [-1.9, 2.3]
+  axes: false
+  marks:
+  - line:
+    - [0.6, 0]
+    - [6.4, 0]
+  - area:
+    - [3.5, -0.05]
+    - [3.2, -0.9]
+    - [3.8, -0.9]
+    mark: true
+  - area:
+    - [0.72, 0]
+    - [1.28, 0]
+    - [1.28, 0.7]
+    - [0.72, 0.7]
+    t: '1'
+  - area:
+    - [1.72, 0]
+    - [2.28, 0]
+    - [2.28, 0.7]
+    - [1.72, 0.7]
+    t: '2'
+  - area:
+    - [2.72, 0]
+    - [3.28, 0]
+    - [3.28, 0.7]
+    - [2.72, 0.7]
+    t: '3'
+  - area:
+    - [3.72, 0]
+    - [4.28, 0]
+    - [4.28, 0.7]
+    - [3.72, 0.7]
+    t: '4'
+  - area:
+    - [4.72, 0]
+    - [5.28, 0]
+    - [5.28, 0.7]
+    - [4.72, 0.7]
+    t: '5'
+  - area:
+    - [5.72, 0]
+    - [6.28, 0]
+    - [6.28, 0.7]
+    - [5.72, 0.7]
+    t: '6'
+  - text: balance at 3.5
+    at: [3.5, -1.4]
+  - arrow:
+    - [3, 1.75]
+    - [3, 0.8]
+    t: price 3
+    at: [3, 2.05]
+law-of-large-numbers:
+  kind: plot
+  alt: The share of heads in one simulated series of 10,000 tosses. After 10 tosses it is 30 per cent, then it swings less and less, and at 10,000 it is 50.6. A grey
+    funnel around it gets narrower.
+  caption: One simulated series. The funnel holds about 95 in 100 series. It gets narrower because each new toss counts for less in the share.
+  x: [1, 4.12]
+  y: [15, 85]
+  xlabel: tosses
+  ylabel: '% heads'
+  xticks:
+  - [1, '10']
+  - [2, '100']
+  - [3, '1,000']
+  - [4, '10,000']
+  yticks: [20, 50, 80]
+  marks:
+  - area:
+    - [1, 18.377]
+    - [1.075, 20.993]
+    - [1.15, 23.393]
+    - [1.225, 25.594]
+    - [1.3, 27.613]
+    - [1.375, 29.465]
+    - [1.45, 31.164]
+    - [1.525, 32.722]
+    - [1.6, 34.151]
+    - [1.675, 35.462]
+    - [1.75, 36.665]
+    - [1.825, 37.768]
+    - [1.9, 38.78]
+    - [1.975, 39.708]
+    - [2.05, 40.559]
+    - [2.125, 41.34]
+    - [2.2, 42.057]
+    - [2.275, 42.714]
+    - [2.35, 43.317]
+    - [2.425, 43.869]
+    - [2.5, 44.377]
+    - [2.575, 44.842]
+    - [2.65, 45.268]
+    - [2.725, 45.66]
+    - [2.8, 46.019]
+    - [2.875, 46.348]
+    - [2.95, 46.65]
+    - [3.025, 46.927]
+    - [3.1, 47.182]
+    - [3.175, 47.415]
+    - [3.25, 47.629]
+    - [3.325, 47.825]
+    - [3.4, 48.005]
+    - [3.475, 48.17]
+    - [3.55, 48.321]
+    - [3.625, 48.46]
+    - [3.7, 48.587]
+    - [3.775, 48.704]
+    - [3.85, 48.811]
+    - [3.925, 48.91]
+    - [4, 49]
+    - [4, 51]
+    - [3.925, 51.09]
+    - [3.85, 51.189]
+    - [3.775, 51.296]
+    - [3.7, 51.413]
+    - [3.625, 51.54]
+    - [3.55, 51.679]
+    - [3.475, 51.83]
+    - [3.4, 51.995]
+    - [3.325, 52.175]
+    - [3.25, 52.371]
+    - [3.175, 52.585]
+    - [3.1, 52.818]
+    - [3.025, 53.073]
+    - [2.95, 53.35]
+    - [2.875, 53.652]
+    - [2.8, 53.981]
+    - [2.725, 54.34]
+    - [2.65, 54.732]
+    - [2.575, 55.158]
+    - [2.5, 55.623]
+    - [2.425, 56.131]
+    - [2.35, 56.683]
+    - [2.275, 57.286]
+    - [2.2, 57.943]
+    - [2.125, 58.66]
+    - [2.05, 59.441]
+    - [1.975, 60.292]
+    - [1.9, 61.22]
+    - [1.825, 62.232]
+    - [1.75, 63.335]
+    - [1.675, 64.538]
+    - [1.6, 65.849]
+    - [1.525, 67.278]
+    - [1.45, 68.836]
+    - [1.375, 70.535]
+    - [1.3, 72.387]
+    - [1.225, 74.406]
+    - [1.15, 76.607]
+    - [1.075, 79.007]
+    - [1, 81.623]
+  - line:
+    - [1, 50]
+    - [4, 50]
+    dashed: true
+  - line:
+    - [1, 30]
+    - [1.041, 36.364]
+    - [1.114, 46.154]
+    - [1.146, 42.857]
+    - [1.204, 43.75]
+    - [1.255, 38.889]
+    - [1.301, 35]
+    - [1.342, 40.909]
+    - [1.398, 44]
+    - [1.447, 50]
+    - [1.505, 46.875]
+    - [1.544, 48.571]
+    - [1.602, 45]
+    - [1.653, 48.889]
+    - [1.699, 48]
+    - [1.748, 50]
+    - [1.799, 50.794]
+    - [1.851, 52.113]
+    - [1.898, 54.43]
+    - [1.949, 53.933]
+    - [2, 55]
+    - [2.049, 55.357]
+    - [2.1, 53.968]
+    - [2.149, 54.61]
+    - [2.199, 53.797]
+    - [2.25, 51.124]
+    - [2.301, 49.5]
+    - [2.35, 49.554]
+    - [2.4, 50.598]
+    - [2.45, 51.064]
+    - [2.5, 49.367]
+    - [2.55, 47.887]
+    - [2.6, 48.995]
+    - [2.65, 48.546]
+    - [2.7, 47.904]
+    - [2.75, 47.687]
+    - [2.8, 47.544]
+    - [2.85, 47.599]
+    - [2.9, 47.607]
+    - [2.95, 48.26]
+    - [3, 48]
+    - [3.05, 48.128]
+    - [3.1, 49.007]
+    - [3.15, 50.318]
+    - [3.2, 50.662]
+    - [3.25, 50.562]
+    - [3.3, 50.777]
+    - [3.35, 50.469]
+    - [3.4, 50.398]
+    - [3.45, 50.284]
+    - [3.5, 50.506]
+    - [3.55, 50.761]
+    - [3.6, 50.364]
+    - [3.65, 50.459]
+    - [3.7, 50.459]
+    - [3.75, 50.044]
+    - [3.8, 50.079]
+    - [3.85, 50.035]
+    - [3.9, 50.157]
+    - [3.95, 50.219]
+    - [4, 50.57]
+    mark: true
+mean-and-median:
+  kind: plot
+  alt: Six incomes on a line from 0 to 300 thousand. Five are crowded near 3, one is at 285. An arrow marks the mean at 50, where there is nobody. The median, 3,
+    lies in the crowd.
+  caption: One huge income pulls the mean to 50 thousand, where nobody is. The median stays at 3, with the crowd.
+  x: [-6, 312]
+  y: [0, 4.2]
+  xlabel: income in thousands
+  xticks: [0, 100, 200, 300]
+  marks:
+  - dots:
+    - [2, 0.35]
+    - [2, 0.85]
+    - [3, 1.35]
+    - [3, 1.85]
+    - [5, 2.35]
+    - [285, 0.35]
+  - arrow:
+    - [50, 1.6]
+    - [50, 0.08]
+    t: mean 50
+    at: [62, 1.95]
+    mark: true
+  - text: median 3
+    at: [46, 2.9]
+  - text: film star
+    at: [268, 1]
+standard-deviation:
+  kind: plot
+  alt: The eight values 2, 4, 4, 4, 5, 5, 7 and 9 as dots over a number line. A dashed line stands at the mean, 5. A grey band goes from 3 to 7, two units to each
+    side.
+  caption: The standard deviation is a typical distance from the mean. Here it is 2, and most of the values lie in the band from 3 to 7.
+  x: [1.3, 9.7]
+  y: [-0.7, 4.4]
+  axes: false
+  marks:
+  - area:
+    - [3, 0]
+    - [7, 0]
+    - [7, 3.1]
+    - [3, 3.1]
+  - line:
+    - [5, 0]
+    - [5, 3.1]
+    dashed: true
+  - dots:
+    - [2, 0.45]
+    - [4, 0.45]
+    - [4, 1.2]
+    - [4, 1.95]
+    - [5, 0.45]
+    - [5, 1.2]
+    - [7, 0.45]
+    - [9, 0.45]
+  - text: mean 5
+    at: [5, 4.15]
+  - arrow:
+    - [5, 3.4]
+    - [7, 3.4]
+    mark: true
+  - arrow:
+    - [5, 3.4]
+    - [3, 3.4]
+    mark: true
+  - text: '2'
+    at: [4, 3.75]
+  - text: '2'
+    at: [6, 3.75]
+  - line:
+    - [1.4, 0]
+    - [9.6, 0]
+  - text: '2'
+    at: [2, -0.45]
+  - text: '3'
+    at: [3, -0.45]
+  - text: '4'
+    at: [4, -0.45]
+  - text: '5'
+    at: [5, -0.45]
+  - text: '6'
+    at: [6, -0.45]
+  - text: '7'
+    at: [7, -0.45]
+  - text: '8'
+    at: [8, -0.45]
+  - text: '9'
+    at: [9, -0.45]
+normal-distribution:
+  kind: plot
+  alt: A bell curve for test scores with mean 100 and standard deviation 15. The band from 85 to 115 is marked and holds 68 per cent. The wider band from 70 to 130
+    holds 95 per cent.
+  caption: About 68% of scores lie within one standard deviation of the mean, and 95% within two. About 2.5% lie above 130.
+  x: [-3.3, 3.3]
+  y: [0, 1.45]
+  xlabel: score
+  xticks:
+  - [-3, '55']
+  - [-2, '70']
+  - [-1, '85']
+  - [0, '100']
+  - [1, '115']
+  - [2, '130']
+  - [3, '145']
+  marks:
+  - area:
+    - [-2, 0]
+    - [-2, 0.135]
+    - [-1.9, 0.164]
+    - [-1.8, 0.197]
+    - [-1.7, 0.235]
+    - [-1.6, 0.277]
+    - [-1.5, 0.324]
+    - [-1.4, 0.374]
+    - [-1.3, 0.428]
+    - [-1.2, 0.485]
+    - [-1.1, 0.545]
+    - [-1, 0.605]
+    - [-0.9, 0.665]
+    - [-0.8, 0.724]
+    - [-0.7, 0.781]
+    - [-0.6, 0.833]
+    - [-0.5, 0.88]
+    - [-0.4, 0.921]
+    - [-0.3, 0.953]
+    - [-0.2, 0.978]
+    - [-0.1, 0.992]
+    - [0, 0.997]
+    - [0.1, 0.992]
+    - [0.2, 0.978]
+    - [0.3, 0.953]
+    - [0.4, 0.921]
+    - [0.5, 0.88]
+    - [0.6, 0.833]
+    - [0.7, 0.781]
+    - [0.8, 0.724]
+    - [0.9, 0.665]
+    - [1, 0.605]
+    - [1.1, 0.545]
+    - [1.2, 0.485]
+    - [1.3, 0.428]
+    - [1.4, 0.374]
+    - [1.5, 0.324]
+    - [1.6, 0.277]
+    - [1.7, 0.235]
+    - [1.8, 0.197]
+    - [1.9, 0.164]
+    - [2, 0.135]
+    - [2, 0]
+  - area:
+    - [-1, 0]
+    - [-1, 0.605]
+    - [-0.95, 0.635]
+    - [-0.9, 0.665]
+    - [-0.85, 0.695]
+    - [-0.8, 0.724]
+    - [-0.75, 0.753]
+    - [-0.7, 0.781]
+    - [-0.65, 0.807]
+    - [-0.6, 0.833]
+    - [-0.55, 0.857]
+    - [-0.5, 0.88]
+    - [-0.45, 0.901]
+    - [-0.4, 0.921]
+    - [-0.35, 0.938]
+    - [-0.3, 0.953]
+    - [-0.25, 0.967]
+    - [-0.2, 0.978]
+    - [-0.15, 0.986]
+    - [-0.1, 0.992]
+    - [-0.05, 0.996]
+    - [0, 0.997]
+    - [0.05, 0.996]
+    - [0.1, 0.992]
+    - [0.15, 0.986]
+    - [0.2, 0.978]
+    - [0.25, 0.967]
+    - [0.3, 0.953]
+    - [0.35, 0.938]
+    - [0.4, 0.921]
+    - [0.45, 0.901]
+    - [0.5, 0.88]
+    - [0.55, 0.857]
+    - [0.6, 0.833]
+    - [0.65, 0.807]
+    - [0.7, 0.781]
+    - [0.75, 0.753]
+    - [0.8, 0.724]
+    - [0.85, 0.695]
+    - [0.9, 0.665]
+    - [0.95, 0.635]
+    - [1, 0.605]
+    - [1, 0]
+    mark: true
+  - line:
+    - [-3.3, 0.004]
+    - [-3.217, 0.006]
+    - [-3.135, 0.007]
+    - [-3.052, 0.009]
+    - [-2.97, 0.012]
+    - [-2.887, 0.015]
+    - [-2.805, 0.02]
+    - [-2.723, 0.025]
+    - [-2.64, 0.031]
+    - [-2.558, 0.038]
+    - [-2.475, 0.047]
+    - [-2.393, 0.057]
+    - [-2.31, 0.069]
+    - [-2.228, 0.083]
+    - [-2.145, 0.1]
+    - [-2.062, 0.119]
+    - [-1.98, 0.14]
+    - [-1.897, 0.165]
+    - [-1.815, 0.192]
+    - [-1.732, 0.222]
+    - [-1.65, 0.256]
+    - [-1.567, 0.292]
+    - [-1.485, 0.331]
+    - [-1.403, 0.373]
+    - [-1.32, 0.417]
+    - [-1.237, 0.464]
+    - [-1.155, 0.512]
+    - [-1.072, 0.561]
+    - [-0.99, 0.611]
+    - [-0.908, 0.661]
+    - [-0.825, 0.71]
+    - [-0.742, 0.757]
+    - [-0.66, 0.802]
+    - [-0.578, 0.844]
+    - [-0.495, 0.882]
+    - [-0.412, 0.916]
+    - [-0.33, 0.945]
+    - [-0.248, 0.967]
+    - [-0.165, 0.984]
+    - [-0.083, 0.994]
+    - [0, 0.997]
+    - [0.082, 0.994]
+    - [0.165, 0.984]
+    - [0.248, 0.967]
+    - [0.33, 0.945]
+    - [0.413, 0.916]
+    - [0.495, 0.882]
+    - [0.578, 0.844]
+    - [0.66, 0.802]
+    - [0.742, 0.757]
+    - [0.825, 0.71]
+    - [0.907, 0.661]
+    - [0.99, 0.611]
+    - [1.072, 0.561]
+    - [1.155, 0.512]
+    - [1.237, 0.464]
+    - [1.32, 0.417]
+    - [1.402, 0.373]
+    - [1.485, 0.331]
+    - [1.567, 0.292]
+    - [1.65, 0.256]
+    - [1.732, 0.222]
+    - [1.815, 0.192]
+    - [1.897, 0.165]
+    - [1.98, 0.14]
+    - [2.062, 0.119]
+    - [2.145, 0.1]
+    - [2.228, 0.083]
+    - [2.31, 0.069]
+    - [2.393, 0.057]
+    - [2.475, 0.047]
+    - [2.558, 0.038]
+    - [2.64, 0.031]
+    - [2.722, 0.025]
+    - [2.805, 0.02]
+    - [2.888, 0.015]
+    - [2.97, 0.012]
+    - [3.053, 0.009]
+    - [3.135, 0.007]
+    - [3.218, 0.006]
+    - [3.3, 0.004]
+  - text: 68%
+    at: [0, 1.13]
+  - arrow:
+    - [0.3, 1.13]
+    - [1, 1.13]
+  - arrow:
+    - [-0.3, 1.13]
+    - [-1, 1.13]
+  - text: 95%
+    at: [0, 1.32]
+  - arrow:
+    - [0.3, 1.32]
+    - [2, 1.32]
+  - arrow:
+    - [-0.3, 1.32]
+    - [-2, 1.32]
+  - line:
+    - [1, 0]
+    - [1, 1.13]
+    dashed: true
+  - line:
+    - [-1, 0]
+    - [-1, 1.13]
+    dashed: true
+  - line:
+    - [2, 0]
+    - [2, 1.32]
+    dashed: true
+  - line:
+    - [-2, 0]
+    - [-2, 1.32]
+    dashed: true
+sampling-variation:
+  kind: plot
+  alt: Three rows of dots. Each dot is the mean of one simulated sample. With 25 people in a sample the means are spread from about 44 to 56. With 100 they are closer
+    together, with 400 they lie tightly around the true value 50.
+  caption: Each dot is the mean of one simulated sample. Four times as many people in each sample halve the spread of the means.
+  x: [36, 61]
+  y: [-0.2, 3.1]
+  xlabel: sample mean
+  xticks: [40, 45, 50, 55, 60]
+  marks:
+  - line:
+    - [50, -0.2]
+    - [50, 3.05]
+    dashed: true
+  - dots:
+    - [45.975, 2.4]
+    - [55.649, 2.4]
+    - [55.254, 2.4]
+    - [48.065, 2.4]
+    - [52.704, 2.4]
+    - [45.809, 2.4]
+    - [48.659, 2.4]
+    - [44.231, 2.4]
+    - [54.929, 2.4]
+    - [44.823, 2.4]
+    - [52.994, 2.4]
+    - [47.101, 2.4]
+    - [49.155, 2.4]
+    - [54.386, 2.4]
+    - [47.789, 2.4]
+    - [52.472, 2.4]
+    - [52.289, 2.4]
+    - [44.679, 2.4]
+    - [54.808, 2.4]
+    - [46.628, 2.4]
+  - text: n = 25
+    at: [39.4, 2.4]
+  - dots:
+    - [50.395, 1.4]
+    - [45.852, 1.4]
+    - [47.918, 1.4]
+    - [50.787, 1.4]
+    - [50.244, 1.4]
+    - [49.985, 1.4]
+    - [49.655, 1.4]
+    - [47.32, 1.4]
+    - [49.583, 1.4]
+    - [54.867, 1.4]
+    - [48.535, 1.4]
+    - [47.062, 1.4]
+    - [52.816, 1.4]
+    - [49.332, 1.4]
+    - [49.446, 1.4]
+    - [50.673, 1.4]
+    - [48.353, 1.4]
+    - [47.868, 1.4]
+    - [49.227, 1.4]
+    - [49.342, 1.4]
+  - text: n = 100
+    at: [39.4, 1.4]
+  - dots:
+    - [50.094, 0.4]
+    - [50.488, 0.4]
+    - [50.782, 0.4]
+    - [48.632, 0.4]
+    - [49.357, 0.4]
+    - [49.876, 0.4]
+    - [49.011, 0.4]
+    - [49.342, 0.4]
+    - [49.747, 0.4]
+    - [50.497, 0.4]
+    - [50.155, 0.4]
+    - [48.956, 0.4]
+    - [49.158, 0.4]
+    - [52.382, 0.4]
+    - [50.196, 0.4]
+    - [49.364, 0.4]
+    - [49.506, 0.4]
+    - [50.148, 0.4]
+    - [49.529, 0.4]
+    - [49.136, 0.4]
+    mark: true
+  - text: n = 400
+    at: [39.4, 0.4]
+confidence-intervals:
+  kind: plot
+  alt: Twenty vertical strokes, each the interval from one simulated poll. A dashed line shows the true value, 52 per cent. Nineteen strokes cross it. One, marked
+    yellow, misses.
+  caption: Twenty simulated polls of 1,000 people. The true value stands still and the intervals move. About 95 in 100 of them catch it, and here one misses.
+  x: [0, 21]
+  y: [44, 60]
+  xlabel: 20 polls
+  ylabel: '% yes'
+  yticks:
+  - [45, '45']
+  - [52, true 52]
+  - [60, '60']
+  marks:
+  - line:
+    - [0, 52]
+    - [21, 52]
+    dashed: true
+  - line:
+    - [1, 50.935]
+    - [1, 57.135]
+  - line:
+    - [2, 51.19]
+    - [2, 57.39]
+  - line:
+    - [3, 49.005]
+    - [3, 55.205]
+  - line:
+    - [4, 47.692]
+    - [4, 53.892]
+  - line:
+    - [5, 47.174]
+    - [5, 53.374]
+  - line:
+    - [6, 48.95]
+    - [6, 55.15]
+  - line:
+    - [7, 47.285]
+    - [7, 53.485]
+  - line:
+    - [8, 46.63]
+    - [8, 52.83]
+  - line:
+    - [9, 49.215]
+    - [9, 55.415]
+  - line:
+    - [10, 49.111]
+    - [10, 55.311]
+  - line:
+    - [11, 49.763]
+    - [11, 55.963]
+  - line:
+    - [12, 47.456]
+    - [12, 53.656]
+  - line:
+    - [13, 48.908]
+    - [13, 55.108]
+  - line:
+    - [14, 48.798]
+    - [14, 54.998]
+  - line:
+    - [15, 46.521]
+    - [15, 52.721]
+  - line:
+    - [16, 49.75]
+    - [16, 55.95]
+  - line:
+    - [17, 49.407]
+    - [17, 55.607]
+  - line:
+    - [18, 52.675]
+    - [18, 58.875]
+    mark: true
+  - line:
+    - [19, 49.221]
+    - [19, 55.421]
+  - line:
+    - [20, 48.671]
+    - [20, 54.871]
+hypothesis-tests:
+  kind: plot
+  alt: Bars for the number of right guesses in 10 tosses if only luck is at work. 5 is the most common. The marked bars from 6 to 10 together have 38 per cent. The
+    bar for 10 is almost invisible, 0.1 per cent.
+  caption: This is what luck alone does. A result of 6 or more comes up in 38% of tries, so it proves little. A result of 10 comes up about once in 1,000 tries.
+  x: [-0.6, 10.6]
+  y: [0, 30]
+  xlabel: right guesses out of 10
+  ylabel: '% of tries'
+  xticks: [0, 2, 4, 6, 8, 10]
+  yticks: [0, 10, 20, 30]
+  marks:
+  - area:
+    - [-0.45, 0]
+    - [0.45, 0]
+    - [0.45, 0.098]
+    - [-0.45, 0.098]
+  - area:
+    - [0.55, 0]
+    - [1.45, 0]
+    - [1.45, 0.977]
+    - [0.55, 0.977]
+  - area:
+    - [1.55, 0]
+    - [2.45, 0]
+    - [2.45, 4.395]
+    - [1.55, 4.395]
+  - area:
+    - [2.55, 0]
+    - [3.45, 0]
+    - [3.45, 11.719]
+    - [2.55, 11.719]
+  - area:
+    - [3.55, 0]
+    - [4.45, 0]
+    - [4.45, 20.508]
+    - [3.55, 20.508]
+  - area:
+    - [4.55, 0]
+    - [5.45, 0]
+    - [5.45, 24.609]
+    - [4.55, 24.609]
+  - area:
+    - [5.55, 0]
+    - [6.45, 0]
+    - [6.45, 20.508]
+    - [5.55, 20.508]
+    mark: true
+  - area:
+    - [6.55, 0]
+    - [7.45, 0]
+    - [7.45, 11.719]
+    - [6.55, 11.719]
+    mark: true
+  - area:
+    - [7.55, 0]
+    - [8.45, 0]
+    - [8.45, 4.395]
+    - [7.55, 4.395]
+    mark: true
+  - area:
+    - [8.55, 0]
+    - [9.45, 0]
+    - [9.45, 0.977]
+    - [8.55, 0.977]
+    mark: true
+  - area:
+    - [9.55, 0]
+    - [10.45, 0]
+    - [10.45, 0.098]
+    - [9.55, 0.098]
+    mark: true
+  - text: 6 or more|38%
+    at: [8.2, 23]
+  - text: 10 of 10|0.1%
+    at: [9.35, 8]

@@ -8,7 +8,7 @@ import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { BUTTON, GHOST, INPUT } from "@/components/ui/styles";
 import type { TutorCitation, TutorEvent, TutorGate } from "@/lib/ai/tutor";
-import { Prose } from "./Reading";
+import { Prose } from "./Prose";
 import type { SectionMeta } from "./SectionNav";
 
 const MAX = 2000;
@@ -142,7 +142,7 @@ export function TutorPanel({
           {(["lesson", "socratic"] as const).map((m) => (
             <label
               key={m}
-              className="flex min-h-9 cursor-pointer items-center px-3 text-label font-semibold has-checked:bg-text has-checked:text-ground has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-focus"
+              className="flex min-h-11 cursor-pointer items-center px-3 text-label font-semibold has-checked:bg-text has-checked:text-ground has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-focus"
             >
               <input type="radio" name={`${id}-mode`} value={m} checked={t.mode === m} onChange={() => t.setMode(m)} className="sr-only" />
               {m === "lesson" ? "Lesson" : "Socratic"}

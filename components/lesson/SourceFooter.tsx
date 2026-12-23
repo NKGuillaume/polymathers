@@ -1,4 +1,4 @@
-import { safeUrl } from "./Reading";
+import { safeUrl } from "./Prose";
 
 export type Source = { title: string; authors: string[] | null; license: string; url: string | null; attribution: string | null };
 
@@ -14,7 +14,7 @@ const LICENSE: Record<string, string> = {
 export function SourceFooter({ source, className = "mt-12 border-t border-line pt-4" }: { source: Source; className?: string }) {
   const url = source.url && safeUrl(source.url);
   return (
-    <footer className={`text-small text-text-2 ${className}`}>
+    <footer className={`wrap-anywhere text-small text-text-2 ${className}`}>
       <p>
         <cite className="not-italic">{source.title}</cite>
         {source.authors?.length ? `, by ${source.authors.join(", ")}` : ""}. License: {LICENSE[source.license] ?? source.license}.

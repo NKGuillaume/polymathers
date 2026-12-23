@@ -6,7 +6,7 @@ import { ClockIcon } from "@phosphor-icons/react/dist/ssr/Clock";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import type { AnswerResult, Feedback } from "@/app/(app)/assess-actions";
-import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
+import { BAR, BUTTON, GHOST, INPUT, ONWARD, PRIMARY } from "@/components/ui/styles";
 import { SKIP } from "@/lib/assess/rule";
 import { Task, type TaskView } from "./Task";
 
@@ -58,7 +58,8 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
   };
 
   const right = feedback?.score != null && feedback.score >= 0.7;
-  const verdict = !feedback ? "" : feedback.score === null ? "Saved, grading later" : feedback.skipped ? "Here is how it works" : right ? "Correct" : feedback.score > 0 ? "Partly there" : "Not quite";
+  const partly = !right && !!feedback?.score;
+  const verdict = !feedback ? "" : feedback.score === null ? "Saved, grading later" : feedback.skipped ? "Here is how it works" : right ? "Correct" : partly ? "Partly there" : "Not quite";
   const invalid = error ? { "aria-invalid": true, "aria-describedby": `${id}-err` } : {};
 
   return (
@@ -67,9 +68,9 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
         e.preventDefault();
         send(answer);
       }}
-      className="flex flex-1 flex-col py-8"
+      className="flex flex-1 flex-col pt-6 md:pt-12"
     >
-      <div id={`${id}-q`} className="[&_.reading>:last-child]:mb-0">
+      <div id={`${id}-q`} className="font-semibold [&_.reading>:last-child]:mb-0">
         {shown.prompt}
       </div>
 
@@ -156,9 +157,27 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
 
       {feedback && (
         // the scroll margin brings the button below it into view too
-        <div ref={result} tabIndex={-1} role="group" aria-label={verdict} className="mt-8 scroll-mb-[76px] border-t-2 border-text pt-4 outline-none">
-          <h2 className="flex items-center gap-2 text-heading">
-            {feedback.score === null ? <ClockIcon size={24} aria-hidden="true" /> : right ? <CheckIcon size={24} aria-hidden="true" /> : null}
+        <div
+          ref={result}
+          tabIndex={-1}
+          role="group"
+          aria-label={verdict}
+          data-verdict
+          // focus lands here, so Enter goes straight on
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" || e.repeat || e.target !== e.currentTarget) return;
+            e.preventDefault();
+            onNext();
+          }}
+          className="mt-8 mb-6 scroll-mb-[88px] animate-verdict border-t-2 border-text pt-4 outline-none"
+        >
+          <h2 className="flex items-center gap-3 text-heading">
+            {/* the verdict is a mark: ink when it is right, half ink when it is partly right */}
+            {!feedback.skipped && (
+              <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center border-[1.5px] border-text ${right ? "bg-text text-ground" : partly ? "bg-linear-to-t from-text from-50% to-transparent to-50%" : ""}`}>
+                {feedback.score === null ? <ClockIcon size={20} /> : right ? <CheckIcon size={20} weight="bold" /> : partly ? null : <XIcon size={20} />}
+              </span>
+            )}
             {verdict}
           </h2>
           {feedback.score === null && <p className="mt-2 text-small text-text-2">Your answer is safe. It will be graded the next time you study.</p>}
@@ -183,10 +202,11 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
         </div>
       )}
 
-      {/* within thumb reach on phones; the buttons swap in place, so nothing jumps */}
-      <div className="sticky bottom-0 mt-auto flex flex-wrap justify-end gap-3 bg-ground py-4 md:static md:mt-4">
+      <div aria-hidden="true" className="min-h-6 flex-1" />
+      {/* the buttons swap in place, so nothing jumps */}
+      <div data-bar className={BAR}>
         {feedback ? (
-          <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} min-w-36`}>
+          <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
             {nextLabel(feedback)}
           </button>
         ) : (
@@ -194,7 +214,7 @@ export function QuestionForm({ question: shown, submit, onNext, nextLabel, onMov
             <button type="button" onClick={() => send(SKIP)} aria-disabled={busy} className={`${BUTTON} ${GHOST}`}>
               I don&apos;t know yet
             </button>
-            <button type="submit" aria-disabled={busy || !answer.trim()} className={`${BUTTON} ${PRIMARY} min-w-36`}>
+            <button type="submit" aria-disabled={busy || !answer.trim()} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
               {busy ? "Checking…" : "Check"}
             </button>
           </>

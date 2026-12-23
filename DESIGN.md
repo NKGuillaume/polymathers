@@ -288,6 +288,7 @@ All sizes are rem, so the 4 text-size steps (100, 115, 130, 150%, set on `<html>
 - **Lesson title small** (800, 1.375rem / 22px, 1.15, -0.02em): the lesson's h1 below 768px.
 - **Title** (800, 1.1875rem / 19px, 1.3): the check, examples, tutor heading, Today block headings.
 - **Read** (400, 1.125rem / 18px, line height 1.6): lesson body. Measure: 66ch (`--measure`), which measured 72 characters per line at 1280 wide and 44 on a 390 phone. Keep it between 65 and 75 characters on desktop.
+- **Card** (400, 1.25rem / 20px, 1.6): the text of one lesson screen at 768px and wider, where little text has a whole screen. Phones use Read.
 - **UI** (400, 1rem / 16px, 1.5): interface text, tutor messages, list rows.
 - **Small** (400, 0.9375rem / 15px, 1.45): bylines, meta lines, button text (at 600).
 - **Label** (600, 0.875rem / 14px, 1.4): field labels, captions under cells, section numbers. Never below 14px.
@@ -307,7 +308,9 @@ Production renders maths with KaTeX (0.19.1, per the spec) using `output: "htmlA
 
 One spacing scale in 4px steps: 4, 8, 12, 16, 24, 32, 48, 64px (`--s1` to `--s8`). Tailwind's `--spacing` is 4px, so the allowed utility steps are 1, 2, 3, 4, 6, 8, 12 and 16. Nothing else. Touch targets are at least 44px.
 
-**Lesson screen by width** (spec Issue 12):
+**Pathways page:** search first, then what is in progress (or three good places to start), then one row per subject that opens in place. Never the whole catalogue at once: 24 equal rows are hard to choose from. Search reads pathway, subject and lesson names, and its results take the place of the lists.
+
+**Reading page by width** (spec Issue 12):
 - 1280px and wider: sections rail 240px, reading column (max 66ch, left aligned, 32px padding), tutor 380px (collapsible to a "Tutor" button).
 - 1024 to 1279px: sections in a drawer behind a menu button, reading, tutor.
 - 768 to 1023px: reading, with the tutor as a side sheet.
@@ -315,7 +318,7 @@ One spacing scale in 4px steps: 4, 8, 12, 16, 24, 32, 48, 64px (`--s1` to `--s8`
 
 The lesson header (back, cell numeral, h1 with meta line, 5-cell section progress) sits on the construction grid. Below 768px the numeral sits beside the h1 at 3px cells and the progress cells hide, because the top bar already says "Section 2 of 5".
 
-**Today:** sidebar 232px at 768px and wider, a bottom tab bar (Today, Pathways, Review, Map, You) below 768px, hidden inside a lesson and in endless practice. The top band (greeting, date, yellow plane, "Counts for Awaken today") sits on the construction grid; everything below sits on plain ground in a two-column grid (main column, 360px side column) that collapses to one column on phones. Lists are rows separated by 1px lines, not card grids.
+**Today:** sidebar 232px at 768px and wider, a bottom tab bar (Today, Pathways, Review, Map, You) below 768px, hidden inside a lesson and in endless practice. The top band (greeting, date, yellow plane, "Counts for Awaken today") sits on the construction grid; everything below sits on plain ground in a two-column grid (main column, 360px side column) that collapses to one column on phones. A new learner sees the plane ("Start: How Programs Work", which enrols and opens lesson 1), two other starting points and one link to the rest; the side column appears with the first pathway. Afterwards Today lists at most 4 pathways, the last studied first. Lists are rows separated by 1px lines, not card grids.
 
 ### Named Rules
 **The Construction Grid Rule.** The grid (`construction-grid` utility) appears in frames and headers only: the lesson header and the top band of Today. Never behind reading text, the tutor, forms or lists. Text placed on it sits on a `ground` backing.
@@ -378,7 +381,7 @@ Glyph set (1 = lit, 0 = unlit; 7 rows, top to bottom; digits are 5 cells wide, t
 ```
 
 ### Progress cells
-One row of square marks with no radius: section progress (5 cells, 28px; 22px if ever shown on a phone), the pathway (one 36px cell per lesson, labelled 1.1 to 1.8 inside in label weight 700), the study week (7 cells, 40px, day names below, today with a 2px dashed ink border). Done = `text` fill with `ground` label; here = yellow fill with `accent-edge`; to come = 1.5px `field` outline with `text-2` label. Each row has a text equivalent: "Section 2 of 5", "3 of 8 lessons", "5 of 7 days this week", and a `role="img"` label.
+One row of square marks with no radius: section progress (5 cells, 28px; 22px if ever shown on a phone), the pathway (one 28px cell with the lesson's number at the start of each lesson row, so the list is also the progress), the study week (7 cells, up to 40px, day names below, today with a 2px dashed ink border). Done = `text` fill with `ground` label; here = yellow fill with `accent-edge`; to come = 1.5px `field` outline with `text-2` label. Each row has a text equivalent: "Section 2 of 5", "3 of 8 lessons", "5 of 7 days this week", and a `role="img"` label.
 
 ### Buttons
 - **Shape:** 8px radius, 44px tall, 1.5px border, label in small at 600.
@@ -400,7 +403,8 @@ Errors and success keep the one accent: there is no red and no green in Polymath
 - **Field errors:** the field gets a 2px border in `text` (`--field-error-border`, an alias of `--text`; Tailwind `border-field-error`) and `aria-invalid="true"`. The message sits directly below the field in small type with the `Warning` icon, and is linked to the field with `aria-describedby`. `app/globals.css` applies the 2px ink border to any `input`, `textarea` or `select` with `aria-invalid="true"`.
 - **Submit and page errors:** a block with `role="alert"`: a plain sentence saying what happened, plus a recovery action as a button or link. Use the spec's copy: "Couldn't load" with a Retry button (Issue 4's "Couldn't load · Retry"). Never apologise, never blame the learner, never use an em dash.
 - **Success:** the same pattern with the `Check` icon and a past-tense sentence ("Answer submitted."). It replaces the control's text in place; it is not a toast and it is not green.
-- **Pending:** the spec's "Submitting…" in the button, with the button disabled while it waits.
+- **Pending:** the spec's "Submitting…" in the button, with the button disabled while it waits. A link or plane that was pressed dims to 55% until the next page is there (`components/ui/Pending.tsx`).
+- **Not found:** "Page not found", one sentence and "Go to Today", inside the navigation when signed in.
 - **Never:** colour as the only signal, a red or green token, a coloured left border, or a yellow fill for an error (yellow means "do this next" or "you are here").
 
 ### Citation chip
@@ -411,9 +415,9 @@ Quoted examples (markdown `>`) sit on `surface-2` with an 8px radius and no side
 Definitions sit on `surface-2` with an 8px radius and a title in title weight; no side border. Examples are a title plus body, with no container. The check (an exercise with an answer box) has a 2px ink frame, 8px radius and 24px padding: it is an object you act on, so it is allowed to be a box.
 
 ### Lesson steps and tasks
-A lesson runs one screen at a time: a card of text, then a task on the same idea, with a close button, a progress bar and "3 / 12" on top, and one yellow button at the bottom. It ends with "Today you learned" and the recall. The full text stays on the reading page.
+A lesson runs one screen at a time: a card of text, then a task on the same idea, with a close button, a progress bar and "3 / 12" in a sticky top bar, and one yellow button in a sticky bottom bar (`BAR` in `components/ui/styles.ts`). The bottom bar is the same on every lesson, recall and practice screen: the way on never moves, fills the width on phones, and sits no lower than 760px on tall desktops. Enter or the right arrow goes on from a text screen, the left arrow goes back, and Enter goes on from a verdict. It ends with "Today you learned" and the recall. The full text stays on the reading page.
 
-Tasks use pieces and slots. A piece is a `field`-bordered button at least 44px tall. It can be dragged, or tapped and then placed, and works from the keyboard. After checking, pieces get an ink border and a check or a cross; never red or green. "I don't know yet" shows the answer without marking anything as wrong.
+Tasks use pieces and slots. A piece is a `field`-bordered button at least 44px tall. It can be dragged, or tapped and then placed, and works from the keyboard. After checking, pieces get an ink border and a check or a cross; never red or green. A piece that was elsewhere says where the learner had put it ("You: 4"). The verdict rises above the button with a square mark: ink with a check for right, half ink for partly there, an outline with a cross for not quite. "I don't know yet" shows the answer without marking anything as wrong.
 
 ### Endless practice
 A vertical feed under a fixed bar (title, running count, close button). Each exercise fills the space below the bar and snaps into place; a taller one scrolls inside its own stop. It reuses the lesson's tasks and feedback. "Next" scrolls to the following exercise, at once under reduced motion. The count is plain text: no streak, points or goal.
@@ -435,7 +439,7 @@ Set globally in `app/globals.css`: `::selection` in translucent yellow; `caret-c
 ### Motion
 - **Easing and timing:** ease-out only, `cubic-bezier(0.2, 0.9, 0.25, 1)` (`--ease`, Tailwind `ease-out`). State changes take 160ms (`--duration`). Animate transform and opacity only.
 - **One authored moment per surface:** the cell numeral assembles once when the lesson screen or Today first renders. Each lit cell scales from 0.3 and fades in over 280ms (`animate-cell`), column by column from left to right, 12ms apart (set `--k` per lit cell and `animation-delay: calc(var(--k) * 12ms)`). It does not replay on re-render, theme change or scroll.
-- **Everything else is a response:** plane lift 2px on hover, buttons 1px on press, the phone sheet sliding between peek and half, the selection bar fading in.
+- **Everything else is a response:** plane lift 2px on hover, buttons 1px on press, the phone sheet sliding between peek and half, the selection bar fading in. A lesson screen arrives over 180ms from 16px on the side the learner is heading to while the bars stay still; a verdict rises 8px over 200ms.
 - **Reduced motion:** under `prefers-reduced-motion: reduce`, `app/globals.css` sets `animation: none` and zero transition duration on everything. The cell numerals then render fully lit at once, with no delay, because the animation's start state lives only in the keyframes. Smooth scrolling is also turned off.
 
 ## Do's and Don'ts

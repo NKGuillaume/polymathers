@@ -1,18 +1,19 @@
 """draft -> content/<subject>/... See README.md. Verifies numbers (% expr) and code output (%run). Usage: build.py <repo> <draft>"""
 import sys,re,io,contextlib,yaml,pathlib
 repo=pathlib.Path(sys.argv[1]); lines=open(sys.argv[2],encoding='utf8').read().split('\n')
-sub=pw=book=None; concepts=[]; lessons=[]; refs=[]; mode=None; buf=None; L=S=Q=None; probs=[]
+sub=pw=book=adapted=None; concepts=[]; lessons=[]; refs=[]; mode=None; buf=None; L=S=Q=None; probs=[]
 DIM={'r':'recall','a':'application','c':'synthesis'}; ST={'r':'recall','a':'apply','c':'connect'}
 def slot(o,k):
     global buf
     o.setdefault(k,''); buf=(o,k)
 for n,l in enumerate(lines,1):
-    m=re.match(r'^(SUBJECT|PATHWAY|BOOK|OBJ|REF|CONCEPT|LESSON|SEC|EXPLAIN|Q)\b ?(.*)$',l)
+    m=re.match(r'^(SUBJECT|PATHWAY|BOOK|ADAPTED|OBJ|REF|CONCEPT|LESSON|SEC|EXPLAIN|Q)\b ?(.*)$',l)
     if m:
         k,v=m.groups(); buf=None; p=[x.strip() for x in v.split('|')]
         if k=='SUBJECT': sub=p
         elif k=='PATHWAY': pw={'slug':p[0],'title':p[1],'objectives':[]}
         elif k=='BOOK': book=v
+        elif k=='ADAPTED': adapted=v  # an openly licensed work that lessons draw on: title, maker, licence, link
         elif k=='OBJ': (L or pw)['objectives'].append(v)
         elif k=='REF': (L['refs'] if L else refs).append(v)
         elif k=='CONCEPT':
@@ -85,7 +86,7 @@ for f in (repo/sd).glob('*/[0-9]*.md') if cf.exists() else []:
 out[f'{sd}/concepts.yaml']=dump(old+[{k:c[k] for k in('slug','name','definition','prereqs')} for c in concepts])
 src=f"polymathers-{pw['slug']}"
 out[f'{pd}/pathway.yaml']=dump({**pw,'source':src})
-out[f'content/sources/{src}.yaml']=dump({'slug':src,'title':('Companion to '+pw['title'] if book else pw['title']),'authors':['Polymathers'],'license':'cc-by-sa','attribution':(f'A companion to {book}. Independent of the author and publisher, and not a replacement for the book. ' if book else '')+'Original lessons and questions, drafted with AI for Polymathers and released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). '+('' if 'public domain' in (book or '') else 'No text was copied from other books. ')+'The order of topics was informed by '+'; '.join(refs)+'.','ai_allowed':True})
+out[f'content/sources/{src}.yaml']=dump({'slug':src,'title':('Companion to '+pw['title'] if book else pw['title']),'authors':['Polymathers'],'license':'cc-by-sa','attribution':(f'A companion to {book}. Independent of the author and publisher, and not a replacement for the book. ' if book else '')+'Original lessons and questions, drafted with AI for Polymathers and released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). '+(f'Adapted in part from {adapted}, with changes. ' if adapted else '' if 'public domain' in (book or '') else 'No text was copied from other books. ')+'The order of topics was informed by '+'; '.join(refs)+'.','ai_allowed':True})
 nq=0
 for i,l in enumerate(lessons,1):
     counts.clear(); exs=[ex(q) for q in l['ex']]; nq+=len(exs)
@@ -93,6 +94,8 @@ for i,l in enumerate(lessons,1):
     for s in l['secs']:
         for k in 'bia':
             if not s.get(k,'').strip(): probs.append(f"{l['slug']}/{s['concept']}: no [{k}]")
+        w=len(re.sub(r'```.*?```','',s.get('i',''),flags=re.S).split())
+        if w>130: print(f"note: {l['slug']}/{s['concept']}: the standard text has {w} words, aim for 120")
         n={x:sum(e['concept']==s['concept'] and e.get('stage')==x for e in exs) for x in('recall','apply')}
         if n['recall']<2 or n['apply']<1: probs.append(f"{l['slug']}/{s['concept']}: bank {n}")
     if not any(e.get('stage')=='connect' for e in exs): probs.append(f"{l['slug']}: no connect")

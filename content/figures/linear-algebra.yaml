@@ -1,0 +1,599 @@
+vector-arithmetic:
+  kind: plot
+  alt: Two arrows, one after the other. The first goes from the origin to (3, 2). The second starts there and goes 1 east and 4 north. One yellow arrow runs from
+    the origin straight to the end, (4, 6).
+  caption: Put the start of the second arrow at the tip of the first. The sum goes from the first start to the last tip.
+  x: [0, 7]
+  y: [0, 6.5]
+  equal: true
+  xticks: [0, 1, 2, 3, 4, 5, 6, 7]
+  yticks: [0, 2, 4, 6]
+  xlabel: east
+  ylabel: north
+  marks:
+  - arrow:
+    - [0, 0]
+    - [3, 2]
+    t: (3, 2)
+    at: [2.3, 0.7]
+  - arrow:
+    - [3, 2]
+    - [4, 6]
+    t: (1, 4)
+    at: [4.5, 3.6]
+  - arrow:
+    - [0, 0]
+    - [4, 6]
+    t: sum (4, 6)
+    at: [1.6, 4.6]
+    mark: true
+vector-span:
+  kind: plot
+  alt: A robot goes two steps of (2, 1) and then three steps of (1, 1), and arrives at (7, 5). A dashed line through the origin shows the only places it could reach
+    with the first button alone.
+  caption: With one button the robot stays on the dashed line. The second button points in a new direction, and so the whole floor is in reach.
+  x: [0, 8]
+  y: [0, 6]
+  equal: true
+  xticks: [0, 2, 4, 6, 8]
+  yticks: [0, 2, 4]
+  marks:
+  - line:
+    - [0, 0]
+    - [8, 4]
+    dashed: true
+  - arrow:
+    - [0, 0]
+    - [2, 1]
+  - arrow:
+    - [2, 1]
+    - [4, 2]
+  - arrow:
+    - [4, 2]
+    - [5, 3]
+  - arrow:
+    - [5, 3]
+    - [6, 4]
+  - arrow:
+    - [6, 4]
+    - [7, 5]
+  - dots:
+    - [7, 5]
+    t: (7, 5)
+    at: [6.9, 5.6]
+    mark: true
+  - text: A, A
+    at: [3.1, 0.8]
+  - text: B, B, B
+    at: [4.3, 3.8]
+  - text: only A
+    at: [7, 2.8]
+dot-product:
+  kind: plot
+  alt: An arrow v = (2, 1) and three other arrows. The dot product with v is 4 for (1, 2), 0 for (-1, 2), which stands at a right angle to v, and minus 5 for (-3,
+    1).
+  caption: Each number is the dot product with $v$. It is 0 at the right angle, positive on the side of $v$ and negative on the far side.
+  x: [-3.6, 3]
+  y: [-1.7, 2.8]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [0.8, -1.6]
+    - [0, 0]
+    dashed: true
+  - arrow:
+    - [0, 0]
+    - [2, 1]
+    t: v = (2, 1)
+    at: [2.2, 0.45]
+  - arrow:
+    - [0, 0]
+    - [1, 2]
+    t: '4'
+    at: [1.35, 2.4]
+  - arrow:
+    - [0, 0]
+    - [-1, 2]
+    t: '0'
+    at: [-1.2, 2.4]
+    mark: true
+  - arrow:
+    - [0, 0]
+    - [-3, 1]
+    t: −5
+    at: [-3, 1.45]
+  - line:
+    - [0.36, 0.18]
+    - [0.54, -0.18]
+    - [0.18, -0.36]
+matrix-transformations:
+  kind: plot
+  alt: 'Left: a unit square with one arrow to the east and one to the north. Right: the same square after the matrix. The east arrow lands on (2, 1), the north arrow
+    on (0, 3), and the corner (1, 1) lands on (2, 4).'
+  caption: The two arrows land on the columns of the matrix. The corner is still one of each, so it lands on $(2, 1) + (0, 3) = (2, 4)$.
+  x: [-0.5, 6.1]
+  y: [-0.5, 4.7]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [0, 0]
+    - [1, 0]
+    - [1, 1]
+    - [0, 1]
+  - area:
+    - [3, 0]
+    - [5, 1]
+    - [5, 4]
+    - [3, 3]
+  - arrow:
+    - [0, 0]
+    - [1, 0]
+    t: east
+    at: [0.6, -0.35]
+  - arrow:
+    - [0, 0]
+    - [0, 1]
+    t: north
+    at: [-0.05, 1.35]
+  - arrow:
+    - [3, 0]
+    - [5, 1]
+    t: (2, 1)
+    at: [4.5, 0.25]
+    mark: true
+  - arrow:
+    - [3, 0]
+    - [3, 3]
+    t: (0, 3)
+    at: [2.35, 2.4]
+    mark: true
+  - dots:
+    - [1, 1]
+    - [5, 4]
+  - text: (1, 1)
+    at: [1.45, 1.3]
+  - text: (2, 4)
+    at: [5.45, 4.4]
+  - arrow:
+    - [1.5, 0.65]
+    - [2.5, 0.65]
+  - text: matrix
+    at: [1.98, 0.3]
+matrix-multiplication:
+  kind: plot
+  alt: 'The east arrow in two rows. Upper row: a quarter turn makes it point north, then the stretch in width leaves it at (0, 1). Lower row: the stretch makes it
+    twice as long, then the turn sends it to (0, 2).'
+  caption: The same two steps in the other order end somewhere else. So $AB$ and $BA$ are different matrices in general.
+  x: [-0.3, 10]
+  y: [-0.4, 4.4]
+  axes: false
+  marks:
+  - arrow:
+    - [0, 3]
+    - [1, 3]
+  - dots:
+    - [0, 3]
+  - arrow:
+    - [4.2, 3]
+    - [4.2, 4]
+  - dots:
+    - [4.2, 3]
+  - arrow:
+    - [8.1, 3]
+    - [8.1, 4]
+    mark: true
+    t: (0, 1)
+    at: [9.15, 3.7]
+  - dots:
+    - [8.1, 3]
+  - text: turn →
+    at: [2.45, 3.2]
+  - text: stretch →
+    at: [6.2, 3.2]
+  - arrow:
+    - [0, 0]
+    - [1, 0]
+  - dots:
+    - [0, 0]
+  - arrow:
+    - [3.9, 0]
+    - [5.9, 0]
+  - dots:
+    - [3.9, 0]
+  - arrow:
+    - [8.1, 0]
+    - [8.1, 2]
+    mark: true
+    t: (0, 2)
+    at: [9.15, 0.7]
+  - dots:
+    - [8.1, 0]
+  - text: stretch →
+    at: [2.45, 0.2]
+  - text: turn →
+    at: [6.95, 0.2]
+matrix-determinant:
+  kind: plot
+  alt: A small square with side 1 and, over it, the slanted tile that it becomes. The slanted tile has base 3 and height 2, so its area is 6.
+  caption: A tile of area 1 becomes a tile with base 3 and height 2. Every area grows by the same factor, and that factor is the determinant.
+  x: [-0.4, 5.2]
+  y: [-0.6, 2.6]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [0, 0]
+    - [3, 0]
+    - [4, 2]
+    - [1, 2]
+    mark: true
+  - area:
+    - [0, 0]
+    - [1, 0]
+    - [1, 1]
+    - [0, 1]
+    t: '1'
+    at: [0.5, 0.5]
+  - text: base 3
+    at: [1.5, -0.35]
+  - line:
+    - [4, 0]
+    - [4, 2]
+    t: height 2
+    at: [4.68, 0.9]
+    dashed: true
+  - line:
+    - [3, 0]
+    - [4, 0]
+    dashed: true
+  - text: area 6
+    at: [2.5, 2.3]
+row-reduction:
+  kind: table
+  alt: 'A table with the columns teas, cakes and cost. First bill: 1, 2, 8. Second bill: 3, 5, 21. Three times the first bill: 3, 6, 24. Their difference: 0, minus
+    1, minus 3.'
+  caption: The multiple of 3 is chosen so that the teas cancel. What is left is about cakes only, and 1 cake costs 3.
+  head: [Row, Teas, Cakes, Cost]
+  rows:
+  - [First bill, '1', '2', '8']
+  - [Second bill, '3', '5', '21']
+  - [3 × first bill, '3', '6', '24']
+  - [Second − 3 × first, '0', −1, −3]
+  marks:
+  - [3, 1]
+solution-sets:
+  kind: plot
+  alt: Three pairs of lines. The first pair crosses in one point, with the last row y = 3. The second pair is parallel, with the last row 0 = 5. In the third pair
+    both lines are the same, with the last row 0 = 0.
+  caption: Two lines can meet once, never, or everywhere. The last reduced row tells you which. They cannot meet exactly twice.
+  x: [-0.1, 11.3]
+  y: [-1.5, 3.4]
+  axes: false
+  marks:
+  - line:
+    - [0, 0.3]
+    - [2.8, 2.3]
+  - line:
+    - [0, 2.3]
+    - [2.8, 0.3]
+  - dots:
+    - [1.4, 1.3]
+    mark: true
+  - text: one
+    at: [1.4, -0.35]
+  - text: y = 3
+    at: [1.4, -1.1]
+  - line:
+    - [4.2, 0.3]
+    - [7, 2.3]
+  - line:
+    - [4.2, 1.2]
+    - [7, 3.2]
+  - text: none
+    at: [5.6, -0.35]
+  - text: 0 = 5
+    at: [5.6, -1.1]
+  - line:
+    - [8.4, 0.3]
+    - [11.2, 2.3]
+    mark: true
+  - text: endless
+    at: [9.8, -0.35]
+  - text: 0 = 0
+    at: [9.8, -1.1]
+linear-independence:
+  kind: plot
+  alt: Two steps east and three steps north lead from the origin to (2, 3). A yellow arrow goes there directly.
+  caption: East and north already reach $(2, 3)$, so the third arrow brings nothing new. It is spare, and the three together are dependent.
+  x: [-1.6, 4]
+  y: [-0.5, 3.4]
+  equal: true
+  axes: false
+  marks:
+  - arrow:
+    - [0, 0]
+    - [1, 0]
+  - arrow:
+    - [1, 0]
+    - [2, 0]
+  - arrow:
+    - [2, 0]
+    - [2, 1]
+  - arrow:
+    - [2, 1]
+    - [2, 2]
+  - arrow:
+    - [2, 2]
+    - [2, 3]
+  - arrow:
+    - [0, 0]
+    - [2, 3]
+    t: (2, 3)|spare
+    at: [0.1, 2]
+    mark: true
+  - text: 2 east
+    at: [1, -0.3]
+  - text: 3 north
+    at: [2.75, 1.5]
+basis-and-dimension:
+  kind: plot
+  alt: A slanted grid made from the arrows (1, 1) and (1, -1). The place (5, 1) is 3 steps along the first arrow and 2 steps along the second.
+  caption: In the usual basis this place is $(5, 1)$. In the basis $(1, 1)$, $(1, -1)$ the same place has the address 3 and 2.
+  x: [-1, 6.6]
+  y: [-2.3, 3.4]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [0, 0]
+    - [1, 1]
+    - [2, 0]
+    - [1, -1]
+  - area:
+    - [1, -1]
+    - [2, 0]
+    - [3, -1]
+    - [2, -2]
+  - area:
+    - [1, 1]
+    - [2, 2]
+    - [3, 1]
+    - [2, 0]
+  - area:
+    - [2, 0]
+    - [3, 1]
+    - [4, 0]
+    - [3, -1]
+  - area:
+    - [2, 2]
+    - [3, 3]
+    - [4, 2]
+    - [3, 1]
+  - area:
+    - [3, 1]
+    - [4, 2]
+    - [5, 1]
+    - [4, 0]
+  - arrow:
+    - [0, 0]
+    - [1, 1]
+  - arrow:
+    - [0, 0]
+    - [1, -1]
+  - text: (1, 1)
+    at: [0.1, 1.1]
+  - text: (1, −1)
+    at: [-0.1, -1.1]
+  - text: 3 steps
+    at: [2.2, 3.05]
+  - text: 2 steps
+    at: [4.9, 2.4]
+  - dots:
+    - [5, 1]
+    t: (5, 1)
+    at: [5.75, 1]
+    mark: true
+inverse-matrices:
+  kind: graph
+  alt: Above, a matrix sends (1, 2) to (4, 11) and its inverse sends (4, 11) back to (1, 2). Below, a squash sends both (2, 1) and (2, 3) to (2, 0), and no arrow
+    leads back.
+  caption: A step can be undone if each result has only one source. After the squash, $(2, 0)$ has two, so there is no way back.
+  height: 70
+  nodes:
+  - {id: a, x: 14, y: 14, t: '(1, 2)'}
+  - {id: b, x: 86, y: 14, t: '(4, 11)'}
+  - {id: c, x: 14, y: 42, t: '(2, 1)'}
+  - {id: d, x: 14, y: 62, t: '(2, 3)'}
+  - {id: e, x: 86, y: 52, t: '(2, 0)', mark: true}
+  edges:
+  - {a: a, b: b, t: A, bend: -11}
+  - {a: b, b: a, t: inverse of A, bend: -11}
+  - {a: c, b: e, t: squash}
+  - {a: d, b: e, t: squash}
+rank-and-null-space:
+  kind: plot
+  alt: 'Left: three parallel lines of inputs, all in the direction (1, -1). Right: the outputs, which lie on a single line. Each input line lands on one output point,
+    and the marked line lands on the zero vector.'
+  caption: 'Each line of inputs lands on one point. The marked line is the null space: it lands on 0. One direction is lost and one gets through.'
+  x: [-1.8, 7]
+  y: [-2.4, 2.6]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [4.45, -2.3]
+    - [6.75, 2.3]
+  - line:
+    - [-1.4, 0.4]
+    - [0.4, -1.4]
+  - dots:
+    - [4.6, -2]
+  - line:
+    - [-1.4, 1.4]
+    - [1.4, -1.4]
+    mark: true
+  - dots:
+    - [5.6, 0]
+    mark: true
+  - line:
+    - [-0.4, 1.4]
+    - [1.4, -0.4]
+  - dots:
+    - [6.6, 2]
+  - arrow:
+    - [1.75, 0]
+    - [5, 0]
+  - text: A
+    at: [3.3, 0.35]
+  - text: inputs
+    at: [0, 2.3]
+  - text: outputs
+    at: [5, 2.3]
+orthogonal-projection:
+  kind: plot
+  alt: A road through the origin in the direction (2, 1). From the point b = (3, 4) a dashed line meets the road at a right angle, in the point p = (4, 2).
+  caption: The shortest way to the line meets it at a right angle. Where it arrives is the projection, $p = (4, 2)$.
+  x: [0, 6]
+  y: [0, 4.6]
+  equal: true
+  xticks: [0, 1, 2, 3, 4, 5, 6]
+  yticks: [0, 2, 4]
+  marks:
+  - line:
+    - [0, 0]
+    - [6, 3]
+  - arrow:
+    - [0, 0]
+    - [3, 4]
+    t: b = (3, 4)
+    at: [1.1, 3.2]
+  - line:
+    - [3, 4]
+    - [4, 2]
+    t: leftover
+    at: [4.45, 3.1]
+    dashed: true
+  - line:
+    - [3.64, 1.82]
+    - [3.46, 2.18]
+    - [3.82, 2.36]
+  - dots:
+    - [4, 2]
+    t: p = (4, 2)
+    at: [4.7, 1.6]
+    mark: true
+least-squares-fit:
+  kind: plot
+  alt: 'Three points, (0, 1), (1, 0) and (2, 5), and the line y = 2x. Yellow vertical strokes show the misses: 1 above the line, 2 below it, and 1 above it.'
+  caption: No line hits all three points. This one has the smallest sum of squared misses, $1 + 4 + 1 = 6$.
+  x: [-0.3, 2.7]
+  y: [-0.6, 5.6]
+  xticks: [0, 1, 2]
+  yticks: [0, 2, 4]
+  marks:
+  - line:
+    - [0, 0]
+    - [2.65, 5.3]
+    t: y = 2x
+    at: [1.2, 3.4]
+  - line:
+    - [0, 0]
+    - [0, 1]
+    mark: true
+  - line:
+    - [1, 2]
+    - [1, 0]
+    mark: true
+  - line:
+    - [2, 4]
+    - [2, 5]
+    mark: true
+  - dots:
+    - [0, 1]
+    - [1, 0]
+    - [2, 5]
+  - text: '1'
+    at: [-0.1, 0.5]
+  - text: −2
+    at: [1.17, 1]
+  - text: '1'
+    at: [1.9, 4.5]
+  - text: (0, 1)
+    at: [0, 1.55]
+  - text: (1, 0)
+    at: [1.3, -0.3]
+  - text: (2, 5)
+    at: [1.72, 5.3]
+eigenvectors-and-eigenvalues:
+  kind: plot
+  alt: Two arrows before and after a matrix. The arrow (1, 1) becomes (3, 3) on the same dashed line. The arrow (1, 0) becomes (2, 1), which points in another direction.
+  caption: The matrix has the rows $(2, 1)$ and $(1, 2)$. The arrow $(1, 0)$ tilts. The arrow $(1, 1)$ keeps its line and becomes 3 times as long, so it is an eigenvector.
+  x: [-0.4, 4.4]
+  y: [-0.5, 3.6]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [-0.4, -0.4]
+    - [3.6, 3.6]
+    dashed: true
+  - arrow:
+    - [0, 0]
+    - [3, 3]
+    t: (3, 3)
+    at: [3.65, 2.95]
+    mark: true
+  - dots:
+    - [1, 1]
+    t: (1, 1)
+    at: [0.45, 1.3]
+  - arrow:
+    - [0, 0]
+    - [1, 0]
+    t: (1, 0)
+    at: [1.4, -0.25]
+  - arrow:
+    - [0, 0]
+    - [2, 1]
+    t: (2, 1)
+    at: [2.55, 1]
+  - text: tilts
+    at: [2.1, 0.45]
+repeated-matrix-steps:
+  kind: plot
+  alt: 'The number of bikes at station A, day by day: 48, 24, 18, 16.5, and then almost exactly 16. A dashed line marks 16.'
+  caption: The gap to 16 shrinks to a quarter every day, since that part has the eigenvalue $\frac{1}{4}$. The part with eigenvalue 1 stays.
+  x: [0, 5.2]
+  y: [0, 52]
+  xlabel: days
+  ylabel: bikes at A
+  xticks: [0, 1, 2, 3, 4, 5]
+  yticks: [0, 16, 32, 48]
+  marks:
+  - line:
+    - [0, 16]
+    - [5.2, 16]
+    t: stays at 16
+    at: [4.1, 9]
+    dashed: true
+  - line:
+    - [0, 48]
+    - [1, 24]
+    - [2, 18]
+    - [3, 16.5]
+    - [4, 16.125]
+    - [5, 16.031]
+  - dots:
+    - [0, 48]
+    - [1, 24]
+    - [2, 18]
+    - [3, 16.5]
+    - [4, 16.125]
+    - [5, 16.031]
+    mark: true
+  - text: '24'
+    at: [1.25, 26.5]
+  - text: '18'
+    at: [2.2, 22]

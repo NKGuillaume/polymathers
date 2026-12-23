@@ -2,8 +2,10 @@ slug: system-design
 title: System Design
 objectives:
 - Turn a vague wish into requirements and rough numbers
-- Spread load over several servers, and use caches with care
-- Move slow work into queues that survive repeats
-- Design an API that is easy to use and hard to overload
+- Compute latency, throughput and availability before you build
+- Spread load over several servers, and use caches and CDNs with care
+- Choose a database, and decide what happens when a copy fails
+- Move slow work into queues that survive repeats and overload
+- Design an API that is easy to use, hard to overload and safe
 - Set a goal for reliability, and work through one design from start to finish
 source: polymathers-system-design

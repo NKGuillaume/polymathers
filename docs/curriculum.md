@@ -37,7 +37,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Computer science | Code (Petzold) | **built**: `code-hidden-language`, 6 lessons |
 | | Computer Systems: A Programmer's Perspective (Bryant, O'Hallaron) | **built**: `computer-systems`, 6 lessons |
 | | Hello World (Fry) | **built**: `hello-world-algorithms`, 6 lessons |
-| | The Art of Computer Programming (Knuth) | |
+| | The Art of Computer Programming (Knuth) | shelved on 2026-12-23 (little use for jobs). Bit masks, permutations and backtracking are in `data-structures-and-algorithms`; the rest is kept in `docs/shelved` |
 | Artificial intelligence | AI Engineering (Huyen) | **built**: `ai-engineering`, 8 lessons |
 | | AI Superpowers (Lee) | |
 | | The Inevitable (Kelly) | |
@@ -93,9 +93,9 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 
 | Subject | Built | Not written yet |
 |---|---|---|
-| Computer science | `programming-foundations`, `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works` | Operating systems, Computer architecture, Networks, Cybersecurity |
-| Software engineering | distributed systems and data storage, in `data-intensive-applications`; `system-design`; software design, in `philosophy-of-software-design` | Design patterns, Architecture, Testing, Refactoring |
-| Mathematics | `understanding-the-derivative`; proof and logic, in `how-to-prove-it`; `algebra`; `probability-and-statistics` | Linear algebra, Integrals, Discrete mathematics, Mathematical logic, Computability |
+| Computer science | `programming-foundations`, `data-structures-and-algorithms` (8 lessons), `databases-and-sql`, `how-the-web-works` | Operating systems, Computer architecture, Networks, Cybersecurity |
+| Software engineering | distributed systems and data storage, in `data-intensive-applications`; `system-design` and `system-design-interview` (13 lessons each, adapted from The System Design Primer, CC BY 4.0); software design, in `philosophy-of-software-design` | Design patterns, Architecture, Testing, Refactoring |
+| Mathematics | `understanding-the-derivative`; proof and logic, in `how-to-prove-it`; `algebra`; `probability-and-statistics`; `linear-algebra` | Integrals, Discrete mathematics, Mathematical logic, Computability |
 | Physics | `motion-and-forces` | Electromagnetism, Thermodynamics, Waves and optics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |
 | Psychology | `mind-and-behaviour` | Cognitive, Behavioural, Developmental and Social psychology, Neuroscience, Cognitive science |
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |

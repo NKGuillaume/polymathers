@@ -1,0 +1,219 @@
+owning-your-work:
+  kind: table
+  alt: 'A table of three days. Speaking up on Monday leaves three options: copy the data now, a short report, or a later date. On Thursday two are left. On Friday none.'
+  caption: The report is due on Friday and the disk is dying. Each day of silence takes an option away.
+  head: [You speak up on, Options left]
+  rows:
+  - [Monday, 'copy the data now, short report, later date']
+  - [Thursday, 'short report, later date']
+  - [Friday, 'none, only an excuse']
+  marks:
+  - [2, 1]
+software-entropy:
+  kind: cells
+  alt: Two test runs of six tests. In the clean run only the last test is red, so the new fault is easy to see. In the neglected run three tests were red before, and the same new fault is one red among four.
+  caption: The same new fault in both runs. Beside three old red tests that everybody ignores, nobody notices it.
+  rows:
+  - label: All old tests repaired
+    cells: [ok, ok, ok, ok, ok, red]
+    marks: [5]
+    note: 'one red test: look at it now'
+  - label: Three red for months
+    cells: [red, ok, red, red, ok, red]
+    marks: [5]
+    note: 'four red tests: "it is always like that"'
+dont-repeat-yourself:
+  kind: graph
+  alt: 'Before: cart, invoice and report each hold the tax rate. Two say 20 percent, the report still says 19. After: all three point to one place that holds 20 percent.'
+  caption: The rate went from 19% to 20%. On the left one of three copies was forgotten. On the right there is only one to change.
+  height: 80
+  nodes:
+  - {id: h16, x: 16, y: 3, t: three copies, shape: text}
+  - {id: h70, x: 70, y: 3, t: one home, shape: text}
+  - {id: c, x: 16, y: 20, t: cart|20%}
+  - {id: i, x: 16, y: 44, t: invoice|20%}
+  - {id: r, x: 16, y: 69, t: report|19%, mark: true}
+  - {id: c2, x: 52, y: 20, t: cart}
+  - {id: i2, x: 52, y: 44, t: invoice}
+  - {id: r2, x: 52, y: 69, t: report}
+  - {id: t, x: 90, y: 44, t: tax|20%}
+  edges:
+  - {a: c2, b: t}
+  - {a: i2, b: t}
+  - {a: r2, b: t}
+orthogonality:
+  kind: table
+  alt: A table of three changes. In the tied design a new tax rule, mail text or database each touches two or three modules. In the orthogonal design each touches one.
+  caption: Each line is one reason to change, and the modules that you must open for it.
+  head: [What changes, Tied, Orthogonal]
+  rows:
+  - [tax rule, 'cart, mail, storage', cart]
+  - [mail text, 'mail, cart', mail]
+  - [database, 'storage, cart, mail', storage]
+  marks:
+  - [0, 2]
+  - [2, 2]
+tracer-bullets:
+  kind: cells
+  alt: 'A grid of three layers and three features. The feature order is built in all three layers: screen, rules and database. Search and report are still empty in every layer.'
+  caption: One feature through every layer, and all of it real. Filling one whole row first would leave you with nothing that runs.
+  rows:
+  - label: Screen
+    cells: [order, search, report]
+    marks: [0]
+    ghosts: [1, 2]
+  - label: Rules
+    cells: [order, search, report]
+    marks: [0]
+    ghosts: [1, 2]
+  - label: Database
+    cells: [order, search, report]
+    marks: [0]
+    ghosts: [1, 2]
+    note: 'dashed: comes later, on the same frame'
+estimating:
+  kind: plot
+  alt: 'Three parts of a job as bars from the least to the most days: screens 2 to 4, payment 3 to 6, tests 1 to 3. The whole job is a bar from 6 to 13 days.'
+  caption: 'Add the low ends and the high ends: 6 to 13 days. If the payment service is late, the range moves, and you say so.'
+  x: [0, 15]
+  y: [0, 10]
+  xlabel: days
+  xticks: [0, 6, 13]
+  marks:
+  - area:
+    - [2, 8.2]
+    - [4, 8.2]
+    - [4, 9.4]
+    - [2, 9.4]
+    t: screens, 2 to 4
+    at: [7.1, 8.8]
+  - area:
+    - [3, 5.799999999999999]
+    - [6, 5.799999999999999]
+    - [6, 7.0]
+    - [3, 7.0]
+    t: payment, 3 to 6
+    at: [9.1, 6.4]
+  - area:
+    - [1, 3.3999999999999995]
+    - [3, 3.3999999999999995]
+    - [3, 4.6000000000000005]
+    - [1, 4.6000000000000005]
+    t: tests, 1 to 3
+    at: [6.1, 4.000000000000001]
+  - area:
+    - [6, 0.7]
+    - [13, 0.7]
+    - [13, 2.2]
+    - [6, 2.2]
+    mark: true
+  - text: whole job
+    at: [3.2, 1.45]
+systematic-debugging:
+  kind: cells
+  alt: 'A program of four steps: read, clean, add, print. The bill shows 4.20 where 42 is right. The first look after clean finds correct data, so read and clean are out. The second look, after add, finds 4.20.'
+  caption: The bill shows 4.20, right would be 42. Two looks find the step, and no line was changed on a guess.
+  rows:
+  - label: 'Look 1: after `clean`, the prices are right'
+    cells: [read, clean, add, print]
+    ghosts: [0, 1]
+    index: [fine, fine, '?', '?']
+  - label: 'Look 2: after `add`, the sum is 4.20'
+    cells: [read, clean, add, print]
+    ghosts: [0, 1, 3]
+    marks: [2]
+    index: [fine, fine, here, fine]
+fail-early:
+  kind: cells
+  alt: Two rows of steps with an age of minus 5. Without a check the wrong age leads to a wrong price, a wrong bill, and a dispute in May. With a check the program stops at the age.
+  caption: The same wrong value. Without a check it surfaces weeks later, three steps after its cause.
+  rows:
+  - label: Without a check
+    cells: [age −5, price −10, bill sent, dispute]
+    marks: [3]
+    index: [3 March, 3 March, 3 March, 2 May]
+  - label: With `assert age >= 0`
+    cells: [age −5, price, bill, dispute]
+    marks: [0]
+    ghosts: [1, 2, 3]
+    index: [stops here, '', '', '']
+decoupling:
+  kind: graph
+  alt: 'Before: the till has arrows to the order, the customer, the wallet and the card, four in all. After: the till has one arrow to the order, and the order leads on to customer, wallet and card.'
+  caption: On the left the till breaks if any of four things changes. On the right it knows only the order.
+  height: 79
+  nodes:
+  - {id: h1, x: 24, y: 3, t: '...cards[0].charge(20)', shape: text}
+  - {id: h2, x: 78, y: 3, t: order.pay(20), shape: text}
+  - {id: t, x: 8, y: 45, t: till, mark: true}
+  - {id: u, x: 59, y: 18, t: till, mark: true}
+  - {id: a0, x: 36, y: 18, t: order}
+  - {id: a1, x: 36, y: 36, t: customer}
+  - {id: a2, x: 36, y: 54, t: wallet}
+  - {id: a3, x: 36, y: 72, t: card}
+  - {id: b0, x: 87.5, y: 18, t: order}
+  - {id: b1, x: 87.5, y: 36, t: customer}
+  - {id: b2, x: 87.5, y: 54, t: wallet}
+  - {id: b3, x: 87.5, y: 72, t: card}
+  edges:
+  - {a: t, b: a0}
+  - {a: t, b: a1}
+  - {a: t, b: a2}
+  - {a: t, b: a3}
+  - {a: u, b: b0}
+  - {a: b0, b: b1}
+  - {a: b1, b: b2}
+  - {a: b2, b: b3}
+deliberate-programming:
+  kind: table
+  alt: A table of three days. The code takes the last line as the newest. On Monday and Tuesday lines arrive in order 1, 2, 3 and the answer 3 is right. On Wednesday they arrive as 1, 3, 2 and the answer 2 is wrong.
+  caption: The code takes the last line as the newest. Nobody promised that order. It was right by luck for two days.
+  head: [Day, Lines arrive as, Code says newest]
+  rows:
+  - [Monday, '1, 2, 3', '3, right']
+  - [Tuesday, '1, 2, 3', '3, right']
+  - [Wednesday, '1, 3, 2', '2, wrong']
+  marks:
+  - [2, 2]
+refactoring:
+  kind: graph
+  alt: 'Before: one function report reads, adds and prints. After: report calls three functions, read, add and print. Both versions give the same result, 42.'
+  caption: The structure is new, the result is the same. The tests look only at the result, so they still pass.
+  height: 76
+  nodes:
+  - {id: h15, x: 15, y: 3, t: before, shape: text}
+  - {id: h68, x: 68, y: 3, t: after, shape: text}
+  - {id: r, x: 15, y: 32, t: 'report|reads,|adds,|prints'}
+  - {id: r2, x: 68, y: 16, t: report}
+  - {id: a, x: 44, y: 44, t: read}
+  - {id: b, x: 67, y: 44, t: add}
+  - {id: c, x: 90, y: 44, t: print}
+  - {id: o, x: 15, y: 71, t: '42', mark: true}
+  - {id: o2, x: 90, y: 71, t: '42', mark: true}
+  edges:
+  - {a: r, b: o}
+  - {a: r2, b: a}
+  - {a: r2, b: b}
+  - {a: r2, b: c}
+  - {a: c, b: o2}
+testing-as-feedback:
+  kind: graph
+  alt: 'Before: the test calls total, and total fetches what it needs from a database, a clock and settings. After: the test passes the prices and the day to total and needs nothing else.'
+  caption: On the left the test must first set up three things. That is a hint about `total`, not about the test. On the right it hands them in.
+  height: 80
+  nodes:
+  - {id: h24, x: 24, y: 3, t: before, shape: text}
+  - {id: h82, x: 82, y: 3, t: after, shape: text}
+  - {id: t, x: 24, y: 17, t: test}
+  - {id: f, x: 24, y: 42, t: total(), mark: true}
+  - {id: d, x: 7.6, y: 70, t: data|base}
+  - {id: c, x: 26.6, y: 70, t: clock}
+  - {id: s, x: 46.5, y: 70, t: set-|tings}
+  - {id: t2, x: 82, y: 17, t: test}
+  - {id: f2, x: 82, y: 56, t: 'total(|prices, day)', mark: true}
+  edges:
+  - {a: t, b: f}
+  - {a: f, b: d}
+  - {a: f, b: c}
+  - {a: f, b: s}
+  - {a: t2, b: f2, t: '3 prices,|1 May'}

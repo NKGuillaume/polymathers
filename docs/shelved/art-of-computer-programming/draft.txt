@@ -1,0 +1,718 @@
+SUBJECT computer-science | Computer Science
+PATHWAY art-of-computer-programming | The Art of Computer Programming
+BOOK The Art of Computer Programming, by Donald E. Knuth (Addison-Wesley, volumes 1 to 4B: third edition of volumes 1 and 2, second edition of volume 3)
+OBJ Show that a small program is right for every input, and not only for the ones you tried
+OBJ Count the steps of an algorithm in the best, worst and average case
+OBJ Judge random numbers and shuffles by counting
+OBJ Know when a limit is real, and when a different idea gets round it
+REF the themes of the volumes: fundamental algorithms, random numbers, arithmetic, sorting, bitwise methods, combinatorial generation and backtracking
+
+CONCEPT euclids-algorithm | Euclid's algorithm | loops, divisibility
+Finds the greatest common divisor of two numbers by replacing the larger one with a remainder, again and again.
+CONCEPT loop-invariants | Loop invariants | euclids-algorithm, mathematical-induction
+A statement that is true before a loop starts and after every round. At the end it tells you what the loop has achieved.
+CONCEPT exact-step-counts | Best, worst and average case | big-o, loops
+Counting a chosen step exactly, for the kindest input, the nastiest input, and the average over all inputs.
+CONCEPT harmonic-numbers | Harmonic numbers | exact-step-counts, expected-value
+The sum 1 + 1/2 + 1/3 + ... + 1/n. It grows without end, but about as slowly as a logarithm.
+CONCEPT linear-congruential-generators | Pseudo-random numbers by formula | loops, divisibility
+Each number comes from the one before: multiply, add, and keep the remainder. Good constants matter.
+CONCEPT unbiased-shuffling | Shuffling without bias | contiguous-arrays, expected-value
+A shuffle is fair if every order has the same chance. Counting the paths shows whether it is.
+CONCEPT bit-masks | Bit masks | binary-place-value
+A number used as a stencil, to read or change chosen bits of another number.
+CONCEPT square-and-multiply | Fast powers by squaring | loop-invariants, binary-place-value, exponent-rules
+Computes a power by squaring repeatedly, and multiplying in the squares that the binary digits of the exponent ask for.
+CONCEPT comparison-sort-bound | The limit for sorting by comparing | exact-step-counts, merge-sort, logarithms
+With k comparisons you can tell apart at most 2 to the power k orders, and n items have n! orders.
+CONCEPT sorting-without-comparing | Counting sort and radix sort | comparison-sort-bound, contiguous-arrays
+Sorting by using keys as positions, so that no two items are ever compared.
+CONCEPT generating-permutations | Generating all orders | contiguous-arrays, exact-step-counts
+Stepping through every order of some items, each exactly once, by a rule that turns one order into the next.
+CONCEPT backtracking-search | Backtracking | base-case, call-stack, generating-permutations
+Building a solution piece by piece, and stepping back as soon as the part you have cannot be completed.
+
+LESSON promises-of-an-algorithm | A recipe that keeps its promise
+OBJ Run Euclid's algorithm by hand, and say why it always stops
+OBJ Use an invariant to show that a loop does its job
+REF [The Art of Computer Programming](https://www-cs-faculty.stanford.edu/~knuth/taocp.html), the author's page. Volume 1 is about fundamental algorithms.
+REF [Euclid's Elements, Book VII, Proposition 2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html), with a guide by David E. Joyce.
+SEC euclids-algorithm | The largest tile that fits
+[b] A floor is 84 by 30 centimetres. You want to cover it with equal square tiles, as large as possible, without cutting any.
+
+Try tiles of 30. Two of them fit along the long side, and a strip of 24 by 30 is left.
+
+Now cover the strip. One tile of 24 fits, and a strip of 24 by 6 is left.
+
+Tiles of 6 fill that strip exactly. And they fill all the larger squares too.
+
+So the answer is 6. You never had to guess. You only asked, again and again: what is left over?
+[i] The answer is the **greatest common divisor** of 84 and 30. **Euclid's algorithm** finds it with remainders:
+
+```python
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+```
+
+For 84 and 30 the pairs are (84, 30), (30, 24), (24, 6), (6, 0). The result is 6.
+
+*Why is it right?* If $a = qb + r$, then a number that divides $a$ and $b$ also divides $r$. And a number that divides $b$ and $r$ also divides $a$. So both pairs have the same common divisors.
+
+*Why does it stop?* The remainder is always smaller than $b$, and never below 0. It cannot shrink for ever.
+
+This is what we ask of an **algorithm**: clear steps that can really be carried out, a stated input and output, and an end.
+[a] Euclid described the method in the *Elements*, around 300 BC, with repeated subtraction in place of division. For 1,000,000 and 1, that means about a million subtractions, where one division is enough. The word "algorithm" is much younger. It comes from the name of the scholar al-Khwarizmi, who worked in Baghdad in the ninth century.
+
+The slowest inputs for their size are neighbours in the Fibonacci sequence. For 55 and 34 the loop needs 8 rounds, while 1000 and 999 need only 2.
+
+Must an algorithm end? Most definitions say so. A web server is meant to run for ever, so by that definition the server is not an algorithm, though each single answer it gives should come from one.
+Q r1
+Why must Euclid's algorithm come to an end?
++ The remainder gets smaller, but never negative
+- The two numbers get closer to each other :: They need not. From (30, 24) the next pair is (24, 6), which is further apart.
+- The loop runs a fixed number of rounds :: The number of rounds depends on the two inputs.
+= A whole number that shrinks in every round must reach 0.
+Q r1
+What is the greatest common divisor of 56 and 21?
+# 7 | 0
+% math.gcd(56,21)
+= (56, 21), (21, 14), (14, 7), (7, 0). The answer is 7.
+Q a2
+How many rounds does the loop make for `gcd(48, 20)`?
+```python
+def rounds(a, b):
+    n = 0
+    while b != 0:
+        a, b = b, a % b
+        n += 1
+    return n
+print(rounds(48, 20))
+```
+# 3 | 0 | rounds
+%run
+= (48, 20), (20, 8), (8, 4), (4, 0): three steps from the first pair to the last.
+SEC loop-invariants | What stays true all the time
+[b] A jar holds 50 beans. You move them one by one into a bowl.
+
+Everything keeps changing. The jar gets emptier, and the bowl gets fuller. But one thing never changes: *beans in the jar plus beans in the bowl make 50*.
+
+It is true before you start: 50 and 0. Moving a bean keeps it true: one less here, one more there.
+
+And when the jar is empty? Then the bowl must hold 50. You know this without counting the bowl.
+
+A fact that survives every round is called an **invariant**.
+[i] Division by repeated subtraction, for $a \ge 0$ and $b > 0$:
+
+```python
+def divide(a, b):
+    q, r = 0, a
+    while r >= b:
+        r -= b
+        q += 1
+    return q, r
+```
+
+The **loop invariant**: $a = q \cdot b + r$ and $r \ge 0$. Check three things.
+
+1. **Start**: $q = 0$ and $r = a$, so it is true.
+2. **Step**: $r$ falls by $b$ and $q$ rises by 1, so the sum is the same. The loop only subtracts if $r \ge b$, so $r$ stays at 0 or above.
+3. **End**: the loop has stopped, so $r < b$. Together with the invariant, $q$ is the quotient and $r$ the remainder.
+
+This is mathematical induction over the number of rounds.
+[a] An invariant says nothing about *stopping*. With $b = 0$ the invariant above still holds in every round, and the loop runs for ever. The end needs its own argument, such as "$r$ falls in every round, and cannot fall below 0".
+
+An invariant may also be true and useless. "$r \ge 0$" alone survives every round, but does not give the result. The art is to find a statement that is strong enough at the end and still survives each step. Between two lines of the loop body it may be false for a moment. That is allowed.
+
+A proof covers all inputs, a test only those you tried. But a proof is about the code as you understood it. A typing slip or a wrong idea of the task can still get past, so careful people do both.
+Q r1
+When must a loop invariant be true?
++ Before the loop, and after each round
+- Only once the loop has come to its end :: Then you could not argue from one round to the next.
+- At every single line of the loop's body :: Inside a round it may be false for a moment.
+= True at the start and kept by each round, so true at the end.
+Q r1
+What does an invariant alone *not* show?
++ That the loop stops
+- That a result is right if the loop stops :: That is just what an invariant is good for.
+- That a statement survives every round :: This is what makes it an invariant.
+= Stopping needs a second argument, about something that shrinks.
+Q a2
+In this loop, which statement is true before the loop and after every round?
+```python
+s, i = 0, 0
+while i < 10:
+    i += 1
+    s += i
+```
++ `s` is the sum of the numbers from 1 to `i`
+- `s` is the sum of the numbers from 1 to 10 :: This is true only after the last round.
+- `s` is larger than `i` in every single case :: At the start both are 0, and after one round both are 1.
+= At the end `i` is 10, so the invariant tells you that `s` is the sum from 1 to 10.
+Q c3 | loop-invariants
+Which statement is the invariant that proves Euclid's algorithm right?
++ The pair always has the same greatest common divisor
+- The first number is always a multiple of the second :: This holds only at the end, if at all. 84 is no multiple of 30.
+- The second number is smaller after each of the rounds :: This is true and shows that the loop stops, but not that the result is right.
+= At the end the pair is (g, 0), whose greatest common divisor is g. So g was the answer from the start.
+
+LESSON counting-the-steps | Count, do not guess
+OBJ Work out the best, worst and average number of steps
+OBJ Recognise harmonic numbers, and estimate their size
+REF [The Art of Computer Programming](https://www-cs-faculty.stanford.edu/~knuth/taocp.html), the author's page. Exact counting runs through all the volumes.
+REF [Harmonic Number](https://mathworld.wolfram.com/HarmonicNumber.html), Wolfram MathWorld.
+SEC exact-step-counts | Kind, nasty and average
+[b] You hold playing cards and put them in order. You take the cards from left to right. Each new card swaps places with its left neighbour until it is where it belongs.
+
+Four cards, already in order? No swaps at all.
+
+Four cards, exactly the wrong way round? The second card needs 1 swap, the third 2, the fourth 3. Together 6.
+
+And on average? Try all 24 orders of four cards, and count. You get 3 swaps on average.
+
+One method, three honest answers: **best**, **worst** and **average** case.
+[i] The method is **insertion sort**:
+
+```python
+def insertion_sort(a):
+    for i in range(1, len(a)):
+        j = i
+        while j > 0 and a[j-1] > a[j]:
+            a[j-1], a[j] = a[j], a[j-1]
+            j -= 1
+```
+
+Every swap repairs exactly one pair that stands the wrong way round. So the number of swaps *is* the number of such pairs. With $n$ different items there are $\frac{n(n-1)}{2}$ pairs.
+
+- **Best**: no pair is wrong, 0 swaps.
+- **Worst**: every pair is wrong, $\frac{n(n-1)}{2}$ swaps.
+- **Average**: in a random order each pair is wrong with chance one half, so $\frac{n(n-1)}{4}$ swaps.
+
+For $n = 1000$ that is 0, 499,500 and 249,750.
+[a] An average is only as good as the assumption behind it. Here all orders were equally likely. Real data is often nearly in order, such as a log with a few late entries. Then insertion sort is close to its best case, and some library sorts use it for short or nearly sorted pieces.
+
+It also matters *what* you count. Comparisons, swaps and memory accesses give different numbers. In big O notation, the average and the worst case above are both $O(n^2)$, and the factor of 2 between them disappears. Big O tells you how the work grows. An exact count tells you how much there is. Neither gives seconds: for these you have to measure on a real machine.
+Q r1
+What does the average case of a sorting method usually assume?
++ All orders are equally likely
+- The items are in nearly the right order :: Then the average for insertion sort would be much lower.
+- It is the best and the worst, divided by two :: This happens to fit here, but in general it is wrong.
+= Change the assumption, and the average changes with it.
+Q r1
+Insertion sort meets a list of 5 different items, in reverse order. How many swaps does it make?
+# 10 | 0 | swaps
+% 5*4/2
+= Every pair is the wrong way round, and there are $\frac{5 \cdot 4}{2} = 10$ pairs.
+Q a2
+A list of 1000 items is in order, except that the smallest item stands at the very end. How many swaps does insertion sort need?
++ 999
+- 1 :: One swap with the first item would put another item in the wrong place. The method swaps neighbours only.
+- 499,500 :: This is the worst case, in which every pair is wrong.
+= The smallest item is in a wrong pair with each of the 999 others. All the other pairs are right.
+SEC harmonic-numbers | How often is a record broken?
+[b] You start to write down the rainfall of each day. How often will you note "a new record"?
+
+Day 1 is always a record. There is nothing to beat.
+
+Day 2 beats day 1 with a chance of 1 in 2. Day 3 is the wettest of three with a chance of 1 in 3. Day 4: 1 in 4.
+
+Add up the chances for four days: 1 + 1/2 + 1/3 + 1/4. That is about 2.1 records.
+
+And in 100 days? Only about 5.2. Records become rare, but they never quite stop.
+[i] The sum is a **harmonic number**:
+
+$$H_n = 1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n}$$
+
+It is close to $\ln n + 0.577$, where $\ln$ is the natural logarithm.
+
+- $H_{10} \approx 2.93$
+- $H_{100} \approx 5.19$
+- $H_{1000} \approx 7.49$
+
+It also turns up when you **collect** things. A series has $n$ stickers, and each pack holds one at random. If $k$ kinds are still missing, a new one comes with chance $\frac{k}{n}$, so you wait $\frac{n}{k}$ packs on average. Together:
+
+$$\frac{n}{n} + \frac{n}{n-1} + \dots + \frac{n}{1} = n \cdot H_n$$
+
+For a die, with 6 faces, this gives $6 \cdot 2.45 = 14.7$ throws until you have seen every face.
+[a] Does $H_n$ stop growing? No. Group the terms: $\frac{1}{3} + \frac{1}{4}$ is more than $\frac{1}{2}$, the next four terms again make more than $\frac{1}{2}$, and so do the next eight. So the sum passes every limit, but each group is twice as long. To get past 10 you need 12,367 terms.
+
+A computer that adds the terms with floating-point numbers sees the sum stand still at some point, because the terms become too small to change it. That is a fact about the machine and not about the sum.
+
+The rainfall example assumes that all orders of the days are equally likely. If the climate changes, or there are seasons, this is false. More records than $H_n$ predicts can then be a sign that something is changing.
+Q r1
+What is $H_2$, the harmonic number for $n = 2$?
+# 1.5 | 0.001
+% 1+1/2
+= $1 + \frac{1}{2} = 1.5$.
+Q r1
+How do harmonic numbers behave as $n$ grows?
++ They grow without limit, but slowly
+- They come closer and closer to 2 :: That is the sum $1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots$, in which the terms halve.
+- They grow in proportion to $n$ itself :: From 100 to 1000 the sum rises only from about 5.2 to 7.5.
+= They are close to a logarithm.
+Q a2
+A series has 4 different stickers, all equally likely, with one in each pack. How many packs do you need on average to get all four? Give one decimal place.
+# 8.3 | 0.05 | packs
+% 4*(1+1/2+1/3+1/4)
+= $4 \cdot H_4 = 4 \cdot 2.083 = 8.33$. The last missing sticker alone takes 4 packs on average.
+Q c3 | harmonic-numbers
+A quiz app shows a random one of 10 questions each time. How many turns pass until all 10 have appeared?
++ Best 10, average about 29, worst no limit
+- Best 10, average about 15, worst 20 :: Nothing guarantees an end after 20 turns, and the last few questions take long to come.
+- Best 1, average about 29, worst 100 :: Ten different questions need at least 10 turns, and bad luck has no limit.
+= The average is $10 \cdot H_{10} \approx 29.3$. Best, worst and average are three separate questions.
+
+LESSON chance-by-calculation | Chance made by calculation
+OBJ Compute pseudo-random numbers by hand, and spot bad constants
+OBJ Tell a fair shuffle from an unfair one by counting
+REF [random](https://docs.python.org/3/library/random.html), the Python documentation on pseudo-random numbers.
+REF [Fisher-Yates shuffle](https://xlinux.nist.gov/dads/HTML/fisherYatesShuffle.html), in the Dictionary of Algorithms and Data Structures of NIST.
+SEC linear-congruential-generators | A clock that seems to jump about
+[b] Imagine a clock with 16 hours, from 0 to 15. The hand stands at 7.
+
+The rule: multiply by 5, add 3, and go round the clock as often as needed.
+
+- 7 gives 38. Twice round is 32, so the hand is at 6.
+- 6 gives 33, so 1.
+- 1 gives 8.
+- 8 gives 43, so 11.
+
+7, 6, 1, 8, 11 ... It looks like chance, but it is pure arithmetic. Start at 7 again, and you get the same row again. That is useful: you can repeat an experiment exactly.
+[i] A **linear congruential generator** uses the rule
+
+$$x_{n+1} = (a \cdot x_n + c) \bmod m$$
+
+The start value is the **seed**. There are only $m$ possible values, and each decides the next. So the row must repeat at some point. The length of the cycle is the **period**.
+
+With $m = 16$ and $c = 3$:
+
+- $a = 5$ visits all 16 values.
+- $a = 3$ repeats after 8.
+- $a = 4$ gets stuck: from 7 it goes to 15, and stays there.
+
+For $c \ne 0$ the period is $m$ for every seed exactly if three things hold: $c$ and $m$ share no factor above 1, every prime factor of $m$ divides $a - 1$, and if 4 divides $m$, then 4 divides $a - 1$ too.
+[a] A long period is needed, but it is not enough. With $a = 1$ and $c = 1$ you visit all the values too: 0, 1, 2, 3 ...
+
+A famous failure is RANDU, much used in the 1960s and 1970s, with $a = 65539$, $c = 0$ and $m = 2^{31}$. Any three numbers in a row are linked by $z = 6y - 9x$, apart from multiples of $m$. If you plot the triples as points in space, all of them lie on just 15 flat planes. Single numbers looked fine, and the flaw showed only in groups.
+
+In a generator with an even $m$ and full period, odd and even numbers simply take turns: 7, 6, 1, 8, 11, 10. Python's `random` uses another method, the Mersenne Twister. It is good for simulations but not for passwords, since its output can be predicted. For secrets there is the module `secrets`.
+Q r1
+What happens if you start such a generator twice with the same seed?
++ You get the same numbers again
+- You get new numbers, since it is random :: There is no chance in the rule. It is a calculation.
+- You get the same numbers in another order :: Each number decides the next, so the order is fixed as well.
+= This is why simulations write down their seed.
+Q r1
+The rule is $x \to (5x + 3) \bmod 16$. Which number follows 10?
+# 5 | 0
+% (5*10+3)%16
+= $5 \cdot 10 + 3 = 53$, and $53 - 48 = 5$.
+Q a2
+What does this program print?
+```python
+x = 1
+for _ in range(4):
+    x = (4 * x + 3) % 16
+print(x)
+```
++ 15
+- 7 :: This is the value after the first round.
+- 3 :: 15 does not lead to 3, but to 63, and $63 \bmod 16$ is 15 again.
+%run
+= 1, 7, 15, 15, 15. The multiplier 4 is a bad choice, because the generator gets stuck.
+SEC unbiased-shuffling | Every order gets the same chance
+[b] Three cards: A, B, C. There are 6 possible orders. In a fair shuffle each of them has the same chance.
+
+A tempting recipe: go through the three places, and swap each with *any* of the three. That is 3 choices, three times: 27 equally likely paths. But 27 paths cannot be shared equally among 6 orders! Some orders must come up more often.
+
+A better recipe: choose the last card from all 3. Then choose the middle card from the 2 that remain. That is 3 times 2, so 6 paths, one for each order. Fair!
+[i] The fair recipe is the **Fisher-Yates shuffle**:
+
+```python
+def shuffle(a):
+    for i in range(len(a) - 1, 0, -1):
+        j = random.randint(0, i)
+        a[i], a[j] = a[j], a[i]
+```
+
+`randint(0, i)` includes both ends, so a card may stay where it is. For $n$ items the choices multiply to $n \cdot (n-1) \cdots 2 = n!$ paths, and each path leads to a different order.
+
+The naive recipe has $n^n$ paths. For three cards, count where the 27 paths lead: three of the orders come up 5 times, and the other three 4 times. For $n > 2$ the number $n^n$ can never be divided by $n!$ without a remainder, so the naive recipe is always biased.
+[a] Ronald Fisher and Frank Yates published a version for pencil and paper in 1938. Richard Durstenfeld gave the version with swaps for computers in 1964.
+
+Small changes break it. With `randint(0, i - 1)` a card can never stay in its place. For three cards only 2 of the 6 orders are then possible. There are uses for this (it gives one single cycle), but it is not a fair shuffle.
+
+A perfect recipe still needs good random numbers. A deck of 52 cards has more than $2^{225}$ orders. If the generator starts from a seed of 32 bits, at most $2^{32}$ of them can ever appear. Sorting by a random key for each card is fair as long as no two keys are equal. Sorting with a comparison that answers at random is not fair in general.
+Q r1
+When is a shuffle fair?
++ If every order has the same chance
+- If no card stays in its old place :: Fair shuffles often leave a card where it was. A rule against this makes some orders impossible.
+- If each card is swapped at least once :: Swapping much does not help if some orders come up more often.
+= Fairness is about the chances of all the orders.
+Q r1
+In how many orders can you put 5 different cards?
+# 120 | 0 | orders
+% math.factorial(5)
+= $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$.
+Q a2
+A programmer swaps each of 4 places with any of the 4 places, chosen at random. How can you see without a test that this is unfair?
++ 256 paths cannot be shared equally by 24 orders
+- 4 swaps are too few to mix up 4 cards properly :: The fair recipe needs only 3 swaps for 4 cards.
+- A place might be swapped with itself, which is wrong :: This is allowed, and in the fair recipe it is even needed.
+= $4^4 = 256$, and 256 divided by 24 leaves a remainder of 16.
+Q c3 | unbiased-shuffling
+A game uses the Fisher-Yates shuffle for 52 cards. Its generator has a period of only 65,536, and each number decides the next. What is the problem?
++ At most 65,536 different decks can come up
+- None, because the shuffle has been proved fair :: The proof assumes that all the choices are independent and equally likely.
+- Fisher-Yates works only for up to 16 cards :: The method works for any number of cards. The weak part is the generator.
+= Every start value leads to one fixed deck. A fair method cannot mend a poor source.
+
+LESSON bits-and-powers | Stencils and squares
+OBJ Read and change single bits with a mask
+OBJ Compute a large power with a handful of multiplications
+REF [Bitwise operations on integers](https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types), the Python documentation.
+REF [Exponentiation by squaring](https://en.wikipedia.org/wiki/Exponentiation_by_squaring), Wikipedia.
+SEC bit-masks | A stencil for bits
+[b] Think of a row of light switches. Each is on (1) or off (0). The whole row fits into one number.
+
+A pizza order, for example: cheese is worth 1, olives 2, ham 4, onions 8. Cheese and ham together make 5, or `0101` in binary.
+
+Now you want to look at one switch only. Lay a card with one hole over the row. All the others are covered, and you see just that one. The card is called a **mask**.
+
+With other cards you can switch a light on, off, or over, and never touch its neighbours.
+[i] A mask for bit number $k$ is `1 << k`, a 1 moved $k$ places to the left. Counting starts at 0, on the right.
+
+- **Read**: `x & mask` keeps only the bits that are 1 in both numbers.
+- **Switch on**: `x | mask`
+- **Switch over**: `x ^ mask`
+- **Switch off**: `x & ~mask`, where `~` turns every bit round.
+
+```python
+CHEESE, OLIVES, HAM, ONIONS = 1, 2, 4, 8
+pizza = CHEESE | HAM       # 0101 = 5
+pizza = pizza | ONIONS     # 1101 = 13
+pizza = pizza & ~CHEESE    # 1100 = 12
+print(pizza & OLIVES)      # 0, no olives
+```
+
+A set of $n$ things is one number from 0 to $2^n - 1$, so a simple count passes through all the subsets.
+[a] Some tricks work on all the bits at once. Subtracting 1 turns the lowest 1 into 0, and the zeros below it into ones. So `x & (x - 1)` removes the lowest 1: from 12 (`1100`) it makes 8 (`1000`). If the result is 0 and `x` is above 0, then `x` was a power of two.
+
+Mind the order of operations. In Python `x & 1 == 0` means `(x & 1) == 0`. In C it means `x & (1 == 0)`, a well-known trap. Brackets are safe in both.
+
+Python's integers have no fixed width, so `~5` is `-6`. In languages with fixed sizes, a shift that is too long can lose bits or even be undefined.
+
+Masks are compact and fast, but `pizza & 4` tells a reader little. Names help, and often a plain set of words is the better choice.
+Q r1
+Which expression switches bit 3 of `x` on and leaves the others alone?
++ `x | (1 << 3)`
+- `x & (1 << 3)` :: This keeps only bit 3 and clears all the others.
+- `x + (1 << 3)` :: If the bit is already on, adding carries over into the next place.
+= OR with a mask sets the bit, whether or not it was set before.
+Q r1
+What does this program print?
+```python
+print(13 & 6)
+```
++ 4
+- 15 :: This is `13 | 6`, all the bits that are on in either number.
+- 19 :: This is the sum. AND does not add.
+%run
+= `1101` and `0110` share only the bit worth 4.
+Q a2
+What does this program print?
+```python
+x = 40
+while x & (x - 1):
+    x = x & (x - 1)
+print(x)
+```
++ 32
+- 8 :: 40 is 32 + 8. The loop removes the *lowest* 1, and that is the 8.
+- 0 :: The loop stops when only one bit is left.
+%run
+= 40 is `101000`. Without its lowest 1 it is `100000`, which is 32.
+SEC square-and-multiply | Leaping instead of walking
+[b] What is 3 to the power 8? The long way: 3 times 3 times 3 ... with 7 multiplications.
+
+The short way: square, and square again.
+
+- 3 times 3 is 9. That is 3 to the power 2.
+- 9 times 9 is 81. Power 4.
+- 81 times 81 is 6561. Power 8.
+
+Three multiplications, and not seven!
+
+And for the power 13? Well, 13 is 8 + 4 + 1. So take the results for 8, 4 and 1, and multiply them: 6561 times 81 times 3 is 1,594,323. That is five multiplications in place of twelve.
+[i] Which squares do you need? The binary digits of the exponent tell you: 13 is `1101`, so 8, 4 and 1.
+
+```python
+def power(x, n):
+    result = 1
+    while n > 0:
+        if n % 2 == 1:
+            result *= x
+        x *= x
+        n //= 2
+    return result
+```
+
+The invariant: `result` times `x` to the power `n` never changes. At the start it is the power you want. At the end `n` is 0, so `result` is the answer.
+
+If $n$ has $b$ binary digits, and $k$ of them are ones, you need $b - 1$ squarings and $k - 1$ further multiplications. For $n = 1000$ (`1111101000`) that is $9 + 5 = 14$, and not 999. (The short program above makes two more that it could do without: one by 1, and a last squaring.)
+[a] The method is quick, but not always the shortest. For the power 27 (`11011`) it needs $4 + 3 = 7$ multiplications. But 27 is 3 times 3 times 3: cube, cube, and cube again, with 2 multiplications each. That makes 6. No simple rule is known that gives the shortest way for every exponent.
+
+Counting multiplications is fair only if each costs the same. With long whole numbers the later ones are far more expensive, since the numbers double in length with each squaring.
+
+In cryptography only a remainder is wanted, and one takes it after every step, so the numbers stay small. Python does this with `pow(x, n, m)`. There, the simple loop has a weakness: its running time depends on the ones in the exponent, and so it can give away a secret.
+Q r1
+What tells you which squares to multiply together?
++ The binary digits of the exponent
+- The prime factors of the exponent :: These can lead to other short ways, but this method uses binary digits.
+- The binary digits of the base number :: The base is only squared. Its digits do not matter.
+= 13 is 8 + 4 + 1, so you need the powers 8, 4 and 1.
+Q r1
+How many multiplications take you from $x$ to $x^{16}$ if you only square?
+# 4 | 0 | multiplications
+% math.log2(16)
+= $x^2$, $x^4$, $x^8$, $x^{16}$.
+Q a2
+How many multiplications does $x^{11}$ need with this method, leaving out multiplications by 1 and unused squarings?
+# 5 | 0 | multiplications
+% (11).bit_length()-1+bin(11).count('1')-1
+= 11 is `1011`: 3 squarings for $x^2$, $x^4$ and $x^8$, then $x^8 \cdot x^2 \cdot x$ takes 2 more.
+Q c3 | square-and-multiply
+In the program for fast powers, which line could replace `if n % 2 == 1:`?
++ `if n & 1:`
+- `if n | 1:` :: `n | 1` is never 0, so the condition would always be true.
+- `if n ^ 1:` :: This is 0 only for `n` equal to 1, so it would multiply at the wrong times.
+= The mask 1 shows the last binary digit, which is 1 for odd numbers.
+
+LESSON limits-of-sorting | A limit, and a way round it
+OBJ Use counting to show that some tasks need a minimum of steps
+OBJ Sort by position in place of comparison, and know when it pays
+REF [Lower bound for comparison-based sorting](https://opendatastructures.org/ods-python/11_1_Comparison_Based_Sorti.html), in Open Data Structures by Pat Morin.
+REF [Counting sort and radix sort](https://opendatastructures.org/ods-python/11_2_Counting_Sort_Radix_So.html), in the same open textbook.
+SEC comparison-sort-bound | Too many orders, too few answers
+[b] Ana, Ben and Cleo have different heights. You want them in order, but you may only ask: "Who of these two is taller?"
+
+There are 6 possible orders.
+
+One question has two answers. So it can tell apart 2 cases. Two questions: 2 times 2, so 4 cases. Three questions: 8 cases.
+
+With 6 orders, two questions cannot always be enough, however clever you are. You may need three.
+
+Notice what happened. We did not test any method. We counted, and ruled out *all* methods at once, even those nobody has invented yet.
+[i] Draw a sorting method as a **decision tree**: each comparison is a fork with two branches, and each leaf is a final order. With at most $k$ comparisons there are at most $2^k$ leaves. All $n!$ orders need their own leaf, so
+
+$$2^k \ge n! \quad\text{or}\quad k \ge \log_2(n!)$$
+
+- $n = 3$: 6 orders, at least 3 comparisons
+- $n = 4$: 24 orders, at least 5
+- $n = 5$: 120 orders, at least 7
+- $n = 10$: 3,628,800 orders, at least 22
+
+For large $n$, $\log_2(n!)$ is about $n \log_2 n - 1.44n$. So in the worst case, every sort that only compares needs on the order of $n \log n$ comparisons. Merge sort reaches that order, so there is not much left to gain.
+[a] A **lower bound** says "no method can do better". It does not promise that some method does as well. For 12 items the bound is 29, but it is known that 30 comparisons are needed.
+
+Read the conditions with care. The bound is about the worst case, and about comparisons with two outcomes. On a list that is already in order, some methods finish after $n - 1$ comparisons. That is no contradiction. A similar bound of order $n \log n$ holds for the average over all orders.
+
+Above all, the bound holds for methods that learn about the items *only* by comparing them. A method that looks into the items, at their digits for example, plays by other rules. An impossibility proof is often a good signpost: it tells you which assumption you have to give up.
+Q r1
+How many different cases can you tell apart with 5 yes-or-no questions?
+# 32 | 0 | cases
+% 2**5
+= Each question doubles the number: $2^5 = 32$.
+Q r1
+What does the bound of $\log_2(n!)$ comparisons tell you?
++ No sort that only compares can always need fewer
+- Every sort that only compares needs exactly that many :: Many need more. A lower bound is a floor, not a promise.
+- No sort of any kind can ever need fewer steps than this :: Methods that use the digits of the keys are not covered.
+= It rules out all comparing methods at once, for the worst case.
+Q a2
+Someone claims to sort any 5 different items with at most 6 comparisons. What do you say?
++ Impossible: 64 outcomes, but 120 orders
+- Possible: 6 is more than the number of items :: The number to beat is that of the orders, not of the items.
+- We cannot know this before we test the program :: Counting is enough. No program can do it.
+= $2^6 = 64$ is less than $5! = 120$, so two different orders would get the same answers.
+SEC sorting-without-comparing | Pigeonholes
+[b] A school has 300 cards, one per child, with ages from 6 to 11. Sort them by age!
+
+Put up six boxes, one for each age. Take a card, read the age, drop it into its box. At the end, empty the boxes from left to right. Done.
+
+You never asked "is this child older than that one?" You looked at each card once.
+
+What about house numbers with two digits? Sort into ten boxes by the *last* digit, and collect. Then sort by the *first* digit, and collect again. Now all are in order.
+[i] **Counting sort** needs keys that are whole numbers from 0 to $k - 1$. It counts how often each occurs:
+
+```python
+def counting_sort(xs, k):
+    counts = [0] * k
+    for x in xs:
+        counts[x] += 1
+    out = []
+    for v in range(k):
+        out += [v] * counts[v]
+    return out
+```
+
+The work is about $n + k$ steps, with no comparison between items.
+
+**Radix sort** goes digit by digit, starting with the last. Take 32, 17, 12, 37:
+
+1. By the last digit: 32, 12, 17, 37
+2. By the first digit: 12, 17, 32, 37
+
+Each pass must be **stable**: cards that go into the same box keep their order. In step 2, 32 and 37 share a box, and they come out right only because step 1 had already ordered them.
+[a] This does not break the lower bound. The bound is about comparing, and here a key is used as an *address*.
+
+There is a price. Counting sort needs a box for every possible key. To sort five numbers below a billion, it would set up a billion counters. Radix sort avoids this, but needs one pass for each digit. And $n$ different keys need at least about $\log_2 n$ bits each, so "linear time" hides an assumption: that keys are short, and that the machine handles a whole digit in one step.
+
+In practice the numbers decide. Radix sort can be excellent for many short keys, such as 32-bit integers. For general objects, long texts or an unusual order, a comparison sort is more flexible, as it only needs an answer to "which comes first?".
+Q r1
+Why does the bound of $\log_2(n!)$ not apply to counting sort?
++ It never compares two items
+- It works only on small lists of items :: The size of the list does not matter. The range of the keys does.
+- It uses more memory, and that lifts the bound :: Memory is a price, but a comparing sort with much memory is still bound.
+= The bound counts comparisons. Counting sort uses each key as a position.
+Q r1
+Radix sort begins with the last digit. What must each pass do?
++ Keep the order of items with equal digits
+- Compare the items that share the same digit :: No comparison is needed, and it would spoil the idea.
+- Start again from the original order of the list :: Then the work of the earlier passes would be lost.
+= This property is called stability.
+Q a2
+For which task does counting sort fit best?
++ A million exam marks from 0 to 100
+- Ten bank account numbers with 12 digits each :: It would need a trillion counters for ten numbers.
+- A thousand long words in dictionary order :: Words are not small whole numbers that could serve as positions.
+= Many items and few possible keys: 101 counters are enough.
+Q c3 | sorting-without-comparing
+A million different numbers of six digits are to be sorted. Any comparison sort may need over 18 million comparisons. What does radix sort with ten boxes need?
++ 6 passes, so 6 million moves into boxes
+- 20 passes, since $2^{20}$ is about a million :: This number belongs to comparisons. Here only the digits count.
+- 1 pass, since no two of them are compared :: One pass orders only one of the six digits.
+= The two counts are of different things, so the 6 and the 18 million do not translate directly into time.
+
+LESSON every-possibility | Every possibility, once
+OBJ Step from one order of some items to the next
+OBJ Search among many possibilities, and give up early on hopeless ones
+REF [Backtracking](https://jeffe.cs.illinois.edu/teaching/algorithms/book/02-backtracking.pdf), a chapter of the open textbook Algorithms by Jeff Erickson.
+REF [itertools](https://docs.python.org/3/library/itertools.html), the Python documentation, with ready-made permutations and combinations.
+SEC generating-permutations | The next one, please
+[b] In how many ways can 1, 2 and 3 stand in a row? Write them like words in a dictionary:
+
+123, 132, 213, 231, 312, 321.
+
+Six. None is missing, and none comes twice. But how do you find the next one without looking at a list?
+
+Think of the counter in a car. It changes the right end as long as it can, and touches the left only when it must.
+
+Here too. From 132, the end "32" is already as large as it can be. So the 1 has to go up: it becomes 2. The rest starts again from small: 13. The next is 213.
+[i] Each order is a **permutation**. The step to the next one in dictionary order, shown for 1 3 5 4 2:
+
+1. From the right, find the first item that is smaller than its right neighbour. Here it is the 3, since 5 4 2 only falls.
+2. From the right, find the first item larger than it: the 4. Swap them: 1 4 5 3 2.
+3. Turn round everything after that place: 1 4 2 3 5.
+
+```python
+def next_order(a):
+    i = len(a) - 2
+    while i >= 0 and a[i] >= a[i+1]:
+        i -= 1
+    if i < 0:
+        return False
+    j = len(a) - 1
+    while a[j] <= a[i]:
+        j -= 1
+    a[i], a[j] = a[j], a[i]
+    a[i+1:] = reversed(a[i+1:])
+    return True
+```
+
+If no such item exists, the row falls from start to end. That was the last order.
+[a] The method is old. It goes back to Narayana Pandita, in India in the fourteenth century, and has been found again many times since. It needs no memory of the orders already seen, because the current order says everything. If some items are equal, it gives each different row just once. Python's `itertools.permutations` goes by position, and so it repeats rows if items are equal.
+
+There are other sequences with other virtues. In one, each order differs from the one before by a single swap of neighbours, which helps if a small change is cheap to evaluate.
+
+No trick helps against the number itself. 10 items have 3,628,800 orders, which is easy. With 20 items, at a million orders per second, it would take about 77,000 years. The next idea is about not visiting them all.
+Q r1
+In dictionary order, which row follows 1 4 3 2?
++ 2 1 3 4
+- 2 4 3 1 :: The first item is right, but the rest has to start again from the smallest order.
+- 1 4 2 3 :: This one comes before 1 4 3 2.
+= The end 4 3 2 only falls, so the 1 must go up to 2. The rest is then 1 3 4.
+Q r1
+How do you recognise the last row in dictionary order?
++ It falls from the first item to the last
+- It rises from the first item to the last :: This is the first row.
+- Its first and last item have changed places :: For 1 2 3 4 that would be 4 2 3 1, and 4 3 2 1 comes later.
+= If no item is smaller than its right neighbour, nothing can go up.
+Q a2
+What does this program print?
+```python
+from itertools import permutations
+rows = [r for r in permutations([1, 2, 3, 4]) if r[0] == 2]
+print(len(rows))
+```
++ 6
+- 24 :: This is the number of all rows of four items.
+- 4 :: This is the number of choices for the first place, not of rows that begin with 2.
+%run
+= With the 2 fixed in front, the other three items have $3! = 6$ orders.
+SEC backtracking-search | Turn back at the first dead end
+[b] Four people have shirts with the numbers 1 to 4. They sit in a row. But neighbours in number must not sit side by side: 2 next to 3 is forbidden.
+
+Try it. Begin with 1. Next to it, 3 is fine. Next to 3? 2 and 4 are both forbidden. A dead end!
+
+Do not start from scratch. Get the 3 up again, and try 4. Then 2 works. Then 3 is forbidden. Back again.
+
+So 1 cannot sit on the left end. Begin with 2, and you find 2, 4, 1, 3.
+
+Going back one step at a time is **backtracking**.
+[i] The search builds a row one place at a time, and checks each step at once:
+
+```python
+def seat(row, n):
+    if len(row) == n:
+        print(row)
+        return
+    for p in range(1, n + 1):
+        if p not in row and (not row or abs(p - row[-1]) > 1):
+            row.append(p)
+            seat(row, n)
+            row.pop()
+```
+
+Three parts belong to every backtracking search: a test for "complete", a loop over the possible next steps, and the **undo** (`row.pop()`), which restores the state before the next try.
+
+`seat([], 4)` prints `[2, 4, 1, 3]` and `[3, 1, 4, 2]`. The calls form a tree, and dropping a bad start drops the whole branch below it. This is **pruning**. For 8 people the search makes 19,185 calls. Without the rule for neighbours there would be 109,601.
+[a] Pruning must be **safe**: cut a branch only if no solution can lie below it. A rule such as "this looks unlikely" is quick, but may lose solutions.
+
+How much is saved depends on how early a failure shows. So it often pays to decide the most limited place first. In our example the rule is mild: with 10 people, 479,306 of the 3,628,800 rows are allowed, and any search that lists them all has to visit each. For the classic puzzle of 8 queens on a chessboard there are only 92 solutions, and pruning pays much more.
+
+In the worst case the work still grows exponentially. Backtracking makes many puzzles, timetables and logic problems solvable in practice, but gives no promise about the next one.
+Q r1
+What does the line `row.pop()` do in the search?
++ It undoes the last step before the next try
+- It ends the search as soon as one row is found :: The search goes on and finds all the rows.
+- It takes out the person at the start of the row :: `pop()` without a number removes the last item.
+= Without the undo, the next try would begin with a row that is already spoilt.
+Q r1
+When may a search cut off a branch?
++ If no solution can lie below it
+- If the branch has taken longer than others :: Time says nothing about whether a solution is there.
+- If one solution has been found in it already :: There may be more, if you are looking for all of them.
+= Only then is it certain that nothing gets lost.
+Q a2
+Five people, the same rule: neighbours in number may not sit side by side. The row so far is 2, 5, 3. How can it go on?
++ With 1 only
+- With 1 or 4 :: 4 is a neighbour of 3 in number, so it is forbidden.
+- It is a dead end :: 1 is still free, and it is not a neighbour of 3 in number.
+= 1 and 4 are left. After 1 comes 4, and the row 2, 5, 3, 1, 4 is complete.
+Q c3 | backtracking-search
+Ten people, the same rule. A search tries all orders and checks each finished row. How many finished rows beginning with 1, 2 does backtracking spare you?
+# 40320 | 0 | rows
+% math.factorial(8)
+= The other 8 people have $8! = 40320$ orders, and all of them fail for the same reason. One check at the second place is enough.

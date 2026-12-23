@@ -1,0 +1,12 @@
+slug: polymathers-art-of-computer-programming
+title: Companion to The Art of Computer Programming
+authors:
+- Polymathers
+license: cc-by-sa
+attribution: 'A companion to The Art of Computer Programming, by Donald E. Knuth (Addison-Wesley, volumes 1 to 4B:
+  third edition of volumes 1 and 2, second edition of volume 3). Independent of the author and publisher, and not
+  a replacement for the book. Original lessons and questions, drafted with AI for Polymathers and released under
+  CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). No text was copied from other books. The order
+  of topics was informed by the themes of the volumes: fundamental algorithms, random numbers, arithmetic, sorting,
+  bitwise methods, combinatorial generation and backtracking.'
+ai_allowed: true

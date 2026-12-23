@@ -16,7 +16,7 @@ export default async function LibraryPage() {
   if (error) throw new Error(`library lookup failed: ${error.message}`);
 
   return (
-    <div className="max-w-(--measure) px-4 py-12 md:px-12">
+    <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
       <h1 className="text-lesson-title-sm md:text-lesson-title">Library</h1>
       <p className="mt-3 text-text-2">Where the lessons come from, and the pathways built on each source.</p>
       <ul className="mt-8">

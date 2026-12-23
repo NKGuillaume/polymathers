@@ -1,0 +1,933 @@
+design-interview-steps:
+  kind: flow
+  alt: 'Four steps in order: scope, high-level design, core components, scale. The number 10 million writes a month from the first step becomes 4 per second in the last. A line leads back to the first step.'
+  caption: 'The number from the first step decides in the last one: 4 writes a second fit into one database. If it was wrong, go back and say so.'
+  steps:
+  - {t: Scope, n: 10 million writes a month, mark: true}
+  - {t: High-level design, n: 'browser, server, database'}
+  - {t: Core components, n: 'the API, the tables, the keys'}
+  - {t: Scale, n: '4 writes a second: one database is enough'}
+  loop: a number was wrong
+scoping-questions:
+  kind: graph
+  alt: 'The question must the count be exact at once leads to two designs. Yes: each click updates a counter. No, an hour late is fine: clicks go into a log, and one job an hour counts it.'
+  caption: The two answers lead to two different systems, so the question is worth its time. If both arrows led to the same box, you could skip it.
+  height: 96
+  nodes:
+  - {id: q, x: 50, y: 9, t: 'Must the count be|exact at once?', mark: true}
+  - {id: c, x: 20, y: 55, t: Each click|updates a|counter}
+  - {id: l, x: 76, y: 50, t: Clicks go|into a log}
+  - {id: j, x: 76, y: 86, t: One job an hour|counts the log}
+  edges:
+  - {a: q, b: c, t: 'yes'}
+  - {a: q, b: l, t: an hour late|is fine}
+  - {a: l, b: j}
+monthly-to-per-second:
+  kind: table
+  alt: Monthly totals turned into rates. 2.5 million is 1 a second, 100 million is 40, 1 billion is 400 and 5 billion is 2,000. The exact values for 30 days are 0.96, 38.6, 386 and 1,929.
+  caption: Dividing by 2.5 million takes a moment in your head. The result is about 4% too high every time, and that changes no design.
+  head: [in a month, ÷ 2.5 million, 'exact, per second']
+  rows:
+  - [2.5 million, '1', '0.96']
+  - [100 million, '40', '38.6']
+  - [1 billion, '400', '386']
+  - [5 billion, '2,000', '1,929']
+  marks:
+  - [2, 1]
+latency-sums:
+  kind: bars
+  alt: Bar chart of 40 lookups with a round trip of 0.5 ms each. One after another they take 20 ms. All at once they take about 0.5 ms, and one batch call takes about 0.5 ms too.
+  caption: 40 lookups of 0.5 ms each. In a row the waits add up. At the same time, or as one list, you wait for a single round trip.
+  bars:
+  - {t: 40 calls in a row, v: 20, s: 20 ms, mark: true}
+  - {t: 40 calls at the same time, v: 0.5, s: about 0.5 ms}
+  - {t: 1 call with a list of 40, v: 0.5, s: about 0.5 ms}
+trade-off-statements:
+  kind: plot
+  alt: Reads per second that reach the database, against the age that a cached page may have. With no cache it is 10,000. The curve falls fast, to 1,000 at 60 seconds, and only to 526 at 120 seconds.
+  caption: Going right you gain a quiet database and pay with older pages. If prices had to be exact, you would have to stay at 0. The curve is a simple model.
+  x: [-4, 125]
+  y: [0, 11000]
+  xlabel: allowed age of a page, seconds
+  ylabel: database reads per second
+  xticks: [0, 30, 60, 90, 120]
+  yticks:
+  - [0, '0']
+  - [1000, '1,000']
+  - [5000, '5,000']
+  - [10000, '10,000']
+  marks:
+  - line:
+    - [0, 10000]
+    - [2.033, 7663]
+    - [4.067, 6211]
+    - [6.1, 5222]
+    - [8.133, 4505]
+    - [10.17, 3960]
+    - [12.2, 3534]
+    - [14.23, 3190]
+    - [16.27, 2907]
+    - [18.3, 2670]
+    - [20.33, 2469]
+    - [22.37, 2296]
+    - [24.4, 2146]
+    - [26.43, 2014]
+    - [28.47, 1898]
+    - [30.5, 1794]
+    - [32.53, 1701]
+    - [34.57, 1617]
+    - [36.6, 1541]
+    - [38.63, 1472]
+    - [40.67, 1408]
+    - [42.7, 1350]
+    - [44.73, 1297]
+    - [46.77, 1248]
+    - [48.8, 1202]
+    - [50.83, 1159]
+    - [52.87, 1120]
+    - [54.9, 1083]
+    - [56.93, 1048]
+    - [58.97, 1016]
+    - [61, 985.2]
+    - [63.03, 956.5]
+    - [65.07, 929.4]
+    - [67.1, 903.8]
+    - [69.13, 879.5]
+    - [71.17, 856.5]
+    - [73.2, 834.7]
+    - [75.23, 814]
+    - [77.27, 794.3]
+    - [79.3, 775.5]
+    - [81.33, 757.6]
+    - [83.37, 740.5]
+    - [85.4, 724.1]
+    - [87.43, 708.5]
+    - [89.47, 693.5]
+    - [91.5, 679.1]
+    - [93.53, 665.3]
+    - [95.57, 652.1]
+    - [97.6, 639.4]
+    - [99.63, 627.2]
+    - [101.7, 615.4]
+    - [103.7, 604]
+    - [105.7, 593.1]
+    - [107.8, 582.6]
+    - [109.8, 572.4]
+    - [111.8, 562.6]
+    - [113.9, 553.1]
+    - [115.9, 543.9]
+    - [117.9, 535]
+    - [120, 526.5]
+    - [122, 518.1]
+  - dots:
+    - [0, 10000]
+    t: no cache
+    at: [21, 10000]
+  - dots:
+    - [60, 1000]
+    mark: true
+    t: 'the choice: 60 s,|1,000 reads'
+    at: [74, 3000]
+interview-time-plan:
+  kind: plot
+  alt: 'Two interviews of 45 minutes. With a plan: scope 8, drawing 7, core parts 15, scale 10 and 5 for your questions. Without a clock: scope 8, drawing 7, and 30 minutes on the tables, so scaling never comes up.'
+  caption: Without a clock, one detail you love can eat the minutes for scaling. The interviewer never hears that part.
+  x: [0, 46.5]
+  y: [0, 5.6]
+  xlabel: minutes
+  xticks: [0, 8, 15, 30, 40, 45]
+  marks:
+  - area:
+    - [0.25, 3.2]
+    - [7.75, 3.2]
+    - [7.75, 4.7]
+    - [0.25, 4.7]
+    t: scope
+  - area:
+    - [8.25, 3.2]
+    - [14.75, 3.2]
+    - [14.75, 4.7]
+    - [8.25, 4.7]
+    t: draw
+  - area:
+    - [15.25, 3.2]
+    - [29.75, 3.2]
+    - [29.75, 4.7]
+    - [15.25, 4.7]
+    t: core parts
+  - area:
+    - [30.25, 3.2]
+    - [39.75, 3.2]
+    - [39.75, 4.7]
+    - [30.25, 4.7]
+    t: scale
+    mark: true
+  - area:
+    - [40.25, 3.2]
+    - [44.75, 3.2]
+    - [44.75, 4.7]
+    - [40.25, 4.7]
+    t: ask
+  - area:
+    - [0.25, 0.5]
+    - [7.75, 0.5]
+    - [7.75, 2.0]
+    - [0.25, 2.0]
+    t: scope
+  - area:
+    - [8.25, 0.5]
+    - [14.75, 0.5]
+    - [14.75, 2.0]
+    - [8.25, 2.0]
+    t: draw
+  - area:
+    - [15.25, 0.5]
+    - [44.75, 0.5]
+    - [44.75, 2.0]
+    - [15.25, 2.0]
+    t: all the columns of a table
+  - text: with a plan
+    at: [7.5, 5.1]
+  - text: without a clock
+    at: [9, 2.4]
+interview-signals:
+  kind: graph
+  alt: A drawing with a reason beside each box. Two web servers, because one may crash. One database, because 4 writes a second fit into one. A queue has no reason beside it, so it is dashed.
+  caption: Put the number or the failure beside every box. The queue has neither, so nobody can say why it is there. Rub it out.
+  height: 104
+  nodes:
+  - {id: b, x: 28, y: 8, t: Browsers}
+  - {id: w, x: 28, y: 46, t: 2 web servers}
+  - {id: d, x: 28, y: 92, t: 1 database}
+  - {id: q, x: 80, y: 92, t: Queue, ghost: true}
+  - {id: r1, x: 76, y: 46, t: one of them|may crash, shape: text}
+  - {id: r2, x: 28, y: 70, t: 4 writes a second, shape: text}
+  - {id: r3, x: 80, y: 72, t: no reason, shape: text}
+  edges:
+  - {a: b, b: w}
+  - {a: w, b: d}
+  - {a: w, b: q, dashed: true}
+practice-plans:
+  kind: cells
+  alt: A plan for 14 days. On days 1 to 6 one building block each day. From day 7 to day 14 one new design each day, numbered 1 to 8. From day 9 on, the design of two days before is drawn again from memory.
+  caption: From day 9 on, each day has a new design and an old one, drawn again from memory two days later. All eight designs fit in, the last two without a repeat.
+  rows:
+  - label: 'Days 1 to 7: building blocks, then design 1'
+    cells: [a, b, c, d, e, f, '1']
+    marks: [6]
+    index: ['1', '2', '3', '4', '5', '6', '7']
+  - label: 'Days 8 to 14: a new design each day'
+    cells: ['2', '3', '4', '5', '6', '7', '8']
+    index: ['8', '9', '10', '11', '12', '13', '14']
+  - label: 'The same days: an old design, from memory'
+    cells: ['', '1', '2', '3', '4', '5', '6']
+    ghosts: [0]
+    marks: [1]
+    index: ['8', '9', '10', '11', '12', '13', '14']
+short-key-generation:
+  kind: plot
+  alt: The number of possible keys for lengths 4 to 8, on a scale where each step is a factor of 1,000. Length 5 gives 916 million, length 6 gives 57 billion, length 7 gives 3.5 trillion. A dashed line marks the 360 million links.
+  caption: Each extra character gives 62 times more room. With 6 characters, one draw in 158 hits a taken key. With 7 it is one in 9,800.
+  x: [3.6, 8.3]
+  y: [6, 15.9]
+  xlabel: characters in the key
+  ylabel: possible keys
+  xticks: [4, 5, 6, 7, 8]
+  yticks:
+  - [6, 1 million]
+  - [9, 1 billion]
+  - [12, 1 trillion]
+  - [15, 10¹⁵]
+  marks:
+  - line:
+    - [3.6, 8.556]
+    - [8.3, 8.556]
+    dashed: true
+    t: 360 million links
+    at: [7, 7.9]
+  - dots:
+    - [4, 7.17]
+    - [5, 8.962]
+    - [6, 10.75]
+    - [8, 14.34]
+  - dots:
+    - [7, 12.55]
+    mark: true
+    t: 3.5 trillion
+    at: [6.1, 12.9]
+data-expiry:
+  kind: plot
+  alt: One text over time. It expires at 18:00. Readers see it until exactly 18:00 and then get not found. The row itself stays in the table until the clean-up job runs at 3:00 at night.
+  caption: For nine hours the row still exists and nobody can read it. The check on read is exact, so the clean-up may come at a quiet hour. The times are an example.
+  x: [12, 30]
+  y: [0, 10]
+  xticks:
+  - [12, '12:00']
+  - [18, '18:00']
+  - [27, '3:00']
+  marks:
+  - area:
+    - [12.1, 6]
+    - [18, 6]
+    - [18, 8]
+    - [12.1, 8]
+    t: text shown
+  - area:
+    - [18, 6]
+    - [29.8, 6]
+    - [29.8, 8]
+    - [18, 8]
+    mark: true
+    t: '"not found"'
+  - area:
+    - [12.1, 1.2]
+    - [27, 1.2]
+    - [27, 3.2]
+    - [12.1, 3.2]
+    t: row in the table
+  - text: what a reader gets
+    at: [17.3, 9.1]
+  - text: what is stored
+    at: [16.3, 4.3]
+  - text: deleted
+    at: [28.6, 2.2]
+spread-out-refreshes:
+  kind: plot
+  alt: Refreshes in progress over a day. Started within one hour, 10,000 are in progress for that hour and none afterwards. Spread over 24 hours, 417 are in progress at any time.
+  caption: 12 million refreshes of 3 seconds each. Both shapes have the same area, so the work is equal. The peak falls from 10,000 to 417.
+  x: [0, 24.8]
+  y: [0, 11000]
+  xlabel: hour of the day
+  ylabel: refreshes in progress
+  xticks: [0, 6, 12, 18, 24]
+  yticks:
+  - [0, '0']
+  - [5000, '5,000']
+  - [10000, '10,000']
+  marks:
+  - area:
+    - [0, 0]
+    - [24, 0]
+    - [24, 417]
+    - [0, 417]
+    mark: true
+  - area:
+    - [0, 0]
+    - [1, 0]
+    - [1, 10000]
+    - [0, 10000]
+  - text: 'all within one hour: 10,000'
+    at: [10.2, 9700]
+  - text: 'spread over the day: 417'
+    at: [14, 1300]
+running-totals:
+  kind: table
+  alt: A total for food in cents. It starts at 20,000. Payment p7 of 1,200 is inserted and the total becomes 21,200. Payment p7 arrives again, its id exists, the insert fails and the total stays 21,200. Payment p8 of 500 makes it 21,700.
+  caption: The total is changed only if the insert worked. So the repeat of p7 stops at its id, and the money is not counted twice.
+  head: [payment, insert, 'food, in cents']
+  rows:
+  - [before, '', '20,000']
+  - ['p7, 1,200', stored, '21,200']
+  - [p7 again, 'fails: id exists', '21,200']
+  - ['p8, 500', stored, '21,700']
+  marks:
+  - [2, 1]
+two-sided-search:
+  kind: graph
+  alt: 'A friend graph between Ana on the left and Kim on the right. Each side goes two steps: 50 friends, then 2,500 friends of friends. One person, marked, is reached from both sides and joins the two halves.'
+  caption: Two steps from each side reach 5,100 people. Four steps from Ana alone reach 6,377,550, because each step is 50 times larger than the last.
+  height: 88
+  nodes:
+  - {id: a, x: 5, y: 50, t: Ana}
+  - {id: a1, x: 28, y: 28, t: '', shape: circle}
+  - {id: a2, x: 28, y: 72, t: '', shape: circle}
+  - {id: x, x: 50, y: 20, t: '', shape: circle}
+  - {id: m, x: 50, y: 50, t: met, shape: circle, mark: true}
+  - {id: y, x: 50, y: 80, t: '', shape: circle}
+  - {id: k1, x: 72, y: 28, t: '', shape: circle}
+  - {id: k2, x: 72, y: 72, t: '', shape: circle}
+  - {id: k, x: 95, y: 50, t: Kim}
+  - {id: l1, x: 28, y: 5, t: '50', shape: text}
+  - {id: l2, x: 50, y: 5, t: '2,500 each', shape: text}
+  - {id: l3, x: 72, y: 5, t: '50', shape: text}
+  edges:
+  - {a: a, b: a1}
+  - {a: a, b: a2}
+  - {a: a1, b: x}
+  - {a: a1, b: m}
+  - {a: a2, b: y}
+  - {a: k, b: k1}
+  - {a: k, b: k2}
+  - {a: k1, b: m}
+  - {a: k2, b: m}
+batched-lookups:
+  kind: graph
+  alt: A program needs the friend lists of six people, who are spread over three servers. It sends three calls, one per server, each with a list of two ids.
+  caption: 'Six ids, but only three calls. With the numbers of the lesson, 2,500 ids on 20 servers take 20 calls: 10 ms in a row, where 2,500 calls take 1,250 ms.'
+  height: 74
+  nodes:
+  - {id: p, x: 50, y: 8, t: 'needs 14, 3, 25, 8, 31, 12'}
+  - {id: s0, x: 14, y: 64, t: Server 1}
+  - {id: s1, x: 50, y: 64, t: Server 2}
+  - {id: s2, x: 86, y: 64, t: Server 3}
+  edges:
+  - {a: p, b: s0, t: 'ids|3, 12'}
+  - {a: p, b: s1, t: 'ids|25, 31'}
+  - {a: p, b: s2, t: 'ids|14, 8'}
+working-set-size:
+  kind: plot
+  alt: Share of queries answered by the cache against its size. The curve rises steeply and then flattens. 45 GB answer 60%. 90 GB answer only 66%.
+  caption: The first 45 GB answer 60% of the queries. The next 45 GB add only 6 points. The curve is a model, a real one comes from your logs.
+  x: [0, 140]
+  y: [0, 100]
+  xlabel: size of the cache, GB
+  ylabel: '% of queries answered'
+  xticks: [0, 45, 90, 135]
+  yticks: [0, 60, 100]
+  marks:
+  - line:
+    - [0, 0]
+    - [0.25, 30.46]
+    - [0.5, 33.34]
+    - [0.75, 35.15]
+    - [1, 36.5]
+    - [1.25, 37.58]
+    - [1.5, 38.48]
+    - [1.75, 39.27]
+    - [2, 39.96]
+    - [2.25, 40.58]
+    - [2.5, 41.14]
+    - [2.75, 41.65]
+    - [3, 42.13]
+    - [3.25, 42.57]
+    - [3.5, 42.99]
+    - [3.75, 43.37]
+    - [4, 43.74]
+    - [4.25, 44.09]
+    - [4.5, 44.42]
+    - [4.75, 44.73]
+    - [5, 45.03]
+    - [7.25, 47.27]
+    - [9.5, 48.97]
+    - [11.75, 50.35]
+    - [14, 51.52]
+    - [16.25, 52.53]
+    - [18.5, 53.42]
+    - [20.75, 54.23]
+    - [23, 54.97]
+    - [25.25, 55.64]
+    - [27.5, 56.26]
+    - [29.75, 56.84]
+    - [32, 57.39]
+    - [34.25, 57.9]
+    - [36.5, 58.38]
+    - [38.75, 58.84]
+    - [41, 59.28]
+    - [43.25, 59.69]
+    - [45.5, 60.09]
+    - [47.75, 60.47]
+    - [50, 60.83]
+    - [52.25, 61.18]
+    - [54.5, 61.52]
+    - [56.75, 61.85]
+    - [59, 62.16]
+    - [61.25, 62.46]
+    - [63.5, 62.76]
+    - [65.75, 63.05]
+    - [68, 63.32]
+    - [70.25, 63.59]
+    - [72.5, 63.86]
+    - [74.75, 64.11]
+    - [77, 64.36]
+    - [79.25, 64.6]
+    - [81.5, 64.84]
+    - [83.75, 65.07]
+    - [86, 65.3]
+    - [88.25, 65.52]
+    - [90.5, 65.73]
+    - [92.75, 65.94]
+    - [95, 66.15]
+    - [97.25, 66.35]
+    - [99.5, 66.55]
+    - [101.8, 66.74]
+    - [104, 66.94]
+    - [106.2, 67.12]
+    - [108.5, 67.31]
+    - [110.8, 67.49]
+    - [113, 67.67]
+    - [115.2, 67.84]
+    - [117.5, 68.01]
+    - [119.8, 68.18]
+    - [122, 68.35]
+    - [124.2, 68.51]
+    - [126.5, 68.67]
+    - [128.8, 68.83]
+    - [131, 68.98]
+    - [133.2, 69.14]
+    - [135.5, 69.29]
+    - [137.8, 69.44]
+    - [140, 69.58]
+  - line:
+    - [45, 0]
+    - [45, 60]
+    dashed: true
+  - line:
+    - [90, 0]
+    - [90, 65.68]
+    dashed: true
+  - dots:
+    - [45, 60]
+    mark: true
+    t: 60%
+    at: [45, 71]
+  - dots:
+    - [90, 65.68]
+    t: 66%
+    at: [90, 77]
+consistent-hashing:
+  kind: plot
+  alt: A ring with positions 0 to 99 and servers at 10, 40 and 75. A new server at 60 takes over the arc from 41 to 60, which belonged to server 75. All other arcs keep their owner.
+  caption: 'Only the keys on the yellow arc, 41 to 60, move: from server 75 to the new one. A key at 52 is among them, a key at 80 is not.'
+  axes: false
+  equal: true
+  x: [-1.95, 1.95]
+  y: [-1.3, 1.3]
+  marks:
+  - line:
+    - [-0.5878, -0.809]
+    - [-0.6534, -0.757]
+    - [-0.7145, -0.6997]
+    - [-0.7705, -0.6374]
+    - [-0.8211, -0.5707]
+    - [-0.866, -0.5]
+    - [-0.9048, -0.4258]
+    - [-0.9373, -0.3486]
+    - [-0.9632, -0.2689]
+    - [-0.9823, -0.1874]
+    - [-0.9945, -0.1045]
+    - [-0.9998, -0.02094]
+    - [-0.998, 0.06279]
+    - [-0.9893, 0.1461]
+    - [-0.9736, 0.2284]
+    - [-0.9511, 0.309]
+    - [-0.9219, 0.3875]
+    - [-0.8862, 0.4633]
+    - [-0.8443, 0.5358]
+    - [-0.7965, 0.6046]
+    - [-0.7431, 0.6691]
+    - [-0.6845, 0.729]
+    - [-0.6211, 0.7837]
+    - [-0.5534, 0.8329]
+    - [-0.4818, 0.8763]
+    - [-0.4067, 0.9135]
+    - [-0.3289, 0.9444]
+    - [-0.2487, 0.9686]
+    - [-0.1668, 0.986]
+    - [-0.08368, 0.9965]
+    - [-2.449e-16, 1]
+    - [0.08368, 0.9965]
+    - [0.1668, 0.986]
+    - [0.2487, 0.9686]
+    - [0.3289, 0.9444]
+    - [0.4067, 0.9135]
+    - [0.4818, 0.8763]
+    - [0.5534, 0.8329]
+    - [0.6211, 0.7837]
+    - [0.6845, 0.729]
+    - [0.7431, 0.6691]
+    - [0.7965, 0.6046]
+    - [0.8443, 0.5358]
+    - [0.8862, 0.4633]
+    - [0.9219, 0.3875]
+    - [0.9511, 0.309]
+    - [0.9736, 0.2284]
+    - [0.9893, 0.1461]
+    - [0.998, 0.06279]
+    - [0.9998, -0.02094]
+    - [0.9945, -0.1045]
+    - [0.9823, -0.1874]
+    - [0.9632, -0.2689]
+    - [0.9373, -0.3486]
+    - [0.9048, -0.4258]
+    - [0.866, -0.5]
+    - [0.8211, -0.5707]
+    - [0.7705, -0.6374]
+    - [0.7145, -0.6997]
+    - [0.6534, -0.757]
+    - [0.5878, -0.809]
+  - line:
+    - [0.5621, -0.8271]
+    - [0.5451, -0.8384]
+    - [0.5278, -0.8493]
+    - [0.5104, -0.8599]
+    - [0.4927, -0.8702]
+    - [0.4749, -0.8801]
+    - [0.4568, -0.8896]
+    - [0.4385, -0.8987]
+    - [0.4201, -0.9075]
+    - [0.4015, -0.9159]
+    - [0.3827, -0.9239]
+    - [0.3637, -0.9315]
+    - [0.3446, -0.9387]
+    - [0.3254, -0.9456]
+    - [0.306, -0.952]
+    - [0.2865, -0.9581]
+    - [0.2669, -0.9637]
+    - [0.2472, -0.969]
+    - [0.2273, -0.9738]
+    - [0.2074, -0.9783]
+    - [0.1874, -0.9823]
+    - [0.1673, -0.9859]
+    - [0.1471, -0.9891]
+    - [0.1269, -0.9919]
+    - [0.1066, -0.9943]
+    - [0.08629, -0.9963]
+    - [0.06593, -0.9978]
+    - [0.04554, -0.999]
+    - [0.02513, -0.9997]
+    - [0.004712, -1]
+    - [-0.01571, -0.9999]
+    - [-0.03612, -0.9993]
+    - [-0.05652, -0.9984]
+    - [-0.07689, -0.997]
+    - [-0.09724, -0.9953]
+    - [-0.1175, -0.9931]
+    - [-0.1378, -0.9905]
+    - [-0.158, -0.9874]
+    - [-0.1781, -0.984]
+    - [-0.1982, -0.9802]
+    - [-0.2181, -0.9759]
+    - [-0.238, -0.9713]
+    - [-0.2578, -0.9662]
+    - [-0.2775, -0.9607]
+    - [-0.297, -0.9549]
+    - [-0.3165, -0.9486]
+    - [-0.3358, -0.9419]
+    - [-0.3549, -0.9349]
+    - [-0.374, -0.9274]
+    - [-0.3928, -0.9196]
+    - [-0.4115, -0.9114]
+    - [-0.43, -0.9028]
+    - [-0.4484, -0.8938]
+    - [-0.4665, -0.8845]
+    - [-0.4845, -0.8748]
+    - [-0.5023, -0.8647]
+    - [-0.5198, -0.8543]
+    - [-0.5372, -0.8435]
+    - [-0.5543, -0.8323]
+    - [-0.5711, -0.8209]
+    - [-0.5878, -0.809]
+    mark: true
+  - dots:
+    - [0.5878, 0.809]
+    - [0.5878, -0.809]
+    - [-1, -1.837e-16]
+  - dots:
+    - [-0.5878, -0.809]
+    mark: true
+    t: 'new: 60'
+    at: [-1.05, -1.1]
+  - dots:
+    - [-0.1253, -0.9921]
+    - [-0.9511, 0.309]
+    hollow: true
+  - text: key 52
+    at: [-0.09024, -0.7738]
+  - text: key 80
+    at: [-0.52, 0.29]
+  - text: server 10
+    at: [0.8229, 1.133]
+  - text: server 40
+    at: [0.8229, -1.133]
+  - text: server 75
+    at: [-1.5, -2.755e-16]
+  - text: '0'
+    at: [0, 0.84]
+  - line:
+    - [0, 0.94]
+    - [0, 1.06]
+sliding-window-counts:
+  kind: cells
+  alt: Hourly sales of one product. The old window covers hours 1 to 168 and holds 900 sales. The new window covers hours 2 to 169. Hour 1 with 12 sales drops out, hour 169 with 20 comes in, so the total is 908.
+  caption: The hours in the middle are in both windows, so nobody has to read them again. The new total is 900 + 20 − 12 = 908.
+  rows:
+  - label: 'The past 168 hours: 900 sales'
+    cells: ['12', '5', …, '9', '20']
+    ghosts: [4]
+    index: [hour 1, '2', '', '168', '169']
+  - label: 'One hour later: 908 sales'
+    cells: ['12', '5', …, '9', '20']
+    ghosts: [0]
+    marks: [4]
+    index: [hour 1, '2', '', '168', '169']
+mergeable-top-lists:
+  kind: cells
+  alt: Server A counted lamp 10 and chair 9, server B desk 10 and chair 9. Each reports only its best product, so lamp and desk are compared. Counted by product, the chair has 18 and is first.
+  caption: The chair is second on both servers, so neither reports it (dashed). Only when all sales of a product are counted in one place does its 18 show up.
+  rows:
+  - label: Server A reports its top 1
+    cells: [lamp 10, chair 9]
+    ghosts: [1]
+  - label: Server B reports its top 1
+    cells: [desk 10, chair 9]
+    ghosts: [1]
+  - label: The same sales, counted by product
+    cells: [chair 18, lamp 10, desk 10]
+    marks: [0]
+crawl-frontier:
+  kind: cells
+  alt: Three sites, each with its own queue of pages, the most important first. The site shop may be asked again in 0.6 seconds, news is ready now, and wiki in 0.2 seconds. The first page of news is fetched next.
+  caption: The first page of a site that has rested is next, here `/today`. While shop and wiki rest, the crawler is busy elsewhere.
+  rows:
+  - label: 'shop: rests for another 0.6 s'
+    cells: [/, /sale, /hats]
+    ghosts: [0, 1, 2]
+  - label: 'news: may be asked now'
+    cells: [/today, /sport, /old]
+    marks: [0]
+  - label: 'wiki: rests for another 0.2 s'
+    cells: [/Moon, /Mars]
+    ghosts: [0, 1]
+near-duplicate-pages: {kind: sets, alt: 'Two overlapping sets of word runs. Page A has 10 runs of its own, page B has 10 of its own, and 90 are in both. Together there are 110 runs.', caption: 'In both: 90. In either: 10 + 90 + 10 = 110. So $J = 90/110 = 0.82$, above the limit of 0.8, and one page is dropped.', a: 'Page A: 100 runs', b: 'Page B: 100 runs', onlyA: '10', both: '90', onlyB: '10', mark: both}
+fan-out-on-write:
+  kind: graph
+  alt: One new post goes to a worker, which copies its id into the timeline list of each follower, 100 on average. Later each follower opens the app and reads only their own list.
+  caption: One post costs 100 small writes, 116,000 a second for the whole app. In return, opening the app is a single read of a ready list.
+  height: 100
+  nodes:
+  - {id: p, x: 50, y: 7, t: 1 new post}
+  - {id: w, x: 50, y: 33, t: Worker}
+  - {id: l1, x: 14, y: 68, t: 'Ana: +1'}
+  - {id: l2, x: 45, y: 68, t: 'Ben: +1', mark: true}
+  - {id: l3, x: 84, y: 68, t: +98 others}
+  - {id: r, x: 45, y: 94, t: Ben opens the app}
+  edges:
+  - {a: p, b: w}
+  - {a: w, b: l1}
+  - {a: w, b: l2}
+  - {a: w, b: l3}
+  - {a: l2, b: r, t: 1 read}
+fan-out-on-read:
+  kind: graph
+  alt: The mix of both ways. A friend with 120 followers posts, and the post is copied into your ready list at once. A star with 50 million followers posts to one place. When you open the app, both are merged into your timeline.
+  caption: Copying the post of the star 50 million times would take 500 seconds at 100,000 a second. So it stays in one place, and you fetch it when you look.
+  height: 104
+  nodes:
+  - {id: f, x: 22, y: 8, t: Friend posts|120 followers}
+  - {id: s, x: 78, y: 8, t: Star posts|50 million}
+  - {id: l, x: 22, y: 52, t: Your|ready list}
+  - {id: b, x: 78, y: 52, t: The star's|own list, mark: true}
+  - {id: t, x: 50, y: 94, t: 'Your timeline, merged'}
+  edges:
+  - {a: f, b: l, t: copied|at once}
+  - {a: s, b: b, t: stored|once}
+  - {a: l, b: t, t: 1 read}
+  - {a: b, b: t, t: 1 read}
+inverted-index:
+  kind: cells
+  alt: Two sorted lists of post ids. Volcano has 12, 87 and 340. Island has 87, 200, 340 and 511. The ids 87 and 340 stand in both lists and are the result.
+  caption: The search reads these two short lists and none of the 3 billion posts. Both lists are sorted, so one walk from left to right finds the matches.
+  rows:
+  - label: '`volcano`'
+    cells: ['12', '87', '', '340', '']
+    marks: [1, 3]
+    ghosts: [2, 4]
+  - label: '`island`'
+    cells: ['', '87', '200', '340', '511']
+    marks: [1, 3]
+    ghosts: [0]
+  - label: '`volcano island`'
+    cells: ['', '87', '', '340', '']
+    ghosts: [0, 2, 4]
+scatter-gather:
+  kind: plot
+  alt: The share of searches that meet at least one slow server, if each server is slow in 1% of cases. With 1 server it is 1%, with 20 it is 18%, with 100 it is 63%.
+  caption: Each server is slow in only 1% of cases. But a search waits for the last of 20 answers, so 18% of all searches are slow.
+  x: [0, 104]
+  y: [0, 75]
+  xlabel: servers asked by each search
+  ylabel: '% of searches that meet a slow server'
+  xticks: [1, 20, 50, 100]
+  yticks: [0, 18, 40, 60]
+  marks:
+  - line:
+    - [1, 1]
+    - [3.06, 3.029]
+    - [5.12, 5.016]
+    - [7.18, 6.962]
+    - [9.24, 8.868]
+    - [11.3, 10.74]
+    - [13.36, 12.56]
+    - [15.42, 14.36]
+    - [17.48, 16.11]
+    - [19.54, 17.83]
+    - [21.6, 19.51]
+    - [23.66, 21.16]
+    - [25.72, 22.78]
+    - [27.78, 24.36]
+    - [29.84, 25.91]
+    - [31.9, 27.43]
+    - [33.96, 28.92]
+    - [36.02, 30.37]
+    - [38.08, 31.8]
+    - [40.14, 33.2]
+    - [42.2, 34.57]
+    - [44.26, 35.91]
+    - [46.32, 37.22]
+    - [48.38, 38.51]
+    - [50.44, 39.77]
+    - [52.5, 41]
+    - [54.56, 42.21]
+    - [56.62, 43.39]
+    - [58.68, 44.55]
+    - [60.74, 45.69]
+    - [62.8, 46.8]
+    - [64.86, 47.89]
+    - [66.92, 48.96]
+    - [68.98, 50.01]
+    - [71.04, 51.03]
+    - [73.1, 52.03]
+    - [75.16, 53.02]
+    - [77.22, 53.98]
+    - [79.28, 54.92]
+    - [81.34, 55.85]
+    - [83.4, 56.75]
+    - [85.46, 57.64]
+    - [87.52, 58.51]
+    - [89.58, 59.36]
+    - [91.64, 60.19]
+    - [93.7, 61]
+    - [95.76, 61.8]
+    - [97.82, 62.59]
+    - [99.88, 63.35]
+    - [101.9, 64.1]
+    - [104, 64.84]
+  - line:
+    - [0, 18.21]
+    - [20, 18.21]
+    - [20, 0]
+    dashed: true
+  - dots:
+    - [20, 18.21]
+    mark: true
+    t: '20 servers: 18%'
+    at: [47, 15]
+scaling-stages:
+  kind: plot
+  alt: 'The load of the fullest part of a system while it grows. It climbs to its limit four times: first the disk, then the web server, then the reads of the database, then its writes. After each repair it drops, and climbs again.'
+  caption: At each peak one part is full. Repair that one, and the load drops until the next part is full. The curve is a sketch, not a measurement.
+  x: [0, 100]
+  y: [0, 142]
+  xlabel: growth
+  ylabel: load of the fullest part, %
+  yticks: [0, 50, 100]
+  marks:
+  - line:
+    - [0, 100]
+    - [100, 100]
+    dashed: true
+  - line:
+    - [0, 12]
+    - [1.83, 14.3]
+    - [3.67, 17.1]
+    - [5.5, 20.4]
+    - [7.33, 24.3]
+    - [9.17, 29]
+    - [11, 34.6]
+    - [12.83, 41.3]
+    - [14.67, 49.3]
+    - [16.5, 58.9]
+    - [18.33, 70.2]
+    - [20.17, 83.8]
+    - [22, 100]
+    - [22, 35]
+    - [24.17, 38.2]
+    - [26.33, 41.7]
+    - [28.5, 45.5]
+    - [30.67, 49.7]
+    - [32.83, 54.2]
+    - [35, 59.2]
+    - [37.17, 64.6]
+    - [39.33, 70.5]
+    - [41.5, 76.9]
+    - [43.67, 83.9]
+    - [45.83, 91.6]
+    - [48, 100]
+    - [48, 40]
+    - [50, 43.2]
+    - [52, 46.6]
+    - [54, 50.3]
+    - [56, 54.3]
+    - [58, 58.6]
+    - [60, 63.2]
+    - [62, 68.3]
+    - [64, 73.7]
+    - [66, 79.5]
+    - [68, 85.8]
+    - [70, 92.6]
+    - [72, 100]
+    - [72, 45]
+    - [74, 48.1]
+    - [76, 51.4]
+    - [78, 54.9]
+    - [80, 58.7]
+    - [82, 62.8]
+    - [84, 67.1]
+    - [86, 71.7]
+    - [88, 76.6]
+    - [90, 81.9]
+    - [92, 87.5]
+    - [94, 93.6]
+    - [96, 100]
+  - dots:
+    - [22, 100]
+    - [48, 100]
+    - [72, 100]
+    - [96, 100]
+    mark: true
+  - text: disk
+    at: [22, 114]
+  - text: web server
+    at: [48, 114]
+  - text: database|reads
+    at: [72, 120]
+  - text: its writes
+    at: [93, 114]
+autoscaling-headroom:
+  kind: plot
+  alt: Traffic grows from 9,000 by 300 requests per second each minute. 18 servers can do 9,000, so they are overloaded until the new servers are ready at minute 4, when 1,200 are missing. With 3 spare servers the limit is 10,500, and traffic stays below it.
+  caption: New servers are ordered at minute 0 and ready at minute 4. By then 1,200 requests a second are too many for 18 servers. Three spare ones carry them.
+  x: [0, 6]
+  y: [8600, 10900]
+  xlabel: minutes
+  ylabel: requests per second
+  xticks: [0, 2, 4, 6]
+  yticks:
+  - [9000, '9,000']
+  - [10200, '10,200']
+  - [10500, '10,500']
+  marks:
+  - area:
+    - [0, 9000]
+    - [4, 9000]
+    - [4, 10200]
+    mark: true
+    t: too much
+    at: [3.1, 9330]
+  - line:
+    - [0, 9000]
+    - [6, 10800]
+    t: traffic
+    at: [1.7, 9900]
+  - line:
+    - [0, 9000]
+    - [4, 9000]
+    dashed: true
+    t: 18 servers
+    at: [5, 9000]
+  - line:
+    - [0, 10500]
+    - [4, 10500]
+    dashed: true
+    t: 21 servers
+    at: [1.2, 10650]

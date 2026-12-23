@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Prose } from "@/components/lesson/Reading";
+import { Prose } from "@/components/lesson/Prose";
 
 const render = (markdown: string) => renderToStaticMarkup(createElement(Prose, { markdown }));
 

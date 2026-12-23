@@ -251,6 +251,8 @@ Watch two numbers: the length of the queue, and the age of the oldest message. I
 
 <!-- level: advanced -->
 
+Not all work belongs in a queue. A quick sum, or an answer that the user needs now, only gets slower and harder to follow.
+
 A queue smooths peaks. It does not add capacity. If the average load is too high, a queue only delays the failure, and makes it larger: after an outage of an hour, the backlog may take several hours to clear. Decide what to drop, or work on the newest first, if old jobs lose their value.
 
 Messages that always fail would come back for ever. After a few attempts, move them to a **dead letter queue**, where a person can look.
@@ -309,3 +311,4 @@ Retries need manners too. Wait longer after each failure (**exponential backoff*
 
 - [Avoiding insurmountable queue backlogs](https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/), in the Amazon Builders' Library.
 - [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/), in the Amazon Builders' Library.
+- [Asynchronism](https://github.com/donnemartin/system-design-primer#asynchronism), in The System Design Primer by Donne Martin (CC BY 4.0), adapted.

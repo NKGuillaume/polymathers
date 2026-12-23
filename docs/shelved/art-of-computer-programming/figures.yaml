@@ -1,0 +1,151 @@
+euclids-algorithm:
+  kind: plot
+  axes: false
+  equal: true
+  alt: A floor of 84 by 30 filled with squares. Two squares of 30 leave a strip of 24 by 30. One square of 24 leaves a strip of 24 by 6. Four squares of 6 fill it exactly.
+  caption: "Each remainder is the next tile: 84 leaves 24, 30 leaves 6, 24 leaves 0. The last tile that fits, 6, fits everywhere."
+  x: [0, 84]
+  y: [0, 38]
+  marks:
+    - { area: [[0, 0], [30, 0], [30, 30], [0, 30]], t: "30" , at: [15, 15] }
+    - { area: [[30, 0], [60, 0], [60, 30], [30, 30]], t: "30", at: [45, 15] }
+    - { area: [[60, 0], [84, 0], [84, 24], [60, 24]], t: "24", at: [72, 12] }
+    - { area: [[60, 24], [84, 24], [84, 30], [60, 30]], mark: true }
+    - { line: [[66, 24], [66, 30]] }
+    - { line: [[72, 24], [72, 30]] }
+    - { line: [[78, 24], [78, 30]] }
+    - { text: four of 6, at: [72, 34.5] }
+loop-invariants:
+  kind: table
+  alt: Dividing 23 by 5 with subtractions. In five lines q goes from 0 to 4 and r from 23 down to 3. The value of q times 5 plus r is 23 in every line.
+  caption: q and r change in every round, but q · 5 + r stays 23. At the end r is below 5, so q and r are the answer.
+  head: [q, r, "q · 5 + r"]
+  rows:
+    - ["0", "23", "23"]
+    - ["1", "18", "23"]
+    - ["2", "13", "23"]
+    - ["3", "8", "23"]
+    - ["4", "3", "23"]
+  marks: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2]]
+exact-step-counts:
+  kind: bars
+  alt: Bar chart of all 24 orders of four cards by the number of swaps. One order needs 0 swaps, 3 need 1, 5 need 2, 6 need 3, 5 need 4, 3 need 5 and one needs 6.
+  caption: Best and worst are one order each out of 24. 16 of the 24 need 2, 3 or 4 swaps, close to the average of 3.
+  bars:
+    - { t: "0 swaps, best", v: 1, s: 1 order }
+    - { t: 1 swap, v: 3 }
+    - { t: 2 swaps, v: 5 }
+    - { t: "3 swaps, average", v: 6, mark: true }
+    - { t: 4 swaps, v: 5 }
+    - { t: 5 swaps, v: 3 }
+    - { t: "6 swaps, worst", v: 1 }
+harmonic-numbers:
+  kind: plot
+  alt: The expected number of rainfall records against the number of days. The curve rises quickly to 2.9 after 10 days and slowly to 5.2 after 100 days. It never becomes flat.
+  caption: Ten days bring about 3 records. The next ninety bring only 2 more, yet the curve never stops rising.
+  x: [0, 104]
+  y: [0, 6]
+  xlabel: days
+  ylabel: records so far
+  xticks: [0, 10, 50, 100]
+  yticks: [0, 2, 4, 6]
+  marks:
+    - { line: [[1, 1.0], [2, 1.5], [3, 1.833], [4, 2.083], [5, 2.283], [6, 2.45], [7, 2.593], [8, 2.718], [9, 2.829], [10, 2.929], [11, 3.02], [12, 3.103], [13, 3.18], [14, 3.252], [15, 3.318], [16, 3.381], [17, 3.44], [18, 3.495], [19, 3.548], [20, 3.598], [25, 3.816], [30, 3.995], [35, 4.147], [40, 4.279], [45, 4.395], [50, 4.499], [55, 4.594], [60, 4.68], [65, 4.759], [70, 4.833], [75, 4.901], [80, 4.965], [85, 5.026], [90, 5.083], [95, 5.136], [100, 5.187]] }
+    - { dots: [[10, 2.93]], t: "2.9", at: [17, 2.4] }
+    - { dots: [[100, 5.19]], mark: true, t: "5.2", at: [97, 4.5] }
+linear-congruential-generators:
+  kind: plot
+  alt: The values of a generator with factor 3, start 7, over 16 steps. They jump up and down between 0 and 15. After 8 steps the 7 comes back, and the same eight values follow again.
+  caption: "x → (3x + 3) mod 16 looks like chance. But once the 7 is back, everything after it must repeat as well."
+  x: [0, 16.4]
+  y: [0, 16]
+  xlabel: step
+  ylabel: value
+  xticks: [0, 8, 16]
+  yticks: [0, 7, 15]
+  marks:
+    - { line: [[0, 7], [1, 8], [2, 11], [3, 4], [4, 15], [5, 0], [6, 3], [7, 12], [8, 7], [9, 8], [10, 11], [11, 4], [12, 15], [13, 0], [14, 3], [15, 12], [16, 7]] }
+    - { dots: [[0, 7], [1, 8], [2, 11], [3, 4], [4, 15], [5, 0], [6, 3], [7, 12], [8, 7], [9, 8], [10, 11], [11, 4], [12, 15], [13, 0], [14, 3], [15, 12], [16, 7]] }
+    - { dots: [[0, 7], [8, 7], [16, 7]], mark: true }
+    - { line: [[8, 0], [8, 16]], dashed: true }
+unbiased-shuffling:
+  kind: bars
+  alt: Bar chart of how many of the 27 paths of the naive shuffle lead to each order. ABC, CAB and CBA get 4 paths each. ACB, BAC and BCA get 5 each.
+  caption: 27 equal paths cannot be shared out among 6 orders. Three orders get 5 paths and three get 4, so some come up more often.
+  bars:
+    - { t: ABC, v: 4, s: 4 paths }
+    - { t: ACB, v: 5, mark: true }
+    - { t: BAC, v: 5, mark: true }
+    - { t: BCA, v: 5, mark: true }
+    - { t: CAB, v: 4 }
+    - { t: CBA, v: 4 }
+bit-masks:
+  kind: cells
+  alt: The pizza 1101 has onions, ham and cheese. The mask 0100 has a 1 only at ham. AND gives 0100, so ham is on the pizza, and all the other places are 0.
+  caption: Is there ham? AND lets a bit through only where the mask has a 1. The other places become 0, whatever they were.
+  rows:
+    - { label: "The pizza, `x`", cells: ["1", "1", "0", "1"], marks: [1], index: [onions, ham, olives, cheese] }
+    - { label: "The mask, `1 << 2`", cells: ["0", "1", "0", "0"] }
+    - { label: "`x & mask`", cells: ["0", "1", "0", "0"], marks: [1], note: "not 0, so there is ham" }
+square-and-multiply:
+  kind: cells
+  alt: Computing 3 to the power 13. Squaring gives 6561, 81, 9 and 3 for the powers 8, 4, 2 and 1. The binary digits of 13 are 1101, so 6561, 81 and 3 are used and 9 is left out.
+  caption: "The digits of 13 say which squares to keep: 6561 · 81 · 3 = 1,594,323. Five multiplications, not twelve."
+  rows:
+    - { label: "Squares of 3, from right to left", cells: ["6561", "81", "9", "3"], index: [power 8, power 4, power 2, power 1] }
+    - { label: 13 in binary, cells: ["1", "1", "0", "1"] }
+    - { label: The ones to multiply, cells: ["6561", "81", "9", "3"], ghosts: [2], marks: [0, 1, 3] }
+comparison-sort-bound:
+  kind: bars
+  alt: Bar chart. One question tells apart 2 cases, two questions 4 and three questions 8. Three people have 6 possible orders, which is more than 4 and fewer than 8.
+  caption: Two questions give at most 4 different answers, and there are 6 orders to tell apart. So two can never always be enough.
+  bars:
+    - { t: 1 question, v: 2, s: 2 cases }
+    - { t: 2 questions, v: 4 }
+    - { t: Orders of three people, v: 6, mark: true }
+    - { t: 3 questions, v: 8 }
+sorting-without-comparing:
+  - kind: cells
+    alt: The numbers 32, 17, 12 and 37. Sorted by the last digit they are 32, 12, 17, 37. Sorted by the first digit they are 12, 17, 32, 37. In both rows 32 comes before 37.
+    caption: 32 and 37 share a box in the second pass. They come out right only because the first pass had put 32 in front.
+    rows:
+      - { label: Start, cells: ["32", "17", "12", "37"] }
+      - { label: By the last digit, cells: ["32", "12", "17", "37"], marks: [0, 3] }
+      - { label: By the first digit, cells: ["12", "17", "32", "37"], marks: [2, 3] }
+  - kind: image
+    alt: Photograph of an IBM 82 card sorter, a long metal machine at table height. A row of pockets for the sorted cards runs along its front.
+    caption: An IBM 82 card sorter. It reads one column of each punched card and drops the card into the pocket for that digit. Then the next column follows.
+    src: /figures/art-of-computer-programming-card-sorter.webp
+    width: 960
+    height: 640
+    credit: leighklotz
+    license: CC BY 2.0
+    source: "https://commons.wikimedia.org/wiki/File:IBM_82_Card_Sorter.jpg"
+generating-permutations:
+  kind: cells
+  alt: From 1 3 5 4 2 to the next order. The end 5 4 2 only falls. The 3 before it changes places with the 4, which gives 1 4 5 3 2. Then the end is turned round, which gives 1 4 2 3 5.
+  caption: The end that only falls is already as large as it can be. So the item before it must grow, by as little as possible.
+  rows:
+    - { label: The end only falls (dashed), cells: ["1", "3", "5", "4", "2"], marks: [1], ghosts: [2, 3, 4] }
+    - { label: 3 and 4 change places, cells: ["1", "4", "5", "3", "2"], marks: [1, 3] }
+    - { label: The end is turned round, cells: ["1", "4", "2", "3", "5"], marks: [2, 3, 4] }
+backtracking-search:
+  kind: graph
+  height: 100
+  alt: A search tree that begins with 2. The rows 2 1 and 2 3 are forbidden and dropped. The row 2 4 goes on. There 2 4 3 is dropped, and 2 4 1 leads to the complete row 2 4 1 3.
+  caption: A forbidden start is dropped at once (dashed), with everything that could have grown below it.
+  nodes:
+    - { id: r, x: 50, y: 7, t: "2" }
+    - { id: a, x: 15, y: 36, t: 2 1, ghost: true }
+    - { id: b, x: 50, y: 36, t: 2 3, ghost: true }
+    - { id: c, x: 83, y: 36, t: 2 4 }
+    - { id: d, x: 59, y: 65, t: 2 4 1 }
+    - { id: e, x: 91, y: 65, t: 2 4 3, ghost: true }
+    - { id: f, x: 59, y: 93, t: 2 4 1 3, mark: true }
+  edges:
+    - { a: r, b: a, dashed: true }
+    - { a: r, b: b, dashed: true }
+    - { a: r, b: c }
+    - { a: c, b: d }
+    - { a: c, b: e, dashed: true }
+    - { a: d, b: f }

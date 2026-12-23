@@ -1,0 +1,292 @@
+velocity-and-speed:
+  kind: plot
+  alt: Graph of position against time. It rises from 0 to 100 metres east in 20 seconds, then falls to 60 metres at 40 seconds. A dashed line joins start and end with slope 1.5 metres per second.
+  caption: The slope of each piece is the velocity at that time. The dashed line joins start and end, so its slope is the average velocity.
+  x: [0, 42]
+  y: [0, 120]
+  marks:
+  - line: [[0.0, 0.0], [20.0, 100.0], [40.0, 60.0]]
+  - line: [[0.0, 0.0], [40.0, 60.0]]
+    dashed: true
+    mark: true
+  - text: run|+5 m/s
+    at: [6, 72]
+  - text: walk back|−2 m/s
+    at: [33, 98]
+  - text: average|+1.5 m/s
+    at: [26, 18]
+  - dots: [[40.0, 60.0]]
+    mark: true
+  xlabel: seconds
+  ylabel: metres east
+  xticks: [0, 20, 40]
+  yticks: [0, 60, 100]
+acceleration:
+  kind: plot
+  alt: Velocity against time for a ball thrown straight up at 19.6 metres per second. A straight line falls from plus 19.6 through zero at 2 seconds to minus 19.6 at 4 seconds.
+  caption: At the top the velocity is zero, but the line keeps the same slope. The acceleration is 9.8 m/s² downward all the way.
+  x: [0, 4.2]
+  y: [-22, 22]
+  marks:
+  - line: [[0.0, 19.6], [4.0, -19.6]]
+  - dots: [[2.0, 0.0]]
+    mark: true
+    t: at the top
+    at: [2.75, 4.5]
+  - text: moving up
+    at: [1.75, 15]
+  - text: moving down
+    at: [2.35, -16]
+  xlabel: seconds
+  ylabel: velocity, m/s, up is +
+  xticks: [0, 1, 2, 3, 4]
+  yticks: [-19.6, 0, 19.6]
+inertia:
+  kind: plot
+  alt: Speed against time for a puck. It speeds up to 4 metres per second while the stick pushes. Then on perfect ice the line stays flat, and on a rough floor it falls to zero.
+  caption: The push ends when the stick lets go. After that only friction changes the velocity.
+  x: [0, 4.2]
+  y: [0, 5.2]
+  marks:
+  - area: [[0.0, 0.0], [0.5, 0.0], [0.5, 5.2], [0.0, 5.2]]
+  - line: [[0.0, 0.0], [0.5, 4.0]]
+  - line: [[0.5, 4.0], [4.2, 4.0]]
+    mark: true
+  - line: [[0.5, 4.0], [2.5, 0.0]]
+  - dots: [[0.5, 4.0]]
+  - text: stick|pushes
+    at: [1.1, 0.8]
+  - text: 'smooth ice: no force, no change'
+    at: [2.4, 4.7]
+  - text: rough floor:|friction acts
+    at: [2.75, 2.2]
+  xlabel: seconds
+  ylabel: speed, m/s
+  xticks: [0, 1, 2, 3, 4]
+  yticks: [0, 2, 4]
+net-force:
+  kind: plot
+  alt: Two boxes with force arrows drawn to scale. The first has 50 newtons left and 50 right, so the net force is zero. The second has 50 left and 70 right, leaving a net force of 20 newtons to the right.
+  caption: Both pairs pull hard. Only what is left over changes the motion.
+  x: [-62, 82]
+  y: [-34, 82]
+  marks:
+  - area: [[-9.0, 51.0], [9.0, 51.0], [9.0, 69.0], [-9.0, 69.0]]
+  - arrow: [[-9.0, 60.0], [-59.0, 60.0]]
+  - arrow: [[9.0, 60.0], [59.0, 60.0]]
+  - text: 50 N
+    at: [-34.0, 69]
+  - text: 50 N
+    at: [34.0, 69]
+  - text: 'net force 0: velocity stays the same'
+    at: [10, 38]
+  - area: [[-9.0, -1.0], [9.0, -1.0], [9.0, 17.0], [-9.0, 17.0]]
+  - arrow: [[-9.0, 8.0], [-59.0, 8.0]]
+  - arrow: [[9.0, 8.0], [79.0, 8.0]]
+  - text: 50 N
+    at: [-34.0, 17]
+  - text: 70 N
+    at: [44.0, 17]
+  - arrow: [[0.0, -14.0], [20.0, -14.0]]
+    mark: true
+    t: net force 20 N
+    at: [52, -14]
+  - text: so it speeds up to the right
+    at: [10, -29]
+  axes: false
+  equal: true
+newtons-second-law:
+  kind: plot
+  alt: Curve of acceleration against mass for a net force of 20 newtons. At 2 kilograms the acceleration is 10 metres per second squared, and at 8 kilograms it is 2.5.
+  caption: The net force is the same 20 N everywhere on the curve. Four times the mass gets a quarter of the acceleration.
+  x: [0, 10]
+  y: [0, 21]
+  marks:
+  - line: [[1.0, 20.0], [1.25, 16.0], [1.5, 13.333], [1.75, 11.429], [2.0, 10.0], [2.25, 8.889], [2.5, 8.0], [2.75, 7.273], [3.0, 6.667], [3.25, 6.154], [3.5, 5.714], [3.75, 5.333], [4.0, 5.0], [4.25, 4.706], [4.5, 4.444], [4.75, 4.211], [5.0, 4.0], [5.25, 3.81], [5.5, 3.636], [5.75, 3.478], [6.0, 3.333], [6.25, 3.2], [6.5, 3.077], [6.75, 2.963], [7.0, 2.857], [7.25, 2.759], [7.5, 2.667], [7.75, 2.581], [8.0, 2.5], [8.25, 2.424], [8.5, 2.353], [8.75, 2.286], [9.0, 2.222], [9.25, 2.162], [9.5, 2.105], [9.75, 2.051], [10.0, 2.0]]
+  - dots: [[2.0, 10.0]]
+    mark: true
+    t: 2 kg|10 m/s²
+    at: [3.6, 12]
+  - dots: [[8.0, 2.5]]
+    mark: true
+    t: 8 kg|2.5 m/s²
+    at: [8, 6.3]
+  xlabel: mass, kg
+  ylabel: acceleration, m/s²
+  xticks: [0, 2, 4, 6, 8, 10]
+  yticks: [0, 5, 10, 15, 20]
+action-reaction:
+  kind: plot
+  alt: A lorry of 10,000 kilograms and a car of 1,000 kilograms at the moment they collide. Each feels 20 kilonewtons, in opposite directions. The lorry's acceleration is 2 and the car's is 20 metres per second squared.
+  caption: The forces are the same size and act on different vehicles. The car has a tenth of the mass, so it gets ten times the acceleration.
+  x: [0, 100]
+  y: [4, 76]
+  marks:
+  - area: [[6.0, 34.0], [48.0, 34.0], [48.0, 60.0], [6.0, 60.0]]
+  - area: [[52.0, 34.0], [72.0, 34.0], [72.0, 48.0], [52.0, 48.0]]
+  - text: lorry|10,000 kg
+    at: [27, 68]
+  - text: car|1,000 kg
+    at: [62, 56]
+  - arrow: [[48.0, 39.0], [28.0, 39.0]]
+    mark: true
+  - arrow: [[52.0, 39.0], [72.0, 39.0]]
+    mark: true
+  - text: 20 kN
+    at: [16, 39]
+  - text: 20 kN
+    at: [82, 39]
+  - text: acceleration
+    at: [50, 24]
+  - arrow: [[47.0, 12.0], [44.6, 12.0]]
+  - arrow: [[53.0, 12.0], [77.0, 12.0]]
+  - text: 2 m/s²
+    at: [33, 12]
+  - text: 20 m/s²
+    at: [89, 12]
+  axes: false
+  equal: true
+weight-and-mass:
+  kind: plot
+  alt: A 2 kilogram ball is pulled down with 19.6 newtons and a 6 kilogram ball with 58.8 newtons, force arrows to scale. Beside each ball an equal arrow shows the same acceleration, 9.8 metres per second squared.
+  caption: Three times the pull on three times the mass gives the same acceleration, so both land together.
+  x: [0, 100]
+  y: [0, 78]
+  marks:
+  - arrow: [[20.0, 66.0], [20.0, 46.4]]
+  - arrow: [[70.0, 66.0], [70.0, 7.2]]
+  - dots: [[20.0, 66.0], [70.0, 66.0]]
+  - text: 2 kg
+    at: [20, 75]
+  - text: 6 kg
+    at: [70, 75]
+  - text: 19.6 N
+    at: [8, 55]
+  - text: 58.8 N
+    at: [58, 36]
+  - arrow: [[28.0, 66.0], [28.0, 36.0]]
+    mark: true
+  - arrow: [[78.0, 66.0], [78.0, 36.0]]
+    mark: true
+  - text: 9.8|m/s²
+    at: [36, 52]
+  - text: 9.8|m/s²
+    at: [86, 52]
+  axes: false
+friction:
+  kind: plot
+  alt: Friction against push for a 20 kilogram crate. Friction rises equally with the push up to 100 newtons, then drops to about 80 newtons once the crate slides and stays there.
+  caption: Until the crate slides, friction equals your push. Push with 60 N and friction is 60 N. At 100 N it gives way.
+  x: [0, 165]
+  y: [0, 125]
+  marks:
+  - line: [[0.0, 0.0], [100.0, 100.0], [100.0, 80.0], [160.0, 80.0]]
+  - dots: [[60.0, 60.0]]
+    mark: true
+    t: push 60 N|friction 60 N
+    at: [95, 42]
+  - text: still
+    at: [33, 60]
+  - text: sliding
+    at: [134, 94]
+  - text: limit 100 N
+    at: [88, 115]
+  xlabel: your push, N
+  ylabel: friction, N
+  xticks: [0, 60, 100, 150]
+  yticks: [0, 60, 80, 100]
+work:
+  kind: plot
+  alt: A box moves 5 metres to the right. A forward force of 30 newtons does plus 150 joules of work, a backward friction force of 10 newtons does minus 50 joules, and an upward force does none.
+  caption: Only the part of a force along the motion does work. The upward pull carries the box but gives it no energy. (Its weight is not drawn.)
+  x: [-42, 62]
+  y: [-34, 48]
+  marks:
+  - area: [[-10.0, -10.0], [10.0, -10.0], [10.0, 10.0], [-10.0, 10.0]]
+  - arrow: [[10.0, 0.0], [40.0, 0.0]]
+    mark: true
+    t: 30 N, +150 J
+    at: [37, 9]
+  - arrow: [[-10.0, 0.0], [-20.0, 0.0]]
+  - text: 10 N|−50 J
+    at: [-31, 0]
+  - arrow: [[0.0, 10.0], [0.0, 40.0]]
+  - text: 30 N up, 0 J
+    at: [20, 33]
+  - arrow: [[-20.0, -24.0], [30.0, -24.0]]
+    dashed: true
+  - text: moves 5 m
+    at: [5, -31]
+  axes: false
+  equal: true
+energy-conservation:
+- kind: plot
+  alt: Energy against time for a 1 kilogram ball falling 20 metres. Height energy falls from 200 joules to 0 in 2 seconds, motion energy rises from 0 to 200, and the total stays flat at 200.
+  caption: What the height loses, the motion gains. At every moment the two add up to 200 J.
+  x: [0, 2.05]
+  y: [0, 235]
+  marks:
+  - line: [[0.0, 0.0], [0.1, 0.5], [0.2, 2.0], [0.3, 4.5], [0.4, 8.0], [0.5, 12.5], [0.6, 18.0], [0.7, 24.5], [0.8, 32.0], [0.9, 40.5], [1.0, 50.0], [1.1, 60.5], [1.2, 72.0], [1.3, 84.5], [1.4, 98.0], [1.5, 112.5], [1.6, 128.0], [1.7, 144.5], [1.8, 162.0], [1.9, 180.5], [2.0, 200.0]]
+  - line: [[0.0, 200.0], [0.1, 199.5], [0.2, 198.0], [0.3, 195.5], [0.4, 192.0], [0.5, 187.5], [0.6, 182.0], [0.7, 175.5], [0.8, 168.0], [0.9, 159.5], [1.0, 150.0], [1.1, 139.5], [1.2, 128.0], [1.3, 115.5], [1.4, 102.0], [1.5, 87.5], [1.6, 72.0], [1.7, 55.5], [1.8, 38.0], [1.9, 19.5], [2.0, 0.0]]
+  - line: [[0.0, 200.0], [2.0, 200.0]]
+    mark: true
+  - text: total, 200 J
+    at: [1, 220]
+  - text: height
+    at: [0.5, 155]
+  - text: motion
+    at: [0.5, 45]
+  xlabel: seconds
+  ylabel: energy, J
+  xticks: [0, 1, 2]
+  yticks: [0, 100, 200]
+- kind: image
+  alt: Flash photograph of a yellow ball bouncing twice on black. The images crowd together at the top of each arc and spread out near the ground, and the second arc is lower than the first.
+  caption: Where the balls crowd together, the ball is slow and high. The second bounce is lower because some energy became warmth. Flash photograph, 25 pictures a second, 2007.
+  src: /figures/motion-and-forces-bouncing-ball.webp
+  width: 1000
+  height: 644
+  credit: MichaelMaggs, edit by Richard Bartz
+  license: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Bouncing_ball_strobe_edit.jpg
+impulse-and-momentum:
+  kind: plot
+  alt: Force against time for two stops of a 60 kilogram person at 10 metres per second. Without an airbag a tall narrow peak near 24 kilonewtons lasts 40 milliseconds. With one, a low curve near 5 kilonewtons lasts 200.
+  caption: Both areas are the same 600 kg·m/s. Five times as long to stop means a fifth of the force.
+  x: [0, 210]
+  y: [0, 26]
+  marks:
+  - area: [[0.0, 0.0], [6.667, 0.493], [13.333, 0.98], [20.0, 1.456], [26.667, 1.917], [33.333, 2.356], [40.0, 2.77], [46.667, 3.153], [53.333, 3.502], [60.0, 3.812], [66.667, 4.081], [73.333, 4.305], [80.0, 4.482], [86.667, 4.609], [93.333, 4.687], [100.0, 4.712], [106.667, 4.687], [113.333, 4.609], [120.0, 4.482], [126.667, 4.305], [133.333, 4.081], [140.0, 3.812], [146.667, 3.502], [153.333, 3.153], [160.0, 2.77], [166.667, 2.356], [173.333, 1.917], [180.0, 1.456], [186.667, 0.98], [193.333, 0.493], [200.0, 0.0]]
+    mark: true
+  - area: [[0.0, 0.0], [1.333, 2.463], [2.667, 4.899], [4.0, 7.281], [5.333, 9.584], [6.667, 11.781], [8.0, 13.849], [9.333, 15.766], [10.667, 17.51], [12.0, 19.062], [13.333, 20.405], [14.667, 21.525], [16.0, 22.409], [17.333, 23.047], [18.667, 23.433], [20.0, 23.562], [21.333, 23.433], [22.667, 23.047], [24.0, 22.409], [25.333, 21.525], [26.667, 20.405], [28.0, 19.062], [29.333, 17.51], [30.667, 15.766], [32.0, 13.849], [33.333, 11.781], [34.667, 9.584], [36.0, 7.281], [37.333, 4.899], [38.667, 2.463], [40.0, 0.0]]
+  - text: no airbag|40 ms
+    at: [72, 19]
+  - text: airbag, 200 ms
+    at: [138, 8]
+  xlabel: milliseconds
+  ylabel: force, kN
+  xticks: [0, 40, 100, 200]
+  yticks: [0, 5, 10, 15, 20, 25]
+momentum-conservation:
+  kind: plot
+  alt: Two rectangles of equal area. Before the collision, 3 kilograms at 4 metres per second beside 1 kilogram at rest. After it, 4 kilograms at 3 metres per second. Both areas are 12.
+  caption: Width is mass and height is velocity, so the area is momentum. It is 12 kg·m/s before and after.
+  x: [0, 10]
+  y: [0, 5.2]
+  marks:
+  - area: [[0.5, 0.0], [3.5, 0.0], [3.5, 4.0], [0.5, 4.0]]
+  - line: [[3.5, 0.0], [4.5, 0.0]]
+  - area: [[5.7, 0.0], [9.7, 0.0], [9.7, 3.0], [5.7, 3.0]]
+    mark: true
+  - text: 3 × 4 = 12
+    at: [2, 2]
+  - text: 1 kg|at rest
+    at: [4.4, 0.75]
+  - text: before
+    at: [2, 4.6]
+  - text: 'after: stuck together'
+    at: [7.4, 3.6]
+  ylabel: velocity, m/s
+  xlabel: mass, kg
+  xticks: [[2, '3'], [4, '1'], [7.7, '4']]
+  yticks: [0, 1, 2, 3, 4]

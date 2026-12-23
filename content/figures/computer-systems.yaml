@@ -1,0 +1,155 @@
+fixed-width-integers:
+  kind: plot
+  alt: The value stored in a signed 8-bit integer while a counter goes up. The line climbs to 127, falls at once to minus 128 and climbs again.
+  caption: After 127 there is no pattern left for 128. The same addition gives −128, and often no error is reported.
+  x: [0, 300]
+  y: [-140, 140]
+  xlabel: true count
+  ylabel: stored value
+  xticks: [0, 100, 200]
+  yticks: [-128, 0, 127]
+  marks:
+    - { line: [[0, 0], [127, 127]] }
+    - { arrow: [[127.5, 127], [127.5, -128]], mark: true, t: "127 + 1|gives −128", at: [178, 88] }
+    - { line: [[128, -128], [300, 44]] }
+floating-point-rounding:
+  kind: plot
+  alt: A ruler from 1 to 16 with a line for each number that a tiny float can store. The lines are close together near 1 and wide apart near 16. The sum 8 plus 0.5 has no line and is rounded back to 8.
+  caption: "A tiny float with 3 significant bits: the steps double at 2, 4 and 8. At 8 they are 2 wide, so adding 0.5 changes nothing."
+  x: [0, 16.5]
+  y: [0, 2.4]
+  xticks: [1, 2, 4, 8, 10, 16]
+  marks:
+    - { line: [[1, 0], [1, 1]] }
+    - { line: [[1.25, 0], [1.25, 1]] }
+    - { line: [[1.5, 0], [1.5, 1]] }
+    - { line: [[1.75, 0], [1.75, 1]] }
+    - { line: [[2, 0], [2, 1]] }
+    - { line: [[2.5, 0], [2.5, 1]] }
+    - { line: [[3, 0], [3, 1]] }
+    - { line: [[3.5, 0], [3.5, 1]] }
+    - { line: [[4, 0], [4, 1]] }
+    - { line: [[5, 0], [5, 1]] }
+    - { line: [[6, 0], [6, 1]] }
+    - { line: [[7, 0], [7, 1]] }
+    - { line: [[8, 0], [8, 1]] }
+    - { line: [[10, 0], [10, 1]] }
+    - { line: [[12, 0], [12, 1]] }
+    - { line: [[14, 0], [14, 1]] }
+    - { line: [[16, 0], [16, 1]] }
+    - { arrow: [[8.5, 1.65], [8.05, 1.06]], mark: true, t: "8 + 0.5|is stored as 8", at: [9.6, 2] }
+registers-and-stack-frames:
+  kind: sequence
+  alt: Sequence between a caller, the stack and a function. The caller puts x and k into registers, the call stores the return address on the stack, the function calculates, ret takes the address from the stack, and the result goes back in register eax.
+  caption: Values travel in registers. The stack holds the address where the caller goes on, until `ret` takes it.
+  who: [Caller, Stack, Function]
+  steps:
+    - { a: 0, b: 2, t: "edi = x, esi = k" }
+    - { a: 0, b: 1, t: "call: store|return address", mark: true }
+    - { at: 2, note: "eax = x · k + 7" }
+    - { a: 1, b: 2, t: "ret: take|the address" }
+    - { a: 2, b: 0, t: "result in eax" }
+buffer-overflows:
+  kind: cells
+  alt: Twelve bytes of memory. The first eight belong to an array, the next four to the return address. After copying the word architecture, its last four letters have replaced the return address.
+  caption: The copy does not stop at the edge of the array. The last four letters land in the return address (R).
+  rows:
+    - { label: "Before: 8 bytes for text, then R", cells: ["", "", "", "", "", "", "", "", R, R, R, R], index: ["0", "1", "2", "3", "4", "5", "6", "7", "", "", "", ""] }
+    - { label: 'After `strcpy(a, "architecture")`', cells: [a, r, c, h, i, t, e, c, t, u, r, e], marks: [8, 9, 10, 11], index: ["0", "1", "2", "3", "4", "5", "6", "7", "", "", "", ""], note: "`ret` would now jump to an address made of letters" }
+symbol-linking:
+  kind: graph
+  height: 72
+  alt: The object file app.o uses the names load and save. The name load is defined in disk.o, so the linker joins them. The name save is defined in no file, which gives the message undefined reference.
+  caption: The linker looks for one definition for each name. For `save` it finds none, so there is no program.
+  nodes:
+    - { id: a, x: 50, y: 10, t: "app.o|uses load, save" }
+    - { id: d, x: 20, y: 60, t: "disk.o|defines load" }
+    - { id: s, x: 80, y: 60, t: "undefined|reference", mark: true }
+  edges:
+    - { a: a, b: d, t: load }
+    - { a: a, b: s, t: save, dashed: true }
+instruction-pipelining:
+  kind: cells
+  alt: A timetable of four plates over six minutes. Each plate is washed, rinsed and dried, and each starts one minute after the one before. From minute 3 on, one plate is finished every minute.
+  caption: W wash, R rinse, D dry. Each plate still takes 3 minutes, but four are done after 6 minutes and not after 12.
+  rows:
+    - { label: Plate 1, cells: [W, R, D, "", "", ""], marks: [2], ghosts: [3, 4, 5] }
+    - { label: Plate 2, cells: ["", W, R, D, "", ""], marks: [3], ghosts: [0, 4, 5] }
+    - { label: Plate 3, cells: ["", "", W, R, D, ""], marks: [4], ghosts: [0, 1, 5] }
+    - { label: Plate 4, cells: ["", "", "", W, R, D], marks: [5], ghosts: [0, 1, 2], index: [min 1, min 2, min 3, min 4, min 5, min 6] }
+memory-locality:
+  kind: cells
+  alt: A picture with three rows of four pixels lies in memory as twelve cells. With the inner loop over x the cells are visited from 1 to 12 in order. With the inner loop over y the first three visits are four cells apart.
+  caption: The numbers show the order of the visits. One loop reads neighbours, the other jumps four cells each time.
+  rows:
+    - { label: "Inner loop over x: next door", cells: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], marks: [0, 1, 2] }
+    - { label: "Inner loop over y: a jump each time", cells: ["1", "4", "7", "10", "2", "5", "8", "11", "3", "6", "9", "12"], marks: [0, 4, 8], note: "left to right: `photo[0][0]` to `photo[2][3]`" }
+cache-lines:
+  kind: plot
+  alt: The average time for one access against the share of misses. The line rises from 1 nanosecond without misses to 11 nanoseconds at 10 percent. At 5 percent it is 6 nanoseconds.
+  caption: Only one access in 20 misses, and the average is already six times the time of a hit.
+  x: [0, 10]
+  y: [0, 12]
+  xlabel: "misses, in % of all accesses"
+  ylabel: average time in ns
+  xticks: [0, 5, 10]
+  yticks: [1, 6, 11]
+  marks:
+    - { line: [[0, 1.0], [1, 2.0], [2, 3.0], [3, 4.0], [4, 5.0], [5, 6.0], [6, 7.0], [7, 8.0], [8, 9.0], [9, 10.0], [10, 11.0]] }
+    - { dots: [[5, 6]], mark: true, t: "5% misses: 6 ns", at: [7.1, 4.6] }
+    - { text: "a hit takes 1 ns,|a miss 100 more", at: [3, 10] }
+processes-and-signals:
+  kind: plot
+  axes: false
+  alt: A timeline with three lanes. Process A runs until the timer rings. The kernel runs for a short moment and then process B runs. B asks for a file, the kernel runs again, and A goes on where it had stopped.
+  caption: Only one of the three runs at a time. A does not notice the break, because its registers were saved.
+  x: [0, 10]
+  y: [0, 10]
+  marks:
+    - { text: A, at: [0.4, 8] }
+    - { text: kernel, at: [0.7, 5] }
+    - { text: B, at: [0.4, 2] }
+    - { line: [[1.8, 8], [4, 8]] }
+    - { line: [[4, 8], [4, 5]], dashed: true }
+    - { line: [[4, 5], [4.7, 5]], mark: true }
+    - { line: [[4.7, 5], [4.7, 2]], dashed: true }
+    - { line: [[4.7, 2], [7, 2]] }
+    - { line: [[7, 2], [7, 5]], dashed: true }
+    - { line: [[7, 5], [7.7, 5]], mark: true }
+    - { line: [[7.7, 5], [7.7, 8]], dashed: true }
+    - { arrow: [[7.7, 8], [9.8, 8]] }
+    - { text: timer, at: [3.2, 6.5] }
+    - { text: "opens|a file", at: [8.1, 3.4] }
+virtual-memory:
+  kind: graph
+  height: 74
+  alt: Two processes both use the virtual address 10000, which is page 2, offset 1808. The page table of process B leads to physical page 8, the table of process A to physical page 71. The offset stays the same.
+  caption: The same address, 10000, in two programs. Each has its own page table, so neither can reach the page of the other.
+  nodes:
+    - { id: v, x: 17, y: 5, t: virtual, shape: text }
+    - { id: p, x: 83, y: 5, t: physical, shape: text }
+    - { id: b, x: 17, y: 26, t: "B: page 2|offset 1808" }
+    - { id: a, x: 17, y: 62, t: "A: page 2|offset 1808" }
+    - { id: f8, x: 83, y: 26, t: "page 8|offset 1808" }
+    - { id: f71, x: 83, y: 62, t: "page 71|offset 1808", mark: true }
+  edges:
+    - { a: b, b: f8, t: "table|of B" }
+    - { a: a, b: f71, t: "table|of A" }
+heap-allocation:
+  kind: cells
+  alt: A heap of ten units. Blocks A, B and C leave five free units, but in gaps of two, one and two. A request for three units fits nowhere. When B is freed, the gaps join to one of four units.
+  caption: Before, 5 units are free but no gap has 3. Freeing B joins its neighbours, and a block of 3 fits.
+  rows:
+    - { label: A request for 3 units finds no gap, cells: [A, A, "", "", B, "", C, C, "", ""], ghosts: [2, 3, 5, 8, 9], index: true }
+    - { label: "After `free(b)`", cells: [A, A, "", "", "", "", C, C, "", ""], ghosts: [8, 9], marks: [2, 3, 4, 5], index: true }
+data-races:
+  kind: sequence
+  alt: Two threads and a shared count of 5. Thread A loads 5, then thread B loads 5. A stores 6, then B stores 6 as well. The count is 6 although two were added.
+  caption: Adding 1 is a load, an addition and a store. B loaded before A had stored, so one of the two updates is gone.
+  who: [Thread A, "count: 5", Thread B]
+  steps:
+    - { a: 1, b: 0, t: load 5 }
+    - { a: 1, b: 2, t: load 5 }
+    - { a: 0, b: 1, t: store 6 }
+    - { a: 2, b: 1, t: store 6 }
+    - { at: 1, note: "6, not 7", mark: true }
