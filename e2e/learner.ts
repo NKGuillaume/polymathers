@@ -9,7 +9,7 @@ export const userId = async (username: string) =>
 
 /** Deletes a learner's rows on fixture lessons: left behind, they would block publishing content/ again (orphan check). */
 export async function cleanupLearner(uid: string) {
-  for (const t of ["attempts", "assessments", "concept_state", "tutor_threads", "lesson_progress", "enrollments"])
+  for (const t of ["attempts", "assessments", "concept_state", "lesson_progress", "enrollments"])
     await learn().from(t).delete().eq("user_id", uid).throwOnError();
 }
 

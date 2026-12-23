@@ -13,11 +13,8 @@ const schema = z
     SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
     OPENAI_API_KEY: z.string().min(1).optional(),
     OPENAI_BASE_URL: z.string().min(1).optional(),
-    TUTOR_MODEL: z.string().min(1),
     GRADER_MODEL: z.string().min(1),
-    EMBED_MODEL: z.string().min(1),
     AI_FAKE: bool(false),
-    AI_TUTOR_DAILY: int(30),
     AI_GRADE_DAILY: int(60),
     AI_GLOBAL_DAILY_CENTS: int(500),
     TURNSTILE_SECRET_KEY: z.string().min(1),
@@ -27,8 +24,7 @@ const schema = z
   // an unpriced model would let billed calls through the cap and then fail to record spend
   .superRefine((e, ctx) => {
     if (e.AI_FAKE) return;
-    for (const k of ["TUTOR_MODEL", "GRADER_MODEL", "EMBED_MODEL"] as const)
-      if (!(e[k] in PRICES)) ctx.addIssue({ code: "custom", path: [k], message: "model missing from lib/ai/prices.ts" });
+    if (!(e.GRADER_MODEL in PRICES)) ctx.addIssue({ code: "custom", path: ["GRADER_MODEL"], message: "model missing from lib/ai/prices.ts" });
   });
 
 export type ServerEnv = z.infer<typeof schema>;

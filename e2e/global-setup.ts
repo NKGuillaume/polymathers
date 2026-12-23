@@ -30,7 +30,7 @@ export default async function globalSetup() {
     const { error: perr } = await learn.from("profiles").insert({ user_id: data.user.id, username, timezone: "UTC", verified_human: true });
     if (perr) throw perr;
     if (username === "bea" || username === "dee") {
-      const { error: uerr } = await learn.from("ai_usage").insert({ user_id: data.user.id, day: today, tutor_calls: 30, grade_calls: 60 });
+      const { error: uerr } = await learn.from("ai_usage").insert({ user_id: data.user.id, day: today, grade_calls: 60 });
       if (uerr) throw uerr;
     }
   }

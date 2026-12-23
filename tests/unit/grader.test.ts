@@ -42,7 +42,7 @@ describe("centsFor", () => {
     expect(centsFor({ model: "fake", inputTokens: 1000, outputTokens: 1000 })).toBe(0);
   });
   it("computes cents", () => {
-    expect(centsFor({ model: "text-embedding-3-small", inputTokens: 1_000_000, outputTokens: 0 })).toBeCloseTo(2);
+    expect(centsFor({ model: "gpt-6-luna", inputTokens: 1_000_000, outputTokens: 0 })).toBeCloseTo(10);
   });
 });
 
@@ -51,18 +51,5 @@ describe("fake provider", () => {
   it("grades 0.8 per criterion", async () => {
     const g = await f.grade({ prompt: "q", rubric, reference_answer: "r", answer: "x" });
     expect(g.criteria.map((c) => c.score)).toEqual([0.8, 0.8]);
-  });
-  it("streams chunk citation", async () => {
-    const { stream } = f.tutorStream({ instructions: "", input: 'x <chunk id="abc-1" locator="l">t</chunk>' });
-    let s = "";
-    for await (const d of stream) s += d;
-    expect(s).toMatch(/^Fake answer: .* \[\[chunk:abc-1\]\]\. .*End of fake answer\.$/);
-  });
-  it("embeds unit vectors deterministically", async () => {
-    const [a, a2, b] = await f.embed(["hi", "hi", "yo"]);
-    expect(a).toHaveLength(1536);
-    expect(Math.hypot(...a)).toBeCloseTo(1);
-    expect(a).toEqual(a2);
-    expect(a).not.toEqual(b);
   });
 });

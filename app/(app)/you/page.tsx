@@ -84,7 +84,7 @@ export default async function YouPage() {
         ) : (
           <>
             <p className="mt-2">
-              Let what you remember here grow the Mind of your Awaken character. Awaken gets your levels and the days you studied, never your answers or tutor chats.
+              Let what you remember here grow the Mind of your Awaken character. Awaken gets your levels and the days you studied, never your answers.
             </p>
             <p className="mt-2 text-small text-text-2">
               While this is on, a day without a lesson checkpoint or a review costs a little Mind and Constitution. You can turn it off at any time. Awaken itself will show Mind after its next update.

@@ -55,7 +55,7 @@ test("an unknown pathway is a 404", async ({ page }) => {
 });
 
 test("a new learner's Today starts the first lesson in one press, and the lesson can be read by keyboard", async ({ page }) => {
-  const hal = await userId("hal"); // its own learner: tutor.spec uses eve
+  const hal = await userId("hal");
   await cleanupLearner(hal);
   try {
     await signIn(page, "hal");

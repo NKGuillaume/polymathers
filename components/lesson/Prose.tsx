@@ -42,7 +42,7 @@ const components: Components = {
     ),
 };
 
-/** Lesson-safe markdown with maths: the reading, exercise prompts and tutor answers. */
+/** Lesson-safe markdown with maths: the reading and exercise prompts. */
 export function Prose({ markdown, className = "", images = true }: { markdown: string; className?: string; images?: boolean }) {
   return (
     <div className={`reading ${className}`}>

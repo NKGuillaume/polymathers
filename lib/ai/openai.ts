@@ -4,8 +4,7 @@ import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
 import { serverEnv } from "@/lib/env";
 import { buildGradePrompt, GRADE_MAX_OUTPUT_TOKENS } from "./grader";
-import { TUTOR_MAX_OUTPUT_TOKENS } from "./tutor";
-import type { AiProvider, GradeInput, GradeView, TutorInput, Usage } from "./provider";
+import type { AiProvider, GradeInput, GradeView, Usage } from "./provider";
 
 // built per request: a criterion name outside the rubric would silently score 0
 const gradeSchema = (names: string[]) =>
@@ -38,42 +37,5 @@ export class OpenAiProvider implements AiProvider {
       ...r.output_parsed,
       usage: { model, inputTokens: r.usage?.input_tokens ?? 0, outputTokens: r.usage?.output_tokens ?? 0 },
     };
-  }
-
-  tutorStream(i: TutorInput) {
-    const model = serverEnv().TUTOR_MODEL;
-    const client = this.client();
-    let resolve!: (u: Usage) => void;
-    let reject!: (e: unknown) => void;
-    const usage = new Promise<Usage>((res, rej) => { resolve = res; reject = rej; });
-    usage.catch(() => {}); // avoid unhandled rejection if the caller never awaits it
-    async function* gen() {
-      try {
-        const events = await client.responses.create(
-          { model, instructions: i.instructions, input: i.input, stream: true, store: false, max_output_tokens: TUTOR_MAX_OUTPUT_TOKENS },
-          { signal: i.signal },
-        );
-        for await (const ev of events) {
-          if (ev.type === "response.output_text.delta") yield ev.delta;
-          else if (ev.type === "response.completed" || ev.type === "response.incomplete" || ev.type === "response.failed")
-            resolve({ model, inputTokens: ev.response.usage?.input_tokens ?? 0, outputTokens: ev.response.usage?.output_tokens ?? 0 });
-        }
-      } catch (e) {
-        reject(e);
-        throw e;
-      } finally {
-        // no-op once resolved; covers abort (SDK ends iteration quietly) and consumer break
-        reject(new Error("tutor stream ended without usage"));
-      }
-    }
-    return { stream: gen(), usage };
-  }
-
-  // returns no usage: the tutor route records an estimate (characters / 4) for its query embedding; the content importer records none
-  async embed(texts: string[]): Promise<number[][]> {
-    const r = await this.client().embeddings.create({ model: serverEnv().EMBED_MODEL, input: texts });
-    const out = r.data.map((d) => d.embedding);
-    if (out.length !== texts.length || out.some((v) => v.length !== 1536)) throw new Error("embed: expected 1536-dim vectors");
-    return out;
   }
 }

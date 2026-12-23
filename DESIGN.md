@@ -237,8 +237,8 @@ A neutral graphite (dark) or chalk-grey (light) palette with one saturated yello
 
 ### Neutral
 - **Graphite Ground / Chalk Ground** (`ground-dark` / `ground-light`): the page and frame colour, and the colour under the construction grid.
-- **Reading Surface** (`surface-dark` / `surface-light`): the reading column, the next-lesson object, inputs and the tutor's empty fields. Reading text always sits on this.
-- **Raised Surface** (`surface-2-dark` / `surface-2-light`): definitions, the learner's own messages in the tutor, hover fills. Tonal, never shadowed.
+- **Reading Surface** (`surface-dark` / `surface-light`): the reading column, the next-lesson object, and inputs. Reading text always sits on this.
+- **Raised Surface** (`surface-2-dark` / `surface-2-light`): definitions, hover fills. Tonal, never shadowed.
 - **Ink** (`text-dark` / `text-light`): body text, headings, the done mark, the current nav item's fill, the 2px rule over each section heading and the 2px border of the check.
 - **Secondary Ink** (`text-2-dark` / `text-2-light`): bylines, meta lines, captions, due dates, section numbers above headings.
 - **Field** (`field-dark` / `field-light`): borders of inputs, buttons, outlined (to-come) cells and the next-lesson object. Passes 3:1 as a UI edge.
@@ -305,11 +305,11 @@ All sizes are rem, so the 4 text-size steps (100, 115, 130, 150%, set on `<html>
 - **Lesson title** (800, 1.875rem / 30px, 1.1, -0.02em): the lesson's h1 in the lesson header; the plane label on phones.
 - **Heading** (800, 1.5rem / 24px, 1.2, -0.015em): section headings in the reading column (1.1.2 Position and average velocity).
 - **Lesson title small** (800, 1.375rem / 22px, 1.15, -0.02em): the lesson's h1 below 768px.
-- **Title** (800, 1.1875rem / 19px, 1.3): the check, examples, tutor heading, Today block headings.
+- **Title** (800, 1.1875rem / 19px, 1.3): the check, examples, Today block headings.
 - **Say** (400, 1.8125rem / 29px, 1.42; 1.4375rem / 23px on phones): one short thought that has a whole lesson screen. `isShortPlainText` in `lib/content/steps.ts` decides: at most 55 words (34 under an opening title) of plain sentences.
 - **Read** (400, 1.125rem / 18px, line height 1.6): lesson body. Measure: 66ch (`--measure`), which measured 72 characters per line at 1280 wide and 44 on a 390 phone. Keep it between 65 and 75 characters on desktop.
 - **Card** (400, 1.25rem / 20px, 1.6): the text of one lesson screen at 768px and wider, where little text has a whole screen. Phones use Read.
-- **UI** (400, 1rem / 16px, 1.5): interface text, tutor messages, list rows.
+- **UI** (400, 1rem / 16px, 1.5): interface text, list rows.
 - **Small** (400, 0.9375rem / 15px, 1.45): bylines, meta lines, button text (at 600).
 - **Label** (600, 0.875rem / 14px, 1.4): field labels, captions under cells, section numbers. Never below 14px.
 
@@ -341,21 +341,20 @@ One spacing scale in 4px steps: 4, 8, 12, 16, 24, 32, 48, 64px (`--s1` to `--s8`
 **Catalogue rule:** Never the whole catalogue at once: 24 equal rows are hard to choose from. Search reads pathway, subject and lesson names, and its results take the place of the lists.
 
 **Reading page by width** (spec Issue 12):
-- 1280px and wider: sections rail 240px, reading column (max 66ch, left aligned, 32px padding), tutor 380px (collapsible to a "Tutor" button).
-- 1024 to 1279px: sections in a drawer behind a menu button, reading, tutor.
-- 768 to 1023px: reading, with the tutor as a side sheet.
-- Below 768px: a top bar with back and "Section 2 of 5" (opens the section list), then reading, then the tutor as a bottom sheet (peek, half, full). The sheet drops to peek while the answer box has focus and never covers it.
+- 1280px and wider: sections rail 240px, reading column (max 66ch, centred, 32px padding).
+- 768 to 1279px: sections in a drawer behind a menu button, reading.
+- Below 768px: a top bar with back and "Section 2 of 5" (opens the section list), then reading.
 
 The lesson header (back, cell numeral, h1 with meta line, 5-cell section progress) sits on the construction grid. Below 768px the numeral sits beside the h1 at 3px cells and the progress cells hide, because the top bar already says "Section 2 of 5".
 
 **Today:** sidebar 232px at 768px and wider, a bottom tab bar (Today, Pathways, Review, Map, You) below 768px, hidden inside a lesson and in endless practice. The top band (greeting, date and the plane with its plate) sits on the construction grid; everything below sits on plain ground: the other pathways with small plates, and a 304px side column with the week and "What you know" that moves below on phones. A review asks for at most one sitting, so the plane says "Review 10 ideas" even when more are waiting. A new learner sees the plane ("How Programs Work, Start lesson 1", which enrols and opens it), two other starting points and one link to the rest; the side column appears with the first pathway. Afterwards Today lists at most 4 pathways, the last studied first. Lists are rows separated by 1px lines, not card grids.
 
 ### Named Rules
-**The Construction Grid Rule.** The grid (`construction-grid` utility) appears in frames and headers only: the lesson header and the top band of Today. Never behind reading text, the tutor, forms or lists. Text placed on it sits on a `ground` backing.
+**The Construction Grid Rule.** The grid (`construction-grid` utility) appears in frames and headers only: the lesson header and the top band of Today. Never behind reading text, forms or lists. Text placed on it sits on a `ground` backing.
 
 ## Elevation & Depth
 
-Flat by default. Depth comes from tonal layers: ground, then surface (reading), then surface-2 (definitions, raised fills). Borders separate panels (1px `line`). The only shadow belongs to elements that float over content: the phone tutor sheet and the phone section menu.
+Flat by default. Depth comes from tonal layers: ground, then surface (reading), then surface-2 (definitions, raised fills). Borders separate panels (1px `line`). The only shadow belongs to elements that float over content: the phone section menu.
 
 ### Shadow Vocabulary
 - **Float** (`box-shadow: 0 -10px 24px -14px rgba(0,0,0,.5)` for the bottom sheet, `0 12px 28px -12px rgba(0,0,0,.5)` for the dropdown): only for overlays that cover the reading column.
@@ -423,7 +422,6 @@ One row of square marks with no radius: section progress (5 cells, 28px; 22px if
 - **Shape:** 8px radius, 44px tall, 1.5px border, label in small at 600.
 - **Primary:** yellow fill, `accent-edge` border, `on-accent` text. At most one per screen (the plane counts as the primary on Today).
 - **Ghost:** transparent with a 1.5px `field` border; hover fills `surface-2`; press moves 1px down.
-- **Ask:** 36px tall with an invisible hit area to 44px, 1.5px `line` border, `text-2` label with a chat icon, on every section heading. "Ask about selection" appears as a floating bar while text in the reading column is selected.
 - **Disabled:** 45% opacity, `not-allowed` cursor, and a visible reason in the helper text ("Write an answer to submit.").
 
 ### Inputs / Fields
@@ -442,9 +440,6 @@ Errors and success keep the one accent: there is no red and no green in Polymath
 - **Pending:** the spec's "Submitting…" in the button, with the button disabled while it waits. A link or plane that was pressed dims to 55% until the next page is there (`components/ui/Pending.tsx`).
 - **Not found:** "Page not found", one sentence and "Go to Today", inside the navigation when signed in.
 - **Never:** colour as the only signal, a red or green token, a coloured left border, or a yellow fill for an error (yellow means "do this next" or "you are here").
-
-### Citation chip
-Inline in tutor answers: a 32px link chip naming the source ("Active Calculus 1.1.2, units"), 1.5px `line` border, label at 600. Text the tutor adds beyond the sources is labelled "Tutor explanation (AI):" in bold `text-2`.
 
 ### Definitions, examples and the check
 Quoted examples (markdown `>`) sit on `surface-2` with an 8px radius and no side border.
@@ -473,9 +468,6 @@ A vertical feed under a fixed bar (title, running count, close button). Each exe
 - **Tab bar (below 768px):** 5 tabs, at least 52px tall; the current tab's icon sits on a square yellow mark.
 - **Lesson section list:** rows with a square 14px mark, no radius (done, here, to come), section number in `text-2`, title; the current row has a `surface` fill and 600 weight.
 
-### Tutor
-A right panel (380px) with a heading, a Lesson / Socratic switch (the checked option fills with `text`), a context line, messages (the learner's on `surface-2`, 8px radius), three suggested questions when empty, and an ask box at the bottom. On phones it is the bottom sheet.
-
 ### Icons
 Phosphor, regular weight, inline SVG, 20px (16px inside small buttons). Decorative icons next to text get `aria-hidden="true"`.
 
@@ -497,7 +489,7 @@ Set globally in `app/globals.css`: `::selection` in translucent yellow; `caret-c
 - **Do** put the subject's name next to every subject colour.
 - **Do** keep reading text at 18px and the reading column at 66ch, on the plain surface.
 - **Do** use rows and 1px lines for lists. A box is allowed only when it is the object you act on: the next lesson, the check. Up to three large plates may stand side by side on Pathways.
-- **Do** use the spec's copy word for word, including "5 of 7 days this week", "Tutor explanation (AI)" and "Couldn't load · Retry".
+- **Do** use the spec's copy word for word, including "5 of 7 days this week" and "Couldn't load · Retry".
 - **Do** give every target at least 44px and keep the focus ring visible.
 
 ### Don't:
@@ -510,7 +502,7 @@ Set globally in `app/globals.css`: `::selection` in translucent yellow; `caret-c
 - **Don't** use glow, neon outlines or coloured shadows.
 - **Don't** use `system-ui` as the voice, a second typeface, or a monospace for numbers.
 - **Don't** put eyebrow or kicker labels above headings, or all-caps labels.
-- **Don't** place the construction grid behind reading text, the tutor, forms or lists.
+- **Don't** place the construction grid behind reading text, forms or lists.
 - **Don't** put a yellow fill on the light ground without its ink edge.
 - **Don't** use yellow for anything except the primary action and the "here" mark.
 - **Don't** use cell numerals for counts, scores or hero metrics; they mark lesson numbers.

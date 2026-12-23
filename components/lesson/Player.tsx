@@ -136,7 +136,7 @@ export function Player({ slug, title, backHref, readHref, screens, reached, idea
               {screen.figure}
               <p className={screen.figure ? "" : "mt-4"}>
                 <Link href={`${readHref}#s-${screen.section}`} className="inline-flex min-h-11 items-center text-small font-semibold text-text-2 underline">
-                  Read more or ask the tutor
+                  Read more
                 </Link>
               </p>
             </div>

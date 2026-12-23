@@ -28,12 +28,6 @@ async function main() {
     const get = (k: string) => new RegExp(`^${k}="?([^"\\n]+)"?`, "m").exec(out)?.[1];
     url = get("API_URL");
     key = get("SERVICE_ROLE_KEY");
-    process.env.SUPABASE_URL = url;
-    process.env.SUPABASE_SERVICE_ROLE_KEY = key;
-    process.env.SUPABASE_ANON_KEY ||= get("ANON_KEY");
-    // no OpenAI key locally: use deterministic fake embeddings
-    if (!process.env.OPENAI_API_KEY) process.env.AI_FAKE = "1";
-    for (const k of ["TUTOR_MODEL", "GRADER_MODEL", "EMBED_MODEL", "TURNSTILE_SECRET_KEY"]) process.env[k] ||= "unused";
   } else {
     const file = path.resolve(process.cwd(), ".env.local");
     if (!fs.existsSync(file)) throw new Error(".env.local not found: remote credentials are read from it only");
@@ -41,10 +35,6 @@ async function main() {
     url = env.SUPABASE_URL;
     key = env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must both be set in .env.local");
-    // the embed provider reads process.env: make it match .env.local, not the shell
-    Object.assign(process.env, env);
-    // publishing never serves pages or checks Turnstile: these are required by the app env, not by publish
-    for (const k of ["SUPABASE_ANON_KEY", "TURNSTILE_SECRET_KEY"]) process.env[k] ||= "unused";
   }
   if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required");
 
@@ -69,7 +59,7 @@ async function main() {
     if (answer === null) { console.error("Aborted: no confirmation."); process.exit(1); }
     if (answer !== "yes") { console.log("Aborted."); return; }
   }
-  const report = await publish(tree, db, { embed: true, allowDraft, expectPlan: p });
+  const report = await publish(tree, db, { allowDraft, expectPlan: p });
   console.log(report);
   console.log("If this had failed midway, re-run the same command to resume.");
 }

@@ -1,12 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { aiProvider } from "@/lib/ai/provider";
-import { chunkSection } from "./chunk";
 import { IN_BATCH, readAll, readIn } from "./paginate";
 import type { ContentTree } from "./load";
 import { toTask } from "./task";
 import { exerciseSlug, stageOf, type Exercise } from "./schema";
 
-export type PublishReport = { upserted: Record<string, number>; embeddedChunks: number };
+export type PublishReport = { upserted: Record<string, number> };
 export type PublishPlan = {
   counts: Record<string, number>;
   orphans: string[]; // slugs with learner data that the files no longer contain
@@ -14,7 +12,6 @@ export type PublishPlan = {
   toDelete: string[]; // missing exercises without attempts
 };
 
-const EMBED_BATCH = 64;
 type Row = Record<string, unknown>;
 
 const batches = <T>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
@@ -93,7 +90,7 @@ export const samePlan = (a: PublishPlan, b: PublishPlan) =>
 // Writes are not transactional: if a publish fails midway, resume by re-running it (every write is an idempotent upsert).
 export async function publish(
   tree: ContentTree, db: SupabaseClient,
-  opts: { embed: boolean; allowDraft?: boolean; expectPlan?: PublishPlan },
+  opts: { allowDraft?: boolean; expectPlan?: PublishPlan } = {},
 ): Promise<PublishReport> {
   const learn = db.schema("learn");
   // every check runs before any write, so a throw leaves nothing half-done
@@ -154,58 +151,5 @@ export async function publish(
 
   for (const b of batches(p.toDelete, IN_BATCH)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
   for (const b of batches(p.toDraft, IN_BATCH)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
-
-  // chunks: one list per (source, locator); ordinal = index within it
-  const wanted = new Map<string, Map<string, string[]>>(); // source slug -> locator -> chunks
-  const pathwaySource = new Map(tree.pathways.map((w) => [w.slug, w.source]));
-  for (const l of tree.lessons)
-    for (const s of l.sections) {
-      if (s.short) continue; // a summary of text that is already indexed
-      const src = pathwaySource.get(l.pathway)!;
-      const byLoc = wanted.get(src) ?? wanted.set(src, new Map()).get(src)!;
-      byLoc.set(s.locator, [...(byLoc.get(s.locator) ?? []), ...chunkSection([s.levels?.beginner, s.markdown, s.levels?.advanced].filter(Boolean).join("\n\n"))]);
-    }
-
-  // ai_allowed:false means no embeddings at all, even for sources no lesson references any more
-  for (const s of tree.sources)
-    if (!s.ai_allowed) ok(await learn.from("source_chunks").update({ embedding: null }).eq("source_id", sources.get(s.slug)!).not("embedding", "is", null), "clear embeddings");
-
-  let embeddedChunks = 0;
-  let chunkTotal = 0;
-  for (const [srcSlug, byLoc] of wanted) {
-    const sourceId = sources.get(srcSlug)!;
-    const aiAllowed = tree.sources.find((s) => s.slug === srcSlug)!.ai_allowed;
-    const existing = await readAll<{ id: string; locator: string; ordinal: number; text: string }>(
-      (f, t) => learn.from("source_chunks").select("id, locator, ordinal, text").eq("source_id", sourceId).order("id").range(f, t), "read chunks");
-    const noEmbedding = new Set((await readAll<{ id: string }>(
-      (f, t) => learn.from("source_chunks").select("id").eq("source_id", sourceId).is("embedding", null).order("id").range(f, t), "read chunks")).map((r) => r.id));
-    const key = (loc: string, ord: number) => `${loc}\u0000${ord}`;
-    const have = new Map(existing.map((c) => [key(c.locator, c.ordinal), c]));
-
-    const keep = new Set<string>();
-    const todo: { locator: string; ordinal: number; text: string }[] = [];
-    for (const [locator, chunks] of byLoc)
-      chunks.forEach((text, ordinal) => {
-        keep.add(key(locator, ordinal));
-        const old = have.get(key(locator, ordinal));
-        chunkTotal++;
-        // ai_allowed:false chunks must never hold an embedding, so they are always rewritten
-        if (old && old.text === text && (aiAllowed ? !noEmbedding.has(old.id) || !opts.embed : noEmbedding.has(old.id))) return;
-        todo.push({ locator, ordinal, text });
-      });
-
-    const stale = existing.filter((c) => !keep.has(key(c.locator, c.ordinal))).map((c) => c.id);
-    for (const b of batches(stale, IN_BATCH)) ok(await learn.from("source_chunks").delete().in("id", b), "delete stale chunks");
-
-    for (const b of batches(todo, EMBED_BATCH)) {
-      const vectors = aiAllowed && opts.embed ? await aiProvider().embed(b.map((c) => c.text)) : null;
-      if (vectors) embeddedChunks += b.length;
-      ok(await learn.from("source_chunks").upsert(
-        b.map((c, i) => ({ source_id: sourceId, ...c, embedding: vectors ? JSON.stringify(vectors[i]) : null })),
-        { onConflict: "source_id,locator,ordinal" },
-      ), "upsert chunks");
-    }
-  }
-  upserted.source_chunks = chunkTotal;
-  return { upserted, embeddedChunks };
+  return { upserted };
 }

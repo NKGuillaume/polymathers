@@ -100,7 +100,7 @@ got=$(outcome b); [ "$got" = "ok stale" ] || PROBS+=("outcome '$got', want 'ok s
 verdict "b: record_result stale race" "${PROBS[@]}"
 
 # (c) take_ai_call at limit 1: one ok, one user_limit
-race c "select learn.take_ai_call('$U', 'tutor', 1, 1000000, 0)" "select learn.take_ai_call('$U', 'tutor', 1, 1000000, 0)"
+race c "select learn.take_ai_call('$U', 'grade', 1, 1000000, 0)" "select learn.take_ai_call('$U', 'grade', 1, 1000000, 0)"
 got=$(outcome c); [ "$got" = "ok user_limit" ] || PROBS+=("outcome '$got', want 'ok user_limit'")
 verdict "c: take_ai_call limit race" "${PROBS[@]}"
 

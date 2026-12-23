@@ -29,9 +29,7 @@ export default defineConfig({
       NEXT_PUBLIC_SUPABASE_ANON_KEY: get("ANON_KEY"),
       SUPABASE_SERVICE_ROLE_KEY: get("SERVICE_ROLE_KEY"),
       AI_FAKE: "1",
-      TUTOR_MODEL: "fake",
       GRADER_MODEL: "fake",
-      EMBED_MODEL: "fake",
       // Cloudflare's documented always-pass Turnstile test keys (public)
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
       TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA",

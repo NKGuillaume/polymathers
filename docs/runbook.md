@@ -39,9 +39,9 @@ Only sources with an open licence are published. Text reaches OpenAI only when t
 | SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_ANON_KEY | the publishable key |
 | SUPABASE_SERVICE_ROLE_KEY | server only |
 | OPENAI_API_KEY | server only, with a spend limit set on the OpenAI side |
-| TUTOR_MODEL, GRADER_MODEL, EMBED_MODEL | must be priced in `lib/ai/prices.ts` |
-| AI_GLOBAL_DAILY_CENTS | **well above 24** (one tutor call reserves its 24¢ worst case); default 500 |
-| AI_TUTOR_DAILY, AI_GRADE_DAILY | per-user limits (defaults 30 and 60) |
+| GRADER_MODEL | must be priced in `lib/ai/prices.ts` |
+| AI_GLOBAL_DAILY_CENTS | default 500 |
+| AI_GRADE_DAILY | per-user limit (default 60) |
 | TURNSTILE_SECRET_KEY, NEXT_PUBLIC_TURNSTILE_SITE_KEY | real Cloudflare keys |
 | SIGNUPS_OPEN | leave unset (open); set `false` only to stop new sign-ups in an emergency |
 | AI_FAKE | **never** set in preview or production |
@@ -68,7 +68,6 @@ Expect every score band met and both injection answers below 0.3.
 - [ ] Sign in with username and password
 - [ ] Sign out from the You tab
 - [ ] One lesson reads well, light and dark
-- [ ] One tutor answer cites the book
 - [ ] One exercise is graded
 - [ ] Owner reviews the drafted exercises and the errata notes
 

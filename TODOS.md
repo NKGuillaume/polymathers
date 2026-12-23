@@ -9,7 +9,7 @@
 - **Depends on / blocked by:** Awaken sign-in from Polymathers v1.
 
 ## Ask OpenStax for AI-use permission
-- **What:** Email OpenStax asking written permission to use their textbooks (Psychology 2e, Introduction to Philosophy, Calculus) with Polymathers' AI tutor and grader, for a free, non-commercial, ad-free learning site.
+- **What:** Email OpenStax asking written permission to use their textbooks (Psychology 2e, Introduction to Philosophy, Calculus) with Polymathers' AI grader, for a free, non-commercial, ad-free learning site.
 - **Why:** Current OpenStax editions are CC BY-NC-SA and their prefaces forbid ingestion into generative AI without written permission.
 - **Pros:** Unlocks the best free intro texts for later subjects.
 - **Cons:** They may refuse or take weeks.

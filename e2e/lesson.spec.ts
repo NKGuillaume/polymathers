@@ -27,7 +27,6 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
     await expect(read.locator("section[data-section]").getByRole("heading", { level: 2 })).toHaveText([/What is a sequence/, /Adding terms/]);
     await expect(read.getByText("Ch 1 §1.1", { exact: true })).toBeVisible();
     await expect(read.getByText("Ch 1 §1.2", { exact: true })).toBeVisible();
-    await expect(read.getByRole("button", { name: /^Ask/ })).toHaveCount(2);
 
     // KaTeX htmlAndMathml: MathML with the TeX annotation, display maths in a focusable scroll region
     await expect(read.locator('math annotation[encoding="application/x-tex"]').first()).toBeAttached();

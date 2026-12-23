@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(69);
+select plan(65);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -66,9 +66,9 @@ select is(learn.record_result((select id from t1), '{"ok":1}', 0.5, 0.4, '{}', n
 select is((select evidence_count from learn.concept_state where concept_id = '00000000-0000-0000-0000-0000000000e1'), 1, 'evidence incremented');
 select is(learn.record_result((select id from t1), '{"ok":1}', 0.5, 0.4, '{}', now(), 1, 'm'), 'already_graded', 'twice is already_graded');
 
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000b', 'tutor', 5, 1000, 0), 'unverified');
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 0), 'ok');
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 0), 'user_limit');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000b', 'grade', 5, 1000, 0), 'unverified');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 1, 1000, 0), 'ok');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 1, 1000, 0), 'user_limit');
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 5, 1000, 0), 'ok');
 select is((select day from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000c'), (now() at time zone 'Pacific/Kiritimati')::date, 'profile tz day');
 select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 10, 500, 0);
@@ -81,7 +81,7 @@ select is((select reserved from learn.ai_spend), 400::numeric, 'reservation reco
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, 400), 'ok', 'reserve 800 of 1000');
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, 400), 'global_cap', 'a third worst case would pass the cap');
 select is((select reserved from learn.ai_spend), 800::numeric, 'refused call reserves nothing');
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1000, 100), 'user_limit', 'user_limit refusal');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 1, 1000, 100), 'user_limit', 'user_limit refusal');
 select is((select reserved from learn.ai_spend), 800::numeric, 'user_limit refusal reserves nothing');
 select learn.add_ai_spend('00000000-0000-0000-0000-00000000000c', 10, 30, 400);
 select is((select (cents, reserved)::text from learn.ai_spend), '(30,400)', 'spend adds the actual cost and releases the reservation');
@@ -92,7 +92,7 @@ select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-0000000000
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000c', 0, 0, -1)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative release rejected');
 
 -- invalid timezone falls back to UTC
-select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000d', 'tutor', 5, 100000, 0), 'ok', 'bad tz: take_ai_call ok');
+select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000d', 'grade', 5, 100000, 0), 'ok', 'bad tz: take_ai_call ok');
 select learn.add_ai_spend('00000000-0000-0000-0000-00000000000d', 7, 3, 0);
 select is((select day from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000d'), (now() at time zone 'UTC')::date, 'bad tz: usage on UTC day');
 select is((select tokens from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000d'), 7, 'bad tz: add_ai_spend recorded usage');
@@ -125,41 +125,6 @@ select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-0000000000
 
 select is(learn.email_for_username('PGTAP_ADA'), 'a@t.test');
 
-insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a2', 'pgtap-s2', 'S2');
-insert into learn.sources (id, slug, title, license, ai_allowed) values
-  ('00000000-0000-0000-0000-0000000000f1', 'pgtap-ok', 'T', 'cc-by', true),
-  ('00000000-0000-0000-0000-0000000000f2', 'pgtap-no', 'T', 'cc-by', false),
-  ('00000000-0000-0000-0000-0000000000f3', 'pgtap-other', 'T', 'cc-by', true);
-update learn.pathways set source_id = '00000000-0000-0000-0000-0000000000f1' where id = '00000000-0000-0000-0000-0000000000b1';
-insert into learn.pathways (subject_id, slug, title, source_id) values
-  ('00000000-0000-0000-0000-0000000000a1', 'pgtap-p-no', 'P', '00000000-0000-0000-0000-0000000000f2'),
-  ('00000000-0000-0000-0000-0000000000a2', 'pgtap-p-other', 'P', '00000000-0000-0000-0000-0000000000f3');
--- query vector is e1; 'mid' sits between e1 and e2; inserted before 'near' so order differs from insertion order
-insert into learn.source_chunks (source_id, locator, ordinal, text, embedding) values
-  ('00000000-0000-0000-0000-0000000000f1', 'b', 1, 'far', (select ('[0,1' || repeat(',0', 1534) || ']')::extensions.vector)),
-  ('00000000-0000-0000-0000-0000000000f1', 'c', 2, 'mid', (select ('[1,1' || repeat(',0', 1534) || ']')::extensions.vector)),
-  ('00000000-0000-0000-0000-0000000000f1', 'a', 3, 'near', (select ('[1' || repeat(',0', 1535) || ']')::extensions.vector)),
-  ('00000000-0000-0000-0000-0000000000f1', 'n', 4, 'nullemb', null),
-  ('00000000-0000-0000-0000-0000000000f2', 'x', 1, 'blocked', (select ('[1' || repeat(',0', 1535) || ']')::extensions.vector)),
-  ('00000000-0000-0000-0000-0000000000f3', 'y', 1, 'othersubject', (select ('[1' || repeat(',0', 1535) || ']')::extensions.vector));
-select is(array(select text from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', 10)), array['near','mid','far'], 'match_chunks: only allowed in-subject non-null, nearest first');
-select is((select similarity from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', 1)), 1::float, 'similarity = 1 - distance, k limits');
--- crowding: 200 nearer chunks that are not ai_allowed must not push the allowed ones out of the HNSW scan
-insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a3', 'pgtap-s3', 'S3');
-insert into learn.sources (id, slug, title, license, ai_allowed) values
-  ('00000000-0000-0000-0000-0000000000f4', 'pgtap-ok3', 'T', 'cc-by', true),
-  ('00000000-0000-0000-0000-0000000000f5', 'pgtap-no3', 'T', 'cc-by', false);
-insert into learn.pathways (subject_id, slug, title, source_id) values
-  ('00000000-0000-0000-0000-0000000000a3', 'pgtap-p3-ok', 'P', '00000000-0000-0000-0000-0000000000f4'),
-  ('00000000-0000-0000-0000-0000000000a3', 'pgtap-p3-no', 'P', '00000000-0000-0000-0000-0000000000f5');
-insert into learn.source_chunks (source_id, locator, ordinal, text, embedding)
-  select '00000000-0000-0000-0000-0000000000f5', 'x', i, 'blocked', ('[1,' || (i * 0.0001) || repeat(',0', 1534) || ']')::extensions.vector from generate_series(1, 200) i;
-insert into learn.source_chunks (source_id, locator, ordinal, text, embedding)
-  select '00000000-0000-0000-0000-0000000000f4', 'y', i, 'allowed' || i, ('[1,' || (0.5 + i * 0.1) || repeat(',0', 1534) || ']')::extensions.vector from generate_series(1, 6) i;
-set local enable_seqscan = off; -- force the HNSW path: at this size the planner would otherwise scan the table
-select is(array(select text from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a3', 5)), array['allowed1','allowed2','allowed3','allowed4','allowed5'], 'match_chunks: crowded allowed chunks still returned, nearest first');
-set local enable_seqscan = on;
-
 create temp table t2 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 'ans2') as id;
 select throws_ok($$select learn.save_attempt(null, '00000000-0000-0000-0000-0000000000d1', 'x')$$, 'P0001', 'null_argument', 'save_attempt: null p_user');
 select throws_ok($$select learn.record_result((select id from t2), '{"ok":1}', 0.5, 0.4, '{}', now(), null, 'm')$$, 'P0001', 'null_argument', 'record_result: null p_expected_evidence');
@@ -167,11 +132,10 @@ select throws_ok($$select learn.record_result((select id from t2), '{"ok":1}', 0
 create temp table t3 as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d3', 'z') as id;
 select lives_ok($$select learn.record_result((select id from t3), '{"ok":1}', 1, null, null, null, 0, 'm')$$, 'record_result: concept-less exercise accepts null mastery, card, due');
 select is((select status from learn.attempts where id = (select id from t3)), 'graded', 'concept-less attempt graded');
-select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 5, null, 0)$$, 'P0001', 'null_argument', 'take_ai_call: null p_global_cap_cents');
+select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 5, null, 0)$$, 'P0001', 'null_argument', 'take_ai_call: null p_global_cap_cents');
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, null, 0)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_cents');
-select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 5, 1000, null)$$, 'P0001', 'null_argument', 'take_ai_call: null p_reserve_cents');
+select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 5, 1000, null)$$, 'P0001', 'null_argument', 'take_ai_call: null p_reserve_cents');
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, 1, null)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_release_cents');
-select throws_ok($$select * from learn.match_chunks((select ('[1' || repeat(',0', 1535) || ']')::extensions.vector), '00000000-0000-0000-0000-0000000000a1', null)$$, 'P0001', 'null_argument', 'match_chunks: null p_k');
 select throws_ok($$select learn.email_for_username(null)$$, 'P0001', 'null_argument', 'email_for_username: null p_username');
 
 -- catalog-wide: every learn function is server-only (guards future functions)
@@ -182,7 +146,7 @@ select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.prona
 
 -- privileges
 set local role authenticated;
-select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'tutor', 1, 1, 0)$$, '42501');
+select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 1, 1, 0)$$, '42501');
 reset role;
 
 -- save_attempt refuses an exercise of a draft lesson, even for an enrolled user
