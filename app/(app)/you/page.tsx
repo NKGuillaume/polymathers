@@ -15,7 +15,7 @@ import { setAwakenLink } from "./actions";
 export const metadata: Metadata = { title: "You · Polymathers" };
 
 const LINKS = [
-  { label: "Practice", href: "/practice", Icon: ShuffleIcon, note: "Random questions from lessons you have started" },
+  { label: "Practice", href: "/practice", Icon: ShuffleIcon, note: "Lessons you have started, with the ideas you miss more often" },
   { label: "Assessments", href: "/assessments", Icon: ListChecksIcon, note: "What your recalls and reviews showed" },
   { label: "Library", href: "/library", Icon: BooksIcon, note: "Where the lessons come from" },
 ];

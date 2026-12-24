@@ -8,7 +8,7 @@ export const userId = async (username: string) =>
   (await learn().from("profiles").select("user_id").eq("username", username).single().throwOnError()).data!.user_id as string;
 
 export async function cleanupLearner(uid: string) {
-  for (const t of ["attempts", "assessments", "concept_state", "lesson_progress", "enrollments"])
+  for (const t of ["attempts", "practice_answers", "assessments", "concept_state", "lesson_progress", "enrollments"])
     await learn().from(t).delete().eq("user_id", uid).throwOnError();
 }
 

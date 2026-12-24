@@ -11,9 +11,10 @@ import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
 import { visibleLesson } from "@/lib/lesson";
-import { drawPractice, practiceQuestions } from "@/lib/practice";
+import { drawPractice, MIX, overdue, practiceQuestions, type PracticeQuestion } from "@/lib/practice";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
+import { openedToday } from "@/lib/weak";
 
 export type Feedback = {
   score: number | null;
@@ -150,15 +151,17 @@ export async function answerTask(exerciseSlug: string, raw: string): Promise<Ans
   return { status: "ok", feedback: await feedbackFor(q as Asked, answer, graded, false) };
 }
 
-export type PracticeBatch = { cards: { question: QuestionView; lesson: { slug: string; title: string } }[]; seen: string[] };
+export type PracticeBatch = { cards: { question: QuestionView; lesson: { slug: string; title: string }; why: "weak" | "due" | null }[]; seen: string[] };
+
+const SEEN_MAX = 1000;
 
 export async function morePractice(seen: string[]): Promise<PracticeBatch> {
-  if (!Array.isArray(seen) || seen.length > 1000 || seen.some((s) => typeof s !== "string" || s.length > 200)) throw new Error("morePractice: bad input");
+  if (!Array.isArray(seen) || seen.length > SEEN_MAX || seen.some((s) => typeof s !== "string" || s.length > 200)) throw new Error("morePractice: bad input");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
-  const draw = await drawPractice(supabase, user.id, seen, 5);
+  const draw = await drawPractice(supabase, user.id, seen, MIX.length);
   const seed = crypto.randomUUID();
-  return { cards: draw.questions.map((q) => ({ question: questionView(q, seed), lesson: { slug: q.lessons.slug, title: q.lessons.title } })), seen: draw.seen };
+  return { cards: draw.questions.map((q) => ({ question: questionView(q, seed), lesson: { slug: q.lessons.slug, title: q.lessons.title }, why: q.why })), seen: draw.seen.slice(-SEEN_MAX) };
 }
 
 export async function answerPractice(exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
@@ -177,7 +180,27 @@ export async function answerPractice(exerciseSlug: string, raw: string, tries = 
   if (error) throw new Error(`answerPractice: ${error.message}`);
   const graded = gradeByRule(q.format, answer, key.answer_key, "");
   if (!graded) throw new Error(`answerPractice: no answer key for ${exerciseSlug}`);
+  try {
+    const [late, opened] = await Promise.all([overdue(supabase, user.id), openedToday(supabase, user.id, q.lessons.slug)]);
+    const helped = tries > 0 || opened;
+    const { error } = await adminClient().schema("learn").from("practice_answers").insert({ user_id: user.id, exercise_id: q.id, score: graded.score, helped });
+    if (error) throw new Error(error.message);
+    if (q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped);
+  } catch (e) {
+    console.error("answerPractice: answer not saved:", e);
+  }
   return { status: "ok", feedback: await feedbackFor(q, answer, { status: "graded", ...graded }, false) };
+}
+
+async function countAsReview(userId: string, q: PracticeQuestion, answer: string, helped: boolean): Promise<void> {
+  const learn = adminClient().schema("learn");
+  const { data: attemptId, error } = await learn.rpc("save_attempt", { p_user: userId, p_exercise: q.id, p_answer: answer });
+  if (error) throw new Error(`review not saved: ${error.message}`);
+  if (helped) {
+    const { error: herr } = await learn.from("attempts").update({ helped }).eq("id", attemptId);
+    if (herr) console.error("countAsReview: help not noted:", herr.message);
+  }
+  await gradeAttempt(attemptId as string, grader(userId));
 }
 
 type Asked = Pick<Question, "id" | "format" | "options">;

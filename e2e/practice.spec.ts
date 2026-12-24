@@ -30,7 +30,7 @@ async function touch(page: Page, from: { x: number; y: number }, to: { x: number
   await cdp.detach();
 }
 
-test("endless practice: answer, move on, swipe past, never run out, and leave no trace", async ({ page }) => {
+test("endless practice: answer, move on, swipe past, never run out, and change no review", async ({ page }) => {
   test.setTimeout(120_000);
   const gus = await userId("gus");
   await cleanupLearner(gus);
@@ -48,7 +48,7 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
     const feed = page.getByRole("feed");
     const cards = feed.getByRole("article");
     const at = (i: number) => expect.poll(async () => Math.abs(Math.round((await cards.nth(i).boundingBox())!.y - (await feed.boundingBox())!.y))).toBe(0);
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(10);
     await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
     const sent = await page.content();
     expect(sent).not.toMatch(RECALL);
@@ -89,7 +89,7 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
 
     await page.route("**/practice", (r) => (r.request().method() === "POST" ? r.abort() : r.continue()));
     await feed.evaluate((e) => e.scrollTo({ top: e.scrollHeight, behavior: "instant" }));
-    await expect.poll(async () => (await cards.count()) > 5).toBe(true);
+    await expect.poll(async () => (await cards.count()) > 10).toBe(true);
     for (let i = 0; i < 6 && !(await page.getByRole("button", { name: "Retry" }).count()); i++) {
       await feed.evaluate((e) => e.scrollTo({ top: e.scrollHeight, behavior: "instant" }));
       await page.waitForTimeout(200);
@@ -98,17 +98,73 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
     await page.unroute("**/practice");
     const had = (await cards.count()) - 1;
     await page.getByRole("button", { name: "Retry" }).click();
-    await expect(cards.nth(had + 4)).toBeAttached();
+    await expect(cards.nth(had + 9)).toBeAttached();
     await at(had);
     await expect(cards.nth(had)).toBeFocused();
     const { sw, cw } = await page.evaluate(() => ({ sw: document.scrollingElement!.scrollWidth, cw: document.scrollingElement!.clientWidth }));
     expect(sw).toBeLessThanOrEqual(cw);
 
     for (const t of ["attempts", "assessments", "concept_state"]) expect((await learn().from(t).select("user_id").eq("user_id", gus).throwOnError()).data, t).toEqual([]);
+    expect((await learn().from("practice_answers").select("score, helped").eq("user_id", gus).throwOnError()).data).toEqual([{ score: 1, helped: false }]);
 
     await learn().from("lesson_progress").update({ completed_at: new Date().toISOString() }).eq("user_id", gus).throwOnError();
     await page.reload();
     await expect(cards.filter({ hasText: RECALL }).first()).toBeAttached();
+  } finally {
+    await cleanupLearner(gus);
+  }
+});
+
+test("an idea missed in practice comes back, and opening its lesson makes the next solve a helped one", async ({ page }) => {
+  const gus = await userId("gus");
+  await cleanupLearner(gus);
+  try {
+    const lesson = (await learn().from("lessons").select("id").eq("slug", "sums").single().throwOnError()).data!;
+    await learn().from("lesson_progress").insert({ user_id: gus, lesson_id: lesson.id, section_reached: "sequence" }).throwOnError();
+    await signIn(page, "gus");
+    await page.goto("/practice");
+    const cards = page.getByRole("feed").getByRole("article");
+    await expect(cards).toHaveCount(10);
+    await expect(page.getByText("You missed this idea before.")).toHaveCount(0);
+    await cards.first().getByRole("button", { name: "I don't know yet" }).click();
+    await expect(page.getByText("1 answered, 0 right")).toBeVisible();
+
+    await page.reload();
+    const back = cards.filter({ hasText: "You missed this idea before." }).first();
+    await expect(back).toBeAttached();
+    await axe(page);
+    await cards.first().getByRole("link", { name: "Sums" }).click();
+    await page.waitForURL("**/lesson/sums/read");
+    await expect.poll(async () => (await learn().from("lesson_progress").select("opened_at").eq("user_id", gus).single().throwOnError()).data!.opened_at).not.toBeNull();
+    await page.goto("/practice");
+    await solve(cards.first());
+    await cards.first().getByRole("button", { name: "Check", exact: true }).click();
+    await expect(page.getByText("1 answered, 1 right")).toBeVisible();
+    expect((await learn().from("practice_answers").select("score, helped").eq("user_id", gus).order("created_at").throwOnError()).data).toEqual([{ score: 0, helped: false }, { score: 1, helped: true }]);
+  } finally {
+    await cleanupLearner(gus);
+  }
+});
+
+test("a due review answered in practice is no longer due", async ({ page }) => {
+  const gus = await userId("gus");
+  await cleanupLearner(gus);
+  try {
+    const lesson = (await learn().from("lessons").select("id, pathway_id").eq("slug", "sums").single().throwOnError()).data!;
+    await learn().from("enrollments").insert({ user_id: gus, pathway_id: lesson.pathway_id }).throwOnError();
+    await learn().from("lesson_progress").insert({ user_id: gus, lesson_id: lesson.id, completed_at: "2026-12-01T00:00:00Z" }).throwOnError();
+    const taught = (await learn().from("lesson_concepts").select("concept_id").eq("lesson_id", lesson.id).throwOnError()).data!;
+    await learn().from("concept_state").insert(taught.map((c) => ({ user_id: gus, concept_id: c.concept_id, due: "2026-12-02T00:00:00Z" }))).throwOnError();
+    await signIn(page, "gus");
+    await page.goto("/practice");
+    const card = page.getByRole("feed").getByRole("article").filter({ hasText: "Due for review." }).first();
+    await card.scrollIntoViewIfNeeded();
+    await card.getByRole("button", { name: "I don't know yet" }).click();
+    await expect(page.getByText("1 answered, 0 right")).toBeVisible();
+    const state = (await learn().from("concept_state").select("due, evidence_count").eq("user_id", gus).gt("evidence_count", 0).throwOnError()).data!;
+    expect(state).toHaveLength(1);
+    expect(Date.parse(state[0].due)).toBeGreaterThan(Date.parse("2026-12-03T00:00:00Z"));
+    expect((await learn().from("attempts").select("status, score").eq("user_id", gus).throwOnError()).data).toEqual([{ status: "graded", score: 0 }]);
   } finally {
     await cleanupLearner(gus);
   }

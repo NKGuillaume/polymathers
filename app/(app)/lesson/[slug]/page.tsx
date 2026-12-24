@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { questionView } from "@/components/assess/screens";
 import { Figure } from "@/components/lesson/Figure";
+import { Opened } from "@/components/lesson/Opened";
 import { Player, type Screen } from "@/components/lesson/Player";
 import { Prose } from "@/components/lesson/Prose";
 import type { Question } from "@/lib/assess/session";
@@ -67,15 +68,18 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const concepts = conceptRes.data!.map((c) => c.concepts as unknown as Concept).sort((a, b) => place(a) - place(b));
 
   return (
-    <Player
-      slug={lesson.slug}
-      title={lesson.title}
-      backHref={`/pathways/${pathway.slug}`}
-      readHref={`/lesson/${lesson.slug}/read`}
-      screens={screens}
-      reached={progressRes.data?.completed_at ? undefined : reached}
-      map={{ needs: near.needs.map(toNear), leads: near.leads.map(toNear) }}
-      ideas={concepts.map((c) => ({ section: lesson.sections[place(c)]?.key ?? "", name: c.name, definition: c.definition && <Prose markdown={c.definition} className="mt-1 text-ui text-text-2 [&>:last-child]:mb-0" /> }))}
-    />
+    <>
+      <Opened slug={lesson.slug} />
+      <Player
+        slug={lesson.slug}
+        title={lesson.title}
+        backHref={`/pathways/${pathway.slug}`}
+        readHref={`/lesson/${lesson.slug}/read`}
+        screens={screens}
+        reached={progressRes.data?.completed_at ? undefined : reached}
+        map={{ needs: near.needs.map(toNear), leads: near.leads.map(toNear) }}
+        ideas={concepts.map((c) => ({ section: lesson.sections[place(c)]?.key ?? "", name: c.name, definition: c.definition && <Prose markdown={c.definition} className="mt-1 text-ui text-text-2 [&>:last-child]:mb-0" /> }))}
+      />
+    </>
   );
 }
