@@ -4,11 +4,16 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
-import { answerPractice, morePractice, type PracticeBatch } from "@/app/(app)/assess-actions";
+import { answerPractice, answerStretch, morePractice, type PracticeBatch } from "@/app/(app)/assess-actions";
 import { QuestionForm } from "@/components/assess/QuestionForm";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import { PASS } from "@/lib/assess/engine";
 
+const WHY = {
+  weak: "You missed this idea before.",
+  due: "Due for review.",
+  stretch: "Challenge: you haven't learned this idea yet, but you know what it builds on. Your answer doesn't count.",
+};
 const SCREEN = "mx-auto flex min-h-full w-full max-w-[720px] snap-start snap-always flex-col px-4 outline-none md:px-6";
 
 export function PracticeFeed({ start }: { start: PracticeBatch }) {
@@ -114,11 +119,12 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
                 <Link href={`/lesson/${c.lesson.slug}/read`} className="inline-flex min-h-11 items-center font-semibold underline">
                   {c.lesson.title}
                 </Link>
-                {c.why && <span className="block">{c.why === "weak" ? "You missed this idea before." : "Due for review."}</span>}
+                {c.why && <span className="block">{WHY[c.why]}</span>}
               </p>
               <QuestionForm
                 question={c.question}
                 submit={async (answer, tries) => {
+                  if (c.why === "stretch") return answerStretch(c.question.slug, answer);
                   const r = await answerPractice(c.question.slug, answer, tries);
                   if (r.status === "ok") setCount((n) => ({ answered: n.answered + 1, right: n.right + ((r.feedback.score ?? 0) >= PASS ? 1 : 0) }));
                   return r;

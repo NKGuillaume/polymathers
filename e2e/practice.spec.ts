@@ -169,3 +169,31 @@ test("a due review answered in practice is no longer due", async ({ page }) => {
     await cleanupLearner(gus);
   }
 });
+
+test("a stretch question is marked as a challenge, and a miss on it is neither counted nor saved", async ({ page }) => {
+  const gus = await userId("gus");
+  await cleanupLearner(gus);
+  try {
+    const lessons = (await learn().from("lessons").select("id, slug, pathway_id").in("slug", ["sums", "halve-it"]).throwOnError()).data!;
+    const sums = lessons.find((lesson) => lesson.slug === "sums")!;
+    const sequence = (await learn().from("concepts").select("id").eq("slug", "sequence").single().throwOnError()).data!;
+    await learn().from("enrollments").insert(lessons.map((lesson) => ({ user_id: gus, pathway_id: lesson.pathway_id }))).throwOnError();
+    await learn().from("lesson_progress").insert({ user_id: gus, lesson_id: sums.id, completed_at: "2026-12-01T00:00:00Z" }).throwOnError();
+    await learn().from("concept_state").insert({ user_id: gus, concept_id: sequence.id, mastery: 0.8, evidence_count: 2, due: "2099-01-01T00:00:00Z" }).throwOnError();
+    await signIn(page, "gus");
+    await page.goto("/practice");
+    const challenge = page.getByRole("feed").getByRole("article").filter({ hasText: "Challenge: you haven't learned this idea yet" });
+    await expect(challenge).toHaveCount(1);
+    await expect(challenge.getByRole("link").first()).toHaveAttribute("href", "/lesson/halve-it/read");
+    await challenge.scrollIntoViewIfNeeded();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await axe(page);
+    await challenge.getByRole("button", { name: "I don't know yet" }).click();
+    await expect(challenge.getByRole("button", { name: "Next", exact: true })).toBeVisible();
+    await expect(page.getByText(/answered,/)).toHaveCount(0);
+    for (const table of ["practice_answers", "attempts"]) expect((await learn().from(table).select("id").eq("user_id", gus).throwOnError()).data, table).toEqual([]);
+    expect((await learn().from("concept_state").select("concept_id").eq("user_id", gus).throwOnError()).data).toEqual([{ concept_id: sequence.id }]);
+  } finally {
+    await cleanupLearner(gus);
+  }
+});
