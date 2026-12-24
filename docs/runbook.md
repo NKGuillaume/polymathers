@@ -24,7 +24,7 @@ New code expects its database change. If the app goes live first, it fails for e
 
 **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
 
-On 2026-12-24 the first six migrations, up to `remove_tutor`, were applied online. `20261223000003_concept_ladder.sql` was not.
+On 2026-12-24 all ten migrations, up to `related_concepts`, were applied online.
 
 ## Exposed schemas
 
