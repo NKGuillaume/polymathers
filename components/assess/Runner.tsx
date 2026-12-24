@@ -23,15 +23,19 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
   const router = useRouter();
   const [shown, setShown] = useState(question);
   const [answered, setAnswered] = useState(false);
-  const [last, setLast] = useState(false);
-  const [advance, setAdvance] = useState(false);
+  const [upcoming, setUpcoming] = useState<RunnerQuestion | null>(null);
+  const [stale, setStale] = useState<RunnerQuestion | null>(null);
   const body = useRef<HTMLDivElement>(null);
 
-  if (advance && question.slug !== shown.slug) {
-    setShown(question);
+  // The next question arrives with the result. Only when the server says this one has moved on do we
+  // reload the page, and wait until its question is a new object, not the one from the first load.
+  const show = (q: RunnerQuestion) => {
+    setShown(q);
     setAnswered(false);
-    setAdvance(false);
-  }
+    setUpcoming(null);
+    setStale(null);
+  };
+  if (stale && question !== stale) show(question);
   const first = useRef(true);
   useEffect(() => {
     if (first.current) first.current = false;
@@ -40,10 +44,22 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
       body.current?.focus({ preventScroll: true });
     }
   }, [shown.slug]);
+  // The browser keeps this page as it first loaded. After an instant Next that copy is behind,
+  // so refresh on the way out, or Back would show a question that is already answered.
+  const behind = useRef(false);
+  useEffect(() => () => {
+    if (behind.current) router.refresh();
+  }, [router]);
+  const swapped = useRef(-Infinity);
   const next = () => {
-    if (last) return router.push(doneHref);
-    setAdvance(true);
-    router.refresh();
+    behind.current = !!upcoming;
+    if (!upcoming) return router.push(doneHref);
+    swapped.current = performance.now();
+    show(upcoming);
+  };
+  // On a phone "I don't know yet" lands where "Next question" was, so the second tap of a double tap must not count.
+  const ignoreDoubleTap = (e: React.MouseEvent) => {
+    if (!answered && performance.now() - swapped.current < 400 && (e.target as Element).closest("[data-bar] button[type=button]")) e.stopPropagation();
   };
 
   return (
@@ -68,7 +84,7 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
         </Link>
       </header>
 
-      <div ref={body} tabIndex={-1} className="flex flex-1 flex-col outline-none">
+      <div ref={body} tabIndex={-1} onClickCapture={ignoreDoubleTap} className="flex flex-1 flex-col outline-none">
         <QuestionForm
           key={shown.slug}
           question={shown}
@@ -76,16 +92,16 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
             const r = await answerQuestion(assessmentId, shown.slug, answer, tries);
             if (r.status === "ok") {
               setAnswered(true);
-              setLast(r.feedback.last);
+              setUpcoming(r.next ?? null);
             }
             return r;
           }}
           onMoved={() => {
-            setAdvance(true);
+            setStale(question);
             router.refresh();
           }}
           onNext={next}
-          nextLabel={(f) => (f.last ? "See your result" : advance ? "Loading…" : "Next question")}
+          nextLabel={(f) => (f.last ? "See your result" : "Next question")}
         />
       </div>
     </div>
