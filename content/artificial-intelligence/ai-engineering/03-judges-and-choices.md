@@ -244,6 +244,11 @@ A judge model can **score** one answer against a rubric or **compare** two answe
 
 Remedies: ask twice with the order swapped, and count a win only if both agree. Write a precise rubric. Hide which model wrote what. Above all, compare the judge with human marks on a sample.
 
+**Example.** You ask a judge which of two answers is better, and then ask again with the order swapped.
+
+- Pair 1: it picks answer A when A comes first, and answer B when B comes first. It chose the first place both times, so count a tie.
+- Pair 2: it picks answer A both times. That is a real win for A.
+
 In the study by Zheng and colleagues, the strongest judge agreed with people in over 80% of cases, about as often as people agreed with each other.
 
 <!-- level: advanced -->
