@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
 import { expect, it } from "vitest";
 import { gradeByRule, parseNumber, SKIP } from "@/lib/assess/rule";
 
@@ -21,4 +23,11 @@ it("grades choice and numeric by rule, with the note for a wrong choice", () => 
 it("a skipped question scores 0 in every format; other text answers need the rubric", () => {
   for (const f of ["choice", "numeric", "text"]) expect(gradeByRule(f, SKIP, null, "Why.")).toMatchObject({ score: 0, grade: { feedback: "Why." } });
   expect(gradeByRule("text", "an answer", null, "")).toBeNull();
+});
+
+it("the database marks a skipped answer by the same words the button sends", () => {
+  const dir = path.resolve(__dirname, "../../supabase/migrations");
+  const sql = readdirSync(dir).sort().map((f) => readFileSync(path.join(dir, f), "utf8")).join("\n");
+  const words = [...sql.matchAll(/skipped boolean .*answer = '((?:[^']|'')*)'/g)].at(-1)?.[1].replaceAll("''", "'");
+  expect(words).toBe(SKIP);
 });
