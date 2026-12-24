@@ -1,4 +1,3 @@
-"""draft -> content/<subject>/... See README.md. Verifies numbers (% expr) and code output (%run). Usage: build.py <repo> <draft>"""
 import sys,re,io,contextlib,yaml,pathlib
 repo=pathlib.Path(sys.argv[1]); lines=open(sys.argv[2],encoding='utf8').read().split('\n')
 sub=pw=book=adapted=None; concepts=[]; lessons=[]; refs=[]; mode=None; buf=None; L=S=Q=None; probs=[]
@@ -13,7 +12,7 @@ for n,l in enumerate(lines,1):
         if k=='SUBJECT': sub=p
         elif k=='PATHWAY': pw={'slug':p[0],'title':p[1],'objectives':[]}
         elif k=='BOOK': book=v
-        elif k=='ADAPTED': adapted=v  # an openly licensed work that lessons draw on: title, maker, licence, link
+        elif k=='ADAPTED': adapted=v
         elif k=='OBJ': (L or pw)['objectives'].append(v)
         elif k=='REF': (L['refs'] if L else refs).append(v)
         elif k=='CONCEPT':
@@ -109,7 +108,6 @@ for i,l in enumerate(lessons,1):
     out[f"{pd}/{i:02d}-{l['slug']}.md"]=b
 print(f"{pw['slug']}: {len(lessons)} lessons, {len(concepts)} concepts, {nq} questions; right option clearly longest in {longest}/{tot}")
 if probs: print('PROBLEMS\n '+'\n '.join(probs)); sys.exit(1)
-# an inserted lesson renumbers the later ones: drop the same lesson under its old number
 for f in (repo/pd).glob('[0-9]*.md'):
     if f'{pd}/{f.name}' not in out and f.stem[3:] in {l['slug'] for l in lessons}: f.unlink()
 for p,t in out.items(): f=repo/p; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(t,encoding='utf8',newline='\n')

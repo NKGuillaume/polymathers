@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Two-session concurrency races against the LOCAL stack (container supabase_db_polymathers).
-# Session A runs its call and sleeps inside its transaction; session B must then queue on a lock behind A.
-# Fixtures are committed, prefixed race_, and deleted (children first) on exit. Exits 1 naming each failed race.
 set -uo pipefail
 U=7ace0000-0000-4000-8000-000000000001
 OUT=$(mktemp -d)
@@ -57,7 +54,6 @@ select learn.save_attempt('$U', (select id from learn.exercises where slug = 'ra
 select learn.save_attempt('$U', (select id from learn.exercises where slug = 'race_e3'), 'two');
 SQL
 
-# race NAME SQL_A SQL_B: sets PROBS to the timing problems seen (empty when B really queued behind A)
 race() {
   PROBS=()
   APP=race_a db >"$OUT/$1.a" 2>&1 <<SQL &
@@ -84,7 +80,6 @@ verdict() { # verdict NAME [PROBLEM...]: PASS when no problem is given
   if [ $# -eq 0 ]; then echo "PASS $name"; else echo "FAIL $name: $*"; FAILED+=("$name"); fi
 }
 
-# (a) a recall finished in two tabs at once: the lesson completes once, with the first tab's outcome
 db -c "insert into learn.assessments (user_id, lesson_id, concepts) select '$U', l.id, array[c.id] from learn.lessons l, learn.concepts c where l.slug = 'race_l' and c.slug = 'race_c'"
 race a "select learn.finish_assessment('$U', (select id from learn.assessments where user_id = '$U'), '{\"by\":\"a\"}')" \
        "select learn.finish_assessment('$U', (select id from learn.assessments where user_id = '$U'), '{\"by\":\"b\"}')"
@@ -93,18 +88,15 @@ done_n=$(db -c "select count(completed_at) from learn.lesson_progress where user
 by=$(db -c "select outcome->>'by' from learn.assessments where user_id = '$U'"); [ "$by" = a ] || PROBS+=("outcome by '$by', want 'a'")
 verdict "a: finish_assessment race" "${PROBS[@]}"
 
-# (b) record_result on one concept with the same expected evidence: one ok, one stale
 race b "select learn.record_result((select id from learn.attempts where user_id = '$U' and answer = 'one'), '{}', 1, 0.5, '{}', now(), 0, 'm')" \
        "select learn.record_result((select id from learn.attempts where user_id = '$U' and answer = 'two'), '{}', 1, 0.5, '{}', now(), 0, 'm')"
 got=$(outcome b); [ "$got" = "ok stale" ] || PROBS+=("outcome '$got', want 'ok stale'")
 verdict "b: record_result stale race" "${PROBS[@]}"
 
-# (c) take_ai_call at limit 1: one ok, one user_limit
 race c "select learn.take_ai_call('$U', 'grade', 1, 1000000, 0)" "select learn.take_ai_call('$U', 'grade', 1, 1000000, 0)"
 got=$(outcome c); [ "$got" = "ok user_limit" ] || PROBS+=("outcome '$got', want 'ok user_limit'")
 verdict "c: take_ai_call limit race" "${PROBS[@]}"
 
-# (d) global cap with room for one 10-cent worst case: one ok, one global_cap (the second must see the first's reservation)
 CAP=$(db -c "insert into learn.ai_spend (day) values ((now() at time zone 'UTC')::date) on conflict do nothing;
   select ceil(cents + reserved)::int + 15 from learn.ai_spend where day = (now() at time zone 'UTC')::date")
 race d "select learn.take_ai_call('$U', 'grade', 1000, $CAP, 10)" "select learn.take_ai_call('$U', 'grade', 1000, $CAP, 10)"

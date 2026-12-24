@@ -18,14 +18,14 @@ test("Start lesson 1 enrols and opens it; the pathway then says Start, and Conti
   await cleanupLearner(ada);
   try {
     await signIn(page, "ada");
-    await expect(page).toHaveURL(/\/today$/); // signed-in users land on Today
+    await expect(page).toHaveURL(/\/today$/);
     await page.goto("/pathways");
     await expect(page.getByRole("heading", { name: "Pathways", level: 1 })).toBeVisible();
     await page.getByRole("link", { name: /Series Basics/ }).click();
 
     await expect(page.getByRole("heading", { name: "Series Basics", level: 1 })).toBeVisible();
     await expect(page.getByRole("region", { name: "By the end you can" }).getByRole("listitem")).toHaveText(["Describe a sequence", "Compute a finite sum"]);
-    await expect(page.locator("main ol > li")).toHaveText([/Sums/, /Averages/]); // position order, published only
+    await expect(page.locator("main ol > li")).toHaveText([/Sums/, /Averages/]);
     await page.getByRole("button", { name: "Start lesson 1" }).click();
     await expect(page).toHaveURL(/\/lesson\/sums$/);
     await page.goto("/pathways/series-basics");
@@ -64,12 +64,11 @@ test("a new learner's Today starts the first lesson in one press, and the lesson
     await expect(page).toHaveURL(/\/lesson\/sums$/);
     const skip = page.getByRole("button", { name: "I don't know yet" });
     const reading = page.getByRole("heading", { name: "What is a sequence", level: 2 });
-    await skip.click();
     await expect(reading).toBeVisible();
+    await expect(skip).toHaveCount(0);
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByText("Now try it again.")).toBeVisible();
+    await expect(page.getByText("Say what a sequence is.")).toBeVisible();
     await expect(reading).toHaveCount(0);
-    // Enter goes on from a verdict too, one screen for one press
     await skip.click();
     await expect(page.getByRole("group", { name: "Here is how it works" })).toBeFocused();
     await page.keyboard.press("Enter");
@@ -85,7 +84,7 @@ test("a lesson opened before its pathway was started can be begun from its full 
   try {
     await signIn(page, "hal");
     await page.goto("/lesson/averages");
-    await expect(page).toHaveURL(/\/lesson\/averages\/read$/); // only enrolled learners can save tasks
+    await expect(page).toHaveURL(/\/lesson\/averages\/read$/);
     await expect(page.getByRole("link", { name: "Back to the pathway" }).first()).toHaveAttribute("href", "/pathways/series-basics");
     await page.getByRole("button", { name: "Do the lesson step by step" }).click();
     await expect(page).toHaveURL(/\/lesson\/averages$/);

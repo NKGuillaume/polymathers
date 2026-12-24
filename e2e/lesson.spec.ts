@@ -14,8 +14,8 @@ async function signIn(page: Page, identifier: string) {
 
 
 test("the fixture lesson reads: sections, locators, maths, safe markdown, footer, progress, axe", async ({ page }) => {
-  test.setTimeout(60_000); // two axe passes over the lesson and its exercise boxes
-  const bea = await userId("bea"); // pathways.spec owns ada's progress and runs in parallel
+  test.setTimeout(60_000);
+  const bea = await userId("bea");
   await cleanupLearner(bea);
   try {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -28,13 +28,11 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
     await expect(read.getByText("Ch 1 §1.1", { exact: true })).toBeVisible();
     await expect(read.getByText("Ch 1 §1.2", { exact: true })).toBeVisible();
 
-    // KaTeX htmlAndMathml: MathML with the TeX annotation, display maths in a focusable scroll region
     await expect(read.locator('math annotation[encoding="application/x-tex"]').first()).toBeAttached();
     const eq = read.getByRole("region", { name: "Equation" });
     await expect(eq).toHaveCount(1);
     await expect(eq).toHaveAttribute("tabindex", "0");
 
-    // markdown is a trust boundary: no raw HTML, only http(s) links
     await expect(read.getByRole("link", { name: "the original", exact: true })).toHaveAttribute("href", "https://example.org/open-algebra");
     await expect(read.locator('a[href^="javascript"]')).toHaveCount(0);
     await expect(read.locator("b")).toHaveCount(0);
@@ -51,15 +49,13 @@ test("the fixture lesson reads: sections, locators, maths, safe markdown, footer
       expect(violations).toEqual([]);
     }
 
-    // reading the last section moves section_reached forward
     await read.getByRole("heading", { name: /Adding terms/ }).scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 2000);
     await expect
       .poll(async () => (await learn().from("lesson_progress").select("section_reached").eq("user_id", bea).maybeSingle().throwOnError()).data?.section_reached, { timeout: 10_000 })
       .toBe("adding");
-    // and never back
     await page.reload();
-    await page.waitForLoadState("networkidle"); // any section call the reload makes has landed
+    await page.waitForLoadState("networkidle");
     const row = (await learn().from("lesson_progress").select("section_reached").eq("user_id", bea).single().throwOnError()).data!;
     expect(row.section_reached).toBe("adding");
   } finally {
@@ -104,7 +100,7 @@ test("in dark mode a book figure (transparent, black ink) sits on the light surf
     const s = getComputedStyle(img);
     return { bg: s.backgroundColor, pad: s.paddingTop };
   });
-  expect(ground).toEqual({ bg: "rgb(247, 247, 245)", pad: "8px" });
+  expect(ground).toEqual({ bg: "rgb(253, 254, 252)", pad: "8px" });
   await cleanupLearner(await userId("bea"));
 });
 
@@ -120,14 +116,14 @@ test("a draft lesson, another learner's pathway and an unknown slug are 404", as
       sections: [{ key: "a", title: "A", locator: "x", markdown: "secret" }],
     }).throwOnError();
     await signIn(page, "bea");
-    expect((await page.goto("/lesson/e2e-private-lesson"))?.status()).toBe(200); // the owner sees it
+    expect((await page.goto("/lesson/e2e-private-lesson"))?.status()).toBe(200);
     await page.context().clearCookies();
     await signIn(page, "ada");
     expect((await page.goto("/lesson/e2e-private-lesson"))?.status()).toBe(404);
-    expect((await page.goto("/lesson/how-do-we-measure-velocity"))?.status()).toBe(404); // drafted by global setup
+    expect((await page.goto("/lesson/how-do-we-measure-velocity"))?.status()).toBe(404);
     expect((await page.goto("/lesson/no-such-lesson"))?.status()).toBe(404);
   } finally {
     await cleanupLearner(bea);
-    await db.from("pathways").delete().eq("id", pw.id).throwOnError(); // cascades the lesson
+    await db.from("pathways").delete().eq("id", pw.id).throwOnError();
   }
 });

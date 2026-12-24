@@ -10,7 +10,6 @@ const GRADE: Record<Rating, Grade> = { again: R.Again, hard: R.Hard, good: R.Goo
 const scheduler = fsrs();
 
 export function scheduleCard(prev: Card | null, rating: Rating, now: Date): Card {
-  // JSON-stored cards come back with ISO strings for dates; revive them.
   const card: Card = prev
     ? {
         ...prev,

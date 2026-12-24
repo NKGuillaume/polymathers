@@ -18,13 +18,11 @@ describe("safeNext", () => {
     expect(safeNext("/pathways?x=1", O)).toBe(O + "/pathways?x=1");
     expect(safeNext("/lesson/x", O)).toBe(O + "/lesson/x");
   });
-  // dot-segment normalisation turns these into "//evil.com"
   it.each(["blob:http://localhost:3100/x", "//evil.com@localhost:3100", "//evil.com\\@localhost:3100"])("drops %j", (s) => expect(safeNext(s, O)).toBeNull());
-  it.each(["/.//evil.com", "/..//evil.com", "/./\\evil.com", "/.\\/evil.com", "/.\\\\/evil.com"])( // encoded forms are covered at callback level, where searchParams decodes them
+  it.each(["/.//evil.com", "/..//evil.com", "/./\\evil.com", "/.\\/evil.com", "/.\\\\/evil.com"])(
     "drops dot-segment payload %j",
     (s) => expect(safeNext(s, O)).toBeNull(),
   );
-  // the tab/CR/LF payloads are what searchParams.get() yields for /%09/evil.com etc.; the URL parser strips them
   it.each([null, "", "https://evil.com", "//evil.com", "/\\evil.com", "/\t/evil.com", "/\n/evil.com", "/\r\n/evil.com", "/\t\\evil.com"])(
     "drops %j",
     (s) => expect(safeNext(s, O)).toBeNull(),

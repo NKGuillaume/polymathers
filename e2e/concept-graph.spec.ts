@@ -1,0 +1,52 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { cleanupLearner, learn, userId } from "./learner";
+
+test.use({ actionTimeout: 15_000 });
+
+test("concept graph: pick from the list or the drawing, keep it while the view changes, and filter", async ({ page }) => {
+  const uid = await userId("ada");
+  await cleanupLearner(uid);
+  const db = learn();
+  const taught = (await db.from("lesson_concepts").select("concept_id, concepts!inner(slug, name), lessons!inner(status, pathways!inner(id, slug))").eq("lessons.status", "published").throwOnError()).data! as unknown as
+    { concept_id: string; concepts: { slug: string; name: string }; lessons: { pathways: { id: string; slug: string } } }[];
+  const one = taught[0];
+  await db.from("enrollments").insert({ user_id: uid, pathway_id: one.lessons.pathways.id }).throwOnError();
+  await db.from("concept_state").insert({ user_id: uid, concept_id: one.concept_id, mastery: 0.4, evidence_count: 2, due: new Date(Date.now() - 86_400_000).toISOString() }).throwOnError();
+  await page.goto("/sign-in");
+  await page.getByLabel("Email or username").fill("ada");
+  await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL((u) => u.pathname !== "/sign-in");
+
+  await page.goto(`/pathways/${one.lessons.pathways.slug}`);
+  await page.getByRole("link", { name: "See its concept graph" }).click();
+  await expect(page.getByLabel("One pathway")).toHaveValue(one.lessons.pathways.slug);
+  await page.getByLabel("Find a concept").fill(one.concepts.name);
+  await page.getByRole("button", { name: `${one.concepts.name} Due for review` }).click();
+  const title = page.getByRole("heading", { level: 2, name: one.concepts.name, exact: true });
+  await expect(title).toBeFocused();
+  await expect(page.getByRole("link", { name: "Review now" })).toBeVisible();
+
+  await page.getByRole("button", { name: "All concepts" }).click();
+  await expect(title).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/concepts\\?at=${one.concepts.slug}$`));
+  await page.reload();
+  await expect(title).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+
+  await page.getByRole("button", { name: "Back to the list" }).click();
+  await expect(page.getByLabel("Find a concept")).toBeFocused();
+  await page.getByLabel("Show", { exact: true }).selectOption("weak");
+  await expect(page.getByRole("heading", { name: "1 concept", exact: true })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`/concepts?at=${one.concepts.slug}`);
+  await expect(title).toBeVisible();
+  await expect.poll(() => page.locator("canvas").evaluate((c: HTMLCanvasElement) => c.width)).not.toBe(300);
+  const box = (await page.locator("canvas").boundingBox())!;
+  await page.mouse.click(box.x + box.width - 20, box.y + 20);
+  await expect(title).toBeHidden();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(title).toBeVisible();
+  await cleanupLearner(uid);
+});

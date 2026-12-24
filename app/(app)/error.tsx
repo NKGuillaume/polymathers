@@ -4,7 +4,6 @@ import Link from "next/link";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { BUTTON, GHOST } from "@/components/ui/styles";
 
-// "Couldn't load · Retry", in ink with the Warning icon (DESIGN.md "States")
 export default function PageError({ retry }: { error: unknown; retry: () => void }) {
   return (
     <div role="alert" className="px-4 py-12 md:px-12">

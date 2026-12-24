@@ -4,7 +4,7 @@ import { SignInForm } from "./form";
 export const metadata: Metadata = { title: "Sign in · Polymathers" };
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const { error } = await searchParams; // /auth/callback sends ?error=callback when Google sign-in or an email link fails
+  const { error } = await searchParams;
   return (
     <>
       <h1 className="mb-2 text-display-sm md:text-display">Sign in</h1>

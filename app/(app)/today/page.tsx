@@ -14,8 +14,8 @@ import { dayIn, dueLabel } from "@/lib/time";
 export const metadata: Metadata = { title: "Today · Polymathers" };
 
 const MIN_PER_REVIEW = 1.5;
-const SHOWN = 4; // pathways listed here; the Pathways page has them all
-const HERO = "mt-6 grid w-full max-w-[960px] overflow-hidden rounded-ui border-[1.5px] border-accent-edge bg-accent text-left text-on-accent transition-transform duration-(--duration) ease-out hover:-translate-y-0.5 active:translate-y-0 md:grid-cols-[5fr_6fr]";
+const SHOWN = 4;
+const HERO = "mt-5 grid w-full max-w-[960px] overflow-hidden rounded-[20px] text-left shell transition-transform duration-(--duration) ease-out hover:-translate-y-0.5 active:translate-y-0 md:grid-cols-[5fr_6fr]";
 const ORDER: MasteryLevel[] = ["Mastered", "Solid", "Learning", "New"];
 const FILL: Record<MasteryLevel, string> = { Mastered: "bg-text", Solid: "bg-text", Learning: "bg-linear-to-t from-text from-50% to-transparent to-50%", New: "" };
 type Subject = { slug: string; name: string } | null;
@@ -34,7 +34,6 @@ export default async function TodayPage() {
   const [profile, enrolled, catalog, progress, sessions, states, due] = await Promise.all([
     learn.from("profiles").select("username, timezone").eq("user_id", user.id).maybeSingle(),
     learn.from("enrollments").select("started_at, pathways(id, slug, title, subjects(slug, name), lessons(id, slug, title, position, status))").eq("user_id", user.id).order("started_at"),
-    // inner join: a pathway with no published lessons has nothing to study
     learn.from("pathways").select("id, slug, title, subjects(slug, name), lessons!inner(id)").eq("lessons.status", "published").is("owner_id", null).order("title"),
     learn.from("lesson_progress").select("lesson_id").eq("user_id", user.id).not("completed_at", "is", null),
     learn.from("assessments").select("finished_at, started_at, lesson_id, lessons(slug, title, pathway_id)").eq("user_id", user.id).or(`finished_at.is.null,finished_at.gte.${weekAgo}`).order("started_at", { ascending: false }),
@@ -52,7 +51,6 @@ export default async function TodayPage() {
   });
   const recent = sessions.data!.map((s) => ({ ...s, lesson: s.lessons as unknown as { slug: string; title: string; pathway_id: string } | null }));
 
-  // one thing to do, by rule: finish what is open, then reviews, then the next lesson where they last studied
   const open = recent.find((s) => !s.finished_at);
   const last = recent.find((s) => s.lesson)?.lesson?.pathway_id;
   const lead = pathways.find((p) => p.id === last && p.next) ?? pathways.find((p) => p.next && p.done) ?? pathways.find((p) => p.next);
@@ -83,10 +81,9 @@ export default async function TodayPage() {
     if (name) subjects.set(name, [...(subjects.get(name) ?? []), s as unknown as ConceptState]);
   }
   const others = catalog.data!.filter((p) => !pathways.some((m) => m.id === p.id));
-  // the pathway of the last session first, then the ones under way, then the untouched, then the finished
   const rank = (p: (typeof pathways)[number]) => (!p.next ? 3 : p === lead ? 0 : p.done ? 1 : 2);
   const mine = pathways.filter((p) => p !== heroPathway).toSorted((a, b) => rank(a) - rank(b)).slice(0, SHOWN);
-  const [first, ...alternatives] = pathways.length ? [] : starts(others); // a new learner gets one place to begin
+  const [first, ...alternatives] = pathways.length ? [] : starts(others);
   const date = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(dayIn(tz, now)));
 
   const hero = (h: { verb: string; label: string; side: string; go: string }, art: React.ReactNode) => (
@@ -97,8 +94,8 @@ export default async function TodayPage() {
           {h.verb && <span className="sr-only">{h.verb}: </span>}
           {h.label}
         </span>
-        <span className="order-first mb-auto font-semibold">{h.side}</span>
-        <span aria-hidden="true" className="mt-4 inline-flex min-h-12 items-center gap-2 self-start rounded-ui bg-on-accent px-6 font-bold text-accent">
+        <span className="order-first mb-auto font-semibold text-text-2">{h.side}</span>
+        <span aria-hidden="true" className="mt-4 inline-flex min-h-12 items-center gap-2 self-start rounded-ui bg-accent px-6 font-bold text-on-accent">
           {h.go}
           <ArrowRightIcon size={20} weight="bold" />
         </span>
@@ -106,13 +103,13 @@ export default async function TodayPage() {
       <Pending />
     </>
   );
-  const ART = "aspect-[2/1] rounded-none md:aspect-auto";
+  const ART = "aspect-[2/1] rounded-none! md:aspect-auto";
 
   return (
     <div>
-      <header className="construction-grid border-b border-line px-4 py-6 md:px-12 md:py-12">
-        <h1 className="w-fit bg-ground text-lesson-title md:text-display-sm">{profile.data?.username ? `Hello, ${profile.data.username}` : "Today"}</h1>
-        <p className="mt-1 w-fit bg-ground text-text-2">{date}</p>
+      <header className="px-4 pt-6 md:px-12 md:pt-12">
+        <h1 className="text-lesson-title md:text-display-sm">{profile.data?.username ? `Hello, ${profile.data.username}` : "Today"}</h1>
+        <p className="mt-1 text-text-2">{date}</p>
         {plane ? (
           <Link href={plane.href} className={HERO}>
             {hero(plane, heroPathway ? <Plate slug={heroPathway.slug} subject={heroPathway.subjects?.slug} done={heroPathway.done} total={heroPathway.lessons.length} className={ART} /> : <Plate slug="review" className={ART} />)}
@@ -124,11 +121,11 @@ export default async function TodayPage() {
             </button>
           </form>
         ) : (
-          pathways.length > 0 && <p className="mt-6 w-fit bg-ground text-title">All caught up{due.nextDue ? `. Next review ${dueLabel(tz, new Date(due.nextDue), now)}.` : "."}</p>
+          pathways.length > 0 && <p className="mt-6 text-title">All caught up{due.nextDue ? `. Next review ${dueLabel(tz, new Date(due.nextDue), now)}.` : "."}</p>
         )}
       </header>
 
-      <div className="grid max-w-[1056px] gap-12 px-4 py-8 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_304px]">
+      <div className="grid max-w-[1056px] gap-12 px-4 py-8 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
           {mine.length > 0 && (
             <section aria-labelledby="mine">
@@ -188,9 +185,8 @@ export default async function TodayPage() {
           </p>
         </div>
 
-        {/* nothing to show a new learner yet, so nothing is shown */}
         {pathways.length > 0 && (
-          <aside aria-label="Your progress" className="grid content-start gap-12">
+          <aside aria-label="Your progress" className="grid content-start gap-8 self-start rounded-[20px] bg-surface p-5">
             <section aria-labelledby="week">
               <h2 id="week" className="text-title">
                 {active} of 7 days this week
@@ -198,7 +194,7 @@ export default async function TodayPage() {
               <ol className="mt-3 grid max-w-[304px] grid-cols-7 gap-1">
                 {week.map((d, i) => (
                   <li key={d} className="grid justify-items-center gap-1 text-label text-text-2">
-                    <span aria-hidden="true" className={`aspect-square w-full border-[1.5px] ${studied.has(d) ? "border-text bg-text" : i === 6 ? "border-dashed border-text" : "border-field"}`} />
+                    <span aria-hidden="true" className={`aspect-square w-full rounded-[6px] border-[1.5px] ${studied.has(d) ? "border-text bg-text" : i === 6 ? "border-dashed border-text" : "border-field"}`} />
                     {new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short" }).format(new Date(d))}
                     <span className="sr-only">{studied.has(d) ? ", studied" : i === 6 ? ", today, not yet" : ", no study"}</span>
                   </li>
@@ -217,7 +213,7 @@ export default async function TodayPage() {
                   const well = known.filter((l) => l === "Mastered" || l === "Solid").length;
                   return (
                     <li key={name}>
-                      <Link href="/concepts" className="block rounded-ui px-2 py-2 hover:bg-surface-2">
+                      <Link href="/concepts?view=mine" className="block rounded-ui px-2 py-2 hover:bg-surface-2">
                         <span className="flex justify-between gap-4">
                           <span className="font-semibold">{name}</span>
                           {fades > 0 && <span className="text-small text-text-2">{fades} fading</span>}
@@ -227,7 +223,7 @@ export default async function TodayPage() {
                         </span>
                         <span aria-hidden="true" className="mt-2 flex flex-wrap gap-1">
                           {known.map((l, i) => (
-                            <span key={i} className={`size-3.5 border-[1.5px] ${l === "New" ? "border-field" : "border-text"} ${FILL[l]}`} />
+                            <span key={i} className={`size-3.5 rounded-[3px] border-[1.5px] ${l === "New" ? "border-field" : "border-text"} ${FILL[l]}`} />
                           ))}
                         </span>
                       </Link>

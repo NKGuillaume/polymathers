@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { BooksIcon } from "@phosphor-icons/react/dist/ssr/Books";
+import { ListChecksIcon } from "@phosphor-icons/react/dist/ssr/ListChecks";
+import { ShuffleIcon } from "@phosphor-icons/react/dist/ssr/Shuffle";
 import { SignOutButton } from "@/components/nav/SignOutButton";
 import { RowLink } from "@/components/ui/Pending";
 import { SubmitButton } from "@/components/ui/SubmitButton";
@@ -12,9 +15,9 @@ import { setAwakenLink } from "./actions";
 export const metadata: Metadata = { title: "You · Polymathers" };
 
 const LINKS = [
-  { label: "Practice", href: "/practice", note: "Random questions from lessons you have started" },
-  { label: "Assessments", href: "/assessments", note: "What your recalls and reviews showed" },
-  { label: "Library", href: "/library", note: "Where the lessons come from" },
+  { label: "Practice", href: "/practice", Icon: ShuffleIcon, note: "Random questions from lessons you have started" },
+  { label: "Assessments", href: "/assessments", Icon: ListChecksIcon, note: "What your recalls and reviews showed" },
+  { label: "Library", href: "/library", Icon: BooksIcon, note: "Where the lessons come from" },
 ];
 
 export default async function YouPage() {
@@ -31,21 +34,26 @@ export default async function YouPage() {
 
   return (
     <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
-      <h1 className="text-lesson-title-sm md:text-lesson-title">You</h1>
+      <h1 className="text-display-sm md:text-display">You</h1>
       <p className="mt-3 text-text-2">
         Signed in as <span className="font-semibold text-text">{profile?.username ?? user.email}</span>
       </p>
-      <ul className="mt-6 border-t border-line">
-        {LINKS.map(({ label, href, note }) => (
-          <li key={href} className="border-b border-line">
-            <RowLink href={href} className="grid min-h-11 gap-1 py-3">
-              <span className="font-semibold">{label}</span>
-              <span className="text-small text-text-2">{note}</span>
+      <ul className="mt-6 grid gap-1 rounded-[20px] bg-surface p-2">
+        {LINKS.map(({ label, href, note, Icon }) => (
+          <li key={href}>
+            <RowLink href={href} className="flex min-h-16 items-center gap-4 px-3 py-3">
+              <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-2">
+                <Icon size={22} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-title">{label}</span>
+                <span className="block text-small text-text-2">{note}</span>
+              </span>
             </RowLink>
           </li>
         ))}
       </ul>
-      <section aria-labelledby="awaken" className="mt-10">
+      <section aria-labelledby="awaken" className="mt-6 rounded-[20px] bg-surface p-5 md:p-6">
         <h2 id="awaken" className="text-heading">Awaken</h2>
         {!mind ? (
           <p className="mt-2">Your Mind numbers could not be loaded. Try again later.</p>

@@ -10,7 +10,6 @@ import { QuestionForm, type QuestionView } from "./QuestionForm";
 
 export type RunnerQuestion = QuestionView & { reason: Reason; answered: number };
 
-// why this question, in the learner's words
 const WHY: Record<Reason, string> = {
   recall: "From memory",
   apply: "Use it on a new problem",
@@ -20,10 +19,8 @@ const WHY: Record<Reason, string> = {
   connect: "Put the ideas together",
 };
 
-/** One question at a time. The server picks each question; this shows it, sends the answer and shows what came back. */
 export function Runner({ assessmentId, title, exitHref, doneHref, question }: { assessmentId: string; title: string; exitHref: string; doneHref: string; question: RunnerQuestion }) {
   const router = useRouter();
-  // a refresh can bring the next question while its feedback is still being read: keep showing the answered one
   const [shown, setShown] = useState(question);
   const [answered, setAnswered] = useState(false);
   const [last, setLast] = useState(false);
@@ -63,7 +60,7 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
         </div>
         <div aria-hidden="true" className="hidden gap-1 sm:flex">
           {Array.from({ length: shown.answered + 1 }, (_, i) => (
-            <span key={i} className={`size-3.5 border-[1.5px] ${i < shown.answered || answered ? "border-text bg-text" : "border-accent-edge bg-accent"}`} />
+            <span key={i} className={`size-3 rounded-full border-[1.5px] ${i < shown.answered || answered ? "border-text bg-text" : "border-accent-edge bg-accent"}`} />
           ))}
         </div>
         <Link href={exitHref} aria-label="Leave. Your answers are saved." className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
@@ -75,8 +72,8 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
         <QuestionForm
           key={shown.slug}
           question={shown}
-          submit={async (answer) => {
-            const r = await answerQuestion(assessmentId, shown.slug, answer);
+          submit={async (answer, tries) => {
+            const r = await answerQuestion(assessmentId, shown.slug, answer, tries);
             if (r.status === "ok") {
               setAnswered(true);
               setLast(r.feedback.last);

@@ -11,8 +11,6 @@ async function signIn(page: Page, identifier: string) {
   await page.waitForURL((u) => u.pathname !== "/sign-in");
 }
 
-// fay is this spec's own learner
-
 test("M1 path: sign in, start a pathway, open lesson 1, read more, finish the recall, review when due", async ({ page }) => {
   test.setTimeout(150_000);
   const fay = await userId("fay");
@@ -21,11 +19,10 @@ test("M1 path: sign in, start a pathway, open lesson 1, read more, finish the re
     await page.setViewportSize({ width: 1280, height: 900 });
     await signIn(page, "fay");
     await page.goto("/pathways/series-basics");
-    await page.getByRole("button", { name: "Start lesson 1" }).click(); // enrols and opens the lesson
+    await page.getByRole("button", { name: "Start lesson 1" }).click();
     await expect(page).toHaveURL(/\/lesson\/sums$/);
     await expect(page.getByRole("heading", { name: "Sums", level: 1 })).toBeVisible();
 
-    await page.getByRole("button", { name: "I don't know yet" }).click();
     await page.getByRole("link", { name: "Read more" }).click();
     await expect(page).toHaveURL(/\/lesson\/sums\/read/);
 
@@ -39,7 +36,6 @@ test("M1 path: sign in, start a pathway, open lesson 1, read more, finish the re
     const row = (await learn().from("concept_state").select("due").eq("user_id", fay).eq("concept_id", concept.id).single().throwOnError()).data!;
     expect(new Date(row.due!).getTime()).toBeGreaterThan(Date.now());
 
-    // once it is due, Today leads with the review, and the review can be done
     await learn().from("concept_state").update({ due: new Date(Date.now() - 60_000).toISOString() }).eq("user_id", fay).throwOnError();
     await page.goto("/today");
     await page.getByRole("link", { name: /^Review 2/ }).click();
@@ -47,7 +43,6 @@ test("M1 path: sign in, start a pathway, open lesson 1, read more, finish the re
     await finishRecall(page, { choice: /1 \+ 2 \+ 3/, number: "12" });
     await expect(page.getByRole("heading", { name: "Review complete", level: 1 })).toBeVisible();
 
-    // the section with three levels opens on one of them and can be switched
     await page.goto("/lesson/averages/read");
     await page.getByRole("radio", { name: "In depth" }).check({ force: true });
     await expect(page.getByText("squared deviations")).toBeVisible();

@@ -8,9 +8,8 @@ const bank = [
   q("b-r1", "b", "recall"), q("b-p1", "b", "apply"), q("a-c", "a", "connect", 3),
   q("p-r1", "p", "recall", 1),
 ];
-const input = (o: Partial<EngineInput> = {}): EngineInput => ({ mode: "recall", targets: ["a"], bank, answers: [], prior: {}, prereqs: { a: ["p"] }, lastSeen: {}, ...o });
+const input = (o: Partial<EngineInput> = {}): EngineInput => ({ mode: "recall", targets: ["a"], bank, answers: [], prior: {}, start: {}, weak: {}, prereqs: { a: ["p"] }, lastSeen: {}, ...o });
 
-/** Plays a whole session; `score` decides each answer. */
 function play(score: (item: Item, n: number) => number | null, o: Partial<EngineInput> = {}) {
   const answers: Answer[] = [];
   const asked: string[] = [];
@@ -44,8 +43,22 @@ describe("nextItem", () => {
     expect(asked).toEqual(["a-r1", "a-p3", "a-p1", "a-p2", "a-c"]);
     expect(out.concepts.a).toBe("secure");
   });
-  it("a strong learner skips plain recall", () => {
-    expect(play(() => 1, { prior: { a: 0.9 } }).asked[0]).toBe("a-p3");
+  it("starts where the last meeting ended: higher after a pass, and at the nearest question there is", () => {
+    expect(play(() => 1, { start: { a: 2 } }).asked).toEqual(["a-p1", "a-c"]);
+    expect(play(() => 1, { start: { a: 5 } }).asked).toEqual(["a-p3", "a-c"]);
+    const more = [...bank, q("a-t1", "a", "transfer"), q("a-d1", "a", "distinguish")];
+    expect(play(() => 1, { bank: more, start: { a: 4 } }).asked).toEqual(["a-t1", "a-c"]);
+    expect(play((_, n) => (n === 1 ? 0 : 1), { bank: more, start: { a: 4 } }).asked).toEqual(["a-t1", "a-d1", "a-p1", "a-c"]);
+    expect(play(() => 1, { bank: [q("a-p1", "a", "apply")], start: { a: 1 } }).asked).toEqual(["a-p1"]);
+  });
+  it("a miss in one setting brings another case in the same setting", () => {
+    const cases = (["design", "review", "incident"] as const).flatMap((s) => [1, 2].map((n) => ({ ...q(`a-${s}${n}`, "a", "apply"), setting: s })));
+    expect(play((_, n) => (n === 1 ? 0 : 1), { bank: cases, start: { a: 2 }, weak: { a: "review" } }).asked.slice(0, 2)).toEqual(["a-review1", "a-review2"]);
+    expect(play((_, n) => (n === 1 ? 0 : 1), { bank: cases, start: { a: 2 } }).asked.slice(0, 2)).toEqual(["a-design1", "a-design2"]);
+  });
+  it("a review can go up to the connection, and it ends there", () => {
+    expect(play(() => 1, { mode: "review", start: { a: 5 } })).toEqual({ asked: ["a-c"], out: { concepts: { a: "secure" }, connected: null } });
+    expect(play((i) => (i.id === "a-c" ? 0 : 1), { mode: "review", start: { a: 5 } }).asked).toEqual(["a-c", "a-p1"]);
   });
   it("interleaves concepts", () => {
     expect(play(() => 1, { targets: ["a", "b"] }).asked.slice(0, 4)).toEqual(["a-r1", "b-r1", "a-p3", "b-p1"]);

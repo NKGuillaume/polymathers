@@ -6,10 +6,9 @@ import type { QuestionView } from "@/components/assess/QuestionForm";
 import { questionView } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
-import { PASS } from "@/lib/assess/engine";
 import { dueConcepts, start, turn, type Assessment, type Question } from "@/lib/assess/session";
-import { isTask, readAnswer, type TaskData } from "@/lib/content/task";
-import { gradeByRule, parseNumber, SKIP, type AnswerKey } from "@/lib/assess/rule";
+import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
+import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
 import { visibleLesson } from "@/lib/lesson";
 import { drawPractice, practiceQuestions } from "@/lib/practice";
@@ -17,11 +16,10 @@ import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
 
 export type Feedback = {
-  /** null: saved, but the AI grader is unavailable */
   score: number | null;
   skipped: boolean;
-  /** choice: the right option's key; numeric: the right number; task: the right answer, as JSON */
   correct: string | null;
+  wrong?: number[];
   note: React.ReactNode;
   explanation: React.ReactNode;
   criteria: GradeView["criteria"];
@@ -29,8 +27,8 @@ export type Feedback = {
 };
 export type AnswerResult =
   | { status: "ok"; feedback: Feedback }
+  | { status: "retry"; wrong: number[]; note: React.ReactNode; bank: boolean }
   | { status: "rejected"; reason: "empty" | "too_long" | "not_a_number" | "signed_out" }
-  /** answered in another tab, or the session is over: the page shows where things stand */
   | { status: "moved" };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -45,14 +43,13 @@ async function session() {
 
 const grader = (userId: string) => ({ db: adminClient(), ai: aiProvider(), now: () => new Date(), userId });
 
-/** Answers saved while the AI grader was down get graded when the learner next starts a session. */
 function gradeWaiting(userId: string) {
   after(async () => {
     try {
       const { data } = await adminClient().schema("learn").from("attempts").select("id").eq("user_id", userId).eq("status", "pending").order("created_at").limit(3);
       for (const t of data ?? []) await gradeAttempt(t.id, grader(userId));
     } catch (e) {
-      console.error("gradeWaiting:", e); // they stay pending for next time
+      console.error("gradeWaiting:", e);
     }
   });
 }
@@ -84,7 +81,6 @@ export async function startReview(): Promise<void> {
   redirect("/review");
 }
 
-/** Closes the session's current turn if nothing is left to ask. Returns whether it is over. */
 async function closeIfDone(userId: string, a: Assessment): Promise<boolean> {
   const admin = adminClient();
   const t = await turn(admin, userId, a);
@@ -94,7 +90,7 @@ async function closeIfDone(userId: string, a: Assessment): Promise<boolean> {
   return true;
 }
 
-export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string): Promise<AnswerResult> {
+export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId) || typeof exerciseSlug !== "string") return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
@@ -105,11 +101,13 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
     .select("id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", assessmentId).eq("user_id", user.id).is("finished_at", null).maybeSingle();
   if (error) throw new Error(`answerQuestion: ${error.message}`);
   if (!a) return { status: "moved" };
-  // the server decides what is asked: only the current question can be answered
   const q = (await turn(supabase, user.id, a as Assessment)).next?.question;
   if (!q || q.slug !== exerciseSlug) return { status: "moved" };
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
+
+  const again = await retry(q, answer, tries);
+  if (again) return again;
 
   const admin = adminClient();
   const learn = admin.schema("learn");
@@ -118,16 +116,19 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
     if (serr.message === "already_answered" || serr.message === "assessment_closed") return { status: "moved" };
     throw new Error(`answerQuestion: save failed: ${serr.message}`);
   }
+  if (tries > 0) {
+    const { error: herr } = await learn.from("attempts").update({ helped: true }).eq("id", attemptId);
+    if (herr) console.error("answerQuestion: help not noted:", herr.message);
+  }
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {
     console.error("answerQuestion:", e);
-    return null; // the answer is saved; it counts as not graded yet
+    return null;
   });
   const last = await closeIfDone(user.id, a as Assessment);
   return { status: "ok", feedback: await feedbackFor(q, answer, graded, last) };
 }
 
-/** An answer to one of the lesson's own tasks, graded on the spot. The lesson itself is finished by its recall. */
-export async function answerTask(exerciseSlug: string, raw: string, guess = false): Promise<AnswerResult> {
+export async function answerTask(exerciseSlug: string, raw: string): Promise<AnswerResult> {
   if (typeof exerciseSlug !== "string" || exerciseSlug.length > 200) return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
@@ -140,35 +141,27 @@ export async function answerTask(exerciseSlug: string, raw: string, guess = fals
   if (!q || !lesson || !(await visibleLesson(supabase, user.id, lesson.slug))) return { status: "moved" };
   const bad = unusable(q as Asked, answer);
   if (bad) return { status: "rejected", reason: bad };
-  if (guess === true) {
-    const { data: key, error: kerr } = await adminClient().schema("learn").from("exercises").select("answer_key").eq("id", q.id).single<{ answer_key: AnswerKey | null }>();
-    if (kerr) throw new Error(`answerTask: ${kerr.message}`);
-    const score = gradeByRule(q.format, answer, key.answer_key, "")?.score ?? 0;
-    if (score < PASS) return { status: "ok", feedback: { score, skipped: answer === SKIP, correct: null, note: null, explanation: null, criteria: [], last: false } };
-  }
   const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer });
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {
     console.error("answerTask:", e);
-    return null; // saved; it counts as not graded yet
+    return null;
   });
   return { status: "ok", feedback: await feedbackFor(q as Asked, answer, graded, false) };
 }
 
 export type PracticeBatch = { cards: { question: QuestionView; lesson: { slug: string; title: string } }[]; seen: string[] };
 
-/** The next screens of endless practice. `seen` is what the last call returned; [] starts afresh. */
 export async function morePractice(seen: string[]): Promise<PracticeBatch> {
   if (!Array.isArray(seen) || seen.length > 1000 || seen.some((s) => typeof s !== "string" || s.length > 200)) throw new Error("morePractice: bad input");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
   const draw = await drawPractice(supabase, user.id, seen, 5);
-  const seed = crypto.randomUUID(); // options change places when a question comes round again
+  const seed = crypto.randomUUID();
   return { cards: draw.questions.map((q) => ({ question: questionView(q, seed), lesson: { slug: q.lessons.slug, title: q.lessons.title } })), seen: draw.seen };
 }
 
-/** An answer in endless practice: graded by rule and shown. Nothing is saved, so mastery and reviews stay as they are. */
-export async function answerPractice(exerciseSlug: string, raw: string): Promise<AnswerResult> {
+export async function answerPractice(exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
   if (typeof exerciseSlug !== "string" || exerciseSlug.length > 200) return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
@@ -178,6 +171,8 @@ export async function answerPractice(exerciseSlug: string, raw: string): Promise
   if (!q) return { status: "moved" };
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
+  const again = await retry(q, answer, tries);
+  if (again) return again;
   const { data: key, error } = await adminClient().schema("learn").from("exercises").select("answer_key").eq("id", q.id).single<{ answer_key: AnswerKey | null }>();
   if (error) throw new Error(`answerPractice: ${error.message}`);
   const graded = gradeByRule(q.format, answer, key.answer_key, "");
@@ -187,38 +182,44 @@ export async function answerPractice(exerciseSlug: string, raw: string): Promise
 
 type Asked = Pick<Question, "id" | "format" | "options">;
 
-/** Why this answer can't be graded, or null. */
+async function retry(q: Asked, answer: string, tries: number): Promise<Extract<AnswerResult, { status: "retry" }> | null> {
+  if (q.format !== "blanks" || !(q.options as TaskData).typed) return null;
+  const { data, error } = await adminClient().schema("learn").from("exercises").select("answer_key").eq("id", q.id).single<{ answer_key: AnswerKey | null }>();
+  if (error) throw new Error(`retry: ${error.message}`);
+  const miss = typedMiss(answer, data.answer_key, tries);
+  return miss && { status: "retry", ...miss, note: miss.note ? <Prose markdown={miss.note} images={false} /> : null };
+}
+
 function unusable(q: Asked, answer: string): "not_a_number" | "empty" | null {
   if (answer === SKIP) return null;
   if (q.format === "numeric") return parseNumber(answer) === null ? "not_a_number" : null;
   if (q.format === "choice") return (q.options as { key: string }[] | null)?.some((o) => o.key === answer) ? null : "empty";
   if (!isTask(q.format)) return null;
   const d = q.options as TaskData;
-  const length = q.format === "blanks" ? d.text!.split("{{}}").length - 1 : q.format === "fix" ? 2 : d.bank.length;
+  const length = q.format === "blanks" ? d.text!.split("{{}}").length - 1 : q.format === "fix" ? 2 : (d.use ?? d.bank.length);
   return readAnswer(answer, length) ? null : "empty";
 }
 
-/** What the learner sees once an answer is saved. */
 async function feedbackFor(q: Asked, answer: string, graded: SubmitResult | null, last: boolean): Promise<Feedback> {
   const skipped = answer === SKIP;
-  // the answer is in, so its key can be shown now
   const { data: key } = await adminClient().schema("learn").from("exercises").select("answer_key, reference_answer").eq("id", q.id).single<{ answer_key: AnswerKey | null; reference_answer: string }>();
   const done = graded?.status === "graded" ? graded : null;
   const note = done?.grade.misconceptions.join(" ");
   const comment = q.format === "text" && !skipped ? done?.grade.feedback : null;
   const k = key?.answer_key;
+  const typed = k?.typed && k.solution && readTyped(answer, k.solution, k.typed);
   return {
     score: done?.score ?? null,
     skipped,
     correct: isTask(q.format) ? (k?.solution ? JSON.stringify(k.solution) : null) : q.format === "choice" ? (k?.correct ?? null) : q.format === "numeric" ? String(k?.value ?? "") : null,
     note: note || comment ? <Prose markdown={[comment, note].filter(Boolean).join("\n\n")} images={false} /> : null,
+    ...(typed && { wrong: typed.answer.flatMap((x, i) => (x === k!.solution![i] ? [] : [i])) }),
     explanation: key ? <Prose markdown={key.reference_answer} /> : null,
     criteria: done?.grade.criteria ?? [],
     last,
   };
 }
 
-/** For a session whose last answer was saved but never closed (the connection dropped in between). */
 export async function finishSession(assessmentId: string): Promise<void> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId)) throw new Error("finishSession: bad id");
   const { supabase, user } = await session();

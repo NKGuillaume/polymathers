@@ -5,7 +5,6 @@ import type { Level } from "@/lib/content/schema";
 
 const NAMES: Record<Level, string> = { beginner: "Simple", intermediate: "Standard", advanced: "In depth" };
 
-/** Three written versions of one idea. The learner's record picks the first one shown; they can change it. */
 export function LevelSwitch({ start, title, versions }: { start: Level; title: string; versions: Record<Level, React.ReactNode> }) {
   const [level, setLevel] = useState(start);
   const id = useId();

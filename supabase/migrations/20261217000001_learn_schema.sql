@@ -80,7 +80,7 @@ create table learn.profiles (
   user_id uuid primary key references auth.users on delete cascade,
   username text,
   timezone text not null default 'UTC',
-  timezone_changed_at timestamptz not null default '-infinity', -- owned by the learn.check_profile_timezone trigger
+  timezone_changed_at timestamptz not null default '-infinity',
   verified_human boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -147,13 +147,12 @@ create table learn.ai_usage (
 create table learn.ai_spend (
   day date primary key,
   cents numeric not null default 0,
-  reserved numeric not null default 0 check (reserved >= 0) -- worst cases of calls in flight, released by add_ai_spend
+  reserved numeric not null default 0 check (reserved >= 0)
 );
 
 create index source_chunks_embedding on learn.source_chunks using hnsw (embedding extensions.vector_cosine_ops);
 create index concept_state_user_due on learn.concept_state (user_id, due);
 create index attempts_user_created on learn.attempts (user_id, created_at desc);
--- one per foreign key not led by a primary key or unique index (the performance advisor's unindexed_foreign_keys)
 create index concepts_subject_id on learn.concepts (subject_id);
 create index concept_prereqs_prereq_id on learn.concept_prereqs (prereq_id);
 create index pathways_subject_id on learn.pathways (subject_id);
@@ -182,7 +181,6 @@ create policy read_all on learn.sources for select to authenticated using (true)
 create policy read_all on learn.source_chunks for select to authenticated using (true);
 create policy read_all on learn.concepts for select to authenticated using (true);
 create policy read_all on learn.concept_prereqs for select to authenticated using (true);
--- personal pathways are private; lessons/chunks under them are deferred to M2 (personal pathways)
 create policy read_curated_or_own on learn.pathways for select to authenticated
   using (owner_id is null or owner_id = (select auth.uid()));
 create policy read_published on learn.lessons for select to authenticated using (status = 'published');
@@ -201,12 +199,10 @@ create policy own_read on learn.tutor_messages for select to authenticated
   using (exists (select 1 from learn.tutor_threads t where t.id = thread_id and t.user_id = (select auth.uid())));
 create policy own_read on learn.ai_usage for select to authenticated using (user_id = (select auth.uid()));
 
--- grants: default privileges grant nothing to clients; be explicit
 grant usage on schema learn to authenticated, service_role;
 grant all on all tables in schema learn to service_role;
 revoke all on all tables in schema learn from anon, authenticated;
 grant select on all tables in schema learn to authenticated;
 revoke select on learn.ai_spend from authenticated;
--- answer key stays server-only: column-level select on exercises
 revoke select on learn.exercises from authenticated;
 grant select (id, lesson_id, slug, concept_id, kind, dimension, prompt, difficulty) on learn.exercises to authenticated;

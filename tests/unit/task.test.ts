@@ -54,13 +54,25 @@ describe("steps", () => {
   });
   const sec = (key: string, concept?: string) => ({ key, title: key, locator: "", markdown: "mid", ...(concept && { concept, levels: { beginner: "easy", advanced: "hard" } }) });
   const figure = FigureSchema.parse({ kind: "flow", alt: "One step leads down to the next step, and nothing else.", caption: "a figure", steps: [{ t: "one" }, { t: "two" }] });
+  it("never leaves one short sentence alone on the last card", () => {
+    const long = "word ".repeat(50).trim();
+    const cards = (end: string) => lessonSteps([{ ...sec("a", "ca"), levels: {}, markdown: `${long}\n\n${end}` }], {}, []);
+    expect(cards("One last short sentence stands here.")).toHaveLength(1);
+    expect(cards(long)).toHaveLength(2);
+  });
   it("puts each idea's tasks after it, at the learner's level, and leaves unmarked sections to the reading page", () => {
     const steps = lessonSteps([{ ...sec("a", "ca"), figures: [figure] }, sec("b", "cb"), sec("sources")], { cb: "advanced" }, [{ slug: "t2", concept: "cb" }, { slug: "t1", concept: "ca" }]);
-    expect(steps.map((s) => (s.kind === "card" ? s.markdown : s.kind === "task" ? s.slug : `${s.lead}, ${s.figure.caption}`))).toEqual(["mid, a figure", "t1", "hard", "t2"]);
+    expect(steps.map((s) => (s.kind === "card" ? s.markdown : s.kind === "task" ? s.slug : `${s.lead}, ${s.figure.caption}`))).toEqual(["easy", "mid, a figure", "t1", "hard", "t2"]);
+  });
+  it("opens each idea with the simple text, and puts the first of three or more tasks right after it", () => {
+    const run = (level?: "beginner" | "intermediate", n = 3) => lessonSteps([sec("a", "ca")], level ? { ca: level } : {}, ["t1", "t2", "t3"].slice(0, n).map((slug) => ({ slug, concept: "ca" }))).map((s) => (s.kind === "card" ? s.markdown : s.kind === "task" ? s.slug : ""));
+    expect(run()).toEqual(["easy", "t1", "mid", "t2", "t3"]);
+    expect(run("intermediate", 2)).toEqual(["easy", "mid", "t1", "t2"]);
+    expect(run("beginner")).toEqual(["easy", "t1", "t2", "t3"]);
   });
   it("puts the words that lead into a figure on the same screen, unless they are many", () => {
     const long = "word ".repeat(60).trim();
-    const run = (markdown: string) => lessonSteps([{ ...sec("a", "ca"), markdown, figures: [figure, figure] }], {}, []).map((s) => (s.kind === "figure" ? (s.lead ?? "figure") : s.kind));
+    const run = (markdown: string) => lessonSteps([{ ...sec("a", "ca"), levels: {}, markdown, figures: [figure, figure] }], {}, []).map((s) => (s.kind === "figure" ? (s.lead ?? "figure") : s.kind));
     expect(run(`${long}\n\nA short end of a few more words.`)).toEqual(["card", "A short end of a few more words.", "figure"]);
     expect(run(`${long}\n\n${long}`)).toEqual(["card", "card", "figure", "figure"]);
     expect(run("Only a short text.")).toEqual(["Only a short text.", "figure"]);

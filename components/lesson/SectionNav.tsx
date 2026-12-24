@@ -1,6 +1,5 @@
 export type SectionMeta = { key: string; title: string; locator: string };
 
-/** The lesson's sections as rows with a square mark: ink done, yellow here, outline to come. */
 export function SectionNav({
   sections,
   current,
@@ -30,11 +29,11 @@ export function SectionNav({
                   e.preventDefault();
                   onNavigate(s.key);
                 }}
-                className={`grid min-h-11 grid-cols-[14px_1fr] items-start gap-3 rounded-ui p-2 text-small hover:bg-surface-2 ${here ? "bg-surface font-semibold" : ""}`}
+                className={`grid min-h-11 grid-cols-[14px_1fr] items-start gap-3 rounded-ui p-2 text-small hover:bg-surface-2 ${here ? "bg-accent-soft font-semibold" : ""}`}
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-1 size-3.5 border-[1.5px] ${here ? "border-accent-edge bg-accent" : done ? "border-text bg-text" : "border-field"}`}
+                  className={`mt-1 size-3.5 rounded-full border-[1.5px] ${here ? "border-accent-edge bg-accent" : done ? "border-text bg-text" : "border-field"}`}
                 />
                 <span>
                   <span className="block text-label font-normal text-text-2">{s.locator}</span>

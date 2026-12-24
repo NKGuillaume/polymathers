@@ -10,7 +10,6 @@ const LICENSE: Record<string, string> = {
   "cc-by-nc-sa": "CC BY-NC-SA",
 };
 
-/** The attribution the open licenses require: title, authors, license and a link to the original. */
 export function SourceFooter({ source, className = "mt-12 border-t border-line pt-4" }: { source: Source; className?: string }) {
   const url = source.url && safeUrl(source.url);
   return (

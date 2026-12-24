@@ -40,7 +40,7 @@ describe("executable front matter", () => {
 describe("loadContent", () => {
   it("loads the fixtures", () => {
     const t = loadContent(FIX);
-    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages"]);
+    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages", "halve-it"]);
     expect(t.lessons[0].sections.map((s) => s.key)).toEqual(["sequence", "adding"]);
     expect(t.lessons[0].sections[0].locator).toBe("Ch 1 §1.1");
     expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "check", "check", "check", "end_check", "end_check", "end_check", "end_check"]);
@@ -53,8 +53,20 @@ describe("loadContent", () => {
     expect(t.pathways[0].source).toBe("openstax-placeholder");
   });
 
+  it("a concept taught in two pathways shows each pathway's own figure, or the other one's if it has none", () => {
+    const lesson = "math/series-basics/02-averages.md";
+    edit(lesson, (s) => s.replaceAll("series", "halving"));
+    const seen = () => loadContent(tmp).lessons.flatMap((l) => l.sections.filter((s) => s.concept === "halving" && s.figures).map((s) => [l.pathway, s.figures![0].caption]));
+    const shared = "Make the list longer. Which of the two bars hardly moves?";
+    expect(seen()).toEqual([["series-basics", shared], ["worked-examples", shared]]);
+    const figure = fs.readFileSync(path.join(tmp, "figures/worked-examples.yaml"), "utf8");
+    fs.writeFileSync(path.join(tmp, "figures/series-basics.yaml"), figure.replace(shared, "Our own."));
+    expect(seen()).toEqual([["series-basics", "Our own."], ["worked-examples", shared]]);
+  });
+
   it("accepts a tree with only sources", () => {
     fs.rmSync(path.join(tmp, "math"), { recursive: true });
+    fs.rmSync(path.join(tmp, "figures"), { recursive: true });
     const t = loadContent(tmp);
     expect(t.subjects).toEqual([]);
     expect(t.sources).toHaveLength(1);
@@ -116,7 +128,7 @@ describe("loadContent", () => {
 
   it("checks a pathway source by slug, not filename", () => {
     fs.renameSync(path.join(tmp, "sources/openstax-placeholder.yaml"), path.join(tmp, "sources/other.yaml"));
-    expect(loadContent(tmp).sources[0].slug).toBe("openstax-placeholder"); // filename is irrelevant
+    expect(loadContent(tmp).sources[0].slug).toBe("openstax-placeholder");
     edit("math/series-basics/pathway.yaml", (s) => s.replace("openstax-placeholder", "other"));
     expect(problems()).toMatch(/pathway\.yaml.*unknown source/);
   });
@@ -143,7 +155,7 @@ describe("loadContent", () => {
     const d = path.join(tmp, "math/series-basics");
     fs.renameSync(path.join(d, "01-sums.md"), path.join(d, "10-sums.md"));
     fs.renameSync(path.join(d, "02-averages.md"), path.join(d, "2-averages.md"));
-    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums"]);
+    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it"]);
     fs.renameSync(path.join(d, "2-averages.md"), path.join(d, "010-averages.md"));
     expect(problems()).toMatch(/duplicate lesson number 10/);
   });

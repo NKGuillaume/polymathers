@@ -18,10 +18,9 @@ const schema = z
     AI_GRADE_DAILY: int(60),
     AI_GLOBAL_DAILY_CENTS: int(500),
     TURNSTILE_SECRET_KEY: z.string().min(1),
-    SIGNUPS_OPEN: bool(true), // emergency off switch for /api/auth/sign-up only
+    SIGNUPS_OPEN: bool(true),
   })
   .refine((e) => e.AI_FAKE || e.OPENAI_API_KEY, { path: ["OPENAI_API_KEY"], message: "required unless AI_FAKE" })
-  // an unpriced model would let billed calls through the cap and then fail to record spend
   .superRefine((e, ctx) => {
     if (e.AI_FAKE) return;
     if (!(e.GRADER_MODEL in PRICES)) ctx.addIssue({ code: "custom", path: ["GRADER_MODEL"], message: "model missing from lib/ai/prices.ts" });
@@ -30,7 +29,6 @@ const schema = z
 export type ServerEnv = z.infer<typeof schema>;
 
 export function parseServerEnv(raw: Record<string, string | undefined>): ServerEnv {
-  // empty strings (as in .env.example) count as unset
   const cleaned = Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== ""));
   const r = schema.safeParse(cleaned);
   if (!r.success) {

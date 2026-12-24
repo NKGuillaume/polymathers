@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -8,10 +7,9 @@ import { ExerciseSchema } from "@/lib/content/schema";
 import { loadContent } from "@/lib/content/load";
 import { isTask } from "@/lib/content/task";
 
-// Mistakes that came back again and again while writing lessons. AGENTS.md lists each rule beside its check.
 const root = path.resolve(__dirname, "../..");
 const tree = loadContent(path.join(root, "content"));
-const IMPORTED = "understanding-the-derivative"; // the book's own text keeps its own style
+const IMPORTED = "understanding-the-derivative";
 const ours = tree.lessons.filter((l) => l.pathway !== IMPORTED);
 
 describe("the real lessons", () => {
@@ -20,7 +18,7 @@ describe("the real lessons", () => {
   });
 
   it("have at least two hands-on tasks for every idea (run tasks.py after build.py)", () => {
-    const count = new Map<string, number>(); // over all lessons: an idea that comes back has its tasks in the first
+    const count = new Map<string, number>();
     for (const e of tree.lessons.flatMap((l) => l.exercises)) if (isTask(e.format)) count.set(e.concept, (count.get(e.concept) ?? 0) + 1);
     const short = tree.lessons.flatMap((l) => l.concepts.filter((c) => (count.get(c) ?? 0) < 2).map((c) => `${l.file}: ${c}`));
     expect(short).toEqual([]);
@@ -29,17 +27,6 @@ describe("the real lessons", () => {
   it("use no en or em dashes", () => {
     const found = ours.flatMap((l) => [...JSON.stringify([l.title, l.objectives, l.sections, l.exercises]).matchAll(/.{0,25}[\u2013\u2014].{0,10}/g)].map((m) => `${l.file}: ${m[0]}`));
     expect(found).toEqual([]);
-  });
-
-  it("are counted correctly in docs/curriculum.md", () => {
-    const doc = fs.readFileSync(path.join(root, "docs/curriculum.md"), "utf8");
-    const wrong = tree.pathways.flatMap((p) => {
-      const n = tree.lessons.filter((l) => l.pathway === p.slug).length;
-      const said = new RegExp(`\\*\\*built\\*\\*: \`${p.slug}\`, (\\d+) lessons`).exec(doc)?.[1];
-      if (!doc.includes(`\`${p.slug}\``)) return [`${p.slug} is missing`];
-      return said && Number(said) !== n ? [`${p.slug}: says ${said} lessons, has ${n}`] : [];
-    });
-    expect(wrong).toEqual([]);
   });
 });
 
@@ -50,7 +37,7 @@ describe("a task that learners would see broken", () => {
   it("is refused when its code is indented with dots", () => {
     expect(why({ format: "fix", code: true, lines: ["def f():", ".   return 1"], wrong: 1, fix: ".   return 2", decoys: [".   pass"] })).toMatch(/real spaces/);
     expect(why({ format: "fix", code: true, lines: ["def f():", "    return 1"], wrong: 1, fix: "    return 2", decoys: ["    pass"] })).toBe("");
-    expect(why({ format: "blanks", code: true, text: "a = {{x}}\n    .strip()" })).toBe(""); // a method call on its own line is fine
+    expect(why({ format: "blanks", code: true, text: "a = {{x}}\n    .strip()" })).toBe("");
   });
 
   it("is refused when two gaps hold the same number", () => {

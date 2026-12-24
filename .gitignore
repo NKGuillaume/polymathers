@@ -11,5 +11,5 @@ playwright-report
 *.tsbuildinfo
 .impeccable/hook.cache.json
 
-# knowledge graph of this repo, rebuilt with /graphify
 graphify-out/
+__pycache__/

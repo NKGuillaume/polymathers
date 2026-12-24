@@ -29,7 +29,7 @@ describe("splitBook", () => {
     ]);
     expect(parts[0].markdown).toMatch(/^## Introduction \{#introduction\}\n<!-- locator: Ch 1 §1\.1\.1 -->$/m);
     expect(parts[0].markdown).toMatch(/^## Motivating Questions \{#motivating-questions\}\n<!-- locator: Ch 1 §1\.1 -->$/m);
-    for (const p of parts) expect(p.markdown.startsWith("## ")).toBe(true); // no text before the first section
+    for (const p of parts) expect(p.markdown.startsWith("## ")).toBe(true);
   });
 
   it("keeps a figure's alt, with an absolute image URL", () => {
@@ -63,7 +63,6 @@ describe("splitBook", () => {
     expect(lead).toBeGreaterThan(example);
     expect(md.indexOf("We make the assumptions that", lead)).toBeGreaterThan(lead);
 
-    // the rendered book shows no Activity or Exercise knowls (their answers are in its appendix), so this is synthetic PreTeXt markup
     const [p] = splitBook(
       `<section class="section"><h1><span class="codenumber">2.1</span> <span class="title">T</span></h1>
        <section class="subsection"><h2><span class="codenumber">2.1.1</span> <span class="title">Practice</span></h2>

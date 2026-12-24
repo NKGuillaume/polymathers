@@ -9,6 +9,7 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import type { Level } from "@/lib/content/schema";
 import { explanationLevel, type ConceptState } from "@/lib/pks/level";
+import { findIdeas, termCards, termsIn } from "@/lib/ideas";
 import { visibleLesson } from "@/lib/lesson";
 import { serverClient } from "@/lib/supabase/server";
 
@@ -26,7 +27,7 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
   const found = await visibleLesson(supabase, user.id, slug);
   if (!found) notFound();
   const { lesson, pathway } = found;
-  const [sourceRes, countRes, progressRes, stateRes, enrolRes] = await Promise.all([
+  const [sourceRes, countRes, progressRes, stateRes, enrolRes, ideas] = await Promise.all([
     pathway.source_id
       ? learn.from("sources").select("title, authors, license, url, attribution").eq("id", pathway.source_id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
@@ -34,6 +35,7 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
     learn.from("lesson_progress").select("section_reached, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
     learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id),
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", pathway.id).maybeSingle(),
+    findIdeas(supabase, termsIn(lesson.sections)),
   ]);
   if (enrolRes.error) throw new Error(`enrolment lookup failed: ${enrolRes.error.message}`);
   const enrolled = !!enrolRes.data;
@@ -41,7 +43,7 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
   if (countRes.error) throw new Error(`lesson count failed: ${countRes.error.message}`);
   if (progressRes.error) throw new Error(`progress lookup failed: ${progressRes.error.message}`);
   if (stateRes.error) throw new Error(`mastery lookup failed: ${stateRes.error.message}`);
-  const sections = lesson.sections.filter((x) => !x.short); // short versions belong to the step-by-step lesson
+  const sections = lesson.sections.filter((x) => !x.short);
   if (!sections.length) throw new Error("lesson has no sections");
   const source = sourceRes.data as Source | null;
   const finished = !!progressRes.data?.completed_at;
@@ -49,7 +51,6 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
     stateRes.data.map((s) => [(s.concepts as unknown as { slug: string }).slug, explanationLevel(s as unknown as ConceptState)]),
   );
 
-  // the book's number for the lesson ("Ch 1 §1.7" gives 1.7), else its position in the pathway
   const number = /§(\d+\.\d+)/.exec(sections[0].locator)?.[1] ?? String(lesson.position);
 
   return (
@@ -58,7 +59,6 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
       title={lesson.title}
       number={number}
       meta={`${pathway.title}, lesson ${lesson.position} of ${countRes.count ?? lesson.position}`}
-      // the step-by-step lesson sends a learner who has not started the pathway back here
       backHref={enrolled ? `/lesson/${lesson.slug}` : `/pathways/${pathway.slug}`}
       backLabel={enrolled ? "Back to the lesson" : "Back to the pathway"}
       objectives={lesson.objectives ?? []}
@@ -71,7 +71,7 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
           {source.authors?.length ? `, by ${source.authors.join(", ")}` : ""}
         </p>
       )}
-      <Reading sections={sections} levels={levels} />
+      <Reading sections={sections} levels={levels} terms={termCards(ideas, lesson.slug)} />
       <div className="mt-12 border-t-2 border-text pt-6">
         {enrolled ? <Link href={`/lesson/${lesson.slug}`} className={`${BUTTON} ${PRIMARY}`}>
           {finished ? "Do the lesson again" : "Do the lesson step by step"}

@@ -22,7 +22,7 @@ vi.mock("@supabase/ssr", () => ({
     return {
       auth: {
         getUser: async () => {
-          opts.cookies.setAll([{ name: "sb-refreshed", value: "v", options: {} }], { "Cache-Control": "private, no-store" }); // simulates a token refresh
+          opts.cookies.setAll([{ name: "sb-refreshed", value: "v", options: {} }], { "Cache-Control": "private, no-store" });
           return { data: { user: m.user } };
         },
         exchangeCodeForSession: m.exchange,
@@ -87,7 +87,7 @@ describe("open access on /api/profile", () => {
   it("any signed-in account reaches setup, even with sign-up switched off", async () => {
     m.signupsOpen = false;
     m.user = { id: "u1", email: "made-in-another-app@example.test" };
-    m.ts = false; // stop at the human check: 400 means there was no account gate before it
+    m.ts = false;
     const res = await profile(req("/api/profile", { timezone: "UTC" }));
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: "Human check failed. Try again." });

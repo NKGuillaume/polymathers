@@ -21,7 +21,6 @@ const axe = async (page: Page) => {
     expect(violations).toEqual([]);
   }
 };
-/** A real finger: the browser itself decides whether it scrolls or drags. */
 async function touch(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
   const cdp = await page.context().newCDPSession(page);
   const send = (type: "touchStart" | "touchMove" | "touchEnd", p?: { x: number; y: number }) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: p ? [p] : [] });
@@ -33,7 +32,7 @@ async function touch(page: Page, from: { x: number; y: number }, to: { x: number
 
 test("endless practice: answer, move on, swipe past, never run out, and leave no trace", async ({ page }) => {
   test.setTimeout(120_000);
-  const gus = await userId("gus"); // its own learner
+  const gus = await userId("gus");
   await cleanupLearner(gus);
   try {
     await signIn(page, "gus");
@@ -49,14 +48,13 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
     const feed = page.getByRole("feed");
     const cards = feed.getByRole("article");
     const at = (i: number) => expect.poll(async () => Math.abs(Math.round((await cards.nth(i).boundingBox())!.y - (await feed.boundingBox())!.y))).toBe(0);
-    await expect(cards).toHaveCount(5); // 4 tasks, then a new round
-    await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0); // the feed has the whole phone
+    await expect(cards).toHaveCount(5);
+    await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);
     const sent = await page.content();
-    expect(sent).not.toMatch(RECALL); // the recall is not finished
+    expect(sent).not.toMatch(RECALL);
     expect(sent).not.toMatch(/An ordered list of numbers|2 plus 2 is 4|The running total grows|A series adds the terms|answer_key|reference_answer/);
     await axe(page);
 
-    // answered in place; the next one by keyboard
     const first = cards.first();
     await expect(first.getByRole("link", { name: "Sums" })).toHaveAttribute("href", "/lesson/sums/read");
     await solve(first);
@@ -68,19 +66,16 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
     await at(1);
     await expect(cards.nth(1)).toBeFocused();
 
-    // an unanswered one can be swiped past
     await touch(page, { x: 370, y: 600 }, { x: 370, y: 200 });
     await at(2);
 
-    // one notch of a mouse wheel is enough, either way
     await feed.hover();
     await page.mouse.wheel(0, 100);
     await at(3);
-    await page.waitForTimeout(200); // a pause: the next notch is a new spin
+    await page.waitForTimeout(200);
     await page.mouse.wheel(0, -100);
     await at(2);
 
-    // a piece under the finger is dragged, and the feed stays where it is
     const gaps = cards.filter({ hasText: "Say what a sequence is" }).filter({ has: page.getByRole("button", { name: "Check", exact: true }) }).first();
     await gaps.evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
     const before = await feed.evaluate((e) => e.scrollTop);
@@ -92,7 +87,6 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
     await expect(gaps.getByRole("button", { name: "Gap 2: order" })).toBeVisible();
     expect(await feed.evaluate((e) => e.scrollTop)).toBe(before);
 
-    // more arrive before the end; a failed fetch says so and can be retried
     await page.route("**/practice", (r) => (r.request().method() === "POST" ? r.abort() : r.continue()));
     await feed.evaluate((e) => e.scrollTo({ top: e.scrollHeight, behavior: "instant" }));
     await expect.poll(async () => (await cards.count()) > 5).toBe(true);
@@ -102,7 +96,7 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
     }
     await expect(page.getByText("Couldn't load more questions.")).toBeVisible();
     await page.unroute("**/practice");
-    const had = (await cards.count()) - 1; // the notice is the last one
+    const had = (await cards.count()) - 1;
     await page.getByRole("button", { name: "Retry" }).click();
     await expect(cards.nth(had + 4)).toBeAttached();
     await at(had);
@@ -112,7 +106,6 @@ test("endless practice: answer, move on, swipe past, never run out, and leave no
 
     for (const t of ["attempts", "assessments", "concept_state"]) expect((await learn().from(t).select("user_id").eq("user_id", gus).throwOnError()).data, t).toEqual([]);
 
-    // once the recall is finished its questions join in: 5 of 6 are drawn, so at least one shows
     await learn().from("lesson_progress").update({ completed_at: new Date().toISOString() }).eq("user_id", gus).throwOnError();
     await page.reload();
     await expect(cards.filter({ hasText: RECALL }).first()).toBeAttached();

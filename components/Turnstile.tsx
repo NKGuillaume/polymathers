@@ -16,10 +16,6 @@ declare global {
 
 export type TurnstileHandle = { reset(): void };
 
-/**
- * Cloudflare Turnstile, rendered once per mount. `onToken` must be stable (a state setter); it gets "" when the token
- * expires or the check errors. Tokens are single-use: call `reset()` after every submit the server rejected.
- */
 export function Turnstile({ onToken, ref }: { onToken: (token: string) => void; ref?: Ref<TurnstileHandle> }) {
   const box = useRef<HTMLDivElement>(null);
   const id = useRef<string | undefined>(undefined);

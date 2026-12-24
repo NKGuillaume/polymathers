@@ -8,7 +8,6 @@ insert into auth.users (id, instance_id, email) values
 insert into learn.profiles (user_id, username) values
   ('00000000-0000-0000-0000-00000000000a', 'pgtap_ada'),
   ('00000000-0000-0000-0000-00000000000b', 'pgtap_bob');
--- pgtap- slugs and pgtap_ usernames: e2e and published content live in the same local DB
 insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a1', 'pgtap-s', 'S');
 insert into learn.pathways (id, subject_id, slug, title) values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', 'pgtap-p', 'P');
 insert into learn.pathways (id, subject_id, slug, kind, title, owner_id) values
@@ -55,7 +54,6 @@ select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
 select throws_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('pgtap-x1','X','cc-by-nd',true)$$, '23514');
 select lives_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('pgtap-x2','X','cc-by-nc-sa',true)$$);
 select throws_ok($$update learn.profiles set username = 'PGTAP_ADA' where user_id = '00000000-0000-0000-0000-00000000000b'$$, '23505');
--- performance advisor checks: auth.uid() evaluated once per query, and every foreign key has a covering index
 select is((select count(*) from pg_policies where schemaname = 'learn'
             and regexp_replace(qual, 'select auth\.uid\(\)', '', 'gi') ~ 'auth\.uid\(\)'), 0::bigint, 'RLS policies wrap auth.uid() in a select');
 select is((select count(*) from pg_constraint c join pg_namespace n on n.oid = c.connamespace

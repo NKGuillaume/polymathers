@@ -6,10 +6,8 @@ import { Turnstile } from "@/components/Turnstile";
 import { useHumanSubmit } from "@/components/useHumanSubmit";
 import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
 
-/** Finishes setup: username (if missing), the browser's time zone and the human check, in one POST to /api/profile. */
 export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
   const { token, setToken, busy, error, taken, human, submit } = useHumanSubmit();
-  // 400 human check / time zone / username format, 409 username taken, 429 too soon or rate limit
   const onSubmit = submit(
     "/api/profile",
     (f) => ({ username: needUsername ? f.get("username") : undefined, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }),

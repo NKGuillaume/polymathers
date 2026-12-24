@@ -2,18 +2,16 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { localDb } from "../tests/integration/db";
 
 let db: ReturnType<typeof localDb> | undefined;
-export const learn = () => (db ??= localDb()).schema("learn"); // one client: localDb() asks the CLI for keys each time
+export const learn = () => (db ??= localDb()).schema("learn");
 
 export const userId = async (username: string) =>
   (await learn().from("profiles").select("user_id").eq("username", username).single().throwOnError()).data!.user_id as string;
 
-/** Deletes a learner's rows on fixture lessons: left behind, they would block publishing content/ again (orphan check). */
 export async function cleanupLearner(uid: string) {
   for (const t of ["attempts", "assessments", "concept_state", "lesson_progress", "enrollments"])
     await learn().from(t).delete().eq("user_id", uid).throwOnError();
 }
 
-/** Answers an open recall or review to its end: the right option or number, and any text for a written answer. */
 export async function finishRecall(page: Page, right: { choice: RegExp; number: string }) {
   const check = page.getByRole("button", { name: "Check", exact: true });
   const onward = page.getByRole("button", { name: /^(Next question|See your result)$/ });
@@ -31,7 +29,6 @@ export async function finishRecall(page: Page, right: { choice: RegExp; number: 
   throw new Error("the recall never ended");
 }
 
-/** Works through the fixture lesson "sums" to its recap, answering every task correctly with clicks alone. */
 export async function finishLesson(page: Page, onScreen = async () => {}) {
   const go = page.getByRole("button", { name: "Continue", exact: true });
   const check = page.getByRole("button", { name: "Check", exact: true });

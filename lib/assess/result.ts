@@ -4,7 +4,6 @@ import type { ConceptRow } from "@/components/assess/screens";
 import type { Section } from "@/lib/content/schema";
 import type { Assessment } from "./session";
 
-/** The concepts a finished session covered, gaps first, each linked to the lesson section that teaches it. */
 export async function resultRows(db: SupabaseClient, a: Assessment): Promise<ConceptRow[]> {
   const status = a.outcome?.concepts ?? {};
   const ids = Object.keys(status);
@@ -19,7 +18,6 @@ export async function resultRows(db: SupabaseClient, a: Assessment): Promise<Con
   const rank = { gap: 0, unknown: 1, secure: 2 };
   return concepts.data
     .map((c) => {
-      // the lesson that introduces it is the first one that lists it
       const l = taught.filter((t) => t.concept === c.id).sort((x, y) => x.position - y.position)[0];
       const section = l?.sections?.find((s) => s.concept === c.slug);
       return { id: c.id, name: c.name, definition: c.definition, status: status[c.id], href: l ? `/lesson/${l.slug}/read${section && !section.short ? `#s-${section.key}` : ""}` : null };

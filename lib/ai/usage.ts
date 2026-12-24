@@ -37,7 +37,6 @@ export async function takeAiCall(userId: string, kind: Kind): Promise<AiGate> {
   return data as AiGate;
 }
 
-/** Records spend. `settles` names the kind whose takeAiCall reservation this call releases (once per taken slot). */
 export async function recordSpend(userId: string, usage: Usage, settles?: Kind): Promise<void> {
   assertUser(userId);
   const ok = (n: number) => Number.isFinite(n) && n >= 0;

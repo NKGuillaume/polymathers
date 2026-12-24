@@ -22,3 +22,13 @@ export const PlateWall = ({ className = "" }: { className?: string }) => (
     ))}
   </div>
 );
+
+export const PlateArc = () => (
+  <div aria-hidden="true" className="overflow-hidden bg-linear-to-b from-rail from-60% to-ground to-60% px-4 pt-4 pb-2 md:px-0 md:pt-8">
+    <div className="mx-auto grid max-w-[1360px] grid-cols-4 max-md:[&>:nth-child(n+5)]:hidden items-start gap-2 md:-mx-6 md:grid-cols-7 md:gap-4 xl:mx-auto">
+      {WALL.slice(0, 7).map(([slug, subject], i) => (
+        <Plate key={slug} slug={slug} subject={subject} done={(i % 3) + 1} total={3} showNewStrip className="arc-plate aspect-[4/3] md:aspect-[4/5]" />
+      ))}
+    </div>
+  </div>
+);

@@ -1,46 +1,46 @@
 @import "tailwindcss";
 
-/*
-  Polymathers tokens, direction C "Specimen". DESIGN.md is the source of truth; keep the two in step.
-  Theme: the OS setting by default (color-scheme: light dark), overridden by <html data-theme="light|dark">.
-  Each colour is written once with light-dark(light value, dark value).
-*/
 :root {
   color-scheme: light dark;
 
-  /* colour: neutrals */
-  --ground: light-dark(#ebece9, #1b1d20);
-  --surface-light: #f7f7f5; /* also the ground of book figures in both themes */
-  --surface: light-dark(var(--surface-light), #222528);
-  --surface-2: light-dark(#e0e1dd, #2b2e32);
-  --text: light-dark(#1a1b1e, #ecedee);
-  --text-2: light-dark(#51555b, #a3a7ad);
-  --field: light-dark(#7a7e85, #73787f);
-  --line: light-dark(#d3d5d1, #34383d);
-  --grid: light-dark(rgb(26 27 30 / 0.06), rgb(236 237 238 / 0.05));
-  --grid-major: light-dark(rgb(26 27 30 / 0.11), rgb(236 237 238 / 0.09));
+  --ground: light-dark(#eaf3ec, #0c1c16);
+  --surface-light: #fdfefc;
+  --surface: light-dark(var(--surface-light), #14291f);
+  --surface-2: light-dark(#d5e6da, #1e392c);
+  --text: light-dark(#0c2a1f, #e7f3ec);
+  --text-2: light-dark(#3d574b, #a2baac);
+  --field: light-dark(#5f796d, #718f80);
+  --line: light-dark(#c3d7ca, #284637);
 
-  /* colour: the one accent (the yellow plane) */
-  --accent: #ffd21f;
-  --on-accent: light-dark(#1a1b1e, #1b1d20);
-  --accent-edge: light-dark(#1a1b1e, #ffd21f); /* yellow fails as a mark on the light ground (1.22:1): ink edge */
-  --focus: light-dark(#1a1b1e, #ffd21f);
-  --selection: light-dark(rgb(255 210 31 / 0.5), rgb(255 210 31 / 0.3));
+  --accent: #ff9db0;
+  --accent-strong: light-dark(#ff839b, #ffb6c4);
+  --accent-soft: light-dark(#ffe3e8, #43272f);
+  --on-accent: #0c2a1f;
+  --accent-edge: light-dark(#0c2a1f, #ff9db0);
+  --focus: light-dark(#0c2a1f, #ff9db0);
+  --selection: light-dark(rgb(255 157 176 / 0.5), rgb(255 157 176 / 0.3));
 
-  /* states: errors and success stay in ink (no red, no green); see DESIGN.md "States: error and success" */
-  --field-error-border: var(--text);
+  --rail: light-dark(#0f3d2d, #12382a);
+  --on-rail: #e8f5ec;
+  --rail-2: #aecdbb;
 
-  /* colour: subjects (max 8), always shown with the subject name */
-  --subject-mathematics: light-dark(#2347c7, #7f9cff);
-  --subject-physics: light-dark(#0a7458, #46c79b);
-  --subject-philosophy: light-dark(#772ead, #c08cf0);
-  --subject-psychology: light-dark(#bf1859, #ff7aa8);
-  --subject-software-engineering: light-dark(#5a6618, #b6c46b);
-  --subject-business: light-dark(#9a5800, #f0a24a);
-  --subject-computer-science: light-dark(#006a8a, #4fc3e6);
-  --subject-artificial-intelligence: light-dark(#c02c1e, #ff8270);
+  --good: light-dark(#0a6242, #7bdcab);
+  --good-soft: light-dark(#cbecd7, #17402e);
+  --wrong: light-dark(#7f4300, #ffc584);
+  --wrong-soft: light-dark(#ffe7c7, #3e2d18);
 
-  /* space: one scale, 4px steps (Tailwind 1 2 3 4 6 8 12 16) */
+  --field-error-border: var(--wrong);
+
+  --subject-mathematics: light-dark(#3a4ad6, #5f9dff);
+  --subject-physics: light-dark(#00684f, #45b98a);
+  --subject-philosophy: light-dark(#5f2a96, #c097ff);
+  --subject-psychology: light-dark(#a8207f, #f268c2);
+  --subject-software-engineering: light-dark(#666200, #bccb69);
+  --subject-interview-preparation: light-dark(#3c4650, #cfd6da);
+  --subject-business: light-dark(#945500, #dbaa11);
+  --subject-computer-science: light-dark(#046c93, #69e0fc);
+  --subject-artificial-intelligence: light-dark(#a3200f, #ff7440);
+
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -50,14 +50,11 @@
   --s7: 48px;
   --s8: 64px;
 
-  /* shape: one radius. Marks under 40px are square (no radius), like the numeral's cells */
-  --corner: 8px;
+  --corner: 12px;
 
-  /* motion */
   --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
   --duration: 160ms;
 
-  /* reading */
   --measure: 66ch;
 }
 
@@ -70,11 +67,10 @@
 }
 
 @theme inline {
-  /* reset Tailwind's defaults so only Polymathers tokens exist */
   --color-*: initial;
   --text-*: initial;
   --radius-*: initial;
-  --font-serif: initial; /* one family: no serif or mono voice */
+  --font-serif: initial;
   --font-mono: initial;
 
   --color-ground: var(--ground);
@@ -85,9 +81,16 @@
   --color-field: var(--field);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-accent-edge: var(--accent-edge);
   --color-focus: var(--focus);
+  --color-rail: var(--rail);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
   --color-field-error: var(--field-error-border);
 
   --font-sans: var(--font-schibsted), Arial, sans-serif;
@@ -97,7 +100,6 @@
 
   --radius-ui: var(--corner);
 
-  /* type scale: size, line height, weight, tracking */
   --text-label: 0.875rem;
   --text-label--line-height: 1.4;
   --text-small: 0.9375rem;
@@ -115,7 +117,7 @@
   --text-lesson-title-sm--line-height: 1.15;
   --text-lesson-title-sm--font-weight: 800;
   --text-lesson-title-sm--letter-spacing: -0.02em;
-  --text-heading: 1.5rem;
+  --text-heading: 1.625rem;
   --text-heading--line-height: 1.2;
   --text-heading--font-weight: 800;
   --text-heading--letter-spacing: -0.015em;
@@ -127,12 +129,12 @@
   --text-display-sm--line-height: 1;
   --text-display-sm--font-weight: 900;
   --text-display-sm--letter-spacing: -0.03em;
-  --text-display: 2.75rem;
+  --text-display: 3.25rem;
   --text-display--line-height: 1;
   --text-display--font-weight: 900;
   --text-display--letter-spacing: -0.03em;
-  --text-poster: 3.75rem;
-  --text-poster--line-height: 0.95;
+  --text-poster: clamp(min(3.25rem, 13.3vw), 7.6vw, 6rem);
+  --text-poster--line-height: 0.9;
   --text-poster--font-weight: 900;
   --text-poster--letter-spacing: -0.035em;
   --text-say-sm: 1.4375rem;
@@ -152,7 +154,6 @@
       transform: scale(0.3);
     }
   }
-  /* what came back on an answer rises into place */
   @keyframes verdict {
     from {
       opacity: 0;
@@ -161,27 +162,60 @@
   }
 }
 
-/* the construction grid: frame and headers only, never behind reading text */
-@utility construction-grid {
-  background-color: var(--ground);
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
-  background-position: -1px -1px;
-}
-
 @layer components {
   .plate {
-    background: color-mix(in oklab, var(--subject) 15%, var(--ground));
+    background: color-mix(in oklab, var(--subject) 15%, var(--surface));
     color: var(--subject);
   }
   .plate-ink {
     background: var(--subject);
-    color: var(--ground);
+    color: var(--surface);
     clip-path: inset(0 var(--left) 0 0);
+  }
+  .arc-plate {
+    animation: rise 700ms calc(var(--i, 0) * 60ms) var(--ease) backwards;
+  }
+  .arc-plate:nth-child(2) { --i: 1; }
+  .arc-plate:nth-child(3) { --i: 2; }
+  .arc-plate:nth-child(4) { --i: 3; }
+  .arc-plate:nth-child(5) { --i: 4; }
+  .arc-plate:nth-child(6) { --i: 5; }
+  .arc-plate:nth-child(7) { --i: 6; }
+  .arc-plate > .plate-ink {
+    animation-delay: calc(500ms + var(--i, 0) * 90ms);
+  }
+  @media (min-width: 768px) {
+    .arc-plate:nth-child(1), .arc-plate:nth-child(7) { margin-top: 72px; rotate: -7deg; }
+    .arc-plate:nth-child(2), .arc-plate:nth-child(6) { margin-top: 30px; rotate: -4deg; }
+    .arc-plate:nth-child(3), .arc-plate:nth-child(5) { margin-top: 7px; rotate: -2deg; }
+    .arc-plate:nth-child(5) { rotate: 2deg; }
+    .arc-plate:nth-child(6) { rotate: 4deg; }
+    .arc-plate:nth-child(7) { rotate: 7deg; }
+  }
+  .shell {
+    --ground: var(--rail);
+    --surface-2: rgb(255 255 255 / 0.1);
+    --text: var(--on-rail);
+    --text-2: var(--rail-2);
+    --field: #82a894;
+    --line: rgb(255 255 255 / 0.16);
+    --accent-edge: var(--accent);
+    --focus: var(--accent);
+    background: var(--rail);
+    color: var(--on-rail);
+  }
+  @media (min-width: 768px) {
+    .figure {
+      --ground: var(--surface);
+      padding: var(--s5);
+      border-radius: var(--corner);
+      background: var(--surface);
+    }
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(48px);
   }
 }
 @keyframes ink {
@@ -199,14 +233,13 @@
     line-height: 1.5;
     accent-color: var(--accent);
     scrollbar-color: var(--field) transparent;
-    -webkit-tap-highlight-color: transparent; /* every control has its own pressed state */
+    -webkit-tap-highlight-color: transparent;
   }
 
   :is(a, button, label, summary) {
     touch-action: manipulation;
   }
 
-  /* in the base layer: a yellow or ink fill keeps its colour under the press */
   :is(a, summary):active {
     background-color: var(--surface-2);
   }
@@ -220,7 +253,6 @@
     color: inherit;
   }
 
-  /* the clear button of a search field is blue by default */
   ::-webkit-search-cancel-button {
     filter: grayscale(1);
   }
@@ -241,26 +273,92 @@
     text-decoration-thickness: 1.5px;
   }
 
-  /* counts, dates and times line up; short section numbers (1.1.2) stay proportional */
   time,
   data {
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* the control that was pressed dims while the next page loads (components/ui/Pending.tsx) */
 :is(a, button):has(> [data-pending]) {
   opacity: 0.55;
   cursor: progress;
 }
 
-/* a field with an error: 2px ink border, message linked with aria-describedby.
-   Unlayered on purpose so a border utility on the field can't hide the error. */
 :is(input, textarea, select)[aria-invalid="true"] {
   border: 2px solid var(--field-error-border);
 }
 
-/* a lesson screen arrives from the side the learner is heading to; its bottom bar stays still */
+.code-line {
+  display: block;
+  padding-left: calc(var(--in) * var(--step) + 2ch);
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  --step: 0.5ch;
+}
+@media (min-width: 768px) {
+  .code-line {
+    --step: 1ch;
+  }
+}
+
+.dial {
+  appearance: none;
+  height: 44px;
+  background: linear-gradient(var(--field), var(--field)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.dial::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--accent-edge);
+  border-radius: 50%;
+  background: var(--accent);
+}
+.dial::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--accent-edge);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.term {
+  padding-block: 10px;
+  cursor: help;
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 0.24em;
+}
+.term-card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(320px, calc(100vw - 24px));
+  padding: var(--s3) var(--s4);
+  border: 1.5px solid var(--field);
+  border-radius: var(--corner);
+  background: var(--surface);
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.5);
+  color: var(--text);
+  font-size: var(--text-ui);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  transition: opacity 140ms var(--ease), transform 140ms var(--ease);
+}
+.term-card .reading {
+  font-size: inherit;
+  line-height: inherit;
+}
+@starting-style {
+  .term-card:popover-open {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 @keyframes screen {
   from {
     opacity: 0;
@@ -274,7 +372,6 @@
   --from: -16px;
 }
 
-/* lesson reading: markdown on the plain surface, 18px at 1.6 (DESIGN.md Typography, Maths) */
 @layer components {
   .reading {
     font-size: var(--text-read);
@@ -298,7 +395,6 @@
     background: var(--surface-2);
     font-size: var(--text-ui);
   }
-  /* an argument or example set apart from the text around it */
   .reading :where(blockquote) {
     margin-block: 0 1em;
     padding: var(--s3) var(--s4);
@@ -312,7 +408,6 @@
     list-style: disc;
     padding-left: 1.5em;
   }
-  /* browsers give list numbers tabular figures, which push the full stop away: "1 ." */
   .reading li::marker {
     font-variant-numeric: normal;
   }
@@ -329,7 +424,6 @@
   .reading :where(img) {
     max-width: 100%;
     height: auto;
-    /* book figures are transparent with black ink: in dark mode they need the light surface behind them */
     background: light-dark(transparent, var(--surface-light));
     padding: var(--s2);
     border-radius: var(--corner);
@@ -343,7 +437,6 @@
     padding: var(--s1) var(--s2);
     text-align: left;
   }
-  /* display maths scrolls inside its region; a soft edge shows when it continues */
   .math-region {
     overflow-x: auto;
     overflow-y: hidden;
@@ -358,12 +451,11 @@
   }
 }
 
-/* KaTeX sizes: unlayered so they win over katex.min.css (also unlayered, loaded later) by specificity */
 .reading .katex {
   font-size: 1.05em;
 }
 .reading .katex-display > .katex {
-  font-size: 1.1em; /* about 1.15em of the body, with the inline 1.05 */
+  font-size: 1.1em;
 }
 .math-region .katex-display {
   margin: 0;

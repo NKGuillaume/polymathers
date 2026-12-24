@@ -2,10 +2,6 @@ import "server-only";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import type { NextRequest, NextResponse } from "next/server";
 
-/**
- * SSR client for route handlers: reads the request's cookies, collects writes (and the no-store cache headers
- * that must accompany them). Wrap EVERY response, errors included, in `withCookies` so a refreshed session is never dropped.
- */
 export function routeClient(req: NextRequest) {
   const pending: { name: string; value: string; options: CookieOptions }[] = [];
   const headers: Record<string, string> = {};

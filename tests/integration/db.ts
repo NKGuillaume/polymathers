@@ -1,7 +1,6 @@
 import { execSync } from "node:child_process";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// Env vars win; otherwise ask the local stack. Fails loudly if it is down (never skips).
 export function localDb(): SupabaseClient {
   let url = process.env.SUPABASE_URL;
   let key = process.env.SUPABASE_SERVICE_ROLE_KEY;

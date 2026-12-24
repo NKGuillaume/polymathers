@@ -6,7 +6,6 @@ const words = (b: string) => b.split(/\s+/).length;
 
 export const isShortPlainText = (markdown: string, max = CARD_WORDS) => words(markdown) <= max && !/```|\$\$|^\s*([-*|>#]|\d+\.)\s/m.test(markdown);
 
-/** Cuts lesson text into small cards. Code, lists, tables and maths stay whole, on the card of the text that leads into them. */
 export function splitCards(markdown: string): string[] {
   const blocks: string[] = [];
   let cur: string[] = [];
@@ -28,11 +27,15 @@ export function splitCards(markdown: string): string[] {
   const cards: string[] = [];
   for (const b of blocks) {
     const last = cards.at(-1);
-    // the line after a code block usually explains it, so it gets more room
     if (last !== undefined && (!plain(b) || last.endsWith(":") || words(last) + words(b) <= (code(last) ? 90 : CARD_WORDS))) cards[cards.length - 1] = `${last}\n\n${b}`;
     else cards.push(b);
   }
   return cards;
+}
+
+function joinShortEnd(cards: string[]): string[] {
+  const [prev, end] = cards.slice(-2);
+  return end && words(end) <= 18 && words(prev) + words(end) <= 90 ? [...cards.slice(0, -2), `${prev}\n\n${end}`] : cards;
 }
 
 export type Step =
@@ -40,22 +43,26 @@ export type Step =
   | { kind: "figure"; section: string; title: string; locator: string; figure: Figure; lead?: string }
   | { kind: "task"; section: string; slug: string };
 
-/** The lesson as a run of screens: each idea in small cards, then its figures, then its tasks. */
 export function lessonSteps(sections: Section[], levels: Record<string, Level>, tasks: { slug: string; concept: string }[]): Step[] {
-  // sections without levels or a short version (sources, the book's full text) belong to the reading page
   const stepped = sections.filter((s) => s.levels || s.short);
   const left = [...tasks];
   const steps = (stepped.length ? stepped : sections).flatMap((s): Step[] => {
     const level = levels[s.concept ?? ""] ?? "intermediate";
     const text = level === "intermediate" ? s.markdown : (s.levels?.[level] ?? s.markdown);
+    const opening = level === "intermediate" && s.levels?.beginner ? joinShortEnd(splitCards(s.levels.beginner)) : [];
     const own = left.filter((t) => t.concept === s.concept);
     own.forEach((t) => left.splice(left.indexOf(t), 1));
+    const early = opening.length && own.length > 2 ? own.splice(0, 1) : [];
     const cards = splitCards(text);
     const lead = s.figures?.length && !cards.at(-1)?.includes("```") && words(cards.at(-1) ?? "") <= CARD_WORDS ? cards.pop() : undefined;
+    const card = (markdown: string): Step => ({ kind: "card", section: s.key, title: s.title, locator: s.locator, markdown });
+    const task = (t: { slug: string }): Step => ({ kind: "task", section: s.key, slug: t.slug });
     return [
-      ...cards.map((markdown): Step => ({ kind: "card", section: s.key, title: s.title, locator: s.locator, markdown })),
+      ...opening.map(card),
+      ...early.map(task),
+      ...joinShortEnd(cards).map(card),
       ...(s.figures ?? []).map((figure, i): Step => ({ kind: "figure", section: s.key, title: s.title, locator: s.locator, figure, lead: i ? undefined : lead })),
-      ...own.map((t): Step => ({ kind: "task", section: s.key, slug: t.slug })),
+      ...own.map(task),
     ];
   });
   const end = steps.at(-1)?.section ?? "";

@@ -14,12 +14,12 @@ describe("practice picker", () => {
         got.push(...batch.picked.map((q) => q.slug));
       }
       for (const round of [got.slice(0, 7), got.slice(7, 14), got.slice(14, 21)]) expect(new Set(round).size).toBe(7);
-      expect(got[7]).not.toBe(got[6]); // not the same question on both sides of the reshuffle
+      expect(got[7]).not.toBe(got[6]);
     }
   });
   it("never asks one concept twice in a row in a round where that can be avoided", () => {
     for (let run = 0; run < 200; run++) {
-      const got = pick(pool, [], 7).picked.map((q) => q.concept_id); // 4 of 7 are "a": only a?a?a?a works
+      const got = pick(pool, [], 7).picked.map((q) => q.concept_id);
       for (let i = 1; i < got.length; i++) expect(got[i]).not.toBe(got[i - 1]);
     }
   });

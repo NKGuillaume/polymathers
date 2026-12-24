@@ -1,7 +1,6 @@
 import "server-only";
 import { serverEnv } from "@/lib/env";
 
-/** Cloudflare Turnstile siteverify. Fails closed: any error or timeout is a failure. remoteip is deliberately not sent (privacy). */
 export async function verifyTurnstile(token: string): Promise<boolean> {
   if (!token) return false;
   try {

@@ -28,6 +28,8 @@ const DRAWN: Record<string, React.ReactNode> = {
   "philosophy-of-software-design": <><path d="M25.5 25.5h38v76h-38zM81.5 25.5h56v22h-56z" /><Bars of={[[24, 20, 41, 9], [80, 20, 59, 9]]} /></>,
   "pragmatic-programmer": <><path d="M41.5 17.5h78v86h-78zM80.5 17v87M41 60.5h79M100 82l-8-22M100 82l20-8M100 82l-19 6M100 82l8 22" /><path d="M43 19h36v40H43z" {...SOLID} /></>,
   "system-design": <><path d="M80 30v14M36 60V46h88v14M80 44v16M36 76v14h88V76M80 76v26" /><Cell x={71} y={12} s={18} /><Cell x={27} y={58} s={18} on={false} /><Cell x={71} y={58} s={18} on={false} /><Cell x={115} y={58} s={18} on={false} /><Bars of={[[56, 98, 48, 12]]} /></>,
+  "cracking-the-coding-interview": <><path d="M52 26 20 60l32 34M108 26l32 34-32 34" strokeWidth="6" /><circle cx="80" cy="50" r="13" {...SOLID} /><path d="M75 56h10l6 34H69z" {...SOLID} /></>,
+  "behavioral-interview-preparation": <><path d="M20.5 20.5h76v46h-44l-16 15v-15h-16z" /><Bars of={[[34, 34, 48, 6], [34, 48, 32, 6]]} /><path d="M108 46h32v40h-14v14l-15-14H70V74h38z" {...SOLID} /></>,
   "system-design-interview": <><path d="M17.5 21.5h84v64h-84zM36 54h46M44 85 34 106M76 85l10 21" /><Cell x={26} y={45} s={18} /><Cell x={74} y={45} s={18} on={false} /><circle cx="122" cy="82" r="20" /><path d="M122 70v12l9 6" /></>,
 };
 DRAWN.review = <><path d="M20 20v82h122" /><path d="M22 28C28 62 38 76 52 82V28C64 56 80 64 98 66V28C110 40 126 44 142 46" strokeWidth="5" /><Dots r={7} at={[[52, 28], [98, 28]]} /></>;
@@ -40,7 +42,7 @@ export function Plate({ slug, subject, done = 0, total = 1, showNewStrip = false
     </svg>
   );
   return (
-    <span aria-hidden="true" className={`plate relative block overflow-hidden rounded-ui ${className}`} style={{ "--subject": `var(--subject-${subject}, var(--text))` } as React.CSSProperties}>
+    <span aria-hidden="true" className={`plate relative block overflow-hidden rounded-ui ${className}`} style={{ "--subject": `var(--subject-${subject}, var(--good))` } as React.CSSProperties}>
       {art}
       {done > 0 && (
         <span className={`plate-ink absolute inset-0 ${showNewStrip ? "animate-ink" : ""}`} style={{ "--left": `${100 - (100 * done) / total}%`, "--was": `${100 - (100 * (done - 1)) / total}%` } as React.CSSProperties}>

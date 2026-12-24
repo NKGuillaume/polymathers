@@ -1,5 +1,3 @@
-// Draws figures in a real browser, light and dark, at phone width, and looks for text that overflows or collides.
-// npx tsx scripts/authoring/figures.cts <figures.yaml ...> --out <dir>     writes <dir>/<file>-<n>.png contact sheets
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
@@ -30,30 +28,35 @@ async function main() {
     for (const [slug, raw] of all.flatMap(([k, v]) => (Array.isArray(v) ? v.map((x, i) => [`${k}${i ? `-${i + 1}` : ""}`, x] as const) : [[k, v] as const]))) {
       const r = FigureSchema.safeParse(raw);
       if (!r.success) { bad++; console.log(`${name}/${slug}: ${r.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`); continue; }
-      const f = renderToStaticMarkup(h(Figure, { figure: r.data }));
-      html.push(`<div data-slug="${slug}" style="width:326px"><p style="font-size:12px">${slug}</p>${image(f).replaceAll('loading="lazy"', "")}</div>`);
+      const { data } = r;
+      const drawn = data.kind === "explore" ? data.frames.map((x, start) => [`${slug} at ${x.t}`, { ...data, start }] as const) : [[slug, data] as const];
+      for (const [name, figure] of drawn) {
+        const f = renderToStaticMarkup(h(Figure, { figure }));
+        html.push(`<div data-slug="${name.replace(/[&"<]/g, " ")}" style="width:326px"><p style="font-size:12px">${name.replace(/[&"<]/g, " ")}</p>${image(f).replaceAll('loading="lazy"', "")}</div>`);
+      }
     }
     await Promise.all(([["light", 326], ["dark", 420], ["light", 288]] as const).map(async ([theme, width]) => {
       const page = await browser.newPage({ viewport: { width: 1500, height: 900 }, deviceScaleFactor: 1 });
       await page.setContent(`<html data-theme="${theme}"><style>${css}${katex}:root{--font-schibsted:"Schibsted Grotesk"}</style><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900" rel="stylesheet"><body style="display:grid;grid-template-columns:repeat(auto-fill,${width}px);gap:36px 40px;padding:20px;align-items:start">${html.join("").replaceAll("width:326px", `width:${width}px`)}`, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
-      await page.evaluate("window.__name = (f) => f"); // tsx wraps named functions with a helper the page does not have
+      await page.evaluate("window.__name = (f) => f");
       const found = await page.evaluate(() => {
         const res: string[] = [];
+        const shown = (e: Element) => getComputedStyle(e).visibility !== "hidden";
         for (const d of document.querySelectorAll<HTMLElement>("[data-slug]")) {
           const say = (m: string) => res.push(`${d.dataset.slug}: ${m}`);
           const box = d.getBoundingClientRect();
-          for (const e of d.querySelectorAll<HTMLElement>("figure *")) if (!(e instanceof SVGElement) && !e.closest(".katex, .sr-only") && (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")) say(`text too wide: "${e.textContent!.slice(0, 40)}"`);
-          const texts = [...d.querySelectorAll<SVGTextElement>("svg text")].map((e) => ({ s: e.textContent!, r: e.getBoundingClientRect() })).filter((x) => x.s);
+          for (const e of d.querySelectorAll<HTMLElement>("figure *")) if (!(e instanceof SVGElement) && shown(e) && !e.closest(".katex, .sr-only") && (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")) say(`text too wide: "${e.textContent!.slice(0, 40)}"`);
+          const texts = [...d.querySelectorAll<SVGTextElement>("svg text")].filter(shown).map((e) => ({ s: e.textContent!, r: e.getBoundingClientRect() })).filter((x) => x.s);
           texts.forEach(({ s, r }, i) => {
             if (r.left < box.left - 1 || r.right > box.right + 1) say(`outside the figure: "${s}"`);
             for (const o of texts.slice(i + 1)) if (Math.min(r.right, o.r.right) - Math.max(r.left, o.r.left) > 2 && Math.min(r.bottom, o.r.bottom) - Math.max(r.top, o.r.top) > 4) say(`"${s}" runs into "${o.s}"`);
           });
-          for (const c of d.querySelectorAll("svg circle")) {
+          for (const c of [...d.querySelectorAll("svg circle")].filter(shown)) {
             const r = c.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
             if (r.width < 13) for (const { s, r: b } of texts) if (x > b.left && x < b.right && y > b.top + 3 && y < b.bottom - 3) say(`"${s}" hides a dot`);
           }
-          const boxes = [...d.querySelectorAll<SVGElement>("svg rect:not([data-gap])")].map((e) => e.getBoundingClientRect());
+          const boxes = [...d.querySelectorAll<SVGElement>("svg rect:not([data-gap])")].filter(shown).map((e) => e.getBoundingClientRect());
           boxes.forEach((r, i) => { for (const o of boxes.slice(i + 1)) if (Math.min(r.right, o.right) - Math.max(r.left, o.left) > 2 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 2) say("two boxes overlap"); });
           for (const { s, r } of texts) for (const b of boxes) {
             const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
@@ -67,7 +70,7 @@ async function main() {
       if (width !== 288) await page.screenshot({ path: path.join(out, `${name}-${theme}.png`), fullPage: true });
       await page.close();
     }));
-    console.log(`${name}: ${html.length} figures drawn for ${all.length} ideas`);
+    console.log(`${name}: ${html.length} drawings for ${all.length} ideas`);
   }
   await browser.close();
   console.log(bad ? `${bad} problems` : "no problems");

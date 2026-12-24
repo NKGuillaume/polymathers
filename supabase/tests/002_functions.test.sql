@@ -13,12 +13,10 @@ insert into learn.profiles (user_id, username, verified_human, timezone) values
   ('00000000-0000-0000-0000-00000000000a', 'pgtap_ada', true, 'UTC'),
   ('00000000-0000-0000-0000-00000000000b', 'pgtap_bob', false, 'UTC'),
   ('00000000-0000-0000-0000-00000000000c', 'pgtap_cy', true, 'Pacific/Kiritimati');
--- plant a legacy invalid zone past the profiles trigger, for the UTC-fallback tests
 alter table learn.profiles disable trigger user;
 insert into learn.profiles (user_id, username, verified_human, timezone) values
   ('00000000-0000-0000-0000-00000000000d', 'pgtap_dee', true, 'Not/AZone');
 alter table learn.profiles enable trigger user;
--- pgtap- slugs and pgtap_ usernames: e2e and published content live in the same local DB
 insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a1', 'pgtap-s', 'S');
 insert into learn.concepts (id, subject_id, slug, name) values ('00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000a1', 'pgtap-c', 'C');
 insert into learn.pathways (id, subject_id, slug, title) values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', 'pgtap-p', 'P');
@@ -31,12 +29,10 @@ insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, p
 insert into learn.enrollments (user_id, pathway_id) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000b1');
 
--- today's global spend starts empty, whatever the local DB has seen (rolled back at the end)
 delete from learn.ai_spend where day = (now() at time zone 'UTC')::date;
 
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', repeat('x', 4001))$$, 'P0001', 'answer_too_long');
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000d1', 'x')$$, 'P0001', 'not_enrolled');
--- a recall session: answers belong to it once each, and finishing it completes the lesson
 insert into learn.assessments (id, user_id, lesson_id, concepts) values
   ('00000000-0000-0000-0000-000000000091', '00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[]);
 select throws_ok($$insert into learn.assessments (user_id, lesson_id, concepts) values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[])$$, '23505', null, 'one open recall per lesson');
@@ -74,7 +70,6 @@ select is((select day from learn.ai_usage where user_id = '00000000-0000-0000-00
 select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 10, 500, 0);
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 5, 500, 0), 'global_cap');
 
--- reservations: a call reserves its worst case under the lock; spend reconciles and releases it
 delete from learn.ai_spend;
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, 400), 'ok', 'reserve 400 of 1000');
 select is((select reserved from learn.ai_spend), 400::numeric, 'reservation recorded');
@@ -91,14 +86,12 @@ select is((select reserved from learn.ai_spend), 0::numeric, 'release never goes
 select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000c', 'grade', 50, 1000, -1)$$, 'P0001', 'negative_spend', 'take_ai_call: negative reservation rejected');
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000c', 0, 0, -1)$$, 'P0001', 'negative_spend', 'add_ai_spend: negative release rejected');
 
--- invalid timezone falls back to UTC
 select is(learn.take_ai_call('00000000-0000-0000-0000-00000000000d', 'grade', 5, 100000, 0), 'ok', 'bad tz: take_ai_call ok');
 select learn.add_ai_spend('00000000-0000-0000-0000-00000000000d', 7, 3, 0);
 select is((select day from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000d'), (now() at time zone 'UTC')::date, 'bad tz: usage on UTC day');
 select is((select tokens from learn.ai_usage where user_id = '00000000-0000-0000-0000-00000000000d'), 7, 'bad tz: add_ai_spend recorded usage');
 select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 33::numeric, 'bad tz: spend counted globally');
 
--- profiles timezone trigger: IANA zones only; it owns timezone_changed_at; one change per 24h, the first is free
 select lives_ok($$insert into learn.profiles (user_id, username, timezone) values ('00000000-0000-0000-0000-00000000000e', 'pgtap_eve', 'America/New_York')$$, 'IANA zone accepted on insert');
 select throws_ok($$insert into learn.profiles (user_id, timezone) values ('00000000-0000-0000-0000-00000000000f', 'XXX-167')$$, 'P0001', 'invalid_timezone', 'POSIX offset zone rejected');
 select throws_ok($$update learn.profiles set timezone = 'posix/Europe/Paris' where user_id = '00000000-0000-0000-0000-00000000000e'$$, 'P0001', 'invalid_timezone', 'posix/ zone rejected');
@@ -109,7 +102,6 @@ set local role service_role;
 update learn.profiles set timezone_changed_at = now() - interval '48 hours' where user_id = '00000000-0000-0000-0000-00000000000e';
 reset role;
 select is((select timezone_changed_at from learn.profiles where user_id = '00000000-0000-0000-0000-00000000000e'), now(), 'service_role cannot backdate the stamp');
--- backdate past the trigger to reach the end of the 24h window
 alter table learn.profiles disable trigger user;
 update learn.profiles set timezone_changed_at = now() - interval '25 hours' where user_id = '00000000-0000-0000-0000-00000000000e';
 alter table learn.profiles enable trigger user;
@@ -117,7 +109,6 @@ select lives_ok($$update learn.profiles set timezone = 'Asia/Tokyo' where user_i
 insert into learn.profiles (user_id, timezone, timezone_changed_at) values ('00000000-0000-0000-0000-00000000000f', 'UTC', now() - interval '48 hours');
 select is((select timezone_changed_at from learn.profiles where user_id = '00000000-0000-0000-0000-00000000000f'), '-infinity'::timestamptz, 'insert stores the stamp as -infinity');
 
--- spend for a deleted or unknown user still counts globally
 create temp table spend_before as select coalesce((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date), 0) as c;
 select lives_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-0000000000ff', 1, 7, 0)$$, 'spend for unknown user does not raise');
 select is((select cents from learn.ai_spend where day = (now() at time zone 'UTC')::date) - (select c from spend_before), 7::numeric, 'spend for unknown user raises ai_spend');
@@ -138,18 +129,15 @@ select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-0000000000
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, 1, null)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_release_cents');
 select throws_ok($$select learn.email_for_username(null)$$, 'P0001', 'null_argument', 'email_for_username: null p_username');
 
--- catalog-wide: every learn function is server-only (guards future functions)
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'learn' and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute') or not has_function_privilege('service_role', p.oid, 'execute'))), 0::bigint, 'no learn function is executable by clients; all by service_role');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'learn' and (p.proacl is null or exists (select 1 from aclexplode(p.proacl) a where a.grantee = 0))), 0::bigint, 'no learn function grants PUBLIC execute');
 
--- privileges
 set local role authenticated;
 select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 1, 1, 0)$$, '42501');
 reset role;
 
--- save_attempt refuses an exercise of a draft lesson, even for an enrolled user
 insert into learn.lessons (id, pathway_id, slug, position, title, status) values
   ('00000000-0000-0000-0000-0000000000c9', '00000000-0000-0000-0000-0000000000b1', 'pgtap-draft', 99, 'Draft', 'draft');
 insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values

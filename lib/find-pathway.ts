@@ -2,10 +2,6 @@ export type PathwayRow = { slug: string; title: string; subject: string; lessons
 
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-/**
- * Pathways where every word typed starts a word of the title, the subject or one lesson; title matches first.
- * `lesson` is the lesson that matched, when the title and subject did not. Null when nothing is typed.
- */
 export function find(rows: PathwayRow[], text: string): { row: PathwayRow; lesson: string | null }[] | null {
   const words = fold(text).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean);
   if (!words.length) return null;

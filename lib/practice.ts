@@ -8,14 +8,8 @@ export type PracticeQuestion = PracticeItem & Pick<Question, "id" | "format" | "
 
 const ITEM = "slug, kind, concept_id, lessons!inner(slug, title, pathways!inner(id), lesson_progress!inner(completed_at))";
 
-/** Recall questions join in only once their lesson's recall is finished: seen earlier, they would spoil it. */
 export const unspoiled = (q: PracticeItem) => q.kind === "check" || q.lessons.lesson_progress.some((p) => p.completed_at);
 
-/**
- * What this learner may practise: rule-graded questions from lessons they have started. `db` is the learner's own client, so
- * RLS keeps out unpublished lessons and other people's pathways, and column grants keep out the answer key.
- * shortcut: one PostgREST page, so a learner with over 1000 questions never sees the rest; page it when the catalog gets there.
- */
 async function allowed<T extends PracticeItem>(db: SupabaseClient, userId: string, cols: string, slugs?: string[]): Promise<T[]> {
   const q = db.schema("learn").from("exercises").select(cols).in("kind", ["check", "end_check"]).in("format", ["choice", "numeric", ...TASK_FORMATS])
     .eq("lessons.lesson_progress.user_id", userId);
@@ -27,7 +21,6 @@ async function allowed<T extends PracticeItem>(db: SupabaseClient, userId: strin
 export const practiceQuestions = (db: SupabaseClient, userId: string, slugs: string[]) =>
   allowed<PracticeQuestion>(db, userId, `id, format, prompt, options, unit, ${ITEM}`, slugs);
 
-/** Random questions, none repeated until every one has been seen. `seen` is this round so far, oldest first; the new round is returned. */
 export function pick<T extends Pick<PracticeItem, "slug" | "concept_id">>(pool: T[], seen: string[], count: number, random = Math.random): { picked: T[]; seen: string[] } {
   const picked: T[] = [];
   let round = [...seen];
@@ -39,7 +32,6 @@ export function pick<T extends Pick<PracticeItem, "slug" | "concept_id">>(pool: 
       left = pool.length > 1 ? pool.filter((q) => q !== last) : pool;
     }
     const others = left.filter((q) => q.concept_id !== last?.concept_id);
-    // a concept holding over half of what is left has to go now, or it ends up next to itself
     const crowded = others.filter((q) => left.filter((x) => x.concept_id === q.concept_id).length * 2 > left.length);
     const from = [crowded, others, left].find((x) => x.length)!;
     last = from[Math.floor(random() * from.length)];
