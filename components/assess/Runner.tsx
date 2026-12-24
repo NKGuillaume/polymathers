@@ -17,6 +17,7 @@ const WHY: Record<Reason, string> = {
   confirm: "One more, to be sure",
   prerequisite: "An earlier idea this one builds on",
   connect: "Put the ideas together",
+  linked: "A connected idea you have learned",
 };
 
 export function Runner({ assessmentId, title, exitHref, doneHref, question }: { assessmentId: string; title: string; exitHref: string; doneHref: string; question: RunnerQuestion }) {

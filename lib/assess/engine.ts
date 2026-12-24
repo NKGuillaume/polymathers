@@ -14,17 +14,21 @@ export type EngineInput = {
   start: Record<string, number>;
   weak: Record<string, string>;
   prereqs: Record<string, string[]>;
+  links: Record<string, string[]>;
   lastSeen: Record<string, number>;
 };
-export type Reason = "recall" | "apply" | "another" | "confirm" | "prerequisite" | "connect";
+export type Reason = "recall" | "apply" | "another" | "confirm" | "prerequisite" | "connect" | "linked";
 export type Next = { item: Item; reason: Reason };
 export type Status = "secure" | "gap" | "unknown";
 export type Outcome = { concepts: Record<string, Status>; connected: boolean | null };
 
 export const PASS = 0.7;
 const WEAK = 0.5;
-const MAX = 8;
+const MAX_QUESTIONS = 8;
 const PER_CONCEPT = 4;
+const MAX_LINKED_QUESTIONS = 3;
+const QUESTIONS_PER_REVIEW_IDEA = 2;
+const HARD_RUNG = rung("distinguish");
 
 type Seen = { item: Item; score: number | null };
 const passed = (s: Seen) => s.score !== null && s.score >= PASS;
@@ -60,7 +64,7 @@ function want(i: EngineInput, concept: string, seen: Seen[]): { stage: Stage; re
 
 export function nextItem(i: EngineInput): Next | null {
   const seen = history(i);
-  if (seen.length >= Math.max(MAX, i.mode === "review" ? i.targets.length * 2 : 0)) return null;
+  if (seen.length >= Math.max(MAX_QUESTIONS, i.mode === "review" ? i.targets.length * QUESTIONS_PER_REVIEW_IDEA + MAX_LINKED_QUESTIONS : 0)) return null;
   const used = new Set(seen.map((s) => s.item.id));
   const aiDown = seen.some((s) => s.score === null);
 
@@ -89,13 +93,24 @@ export function nextItem(i: EngineInput): Next | null {
     return [stage, ...lower, ...higher].map((s) => pick(concept, s, hard)).find(Boolean);
   };
 
-  const pickReview = (concept: string, stage: Stage): Item | undefined => {
-    const seenAt = (x: Item) => i.lastSeen[x.id] ?? 0;
-    const own = pick(concept, stage, true);
-    if (own && stage !== "connect") return own;
-    const at = (s: Stage) => pick(concept, s, true) ?? [];
-    const harder = LADDER.slice(rung(stage) - 1).flatMap(at).find((x) => !seenAt(x));
-    return harder ?? LADDER.slice(1).reverse().flatMap(at).sort((a, b) => seenAt(a) - seenAt(b))[0];
+  const lastSeenAt = (item: Item) => i.lastSeen[item.id] ?? 0;
+  const pickNew = (concept: string, fromRung: number) =>
+    LADDER.slice(fromRung - 1).flatMap((stage) => pick(concept, stage, true) ?? []).find((item) => !lastSeenAt(item));
+  const isLearnedLink = (concept: string) => !i.targets.includes(concept) && (i.start[concept] ?? 0) >= HARD_RUNG;
+  const pickLinked = (concept: string): Item | undefined => {
+    const learnedLinks = (i.links[concept] ?? []).filter(isLearnedLink);
+    const linkedAsked = seen.filter((answer) => isLearnedLink(answer.item.conceptId));
+    if (linkedAsked.length >= MAX_LINKED_QUESTIONS || linkedAsked.some((answer) => learnedLinks.includes(answer.item.conceptId))) return undefined;
+    return learnedLinks.flatMap((linkedConcept) => pickNew(linkedConcept, HARD_RUNG) ?? [])[0];
+  };
+  const pickReview = (concept: string, stage: Stage): Next | undefined => {
+    const sameStage = stage === "connect" ? undefined : pick(concept, stage, true);
+    const harder = sameStage ?? pickNew(concept, rung(stage));
+    const linked = harder ? undefined : pickLinked(concept);
+    if (linked) return { item: linked, reason: "linked" };
+    const seenLongestAgo = LADDER.slice(1).reverse().flatMap((anyStage) => pick(concept, anyStage, true) ?? []).sort((a, b) => lastSeenAt(a) - lastSeenAt(b))[0];
+    const item = harder ?? seenLongestAgo;
+    return item && { item, reason: item.stage === "connect" ? "connect" : "apply" };
   };
 
   const count = (c: string) => seen.filter((s) => s.item.conceptId === c).length;
@@ -104,10 +119,11 @@ export function nextItem(i: EngineInput): Next | null {
     const w = want(i, c, seen);
     if (!w) continue;
     const first = count(c) === 0;
-    const climbing = first && i.mode === "review" && rung(w.stage) > 2;
+    const climbed = first && i.mode === "review" && rung(w.stage) >= HARD_RUNG ? pickReview(c, w.stage) : undefined;
+    if (climbed) return climbed;
     const near = first || w.reason === "another" || w.reason === "confirm";
-    const item = (climbing ? pickReview(c, w.stage) : undefined) ?? (near ? pickNear(c, w.stage, w.hard, first) : pick(c, w.stage, w.hard));
-    if (item) return { item, reason: climbing ? (item.stage === "connect" ? "connect" : "apply") : w.reason };
+    const item = near ? pickNear(c, w.stage, w.hard, first) : pick(c, w.stage, w.hard);
+    if (item) return { item, reason: w.reason };
   }
   if (i.mode === "review") return null;
 

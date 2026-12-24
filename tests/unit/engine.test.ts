@@ -9,7 +9,7 @@ const bank = [
   q("b-r1", "b", "recall"), q("b-p1", "b", "apply"), q("a-c", "a", "connect", 3),
   q("p-r1", "p", "recall", 1),
 ];
-const input = (o: Partial<EngineInput> = {}): EngineInput => ({ mode: "recall", targets: ["a"], bank, answers: [], prior: {}, start: {}, weak: {}, prereqs: { a: ["p"] }, lastSeen: {}, ...o });
+const input = (o: Partial<EngineInput> = {}): EngineInput => ({ mode: "recall", targets: ["a"], bank, answers: [], prior: {}, start: {}, weak: {}, prereqs: { a: ["p"] }, links: {}, lastSeen: {}, ...o });
 
 function play(score: (item: Item, n: number) => number | null, o: Partial<EngineInput> = {}) {
   const answers: Answer[] = [];
@@ -80,6 +80,41 @@ describe("nextItem", () => {
   it("a missed step comes back before anything harder", () => {
     const own = [...bank, q("a-d1", "a", "distinguish"), q("a-t1", "a", "transfer")];
     expect(nextItem(input({ mode: "review", bank: own, start: { a: 3 }, lastSeen: { "a-d1": 1 } }))!.item.id).toBe("a-d1");
+  });
+  describe("a review with nothing harder left on its idea", () => {
+    const own = [q("a-p1", "a", "apply"), q("n-r1", "n", "recall"), q("n-p1", "n", "apply"), q("n-t1", "n", "transfer")];
+    const stuck = (o: Partial<EngineInput> = {}) => play(() => 1, { mode: "review", bank: own, start: { a: 3, n: 3 }, links: { a: ["n"] }, lastSeen: { "a-p1": 1 }, ...o }).asked;
+    it("asks a harder question on a connected idea, then one of its own so its next review can be planned", () => {
+      expect(stuck()).toEqual(["n-t1", "a-p1"]);
+    });
+    it("asks its own harder question first when there is one", () => {
+      expect(stuck({ bank: [...own, q("a-t1", "a", "transfer")] })).toEqual(["a-t1"]);
+    });
+    it("skips a connected idea that is not learned, has nothing new, or is in this review anyway", () => {
+      expect(stuck({ start: { a: 3 } })).toEqual(["a-p1"]);
+      expect(stuck({ start: { a: 3, n: 2 } })).toEqual(["a-p1"]);
+      expect(stuck({ lastSeen: { "a-p1": 1, "n-t1": 2 } })).toEqual(["a-p1"]);
+      expect(stuck({ targets: ["a", "n"] }).sort()).toEqual(["a-p1", "n-t1"]);
+    });
+    it("adds at most three such questions to a review, and still asks about every idea", () => {
+      const ids = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+      const many = ids.flatMap((k) => [q(`a${k}-p1`, `a${k}`, "apply"), q(`n${k}-t1`, `n${k}`, "transfer")]);
+      const all = Object.fromEntries(ids.flatMap((k) => [[`a${k}`, 3], [`n${k}`, 3]]));
+      const { asked } = play(() => 1, { mode: "review", targets: ids.map((k) => `a${k}`), bank: many, start: all, links: Object.fromEntries(ids.map((k) => [`a${k}`, [`n${k}`]])) });
+      expect(asked.filter((x) => x.startsWith("n"))).toHaveLength(3);
+      expect(asked.filter((x) => x.startsWith("a"))).toHaveLength(10);
+    });
+    it("carries on when a connected idea, or the idea under review, was removed", () => {
+      expect(stuck({ links: { a: ["removed", "n"] }, start: { a: 3, n: 3, removed: 3 } })).toEqual(["n-t1", "a-p1"]);
+      expect(stuck({ links: { a: ["removed"] }, start: { a: 3, removed: 3 } })).toEqual(["a-p1"]);
+      expect(stuck({ targets: ["removed", "a"], start: { a: 3, n: 3, removed: 3 } })).toEqual(["n-t1", "a-p1"]);
+      expect(stuck({ targets: ["removed"] })).toEqual([]);
+    });
+    it("a miss on the connected idea is noted there, not on the idea under review", () => {
+      const { asked, out } = play((x) => (x.id === "n-t1" ? 0 : 1), { mode: "review", bank: own, start: { a: 3, n: 3 }, links: { a: ["n"] }, lastSeen: { "a-p1": 1 } });
+      expect(asked).toEqual(["n-t1", "a-p1"]);
+      expect(out.concepts).toEqual({ a: "secure", n: "gap" });
+    });
   });
   it("a second try goes one step up only when nothing easier is left", () => {
     const own = [q("a-r1", "a", "recall"), q("a-p1", "a", "apply"), q("a-t1", "a", "transfer")];
