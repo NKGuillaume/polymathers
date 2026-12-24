@@ -336,7 +336,9 @@ Figure 1.4.5. Axes for plotting $y = g(x)$ and, at right, the graph of $y = g'(x
 <!-- concept: derivative-function -->
 <!-- short -->
 
-You can find the slope of a curve at any point. Do it at *every* point, and the slopes make a new function, called $f'(x)$.
+Imagine walking over a hill with a meter that shows how steep the ground is. At every step you write the reading down. At the end you have a second graph: not the height of the hill, but its steepness at each place.
+
+The derivative does this for a curve. Find the slope at *every* point, and the slopes make a new function, called $f'(x)$.
 
 The rule is simple: **the height of $f'$ is the slope of $f$.**
 
@@ -344,4 +346,8 @@ The rule is simple: **the height of $f'$ is the slope of $f$.**
 - Where $f$ falls, $f'$ is negative.
 - Where $f$ is flat for a moment, $f'$ is zero.
 
-For $f(x) = x^2$ the derivative is $f'(x) = 2x$. At $x = 3$ the curve has slope 6. At $x = -1$ it has slope $-2$.
+**Example.** For $f(x) = x^2$ the derivative is $f'(x) = 2x$. Put in a place, and out comes the slope there:
+
+- At $x = -1$: $2 \times (-1) = -2$, so the curve is falling.
+- At $x = 0$: $2 \times 0 = 0$, the flat bottom.
+- At $x = 3$: $2 \times 3 = 6$, a steep climb.

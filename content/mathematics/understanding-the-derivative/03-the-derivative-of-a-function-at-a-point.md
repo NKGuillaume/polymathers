@@ -587,7 +587,9 @@ For each of the following functions, use the limit definition of the derivative 
 <!-- concept: average-rate-of-change -->
 <!-- short -->
 
-Average velocity is one case of a more general idea. For any function $f$, the **average rate of change** on $[a, b]$ is
+Your savings go from 100 to 460 euros in 12 months. Some months you saved a lot, some nothing. Still, it comes to 30 euros a month on average.
+
+Average velocity is the same idea, with distance in place of money. For any function $f$, the **average rate of change** on $[a, b]$ is
 
 $$
 AV_{[a,b]} = \frac{f(b) - f(a)}{b - a}
@@ -595,7 +597,13 @@ $$
 
 It tells you how much the output changes, on average, for each unit of input.
 
-If a town grows from 5,000 to 5,600 people in 3 years, the average rate of change is 200 people per year.
+**Example.** A town grows from 5,000 to 5,600 people in 3 years.
+
+1. Change in output: $5600 - 5000 = 600$ people.
+2. Change in input: 3 years.
+3. Rate: $\frac{600}{3} = 200$ people per year.
+
+If the town had shrunk, the top would be negative, and so would the rate.
 
 On a graph, it is the slope of the **secant line**, the straight line through the two points.
 
@@ -604,14 +612,23 @@ On a graph, it is the slope of the **secant line**, the straight line through th
 <!-- concept: derivative-at-a-point -->
 <!-- short -->
 
-Shrink the interval of an average rate of change until it closes in on one point. The number it settles on is the **derivative** at that point:
+A trail climbs 300 metres over 3 kilometres. That is its average steepness, but your legs feel something else: how steep it is *right under your feet*. To measure that, look at a shorter and shorter piece of trail around you.
+
+Do this with any function. Shrink the interval of an average rate of change until it closes in on one point. The number it settles on is the **derivative** at that point:
 
 $$
 f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
 $$
 
-Here $h$ is the length of the interval.
+Here $h$ is the length of the interval, the piece of trail you look at.
 
-On the graph, the secant lines turn into the **tangent line**. So $f'(a)$ is the slope of the curve at that point.
+**Example.** Find $f'(5)$ for $f(x) = x^2$.
 
-A positive derivative means the graph is rising there. A negative one means it is falling.
+1. One step ahead: $f(5 + h) = (5 + h)^2 = 25 + 10h + h^2$.
+2. Subtract $f(5) = 25$, which leaves $10h + h^2$.
+3. Divide by $h$, which leaves $10 + h$.
+4. Let $h$ shrink to 0. What remains is $f'(5) = 10$.
+
+Divide *before* you let $h$ shrink. Otherwise you get $\frac{0}{0}$.
+
+On the graph, the secant lines turn into the **tangent line**. So $f'(a)$ is the slope of the curve at that point. If it is positive, the graph is rising there. If it is negative, the graph is falling.

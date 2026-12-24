@@ -569,7 +569,9 @@ For a certain function $f\text{,}$ its derivative is known to be $f'(x) = (x-1)e
 <!-- concept: tangent-line -->
 <!-- short -->
 
-Zoom in on a smooth curve and it looks straight. The line it looks like is the **tangent line**.
+You drive at night along a winding road. The road bends, but your headlights shine straight ahead, in the direction you are going at that moment. The **tangent line** is like that beam: a straight line that leaves the curve in the direction the curve has at that point.
+
+There is one difference. A beam only shines forwards, and a tangent line runs both ways.
 
 You need two things to write it down: the point $(a, f(a))$ and the slope $f'(a)$.
 
@@ -577,23 +579,34 @@ $$
 y = f(a) + f'(a)(x - a)
 $$
 
-Suppose $f(2) = 5$ and $f'(2) = 3$. The tangent line at 2 is $y = 5 + 3(x - 2)$.
+**Example.** Suppose $f(2) = 5$ and $f'(2) = 3$.
 
-Check it: at $x = 2$ you get 5. One step to the right, the line has gone up by 3.
+1. The point is $(2, 5)$ and the slope is 3.
+2. Fill them in: $y = 5 + 3(x - 2)$.
+3. Check the point: at $x = 2$ you get $5 + 3 \times 0 = 5$.
+4. Check the slope: at $x = 3$ you get $5 + 3 \times 1 = 8$. One step to the right, the line has gone up by 3.
 
 ## Using the line to estimate {#short-local-linearization}
 <!-- locator: §1.8.3 -->
 <!-- concept: local-linearization -->
 <!-- short -->
 
-Near the point where it touches, the tangent line is almost the same as the curve. So you can use the line, which is easy, to estimate the curve, which may be hard.
+You are 50 km into a drive, and the speedometer shows 80 km per hour. Where will you be in 3 minutes? You do not need to know every bend and traffic light ahead. Three minutes is $0.05$ hours, so add $80 \times 0.05 = 4$ and say: at about 54 km.
 
-Written as a function, it is called the **local linearization**:
+You started from what you know and added the rate times a small step. For any function this is called the **local linearization**. It uses the tangent line, which is easy, in place of the curve, which may be hard:
 
 $$
 L(x) = f(a) + f'(a)(x - a)
 $$
 
-If $f(10) = 50$ and $f'(10) = 4$, then $f(10.5) \approx 50 + 4(0.5) = 52$.
+**Example.** What is $\sqrt{102}$, without a calculator? You know $\sqrt{100} = 10$, and the slope of $\sqrt{x}$ at 100 is $0.05$.
 
-Stay close. The further you go, the more the curve bends away. If it is concave up, the line lies below it and your estimate is too low.
+1. Start from what you know: 10.
+2. The step is $102 - 100 = 2$.
+3. Estimate: $10 + 0.05 \times 2 = 10.1$.
+
+The true value is about $10.0995$. That is very close.
+
+Stay near the start, though. In three hours the drive may look quite different, and the further you go, the more a curve bends away from its line.
+
+If the curve is concave up, the line lies below it and your estimate is too low. For example, if $f(10) = 50$ and $f'(10) = 4$, the line gives $f(10.5) \approx 50 + 4(0.5) = 52$, and a concave up curve is a little higher than that.
