@@ -22,6 +22,17 @@ describe("concept graph", () => {
     expect(g.nodes.every((n) => Number.isFinite(n.x) && Number.isFinite(n.y))).toBe(true);
     expect(buildGraph(big())).toEqual(g);
   });
+  it("gathers each concept around its own pathway, and draws well-linked ones bigger", () => {
+    const input = big();
+    input.prereqs = Object.fromEntries(input.concepts.slice(12).map((c, i) => [c.id, [`c${i % 12}`]]));
+    const g = buildGraph(input);
+    const hubs = g.nodes.filter((n) => n.kind === "pathway");
+    const concepts = g.nodes.filter((n) => n.kind === "concept" && n.pathways.length === 1);
+    const nearest = (c: { x: number; y: number }) => hubs.toSorted((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y))[0].slug;
+    expect(concepts.filter((c) => nearest(c) === c.pathways[0]).length / concepts.length).toBeGreaterThan(0.95);
+    const r = (id: string) => g.nodes.find((n) => n.id === id)!.r;
+    expect(r("c1")).toBeGreaterThan(r("c301"));
+  });
   it("joins a shared concept to both pathways, and marks links into another subject", () => {
     const g = buildGraph({
       subjects: [{ slug: "a", name: "A" }, { slug: "b", name: "B" }, { slug: "empty", name: "E" }],
