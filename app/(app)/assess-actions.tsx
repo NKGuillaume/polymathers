@@ -153,13 +153,15 @@ export async function answerTask(exerciseSlug: string, raw: string): Promise<Ans
 
 export type PracticeBatch = { cards: { question: QuestionView; lesson: { slug: string; title: string }; why: "weak" | "due" | null }[]; seen: string[] };
 
+const SEEN_MAX = 1000;
+
 export async function morePractice(seen: string[]): Promise<PracticeBatch> {
-  if (!Array.isArray(seen) || seen.length > 1000 || seen.some((s) => typeof s !== "string" || s.length > 200)) throw new Error("morePractice: bad input");
+  if (!Array.isArray(seen) || seen.length > SEEN_MAX || seen.some((s) => typeof s !== "string" || s.length > 200)) throw new Error("morePractice: bad input");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
   const draw = await drawPractice(supabase, user.id, seen, MIX.length);
   const seed = crypto.randomUUID();
-  return { cards: draw.questions.map((q) => ({ question: questionView(q, seed), lesson: { slug: q.lessons.slug, title: q.lessons.title }, why: q.why })), seen: draw.seen };
+  return { cards: draw.questions.map((q) => ({ question: questionView(q, seed), lesson: { slug: q.lessons.slug, title: q.lessons.title }, why: q.why })), seen: draw.seen.slice(-SEEN_MAX) };
 }
 
 export async function answerPractice(exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
