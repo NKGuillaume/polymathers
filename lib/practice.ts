@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Question } from "@/lib/assess/session";
 import { TASK_FORMATS } from "@/lib/content/task";
+import { allRows } from "@/lib/supabase/all";
 
 export type PracticeItem = { slug: string; kind: string; concept_id: string | null; lessons: { slug: string; title: string; lesson_progress: { completed_at: string | null }[] } };
 export type PracticeQuestion = PracticeItem & Pick<Question, "id" | "format" | "prompt" | "options" | "unit">;
@@ -11,11 +12,12 @@ const ITEM = "slug, kind, concept_id, lessons!inner(slug, title, pathways!inner(
 export const unspoiled = (q: PracticeItem) => q.kind === "check" || q.lessons.lesson_progress.some((p) => p.completed_at);
 
 async function allowed<T extends PracticeItem>(db: SupabaseClient, userId: string, cols: string, slugs?: string[]): Promise<T[]> {
-  const q = db.schema("learn").from("exercises").select(cols).in("kind", ["check", "end_check"]).in("format", ["choice", "numeric", ...TASK_FORMATS])
-    .eq("lessons.lesson_progress.user_id", userId);
-  const { data, error } = await (slugs ? q.in("slug", slugs) : q);
-  if (error) throw new Error(`practice lookup failed: ${error.message}`);
-  return (data as unknown as T[]).filter(unspoiled);
+  const rows = await allRows<T>("practice lookup", (from, to) => {
+    const q = db.schema("learn").from("exercises").select(cols).in("kind", ["check", "end_check"]).in("format", ["choice", "numeric", ...TASK_FORMATS])
+      .eq("lessons.lesson_progress.user_id", userId);
+    return (slugs ? q.in("slug", slugs) : q).order("id").range(from, to).overrideTypes<T[], { merge: false }>();
+  });
+  return rows.filter(unspoiled);
 }
 
 export const practiceQuestions = (db: SupabaseClient, userId: string, slugs: string[]) =>
