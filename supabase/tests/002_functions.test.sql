@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(65);
+select plan(67);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -143,6 +143,10 @@ insert into learn.lessons (id, pathway_id, slug, position, title, status) values
 insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values
   ('00000000-0000-0000-0000-0000000000d9', '00000000-0000-0000-0000-0000000000c9', 'pgtap-e9', null, 'check', 'recall', 'q');
 select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d9', 'x')$$, 'P0001', 'exercise_not_found', 'save_attempt: draft lesson exercise');
+
+create temp table skips as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', a) as id, a from unnest(array['I don''t know yet', 'a wrong answer']) a;
+select is((select skipped from learn.attempts where id = (select id from skips where a = 'I don''t know yet')), true, 'I don''t know yet is kept as its own result');
+select is((select skipped from learn.attempts where id = (select id from skips where a = 'a wrong answer')), false, 'a wrong answer is not');
 
 select * from finish();
 rollback;
