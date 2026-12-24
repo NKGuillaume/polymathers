@@ -3,7 +3,8 @@
 import { after } from "next/server";
 import { redirect } from "next/navigation";
 import type { QuestionView } from "@/components/assess/QuestionForm";
-import { questionView } from "@/components/assess/screens";
+import type { RunnerQuestion } from "@/components/assess/Runner";
+import { questionView, runnerQuestion } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
 import { dueConcepts, start, turn, type Assessment, type Question } from "@/lib/assess/session";
@@ -27,7 +28,7 @@ export type Feedback = {
   last: boolean;
 };
 export type AnswerResult =
-  | { status: "ok"; feedback: Feedback }
+  | { status: "ok"; feedback: Feedback; next?: RunnerQuestion | null }
   | { status: "retry"; wrong: number[]; note: React.ReactNode; bank: boolean }
   | { status: "rejected"; reason: "empty" | "too_long" | "not_a_number" | "signed_out" }
   | { status: "moved" };
@@ -82,13 +83,13 @@ export async function startReview(): Promise<void> {
   redirect("/review");
 }
 
-async function closeIfDone(userId: string, a: Assessment): Promise<boolean> {
+async function nextOrClose(userId: string, a: Assessment): Promise<RunnerQuestion | null> {
   const admin = adminClient();
   const t = await turn(admin, userId, a);
-  if (t.next) return false;
+  if (t.next) return runnerQuestion(a, t);
   const { error } = await admin.schema("learn").rpc("finish_assessment", { p_user: userId, p_assessment: a.id, p_outcome: t.outcome });
   if (error) throw new Error(`finish_assessment failed: ${error.message}`);
-  return true;
+  return null;
 }
 
 export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
@@ -125,8 +126,8 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
     console.error("answerQuestion:", e);
     return null;
   });
-  const last = await closeIfDone(user.id, a as Assessment);
-  return { status: "ok", feedback: await feedbackFor(q, answer, graded, last) };
+  const next = await nextOrClose(user.id, a as Assessment);
+  return { status: "ok", feedback: await feedbackFor(q, answer, graded, !next), next };
 }
 
 export async function answerTask(exerciseSlug: string, raw: string): Promise<AnswerResult> {
@@ -250,7 +251,7 @@ export async function finishSession(assessmentId: string): Promise<void> {
   const { data: a } = await supabase.schema("learn").from("assessments").select("id, lesson_id, concepts, prior, started_at, finished_at, outcome, lessons(slug)")
     .eq("id", assessmentId).eq("user_id", user.id).maybeSingle();
   if (!a) redirect("/today");
-  if (!a.finished_at) await closeIfDone(user.id, a as unknown as Assessment);
+  if (!a.finished_at) await nextOrClose(user.id, a as unknown as Assessment);
   const lesson = a.lessons as unknown as { slug: string } | null;
   redirect(lesson ? `/lesson/${lesson.slug}/recall` : `/review?done=${a.id}`);
 }
