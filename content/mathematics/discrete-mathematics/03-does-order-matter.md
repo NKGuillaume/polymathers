@@ -133,6 +133,23 @@ exercises:
   reference_answer: 'Putting 3 people in order is a choice in steps. Test an explanation with a second number: several
     rules may give 6, but only one gives 24 for groups of 4.'
   difficulty: 3
+- key: selections-apply-3
+  concept: selections
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A team of 5 picks two people to carry the bags. How many different pairs are possible?
+  options:
+  - text: '10'
+    correct: true
+  - text: 1 out of 10
+    note: That is the *chance* of guessing the pair. You need the *count*, the number of possible pairs.
+  - text: '20'
+    note: This counts every pair twice, once in each order. For the bags the order does not matter.
+  reference_answer: '$5 \cdot 4 = 20$ ordered pairs, and each pair was counted twice: $20 \div 2 = 10$. The count
+    comes first, and a chance is built on it: 1 out of 10.'
+  difficulty: 2
 - key: arrangements-do-1
   concept: arrangements
   kind: check
