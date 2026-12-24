@@ -113,6 +113,20 @@ describe("publish", () => {
     expect(await count("exercises", "slug", [`${next.lessons[0].slug}--c1`])).toBe(0);
   });
 
+  it("deletes hundreds of questions with long names in one publish", async () => {
+    const tree = fixtures();
+    const lesson = tree.lessons[0];
+    const kept = lesson.exercises;
+    const tooManyForOneRequest = 300;
+    const extra = Array.from({ length: tooManyForOneRequest }, (_, i) => ({ ...kept[0], key: `a-question-with-a-name-as-long-as-the-real-ones-${i}` }));
+    lesson.exercises = [...kept, ...extra];
+    await publish(tree, db);
+    lesson.exercises = kept;
+    await publish(tree, db);
+    const { data } = await learn.from("exercises").select("slug").like("slug", `${lesson.slug}--a-question-with%`).throwOnError();
+    expect(data).toEqual([]);
+  });
+
   it("throws empty_content for a tree with no lessons", async () => {
     const tree = fixtures();
     tree.lessons = [];
