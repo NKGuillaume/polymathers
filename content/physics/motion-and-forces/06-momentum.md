@@ -234,6 +234,81 @@ exercises:
   - The 30 kg skater stays still
   reference_answer: 'The left momentum is 60 × 1 = 60, so the right must be 60 too: 30 × 2.'
   difficulty: 2
+- key: impulse-and-momentum-distinguish-1
+  concept: impulse-and-momentum
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two balls of 0.2 kg hit a wall at 10 m/s. Ball A sticks to it. Ball B bounces straight back at 10 m/s.
+  text: |-
+    The momentum of A changes by {{2 kg m/s}}.
+
+    The momentum of B changes by {{4 kg m/s}}.
+
+    So the wall gives ball B {{twice}} the impulse.
+  decoys:
+  - 0 kg m/s
+  - half
+  replies:
+  - piece: 0 kg m/s
+    gap: 2
+    note: 'The speed is the same, but the direction is not: from $+10$ to $-10$ m/s.'
+  - piece: half
+    gap: 3
+    note: B must first be stopped, like A, and then sent back.
+  reference_answer: A changes by $0.2 \times 10$ and B by $0.2 \times 20$. Momentum has a direction. Bouncing back
+    takes stopping and then starting again.
+  difficulty: 3
+- key: impulse-and-momentum-transfer-1
+  concept: impulse-and-momentum
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A phone of 0.2 kg hits the floor at 5 m/s and stops in 0.001 s. The average net force on it is 1,000 N.
+    In a soft case, it takes 0.01 s to stop. What is the average net force then?
+  answer: 100
+  tolerance: 0.5
+  unit: N
+  reference_answer: The momentum of 1 kg m/s must go in both cases. $1 / 0.01 = 100$ N, a tenth of the force. The
+    case does not absorb the fall by being strong. It gives the phone more time.
+  difficulty: 3
+- key: momentum-conservation-distinguish-1
+  concept: momentum-conservation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A 1 kg trolley at 4 m/s hits another 1 kg trolley at rest, without friction. Here are some results. Check
+    the momentum, and then the kinetic energy.
+  groups:
+    Momentum and kinetic energy are kept:
+    - The first stops, the second moves at 4 m/s
+    Only momentum is kept:
+    - Both move on at 2 m/s
+    - The first moves on at 1 m/s, the second at 3 m/s
+    Impossible:
+    - The first stops, the second moves at 2 m/s
+    - Both move on at 4 m/s
+  reference_answer: 'Before, the momentum is 4 kg m/s and the kinetic energy is 8 J. Both at 2 m/s have 4 J, and
+    1 with 3 m/s has 5 J: the rest became warmth. The last two have a momentum of 2 and of 8 kg m/s.'
+  difficulty: 4
+- key: momentum-conservation-transfer-1
+  concept: momentum-conservation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: An astronaut floats at rest, out of reach of the station. Without the tool in their hand, their mass with
+    the suit is 100 kg. They throw the tool, 2 kg, away from the station at 10 m/s. How fast do they move towards
+    the station?
+  answer: 0.2
+  tolerance: 0.001
+  unit: m/s
+  reference_answer: 'The total stays zero: $100 \times v = 2 \times 10$, so $v = 0.2$ m/s. The station may be 60
+    m away, and then it takes 5 minutes. A rocket works in the same way: it throws away gas.'
+  difficulty: 4
 ---
 
 ## Hard to stop {#impulse-and-momentum}

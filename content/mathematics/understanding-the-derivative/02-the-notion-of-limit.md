@@ -130,6 +130,42 @@ exercises:
   - So the limit is 1
   reference_answer: 0/0 at the point says nothing about the values nearby, and here they approach 2.
   difficulty: 2
+- key: limit-distinguish-1
+  concept: limit
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Does the limit as $x$ approaches 2 exist?
+  groups:
+    It exists:
+    - $\frac{x^2 - 4}{x - 2}$
+    - $x + 1$ for $x \ne 2$, with the value 100 at $x = 2$
+    It does not exist:
+    - $\frac{1}{x - 2}$
+    - $0$ for $x < 2$, and $1$ for $x \ge 2$
+  reference_answer: A limit asks what happens *near* 2. The first has no value at 2 and the second a strange one,
+    but the limits are 4 and 3. The third grows without bound, and the fourth has two different sides.
+  difficulty: 3
+- key: limit-transfer-1
+  concept: limit
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: The limit of $\frac{(1 + h)^2 - 1}{h}$ as $h$ approaches 0 is 2. A program puts in $h = 10^{-20}$ and
+    gets 0. Why?
+  options:
+  - text: The limit is really 0
+    note: 'Simplify: $\frac{2h + h^2}{h} = 2 + h$.'
+  - text: $h$ is not small enough yet
+    note: With $h = 0.001$, the program gets a value close to 2.
+  - text: It rounded $1 + h$ to 1
+    correct: true
+  reference_answer: A computer keeps only about 16 digits of a number, so $1 + 10^{-20}$ is stored as 1, and $1
+    - 1 = 0$. In mathematics, smaller is always better. On a computer, there is a best size for $h$, and it is not
+    the smallest.
+  difficulty: 4
 ---
 
 ## Motivating Questions {#motivating-questions}

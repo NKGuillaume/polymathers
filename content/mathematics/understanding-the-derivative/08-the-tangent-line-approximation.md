@@ -230,6 +230,69 @@ exercises:
     - $f'' < 0$ near the point
   reference_answer: A curve that bends up lies above its tangent line, so the line underestimates it.
   difficulty: 2
+- key: tangent-line-distinguish-1
+  concept: tangent-line
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Take $y = x^2$. Which lines touch the curve at $x = 1$, and which cut it at $x = 1$ and $x = 3$?
+  groups:
+    Tangent at $x = 1$:
+    - $y = 2x - 1$
+    - $y = 1 + 2(x - 1)$
+    Line through $x = 1$ and $x = 3$:
+    - $y = 4x - 3$
+    - $y = 1 + 4(x - 1)$
+  reference_answer: All four go through $(1, 1)$, so look at the slope. The tangent has the slope $2 \cdot 1 = 2$,
+    and the other line has $\frac{9 - 1}{3 - 1} = 4$. Each line is written in two ways.
+  difficulty: 4
+- key: tangent-line-transfer-1
+  concept: tangent-line
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: How does a computer find $\sqrt{10}$? One way is to look for a zero of $f(x) = x^2 - 10$. Start at $x
+    = 3$, where $f(3) = -1$ and $f'(3) = 6$. Follow the tangent line until it reaches the height 0. At which $x$
+    is this? Give at least two decimals.
+  answer: 3.1667
+  tolerance: 0.004
+  reference_answer: $-1 + 6(x - 3) = 0$ gives $x = 3 + \frac{1}{6} \approx 3.167$. The true value is about 3.162.
+    Repeat the step from there, and you get many correct digits. This is Newton's method.
+  difficulty: 4
+- key: local-linearization-distinguish-1
+  concept: local-linearization
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Near $a = 1$, the line $L(x) = 1 + 2(x - 1)$ approximates $f(x) = x^2$. At $x = 1.1$, the error is 0.01.
+    How large is the error at $x = 1.2$?
+  options:
+  - text: 0.02, since the distance is twice as large
+    note: 'Work it out: $1.44 - 1.4$.'
+  - text: '0.04'
+    correct: true
+  - text: 0.01, since the line is the same
+    note: The curve bends away from the line, so the error grows.
+  reference_answer: '$1.2^2 = 1.44$ and $L(1.2) = 1.4$. Twice the distance gives *four* times the error. This is
+    the good news about tangent lines: if you halve the distance, the error falls to a quarter.'
+  difficulty: 4
+- key: local-linearization-transfer-1
+  concept: local-linearization
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: For small $x$, $(1 + x)^{10}$ is close to its tangent line at 0, which is $1 + 10x$. Money grows by 0.5%
+    a month. Use the line to estimate its growth after 10 months, in per cent.
+  answer: 5
+  tolerance: 0.05
+  unit: per cent
+  reference_answer: $10 \cdot 0.005 = 0.05$, so about 5%. The exact value is about 5.11%. The line leaves out the
+    interest on interest, which is tiny at first. After 200 months this estimate would be badly wrong.
+  difficulty: 4
 ---
 
 ## Motivating Questions {#motivating-questions}

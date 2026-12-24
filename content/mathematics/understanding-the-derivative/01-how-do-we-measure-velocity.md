@@ -230,6 +230,67 @@ exercises:
     - The speed of a ball as it hits the ground
   reference_answer: An average covers an interval of time. An instantaneous velocity belongs to one moment.
   difficulty: 2
+- key: average-velocity-distinguish-1
+  concept: average-velocity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A van drives 60 km at 30 km/h, and then 60 km further in the same direction at 60 km/h. What is its average
+    velocity for the whole trip?
+  answer: 40
+  tolerance: 0.01
+  unit: km/h
+  reference_answer: The first part takes 2 hours and the second 1 hour, so it is $\frac{120}{3} = 40$. The mean
+    of the two speeds is 45, but the van spends more *time* at the slow one.
+  difficulty: 3
+- key: average-velocity-transfer-1
+  concept: average-velocity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A download has reached 200 MB after 10 seconds and 800 MB after 40 seconds. The file has 1,800 MB. If
+    the average rate between these two moments stays the same, how many **more** seconds will it take?
+  answer: 50
+  tolerance: 0.01
+  unit: seconds
+  reference_answer: The rate is $\frac{800 - 200}{40 - 10} = 20$ MB per second, and 1,000 MB are left. It is the
+    formula for average velocity with megabytes in place of metres. The time left that a computer shows is worked
+    out much like this.
+  difficulty: 3
+- key: instantaneous-velocity-distinguish-1
+  concept: instantaneous-velocity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Camera A measures the speed of a car at one spot. Cameras B measure the time that a car needs for 2 km.
+    A driver goes much too fast, but slows down at each camera. Who notices?
+  options:
+  - text: A, since it measures the exact speed
+    note: It does, but only at the spot where the driver is slow.
+  - text: B
+    correct: true
+  - text: Neither, as the driver was slow at all cameras
+    note: The time for the 2 km gives the speeding away.
+  reference_answer: A sees the instantaneous velocity, and B the average velocity over the stretch. An average holds
+    information about the whole interval, but does not say where the car was fast.
+  difficulty: 3
+- key: instantaneous-velocity-transfer-1
+  concept: instantaneous-velocity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A tank holds $V(t) = t^2 + 10$ litres after $t$ minutes. How fast is it filling at exactly $t = 3$? Simplify
+    the average rate on $[3, 3 + h]$ first.
+  answer: 6
+  tolerance: 0.001
+  unit: litres per minute
+  reference_answer: '$\frac{(3 + h)^2 + 10 - 19}{h} = \frac{6h + h^2}{h} = 6 + h$, which approaches 6. The 10 litres
+    from the start cancel: they matter for how much is there, but not for how fast it changes.'
+  difficulty: 4
 ---
 
 ## Motivating Questions {#motivating-questions}

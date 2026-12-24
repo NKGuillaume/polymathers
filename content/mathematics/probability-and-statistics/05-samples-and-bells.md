@@ -204,6 +204,74 @@ exercises:
   - We ask 500 people who write to us.
   reference_answer: People at a library read more than others do. Asking more of them would not change that.
   difficulty: 2
+- key: normal-distribution-distinguish-1
+  concept: normal-distribution
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Waiting times at an office have the mean 5 minutes and the standard deviation 10 minutes. A colleague
+    wants to describe them with a normal curve. What speaks against it?
+  options:
+  - text: A standard deviation is never larger than the mean
+    note: It can be. A few very long waits are enough.
+  - text: The curve would give many waits below 0
+    correct: true
+  - text: The mean of a normal curve is always 0
+    note: It can be any number.
+  reference_answer: 0 lies only half a standard deviation below the mean. The curve would put about 3 in 10 waits
+    below 0. Such data have a long tail to the right, and no tail to the left.
+  difficulty: 4
+- key: normal-distribution-transfer-1
+  concept: normal-distribution
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A machine makes bolts of 10.0 mm on average, with a standard deviation of 0.1 mm, normally distributed.
+    Bolts outside the range from 9.8 to 10.2 mm are thrown away. About how many of 10,000 bolts are lost?
+  answer: 500
+  tolerance: 60
+  unit: bolts
+  reference_answer: 'The limits lie two standard deviations from the mean, and about 5% are outside: 500. (More
+    exactly, about 455.) If the machine worked twice as precisely, the limits would lie four standard deviations
+    away, and fewer than one bolt would be lost.'
+  difficulty: 4
+- key: sampling-variation-distinguish-1
+  concept: sampling-variation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You ask ten times as many people, in the same way as before. What happens to each of these?
+  groups:
+    It gets smaller:
+    - The standard error of the mean
+    - The typical gap between the means of two such surveys
+    It stays about the same:
+    - The standard deviation of single answers
+    - The bias from asking only visitors of one website
+  reference_answer: More answers make the *mean* steadier. They do not make people more alike, and they do not repair
+    the way in which people were chosen.
+  difficulty: 3
+- key: sampling-variation-transfer-1
+  concept: sampling-variation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A program learned to recognise people from a million photos, all taken by day. At night it fails. A colleague
+    suggests ten million more photos from the same source. What do you say?
+  options:
+  - text: Good, since ten times the data means a third of the error
+    note: This rule is for errors by chance. Is this one by chance?
+  - text: Add night photos, as the sample is biased
+    correct: true
+  - text: Useless, since a million is always enough
+    note: The number is not the problem.
+  reference_answer: The sample is skewed, and a bigger one of the same kind repeats the fault. A few thousand photos
+    taken at night will help more than ten million by day.
+  difficulty: 3
 ---
 
 ## The bell curve {#normal-distribution}

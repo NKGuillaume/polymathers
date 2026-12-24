@@ -312,6 +312,68 @@ exercises:
     note: They can. If the shared cable breaks, both stop at once.
   reference_answer: Multiplying needs independence. A shared cable takes it away.
   difficulty: 2
+- key: sample-spaces-distinguish-1
+  concept: sample-spaces
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You want to find chances by counting. In which lists are all the outcomes equally likely?
+  groups:
+    Equally likely:
+    - The 36 results of a red and a blue dice
+    - HH, HT, TH and TT for two coins
+    Not equally likely:
+    - The sums 2 to 12 of two dice
+    - 0, 1 or 2 heads for two coins
+  reference_answer: Exactly one head can happen in two ways, and two heads in only one. If you count in a list of
+    the second kind, you get wrong chances.
+  difficulty: 3
+- key: sample-spaces-transfer-1
+  concept: sample-spaces
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A code for a door has four digits. The worn keys show that it uses 1, 2, 5 and 8, each exactly once. How
+    many codes does a thief have to try at most?
+  answer: 24
+  tolerance: 0
+  unit: codes
+  reference_answer: '4 choices for the first digit, 3 for the second, 2 for the third and 1 for the last: $4 \cdot
+    3 \cdot 2 \cdot 1 = 24$. Without the worn keys there would be 10,000. Information shrinks the sample space.'
+  difficulty: 3
+- key: independent-events-distinguish-1
+  concept: independent-events
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You throw one dice. How are the two events related?
+  groups:
+    Independent:
+    - The number is even, and it is at most 2
+    Cannot both happen:
+    - The number is even, and it is 3
+    Linked in another way:
+    - The number is even, and it is at least 4
+  reference_answer: 'Even and at most 2 is only the 2: $\frac{1}{6}$, which is $\frac{1}{2} \cdot \frac{1}{3}$.
+    Even and at least 4 is 4 or 6: $\frac{1}{3}$, and not $\frac{1}{2} \cdot \frac{1}{2}$. Whether events are independent
+    is something to work out, and not to feel.'
+  difficulty: 4
+- key: independent-events-transfer-1
+  concept: independent-events
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A website needs three services at the same time. Each one works with probability 0.99, independently of
+    the others. With what probability does the website work?
+  answer: 0.97
+  tolerance: 0.001
+  reference_answer: 'All three must work: $0.99^3 \approx 0.970$. Each part fails for about 7 hours in a month,
+    but the whole website for about 21. The more parts a chain has, the weaker it gets.'
+  difficulty: 3
 ---
 
 ## List what can happen {#sample-spaces}

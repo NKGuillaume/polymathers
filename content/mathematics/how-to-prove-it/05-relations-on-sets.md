@@ -216,6 +216,74 @@ exercises:
     - Lives next door to
   reference_answer: '"At most as old as" is not symmetric. "Next door to" is not transitive.'
   difficulty: 2
+- key: relations-distinguish-1
+  concept: relations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which properties does each relation between people have?
+  groups:
+    Symmetric, not transitive:
+    - Shares at least one hobby with
+    Transitive, not symmetric:
+    - Is a descendant of
+    - Is older than
+    Both:
+    - Was born in the same year as
+  reference_answer: A may share chess with B, and B may share running with C, while A and C have nothing in common.
+  difficulty: 3
+- key: relations-transfer-1
+  concept: relations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: On one site you *follow* people, and they do not have to follow you back. On another, two people become
+    *friends* when both agree. Which property do friends have that following does not?
+  options:
+  - text: 'Transitive: friends of friends are friends'
+    note: Neither site makes this true.
+  - text: 'Symmetric: it always goes both ways'
+    correct: true
+  - text: 'Reflexive: everyone is their own friend'
+    note: Neither site makes this true.
+  reference_answer: This decides how a program stores the data. Friendship is a line between two people, and following
+    is an arrow. A program that mixes them up shows links that do not exist.
+  difficulty: 3
+- key: equivalence-relations-distinguish-1
+  concept: equivalence-relations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 'Take all programs that turn a number into a number. Relation A: "give the same output for *every* input".
+    Relation B: "give the same output for the input 5". What is true?'
+  options:
+  - text: Only A is an equivalence relation
+    note: 'Test B: reflexive, symmetric and transitive all hold.'
+  - text: Neither is, as the texts of the programs differ
+    note: The point is what counts as the same, and the text does not matter here.
+  - text: Both are, and B has the larger classes
+    correct: true
+  reference_answer: Programs that agree everywhere also agree at 5. So each class of A lies inside a class of B.
+    The looser "the same" is, the larger the boxes are.
+  difficulty: 4
+- key: equivalence-relations-transfer-1
+  concept: equivalence-relations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A program stores numbers in 8 drawers. The number $n$ goes into the drawer given by its remainder when
+    divided by 8. It has stored 3, 11, 14, 19, 22 and 24. Now it looks for 27. How many stored numbers lie in the
+    drawer it has to open?
+  answer: 3
+  tolerance: 0
+  unit: numbers
+  reference_answer: '27 leaves the remainder 3, and so do 3, 11 and 19. The drawers are the classes of congruence
+    mod 8. This is the idea behind a hash table: look into one class and skip the rest.'
+  difficulty: 3
 ---
 
 ## Who is connected to whom {#relations}

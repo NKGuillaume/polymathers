@@ -216,6 +216,74 @@ exercises:
   - $12 - 3x - 2$
   reference_answer: $-3$ times $-2$ is $+6$, so the result is $18 - 3x$.
   difficulty: 2
+- key: algebraic-expressions-distinguish-1
+  concept: algebraic-expressions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Some of these can only be evaluated or rewritten. In others, you can look for the number behind the letter.
+    Sort them.
+  groups:
+    An expression:
+    - $3 + 2k$
+    - $5x + 2x - 4$
+    An equation:
+    - $3 + 2k = 13$
+    - $5x = 2x + 9$
+  reference_answer: Look for the equals sign. An expression names a number that depends on the letter. An equation
+    makes a claim, and you can ask when it is true.
+  difficulty: 2
+- key: algebraic-expressions-transfer-1
+  concept: algebraic-expressions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Two programs handle a list of $n$ names. Program A needs 10 steps to get ready and then 4 steps for each
+    name. Program B starts at once and needs 6 steps for each name. How many steps does A save when the list has
+    50 names?
+  answer: 90
+  tolerance: 0
+  unit: steps
+  reference_answer: A needs $10 + 4n = 210$ steps, and B needs $6n = 300$. The same letter describes both programs
+    for every length of list. For short lists, B is the better one.
+  difficulty: 3
+- key: distributive-law-distinguish-1
+  concept: distributive-law
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Something is done to a sum. May you do it to each part and then add up? Sort the rules for positive numbers.
+  groups:
+    Yes, always:
+    - $5(a + b) = 5a + 5b$
+    - $\frac{a + b}{5} = \frac{a}{5} + \frac{b}{5}$
+    No, not in general:
+    - $\frac{5}{a + b} = \frac{5}{a} + \frac{5}{b}$
+    - $(a + b)^5 = a^5 + b^5$
+  reference_answer: 'Multiplying and dividing a sum by a number go to each part. Dividing *by* a sum and taking
+    powers do not. Test with $a = b = 1$: $\frac{5}{2}$ is not 10, and $2^5$ is not 2.'
+  difficulty: 3
+- key: distributive-law-transfer-1
+  concept: distributive-law
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A program multiplies each of 1,000 prices by 1.2 for tax, and then adds up the results. A colleague adds
+    up the prices first and multiplies only the sum by 1.2. Leave rounding aside. What changes?
+  options:
+  - text: The total gets too small, since only one number is taxed
+    note: The sum holds all the prices, so the factor reaches each of them.
+  - text: Only the amount of work
+    correct: true
+  - text: The total is the same only if all prices are equal
+    note: 'The law holds for any numbers: $1.2a + 1.2b = 1.2(a + b)$.'
+  reference_answer: The distributive law, read from right to left. One multiplication takes the place of 1,000.
+    Programs are often made faster in this way.
+  difficulty: 3
 ---
 
 ## A recipe with a gap {#algebraic-expressions}

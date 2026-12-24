@@ -206,6 +206,76 @@ exercises:
   - To disprove it, show one prime number that is odd.
   reference_answer: One counterexample is enough. It has to be prime and not odd.
   difficulty: 2
+- key: quantifiers-distinguish-1
+  concept: quantifiers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Are these claims about integers true?
+  groups:
+    'True':
+    - For every x there is a y with y < x
+    - There is a y such that xy = 0 for every x
+    'False':
+    - There is a y such that y < x for every x
+    - For every x there is a y with xy = 1
+  reference_answer: Read from left to right. In the first, y may be x - 1. In the second, y = 0 works for all x
+    at once. No integer lies below all others, and 2y = 1 has no whole solution.
+  difficulty: 3
+- key: quantifiers-transfer-1
+  concept: quantifiers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'A: for every file there is a server that holds a copy. B: there is a server that holds a copy of every
+    file. After a fire, a single server is left, and you want to restore everything. Which promise is needed about
+    that server?'
+  options:
+  - text: A, since every file is somewhere
+    note: The copies may lie on different servers, and those are gone.
+  - text: The one in B
+    correct: true
+  - text: Either one, as they say the same
+    note: In A, the server may depend on the file.
+  reference_answer: B chooses the server first, and then it must work for all files. A chooses the file first. The
+    order of the quantifiers decides whether your data survive.
+  difficulty: 3
+- key: negating-quantifiers-distinguish-1
+  concept: negating-quantifiers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'There are several tests and several computers. Claim: "Every test passes on at least one computer." Which
+    findings disprove it?'
+  groups:
+    Disproves it:
+    - One test fails on all computers
+    Does not disprove it:
+    - One test fails on one computer
+    - One computer fails all the tests
+  reference_answer: 'The negation is: there is a test that fails on every computer. In the last case, all the tests
+    may still pass on another computer.'
+  difficulty: 3
+- key: negating-quantifiers-transfer-1
+  concept: negating-quantifiers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: In Python, `all(x > 0 for x in xs)` is true if every number in the list `xs` is above 0. It gives `False`.
+    What do you know?
+  options:
+  - text: No number in the list is above 0
+    note: One bad number is enough to spoil "all".
+  - text: The list is empty
+    note: For an empty list, nothing breaks the rule, so `all` gives `True`.
+  - text: Some number in the list is 0 or less
+    correct: true
+  reference_answer: '"Not all are above 0" means "at least one is not above 0". A list such as 5, -1, 8 gives `False`.'
+  difficulty: 3
 ---
 
 ## The order of the words matters {#quantifiers}

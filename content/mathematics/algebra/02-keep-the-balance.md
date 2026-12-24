@@ -206,6 +206,70 @@ exercises:
   - $x \le -3$
   reference_answer: 'Dividing by $-2$ turns the sign. Test $x = 0$: $7 \ge 1$ is true, so 0 must be a solution.'
   difficulty: 2
+- key: linear-equations-distinguish-1
+  concept: linear-equations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: In each equation, bring the terms with $x$ together. How many solutions are there?
+  groups:
+    Exactly one:
+    - $3x + 1 = x + 9$
+    - $5x = 2x$
+    None:
+    - $2(x + 3) = 2x + 5$
+    Every number:
+    - $4x - 8 = 4(x - 2)$
+  reference_answer: 'If the $x$ stays, there is one solution. For $5x = 2x$ it is 0, which is a number like any
+    other. If the $x$ disappears, look at what is left: $6 = 5$ is false, and $-8 = -8$ is true.'
+  difficulty: 3
+- key: linear-equations-transfer-1
+  concept: linear-equations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A temperature of $C$ degrees Celsius is $1.8C + 32$ degrees Fahrenheit. At one temperature, both thermometers
+    show the same number. Which number?
+  answer: -40
+  tolerance: 0
+  reference_answer: '"The same number" is an equation: $C = 1.8C + 32$. So $-0.8C = 32$ and $C = -40$. Turning a
+    sentence into an equation is the step that the rules cannot do for you.'
+  difficulty: 3
+- key: inequalities-distinguish-1
+  concept: inequalities
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: You know that $x < 5$, and nothing else about $x$. Which conclusion may be **wrong**?
+  options:
+  - text: $x - 7 < -2$
+    note: Subtracting 7 from both sides is always safe.
+  - text: $-2x > -10$
+    note: Multiplying by a negative number turns the sign, and here it has been turned.
+  - text: $x^2 < 25$
+    correct: true
+  - text: $3x < 15$
+    note: 3 is positive, so the sign stays.
+  reference_answer: Take $x = -10$. It is less than 5, but its square is 100. Squaring keeps the order only for
+    numbers that are not negative.
+  difficulty: 3
+- key: inequalities-transfer-1
+  concept: inequalities
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A graphics card has 24 GB of memory. A neural network takes up 9 GB. Each picture that is processed at
+    the same time takes 0.7 GB more. How many pictures fit at most?
+  answer: 21
+  tolerance: 0
+  unit: pictures
+  reference_answer: $9 + 0.7n \le 24$ gives $n \le 21.4$. Half a picture is of no use, so round down to 21. Rounding
+    to the nearest number would be wrong here if the border were 21.9.
+  difficulty: 3
 ---
 
 ## Do the same to both sides {#linear-equations}

@@ -343,6 +343,122 @@ exercises:
   - Slopes of 2, then 5, then 8
   reference_answer: The slopes change by −4, −1, 0 and +3 each time. Those changes are what $f''$ measures.
   difficulty: 3
+- key: increasing-decreasing-distinguish-1
+  concept: increasing-decreasing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What is $f$ doing at $x = 2$?
+  groups:
+    Rising:
+    - $f(2) = -5$ and $f'(2) = 3$
+    - $f(2) = 1$ and $f'(2) = 0.1$
+    Falling:
+    - $f(2) = 100$ and $f'(2) = -2$
+    - $f(2) = -1$ and $f'(2) = -4$
+  reference_answer: Only the sign of $f'(2)$ counts. The value $f(2)$ says where the graph is, and not where it
+    is going.
+  difficulty: 3
+- key: increasing-decreasing-transfer-1
+  concept: increasing-decreasing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A model is trained, and from time to time tested on questions it has never seen. For the error $E$ on
+    these, $E'(t) < 0$ up to hour 8, and $E'(t) > 0$ after it. Which version of the model is best on new questions?
+  options:
+  - text: The last one, since it was trained the longest
+    note: After hour 8 the error on new questions grows.
+  - text: The one from the time when $E'$ was most negative
+    note: There the error fells fastest, but it went on falling.
+  - text: The one from hour 8
+    correct: true
+  reference_answer: The error falls up to hour 8 and rises after it, so it is smallest there. After that, the model
+    learns its examples by heart. Stopping at this point is called early stopping.
+  difficulty: 4
+- key: second-derivative-distinguish-1
+  concept: second-derivative
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: '$P(t)$ is the price of a shopping basket. The news says: "Prices are still going up, but more slowly
+    than last year." What does this say?'
+  options:
+  - text: $P' < 0$ and $P'' < 0$
+    note: $P' < 0$ would mean that prices fall.
+  - text: $P' > 0$ and $P'' < 0$
+    correct: true
+  - text: $P' > 0$ and $P'' > 0$
+    note: Then prices would rise faster and faster.
+  reference_answer: Going up means $P' > 0$. More slowly means that $P'$ gets smaller, so $P'' < 0$. "Inflation
+    is falling" is a sentence about $P''$, and prices still rise.
+  difficulty: 4
+- key: second-derivative-transfer-1
+  concept: second-derivative
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: For a list of numbers, differences between neighbours play the part of the derivative. Take 2, 5, 10,
+    17.
+  text: |-
+    The first differences are {{3}}, 5 and {{7}}.
+
+    The differences of these are both {{2}}.
+
+    If this goes on, the next number of the list is {{26}}.
+  decoys:
+  - '9'
+  - '24'
+  - '0'
+  replies:
+  - piece: '24'
+    gap: 4
+    note: 24 = 17 + 7 uses the last difference again. But the differences grow as well.
+  - piece: '0'
+    gap: 3
+    note: 'Look at the differences themselves: from 3 to 5, and from 5 to 7.'
+  reference_answer: 'The next difference is $7 + 2 = 9$, and $17 + 9 = 26$. Constant second differences belong to
+    a square: here $n^2 + 1$. In the same way, the second derivative of $x^2$ is always 2.'
+  difficulty: 4
+- key: concavity-distinguish-1
+  concept: concavity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You read off the slopes of a smooth graph from left to right. How does it bend?
+  groups:
+    Concave up:
+    - $-5, -2, 1$
+    - $1, 3, 8$
+    Concave down:
+    - $6, 2, -1$
+    - $-1, -3, -7$
+  reference_answer: Ask only whether the slopes grow or shrink. The first graph begins by falling and the last one
+    falls all the time, but this is not what concavity is about.
+  difficulty: 3
+- key: concavity-transfer-1
+  concept: concavity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A program runs on several processors at once. Each further processor makes it faster, but each one helps
+    less than the one before. How does the graph of speed against the number of processors look?
+  options:
+  - text: Rising and concave up
+    note: Then each processor would help more than the one before.
+  - text: Rising and concave down
+    correct: true
+  - text: Falling and concave down
+    note: The speed still grows, only by less and less.
+  reference_answer: More speed means rising. Shrinking gains mean shrinking slopes, so it bends down. Economists
+    call this diminishing returns, and in computing it is known from Amdahl's law.
+  difficulty: 3
 ---
 
 ## Motivating Questions {#motivating-questions}

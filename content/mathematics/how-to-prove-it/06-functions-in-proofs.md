@@ -209,6 +209,75 @@ exercises:
     - x to x² on the integers
   reference_answer: People share birthdays, and 3 and -3 share a square. Then there is no single way back.
   difficulty: 2
+- key: one-to-one-and-onto-distinguish-1
+  concept: one-to-one-and-onto
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: These rules take a number from 0, 1, 2, 3, ... to another number in this list. What are they?
+  groups:
+    One-to-one, not onto:
+    - n goes to 2n
+    - n goes to n + 5
+    Onto, not one-to-one:
+    - n goes to half of n, rounded down
+    Both:
+    - 0 and 1 change places, the rest stay
+  reference_answer: Doubling misses the odd numbers. Halving with rounding reaches everything, but 6 and 7 both
+    go to 3.
+  difficulty: 4
+- key: one-to-one-and-onto-transfer-1
+  concept: one-to-one-and-onto
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A hash function turns a file of any length into 256 bits, as a kind of fingerprint. Can two different
+    files have the same fingerprint?
+  options:
+  - text: No, as long as the function is a good one
+    note: A good one makes such pairs hard to find. It cannot remove them.
+  - text: Yes, since there are more files than fingerprints
+    correct: true
+  - text: No, since nobody has ever found such a pair
+    note: Not found is not the same as not there.
+  reference_answer: A function into a smaller set cannot be one-to-one. There are only $2^{256}$ fingerprints, and
+    endless files. In practice this number is so large that you will not meet such a pair by accident.
+  difficulty: 3
+- key: inverse-functions-distinguish-1
+  concept: inverse-functions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Take $f(x) = x^2$ from all real numbers to the numbers from 0 up. Take $g(x) = x^2$ from the numbers from
+    0 up to the numbers from 0 up. Which one has an inverse?
+  options:
+  - text: Both, since the formula is the same
+    note: A function is more than its formula. Which inputs are allowed?
+  - text: Neither, since a square hides the sign
+    note: For $g$, there is no sign to hide.
+  - text: Only $g$
+    correct: true
+  reference_answer: For $f$, both 3 and $-3$ go to 9, and there is no way back. For $g$, the inverse is the square
+    root. Leaving out some inputs can make a function one-to-one.
+  difficulty: 3
+- key: inverse-functions-transfer-1
+  concept: inverse-functions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Before sending a file, a program makes it smaller, then encrypts it, then cuts it into packets. What must
+    the receiver do, in order?
+  items:
+  - Put the packets together again
+  - Decrypt the result
+  - Bring it back to its full size
+  reference_answer: The inverse of several steps undoes the last one first, like shoes before socks. This works
+    only because each step can be undone.
+  difficulty: 3
 ---
 
 ## No sharing, no leftovers {#one-to-one-and-onto}

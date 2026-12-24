@@ -199,6 +199,71 @@ exercises:
   - $t = 5$
   reference_answer: First get the power alone, then ask for the exponent.
   difficulty: 2
+- key: exponential-growth-distinguish-1
+  concept: exponential-growth
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: How does each list go on?
+  groups:
+    By the same amount:
+    - 5, 8, 11, 14
+    - 100, 90, 80, 70
+    By the same factor:
+    - 3, 6, 12, 24
+    - 80, 40, 20, 10
+    By neither:
+    - 1, 4, 9, 16
+  reference_answer: Subtract neighbours, and then divide them. In the last list, the steps are 3, 5 and 7, and the
+    factors are 4, 2.25 and about 1.8. Growing faster and faster is not enough to be exponential.
+  difficulty: 2
+- key: exponential-growth-transfer-1
+  concept: exponential-growth
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A program cannot reach a server. It waits 1 second and tries again. After each failure it doubles the
+    waiting time: 1, 2, 4 and so on. All tries fail. How many seconds has it waited in total after 8 waits?'
+  answer: 255
+  tolerance: 0
+  unit: seconds
+  reference_answer: $1 + 2 + 4 + \dots + 128 = 255$, one less than $2^8$. Doubling makes a crowd of programs back
+    off quickly, so that a server in trouble gets time to recover.
+  difficulty: 4
+- key: logarithms-distinguish-1
+  concept: logarithms
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Do these rules hold for all positive $x$ and $y$?
+  groups:
+    Always:
+    - $\log(xy) = \log x + \log y$
+    - $\log(x^3) = 3 \log x$
+    Not in general:
+    - $\log(x + y) = \log x + \log y$
+    - $(\log x)^2 = 2 \log x$
+  reference_answer: A logarithm turns a product into a sum, and there is no rule for a sum. In the last line the
+    logarithm itself is squared, and not the $x$ inside it.
+  difficulty: 3
+- key: logarithms-transfer-1
+  concept: logarithms
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: To find a name in a sorted list, you look in the middle and throw away the half that cannot hold it. A
+    list with $2^{20}$ names, about a million, takes about 20 looks. How many looks does a list take that is 1,024
+    times as long?
+  answer: 30
+  tolerance: 1
+  unit: looks
+  reference_answer: $1024 = 2^{10}$, so the list has $2^{30}$ names and takes about 30 looks. A thousand times the
+    data costs only 10 more steps. That is the power of a logarithm.
+  difficulty: 3
 ---
 
 ## Times two, times two, times two {#exponential-growth}

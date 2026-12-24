@@ -357,6 +357,119 @@ exercises:
   reference_answer: The slopes on the two sides differ, so no single slope exists at the corner. Being continuous
     is not enough.
   difficulty: 2
+- key: one-sided-limits-distinguish-1
+  concept: one-sided-limits
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Compare the limits from the left and from the right at $x = 0$.
+  groups:
+    They are equal:
+    - $|x|$
+    - $x^2$ for $x \ne 0$, with the value 7 at $x = 0$
+    They differ:
+    - $\frac{|x|}{x}$
+    - $-1$ for $x < 0$, and $1$ for $x \ge 0$
+  reference_answer: 'A corner or a strange value at 0 does no harm: both sides of the first two approach 0. For
+    $x > 0$, $\frac{|x|}{x}$ is 1, and for $x < 0$ it is $-1$.'
+  difficulty: 3
+- key: one-sided-limits-transfer-1
+  concept: one-sided-limits
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A parcel costs 4 euros up to and including 2 kg, and 7 euros above that. Which price does the cost approach
+    as the weight approaches 2 kg from **above**?
+  answer: 7
+  tolerance: 0
+  unit: euros
+  reference_answer: For 2.1 kg and for 2.001 kg, you pay 7. At exactly 2 kg, you pay 4. The limit from above does
+    not care what happens at 2 itself, but for a program that works out the price, this one value matters.
+  difficulty: 3
+- key: continuity-distinguish-1
+  concept: continuity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Think of each quantity as a function of time. Is it continuous?
+  groups:
+    Continuous:
+    - The height of a growing plant
+    - The distance a train has covered
+    It jumps:
+    - The number of people in a lift
+    - The number of messages in your inbox
+  reference_answer: A plant passes through every height on its way. Whole numbers of people or messages have to
+    jump, because there is nothing between 3 and 4.
+  difficulty: 2
+- key: continuity-transfer-1
+  concept: continuity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A function $f$ is continuous, with $f(1) = -3$ and $f(2) = 5$. To find a zero, a program halves the interval
+    again and again and keeps the half where the sign changes. Why must there be a zero at all?
+  options:
+  - text: Since the middle of $-3$ and $5$ is $1$
+    note: The value 1 plays no part. The question is about the value 0.
+  - text: A graph without jumps cannot get past 0
+    correct: true
+  - text: Since every function has a zero somewhere
+    note: $x^2 + 1$ has none.
+  reference_answer: 'This is the intermediate value theorem. Without continuity it fails: $\frac{1}{x}$ is negative
+    at $-1$ and positive at 1, but it is never 0. The program would go on halving towards a jump.'
+  difficulty: 4
+- key: differentiability-distinguish-1
+  concept: differentiability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What is each function like at $x = 0$?
+  groups:
+    Not continuous:
+    - $0$ for $x < 0$, and $1$ for $x \ge 0$
+    Continuous, but not differentiable:
+    - $|x|$
+    - $2|x| + 1$
+    Differentiable:
+    - $x^2$
+    - $x^3$
+  reference_answer: A jump rules out both properties. A corner keeps continuity, but there is no single slope. For
+    $x^2$ and $x^3$, the slope at 0 is 0.
+  difficulty: 4
+- key: differentiability-transfer-1
+  concept: differentiability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'Many neural networks use the function ReLU: it gives 0 for a negative input, and otherwise the input
+    itself.'
+  text: |-
+    At $x = -2$, its slope is {{0}}.
+
+    At $x = 3$, its slope is {{1}}.
+
+    At $x = 0$, there is {{no single slope}}.
+  decoys:
+  - '3'
+  - $-2$
+  - a jump
+  replies:
+  - piece: '3'
+    gap: 2
+    note: 3 is the value of the function. How steep is the line $y = x$?
+  - piece: a jump
+    gap: 3
+    note: Both sides meet at the height 0, so nothing jumps. What about the slopes?
+  reference_answer: 'From the left the slope is 0, and from the right it is 1: a corner. Training needs slopes,
+    so programs simply agree on a number at 0, usually 0. An input of exactly 0 is rare.'
+  difficulty: 4
 ---
 
 ## Motivating Questions {#motivating-questions}

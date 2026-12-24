@@ -211,6 +211,72 @@ exercises:
     - Suppose some integer is neither even nor odd
   reference_answer: Suppose the exact negation of the claim. "No" turns into "some", and so does "every".
   difficulty: 2
+- key: direct-proof-distinguish-1
+  concept: direct-proof
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Claim: the sum of two even numbers is even. Which arguments prove it?'
+  groups:
+    A proof:
+    - The numbers are 2j and 2k, and 2j + 2k = 2(j + k)
+    - Both can be split into pairs, so their sum can be too
+    No proof:
+    - 4 + 6 = 10, and a thousand other examples work
+    - The sum 10 is even, and 10 = 4 + 6
+  reference_answer: A proof speaks about any two even numbers, in symbols or in words. Examples show only that these
+    cases work. The last one starts from the end.
+  difficulty: 3
+- key: direct-proof-transfer-1
+  concept: direct-proof
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: 'Claim: if a list is sorted from small to large, its first number is the smallest. Put the proof in order.'
+  items:
+  - Assume that the list is sorted
+  - So each number is at most as large as the next one
+  - Going from one to the next, the first is at most as large as any later number
+  - So the first number is the smallest
+  reference_answer: Assume the condition, unpack what it means, and walk to the goal. Programmers use such proofs
+    to show that a shortcut, such as reading only the first number, is safe.
+  difficulty: 3
+- key: proof-by-contradiction-distinguish-1
+  concept: proof-by-contradiction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 'A proof of "if n² is even, then n is even" begins: "Suppose that n² is even and n is odd." Which method
+    is this?'
+  options:
+  - text: The contrapositive, since n is taken to be odd
+    note: That method would assume *only* that n is odd.
+  - text: Contradiction
+    correct: true
+  - text: A direct proof, since n² is taken to be even
+    note: A direct proof would not also assume that n is odd.
+  reference_answer: 'The line supposes that the whole claim fails: the condition holds and the result does not.
+    For the contrapositive, you assume only that the result fails.'
+  difficulty: 3
+- key: proof-by-contradiction-transfer-1
+  concept: proof-by-contradiction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Can a program make every file of 10 bits shorter, and later restore each of them? Prove that it cannot.
+  items:
+  - Suppose that a program shortens every file of 10 bits and can restore each one
+  - There are 1,024 files of 10 bits, but only 1,023 shorter ones
+  - So two different files get the same short version
+  - The program cannot tell which of the two to restore, which contradicts what we supposed
+  - So there is no such program
+  reference_answer: There is 1 file of length 0, 2 of length 1, and so on up to 512 of length 9, and together these
+    are 1,023. Real programs shrink files that have patterns, and make some others longer.
+  difficulty: 4
 ---
 
 ## Let the goal tell you what to do {#direct-proof}
