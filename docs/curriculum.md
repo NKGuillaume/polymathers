@@ -4,7 +4,7 @@ The owner's list (2026-12-22), one pathway per book and per concept. A pathway a
 
 Status: **built** (in `content/`), or blank (not written yet). For the number of lessons, count the files in `content/`.
 
-On 2026-12-24 the owner set the order of work: Code Patterns, How Computing Systems Work, Cracking the Coding Interview, Behavioral Interview Preparation, System Design, AI Engineering, Software Engineering Excellence, Functional Programming in Scala, Computer Systems, Code, The Art of Computer Programming, then refactoring and testing, site reliability engineering, and more depth for the rest.
+On 2026-12-24 the owner set the order of work: Code Patterns, How Computing Systems Work, Cracking the Coding Interview, Behavioral Interview Preparation, System Design, AI Engineering, Software Engineering Excellence, Functional Programming in Scala, Computer Systems, Code, The Art of Computer Programming, then refactoring and testing, site reliability engineering, and more depth for the rest. Behavioral interview practice is the only place where AI grades answers.
 
 ## What a book pathway is
 

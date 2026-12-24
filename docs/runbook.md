@@ -45,8 +45,8 @@ It reads the online keys from `.env.local`. Only sources with an open licence ar
 | SUPABASE_URL, NEXT_PUBLIC_SUPABASE_URL | the project URL |
 | SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_ANON_KEY | the publishable key |
 | SUPABASE_SERVICE_ROLE_KEY | server only |
-| OPENAI_API_KEY, GRADER_MODEL | server only. No question uses AI grading, but `lib/env.ts` still requires both |
-| AI_GLOBAL_DAILY_CENTS, AI_GRADE_DAILY | limits for the unused grader (defaults 500 and 60) |
+| OPENAI_API_KEY, GRADER_MODEL | server only. Kept for grading behavioral interview answers. No published question uses it yet, but `lib/env.ts` requires both |
+| AI_GLOBAL_DAILY_CENTS, AI_GRADE_DAILY | limits for AI grading: cents per day for everyone, and answers per day for each learner (defaults 500 and 60) |
 | TURNSTILE_SECRET_KEY, NEXT_PUBLIC_TURNSTILE_SITE_KEY | real Cloudflare keys |
 | SIGNUPS_OPEN | leave unset (open); set `false` only to stop new sign-ups in an emergency |
 | AI_FAKE | **never** set in preview or production |

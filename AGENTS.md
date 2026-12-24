@@ -33,8 +33,8 @@ Run `npm run check` before you say that something works (types, lint, unit tests
 
 | Rule | Enforced by |
 |---|---|
-| No essay questions: hands-on tasks, choices and numbers | `tests/unit/lessons.test.ts` |
-| Every answer is written in advance, final assessments included. AI never grades | judgment; no question in `content/` has the `text` format |
+| No written-answer questions, except in behavioral interview practice: hands-on tasks, choices and numbers | `tests/unit/lessons.test.ts` forbids all of them today. The behavioral interview pathway must narrow it, not remove it |
+| Every answer is written in advance, final assessments included. The one exception: AI grades the written answers in behavioral interview practice, against a rubric written in advance | judgment; no question in `content/` has the `text` format yet |
 | A final assessment asks learners to find the problem and pick the right fix, and to put code in order | judgment |
 | Every idea has at least two hands-on tasks. Edit the draft, then run `build.py` and `tasks.py`, in this order | `tests/unit/lessons.test.ts` |
 | Inserting a lesson renumbers the rest and leaves no old copy | `build.py` removes it; a duplicate slug fails `loadContent` |

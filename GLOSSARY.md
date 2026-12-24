@@ -25,7 +25,7 @@ The text lessons use, with its license and attribution: a book, or Polymathers' 
 _Avoid_: Reference, material, resource
 
 **Exercise**:
-A question about one concept, graded by a fixed rule with an answer written in advance: one right option, number or arrangement.
+A question about one concept, graded by a fixed rule with an answer written in advance: one right option, number or arrangement. The one exception is a written answer in behavioral interview practice, which AI grades against a rubric.
 _Avoid_: Question, problem, quiz item
 
 **Task**:
