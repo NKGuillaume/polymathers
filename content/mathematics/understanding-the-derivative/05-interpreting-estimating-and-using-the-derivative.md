@@ -664,22 +664,26 @@ The value, $V\text{,}$ of a particular automobile (in dollars) depends on the nu
 <!-- concept: derivative-units -->
 <!-- short -->
 
-A derivative always has units: **output units per input unit**.
+Apples at 3 euros per kilo: the word "per" tells you what you get for one more. One more kilo costs 3 more euros. A derivative is read the same way.
 
-Let $F(t)$ be the temperature of a potato in degrees, $t$ minutes after it goes in the oven. Then $F'(t)$ is in degrees per minute.
+Its units are always **output units per input unit**.
 
-If $F(15) = 100$ and $F'(15) = 2$, then after 15 minutes the potato is at 100 degrees and is warming by about 2 degrees per minute.
+**Example.** Let $F(t)$ be the temperature of a potato in degrees, $t$ minutes after it goes in the oven. Then $F'(t)$ is in degrees per minute.
 
-So one minute later it should be at about 102 degrees. A derivative lets you predict a little way ahead.
+Suppose $F(15) = 100$ and $F'(15) = 2$. In words: after 15 minutes the potato is at 100 degrees and is warming by about 2 degrees per minute.
+
+So one minute later it should be at about $100 + 2 = 102$ degrees. A derivative lets you predict a little way ahead.
+
+Only a little way, though. The price of apples stays the same for every kilo, but the potato warms more slowly as it gets hotter.
 
 ## Estimating a derivative from a table {#short-central-difference}
 <!-- locator: §1.5.3 -->
 <!-- concept: central-difference -->
 <!-- short -->
 
-Often you have no formula, only a table of values. You can still estimate the slope.
+How fast is a runner going as she passes a lamp post? You have no speedometer, only a video. Take one frame just before the post and one just after it, and see how far she moved between them.
 
-Take the value a step *after* the point and the value a step *before* it. Divide by the whole distance between them:
+A table of values works like those frames. Take the value a step *after* the point and the value a step *before* it. Divide by the whole distance between them:
 
 $$
 f'(a) \approx \frac{f(a + h) - f(a - h)}{2h}
@@ -687,4 +691,14 @@ $$
 
 This is called a **central difference**.
 
-It is usually better than looking only forwards or only backwards, because the errors on the two sides partly cancel out.
+**Example.** The runner has covered these distances. How fast is she going at minute 5?
+
+| minute | 4 | 5 | 6 |
+| --- | --- | --- | --- |
+| metres | 800 | 1000 | 1260 |
+
+1. Metres between the outer points: $1260 - 800 = 460$.
+2. Minutes between them: $6 - 4 = 2$, and not 1.
+3. Estimate: $\frac{460}{2} = 230$ metres per minute.
+
+Looking only backwards gives 200, and only forwards gives 260. She is speeding up, so one is too low and the other too high. The central difference sits in the middle, because the errors on the two sides partly cancel out.

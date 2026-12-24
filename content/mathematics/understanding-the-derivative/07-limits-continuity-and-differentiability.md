@@ -777,23 +777,27 @@ Consider the function $g(x) = \sqrt{|x|}\text{.}$
 <!-- concept: one-sided-limits -->
 <!-- short -->
 
-You can walk towards a point from the left or from the right. A function can give a different answer each way.
+Two teams build a bridge, one from each bank of a river. Each team is heading for some height in the middle. The bridge only works if both heights are the same.
+
+A function can also be followed from two sides:
 
 - $\lim_{x \to a^-} f(x)$ is the limit from the left.
 - $\lim_{x \to a^+} f(x)$ is the limit from the right.
 
-Parking costs 2 euros up to one hour, then 4 euros. Near one hour, the price approaches 2 from the left and 4 from the right.
+The ordinary limit exists only when **both sides agree**.
 
-The ordinary limit exists only when **both sides agree**. Here they do not, so there is no limit at one hour.
+**Example where they agree.** Let $f(x) = x + 3$ for $x < 1$, and $f(x) = 4x$ for $x \geq 1$. From the left, $x + 3$ heads for 4. From the right, $4x$ heads for 4. The two sides meet, so the limit at 1 is 4.
+
+**Example where they do not.** Parking costs 2 euros up to one hour, then 4 euros. Near one hour, the price approaches 2 from the left and 4 from the right. So there is no limit at one hour.
 
 ## No breaks {#short-continuity}
 <!-- locator: §1.7.3 -->
 <!-- concept: continuity -->
 <!-- short -->
 
-A function is **continuous** at a point when its graph has no break there. You could draw through the point without lifting your pen.
+A train can only run through a station if the track has no break there. The track must arrive from both sides at one height, there must be a piece of track in the station, and that piece must be at the same height.
 
-There are three things to check at $x = a$:
+A function is **continuous** at a point when its graph has no break there. You could draw through the point without lifting your pen. The three things to check at $x = a$ are the same:
 
 1. $f$ has a limit as $x \to a$.
 2. $f(a)$ is defined.
@@ -801,13 +805,25 @@ There are three things to check at $x = a$:
 
 A jump fails the first. A hole fails the second. A dot in the wrong place fails the third.
 
+**Example.** Let $f(x) = \frac{x^2 - 16}{x - 4}$ for $x \neq 4$. Is it continuous at 4?
+
+1. For $x \neq 4$ it simplifies to $x + 4$, so the limit at 4 is 8.
+2. $f(4)$ is not defined yet. There is a hole, so $f$ is not continuous.
+3. Now *choose* $f(4) = 1$. The hole is gone, but $1 \neq 8$, so it still fails.
+
+Choose $f(4) = 8$ instead, and all three checks pass. The missing piece of track is in place.
+
 ## Smooth enough to have a slope {#short-differentiability}
 <!-- locator: §1.7.4 -->
 <!-- concept: differentiability -->
 <!-- short -->
 
-Zoom in on a smooth curve and it starts to look like a straight line. Then it has a slope, and we call the function **differentiable** there.
+Slide your hand over a smooth hill, and at each place you can feel one slope. Now put it on the ridge of a roof. One side goes up to the ridge and the other goes down from it. Which slope does the ridge itself have? There is no single answer.
 
-Zoom in on the corner of $f(x) = |x|$ at 0. It stays a corner, however close you go. From the left the slope is $-1$, and from the right it is $1$. There is no single slope, so there is no derivative.
+A function is **differentiable** at a point when it has one slope there. Zoom in on such a point and the curve starts to look like a straight line.
 
-If a function has a derivative at a point, it must be continuous there. But a continuous function can still have a corner.
+**Example of a smooth point.** Take $f(x) = x^2$ at $x = 1$. The slope of a short piece on the left, from 0.99 to 1, is 1.99. On the right, from 1 to 1.01, it is 2.01. Both sides close in on 2, so $f'(1) = 2$.
+
+**Example of a corner.** Take $f(x) = |x|$ at 0. Its graph is a V, a roof upside down. From the left the slope is $-1$, and from the right it is $1$. However close you go, it stays a corner. There is no single slope, so there is no derivative.
+
+If a function has a derivative at a point, it must be continuous there. The reverse is not true: the roof has no gap at its ridge, but it does have a corner.

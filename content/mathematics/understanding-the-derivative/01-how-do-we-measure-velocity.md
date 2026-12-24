@@ -521,15 +521,19 @@ According to the U.S. census, the population of the city of Grand Rapids, MI, wa
 <!-- concept: average-velocity -->
 <!-- short -->
 
-A ball is thrown up. You know its height at two moments. How fast did it move between them?
+A train covers 300 km in 3 hours. It stopped at stations and raced between them, yet you can still say it averaged 100 km per hour. Average velocity ignores the story in the middle. It looks only at the start and the finish.
 
-Divide the change in position by the change in time:
+So divide the change in position by the change in time:
 
 $$
 AV_{[a,b]} = \frac{s(b) - s(a)}{b - a}
 $$
 
-Say the ball is at 16 feet after 0.5 seconds and at 20 feet after 1 second. It rose 4 feet in half a second, so the average velocity is $\frac{20 - 16}{1 - 0.5} = 8$ feet per second.
+**Example.** A ball is thrown up. It is at 16 feet after 0.5 seconds and at 20 feet after 1 second.
+
+1. Change in position: $20 - 16 = 4$ feet.
+2. Change in time: $1 - 0.5 = 0.5$ seconds.
+3. Average velocity: $\frac{4}{0.5} = 8$ feet per second.
 
 On a graph of position against time, this is the slope of the straight line between the two points.
 
@@ -538,10 +542,16 @@ On a graph of position against time, this is the slope of the straight line betw
 <!-- concept: instantaneous-velocity -->
 <!-- short -->
 
-A speedometer shows how fast you are going *right now*. But velocity needs two moments, so what can "right now" mean?
+One photo of a moving car cannot show how fast it is going. Two photos can: see how far it moved, and divide by the time between them. The closer together the photos, the closer you get to the speed at that very moment.
 
-Take average velocities over shorter and shorter intervals around the moment. If they settle on one number, that number is the **instantaneous velocity**.
+So take average velocities over shorter and shorter intervals around the moment. If they settle on one number, that number is the **instantaneous velocity**.
 
-For example, the averages might be 17.6, then 16.16, then 16.016. They are closing in on 16.
+**Example.** A dropped stone falls $s(t) = 16t^2$ feet in $t$ seconds. How fast is it going at $t = 0.5$, when it has fallen 4 feet?
 
-You never let the interval be zero, because that would mean dividing by zero. You ask what the averages are heading for.
+- From 0.5 to 0.6 seconds: $\frac{5.76 - 4}{0.1} = 17.6$
+- From 0.5 to 0.51 seconds: $\frac{4.1616 - 4}{0.01} = 16.16$
+- From 0.5 to 0.501 seconds: about $16.016$
+
+They are closing in on 16 feet per second.
+
+The interval never becomes zero. That would be one photo again, and a division by zero. You ask what the averages are heading for.

@@ -691,36 +691,54 @@ For each prompt that follows, sketch a possible graph of a function on the inter
 <!-- concept: increasing-decreasing -->
 <!-- short -->
 
-Read a graph from left to right. If it goes up, the function is **increasing**. If it goes down, it is **decreasing**.
+Think of a bank account. Money coming in makes the balance go up, and money going out makes it go down. A week of spending does not mean you are in debt. It only means that you have less than before.
 
-The derivative tells you which, without a graph:
+The derivative is the money coming in or going out:
 
-- $f' > 0$ on an interval: $f$ is increasing there.
-- $f' < 0$ on an interval: $f$ is decreasing there.
+- $f' > 0$ on an interval: $f$ is **increasing** there. Its graph goes up from left to right.
+- $f' < 0$ on an interval: $f$ is **decreasing** there. Its graph goes down.
 
-Be careful with one thing. $f' < 0$ does not mean that $f$ is negative. It means that $f$ is going *down*. A lake can hold a lot of water while its level falls.
+**Example.** Let $f(x) = x^2 - 6x + 10$. Its derivative is $f'(x) = 2x - 6$.
+
+1. Find where the derivative is zero: $2x - 6 = 0$ at $x = 3$.
+2. Test a point on the left: $f'(1) = -4$, so $f$ decreases before 3.
+3. Test a point on the right: $f'(5) = 4$, so $f$ increases after 3.
+
+Now look at the heights: $f(1) = 5$, $f(3) = 1$ and $f(5) = 5$. While $f$ was falling, it was never negative. A lake can hold a lot of water while its level falls.
 
 ## The change of the change {#short-second-derivative}
 <!-- locator: §1.6.3 -->
 <!-- concept: second-derivative -->
 <!-- short -->
 
-The derivative is a function, so it has a derivative of its own. This is the **second derivative**, written $f''$.
+Sit in a car and watch the speedometer. The number it shows is how fast your position changes. How quickly the *needle moves* is something else: it is how fast your speed changes. Press the pedal and the needle climbs. Hold a steady speed and it stands still.
 
-It says how fast the slope is changing.
+The needle's movement is a derivative of a derivative. This is the **second derivative**, written $f''$. It says how fast the slope is changing.
 
 If $s(t)$ is position, then $s'(t)$ is velocity and $s''(t)$ is **acceleration**.
 
-A car can move fast with zero acceleration, because its velocity is not changing. A car can also be at rest for an instant and still be accelerating.
+**Example.** A car starts from rest and reaches 20 metres per second in 5 seconds, gaining speed evenly. Then it holds that speed.
+
+- While it speeds up: $\frac{20 - 0}{5} = 4$, so the velocity grows by 4 metres per second every second.
+- At full speed: the velocity no longer changes, so the acceleration is 0.
+
+So a car can move fast with zero acceleration. And at the very start it is at rest, but already accelerating.
 
 ## Which way it bends {#short-concavity}
 <!-- locator: §1.6.4 -->
 <!-- concept: concavity -->
 <!-- short -->
 
-Two graphs can both rise and still look different. One bends upwards and gets steeper. The other bends over and levels off.
+Pour water into a cup and it stays. Pour it over a hill and it runs off. Curves bend in these same two ways.
 
 - **Concave up**: the slope is increasing, so $f'' > 0$. It looks like a cup.
 - **Concave down**: the slope is decreasing, so $f'' < 0$. It looks like a hill.
 
-"Rising" and "bending" are separate questions. A graph can rise while bending down, like the height of a child who is nearly grown up.
+**Example.** Two shops both grow from 100 to 160 customers a day. Look at the steps between the weeks:
+
+- Shop A: 100, 110, 130, 160. The steps are 10, 20, 30. They grow, so the graph is concave up.
+- Shop B: 100, 130, 150, 160. The steps are 30, 20, 10. They shrink, so the graph is concave down.
+
+Both shops rise all the time. "Rising" and "bending" are separate questions, and a curve does not need the whole cup or the whole hill. Often you see only one side of it.
+
+A graph can rise while bending down, like the height of a child who is nearly grown up.

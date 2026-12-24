@@ -523,10 +523,16 @@ A bungee jumper dives from a tower at time $t=0\text{.}$ Her height $s$ in feet 
 <!-- concept: limit -->
 <!-- short -->
 
-A **limit** asks: as $x$ gets close to $a$, what does $f(x)$ get close to?
+You walk down a hall towards a door. Anyone watching can say which door you are heading for, even if it is locked and you never go through it.
 
-It does not matter what happens *at* $a$. The function may have a hole there, or a different value.
+A **limit** asks the same about a function: as $x$ gets close to $a$, what does $f(x)$ get close to? It does not matter what happens *at* $a$. The function may have a hole there, or a different value.
 
-Look at $f(x) = \frac{x^2 - 4}{x - 2}$. At $x = 2$ it is $\frac{0}{0}$, which means nothing. But near 2 it gives 3.9, 3.99, 4.01, 4.1.
+**Example.** Take $f(x) = \frac{x^2 - 4}{x - 2}$ near $x = 2$. At 2 itself it is $\frac{0}{0}$, which means nothing. That is the locked door. So look nearby:
 
-So $\lim_{x \to 2} f(x) = 4$. Algebra agrees: for $x \neq 2$ the fraction simplifies to $x + 2$.
+| $x$ | 1.9 | 1.99 | 2.01 | 2.1 |
+| --- | --- | --- | --- | --- |
+| $f(x)$ | 3.9 | 3.99 | 4.01 | 4.1 |
+
+From both sides the values head for 4, so $\lim_{x \to 2} f(x) = 4$.
+
+Algebra agrees. The top is $(x - 2)(x + 2)$, so for $x \neq 2$ the fraction simplifies to $x + 2$, and that heads for 4.
