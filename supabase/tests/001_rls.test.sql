@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(27);
+select plan(30);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -20,6 +20,10 @@ insert into learn.exercises (id, lesson_id, slug, kind, dimension, prompt) value
   ('00000000-0000-0000-0000-0000000000d2', '00000000-0000-0000-0000-0000000000c2', 'pgtap-e2', 'check', 'recall', 'q');
 insert into learn.lesson_progress (user_id, lesson_id) values
   ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000c1');
+insert into learn.concepts (id, subject_id, slug, name) values
+  ('00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000a1', 'pgtap-c1', 'C1'),
+  ('00000000-0000-0000-0000-0000000000e2', '00000000-0000-0000-0000-0000000000a1', 'pgtap-c2', 'C2');
+insert into learn.concept_links (concept_id, related_id) values ('00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e2');
 insert into learn.assessments (user_id, lesson_id, concepts) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array[gen_random_uuid()]),
   ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000c1', array[gen_random_uuid()]);
@@ -47,12 +51,15 @@ select is((select count(*) from learn.practice_answers), 1::bigint, 'only own pr
 select throws_ok($$insert into learn.practice_answers (user_id, exercise_id, score, helped) values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 1, false)$$, '42501', null, 'client cannot write practice answers');
 select throws_ok($$update learn.assessments set finished_at = now()$$, '42501', null, 'client cannot finish an assessment');
 select throws_ok($$update learn.profiles set timezone = 'Europe/Paris'$$, '42501', null, 'client cannot update timezone');
+select is((select count(*) from learn.concept_links where concept_id = '00000000-0000-0000-0000-0000000000e1'), 1::bigint, 'related concepts readable');
+select throws_ok($$delete from learn.concept_links$$, '42501', null, 'client cannot change related concepts');
 select is((select count(*) from learn.pathways where owner_id = '00000000-0000-0000-0000-00000000000a'), 1::bigint, 'owner sees own pathway');
 select is((select count(*) from learn.pathways where owner_id is null and slug = 'pgtap-p'), 1::bigint, 'curated pathway visible');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
 select is((select count(*) from learn.pathways where owner_id = '00000000-0000-0000-0000-00000000000a'), 0::bigint, 'other user cannot see owned pathway');
 select is((select count(*) from learn.pathways where owner_id is null and slug = 'pgtap-p'), 1::bigint, 'curated pathway visible to other user');
 reset role;
+select throws_ok($$insert into learn.concept_links (concept_id, related_id) values ('00000000-0000-0000-0000-0000000000e2', '00000000-0000-0000-0000-0000000000e1')$$, '23514', null, 'a related pair is stored one way only');
 select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
             where n.nspname = 'learn' and c.relkind = 'r'
               and (has_table_privilege('authenticated', c.oid, 'DELETE,TRUNCATE') or has_any_column_privilege('authenticated', c.oid, 'INSERT,UPDATE'))), 0::bigint, 'authenticated has no write privilege on any learn table');

@@ -126,6 +126,22 @@ describe("loadContent", () => {
     expect(problems()).toMatch(/^math\/series-basics\/pathway\.yaml: duplicate pathway slug/m);
   });
 
+  it("rejects a related concept that is unknown, itself, or already linked", () => {
+    const file = "math/concepts.yaml";
+    const start = fs.readFileSync(path.join(tmp, file), "utf8");
+    const relate = (to: string) => edit(file, () => start.replace("slug: series\n", `slug: series\n  related: [${to}]\n`));
+    relate("halving");
+    expect(loadContent(tmp).concepts.find((c) => c.slug === "series")!.related).toEqual(["halving"]);
+    relate("nowhere");
+    expect(problems()).toContain('concept "series" has unknown related concept "nowhere"');
+    relate("series");
+    expect(problems()).toContain('concept "series" is related to itself');
+    relate("sequence");
+    expect(problems()).toContain('concept "series" is already linked to "sequence"');
+    relate("halving, halving");
+    expect(problems()).toContain('concept "series" is already linked to "halving"');
+  });
+
   it("checks a pathway source by slug, not filename", () => {
     fs.renameSync(path.join(tmp, "sources/openstax-placeholder.yaml"), path.join(tmp, "sources/other.yaml"));
     expect(loadContent(tmp).sources[0].slug).toBe("openstax-placeholder");
