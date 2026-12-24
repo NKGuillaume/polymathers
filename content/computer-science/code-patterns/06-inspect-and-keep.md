@@ -397,7 +397,7 @@ exercises:
 - key: read-and-write-pointers-solve-2-transfer
   concept: read-and-write-pointers
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -527,7 +527,7 @@ exercises:
 - key: write-boundary-rule-solve-2-transfer
   concept: write-boundary-rule
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -673,7 +673,7 @@ exercises:
 - key: in-place-filtering-solve-2-transfer
   concept: in-place-filtering
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

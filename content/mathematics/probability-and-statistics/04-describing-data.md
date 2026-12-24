@@ -212,6 +212,85 @@ exercises:
   - The mean distance is 2, so the spread is 2.
   reference_answer: Distances always cancel. Squaring them first prevents this.
   difficulty: 2
+- key: mean-and-median-distinguish-1
+  concept: mean-and-median
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The values are 1, 2, 3, 4 and 10. What does each change do?
+  groups:
+    Only the mean changes:
+    - The 10 becomes 100
+    Both change:
+    - Every value is doubled
+    Neither changes:
+    - The values are put in another order
+  reference_answer: The mean goes from 4 to 22 if the 10 becomes 100, but the middle value is still 3. If everything
+    is doubled, both double.
+  difficulty: 3
+- key: mean-and-median-transfer-1
+  concept: mean-and-median
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A website answers ten requests. Nine take 10 milliseconds each, and one takes 910. How many times as large
+    as the median is the mean?
+  answer: 10
+  tolerance: 0
+  unit: times
+  reference_answer: 'The mean is $\frac{90 + 910}{10} = 100$, and the median is 10. Neither tells the whole story:
+    nobody waited for 100 milliseconds, and the median hides the one who waited for almost a second. So engineers
+    also report the slowest 1%.'
+  difficulty: 4
+- key: standard-deviation-distinguish-1
+  concept: standard-deviation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: All these lists have the mean 5. Order them by their standard deviation, from the smallest to the largest.
+  items:
+  - 5, 5, 5, 5
+  - 4, 5, 5, 6
+  - 2, 5, 5, 8
+  - 2, 2, 8, 8
+  reference_answer: The variances are 0, 0.5, 4.5 and 9. The last two lists reach equally far, from 2 to 8. But
+    in the last one *every* value is far from the mean.
+  difficulty: 3
+- key: standard-deviation-transfer-1
+  concept: standard-deviation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'Before training, a program puts all columns on the same scale: subtract the mean, then divide by the
+    standard deviation. Ages have the mean 40 and the standard deviation 10. Incomes have the mean 3,000 and the
+    standard deviation 500.'
+  text: |-
+    The age 55 becomes {{1.5}}.
+
+    The income 2,000 becomes {{$-2$}}.
+
+    So for this person, the {{income}} is the more unusual of the two.
+  decoys:
+  - '15'
+  - $-1000$
+  - age
+  replies:
+  - piece: '15'
+    gap: 1
+    note: This is the distance in years. How many standard deviations is it?
+  - piece: $-1000$
+    gap: 2
+    note: This is the distance in money. Now divide by 500.
+  - piece: age
+    gap: 3
+    note: 'Compare the sizes, without the sign: 1.5 and 2.'
+  reference_answer: Years and money cannot be compared, but standard deviations can. Without this step, the incomes
+    would count for more just because their numbers are larger.
+  difficulty: 4
 ---
 
 ## The typical value {#mean-and-median}

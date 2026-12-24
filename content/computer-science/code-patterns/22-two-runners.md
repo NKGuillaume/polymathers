@@ -352,7 +352,7 @@ exercises:
 - key: fast-and-slow-pointers-solve-1-transfer
   concept: fast-and-slow-pointers
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -550,7 +550,7 @@ exercises:
 - key: cycle-meeting-argument-solve-2-transfer
   concept: cycle-meeting-argument
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -697,7 +697,7 @@ exercises:
 - key: middle-of-a-list-solve-2-transfer
   concept: middle-of-a-list
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

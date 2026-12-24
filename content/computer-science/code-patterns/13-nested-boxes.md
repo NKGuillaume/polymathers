@@ -350,7 +350,7 @@ exercises:
 - key: matching-pairs-stack-solve-1-transfer
   concept: matching-pairs-stack
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -485,7 +485,7 @@ exercises:
 - key: closing-order-check-solve-1-transfer
   concept: closing-order-check
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -643,7 +643,7 @@ exercises:
 - key: leftover-openers-solve-1-transfer
   concept: leftover-openers
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -695,7 +695,7 @@ exercises:
 - key: leftover-openers-solve-2-transfer
   concept: leftover-openers
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: fix
   prompt: This function should return the smallest number of brackets that must be added to make the text correct.

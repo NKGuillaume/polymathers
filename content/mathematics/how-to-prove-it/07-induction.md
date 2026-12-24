@@ -211,6 +211,89 @@ exercises:
   - '1'
   reference_answer: 1 + (a - 1) + (b - 1) = a + b - 1 = n - 1. It never matters how you break it.
   difficulty: 2
+- key: mathematical-induction-distinguish-1
+  concept: mathematical-induction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: The number $n^2 + n + 41$ is prime for $n = 0, 1, 2$ and so on up to $39$. Somebody has checked each of
+    them. What does this tell you about $n = 40$?
+  options:
+  - text: It is prime too, by induction
+    note: Induction needs a step that leads from one case to the next. Here there is none.
+  - text: It is prime too, as 40 cases are a proof
+    note: Many examples are still only examples.
+  - text: Nothing
+    correct: true
+  reference_answer: For $n = 40$ we get $1600 + 40 + 41 = 1681 = 41 \cdot 41$, which is not prime. Forty dominoes
+    were pushed over one by one, but nobody showed that they knock over the next.
+  difficulty: 3
+- key: mathematical-induction-transfer-1
+  concept: mathematical-induction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A program starts with `total = 0`. In each turn of a loop it adds the next number of a list with $n$ numbers.
+    Prove that `total` is right in the end.
+  text: |-
+    Before the loop, `total` is 0, the sum of no numbers. This is the {{base case}}.
+
+    Suppose that after $k$ turns, `total` is the sum of the first $k$ numbers. This is the {{induction hypothesis}}.
+
+    The next turn adds number {{$k + 1$}}, so the claim holds after $k + 1$ turns.
+
+    The loop ends after $n$ turns. So `total` is the sum of {{all $n$ numbers}}.
+  decoys:
+  - counterexample
+  - $k$
+  - the first $k$ numbers
+  replies:
+  - piece: $k$
+    gap: 3
+    note: Number $k$ is already in the sum. Which one comes next?
+  - piece: the first $k$ numbers
+    gap: 4
+    note: This was true along the way. How many turns have there been at the end?
+  reference_answer: Programmers call such a claim a loop invariant. It is induction over the turns of the loop.
+  difficulty: 4
+- key: strong-induction-distinguish-1
+  concept: strong-induction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Method A works out $2^n$ as $2 \cdot 2^{n-1}$. Method B, for even $n$, works out $2^n$ as the square of
+    $2^{n/2}$, and takes one step like A if $n$ is odd. For which proof that the method is right do you need *strong*
+    induction?
+  options:
+  - text: For A, since it takes more steps
+    note: The number of steps does not matter. How far back does each step reach?
+  - text: For B
+    correct: true
+  - text: For both, since both call themselves
+    note: A rests only on the case just before.
+  reference_answer: A goes back from $n$ to $n - 1$, and that is ordinary induction. B jumps from $n$ to $n / 2$,
+    so you must know that all smaller cases are right.
+  difficulty: 3
+- key: strong-induction-transfer-1
+  concept: strong-induction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Merge sort cuts a list in half, sorts each half in the same way, and merges the two. Prove that the result
+    is always sorted.
+  items:
+  - A list with 0 or 1 numbers is sorted already
+  - Take a longer list, and assume that the method sorts every shorter list
+  - Both halves are shorter than the list
+  - So by the assumption, both halves come out sorted
+  - Merging two sorted halves gives a sorted list
+  reference_answer: The halves are far smaller than the list, so knowing only about lists with one number less would
+    not help. Programs that call themselves are proved right by strong induction.
+  difficulty: 4
 ---
 
 ## One push and a rule {#mathematical-induction}

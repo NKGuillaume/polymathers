@@ -346,7 +346,7 @@ exercises:
 - key: tree-depth-first-search-solve-1-transfer
   concept: tree-depth-first-search
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -515,7 +515,7 @@ exercises:
 - key: empty-tree-base-case-solve-2-transfer
   concept: empty-tree-base-case
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -660,7 +660,7 @@ exercises:
 - key: traversal-orders-solve-2-transfer
   concept: traversal-orders
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

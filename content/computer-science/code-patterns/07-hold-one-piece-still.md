@@ -432,7 +432,7 @@ exercises:
 - key: fix-one-then-scan-solve-2-transfer
   concept: fix-one-then-scan
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -506,7 +506,7 @@ exercises:
 - key: fix-one-then-scan-solve-4-transfer
   concept: fix-one-then-scan
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: choice
   prompt: You need four sizes from a sorted list of n that fill a gap exactly. You build on the method for three sizes.
@@ -589,7 +589,7 @@ exercises:
 - key: skipping-equal-values-solve-2-transfer
   concept: skipping-equal-values
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

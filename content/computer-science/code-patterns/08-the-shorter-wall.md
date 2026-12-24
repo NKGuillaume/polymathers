@@ -355,7 +355,7 @@ exercises:
 - key: limiting-side-solve-1-transfer
   concept: limiting-side
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -480,7 +480,7 @@ exercises:
 - key: discarding-by-argument-solve-1-transfer
   concept: discarding-by-argument
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -630,7 +630,7 @@ exercises:
 - key: best-so-far-solve-2-transfer
   concept: best-so-far
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

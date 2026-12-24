@@ -374,7 +374,7 @@ exercises:
 - key: first-true-search-solve-1-transfer
   concept: first-true-search
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -519,7 +519,7 @@ exercises:
 - key: lower-and-upper-bound-solve-1-transfer
   concept: lower-and-upper-bound
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -691,7 +691,7 @@ exercises:
 - key: half-open-ranges-solve-2-transfer
   concept: half-open-ranges
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

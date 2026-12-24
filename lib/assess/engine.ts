@@ -85,8 +85,17 @@ export function nextItem(i: EngineInput): Next | null {
   const pickNear = (concept: string, stage: Stage, hard: boolean, first: boolean): Item | undefined => {
     const at = rung(stage);
     const lower = LADDER.slice(first ? 0 : 1, at - 1).reverse();
-    const higher = first ? LADDER.slice(at, i.mode === "review" ? 5 : 4) : [];
+    const higher = first || at > 1 ? LADDER.slice(at, i.mode === "review" && first ? 5 : 4) : [];
     return [stage, ...lower, ...higher].map((s) => pick(concept, s, hard)).find(Boolean);
+  };
+
+  const pickReview = (concept: string, stage: Stage): Item | undefined => {
+    const seenAt = (x: Item) => i.lastSeen[x.id] ?? 0;
+    const own = pick(concept, stage, true);
+    if (own && stage !== "connect") return own;
+    const at = (s: Stage) => pick(concept, s, true) ?? [];
+    const harder = LADDER.slice(rung(stage) - 1).flatMap(at).find((x) => !seenAt(x));
+    return harder ?? LADDER.slice(1).reverse().flatMap(at).sort((a, b) => seenAt(a) - seenAt(b))[0];
   };
 
   const count = (c: string) => seen.filter((s) => s.item.conceptId === c).length;
@@ -95,8 +104,10 @@ export function nextItem(i: EngineInput): Next | null {
     const w = want(i, c, seen);
     if (!w) continue;
     const first = count(c) === 0;
-    const item = first || w.reason === "another" || w.reason === "confirm" ? pickNear(c, w.stage, w.hard, first) : pick(c, w.stage, w.hard);
-    if (item) return { item, reason: w.reason };
+    const climbing = first && i.mode === "review" && rung(w.stage) > 2;
+    const near = first || w.reason === "another" || w.reason === "confirm";
+    const item = (climbing ? pickReview(c, w.stage) : undefined) ?? (near ? pickNear(c, w.stage, w.hard, first) : pick(c, w.stage, w.hard));
+    if (item) return { item, reason: climbing ? (item.stage === "connect" ? "connect" : "apply") : w.reason };
   }
   if (i.mode === "review") return null;
 

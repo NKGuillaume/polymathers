@@ -339,7 +339,7 @@ exercises:
 - key: fixed-size-window-solve-1-transfer
   concept: fixed-size-window
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -543,7 +543,7 @@ exercises:
 - key: add-one-drop-one-solve-2-transfer
   concept: add-one-drop-one
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: fix
   prompt: 'A row in a theatre is a text: `"x"` is a taken seat and `"."` a free one. A group wants `size` seats side
@@ -625,7 +625,7 @@ exercises:
 - key: window-edges-solve-1-transfer
   concept: window-edges
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

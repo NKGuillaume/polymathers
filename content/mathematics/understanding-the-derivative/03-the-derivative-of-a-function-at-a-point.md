@@ -218,6 +218,71 @@ exercises:
   reference_answer: $(3 + h)^2$ is $9 + 6h + h^2$. Forgetting the middle term would give 0, but the derivative is
     6.
   difficulty: 3
+- key: average-rate-of-change-distinguish-1
+  concept: average-rate-of-change
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: The average rate of change of a function $f$ on $[0, 4]$ is 0. What do you know?
+  options:
+  - text: $f$ is constant on $[0, 4]$
+    note: It may have gone up and come back down.
+  - text: $f(0) = f(4)$
+    correct: true
+  - text: The slope of the graph is 0 at $x = 2$
+    note: For a graph that goes up and back down, the top need not be in the middle.
+  reference_answer: 'Only the two ends count: $\frac{f(4) - f(0)}{4} = 0$. What happens in between is hidden.'
+  difficulty: 3
+- key: average-rate-of-change-transfer-1
+  concept: average-rate-of-change
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A program needs $n^2$ steps for a list of $n$ names. The list grows from 10 to 20 names. How many extra
+    steps does each new name cost on average?
+  answer: 30
+  tolerance: 0
+  unit: steps per name
+  reference_answer: $\frac{400 - 100}{20 - 10} = 30$. From 100 to 110 names, it would be 210 steps per name. The
+    average rate of change shows how a program gets slower as the data grow.
+  difficulty: 3
+- key: derivative-at-a-point-distinguish-1
+  concept: derivative-at-a-point
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A tank holds $f(t)$ litres after $t$ minutes. Which statement goes with which fact?
+  groups:
+    $f(3) = 5$:
+    - There are 5 litres in the tank at 3 minutes
+    - The graph goes through $(3, 5)$
+    $f'(3) = 5$:
+    - The tank gains 5 litres a minute at 3 minutes
+    - The tangent at $t = 3$ has the slope 5
+  reference_answer: $f$ says how much there is, and $f'$ how fast it changes. A tank can be nearly empty and still
+    fill quickly.
+  difficulty: 3
+- key: derivative-at-a-point-transfer-1
+  concept: derivative-at-a-point
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A model has one setting $w$, and $E(w)$ is its error. Now $w = 2$, and $E'(2) = -3$. What should a program
+    do to make the error smaller?
+  options:
+  - text: Make $w$ a little smaller
+    note: A negative slope goes *up* when you walk to the left.
+  - text: Make $w$ a little larger
+    correct: true
+  - text: Leave $w$, since a negative error is good
+    note: The slope is negative, not the error.
+  reference_answer: A slope of $-3$ means that the error falls when $w$ grows. So go against the sign of the derivative.
+    This rule is called gradient descent, and most AI models are trained with it.
+  difficulty: 3
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -587,7 +652,9 @@ For each of the following functions, use the limit definition of the derivative 
 <!-- concept: average-rate-of-change -->
 <!-- short -->
 
-Average velocity is one case of a more general idea. For any function $f$, the **average rate of change** on $[a, b]$ is
+Your savings go from 100 to 460 euros in 12 months. Some months you saved a lot, some nothing. Still, it comes to 30 euros a month on average.
+
+Average velocity is the same idea, with distance in place of money. For any function $f$, the **average rate of change** on $[a, b]$ is
 
 $$
 AV_{[a,b]} = \frac{f(b) - f(a)}{b - a}
@@ -595,7 +662,13 @@ $$
 
 It tells you how much the output changes, on average, for each unit of input.
 
-If a town grows from 5,000 to 5,600 people in 3 years, the average rate of change is 200 people per year.
+**Example.** A town grows from 5,000 to 5,600 people in 3 years.
+
+1. Change in output: $5600 - 5000 = 600$ people.
+2. Change in input: 3 years.
+3. Rate: $\frac{600}{3} = 200$ people per year.
+
+If the town had shrunk, the top would be negative, and so would the rate.
 
 On a graph, it is the slope of the **secant line**, the straight line through the two points.
 
@@ -604,14 +677,23 @@ On a graph, it is the slope of the **secant line**, the straight line through th
 <!-- concept: derivative-at-a-point -->
 <!-- short -->
 
-Shrink the interval of an average rate of change until it closes in on one point. The number it settles on is the **derivative** at that point:
+A trail climbs 300 metres over 3 kilometres. That is its average steepness, but your legs feel something else: how steep it is *right under your feet*. To measure that, look at a shorter and shorter piece of trail around you.
+
+Do this with any function. Shrink the interval of an average rate of change until it closes in on one point. The number it settles on is the **derivative** at that point:
 
 $$
 f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
 $$
 
-Here $h$ is the length of the interval.
+Here $h$ is the length of the interval, the piece of trail you look at.
 
-On the graph, the secant lines turn into the **tangent line**. So $f'(a)$ is the slope of the curve at that point.
+**Example.** Find $f'(5)$ for $f(x) = x^2$.
 
-A positive derivative means the graph is rising there. A negative one means it is falling.
+1. One step ahead: $f(5 + h) = (5 + h)^2 = 25 + 10h + h^2$.
+2. Subtract $f(5) = 25$, which leaves $10h + h^2$.
+3. Divide by $h$, which leaves $10 + h$.
+4. Let $h$ shrink to 0. What remains is $f'(5) = 10$.
+
+Divide *before* you let $h$ shrink. Otherwise you get $\frac{0}{0}$.
+
+On the graph, the secant lines turn into the **tangent line**. So $f'(a)$ is the slope of the curve at that point. If it is positive, the graph is rising there. If it is negative, the graph is falling.

@@ -371,7 +371,7 @@ exercises:
 - key: grid-as-graph-solve-1-transfer
   concept: grid-as-graph
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -513,7 +513,7 @@ exercises:
 - key: visited-marking-solve-1-transfer
   concept: visited-marking
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -652,7 +652,7 @@ exercises:
 - key: counting-components-solve-1-transfer
   concept: counting-components
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

@@ -359,7 +359,7 @@ exercises:
 - key: prefix-sum-difference-solve-1-transfer
   concept: prefix-sum-difference
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -508,7 +508,7 @@ exercises:
 - key: prefix-sum-counting-solve-2-transfer
   concept: prefix-sum-counting
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -634,7 +634,7 @@ exercises:
 - key: when-windows-fail-solve-2-transfer
   concept: when-windows-fail
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

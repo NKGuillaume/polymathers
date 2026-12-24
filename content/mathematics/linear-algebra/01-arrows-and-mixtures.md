@@ -205,6 +205,81 @@ exercises:
   - '7'
   reference_answer: 'Check: $3(2, 1) + 2(1, -1) = (6 + 2, 3 - 2) = (8, 1)$.'
   difficulty: 2
+- key: vector-arithmetic-distinguish-1
+  concept: vector-arithmetic
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Take the places $v = (2, 3)$ and $w = (6, 1)$.
+  text: |-
+    The walk from $v$ to $w$ is ({{4}}, {{$-2$}}).
+
+    The walk back from $w$ to $v$ is ({{$-4$}}, {{2}}).
+  decoys:
+  - '8'
+  - $-8$
+  replies:
+  - piece: '8'
+    gap: 1
+    note: '8 is the sum of 2 and 6. A walk is a difference: where you end minus where you begin.'
+  - piece: '2'
+    gap: 2
+    note: You go from height 3 down to height 1.
+  reference_answer: 'End minus beginning: $w - v = (4, -2)$ and $v - w = (-4, 2)$. The two walks are equally long
+    and point in opposite directions.'
+  difficulty: 3
+- key: vector-arithmetic-transfer-1
+  concept: vector-arithmetic
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Language programs store words as vectors. In a small made-up example, "king" is $(7, 2)$, "man" is $(5,
+    1)$ and "woman" is $(5, 6)$. What is the **second** number of king $-$ man $+$ woman?
+  answer: 7
+  tolerance: 0
+  reference_answer: '$(7, 2) - (5, 1) + (5, 6) = (7, 7)$. The hope is to land near the word "queen": take away what
+    is special about "man" and add what is special about "woman". Real word vectors have hundreds of numbers, and
+    this works only sometimes.'
+  difficulty: 3
+- key: vector-span-distinguish-1
+  concept: vector-span
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What do these vectors in space span?
+  groups:
+    A line:
+    - $(1, 0, 2)$ and $(2, 0, 4)$
+    A plane:
+    - $(1, 0, 0)$ and $(0, 0, 1)$
+    - $(1, 0, 0)$, $(0, 1, 0)$ and $(1, 1, 0)$
+    The whole space:
+    - $(1, 0, 0)$, $(0, 1, 0)$ and $(0, 0, 1)$
+  reference_answer: Count new directions, and not vectors. $(1, 1, 0)$ is the sum of the two before it and brings
+    nothing new.
+  difficulty: 3
+- key: vector-span-transfer-1
+  concept: vector-span
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A machine mixes paint from two tins. One portion of tin A holds $(2, 1)$ units of blue and yellow, and
+    one portion of tin B holds $(1, 2)$. The amounts may be fractions, but not negative. Which mixture can it **not**
+    make?
+  options:
+  - text: $(4, 5)$
+    note: One portion of A and two of B give $(2 + 2, 1 + 4)$.
+  - text: $(3, 3)$
+    note: One portion of each does it.
+  - text: $(5, 1)$
+    correct: true
+  reference_answer: $(5, 1) = 3(2, 1) - 1(1, 2)$ needs $-1$ portion of B. The vector lies in the span, but the machine
+    cannot take paint out of a mixture. Check which numbers your problem allows.
+  difficulty: 4
 ---
 
 ## A walk in numbers {#vector-arithmetic}

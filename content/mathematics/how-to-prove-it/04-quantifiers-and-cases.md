@@ -210,6 +210,84 @@ exercises:
   - size
   reference_answer: In each case the goal is reached in its own way.
   difficulty: 2
+- key: quantifier-proofs-distinguish-1
+  concept: quantifier-proofs
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What do you need to settle each claim about a program?
+  groups:
+    An argument about every case:
+    - It never gives back a negative number
+    - No input makes it run for ever
+    One example is enough:
+    - Some input makes it crash
+    - It does not always give the right answer
+  reference_answer: The first two say "for all inputs". The last two say "there is an input", and one such input
+    settles them. This is why a test can show that a program has a mistake, but hardly ever that it has none.
+  difficulty: 3
+- key: quantifier-proofs-transfer-1
+  concept: quantifier-proofs
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'In a game you move second. Somebody claims: "For every first move there is a reply that wins." You want
+    to prove it. What must you give?'
+  options:
+  - text: One reply that you fix before the game
+    note: That would be the stronger claim "there is a reply that wins against every move".
+  - text: A reply to the strongest first move
+    note: The claim is about every move, also the odd ones.
+  - text: A winning reply to each possible first move
+    correct: true
+  reference_answer: Let the first move be arbitrary, and choose the reply after it. The reply may depend on the
+    move. Programs that play games search in just this way.
+  difficulty: 3
+- key: proof-by-cases-distinguish-1
+  concept: proof-by-cases
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which splits of the real numbers may be used for a proof by cases?
+  groups:
+    Complete, without overlap:
+    - x < 0, x = 0, x > 0
+    Complete, with overlap:
+    - x ≤ 0, x ≥ 0
+    - x < 5, x > 2
+    Not complete:
+    - x < 1, x > 1
+  reference_answer: 'Overlap is harmless, since a number is just treated twice. A gap is fatal: the last split forgets
+    x = 1.'
+  difficulty: 3
+- key: proof-by-cases-transfer-1
+  concept: proof-by-cases
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A program finds the ticket price from the age, a whole number. Every visitor must get exactly one price.
+    One line leaves a gap. Find it and fix it.
+  lines:
+  - 'Under 6: free'
+  - 'From 6 to 17: half price'
+  - 'Over 18: full price'
+  wrong: 2
+  fix: '18 or over: full price'
+  decoys:
+  - '17 or over: full price'
+  - 'Over 19: full price'
+  replies:
+  - piece: '17 or over: full price'
+    note: Then a visitor of 17 gets two prices.
+  - piece: 'Over 19: full price'
+    note: Now both 18 and 19 are left out.
+  reference_answer: Somebody who is exactly 18 fits none of the lines. Cases must cover everything, in a program
+    as in a proof. Mistakes at the border are among the most common in programming.
+  difficulty: 3
 ---
 
 ## Pick one, but pick it blindly {#quantifier-proofs}

@@ -246,6 +246,19 @@ The loop:
 3. The program runs the tool and adds the result to the history.
 4. Back to 1, until done or until a step limit is reached.
 
+**Example.** One question, two tools:
+
+```text
+Goal:     Is the blue jacket in stock in size M?
+Model:    find_product(name="blue jacket")
+Program:  id 417
+Model:    get_stock(id=417, size="M")
+Program:  3
+Model:    Yes, we have 3 in size M.
+```
+
+The model only wrote the two requests. The program ran them. And the second request needed the answer to the first.
+
 **Planning** means splitting the goal into steps, perhaps checking the plan before anything runs.
 
 Errors add up. If each step succeeds with probability 0.95, independently of the others, ten steps succeed with $0.95^{10} \approx 0.60$.
@@ -279,6 +292,13 @@ OWASP names three causes of **excessive agency**:
 - **Too much autonomy**: serious actions with nobody asked.
 
 The answers match. Offer few, narrow tools. Act with the rights of the *current user*. Require approval for actions that cost money, send something or cannot be undone. The program must enforce these limits.
+
+**Example.** An agent helps customers with their orders.
+
+- First version: a tool that runs any database command, with the shop's own account. One wrong command can empty a table.
+- Second version: one tool that shows *this customer's* orders, and one that *asks* for a refund, which a member of staff approves.
+
+Both can do the job. In the second, the worst mistake is a refund request that somebody declines.
 
 Common failures to look for: the wrong tool, the right tool with a wrong argument, an endless loop, and a claim of success although the action failed.
 

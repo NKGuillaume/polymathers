@@ -1,0 +1,58 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+# Polymathers: rules, and what enforces them
+
+Run `npm run check` before you say that something works (types, lint, unit tests; CI runs the same). Browser tests: `npx playwright test`; afterwards restore the lessons with `npm run publish:content -- --target local --allow-draft`. Before you open or push to a pull request, run the project's `/verify` skill (`.claude/skills/verify`) and report what it found, including what you skipped. A change to lessons only needs the quick tests plus playing the changed lessons.
+
+## Needs the owner's yes, every time
+
+- Pushing or merging to `main`. It releases the live site.
+- Applying a migration to the online database. It must be in place before the app version that needs it goes live: see `docs/runbook.md`.
+- Publishing lessons to the online database (`--target remote`).
+- Removing a pathway.
+
+`.env.local` can hold the online database's keys. Check that `SUPABASE_URL` is local before `npm run dev` or `npm start`, or you change real data.
+
+## Lessons and questions
+
+| Rule | Enforced by |
+|---|---|
+| No written-answer questions, except in behavioral interview practice: hands-on tasks, choices and numbers | `tests/unit/lessons.test.ts` forbids all of them today. The behavioral interview pathway must narrow it, not remove it |
+| Every answer is written in advance, final assessments included. The one exception: AI grades the written answers in behavioral interview practice, against a rubric written in advance | judgment; no question in `content/` has the `text` format yet |
+| A final assessment asks learners to find the problem and pick the right fix, and to put code in order | judgment |
+| Every idea has at least two hands-on tasks. Edit the draft, then run `build.py` and `tasks.py`, in this order | `tests/unit/lessons.test.ts` |
+| Inserting a lesson renumbers the rest and leaves no old copy | `build.py` removes it; a duplicate slug fails `loadContent` |
+| Code in tasks is indented with real spaces | `ExerciseSchema` in `lib/content/schema.ts` |
+| No two gaps or options with the same value (2 and 2.0) | `ExerciseSchema` |
+| A label may start with "+", "18." or "#" and stays text | `Inline` in `components/lesson/Prose.tsx` cannot make lists or headings |
+| No en or em dashes in our lessons and figures | `tests/unit/lessons.test.ts`, `FigureSchema` |
+| Figures are data in `content/figures/`; their text never overflows or collides | `FigureSchema`, `scripts/authoring/figures.cts` |
+| A task has exactly one defensible answer, and an error is the kind the task says it is | `prove.py` for a pathway with a `proof.py`; otherwise judgment: run every code task, its wrong line and its decoys |
+| Book pathways use the book's ideas in our own words; pasted book text serves only as a table of contents | judgment |
+| Research a pathway before writing it. Teach with examples and analogies | judgment |
+| Lessons speak to students who want to understand technology. A sitting takes 10 to 15 minutes | judgment |
+
+## Working on the code
+
+- Each feature and each pathway gets its own branch.
+- One copy of the authoring scripts: `scripts/authoring/`. Do not copy them elsewhere.
+- Saving and enrolling may show their result at once. Grading waits for the server, so "Correct" is never taken back.
+- The look: `DESIGN.md`. The words: `GLOSSARY.md`.
+- Explain each change to the owner in plain words as you go. The owner is learning.
+- When a change makes one of these documents wrong, correct the document in the same pull request. Do not add new documents unless the owner asks.

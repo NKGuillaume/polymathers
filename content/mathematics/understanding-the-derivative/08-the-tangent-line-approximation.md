@@ -230,6 +230,69 @@ exercises:
     - $f'' < 0$ near the point
   reference_answer: A curve that bends up lies above its tangent line, so the line underestimates it.
   difficulty: 2
+- key: tangent-line-distinguish-1
+  concept: tangent-line
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Take $y = x^2$. Which lines touch the curve at $x = 1$, and which cut it at $x = 1$ and $x = 3$?
+  groups:
+    Tangent at $x = 1$:
+    - $y = 2x - 1$
+    - $y = 1 + 2(x - 1)$
+    Line through $x = 1$ and $x = 3$:
+    - $y = 4x - 3$
+    - $y = 1 + 4(x - 1)$
+  reference_answer: All four go through $(1, 1)$, so look at the slope. The tangent has the slope $2 \cdot 1 = 2$,
+    and the other line has $\frac{9 - 1}{3 - 1} = 4$. Each line is written in two ways.
+  difficulty: 4
+- key: tangent-line-transfer-1
+  concept: tangent-line
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: How does a computer find $\sqrt{10}$? One way is to look for a zero of $f(x) = x^2 - 10$. Start at $x
+    = 3$, where $f(3) = -1$ and $f'(3) = 6$. Follow the tangent line until it reaches the height 0. At which $x$
+    is this? Give at least two decimals.
+  answer: 3.1667
+  tolerance: 0.004
+  reference_answer: $-1 + 6(x - 3) = 0$ gives $x = 3 + \frac{1}{6} \approx 3.167$. The true value is about 3.162.
+    Repeat the step from there, and you get many correct digits. This is Newton's method.
+  difficulty: 4
+- key: local-linearization-distinguish-1
+  concept: local-linearization
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Near $a = 1$, the line $L(x) = 1 + 2(x - 1)$ approximates $f(x) = x^2$. At $x = 1.1$, the error is 0.01.
+    How large is the error at $x = 1.2$?
+  options:
+  - text: 0.02, since the distance is twice as large
+    note: 'Work it out: $1.44 - 1.4$.'
+  - text: '0.04'
+    correct: true
+  - text: 0.01, since the line is the same
+    note: The curve bends away from the line, so the error grows.
+  reference_answer: '$1.2^2 = 1.44$ and $L(1.2) = 1.4$. Twice the distance gives *four* times the error. This is
+    the good news about tangent lines: if you halve the distance, the error falls to a quarter.'
+  difficulty: 4
+- key: local-linearization-transfer-1
+  concept: local-linearization
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: For small $x$, $(1 + x)^{10}$ is close to its tangent line at 0, which is $1 + 10x$. Money grows by 0.5%
+    a month. Use the line to estimate its growth after 10 months, in per cent.
+  answer: 5
+  tolerance: 0.05
+  unit: per cent
+  reference_answer: $10 \cdot 0.005 = 0.05$, so about 5%. The exact value is about 5.11%. The line leaves out the
+    interest on interest, which is tiny at first. After 200 months this estimate would be badly wrong.
+  difficulty: 4
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -569,7 +632,9 @@ For a certain function $f\text{,}$ its derivative is known to be $f'(x) = (x-1)e
 <!-- concept: tangent-line -->
 <!-- short -->
 
-Zoom in on a smooth curve and it looks straight. The line it looks like is the **tangent line**.
+You drive at night along a winding road. The road bends, but your headlights shine straight ahead, in the direction you are going at that moment. The **tangent line** is like that beam: a straight line that leaves the curve in the direction the curve has at that point.
+
+There is one difference. A beam only shines forwards, and a tangent line runs both ways.
 
 You need two things to write it down: the point $(a, f(a))$ and the slope $f'(a)$.
 
@@ -577,23 +642,34 @@ $$
 y = f(a) + f'(a)(x - a)
 $$
 
-Suppose $f(2) = 5$ and $f'(2) = 3$. The tangent line at 2 is $y = 5 + 3(x - 2)$.
+**Example.** Suppose $f(2) = 5$ and $f'(2) = 3$.
 
-Check it: at $x = 2$ you get 5. One step to the right, the line has gone up by 3.
+1. The point is $(2, 5)$ and the slope is 3.
+2. Fill them in: $y = 5 + 3(x - 2)$.
+3. Check the point: at $x = 2$ you get $5 + 3 \times 0 = 5$.
+4. Check the slope: at $x = 3$ you get $5 + 3 \times 1 = 8$. One step to the right, the line has gone up by 3.
 
 ## Using the line to estimate {#short-local-linearization}
 <!-- locator: §1.8.3 -->
 <!-- concept: local-linearization -->
 <!-- short -->
 
-Near the point where it touches, the tangent line is almost the same as the curve. So you can use the line, which is easy, to estimate the curve, which may be hard.
+You are 50 km into a drive, and the speedometer shows 80 km per hour. Where will you be in 3 minutes? You do not need to know every bend and traffic light ahead. Three minutes is $0.05$ hours, so add $80 \times 0.05 = 4$ and say: at about 54 km.
 
-Written as a function, it is called the **local linearization**:
+You started from what you know and added the rate times a small step. For any function this is called the **local linearization**. It uses the tangent line, which is easy, in place of the curve, which may be hard:
 
 $$
 L(x) = f(a) + f'(a)(x - a)
 $$
 
-If $f(10) = 50$ and $f'(10) = 4$, then $f(10.5) \approx 50 + 4(0.5) = 52$.
+**Example.** What is $\sqrt{102}$, without a calculator? You know $\sqrt{100} = 10$, and the slope of $\sqrt{x}$ at 100 is $0.05$.
 
-Stay close. The further you go, the more the curve bends away. If it is concave up, the line lies below it and your estimate is too low.
+1. Start from what you know: 10.
+2. The step is $102 - 100 = 2$.
+3. Estimate: $10 + 0.05 \times 2 = 10.1$.
+
+The true value is about $10.0995$. That is very close.
+
+Stay near the start, though. In three hours the drive may look quite different, and the further you go, the more a curve bends away from its line.
+
+If the curve is concave up, the line lies below it and your estimate is too low. For example, if $f(10) = 50$ and $f'(10) = 4$, the line gives $f(10.5) \approx 50 + 4(0.5) = 52$, and a concave up curve is a little higher than that.

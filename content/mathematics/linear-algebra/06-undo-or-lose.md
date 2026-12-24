@@ -211,6 +211,72 @@ exercises:
   reference_answer: For $t = 2$ the second number would have to be 4. A vector need not be a column to be in the
     column space, only a combination of them.
   difficulty: 2
+- key: inverse-matrices-distinguish-1
+  concept: inverse-matrices
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A picture is first turned by $T$ and then stretched by $S$. Together this is the matrix $ST$. Which matrix
+    undoes it?
+  options:
+  - text: $S^{-1}T^{-1}$
+    note: 'Read from the right: this undoes the turn first, but the stretch was the last step.'
+  - text: $T^{-1}S^{-1}$
+    correct: true
+  - text: $TS$
+    note: This does both steps again, in the other order.
+  reference_answer: 'Undo the last step first. Read from the right, $T^{-1}S^{-1}$ first takes back the stretch
+    and then the turn. Check: $T^{-1}S^{-1}ST = T^{-1}T = I$.'
+  difficulty: 3
+- key: inverse-matrices-transfer-1
+  concept: inverse-matrices
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A simple secret code sends the pair $(x, y)$ as $(2x + y, x + y)$. You receive $(11, 7)$. What was $x$?
+  answer: 4
+  tolerance: 0
+  reference_answer: The matrix with the rows $(2, 1)$ and $(1, 1)$ has determinant 1, and its inverse has the rows
+    $(1, -1)$ and $(-1, 2)$. So $x = 11 - 7 = 4$ and $y = -11 + 14 = 3$. If the determinant were 0, two messages
+    would look the same.
+  difficulty: 3
+- key: rank-and-null-space-distinguish-1
+  concept: rank-and-null-space
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The matrix $\begin{pmatrix}1&1\\2&2\end{pmatrix}$ takes a vector and gives a vector. Where does each of
+    these belong?
+  groups:
+    In the column space:
+    - $(1, 2)$
+    - $(3, 6)$
+    In the null space:
+    - $(1, -1)$
+    - $(-2, 2)$
+    In neither:
+    - $(1, 1)$
+    - $(2, 1)$
+  reference_answer: 'Every output is a multiple of $(1, 2)$: that is the column space. An input is lost if its two
+    numbers add up to 0: that is the null space. The first is about what comes out, the second about what goes in.'
+  difficulty: 4
+- key: rank-and-null-space-transfer-1
+  concept: rank-and-null-space
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A table says how much 1,000 people like 500 films. It has rank 3, so it is a product of a $1000 \times
+    3$ and a $3 \times 500$ matrix. How many numbers must be stored for these two?
+  answer: 4500
+  tolerance: 0
+  unit: numbers
+  reference_answer: $3000 + 1500 = 4500$ in place of 500,000. Each person and each film gets just 3 numbers. Real
+    tables have low rank only roughly, but this idea stands behind many recommendations.
+  difficulty: 4
 ---
 
 ## The undo button {#inverse-matrices}

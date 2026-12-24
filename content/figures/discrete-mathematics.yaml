@@ -1,0 +1,1402 @@
+set-operations:
+  kind: explore
+  alt: Two overlapping circles, Football and Chess. Ana is only in Football, Dia only in Chess, and Ben and Cem are in both.
+  caption: Which part belongs to which words? Step through and say it before you read it.
+  control: Part
+  start: 0
+  frames:
+  - t: Both
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Football and Chess. The middle, with Ben and Cem, is highlighted.
+      caption: 'Football **and** chess: the intersection holds Ben and Cem.'
+      a: Football
+      b: Chess
+      onlyA: Ana
+      both: Ben, Cem
+      onlyB: Dia
+      mark: both
+  - t: Only football
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Football and Chess. The left part, with Ana, is highlighted.
+      caption: 'Football **but not** chess: the difference holds only Ana.'
+      a: Football
+      b: Chess
+      onlyA: Ana
+      both: Ben, Cem
+      onlyB: Dia
+      mark: onlyA
+  - t: Only chess
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Football and Chess. The right part, with Dia, is highlighted.
+      caption: 'Chess **but not** football: the other difference holds only Dia. The union is all three parts together.'
+      a: Football
+      b: Chess
+      onlyA: Ana
+      both: Ben, Cem
+      onlyB: Dia
+      mark: onlyB
+subsets:
+  kind: explore
+  alt: A table with one column for each permission (camera, microphone, location) and one row for each subset. Each further permission doubles the number of rows.
+  caption: How many rows will the next table have? Guess before you step on.
+  control: Permissions
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: table
+      alt: A table of all yes and no answers for 1 permission. It has 2 rows, one for each subset.
+      caption: 'One question: 2 subsets.'
+      head:
+      - ''
+      - Cam
+      rows:
+      - - 1st
+        - 'yes'
+      - - 2nd
+        - 'no'
+  - t: '2'
+    figure:
+      kind: table
+      alt: A table of all yes and no answers for 2 permissions. It has 4 rows, one for each subset.
+      caption: 'Two questions: $2 \cdot 2 = 4$ subsets. The first column says yes twice and no twice.'
+      head:
+      - Cam
+      - Mic
+      rows:
+      - - 'yes'
+        - 'yes'
+      - - 'yes'
+        - 'no'
+      - - 'no'
+        - 'yes'
+      - - 'no'
+        - 'no'
+  - t: '3'
+    figure:
+      kind: table
+      alt: A table of all yes and no answers for 3 permissions. It has 8 rows, one for each subset.
+      caption: 'Three questions: $2 \cdot 2 \cdot 2 = 8$ subsets. The last row is the empty set.'
+      head:
+      - Cam
+      - Mic
+      - Loc
+      rows:
+      - - 'yes'
+        - 'yes'
+        - 'yes'
+      - - 'yes'
+        - 'yes'
+        - 'no'
+      - - 'yes'
+        - 'no'
+        - 'yes'
+      - - 'yes'
+        - 'no'
+        - 'no'
+      - - 'no'
+        - 'yes'
+        - 'yes'
+      - - 'no'
+        - 'yes'
+        - 'no'
+      - - 'no'
+        - 'no'
+        - 'yes'
+      - - 'no'
+        - 'no'
+        - 'no'
+product-rule:
+  kind: graph
+  alt: A tree. From the start, three branches lead to shirts 1, 2 and 3. From each shirt two branches lead to trousers 1 and 2. There are six ends.
+  caption: Three branches, and each one splits in two. The $3 \cdot 2 = 6$ ends are the outfits.
+  height: 90
+  nodes:
+  - id: s
+    x: 8
+    y: 45
+    t: Start
+    shape: text
+  - id: h0
+    x: 42
+    y: 15
+    t: Shirt 1
+    shape: box
+  - id: h0t0
+    x: 85
+    y: 8
+    t: Trousers 1
+    shape: text
+  - id: h0t1
+    x: 85
+    y: 22
+    t: Trousers 2
+    shape: text
+  - id: h1
+    x: 42
+    y: 45
+    t: Shirt 2
+    shape: box
+  - id: h1t0
+    x: 85
+    y: 38
+    t: Trousers 1
+    shape: text
+  - id: h1t1
+    x: 85
+    y: 52
+    t: Trousers 2
+    shape: text
+  - id: h2
+    x: 42
+    y: 75
+    t: Shirt 3
+    shape: box
+  - id: h2t0
+    x: 85
+    y: 68
+    t: Trousers 1
+    shape: text
+  - id: h2t1
+    x: 85
+    y: 82
+    t: Trousers 2
+    shape: text
+  edges:
+  - a: s
+    b: h0
+    plain: true
+  - a: h0
+    b: h0t0
+    plain: true
+  - a: h0
+    b: h0t1
+    plain: true
+  - a: s
+    b: h1
+    plain: true
+  - a: h1
+    b: h1t0
+    plain: true
+  - a: h1
+    b: h1t1
+    plain: true
+  - a: s
+    b: h2
+    plain: true
+  - a: h2
+    b: h2t0
+    plain: true
+  - a: h2
+    b: h2t1
+    plain: true
+sum-rule:
+  kind: compare
+  alt: 'Two columns. On the left, a train or a bus: 3 plus 4 is 7 ways. On the right, a train and then a bus: 3 times 4 is 12 trips.'
+  caption: The same two numbers, but different questions. Ask whether you do one of the two, or both.
+  columns:
+  - t: One or the other
+    lines:
+    - 3 trains
+    - or 4 buses
+    - 3 + 4 = 7 ways
+  - t: This, and then that
+    lines:
+    - 3 trains
+    - then 4 buses
+    - 3 · 4 = 12 trips
+    mark: true
+arrangements:
+  kind: flow
+  alt: Three steps in a row. Gold has 10 options, silver has 9 and bronze has 8.
+  caption: 'Each medal uses up one runner, so the next step has one option fewer: $10 \cdot 9 \cdot 8 = 720$.'
+  steps:
+  - t: Gold
+    n: 10 options
+  - t: Silver
+    n: 9 options
+  - t: Bronze
+    n: 8 options
+selections:
+  kind: table
+  alt: A table with four columns, one for each group of three out of A, B, C and D. Each column lists the six orders of its group, so there are 24 entries.
+  caption: 'One column for each group: 24 arrangements, but only 4 groups. Each group appears once for each of its 6 orders: $24 \div 6 = 4$.'
+  head:
+  - 1st
+  - 2nd
+  - 3rd
+  - 4th
+  rows:
+  - - ABC
+    - ABD
+    - ACD
+    - BCD
+  - - ACB
+    - ADB
+    - ADC
+    - BDC
+  - - BAC
+    - BAD
+    - CAD
+    - CBD
+  - - BCA
+    - BDA
+    - CDA
+    - CDB
+  - - CAB
+    - DAB
+    - DAC
+    - DBC
+  - - CBA
+    - DBA
+    - DCA
+    - DCB
+  marks:
+  - - 0
+    - 0
+  - - 0
+    - 1
+  - - 0
+    - 2
+  - - 0
+    - 3
+overlapping-groups:
+  kind: explore
+  alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The step shows which part is being counted.
+  caption: Watch the 20 in the middle. How many times is it counted?
+  control: Step
+  start: 0
+  frames:
+  - t: Count phones
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The whole left circle is highlighted.
+      caption: 'Phone: $30 + 20 = 50$. The 20 in the middle are counted once.'
+      a: Phone
+      b: Laptop
+      onlyA: '30'
+      both: '20'
+      onlyB: '10'
+      mark: a
+  - t: Add laptops
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The whole right circle is highlighted.
+      caption: 'Laptop: $20 + 10 = 30$. Together that is 80, and now the 20 have been counted twice.'
+      a: Phone
+      b: Laptop
+      onlyA: '30'
+      both: '20'
+      onlyB: '10'
+      mark: b
+  - t: Take off the overlap
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The middle part is highlighted.
+      caption: 'Take the 20 off once: $80 - 20 = 60$. This equals $30 + 20 + 10$.'
+      a: Phone
+      b: Laptop
+      onlyA: '30'
+      both: '20'
+      onlyB: '10'
+      mark: both
+counting-the-opposite:
+  kind: cells
+  alt: 'The eight results of three tosses, from HHH to TTT. Only TTT is highlighted: it is the one without a head.'
+  caption: H is a head and T is a tail. One of the 8 results has no head, so $8 - 1 = 7$ have at least one.
+  rows:
+  - cells:
+    - HHH
+    - HHT
+    - HTH
+    - HTT
+  - cells:
+    - THH
+    - THT
+    - TTH
+    - TTT
+    marks:
+    - 3
+pigeonhole-principle:
+  kind: explore
+  alt: 'Three boxes with a number in each: how many things it holds. From four things on, some box holds at least two.'
+  caption: The things are spread out as evenly as possible. When does sharing become unavoidable?
+  control: Things
+  start: 0
+  frames:
+  - t: '2'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 1, 1 and 0 things. No box holds more than one thing.
+      caption: '2 things: everybody can have a box alone.'
+      rows:
+      - cells:
+        - '1'
+        - '1'
+        - '0'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+  - t: '3'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 1, 1 and 1 things. No box holds more than one thing.
+      caption: '3 things: it still works, but now every box is taken.'
+      rows:
+      - cells:
+        - '1'
+        - '1'
+        - '1'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+  - t: '4'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 2, 1 and 1 things. A box with more than one thing is highlighted.
+      caption: '4 things in 3 boxes: some box holds at least 2, however you place them.'
+      rows:
+      - cells:
+        - '2'
+        - '1'
+        - '1'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+        marks:
+        - 0
+  - t: '7'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 3, 2 and 2 things. A box with more than one thing is highlighted.
+      caption: '7 things in 3 boxes: 2 in each would make only 6, so some box holds at least 3.'
+      rows:
+      - cells:
+        - '3'
+        - '2'
+        - '2'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+        marks:
+        - 0
+        - 1
+        - 2
+pascals-triangle:
+  kind: graph
+  alt: Pascal's triangle, rows 0 to 4. Lines join each number to the two below it. The 6 in the last row is highlighted, below 3 and 3.
+  caption: 'The highlighted 6 is $3 + 3$: the pairs with Ana and the pairs without her.'
+  height: 100
+  nodes:
+  - id: '00'
+    x: 50.0
+    y: 10
+    t: '1'
+    shape: circle
+  - id: '10'
+    x: 40.0
+    y: 30
+    t: '1'
+    shape: circle
+  - id: '11'
+    x: 60.0
+    y: 30
+    t: '1'
+    shape: circle
+  - id: '20'
+    x: 30.0
+    y: 50
+    t: '1'
+    shape: circle
+  - id: '21'
+    x: 50.0
+    y: 50
+    t: '2'
+    shape: circle
+  - id: '22'
+    x: 70.0
+    y: 50
+    t: '1'
+    shape: circle
+  - id: '30'
+    x: 20.0
+    y: 70
+    t: '1'
+    shape: circle
+  - id: '31'
+    x: 40.0
+    y: 70
+    t: '3'
+    shape: circle
+  - id: '32'
+    x: 60.0
+    y: 70
+    t: '3'
+    shape: circle
+  - id: '33'
+    x: 80.0
+    y: 70
+    t: '1'
+    shape: circle
+  - id: '40'
+    x: 10.0
+    y: 90
+    t: '1'
+    shape: circle
+  - id: '41'
+    x: 30.0
+    y: 90
+    t: '4'
+    shape: circle
+  - id: '42'
+    x: 50.0
+    y: 90
+    t: '6'
+    shape: circle
+    mark: true
+  - id: '43'
+    x: 70.0
+    y: 90
+    t: '4'
+    shape: circle
+  - id: '44'
+    x: 90.0
+    y: 90
+    t: '1'
+    shape: circle
+  edges:
+  - a: '00'
+    b: '10'
+    plain: true
+  - a: '00'
+    b: '11'
+    plain: true
+  - a: '10'
+    b: '20'
+    plain: true
+  - a: '10'
+    b: '21'
+    plain: true
+  - a: '11'
+    b: '21'
+    plain: true
+  - a: '11'
+    b: '22'
+    plain: true
+  - a: '20'
+    b: '30'
+    plain: true
+  - a: '20'
+    b: '31'
+    plain: true
+  - a: '21'
+    b: '31'
+    plain: true
+  - a: '21'
+    b: '32'
+    plain: true
+  - a: '22'
+    b: '32'
+    plain: true
+  - a: '22'
+    b: '33'
+    plain: true
+  - a: '30'
+    b: '40'
+    plain: true
+  - a: '30'
+    b: '41'
+    plain: true
+  - a: '31'
+    b: '41'
+    plain: true
+  - a: '31'
+    b: '42'
+    plain: true
+  - a: '32'
+    b: '42'
+    plain: true
+  - a: '32'
+    b: '43'
+    plain: true
+  - a: '33'
+    b: '43'
+    plain: true
+  - a: '33'
+    b: '44'
+    plain: true
+arithmetic-sums:
+  kind: cells
+  alt: The numbers 1 to 10 in a row, below them the numbers 10 to 1, and below these the sums of the columns. Every sum is 11.
+  caption: 'Every column makes 11. Ten columns are 110, and that is the sum counted twice: $110 \div 2 = 55$.'
+  rows:
+  - label: Up
+    cells:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+  - label: Down
+    cells:
+    - '10'
+    - '9'
+    - '8'
+    - '7'
+    - '6'
+    - '5'
+    - '4'
+    - '3'
+    - '2'
+    - '1'
+  - label: Sum
+    cells:
+    - '11'
+    - '11'
+    - '11'
+    - '11'
+    - '11'
+    - '11'
+    - '11'
+    - '11'
+    - '11'
+    - '11'
+    marks:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+geometric-sums:
+  kind: explore
+  alt: Two bars, for the sum of the doubling numbers so far and for the next number. The sum is always one less.
+  caption: Does the sum ever catch up with the next number?
+  control: Numbers added
+  start: 0
+  frames:
+  - t: '3'
+    figure:
+      kind: bars
+      alt: Two bars. The sum of the first 3 numbers is 7, and the next number is 8.
+      caption: $1 + 2 + 4 = 7$, and the next number is 8.
+      bars:
+      - t: Sum so far
+        v: 7
+        s: '7'
+      - t: Next number
+        v: 8
+        s: '8'
+        mark: true
+      top: 64
+  - t: '4'
+    figure:
+      kind: bars
+      alt: Two bars. The sum of the first 4 numbers is 15, and the next number is 16.
+      caption: $1 + 2 + 4 + 8 = 15$, and the next number is 16.
+      bars:
+      - t: Sum so far
+        v: 15
+        s: '15'
+      - t: Next number
+        v: 16
+        s: '16'
+        mark: true
+      top: 64
+  - t: '5'
+    figure:
+      kind: bars
+      alt: Two bars. The sum of the first 5 numbers is 31, and the next number is 32.
+      caption: $1 + 2 + 4 + 8 + 16 = 31$, and the next number is 32.
+      bars:
+      - t: Sum so far
+        v: 31
+        s: '31'
+      - t: Next number
+        v: 32
+        s: '32'
+        mark: true
+      top: 64
+  - t: '6'
+    figure:
+      kind: bars
+      alt: Two bars. The sum of the first 6 numbers is 63, and the next number is 64.
+      caption: $1 + 2 + 4 + 8 + 16 + 32 = 63$, and the next number is 64.
+      bars:
+      - t: Sum so far
+        v: 63
+        s: '63'
+      - t: Next number
+        v: 64
+        s: '64'
+        mark: true
+      top: 64
+recursive-definitions:
+  kind: flow
+  alt: 'Four steps going down: 3! needs 2!, 2! needs 1!, 1! needs 0!, and 0! is the base case with the value 1.'
+  caption: 'Down to the base case, then back up: 1, then $1 \cdot 1$, $2 \cdot 1$ and $3 \cdot 2 = 6$.'
+  steps:
+  - t: 3! = 3 · 2!
+    n: needs 2!
+  - t: 2! = 2 · 1!
+    n: needs 1!
+  - t: 1! = 1 · 0!
+    n: needs 0!
+  - t: 0! = 1
+    n: base case, answered directly
+    mark: true
+recurrences:
+  kind: graph
+  alt: A tree for merge sort. At the top a merge of 8, below it two merges of 4, and below these four merges of 2. Each of the three levels costs 8 steps.
+  caption: Each level merges all 8 items once. Three levels cost $3 \cdot 8 = 24$ steps.
+  height: 68
+  nodes:
+  - id: a
+    x: 38
+    y: 10
+    t: '8'
+    shape: circle
+  - id: b0
+    x: 20
+    y: 34
+    t: '4'
+    shape: circle
+  - id: b1
+    x: 56
+    y: 34
+    t: '4'
+    shape: circle
+  - id: c0
+    x: 10
+    y: 58
+    t: '2'
+    shape: circle
+  - id: c1
+    x: 29
+    y: 58
+    t: '2'
+    shape: circle
+  - id: c2
+    x: 48
+    y: 58
+    t: '2'
+    shape: circle
+  - id: c3
+    x: 67
+    y: 58
+    t: '2'
+    shape: circle
+  - id: ta
+    x: 88
+    y: 10
+    t: 8 steps
+    shape: text
+  - id: tb
+    x: 88
+    y: 34
+    t: 8 steps
+    shape: text
+  - id: tc
+    x: 88
+    y: 58
+    t: 8 steps
+    shape: text
+  edges:
+  - a: a
+    b: b0
+    plain: true
+  - a: a
+    b: b1
+    plain: true
+  - a: b0
+    b: c0
+    plain: true
+  - a: b0
+    b: c1
+    plain: true
+  - a: b1
+    b: c2
+    plain: true
+  - a: b1
+    b: c3
+    plain: true
+remainders:
+  kind: cells
+  alt: The numbers 0 to 20 in three rows of seven. The numbers 3, 10 and 17 stand below each other and are highlighted.
+  caption: Each row is one week. 3, 10 and 17 stand in one column, since all of them leave 3 when divided by 7.
+  rows:
+  - cells:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    marks:
+    - 3
+  - cells:
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    - '13'
+    marks:
+    - 3
+  - cells:
+    - '14'
+    - '15'
+    - '16'
+    - '17'
+    - '18'
+    - '19'
+    - '20'
+    marks:
+    - 3
+modular-arithmetic:
+  kind: table
+  alt: 'Two ways to the last digit of 37 times 48 times 59. In full: 1,776 and then 104,784. With last digits only: 6 and then 4.'
+  caption: Both ways end with the digit 4. On the right, no number is larger than 56.
+  head:
+  - Step
+  - In full
+  - Last digits
+  rows:
+  - - 37 · 48
+    - 1,776
+    - 7 · 8 = 56
+  - - keep
+    - 1,776
+    - '6'
+  - - · 59
+    - 104,784
+    - 6 · 9 = 54
+  - - keep
+    - 104,784
+    - '4'
+  marks:
+  - - 3
+    - 2
+euclids-algorithm:
+  kind: flow
+  alt: 'Four pairs of numbers in a row: 48 and 18, then 18 and 12, then 12 and 6, then 6 and 0. The last pair gives the answer 6.'
+  caption: The smaller number moves to the front, and the remainder takes its place. At 0 you are done.
+  steps:
+  - t: 48 and 18
+    n: 48 = 2 · 18 + 12
+  - t: 18 and 12
+    n: 18 = 1 · 12 + 6
+  - t: 12 and 6
+    n: 12 = 2 · 6 + 0
+  - t: 6 and 0
+    n: the answer is 6
+    mark: true
+modular-inverses:
+  kind: cells
+  alt: Two rows. Times 3 on a clock with 7 hours gives 0, 3, 6, 2, 5, 1, 4, all different. On a clock with 6 hours it gives 0, 3, 0, 3, 0, 3.
+  caption: With 7 hours every result appears once, and 5 leads to 1. With 6 hours the results repeat, and 1 never appears.
+  rows:
+  - label: Times 3, 7 hours
+    cells:
+    - '0'
+    - '3'
+    - '6'
+    - '2'
+    - '5'
+    - '1'
+    - '4'
+    index:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    marks:
+    - 5
+  - label: Times 3, 6 hours
+    cells:
+    - '0'
+    - '3'
+    - '0'
+    - '3'
+    - '0'
+    - '3'
+    index:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+fast-powers:
+  kind: table
+  alt: 'A table of the powers 1, 2, 4 and 8 of 3 on a clock with 7 hours: 3, 2, 4, 2. The powers 1, 4 and 8 are used for the exponent 13.'
+  caption: '$13 = 8 + 4 + 1$, so multiply the marked results: $3 \cdot 4 \cdot 2 = 24$, which is 3 mod 7.'
+  head:
+  - Power of 3
+  - Mod 7
+  - Used
+  rows:
+  - - '1'
+    - '3'
+    - 'yes'
+  - - '2'
+    - '2'
+    - 'no'
+  - - '4'
+    - '4'
+    - 'yes'
+  - - '8'
+    - '2'
+    - 'yes'
+  marks:
+  - - 0
+    - 1
+  - - 2
+    - 1
+  - - 3
+    - 1
+public-key-encryption:
+  kind: sequence
+  alt: Ana sends Ben the public key 55 and 3. Ben turns the number 7 into 13 and sends 13 to Ana. Ana turns 13 back into 7 with her private key 27.
+  caption: Everybody may see 55, 3 and 13. Only Ana knows 27, and only 27 brings back the 7.
+  who:
+  - Ana
+  - Ben
+  steps:
+  - at: 0
+    note: keeps 27 secret
+  - a: 0
+    b: 1
+    t: public key 55, 3
+  - at: 1
+    note: 7 becomes 13
+  - a: 1
+    b: 0
+    t: '13'
+  - at: 0
+    note: 13 becomes 7
+    mark: true
+graph-models:
+  kind: graph
+  alt: Five people as dots. Ana is joined with Ben and Cem, Ben with Cem, Cem with Dia, and Dia with Eli.
+  caption: Five people, five friendships. Ana and Eli are not friends, but there is a way from one to the other.
+  height: 72
+  nodes:
+  - id: a
+    x: 14
+    y: 12
+    t: Ana
+    shape: box
+  - id: b
+    x: 14
+    y: 58
+    t: Ben
+    shape: box
+  - id: c
+    x: 42
+    y: 35
+    t: Cem
+    shape: box
+  - id: d
+    x: 68
+    y: 35
+    t: Dia
+    shape: box
+  - id: e
+    x: 90
+    y: 60
+    t: Eli
+    shape: box
+  edges:
+  - a: a
+    b: b
+    plain: true
+  - a: a
+    b: c
+    plain: true
+  - a: b
+    b: c
+    plain: true
+  - a: c
+    b: d
+    plain: true
+  - a: d
+    b: e
+    plain: true
+degree-sum:
+  kind: graph
+  alt: 'Four people with their numbers of friends: Ana 3, Ben 2, Cem 2 and Dia 1. Four lines join them.'
+  caption: The line ends add up to $3 + 2 + 2 + 1 = 8$, so there are $8 \div 2 = 4$ lines.
+  height: 70
+  nodes:
+  - id: a
+    x: 42
+    y: 14
+    t: Ana|3
+    shape: box
+  - id: b
+    x: 16
+    y: 56
+    t: Ben|2
+    shape: box
+  - id: c
+    x: 62
+    y: 56
+    t: Cem|2
+    shape: box
+  - id: d
+    x: 86
+    y: 14
+    t: Dia|1
+    shape: box
+  edges:
+  - a: a
+    b: b
+    plain: true
+  - a: a
+    b: c
+    plain: true
+  - a: b
+    b: c
+    plain: true
+  - a: a
+    b: d
+    plain: true
+connected-graphs:
+  kind: explore
+  alt: Five computers A to E. With each step one cable is added, and the pieces join up until everything is connected.
+  caption: How many pieces are there after each new cable?
+  control: Cables
+  start: 0
+  frames:
+  - t: '2'
+    figure:
+      kind: graph
+      alt: Lines A-B and B-C. D and E have no line, so there are three pieces.
+      caption: '3 pieces: A, B, C hang together, and D and E are alone.'
+      height: 62
+      nodes:
+      - id: a
+        x: 12
+        y: 14
+        t: A
+        shape: circle
+      - id: b
+        x: 42
+        y: 14
+        t: B
+        shape: circle
+      - id: c
+        x: 42
+        y: 50
+        t: C
+        shape: circle
+      - id: d
+        x: 72
+        y: 50
+        t: D
+        shape: circle
+      - id: e
+        x: 72
+        y: 14
+        t: E
+        shape: circle
+      edges:
+      - a: a
+        b: b
+        plain: true
+      - a: b
+        b: c
+        plain: true
+  - t: '3'
+    figure:
+      kind: graph
+      alt: Lines A-B, B-C and D-E. There are two pieces.
+      caption: '2 pieces: A, B, C and D, E.'
+      height: 62
+      nodes:
+      - id: a
+        x: 12
+        y: 14
+        t: A
+        shape: circle
+      - id: b
+        x: 42
+        y: 14
+        t: B
+        shape: circle
+      - id: c
+        x: 42
+        y: 50
+        t: C
+        shape: circle
+      - id: d
+        x: 72
+        y: 50
+        t: D
+        shape: circle
+      - id: e
+        x: 72
+        y: 14
+        t: E
+        shape: circle
+      edges:
+      - a: a
+        b: b
+        plain: true
+      - a: b
+        b: c
+        plain: true
+      - a: d
+        b: e
+        plain: true
+  - t: '4'
+    figure:
+      kind: graph
+      alt: Lines A-B, B-C, D-E and C-D. All five are in one piece.
+      caption: 1 piece. But C-D is the only way across, so it must not break.
+      height: 62
+      nodes:
+      - id: a
+        x: 12
+        y: 14
+        t: A
+        shape: circle
+      - id: b
+        x: 42
+        y: 14
+        t: B
+        shape: circle
+      - id: c
+        x: 42
+        y: 50
+        t: C
+        shape: circle
+      - id: d
+        x: 72
+        y: 50
+        t: D
+        shape: circle
+      - id: e
+        x: 72
+        y: 14
+        t: E
+        shape: circle
+      edges:
+      - a: a
+        b: b
+        plain: true
+      - a: b
+        b: c
+        plain: true
+      - a: d
+        b: e
+        plain: true
+      - a: c
+        b: d
+        plain: true
+  - t: '5'
+    figure:
+      kind: graph
+      alt: Lines A-B, B-C, D-E, C-D and B-E. All are in one piece, with a cycle.
+      caption: Still 1 piece, and now B, C, D and E form a cycle. C-D may break.
+      height: 62
+      nodes:
+      - id: a
+        x: 12
+        y: 14
+        t: A
+        shape: circle
+      - id: b
+        x: 42
+        y: 14
+        t: B
+        shape: circle
+      - id: c
+        x: 42
+        y: 50
+        t: C
+        shape: circle
+      - id: d
+        x: 72
+        y: 50
+        t: D
+        shape: circle
+      - id: e
+        x: 72
+        y: 14
+        t: E
+        shape: circle
+      edges:
+      - a: a
+        b: b
+        plain: true
+      - a: b
+        b: c
+        plain: true
+      - a: d
+        b: e
+        plain: true
+      - a: c
+        b: d
+        plain: true
+      - a: b
+        b: e
+        plain: true
+tree-graphs:
+  kind: graph
+  alt: A tree with seven dots and six lines. A dashed seventh line between 4 and 5 would close a cycle.
+  caption: '7 dots, 6 lines. The dashed line would make a round trip: 2, 4, 5 and back to 2.'
+  height: 78
+  nodes:
+  - id: '1'
+    x: 50
+    y: 10
+    t: '1'
+    shape: circle
+  - id: '2'
+    x: 28
+    y: 38
+    t: '2'
+    shape: circle
+  - id: '3'
+    x: 74
+    y: 38
+    t: '3'
+    shape: circle
+  - id: '4'
+    x: 12
+    y: 66
+    t: '4'
+    shape: circle
+  - id: '5'
+    x: 42
+    y: 66
+    t: '5'
+    shape: circle
+  - id: '6'
+    x: 62
+    y: 66
+    t: '6'
+    shape: circle
+  - id: '7'
+    x: 88
+    y: 66
+    t: '7'
+    shape: circle
+  edges:
+  - a: '1'
+    b: '2'
+    plain: true
+  - a: '1'
+    b: '3'
+    plain: true
+  - a: '2'
+    b: '4'
+    plain: true
+  - a: '2'
+    b: '5'
+    plain: true
+  - a: '3'
+    b: '6'
+    plain: true
+  - a: '3'
+    b: '7'
+    plain: true
+  - a: '4'
+    b: '5'
+    plain: true
+    dashed: true
+directed-graphs:
+  kind: graph
+  alt: Arrows from A to B, from B to C, from C to A and from C to D. No arrow leaves D.
+  caption: A, B and C can reach everybody. D is reached by all, but there is no way out of it.
+  height: 66
+  nodes:
+  - id: a
+    x: 14
+    y: 14
+    t: A
+    shape: circle
+  - id: b
+    x: 14
+    y: 54
+    t: B
+    shape: circle
+  - id: c
+    x: 50
+    y: 34
+    t: C
+    shape: circle
+  - id: d
+    x: 86
+    y: 34
+    t: D
+    shape: circle
+    mark: true
+  edges:
+  - a: a
+    b: b
+  - a: b
+    b: c
+  - a: c
+    b: a
+  - a: c
+    b: d
+acyclic-graphs:
+  kind: graph
+  alt: Arrows from socks to shoes, from trousers to shoes and from trousers to belt.
+  caption: 'Every arrow points to something that must wait. Begin with socks or trousers: no arrow leads to them.'
+  height: 62
+  nodes:
+  - id: s
+    x: 20
+    y: 12
+    t: Socks
+    shape: box
+  - id: t
+    x: 20
+    y: 48
+    t: Trousers
+    shape: box
+  - id: h
+    x: 78
+    y: 12
+    t: Shoes
+    shape: box
+  - id: b
+    x: 78
+    y: 48
+    t: Belt
+    shape: box
+  edges:
+  - a: s
+    b: h
+  - a: t
+    b: h
+  - a: t
+    b: b
+graph-colouring:
+  kind: graph
+  alt: Five exams in a circle, each joined with the next. Their time slots are 1, 2, 1, 2 and 3. The exam with slot 3 is highlighted.
+  caption: Taking turns with slots 1 and 2 fails at the fifth exam. Its neighbours have 2 and 1, so it needs slot 3.
+  height: 84
+  nodes:
+  - id: '0'
+    x: 82.33592155403522
+    y: 33.420473174376625
+    t: '1'
+    shape: circle
+  - id: '1'
+    x: 69.98469857794409
+    y: 68.07952682562336
+    t: '2'
+    shape: circle
+  - id: '2'
+    x: 30.015301422055916
+    y: 68.07952682562338
+    t: '1'
+    shape: circle
+  - id: '3'
+    x: 17.664078445964776
+    y: 33.42047317437664
+    t: '2'
+    shape: circle
+  - id: '4'
+    x: 49.99999999999999
+    y: 12.0
+    t: '3'
+    shape: circle
+    mark: true
+  edges:
+  - a: '0'
+    b: '1'
+    plain: true
+  - a: '1'
+    b: '2'
+    plain: true
+  - a: '2'
+    b: '3'
+    plain: true
+  - a: '3'
+    b: '4'
+    plain: true
+  - a: '4'
+    b: '0'
+    plain: true
+graph-matching:
+  kind: graph
+  alt: Ana can do desk and kitchen, Ben only the desk, Cem kitchen and garden. The chosen lines are Ana to kitchen, Ben to desk and Cem to garden. The others are
+    dashed.
+  caption: The full lines are the plan. If Ana took the desk, nothing would be left for Ben.
+  height: 78
+  nodes:
+  - id: a
+    x: 18
+    y: 12
+    t: Ana
+    shape: box
+  - id: b
+    x: 18
+    y: 39
+    t: Ben
+    shape: box
+  - id: c
+    x: 18
+    y: 66
+    t: Cem
+    shape: box
+  - id: d
+    x: 80
+    y: 12
+    t: Desk
+    shape: box
+  - id: k
+    x: 80
+    y: 39
+    t: Kitchen
+    shape: box
+  - id: g
+    x: 80
+    y: 66
+    t: Garden
+    shape: box
+  edges:
+  - a: a
+    b: k
+    plain: true
+  - a: b
+    b: d
+    plain: true
+  - a: c
+    b: g
+    plain: true
+  - a: a
+    b: d
+    plain: true
+    dashed: true
+  - a: c
+    b: k
+    plain: true
+    dashed: true

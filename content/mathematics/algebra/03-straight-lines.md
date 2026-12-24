@@ -201,6 +201,86 @@ exercises:
   - '20'
   reference_answer: Subtract the second bill from the first, and the book disappears.
   difficulty: 2
+- key: slope-and-intercept-distinguish-1
+  concept: slope-and-intercept
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Two batteries lose charge at a steady rate. A falls from 100% to 85% in 3 hours. B falls from 80% to 64%
+    in 4 hours. Which is true?
+  options:
+  - text: B drains faster, as it lost more
+    note: B lost 16 and A lost 15, but B had more time.
+  - text: A drains faster
+    correct: true
+  - text: Both drain at the same rate
+    note: Divide each loss by its own time.
+  - text: B drains faster, as it started lower
+    note: The start is the intercept. It says nothing about the rate.
+  reference_answer: The slopes are $-15 / 3 = -5$ and $-16 / 4 = -4$ per cent per hour. A slope compares the change
+    with the time it took.
+  difficulty: 3
+- key: slope-and-intercept-transfer-1
+  concept: slope-and-intercept
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A model predicts the minutes until a meal arrives: $y = 4x + 12$, where $x$ is the distance in kilometres.'
+  text: |-
+    Each further kilometre adds {{4}} minutes.
+
+    A meal that takes 40 minutes comes from {{7}} kilometres away.
+
+    In another town the 12 minutes are the same, but a trip of 2 km takes 22 minutes. There the slope is {{5}}.
+  decoys:
+  - '10'
+  - '11'
+  - '12'
+  replies:
+  - piece: '10'
+    gap: 2
+    note: 40 ÷ 4 = 10 forgets the 12 minutes that are needed before the trip begins.
+  - piece: '11'
+    gap: 3
+    note: 22 ÷ 2 = 11 spreads the 12 fixed minutes over the kilometres.
+  reference_answer: 'Take off the fixed part first: $(40 - 12) / 4 = 7$ and $(22 - 12) / 2 = 5$. Fitting such a
+    line to data is the simplest form of machine learning.'
+  difficulty: 3
+- key: simultaneous-equations-distinguish-1
+  concept: simultaneous-equations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You already know that $x + y = 10$. What does each further equation bring?
+  groups:
+    Something new:
+    - $x - y = 2$
+    - $x + 2y = 14$
+    Nothing new:
+    - $2x + 2y = 20$
+    - $y = 10 - x$
+    A contradiction:
+    - $3x + 3y = 31$
+  reference_answer: Two equations are not always two facts. $2x + 2y = 20$ says the same as before, and $3x + 3y$
+    would have to be 30.
+  difficulty: 3
+- key: simultaneous-equations-transfer-1
+  concept: simultaneous-equations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A computer works through short jobs and long jobs, one after another. 5 short and 2 long jobs took 34
+    seconds. 3 short and 2 long jobs took 26 seconds. How many seconds does one **long** job take?
+  answer: 7
+  tolerance: 0
+  unit: seconds
+  reference_answer: The first run has 2 more short jobs and took 8 seconds more, so a short job takes 4. Then the
+    2 long jobs take $34 - 20 = 14$. You never measured a job alone, and still know its time.
+  difficulty: 3
 ---
 
 ## Where it starts, how fast it climbs {#slope-and-intercept}

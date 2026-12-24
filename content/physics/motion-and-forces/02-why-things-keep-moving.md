@@ -239,6 +239,80 @@ exercises:
   - 50 N left only
   reference_answer: The net forces are 0 N, 20 N, 35 N and 50 N. Forces the same way add, and opposite ones subtract.
   difficulty: 2
+- key: inertia-distinguish-1
+  concept: inertia
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is a net force acting?
+  groups:
+    No net force:
+    - A puck gliding at a steady speed over smooth ice
+    - A lamp hanging still from the ceiling
+    There is a net force:
+    - A car in a bend at a steady 50 km/h
+    - A sprinter leaving the starting blocks
+  reference_answer: Ask whether the velocity changes. Rest and steady motion in a straight line belong together.
+    The car keeps its speed but not its direction.
+  difficulty: 3
+- key: inertia-transfer-1
+  concept: inertia
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A game takes place in empty space, far from any star. A player says that the ships behave as if they were
+    in water. Find the wrong rule and fix it.
+  lines:
+  - 'Engine on: change the velocity a little in each step.'
+  - 'Engine off: let the velocity shrink to zero.'
+  - 'In each step: add velocity × time to the position.'
+  - 'To stop: turn the ship round and use the engine.'
+  wrong: 1
+  fix: 'Engine off: keep the velocity as it is.'
+  decoys:
+  - 'Engine off: set the velocity to zero at once.'
+  - 'Engine off: let the velocity grow slowly.'
+  replies:
+  - piece: 'Engine off: set the velocity to zero at once.'
+    note: This would be a sudden stop, and it needs a huge force.
+  - piece: 'Engine off: let the velocity grow slowly.'
+    note: Speeding up needs a force as well.
+  reference_answer: Nothing rubs against a ship in space, so nothing slows it down. Without a force the velocity
+    stays. To stop, a real ship has to push the other way.
+  difficulty: 3
+- key: net-force-distinguish-1
+  concept: net-force
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is the net force zero?
+  groups:
+    Zero:
+    - A lift rising at a steady 2 m/s
+    - A skydiver falling at a steady 50 m/s
+    Not zero:
+    - A ball at the highest point of its flight
+    - A lift that starts to rise
+  reference_answer: Look at the change of the velocity, and not at the velocity. The ball stands still for an instant,
+    but gravity still pulls it, and nothing balances that. So its velocity goes on changing.
+  difficulty: 3
+- key: net-force-transfer-1
+  concept: net-force
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Two drones carry a load by ropes. One pulls it to the north with 30 N, the other to the east with 40 N.
+    What is the size of the net force from the two pulls?
+  answer: 50
+  tolerance: 0.01
+  unit: N
+  reference_answer: The pulls are at a right angle, so by Pythagoras $\sqrt{30^2 + 40^2} = 50$ N, pointing between
+    north and east. Adding them to 70 N would be right only if both pulled the same way. Forces add like arrows.
+  difficulty: 4
 ---
 
 ## Motion is not the thing to explain {#inertia}

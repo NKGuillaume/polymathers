@@ -6,7 +6,7 @@ import type { Assessment, Question, Turn } from "@/lib/assess/session";
 import { isShortPlainText } from "@/lib/content/steps";
 import { isTask, type TaskData } from "@/lib/content/task";
 import type { QuestionView } from "./QuestionForm";
-import { Runner } from "./Runner";
+import { Runner, type RunnerQuestion } from "./Runner";
 
 function order(seed: string): number {
   let h = 2166136261;
@@ -47,15 +47,17 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
   return { ...base, format: q.format, options };
 }
 
+export const runnerQuestion = (a: Pick<Assessment, "id">, turn: Turn): RunnerQuestion | null =>
+  turn.next && { ...questionView(turn.next.question, a.id), reason: turn.next.reason, answered: turn.answered };
+
 export function QuestionScreen({ a, turn, title, exitHref, doneHref }: { a: Assessment; turn: Turn; title: string; exitHref: string; doneHref: string }) {
-  const { question: q, reason } = turn.next!;
   return (
     <Runner
       assessmentId={a.id}
       title={title}
       exitHref={exitHref}
       doneHref={doneHref}
-      question={{ ...questionView(q, a.id), reason, answered: turn.answered }}
+      question={runnerQuestion(a, turn)!}
     />
   );
 }

@@ -388,7 +388,7 @@ exercises:
 - key: frequency-map-solve-2-transfer
   concept: frequency-map
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -498,7 +498,7 @@ exercises:
 - key: comparing-counts-solve-1-transfer
   concept: comparing-counts
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -660,7 +660,7 @@ exercises:
 - key: buckets-by-frequency-solve-2-transfer
   concept: buckets-by-frequency
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

@@ -1,0 +1,12 @@
+slug: discrete-mathematics
+title: Discrete Mathematics
+objectives:
+- Combine sets, and count what is in them
+- Decide when to multiply, when to add and when to divide
+- Tell arrangements from selections, and count both
+- Find and repair a count that is too large
+- Prove that a repeat must happen, without finding it
+- See how the cost of loops and of programs that call themselves grows
+- Calculate with remainders, and follow how a public key works
+- Turn a problem into a graph, and reason about it
+source: polymathers-discrete-mathematics

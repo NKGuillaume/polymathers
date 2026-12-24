@@ -243,6 +243,25 @@ How:
 3. Run the tests.
 4. Repeat.
 
+**Example.** The tax rate is written in two places:
+
+```python
+def tax(prices):
+    return sum(prices) * 0.2
+
+def total(prices):
+    return sum(prices) + sum(prices) * 0.2
+```
+
+One small step puts it in one place:
+
+```python
+def total(prices):
+    return sum(prices) + tax(prices)
+```
+
+Run the tests: `total([10, 20])` was 36 before, and it is 36 now. The structure is better, and the behaviour is the same.
+
 If a test fails, the fault is in the last small step. You can undo it in a minute.
 
 <!-- level: advanced -->
@@ -268,6 +287,26 @@ So a test tells you two things. Does it *work*? And is it *pleasant to use*? You
 Thinking about tests improves design. To test a function you must be able to call it alone, give it what it needs, and see its result. This pushes you towards fewer hidden dependencies.
 
 If the test needs a database, a clock and three settings, that is feedback: the function is tied to too much. Pass these things in.
+
+**Example.** Try to write a test for this:
+
+```python
+def greeting():
+    hour = datetime.now().hour
+    return "Good morning" if hour < 12 else "Hello"
+```
+
+A test for "Good morning" passes only before noon. The function is tied to the clock. So pass the hour in:
+
+```python
+def greeting(hour):
+    return "Good morning" if hour < 12 else "Hello"
+
+assert greeting(11) == "Good morning"
+assert greeting(12) == "Hello"
+```
+
+The test is now easy to write, and the function can greet for any hour you like.
 
 Useful habits:
 

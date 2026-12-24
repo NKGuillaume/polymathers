@@ -159,3 +159,53 @@ test("a resumed lesson goes on at its idea and sums up only this visit", async (
     await cleanupLearner(cyd);
   }
 });
+
+test("the next question comes with the result: no second wait, no double tap, and Back or another tab stays in step", async ({ page, context }) => {
+  const cyd = await userId("cyd");
+  await cleanupLearner(cyd);
+  await enrol(cyd);
+  const skip = (p: Page) => p.getByRole("button", { name: "I don't know yet" });
+  const next = (p: Page) => p.getByRole("button", { name: "Next question" });
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await signIn(page, "cyd");
+    await page.goto("/lesson/sums");
+    await finishLesson(page);
+    const before = (await attempts(cyd)).length;
+    await page.getByRole("button", { name: "Start the checkpoint" }).click();
+    await expect(page.getByText("Question 1")).toBeVisible();
+    const other = await context.newPage();
+    await other.goto("/lesson/sums/recall");
+    await expect(other.getByText("Question 1")).toBeVisible();
+
+    await skip(page).click();
+    await expect(next(page)).toBeVisible();
+    await context.setOffline(true);
+    const box = (await next(page).boundingBox())!;
+    await page.mouse.dblclick(box.x + 40, box.y + box.height / 2);
+    await expect(page.getByText("Question 2")).toBeVisible();
+    await context.setOffline(false);
+    await expect(skip(page)).toBeVisible();
+    await expect(page.getByRole("alert").filter({ hasText: "Not sent" })).toHaveCount(0);
+    expect(await attempts(cyd)).toHaveLength(before + 1);
+    const second = await page.locator("form").innerText();
+
+    await page.getByRole("link", { name: /^Leave/ }).click();
+    await expect(page).toHaveURL(/\/lesson\/sums$/);
+    await page.goBack();
+    await expect(page.getByText("Question 2")).toBeVisible();
+    expect(await page.locator("form").innerText()).toBe(second);
+
+    await skip(other).click();
+    await expect(other.getByText("Question 2")).toBeVisible();
+    expect(await other.locator("form").innerText()).toBe(second);
+    await skip(other).click();
+    await expect(other.getByRole("button", { name: "See your result" })).toBeVisible();
+    await skip(page).click();
+    await expect(page.getByRole("heading", { name: "Practise a little first", level: 1 })).toBeVisible();
+    expect(await attempts(cyd)).toHaveLength(before + 2);
+  } finally {
+    await context.setOffline(false);
+    await cleanupLearner(cyd);
+  }
+});

@@ -385,7 +385,7 @@ exercises:
 - key: two-pointers-solve-1-transfer
   concept: two-pointers
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -508,7 +508,7 @@ exercises:
 - key: safe-pointer-moves-solve-1-transfer
   concept: safe-pointer-moves
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -667,7 +667,7 @@ exercises:
 - key: two-pointers-or-map-solve-2-transfer
   concept: two-pointers-or-map
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
