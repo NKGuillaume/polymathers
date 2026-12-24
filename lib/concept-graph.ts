@@ -1,3 +1,4 @@
+import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY } from "d3-force";
 import { masteryLevel, type ConceptState } from "@/lib/pks/level";
 
 export type GraphNode = { id: string; kind: "subject" | "pathway" | "concept"; slug: string; name: string; subject: string; pathways: string[]; order: number; x: number; y: number; r: number };
@@ -14,107 +15,61 @@ export type GraphInput = {
 };
 
 const TURN = Math.PI * (3 - Math.sqrt(5));
-const STEP = 46;
-const APART = 60;
-const HUB = 60;
-type Spot = { x: number; y: number };
-
-function pack(circles: { id: string; r: number }[], gap: number): { at: Map<string, Spot>; r: number } {
-  const placed: { x: number; y: number; r: number }[] = [];
-  const at = new Map<string, Spot>();
-  for (const c of circles) {
-    for (let t = 0; ; t++) {
-      const [d, a] = [14 * Math.sqrt(t), t * TURN];
-      const [x, y] = [d * Math.cos(a), d * Math.sin(a)];
-      if (placed.some((p) => Math.hypot(p.x - x, p.y - y) < p.r + c.r + gap)) continue;
-      placed.push({ x, y, r: c.r });
-      at.set(c.id, { x, y });
-      break;
-    }
-  }
-  return { at, r: Math.max(0, ...placed.map((p) => Math.hypot(p.x, p.y) + p.r)) };
-}
-
-const biggestFirst = <T extends { id: string; r: number }>(xs: T[]) => xs.toSorted((a, b) => b.r - a.r || (a.id < b.id ? -1 : 1));
+const PUSH = { subject: -900, pathway: -500, concept: -90 };
+const TICKS = 150;
+const byId = (n: { id: string }) => n.id;
 
 export function buildGraph({ subjects, pathways, concepts, prereqs }: GraphInput): Graph {
-  const home = (c: GraphInput["concepts"][number]) => c.pathways[0];
-  const inside = Map.groupBy(concepts, home);
-  const radius = (slug: string) => HUB + STEP * Math.sqrt(inside.get(slug)?.length ?? 0);
-  const fields = subjects.flatMap((s) => {
-    const own = pathways.filter((p) => p.subject === s.slug);
-    return own.length ? [{ id: s.slug, ...pack([{ id: "", r: 70 }, ...biggestFirst(own.map((p) => ({ id: p.slug, r: radius(p.slug) })))], 30) }] : [];
-  });
-  const world = pack(biggestFirst(fields), 90).at;
-
-  const centre = new Map<string, Spot>();
-  for (const f of fields) for (const [p, spot] of f.at) centre.set(p || `subject:${f.id}`, { x: world.get(f.id)!.x + spot.x, y: world.get(f.id)!.y + spot.y });
-
-  const spots = new Map<string, Spot>();
-  for (const [p, own] of inside)
-    own.toSorted((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1)).forEach((c, i) => {
-      const [d, a, o] = [HUB + STEP * Math.sqrt(i), i * TURN, centre.get(p)!];
-      spots.set(c.id, { x: o.x + d * Math.cos(a), y: o.y + d * Math.sin(a) });
-    });
-
   const by = new Map(concepts.map((c) => [c.id, c]));
-  const links = concepts.flatMap((c) => (prereqs[c.id] ?? []).flatMap((p) => (by.has(p) && p !== c.id ? [{ from: p, to: c.id, near: home(by.get(p)!) === home(c) }] : [])));
-  for (let round = 0; round < 90; round++) {
-    for (const l of links) {
-      const [a, b] = [spots.get(l.from)!, spots.get(l.to)!];
-      const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      const pull = l.near ? (0.05 * (d - 70)) / d : 1.2 / d;
-      a.x += (b.x - a.x) * pull; a.y += (b.y - a.y) * pull;
-      b.x -= (b.x - a.x) * pull; b.y -= (b.y - a.y) * pull;
-    }
-    for (const c of concepts) {
-      const s = spots.get(c.id)!;
-      for (const p of c.pathways) {
-        const o = centre.get(p)!;
-        s.x += ((o.x - s.x) * 0.02) / c.pathways.length;
-        s.y += ((o.y - s.y) * 0.02) / c.pathways.length;
-      }
-    }
-    settle([...spots.values()], [...centre.values()]);
-  }
-  for (let round = 0; round < 60; round++) settle([...spots.values()], [...centre.values()]);
-
+  const used = subjects.filter((s) => pathways.some((p) => p.subject === s.slug));
+  const edges: GraphEdge[] = [
+    ...concepts.flatMap((c) => (prereqs[c.id] ?? []).flatMap((id): GraphEdge[] => {
+      const before = by.get(id);
+      return before && id !== c.id ? [{ from: id, to: c.id, kind: before.subject === c.subject ? "needs" : "applies" }] : [];
+    })),
+    ...pathways.map((p): GraphEdge => ({ from: `subject:${p.subject}`, to: `pathway:${p.slug}`, kind: "part" })),
+    ...concepts.flatMap((c) => c.pathways.map((p): GraphEdge => ({ from: `pathway:${p}`, to: c.id, kind: "part" }))),
+  ];
   const degree = new Map<string, number>();
-  for (const l of links) for (const id of [l.from, l.to]) degree.set(id, (degree.get(id) ?? 0) + 1);
-  return {
-    nodes: [
-      ...fields.map((f): GraphNode => ({ id: `subject:${f.id}`, kind: "subject", slug: f.id, name: subjects.find((s) => s.slug === f.id)!.name, subject: f.id, pathways: pathways.filter((p) => p.subject === f.id).map((p) => p.slug), order: 0, ...centre.get(`subject:${f.id}`)!, r: 30 })),
-      ...pathways.map((p): GraphNode => ({ id: `pathway:${p.slug}`, kind: "pathway", slug: p.slug, name: p.name, subject: p.subject, pathways: [p.slug], order: 0, ...centre.get(p.slug)!, r: 17 })),
-      ...concepts.map((c): GraphNode => ({ ...c, kind: "concept", ...spots.get(c.id)!, r: 7 + Math.min(8, 2 * Math.sqrt(degree.get(c.id) ?? 0)) })),
-    ].map((n) => ({ ...n, x: Math.round(n.x), y: Math.round(n.y), r: Math.round(n.r) })),
-    edges: [
-      ...links.map((l): GraphEdge => ({ from: l.from, to: l.to, kind: by.get(l.from)!.subject === by.get(l.to)!.subject ? "needs" : "applies" })),
-      ...pathways.map((p): GraphEdge => ({ from: `subject:${p.subject}`, to: `pathway:${p.slug}`, kind: "part" })),
-      ...concepts.flatMap((c) => c.pathways.map((p): GraphEdge => ({ from: `pathway:${p}`, to: c.id, kind: "part" }))),
-    ],
-  };
-}
+  for (const e of edges) for (const id of [e.from, e.to]) degree.set(id, (degree.get(id) ?? 0) + 1);
 
-function settle(moving: Spot[], fixed: Spot[]) {
-  const cells = Map.groupBy(moving, (s) => `${Math.floor(s.x / APART)} ${Math.floor(s.y / APART)}`);
-  for (const a of moving) {
-    const [cx, cy] = [Math.floor(a.x / APART), Math.floor(a.y / APART)];
-    for (let i = cx - 1; i <= cx + 1; i++)
-      for (let j = cy - 1; j <= cy + 1; j++)
-        for (const b of cells.get(`${i} ${j}`) ?? []) {
-          if (a === b) continue;
-          const d = Math.hypot(b.x - a.x, b.y - a.y);
-          if (d >= APART) continue;
-          const push = (APART - d) / 2 / (d || 1);
-          const [x, y] = d ? [(b.x - a.x) * push, (b.y - a.y) * push] : [APART / 2, 0];
-          a.x -= x; a.y -= y;
-          b.x += x; b.y += y;
-        }
-    for (const o of fixed) {
-      const d = Math.hypot(a.x - o.x, a.y - o.y) || 1;
-      if (d < HUB) { a.x += ((a.x - o.x) / d) * (HUB - d); a.y += ((a.y - o.y) / d) * (HUB - d); }
-    }
-  }
+  const homes = used.flatMap((s) => pathways.filter((p) => p.subject === s.slug));
+  const start = new Map(homes.map((p, i) => {
+    const turn = (i / homes.length) * Math.PI * 2;
+    return [p.slug, { x: 900 * Math.cos(turn), y: 900 * Math.sin(turn) }];
+  }));
+  const size = (id: string, least: number, most: number) => Math.min(most, least + 2.6 * Math.sqrt(degree.get(id) ?? 0));
+  const nodes: GraphNode[] = [
+    ...used.map((s): GraphNode => {
+      const own = homes.filter((p) => p.subject === s.slug);
+      const middle = (axis: "x" | "y") => own.reduce((sum, p) => sum + start.get(p.slug)![axis], 0) / own.length;
+      return { id: `subject:${s.slug}`, kind: "subject", slug: s.slug, name: s.name, subject: s.slug, pathways: own.map((p) => p.slug), order: 0, x: middle("x"), y: middle("y"), r: 34 };
+    }),
+    ...homes.map((p): GraphNode => ({ id: `pathway:${p.slug}`, kind: "pathway", slug: p.slug, name: p.name, subject: p.subject, pathways: [p.slug], order: 0, ...start.get(p.slug)!, r: size(`pathway:${p.slug}`, 12, 30) })),
+    ...concepts.map((c, i): GraphNode => {
+      const home = start.get(c.pathways[0])!;
+      return { ...c, kind: "concept", x: home.x + 60 * Math.cos(i * TURN), y: home.y + 60 * Math.sin(i * TURN), r: size(c.id, 4, 18) };
+    }),
+  ];
+
+  const kind = new Map(nodes.map((n) => [n.id, n.kind]));
+  const isShared = (e: GraphEdge) => !by.get(e.to)?.pathways.some((p) => by.get(e.from)?.pathways.includes(p));
+  const springs = edges.map((e) => {
+    if (kind.get(e.from) === "subject") return { source: e.from, target: e.to, length: 150, pull: 0.25 };
+    if (e.kind === "part") return { source: e.from, target: e.to, length: 70, pull: 0.3 / by.get(e.to)!.pathways.length };
+    return isShared(e) ? { source: e.from, target: e.to, length: 200, pull: 0.02 } : { source: e.from, target: e.to, length: 45, pull: 0.25 };
+  });
+  forceSimulation(nodes)
+    .alphaDecay(1 - 0.001 ** (1 / TICKS))
+    .force("push", forceManyBody<GraphNode>().strength((n) => PUSH[n.kind]))
+    .force("pull", forceLink<GraphNode, (typeof springs)[number]>(springs).id(byId).distance((l) => l.length).strength((l) => l.pull))
+    .force("apart", forceCollide<GraphNode>((n) => n.r + (n.kind === "concept" ? 9 : 16)))
+    .force("x", forceX(0).strength(0.03))
+    .force("y", forceY(0).strength(0.04))
+    .stop()
+    .tick(TICKS);
+
+  return { nodes: nodes.map(({ id, kind, slug, name, subject, pathways, order, x, y, r }) => ({ id, kind, slug, name, subject, pathways, order, x: Math.round(x), y: Math.round(y), r: Math.round(r) })), edges };
 }
 
 export function statusOf(s: ConceptState | undefined, now: Date): Status {

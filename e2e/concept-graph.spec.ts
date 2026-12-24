@@ -48,5 +48,15 @@ test("concept graph: pick from the list or the drawing, keep it while the view c
   await expect(title).toBeHidden();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(title).toBeVisible();
+
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 90, y + 60, { steps: 4 });
+  await page.mouse.up();
+  await page.mouse.click(box.x + box.width - 20, box.y + 20);
+  await expect(title).toBeHidden();
+  await page.mouse.click(x + 90, y + 60);
+  await expect(title).toBeVisible();
   await cleanupLearner(uid);
 });
