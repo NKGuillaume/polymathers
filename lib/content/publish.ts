@@ -14,6 +14,7 @@ export type PublishPlan = {
 
 type Row = Record<string, unknown>;
 
+const SLUGS_PER_REQUEST = 50;
 const batches = <T>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 const ok = <T>(r: { data: T; error: { message: string } | null }, what: string): T => {
   if (r.error) throw new Error(`publish: ${what}: ${r.error.message}`);
@@ -117,6 +118,9 @@ export async function publish(
   for (const b of batches(cids, IN_BATCH)) ok(await learn.from("concept_prereqs").delete().in("concept_id", b), "reset prereqs");
   const prereqs = tree.concepts.flatMap((c) => c.prereqs.map((q) => ({ concept_id: concepts.get(c.slug), prereq_id: concepts.get(q) })));
   await upsert("concept_prereqs", prereqs, "concept_id,prereq_id");
+  for (const b of batches(cids, IN_BATCH)) ok(await learn.from("concept_links").delete().in("concept_id", b), "reset related concepts");
+  const related = tree.concepts.flatMap((c) => c.related.map((r) => [concepts.get(c.slug)!, concepts.get(r)!].sort()));
+  await upsert("concept_links", related.map(([concept_id, related_id]) => ({ concept_id, related_id })), "concept_id,related_id");
 
   const pathways = ids(await upsert("pathways", tree.pathways.map((w) => ({
     slug: w.slug, title: w.title, objectives: w.objectives, subject_id: subjects.get(w.subject),
@@ -142,7 +146,7 @@ export async function publish(
   await upsert("exercises", exRows, "slug");
   upserted.exercises = exRows.length;
 
-  for (const b of batches(p.toDelete, IN_BATCH)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
-  for (const b of batches(p.toDraft, IN_BATCH)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
+  for (const b of batches(p.toDelete, SLUGS_PER_REQUEST)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
+  for (const b of batches(p.toDraft, SLUGS_PER_REQUEST)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
   return { upserted };
 }

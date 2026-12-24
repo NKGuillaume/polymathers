@@ -2,6 +2,7 @@ import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadContent, type ContentTree } from "@/lib/content/load";
+import { conceptData } from "@/lib/concepts";
 import { publish } from "@/lib/content/publish";
 import { localDb } from "./db";
 
@@ -51,6 +52,28 @@ describe("publish", () => {
     expect(data!.every((l) => l.status === "published")).toBe(true);
   });
 
+  it("stores a related link once, whichever side names it, and drops it when the content does", async () => {
+    const tree = fixtures();
+    const [series, halving] = ["series", "halving"].map((slug) => tree.concepts.find((c) => c.slug === slug)!);
+    const links = async () => {
+      await publish(tree, db);
+      const { data: ids } = await learn.from("concepts").select("id, slug").in("slug", ["series", "halving"]).throwOnError();
+      const { data } = await learn.from("concept_links").select("concept_id, related_id").in("concept_id", ids!.map((c) => c.id)).throwOnError();
+      return data!.map((l) => [l.concept_id, l.related_id].map((id) => ids!.find((c) => c.id === id)!.slug).sort());
+    };
+    await links();
+    const before = (await conceptData(db)).prereqs;
+    series.related = ["halving"];
+    expect(await links()).toEqual([["halving", "series"]]);
+    const after = await conceptData(db);
+    expect(after.graph.edges.filter((e) => e.kind === "related" && [e.from, e.to].every((id) => ["series", "halving"].includes(after.graph.nodes.find((n) => n.id === id)!.slug)))).toHaveLength(1);
+    expect(after.prereqs).toEqual(before);
+    [series.related, halving.related] = [[], ["series"]];
+    expect(await links()).toEqual([["halving", "series"]]);
+    halving.related = [];
+    expect(await links()).toEqual([]);
+  });
+
   it("stores a choice without saying which option is right, and keeps every key in answer_key", async () => {
     const tree = fixtures();
     await publish(tree, db);
@@ -88,6 +111,20 @@ describe("publish", () => {
     await publish(next, db, { allowDraft: true });
     expect((await learn.from("lessons").select("status").eq("slug", gone.slug).single()).data!.status).toBe("draft");
     expect(await count("exercises", "slug", [`${next.lessons[0].slug}--c1`])).toBe(0);
+  });
+
+  it("deletes hundreds of questions with long names in one publish", async () => {
+    const tree = fixtures();
+    const lesson = tree.lessons[0];
+    const kept = lesson.exercises;
+    const tooManyForOneRequest = 300;
+    const extra = Array.from({ length: tooManyForOneRequest }, (_, i) => ({ ...kept[0], key: `a-question-with-a-name-as-long-as-the-real-ones-${i}` }));
+    lesson.exercises = [...kept, ...extra];
+    await publish(tree, db);
+    lesson.exercises = kept;
+    await publish(tree, db);
+    const { data } = await learn.from("exercises").select("slug").like("slug", `${lesson.slug}--a-question-with%`).throwOnError();
+    expect(data).toEqual([]);
   });
 
   it("throws empty_content for a tree with no lessons", async () => {

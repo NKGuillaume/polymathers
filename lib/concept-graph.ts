@@ -2,7 +2,7 @@ import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY
 import { masteryLevel, type ConceptState } from "@/lib/pks/level";
 
 export type GraphNode = { id: string; kind: "subject" | "pathway" | "concept"; slug: string; name: string; subject: string; pathways: string[]; order: number; x: number; y: number; r: number };
-export type EdgeKind = "needs" | "applies" | "part";
+export type EdgeKind = "needs" | "applies" | "related" | "part";
 export type GraphEdge = { from: string; to: string; kind: EdgeKind };
 export type Graph = { nodes: GraphNode[]; edges: GraphEdge[] };
 export type Status = "new" | "progress" | "mastered" | "due";
@@ -12,6 +12,7 @@ export type GraphInput = {
   pathways: { slug: string; name: string; subject: string }[];
   concepts: { id: string; slug: string; name: string; subject: string; pathways: string[]; order: number }[];
   prereqs: Record<string, string[]>;
+  related?: [string, string][];
 };
 
 const TURN = Math.PI * (3 - Math.sqrt(5));
@@ -19,7 +20,7 @@ const PUSH = { subject: -900, pathway: -500, concept: -90 };
 const TICKS = 150;
 const byId = (n: { id: string }) => n.id;
 
-export function buildGraph({ subjects, pathways, concepts, prereqs }: GraphInput): Graph {
+export function buildGraph({ subjects, pathways, concepts, prereqs, related = [] }: GraphInput): Graph {
   const by = new Map(concepts.map((c) => [c.id, c]));
   const used = subjects.filter((s) => pathways.some((p) => p.subject === s.slug));
   const edges: GraphEdge[] = [
@@ -27,6 +28,7 @@ export function buildGraph({ subjects, pathways, concepts, prereqs }: GraphInput
       const before = by.get(id);
       return before && id !== c.id ? [{ from: id, to: c.id, kind: before.subject === c.subject ? "needs" : "applies" }] : [];
     })),
+    ...related.filter(([a, b]) => by.has(a) && by.has(b)).map(([from, to]): GraphEdge => ({ from, to, kind: "related" })),
     ...pathways.map((p): GraphEdge => ({ from: `subject:${p.subject}`, to: `pathway:${p.slug}`, kind: "part" })),
     ...concepts.flatMap((c) => c.pathways.map((p): GraphEdge => ({ from: `pathway:${p}`, to: c.id, kind: "part" }))),
   ];

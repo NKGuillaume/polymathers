@@ -3,12 +3,17 @@
   definition: Speed says how fast something moves. Velocity says how fast and in which direction. Average velocity
     is displacement divided by time.
   prereqs: []
+  related:
+  - average-velocity
+  - slope-and-intercept
 - slug: acceleration
   name: Acceleration
   definition: 'The rate at which velocity changes: change in velocity divided by time. Changing direction counts,
     even at constant speed.'
   prereqs:
   - velocity-and-speed
+  related:
+  - second-derivative
 - slug: inertia
   name: Inertia and Newton's first law
   definition: An object keeps its velocity unless a net force acts on it. Rest is just the case where that velocity
@@ -21,6 +26,8 @@
     the forces are balanced and velocity stays the same.
   prereqs:
   - inertia
+  related:
+  - vector-arithmetic
 - slug: newtons-second-law
   name: Newton's second law
   definition: 'The acceleration of an object is the net force on it divided by its mass: $F_{net} = ma$.'
@@ -52,6 +59,8 @@
     of the force.'
   prereqs:
   - newtons-second-law
+  related:
+  - dot-product
 - slug: energy-conservation
   name: Energy and its conservation
   definition: Energy is never created or destroyed. It moves between objects and changes form, such as kinetic $\frac{1}{2}mv^2$,

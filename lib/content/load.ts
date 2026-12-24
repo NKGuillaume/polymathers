@@ -198,6 +198,15 @@ export function loadContent(root: string): ContentTree {
   const conceptSlugs = slugs(tree.concepts);
   for (const c of tree.concepts)
     for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" has unknown prereq "${p}"`);
+  const joined = new Set(tree.concepts.flatMap((c) => c.prereqs.map((p) => [c.slug, p].sort().join(" "))));
+  for (const c of tree.concepts)
+    for (const r of c.related) {
+      const pair = [c.slug, r].sort().join(" ");
+      if (!conceptSlugs.has(r)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" has unknown related concept "${r}"`);
+      else if (r === c.slug) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" is related to itself`);
+      else if (joined.has(pair)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" is already linked to "${r}"`);
+      joined.add(pair);
+    }
   for (const p of tree.pathways)
     if (!sourceSlugs.has(p.source) && !invalidSources.has(p.source)) fail(p.file, `unknown source "${p.source}"`);
 
