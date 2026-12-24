@@ -89,8 +89,6 @@ export function nextItem(i: EngineInput): Next | null {
     return [stage, ...lower, ...higher].map((s) => pick(concept, s, hard)).find(Boolean);
   };
 
-  // A review above "apply" never settles for something easier while a harder question is still new.
-  // Once all have been asked, they take turns, so the same question does not come back every time.
   const pickReview = (concept: string, stage: Stage): Item | undefined => {
     const seenAt = (x: Item) => i.lastSeen[x.id] ?? 0;
     const own = pick(concept, stage, true);
