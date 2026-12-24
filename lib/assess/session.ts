@@ -29,6 +29,11 @@ export async function prereqMap(db: SupabaseClient): Promise<Record<string, stri
   return map;
 }
 
+export function linksOf(concepts: string[], prereqs: Record<string, string[]>): Record<string, string[]> {
+  const usedBy = (c: string) => Object.keys(prereqs).filter((k) => prereqs[k].includes(c));
+  return Object.fromEntries(concepts.map((c) => [c, [...new Set([...usedBy(c), ...(prereqs[c] ?? [])])]]));
+}
+
 export async function openAssessment(db: SupabaseClient, userId: string, lessonId: string | null): Promise<Assessment | null> {
   const q = db.schema("learn").from("assessments").select(COLS).eq("user_id", userId).is("finished_at", null);
   const { data, error } = await (lessonId ? q.eq("lesson_id", lessonId) : q.is("lesson_id", null)).maybeSingle();
@@ -69,7 +74,8 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment): P
     a.lesson_id ? learn.from("lessons").select("pathway_id, position").eq("id", a.lesson_id).single() : null,
   ]);
   const at = lesson && ok(lesson, "lesson lookup");
-  const wanted = [...new Set([...a.concepts, ...a.concepts.flatMap((c) => prereqs[c] ?? [])])];
+  const links = a.lesson_id ? {} : linksOf(a.concepts, prereqs);
+  const wanted = [...new Set([...a.concepts, ...a.concepts.flatMap((c) => links[c] ?? prereqs[c] ?? [])])];
   const inPathways = learn
     .from("exercises")
     .select("id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit, lessons!inner(pathway_id, position)")
@@ -102,6 +108,7 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment): P
     start: startRungs(past, PASS),
     weak: weakSettings(past, PASS),
     prereqs,
+    links,
     lastSeen,
   };
   const n = nextItem(input);

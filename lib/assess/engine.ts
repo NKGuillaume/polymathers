@@ -14,9 +14,10 @@ export type EngineInput = {
   start: Record<string, number>;
   weak: Record<string, string>;
   prereqs: Record<string, string[]>;
+  links: Record<string, string[]>;
   lastSeen: Record<string, number>;
 };
-export type Reason = "recall" | "apply" | "another" | "confirm" | "prerequisite" | "connect";
+export type Reason = "recall" | "apply" | "another" | "confirm" | "prerequisite" | "connect" | "linked";
 export type Next = { item: Item; reason: Reason };
 export type Status = "secure" | "gap" | "unknown";
 export type Outcome = { concepts: Record<string, Status>; connected: boolean | null };
@@ -25,6 +26,7 @@ export const PASS = 0.7;
 const WEAK = 0.5;
 const MAX = 8;
 const PER_CONCEPT = 4;
+const LINKED = 3;
 
 type Seen = { item: Item; score: number | null };
 const passed = (s: Seen) => s.score !== null && s.score >= PASS;
@@ -60,7 +62,7 @@ function want(i: EngineInput, concept: string, seen: Seen[]): { stage: Stage; re
 
 export function nextItem(i: EngineInput): Next | null {
   const seen = history(i);
-  if (seen.length >= Math.max(MAX, i.mode === "review" ? i.targets.length * 2 : 0)) return null;
+  if (seen.length >= Math.max(MAX, i.mode === "review" ? i.targets.length * 2 + LINKED : 0)) return null;
   const used = new Set(seen.map((s) => s.item.id));
   const aiDown = seen.some((s) => s.score === null);
 
@@ -89,13 +91,22 @@ export function nextItem(i: EngineInput): Next | null {
     return [stage, ...lower, ...higher].map((s) => pick(concept, s, hard)).find(Boolean);
   };
 
-  const pickReview = (concept: string, stage: Stage): Item | undefined => {
-    const seenAt = (x: Item) => i.lastSeen[x.id] ?? 0;
-    const own = pick(concept, stage, true);
-    if (own && stage !== "connect") return own;
-    const at = (s: Stage) => pick(concept, s, true) ?? [];
-    const harder = LADDER.slice(rung(stage) - 1).flatMap(at).find((x) => !seenAt(x));
-    return harder ?? LADDER.slice(1).reverse().flatMap(at).sort((a, b) => seenAt(a) - seenAt(b))[0];
+  const seenAt = (x: Item) => i.lastSeen[x.id] ?? 0;
+  const unseen = (concept: string, from: number) => LADDER.slice(from - 1).flatMap((s) => pick(concept, s, true) ?? []).find((x) => !seenAt(x));
+  const isLinked = (c: string) => !i.targets.includes(c) && (i.start[c] ?? 0) > 2;
+  const pickLinked = (concept: string): Item | undefined => {
+    const near = (i.links[concept] ?? []).filter(isLinked);
+    const asked = seen.filter((s) => isLinked(s.item.conceptId));
+    if (asked.length >= LINKED || asked.some((s) => near.includes(s.item.conceptId))) return undefined;
+    return near.flatMap((c) => unseen(c, 3) ?? [])[0];
+  };
+  const pickReview = (concept: string, stage: Stage): Next | undefined => {
+    const own = stage === "connect" ? undefined : pick(concept, stage, true);
+    const harder = own ?? unseen(concept, rung(stage));
+    const linked = harder ? undefined : pickLinked(concept);
+    if (linked) return { item: linked, reason: "linked" };
+    const item = harder ?? LADDER.slice(1).reverse().flatMap((s) => pick(concept, s, true) ?? []).sort((a, b) => seenAt(a) - seenAt(b))[0];
+    return item && { item, reason: item.stage === "connect" ? "connect" : "apply" };
   };
 
   const count = (c: string) => seen.filter((s) => s.item.conceptId === c).length;
@@ -104,10 +115,11 @@ export function nextItem(i: EngineInput): Next | null {
     const w = want(i, c, seen);
     if (!w) continue;
     const first = count(c) === 0;
-    const climbing = first && i.mode === "review" && rung(w.stage) > 2;
+    const climbed = first && i.mode === "review" && rung(w.stage) > 2 ? pickReview(c, w.stage) : undefined;
+    if (climbed) return climbed;
     const near = first || w.reason === "another" || w.reason === "confirm";
-    const item = (climbing ? pickReview(c, w.stage) : undefined) ?? (near ? pickNear(c, w.stage, w.hard, first) : pick(c, w.stage, w.hard));
-    if (item) return { item, reason: climbing ? (item.stage === "connect" ? "connect" : "apply") : w.reason };
+    const item = near ? pickNear(c, w.stage, w.hard, first) : pick(c, w.stage, w.hard);
+    if (item) return { item, reason: w.reason };
   }
   if (i.mode === "review") return null;
 

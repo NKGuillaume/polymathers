@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { startRungs, weakSettings, type Past } from "@/lib/assess/level";
+import { linksOf } from "@/lib/assess/session";
 
 const at = (stage: Past["stage"], score: number, meeting = "m1", conceptId = "a", setting: string | null = null, helped = false): Past => ({ conceptId, stage, score, meeting, setting, helped });
 const next = (...past: Past[]) => startRungs(past, 0.7).a;
@@ -24,4 +25,7 @@ it("only the last meeting decides, and concepts do not mix", () => {
 it("a setting is weak until its last answer passes", () => {
   const seen = [at("apply", 1, "m1", "a", "review"), at("apply", 0, "m1", "a", "design"), at("apply", 0, "m1", "b", "review"), at("apply", 1, "m2", "b", "review")];
   expect(weakSettings(seen, 0.7)).toEqual({ a: "design" });
+});
+it("links run both ways on the concept map: what uses an idea, then what it needs", () => {
+  expect(linksOf(["b", "z"], { b: ["a"], c: ["b", "a"], d: ["c"] })).toEqual({ b: ["c", "a"], z: [] });
 });
