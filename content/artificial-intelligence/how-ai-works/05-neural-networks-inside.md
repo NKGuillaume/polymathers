@@ -287,6 +287,14 @@ $$
 1. **Forward pass**: compute the prediction and the loss, keeping the values in between.
 2. **Backward pass**: begin with the slope of the loss at the output. At each layer multiply by that layer's local slope, and pass the result back.
 
+**Example.** A tiny network with one weight: the output is $a = 2w$. The target is 5, the loss is $L = (a - 5)^2$, and now $w = 3$.
+
+1. Forward: $a = 2 \times 3 = 6$, so $L = (6 - 5)^2 = 1$.
+2. Backward, at the output: $\frac{dL}{da} = 2(6 - 5) = 2$.
+3. One step further back: $\frac{da}{dw} = 2$, so $\frac{dL}{dw} = 2 \times 2 = 4$.
+
+The slope is positive, so a smaller $w$ lowers the loss. Check it with $w = 2.9$: then $a = 5.8$ and $L = 0.64$, which is less than 1.
+
 Backpropagation computes the slopes. Gradient descent *uses* them to update the weights. They are two different steps.
 
 <!-- level: advanced -->
