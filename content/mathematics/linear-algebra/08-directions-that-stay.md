@@ -200,6 +200,77 @@ exercises:
   - $(28, 26)$
   reference_answer: Split into eigenvectors, multiply the first part by 3 twice, and add up again.
   difficulty: 2
+- key: eigenvectors-and-eigenvalues-distinguish-1
+  concept: eigenvectors-and-eigenvalues
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A mirror at the horizontal axis sends $(x, y)$ to $(x, -y)$. What is each vector for this movement?
+  groups:
+    Eigenvalue 1:
+    - $(1, 0)$
+    - $(-3, 0)$
+    Eigenvalue $-1$:
+    - $(0, 1)$
+    - $(0, -2)$
+    No eigenvector:
+    - $(1, 1)$
+    - $(2, -1)$
+  reference_answer: Arrows on the mirror stay as they are. Arrows at a right angle to it are turned round, but they
+    stay on their line. All others change their line.
+  difficulty: 3
+- key: eigenvectors-and-eigenvalues-transfer-1
+  concept: eigenvectors-and-eigenvalues
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A globe is turned by 40 degrees. As a movement of space, this has an eigenvector with the eigenvalue 1.
+    Where does it point?
+  options:
+  - text: From the centre to the equator
+    note: These arrows turn by the full 40 degrees.
+  - text: Along the axis of the globe
+    correct: true
+  - text: In the direction of the turn
+    note: Points on the globe move that way, but such an arrow is turned as well.
+  reference_answer: Eigenvalue 1 means that the arrow does not change at all. Only the arrows on the axis stay as
+    they are. So an eigenvector finds the axis of any rotation in space, for example in a computer game.
+  difficulty: 4
+- key: repeated-matrix-steps-distinguish-1
+  concept: repeated-matrix-steps
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A matrix has two eigenvalues, and the start has a part along each eigenvector. What happens after many
+    steps?
+  groups:
+    It settles down:
+    - 1 and 0.3
+    - 1 and $-0.5$
+    It jumps back and forth for ever:
+    - 1 and $-1$
+    It grows without limit:
+    - 1.2 and 0.5
+  reference_answer: A part with $|\lambda| < 1$ fades, also with a minus sign. A part with $-1$ keeps its size and
+    flips each time. One eigenvalue above 1 is enough for growth, since the other part does not matter in the end.
+  difficulty: 4
+- key: repeated-matrix-steps-transfer-1
+  concept: repeated-matrix-steps
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A signal runs through 10 equal layers of a neural network. Along one eigenvector, each layer multiplies
+    it by $\frac{1}{2}$. Only one part in how many is left at the end?
+  answer: 1024
+  tolerance: 0
+  reference_answer: $\left(\frac{1}{2}\right)^{10} = \frac{1}{1024}$, about a thousandth. With the factor 2 it would
+    become 1,024 times as large. Deep networks were hard to train for a long time because signals faded or exploded
+    in this way.
+  difficulty: 4
 ---
 
 ## Arrows that keep their line {#eigenvectors-and-eigenvalues}

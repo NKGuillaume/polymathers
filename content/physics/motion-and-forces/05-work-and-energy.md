@@ -238,6 +238,73 @@ exercises:
   reference_answer: Air and friction turn the motion into a little warmth. It is hard to collect again, but it has
     not vanished.
   difficulty: 2
+- key: work-distinguish-1
+  concept: work
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A force *adds* energy if it points along the motion, and *takes* energy if it points against it. What
+    does each force do?
+  groups:
+    Adds energy:
+    - Gravity, on a falling ball
+    - The push of a hand that starts a trolley
+    Takes energy:
+    - Gravity, on a ball going up
+    - Friction, on a sliding box
+    Neither:
+    - The table's upward push, on a ball rolling across it
+  reference_answer: 'The same force can do both: gravity gives energy to a falling ball and takes it from a rising
+    one. A force at a right angle to the motion does no work.'
+  difficulty: 4
+- key: work-transfer-1
+  concept: work
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: The battery of a phone stores 36,000 J. Playing a film uses 2 W, that is 2 J in each second. For how many
+    **hours** can the phone play?
+  answer: 5
+  tolerance: 0.01
+  unit: hours
+  reference_answer: $36{,}000 / 2 = 18{,}000$ s, and that is 5 hours. Power says how fast energy is used. The same
+    store lasts twice as long if a better program needs only half the power.
+  difficulty: 3
+- key: energy-conservation-distinguish-1
+  concept: energy-conservation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Two smooth slides without friction start at the same height and end on the ground. One is steep, the other
+    long and gentle. Two children start from rest at the same moment. How do they arrive?
+  options:
+  - text: The one on the steep slide is faster at the bottom
+    note: That child speeds up more quickly, but over a shorter way.
+  - text: At the same time and with the same speed
+    note: One of the two things is equal. Which one does energy tell you about?
+  - text: With the same speed, but at different times
+    correct: true
+  reference_answer: Both turn the same $mgh$ into $\frac{1}{2}mv^2$, so the speed is the same. Energy says nothing
+    about how *long* it takes. For this you need the forces, and the steep slide is quicker.
+  difficulty: 4
+- key: energy-conservation-transfer-1
+  concept: energy-conservation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A server in a computer centre takes in 500 W of electrical power all day. It lifts nothing and stores
+    no energy. How many watts of heat must the cooling carry away?
+  answer: 500
+  tolerance: 1
+  unit: W
+  reference_answer: Energy does not vanish, so all 500 W come out again as warmth. Calculating leaves no energy
+    in the results. This is why computer centres are often built in cool places, and why cooling is a large part
+    of their cost.
+  difficulty: 3
 ---
 
 ## Force over a distance {#work}

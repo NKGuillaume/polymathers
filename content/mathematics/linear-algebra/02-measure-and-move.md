@@ -207,6 +207,70 @@ exercises:
   reference_answer: The second number is the second *row*, $(1, -1)$, dotted with the vector. The wrong line used
     the second column.
   difficulty: 2
+- key: dot-product-distinguish-1
+  concept: dot-product
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Take $v = (1, 1)$. Its dot product with $(10, 0)$ is 10, and with $(2, 2)$ it is 4. Which of the two points
+    more nearly the same way as $v$?
+  options:
+  - text: $(10, 0)$, since its dot product is larger
+    note: It is larger only because this arrow is long.
+  - text: $(2, 2)$
+    correct: true
+  - text: Both the same, since both products are positive
+    note: Positive says only that the angle is below 90 degrees.
+  reference_answer: 'The dot product mixes length and direction. Divide by the lengths: $(2, 2)$ has the angle 0,
+    and $(10, 0)$ has 45 degrees. Search programs that compare texts do this division for the same reason.'
+  difficulty: 3
+- key: dot-product-transfer-1
+  concept: dot-product
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: An artificial neuron multiplies each input by its weight, adds up the results and then adds a fixed number,
+    the bias. The inputs are $(2, 0, 3)$, the weights are $(1, -4, 2)$ and the bias is $-5$. What comes out?
+  answer: 3
+  tolerance: 0
+  reference_answer: 'It is a dot product plus the bias: $2 + 0 + 6 - 5 = 3$. The second input has a large weight,
+    but it is 0 and adds nothing. A neural network does this billions of times.'
+  difficulty: 3
+- key: matrix-transformations-distinguish-1
+  concept: matrix-transformations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of these movements of the plane can be done by a matrix?
+  groups:
+    A matrix can do it:
+    - Turn by 30 degrees about the origin
+    - Mirror at the horizontal axis
+    - Send every point to the origin
+    No matrix can do it:
+    - Move everything up by 2
+    - Square both numbers of each point
+  reference_answer: 'The matrix with only zeros sends everything to the origin. Moving up shifts the origin, and
+    squaring bends straight lines: $(1, 1)$ stays, but $(2, 2)$ goes to $(4, 4)$ and $(1, 2)$ to $(1, 4)$.'
+  difficulty: 3
+- key: matrix-transformations-transfer-1
+  concept: matrix-transformations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: One loaf of bread takes 500 g of flour and 10 g of salt. One pizza takes 300 g of flour and 5 g of salt.
+    The matrix with the rows $(500, 300)$ and $(10, 5)$ turns an order into ingredients. What is the **second**
+    number for the order $(4, 6)$?
+  answer: 70
+  tolerance: 0
+  unit: grams
+  reference_answer: $10 \cdot 4 + 5 \cdot 6 = 70$ grams of salt. Each column is the recipe for one product, and
+    the result mixes the columns. Nothing here moves in a plane, but the calculation is the same.
+  difficulty: 3
 ---
 
 ## Pulling the same way {#dot-product}

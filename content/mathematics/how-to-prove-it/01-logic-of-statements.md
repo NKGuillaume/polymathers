@@ -210,6 +210,75 @@ exercises:
   reference_answer: The rule says nothing about people who are on time. The last case may be unfair, but it does
     not break this rule.
   difficulty: 2
+- key: logical-connectives-distinguish-1
+  concept: logical-connectives
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each sentence denies something about A and B. Which denial is it?
+  groups:
+    Not (A or B):
+    - Not A and not B
+    - Neither A nor B
+    Not (A and B):
+    - Not A or not B
+    - At least one of the two is false
+  reference_answer: To deny "or", both must be false. To deny "and", one false part is enough.
+  difficulty: 3
+- key: logical-connectives-transfer-1
+  concept: logical-connectives
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A program refuses entry if `not (has_card and not blocked)`. You want to write this without the brackets.
+    Which condition does the same?
+  options:
+  - text: '`not has_card and blocked`'
+    note: Then a visitor without a card who is not blocked would get in.
+  - text: '`not has_card or blocked`'
+    correct: true
+  - text: '`not has_card or not blocked`'
+    note: Then a visitor with a card who is not blocked would be refused.
+  reference_answer: 'De Morgan''s law: the "not" goes to each part, and "and" becomes "or". The two "not" in front
+    of `blocked` cancel. Mistakes in such conditions are a common cause of security holes.'
+  difficulty: 3
+- key: conditional-statements-distinguish-1
+  concept: conditional-statements
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: '"The alarm rings only if a door is open." What follows?'
+  options:
+  - text: If a door is open, the alarm rings
+    note: The sentence allows an open door without an alarm.
+  - text: If the alarm rings, a door is open
+    correct: true
+  - text: If the alarm is silent, all doors are closed
+    note: 'This is the same mistake: an open door need not set it off.'
+  reference_answer: '"P only if Q" means "if P then Q". An open door is needed for the alarm, but it may not be
+    enough.'
+  difficulty: 3
+- key: conditional-statements-transfer-1
+  concept: conditional-statements
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: 'Rule: if a user is under 13, a parent''s address is on file. You see four records, each with one field
+    hidden. Which hidden fields must you look at to find out whether the rule was broken?'
+  groups:
+    Must be checked:
+    - Age 9, address hidden
+    - No parent's address, age hidden
+    Need not be checked:
+    - Age 30, address hidden
+    - With a parent's address, age hidden
+  reference_answer: The rule is broken only by a child without an address. So check the child, and check the missing
+    address. Most people want to check the record *with* an address, but nothing found there can break the rule.
+  difficulty: 4
 ---
 
 ## Small words with exact meanings {#logical-connectives}

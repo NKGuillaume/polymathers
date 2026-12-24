@@ -206,6 +206,80 @@ exercises:
     - More false alarms
   reference_answer: The base rate matters as much as the quality of the test.
   difficulty: 2
+- key: conditional-probability-distinguish-1
+  concept: conditional-probability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Of 100 messages, 40 are spam. The word "free" is in 30 of the spam messages and in 20 of the others.
+  text: |-
+    The chance that a spam message says "free" is {{30 out of 40}}.
+
+    The chance that a message with "free" is spam is {{30 out of 50}}.
+
+    The chance that a message is spam *and* says "free" is {{30 out of 100}}.
+  decoys:
+  - 20 out of 40
+  - 40 out of 100
+  replies:
+  - piece: 30 out of 40
+    gap: 2
+    note: Now you know that the message says "free". How many messages do?
+  - piece: 30 out of 50
+    gap: 1
+    note: Here the whole is the group of spam messages.
+  reference_answer: The top number is 30 every time. What changes is the group that you divide by.
+  difficulty: 3
+- key: conditional-probability-transfer-1
+  concept: conditional-probability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A simple language model guesses the next word by counting. In its texts, "New" appears 200 times, and
+    120 times "York" comes next. "York" appears 150 times in all. With what probability does it guess "York" after
+    "New"?
+  answer: 0.6
+  tolerance: 0.001
+  reference_answer: $P(\text{York} \mid \text{New}) = \frac{120}{200} = 0.6$. The 150 would be needed for the other
+    direction. Large language models also work out the chance of the next word given the text so far, but from far
+    more than the last word.
+  difficulty: 3
+- key: bayes-rule-distinguish-1
+  concept: bayes-rule
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A test finds 90% of the sick and gives a false alarm for 10% of the healthy. At a clinic, half of those
+    tested are sick. In a check of the whole town, 1 in 100 is. Somebody gets a positive result. Where does it mean
+    more?
+  options:
+  - text: The same in both, since it is the same test
+    note: The test is the same, but the groups are not.
+  - text: At the clinic
+    correct: true
+  - text: In the town, since more people are tested
+    note: More people also bring more false alarms.
+  reference_answer: 'Of 1,000 people at the clinic, 450 sick and 50 healthy test positive: 90% are sick. In the
+    town it is 9 sick and 99 healthy: about 8%. The same evidence moves you from where you started.'
+  difficulty: 4
+- key: bayes-rule-transfer-1
+  concept: bayes-rule
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A program watches 10,000 logins. 10 of them are attacks, and it reports all of these. It also raises an
+    alarm for 1% of the harmless ones. What percentage of the alarms are real attacks? Round to a whole number.
+  answer: 9
+  tolerance: 1
+  unit: per cent
+  reference_answer: There are 10 real alarms and about 100 false ones, so $\frac{10}{110} \approx 9\%$. The program
+    misses nothing, and still ten out of eleven alarms are false. Soon nobody looks at them any more. For rare events,
+    the false alarms decide.
+  difficulty: 4
 ---
 
 ## Look only at the smaller group {#conditional-probability}

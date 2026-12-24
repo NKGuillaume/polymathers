@@ -217,6 +217,67 @@ exercises:
   - $(x + 2)(x + 3)$
   reference_answer: 1 and 6 have the product 6, but the sum 7. And the 2 has to stay.
   difficulty: 2
+- key: exponent-rules-distinguish-1
+  concept: exponent-rules
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of these are equal to $2^{10}$?
+  groups:
+    Equal:
+    - $2^5 \cdot 2^5$
+    - $4^5$
+    - $2^9 + 2^9$
+    Not equal:
+    - $2^5 + 2^5$
+    - $2^2 \cdot 2^5$
+  reference_answer: $4^5 = (2^2)^5 = 2^{10}$. And $2^9 + 2^9$ is *two* times $2^9$, which is one factor 2 more.
+    In the same way $2^5 + 2^5 = 2^6$.
+  difficulty: 3
+- key: exponent-rules-transfer-1
+  concept: exponent-rules
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A picture has $2^{11}$ rows of $2^{10}$ points. Each point takes $2^2$ bytes. How many bytes is that,
+    written as a power of 2? Give the exponent.
+  answer: 23
+  tolerance: 0
+  reference_answer: 'Rows times points times bytes is a product, so the exponents add up: $11 + 10 + 2 = 23$. That
+    is 8 megabytes, since $2^{20}$ bytes are one megabyte and $2^3 = 8$.'
+  difficulty: 3
+- key: factoring-distinguish-1
+  concept: factoring
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Are these fully factored, if only whole numbers are allowed?
+  groups:
+    Finished:
+    - $2(x + 3)(x - 3)$
+    - $x(x^2 + 1)$
+    Can go further:
+    - $(2x + 6)(x - 1)$
+    - $x(x^2 - 4)$
+  reference_answer: $2x + 6$ still has the common factor 2, and $x^2 - 4$ is a difference of squares. $x^2 + 1$
+    is never zero, so it has no such factors.
+  difficulty: 3
+- key: factoring-transfer-1
+  concept: factoring
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Many secret codes are safe because it is hard to find the two factors of a huge number. But careless choices
+    help the attacker. Somebody notices that $8051 = 90^2 - 7^2$. What is the **larger** factor of 8051?
+  answer: 97
+  tolerance: 0
+  reference_answer: $90^2 - 7^2 = (90 + 7)(90 - 7) = 97 \cdot 83$. If the two factors lie close together, a few
+    tries are enough. This is why the primes in real keys must not be too close to each other.
+  difficulty: 4
 ---
 
 ## Just count the factors {#exponent-rules}

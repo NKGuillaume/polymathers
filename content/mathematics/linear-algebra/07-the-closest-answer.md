@@ -197,6 +197,69 @@ exercises:
   - The best line is $y = 1 + 2x$
   reference_answer: The misses are $1, -2, 1$. They add up to 0.
   difficulty: 2
+- key: orthogonal-projection-distinguish-1
+  concept: orthogonal-projection
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: You project $(3, 4)$ onto the line through $(1, 0)$, and then onto the line through $(5, 0)$. How do the
+    results compare?
+  options:
+  - text: The second is 5 times as long
+    note: 'The length of $a$ cancels: it appears twice above and twice below the line of the fraction.'
+  - text: They are the same
+    correct: true
+  - text: The second is a fifth as long
+    note: 'Work it out: $\frac{15}{25}(5, 0)$.'
+  reference_answer: Both are $(3, 0)$. The projection depends on the line, and $(1, 0)$ and $(5, 0)$ lie on the
+    same one.
+  difficulty: 3
+- key: orthogonal-projection-transfer-1
+  concept: orthogonal-projection
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A cyclist rides in the direction $(4, 3)$. The wind pushes with the force $(10, 5)$, in newtons. How many
+    newtons push along the direction of the ride? (Take the dot product and divide it by the length of the direction.)
+  answer: 11
+  tolerance: 0.01
+  unit: newtons
+  reference_answer: $\frac{40 + 15}{5} = 11$. This is the length of the projection of the wind onto the road. The
+    rest of the wind only pushes sideways. In physics, only the part along the motion does work.
+  difficulty: 4
+- key: least-squares-fit-distinguish-1
+  concept: least-squares-fit
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Three of the points $(0, 0)$, $(1, 1)$, $(2, 2)$, $(3, 30)$ lie on $y = x$. The least squares line misses
+    all four. Which line has the smaller sum of *squared* misses?
+  options:
+  - text: $y = x$, as it hits three points exactly
+    note: Its one miss is 27, and $27^2 = 729$.
+  - text: The least squares line
+    correct: true
+  - text: Both have the same sum
+    note: The least squares line is defined as the one with the smallest sum.
+  reference_answer: The least squares line is $y = -5.4 + 9.1x$, with a sum of about 219 in place of 729. It prefers
+    several middling misses to a huge one. So one wild point can pull it away from all the others.
+  difficulty: 4
+- key: least-squares-fit-transfer-1
+  concept: least-squares-fit
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A model predicts the values 3, 5 and 9. The true values are 4, 7 and 11. Many learning programs judge
+    a model by the *mean* of the squared misses. What is it here?
+  answer: 3
+  tolerance: 0.001
+  reference_answer: The misses are 1, 2 and 2, the squares are 1, 4 and 4, and $9 / 3 = 3$. Dividing by the number
+    of values does not change which model is best, so training with this measure is least squares.
+  difficulty: 3
 ---
 
 ## The shortest way to the road {#orthogonal-projection}

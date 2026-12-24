@@ -233,6 +233,85 @@ exercises:
   reference_answer: A crate at rest has no net force, so friction exactly matches the push. 120 N is the limit,
     not the present value.
   difficulty: 2
+- key: weight-and-mass-distinguish-1
+  concept: weight-and-mass
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: An astronaut of 80 kg floats in a space station. At this height, gravity still pulls with about 8.7 N
+    on each kilogram.
+  text: |-
+    Their mass is {{80 kg}}.
+
+    The Earth pulls on them with about {{700 N}}.
+
+    Scales under their feet would show {{0 N}}.
+  decoys:
+  - 0 kg
+  - 80 N
+  replies:
+  - piece: 0 N
+    gap: 2
+    note: Without this pull, the station would fly off in a straight line and not circle the Earth.
+  - piece: 700 N
+    gap: 3
+    note: The scales fall round the Earth together with the astronaut. Can anything press on them?
+  - piece: 0 kg
+    gap: 1
+    note: Pushing the astronaut is just as hard as on the ground.
+  reference_answer: $80 \times 8.7 \approx 700$ N. They float not because gravity is missing, but because they and
+    the station are falling together.
+  difficulty: 4
+- key: weight-and-mass-transfer-1
+  concept: weight-and-mass
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A robot arm can lift objects that weigh up to 200 N. On the Moon, $g$ is 1.6 N/kg. What is the largest
+    **mass** that it can hold up there?
+  answer: 125
+  tolerance: 0.1
+  unit: kg
+  reference_answer: 'The limit of the arm is a force, so $m = 200 / 1.6 = 125$ kg. On Earth it would be about 20
+    kg. But take care when it swings the load round: stopping 125 kg is just as hard as on Earth.'
+  difficulty: 3
+- key: friction-distinguish-1
+  concept: friction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is it static or kinetic friction?
+  groups:
+    Static:
+    - Your shoe on the ground as you walk
+    - A tyre that rolls without slipping
+    - A crate that stays put on a ramp
+    Kinetic:
+    - A locked wheel that skids
+    - A sledge gliding over snow
+  reference_answer: Ask whether the two surfaces *slide* over each other. The shoe and the bottom of a rolling tyre
+    stand still on the ground for a moment. Static friction can be larger, so brakes with ABS keep the wheels from
+    skidding.
+  difficulty: 4
+- key: friction-transfer-1
+  concept: friction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A program for a self-driving car must know how soon it can stop. The car drives at 20 m/s. Braking is
+    limited by friction with $\mu = 0.5$, and $g = 10$ N/kg. How many seconds does it take at least to stop on a
+    level road?
+  answer: 4
+  tolerance: 0.01
+  unit: s
+  reference_answer: The largest friction is $0.5 \cdot mg$, so $a = 0.5 \times 10 = 5$ m/s², and $20 / 5 = 4$ s.
+    The mass cancels, so the program does not need to know how many people are in the car. But it does need to notice
+    ice, where $\mu$ may be 0.1.
+  difficulty: 4
 ---
 
 ## Heavy is not the same as massive {#weight-and-mass}
