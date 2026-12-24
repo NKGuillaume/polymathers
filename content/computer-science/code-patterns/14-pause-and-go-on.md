@@ -334,7 +334,7 @@ exercises:
 - key: stack-with-saved-state-solve-1-transfer
   concept: stack-with-saved-state
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -531,7 +531,7 @@ exercises:
 - key: postfix-evaluation-solve-2-transfer
   concept: postfix-evaluation
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: fix
   prompt: A travel plan is a list of prices and words. `"and"` stands for doing the last two parts, so their prices
@@ -624,7 +624,7 @@ exercises:
 - key: operand-order-solve-1-transfer
   concept: operand-order
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

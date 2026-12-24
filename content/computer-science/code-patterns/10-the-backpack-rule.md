@@ -377,7 +377,7 @@ exercises:
 - key: sliding-window-solve-1-transfer
   concept: sliding-window
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -566,7 +566,7 @@ exercises:
 - key: shrink-until-valid-solve-2-transfer
   concept: shrink-until-valid
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -665,7 +665,7 @@ exercises:
 - key: window-cost-argument-solve-1-transfer
   concept: window-cost-argument
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

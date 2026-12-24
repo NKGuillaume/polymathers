@@ -409,7 +409,7 @@ exercises:
 - key: nearest-smaller-bounds-solve-2-transfer
   concept: nearest-smaller-bounds
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: fix
   prompt: For each day, this function should return how many days in a row, up to and including this day, had a price
@@ -496,7 +496,7 @@ exercises:
 - key: width-from-bounds-solve-1-transfer
   concept: width-from-bounds
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -559,7 +559,7 @@ exercises:
 - key: width-from-bounds-solve-3-transfer
   concept: width-from-bounds
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: fix
   prompt: 'A stretch of neighbours in a list gets points: its smallest value times its sum. All values are above 0.
@@ -630,7 +630,7 @@ exercises:
 - key: end-sentinel-solve-1-transfer
   concept: end-sentinel
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -680,7 +680,7 @@ exercises:
 - key: end-sentinel-solve-2-transfer
   concept: end-sentinel
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

@@ -392,7 +392,7 @@ exercises:
 - key: rotated-order-solve-1-transfer
   concept: rotated-order
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -526,7 +526,7 @@ exercises:
 - key: which-half-to-keep-solve-1-transfer
   concept: which-half-to-keep
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -667,7 +667,7 @@ exercises:
 - key: rotation-with-repeats-solve-1-transfer
   concept: rotation-with-repeats
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: order
   prompt: |-

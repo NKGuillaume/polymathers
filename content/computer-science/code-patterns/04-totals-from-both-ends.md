@@ -347,7 +347,7 @@ exercises:
 - key: prefix-accumulation-solve-1-transfer
   concept: prefix-accumulation
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -474,7 +474,7 @@ exercises:
 - key: suffix-accumulation-solve-1-transfer
   concept: suffix-accumulation
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -618,7 +618,7 @@ exercises:
 - key: two-pass-combination-solve-1-transfer
   concept: two-pass-combination
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -701,7 +701,7 @@ exercises:
 - key: two-pass-combination-solve-3-transfer
   concept: two-pass-combination
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

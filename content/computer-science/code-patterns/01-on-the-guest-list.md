@@ -403,7 +403,7 @@ exercises:
 - key: seen-set-solve-3-transfer
   concept: seen-set
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -556,7 +556,7 @@ exercises:
 - key: check-before-store-solve-3-transfer
   concept: check-before-store
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -686,7 +686,7 @@ exercises:
 - key: set-or-sort-solve-3-transfer
   concept: set-or-sort
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

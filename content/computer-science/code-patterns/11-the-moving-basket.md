@@ -408,7 +408,7 @@ exercises:
 - key: window-frequency-map-solve-1-transfer
   concept: window-frequency-map
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -574,7 +574,7 @@ exercises:
 - key: needs-met-counter-solve-2-transfer
   concept: needs-met-counter
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -670,7 +670,7 @@ exercises:
 - key: shortest-valid-window-solve-1-transfer
   concept: shortest-valid-window
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

@@ -382,7 +382,7 @@ exercises:
 - key: binary-search-solve-1-transfer
   concept: binary-search
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -687,7 +687,7 @@ exercises:
 - key: midpoint-updates-solve-2-transfer
   concept: midpoint-updates
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
