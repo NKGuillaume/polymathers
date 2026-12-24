@@ -27,8 +27,6 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
   const [stale, setStale] = useState<RunnerQuestion | null>(null);
   const body = useRef<HTMLDivElement>(null);
 
-  // The next question arrives with the result. Only when the server says this one has moved on do we
-  // reload the page, and wait until its question is a new object, not the one from the first load.
   const show = (q: RunnerQuestion) => {
     setShown(q);
     setAnswered(false);
@@ -44,8 +42,6 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
       body.current?.focus({ preventScroll: true });
     }
   }, [shown.slug]);
-  // The browser keeps this page as it first loaded. After an instant Next that copy is behind,
-  // so refresh on the way out, or Back would show a question that is already answered.
   const behind = useRef(false);
   useEffect(() => () => {
     if (behind.current) router.refresh();
@@ -57,7 +53,6 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
     swapped.current = performance.now();
     show(upcoming);
   };
-  // On a phone "I don't know yet" lands where "Next question" was, so the second tap of a double tap must not count.
   const ignoreDoubleTap = (e: React.MouseEvent) => {
     if (!answered && performance.now() - swapped.current < 400 && (e.target as Element).closest("[data-bar] button[type=button]")) e.stopPropagation();
   };
