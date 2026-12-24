@@ -24,6 +24,7 @@ export const ConceptSchema = z.object({
   name: z.string().min(1),
   definition: z.string().optional(),
   prereqs: z.array(slug).default([]),
+  related: z.array(slug).default([]),
 });
 export type Concept = z.infer<typeof ConceptSchema>;
 

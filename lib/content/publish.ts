@@ -117,6 +117,9 @@ export async function publish(
   for (const b of batches(cids, IN_BATCH)) ok(await learn.from("concept_prereqs").delete().in("concept_id", b), "reset prereqs");
   const prereqs = tree.concepts.flatMap((c) => c.prereqs.map((q) => ({ concept_id: concepts.get(c.slug), prereq_id: concepts.get(q) })));
   await upsert("concept_prereqs", prereqs, "concept_id,prereq_id");
+  for (const b of batches(cids, IN_BATCH)) ok(await learn.from("concept_links").delete().in("concept_id", b), "reset related concepts");
+  const related = tree.concepts.flatMap((c) => c.related.map((r) => [concepts.get(c.slug)!, concepts.get(r)!].sort()));
+  await upsert("concept_links", related.map(([concept_id, related_id]) => ({ concept_id, related_id })), "concept_id,related_id");
 
   const pathways = ids(await upsert("pathways", tree.pathways.map((w) => ({
     slug: w.slug, title: w.title, objectives: w.objectives, subject_id: subjects.get(w.subject),

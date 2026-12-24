@@ -60,3 +60,30 @@ test("concept graph: pick from the list or the drawing, keep it while the view c
   await expect(title).toBeVisible();
   await cleanupLearner(uid);
 });
+
+test("a related concept is listed on both sides, opens on click, and its lines can be hidden", async ({ page }) => {
+  const db = learn();
+  const { data } = await db.from("concepts").select("id, slug, name").in("slug", ["series", "halving"]).order("id").throwOnError();
+  const [a, b] = data!;
+  await db.from("concept_links").upsert({ concept_id: a.id, related_id: b.id }).throwOnError();
+  await page.goto("/sign-in");
+  await page.getByLabel("Email or username").fill("jon");
+  await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL((u) => u.pathname !== "/sign-in");
+
+  const related = page.getByRole("heading", { name: "Related to", exact: true });
+  await page.goto(`/concepts?at=${a.slug}`);
+  await expect(related).toBeVisible();
+  await page.getByRole("button", { name: `New: ${b.name}`, exact: true }).click();
+  await expect(page.getByRole("heading", { level: 2, name: b.name, exact: true })).toBeFocused();
+  await expect(related).toBeVisible();
+  await expect(page.getByRole("button", { name: `New: ${a.name}`, exact: true })).toBeVisible();
+
+  const links = page.getByText(/links? between the/);
+  await page.getByRole("button", { name: "Back to the list" }).click();
+  const all = await links.innerText();
+  await page.getByRole("checkbox", { name: "Related", exact: true }).uncheck();
+  await expect(links).not.toHaveText(all);
+  await db.from("concept_links").delete().eq("concept_id", a.id).eq("related_id", b.id).throwOnError();
+});

@@ -8,12 +8,16 @@
     valid and its premises are in fact true.
   prereqs:
   - arguments
+  related:
+  - conditional-statements
 - slug: induction
   name: Inductive reasoning
   definition: Reasoning in which true premises make the conclusion probable, not certain. Its strength depends on
     the amount and quality of the evidence.
   prereqs:
   - validity
+  related:
+  - sampling-variation
 - slug: fallacies
   name: Fallacies
   definition: Common patterns of reasoning that persuade although the premises do not support the conclusion.
@@ -64,6 +68,8 @@
     brain and body.
   prereqs:
   - arguments
+  related:
+  - neurons
 - slug: free-will
   name: Free will
   definition: The question of whether we control our actions in the way that responsibility needs, and whether that
@@ -76,6 +82,8 @@
   definition: The Stoic claim that what upsets us is not the event but the judgment we add to it, and that judgments
     can be examined.
   prereqs: []
+  related:
+  - stress
 - slug: in-our-power
   name: What is in our power
   definition: For the Stoics only our judgments and choices are fully up to us. Health, wealth and reputation are
@@ -104,6 +112,8 @@
   prereqs:
   - made-for-each-other
   - judgment-and-event
+  related:
+  - attribution
 - slug: impermanence
   name: Everything passes
   definition: The practice of remembering that people, fame and empires all vanish, in order to see what deserves
