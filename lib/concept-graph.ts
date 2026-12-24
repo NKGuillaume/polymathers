@@ -53,11 +53,11 @@ export function buildGraph({ subjects, pathways, concepts, prereqs }: GraphInput
   ];
 
   const kind = new Map(nodes.map((n) => [n.id, n.kind]));
-  const isShared = (e: GraphEdge) => !by.get(e.to)?.pathways.some((p) => by.get(e.from)?.pathways.includes(p));
+  const crossesPathways = (e: GraphEdge) => !by.get(e.to)?.pathways.some((p) => by.get(e.from)?.pathways.includes(p));
   const springs = edges.map((e) => {
     if (kind.get(e.from) === "subject") return { source: e.from, target: e.to, length: 150, pull: 0.25 };
     if (e.kind === "part") return { source: e.from, target: e.to, length: 70, pull: 0.3 / by.get(e.to)!.pathways.length };
-    return isShared(e) ? { source: e.from, target: e.to, length: 200, pull: 0.02 } : { source: e.from, target: e.to, length: 45, pull: 0.25 };
+    return crossesPathways(e) ? { source: e.from, target: e.to, length: 200, pull: 0.02 } : { source: e.from, target: e.to, length: 45, pull: 0.25 };
   });
   forceSimulation(nodes)
     .alphaDecay(1 - 0.001 ** (1 / TICKS))
