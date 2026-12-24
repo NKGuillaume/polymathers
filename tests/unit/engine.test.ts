@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blocking, evidence, nextItem, outcome, type Answer, type EngineInput, type Item } from "@/lib/assess/engine";
+import { startRungs, type Past } from "@/lib/assess/level";
 
 const q = (id: string, conceptId: string, stage: Item["stage"], difficulty = 2, format: Item["format"] = "choice"): Item => ({ id, conceptId, stage, format, difficulty });
 const bank = [
@@ -59,6 +60,30 @@ describe("nextItem", () => {
   it("a review can go up to the connection, and it ends there", () => {
     expect(play(() => 1, { mode: "review", start: { a: 5 } })).toEqual({ asked: ["a-c"], out: { concepts: { a: "secure" }, connected: null } });
     expect(play((i) => (i.id === "a-c" ? 0 : 1), { mode: "review", start: { a: 5 } }).asked).toEqual(["a-c", "a-p1"]);
+  });
+  const reviews = (own: Item[], meetings: number) => {
+    const past: Past[] = [];
+    const lastSeen: Record<string, number> = {};
+    for (let day = 1; day <= meetings; day++) {
+      const { item } = nextItem(input({ mode: "review", bank: own, start: startRungs(past, 0.7), lastSeen }))!;
+      past.push({ conceptId: "a", stage: item.stage, score: 1, meeting: `m${day}`, setting: null, helped: false });
+      lastSeen[item.id] = day;
+    }
+    return Object.keys(lastSeen).length === own.length ? past.map((x) => x.stage) : `asked only ${Object.keys(lastSeen)}`;
+  };
+  it("reviews keep getting harder when a step has no questions, then take turns with the ones seen longest ago", () => {
+    const own = [q("a-p1", "a", "apply"), q("a-p2", "a", "apply"), q("a-t1", "a", "transfer"), q("a-c", "a", "connect")];
+    expect(reviews(own, 7)).toEqual(["apply", "transfer", "connect", "apply", "apply", "transfer", "connect"]);
+    expect(reviews(own.slice(0, 3), 6)).toEqual(["apply", "transfer", "apply", "apply", "transfer", "apply"]);
+    expect(reviews(own.slice(0, 2), 4)).toEqual(["apply", "apply", "apply", "apply"]);
+  });
+  it("a missed step comes back before anything harder", () => {
+    const own = [...bank, q("a-d1", "a", "distinguish"), q("a-t1", "a", "transfer")];
+    expect(nextItem(input({ mode: "review", bank: own, start: { a: 3 }, lastSeen: { "a-d1": 1 } }))!.item.id).toBe("a-d1");
+  });
+  it("a second try goes one step up only when nothing easier is left", () => {
+    const own = [q("a-r1", "a", "recall"), q("a-p1", "a", "apply"), q("a-t1", "a", "transfer")];
+    expect(play((i) => (i.id === "a-p1" ? 0 : 1), { bank: own }).asked).toEqual(["a-r1", "a-p1", "a-t1"]);
   });
   it("interleaves concepts", () => {
     expect(play(() => 1, { targets: ["a", "b"] }).asked.slice(0, 4)).toEqual(["a-r1", "b-r1", "a-p3", "b-p1"]);

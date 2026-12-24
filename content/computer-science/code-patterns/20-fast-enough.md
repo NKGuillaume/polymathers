@@ -373,7 +373,7 @@ exercises:
 - key: search-on-the-answer-solve-1-transfer
   concept: search-on-the-answer
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -564,7 +564,7 @@ exercises:
 - key: feasibility-check-solve-2-transfer
   concept: feasibility-check
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -666,7 +666,7 @@ exercises:
 - key: monotone-answers-solve-1-transfer
   concept: monotone-answers
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: order
   prompt: |-

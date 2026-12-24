@@ -376,7 +376,7 @@ exercises:
 - key: bottom-up-recursion-solve-1-transfer
   concept: bottom-up-recursion
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -556,7 +556,7 @@ exercises:
 - key: combined-return-values-solve-2-transfer
   concept: combined-return-values
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -691,7 +691,7 @@ exercises:
 - key: repeated-subtree-work-solve-2-transfer
   concept: repeated-subtree-work
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

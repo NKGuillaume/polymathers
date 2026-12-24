@@ -351,7 +351,7 @@ exercises:
 - key: merging-sorted-lists-solve-1-transfer
   concept: merging-sorted-lists
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -598,7 +598,7 @@ exercises:
 - key: tail-pointer-solve-3-transfer
   concept: tail-pointer
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -722,7 +722,7 @@ exercises:
 - key: attaching-the-rest-solve-2-transfer
   concept: attaching-the-rest
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: order
   prompt: |-

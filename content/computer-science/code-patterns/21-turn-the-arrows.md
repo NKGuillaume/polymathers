@@ -383,7 +383,7 @@ exercises:
 - key: reversing-links-solve-2-transfer
   concept: reversing-links
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -516,7 +516,7 @@ exercises:
 - key: save-before-overwrite-solve-2-transfer
   concept: save-before-overwrite
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -652,7 +652,7 @@ exercises:
 - key: recursive-reversal-solve-2-transfer
   concept: recursive-reversal
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

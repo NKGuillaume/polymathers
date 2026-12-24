@@ -338,7 +338,7 @@ exercises:
 - key: search-tree-bounds-solve-1-transfer
   concept: search-tree-bounds
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -472,7 +472,7 @@ exercises:
 - key: passing-bounds-down-solve-1-transfer
   concept: passing-bounds-down
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -649,7 +649,7 @@ exercises:
 - key: in-order-check-solve-2-transfer
   concept: in-order-check
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

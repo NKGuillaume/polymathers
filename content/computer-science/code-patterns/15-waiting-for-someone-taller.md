@@ -359,7 +359,7 @@ exercises:
 - key: next-greater-item-solve-1-transfer
   concept: next-greater-item
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -477,7 +477,7 @@ exercises:
 - key: monotonic-stack-solve-1-transfer
   concept: monotonic-stack
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: order
   prompt: |-
@@ -549,7 +549,7 @@ exercises:
 - key: monotonic-stack-solve-3-transfer
   concept: monotonic-stack
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -632,7 +632,7 @@ exercises:
 - key: amortised-pops-solve-1-transfer
   concept: amortised-pops
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: order
   prompt: |-

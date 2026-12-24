@@ -395,7 +395,7 @@ exercises:
 - key: dummy-head-node-solve-2-transfer
   concept: dummy-head-node
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -683,7 +683,7 @@ exercises:
 - key: rewiring-past-a-node-solve-2-transfer
   concept: rewiring-past-a-node
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

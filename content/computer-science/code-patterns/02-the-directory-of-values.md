@@ -366,7 +366,7 @@ exercises:
 - key: complement-lookup-solve-2-transfer
   concept: complement-lookup
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -490,7 +490,7 @@ exercises:
 - key: value-to-position-map-solve-1-transfer
   concept: value-to-position-map
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -698,7 +698,7 @@ exercises:
 - key: group-by-key-solve-3-transfer
   concept: group-by-key
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

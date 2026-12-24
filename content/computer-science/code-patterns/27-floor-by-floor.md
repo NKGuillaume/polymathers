@@ -358,7 +358,7 @@ exercises:
 - key: breadth-first-search-solve-1-transfer
   concept: breadth-first-search
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -547,7 +547,7 @@ exercises:
 - key: level-size-snapshot-solve-2-transfer
   concept: level-size-snapshot
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -691,7 +691,7 @@ exercises:
 - key: depth-or-breadth-solve-2-transfer
   concept: depth-or-breadth
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-

@@ -24,6 +24,11 @@ describe("the real lessons", () => {
     expect(short).toEqual([]);
   });
 
+  it("store a question named transfer as transfer or connect, so reviews can find it", () => {
+    const wrong = tree.lessons.flatMap((l) => l.exercises.filter((e) => e.key.endsWith("-transfer") && !["transfer", "connect"].includes(e.stage ?? "")).map((e) => `${l.file}: ${e.key}`));
+    expect(wrong).toEqual([]);
+  });
+
   it("use no en or em dashes", () => {
     const found = ours.flatMap((l) => [...JSON.stringify([l.title, l.objectives, l.sections, l.exercises]).matchAll(/.{0,25}[\u2013\u2014].{0,10}/g)].map((m) => `${l.file}: ${m[0]}`));
     expect(found).toEqual([]);

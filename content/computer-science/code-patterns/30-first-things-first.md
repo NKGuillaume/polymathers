@@ -349,7 +349,7 @@ exercises:
 - key: topological-order-solve-1-transfer
   concept: topological-order
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -513,7 +513,7 @@ exercises:
 - key: incoming-edge-counts-solve-2-transfer
   concept: incoming-edge-counts
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
@@ -642,7 +642,7 @@ exercises:
 - key: dependency-cycles-solve-1-transfer
   concept: dependency-cycles
   kind: end_check
-  stage: apply
+  stage: transfer
   dimension: application
   format: blanks
   prompt: |-
