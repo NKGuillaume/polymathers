@@ -270,6 +270,11 @@ In **tactical** programming, each task adds a small mess, and each is "just this
 
 In **strategic** programming, the main goal is a good design that also works. You invest a little all the time: a better structure, a good comment, a repair when you find a flaw. The book suggests about 10 to 20 percent of the time.
 
+**Example.** A shop takes cards and wants to add a second way to pay.
+
+- Tactical: copy the card code and change four lines. It takes an hour. Two more ways to pay follow, and so do two more copies. Then a rounding error has to be repaired in four places, and one is missed.
+- Strategic: first move the shared steps into one function. It takes half a day. Each new way to pay is then short, and the rounding error is repaired once.
+
 A **tactical tornado** is a person who produces code faster than anyone, and leaves others to clean up.
 
 <!-- level: advanced -->
