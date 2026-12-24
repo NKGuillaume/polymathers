@@ -243,6 +243,13 @@ A **foundation model** is trained on broad data at a large scale and can be adap
 3. **Fine-tuning**: train the existing weights further on your examples.
 4. **Pre-training**: start from random weights. This needs vast data, computing power and expertise.
 
+**Example.** A shop wants a model to answer questions about returns.
+
+- With prompting alone, the answers are polite, but the deadlines are invented.
+- With the shop's returns page added to the input, the deadlines are right.
+
+The shop tries 100 real questions. 96 answers are good enough, and the other 4 go to a person. It stops there. Nobody had to train anything.
+
 Start at the top, and move down only when tests show a need. Before all that, ask three questions. What would a simple method achieve? What happens if the answer is wrong? Will a person check it?
 
 <!-- level: advanced -->
