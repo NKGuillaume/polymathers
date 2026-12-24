@@ -29,3 +29,9 @@ it("a setting is weak until its last answer passes", () => {
 it("links run both ways on the concept map: what uses an idea, then what it needs", () => {
   expect(linksOf(["b", "z"], { b: ["a"], c: ["b", "a"], d: ["c"] })).toEqual({ b: ["c", "a"], z: [] });
 });
+it("an idea with no links, or one missing from the map, gets an empty list instead of an error", () => {
+  expect(linksOf(["alone", "removed"], { alone: [], other: ["base"] })).toEqual({ alone: [], removed: [] });
+});
+it("an idea linked in both directions is listed once", () => {
+  expect(linksOf(["b"], { a: ["b"], b: ["a"] })).toEqual({ b: ["a"] });
+});

@@ -104,6 +104,12 @@ describe("nextItem", () => {
       expect(asked.filter((x) => x.startsWith("n"))).toHaveLength(3);
       expect(asked.filter((x) => x.startsWith("a"))).toHaveLength(10);
     });
+    it("carries on when a connected idea, or the idea under review, was removed", () => {
+      expect(stuck({ links: { a: ["removed", "n"] }, start: { a: 3, n: 3, removed: 3 } })).toEqual(["n-t1", "a-p1"]);
+      expect(stuck({ links: { a: ["removed"] }, start: { a: 3, removed: 3 } })).toEqual(["a-p1"]);
+      expect(stuck({ targets: ["removed", "a"], start: { a: 3, n: 3, removed: 3 } })).toEqual(["n-t1", "a-p1"]);
+      expect(stuck({ targets: ["removed"] })).toEqual([]);
+    });
     it("a miss on the connected idea is noted there, not on the idea under review", () => {
       const { asked, out } = play((x) => (x.id === "n-t1" ? 0 : 1), { mode: "review", bank: own, start: { a: 3, n: 3 }, links: { a: ["n"] }, lastSeen: { "a-p1": 1 } });
       expect(asked).toEqual(["n-t1", "a-p1"]);

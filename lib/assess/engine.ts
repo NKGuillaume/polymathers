@@ -24,9 +24,11 @@ export type Outcome = { concepts: Record<string, Status>; connected: boolean | n
 
 export const PASS = 0.7;
 const WEAK = 0.5;
-const MAX = 8;
+const MAX_QUESTIONS = 8;
 const PER_CONCEPT = 4;
-const LINKED = 3;
+const MAX_LINKED_QUESTIONS = 3;
+const QUESTIONS_PER_REVIEW_IDEA = 2;
+const HARD_RUNG = rung("distinguish");
 
 type Seen = { item: Item; score: number | null };
 const passed = (s: Seen) => s.score !== null && s.score >= PASS;
@@ -62,7 +64,7 @@ function want(i: EngineInput, concept: string, seen: Seen[]): { stage: Stage; re
 
 export function nextItem(i: EngineInput): Next | null {
   const seen = history(i);
-  if (seen.length >= Math.max(MAX, i.mode === "review" ? i.targets.length * 2 + LINKED : 0)) return null;
+  if (seen.length >= Math.max(MAX_QUESTIONS, i.mode === "review" ? i.targets.length * QUESTIONS_PER_REVIEW_IDEA + MAX_LINKED_QUESTIONS : 0)) return null;
   const used = new Set(seen.map((s) => s.item.id));
   const aiDown = seen.some((s) => s.score === null);
 
@@ -91,21 +93,23 @@ export function nextItem(i: EngineInput): Next | null {
     return [stage, ...lower, ...higher].map((s) => pick(concept, s, hard)).find(Boolean);
   };
 
-  const seenAt = (x: Item) => i.lastSeen[x.id] ?? 0;
-  const unseen = (concept: string, from: number) => LADDER.slice(from - 1).flatMap((s) => pick(concept, s, true) ?? []).find((x) => !seenAt(x));
-  const isLinked = (c: string) => !i.targets.includes(c) && (i.start[c] ?? 0) > 2;
+  const lastSeenAt = (item: Item) => i.lastSeen[item.id] ?? 0;
+  const pickNew = (concept: string, fromRung: number) =>
+    LADDER.slice(fromRung - 1).flatMap((stage) => pick(concept, stage, true) ?? []).find((item) => !lastSeenAt(item));
+  const isLearnedLink = (concept: string) => !i.targets.includes(concept) && (i.start[concept] ?? 0) >= HARD_RUNG;
   const pickLinked = (concept: string): Item | undefined => {
-    const near = (i.links[concept] ?? []).filter(isLinked);
-    const asked = seen.filter((s) => isLinked(s.item.conceptId));
-    if (asked.length >= LINKED || asked.some((s) => near.includes(s.item.conceptId))) return undefined;
-    return near.flatMap((c) => unseen(c, 3) ?? [])[0];
+    const learnedLinks = (i.links[concept] ?? []).filter(isLearnedLink);
+    const linkedAsked = seen.filter((answer) => isLearnedLink(answer.item.conceptId));
+    if (linkedAsked.length >= MAX_LINKED_QUESTIONS || linkedAsked.some((answer) => learnedLinks.includes(answer.item.conceptId))) return undefined;
+    return learnedLinks.flatMap((linkedConcept) => pickNew(linkedConcept, HARD_RUNG) ?? [])[0];
   };
   const pickReview = (concept: string, stage: Stage): Next | undefined => {
-    const own = stage === "connect" ? undefined : pick(concept, stage, true);
-    const harder = own ?? unseen(concept, rung(stage));
+    const sameStage = stage === "connect" ? undefined : pick(concept, stage, true);
+    const harder = sameStage ?? pickNew(concept, rung(stage));
     const linked = harder ? undefined : pickLinked(concept);
     if (linked) return { item: linked, reason: "linked" };
-    const item = harder ?? LADDER.slice(1).reverse().flatMap((s) => pick(concept, s, true) ?? []).sort((a, b) => seenAt(a) - seenAt(b))[0];
+    const seenLongestAgo = LADDER.slice(1).reverse().flatMap((anyStage) => pick(concept, anyStage, true) ?? []).sort((a, b) => lastSeenAt(a) - lastSeenAt(b))[0];
+    const item = harder ?? seenLongestAgo;
     return item && { item, reason: item.stage === "connect" ? "connect" : "apply" };
   };
 
@@ -115,7 +119,7 @@ export function nextItem(i: EngineInput): Next | null {
     const w = want(i, c, seen);
     if (!w) continue;
     const first = count(c) === 0;
-    const climbed = first && i.mode === "review" && rung(w.stage) > 2 ? pickReview(c, w.stage) : undefined;
+    const climbed = first && i.mode === "review" && rung(w.stage) >= HARD_RUNG ? pickReview(c, w.stage) : undefined;
     if (climbed) return climbed;
     const near = first || w.reason === "another" || w.reason === "confirm";
     const item = near ? pickNear(c, w.stage, w.hard, first) : pick(c, w.stage, w.hard);

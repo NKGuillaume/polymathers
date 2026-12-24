@@ -30,8 +30,8 @@ export async function prereqMap(db: SupabaseClient): Promise<Record<string, stri
 }
 
 export function linksOf(concepts: string[], prereqs: Record<string, string[]>): Record<string, string[]> {
-  const usedBy = (c: string) => Object.keys(prereqs).filter((k) => prereqs[k].includes(c));
-  return Object.fromEntries(concepts.map((c) => [c, [...new Set([...usedBy(c), ...(prereqs[c] ?? [])])]]));
+  const builtOn = (concept: string) => Object.keys(prereqs).filter((other) => prereqs[other].includes(concept));
+  return Object.fromEntries(concepts.map((concept) => [concept, [...new Set([...builtOn(concept), ...(prereqs[concept] ?? [])])]]));
 }
 
 export async function openAssessment(db: SupabaseClient, userId: string, lessonId: string | null): Promise<Assessment | null> {
@@ -75,7 +75,7 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment): P
   ]);
   const at = lesson && ok(lesson, "lesson lookup");
   const links = a.lesson_id ? {} : linksOf(a.concepts, prereqs);
-  const wanted = [...new Set([...a.concepts, ...a.concepts.flatMap((c) => links[c] ?? prereqs[c] ?? [])])];
+  const wanted = [...new Set([...a.concepts, ...a.concepts.flatMap((concept) => links[concept] ?? prereqs[concept] ?? [])])];
   const inPathways = learn
     .from("exercises")
     .select("id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit, lessons!inner(pathway_id, position)")
@@ -118,7 +118,8 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment): P
 export type Due = { concepts: string[]; dueCount: number; nextDue: string | null };
 
 export async function dueConcepts(db: SupabaseClient, userId: string, now = new Date()): Promise<Due> {
-  const rows = ok(await db.schema("learn").from("concept_state").select("concept_id, due").eq("user_id", userId).not("due", "is", null)
+  const rows = ok(await db.schema("learn").from("concept_state").select("concept_id, due, concepts!inner(exercises!inner(lessons!inner()))").eq("user_id", userId).not("due", "is", null)
+    .eq("concepts.exercises.kind", "end_check").eq("concepts.exercises.lessons.status", "published")
     .order("due").limit(200), "review lookup");
   const dueCount = rows.filter((r) => Date.parse(r.due) <= now.getTime()).length;
   return {
