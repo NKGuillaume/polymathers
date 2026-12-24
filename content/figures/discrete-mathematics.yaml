@@ -1,0 +1,534 @@
+set-operations:
+  kind: explore
+  alt: Two overlapping circles, Football and Chess. Ana is only in Football, Dia only in Chess, and Ben and Cem are in both.
+  caption: Which part belongs to which words? Step through and say it before you read it.
+  control: Part
+  start: 0
+  frames:
+  - t: Both
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Football and Chess. The middle, with Ben and Cem, is highlighted.
+      caption: 'Football **and** chess: the intersection holds Ben and Cem.'
+      a: Football
+      b: Chess
+      onlyA: Ana
+      both: Ben, Cem
+      onlyB: Dia
+      mark: both
+  - t: Only football
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Football and Chess. The left part, with Ana, is highlighted.
+      caption: 'Football **but not** chess: the difference holds only Ana.'
+      a: Football
+      b: Chess
+      onlyA: Ana
+      both: Ben, Cem
+      onlyB: Dia
+      mark: onlyA
+  - t: Only chess
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Football and Chess. The right part, with Dia, is highlighted.
+      caption: 'Chess **but not** football: the other difference holds only Dia. The union is all three parts together.'
+      a: Football
+      b: Chess
+      onlyA: Ana
+      both: Ben, Cem
+      onlyB: Dia
+      mark: onlyB
+subsets:
+  kind: explore
+  alt: A table with one column for each permission (camera, microphone, location) and one row for each subset. Each further permission doubles the number of rows.
+  caption: How many rows will the next table have? Guess before you step on.
+  control: Permissions
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: table
+      alt: A table of all yes and no answers for 1 permission. It has 2 rows, one for each subset.
+      caption: 'One question: 2 subsets.'
+      head:
+      - ''
+      - Cam
+      rows:
+      - - 1st
+        - 'yes'
+      - - 2nd
+        - 'no'
+  - t: '2'
+    figure:
+      kind: table
+      alt: A table of all yes and no answers for 2 permissions. It has 4 rows, one for each subset.
+      caption: 'Two questions: $2 \cdot 2 = 4$ subsets. The first column says yes twice and no twice.'
+      head:
+      - Cam
+      - Mic
+      rows:
+      - - 'yes'
+        - 'yes'
+      - - 'yes'
+        - 'no'
+      - - 'no'
+        - 'yes'
+      - - 'no'
+        - 'no'
+  - t: '3'
+    figure:
+      kind: table
+      alt: A table of all yes and no answers for 3 permissions. It has 8 rows, one for each subset.
+      caption: 'Three questions: $2 \cdot 2 \cdot 2 = 8$ subsets. The last row is the empty set.'
+      head:
+      - Cam
+      - Mic
+      - Loc
+      rows:
+      - - 'yes'
+        - 'yes'
+        - 'yes'
+      - - 'yes'
+        - 'yes'
+        - 'no'
+      - - 'yes'
+        - 'no'
+        - 'yes'
+      - - 'yes'
+        - 'no'
+        - 'no'
+      - - 'no'
+        - 'yes'
+        - 'yes'
+      - - 'no'
+        - 'yes'
+        - 'no'
+      - - 'no'
+        - 'no'
+        - 'yes'
+      - - 'no'
+        - 'no'
+        - 'no'
+product-rule:
+  kind: graph
+  alt: A tree. From the start, three branches lead to shirts 1, 2 and 3. From each shirt two branches lead to trousers 1 and 2. There are six ends.
+  caption: Three branches, and each one splits in two. The $3 \cdot 2 = 6$ ends are the outfits.
+  height: 90
+  nodes:
+  - id: s
+    x: 8
+    y: 45
+    t: Start
+    shape: text
+  - id: h0
+    x: 42
+    y: 15
+    t: Shirt 1
+    shape: box
+  - id: h0t0
+    x: 85
+    y: 8
+    t: Trousers 1
+    shape: text
+  - id: h0t1
+    x: 85
+    y: 22
+    t: Trousers 2
+    shape: text
+  - id: h1
+    x: 42
+    y: 45
+    t: Shirt 2
+    shape: box
+  - id: h1t0
+    x: 85
+    y: 38
+    t: Trousers 1
+    shape: text
+  - id: h1t1
+    x: 85
+    y: 52
+    t: Trousers 2
+    shape: text
+  - id: h2
+    x: 42
+    y: 75
+    t: Shirt 3
+    shape: box
+  - id: h2t0
+    x: 85
+    y: 68
+    t: Trousers 1
+    shape: text
+  - id: h2t1
+    x: 85
+    y: 82
+    t: Trousers 2
+    shape: text
+  edges:
+  - a: s
+    b: h0
+    plain: true
+  - a: h0
+    b: h0t0
+    plain: true
+  - a: h0
+    b: h0t1
+    plain: true
+  - a: s
+    b: h1
+    plain: true
+  - a: h1
+    b: h1t0
+    plain: true
+  - a: h1
+    b: h1t1
+    plain: true
+  - a: s
+    b: h2
+    plain: true
+  - a: h2
+    b: h2t0
+    plain: true
+  - a: h2
+    b: h2t1
+    plain: true
+sum-rule:
+  kind: compare
+  alt: 'Two columns. On the left, a train or a bus: 3 plus 4 is 7 ways. On the right, a train and then a bus: 3 times 4 is 12 trips.'
+  caption: The same two numbers, but different questions. Ask whether you do one of the two, or both.
+  columns:
+  - t: One or the other
+    lines:
+    - 3 trains
+    - or 4 buses
+    - 3 + 4 = 7 ways
+  - t: This, and then that
+    lines:
+    - 3 trains
+    - then 4 buses
+    - 3 · 4 = 12 trips
+    mark: true
+arrangements:
+  kind: flow
+  alt: Three steps in a row. Gold has 10 options, silver has 9 and bronze has 8.
+  caption: 'Each medal uses up one runner, so the next step has one option fewer: $10 \cdot 9 \cdot 8 = 720$.'
+  steps:
+  - t: Gold
+    n: 10 options
+  - t: Silver
+    n: 9 options
+  - t: Bronze
+    n: 8 options
+selections:
+  kind: table
+  alt: A table with four columns, one for each group of three out of A, B, C and D. Each column lists the six orders of its group, so there are 24 entries.
+  caption: 'One column for each group: 24 arrangements, but only 4 groups. Each group appears once for each of its 6 orders: $24 \div 6 = 4$.'
+  head:
+  - 1st
+  - 2nd
+  - 3rd
+  - 4th
+  rows:
+  - - ABC
+    - ABD
+    - ACD
+    - BCD
+  - - ACB
+    - ADB
+    - ADC
+    - BDC
+  - - BAC
+    - BAD
+    - CAD
+    - CBD
+  - - BCA
+    - BDA
+    - CDA
+    - CDB
+  - - CAB
+    - DAB
+    - DAC
+    - DBC
+  - - CBA
+    - DBA
+    - DCA
+    - DCB
+  marks:
+  - - 0
+    - 0
+  - - 0
+    - 1
+  - - 0
+    - 2
+  - - 0
+    - 3
+overlapping-groups:
+  kind: explore
+  alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The step shows which part is being counted.
+  caption: Watch the 20 in the middle. How many times is it counted?
+  control: Step
+  start: 0
+  frames:
+  - t: Count phones
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The whole left circle is highlighted.
+      caption: 'Phone: $30 + 20 = 50$. The 20 in the middle are counted once.'
+      a: Phone
+      b: Laptop
+      onlyA: '30'
+      both: '20'
+      onlyB: '10'
+      mark: a
+  - t: Add laptops
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The whole right circle is highlighted.
+      caption: 'Laptop: $20 + 10 = 30$. Together that is 80, and now the 20 have been counted twice.'
+      a: Phone
+      b: Laptop
+      onlyA: '30'
+      both: '20'
+      onlyB: '10'
+      mark: b
+  - t: Take off the overlap
+    figure:
+      kind: sets
+      alt: Two overlapping circles, Phone and Laptop, with 30, 20 and 10 people in the three parts. The middle part is highlighted.
+      caption: 'Take the 20 off once: $80 - 20 = 60$. This equals $30 + 20 + 10$.'
+      a: Phone
+      b: Laptop
+      onlyA: '30'
+      both: '20'
+      onlyB: '10'
+      mark: both
+counting-the-opposite:
+  kind: cells
+  alt: 'The eight results of three tosses, from HHH to TTT. Only TTT is highlighted: it is the one without a head.'
+  caption: H is a head and T is a tail. One of the 8 results has no head, so $8 - 1 = 7$ have at least one.
+  rows:
+  - cells:
+    - HHH
+    - HHT
+    - HTH
+    - HTT
+  - cells:
+    - THH
+    - THT
+    - TTH
+    - TTT
+    marks:
+    - 3
+pigeonhole-principle:
+  kind: explore
+  alt: 'Three boxes with a number in each: how many things it holds. From four things on, some box holds at least two.'
+  caption: The things are spread out as evenly as possible. When does sharing become unavoidable?
+  control: Things
+  start: 0
+  frames:
+  - t: '2'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 1, 1 and 0 things. No box holds more than one thing.
+      caption: '2 things: everybody can have a box alone.'
+      rows:
+      - cells:
+        - '1'
+        - '1'
+        - '0'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+  - t: '3'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 1, 1 and 1 things. No box holds more than one thing.
+      caption: '3 things: it still works, but now every box is taken.'
+      rows:
+      - cells:
+        - '1'
+        - '1'
+        - '1'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+  - t: '4'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 2, 1 and 1 things. A box with more than one thing is highlighted.
+      caption: '4 things in 3 boxes: some box holds at least 2, however you place them.'
+      rows:
+      - cells:
+        - '2'
+        - '1'
+        - '1'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+        marks:
+        - 0
+  - t: '7'
+    figure:
+      kind: cells
+      alt: Three boxes that hold 3, 2 and 2 things. A box with more than one thing is highlighted.
+      caption: '7 things in 3 boxes: 2 in each would make only 6, so some box holds at least 3.'
+      rows:
+      - cells:
+        - '3'
+        - '2'
+        - '2'
+        index:
+        - Box 1
+        - Box 2
+        - Box 3
+        marks:
+        - 0
+        - 1
+        - 2
+pascals-triangle:
+  kind: graph
+  alt: Pascal's triangle, rows 0 to 4. Lines join each number to the two below it. The 6 in the last row is highlighted, below 3 and 3.
+  caption: 'The highlighted 6 is $3 + 3$: the pairs with Ana and the pairs without her.'
+  height: 100
+  nodes:
+  - id: '00'
+    x: 50.0
+    y: 10
+    t: '1'
+    shape: circle
+  - id: '10'
+    x: 40.0
+    y: 30
+    t: '1'
+    shape: circle
+  - id: '11'
+    x: 60.0
+    y: 30
+    t: '1'
+    shape: circle
+  - id: '20'
+    x: 30.0
+    y: 50
+    t: '1'
+    shape: circle
+  - id: '21'
+    x: 50.0
+    y: 50
+    t: '2'
+    shape: circle
+  - id: '22'
+    x: 70.0
+    y: 50
+    t: '1'
+    shape: circle
+  - id: '30'
+    x: 20.0
+    y: 70
+    t: '1'
+    shape: circle
+  - id: '31'
+    x: 40.0
+    y: 70
+    t: '3'
+    shape: circle
+  - id: '32'
+    x: 60.0
+    y: 70
+    t: '3'
+    shape: circle
+  - id: '33'
+    x: 80.0
+    y: 70
+    t: '1'
+    shape: circle
+  - id: '40'
+    x: 10.0
+    y: 90
+    t: '1'
+    shape: circle
+  - id: '41'
+    x: 30.0
+    y: 90
+    t: '4'
+    shape: circle
+  - id: '42'
+    x: 50.0
+    y: 90
+    t: '6'
+    shape: circle
+    mark: true
+  - id: '43'
+    x: 70.0
+    y: 90
+    t: '4'
+    shape: circle
+  - id: '44'
+    x: 90.0
+    y: 90
+    t: '1'
+    shape: circle
+  edges:
+  - a: '00'
+    b: '10'
+    plain: true
+  - a: '00'
+    b: '11'
+    plain: true
+  - a: '10'
+    b: '20'
+    plain: true
+  - a: '10'
+    b: '21'
+    plain: true
+  - a: '11'
+    b: '21'
+    plain: true
+  - a: '11'
+    b: '22'
+    plain: true
+  - a: '20'
+    b: '30'
+    plain: true
+  - a: '20'
+    b: '31'
+    plain: true
+  - a: '21'
+    b: '31'
+    plain: true
+  - a: '21'
+    b: '32'
+    plain: true
+  - a: '22'
+    b: '32'
+    plain: true
+  - a: '22'
+    b: '33'
+    plain: true
+  - a: '30'
+    b: '40'
+    plain: true
+  - a: '30'
+    b: '41'
+    plain: true
+  - a: '31'
+    b: '41'
+    plain: true
+  - a: '31'
+    b: '42'
+    plain: true
+  - a: '32'
+    b: '42'
+    plain: true
+  - a: '32'
+    b: '43'
+    plain: true
+  - a: '33'
+    b: '43'
+    plain: true
+  - a: '33'
+    b: '44'
+    plain: true

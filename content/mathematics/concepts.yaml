@@ -415,3 +415,58 @@
   prereqs:
   - eigenvectors-and-eigenvalues
   - basis-and-dimension
+- slug: set-operations
+  name: Combining sets
+  definition: A set is a collection in which each thing is either in or out. Two sets can be combined with "and",
+    "or" and "but not".
+  prereqs: []
+- slug: subsets
+  name: Subsets
+  definition: A subset is made by saying yes or no to each element of a set. A set with n elements has 2 to the
+    power n subsets.
+  prereqs: []
+- slug: product-rule
+  name: The product rule
+  definition: If a choice is made in steps, and each step has the same number of options whatever came before, multiply
+    the numbers of options.
+  prereqs: []
+- slug: sum-rule
+  name: The sum rule
+  definition: If a choice falls into separate cases that never overlap, count each case and add.
+  prereqs:
+  - product-rule
+- slug: arrangements
+  name: Arrangements
+  definition: Choices in which the order matters and nothing repeats. Each step has one option fewer than the step
+    before.
+  prereqs:
+  - product-rule
+- slug: selections
+  name: Selections
+  definition: Choices in which the order does not matter. Count the arrangements, then divide by the number of orders
+    of each group.
+  prereqs:
+  - arrangements
+- slug: overlapping-groups
+  name: Overlapping groups
+  definition: To count two groups that overlap, add their sizes and take away the overlap once. This is called inclusion-exclusion.
+  prereqs:
+  - set-operations
+  - sum-rule
+- slug: counting-the-opposite
+  name: Counting the opposite
+  definition: When the things you want are hard to count, count everything and take away the things you do not want.
+  prereqs:
+  - product-rule
+  - subsets
+- slug: pigeonhole-principle
+  name: The pigeonhole principle
+  definition: If there are more things than boxes, some box holds at least two things.
+  prereqs: []
+- slug: pascals-triangle
+  name: Pascal's triangle
+  definition: A triangle of numbers in which each number is the sum of the two above it. It lists the numbers of
+    selections.
+  prereqs:
+  - selections
+  - subsets
