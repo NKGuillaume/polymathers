@@ -232,7 +232,7 @@ exercises:
   difficulty: 2
 ---
 
-## Who has the missing page? {#symbol-linking}
+## The missing page {#symbol-linking}
 <!-- locator: Idea 1 -->
 <!-- concept: symbol-linking -->
 <!-- level: beginner -->

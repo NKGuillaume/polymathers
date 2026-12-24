@@ -290,6 +290,11 @@ What you gain:
 - You can add servers at a peak and remove them at night (**scaling out**).
 - You can update them one by one, with no break.
 
+**Example.** A shop runs on servers A and B. You put a book in your basket, and server A handles the click.
+
+- A keeps the basket in its own memory: your next click goes to B, and the basket is empty.
+- A writes the basket to a shared store under your session number: B looks up the same number and finds the book. If A crashes now, you do not even notice.
+
 The opposite is **scaling up**: one larger machine. It is simpler and often enough, but it has an upper limit, and is still a single machine.
 
 <!-- level: advanced -->

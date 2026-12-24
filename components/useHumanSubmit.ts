@@ -7,10 +7,6 @@ import type { TurnstileHandle } from "@/components/Turnstile";
 
 type Body = { error?: string; needsConfirmation?: boolean } | null;
 
-/**
- * State and submit handler shared by the sign-in, sign-up and welcome forms: one JSON POST carrying the human-check
- * token. A 409 is the username field's error (focused, read through aria-describedby); any other failure is the alert.
- */
 export function useHumanSubmit(initialError = "") {
   const [token, setToken] = useState("");
   const [busy, setBusy] = useState(false);
@@ -35,7 +31,7 @@ export function useHumanSubmit(initialError = "") {
           body: JSON.stringify({ ...fields(form), turnstileToken: token }),
         });
         const body: Body = await res.json().catch(() => null);
-        if (res.ok) return onOk(body); // busy stays on while the next page loads
+        if (res.ok) return onOk(body);
         const message = body?.error ?? fallback;
         if (res.status === 409) {
           flushSync(() => setTaken(message));

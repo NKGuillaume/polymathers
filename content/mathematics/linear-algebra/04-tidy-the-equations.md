@@ -207,6 +207,83 @@ exercises:
   - So $y$ is free, with $x = 1 + 2y$ and $z = 3$.
   reference_answer: One equation is left for two unknowns, so one of them can be chosen.
   difficulty: 2
+- key: row-reduction-distinguish-1
+  concept: row-reduction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Does this step keep exactly the same solutions?
+  groups:
+    Yes, always:
+    - Swap two rows
+    - Take 3 times row 1 from row 2
+    - Multiply a row by $-1$
+    Not always:
+    - Multiply a row by 0
+    - Square every number in a row
+  reference_answer: Each allowed step can be undone. Multiplying by 0 loses an equation. Squaring the numbers of
+    $x + 2y = 3$ gives $x + 4y = 9$, which is another line.
+  difficulty: 3
+- key: row-reduction-transfer-1
+  concept: row-reduction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'Natural gas burns: $a$ molecules of CH₄ and $b$ of O₂ become $c$ of CO₂ and $d$ of H₂O. Each kind of
+    atom must be the same in number before and after. Take $a = 1$. What is $b$?'
+  answer: 2
+  tolerance: 0
+  reference_answer: 'One equation for each kind of atom. Carbon: $c = 1$. Hydrogen: $4 = 2d$, so $d = 2$. Oxygen:
+    $2b = 2c + d = 4$, so $b = 2$. Balancing a reaction means solving a linear system.'
+  difficulty: 4
+- key: solution-sets-distinguish-1
+  concept: solution-sets
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Take the system $x + 2y = 3$ and $2x + ky = c$. How many solutions are there?
+  text: |-
+    For $k = 4$ and $c = 6$, there are {{infinitely many}}.
+
+    For $k = 4$ and $c = 7$, there is {{none}}.
+
+    For $k = 5$ and any $c$, there is {{exactly one}}.
+  decoys:
+  - exactly two
+  replies:
+  - piece: exactly one
+    gap: 1
+    note: Take twice the first equation from the second. What is left?
+  - piece: infinitely many
+    gap: 2
+    note: The left sides match, but do the right sides?
+  - piece: none
+    gap: 3
+    note: 'Now $y$ keeps a pivot: $(5 - 4)y = c - 6$.'
+  reference_answer: Twice the first row taken from the second leaves $(k - 4)y = c - 6$. The number in front of
+    $y$ decides whether there is one answer. Only if it is 0 does the right side matter.
+  difficulty: 4
+- key: solution-sets-transfer-1
+  concept: solution-sets
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A model has 1,000 numbers that can be set freely. It must fulfil 100 linear conditions, and at least one
+    setting fulfils them all. What can you say about the perfect settings?
+  options:
+  - text: There is exactly one
+    note: At most 100 unknowns can have a pivot. What about the others?
+  - text: There are infinitely many
+    correct: true
+  - text: There are 900
+    note: 900 is the smallest number of free unknowns. Each of them may take any value.
+  reference_answer: 'With 100 rows there are at most 100 pivots, so at least 900 unknowns are free. Large AI models
+    are in a similar position: many settings fit the examples, and which one training finds matters for new data.'
+  difficulty: 4
 ---
 
 ## Only the numbers matter {#row-reduction}

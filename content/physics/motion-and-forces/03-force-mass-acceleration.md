@@ -237,9 +237,78 @@ exercises:
   reference_answer: The forces are equal. The effects differ, because the same force gives a smaller mass a bigger
     acceleration.
   difficulty: 2
+- key: newtons-second-law-distinguish-1
+  concept: newtons-second-law
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Two trolleys have a mass of 2 kg each. A rolls at a steady 10 m/s. B stands still, and at this moment
+    a net force of 4 N begins to act on it. Which has the larger acceleration now?
+  options:
+  - text: A, since it is much faster
+    note: Its speed is large, but it does not change.
+  - text: B
+    correct: true
+  - text: Neither, since B is not moving yet
+    note: B's velocity is zero, but it is already changing.
+  reference_answer: The net force on A is zero, so $a = 0$. For B, $a = 4 / 2 = 2$ m/s². Force goes with the change
+    of the velocity, and not with the velocity.
+  difficulty: 3
+- key: newtons-second-law-transfer-1
+  concept: newtons-second-law
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A small rocket has a mass of 1,000 kg, and its engine pushes with 15,000 N. After a while it has burnt
+    500 kg of fuel, and the push is the same. It flies straight up, and $g = 10$ N/kg. Leave out the air. What is
+    its acceleration now?
+  answer: 20
+  tolerance: 0.01
+  unit: m/s²
+  reference_answer: 'The mass is now 500 kg and the weight 5,000 N. The net force is 10,000 N, so $a = 10{,}000
+    / 500 = 20$ m/s². At the start it was only $5000 / 1000 = 5$ m/s². Getting lighter helps twice: there is less
+    to lift and less to speed up.'
+  difficulty: 4
+- key: action-reaction-distinguish-1
+  concept: action-reaction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The two forces in each line are equal and opposite. Why?
+  groups:
+    They are a third-law pair:
+    - The Earth pulls an apple, and the apple pulls the Earth
+    - A tyre pushes the road, and the road pushes the tyre
+    They balance on one object:
+    - Gravity pulls a lamp down, and its cord pulls it up
+    - Gravity pulls a book down, and the table pushes it up
+  reference_answer: In a third-law pair, the two forces act on two different objects, and swapping the names gives
+    the partner. The others act on the same object, and are equal only because it stays at rest.
+  difficulty: 4
+- key: action-reaction-transfer-1
+  concept: action-reaction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A closed box stands on scales. A small drone in it takes off and hovers. What do the scales show now?
+  options:
+  - text: Only the weight of the box
+    note: What holds the drone up? The air is pushed down, and it pushes on something else.
+  - text: The same as before the drone took off
+    correct: true
+  - text: More than before, since the air is pushed down
+    note: The push of the air equals the weight that the box carried before.
+  reference_answer: To hover, the drone pushes the air down with a force equal to its weight, and the air passes
+    this on to the floor of the box. The drone has not got rid of its weight. It now rests on the air and not on
+    the floor.
+  difficulty: 4
 ---
 
-## How much does it change? {#newtons-second-law}
+## How much it changes {#newtons-second-law}
 <!-- locator: Idea 1 -->
 <!-- concept: newtons-second-law -->
 <!-- level: beginner -->

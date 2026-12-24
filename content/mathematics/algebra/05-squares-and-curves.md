@@ -199,6 +199,86 @@ exercises:
   - The largest area is 100 square metres
   reference_answer: The best rectangle is a square.
   difficulty: 2
+- key: quadratic-equations-distinguish-1
+  concept: quadratic-equations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Compare $x^2 = 49$ with $x = \sqrt{49}$. How do they differ?
+  options:
+  - text: Not at all, since both say $x = 7$
+    note: Put $-7$ into the first one.
+  - text: The first has two solutions, the second one
+    correct: true
+  - text: Both have the solutions 7 and $-7$
+    note: The sign $\sqrt{\ }$ stands for the root that is not negative.
+  reference_answer: $\sqrt{49}$ is one number, 7. The equation asks for *every* number with the square 49. So from
+    $x^2 = 49$ you must write $x = \pm\sqrt{49}$.
+  difficulty: 3
+- key: quadratic-equations-transfer-1
+  concept: quadratic-equations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: In a small network, each computer is joined to every other one by its own cable. For $n$ computers this
+    takes $\frac{n(n - 1)}{2}$ cables. 45 cables were used. How many computers are there?
+  answer: 10
+  tolerance: 0
+  unit: computers
+  reference_answer: $n(n - 1) = 90$, so $n^2 - n - 90 = 0$ and $(n - 10)(n + 9) = 0$. A number of computers cannot
+    be $-9$. Twice as many computers would need more than four times the cables, which is why large networks use
+    switches.
+  difficulty: 4
+- key: parabolas-distinguish-1
+  concept: parabolas
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What does the graph have?
+  groups:
+    A lowest point:
+    - $y = x^2 - 4x$
+    - $y = (x - 1)^2 - 5$
+    A highest point:
+    - $y = 3x - x^2$
+    - $y = -2(x + 1)^2$
+    Neither:
+    - $y = 2x + 7$
+  reference_answer: Only the sign in front of $x^2$ counts, wherever it stands in the formula. The last one has
+    no $x^2$, so it is a straight line.
+  difficulty: 2
+- key: parabolas-transfer-1
+  concept: parabolas
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A small model has one setting $w$. Its error is $E = (w - 6)^2 + 2$. Training means looking for the $w$
+    with the smallest error.
+  text: |-
+    The best setting is $w =$ {{6}}, and the error there is {{2}}.
+
+    Now $w$ is 9, and the error is {{11}}. To improve, $w$ should be {{lowered}}.
+  decoys:
+  - '0'
+  - '5'
+  - raised
+  replies:
+  - piece: '0'
+    gap: 2
+    note: The square can become 0, but the 2 is always added.
+  - piece: '5'
+    gap: 3
+    note: $9 - 6 = 3$. The 3 is squared before the 2 is added.
+  - piece: raised
+    gap: 4
+    note: 9 lies to the right of the lowest point, and there the curve climbs to the right.
+  reference_answer: 'Read off the vertex: $(6, 2)$. A square is never negative, so no setting gets below 2. Real
+    models have millions of settings, but the picture of walking down a valley is the same.'
+  difficulty: 3
 ---
 
 ## Two answers {#quadratic-equations}

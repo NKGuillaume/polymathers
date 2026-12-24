@@ -17,7 +17,6 @@ export type ContentTree = {
   lessons: LessonDoc[];
 };
 
-// gray-matter would eval `---js` front matter, and the publish CLI holds the service-role key
 const refuse = (): never => {
   throw new Error("executable front matter is not allowed");
 };
@@ -33,8 +32,9 @@ const HEADING = /^##\s+(.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
 const LOCATOR = /<!--\s*locator:\s*(.+?)\s*-->/;
 const CONCEPT = /<!--\s*concept:\s*([a-z0-9-]+)\s*-->/;
 const SHORT = /<!--\s*short\s*-->/;
-const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m; // the text after it, up to the next marker, is that level's version
+const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m;
 const NO_ALT_IMG = /!\[\s*\]\(/;
+export const TERM = /\]\(concept:([^)\s]*)\)/g;
 
 export function loadContent(root: string): ContentTree {
   const bad: string[] = [];
@@ -60,7 +60,7 @@ export function loadContent(root: string): ContentTree {
 
   const tree: ContentTree = { subjects: [], sources: [], concepts: [], pathways: [], lessons: [] };
 
-  const invalidSources = new Set<string>(); // stems of unparseable sources, to avoid cascading errors
+  const invalidSources = new Set<string>();
   const srcDir = path.join(root, "sources");
   for (const f of fs.existsSync(srcDir) ? fs.readdirSync(srcDir).sort() : []) {
     if (!f.endsWith(".yaml")) continue;
@@ -69,16 +69,14 @@ export function loadContent(root: string): ContentTree {
     else invalidSources.add(f.replace(/\.yaml$/, ""));
   }
 
-  // figures/<pathway>.yaml: { <concept slug>: figure or [figure, figure] }, shown with the section that teaches the concept
   const figures = new Map<string, { figures: Figure[]; file: string; used: boolean }>();
   const figDir = path.join(root, "figures");
   for (const f of fs.existsSync(figDir) ? fs.readdirSync(figDir).sort() : []) {
     if (!f.endsWith(".yaml")) continue;
     for (const [concept, raw] of Object.entries((yaml(path.join(figDir, f)) ?? {}) as Record<string, unknown>)) {
       const file = `figures/${f} (${concept})`;
-      if (figures.has(concept)) fail(file, "this concept is already in another file");
       const list = parse(FiguresSchema, Array.isArray(raw) ? raw : [raw], file);
-      if (list) figures.set(concept, { figures: list, file, used: false });
+      if (list) figures.set(`${path.basename(f, ".yaml")}/${concept}`, { figures: list, file, used: false });
       for (const f of list ?? []) if (f.kind === "image" && !fs.existsSync(path.join(root, "..", "public", f.src))) fail(file, `no such picture: public${f.src}`);
     }
   }
@@ -90,7 +88,7 @@ export function loadContent(root: string): ContentTree {
     if (!fs.existsSync(path.join(sd, "subject.yaml"))) { fail(sub, "not a subject (no subject.yaml)"); continue; }
     const subject = parse(SubjectSchema, yaml(path.join(sd, "subject.yaml")), `${sub}/subject.yaml`);
     if (subject) tree.subjects.push({ ...subject, file: `${sub}/subject.yaml` });
-    const subSlug = subject?.slug ?? sub; // invalid parent: children still validated, named by dir
+    const subSlug = subject?.slug ?? sub;
 
     const cf = path.join(sd, "concepts.yaml");
     if (fs.existsSync(cf)) {
@@ -133,7 +131,7 @@ export function loadContent(root: string): ContentTree {
       return null;
     }
     const meta = parse(LessonFrontMatterSchema, fm.data, file);
-    const bodyStart = raw.slice(0, raw.lastIndexOf(fm.content)).split("\n").length; // 1-based line of body's first line
+    const bodyStart = raw.slice(0, raw.lastIndexOf(fm.content)).split("\n").length;
     const sections: Section[] = [];
     let cur: { key: string; title: string; line: number; lines: string[] } | null = null;
     const seen = new Set<string>();
@@ -146,7 +144,6 @@ export function loadContent(root: string): ContentTree {
         if (NO_ALT_IMG.test(l)) fail(file, `image has no alt text`, cur!.line + 1 + i);
       });
       const concept = CONCEPT.exec(text)?.[1];
-      // split keeps the captured names: [text before any marker, name, text, name, text, ...]
       const [common, ...parts] = text.replace(LOCATOR, "").replace(CONCEPT, "").replace(SHORT, "").split(LEVEL);
       const levels: Partial<Record<Level, string>> = {};
       for (let i = 0; i < parts.length; i += 2) {
@@ -183,7 +180,6 @@ export function loadContent(root: string): ContentTree {
     return meta ? { ...meta, subject, pathway, position, file, sections } : null;
   }
 
-  // cross-references
   const slugs = (xs: { slug: string }[]) => new Set(xs.map((x) => x.slug));
   const dup = (kind: string, items: { slug: string; file: string }[]) => {
     const seen = new Set<string>();
@@ -203,12 +199,13 @@ export function loadContent(root: string): ContentTree {
   for (const c of tree.concepts)
     for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" has unknown prereq "${p}"`);
   for (const p of tree.pathways)
-    // a present-but-invalid source file is already reported above
     if (!sourceSlugs.has(p.source) && !invalidSources.has(p.source)) fail(p.file, `unknown source "${p.source}"`);
 
   for (const { doc, file } of raws) {
     for (const c of doc.concepts) if (!conceptSlugs.has(c)) fail(file, `unknown concept "${c}"`);
     for (const s of doc.sections) if (s.concept && !conceptSlugs.has(s.concept)) fail(file, `section "${s.key}" has unknown concept "${s.concept}"`);
+    for (const s of doc.sections)
+      for (const [, c] of [s.markdown, ...Object.values(s.levels ?? {})].join("\n").matchAll(TERM)) if (!conceptSlugs.has(c)) fail(file, `section "${s.key}" links to unknown concept "${c}"`);
     const keys = new Set<string>();
     for (const ex of doc.exercises) {
       if (!conceptSlugs.has(ex.concept)) fail(file, `exercise "${ex.key}" has unknown concept "${ex.concept}"`);
@@ -217,7 +214,7 @@ export function loadContent(root: string): ContentTree {
     }
     if (!doc.exercises.some((e) => e.kind === "end_check")) fail(file, "lesson needs at least one end_check exercise");
     for (const s of doc.sections) {
-      const f = s.concept && (s.levels || s.short) ? figures.get(s.concept) : undefined;
+      const f = s.concept && (s.levels || s.short) ? (figures.get(`${doc.pathway}/${s.concept}`) ?? [...figures].find(([key]) => key.endsWith(`/${s.concept}`))?.[1]) : undefined;
       if (f) { s.figures = f.figures; f.used = true; }
     }
     tree.lessons.push(doc);

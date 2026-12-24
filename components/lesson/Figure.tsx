@@ -1,4 +1,5 @@
-import type { Figure as Fig } from "@/lib/content/figure";
+import type { Figure as Fig, Still } from "@/lib/content/figure";
+import { Explore } from "./Explore";
 import { Inline } from "./Prose";
 
 type Of<K extends Fig["kind"]> = Extract<Fig, { kind: K }>;
@@ -7,29 +8,46 @@ type P = readonly [number, number];
 const BOX = "rounded-ui border-[1.5px] px-3 py-2";
 const tone = (mark?: boolean) => (mark ? "border-accent-edge bg-accent text-on-accent" : "border-field bg-surface");
 
-/** A lesson figure: a drawing of the mechanism, its caption, and for pictures the credit. */
 export function Figure({ figure: f, captionBeside = false }: { figure: Fig; captionBeside?: boolean }) {
+  const caption = (
+    <figcaption className={captionBeside ? "max-md:mt-4 max-md:text-small max-md:text-text-2 md:text-card" : f.kind === "explore" ? "mb-4 text-ui" : "mt-4 text-small text-text-2"}>
+      <Inline markdown={f.caption} />
+      {f.kind === "image" && (
+        <span className="mt-1 block text-label font-normal text-text-2">
+          {f.credit}, {f.license}.{" "}
+          <a href={f.source} rel="noreferrer" target="_blank" className="underline">
+            Source<span className="sr-only"> of the picture, opens in a new tab</span>
+          </a>
+        </span>
+      )}
+    </figcaption>
+  );
+  const frame = `w-full ${captionBeside ? "max-w-[480px] md:grid md:max-w-none md:grid-cols-2 md:items-center md:gap-8 lg:grid-cols-[minmax(0,528px)_minmax(0,1fr)] lg:gap-12" : "max-w-[528px]"}`;
+  if (f.kind !== "explore")
+    return (
+      <figure className={frame}>
+        <div className="figure">
+          <Drawing f={f} />
+        </div>
+        {caption}
+      </figure>
+    );
   return (
-    <figure className={`w-full max-w-[420px] ${captionBeside ? "md:grid md:max-w-none md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-center md:gap-12" : ""}`}>
-      <div role="img" aria-label={f.alt}>
-        <div aria-hidden="true">{draw(f)}</div>
-      </div>
-      <figcaption className={`mt-4 text-small text-text-2 ${captionBeside ? "md:mt-0 md:text-card md:text-text" : ""}`}>
-        <Inline markdown={f.caption} />
-        {f.kind === "image" && (
-          <span className="mt-1 block text-label font-normal text-text-2">
-            {f.credit}, {f.license}.{" "}
-            <a href={f.source} rel="noreferrer" target="_blank" className="underline">
-              Source<span className="sr-only"> of the picture, opens in a new tab</span>
-            </a>
-          </span>
-        )}
-      </figcaption>
+    <figure className="figure w-full max-w-[528px]">
+      {!captionBeside && caption}
+      <p className="sr-only">{f.alt}</p>
+        <Explore control={f.control} start={f.start} frames={f.frames.map((x) => ({ t: x.t, still: <Drawing f={x.figure} />, caption: <Inline markdown={x.figure.caption} /> }))} />
     </figure>
   );
 }
 
-function draw(f: Fig) {
+const Drawing = ({ f }: { f: Still }) => (
+  <div role="img" aria-label={f.alt}>
+    <div aria-hidden="true">{draw(f)}</div>
+  </div>
+);
+
+function draw(f: Still) {
   switch (f.kind) {
     case "flow": return <Flow f={f} />;
     case "compare": return <Compare f={f} />;
@@ -42,7 +60,7 @@ function draw(f: Fig) {
     case "sequence": return <Sequence f={f} />;
     case "sets": return <Sets f={f} />;
     case "image":
-      // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed; next/image would add a paid transform
+      // eslint-disable-next-line @next/next/no-img-element
       return <img src={f.src} alt="" width={f.width} height={f.height} loading="lazy" className="h-auto max-h-[60dvh] w-full rounded-ui border border-line object-contain" />;
   }
 }
@@ -154,7 +172,7 @@ function Cells({ f }: { f: Of<"cells"> }) {
 }
 
 function Bars({ f }: { f: Of<"bars"> }) {
-  const top = Math.max(...f.bars.map((b) => b.v)) || 1;
+  const top = f.top ?? (Math.max(...f.bars.map((b) => b.v)) || 1);
   return (
     <div className="grid gap-3">
       {f.bars.map((b, i) => (
@@ -163,8 +181,8 @@ function Bars({ f }: { f: Of<"bars"> }) {
             <span><Inline markdown={b.t} /></span>
             <span className="shrink-0 font-semibold">{b.s ?? `${b.v.toLocaleString("en-GB")}${f.unit ?? ""}`}</span>
           </p>
-          <div className="h-5 border-l-[1.5px] border-text">
-            <div className={`h-full ${b.mark ? "border-[1.5px] border-l-0 border-accent-edge bg-accent" : "bg-field"}`} style={{ width: `${(b.v / top) * 100}%`, minWidth: b.v ? 3 : 0 }} />
+          <div className="h-6 overflow-hidden border-l-[1.5px] border-text">
+            <div data-bar className={`h-full ${b.mark ? "border-[1.5px] border-l-0 border-accent-edge bg-accent" : "bg-field"}`} style={{ transform: `translateX(calc(${b.v ? `max(4px, ${(b.v / top) * 100}%)` : "0%"} - 100%))` }} />
           </div>
         </div>
       ))}
@@ -172,7 +190,6 @@ function Bars({ f }: { f: Of<"bars"> }) {
   );
 }
 
-/* The drawn kinds share one canvas: 320 units wide, so 14 units of type stay readable on a phone. */
 const W = 320;
 const SVG = "block h-auto w-full overflow-visible text-text";
 const wide = (s: string, per = 7.3) => Math.max(...s.split("|").map((l) => l.length)) * per;
@@ -186,7 +203,6 @@ function Label({ x, y, s, anchor = "middle", bold, quiet, on, halo = true }: { x
   );
 }
 
-/** An open arrowhead at the end of a line, pointing the way it came from `from`. */
 function Head({ from, to, color = "var(--text)" }: { from: P; to: P; color?: string }) {
   const a = Math.atan2(to[1] - from[1], to[0] - from[0]);
   const wing = (d: number): string => `${to[0] - 8 * Math.cos(a + d)} ${to[1] - 8 * Math.sin(a + d)}`;
@@ -204,7 +220,6 @@ function Graph({ f }: { f: Of<"graph"> }) {
       return [n.id, { ...n, w, h, cx: Math.min(W - w - 1, Math.max(w + 1, n.x * k)), cy: Math.min(f.height * k - h - 1, Math.max(h + 1, n.y * k)) }] as const;
     }),
   );
-  /** where the line from the middle of n towards p leaves n */
   const edge = (n: { cx: number; cy: number; w: number; h: number; shape?: string }, p: P): P => {
     const dx = p[0] - n.cx, dy = p[1] - n.cy;
     const s = n.shape === "circle" ? n.w / (Math.hypot(dx, dy) || 1) : Math.min(n.w / (Math.abs(dx) || 1e-6), n.h / (Math.abs(dy) || 1e-6));
@@ -257,16 +272,14 @@ function Plot({ f }: { f: Of<"plot"> }) {
   const X = (v: number) => left + ((v - f.x[0]) / (f.x[1] - f.x[0])) * w;
   const Y = (v: number) => top + h - ((v - f.y[0]) / (f.y[1] - f.y[0])) * h;
   const inside = (v: number, [a, b]: readonly [number, number]) => Math.min(b, Math.max(a, v));
-  const ox = X(inside(0, f.x)), oy = Y(inside(0, f.y)); // the axes cross at zero when zero is in view
+  const ox = X(inside(0, f.x)), oy = Y(inside(0, f.y));
   const path = (ps: readonly P[]) => ps.map(([a, b], i) => `${i ? "L" : "M"}${X(a).toFixed(1)} ${Y(b).toFixed(1)}`).join("");
   const areas = (marked: boolean) => f.marks.flatMap((m) => ("area" in m && (m.mark || !marked) ? [m.area] : []));
-  /** inside a yellow area: ink must be the accent's own, in both themes */
-  const onYellow = (p: P) => within(p, areas(true));
-  /** on any area the page-coloured halo would look like a smudge */
+  const onMark = (p: P) => within(p, areas(true));
   const onArea = (p: P) => within(p, areas(false));
   const within = ([x, y]: P, shapes: P[][]) =>
     shapes.some((ps) => ps.reduce((inside, [ax, ay], i) => { const [bx, by] = ps[(i || ps.length) - 1]; return ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !inside : inside; }, false));
-  const label = (t: string | undefined, at: P | undefined, or: P) => { const p = at ?? or; const on = onYellow(p); return t && <Label x={X(p[0])} y={Y(p[1])} s={t} bold on={on} halo={!onArea(p)} />; };
+  const label = (t: string | undefined, at: P | undefined, or: P) => { const p = at ?? or; const on = onMark(p); return t && <Label x={X(p[0])} y={Y(p[1])} s={t} bold on={on} halo={!onArea(p)} />; };
   return (
     <svg viewBox={`0 0 ${W} ${top + h + bottom}`} className={SVG}>
       {f.marks.map((m, i) => "area" in m && <path key={i} d={`${path(m.area)}Z`} fill={m.mark ? "var(--accent)" : "var(--surface-2)"} stroke={m.mark ? "var(--on-accent)" : "var(--field)"} strokeWidth="1.5" strokeLinejoin="round" />)}
@@ -291,7 +304,7 @@ function Plot({ f }: { f: Of<"plot"> }) {
           return (
             <g key={i}>
               {m.dots.map((p, j) => {
-                const ink = onYellow(p) ? "var(--on-accent)" : m.mark ? "var(--accent-edge)" : "currentColor";
+                const ink = onMark(p) ? "var(--on-accent)" : m.mark ? "var(--accent-edge)" : "currentColor";
                 return <circle key={j} cx={X(p[0])} cy={Y(p[1])} r={m.dots.length > 20 ? 3 : 5} fill={m.hollow ? "var(--ground)" : m.mark ? "var(--accent)" : ink} stroke={ink} strokeWidth="1.5" />;
               })}
             </g>
@@ -316,7 +329,7 @@ function Plot({ f }: { f: Of<"plot"> }) {
           : "dots" in m ? m.dots[0]
           : "arrow" in m ? [(m.arrow[0][0] + m.arrow[1][0]) / 2, (m.arrow[0][1] + m.arrow[1][1]) / 2]
           : m.at;
-        return <g key={i}>{"text" in m ? <Label x={X(m.at[0])} y={Y(m.at[1])} s={m.text} quiet on={onYellow(m.at)} halo={!onArea(m.at)} /> : label(m.t, m.at, or)}</g>;
+        return <g key={i}>{"text" in m ? <Label x={X(m.at[0])} y={Y(m.at[1])} s={m.text} quiet on={onMark(m.at)} halo={!onArea(m.at)} /> : label(m.t, m.at, or)}</g>;
       })}
     </svg>
   );
@@ -368,7 +381,6 @@ function Sequence({ f }: { f: Of<"sequence"> }) {
 }
 
 function Sets({ f }: { f: Of<"sets"> }) {
-  // circles of radius 88 around (110, 112) and (210, 112); they cross at x = 160
   const [T, L, R] = ["160 39.6", "A88 88 0 0 1 160 184.4", "A88 88 0 0 1 160 39.6"];
   const A = `M${T}A88 88 0 1 0 160 184.4${R}Z`, B = `M${T}A88 88 0 1 1 160 184.4A88 88 0 0 0 160 39.6Z`, AB = `M${T}${L}${R}Z`;
   const fill = (k: "onlyA" | "both" | "onlyB") => (f.mark === k || (f.mark === "a" && k !== "onlyB") || (f.mark === "b" && k !== "onlyA") ? "var(--accent)" : "var(--surface)");

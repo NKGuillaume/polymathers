@@ -251,7 +251,7 @@ exercises:
   difficulty: 2
 ---
 
-## Where is the pain? {#mind-body}
+## Where the pain is {#mind-body}
 <!-- locator: Idea 1 -->
 <!-- concept: mind-body -->
 <!-- level: beginner -->

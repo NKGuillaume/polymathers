@@ -16,7 +16,7 @@ describe("parseServerEnv", () => {
   it("defaults limits and lets AI_FAKE skip the OpenAI key", () => {
     const e = parseServerEnv({ ...minimalEnv, AI_FAKE: "1" });
     expect([e.AI_GRADE_DAILY, e.AI_GLOBAL_DAILY_CENTS]).toEqual([60, 500]);
-    expect(e.SIGNUPS_OPEN).toBe(true); // an emergency off switch, on by default
+    expect(e.SIGNUPS_OPEN).toBe(true);
   });
   it("treats empty values, as .env.example ships them, as unset", () => {
     const e = parseServerEnv({ ...minimalEnv, AI_FAKE: "1", SIGNUPS_OPEN: "", AI_GLOBAL_DAILY_CENTS: "", AI_GRADE_DAILY: "" });

@@ -229,7 +229,7 @@ exercises:
   difficulty: 3
 ---
 
-## What will you ask it? {#sql-or-nosql}
+## What you will ask it {#sql-or-nosql}
 <!-- locator: Idea 1 -->
 <!-- concept: sql-or-nosql -->
 <!-- level: beginner -->

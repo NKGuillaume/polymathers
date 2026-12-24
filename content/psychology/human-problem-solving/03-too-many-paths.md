@@ -19,7 +19,7 @@ exercises:
   - text: It is multiplied
     correct: true
   - text: It grows by one
-    note: One path more would be no problem. Each path splits into several.
+    note: That would need a step that goes with only one of the old paths. It goes with every one of them.
   - text: It stays the same
     note: It would, if there were only one choice at each step.
   reference_answer: This is why the numbers get out of hand after a few steps.
@@ -62,9 +62,9 @@ exercises:
   - text: It tells you what you can ignore
     correct: true
   - text: It guarantees the best answer
-    note: It does not. That is the price you pay.
+    note: It gives no guarantee. That is the price of leaving things out.
   - text: It looks at every case, but faster
-    note: Its strength is that it looks at few cases.
+    note: It does not look at every case. It saves time because it looks at few.
   reference_answer: Most of the space is never visited.
   difficulty: 1
 - key: selective-search-recall-2
@@ -120,30 +120,77 @@ exercises:
   concept: search-explosion
   kind: check
   dimension: application
-  format: blanks
-  prompt: A lock has 3 dials with the digits 0 to 9. That makes 1,000 codes.
-  text: With one more dial there are {{10,000}} codes. At ten codes a minute, trying all of them takes about {{17
-    hours}}.
-  decoys:
-  - 1,010
-  - 2,000
-  - 17 minutes
-  reference_answer: Each of the 1,000 old codes can now be followed by ten digits. 10,000 codes are 1,000 minutes.
+  format: choice
+  prompt: A bicycle lock has 3 dials, each with the digits 0 to 9. That makes 1,000 codes. You add one more dial.
+    How many codes are there now?
+  options:
+  - text: 10,000
+    correct: true
+  - text: 1,001
+    note: That adds one code. The new dial has ten digits, and each goes with every old code.
+  - text: 1,010
+    note: That adds ten codes, one for each new digit. But a new digit goes with all 1,000 old codes, not with just
+      one.
+  - text: 2,000
+    note: That would be right if the new dial had only two digits. It has ten, so you get the old 1,000 codes ten
+      times.
+  reference_answer: 'Each of the 1,000 old codes can be followed by any of ten digits: 1,000 × 10 = 10,000.'
   difficulty: 2
 - key: search-explosion-do-2
   concept: search-explosion
   kind: check
   dimension: application
+  format: blanks
+  prompt: You change the PIN of your phone from 4 digits to 6. Suppose the phone never locks a thief out, and they
+    try ten PINs a minute. Finish the table.
+  text: |-
+    How many PINs?
+    4 digits:  10,000
+    5 digits: 100,000
+    6 digits: {{1,000,000}}
+
+    How long to try them all?
+    4 digits: about 17 hours
+    5 digits: about 7 days
+    6 digits: about {{69 days}}
+  decoys:
+  - 110,000
+  - 200,000
+  - 14 days
+  replies:
+  - piece: 110,000
+    note: That adds 10,000 PINs. But the sixth digit can be any of ten, and each goes with all 100,000 PINs of 5
+      digits.
+  - piece: 200,000
+    note: That doubles the PINs, as if the sixth digit could only be 0 or 1. It can be any of ten.
+  - piece: 14 days
+    note: That doubles the time. One more digit means ten times as many PINs, so it takes ten times as long.
+  reference_answer: Each digit multiplies both the PINs and the time by ten. Two more digits make it a hundred times
+    as long.
+  difficulty: 2
+- key: search-explosion-do-3
+  concept: search-explosion
+  kind: check
+  dimension: application
   format: sort
-  prompt: Does one more of it *add* to the work, or *multiply* it?
+  prompt: You must look at every case. Does one more of it *add* some cases, or *multiply* them?
   groups:
     Adds:
-    - One more page in a book that you read
-    - One more name on a list that you check
+    - One more page in a book you read
+    - One more name on a list you check
     Multiplies:
-    - One more dial on a lock
-    - One more fork, with 3 ways each, in every path of a maze
-  reference_answer: If the new choice can be combined with all the old ones, the numbers multiply.
+    - One more course, with 4 dishes to choose from, when you compare whole menus
+    - One more move ahead, when you go through every line of a chess game
+  replies:
+  - piece: One more page in a book you read
+    note: You read the new page once. The other pages do not have to be read again for it.
+  - piece: One more name on a list you check
+    note: That is one more check. The new name is not combined with the others.
+  - piece: One more course, with 4 dishes to choose from, when you compare whole menus
+    note: Every old menu can now end in 4 ways. So there are 4 times as many menus, not 4 more.
+  - piece: One more move ahead, when you go through every line of a chess game
+    note: Each line so far splits into one new line for every possible reply.
+  reference_answer: Ask whether the new part can be combined with all the old cases. If it can, the number multiplies.
   difficulty: 2
 - key: search-explosion-solve-3
   concept: search-explosion
@@ -165,35 +212,90 @@ exercises:
   decoys:
   - '    paths = choices'
   - '    paths = choices * 5'
+  replies:
+  - piece: '    paths = choices'
+    note: This forgets the paths so far. It sets the number to 3 at every step and prints 3.
+  - piece: '    paths = choices * 5'
+    note: This prints 15, which is 3 choices for 5 separate steps. But the choices of each step combine with those
+      of all the others.
   reference_answer: 'Every path splits into three at each step: 3, 9, 27, 81, 243.'
   difficulty: 2
 - key: selective-search-do-1
   concept: selective-search
   kind: check
   dimension: application
-  format: sort
-  prompt: You have lost your keys at home. Which ways of searching use what you know?
-  groups:
-    Uses what you know:
-    - Start where you put your bag down yesterday
-    - Look in the coat that you wore last
-    Ignores what you know:
-    - Open every drawer, from the top floor down
-    - Search the rooms in alphabetical order
-  reference_answer: A clue about where to look saves most of the work. That is the whole idea of selective search.
+  format: choice
+  prompt: Your keys could be in 100 places at home. Nine times out of ten they are in one of 5 usual places. Which
+    plan always finds them, with the fewest looks on average?
+  options:
+  - text: First the 5 usual places, then all the others
+    correct: true
+  - text: All 100 places, one room after the other
+    note: This always finds them, but it ignores what you know. It takes about 50 looks on average. Starting with
+      the usual places takes about 8.
+  - text: Only the 5 usual places
+    note: Few looks, but one time in ten the keys are somewhere else. Then this plan never finds them.
+  - text: Places at random, so that none is favoured
+    note: You want to favour some. Five places hold the keys nine times out of ten, and a random order wastes that
+      clue.
+  reference_answer: 'Most days you are done after a few looks. A guide like "try the usual places first" is called
+    a **heuristic**: it usually helps, but it promises nothing.'
   difficulty: 2
 - key: selective-search-do-2
   concept: selective-search
   kind: check
   dimension: application
   format: blanks
-  prompt: Complete the comparison.
-  text: A rule of thumb is quick because it leaves out {{most of the space}}. In return, it gives no {{guarantee}}.
-    If you must be certain, the search has to be {{exhaustive}}.
+  prompt: On 10 mornings you look for your keys. There are 100 places, and you start with the 5 usual ones. The
+    looks are averages. Finish the sum.
+  text: |-
+    9 mornings: a usual place
+      9 × 3 looks = 27
+
+    1 morning: somewhere else
+      5 + 48 looks = 53
+
+    All 10 mornings: {{80}} looks
+    Per morning: {{8}} looks
   decoys:
-  - clue
-  - lucky
-  reference_answer: You pay for speed with certainty.
+  - '56'
+  - '28'
+  replies:
+  - piece: '56'
+    note: That is 3 + 53, so it counts one good morning. There are nine of them, with 27 looks together.
+  - piece: '28'
+    note: That is halfway between 3 and 53. But good mornings come nine times as often as the bad one, so they count
+      for more.
+  - piece: '80'
+    gap: 2
+    note: 80 is the total for all ten mornings. Share it out among them.
+  reference_answer: Opening place after place without a clue is an **exhaustive** search. It takes about 50 looks
+    a morning. The clue wins, even though it fails on one morning in ten.
+  difficulty: 2
+- key: selective-search-do-3
+  concept: selective-search
+  kind: check
+  dimension: application
+  format: sort
+  prompt: Does the search use the clue in the story, or ignore it?
+  groups:
+    Uses the clue:
+    - Only your laptop is offline, so you check the laptop first
+    - A crossword word starts with Q, so you try words with QU
+    Ignores the clue:
+    - One lamp is out, and you check the wires of the whole house
+    - A friend calls from a noisy station, and you ring every café in town
+  replies:
+  - piece: Only your laptop is offline, so you check the laptop first
+    note: The clue is "only". The other devices work, so the fault is probably not in the network.
+  - piece: A crossword word starts with Q, so you try words with QU
+    note: The first letter is the clue. It rules out nearly all words at once.
+  - piece: One lamp is out, and you check the wires of the whole house
+    note: The other lamps work. That points to this lamp or its bulb, not to the whole house.
+  - piece: A friend calls from a noisy station, and you ring every café in town
+    note: The noise tells you where your friend is. The cafés are places the clue rules out.
+  reference_answer: A clue in one place tells you something about others. Selective search looks where the clue
+    points, and leaves out the rest.
   difficulty: 2
 - key: selective-search-solve-3
   concept: selective-search
@@ -212,6 +314,11 @@ exercises:
   decoys:
   - Read the longest of the 200 files first.
   - Pick files at random until one looks wrong.
+  replies:
+  - piece: Read the longest of the 200 files first.
+    note: 'Length tells you nothing about today. The date does: only four files were changed.'
+  - piece: Pick files at random until one looks wrong.
+    note: This ignores the list you have just made. The four changed files are the likely places.
   reference_answer: The date is a clue. It shrinks the space from 200 files to 4, and the last step covers the case
     that the clue misleads.
   difficulty: 2
@@ -222,25 +329,23 @@ exercises:
 <!-- concept: search-explosion -->
 <!-- level: beginner -->
 
-A bicycle lock with three dials has 1,000 codes. Add one dial. Now it has not 1,001 codes, and not 2,000, but 10,000.
+Take the 1,000 old codes. Put a 0 after each one. That makes 1,000 new codes. Do the same with a 1, and so on up to 9.
 
-Each new step *multiplies*. This is why "just try everything" sounds good and fails.
+You get ten lists of 1,000 codes. That is 10,000. The new dial did not *add* ten codes. It *multiplied* all of them by ten.
 
-Say you test ten codes a minute. Three dials take less than two hours. Four dials take almost 17 hours. Six dials take 69 days, day and night.
+This is why "just try everything" sounds good and fails. Each new step multiplies the work.
+
+Your lock is a harsh case: it never tells you that you are close. Many real problems do give hints. Now step through the dials and watch the time.
 
 <!-- level: intermediate -->
 
-If there are $b$ choices at each step and $d$ steps, there are $b^d$ paths.
+Put a 0 after each of the 1,000 old codes. That makes 1,000 new ones. Do the same with a 1, and so on up to 9: ten lists of 1,000.
 
-| Choices | Steps | Paths |
-|---|---|---|
-| 3 | 5 | 243 |
-| 3 | 10 | 59,049 |
-| 10 | 10 | 10,000,000,000 |
+A choice that goes with every earlier choice *multiplies*. With $b$ choices at each step and $d$ steps, there are $b^d$ paths. The lock has $10^4 = 10{,}000$. The same happens in every [problem space](concept:problem-space).
 
-Take DONALD + GERALD = ROBERT. The solvers were told that D is 5. This leaves nine digits for nine letters, or 362,880 ways.
+Take the puzzle DONALD + GERALD = ROBERT, where each letter stands for a digit. If you know that D is 5, there are still 362,880 ways to fill in the rest. At ten a minute that is 25 days without sleep. Yet many people solve it in ten minutes.
 
-People go through about ten states of knowledge a minute, as the authors estimated from what solvers said aloud. At this pace, trying every way takes 25 days without sleep. Many people solve the puzzle in ten minutes. So they must be doing something else.
+How? A lock never tells you that you are close, but most puzzles do. That is where the picture of the lock stops, and where the next idea starts. First, step through the dials.
 
 <!-- level: advanced -->
 
@@ -248,7 +353,7 @@ For a person, "large" begins early. A space with a few thousand states might as 
 
 But size is not the same as difficulty. The Tower of Hanoi with four discs has only 81 arrangements, and adults still find it a real problem. And a huge space can be easy, if some clue tells you at once where to look. What makes a problem hard is the amount of search that is left *after* you have used what you know.
 
-Faster machines help less than one would think. With ten choices at each step, a computer that is ten times faster looks just one step further ahead in the same time.
+Faster machines help less than one would think. With ten choices at each step, a computer that is ten times faster looks just one step further ahead in the same time. This is the kind of growth that [Big O](concept:big-o) describes. Step through the dials to see it.
 
 
 ## Where not to look {#selective-search}
@@ -256,29 +361,35 @@ Faster machines help less than one would think. With ten choices at each step, a
 <!-- concept: selective-search -->
 <!-- level: beginner -->
 
-Your keys are gone. Do you search the house from the roof down, every drawer?
+Most days you find the keys after two or three looks. The other 95 places stay closed.
 
-No. You go to the hall, where you put down your bag. Then to yesterday's coat.
+A guide like "try the usual places first" is called a **heuristic**. Its strength lies in all the places where you do *not* look.
 
-You look at five places out of five hundred. It may fail, for they might be in the fridge. But mostly it works.
+It can fail, for the keys might be in the fridge. Only an **exhaustive** search, which opens every place, is sure to find them. But mostly the short search works.
 
-A rule of thumb like this is called a **heuristic**. Its strength lies in all the places where you do *not* look.
+The picture has a limit. You know your own habits, but in a new problem you must first find a clue. And the clue must be good. Step through to see how good.
 
 <!-- level: intermediate -->
 
-A **heuristic** is a rule that usually helps, without a guarantee. Searching with heuristics is **selective search**, and it is the central idea of the theory: people solve problems by looking at a small, promising part of the space.
+Most days you stop after two or three looks. The other 95 places stay closed. The time is saved in all the places where you do *not* look.
 
-The authors' first program for logic shows the effect. For its harder proofs it looked at trees of about 50 branches. Trying everything would have meant numbers with hundreds of digits.
+"Try the usual places first" is a **heuristic**: a guide that usually helps, without a guarantee. Searching like this is **selective search**. The authors made it the centre of their theory: people solve problems by looking at a small, promising part of the [problem space](concept:problem-space).
 
-Where do the clues come from? From the **structure** of the task. If a space had none, as with a perfect lock, nothing could replace trying. As soon as one state tells you something about others, you can search with your eyes open.
+The price is certainty. If you stop after the usual places, you have not shown that the keys are gone. Only an **exhaustive** search, which opens every place, could show that.
+
+The picture stops here: you know your habits, but in a new problem you must first find a clue in the task itself. A perfect lock has none. And some clues are poor. How good must yours be?
 
 <!-- level: advanced -->
 
-Here "heuristic" means a guide for *search*. In the lesson on judgement in *Mind and Behaviour*, it means a shortcut for *estimating*, such as "what comes to mind easily must be common". The two are related: both save effort and both can mislead.
+Here "heuristic" means a guide for *search*. In the lesson on [judgement](concept:heuristics) it means a shortcut for *estimating*, such as "what comes to mind easily must be common". The two are related: both save effort and both can mislead.
+
+The authors' first program for logic shows the effect. For its harder proofs it looked at trees of about 50 branches. Trying everything would have meant numbers with hundreds of digits.
 
 The price is that a solution may be missed. An exhaustive search that finds nothing proves that there is nothing. A selective one proves only that you have not found it.
 
 So the choice depends on the task. If a mistake is costly and the space is small, try everything. Tests with all inputs from 0 to 255 are a good example. In most other cases, the question is not whether to leave things out, but which.
+
+A clue can also be worth nothing, or do harm. Step through to find where it turns.
 
 
 ## Go deeper {#go-deeper}

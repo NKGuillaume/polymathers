@@ -12,7 +12,6 @@ export async function POST(req: NextRequest) {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return withCookies(fail("Sign in first.", 401));
 
-  // every signed-in account may finish setup, wherever it was created: AI spend is bounded by Turnstile, per-user limits and the global cap
   const b = await readBody(req);
   if (!(await verifyTurnstile(str(b.turnstileToken)))) return withCookies(fail(HUMAN_FAILED, 400));
 
@@ -27,7 +26,6 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // One atomic upsert (concurrent first submissions can't race into "taken"); verified_human and timezone_changed_at never come from the body.
   const { error } = await adminClient()
     .schema("learn")
     .from("profiles")

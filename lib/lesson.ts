@@ -7,10 +7,6 @@ export type VisibleLesson = {
   pathway: { id: string; slug: string; title: string; source_id: string | null; subject_id: string };
 };
 
-/**
- * A published lesson whose pathway the user may see (curated, or their own), or null.
- * The lessons RLS policy lets any signed-in user read every published lesson, so this check is the gate.
- */
 export async function visibleLesson(supabase: SupabaseClient, userId: string, slug: string): Promise<VisibleLesson | null> {
   const learn = supabase.schema("learn");
   const { data: lesson, error } = await learn

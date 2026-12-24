@@ -25,7 +25,7 @@ The text lessons use, with its license and attribution: a book, or Polymathers' 
 _Avoid_: Reference, material, resource
 
 **Exercise**:
-A question about one concept, graded by a fixed rule (one right option, number or arrangement) or against a rubric.
+A question about one concept, graded by a fixed rule with an answer written in advance: one right option, number or arrangement. The one exception is a written answer in behavioral interview practice, which AI grades against a rubric.
 _Avoid_: Question, problem, quiz item
 
 **Task**:
@@ -40,8 +40,12 @@ _Avoid_: Summary, book notes
 One of three written versions of the same idea: Simple, Standard or In depth. The learner's record picks the first one shown; the learner can change it.
 _Avoid_: Difficulty, track
 
+**Stage**:
+How hard an exercise is, in five steps: recall the idea, apply it, distinguish it from a similar one, transfer it to a new setting, connect it to others.
+_Avoid_: Level (that is the explanation or the mastery), difficulty (that is a number inside one stage)
+
 **Recall**:
-The short adaptive session that ends a lesson, answered with the lesson closed. It asks from memory, then on a new problem, then across ideas. Passing it finishes the lesson; it never locks the next one.
+The short adaptive session that ends a lesson, answered with the lesson closed. Learners see it as the checkpoint. It never locks the next lesson.
 _Avoid_: Quiz, final test, end-of-lesson check
 
 **Review**:
@@ -56,7 +60,11 @@ _Avoid_: Quiz, drill, review
 
 **Personal Knowledge System (PKS)**:
 The learner's record of what they understand, built only from evidence.
-_Avoid_: Profile, knowledge graph (the graph is content, not the learner)
+_Avoid_: Profile, knowledge graph
+
+**Concept graph**:
+The map of concepts and the links between them, coloured by what the learner knows. The links are content; the colours come from the PKS.
+_Avoid_: Knowledge graph, skill tree
 
 **Mastery level**:
 How well a learner understands one concept: New, Learning, Solid or Mastered.
@@ -78,41 +86,11 @@ _Avoid_: Flashcard, card
 A run of at least five review items, mixed across subjects.
 _Avoid_: Quiz, practice set
 
-## Grading
-
-**Grade**:
-The AI's judgement of one answer against a rubric, per criterion and overall.
-_Avoid_: Mark, result
-
-**Pending grade**:
-The state of a submitted answer that has not been graded yet.
-_Avoid_: Ungraded, draft
-
-**Challenge**:
-A learner's one-time request to have a grade judged again by the stronger model.
-_Avoid_: Appeal, dispute
-
-**Official grade**:
-The grade that counts: the regrade after a challenge, otherwise the first grade.
-_Avoid_: Final grade
-
-**Prove it**:
-A learner's claim to know a concept better than recorded, settled only by passing a short check.
-_Avoid_: Dispute
-
-**Mark down**:
-A learner's own statement that they know a concept less than recorded. It lowers that concept's mastery at once.
-_Avoid_: Dispute, reset
-
 ## Points and Mind
 
 **Subject points**:
-Points earned in one subject by demonstrating understanding: a passing grade, or a review remembered after a gap. They never go down, except through a grade correction.
+Points earned in one subject by passing a recall or a review. Remembering after a longer gap earns more. They never go down.
 _Avoid_: Mind points, XP, score
-
-**Grade correction**:
-The change to subject points when a challenge's regrade differs from the first grade. It is the only way subject points can fall.
-_Avoid_: Penalty, deduction
 
 **Subject level**:
 A subject's standing on the shared 0–30 rank scale (ranks E to S), derived from its subject points. It is the subject-wide measure; mastery belongs only to concepts.

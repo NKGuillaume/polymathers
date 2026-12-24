@@ -15,3 +15,24 @@ describe("Prose KaTeX options", () => {
     expect(render("$\\rule{500em}{1em}$")).toContain("border-right-width:20em");
   });
 });
+
+describe("Prose links", () => {
+  const terms = { known: { name: "Known", definition: "What it is.", href: "/lesson/x", lesson: "X" }, bare: { name: "Bare", definition: null } };
+  const linked = (markdown: string) => renderToStaticMarkup(createElement(Prose, { markdown, terms }));
+  it("turns a known idea into a term with its definition", () => {
+    const html = linked("[this](concept:known)");
+    expect(html).toContain('role="button"');
+    expect(html).toContain("What it is.");
+    expect(html).toContain('href="/lesson/x"');
+    expect(html).not.toContain("concept:");
+  });
+  it("shows plain text without data for the idea", () => {
+    for (const slug of ["unknown", "bare", "constructor", "Known", "known/../x"]) expect(linked(`[this](concept:${slug})`), slug).toBe('<div class="reading "><p>this</p></div>');
+    expect(render("[this](concept:known)")).toBe('<div class="reading "><p>this</p></div>');
+  });
+  it("lets no other scheme through", () => {
+    for (const url of ["javascript:alert(1)", "data:text/html,x", "concepts:known", "/today", "//evil.org"]) expect(linked(`[this](${url})`), url).not.toContain("href");
+    expect(linked("![pic](concept:known)")).not.toContain("concept:");
+    expect(linked("[this](https://example.org)")).toContain('href="https://example.org"');
+  });
+});

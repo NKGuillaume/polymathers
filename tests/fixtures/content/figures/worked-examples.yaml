@@ -1,0 +1,43 @@
+halving:
+  kind: explore
+  alt: Two bars compare reading a list from the top with halving it. The longer the list, the shorter the second bar is beside the first.
+  caption: Make the list longer. Which of the two bars hardly moves?
+  control: Numbers in the list
+  start: 1
+  frames:
+  - t: '8'
+    figure:
+      kind: bars
+      alt: Two bars for a list of 8 numbers. Halving needs at most 3 looks.
+      caption: A short list. Either way is quick.
+      top: 20
+      bars:
+      - {t: Looks when halving, v: 3, mark: true}
+      - {t: Most looks possible here, v: 20}
+  - t: '64'
+    figure:
+      kind: bars
+      alt: Two bars for a list of 64 numbers. Halving needs at most 6 looks.
+      caption: Six looks are enough for 64 numbers.
+      top: 20
+      bars:
+      - {t: Looks when halving, v: 6, mark: true}
+      - {t: Most looks possible here, v: 20}
+  - t: '1,024'
+    figure:
+      kind: bars
+      alt: Two bars for a list of 1,024 numbers. Halving needs at most 10 looks.
+      caption: The list is sixteen times longer, and halving needs only four looks more.
+      top: 20
+      bars:
+      - {t: Looks when halving, v: 10, mark: true}
+      - {t: Most looks possible here, v: 20}
+  - t: '1,000,000'
+    figure:
+      kind: bars
+      alt: Two bars for a list of 1,000,000 numbers. Halving needs at most 20 looks.
+      caption: A million numbers, twenty looks.
+      top: 20
+      bars:
+      - {t: Looks when halving, v: 20, mark: true}
+      - {t: Most looks possible here, v: 20}

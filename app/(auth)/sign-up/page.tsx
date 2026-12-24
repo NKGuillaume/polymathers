@@ -7,7 +7,7 @@ import { SignUpForm } from "./form";
 export const metadata: Metadata = { title: "Create an account · Polymathers" };
 
 export default async function SignUpPage() {
-  await connection(); // SIGNUPS_OPEN is read per request, never baked in at build
+  await connection();
   const open = serverEnv().SIGNUPS_OPEN;
   return (
     <>

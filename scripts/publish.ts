@@ -1,7 +1,3 @@
-// npm run publish:content -- --target local|remote [--content <dir>] [--allow-draft]
-// local: uses the local Supabase stack. remote: credentials from .env.local ONLY (the shell environment is ignored);
-// prints the plan and needs "yes" on stdin.
-// A failed publish is not rolled back: resume it by re-running (every write is an idempotent upsert).
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -52,7 +48,7 @@ async function main() {
   if (target === "remote") {
     const rl = createInterface({ input: process.stdin, output: process.stdout });
     const answer = await new Promise<string | null>((resolve) => {
-      rl.once("close", () => resolve(null)); // stdin closed before an answer
+      rl.once("close", () => resolve(null));
       rl.question('Type "yes" to publish: ').then(resolve);
     });
     rl.close();

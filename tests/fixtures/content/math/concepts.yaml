@@ -6,3 +6,11 @@
   name: Series
   definition: The sum of the terms of a sequence.
   prereqs: [sequence]
+- slug: halving
+  name: Halving
+  definition: Each step throws away half of what is left.
+  prereqs: [sequence]
+- slug: binary-search
+  name: Binary search
+  definition: Look in the middle of a sorted list, then keep only the half that can hold the target.
+  prereqs: [halving]

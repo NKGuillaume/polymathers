@@ -306,6 +306,15 @@ What the pair tells you:
 
 During training, both usually fall at first. If validation error then starts to rise while training error goes on falling, the model has begun to memorise.
 
+**Example.** A model is measured after 1, 5, 10 and 20 rounds of training:
+
+| rounds | 1 | 5 | 10 | 20 |
+| --- | --- | --- | --- | --- |
+| training error | 30% | 12% | 6% | 1% |
+| validation error | 32% | 15% | 11% | 19% |
+
+After 20 rounds the training error looks best, but new examples go worse than at 10. The model has begun to memorise. Of these four, keep the version from round 10.
+
 Remedies: get more data, use a simpler model, stop early (**early stopping**), or penalise large weights (**regularisation**). More data is often the best, because accidents do not repeat but real patterns do.
 
 <!-- level: advanced -->

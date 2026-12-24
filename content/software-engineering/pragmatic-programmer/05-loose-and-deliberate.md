@@ -266,6 +266,23 @@ The authors call this **programming by coincidence**. Typical signs:
 - code that relies on an order that is not documented
 - "it works on my machine"
 
+**Example.** This should open the newest report:
+
+```python
+names = os.listdir("reports")
+latest = names[-1]
+```
+
+It works on your machine, where the names happen to come back in order. But Python's documentation says that the order is arbitrary. On the server, you may get an old report.
+
+If every name begins with its date, like `2026-03-01.csv`, you can say what you mean:
+
+```python
+latest = max(names)
+```
+
+Now the order of the list does not matter. What the code relies on is the date in the name, and you know it.
+
 Programming **on purpose** means:
 
 - know what you rely on, and rely only on what is documented

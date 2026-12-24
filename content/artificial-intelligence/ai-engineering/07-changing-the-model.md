@@ -219,7 +219,7 @@ exercises:
   difficulty: 3
 ---
 
-## A course or a note? {#when-to-fine-tune}
+## A course and a note {#when-to-fine-tune}
 <!-- locator: Idea 1 -->
 <!-- concept: when-to-fine-tune -->
 <!-- level: beginner -->
@@ -269,6 +269,14 @@ Three questions about the data:
 - **Quantity**: only then ask how many. Train on growing portions and see whether results still improve.
 
 **Remove duplicates**, including near ones, before you split off the test set. Otherwise copies of test cases stay in the training set. One measure of likeness is shared words divided by all different words (the **Jaccard** similarity).
+
+**Example.** Two training questions: "how do I reset my password" and "how do I reset my old password".
+
+1. Shared words: how, do, I, reset, my, password. That is 6.
+2. All different words: the same 6 and "old". That is 7.
+3. Likeness: $\frac{6}{7} \approx 0.86$. They are nearly the same, so keep one.
+
+Compare the first with "where is my parcel". They share only "my", out of 9 different words: $\frac{1}{9} \approx 0.11$. Keep both.
 
 **Synthetic data** are examples written by a model or a program. Generate, then filter: check the facts, run the code, drop copies, and have people read a sample.
 

@@ -235,6 +235,11 @@ A **prototype** answers one question, such as "is this layout clear?" or "is thi
 - Unsure whether the *whole thing* hangs together? Tracer.
 - Unsure about *one risky point*? Prototype.
 
+**Example.** A team builds a shop for concert tickets.
+
+- Tracer: a visitor can buy *one* ticket for *one* concert. The click goes through the page, the payment service and the database, and an order number comes back. There is no seat plan and no discount yet, but this code stays.
+- Prototype: is a seat plan clear on a phone? They draw it as clickable pictures, watch five people use it, and throw it away.
+
 The great danger is that a prototype is taken for a finished product. Say clearly, before you start, that it is disposable.
 
 <!-- level: advanced -->

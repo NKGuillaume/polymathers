@@ -205,6 +205,70 @@ exercises:
   - We report that the drink certainly has no effect.
   reference_answer: Among 20 tests of nothing, one with $p < 0.05$ is to be expected.
   difficulty: 2
+- key: confidence-intervals-distinguish-1
+  concept: confidence-intervals
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Two polls both find 52% for yes. Poll A has the 95% interval from 49% to 55%, and poll B from 51% to 53%.
+    What do they say about a majority for yes?
+  options:
+  - text: Both show it, since 52 is more than 50
+    note: For poll A, 49% and 50% fit the data as well.
+  - text: Neither can, since polls are never certain
+    note: No poll is certain, but B rules out 50% at the usual level.
+  - text: Only B speaks clearly for it
+    correct: true
+  reference_answer: A result is more than its middle value. In poll A, 50% lies inside the interval. B is more exact,
+    probably because it asked more people.
+  difficulty: 3
+- key: confidence-intervals-transfer-1
+  concept: confidence-intervals
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A model answers 900 of 1,000 test questions correctly. So its true share of right answers is estimated
+    as 90%, with a 95% interval of about 88% to 92%. About how many questions in all does the test need for an interval
+    half as wide?
+  answer: 4000
+  tolerance: 0
+  unit: questions
+  reference_answer: 'Half the width needs four times the data. Keep this in mind when somebody says that a model
+    with 90.5% beats one with 90.0% on 1,000 questions: the gap is much smaller than the uncertainty.'
+  difficulty: 4
+- key: hypothesis-tests-distinguish-1
+  concept: hypothesis-tests
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Three studies. Which description fits?
+  groups:
+    Significant, but tiny:
+    - 10 million users, pages load 0.001 s sooner, $p < 0.001$
+    Large, but not significant:
+    - 8 patients, well again 5 days sooner, $p = 0.2$
+    Significant and large:
+    - 500 patients, well again 5 days sooner, $p = 0.001$
+  reference_answer: The p-value mixes the size of an effect with the amount of data. With millions of users, almost
+    nothing is too small to be significant. With 8 patients, even a large effect may be missed.
+  difficulty: 3
+- key: hypothesis-tests-transfer-1
+  concept: hypothesis-tests
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: The chance of guessing 10 coin tosses in a row is 1 in 1,024. In a hall, 2,048 people each guess 10 tosses.
+    How many of them should we expect to get all 10 right by pure luck?
+  answer: 2
+  tolerance: 0
+  unit: people
+  reference_answer: $2048 \cdot \frac{1}{1024} = 2$. If you interview only these two, they look like fortune tellers.
+    The same happens when somebody tries out thousands of ideas and shows you only the best one.
+  difficulty: 4
 ---
 
 ## A net, not a needle {#confidence-intervals}

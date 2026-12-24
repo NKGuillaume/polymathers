@@ -12,11 +12,11 @@ export async function proxy(req: NextRequest) {
         list.forEach(({ name, value }) => req.cookies.set(name, value));
         res = NextResponse.next({ request: req });
         list.forEach(({ name, value, options }) => res.cookies.set(name, value, options));
-        Object.entries(headers).forEach(([k, v]) => res.headers.set(k, v)); // no-store: never cache a response that sets session cookies
+        Object.entries(headers).forEach(([k, v]) => res.headers.set(k, v));
       },
     },
   });
-  const { data } = await supabase.auth.getUser(); // refreshes the session cookie
+  const { data } = await supabase.auth.getUser();
   if (!data.user && APP_ROUTES.test(req.nextUrl.pathname)) {
     const redirect = NextResponse.redirect(new URL("/sign-in", req.url));
     res.cookies.getAll().forEach((c) => redirect.cookies.set(c));
@@ -28,5 +28,4 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-// api/ and auth/ excluded as whole segments, so /authors and /apiary stay covered
 export const config = { matcher: ["/((?!(?:api|auth)(?:/|$)|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"] };

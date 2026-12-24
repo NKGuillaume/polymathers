@@ -357,6 +357,119 @@ exercises:
   reference_answer: The slopes on the two sides differ, so no single slope exists at the corner. Being continuous
     is not enough.
   difficulty: 2
+- key: one-sided-limits-distinguish-1
+  concept: one-sided-limits
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Compare the limits from the left and from the right at $x = 0$.
+  groups:
+    They are equal:
+    - $|x|$
+    - $x^2$ for $x \ne 0$, with the value 7 at $x = 0$
+    They differ:
+    - $\frac{|x|}{x}$
+    - $-1$ for $x < 0$, and $1$ for $x \ge 0$
+  reference_answer: 'A corner or a strange value at 0 does no harm: both sides of the first two approach 0. For
+    $x > 0$, $\frac{|x|}{x}$ is 1, and for $x < 0$ it is $-1$.'
+  difficulty: 3
+- key: one-sided-limits-transfer-1
+  concept: one-sided-limits
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A parcel costs 4 euros up to and including 2 kg, and 7 euros above that. Which price does the cost approach
+    as the weight approaches 2 kg from **above**?
+  answer: 7
+  tolerance: 0
+  unit: euros
+  reference_answer: For 2.1 kg and for 2.001 kg, you pay 7. At exactly 2 kg, you pay 4. The limit from above does
+    not care what happens at 2 itself, but for a program that works out the price, this one value matters.
+  difficulty: 3
+- key: continuity-distinguish-1
+  concept: continuity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Think of each quantity as a function of time. Is it continuous?
+  groups:
+    Continuous:
+    - The height of a growing plant
+    - The distance a train has covered
+    It jumps:
+    - The number of people in a lift
+    - The number of messages in your inbox
+  reference_answer: A plant passes through every height on its way. Whole numbers of people or messages have to
+    jump, because there is nothing between 3 and 4.
+  difficulty: 2
+- key: continuity-transfer-1
+  concept: continuity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A function $f$ is continuous, with $f(1) = -3$ and $f(2) = 5$. To find a zero, a program halves the interval
+    again and again and keeps the half where the sign changes. Why must there be a zero at all?
+  options:
+  - text: Since the middle of $-3$ and $5$ is $1$
+    note: The value 1 plays no part. The question is about the value 0.
+  - text: A graph without jumps cannot get past 0
+    correct: true
+  - text: Since every function has a zero somewhere
+    note: $x^2 + 1$ has none.
+  reference_answer: 'This is the intermediate value theorem. Without continuity it fails: $\frac{1}{x}$ is negative
+    at $-1$ and positive at 1, but it is never 0. The program would go on halving towards a jump.'
+  difficulty: 4
+- key: differentiability-distinguish-1
+  concept: differentiability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What is each function like at $x = 0$?
+  groups:
+    Not continuous:
+    - $0$ for $x < 0$, and $1$ for $x \ge 0$
+    Continuous, but not differentiable:
+    - $|x|$
+    - $2|x| + 1$
+    Differentiable:
+    - $x^2$
+    - $x^3$
+  reference_answer: A jump rules out both properties. A corner keeps continuity, but there is no single slope. For
+    $x^2$ and $x^3$, the slope at 0 is 0.
+  difficulty: 4
+- key: differentiability-transfer-1
+  concept: differentiability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'Many neural networks use the function ReLU: it gives 0 for a negative input, and otherwise the input
+    itself.'
+  text: |-
+    At $x = -2$, its slope is {{0}}.
+
+    At $x = 3$, its slope is {{1}}.
+
+    At $x = 0$, there is {{no single slope}}.
+  decoys:
+  - '3'
+  - $-2$
+  - a jump
+  replies:
+  - piece: '3'
+    gap: 2
+    note: 3 is the value of the function. How steep is the line $y = x$?
+  - piece: a jump
+    gap: 3
+    note: Both sides meet at the height 0, so nothing jumps. What about the slopes?
+  reference_answer: 'From the left the slope is 0, and from the right it is 1: a corner. Training needs slopes,
+    so programs simply agree on a number at 0, usually 0. An input of exactly 0 is rare.'
+  difficulty: 4
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -777,23 +890,27 @@ Consider the function $g(x) = \sqrt{|x|}\text{.}$
 <!-- concept: one-sided-limits -->
 <!-- short -->
 
-You can walk towards a point from the left or from the right. A function can give a different answer each way.
+Two teams build a bridge, one from each bank of a river. Each team is heading for some height in the middle. The bridge only works if both heights are the same.
+
+A function can also be followed from two sides:
 
 - $\lim_{x \to a^-} f(x)$ is the limit from the left.
 - $\lim_{x \to a^+} f(x)$ is the limit from the right.
 
-Parking costs 2 euros up to one hour, then 4 euros. Near one hour, the price approaches 2 from the left and 4 from the right.
+The ordinary limit exists only when **both sides agree**.
 
-The ordinary limit exists only when **both sides agree**. Here they do not, so there is no limit at one hour.
+**Example where they agree.** Let $f(x) = x + 3$ for $x < 1$, and $f(x) = 4x$ for $x \geq 1$. From the left, $x + 3$ heads for 4. From the right, $4x$ heads for 4. The two sides meet, so the limit at 1 is 4.
+
+**Example where they do not.** Parking costs 2 euros up to one hour, then 4 euros. Near one hour, the price approaches 2 from the left and 4 from the right. So there is no limit at one hour.
 
 ## No breaks {#short-continuity}
 <!-- locator: §1.7.3 -->
 <!-- concept: continuity -->
 <!-- short -->
 
-A function is **continuous** at a point when its graph has no break there. You could draw through the point without lifting your pen.
+A train can only run through a station if the track has no break there. The track must arrive from both sides at one height, there must be a piece of track in the station, and that piece must be at the same height.
 
-There are three things to check at $x = a$:
+A function is **continuous** at a point when its graph has no break there. You could draw through the point without lifting your pen. The three things to check at $x = a$ are the same:
 
 1. $f$ has a limit as $x \to a$.
 2. $f(a)$ is defined.
@@ -801,13 +918,25 @@ There are three things to check at $x = a$:
 
 A jump fails the first. A hole fails the second. A dot in the wrong place fails the third.
 
+**Example.** Let $f(x) = \frac{x^2 - 16}{x - 4}$ for $x \neq 4$. Is it continuous at 4?
+
+1. For $x \neq 4$ it simplifies to $x + 4$, so the limit at 4 is 8.
+2. $f(4)$ is not defined yet. There is a hole, so $f$ is not continuous.
+3. Now *choose* $f(4) = 1$. The hole is gone, but $1 \neq 8$, so it still fails.
+
+Choose $f(4) = 8$ instead, and all three checks pass. The missing piece of track is in place.
+
 ## Smooth enough to have a slope {#short-differentiability}
 <!-- locator: §1.7.4 -->
 <!-- concept: differentiability -->
 <!-- short -->
 
-Zoom in on a smooth curve and it starts to look like a straight line. Then it has a slope, and we call the function **differentiable** there.
+Slide your hand over a smooth hill, and at each place you can feel one slope. Now put it on the ridge of a roof. One side goes up to the ridge and the other goes down from it. Which slope does the ridge itself have? There is no single answer.
 
-Zoom in on the corner of $f(x) = |x|$ at 0. It stays a corner, however close you go. From the left the slope is $-1$, and from the right it is $1$. There is no single slope, so there is no derivative.
+A function is **differentiable** at a point when it has one slope there. Zoom in on such a point and the curve starts to look like a straight line.
 
-If a function has a derivative at a point, it must be continuous there. But a continuous function can still have a corner.
+**Example of a smooth point.** Take $f(x) = x^2$ at $x = 1$. The slope of a short piece on the left, from 0.99 to 1, is 1.99. On the right, from 1 to 1.01, it is 2.01. Both sides close in on 2, so $f'(1) = 2$.
+
+**Example of a corner.** Take $f(x) = |x|$ at 0. Its graph is a V, a roof upside down. From the left the slope is $-1$, and from the right it is $1$. However close you go, it stays a corner. There is no single slope, so there is no derivative.
+
+If a function has a derivative at a point, it must be continuous there. The reverse is not true: the roof has no gap at its ridge, but it does have a corner.

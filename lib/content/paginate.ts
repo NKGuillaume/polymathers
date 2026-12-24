@@ -1,4 +1,3 @@
-// PostgREST caps a read at 1000 rows and long .in() lists overflow the URL: page every read, batch every id list.
 type Page<T> = PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
 export const PAGE = 1000;
 export const IN_BATCH = 200;

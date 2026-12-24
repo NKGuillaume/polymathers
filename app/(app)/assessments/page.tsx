@@ -25,7 +25,7 @@ export default async function AssessmentsPage() {
   const rows = sessions.data as unknown as Row[];
   const day = (at: string) =>
     new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(dayIn(profile.data?.timezone, new Date(at))));
-  const latest = new Set<string>(); // a lesson's page shows its latest result only, so older ones are not links
+  const latest = new Set<string>();
 
   return (
     <div className="max-w-(--measure) px-4 py-8 md:px-12 md:py-12">
@@ -45,7 +45,7 @@ export default async function AssessmentsPage() {
             const clear = states.filter((s) => s === "secure").length;
             const slug = r.lessons?.slug;
             const older = !!slug && latest.has(slug);
-            const withdrawn = !!r.lesson_id && !slug; // RLS hides a lesson that is no longer published
+            const withdrawn = !!r.lesson_id && !slug;
             if (slug) latest.add(slug);
             const href = withdrawn ? null : slug ? (older ? null : `/lesson/${slug}/recall`) : r.finished_at ? `/review?done=${r.id}` : "/review";
             const body = (
@@ -54,11 +54,11 @@ export default async function AssessmentsPage() {
                 {states.length > 0 && (
                   <span aria-hidden="true" className="flex flex-wrap gap-1 py-0.5">
                     {states.toSorted((x, y) => Number(y === "secure") - Number(x === "secure")).map((s, i) => (
-                      <span key={i} className={`size-3.5 border-[1.5px] ${s === "secure" ? "border-text bg-text" : "border-field"}`} />
+                      <span key={i} className={`size-3.5 rounded-[3px] border-[1.5px] ${s === "secure" ? "border-text bg-text" : "border-field"}`} />
                     ))}
                   </span>
                 )}
-                <span className="text-small text-text-2 tabular-nums">
+                <span className="text-small text-text-2">
                   {day(r.finished_at ?? r.started_at)}, {r.finished_at ? `${clear} of ${states.length} ideas shown` : "not finished"}
                 </span>
               </>

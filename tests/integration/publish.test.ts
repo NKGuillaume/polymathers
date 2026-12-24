@@ -11,9 +11,9 @@ let learn: ReturnType<SupabaseClient["schema"]>;
 const users: string[] = [];
 
 async function cleanup(tree: ContentTree) {
-  for (const id of users.splice(0)) await db.auth.admin.deleteUser(id); // cascades attempts/progress
+  for (const id of users.splice(0)) await db.auth.admin.deleteUser(id);
   const slugs = (xs: { slug: string }[]) => xs.map((x) => x.slug);
-  await learn.from("pathways").delete().in("slug", slugs(tree.pathways)); // cascades lessons, exercises
+  await learn.from("pathways").delete().in("slug", slugs(tree.pathways));
   await learn.from("concepts").delete().in("slug", slugs(tree.concepts));
   await learn.from("subjects").delete().in("slug", slugs(tree.subjects));
   await learn.from("sources").delete().in("slug", slugs(tree.sources));
@@ -28,7 +28,7 @@ const count = async (table: string, col: string, vals: string[]) => {
 beforeAll(async () => {
   db = localDb();
   learn = db.schema("learn");
-  await cleanup(fixtures()); // e2e setup may have published the same fixtures
+  await cleanup(fixtures());
 });
 afterEach(async () => {
   await cleanup(fixtures());

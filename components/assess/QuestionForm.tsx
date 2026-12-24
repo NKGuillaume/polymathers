@@ -8,7 +8,7 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import type { AnswerResult, Feedback } from "@/app/(app)/assess-actions";
 import { BAR, BUTTON, GHOST, INPUT, ONWARD, PRIMARY } from "@/components/ui/styles";
 import { SKIP } from "@/lib/assess/rule";
-import { Task, type TaskView } from "./Task";
+import { Task, type Retry, type TaskView } from "./Task";
 
 export type QuestionView = {
   slug: string;
@@ -26,7 +26,6 @@ const REJECTED: Record<Extract<AnswerResult, { status: "rejected" }>["reason"], 
   signed_out: "You're signed out. Sign in again to carry on from here.",
 };
 
-/** One question: the answer, its check, and what came back. Mount it with a key per question. */
 export function QuestionForm({
   question: shown,
   intro,
@@ -34,22 +33,20 @@ export function QuestionForm({
   onNext,
   nextLabel,
   onMoved,
-  verdictNote,
-  secondaryAction,
 }: {
   question: QuestionView;
   intro?: string;
-  submit: (answer: string) => Promise<AnswerResult>;
+  submit: (answer: string, tries: number) => Promise<AnswerResult>;
   onNext: () => void;
   nextLabel: (f: Feedback) => string;
   onMoved?: () => void;
-  verdictNote?: React.ReactNode;
-  secondaryAction?: React.ReactNode;
 }) {
   const id = useId();
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState<Retry | null>(null);
+  const [tries, setTries] = useState(0);
   const [busy, startTransition] = useTransition();
   const result = useRef<HTMLDivElement>(null);
   const topOfVerdict = useRef<HTMLSpanElement>(null);
@@ -65,8 +62,12 @@ export function QuestionForm({
     setError(null);
     startTransition(async () => {
       try {
-        const r = await submit(value);
+        const r = await submit(value, tries);
         if (r.status === "ok") setFeedback(r.feedback);
+        else if (r.status === "retry") {
+          setRetry({ wrong: r.wrong, note: r.note, bank: r.bank, sent: value });
+          setTries(tries + 1);
+        }
         else if (r.status === "rejected") setError(REJECTED[r.reason]);
         else if (onMoved) onMoved();
         else setError("This lesson has changed since you opened it. Reload the page to go on.");
@@ -78,7 +79,8 @@ export function QuestionForm({
 
   const right = feedback?.score != null && feedback.score >= 0.7;
   const partly = !right && !!feedback?.score;
-  const verdict = !feedback ? "" : feedback.score === null ? "Saved, grading later" : feedback.skipped ? "Here is how it works" : right ? "Correct" : partly ? "Partly there" : "Not quite";
+  const withBank = partly && feedback?.wrong?.length === 0;
+  const verdict = !feedback ? "" : feedback.score === null ? "Saved, grading later" : feedback.skipped ? "Here is how it works" : right ? "Correct" : withBank ? "Every gap is right" : partly ? "Partly there" : "Not quite";
   const invalid = error ? { "aria-invalid": true, "aria-describedby": `${id}-err` } : {};
 
   return (
@@ -87,10 +89,10 @@ export function QuestionForm({
         e.preventDefault();
         send(answer);
       }}
-      className="flex flex-1 flex-col pt-6 md:pt-14"
+      className="flex flex-1 flex-col pt-6 md:pt-12 [&>:not([data-bar])]:max-w-[760px]"
     >
       {intro && <p className="mb-3 text-text-2">{intro}</p>}
-      <div id={`${id}-q`} className="font-semibold [&_.reading>:last-child]:mb-0">
+      <div id={`${id}-q`} className="font-semibold md:text-card [&_.reading>:last-child]:mb-0">
         {shown.prompt}
       </div>
 
@@ -100,6 +102,8 @@ export function QuestionForm({
           labelledBy={`${id}-q`}
           solution={feedback?.correct ? (JSON.parse(feedback.correct) as (string | number)[]) : null}
           skipped={!!feedback?.skipped}
+          wrong={feedback?.wrong}
+          retry={retry}
           onAnswer={(a) => {
             setAnswer(a);
             setError(null);
@@ -114,9 +118,9 @@ export function QuestionForm({
             return (
               <label
                 key={o.key}
-                className={`flex min-h-[52px] items-center gap-3 rounded-ui border-[1.5px] px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${
-                  chosen || isRight ? "border-text" : "border-field"
-                } ${chosen && !feedback ? "bg-surface-2" : ""} ${isRight ? "bg-surface-2" : ""} ${feedback ? "" : "cursor-pointer hover:bg-surface-2"}`}
+                className={`flex min-h-14 items-center gap-3 rounded-ui border-[1.5px] px-4 py-3 transition-colors duration-(--duration) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus ${
+                  isRight ? "border-good bg-good-soft" : !chosen ? "border-field bg-surface" : feedback ? "border-wrong bg-wrong-soft" : "border-accent-edge bg-accent-soft"
+                } ${feedback ? "" : `cursor-pointer ${chosen ? "" : "hover:bg-surface-2"}`}`}
               >
                 <input
                   type="radio"
@@ -130,10 +134,10 @@ export function QuestionForm({
                   }}
                   className="sr-only"
                 />
-                <span aria-hidden="true" className={`size-3.5 shrink-0 border-[1.5px] ${chosen ? "border-text bg-text" : "border-field"}`} />
+                <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] after:size-2.5 after:rounded-full ${chosen ? "border-text after:bg-text" : "border-field"}`} />
                 <span className="min-w-0 flex-1 overflow-x-auto [&_.reading>:last-child]:mb-0 [&_.reading]:text-ui">{o.label}</span>
                 {mark && (
-                  <span className="flex shrink-0 items-center gap-1 text-label font-semibold">
+                  <span className={`flex shrink-0 items-center gap-1 text-label font-semibold ${isRight ? "text-good" : "text-wrong"}`}>
                     {isRight ? <CheckIcon size={16} aria-hidden="true" /> : <XIcon size={16} aria-hidden="true" />}
                     {mark}
                   </span>
@@ -154,7 +158,6 @@ export function QuestionForm({
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value)}
                 readOnly={!!feedback}
-                // not inputMode="decimal": phone decimal pads have no minus sign or slash
                 autoComplete="off"
                 maxLength={40}
                 className={`${INPUT} max-w-48 tabular-nums`}
@@ -182,25 +185,22 @@ export function QuestionForm({
           role="group"
           aria-label={verdict}
           data-verdict
-          // focus lands here, so Enter goes straight on
           onKeyDown={(e) => {
             if (e.key !== "Enter" || e.repeat || e.target !== e.currentTarget) return;
             e.preventDefault();
             onNext();
           }}
-          className="relative mt-8 mb-6 animate-verdict border-t-2 border-text pt-4 outline-none"
+          className={`relative mt-6 mb-6 animate-verdict rounded-ui p-4 outline-none md:p-6 ${feedback.score === null || feedback.skipped ? "bg-surface" : right ? "bg-good-soft" : "bg-wrong-soft"}`}
         >
           <span ref={topOfVerdict} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-full max-h-[38dvh] scroll-mb-[92px]" />
           <h2 className="flex items-center gap-3 text-heading">
-            {/* the verdict is a mark: ink when it is right, half ink when it is partly right */}
             {!feedback.skipped && (
-              <span aria-hidden="true" className={`grid size-9 shrink-0 animate-cell place-items-center border-[1.5px] border-text ${right ? "bg-text text-ground" : partly ? "bg-linear-to-t from-text from-50% to-transparent to-50%" : ""}`}>
+              <span aria-hidden="true" className={`grid size-9 shrink-0 animate-cell place-items-center rounded-full border-[1.5px] ${right ? "border-good bg-good text-good-soft" : partly ? "border-wrong bg-linear-to-t from-wrong from-50% to-transparent to-50%" : feedback.score === null ? "border-text" : "border-wrong text-wrong"}`}>
                 {feedback.score === null ? <ClockIcon size={24} /> : right ? <CheckIcon size={24} weight="bold" /> : partly ? null : <XIcon size={24} />}
               </span>
             )}
             {verdict}
           </h2>
-          {verdictNote && <p className="mt-2">{verdictNote}</p>}
           {feedback.score === null && <p className="mt-2 text-small text-text-2">Your answer is safe. It will be graded the next time you study.</p>}
           {shown.format === "numeric" && !right && feedback.correct && (
             <p className="mt-2 font-semibold tabular-nums">
@@ -219,23 +219,19 @@ export function QuestionForm({
               ))}
             </ul>
           )}
-          {feedback.explanation && <div className="mt-3 rounded-ui bg-surface-2 p-4 [&_.reading>:last-child]:mb-0">{feedback.explanation}</div>}
+          {feedback.explanation && <div className="mt-4 border-t border-text/20 pt-4 [&_.reading>:last-child]:mb-0">{feedback.explanation}</div>}
         </div>
       )}
 
       <div aria-hidden="true" className="min-h-6 flex-1" />
-      {/* the buttons swap in place, so nothing jumps */}
       <div data-bar className={BAR}>
         {feedback ? (
-          <>
-            {secondaryAction}
-            <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
-              {nextLabel(feedback)}
-            </button>
-          </>
+          <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
+            {nextLabel(feedback)}
+          </button>
         ) : (
           <>
-            <button type="button" onClick={() => send(SKIP)} aria-disabled={busy} className={`${BUTTON} ${GHOST} min-h-12`}>
+            <button type="button" onClick={() => send(SKIP)} aria-disabled={busy} className={`${BUTTON} ${GHOST} min-h-12 whitespace-nowrap max-sm:px-3`}>
               I don&apos;t know yet
             </button>
             <button type="submit" aria-disabled={busy || !answer.trim()} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>

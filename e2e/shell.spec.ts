@@ -9,11 +9,10 @@ async function signIn(page: Page, identifier: string) {
   await page.goto("/sign-in");
   await page.getByLabel("Email or username").fill(identifier);
   await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click(); // enabled once the human check has passed
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL((u) => u.pathname !== "/sign-in");
 }
 
-// Next's route announcer is also role="alert" (always empty): match the one with text
 const alertOn = (page: Page) => page.getByRole("alert").filter({ hasText: /\S/ });
 
 const seriousOrCritical = async (page: Page) =>
@@ -41,7 +40,7 @@ for (const colorScheme of ["dark", "light"] as const) {
   test(`axe: no serious or critical violations on /sign-in (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto("/sign-in");
-    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeEnabled(); // the widget has rendered
+    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeEnabled();
     expect(await seriousOrCritical(page)).toEqual([]);
   });
 }
@@ -52,7 +51,7 @@ test("a wrong password shows the error; the retry gets a fresh human check and s
   await page.getByLabel("Password").fill("not-the-password");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(alertOn(page)).toHaveText("Wrong email/username or password.");
-  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeFocused(); // focus survives the reset
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeFocused();
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL((u) => u.pathname !== "/sign-in");
@@ -62,11 +61,11 @@ test("at 390px: 5 tabs, each at least 44px tall, and no sidebar", async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, "ada");
   await page.goto("/concepts");
-  await expect(page.getByRole("heading", { name: "Concept map" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Concept graph" })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav).toHaveCount(1);
   const tabs = nav.getByRole("link");
-  await expect(tabs).toHaveText(["Today", "Pathways", "Review", "Map", "You"]);
+  await expect(tabs).toHaveText(["Today", "Pathways", "Review", "Graph", "You"]);
   for (const tab of await tabs.all()) expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(page.getByRole("link", { name: "Library" })).toBeHidden();
 });
@@ -76,7 +75,7 @@ test("at 1280px: the sidebar is visible, with skip link and main landmark", asyn
   await signIn(page, "ada@example.test");
   await page.goto("/today");
   const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Practice", "Assessments", "Concept map", "Library", "Profile"]);
+  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Practice", "Assessments", "Concept graph", "Library", "Profile"]);
   await expect(page.getByRole("link", { name: "You" })).toBeHidden();
   await expect(page.getByRole("main")).toBeVisible();
   await page.keyboard.press("Tab");
@@ -102,7 +101,6 @@ test.describe("welcome", () => {
       const sent = page.waitForRequest("**/api/profile");
       await page.getByRole("button", { name: "Continue", exact: true }).click();
       expect((await sent).postDataJSON()).toMatchObject({ username: "t12_newcomer", timezone: "Europe/Paris" });
-      // no invite list: an account made outside the app finishes setup
       await expect(page).toHaveURL(/\/today$/);
     } finally {
       await db.auth.admin.deleteUser(data.user.id);
@@ -111,7 +109,6 @@ test.describe("welcome", () => {
 });
 
 test("sign out from the You tab and the sidebar ends only this browser's session", async ({ page, browser }) => {
-  // another session of the same account (as study-scheduler would hold): a local sign-out must leave it alive
   const other = await browser.newPage();
   await signIn(other, "ada");
 
@@ -129,7 +126,6 @@ test("sign out from the You tab and the sidebar ends only this browser's session
   await other.goto("/pathways");
   await expect(other).toHaveURL(/\/pathways$/);
 
-  // the sidebar's Profile reaches the same page
   await page.setViewportSize({ width: 1280, height: 800 });
   await signIn(page, "ada");
   await page.goto("/pathways");

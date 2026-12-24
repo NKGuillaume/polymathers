@@ -210,7 +210,7 @@ exercises:
   difficulty: 2
 ---
 
-## Who writes the rules? {#might-is-right}
+## Who writes the rules {#might-is-right}
 <!-- locator: Idea 1 -->
 <!-- concept: might-is-right -->
 <!-- level: beginner -->

@@ -10,7 +10,6 @@ import { QuestionForm, type QuestionView } from "./QuestionForm";
 
 export type RunnerQuestion = QuestionView & { reason: Reason; answered: number };
 
-// why this question, in the learner's words
 const WHY: Record<Reason, string> = {
   recall: "From memory",
   apply: "Use it on a new problem",
@@ -20,21 +19,21 @@ const WHY: Record<Reason, string> = {
   connect: "Put the ideas together",
 };
 
-/** One question at a time. The server picks each question; this shows it, sends the answer and shows what came back. */
 export function Runner({ assessmentId, title, exitHref, doneHref, question }: { assessmentId: string; title: string; exitHref: string; doneHref: string; question: RunnerQuestion }) {
   const router = useRouter();
-  // a refresh can bring the next question while its feedback is still being read: keep showing the answered one
   const [shown, setShown] = useState(question);
   const [answered, setAnswered] = useState(false);
-  const [last, setLast] = useState(false);
-  const [advance, setAdvance] = useState(false);
+  const [upcoming, setUpcoming] = useState<RunnerQuestion | null>(null);
+  const [stale, setStale] = useState<RunnerQuestion | null>(null);
   const body = useRef<HTMLDivElement>(null);
 
-  if (advance && question.slug !== shown.slug) {
-    setShown(question);
+  const show = (q: RunnerQuestion) => {
+    setShown(q);
     setAnswered(false);
-    setAdvance(false);
-  }
+    setUpcoming(null);
+    setStale(null);
+  };
+  if (stale && question !== stale) show(question);
   const first = useRef(true);
   useEffect(() => {
     if (first.current) first.current = false;
@@ -43,10 +42,19 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
       body.current?.focus({ preventScroll: true });
     }
   }, [shown.slug]);
+  const behind = useRef(false);
+  useEffect(() => () => {
+    if (behind.current) router.refresh();
+  }, [router]);
+  const swapped = useRef(-Infinity);
   const next = () => {
-    if (last) return router.push(doneHref);
-    setAdvance(true);
-    router.refresh();
+    behind.current = !!upcoming;
+    if (!upcoming) return router.push(doneHref);
+    swapped.current = performance.now();
+    show(upcoming);
+  };
+  const ignoreDoubleTap = (e: React.MouseEvent) => {
+    if (!answered && performance.now() - swapped.current < 400 && (e.target as Element).closest("[data-bar] button[type=button]")) e.stopPropagation();
   };
 
   return (
@@ -63,7 +71,7 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
         </div>
         <div aria-hidden="true" className="hidden gap-1 sm:flex">
           {Array.from({ length: shown.answered + 1 }, (_, i) => (
-            <span key={i} className={`size-3.5 border-[1.5px] ${i < shown.answered || answered ? "border-text bg-text" : "border-accent-edge bg-accent"}`} />
+            <span key={i} className={`size-3 rounded-full border-[1.5px] ${i < shown.answered || answered ? "border-text bg-text" : "border-accent-edge bg-accent"}`} />
           ))}
         </div>
         <Link href={exitHref} aria-label="Leave. Your answers are saved." className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
@@ -71,24 +79,24 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
         </Link>
       </header>
 
-      <div ref={body} tabIndex={-1} className="flex flex-1 flex-col outline-none">
+      <div ref={body} tabIndex={-1} onClickCapture={ignoreDoubleTap} className="flex flex-1 flex-col outline-none">
         <QuestionForm
           key={shown.slug}
           question={shown}
-          submit={async (answer) => {
-            const r = await answerQuestion(assessmentId, shown.slug, answer);
+          submit={async (answer, tries) => {
+            const r = await answerQuestion(assessmentId, shown.slug, answer, tries);
             if (r.status === "ok") {
               setAnswered(true);
-              setLast(r.feedback.last);
+              setUpcoming(r.next ?? null);
             }
             return r;
           }}
           onMoved={() => {
-            setAdvance(true);
+            setStale(question);
             router.refresh();
           }}
           onNext={next}
-          nextLabel={(f) => (f.last ? "See your result" : advance ? "Loading…" : "Next question")}
+          nextLabel={(f) => (f.last ? "See your result" : "Next question")}
         />
       </div>
     </div>

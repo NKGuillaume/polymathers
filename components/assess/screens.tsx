@@ -6,36 +6,34 @@ import type { Assessment, Question, Turn } from "@/lib/assess/session";
 import { isShortPlainText } from "@/lib/content/steps";
 import { isTask, type TaskData } from "@/lib/content/task";
 import type { QuestionView } from "./QuestionForm";
-import { Runner } from "./Runner";
+import { Runner, type RunnerQuestion } from "./Runner";
 
-// the same order for one learner's session, a different one the next time
 function order(seed: string): number {
   let h = 2166136261;
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   return h >>> 0;
 }
 
-// an option that is one formula is set full size, so its fractions stay readable
 const full = (text: string) => text.replace(/^\$([^$]+)\$$/, "$\\displaystyle $1$$");
 
-const Label = ({ text, code }: { text: string; code?: boolean }) => (code ? <>{text}</> : <Inline markdown={text} />);
+const Label = ({ text }: { text: string }) => <Inline markdown={text} />;
 
-/** A question ready to show: markdown rendered here, on the server. `seed` fixes the order of a choice's options. */
 export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "options" | "unit">, seed: string): QuestionView {
-  const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} className={isShortPlainText(q.prompt, 26) ? "text-lesson-title-sm font-bold md:text-heading" : ""} />, options: [], task: null };
+  const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} className={isShortPlainText(q.prompt, 26) ? "text-lesson-title-sm font-bold md:text-lesson-title" : ""} />, options: [], task: null };
   if (isTask(q.format)) {
     const d = q.options as TaskData;
-    const label = (text: string, i?: number) => <Label key={i} text={text} code={d.code} />;
+    const label = (text: string, i?: number) => (d.code ? text : <Label key={i} text={text} />);
     return {
       ...base,
       format: "task",
       task: {
         format: q.format,
         code: d.code,
-        // the full stop after a gap travels with the gap, or it can start the next line
+        typed: d.typed,
+        use: d.use,
         parts: d.text?.split("{{}}").map((text, i) => {
           const glued = (i && !d.code && /^[.,;:!?)]+(?=\s|$)/.exec(text)?.[0]) || "";
-          return { glued, body: label(text.slice(glued.length), i) };
+          return { glued, lines: text.slice(glued.length).split("\n").map(label) };
         }),
         lines: d.lines?.map(label),
         bins: d.bins?.map((b) => <Label key={b} text={b} />),
@@ -49,15 +47,17 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
   return { ...base, format: q.format, options };
 }
 
+export const runnerQuestion = (a: Pick<Assessment, "id">, turn: Turn): RunnerQuestion | null =>
+  turn.next && { ...questionView(turn.next.question, a.id), reason: turn.next.reason, answered: turn.answered };
+
 export function QuestionScreen({ a, turn, title, exitHref, doneHref }: { a: Assessment; turn: Turn; title: string; exitHref: string; doneHref: string }) {
-  const { question: q, reason } = turn.next!;
   return (
     <Runner
       assessmentId={a.id}
       title={title}
       exitHref={exitHref}
       doneHref={doneHref}
-      question={{ ...questionView(q, a.id), reason, answered: turn.answered }}
+      question={runnerQuestion(a, turn)!}
     />
   );
 }
@@ -66,7 +66,6 @@ export type ConceptRow = { id: string; name: string; definition: string | null; 
 
 const SAYS: Record<Status, string> = { secure: "Shown", gap: "Needs practice", unknown: "Not graded yet" };
 
-/** What a session showed, one row per idea. Gaps carry the definition and a way back to the lesson. */
 export function ResultRows({ rows }: { rows: ConceptRow[] }) {
   return (
     <ul className="mt-8 border-t border-line">
@@ -74,7 +73,7 @@ export function ResultRows({ rows }: { rows: ConceptRow[] }) {
         <li key={r.id} className="border-b border-line py-4">
           <p className="flex items-start justify-between gap-4">
             <span className="flex min-w-0 items-start gap-3">
-              <span aria-hidden="true" className={`grid size-7 shrink-0 animate-cell place-items-center border-[1.5px] ${r.status === "secure" ? "border-text bg-text text-ground" : "border-field"}`} style={{ animationDelay: `${i * 90}ms` }}>
+              <span aria-hidden="true" className={`grid size-7 shrink-0 animate-cell place-items-center rounded-full border-[1.5px] ${r.status === "secure" ? "border-good bg-good text-ground" : "border-field"}`} style={{ animationDelay: `${i * 90}ms` }}>
                 {r.status === "secure" && <CheckIcon size={20} weight="bold" />}
               </span>
               <span className="text-title">{r.name}</span>

@@ -1,5 +1,7 @@
 # Content decisions
 
+Why the lessons are the way they are, the licence evidence, and the errata. How many lessons a pathway has is not repeated here: count the files in `content/`.
+
 ## G1: first launch book (decided 2026-12-18)
 
 - **Book:** Active Calculus, 2nd edition, by Matthew Boelkins. Single-volume online edition: https://activecalculus.org/single2e/
@@ -42,15 +44,15 @@ Lesson text adapted from the book is released under CC BY-SA 4.0 too. Keep book-
 
 ## Original lessons for five subjects (2026-12-22)
 
-On 2026-12-22 the owner asked for predefined lessons, difficulty levels and assessment questions for every discipline, using books and research to decide structure and order. For the subjects below this replaces the earlier rule that lessons use only a book's own text. Mathematics still uses Active Calculus.
+On 2026-12-22 the owner asked for predefined lessons, difficulty levels and assessment questions for every discipline, using books and research to decide structure and order. For the subjects below this replaces the earlier rule that lessons use only a book's own text. `understanding-the-derivative` still uses Active Calculus.
 
-| Subject | Pathway (slug) | Lessons | Ideas | Questions | Order informed by |
-|---|---|---|---|---|---|
-| Computer Science | `programming-foundations` | 6 | 12 | 66 | Think Python 3e, CS2023 |
-| Physics | `motion-and-forces` | 6 | 12 | 66 | AP Physics 1, Force Concept Inventory |
-| Psychology | `mind-and-behaviour` | 7 | 14 | 77 | APA introductory psychology pillars |
-| Philosophy | `thinking-clearly` | 6 | 12 | 66 | Rebus *Logic*, Stanford Encyclopedia |
-| Artificial Intelligence | `how-ai-works` | 7 | 14 | 77 | AI4K12, Dive into Deep Learning, CS2023 |
+| Subject | Pathway (slug) | Order informed by |
+|---|---|---|
+| Computer Science | `programming-foundations` | Think Python 3e, CS2023 |
+| Physics | `motion-and-forces` | AP Physics 1, Force Concept Inventory |
+| Psychology | `mind-and-behaviour` | APA introductory psychology pillars |
+| Philosophy | `thinking-clearly` | Rebus *Logic*, Stanford Encyclopedia |
+| Artificial Intelligence | `how-ai-works` | AI4K12, Dive into Deep Learning, CS2023 |
 
 Rules every lesson follows:
 
@@ -60,36 +62,19 @@ Rules every lesson follows:
 - Contested findings are reported as contested (for example the actor-observer asymmetry, the Stanford prison study, infant object permanence).
 - No text is copied. Sources are linked under "Go deeper". The lessons are released under CC BY-SA 4.0, and the page says they were drafted with AI.
 
-**These are drafts written by Claude and no subject expert has read them. They are not published to the remote project until the owner approves.** Numbers were checked by computation and links by request; the facts were checked against sources only in part.
+**These lessons were drafted by Claude and no subject expert has read them.** The 25 pathways that existed on 2026-12-23 are published. Later lessons are published only with the owner's yes. Numbers were checked by computation and links by request; the facts were checked against sources only in part.
 
 The lessons from Active Calculus have no Simple or In depth versions yet.
 
 ## Book pathways (2026-12-22)
 
-The owner asked for one pathway per book and per concept. The list, the status of each and the rules are in `curriculum.md`. Built first: `how-to-prove-it` (8 lessons, 16 ideas), `data-intensive-applications` (8, 16; now 12, 24, after a check against the table of contents) and `meditations` (5, 10). Then `pragmatic-programmer`, `philosophy-of-software-design` and `the-republic` (6 lessons and 12 ideas each). General pathways, 6 lessons and 12 ideas each: `data-structures-and-algorithms` (now 8, 15), `databases-and-sql`, `how-the-web-works`, `system-design`, `algebra` and `probability-and-statistics`. They follow the rules above. They are also AI-written drafts that no subject expert has read.
+The owner asked for one pathway per book and per concept. The list and the rules are in `curriculum.md`. Book pathways follow the rules above, and they too are AI-written drafts that no subject expert has read.
 
-## Pending owner review (Task 8 drafts)
+## How Active Calculus was imported (2026-12-18)
 
-Imported 2026-12-18 with `scripts/import-book.ts` from the rendered pages of Chapter 1, "Understanding the Derivative" (sections 1.1 to 1.8, one section per lesson), into `content/mathematics/understanding-the-derivative/`. The lesson text is the book's own, converted to markdown. The concepts (`content/mathematics/concepts.yaml`), lesson objectives, exercises, rubrics and reference answers are drafts written by Claude (not OpenAI). Prompts are adapted from the book's activities. Every numeric reference answer was re-checked by computation.
+Chapter 1, "Understanding the Derivative" (sections 1.1 to 1.8, one section per lesson), was imported with `scripts/import-book.ts` into `content/mathematics/understanding-the-derivative/`. The lesson text is the book's own, converted to markdown. The concepts, objectives and questions are Claude's; the questions have since been replaced by choices, numbers and hands-on tasks.
 
-**These drafts are not published to the remote project until the owner approves them at Task 17.** Local publishes for testing are fine.
-
-| # | Lesson (slug) | Concepts | Exercise keys (check, then end_check) |
-|---|---|---|---|
-| 1 | §1.1 `how-do-we-measure-velocity` | average-velocity, instantaneous-velocity | check-average-velocity, check-instantaneous-velocity; end-average-vs-instantaneous, end-falling-ball |
-| 2 | §1.2 `the-notion-of-limit` | limit, instantaneous-velocity | check-limit-algebra, check-velocity-as-limit; end-limit-meaning, end-limit-conjugate |
-| 3 | §1.3 `the-derivative-of-a-function-at-a-point` | average-rate-of-change, derivative-at-a-point | check-derivative-definition; end-linear-rates, end-derivative-meaning |
-| 4 | §1.4 `the-derivative-function` | derivative-function | check-derivative-formula; end-slopes-to-heights, end-derivative-reciprocal |
-| 5 | §1.5 `interpreting-estimating-and-using-the-derivative` | derivative-units, central-difference | check-derivative-units, check-central-difference; end-potato-prediction, end-fuel-consumption |
-| 6 | §1.6 `the-second-derivative` | increasing-decreasing, second-derivative, concavity | check-increasing-decreasing, check-second-derivative, check-concavity; end-potato-concavity, end-acceleration |
-| 7 | §1.7 `limits-continuity-and-differentiability` | one-sided-limits, continuity, differentiability | check-one-sided-limits, check-continuity, check-differentiability; end-differentiable-implies-continuous, end-limit-vs-continuity |
-| 8 | §1.8 `the-tangent-line-approximation` | tangent-line, local-linearization | check-tangent-line, check-local-linearization; end-over-or-under, end-linearization-estimate |
-
-Points for the owner to decide:
-
-- **One check per major section.** "Major section" was read as each numbered teaching subsection. The Introduction (a preview activity), Summary and Exercises subsections were left out. Total: 16 checks and 16 end checks.
 - **Worked-example solutions are kept** (amended 2026-12-18). The solutions to the 8 worked Examples in Chapter 1 (1.1.1, 1.2.3, 1.2.4, 1.3.8, 1.5.2, 1.5.3, 1.5.5, 1.8.2) appear right after each Example, under a "**Solution.**" lead-in. Hints, answers and solutions attached to Activities and Exercises are still stripped; the rendered book shows none, because their answers are in its appendix.
-- **Two end checks are our own parallel problems (fix round 1, 2026-12-18).** `end-falling-ball` and `end-derivative-meaning` first repeated Examples 1.1.1 and 1.3.8, whose solutions are in the reading. They now test the same skill with new numbers: $s(t) = 100 - 16t^2$ at $t = 1$ (answer $-32$ ft/s) and $f(x) = 3x^2 - x$ at $x = -1$ (answer $-7$). They are not from the book, so check them as original writing.
 - **Interactive exercises.** WeBWorK exercises (5 to 9 per section) are replaced by one line: "Interactive exercise omitted; see the original section." The static exercises are kept.
 - **Images are hotlinked** from activecalculus.org (absolute URLs). Each keeps its alt text ("described in detail following the image") followed by the book's own image description. Check individual figure credits before copying images to our own storage.
 - **Lettered lists keep their letters** (fix round 2, 2026-12-19). The book's (a), (b), (c) lists are imported as bullets labelled "(a)", "(b)", "(c)", because the text refers back to those letters ("Conditions (a) and (b)…"). Plain numbered lists stay numbered.

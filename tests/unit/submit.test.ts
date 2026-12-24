@@ -21,7 +21,6 @@ const attemptRow = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-/** A fake learn schema: `attempts` returns the row, each `concept_state` read takes the next state, rpc takes the next result. */
 function fakeDb(o: { attempt?: unknown; states?: unknown[]; results?: { data?: unknown; error?: unknown }[] } = {}) {
   const states = [...(o.states ?? [])];
   const results = [...(o.results ?? [{ data: "ok", error: null }])];

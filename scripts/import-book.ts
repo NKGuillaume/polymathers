@@ -1,7 +1,3 @@
-// npx tsx scripts/import-book.ts <source-slug> <file-or-url> <subject>/<pathway>
-// Turns a rendered book page into NN-<slug>.md lesson drafts (empty concepts and exercises) under
-// content/<subject>/<pathway>/, plus subject.yaml and pathway.yaml skeletons if missing. Never overwrites a file.
-// A URL is fetched once per run: honour the site's crawl delay between runs (activecalculus.org: 20 s), or import saved files.
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
@@ -15,7 +11,7 @@ const name = (s: string) => s.split("-").map((w) => w[0].toUpperCase() + w.slice
 function write(file: string, text: string) {
   if (fs.existsSync(file)) return console.log(`skip ${file} (exists)`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, text, { flag: "wx" }); // wx: fails rather than overwrite
+  fs.writeFileSync(file, text, { flag: "wx" });
   console.log(`wrote ${file}`);
 }
 
@@ -28,7 +24,6 @@ async function main() {
   const isUrl = /^https?:\/\//.test(input);
   let html: string;
   if (isUrl) {
-    // fetch only pages of the source's own book: same origin, under its url (normalised, so "../" cannot climb out)
     const url = new URL(input).href;
     const book = source.url ? new URL(source.url) : null;
     if (!book || new URL(url).origin !== book.origin || !url.startsWith(book.href))
@@ -42,7 +37,6 @@ async function main() {
     html = await res.text();
   } else html = fs.readFileSync(input, "utf8");
 
-  // relative image and link URLs resolve against the page, or for a saved file against the book's URL
   const parts = splitBook(html, "section", isUrl ? input : (source.url ?? ""));
   if (parts.length === 0) throw new Error(`no book sections found in ${input}`);
 
@@ -51,7 +45,6 @@ async function main() {
   write(path.join(subDir, "subject.yaml"), YAML.stringify({ slug: subject, name: name(subject) }));
   write(path.join(dir, "pathway.yaml"), YAML.stringify({ slug: pathway, title: name(pathway), objectives: [], source: src }));
   for (const p of parts) {
-    // shortcut: NN is the book's section number (§1.3 -> 03), so one pathway = one chapter; number by order if a pathway spans chapters
     const nn = p.locator.split(".").pop()!.padStart(2, "0");
     const taken = fs.existsSync(dir) && fs.readdirSync(dir).find((f) => f.startsWith(`${nn}-`));
     if (taken) { console.log(`skip ${p.locator}: ${path.join(dir, taken)} exists`); continue; }

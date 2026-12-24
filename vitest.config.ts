@@ -5,7 +5,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname),
-      // server-only throws outside a Next server build
       "server-only": path.resolve(__dirname, "tests/stubs/server-only.ts"),
     },
   },

@@ -23,7 +23,7 @@ state-space-search:
 heuristic-search:
   kind: plot
   alt: A grid of places with a start on the left, a goal on the right and a wall between. Search without a guess looks at 81 places in all directions. A* looks at only 27, most of them on the way to the goal.
-  caption: 'Yellow: the 27 places that A* looks at. Without a guess of the distance, the hollow ones are looked at too, 81 in all. The path is equally short.'
+  caption: 'Highlighted: the 27 places that A* looks at. Without a guess of the distance, the hollow ones are looked at too, 81 in all. The path is equally short.'
   x: [-2, 13]
   y: [-0.6, 6.6]
   equal: true

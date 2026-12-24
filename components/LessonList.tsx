@@ -1,0 +1,68 @@
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
+import { RowLink } from "@/components/ui/Pending";
+
+export type Lesson = { id: string; slug: string; title: string; position: number; sections: { concept?: string }[]; lesson_concepts: { concepts: { slug: string; name: string } | null }[] };
+const taughtIdeas = (l: Lesson) => {
+  const place = (slug: string) => l.sections.findIndex((s) => s.concept === slug);
+  return l.lesson_concepts.flatMap((c) => c.concepts ?? []).sort((a, b) => place(a.slug) - place(b.slug));
+};
+
+export function LessonList({ lessons, done, next, groups }: { lessons: Lesson[]; done: Set<string>; next?: Lesson; groups?: { title: string; lessons: Lesson[] }[] | null }) {
+  const open = next ?? lessons.find((l) => !done.has(l.id)) ?? lessons[0];
+  const row = (l: Lesson, i: number, list: Lesson[]) => {
+    const isDone = done.has(l.id);
+    const here = l === next;
+    return (
+      <li key={l.id} className="relative">
+        {i < list.length - 1 && <span aria-hidden="true" className={`pointer-events-none absolute top-12 -bottom-3 left-[29px] z-1 w-0.5 ${isDone ? "bg-text" : "bg-line"}`} />}
+        <RowLink href={`/lesson/${l.slug}`} className={`flex min-h-14 items-start gap-4 px-3 py-3 ${here ? "bg-accent-soft" : ""}`}>
+          <span
+            className={`relative z-2 grid size-9 shrink-0 place-items-center rounded-full border-[1.5px] text-small font-bold tabular-nums ${
+              isDone ? "border-text bg-text text-ground" : here ? "border-accent-edge bg-accent text-on-accent" : "border-field bg-ground text-text-2"
+            }`}
+          >
+            {l.position}
+          </span>
+          <span className="min-w-0 flex-1 pt-1">
+            <span className="block text-title">{l.title}</span>
+            <span className="mt-0.5 block text-small text-text-2">{taughtIdeas(l).map((c) => c.name).join(", ")}</span>
+          </span>
+          {isDone && <span className="pt-2 text-label text-text-2">Done</span>}
+        </RowLink>
+      </li>
+    );
+  };
+
+  if (!groups) return <ol className="-mx-3 mt-3">{lessons.map(row)}</ol>;
+  return (
+    <div className="mt-4 border-t border-line">
+      {groups.map((part, i) => {
+        const finished = part.lessons.filter((l) => done.has(l.id)).length;
+        const { length } = part.lessons;
+        return (
+          <details key={part.title} open={part.lessons.includes(open)} className="group border-b border-line">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 rounded-ui px-3 py-3 select-none hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+              <span aria-hidden="true" className="w-6 shrink-0 text-center text-heading text-text-2 tabular-nums">
+                {i + 1}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-title">{part.title}</span>
+                <span className="mt-0.5 block text-small text-text-2">
+                  {length === 1 ? `Lesson ${part.lessons[0].position}` : `Lessons ${part.lessons[0].position} to ${part.lessons[length - 1].position}`}
+                  {finished > 0 && `, ${finished === length ? "all" : finished} done`}
+                </span>
+              </span>
+              <span aria-hidden="true" className="hidden gap-1 sm:flex">
+                {part.lessons.map((l) => (
+                  <span key={l.id} className={`h-2.5 w-2.5 rounded-full border-[1.5px] ${done.has(l.id) ? "border-text bg-text" : l === next ? "border-accent-edge bg-accent" : "border-field"}`} />
+                ))}
+              </span>
+              <CaretDownIcon size={20} aria-hidden="true" className="shrink-0 transition-transform duration-(--duration) ease-out group-open:rotate-180" />
+            </summary>
+            <ol className="pt-1 pb-5">{part.lessons.map(row)}</ol>
+          </details>
+        );
+      })}
+    </div>
+  );
+}

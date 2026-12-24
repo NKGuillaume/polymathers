@@ -239,6 +239,70 @@ exercises:
   - 32 m/s
   reference_answer: 22 − 10 = 12, and 12 ÷ 4 = 3. The velocity rises by 3 m/s every second.
   difficulty: 2
+- key: velocity-and-speed-distinguish-1
+  concept: velocity-and-speed
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: On a graph of *position* against time, a flat line means standing still. What does a flat line above zero
+    mean on a graph of *velocity* against time?
+  options:
+  - text: Standing still as well
+    note: Standing still would be a line at the height 0.
+  - text: Moving at a steady velocity
+    correct: true
+  - text: Speeding up steadily
+    note: For this, the velocity would have to climb.
+  reference_answer: Always read the axis first. Flat means that the quantity on the axis does not change. If this
+    is the velocity, the object keeps moving in the same way.
+  difficulty: 3
+- key: velocity-and-speed-transfer-1
+  concept: velocity-and-speed
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Signals travel through a glass fibre at about 200,000 km/s. A server is 3,000 km away. How many **milliseconds**
+    does it take at least until its answer reaches you? The question has to get there first.
+  answer: 30
+  tolerance: 0.1
+  unit: ms
+  reference_answer: There and back is 6,000 km, and $6000 / 200{,}000 = 0.03$ s, or 30 ms. The displacement of the
+    signal is zero, but the time depends on the distance. No faster computer can shorten this. That is why large
+    websites keep copies of their data near their users.
+  difficulty: 3
+- key: acceleration-distinguish-1
+  concept: acceleration
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Right is positive. Is the object getting faster or slower?
+  groups:
+    Faster:
+    - $v = 5$ m/s, $a = 2$ m/s²
+    - $v = -5$ m/s, $a = -2$ m/s²
+    Slower:
+    - $v = 5$ m/s, $a = -2$ m/s²
+    - $v = -5$ m/s, $a = 2$ m/s²
+  reference_answer: Compare the two signs. The same sign means faster, and different signs mean slower. A negative
+    acceleration alone does not mean slowing down.
+  difficulty: 3
+- key: acceleration-transfer-1
+  concept: acceleration
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A delivery robot drives at 4 m/s. Its brakes slow it by 2 m/s every second. Its program must begin to
+    brake before it reaches a wall. How many metres does it need at least?
+  answer: 4
+  tolerance: 0.01
+  unit: m
+  reference_answer: It takes $4 / 2 = 2$ s to stop. On the way, its speed falls evenly from 4 to 0, so it is 2 m/s
+    on average, and $2 \times 2 = 4$ m. At twice the speed it would need four times the distance.
+  difficulty: 4
 ---
 
 ## How fast, and which way {#velocity-and-speed}

@@ -1,17 +1,14 @@
 import TurndownService from "turndown";
 
-// Converts a rendered PreTeXt book page (Active Calculus: https://activecalculus.org/single2e/) into lesson markdown.
-// Only text inside <section class="section"> is kept, so page chrome outside it never leaks in.
 export type BookPart = { title: string; locator: string; markdown: string };
 
 const OMITTED = "_Interactive exercise omitted; see the original section._";
-const INTERACTIVE = ".exercise-wrapper, [class*='sagecell'], iframe"; // WeBWorK, Sage, embedded apps
+const INTERACTIVE = ".exercise-wrapper, [class*='sagecell'], iframe";
 const STRIP = [
   "nav, header, footer, script, style, form, button, dialog, summary",
   ".autopermalink, .workspace, .print-links, .print-preview-header, .ptx-content-footer, .ptx-page-footer, .icon",
-  "details.hint, details.answer, details.solution", // answer knowls (a worked Example's solution is kept, see below)
+  "details.hint, details.answer, details.solution",
 ].join(", ");
-// a worked Example's solution is part of the reading; solutions to Activities and Exercises would spoil the practice
 const isExampleSolution = (n: Element) => n.matches("details.solution") && !!n.closest("article.example-like");
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
@@ -19,7 +16,6 @@ const isSection = (n: Element | null | undefined) => n?.nodeName === "SECTION" &
 
 export function splitBook(html: string, shape: "section" | "chapter", base = ""): BookPart[] {
   const parts: BookPart[] = [];
-  // only http(s) URLs survive: javascript:, data: and unresolvable URLs give null
   const abs = (u: string) => {
     try {
       const url = new URL(u, base || undefined);
@@ -32,10 +28,8 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
   const locator = (n: string) => `Ch ${n.split(".")[0]} §${n}`;
   const td = new TurndownService({
     headingStyle: "atx", bulletListMarker: "-", emDelimiter: "_",
-    // a fill-in blank is an empty span, which turndown would drop
     blankReplacement: (_c, n) => (n.classList?.contains("fillin") ? `\\_\\_\\_\\_\\_${/^[\w\\]/.test(n.nextSibling?.textContent ?? "") ? " " : ""}` : (n as unknown as { isBlock: boolean }).isBlock ? "\n\n" : ""),
   });
-  // page text like "&lt;script&gt;" must stay text, never become a tag; rule output (math) is not escaped
   const esc = td.escape.bind(td);
   td.escape = (s) => esc(s).replace(/</g, "\\<");
   const inline = (el: HTMLElement) => td.turndown(el).replace(/\s+/g, " ").trim();
@@ -71,14 +65,11 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
   });
   td.addRule("link", {
     filter: (n) => n.nodeName === "A" && n.hasAttribute("href"),
-    // in-book cross-references read as plain text
     replacement: (c, n) => {
       const href = abs(n.getAttribute("href")!);
       return n.classList.contains("xref") || !c.trim() || !href ? c : `[${c}](${href})`;
     },
   });
-  // the book letters lists (a), (b)… and its text refers back to them; markdown ordered lists only number,
-  // so a lettered item becomes a bullet with its letter (indentation as turndown's own listItem rule)
   td.addRule("letteredItem", {
     filter: (n) => n.nodeName === "LI" && !!n.parentElement?.matches("ol.lower-alpha, ol.upper-alpha"),
     replacement: (c, n) => {
@@ -103,11 +94,10 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
     filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
     replacement: (c, n) => {
       const parent = n.parentElement;
-      if (isSection(parent)) return ""; // the part's own title, read by the section rule
+      if (isSection(parent)) return "";
       if (isSection(parent?.parentElement)) {
         const title = inline((n.querySelector(".title") as HTMLElement | null) ?? n);
         const number = num(n) || num(parent!.parentElement!.querySelector("h1"));
-        // the number goes inside an HTML comment, so it must not be able to close it
         if (!/^\d+(\.\d+)+$/.test(number)) throw new Error(`book subsection "${title}" has a bad codenumber`);
         return `\n\n## ${title} {#${slugify(title)}}\n<!-- locator: ${locator(number)} -->\n\n`;
       }
@@ -130,14 +120,12 @@ export function splitBook(html: string, shape: "section" | "chapter", base = "")
     replacement: () => `\n\n${OMITTED}\n\n`,
   });
   td.addRule("exampleSolution", { filter: isExampleSolution, replacement: (c) => `\n\n**Solution.**\n\n${c.trim()}\n\n` });
-  // added last: wins over every other rule
   td.addRule("strip", { filter: (n) => n.matches(STRIP) && !isExampleSolution(n), replacement: () => "" });
 
   td.turndown(html);
 
   let out = parts;
   if (shape === "chapter") {
-    // shortcut: titles a chapter "Chapter N"; read the chapter page's own title if chapter shape is ever used
     const byCh = new Map<string, BookPart>();
     for (const p of parts) {
       const ch = p.locator.split(" ")[1];

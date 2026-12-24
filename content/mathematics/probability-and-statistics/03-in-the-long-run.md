@@ -208,9 +208,76 @@ exercises:
   - At least 60% heads in 1,000 tosses
   reference_answer: The more tosses, the harder it is to get far from one half.
   difficulty: 2
+- key: expected-value-distinguish-1
+  concept: expected-value
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A gives you 10 euros for certain. B gives you 1,000 euros with a chance of 1%, and otherwise nothing.
+    How do they differ?
+  options:
+  - text: B is worth more on average, as 1,000 is more
+    note: $1000 \cdot 0.01 = 10$.
+  - text: Not at all, since the expected values are equal
+    note: With B, you leave with nothing in 99 of 100 cases.
+  - text: In the risk, but not in the average
+    correct: true
+  reference_answer: Both have the expected value 10. For somebody who plays thousands of times they are nearly the
+    same. For one single game they are not.
+  difficulty: 3
+- key: expected-value-transfer-1
+  concept: expected-value
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A program looks for data in a small, fast store first. In 90% of cases it finds them there, in 2 milliseconds.
+    Otherwise the whole search takes 50 milliseconds. How long does it take on average?
+  answer: 6.8
+  tolerance: 0.01
+  unit: milliseconds
+  reference_answer: $0.9 \cdot 2 + 0.1 \cdot 50 = 1.8 + 5 = 6.8$. No single search takes 6.8 milliseconds. The rare
+    slow cases make up most of the average, so raising the 90% helps more than speeding up the 2.
+  difficulty: 3
+- key: law-of-large-numbers-distinguish-1
+  concept: law-of-large-numbers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You go on tossing a fair coin. What happens to each quantity?
+  groups:
+    It tends to shrink:
+    - The gap between the share of heads and one half
+    It tends to grow:
+    - The gap between the number of heads and half of the tosses
+    It stays the same:
+    - The chance of heads on the next toss
+  reference_answer: After 100 tosses, the number is typically off by about 5, which is 5%. After 10,000 it is off
+    by about 50, but this is only 0.5%. The coin never knows any of this.
+  difficulty: 4
+- key: law-of-large-numbers-transfer-1
+  concept: law-of-large-numbers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A shop shows half of its visitors a new button. After 20 visitors, the new one leads by 20 percentage
+    points. After 20,000 visitors, it leads by 0.1 points. Which result should the shop trust more?
+  options:
+  - text: The early one, since the lead is larger
+    note: With so few visitors, a large lead often comes from luck.
+  - text: Both, so the button has lost its effect
+    note: The simpler explanation is that the early lead was luck.
+  - text: The later one
+    correct: true
+  reference_answer: Small samples swing widely. Whoever stops as soon as a lead looks large will often pick luck.
+    So fix the number of visitors before the test begins.
+  difficulty: 3
 ---
 
-## Is the game worth it? {#expected-value}
+## What a game is worth {#expected-value}
 <!-- locator: Idea 1 -->
 <!-- concept: expected-value -->
 <!-- level: beginner -->

@@ -5,7 +5,6 @@ import { NextRequest, type NextResponse } from "next/server";
 import { MIN_FAIL_MS, SIGN_UP_FRESH_MS } from "@/lib/auth/http";
 import { localDb } from "./db";
 
-// Cloudflare's documented Turnstile test secrets (always pass / always fail).
 const PASS = "1x0000000000000000000000000000000AA";
 const FAIL = "2x0000000000000000000000000000000AA";
 const env = vi.hoisted(() => ({ SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "", TURNSTILE_SECRET_KEY: "", SIGNUPS_OPEN: false }));
@@ -44,7 +43,7 @@ beforeAll(() => {
   env.TURNSTILE_SECRET_KEY = PASS;
 });
 afterAll(async () => {
-  for (const id of created) await db.auth.admin.deleteUser(id); // cascades profiles
+  for (const id of created) await db.auth.admin.deleteUser(id);
 });
 
 describe("POST /api/auth/password", () => {
@@ -56,7 +55,7 @@ describe("POST /api/auth/password", () => {
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: "Human check failed. Try again." });
     expect(res.cookies.getAll()).toHaveLength(0);
-    expect((await db.auth.admin.getUserById(u.id)).data.user!.last_sign_in_at ?? null).toBeNull(); // no auth call was made
+    expect((await db.auth.admin.getUserById(u.id)).data.user!.last_sign_in_at ?? null).toBeNull();
   });
 
   it("unknown username and wrong password return identical 401s", async () => {
@@ -100,7 +99,7 @@ describe("POST /api/auth/sign-up", () => {
       const ok = await signUp(post("/api/auth/sign-up", { email: e, username: un.toUpperCase(), password: PW, turnstileToken: "x" }));
       const { data: users } = await db.auth.admin.listUsers({ perPage: 1000 });
       const mine = users.users.find((x) => x.email === e);
-      if (mine) created.push(mine.id); // before any assertion, so a failure can't leak the user
+      if (mine) created.push(mine.id);
       expect(ok.status).toBe(200);
       const body = await ok.json();
       expect(body.ok).toBe(true);
@@ -144,7 +143,7 @@ describe("sign-up never touches a user it did not create (C2)", () => {
   let vB: Awaited<ReturnType<typeof unconfirmed>>, vC: typeof vB, vB2: typeof vB;
   beforeAll(async () => {
     [vB, vC, vB2] = [await unconfirmed(), await unconfirmed(), await unconfirmed()];
-    await new Promise((r) => setTimeout(r, SIGN_UP_FRESH_MS + 500)); // victims must predate the window
+    await new Promise((r) => setTimeout(r, SIGN_UP_FRESH_MS + 500));
   });
   const generic = { error: "Couldn't create that account. If you already have one, sign in." };
 
@@ -198,7 +197,7 @@ describe("POST /api/profile", () => {
     expect(data).toEqual({ username: un, timezone: "Europe/London", verified_human: true });
 
     const soon = await profile(post("/api/profile", { timezone: "Asia/Tokyo", turnstileToken: "x" }, cookie));
-    expect(soon.status).toBe(200); // first real change after the free insert stamp
+    expect(soon.status).toBe(200);
     const tooSoon = await profile(post("/api/profile", { timezone: "America/New_York", turnstileToken: "x" }, cookie));
     expect(tooSoon.status).toBe(429);
     expect(await tooSoon.json()).toEqual({ error: "You can change your time zone once a day." });
@@ -209,7 +208,7 @@ describe("POST /api/profile", () => {
   });
 
   it("an uninvited account made outside the app can finish setup, even with sign-up switched off", async () => {
-    const u = await makeUser(); // created straight in Supabase Auth, as study-scheduler would
+    const u = await makeUser();
     const cookie = cookieHeader((await password(post("/api/auth/password", { identifier: u.email, password: PW, turnstileToken: "x" }))) as NextResponse);
     expect((await profile(post("/api/profile", { username: uname(), timezone: "UTC", turnstileToken: "x" }, cookie))).status).toBe(200);
     const { data: p } = await learn.from("profiles").select("verified_human").eq("user_id", u.id).single();

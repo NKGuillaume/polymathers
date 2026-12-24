@@ -12,7 +12,7 @@ arguments:
   - {a: b, b: c, t: unsaid, dashed: true}
 validity:
   kind: plot
-  alt: A circle for days when it rained lies inside a larger circle for days with wet grass. A yellow dot, a day with the sprinkler on, lies in the wet circle but outside the rain circle.
+  alt: A circle for days when it rained lies inside a larger circle for days with wet grass. A highlighted dot, a day with the sprinkler on, lies in the wet circle but outside the rain circle.
   caption: 'The dot is a counterexample: the grass is wet, and it did not rain. So "wet, therefore rain" is not valid.'
   x: [0, 100]
   y: [0, 82]

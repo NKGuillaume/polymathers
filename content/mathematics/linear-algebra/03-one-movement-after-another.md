@@ -201,6 +201,70 @@ exercises:
   - $ad - bc = 2 \cdot (-12) = -24$
   reference_answer: Taking away $-12$ is the same as adding 12.
   difficulty: 2
+- key: matrix-multiplication-distinguish-1
+  concept: matrix-multiplication
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: $A$ has 2 rows and 3 columns. $B$ has 3 rows and 2 columns. What can you say about $AB$ and $BA$?
+  options:
+  - text: Both are $2 \times 2$
+    note: For $BA$, the outer numbers are 3 and 3.
+  - text: Only $AB$ exists, and it is $2 \times 2$
+    note: For $BA$, the inner numbers are 2 and 2, so it fits too.
+  - text: $AB$ is $2 \times 2$, and $BA$ is $3 \times 3$
+    correct: true
+  reference_answer: The inner numbers must match, and the outer ones give the size. Here the two products do not
+    even have the same shape, so they cannot be equal.
+  difficulty: 3
+- key: matrix-multiplication-transfer-1
+  concept: matrix-multiplication
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A matrix has a 1 in row $i$ and column $j$ if there is a flight from city $i$ to city $j$. Its rows are
+    $(0, 1, 1, 0)$, $(0, 0, 0, 1)$, $(0, 0, 0, 1)$ and $(0, 0, 0, 0)$. What stands in row 1 and column 4 of the
+    matrix times itself?
+  answer: 2
+  tolerance: 0
+  reference_answer: 'Row 1 is $(0, 1, 1, 0)$ and column 4 is $(0, 1, 1, 0)$, so the dot product is 2. It counts
+    the trips with two flights from city 1 to city 4: over city 2, and over city 3. Matrices can answer questions
+    about networks.'
+  difficulty: 4
+- key: matrix-determinant-distinguish-1
+  concept: matrix-determinant
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What does each matrix do to areas?
+  groups:
+    They grow:
+    - $\begin{pmatrix}3&1\\1&1\end{pmatrix}$
+    They stay the same size:
+    - $\begin{pmatrix}1&5\\0&1\end{pmatrix}$
+    - $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+    They shrink:
+    - $\begin{pmatrix}2&1\\3&2\end{pmatrix} \begin{pmatrix}\frac{1}{2}&0\\0&1\end{pmatrix}$
+  reference_answer: The determinants are 2, then 1 and $-1$, then $1 \cdot \frac{1}{2}$. Large numbers in a matrix
+    do not mean that areas grow. The minus sign only says that the plane is flipped.
+  difficulty: 3
+- key: matrix-determinant-transfer-1
+  concept: matrix-determinant
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A garden of 5,000 square metres is drawn on paper at the scale 1 to 50, so each length becomes a fiftieth.
+    How many square metres does the drawing cover?
+  answer: 2
+  tolerance: 0.001
+  unit: square metres
+  reference_answer: The matrix is $\frac{1}{50}$ in both directions, so its determinant is $\frac{1}{2500}$, and
+    $5000 / 2500 = 2$. Dividing by 50 only once would be right for a length, but not for an area.
+  difficulty: 3
 ---
 
 ## Two steps in one table {#matrix-multiplication}

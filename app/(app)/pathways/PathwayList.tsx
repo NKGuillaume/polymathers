@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { Plate } from "@/components/Plate";
 import { RowLink } from "@/components/ui/Pending";
@@ -9,6 +8,8 @@ import { INPUT } from "@/components/ui/styles";
 import { find, type PathwayRow } from "@/lib/find-pathway";
 
 type Row = PathwayRow & { subjectSlug?: string };
+
+const anchor = (subject: string) => subject.toLowerCase().replaceAll(" ", "-");
 
 const Item = ({ p, note }: { p: Row; note: string }) => (
   <li>
@@ -22,7 +23,6 @@ const Item = ({ p, note }: { p: Row; note: string }) => (
   </li>
 );
 
-/** Search first, then `children` (where to go on or start), then every pathway behind its subject. Results take the place of both. */
 export function PathwayList({ rows, children }: { rows: Row[]; children: React.ReactNode }) {
   const [text, setText] = useState("");
   const found = find(rows, text) as { row: Row; lesson: string | null }[] | null;
@@ -50,38 +50,26 @@ export function PathwayList({ rows, children }: { rows: Row[]; children: React.R
       ) : (
         <>
           {!found && children}
-          <section aria-labelledby="all" className="mt-12">
-            <h2 id="all" className="text-heading">
-              By subject
-            </h2>
-            <div className="mt-3 border-t border-line">
-              {subjects.map(([subject, list]) => (
-                <details key={subject} open={subjects.length === 1} className="group border-b border-line">
-                  <summary className="flex min-h-20 cursor-pointer list-none items-center gap-4 rounded-ui px-2 py-3 select-none hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
-                    <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                      <span className="shrink-0">
-                        <span className="block text-title">{subject}</span>
-                        <span className="block text-small text-text-2 tabular-nums">
-                          {list.length} {list.length === 1 ? "pathway" : "pathways"}
-                        </span>
-                      </span>
-                      <span aria-hidden="true" className="flex h-9 flex-wrap gap-2 overflow-hidden group-open:hidden sm:h-12 sm:justify-end">
-                        {list.map((p) => (
-                          <Plate key={p.slug} slug={p.slug} subject={p.subjectSlug} done={p.done} total={p.lessons.length} className="aspect-[4/3] h-9 sm:h-12" />
-                        ))}
-                      </span>
-                    </span>
-                    <CaretDownIcon size={20} aria-hidden="true" className="shrink-0 transition-transform duration-(--duration) ease-out group-open:rotate-180" />
-                  </summary>
-                  <ul className="mb-4 grid gap-1 sm:grid-cols-2 sm:gap-x-4">
-                    {list.map((p) => (
-                      <Item key={p.slug} p={p} note={p.enrolled ? `${p.done} of ${p.lessons.length} lessons` : `${p.lessons.length} lessons`} />
-                    ))}
-                  </ul>
-                </details>
-              ))}
-            </div>
-          </section>
+          <nav aria-label="Subjects" className="-mx-4 mt-12 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0">
+            {subjects.map(([subject, list]) => (
+              <a key={subject} href={`#${anchor(subject)}`} className="flex min-h-11 max-w-[calc(100vw-2rem)] shrink-0 items-center gap-2 rounded-full border-[1.5px] border-field px-4 text-small font-semibold hover:bg-surface-2">
+                {subject}
+                <span className="font-normal text-text-2 tabular-nums">{list.length}</span>
+              </a>
+            ))}
+          </nav>
+          {subjects.map(([subject, list]) => (
+            <section key={subject} id={anchor(subject)} aria-labelledby={`h-${anchor(subject)}`} className="mt-10 scroll-mt-6 border-t-2 border-text pt-4">
+              <h2 id={`h-${anchor(subject)}`} className="text-heading">
+                {subject}
+              </h2>
+              <ul className="-mx-2 mt-3 grid gap-1 sm:grid-cols-2 sm:gap-x-4">
+                {list.map((p) => (
+                  <Item key={p.slug} p={p} note={p.enrolled ? `${p.done} of ${p.lessons.length} lessons` : `${p.lessons.length} lessons`} />
+                ))}
+              </ul>
+            </section>
+          ))}
         </>
       )}
     </>

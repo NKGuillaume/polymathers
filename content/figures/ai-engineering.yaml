@@ -202,7 +202,7 @@ tool-using-agents:
     - [20, 35.8]
     t: 36%
     at: [19.4, 49]
-agent-permissions: {kind: sets, alt: 'Two overlapping circles: what the agent can do and what the job needs. Reading and adding dates lies in both. Deleting dates and seeing all calendars lies only in what it can do.', caption: 'An assistant that books meetings. The job never needs the yellow part, but a mistake or an attacker can use it.', a: It can do, b: Job needs, onlyA: 'delete,|see all|calendars', both: 'read,|add dates', onlyB: '', mark: onlyA}
+agent-permissions: {kind: sets, alt: 'Two overlapping circles: what the agent can do and what the job needs. Reading and adding dates lies in both. Deleting dates and seeing all calendars lies only in what it can do.', caption: 'An assistant that books meetings. The job never needs the highlighted part, but a mistake or an attacker can use it.', a: It can do, b: Job needs, onlyA: 'delete,|see all|calendars', both: 'read,|add dates', onlyB: '', mark: onlyA}
 when-to-fine-tune:
   kind: plot
   alt: A large square for the frozen weights W, with 1,000 rows and columns. Beside it a thin upright strip B and a thin flat strip A, each 8 wide and drawn a little too thick so that they can be seen.

@@ -117,6 +117,37 @@ exercises:
   - $2h$
   reference_answer: Expanding gives $x^2 + 2xh + h^2$. The $x^2$ cancels, and then one $h$ does.
   difficulty: 3
+- key: derivative-function-distinguish-1
+  concept: derivative-function
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: The graph of $f'$ has its lowest point at $x = 1$, and $f'(1) = 2$. What does the graph of $f$ do at $x
+    = 1$?
+  options:
+  - text: It has its lowest point there too
+    note: The lowest point belongs to $f'$. For $f$, the slope there is 2.
+  - text: It falls, but less steeply than nearby
+    note: For this, $f'(1)$ would have to be negative.
+  - text: It climbs, but less steeply than nearby
+    correct: true
+  reference_answer: Heights on the graph of $f'$ are slopes on the graph of $f$. The lowest height, 2, is the gentlest
+    slope, and it is still above 0.
+  difficulty: 4
+- key: derivative-function-transfer-1
+  concept: derivative-function
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: The error of a model is $E(w) = w^2$, so $E'(w) = 2w$. In each step a program replaces $w$ by $w - 0.1
+    \cdot E'(w)$. It starts at $w = 5$. What is $w$ after **two** steps?
+  answer: 3.2
+  tolerance: 0.001
+  reference_answer: $5 - 0.1 \cdot 10 = 4$, and then $4 - 0.1 \cdot 8 = 3.2$. The slope is worked out again at each
+    place, which is why the derivative as a *function* is needed. The steps get smaller as the valley gets flatter.
+  difficulty: 4
 ---
 
 ## Motivating Questions {#motivating-questions}
@@ -336,7 +367,9 @@ Figure 1.4.5. Axes for plotting $y = g(x)$ and, at right, the graph of $y = g'(x
 <!-- concept: derivative-function -->
 <!-- short -->
 
-You can find the slope of a curve at any point. Do it at *every* point, and the slopes make a new function, called $f'(x)$.
+Imagine walking over a hill with a meter that shows how steep the ground is. At every step you write the reading down. At the end you have a second graph: not the height of the hill, but its steepness at each place.
+
+The derivative does this for a curve. Find the slope at *every* point, and the slopes make a new function, called $f'(x)$.
 
 The rule is simple: **the height of $f'$ is the slope of $f$.**
 
@@ -344,4 +377,8 @@ The rule is simple: **the height of $f'$ is the slope of $f$.**
 - Where $f$ falls, $f'$ is negative.
 - Where $f$ is flat for a moment, $f'$ is zero.
 
-For $f(x) = x^2$ the derivative is $f'(x) = 2x$. At $x = 3$ the curve has slope 6. At $x = -1$ it has slope $-2$.
+**Example.** For $f(x) = x^2$ the derivative is $f'(x) = 2x$. Put in a place, and out comes the slope there:
+
+- At $x = -1$: $2 \times (-1) = -2$, so the curve is falling.
+- At $x = 0$: $2 \times 0 = 0$, the flat bottom.
+- At $x = 3$: $2 \times 3 = 6$, a steep climb.

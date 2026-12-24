@@ -278,7 +278,14 @@ A request may pass through these stations:
 3. **Model**, perhaps chosen by a **router**: small for easy requests, large for hard ones.
 4. **Output checks**: format, safety, support in the sources. If one fails, try again, or hand over to a person.
 
-**Monitoring** records inputs, outputs, versions, time, cost and failed checks.
+**Example.** A customer writes their card number and "I was charged twice, refund me."
+
+1. The input check replaces the card number with "[card]".
+2. The context step fetches the order, which shows two charges.
+3. The model drafts: "You will have your money back today."
+4. The output check finds no rule that promises a refund *today*. The draft goes to a person, who corrects it.
+
+Through **monitoring** you record inputs, outputs, versions, time, cost and failed checks.
 
 **Feedback** is *explicit* (a thumbs down) or *implicit* (the user rewrites the draft, asks again, gives up). Failures from real use become new cases in the evaluation set.
 

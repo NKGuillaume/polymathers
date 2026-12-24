@@ -1,6 +1,6 @@
 # Polymathers runbook
 
-Polymathers lives inside the shared **study-scheduler** Supabase project (`rrmhhjmjtwjvrbnosusq`), in schema `learn` only. It never touches `public`, `auth.users` triggers or study-scheduler's tables.
+Polymathers lives inside the shared **study-scheduler** Supabase project (`rrmhhjmjtwjvrbnosusq`), in the schemas `learn` and `awaken` only. It never touches `public`, `auth.users` triggers or study-scheduler's tables.
 
 ## Local gate (before any remote step)
 
@@ -13,15 +13,22 @@ npm run e2e                     # Playwright on :3100 against a production build
 npm run publish:content -- --target local --allow-draft   # restore the real lessons after e2e
 ```
 
-## Remote apply (owner approves each step)
+## Release, in this order (owner approves each step)
 
-1. **Read-only pre-check.** Find out where the `vector` extension lives: `select extnamespace::regnamespace from pg_extension where extname = 'vector';`. It must be absent or in `extensions`.
-2. **Apply `20261217000001_learn_schema.sql`** with Supabase MCP `apply_migration`, then run `get_advisors` (security). Expect no new findings for `learn`.
-3. **Apply `20261217000002_learn_functions.sql`** the same way, then run `get_advisors` (security and performance).
-4. **Expose `learn` to the Data API.** In the dashboard, go to Project Settings → Data API → Exposed schemas and add `learn`; keep `public` and `graphql_public`. Without it, every read fails with `Invalid schema: learn`. This is safe: anon has no grants on `learn`, authenticated reads go through RLS, and every function is service_role only.
-5. **Apply `20261222000001_adaptive_assessment.sql`** the same way, then run `get_advisors`. It must be in place before publishing content that has choice or number questions, and before deploying the app version that uses recall and review.
-6. **Apply `20261222000002_task_formats.sql`** the same way. It must be in place before publishing lessons that have tasks (blanks, fix, order, sort). Then deploy the app, then publish the lessons: an older app cannot show the new formats.
-7. **Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
+New code expects its database change. If the app goes live first, it fails for every learner.
+
+1. **Compare migrations.** List the files in `supabase/migrations` and the migrations applied online (Supabase MCP `list_migrations`). The online names have no date prefix from the file.
+2. **Apply each missing migration** with Supabase MCP `apply_migration`, one file at a time in file order. Then run `get_advisors` (security and performance) and expect no new findings for `learn` or `awaken`.
+3. **Release the app** by merging to `main`. Vercel deploys `main` to the live site; other branches make previews only.
+4. **Publish the lessons** (below). An older app cannot show new question formats, so lessons come last.
+
+**Never** run `supabase db push`, `supabase link`, or `db reset --linked`.
+
+On 2026-12-24 the first six migrations, up to `remove_tutor`, were applied online. `20261223000003_concept_ladder.sql` was not.
+
+## Exposed schemas
+
+In the Supabase dashboard, Project Settings, Data API, Exposed schemas: keep `public` and `graphql_public`, and have `learn`. Without `learn`, every read fails with `Invalid schema: learn`. Add `awaken` when Awaken's sign-in is built, because Awaken calls `awaken.mind_status`. This is safe for `learn`: anon has no grants, and signed-in reads go through RLS.
 
 ## Publish content
 
@@ -29,7 +36,7 @@ npm run publish:content -- --target local --allow-draft   # restore the real les
 npm run publish:content -- --target remote   # prints the plan; type yes to apply
 ```
 
-Only sources with an open licence are published. Text reaches OpenAI only when the source has `ai_allowed: true`.
+It reads the online keys from `.env.local`. Only sources with an open licence are published.
 
 ## Vercel environment
 
@@ -38,10 +45,8 @@ Only sources with an open licence are published. Text reaches OpenAI only when t
 | SUPABASE_URL, NEXT_PUBLIC_SUPABASE_URL | the project URL |
 | SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_ANON_KEY | the publishable key |
 | SUPABASE_SERVICE_ROLE_KEY | server only |
-| OPENAI_API_KEY | server only, with a spend limit set on the OpenAI side |
-| GRADER_MODEL | must be priced in `lib/ai/prices.ts` |
-| AI_GLOBAL_DAILY_CENTS | default 500 |
-| AI_GRADE_DAILY | per-user limit (default 60) |
+| OPENAI_API_KEY, GRADER_MODEL | server only. Kept for grading behavioral interview answers. No published question uses it yet, but `lib/env.ts` requires both |
+| AI_GLOBAL_DAILY_CENTS, AI_GRADE_DAILY | limits for AI grading: cents per day for everyone, and answers per day for each learner (defaults 500 and 60) |
 | TURNSTILE_SECRET_KEY, NEXT_PUBLIC_TURNSTILE_SITE_KEY | real Cloudflare keys |
 | SIGNUPS_OPEN | leave unset (open); set `false` only to stop new sign-ups in an emergency |
 | AI_FAKE | **never** set in preview or production |
@@ -50,25 +55,12 @@ Only sources with an open licence are published. Text reaches OpenAI only when t
 
 - Keep "Confirm email" ON and "Secure email change" ON.
 - Add the preview and production URLs plus `/auth/callback` to the redirect URLs.
-- Google OAuth: add the same callback.
+- Google sign-in, if the owner wants it: add the same callback.
 - Custom SMTP before real users arrive.
 
-## Grader eval (real key, a few cents)
+## Owner hand check, after a release
 
-```bash
-npx tsx evals/grader-injection.ts
-```
-
-Expect every score band met and both injection answers below 0.3.
-
-## Owner hand check (preview)
-
-- [ ] Sign in with Google
-- [ ] Sign in with email and password
-- [ ] Sign in with username and password
-- [ ] Sign out from the You tab
+- [ ] Sign up and sign in, in a browser and on a phone
+- [ ] Sign out from the You page
 - [ ] One lesson reads well, light and dark
-- [ ] One exercise is graded
-- [ ] Owner reviews the drafted exercises and the errata notes
-
-Result: _pending_
+- [ ] One lesson and its checkpoint can be finished

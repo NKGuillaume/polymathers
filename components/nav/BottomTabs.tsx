@@ -10,20 +10,19 @@ import { UserCircleIcon } from "@phosphor-icons/react/dist/ssr/UserCircle";
 import { Pending } from "@/components/ui/Pending";
 import { inLesson, isCurrent } from "./Sidebar";
 
-// Below 768px. "You" also links to the Library.
 const TABS = [
   { label: "Today", href: "/today", Icon: SunHorizonIcon },
   { label: "Pathways", href: "/pathways", Icon: PathIcon },
   { label: "Review", href: "/review", Icon: ClockCounterClockwiseIcon },
-  { label: "Map", href: "/concepts", Icon: TreeStructureIcon },
+  { label: "Graph", href: "/concepts", Icon: TreeStructureIcon },
   { label: "You", href: "/you", Icon: UserCircleIcon },
 ];
 
 export function BottomTabs() {
   const pathname = usePathname();
-  if (inLesson(pathname) || isCurrent(pathname, "/practice")) return null; // practice fills the phone and has its own way out
+  if (inLesson(pathname) || isCurrent(pathname, "/practice")) return null;
   return (
-    <nav aria-label="Main" className="sticky bottom-0 grid grid-cols-5 border-t border-line bg-ground px-1 pt-1 pb-6 md:hidden">
+    <nav aria-label="Main" className="shell sticky bottom-0 z-10 grid grid-cols-5 px-1 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))] md:hidden">
       {TABS.map(({ label, href, Icon }) => {
         const current = isCurrent(pathname, href);
         return (
@@ -33,8 +32,7 @@ export function BottomTabs() {
             aria-current={current ? "page" : undefined}
             className={`flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-ui text-label font-semibold ${current ? "text-text" : "text-text-2"}`}
           >
-            {/* the current tab's icon sits on a square yellow mark, edged in ink on the light ground */}
-            <span className={`grid size-7 place-items-center border-[1.5px] ${current ? "border-accent-edge bg-accent text-on-accent" : "border-transparent"}`}>
+            <span className={`grid h-7 w-12 place-items-center rounded-full ${current ? "bg-accent text-on-accent" : ""}`}>
               <Icon size={20} aria-hidden="true" />
             </span>
             {label}

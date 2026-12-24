@@ -1,7 +1,6 @@
 import { defineConfig } from "vitest/config";
 import path from "node:path";
 
-// Needs the local Supabase stack (Docker). Run with `npm run test:int`.
 export default defineConfig({
   resolve: {
     alias: {

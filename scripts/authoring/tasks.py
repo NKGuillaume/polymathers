@@ -1,11 +1,11 @@
-"""tasks/<x>.txt -> front matter (tasks) and short sections. tasks.py <repo> <tasks.txt> <subject> <pathway>; replaces every written (text) question."""
 import sys,re,glob,yaml,io,contextlib,itertools
 repo,src,subject,pathway=sys.argv[1:]
 T={};S={};cur=ex=None;short=None
+STAGES={'d':'distinguish','t':'transfer'}
 def new(h):
-    m=re.match(r'^(c|e(\d)) (blanks|fix|order|sort)( code)?$',h)
+    m=re.match(r'^(c|[edt](\d)) (blanks|fix|order|sort)( code)?$',h)
     if not m: return None
-    return {'kind':'check' if m[1]=='c' else 'end_check','d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{}}
+    return {'kind':'check' if m[1]=='c' else 'end_check','st':STAGES.get(m[1][0]),'d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{}}
 for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     if short is not None:
         if l=='$': S[cur]=short; short=None
@@ -25,14 +25,13 @@ for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     elif k=='=': ex['ref']=v
     else: raise SystemExit(f'{src}:{n}: {l}')
 def check(c,e):
-    """mistakes that came back: see AGENTS.md"""
     f=e['format']
     if f=='sort' and not 2<=len(e['g'])<=3: raise SystemExit(f'{c}: a sort task needs 2 or 3 groups, not {len(e["g"])}')
     for t in [e['prompt'],e.get('ref','')]+e['L']:
         if re.search(r'\bdecoys?\b',t,re.I): raise SystemExit(f'{c}: learners do not know the word "decoy": {t}')
     if f!='blanks' or not e['code']: return
     text='\n'.join(e['L']); right=re.findall(r'\{\{(.*?)\}\}',text); parts=re.split(r'\{\{.*?\}\}',text)
-    if 'print(' not in text or re.search(r'\b(while|open|input|requests|subprocess|os)\b',text): return  # only short programs that surely end
+    if 'print(' not in text or re.search(r'\b(while|open|input|requests|subprocess|os)\b',text): return
     def run(ws):
         src=''.join(p+w for p,w in zip(parts,list(ws)+['']))
         o=io.StringIO()
@@ -41,14 +40,14 @@ def check(c,e):
         except BaseException: return None
         return o.getvalue()
     want=run(right)
-    if not want: return  # not Python, or it prints nothing here
+    if not want: return
     for ws in itertools.islice(itertools.permutations(right+[x.strip() for x in e['dec']],len(right)),900):
         if list(ws)!=right and run(ws)==want: raise SystemExit(f'{c}: a second answer is also right: {ws} prints the same as {right}')
 def out(c,i,e):
     check(c,e)
-    chk=e['kind']=='check'; r=e['d']==1
+    chk=e['kind']=='check'; r=e['d']==1 and not e['st']
     o={'key':f"{c}-{'do' if chk else 'solve'}-{i}",'concept':c,'kind':e['kind']}
-    if not chk: o['stage']='recall' if r else 'apply'
+    if not chk: o['stage']=e['st'] or ('recall' if r else 'apply')
     o|={'dimension':'recall' if r else 'application','format':e['format'],'prompt':e['prompt']}
     if e['code']: o['code']=True
     f=e['format']

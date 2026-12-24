@@ -5,18 +5,17 @@ export type TaskFormat = (typeof TASK_FORMATS)[number];
 export const isTask = (format: string): format is TaskFormat => (TASK_FORMATS as readonly string[]).includes(format);
 
 export type Token = { key: string; text: string };
-/** What the learner may see of a task. `text` holds {{}} at each blank. */
-export type TaskData = { code: boolean; text?: string; lines?: string[]; bins?: string[]; bank: Token[] };
-/**
- * Every task's answer is one array: blanks, the token in each gap; fix, [line, token]; order, the tokens in order;
- * sort, the group of each token in bank order.
- */
+export type TaskData = { code: boolean; typed?: true; use?: number; text?: string; lines?: string[]; bins?: string[]; bank: Token[] };
 export type Solution = (string | number)[];
+export type Reply = { piece: string; at?: number; before?: string; note: string };
+export type Typed = { accept: string[][]; bank: Record<string, string> };
+
+export const plainCode = (s: string) =>
+  s.replace(/[\u2018\u2019\u201c\u201d"]/g, "'").replace(/[\u2212\u2013\u2014]/g, "-").trim().replace(/\s+/g, " ").replace(/ ?([^\w ]) ?/g, "$1");
 
 export const BLANK = /\{\{(.*?)\}\}/g;
 export const blanksIn = (text: string) => [...text.matchAll(BLANK)].map((m) => m[1]);
 
-/** The same shuffle for the same seed, so publishing twice changes nothing. */
 function shuffle(xs: string[], seed: string): string[] {
   const rank = (s: string) => {
     let h = 2166136261;
@@ -27,8 +26,16 @@ function shuffle(xs: string[], seed: string): string[] {
   return xs.toSorted((a, b) => rank(a) - rank(b));
 }
 
-/** Splits an authored task into what is shown and what stays on the server. Keys follow the shuffled order, so they give nothing away. */
-export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): { data: TaskData; solution: Solution } {
+type Dealt = { data: TaskData; solution: Solution };
+export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): Dealt & { replies?: Reply[]; typed?: Typed } {
+  const dealt = dealTask(e, seed);
+  const key = (text: string) => dealt.data.bank.find((t) => t.text === text)!.key;
+  const replies = e.replies.map((r): Reply => ({ piece: key(r.piece), ...(r.gap && { at: r.gap - 1 }), ...(r.before && { before: key(r.before) }), note: r.note }));
+  const typed = e.format === "blanks" && e.typed && { accept: blanksIn(e.text).map((w, i) => [w, ...(e.accept[i] ?? [])].map(plainCode)), bank: Object.fromEntries(dealt.data.bank.map((t) => [plainCode(t.text), t.key])) };
+  return { ...dealt, ...(replies.length && { replies }), ...(typed && { typed }) };
+}
+
+function dealTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): Dealt {
   const deal = (texts: string[]) => {
     const bank = shuffle(texts, seed).map((text, i) => ({ key: `t${i}`, text }));
     return { bank, key: (text: string) => bank.find((t) => t.text === text)!.key };
@@ -36,24 +43,23 @@ export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: strin
   if (e.format === "blanks") {
     const words = blanksIn(e.text);
     const { bank, key } = deal([...words, ...e.decoys]);
-    return { data: { code: e.code, text: e.text.replace(BLANK, "{{}}"), bank }, solution: words.map(key) };
+    return { data: { code: e.code, ...(e.typed && { typed: true as const }), text: e.text.replace(BLANK, "{{}}"), bank }, solution: words.map(key) };
   }
   if (e.format === "fix") {
     const { bank, key } = deal([e.fix, ...e.decoys]);
     return { data: { code: e.code, lines: e.lines, bank }, solution: [e.wrong, key(e.fix)] };
   }
   if (e.format === "order") {
-    let texts = shuffle(e.items, seed);
-    if (texts.every((t, i) => t === e.items[i])) texts = [...texts.slice(1), texts[0]];
+    let texts = shuffle([...e.items, ...e.decoys], seed);
+    if (texts.filter((t) => e.items.includes(t)).every((t, i) => t === e.items[i])) texts = [...texts.filter((t) => t !== e.items[0]), e.items[0]];
     const bank = texts.map((text, i) => ({ key: `t${i}`, text }));
-    return { data: { code: e.code, bank }, solution: e.items.map((x) => bank.find((t) => t.text === x)!.key) };
+    return { data: { code: e.code, ...(e.decoys.length && { use: e.items.length }), bank }, solution: e.items.map((x) => bank.find((t) => t.text === x)!.key) };
   }
   const bins = Object.keys(e.groups);
   const { bank } = deal(Object.values(e.groups).flat());
   return { data: { code: e.code, bins, bank }, solution: bank.map((t) => bins.findIndex((b) => e.groups[b].includes(t.text))) };
 }
 
-/** A learner's answer as an array of the right length, or null. */
 export function readAnswer(answer: string, length: number): Solution | null {
   try {
     const a: unknown = JSON.parse(answer);
@@ -63,10 +69,40 @@ export function readAnswer(answer: string, length: number): Solution | null {
   }
 }
 
-/** 1 when everything is right. Part marks stay below a pass: 3 of 4 in place is not "correct". */
 export function scoreTask(answer: string, solution: Solution): number {
   const a = readAnswer(answer, solution.length);
   if (!a) return 0;
   const right = a.filter((x, i) => x === solution[i]).length / solution.length;
   return right === 1 ? 1 : Math.min(right, 0.6);
+}
+
+export const TYPED = "=";
+export const HINTED_SCORE = 0.6;
+
+export function readTyped(answer: string, solution: Solution, typed: Typed): { answer: Solution; hinted: boolean } | null {
+  const a = readAnswer(answer, solution.length);
+  if (!a) return null;
+  const isTyped = (x: string | number): x is string => typeof x === "string" && x.startsWith(TYPED);
+  return {
+    hinted: !a.every(isTyped),
+    answer: a.map((x, i) => {
+      if (!isTyped(x)) return x;
+      const said = plainCode(x.slice(TYPED.length));
+      return typed.accept[i].includes(said) ? solution[i] : Object.hasOwn(typed.bank, said) ? typed.bank[said] : x;
+    }),
+  };
+}
+
+const NOTES_SHOWN = 2;
+
+export function repliesTo(format: TaskFormat, answer: Solution, solution: Solution, replies: Reply[], bank: { key: string }[] = []): string[] {
+  const fires = ({ piece, at, before }: Reply) => {
+    if (format === "sort") {
+      const i = bank.findIndex((t) => t.key === piece);
+      return i >= 0 && answer[i] !== solution[i];
+    }
+    if (before) return answer.includes(piece) && answer.includes(before) && answer.indexOf(piece) < answer.indexOf(before);
+    return at === undefined ? answer.some((x, i) => x === piece && x !== solution[i]) : answer[at] === piece && answer[at] !== solution[at];
+  };
+  return [...new Set(replies.filter(fires).map((r) => r.note))].slice(0, NOTES_SHOWN);
 }

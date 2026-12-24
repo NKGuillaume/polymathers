@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { questionView } from "@/components/assess/screens";
 import { Figure } from "@/components/lesson/Figure";
+import { Opened } from "@/components/lesson/Opened";
 import { Player, type Screen } from "@/components/lesson/Player";
 import { Prose } from "@/components/lesson/Prose";
 import type { Question } from "@/lib/assess/session";
 import { isShortPlainText, lessonSteps } from "@/lib/content/steps";
+import { around, findIdeas, termCards, termsIn, type Idea } from "@/lib/ideas";
 import { visibleLesson } from "@/lib/lesson";
 import { explanationLevel, type ConceptState } from "@/lib/pks/level";
 import { serverClient } from "@/lib/supabase/server";
@@ -13,6 +15,7 @@ import { serverClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Lesson · Polymathers" };
 
 type Concept = { slug: string; name: string; definition: string | null };
+type Linked = Concept & { id: string; needs: { prereq_id: string }[]; leads: { concept_id: string }[] };
 
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -31,12 +34,21 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     learn.from("lesson_progress").select("section_reached, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
     learn.from("exercises").select("slug, format, prompt, options, unit, concepts!inner(slug)").eq("lesson_id", lesson.id).eq("kind", "check").order("slug"),
     learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id),
-    learn.from("lesson_concepts").select("concepts!inner(slug, name, definition)").eq("lesson_id", lesson.id),
+    learn.from("lesson_concepts").select("concepts!inner(id, slug, name, definition, needs:concept_prereqs!concept_id(prereq_id), leads:concept_prereqs!prereq_id(concept_id))").eq("lesson_id", lesson.id),
     learn.from("attempts").select("exercises!inner(slug)").eq("user_id", user.id).eq("exercises.lesson_id", lesson.id),
   ]);
   for (const [what, r] of Object.entries({ enrolment: enrolRes, progress: progressRes, task: taskRes, mastery: stateRes, concept: conceptRes, attempt: attemptRes }))
     if (r.error) throw new Error(`${what} lookup failed: ${r.error.message}`);
-  if (!enrolRes.data) redirect(`/lesson/${slug}/read`); // tasks are saved, and only enrolled learners can save
+  if (!enrolRes.data) redirect(`/lesson/${slug}/read`);
+
+  const own = conceptRes.data!.map((c) => {
+    const { id, needs, leads } = c.concepts as unknown as Linked;
+    return { id, needs: needs.map((n) => n.prereq_id), leads: leads.map((l) => l.concept_id) };
+  });
+  const ideas = await findIdeas(supabase, termsIn(lesson.sections), [...new Set(own.flatMap((c) => [...c.needs, ...c.leads]))]);
+  const terms = termCards(ideas, lesson.slug);
+  const near = around(own, ideas, pathway.id);
+  const toNear = (i: Idea) => ({ name: i.name, href: `/lesson/${i.lesson!.slug}`, lesson: i.lesson!.title });
 
   const levels = Object.fromEntries(stateRes.data!.map((s) => [(s.concepts as unknown as Concept).slug, explanationLevel(s as unknown as ConceptState)]));
   const tasks = taskRes.data!.map((t) => ({ ...t, concept: (t.concepts as unknown as Concept).slug }));
@@ -44,9 +56,10 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (!steps.length) throw new Error("lesson has no steps");
   const screens = steps.map((s, i): Screen => {
     if (s.kind === "task") return { kind: "task", section: s.section, question: questionView(tasks.find((t) => t.slug === s.slug) as unknown as Question, user.id) };
-    const markdown = s.kind === "figure" ? s.lead : s.markdown;
+    const words = s.kind === "figure" ? s.lead : s.markdown;
+    const markdown = words ?? (s.kind === "figure" && s.figure.kind === "explore" ? s.figure.caption : undefined);
     const opensIdea = steps.findIndex((x) => x.section === s.section) === i;
-    return { kind: "card", section: s.section, title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} />, figure: s.kind === "figure" && <Figure figure={s.figure} captionBeside={!markdown} /> };
+    return { kind: "card", section: s.section, title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" && <Figure figure={s.figure} captionBeside={!words} /> };
   });
   const tried = new Set(attemptRes.data!.map((a) => (a.exercises as unknown as { slug: string }).slug));
   const firstUntried = steps.find((s) => s.kind === "task" && !tried.has(s.slug))?.section;
@@ -55,15 +68,18 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const concepts = conceptRes.data!.map((c) => c.concepts as unknown as Concept).sort((a, b) => place(a) - place(b));
 
   return (
-    <Player
-      slug={lesson.slug}
-      title={lesson.title}
-      backHref={`/pathways/${pathway.slug}`}
-      readHref={`/lesson/${lesson.slug}/read`}
-      screens={screens}
-      // an unfinished lesson opens at the idea the learner had reached
-      reached={progressRes.data?.completed_at ? undefined : reached}
-      ideas={concepts.map((c) => ({ section: lesson.sections[place(c)]?.key ?? "", name: c.name, definition: c.definition && <Prose markdown={c.definition} className="mt-1 text-ui text-text-2 [&>:last-child]:mb-0" /> }))}
-    />
+    <>
+      <Opened slug={lesson.slug} />
+      <Player
+        slug={lesson.slug}
+        title={lesson.title}
+        backHref={`/pathways/${pathway.slug}`}
+        readHref={`/lesson/${lesson.slug}/read`}
+        screens={screens}
+        reached={progressRes.data?.completed_at ? undefined : reached}
+        map={{ needs: near.needs.map(toNear), leads: near.leads.map(toNear) }}
+        ideas={concepts.map((c) => ({ section: lesson.sections[place(c)]?.key ?? "", name: c.name, definition: c.definition && <Prose markdown={c.definition} className="mt-1 text-ui text-text-2 [&>:last-child]:mb-0" /> }))}
+      />
+    </>
   );
 }

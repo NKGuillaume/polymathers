@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     return withCookies(fail((e as Error).message, 400));
   }
   const email = str(b.email).trim();
-  if (/@invalid\.invalid$/i.test(email)) return withCookies(fail(CANT_CREATE, 400)); // sentinel domain used for unknown-user sign-ins
+  if (/@invalid\.invalid$/i.test(email)) return withCookies(fail(CANT_CREATE, 400));
 
   const t0 = Date.now();
   const { data, error } = await supabase.auth.signUp({
@@ -35,9 +35,6 @@ export async function POST(req: NextRequest) {
     if (isRateLimited(error)) return withCookies(fail(RATE_LIMITED, 429));
     return withCookies(fail(error.code === "weak_password" ? error.message : CANT_CREATE, 400));
   }
-  // An existing address comes back either as a fake user with no identities, or (unconfirmed account) as the REAL
-  // existing user, possibly another app's. Not created by this request: touch nothing, forward no cookies.
-  // fail closed: an unparseable created_at (NaN) is "not ours"
   if (!data.user || data.user.identities?.length === 0 || !(Date.parse(data.user.created_at) >= t0 - SIGN_UP_FRESH_MS)) return fail(CANT_CREATE, 400);
 
   const admin = adminClient();
@@ -47,10 +44,9 @@ export async function POST(req: NextRequest) {
     .insert({ user_id: data.user.id, username, verified_human: true });
   if (perr) {
     const nameTaken = perr.code === "23505" && perr.message.includes("profiles_username_lower");
-    if (!nameTaken) return perr.code === "23505" ? fail(CANT_CREATE, 400) : fail("Couldn't create that account. Try again.", 500); // orphan auth user is fine: /welcome creates the profile later
-    // delete only if this user has no profile (a double-click must not delete the account its first click created)
+    if (!nameTaken) return perr.code === "23505" ? fail(CANT_CREATE, 400) : fail("Couldn't create that account. Try again.", 500);
     const { data: row, error: serr } = await admin.schema("learn").from("profiles").select("user_id").eq("user_id", data.user.id).maybeSingle();
-    if (serr) return fail("Couldn't create that account. Try again.", 500); // fail closed: can't prove the user is ours to delete
+    if (serr) return fail("Couldn't create that account. Try again.", 500);
     if (row) return fail(CANT_CREATE, 400);
     const { error: derr } = await admin.auth.admin.deleteUser(data.user.id);
     if (derr) console.error("sign-up rollback failed for user", data.user.id);

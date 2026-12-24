@@ -4,6 +4,6 @@ Polymathers and Awaken's account data live in the existing `study-scheduler` Sup
 
 ## Consequences
 
-- Auth is shared project-wide: CAPTCHA, email confirmation, SMTP, redirect URLs and the user pool apply to study-scheduler too. Public sign-up therefore stays closed until study-scheduler gets an owner-only allowlist (engineering review R8).
+- Auth is shared project-wide: CAPTCHA, email confirmation, SMTP, redirect URLs and the user pool apply to study-scheduler too. The first plan kept public sign-up closed until study-scheduler had an owner-only allowlist. On 2026-12-19 the owner opened sign-up without waiting for it, protected by Turnstile and usage limits. Whether study-scheduler has the allowlist is not recorded here: check, because any account made in Polymathers can also sign in there.
 - No triggers on `auth.users` may write into `public`. Account deletion removes `learn` and `awaken` rows, and deletes the auth user only when no `public` rows reference it.
-- Free-plan limits (500 MB) are shared, so embeddings stay small.
+- Free-plan limits (500 MB) are shared.

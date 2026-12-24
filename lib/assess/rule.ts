@@ -1,11 +1,12 @@
 import type { GradeView } from "@/lib/ai/provider";
-import { isTask, scoreTask, type Solution } from "@/lib/content/task";
+import { HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreTask, type Reply, type Solution, type Typed } from "@/lib/content/task";
 
-export const SKIP = "I don't know yet"; // saved as the answer when the learner asks to be shown
+export const SKIP = "I don't know yet";
 
-export type AnswerKey = { correct?: string; notes?: Record<string, string>; value?: number; tolerance?: number; solution?: Solution };
+export type AnswerKey = { correct?: string; notes?: Record<string, string>; value?: number; tolerance?: number; solution?: Solution; replies?: Reply[]; typed?: Typed };
 
-/** A typed number: -3.5, 1/2, 1,200 or .25, with an optional unicode minus. Null when it isn't one. */
+const WITH_BANK = "Right, with the word bank. It will come back, so you can type it yourself.";
+
 export function parseNumber(raw: string): number | null {
   const s = raw.trim().replace(/[\u2212\u2013]/g, "-").replace(/\s*\/\s*/, "/").replace(/^\+/, "");
   const plain = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s) ? s.replace(/,/g, "") : s;
@@ -15,7 +16,6 @@ export function parseNumber(raw: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-/** Grades without AI, or null when the question needs the rubric. */
 export function gradeByRule(format: string, answer: string, key: AnswerKey | null, explanation: string): { score: number; grade: GradeView } | null {
   const result = (right: boolean, note = "", score = right ? 1 : 0) => ({
     score,
@@ -24,13 +24,28 @@ export function gradeByRule(format: string, answer: string, key: AnswerKey | nul
   if (answer === SKIP) return result(false);
   if (format === "choice" && key?.correct) return result(answer === key.correct, key.notes?.[answer]);
   if (isTask(format) && key?.solution) {
-    const score = scoreTask(answer, key.solution);
-    return result(score === 1, "", score);
+    const { solution, typed, replies = [] } = key;
+    const read = typed && readTyped(answer, solution, typed);
+    const given = typed ? (read?.answer ?? null) : readAnswer(answer, solution.length);
+    const score = given ? scoreTask(JSON.stringify(given), solution) : 0;
+    if (score === 1) return read?.hinted ? result(false, WITH_BANK, HINTED_SCORE) : result(true);
+    const slots = solution.map((_, i) => ({ key: `t${i}` }));
+    return result(false, given ? repliesTo(format, given, solution, replies, slots).join("\n\n") : "", score);
   }
   if (format === "numeric" && key?.value !== undefined) {
     const n = parseNumber(answer);
-    // the epsilon keeps 0.1 + 0.2 style noise from failing an exact answer
     return result(n !== null && Math.abs(n - key.value) <= (key.tolerance ?? 0) + 1e-9);
   }
   return null;
+}
+
+export const FREE_TRIES = 2;
+
+export function typedMiss(answer: string, key: AnswerKey | null, tries: number): { wrong: number[]; note: string; bank: boolean } | null {
+  if (!key?.typed || !key.solution || answer === SKIP || !Number.isInteger(tries) || tries < 0 || tries >= FREE_TRIES) return null;
+  const { solution, typed, replies = [] } = key;
+  const read = readTyped(answer, solution, typed);
+  if (!read || read.hinted) return null;
+  const wrong = read.answer.flatMap((x, i) => (x === solution[i] ? [] : [i]));
+  return wrong.length ? { wrong, note: repliesTo("blanks", read.answer, solution, replies).join("\n\n"), bank: tries + 1 === FREE_TRIES } : null;
 }

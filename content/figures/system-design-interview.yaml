@@ -487,7 +487,7 @@ working-set-size:
 consistent-hashing:
   kind: plot
   alt: A ring with positions 0 to 99 and servers at 10, 40 and 75. A new server at 60 takes over the arc from 41 to 60, which belonged to server 75. All other arcs keep their owner.
-  caption: 'Only the keys on the yellow arc, 41 to 60, move: from server 75 to the new one. A key at 52 is among them, a key at 80 is not.'
+  caption: 'Only the keys on the highlighted arc, 41 to 60, move: from server 75 to the new one. A key at 52 is among them, a key at 80 is not.'
   axes: false
   equal: true
   x: [-1.95, 1.95]

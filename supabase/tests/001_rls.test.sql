@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(25);
+select plan(27);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -8,7 +8,6 @@ insert into auth.users (id, instance_id, email) values
 insert into learn.profiles (user_id, username) values
   ('00000000-0000-0000-0000-00000000000a', 'pgtap_ada'),
   ('00000000-0000-0000-0000-00000000000b', 'pgtap_bob');
--- pgtap- slugs and pgtap_ usernames: e2e and published content live in the same local DB
 insert into learn.subjects (id, slug, name) values ('00000000-0000-0000-0000-0000000000a1', 'pgtap-s', 'S');
 insert into learn.pathways (id, subject_id, slug, title) values ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', 'pgtap-p', 'P');
 insert into learn.pathways (id, subject_id, slug, kind, title, owner_id) values
@@ -24,6 +23,9 @@ insert into learn.lesson_progress (user_id, lesson_id) values
 insert into learn.assessments (user_id, lesson_id, concepts) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000c1', array[gen_random_uuid()]),
   ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000c1', array[gen_random_uuid()]);
+insert into learn.practice_answers (user_id, exercise_id, score, helped) values
+  ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 0, false),
+  ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-0000000000d1', 1, false);
 
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
@@ -41,6 +43,8 @@ select is((select count(*) from (select prompt from learn.exercises where slug l
 select throws_ok($$select answer_key from learn.exercises$$, '42501', null, 'the right answer is server-only');
 select lives_ok($$select format, stage, options, unit from learn.exercises$$, 'the question itself is readable');
 select is((select count(*) from learn.assessments), 1::bigint, 'only own assessments visible');
+select is((select count(*) from learn.practice_answers), 1::bigint, 'only own practice answers visible');
+select throws_ok($$insert into learn.practice_answers (user_id, exercise_id, score, helped) values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', 1, false)$$, '42501', null, 'client cannot write practice answers');
 select throws_ok($$update learn.assessments set finished_at = now()$$, '42501', null, 'client cannot finish an assessment');
 select throws_ok($$update learn.profiles set timezone = 'Europe/Paris'$$, '42501', null, 'client cannot update timezone');
 select is((select count(*) from learn.pathways where owner_id = '00000000-0000-0000-0000-00000000000a'), 1::bigint, 'owner sees own pathway');
@@ -55,7 +59,6 @@ select is((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
 select throws_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('pgtap-x1','X','cc-by-nd',true)$$, '23514');
 select lives_ok($$insert into learn.sources (slug, title, license, ai_allowed) values ('pgtap-x2','X','cc-by-nc-sa',true)$$);
 select throws_ok($$update learn.profiles set username = 'PGTAP_ADA' where user_id = '00000000-0000-0000-0000-00000000000b'$$, '23505');
--- performance advisor checks: auth.uid() evaluated once per query, and every foreign key has a covering index
 select is((select count(*) from pg_policies where schemaname = 'learn'
             and regexp_replace(qual, 'select auth\.uid\(\)', '', 'gi') ~ 'auth\.uid\(\)'), 0::bigint, 'RLS policies wrap auth.uid() in a select');
 select is((select count(*) from pg_constraint c join pg_namespace n on n.oid = c.connamespace

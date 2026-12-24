@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { pick, unspoiled, type PracticeItem } from "@/lib/practice";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { drawPractice, pick, unspoiled, type PracticeItem } from "@/lib/practice";
 
-const item = (slug: string, concept_id: string) => ({ slug, concept_id });
+const item = (slug: string, concept_id: string) => ({ id: slug, slug, concept_id });
 const pool = ["a1", "a2", "a3", "a4", "b1", "b2", "c1"].map((s) => item(s, s[0]));
 
 describe("practice picker", () => {
@@ -14,12 +15,12 @@ describe("practice picker", () => {
         got.push(...batch.picked.map((q) => q.slug));
       }
       for (const round of [got.slice(0, 7), got.slice(7, 14), got.slice(14, 21)]) expect(new Set(round).size).toBe(7);
-      expect(got[7]).not.toBe(got[6]); // not the same question on both sides of the reshuffle
+      expect(got[7]).not.toBe(got[6]);
     }
   });
   it("never asks one concept twice in a row in a round where that can be avoided", () => {
     for (let run = 0; run < 200; run++) {
-      const got = pick(pool, [], 7).picked.map((q) => q.concept_id); // 4 of 7 are "a": only a?a?a?a works
+      const got = pick(pool, [], 7).picked.map((q) => q.concept_id);
       for (let i = 1; i < got.length; i++) expect(got[i]).not.toBe(got[i - 1]);
     }
   });
@@ -34,5 +35,39 @@ describe("practice picker", () => {
     expect(unspoiled(q("check", null))).toBe(true);
     expect(unspoiled(q("end_check", null))).toBe(false);
     expect(unspoiled(q("end_check", "2026-12-01T00:00:00Z"))).toBe(true);
+  });
+  const many = ["w", "x", "a", "b", "c", "d", "e", "f"].flatMap((c) => Array.from({ length: 8 }, (_, i) => item(`${c}${i}`, c)));
+  const of = (concepts: string) => new Set(many.filter((q) => concepts.includes(q.concept_id)).map((q) => q.id));
+  const kinds = (weak: Set<string>, due: Set<string>) => pick(many, [], 10, { weak, due }).picked.map((q) => (weak.has(q.id) ? "weak" : due.has(q.id) ? "due" : "any"));
+  it("gives five questions in ten to weak ideas and three to due reviews, evenly spread", () => {
+    for (let run = 0; run < 200; run++) {
+      expect(kinds(of("wx"), of("abc"))).toEqual(["due", "weak", "any", "weak", "due", "weak", "any", "weak", "due", "weak"]);
+      expect(kinds(of("wx"), of(""))).toEqual(["any", "weak", "any", "weak", "any", "weak", "any", "weak", "any", "weak"]);
+    }
+  });
+  it("asks for each due review once in a batch, and gives reviews the turns that weak ideas leave free", () => {
+    for (let run = 0; run < 200; run++) {
+      const due = pick(many, [], 10, { weak: of(""), due: of("abcd") }).picked.filter((q) => "abcd".includes(q.concept_id));
+      expect(due.map((q) => q.concept_id).sort()).toEqual(["a", "b", "c", "d"]);
+    }
+  });
+  it("fills in with other questions when weak ones run out, and with weak ones when there is nothing else", () => {
+    const none = new Set<string>();
+    const got = pick(pool, [], 7, { weak: new Set(["c1"]), due: none }).picked.map((q) => q.slug);
+    expect(got[1]).toBe("c1");
+    expect(new Set(got).size).toBe(7);
+    expect(new Set(pick(pool, [], 7, { weak: new Set(pool.map((q) => q.id)), due: none }).picked).size).toBe(7);
+  });
+  it("reaches questions past the database's 1000-row page", async () => {
+    const rows = Array.from({ length: 1298 }, (_, i) => ({ ...item(`q${i}`, `c${i % 50}`), kind: "check", lessons: { slug: "l", title: "L", lesson_progress: [{ completed_at: null }] } }));
+    const query = (found: typeof rows) => ({
+      select: () => query(found), eq: () => query(found), order: () => query(found), not: () => query(found), lt: () => query(found), lte: () => query(found), maybeSingle: () => query(found.slice(0, 1)), overrideTypes: () => query(found),
+      in: (col: string, values: string[]) => query(col === "slug" ? found.filter((r) => values.includes(r.slug)) : found),
+      range: (from: number, to: number) => query(found.slice(from, to + 1)),
+      then: (done: (r: unknown) => unknown) => Promise.resolve({ data: found.slice(0, 1000), error: null }).then(done),
+    });
+    const db = { schema: () => ({ from: (table: string) => query(table === "exercises" ? rows : []) }) } as unknown as SupabaseClient;
+    const { questions } = await drawPractice(db, "u", rows.slice(0, 1000).map((r) => r.slug), 298);
+    expect(new Set(questions.map((q) => q.slug))).toEqual(new Set(rows.slice(1000).map((r) => r.slug)));
   });
 });

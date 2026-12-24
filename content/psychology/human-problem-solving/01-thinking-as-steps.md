@@ -214,7 +214,7 @@ exercises:
   difficulty: 2
 ---
 
-## How did you get there? {#information-processing-view}
+## How you got there {#information-processing-view}
 <!-- locator: Idea 1 -->
 <!-- concept: information-processing-view -->
 <!-- level: beginner -->

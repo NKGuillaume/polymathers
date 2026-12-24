@@ -6,7 +6,6 @@ import { serverEnv } from "@/lib/env";
 import { buildGradePrompt, GRADE_MAX_OUTPUT_TOKENS } from "./grader";
 import type { AiProvider, GradeInput, GradeView, Usage } from "./provider";
 
-// built per request: a criterion name outside the rubric would silently score 0
 const gradeSchema = (names: string[]) =>
   z.object({
     criteria: z.array(z.object({ criterion: z.enum(names as [string, ...string[]]), score: z.number(), comment: z.string() })),

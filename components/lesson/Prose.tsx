@@ -3,20 +3,21 @@ import Markdown, { type Components } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { Term } from "./Term";
 
-// Lesson markdown is a trust boundary: raw HTML is dropped (skipHtml, no rehype-raw) and only http(s) URLs survive.
 export const safeUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : null);
+export type Terms = Record<string, { name: string; definition: string | null; href?: string; lesson?: string }>;
+const termOf = (url: string | undefined, terms: Terms) => {
+  const slug = /^concept:([a-z0-9-]+)$/.exec(url ?? "")?.[1];
+  return slug && Object.hasOwn(terms, slug) && terms[slug].definition ? terms[slug] : null;
+};
 
-// react-markdown passes its hast node as a prop; it must not reach the DOM
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const dom = <T extends { node?: unknown }>({ node, ...props }: T) => props;
 
-// the book writes \mbox{...}, which KaTeX 0.19 renders as an error; it means \text{...}
-// errors in the text colour (DESIGN: never red); maxSize caps model-written \rule and sizes at 20em
 const KATEX = { output: "htmlAndMathml", macros: { "\\mbox": "\\text{#1}" }, errorColor: "currentColor", maxSize: 20 } as const;
 
 const components: Components = {
-  // display maths scrolls sideways inside its own focusable region, never the page
   span: (p) => {
     const { className, ...props } = dom(p);
     return className?.split(" ").includes("katex-display") ? (
@@ -32,28 +33,34 @@ const components: Components = {
       <table {...dom(p)} />
     </div>
   ),
-  // figures stay hotlinked from the source; a missing figure falls back to its alt text
+  pre: (p) => <pre tabIndex={0} {...dom(p)} />,
   img: ({ src, alt }) =>
     typeof src === "string" && src ? (
-      // eslint-disable-next-line @next/next/no-img-element -- remote book figures of unknown size, not next/image
+      // eslint-disable-next-line @next/next/no-img-element
       <img src={src} alt={alt ?? ""} loading="lazy" />
     ) : (
       <>{alt}</>
     ),
 };
 
-/** Lesson-safe markdown with maths: the reading and exercise prompts. */
-export function Prose({ markdown, className = "", images = true }: { markdown: string; className?: string; images?: boolean }) {
+export function Prose({ markdown, className = "", images = true, terms = {} }: { markdown: string; className?: string; images?: boolean; terms?: Terms }) {
   return (
     <div className={`reading ${className}`}>
       <Markdown
         skipHtml
-        // model-written markdown gets no images: a remote image URL would load (and could carry data) without a click
         disallowedElements={images ? undefined : ["img"]}
-        urlTransform={safeUrl}
+        urlTransform={(url, key) => (key === "href" && termOf(url, terms) ? url : safeUrl(url))}
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[[rehypeKatex, KATEX]]}
-        components={components}
+        components={{
+          ...components,
+          a: (p) => {
+            const { href, children, ...props } = dom(p);
+            const term = termOf(href, terms);
+            if (term) return <Term name={term.name} definition={<Inline markdown={term.definition!} />} href={term.href} lesson={term.lesson}>{children}</Term>;
+            return href ? <a href={href} {...props}>{children}</a> : <>{children}</>;
+          },
+        }}
       >
         {markdown}
       </Markdown>
@@ -61,14 +68,12 @@ export function Prose({ markdown, className = "", images = true }: { markdown: s
   );
 }
 
-// a label is one line, whatever it starts with: "+ 3", "18. May" and "# 5" stay text
 const LINE_ONLY = { disable: { null: ["blockQuote", "codeFenced", "codeIndented", "definition", "headingAtx", "htmlFlow", "list", "setextUnderline", "thematicBreak"] } };
 function oneLine(this: { data: () => unknown }) {
   const data = this.data() as { micromarkExtensions?: unknown[] };
   (data.micromarkExtensions ??= []).push(LINE_ONLY);
 }
 
-/** A short label on one line: a token, an option in a task, a line of an argument. */
 export function Inline({ markdown }: { markdown: string }) {
   return (
     <span className="reading [font-size:inherit] [line-height:inherit] [overflow-wrap:inherit]">

@@ -16,10 +16,8 @@ export default async function PathwaysPage() {
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
 
-  // RLS: curated or own pathways, published lessons, own enrolments and progress
   const [pathways, lessons, enrolments, progress] = await Promise.all([
     learn.from("pathways").select("id, slug, title, subjects(slug, name)").order("title"),
-    // shortcut: reads every published lesson to count and search them; use a search index when the catalog grows past a few hundred
     learn.from("lessons").select("id, title, pathway_id").eq("status", "published").order("position"),
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id),
     learn.from("lesson_progress").select("lesson_id").eq("user_id", user.id).not("completed_at", "is", null),
@@ -42,9 +40,9 @@ export default async function PathwaysPage() {
         enrolled: enrolled.has(p.id),
       };
     })
-    .filter((p) => p.lessons.length > 0); // a pathway with no published lessons has nothing to study
+    .filter((p) => p.lessons.length > 0);
   const going = rows.filter((p) => p.enrolled && p.done < p.lessons.length).sort((a, b) => b.done - a.done);
-  const first = going.length ? going.slice(0, 3) : starts(rows); // a few; the rest are under their subject
+  const first = going.length ? going.slice(0, 3) : starts(rows);
 
   const begin = (
     <section aria-labelledby="first" className="mt-12">
@@ -58,7 +56,7 @@ export default async function PathwaysPage() {
               <Plate slug={p.slug} subject={p.subjectSlug} done={p.done} total={p.lessons.length} className="aspect-[4/3] w-28 shrink-0 sm:w-full" />
               <span className="block min-w-0 sm:mt-3">
                 <span className="block text-title">{p.title}</span>
-                <span className="mt-1 block text-small text-text-2 tabular-nums">{going.length ? `${p.subject}, ${p.done} of ${p.lessons.length} lessons` : (STARTS[p.slug] ?? p.subject)}</span>
+                <span className="mt-1 block text-small text-text-2">{going.length ? `${p.subject}, ${p.done} of ${p.lessons.length} lessons` : (STARTS[p.slug] ?? p.subject)}</span>
               </span>
             </RowLink>
           </li>

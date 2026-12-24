@@ -200,9 +200,74 @@ exercises:
   - 'Count the vectors you kept: the dimension is 2'
   reference_answer: Keep a vector only if the kept ones cannot build it.
   difficulty: 2
+- key: linear-independence-distinguish-1
+  concept: linear-independence
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Are these three vectors in space independent?
+  groups:
+    Independent:
+    - $(1, 0, 0)$, $(1, 1, 0)$, $(1, 1, 1)$
+    - $(2, 0, 0)$, $(0, 3, 0)$, $(0, 0, 5)$
+    Dependent:
+    - $(1, 0, 0)$, $(0, 1, 0)$, $(1, 1, 0)$
+    - $(1, 2, 3)$, $(2, 4, 6)$, $(0, 0, 1)$
+  reference_answer: In the first set, each vector uses a place that the ones before it leave empty. In the third,
+    the last is the sum of the others. In the fourth, the second is twice the first.
+  difficulty: 3
+- key: linear-independence-transfer-1
+  concept: linear-independence
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A shop''s table has five columns: net price, tax, total price, weight in grams and weight in kilograms.
+    The total is always net price plus tax. What is the smallest number of columns from which you can rebuild the
+    whole table?'
+  answer: 3
+  tolerance: 0
+  unit: columns
+  reference_answer: The total depends on two others, and kilograms are grams divided by 1,000. So two columns are
+    spare, for example the total and the kilograms. Spare columns waste space, can contradict each other and confuse
+    some statistical methods.
+  difficulty: 3
+- key: basis-and-dimension-distinguish-1
+  concept: basis-and-dimension
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What is the dimension of each set?
+  groups:
+    '1':
+    - All multiples of $(1, 2, 3)$
+    '2':
+    - All $(x, y, 0)$
+    - All $(x, y, z)$ with $x + y + z = 0$
+    '3':
+    - All $(x, y, z)$
+  reference_answer: Count what you may choose freely. In the third set, you may choose $x$ and $y$, and then $z
+    = -x - y$ is fixed. Each vector has three numbers, but this is not the dimension.
+  difficulty: 3
+- key: basis-and-dimension-transfer-1
+  concept: basis-and-dimension
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A program stores a small grey picture as a list of numbers, one for each point. The picture is 28 points
+    wide and 28 points high, and any brightness is allowed. What is the dimension of the space of all such pictures?
+  answer: 784
+  tolerance: 0
+  reference_answer: Each of the $28 \cdot 28 = 784$ points can be chosen freely. A single picture is one vector
+    in this space. Pictures of handwritten digits fill only a tiny part of it, and this is what lets a program learn
+    to recognise them.
+  difficulty: 3
 ---
 
-## Does this one bring anything new? {#linear-independence}
+## An arrow that adds nothing new {#linear-independence}
 <!-- locator: Idea 1 -->
 <!-- concept: linear-independence -->
 <!-- level: beginner -->

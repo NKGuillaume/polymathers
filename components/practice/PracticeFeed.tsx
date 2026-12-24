@@ -9,17 +9,15 @@ import { QuestionForm } from "@/components/assess/QuestionForm";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import { PASS } from "@/lib/assess/engine";
 
-// each screen fills the feed and stops a swipe; one taller than the feed scrolls inside its own stop
 const SCREEN = "mx-auto flex min-h-full w-full max-w-[720px] snap-start snap-always flex-col px-4 outline-none md:px-6";
 
-/** One question per screen, for as long as the learner likes. shortcut: every card stays in the page; drop old ones if long runs get slow. */
 export function PracticeFeed({ start }: { start: PracticeBatch }) {
   const [cards, setCards] = useState(start.cards);
   const [tail, setTail] = useState<"idle" | "loading" | "failed">("idle");
   const [count, setCount] = useState({ answered: 0, right: 0 });
   const seen = useRef(start.seen);
   const loading = useRef(false);
-  const wanted = useRef<number | null>(null); // the card the learner asked for before it had arrived
+  const wanted = useRef<number | null>(null);
   const feed = useRef<HTMLDivElement>(null);
 
   const more = async () => {
@@ -39,7 +37,7 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
   };
   const go = (i: number) => {
     const el = feed.current?.children[i] as HTMLElement | undefined;
-    el?.scrollIntoView(); // smooth by the feed's own CSS, which reduced motion turns off
+    el?.scrollIntoView();
     el?.focus({ preventScroll: true });
   };
   useEffect(() => {
@@ -47,24 +45,23 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
     go(wanted.current);
     wanted.current = null;
   }, [cards]);
-  // Snapping pulls a notch or two of a mouse wheel straight back, so at a card's edge the wheel turns the page itself.
   const empty = cards.length === 0;
   useEffect(() => {
     const f = feed.current;
     if (!f) return;
     let last = 0;
     const wheel = (e: WheelEvent) => {
-      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // zoom, or sideways in a wide formula
-      const sameSpin = e.timeStamp - last < 150; // one spin or trackpad glide moves one card
+      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const sameSpin = e.timeStamp - last < 150;
       last = e.timeStamp;
       const all = [...f.children] as HTMLElement[];
       const i = all.findLastIndex((c) => c.offsetTop <= f.scrollTop + 1);
       const inside = e.deltaY > 0 ? f.scrollTop + f.clientHeight < all[i].offsetTop + all[i].offsetHeight - 1 : f.scrollTop > all[i].offsetTop + 1;
-      if (inside) return; // a tall card scrolls to its end first
+      if (inside) return;
       e.preventDefault();
       if (!sameSpin) all[i + Math.sign(e.deltaY)]?.scrollIntoView();
     };
-    f.addEventListener("wheel", wheel, { passive: false }); // React's onWheel can't prevent the scroll
+    f.addEventListener("wheel", wheel, { passive: false });
     return () => f.removeEventListener("wheel", wheel);
   }, [empty]);
 
@@ -80,7 +77,7 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
                   <span className="tabular-nums">{count.answered}</span> answered, <span className="tabular-nums">{count.right}</span> right
                 </>
               ) : (
-                "Just practice. Nothing here is saved."
+                "Ideas you miss and reviews that are due come up more often."
               )}
             </p>
           </div>
@@ -117,11 +114,12 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
                 <Link href={`/lesson/${c.lesson.slug}/read`} className="inline-flex min-h-11 items-center font-semibold underline">
                   {c.lesson.title}
                 </Link>
+                {c.why && <span className="block">{c.why === "weak" ? "You missed this idea before." : "Due for review."}</span>}
               </p>
               <QuestionForm
                 question={c.question}
-                submit={async (answer) => {
-                  const r = await answerPractice(c.question.slug, answer);
+                submit={async (answer, tries) => {
+                  const r = await answerPractice(c.question.slug, answer, tries);
                   if (r.status === "ok") setCount((n) => ({ answered: n.answered + 1, right: n.right + ((r.feedback.score ?? 0) >= PASS ? 1 : 0) }));
                   return r;
                 }}

@@ -251,7 +251,7 @@ exercises:
   difficulty: 3
 ---
 
-## What sort of person? {#virtue-ethics}
+## The sort of person you are {#virtue-ethics}
 <!-- locator: Idea 1 -->
 <!-- concept: virtue-ethics -->
 <!-- level: beginner -->

@@ -216,6 +216,73 @@ exercises:
   - twice
   reference_answer: Odd positions give the positive integers, and even positions give the others.
   difficulty: 2
+- key: divisibility-distinguish-1
+  concept: divisibility
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You know that 6 divides $n$. What follows?
+  groups:
+    Must be true:
+    - 3 divides $n$
+    - 6 divides $5n$
+    - 12 divides $2n$
+    May be false:
+    - 12 divides $n$
+    - 4 divides $n$
+  reference_answer: Write $n = 6k$. Then $n = 3(2k)$, $5n = 6(5k)$ and $2n = 12k$. But $n = 6$ is not divisible
+    by 4 or by 12.
+  difficulty: 3
+- key: divisibility-transfer-1
+  concept: divisibility
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A computer makes a backup every 12 hours and looks for updates every 18 hours. Both have just started
+    at the same moment. After how many hours do they start together again?
+  answer: 36
+  tolerance: 0
+  unit: hours
+  reference_answer: The number must be divisible by 12 and by 18. As $12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$,
+    it needs $2^2 \cdot 3^2 = 36$. Multiplying 12 by 18 also gives such a moment, but not the first one.
+  difficulty: 3
+- key: countable-sets-distinguish-1
+  concept: countable-sets
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of these infinite sets can be put in a list?
+  groups:
+    Countable:
+    - All texts of finite length
+    - All pairs of whole numbers
+    Uncountable:
+    - All endless rows of 0 and 1
+    - All points on a line
+  reference_answer: 'List the texts by length, and within one length by the alphabet. For the endless rows, Cantor''s
+    trick works: change the $n$th sign of the $n$th row.'
+  difficulty: 4
+- key: countable-sets-transfer-1
+  concept: countable-sets
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'Each program is a text of finite length. Each set of whole numbers gives a yes or no question: is $n$
+    in the set? What follows for the questions that programs can answer?'
+  options:
+  - text: Each question has a program, as both are infinite
+    note: Two infinite sets need not have the same size.
+  - text: There are more programs than questions
+    note: It is the other way round. Which of the two can be put in a list?
+  - text: Some questions are answered by no program
+    correct: true
+  reference_answer: The programs can be put in a list, and the sets of whole numbers cannot. So there are too few
+    programs. You have just shown, without looking at any computer, that computers have limits.
+  difficulty: 5
 ---
 
 ## Numbers taken apart {#divisibility}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blocking, evidence, nextItem, outcome, type Answer, type EngineInput, type Item } from "@/lib/assess/engine";
+import { startRungs, type Past } from "@/lib/assess/level";
 
 const q = (id: string, conceptId: string, stage: Item["stage"], difficulty = 2, format: Item["format"] = "choice"): Item => ({ id, conceptId, stage, format, difficulty });
 const bank = [
@@ -8,9 +9,8 @@ const bank = [
   q("b-r1", "b", "recall"), q("b-p1", "b", "apply"), q("a-c", "a", "connect", 3),
   q("p-r1", "p", "recall", 1),
 ];
-const input = (o: Partial<EngineInput> = {}): EngineInput => ({ mode: "recall", targets: ["a"], bank, answers: [], prior: {}, prereqs: { a: ["p"] }, lastSeen: {}, ...o });
+const input = (o: Partial<EngineInput> = {}): EngineInput => ({ mode: "recall", targets: ["a"], bank, answers: [], prior: {}, start: {}, weak: {}, prereqs: { a: ["p"] }, lastSeen: {}, ...o });
 
-/** Plays a whole session; `score` decides each answer. */
 function play(score: (item: Item, n: number) => number | null, o: Partial<EngineInput> = {}) {
   const answers: Answer[] = [];
   const asked: string[] = [];
@@ -44,8 +44,46 @@ describe("nextItem", () => {
     expect(asked).toEqual(["a-r1", "a-p3", "a-p1", "a-p2", "a-c"]);
     expect(out.concepts.a).toBe("secure");
   });
-  it("a strong learner skips plain recall", () => {
-    expect(play(() => 1, { prior: { a: 0.9 } }).asked[0]).toBe("a-p3");
+  it("starts where the last meeting ended: higher after a pass, and at the nearest question there is", () => {
+    expect(play(() => 1, { start: { a: 2 } }).asked).toEqual(["a-p1", "a-c"]);
+    expect(play(() => 1, { start: { a: 5 } }).asked).toEqual(["a-p3", "a-c"]);
+    const more = [...bank, q("a-t1", "a", "transfer"), q("a-d1", "a", "distinguish")];
+    expect(play(() => 1, { bank: more, start: { a: 4 } }).asked).toEqual(["a-t1", "a-c"]);
+    expect(play((_, n) => (n === 1 ? 0 : 1), { bank: more, start: { a: 4 } }).asked).toEqual(["a-t1", "a-d1", "a-p1", "a-c"]);
+    expect(play(() => 1, { bank: [q("a-p1", "a", "apply")], start: { a: 1 } }).asked).toEqual(["a-p1"]);
+  });
+  it("a miss in one setting brings another case in the same setting", () => {
+    const cases = (["design", "review", "incident"] as const).flatMap((s) => [1, 2].map((n) => ({ ...q(`a-${s}${n}`, "a", "apply"), setting: s })));
+    expect(play((_, n) => (n === 1 ? 0 : 1), { bank: cases, start: { a: 2 }, weak: { a: "review" } }).asked.slice(0, 2)).toEqual(["a-review1", "a-review2"]);
+    expect(play((_, n) => (n === 1 ? 0 : 1), { bank: cases, start: { a: 2 } }).asked.slice(0, 2)).toEqual(["a-design1", "a-design2"]);
+  });
+  it("a review can go up to the connection, and it ends there", () => {
+    expect(play(() => 1, { mode: "review", start: { a: 5 } })).toEqual({ asked: ["a-c"], out: { concepts: { a: "secure" }, connected: null } });
+    expect(play((i) => (i.id === "a-c" ? 0 : 1), { mode: "review", start: { a: 5 } }).asked).toEqual(["a-c", "a-p1"]);
+  });
+  const reviews = (own: Item[], meetings: number) => {
+    const past: Past[] = [];
+    const lastSeen: Record<string, number> = {};
+    for (let day = 1; day <= meetings; day++) {
+      const { item } = nextItem(input({ mode: "review", bank: own, start: startRungs(past, 0.7), lastSeen }))!;
+      past.push({ conceptId: "a", stage: item.stage, score: 1, meeting: `m${day}`, setting: null, helped: false });
+      lastSeen[item.id] = day;
+    }
+    return Object.keys(lastSeen).length === own.length ? past.map((x) => x.stage) : `asked only ${Object.keys(lastSeen)}`;
+  };
+  it("reviews keep getting harder when a step has no questions, then take turns with the ones seen longest ago", () => {
+    const own = [q("a-p1", "a", "apply"), q("a-p2", "a", "apply"), q("a-t1", "a", "transfer"), q("a-c", "a", "connect")];
+    expect(reviews(own, 7)).toEqual(["apply", "transfer", "connect", "apply", "apply", "transfer", "connect"]);
+    expect(reviews(own.slice(0, 3), 6)).toEqual(["apply", "transfer", "apply", "apply", "transfer", "apply"]);
+    expect(reviews(own.slice(0, 2), 4)).toEqual(["apply", "apply", "apply", "apply"]);
+  });
+  it("a missed step comes back before anything harder", () => {
+    const own = [...bank, q("a-d1", "a", "distinguish"), q("a-t1", "a", "transfer")];
+    expect(nextItem(input({ mode: "review", bank: own, start: { a: 3 }, lastSeen: { "a-d1": 1 } }))!.item.id).toBe("a-d1");
+  });
+  it("a second try goes one step up only when nothing easier is left", () => {
+    const own = [q("a-r1", "a", "recall"), q("a-p1", "a", "apply"), q("a-t1", "a", "transfer")];
+    expect(play((i) => (i.id === "a-p1" ? 0 : 1), { bank: own }).asked).toEqual(["a-r1", "a-p1", "a-t1"]);
   });
   it("interleaves concepts", () => {
     expect(play(() => 1, { targets: ["a", "b"] }).asked.slice(0, 4)).toEqual(["a-r1", "b-r1", "a-p3", "b-p1"]);

@@ -59,41 +59,136 @@ problem-space:
   - {a: c, b: d, t: fill small}
   - {a: d, b: e, t: pour until full}
 search-explosion:
-  kind: bars
-  alt: Five bars for locks with ten codes tested per minute. Two dials take 10 minutes, three take 100, four take 1,000 and five take 10,000 minutes. The last bar dwarfs all the others.
-  caption: The time to try every code of a lock, at ten codes a minute. Each dial makes it ten times as long. 10,000 minutes are almost a week.
-  unit: ' min'
-  bars:
-  - {t: 2 dials, v: 10}
-  - {t: 3 dials, v: 100}
-  - {t: 4 dials, v: 1000, s: '1,000 min'}
-  - {t: 5 dials, v: 10000, s: '10,000 min', mark: true}
+  kind: explore
+  alt: Bars for the time it takes to try every code of a lock, with 1 to 5 dials, next to one day and one week. Up to 3 dials the bar is hardly visible. With 5 dials
+    it is almost as long as the week.
+  caption: Time to try every code, at ten codes a minute. Find the first lock that takes longer than a day. How long did the one before it take?
+  control: Dials
+  start: 1
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: 'Three bars. A lock with 1 dial takes 1 min to try completely. For comparison: one day and one week.'
+      caption: Ten codes. You are done in a minute.
+      top: 10080
+      bars:
+      - {t: Lock with 1 dial, v: 1, s: 1 min, mark: true}
+      - {t: One day, v: 1440, s: 24 h}
+      - {t: One week, v: 10080, s: 7 days}
+  - t: '2'
+    figure:
+      kind: bars
+      alt: 'Three bars. A lock with 2 dials takes 10 min to try completely. For comparison: one day and one week.'
+      caption: A hundred codes, ten minutes.
+      top: 10080
+      bars:
+      - {t: Lock with 2 dials, v: 10, s: 10 min, mark: true}
+      - {t: One day, v: 1440, s: 24 h}
+      - {t: One week, v: 10080, s: 7 days}
+  - t: '3'
+    figure:
+      kind: bars
+      alt: 'Three bars. A lock with 3 dials takes 1 h 40 min to try completely. For comparison: one day and one week.'
+      caption: Still less than two hours.
+      top: 10080
+      bars:
+      - {t: Lock with 3 dials, v: 100, s: 1 h 40 min, mark: true}
+      - {t: One day, v: 1440, s: 24 h}
+      - {t: One week, v: 10080, s: 7 days}
+  - t: '4'
+    figure:
+      kind: bars
+      alt: 'Three bars. A lock with 4 dials takes 16 h 40 min to try completely. For comparison: one day and one week.'
+      caption: Almost 17 hours. A long day would do it.
+      top: 10080
+      bars:
+      - {t: Lock with 4 dials, v: 1000, s: 16 h 40 min, mark: true}
+      - {t: One day, v: 1440, s: 24 h}
+      - {t: One week, v: 10080, s: 7 days}
+  - t: '5'
+    figure:
+      kind: bars
+      alt: 'Three bars. A lock with 5 dials takes 6 days 23 h to try completely. For comparison: one day and one week.'
+      caption: One dial more, and it takes almost a week, day and night.
+      top: 10080
+      bars:
+      - {t: Lock with 5 dials, v: 10000, s: 6 days 23 h, mark: true}
+      - {t: One day, v: 1440, s: 24 h}
+      - {t: One week, v: 10080, s: 7 days}
+
 selective-search:
-  kind: graph
-  alt: A tree that branches from a start into three ways and then into six ends. Only one way from the start and one of its ends, the goal, are drawn in full. All the others are dashed because they were never visited.
-  caption: A clue points to the middle branch. The dashed parts are never looked at. That is where the time is saved.
-  height: 84
-  nodes:
-  - {id: s, x: 50, y: 8, t: start}
-  - {id: a, x: 17, y: 42, t: '', shape: circle, ghost: true}
-  - {id: b, x: 50, y: 42, t: '', shape: circle}
-  - {id: c, x: 83, y: 42, t: '', shape: circle, ghost: true}
-  - {id: a1, x: 8, y: 76, t: '', shape: circle, ghost: true}
-  - {id: a3, x: 25, y: 76, t: '', shape: circle, ghost: true}
-  - {id: b1, x: 41, y: 76, t: '', shape: circle}
-  - {id: b2, x: 59, y: 76, t: goal, mark: true}
-  - {id: c1, x: 76, y: 76, t: '', shape: circle, ghost: true}
-  - {id: c3, x: 92, y: 76, t: '', shape: circle, ghost: true}
-  edges:
-  - {a: s, b: a, dashed: true}
-  - {a: s, b: b}
-  - {a: s, b: c, dashed: true}
-  - {a: a, b: a1, dashed: true}
-  - {a: a, b: a3, dashed: true}
-  - {a: b, b: b1}
-  - {a: b, b: b2}
-  - {a: c, b: c1, dashed: true}
-  - {a: c, b: c3, dashed: true}
+  kind: explore
+  alt: 'Two bars for the average number of looks: the usual places first, and a random order. The better the clue, the shorter the first bar. With no information
+    both are 50.5, and with a misleading clue the first bar is longer.'
+  caption: 100 places, 5 of them usual. Find the setting where the clue is worth nothing, and the one where it does harm.
+  control: How often the keys are in a usual place
+  start: 5
+  frames:
+  - t: 0%
+    figure:
+      kind: bars
+      alt: Two bars. If the keys are in a usual place 0% of the time, starting there takes 53 looks on average. A random order takes 50.5 looks.
+      caption: The clue misleads you. You always open 5 places for nothing, so it is worse than no clue.
+      top: 55
+      bars:
+      - {t: Usual places first, v: 53.0, s: 53 looks, mark: true}
+      - {t: 'Random order, no clue', v: 50.5, s: 50.5 looks}
+  - t: 5%
+    figure:
+      kind: bars
+      alt: Two bars. If the keys are in a usual place 5% of the time, starting there takes 50.5 looks on average. A random order takes 50.5 looks.
+      caption: '5 of 100 places hold the keys 5% of the time. That is no clue at all: both plans take the same.'
+      top: 55
+      bars:
+      - {t: Usual places first, v: 50.5, s: 50.5 looks, mark: true}
+      - {t: 'Random order, no clue', v: 50.5, s: 50.5 looks}
+  - t: 25%
+    figure:
+      kind: bars
+      alt: Two bars. If the keys are in a usual place 25% of the time, starting there takes 40.5 looks on average. A random order takes 50.5 looks.
+      caption: A weak clue already saves ten looks.
+      top: 55
+      bars:
+      - {t: Usual places first, v: 40.5, s: 40.5 looks, mark: true}
+      - {t: 'Random order, no clue', v: 50.5, s: 50.5 looks}
+  - t: 50%
+    figure:
+      kind: bars
+      alt: Two bars. If the keys are in a usual place 50% of the time, starting there takes 28 looks on average. A random order takes 50.5 looks.
+      caption: Right half of the time, and the work is almost halved.
+      top: 55
+      bars:
+      - {t: Usual places first, v: 28.0, s: 28 looks, mark: true}
+      - {t: 'Random order, no clue', v: 50.5, s: 50.5 looks}
+  - t: 75%
+    figure:
+      kind: bars
+      alt: Two bars. If the keys are in a usual place 75% of the time, starting there takes 15.5 looks on average. A random order takes 50.5 looks.
+      caption: 'Three times out of four: about 16 looks instead of 51.'
+      top: 55
+      bars:
+      - {t: Usual places first, v: 15.5, s: 15.5 looks, mark: true}
+      - {t: 'Random order, no clue', v: 50.5, s: 50.5 looks}
+  - t: 90%
+    figure:
+      kind: bars
+      alt: Two bars. If the keys are in a usual place 90% of the time, starting there takes 8 looks on average. A random order takes 50.5 looks.
+      caption: 'Your own keys: about 8 looks instead of 51.'
+      top: 55
+      bars:
+      - {t: Usual places first, v: 8.0, s: 8 looks, mark: true}
+      - {t: 'Random order, no clue', v: 50.5, s: 50.5 looks}
+  - t: 100%
+    figure:
+      kind: bars
+      alt: Two bars. If the keys are in a usual place 100% of the time, starting there takes 3 looks on average. A random order takes 50.5 looks.
+      caption: 'A perfect clue: 3 looks on average.'
+      top: 55
+      bars:
+      - {t: Usual places first, v: 3.0, s: 3 looks, mark: true}
+      - {t: 'Random order, no clue', v: 50.5, s: 50.5 looks}
+
 hill-climbing:
   kind: plot
   alt: A line of heights 1, 4, 6, 5, 3, 9, 8. The climb starts at the left and stops at the small top of 6, highlighted. The highest point, 9, lies beyond a dip.
@@ -274,7 +369,7 @@ theory-scope:
 debugging-as-search:
   kind: cells
   alt: Three rows of eight changes. Test 1 with 4 changes works, so changes 5 to 8 are left. Test 2 with 6 changes fails, so 5 and 6 are left. Test 3 with 5 changes works, so 6 is the bad one.
-  caption: Three tests instead of eight. Dashed changes are cleared, and yellow ones are still suspects.
+  caption: Three tests instead of eight. Dashed changes are cleared, and highlighted ones are still suspects.
   rows:
   - label: 'Test 1: the first 4 changes work'
     cells: ['1', '2', '3', '4', '5', '6', '7', '8']

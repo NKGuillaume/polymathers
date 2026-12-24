@@ -217,7 +217,7 @@ exercises:
   difficulty: 3
 ---
 
-## Who does what? {#human-machine-teams}
+## Who does what {#human-machine-teams}
 <!-- locator: Idea 1 -->
 <!-- concept: human-machine-teams -->
 <!-- level: beginner -->
