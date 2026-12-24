@@ -48,6 +48,21 @@ describe("concept graph", () => {
     expect(g.edges.filter((e) => e.kind !== "part").map((e) => `${e.from}${e.to} ${e.kind}`).sort()).toEqual(["xy applies", "yz needs", "zx applies"]);
     expect(g.nodes.filter((n) => n.kind === "subject")).toHaveLength(2);
   });
+  it("a related link joins two concepts, and pulls their clusters closer", () => {
+    const pair = (related: [string, string][]) => {
+      const g = buildGraph({
+        subjects: [{ slug: "a", name: "A" }, { slug: "b", name: "B" }],
+        pathways: [{ slug: "p", name: "P", subject: "a" }, { slug: "q", name: "Q", subject: "b" }],
+        concepts: [{ id: "x", slug: "x", name: "X", subject: "a", pathways: ["p"], order: 1 }, { id: "y", slug: "y", name: "Y", subject: "b", pathways: ["q"], order: 1 }],
+        prereqs: {}, related,
+      });
+      const [x, y] = ["x", "y"].map((id) => g.nodes.find((n) => n.id === id)!);
+      return { apart: Math.hypot(x.x - y.x, x.y - y.y), edges: g.edges.filter((e) => e.kind !== "part") };
+    };
+    expect(pair([["x", "y"], ["x", "gone"]]).edges).toEqual([{ from: "x", to: "y", kind: "related" }]);
+    expect(pair([["x", "y"]]).apart).toBeLessThan(pair([]).apart);
+  });
+
   it("one pathway shows its own concepts, and a selected one brings its links from outside", () => {
     const g = buildGraph({
       subjects: [{ slug: "a", name: "A" }],

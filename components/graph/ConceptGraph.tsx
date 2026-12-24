@@ -10,7 +10,7 @@ import { conceptHistory, type History } from "@/app/(app)/concepts/actions";
 import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
 import { shownNodes, tiesOf, type EdgeKind, type Graph, type GraphNode, type Status } from "@/lib/concept-graph";
 import type { ConceptInfo, PathwayInfo } from "@/lib/concepts";
-import { GraphView, NEW } from "./view";
+import { ARROWS, DASH, GraphView, NEW } from "./view";
 
 type Props = {
   graph: Graph;
@@ -25,7 +25,7 @@ type Props = {
 };
 
 const STATUS: Record<Status, string> = { new: "New", progress: "In progress", mastered: "Mastered", due: "Due for review" };
-const EDGES: Record<EdgeKind, string> = { needs: "Builds on", applies: "Applies elsewhere", part: "Belongs to" };
+const EDGES: Record<EdgeKind, string> = { needs: "Builds on", applies: "Applies elsewhere", related: "Related", part: "Belongs to" };
 const INKS = ["text", "surface", "field", "focus", "accent"];
 const FEW = 12;
 const SELECT = `${INPUT} min-h-11 cursor-pointer py-2 text-small`;
@@ -51,7 +51,7 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
   const [show, setShow] = useState("");
   const [find, setFind] = useState("");
   const [most, setMost] = useState(FEW);
-  const [kinds, setKinds] = useState<EdgeKind[]>(["needs", "applies", "part"]);
+  const [kinds, setKinds] = useState<EdgeKind[]>(["needs", "applies", "related", "part"]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const inks = useRef<HTMLSpanElement>(null);
   const stage = useRef<GraphView | null>(null);
@@ -162,8 +162,8 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
               <label key={kind} className="flex min-h-11 cursor-pointer items-center gap-2 text-small">
                 <input type="checkbox" checked={kinds.includes(kind)} onChange={() => setKinds((had) => (had.includes(kind) ? had.filter((k) => k !== kind) : [...had, kind]))} className="size-4 accent-text" />
                 <svg aria-hidden="true" viewBox="0 0 24 8" className="h-2 w-6">
-                  <path d={kind === "part" ? "M1 4H23" : "M1 4H16"} stroke={kind === "part" ? "var(--line)" : "var(--field)"} strokeWidth="2" strokeDasharray={kind === "applies" ? "4 3" : undefined} />
-                  {kind !== "part" && <path d="M23 4L16 0.5V7.5Z" fill="var(--field)" />}
+                  <path d={ARROWS.includes(kind) ? "M1 4H16" : "M1 4H23"} stroke={kind === "part" ? "var(--line)" : "var(--field)"} strokeWidth="2" strokeLinecap="round" strokeDasharray={DASH[kind].join(" ")} />
+                  {ARROWS.includes(kind) && <path d="M23 4L16 0.5V7.5Z" fill="var(--field)" />}
                 </svg>
                 {EDGES[kind]}
               </label>
@@ -240,8 +240,9 @@ function Details({ node, nodes, graph, pathways, info, status, review, weak, cho
   const concept = node.kind === "concept";
   const mark = status[node.id] ?? "new";
   const groups = [
-    { title: "Builds on", ids: ties.filter((t) => t.edge.kind !== "part" && t.edge.to === node.id).map((t) => t.id) },
-    { title: "Leads to", ids: ties.filter((t) => t.edge.kind !== "part" && t.edge.from === node.id).map((t) => t.id) },
+    { title: "Builds on", ids: ties.filter((t) => ARROWS.includes(t.edge.kind) && t.edge.to === node.id).map((t) => t.id) },
+    { title: "Leads to", ids: ties.filter((t) => ARROWS.includes(t.edge.kind) && t.edge.from === node.id).map((t) => t.id) },
+    { title: "Related to", ids: ties.filter((t) => t.edge.kind === "related").map((t) => t.id) },
     { title: node.kind === "subject" ? "Pathways" : "Concepts", ids: concept ? [] : ties.filter((t) => t.edge.from === node.id).map((t) => t.id) },
   ].filter((g) => g.ids.length);
   const weakest = past && past !== "waiting" ? [...past.settings, ...past.abilities].filter((t) => t.right / t.of < 0.7).toSorted((a, b) => a.right / a.of - b.right / b.of)[0] : undefined;

@@ -1,4 +1,4 @@
-import type { GraphEdge, GraphNode, Status } from "@/lib/concept-graph";
+import type { EdgeKind, GraphEdge, GraphNode, Status } from "@/lib/concept-graph";
 
 export type Scene = { nodes: GraphNode[]; edges: GraphEdge[]; status: Record<string, Status>; selected: string | null; choices: string };
 type Camera = { x: number; y: number; k: number };
@@ -7,6 +7,8 @@ type Box = [number, number, number, number];
 const [MIN, MAX] = [0.03, 3];
 const BEND = 0.12;
 export const NEW = 0.45;
+export const ARROWS: EdgeKind[] = ["needs", "applies"];
+export const DASH: Record<EdgeKind, number[]> = { needs: [], applies: [5, 5], related: [1, 5], part: [] };
 const clamp = (k: number) => Math.min(MAX, Math.max(MIN, k));
 
 export class GraphView {
@@ -210,13 +212,13 @@ export class GraphView {
       const [mx, my] = [(ax + bx) / 2 + (by - ay) * BEND, (ay + by) / 2 - (bx - ax) * BEND];
       ctx.globalAlpha = own ? 1 : selected ? 0.08 : e.kind === "part" ? 0.25 : 0.5;
       ctx.strokeStyle = ctx.fillStyle = own && e.kind !== "part" ? ink.text : (ink[a.subject] ?? ink.field);
-      ctx.lineWidth = own ? 2 : 1;
-      ctx.setLineDash(e.kind === "applies" ? [5, 5] : []);
+      ctx.lineWidth = own ? 2 : e.kind === "related" ? 1.75 : 1;
+      ctx.setLineDash(DASH[e.kind]);
       ctx.beginPath();
       ctx.moveTo(ax, ay);
       ctx.quadraticCurveTo(mx, my, bx, by);
       ctx.stroke();
-      if (e.kind !== "part" && (own || k > 0.6)) {
+      if (ARROWS.includes(e.kind) && (own || k > 0.6)) {
         const turn = Math.atan2(by - my, bx - mx);
         const long = own ? 10 : 7;
         const [tx, ty] = [bx - Math.cos(turn) * (size(b) + 4), by - Math.sin(turn) * (size(b) + 4)];
