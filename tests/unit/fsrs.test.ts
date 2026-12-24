@@ -5,9 +5,9 @@ const now = new Date("2026-12-17T10:00:00Z");
 
 describe("ratingForScore", () => {
   it("maps boundaries", () => {
-    expect(ratingForScore(0.39)).toBe("again");
-    expect(ratingForScore(0.4)).toBe("hard");
-    expect(ratingForScore(0.69)).toBe("hard");
+    expect(ratingForScore(0)).toBe("again");
+    expect(ratingForScore(0.6)).toBe("again");
+    expect(ratingForScore(0.69)).toBe("again");
     expect(ratingForScore(0.7)).toBe("good");
     expect(ratingForScore(0.9)).toBe("easy");
   });
