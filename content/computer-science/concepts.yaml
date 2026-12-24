@@ -992,3 +992,112 @@
     deal with both.'
   prereqs:
   - valid-values
+- slug: tree-depth-first-search
+  name: Depth first in a tree
+  definition: A walk through a tree that finishes one branch completely before it starts the next. In recursive code,
+    the open calls remember the way back up.
+  prereqs:
+  - call-stack
+- slug: empty-tree-base-case
+  name: The empty tree
+  definition: The case where a recursive function on trees stops, a place without a node. It returns an answer that
+    is true for no nodes at all and that the parent can join with other answers.
+  prereqs:
+  - tree-depth-first-search
+  - base-case
+- slug: traversal-orders
+  name: Before, between or after
+  definition: Pre-order handles a node before its two branches, in-order between them, and post-order after them.
+    The walk is the same, and only the moment of the work differs.
+  prereqs:
+  - tree-depth-first-search
+- slug: bottom-up-recursion
+  name: From the leaves up
+  definition: Each call first gets the results of both branches and then builds its own result from them. So the results
+    travel from the leaves up to the root.
+  prereqs:
+  - tree-depth-first-search
+- slug: combined-return-values
+  name: Two answers in one report
+  definition: A recursive function returns a pair when the parent needs one value for its own work and passes on another
+    one as part of the final answer.
+  prereqs:
+  - bottom-up-recursion
+- slug: repeated-subtree-work
+  name: Work done again and again
+  definition: Extra cost that arises when a function walks through a whole subtree at every node. On a tree that is
+    one long line, this takes O(n²) visits.
+  prereqs:
+  - bottom-up-recursion
+  - big-o
+- slug: level-size-snapshot
+  name: Count the floor first
+  definition: Reading the length of the queue before a round starts. This number says how many nodes belong to the
+    current level, although the next level joins the same queue.
+  prereqs:
+  - breadth-first-search
+  - queues
+- slug: depth-or-breadth
+  name: Deep or wide?
+  definition: The choice between finishing one branch first and visiting level by level. It depends on where the answer
+    lies and on whether the tree is deep or wide.
+  prereqs:
+  - level-size-snapshot
+  - tree-depth-first-search
+- slug: search-tree-bounds
+  name: Limits from all ancestors
+  definition: In a binary search tree, every node above a place limits which values may stand there. Together these
+    limits form one range.
+  prereqs:
+  - binary-search-trees
+- slug: passing-bounds-down
+  name: Narrow the limits on the way down
+  definition: A recursive function hands a lower and an upper limit to each child. A step to the left sets a new upper
+    limit, and a step to the right a new lower one.
+  prereqs:
+  - search-tree-bounds
+  - tree-depth-first-search
+- slug: in-order-check
+  name: Sorted when read in order
+  definition: A tree without repeats is a binary search tree exactly when its in-order walk gives strictly rising
+    values. So it is enough to compare each value with the one before it.
+  prereqs:
+  - search-tree-bounds
+  - traversal-orders
+- slug: grid-as-graph
+  name: A grid is a graph
+  definition: Each square of a grid is a point, and it is linked with the squares above, below, left and right of
+    it. The links are worked out from the row and the column, not stored.
+  prereqs:
+  - tree-depth-first-search
+- slug: visited-marking
+  name: Mark when you enter
+  definition: Marking a square as soon as it is reached, before its neighbours are visited. So no square is entered
+    twice, and the walk ends even in a circle.
+  prereqs:
+  - grid-as-graph
+  - seen-set
+- slug: counting-components
+  name: One start for each island
+  definition: Looping over all squares and starting a walk at each open square that is not marked yet. The number
+    of starts is the number of connected areas.
+  prereqs:
+  - visited-marking
+- slug: topological-order
+  name: An order that respects needs
+  definition: An order of tasks in which each task comes after everything it needs. Often there are several such orders,
+    and there is none if the needs form a circle.
+  prereqs:
+  - breadth-first-search
+- slug: incoming-edge-counts
+  name: Counting open needs
+  definition: For each task, the number of needs that are not done yet. A task is ready at 0, and when it is done,
+    the count of each task that waits for it falls by 1.
+  prereqs:
+  - topological-order
+- slug: dependency-cycles
+  name: A circle of needs
+  definition: Tasks that need each other in a ring, so that none of them can be first. An ordering by open needs stops
+    early and leaves them over.
+  prereqs:
+  - incoming-edge-counts

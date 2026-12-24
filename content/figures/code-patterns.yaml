@@ -14711,3 +14711,5037 @@ attaching-the-rest:
         b: '8'
       - a: '8'
         b: '9'
+tree-depth-first-search:
+  kind: explore
+  alt: 'A family tree: Ida has the children Omar and Ruth, Omar has Lena and Max, and Lena has Kai. The open calls
+    grow to Ida, Omar, Lena, Kai. Then the results come back: Kai 1, Lena 2, Max 1, Omar 3, Ruth 1, Ida 4.'
+  caption: '`depth` counts the generations. Faint people have no call yet. A number behind a name is the result of
+    a finished call.'
+  control: Step
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: 'Open calls: Ida. Nothing has returned yet.'
+      caption: The call for Ida starts. It needs the answer of Omar first.
+      height: 88
+      nodes:
+      - id: Ida
+        x: 36
+        y: 8
+        t: Ida
+        shape: box
+        mark: true
+      - id: Omar
+        x: 20
+        y: 32
+        t: Omar
+        shape: box
+        ghost: true
+      - id: Ruth
+        x: 56
+        y: 32
+        t: Ruth
+        shape: box
+        ghost: true
+      - id: Lena
+        x: 8
+        y: 56
+        t: Lena
+        shape: box
+        ghost: true
+      - id: Max
+        x: 40
+        y: 56
+        t: Max
+        shape: box
+        ghost: true
+      - id: Kai
+        x: 8
+        y: 80
+        t: Kai
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Ida
+        shape: box
+      edges:
+      - a: Ida
+        b: Omar
+      - a: Ida
+        b: Ruth
+      - a: Omar
+        b: Lena
+      - a: Omar
+        b: Max
+      - a: Lena
+        b: Kai
+  - t: Down
+    figure:
+      kind: graph
+      alt: 'Open calls: Ida, Omar, Lena, Kai. Nothing has returned yet.'
+      caption: Each call asks its left child first. Four calls are open now.
+      height: 88
+      nodes:
+      - id: Ida
+        x: 36
+        y: 8
+        t: Ida
+        shape: box
+      - id: Omar
+        x: 20
+        y: 32
+        t: Omar
+        shape: box
+      - id: Ruth
+        x: 56
+        y: 32
+        t: Ruth
+        shape: box
+        ghost: true
+      - id: Lena
+        x: 8
+        y: 56
+        t: Lena
+        shape: box
+      - id: Max
+        x: 40
+        y: 56
+        t: Max
+        shape: box
+        ghost: true
+      - id: Kai
+        x: 8
+        y: 80
+        t: Kai
+        shape: box
+        mark: true
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Ida
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: Omar
+        shape: box
+      - id: s2
+        x: 88
+        y: 45
+        t: Lena
+        shape: box
+      - id: s3
+        x: 88
+        y: 59
+        t: Kai
+        shape: box
+      edges:
+      - a: Ida
+        b: Omar
+      - a: Ida
+        b: Ruth
+      - a: Omar
+        b: Lena
+      - a: Omar
+        b: Max
+      - a: Lena
+        b: Kai
+  - t: First result
+    figure:
+      kind: graph
+      alt: 'Open calls: Ida, Omar. Returned: Kai 1, Lena 2.'
+      caption: Kai has no children and returns 1. Lena can now return 2.
+      height: 88
+      nodes:
+      - id: Ida
+        x: 36
+        y: 8
+        t: Ida
+        shape: box
+      - id: Omar
+        x: 20
+        y: 32
+        t: Omar
+        shape: box
+      - id: Ruth
+        x: 56
+        y: 32
+        t: Ruth
+        shape: box
+        ghost: true
+      - id: Lena
+        x: 8
+        y: 56
+        t: 'Lena: 2'
+        shape: box
+        mark: true
+      - id: Max
+        x: 40
+        y: 56
+        t: Max
+        shape: box
+        ghost: true
+      - id: Kai
+        x: 8
+        y: 80
+        t: 'Kai: 1'
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Ida
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: Omar
+        shape: box
+      edges:
+      - a: Ida
+        b: Omar
+      - a: Ida
+        b: Ruth
+      - a: Omar
+        b: Lena
+      - a: Omar
+        b: Max
+      - a: Lena
+        b: Kai
+  - t: Second child
+    figure:
+      kind: graph
+      alt: 'Open calls: Ida, Omar, Max. Returned: Kai 1, Lena 2.'
+      caption: 'Omar still waits: only now does Max get a call. It returns 1.'
+      height: 88
+      nodes:
+      - id: Ida
+        x: 36
+        y: 8
+        t: Ida
+        shape: box
+      - id: Omar
+        x: 20
+        y: 32
+        t: Omar
+        shape: box
+      - id: Ruth
+        x: 56
+        y: 32
+        t: Ruth
+        shape: box
+        ghost: true
+      - id: Lena
+        x: 8
+        y: 56
+        t: 'Lena: 2'
+        shape: box
+      - id: Max
+        x: 40
+        y: 56
+        t: Max
+        shape: box
+        mark: true
+      - id: Kai
+        x: 8
+        y: 80
+        t: 'Kai: 1'
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Ida
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: Omar
+        shape: box
+      - id: s2
+        x: 88
+        y: 45
+        t: Max
+        shape: box
+      edges:
+      - a: Ida
+        b: Omar
+      - a: Ida
+        b: Ruth
+      - a: Omar
+        b: Lena
+      - a: Omar
+        b: Max
+      - a: Lena
+        b: Kai
+  - t: One branch done
+    figure:
+      kind: graph
+      alt: 'Open calls: Ida. Returned: Kai 1, Lena 2, Max 1, Omar 3.'
+      caption: Omar returns 1 + max(2, 1) = 3. Ruth has not been asked yet.
+      height: 88
+      nodes:
+      - id: Ida
+        x: 36
+        y: 8
+        t: Ida
+        shape: box
+      - id: Omar
+        x: 20
+        y: 32
+        t: 'Omar: 3'
+        shape: box
+        mark: true
+      - id: Ruth
+        x: 56
+        y: 32
+        t: Ruth
+        shape: box
+        ghost: true
+      - id: Lena
+        x: 8
+        y: 56
+        t: 'Lena: 2'
+        shape: box
+      - id: Max
+        x: 40
+        y: 56
+        t: 'Max: 1'
+        shape: box
+      - id: Kai
+        x: 8
+        y: 80
+        t: 'Kai: 1'
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Ida
+        shape: box
+      edges:
+      - a: Ida
+        b: Omar
+      - a: Ida
+        b: Ruth
+      - a: Omar
+        b: Lena
+      - a: Omar
+        b: Max
+      - a: Lena
+        b: Kai
+  - t: End
+    figure:
+      kind: graph
+      alt: 'Open calls: none. Returned: Kai 1, Lena 2, Max 1, Omar 3, Ruth 1, Ida 4.'
+      caption: Ruth returns 1, and Ida returns 1 + max(3, 1) = 4.
+      height: 88
+      nodes:
+      - id: Ida
+        x: 36
+        y: 8
+        t: 'Ida: 4'
+        shape: box
+        mark: true
+      - id: Omar
+        x: 20
+        y: 32
+        t: 'Omar: 3'
+        shape: box
+      - id: Ruth
+        x: 56
+        y: 32
+        t: 'Ruth: 1'
+        shape: box
+      - id: Lena
+        x: 8
+        y: 56
+        t: 'Lena: 2'
+        shape: box
+      - id: Max
+        x: 40
+        y: 56
+        t: 'Max: 1'
+        shape: box
+      - id: Kai
+        x: 8
+        y: 80
+        t: 'Kai: 1'
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      edges:
+      - a: Ida
+        b: Omar
+      - a: Ida
+        b: Ruth
+      - a: Omar
+        b: Lena
+      - a: Omar
+        b: Max
+      - a: Lena
+        b: Kai
+empty-tree-base-case:
+  kind: explore
+  alt: Node 4 has no left child and the right child 9. Node 9 has no children. The empty places return 0, node 9 returns
+    1 and node 4 returns 2.
+  caption: A tree with two nodes has three empty places. Each of them answers at once.
+  control: Step
+  frames:
+  - t: '1'
+    figure:
+      kind: graph
+      alt: Node 4 with an empty left side and the right child 9. Node 4 is highlighted. All three empty places have
+        no answer yet.
+      caption: The call for 4 asks its left side. There is no node.
+      height: 78
+      nodes:
+      - id: '4'
+        x: 50
+        y: 10
+        t: '4'
+        shape: box
+        mark: true
+      - id: a
+        x: 28
+        y: 38
+        t: None
+        shape: text
+      - id: '9'
+        x: 72
+        y: 38
+        t: '9'
+        shape: box
+      - id: b
+        x: 56
+        y: 68
+        t: None
+        shape: text
+      - id: c
+        x: 88
+        y: 68
+        t: None
+        shape: text
+      edges:
+      - a: '4'
+        b: a
+        dashed: true
+      - a: '4'
+        b: '9'
+      - a: '9'
+        b: b
+        dashed: true
+      - a: '9'
+        b: c
+        dashed: true
+  - t: '2'
+    figure:
+      kind: graph
+      alt: Node 4 with an empty left side and the right child 9. The empty place on the left of 4 has answered 0.
+      caption: The empty place answers 0. No rule for "only one child" is needed.
+      height: 78
+      nodes:
+      - id: '4'
+        x: 50
+        y: 10
+        t: '4'
+        shape: box
+        mark: true
+      - id: a
+        x: 28
+        y: 38
+        t: 'None: 0'
+        shape: text
+      - id: '9'
+        x: 72
+        y: 38
+        t: '9'
+        shape: box
+      - id: b
+        x: 56
+        y: 68
+        t: None
+        shape: text
+      - id: c
+        x: 88
+        y: 68
+        t: None
+        shape: text
+      edges:
+      - a: '4'
+        b: a
+        dashed: true
+      - a: '4'
+        b: '9'
+      - a: '9'
+        b: b
+        dashed: true
+      - a: '9'
+        b: c
+        dashed: true
+  - t: '3'
+    figure:
+      kind: graph
+      alt: Node 4 with an empty left side and the right child 9. Node 9 is highlighted. Its two empty places have
+        answered 0.
+      caption: Now the call for 9 starts. Both of its sides are empty and answer 0.
+      height: 78
+      nodes:
+      - id: '4'
+        x: 50
+        y: 10
+        t: '4'
+        shape: box
+      - id: a
+        x: 28
+        y: 38
+        t: 'None: 0'
+        shape: text
+      - id: '9'
+        x: 72
+        y: 38
+        t: '9'
+        shape: box
+        mark: true
+      - id: b
+        x: 56
+        y: 68
+        t: 'None: 0'
+        shape: text
+      - id: c
+        x: 88
+        y: 68
+        t: 'None: 0'
+        shape: text
+      edges:
+      - a: '4'
+        b: a
+        dashed: true
+      - a: '4'
+        b: '9'
+      - a: '9'
+        b: b
+        dashed: true
+      - a: '9'
+        b: c
+        dashed: true
+  - t: '4'
+    figure:
+      kind: graph
+      alt: Node 4 with an empty left side and the right child 9. Node 9 has returned 1.
+      caption: Node 9 returns 1 + max(0, 0) = 1.
+      height: 78
+      nodes:
+      - id: '4'
+        x: 50
+        y: 10
+        t: '4'
+        shape: box
+      - id: a
+        x: 28
+        y: 38
+        t: 'None: 0'
+        shape: text
+      - id: '9'
+        x: 72
+        y: 38
+        t: '9: 1'
+        shape: box
+        mark: true
+      - id: b
+        x: 56
+        y: 68
+        t: 'None: 0'
+        shape: text
+      - id: c
+        x: 88
+        y: 68
+        t: 'None: 0'
+        shape: text
+      edges:
+      - a: '4'
+        b: a
+        dashed: true
+      - a: '4'
+        b: '9'
+      - a: '9'
+        b: b
+        dashed: true
+      - a: '9'
+        b: c
+        dashed: true
+  - t: '5'
+    figure:
+      kind: graph
+      alt: Node 4 with an empty left side and the right child 9. Node 4 has returned 2.
+      caption: Node 4 returns 1 + max(0, 1) = 2.
+      height: 78
+      nodes:
+      - id: '4'
+        x: 50
+        y: 10
+        t: '4: 2'
+        shape: box
+        mark: true
+      - id: a
+        x: 28
+        y: 38
+        t: 'None: 0'
+        shape: text
+      - id: '9'
+        x: 72
+        y: 38
+        t: '9: 1'
+        shape: box
+      - id: b
+        x: 56
+        y: 68
+        t: 'None: 0'
+        shape: text
+      - id: c
+        x: 88
+        y: 68
+        t: 'None: 0'
+        shape: text
+      edges:
+      - a: '4'
+        b: a
+        dashed: true
+      - a: '4'
+        b: '9'
+      - a: '9'
+        b: b
+        dashed: true
+      - a: '9'
+        b: c
+        dashed: true
+traversal-orders:
+  kind: explore
+  alt: The tree has the root 8, its children 4 and 9, and the children 2 and 6 of node 4. Before gives 8, 4, 2, 6,
+    9. Between gives 2, 4, 6, 8, 9. After gives 2, 6, 4, 9, 8.
+  caption: One walk, three lists. The highlighted node is where the walk is now.
+  control: Step
+  frames:
+  - t: '1'
+    figure:
+      kind: graph
+      alt: 'The walk is at 8. Before: 8. Between: empty. After: empty.'
+      caption: The walk arrives at 8. Only the first list writes now.
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+        mark: true
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: nothing yet'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: nothing yet'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '2'
+    figure:
+      kind: graph
+      alt: 'The walk is at 4. Before: 8 4. Between: empty. After: empty.'
+      caption: It arrives at 4. Again only the first list writes.
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+        mark: true
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: nothing yet'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: nothing yet'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '3'
+    figure:
+      kind: graph
+      alt: 'The walk is at 2. Before: 8 4 2. Between: 2. After: 2.'
+      caption: Node 2 has no children, so arrival, middle and end come at once. All three lists write.
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+        mark: true
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4 2'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: 2'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: 2'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '4'
+    figure:
+      kind: graph
+      alt: 'The walk is at 4. Before: 8 4 2. Between: 2 4. After: 2.'
+      caption: 'Back at 4, between its branches: the second list writes.'
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+        mark: true
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4 2'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: 2 4'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: 2'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '5'
+    figure:
+      kind: graph
+      alt: 'The walk is at 6. Before: 8 4 2 6. Between: 2 4 6. After: 2 6.'
+      caption: 'Node 6 has no children: all three lists write.'
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+        mark: true
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4 2 6'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: 2 4 6'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: 2 6'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '6'
+    figure:
+      kind: graph
+      alt: 'The walk is at 4. Before: 8 4 2 6. Between: 2 4 6. After: 2 6 4.'
+      caption: Both branches of 4 are finished. Now the third list writes 4.
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+        mark: true
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4 2 6'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: 2 4 6'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: 2 6 4'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '7'
+    figure:
+      kind: graph
+      alt: 'The walk is at 8. Before: 8 4 2 6. Between: 2 4 6 8. After: 2 6 4.'
+      caption: Back at 8, between its branches.
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+        mark: true
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4 2 6'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: 2 4 6 8'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: 2 6 4'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '8'
+    figure:
+      kind: graph
+      alt: 'The walk is at 9. Before: 8 4 2 6 9. Between: 2 4 6 8 9. After: 2 6 4 9.'
+      caption: 'Node 9 has no children: all three lists write.'
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+        mark: true
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4 2 6 9'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: 2 4 6 8 9'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: 2 6 4 9'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+  - t: '9'
+    figure:
+      kind: graph
+      alt: 'The walk is at 8. Before: 8 4 2 6 9. Between: 2 4 6 8 9. After: 2 6 4 9 8.'
+      caption: Everything below 8 is finished. The root is last in the third list.
+      height: 98
+      nodes:
+      - id: '8'
+        x: 50
+        y: 8
+        t: '8'
+        shape: circle
+        mark: true
+      - id: '4'
+        x: 30
+        y: 30
+        t: '4'
+        shape: circle
+      - id: '9'
+        x: 70
+        y: 30
+        t: '9'
+        shape: circle
+      - id: '2'
+        x: 16
+        y: 52
+        t: '2'
+        shape: circle
+      - id: '6'
+        x: 44
+        y: 52
+        t: '6'
+        shape: circle
+      - id: w0
+        x: 50
+        y: 70
+        t: 'Before: 8 4 2 6 9'
+        shape: text
+      - id: w1
+        x: 50
+        y: 81
+        t: 'Between: 2 4 6 8 9'
+        shape: text
+      - id: w2
+        x: 50
+        y: 92
+        t: 'After: 2 6 4 9 8'
+        shape: text
+      edges:
+      - a: '8'
+        b: '4'
+      - a: '8'
+        b: '9'
+      - a: '4'
+        b: '2'
+      - a: '4'
+        b: '6'
+bottom-up-recursion:
+  kind: explore
+  alt: Bo reports 1 and Wen reports 4 to Tariq. Tariq adds the own 5 and reports 10 to Nora. Elif reports 3 to Nora.
+    Nora adds the own 2 and has 15.
+  caption: A number on an arrow is a report. Each person reports only when all reports from below are there.
+  control: Step
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: 'Nora above Tariq and Elif, Tariq above Bo and Wen. Reports so far: none.'
+      caption: Everybody has some money of their own. Nora and Tariq cannot report yet.
+      height: 88
+      nodes:
+      - id: Nora
+        x: 50
+        y: 10
+        t: Nora, own 2
+        shape: box
+      - id: Tariq
+        x: 28
+        y: 42
+        t: Tariq, own 5
+        shape: box
+      - id: Elif
+        x: 76
+        y: 42
+        t: Elif, own 3
+        shape: box
+      - id: Bo
+        x: 12
+        y: 76
+        t: Bo, own 1
+        shape: box
+      - id: Wen
+        x: 44
+        y: 76
+        t: Wen, own 4
+        shape: box
+      edges:
+      - a: Tariq
+        b: Nora
+      - a: Elif
+        b: Nora
+      - a: Bo
+        b: Tariq
+      - a: Wen
+        b: Tariq
+  - t: '1'
+    figure:
+      kind: graph
+      alt: 'Nora above Tariq and Elif, Tariq above Bo and Wen. Reports so far: Bo 1, Wen 4.'
+      caption: Bo and Wen have nobody below them, so they report first.
+      height: 88
+      nodes:
+      - id: Nora
+        x: 50
+        y: 10
+        t: Nora, own 2
+        shape: box
+      - id: Tariq
+        x: 28
+        y: 42
+        t: Tariq, own 5
+        shape: box
+      - id: Elif
+        x: 76
+        y: 42
+        t: Elif, own 3
+        shape: box
+      - id: Bo
+        x: 12
+        y: 76
+        t: Bo, own 1
+        shape: box
+        mark: true
+      - id: Wen
+        x: 44
+        y: 76
+        t: Wen, own 4
+        shape: box
+        mark: true
+      edges:
+      - a: Tariq
+        b: Nora
+      - a: Elif
+        b: Nora
+      - a: Bo
+        b: Tariq
+        t: '1'
+      - a: Wen
+        b: Tariq
+        t: '4'
+  - t: '2'
+    figure:
+      kind: graph
+      alt: 'Nora above Tariq and Elif, Tariq above Bo and Wen. Reports so far: Bo 1, Wen 4, Tariq 10.'
+      caption: 'Tariq has both reports and adds: 5 + 1 + 4 = 10.'
+      height: 88
+      nodes:
+      - id: Nora
+        x: 50
+        y: 10
+        t: Nora, own 2
+        shape: box
+      - id: Tariq
+        x: 28
+        y: 42
+        t: Tariq, own 5
+        shape: box
+        mark: true
+      - id: Elif
+        x: 76
+        y: 42
+        t: Elif, own 3
+        shape: box
+      - id: Bo
+        x: 12
+        y: 76
+        t: Bo, own 1
+        shape: box
+      - id: Wen
+        x: 44
+        y: 76
+        t: Wen, own 4
+        shape: box
+      edges:
+      - a: Tariq
+        b: Nora
+        t: '10'
+      - a: Elif
+        b: Nora
+      - a: Bo
+        b: Tariq
+        t: '1'
+      - a: Wen
+        b: Tariq
+        t: '4'
+  - t: '3'
+    figure:
+      kind: graph
+      alt: 'Nora above Tariq and Elif, Tariq above Bo and Wen. Reports so far: Bo 1, Wen 4, Tariq 10, Elif 3.'
+      caption: Elif has nobody below and reports 3.
+      height: 88
+      nodes:
+      - id: Nora
+        x: 50
+        y: 10
+        t: Nora, own 2
+        shape: box
+      - id: Tariq
+        x: 28
+        y: 42
+        t: Tariq, own 5
+        shape: box
+      - id: Elif
+        x: 76
+        y: 42
+        t: Elif, own 3
+        shape: box
+        mark: true
+      - id: Bo
+        x: 12
+        y: 76
+        t: Bo, own 1
+        shape: box
+      - id: Wen
+        x: 44
+        y: 76
+        t: Wen, own 4
+        shape: box
+      edges:
+      - a: Tariq
+        b: Nora
+        t: '10'
+      - a: Elif
+        b: Nora
+        t: '3'
+      - a: Bo
+        b: Tariq
+        t: '1'
+      - a: Wen
+        b: Tariq
+        t: '4'
+  - t: '4'
+    figure:
+      kind: graph
+      alt: 'Nora above Tariq and Elif, Tariq above Bo and Wen. Reports so far: Bo 1, Wen 4, Tariq 10, Elif 3. Nora
+        has the total 15.'
+      caption: Nora adds 2 + 10 + 3 = 15. Nora never heard of Bo and Wen.
+      height: 88
+      nodes:
+      - id: Nora
+        x: 50
+        y: 10
+        t: 'Nora: 15 in all'
+        shape: box
+        mark: true
+      - id: Tariq
+        x: 28
+        y: 42
+        t: Tariq, own 5
+        shape: box
+      - id: Elif
+        x: 76
+        y: 42
+        t: Elif, own 3
+        shape: box
+      - id: Bo
+        x: 12
+        y: 76
+        t: Bo, own 1
+        shape: box
+      - id: Wen
+        x: 44
+        y: 76
+        t: Wen, own 4
+        shape: box
+      edges:
+      - a: Tariq
+        b: Nora
+        t: '10'
+      - a: Elif
+        b: Nora
+        t: '3'
+      - a: Bo
+        b: Tariq
+        t: '1'
+      - a: Wen
+        b: Tariq
+        t: '4'
+combined-return-values:
+  kind: explore
+  alt: The root 1 has the children 2 and 5. Below 2 come 3 and 4 in a line, and below 5 comes 6. Node 2 gets 2 and
+    0 levels and reports False. The root has 3 and 2 levels, but it passes the False on.
+  caption: 'Beside each node stands its report: the number of levels, and whether the rule is kept from here downwards.'
+  control: Step
+  frames:
+  - t: Node 4
+    figure:
+      kind: graph
+      alt: 'Root 1 with a left line 2, 3, 4 and a right line 5, 6. Reports so far: node 4 gives (1, True).'
+      caption: 'Both sides are empty: 0 and 0. It reports 1 level, True.'
+      height: 88
+      nodes:
+      - id: '1'
+        x: 50
+        y: 8
+        t: '1'
+        shape: circle
+        ghost: true
+      - id: '2'
+        x: 24
+        y: 30
+        t: '2'
+        shape: circle
+        ghost: true
+      - id: '5'
+        x: 74
+        y: 30
+        t: '5'
+        shape: circle
+        ghost: true
+      - id: '3'
+        x: 24
+        y: 54
+        t: '3'
+        shape: circle
+        ghost: true
+      - id: '6'
+        x: 74
+        y: 54
+        t: '6'
+        shape: circle
+        ghost: true
+      - id: '4'
+        x: 24
+        y: 78
+        t: '4'
+        shape: circle
+        mark: true
+      - id: w0
+        x: 7
+        y: 78
+        t: 1, True
+        shape: text
+      edges:
+      - a: '1'
+        b: '2'
+      - a: '1'
+        b: '5'
+      - a: '2'
+        b: '3'
+      - a: '3'
+        b: '4'
+      - a: '5'
+        b: '6'
+  - t: Node 3
+    figure:
+      kind: graph
+      alt: 'Root 1 with a left line 2, 3, 4 and a right line 5, 6. Reports so far: node 4 gives (1, True), node 3
+        gives (2, True).'
+      caption: It gets 1 and 0. The difference is 1, and that is allowed.
+      height: 88
+      nodes:
+      - id: '1'
+        x: 50
+        y: 8
+        t: '1'
+        shape: circle
+        ghost: true
+      - id: '2'
+        x: 24
+        y: 30
+        t: '2'
+        shape: circle
+        ghost: true
+      - id: '5'
+        x: 74
+        y: 30
+        t: '5'
+        shape: circle
+        ghost: true
+      - id: '3'
+        x: 24
+        y: 54
+        t: '3'
+        shape: circle
+        mark: true
+      - id: '6'
+        x: 74
+        y: 54
+        t: '6'
+        shape: circle
+        ghost: true
+      - id: '4'
+        x: 24
+        y: 78
+        t: '4'
+        shape: circle
+      - id: w0
+        x: 7
+        y: 78
+        t: 1, True
+        shape: text
+      - id: w1
+        x: 7
+        y: 54
+        t: 2, True
+        shape: text
+      edges:
+      - a: '1'
+        b: '2'
+      - a: '1'
+        b: '5'
+      - a: '2'
+        b: '3'
+      - a: '3'
+        b: '4'
+      - a: '5'
+        b: '6'
+  - t: Node 2
+    figure:
+      kind: graph
+      alt: 'Root 1 with a left line 2, 3, 4 and a right line 5, 6. Reports so far: node 4 gives (1, True), node 3
+        gives (2, True), node 2 gives (3, False).'
+      caption: 'It gets 2 and 0. The difference is 2: False.'
+      height: 88
+      nodes:
+      - id: '1'
+        x: 50
+        y: 8
+        t: '1'
+        shape: circle
+        ghost: true
+      - id: '2'
+        x: 24
+        y: 30
+        t: '2'
+        shape: circle
+        mark: true
+      - id: '5'
+        x: 74
+        y: 30
+        t: '5'
+        shape: circle
+        ghost: true
+      - id: '3'
+        x: 24
+        y: 54
+        t: '3'
+        shape: circle
+      - id: '6'
+        x: 74
+        y: 54
+        t: '6'
+        shape: circle
+        ghost: true
+      - id: '4'
+        x: 24
+        y: 78
+        t: '4'
+        shape: circle
+      - id: w0
+        x: 7
+        y: 78
+        t: 1, True
+        shape: text
+      - id: w1
+        x: 7
+        y: 54
+        t: 2, True
+        shape: text
+      - id: w2
+        x: 7
+        y: 30
+        t: 3, False
+        shape: text
+      edges:
+      - a: '1'
+        b: '2'
+      - a: '1'
+        b: '5'
+      - a: '2'
+        b: '3'
+      - a: '3'
+        b: '4'
+      - a: '5'
+        b: '6'
+  - t: Node 6
+    figure:
+      kind: graph
+      alt: 'Root 1 with a left line 2, 3, 4 and a right line 5, 6. Reports so far: node 4 gives (1, True), node 3
+        gives (2, True), node 2 gives (3, False), node 6 gives (1, True).'
+      caption: The right side starts again at the bottom.
+      height: 88
+      nodes:
+      - id: '1'
+        x: 50
+        y: 8
+        t: '1'
+        shape: circle
+        ghost: true
+      - id: '2'
+        x: 24
+        y: 30
+        t: '2'
+        shape: circle
+      - id: '5'
+        x: 74
+        y: 30
+        t: '5'
+        shape: circle
+        ghost: true
+      - id: '3'
+        x: 24
+        y: 54
+        t: '3'
+        shape: circle
+      - id: '6'
+        x: 74
+        y: 54
+        t: '6'
+        shape: circle
+        mark: true
+      - id: '4'
+        x: 24
+        y: 78
+        t: '4'
+        shape: circle
+      - id: w0
+        x: 7
+        y: 78
+        t: 1, True
+        shape: text
+      - id: w1
+        x: 7
+        y: 54
+        t: 2, True
+        shape: text
+      - id: w2
+        x: 7
+        y: 30
+        t: 3, False
+        shape: text
+      - id: w3
+        x: 91
+        y: 54
+        t: 1, True
+        shape: text
+      edges:
+      - a: '1'
+        b: '2'
+      - a: '1'
+        b: '5'
+      - a: '2'
+        b: '3'
+      - a: '3'
+        b: '4'
+      - a: '5'
+        b: '6'
+  - t: Node 5
+    figure:
+      kind: graph
+      alt: 'Root 1 with a left line 2, 3, 4 and a right line 5, 6. Reports so far: node 4 gives (1, True), node 3
+        gives (2, True), node 2 gives (3, False), node 6 gives (1, True), node 5 gives (2, True).'
+      caption: It gets 0 and 1. That is allowed.
+      height: 88
+      nodes:
+      - id: '1'
+        x: 50
+        y: 8
+        t: '1'
+        shape: circle
+        ghost: true
+      - id: '2'
+        x: 24
+        y: 30
+        t: '2'
+        shape: circle
+      - id: '5'
+        x: 74
+        y: 30
+        t: '5'
+        shape: circle
+        mark: true
+      - id: '3'
+        x: 24
+        y: 54
+        t: '3'
+        shape: circle
+      - id: '6'
+        x: 74
+        y: 54
+        t: '6'
+        shape: circle
+      - id: '4'
+        x: 24
+        y: 78
+        t: '4'
+        shape: circle
+      - id: w0
+        x: 7
+        y: 78
+        t: 1, True
+        shape: text
+      - id: w1
+        x: 7
+        y: 54
+        t: 2, True
+        shape: text
+      - id: w2
+        x: 7
+        y: 30
+        t: 3, False
+        shape: text
+      - id: w3
+        x: 91
+        y: 54
+        t: 1, True
+        shape: text
+      - id: w4
+        x: 91
+        y: 30
+        t: 2, True
+        shape: text
+      edges:
+      - a: '1'
+        b: '2'
+      - a: '1'
+        b: '5'
+      - a: '2'
+        b: '3'
+      - a: '3'
+        b: '4'
+      - a: '5'
+        b: '6'
+  - t: Node 1
+    figure:
+      kind: graph
+      alt: 'Root 1 with a left line 2, 3, 4 and a right line 5, 6. Reports so far: node 4 gives (1, True), node 3
+        gives (2, True), node 2 gives (3, False), node 6 gives (1, True), node 5 gives (2, True), node 1 gives (4,
+        False).'
+      caption: 3 and 2 levels are close enough here. But the left side reported False, so the whole answer is False.
+      height: 88
+      nodes:
+      - id: '1'
+        x: 50
+        y: 8
+        t: '1'
+        shape: circle
+        mark: true
+      - id: '2'
+        x: 24
+        y: 30
+        t: '2'
+        shape: circle
+      - id: '5'
+        x: 74
+        y: 30
+        t: '5'
+        shape: circle
+      - id: '3'
+        x: 24
+        y: 54
+        t: '3'
+        shape: circle
+      - id: '6'
+        x: 74
+        y: 54
+        t: '6'
+        shape: circle
+      - id: '4'
+        x: 24
+        y: 78
+        t: '4'
+        shape: circle
+      - id: w0
+        x: 7
+        y: 78
+        t: 1, True
+        shape: text
+      - id: w1
+        x: 7
+        y: 54
+        t: 2, True
+        shape: text
+      - id: w2
+        x: 7
+        y: 30
+        t: 3, False
+        shape: text
+      - id: w3
+        x: 91
+        y: 54
+        t: 1, True
+        shape: text
+      - id: w4
+        x: 91
+        y: 30
+        t: 2, True
+        shape: text
+      - id: w5
+        x: 67
+        y: 8
+        t: 4, False
+        shape: text
+      edges:
+      - a: '1'
+        b: '2'
+      - a: '1'
+        b: '5'
+      - a: '2'
+        b: '3'
+      - a: '3'
+        b: '4'
+      - a: '5'
+        b: '6'
+repeated-subtree-work:
+  kind: explore
+  alt: Four helpers in one line. After the turn of each helper the visits are 1, 1, 1, 1, then 1, 2, 2, 2, then 1,
+    2, 3, 3, and at last 1, 2, 3, 4. That is 10 visits. With one combined report there are 4.
+  caption: Each turn walks through everybody below once more. The highlighted numbers have just grown.
+  control: Turn
+  frames:
+  - t: Ada
+    figure:
+      kind: cells
+      alt: 'Visits: Ada 1, Ben 1, Cleo 1, Dov 1. Together 4.'
+      caption: Ada has a turn, and everybody below counts.
+      rows:
+      - label: Line
+        cells:
+        - Ada
+        - Ben
+        - Cleo
+        - Dov
+      - label: Visits
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '1'
+        marks:
+        - 0
+        - 1
+        - 2
+        - 3
+        note: 4 so far
+  - t: Ben
+    figure:
+      kind: cells
+      alt: 'Visits: Ada 1, Ben 2, Cleo 2, Dov 2. Together 7.'
+      caption: Ben has a turn. Cleo and Dov count again.
+      rows:
+      - label: Line
+        cells:
+        - Ada
+        - Ben
+        - Cleo
+        - Dov
+      - label: Visits
+        cells:
+        - '1'
+        - '2'
+        - '2'
+        - '2'
+        marks:
+        - 1
+        - 2
+        - 3
+        note: 7 so far
+  - t: Cleo
+    figure:
+      kind: cells
+      alt: 'Visits: Ada 1, Ben 2, Cleo 3, Dov 3. Together 9.'
+      caption: Cleo has a turn. Dov counts for the third time.
+      rows:
+      - label: Line
+        cells:
+        - Ada
+        - Ben
+        - Cleo
+        - Dov
+      - label: Visits
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '3'
+        marks:
+        - 2
+        - 3
+        note: 9 so far
+  - t: Dov
+    figure:
+      kind: cells
+      alt: 'Visits: Ada 1, Ben 2, Cleo 3, Dov 4. Together 10.'
+      caption: Dov has a turn and nobody is below. The last one was visited 4 times.
+      rows:
+      - label: Line
+        cells:
+        - Ada
+        - Ben
+        - Cleo
+        - Dov
+      - label: Visits
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        marks:
+        - 3
+        note: 10 in all
+  - t: One report
+    figure:
+      kind: cells
+      alt: 'Visits: Ada 1, Ben 1, Cleo 1, Dov 1. Together 4.'
+      caption: With the sum and the stars in one report, each helper is visited once.
+      rows:
+      - label: Line
+        cells:
+        - Ada
+        - Ben
+        - Cleo
+        - Dov
+      - label: Visits
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '1'
+        note: 4 in all
+breadth-first-search:
+  kind: explore
+  alt: The hall leads up to the bar and the shop. The bar leads to the den and the spa, and the shop to the lab. The
+    rooms are visited in the order Hall, Bar, Shop, Den, Spa, Lab.
+  caption: The room at the top of the list comes next. New rooms join at the bottom. Faint rooms are not known yet.
+  control: Step
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: 'The rooms of a hotel as a tree with the hall at the bottom. Waiting: Hall. Visited so far: none.'
+      caption: Only the hall is on the list.
+      height: 88
+      nodes:
+      - id: Hall
+        x: 36
+        y: 78
+        t: Hall
+        shape: box
+      - id: Bar
+        x: 21
+        y: 46
+        t: Bar
+        shape: box
+        ghost: true
+      - id: Shop
+        x: 56
+        y: 46
+        t: Shop
+        shape: box
+        ghost: true
+      - id: Den
+        x: 8
+        y: 14
+        t: Den
+        shape: box
+        ghost: true
+      - id: Spa
+        x: 34
+        y: 14
+        t: Spa
+        shape: box
+        ghost: true
+      - id: Lab
+        x: 62
+        y: 14
+        t: Lab
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Hall
+        shape: box
+      edges:
+      - a: Hall
+        b: Bar
+      - a: Hall
+        b: Shop
+      - a: Bar
+        b: Den
+      - a: Bar
+        b: Spa
+      - a: Shop
+        b: Lab
+  - t: '1'
+    figure:
+      kind: graph
+      alt: 'The rooms of a hotel as a tree with the hall at the bottom. Waiting: Bar, Shop. Visited so far: Hall.'
+      caption: The hall is visited. Bar and shop join the list.
+      height: 88
+      nodes:
+      - id: Hall
+        x: 36
+        y: 78
+        t: 1. Hall
+        shape: box
+        mark: true
+      - id: Bar
+        x: 21
+        y: 46
+        t: Bar
+        shape: box
+      - id: Shop
+        x: 56
+        y: 46
+        t: Shop
+        shape: box
+      - id: Den
+        x: 8
+        y: 14
+        t: Den
+        shape: box
+        ghost: true
+      - id: Spa
+        x: 34
+        y: 14
+        t: Spa
+        shape: box
+        ghost: true
+      - id: Lab
+        x: 62
+        y: 14
+        t: Lab
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Bar
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: Shop
+        shape: box
+      edges:
+      - a: Hall
+        b: Bar
+      - a: Hall
+        b: Shop
+      - a: Bar
+        b: Den
+      - a: Bar
+        b: Spa
+      - a: Shop
+        b: Lab
+  - t: '2'
+    figure:
+      kind: graph
+      alt: 'The rooms of a hotel as a tree with the hall at the bottom. Waiting: Shop, Den, Spa. Visited so far: Hall,
+        Bar.'
+      caption: The bar was first. Den and spa join behind the shop.
+      height: 88
+      nodes:
+      - id: Hall
+        x: 36
+        y: 78
+        t: 1. Hall
+        shape: box
+      - id: Bar
+        x: 21
+        y: 46
+        t: 2. Bar
+        shape: box
+        mark: true
+      - id: Shop
+        x: 56
+        y: 46
+        t: Shop
+        shape: box
+      - id: Den
+        x: 8
+        y: 14
+        t: Den
+        shape: box
+      - id: Spa
+        x: 34
+        y: 14
+        t: Spa
+        shape: box
+      - id: Lab
+        x: 62
+        y: 14
+        t: Lab
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Shop
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: Den
+        shape: box
+      - id: s2
+        x: 88
+        y: 45
+        t: Spa
+        shape: box
+      edges:
+      - a: Hall
+        b: Bar
+      - a: Hall
+        b: Shop
+      - a: Bar
+        b: Den
+      - a: Bar
+        b: Spa
+      - a: Shop
+        b: Lab
+  - t: '3'
+    figure:
+      kind: graph
+      alt: 'The rooms of a hotel as a tree with the hall at the bottom. Waiting: Den, Spa, Lab. Visited so far: Hall,
+        Bar, Shop.'
+      caption: The shop has waited longest. The first floor is finished.
+      height: 88
+      nodes:
+      - id: Hall
+        x: 36
+        y: 78
+        t: 1. Hall
+        shape: box
+      - id: Bar
+        x: 21
+        y: 46
+        t: 2. Bar
+        shape: box
+      - id: Shop
+        x: 56
+        y: 46
+        t: 3. Shop
+        shape: box
+        mark: true
+      - id: Den
+        x: 8
+        y: 14
+        t: Den
+        shape: box
+      - id: Spa
+        x: 34
+        y: 14
+        t: Spa
+        shape: box
+      - id: Lab
+        x: 62
+        y: 14
+        t: Lab
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Den
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: Spa
+        shape: box
+      - id: s2
+        x: 88
+        y: 45
+        t: Lab
+        shape: box
+      edges:
+      - a: Hall
+        b: Bar
+      - a: Hall
+        b: Shop
+      - a: Bar
+        b: Den
+      - a: Bar
+        b: Spa
+      - a: Shop
+        b: Lab
+  - t: '4'
+    figure:
+      kind: graph
+      alt: 'The rooms of a hotel as a tree with the hall at the bottom. Waiting: Spa, Lab. Visited so far: Hall, Bar,
+        Shop, Den.'
+      caption: Now the second floor begins. The den has no stairs, so nobody joins.
+      height: 88
+      nodes:
+      - id: Hall
+        x: 36
+        y: 78
+        t: 1. Hall
+        shape: box
+      - id: Bar
+        x: 21
+        y: 46
+        t: 2. Bar
+        shape: box
+      - id: Shop
+        x: 56
+        y: 46
+        t: 3. Shop
+        shape: box
+      - id: Den
+        x: 8
+        y: 14
+        t: 4. Den
+        shape: box
+        mark: true
+      - id: Spa
+        x: 34
+        y: 14
+        t: Spa
+        shape: box
+      - id: Lab
+        x: 62
+        y: 14
+        t: Lab
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: Spa
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: Lab
+        shape: box
+      edges:
+      - a: Hall
+        b: Bar
+      - a: Hall
+        b: Shop
+      - a: Bar
+        b: Den
+      - a: Bar
+        b: Spa
+      - a: Shop
+        b: Lab
+  - t: End
+    figure:
+      kind: graph
+      alt: 'The rooms of a hotel as a tree with the hall at the bottom. Waiting: nobody. Visited so far: Hall, Bar,
+        Shop, Den, Spa, Lab.'
+      caption: Spa and lab follow. The list is empty.
+      height: 88
+      nodes:
+      - id: Hall
+        x: 36
+        y: 78
+        t: 1. Hall
+        shape: box
+      - id: Bar
+        x: 21
+        y: 46
+        t: 2. Bar
+        shape: box
+      - id: Shop
+        x: 56
+        y: 46
+        t: 3. Shop
+        shape: box
+      - id: Den
+        x: 8
+        y: 14
+        t: 4. Den
+        shape: box
+      - id: Spa
+        x: 34
+        y: 14
+        t: 5. Spa
+        shape: box
+      - id: Lab
+        x: 62
+        y: 14
+        t: 6. Lab
+        shape: box
+        mark: true
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      edges:
+      - a: Hall
+        b: Bar
+      - a: Hall
+        b: Shop
+      - a: Bar
+        b: Den
+      - a: Bar
+        b: Spa
+      - a: Shop
+        b: Lab
+level-size-snapshot:
+  kind: explore
+  alt: Before the first floor the queue holds Bar and Shop, and the size 2 is written down. After the bar, the queue
+    holds Shop, Den and Spa, but one visit is left. After the shop, no visit is left, and the queue holds Den, Spa
+    and Lab.
+  caption: The highlighted names belong to this floor. The size on paper does not change during the floor.
+  control: Step
+  frames:
+  - t: Before floor 1
+    figure:
+      kind: cells
+      alt: 'Queue: Bar, Shop. Size on paper: 2. Visits left on this floor: 2.'
+      caption: Two names wait. The number 2 is written down.
+      rows:
+      - label: Queue
+        cells:
+        - Bar
+        - Shop
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Size on paper
+        cells:
+        - '2'
+      - label: Visits left
+        cells:
+        - '2'
+  - t: Bar visited
+    figure:
+      kind: cells
+      alt: 'Queue: Shop, Den, Spa. Size on paper: 2. Visits left on this floor: 1.'
+      caption: Den and spa have joined. The number on paper stays 2, and one visit is left.
+      rows:
+      - label: Queue
+        cells:
+        - Shop
+        - Den
+        - Spa
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 3
+      - label: Size on paper
+        cells:
+        - '2'
+      - label: Visits left
+        cells:
+        - '1'
+  - t: Shop visited
+    figure:
+      kind: cells
+      alt: 'Queue: Den, Spa, Lab. Size on paper: 2. Visits left on this floor: 0.'
+      caption: The lab has joined. No visit is left, so the floor is finished.
+      rows:
+      - label: Queue
+        cells:
+        - Den
+        - Spa
+        - Lab
+        - ''
+        ghosts:
+        - 3
+      - label: Size on paper
+        cells:
+        - '2'
+      - label: Visits left
+        cells:
+        - '0'
+  - t: Before floor 2
+    figure:
+      kind: cells
+      alt: 'Queue: Den, Spa, Lab. Size on paper: 3. Visits left on this floor: 3.'
+      caption: 'Only names of the next floor wait. A new number is written down: 3.'
+      rows:
+      - label: Queue
+        cells:
+        - Den
+        - Spa
+        - Lab
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        ghosts:
+        - 3
+      - label: Size on paper
+        cells:
+        - '3'
+      - label: Visits left
+        cells:
+        - '3'
+  - t: Den visited
+    figure:
+      kind: cells
+      alt: 'Queue: Spa, Lab. Size on paper: 3. Visits left on this floor: 2.'
+      caption: Nobody joins, because the den has no stairs.
+      rows:
+      - label: Queue
+        cells:
+        - Spa
+        - Lab
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Size on paper
+        cells:
+        - '3'
+      - label: Visits left
+        cells:
+        - '2'
+depth-or-breadth:
+  kind: explore
+  alt: The goal X is the right child of the root. The left branch has five more nodes. Level by level, X is the third
+    node visited. Branch by branch, it is the seventh.
+  caption: The goal X lies close to the root. The numbers show the order of the visits.
+  control: Search
+  frames:
+  - t: By level, 2
+    figure:
+      kind: graph
+      alt: '2 nodes visited. The goal X is not found yet. Waiting: 3 nodes.'
+      caption: After two visits, the next one is X.
+      height: 88
+      nodes:
+      - id: a
+        x: 38
+        y: 8
+        t: '1'
+        shape: box
+      - id: b
+        x: 22
+        y: 32
+        t: '2'
+        shape: box
+        mark: true
+      - id: c
+        x: 56
+        y: 32
+        t: X
+        shape: box
+        ghost: true
+      - id: d
+        x: 10
+        y: 56
+        t: '?'
+        shape: box
+        ghost: true
+      - id: e
+        x: 34
+        y: 56
+        t: '?'
+        shape: box
+        ghost: true
+      - id: f
+        x: 4
+        y: 80
+        t: '?'
+        shape: box
+        ghost: true
+      - id: g
+        x: 20
+        y: 80
+        t: '?'
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: X
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: '?'
+        shape: box
+      - id: s2
+        x: 88
+        y: 45
+        t: '?'
+        shape: box
+      edges:
+      - a: a
+        b: b
+      - a: a
+        b: c
+      - a: b
+        b: d
+      - a: b
+        b: e
+      - a: d
+        b: f
+      - a: d
+        b: g
+  - t: By level, 3
+    figure:
+      kind: graph
+      alt: '3 nodes visited. The goal X is found. Waiting: 2 nodes.'
+      caption: X is found after three visits. The lower levels were never visited.
+      height: 88
+      nodes:
+      - id: a
+        x: 38
+        y: 8
+        t: '1'
+        shape: box
+      - id: b
+        x: 22
+        y: 32
+        t: '2'
+        shape: box
+      - id: c
+        x: 56
+        y: 32
+        t: '3: X'
+        shape: box
+        mark: true
+      - id: d
+        x: 10
+        y: 56
+        t: '?'
+        shape: box
+        ghost: true
+      - id: e
+        x: 34
+        y: 56
+        t: '?'
+        shape: box
+        ghost: true
+      - id: f
+        x: 4
+        y: 80
+        t: '?'
+        shape: box
+        ghost: true
+      - id: g
+        x: 20
+        y: 80
+        t: '?'
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Waiting
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: '?'
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: '?'
+        shape: box
+      edges:
+      - a: a
+        b: b
+      - a: a
+        b: c
+      - a: b
+        b: d
+      - a: b
+        b: e
+      - a: d
+        b: f
+      - a: d
+        b: g
+  - t: By branch, 2
+    figure:
+      kind: graph
+      alt: '2 nodes visited. The goal X is not found yet. Open calls: 2 nodes.'
+      caption: The other search begins in the same way.
+      height: 88
+      nodes:
+      - id: a
+        x: 38
+        y: 8
+        t: '1'
+        shape: box
+      - id: b
+        x: 22
+        y: 32
+        t: '2'
+        shape: box
+        mark: true
+      - id: c
+        x: 56
+        y: 32
+        t: X
+        shape: box
+        ghost: true
+      - id: d
+        x: 10
+        y: 56
+        t: '?'
+        shape: box
+        ghost: true
+      - id: e
+        x: 34
+        y: 56
+        t: '?'
+        shape: box
+        ghost: true
+      - id: f
+        x: 4
+        y: 80
+        t: '?'
+        shape: box
+        ghost: true
+      - id: g
+        x: 20
+        y: 80
+        t: '?'
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: '1'
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: '2'
+        shape: box
+      edges:
+      - a: a
+        b: b
+      - a: a
+        b: c
+      - a: b
+        b: d
+      - a: b
+        b: e
+      - a: d
+        b: f
+      - a: d
+        b: g
+  - t: By branch, 4
+    figure:
+      kind: graph
+      alt: '4 nodes visited. The goal X is not found yet. Open calls: 4 nodes.'
+      caption: It goes on down the left branch, although X lies beside the start.
+      height: 88
+      nodes:
+      - id: a
+        x: 38
+        y: 8
+        t: '1'
+        shape: box
+      - id: b
+        x: 22
+        y: 32
+        t: '2'
+        shape: box
+      - id: c
+        x: 56
+        y: 32
+        t: X
+        shape: box
+        ghost: true
+      - id: d
+        x: 10
+        y: 56
+        t: '3'
+        shape: box
+      - id: e
+        x: 34
+        y: 56
+        t: '?'
+        shape: box
+        ghost: true
+      - id: f
+        x: 4
+        y: 80
+        t: '4'
+        shape: box
+        mark: true
+      - id: g
+        x: 20
+        y: 80
+        t: '?'
+        shape: box
+        ghost: true
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: '1'
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: '2'
+        shape: box
+      - id: s2
+        x: 88
+        y: 45
+        t: '3'
+        shape: box
+      - id: s3
+        x: 88
+        y: 59
+        t: '4'
+        shape: box
+      edges:
+      - a: a
+        b: b
+      - a: a
+        b: c
+      - a: b
+        b: d
+      - a: b
+        b: e
+      - a: d
+        b: f
+      - a: d
+        b: g
+  - t: By branch, 6
+    figure:
+      kind: graph
+      alt: '6 nodes visited. The goal X is not found yet. Open calls: 3 nodes.'
+      caption: The whole left branch comes first.
+      height: 88
+      nodes:
+      - id: a
+        x: 38
+        y: 8
+        t: '1'
+        shape: box
+      - id: b
+        x: 22
+        y: 32
+        t: '2'
+        shape: box
+      - id: c
+        x: 56
+        y: 32
+        t: X
+        shape: box
+        ghost: true
+      - id: d
+        x: 10
+        y: 56
+        t: '3'
+        shape: box
+      - id: e
+        x: 34
+        y: 56
+        t: '6'
+        shape: box
+        mark: true
+      - id: f
+        x: 4
+        y: 80
+        t: '4'
+        shape: box
+      - id: g
+        x: 20
+        y: 80
+        t: '5'
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: '1'
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: '2'
+        shape: box
+      - id: s2
+        x: 88
+        y: 45
+        t: '6'
+        shape: box
+      edges:
+      - a: a
+        b: b
+      - a: a
+        b: c
+      - a: b
+        b: d
+      - a: b
+        b: e
+      - a: d
+        b: f
+      - a: d
+        b: g
+  - t: By branch, 7
+    figure:
+      kind: graph
+      alt: '7 nodes visited. The goal X is found. Open calls: 2 nodes.'
+      caption: X is found last, after seven visits.
+      height: 88
+      nodes:
+      - id: a
+        x: 38
+        y: 8
+        t: '1'
+        shape: box
+      - id: b
+        x: 22
+        y: 32
+        t: '2'
+        shape: box
+      - id: c
+        x: 56
+        y: 32
+        t: '7: X'
+        shape: box
+        mark: true
+      - id: d
+        x: 10
+        y: 56
+        t: '3'
+        shape: box
+      - id: e
+        x: 34
+        y: 56
+        t: '6'
+        shape: box
+      - id: f
+        x: 4
+        y: 80
+        t: '4'
+        shape: box
+      - id: g
+        x: 20
+        y: 80
+        t: '5'
+        shape: box
+      - id: title
+        x: 88
+        y: 5
+        t: Open calls
+        shape: text
+      - id: s0
+        x: 88
+        y: 17
+        t: '1'
+        shape: box
+      - id: s1
+        x: 88
+        y: 31
+        t: '7: X'
+        shape: box
+      edges:
+      - a: a
+        b: b
+      - a: a
+        b: c
+      - a: b
+        b: d
+      - a: b
+        b: e
+      - a: d
+        b: f
+      - a: d
+        b: g
+search-tree-bounds:
+  kind: explore
+  alt: A tree with 50 at the top, 30 and 70 below it, and 20 on the left of 30. The place on the right of 30 allows
+    only numbers above 30 and below 50. So 60 does not fit, and 45 does.
+  caption: Which numbers may hang at the place with the question mark?
+  control: Step
+  frames:
+  - t: Top
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it. Marked: 50. The range is: any number.'
+      caption: At the top there is no limit yet.
+      height: 88
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+        mark: true
+      - id: '30'
+        x: 28
+        y: 34
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 72
+        y: 34
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 62
+        t: '20'
+        shape: box
+      - id: p
+        x: 44
+        y: 62
+        t: '?'
+        shape: box
+      - id: w0
+        x: 50
+        y: 82
+        t: 'Allowed: any number'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: p
+  - t: Left
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it. Marked: 50, 30. The range is: below 50.'
+      caption: A step to the left of 50 sets an upper limit.
+      height: 88
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+        mark: true
+      - id: '30'
+        x: 28
+        y: 34
+        t: '30'
+        shape: box
+        mark: true
+      - id: '70'
+        x: 72
+        y: 34
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 62
+        t: '20'
+        shape: box
+      - id: p
+        x: 44
+        y: 62
+        t: '?'
+        shape: box
+      - id: w0
+        x: 50
+        y: 82
+        t: 'Allowed: below 50'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: p
+  - t: Right
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it. Marked: 50, 30, the empty place. The range is: above 30 and below 50.'
+      caption: A step to the right of 30 sets a lower limit. The upper limit stays.
+      height: 88
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+        mark: true
+      - id: '30'
+        x: 28
+        y: 34
+        t: '30'
+        shape: box
+        mark: true
+      - id: '70'
+        x: 72
+        y: 34
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 62
+        t: '20'
+        shape: box
+      - id: p
+        x: 44
+        y: 62
+        t: '?'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 82
+        t: 'Allowed: above 30 and below 50'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: p
+  - t: Try 60
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it. Marked: 50, 60. The range is: above 30 and below 50.'
+      caption: 60 is larger than its parent 30. But it breaks the limit that comes from 50.
+      height: 88
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+        mark: true
+      - id: '30'
+        x: 28
+        y: 34
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 72
+        y: 34
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 62
+        t: '20'
+        shape: box
+      - id: p
+        x: 44
+        y: 62
+        t: '60'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 82
+        t: 'Allowed: above 30 and below 50'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: p
+  - t: Try 45
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it. Marked: 45. The range is: above 30 and below 50.'
+      caption: 45 lies between both limits.
+      height: 88
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 34
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 72
+        y: 34
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 62
+        t: '20'
+        shape: box
+      - id: p
+        x: 44
+        y: 62
+        t: '45'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 82
+        t: 'Allowed: above 30 and below 50'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: p
+passing-bounds-down:
+  kind: explore
+  alt: Node 50 may be any number. Node 30 gets the limit below 50, and 70 above 50. Node 20 gets below 30. Node 60
+    gets the range from 30 to 50 and does not fit.
+  caption: The slip beside a node is its allowed range. Faint nodes have no slip yet.
+  control: Step
+  frames:
+  - t: '50'
+    figure:
+      kind: graph
+      alt: 'Slips handed out so far: node 50: any number.'
+      caption: The first slip has no limits.
+      height: 96
+      nodes:
+      - id: '50'
+        x: 50
+        y: 14
+        t: '50'
+        shape: box
+        mark: true
+      - id: '30'
+        x: 28
+        y: 44
+        t: '30'
+        shape: box
+        ghost: true
+      - id: '70'
+        x: 74
+        y: 44
+        t: '70'
+        shape: box
+        ghost: true
+      - id: '20'
+        x: 12
+        y: 76
+        t: '20'
+        shape: box
+        ghost: true
+      - id: '60'
+        x: 46
+        y: 76
+        t: '60'
+        shape: box
+        ghost: true
+      - id: w0
+        x: 50
+        y: 3
+        t: any number
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+  - t: '30'
+    figure:
+      kind: graph
+      alt: 'Slips handed out so far: node 50: any number, node 30: below 50.'
+      caption: 'The left side gets a new upper limit: below 50. The 30 fits.'
+      height: 96
+      nodes:
+      - id: '50'
+        x: 50
+        y: 14
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 44
+        t: '30'
+        shape: box
+        mark: true
+      - id: '70'
+        x: 74
+        y: 44
+        t: '70'
+        shape: box
+        ghost: true
+      - id: '20'
+        x: 12
+        y: 76
+        t: '20'
+        shape: box
+        ghost: true
+      - id: '60'
+        x: 46
+        y: 76
+        t: '60'
+        shape: box
+        ghost: true
+      - id: w0
+        x: 50
+        y: 3
+        t: any number
+        shape: text
+      - id: w1
+        x: 11
+        y: 44
+        t: below 50
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+  - t: '20'
+    figure:
+      kind: graph
+      alt: 'Slips handed out so far: node 50: any number, node 30: below 50, node 20: below 30.'
+      caption: 'Left again: below 30. The 20 fits.'
+      height: 96
+      nodes:
+      - id: '50'
+        x: 50
+        y: 14
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 44
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 74
+        y: 44
+        t: '70'
+        shape: box
+        ghost: true
+      - id: '20'
+        x: 12
+        y: 76
+        t: '20'
+        shape: box
+        mark: true
+      - id: '60'
+        x: 46
+        y: 76
+        t: '60'
+        shape: box
+        ghost: true
+      - id: w0
+        x: 50
+        y: 3
+        t: any number
+        shape: text
+      - id: w1
+        x: 11
+        y: 44
+        t: below 50
+        shape: text
+      - id: w2
+        x: 12
+        y: 88
+        t: below 30
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+  - t: '60'
+    figure:
+      kind: graph
+      alt: 'Slips handed out so far: node 50: any number, node 30: below 50, node 20: below 30, node 60: 30 to 50.'
+      caption: The right side of 30 gets the new lower limit 30 and the old upper limit 50. The 60 does not fit, and
+        the walk stops. Node 70 never gets a slip.
+      height: 96
+      nodes:
+      - id: '50'
+        x: 50
+        y: 14
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 44
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 74
+        y: 44
+        t: '70'
+        shape: box
+        ghost: true
+      - id: '20'
+        x: 12
+        y: 76
+        t: '20'
+        shape: box
+      - id: '60'
+        x: 46
+        y: 76
+        t: '60'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 3
+        t: any number
+        shape: text
+      - id: w1
+        x: 11
+        y: 44
+        t: below 50
+        shape: text
+      - id: w2
+        x: 12
+        y: 88
+        t: below 30
+        shape: text
+      - id: w3
+        x: 46
+        y: 88
+        t: 30 to 50
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+in-order-check:
+  kind: explore
+  alt: The tree has 50 at the top, 30 and 70 below it, and 20 and 60 below 30. Read in order, the numbers are 20,
+    30, 60, 50. The 50 is smaller than the 60 before it.
+  caption: 'Left side, node, right side: the numbers must rise all the time.'
+  control: Step
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it, 20 and 60 below 30. Read so far: nothing.'
+      caption: The walk goes down on the left side first.
+      height: 92
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 38
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 74
+        y: 38
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 70
+        t: '20'
+        shape: box
+      - id: '60'
+        x: 46
+        y: 70
+        t: '60'
+        shape: box
+      - id: w0
+        x: 50
+        y: 86
+        t: 'Read: nothing yet'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+  - t: '20'
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it, 20 and 60 below 30. Read so far: 20.'
+      caption: The first number is the one furthest to the left.
+      height: 92
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 38
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 74
+        y: 38
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 70
+        t: '20'
+        shape: box
+        mark: true
+      - id: '60'
+        x: 46
+        y: 70
+        t: '60'
+        shape: box
+      - id: w0
+        x: 50
+        y: 86
+        t: 'Read: 20'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+  - t: '30'
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it, 20 and 60 below 30. Read so far: 20, 30.'
+      caption: 30 is larger than 20.
+      height: 92
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 38
+        t: '30'
+        shape: box
+        mark: true
+      - id: '70'
+        x: 74
+        y: 38
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 70
+        t: '20'
+        shape: box
+      - id: '60'
+        x: 46
+        y: 70
+        t: '60'
+        shape: box
+      - id: w0
+        x: 50
+        y: 86
+        t: 'Read: 20, 30'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+  - t: '60'
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it, 20 and 60 below 30. Read so far: 20, 30, 60.'
+      caption: 60 is larger than 30. Up to here nothing looks wrong.
+      height: 92
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+      - id: '30'
+        x: 28
+        y: 38
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 74
+        y: 38
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 70
+        t: '20'
+        shape: box
+      - id: '60'
+        x: 46
+        y: 70
+        t: '60'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 86
+        t: 'Read: 20, 30, 60'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+  - t: '50'
+    figure:
+      kind: graph
+      alt: '50 at the top, 30 and 70 below it, 20 and 60 below 30. Read so far: 20, 30, 60, 50.'
+      caption: 50 is smaller than 60. The numbers fall, so this is no search tree.
+      height: 92
+      nodes:
+      - id: '50'
+        x: 50
+        y: 8
+        t: '50'
+        shape: box
+        mark: true
+      - id: '30'
+        x: 28
+        y: 38
+        t: '30'
+        shape: box
+      - id: '70'
+        x: 74
+        y: 38
+        t: '70'
+        shape: box
+      - id: '20'
+        x: 12
+        y: 70
+        t: '20'
+        shape: box
+      - id: '60'
+        x: 46
+        y: 70
+        t: '60'
+        shape: box
+      - id: w0
+        x: 50
+        y: 86
+        t: 'Read: 20, 30, 60, 50'
+        shape: text
+      edges:
+      - a: '50'
+        b: '30'
+      - a: '50'
+        b: '70'
+      - a: '30'
+        b: '20'
+      - a: '30'
+        b: '60'
+grid-as-graph:
+  kind: explore
+  alt: A grid with the rows room room rock, rock room room, rock room rock. From the middle, the squares below, above
+    and on the right are rooms, and the one on the left is rock. A step up from the top row leads out of the grid.
+  caption: 'A dot is a room, and # is rock. The word "here" marks where you stand.'
+  control: Step
+  frames:
+  - t: Here
+    figure:
+      kind: cells
+      alt: You stand in the middle square, at row 1 and column 1. It is highlighted.
+      caption: You stand at row 1, column 1. Four squares touch this one.
+      rows:
+      - label: Row 0
+        cells:
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '#'
+        - here
+        - .
+        marks:
+        - 1
+        ghosts:
+        - 0
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 2
+  - t: Below
+    figure:
+      kind: cells
+      alt: The square at row 2, column 1 is highlighted.
+      caption: Row 1 + 1 is row 2. The square exists, and it is a room.
+      rows:
+      - label: Row 0
+        cells:
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '#'
+        - here
+        - .
+        ghosts:
+        - 0
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - '#'
+        marks:
+        - 1
+        ghosts:
+        - 0
+        - 2
+  - t: Above
+    figure:
+      kind: cells
+      alt: The square at row 0, column 1 is highlighted.
+      caption: 'Row 1 - 1 is row 0: a room.'
+      rows:
+      - label: Row 0
+        cells:
+        - .
+        - .
+        - '#'
+        marks:
+        - 1
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '#'
+        - here
+        - .
+        ghosts:
+        - 0
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 2
+  - t: Right
+    figure:
+      kind: cells
+      alt: The square at row 1, column 2 is highlighted.
+      caption: 'Column 1 + 1 is column 2: a room.'
+      rows:
+      - label: Row 0
+        cells:
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '#'
+        - here
+        - .
+        marks:
+        - 2
+        ghosts:
+        - 0
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 2
+  - t: Left
+    figure:
+      kind: cells
+      alt: The square at row 1, column 0 is highlighted. It is rock.
+      caption: Column 1 - 1 is column 0. The square exists, but it is rock.
+      rows:
+      - label: Row 0
+        cells:
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '#'
+        - here
+        - .
+        marks:
+        - 0
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 2
+  - t: At the edge
+    figure:
+      kind: cells
+      alt: You stand at row 0, column 1, at the top edge.
+      caption: From row 0, a step up would give row -1. This square does not exist, so test the limits first.
+      rows:
+      - label: Row 0
+        cells:
+        - .
+        - here
+        - '#'
+        marks:
+        - 1
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '#'
+        - .
+        - .
+        ghosts:
+        - 0
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 2
+visited-marking:
+  kind: explore
+  alt: 'Two rows: room room room, and room room rock. The walk marks the rooms 1 to 5: down, right, up, right. From
+    room 4 it sees room 1 again, which has a mark, and does not go in.'
+  caption: The number in a room is its chalk mark. A new call starts for each new room.
+  control: Step
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: 'A plan with five rooms and one square of rock. Rooms with a mark: 1. Open calls: 1.'
+      caption: The first room is marked at once.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - .
+        - .
+        marks:
+        - 0
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 2
+      - label: Open calls
+        cells:
+        - '1'
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 1
+        - 2
+        - 3
+        - 4
+  - t: '2'
+    figure:
+      kind: cells
+      alt: 'A plan with five rooms and one square of rock. Rooms with a mark: 2. Open calls: 2.'
+      caption: Down is a new room. It gets its mark on entering.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - .
+        - .
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '2'
+        - .
+        - '#'
+        marks:
+        - 0
+        ghosts:
+        - 2
+      - label: Open calls
+        cells:
+        - '1'
+        - '2'
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 2
+        - 3
+        - 4
+  - t: '3'
+    figure:
+      kind: cells
+      alt: 'A plan with five rooms and one square of rock. Rooms with a mark: 3. Open calls: 3.'
+      caption: Up from room 2 is room 1, which is marked. So the walk goes to the right.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - .
+        - .
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '2'
+        - '3'
+        - '#'
+        marks:
+        - 1
+        ghosts:
+        - 2
+      - label: Open calls
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - ''
+        - ''
+        ghosts:
+        - 3
+        - 4
+  - t: '4'
+    figure:
+      kind: cells
+      alt: 'A plan with five rooms and one square of rock. Rooms with a mark: 4. Open calls: 4.'
+      caption: 'Up is a new room. Room 1 lies to its left, but there is a mark: the ring is closed here.'
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '4'
+        - .
+        marks:
+        - 1
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '2'
+        - '3'
+        - '#'
+        ghosts:
+        - 2
+      - label: Open calls
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - ''
+        ghosts:
+        - 4
+  - t: '5'
+    figure:
+      kind: cells
+      alt: 'A plan with five rooms and one square of rock. Rooms with a mark: 5. Open calls: 5.'
+      caption: To the right is the last new room. It has no unmarked neighbour.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '4'
+        - '5'
+        marks:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '2'
+        - '3'
+        - '#'
+        ghosts:
+        - 2
+      - label: Open calls
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+  - t: Back
+    figure:
+      kind: cells
+      alt: 'A plan with five rooms and one square of rock. Rooms with a mark: 5. Open calls: 0.'
+      caption: All calls return one after another. No room was entered twice.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '4'
+        - '5'
+        marks:
+        - 0
+        index:
+        - '0'
+        - '1'
+        - '2'
+      - label: Row 1
+        cells:
+        - '2'
+        - '3'
+        - '#'
+        ghosts:
+        - 2
+      - label: Open calls
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+counting-components:
+  kind: explore
+  alt: A grid with the rows room room rock room, room rock rock room, rock room room rock. The loop starts a walk
+    at row 0 column 0, at row 0 column 3 and at row 2 column 1. So there are 3 parts.
+  caption: The highlighted square is where the finger is. The number in a room says to which part it belongs.
+  control: Step
+  frames:
+  - t: Row 0, column 0
+    figure:
+      kind: cells
+      alt: 'The finger is at row 0, column 0. Parts so far: 1.'
+      caption: 'A room without a mark: part 1. The walk marks all its rooms.'
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '1'
+        - '#'
+        - .
+        marks:
+        - 0
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+      - label: Row 1
+        cells:
+        - '1'
+        - '#'
+        - '#'
+        - .
+        ghosts:
+        - 1
+        - 2
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 3
+      - label: Parts
+        cells:
+        - '1'
+  - t: Row 0, column 1
+    figure:
+      kind: cells
+      alt: 'The finger is at row 0, column 1. Parts so far: 1.'
+      caption: This room has a mark already. Nothing is counted.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '1'
+        - '#'
+        - .
+        marks:
+        - 1
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+      - label: Row 1
+        cells:
+        - '1'
+        - '#'
+        - '#'
+        - .
+        ghosts:
+        - 1
+        - 2
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 3
+      - label: Parts
+        cells:
+        - '1'
+  - t: Row 0, column 3
+    figure:
+      kind: cells
+      alt: 'The finger is at row 0, column 3. Parts so far: 2.'
+      caption: 'A room without a mark: part 2. The walk also marks the room below.'
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '1'
+        - '#'
+        - '2'
+        marks:
+        - 3
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+      - label: Row 1
+        cells:
+        - '1'
+        - '#'
+        - '#'
+        - '2'
+        ghosts:
+        - 1
+        - 2
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 3
+      - label: Parts
+        cells:
+        - '2'
+  - t: Row 1, column 0
+    figure:
+      kind: cells
+      alt: 'The finger is at row 1, column 0. Parts so far: 2.'
+      caption: This room belongs to part 1. The finger moves on.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '1'
+        - '#'
+        - '2'
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+      - label: Row 1
+        cells:
+        - '1'
+        - '#'
+        - '#'
+        - '2'
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+      - label: Row 2
+        cells:
+        - '#'
+        - .
+        - .
+        - '#'
+        ghosts:
+        - 0
+        - 3
+      - label: Parts
+        cells:
+        - '2'
+  - t: Row 2, column 1
+    figure:
+      kind: cells
+      alt: 'The finger is at row 2, column 1. Parts so far: 3.'
+      caption: 'A room without a mark: part 3.'
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '1'
+        - '#'
+        - '2'
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+      - label: Row 1
+        cells:
+        - '1'
+        - '#'
+        - '#'
+        - '2'
+        ghosts:
+        - 1
+        - 2
+      - label: Row 2
+        cells:
+        - '#'
+        - '3'
+        - '3'
+        - '#'
+        marks:
+        - 1
+        ghosts:
+        - 0
+        - 3
+      - label: Parts
+        cells:
+        - '3'
+  - t: Row 2, column 2
+    figure:
+      kind: cells
+      alt: 'The finger is at row 2, column 2. Parts so far: 3.'
+      caption: Marked already. Every room has a number now, and there are 3 parts.
+      rows:
+      - label: Row 0
+        cells:
+        - '1'
+        - '1'
+        - '#'
+        - '2'
+        ghosts:
+        - 2
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+      - label: Row 1
+        cells:
+        - '1'
+        - '#'
+        - '#'
+        - '2'
+        ghosts:
+        - 1
+        - 2
+      - label: Row 2
+        cells:
+        - '#'
+        - '3'
+        - '3'
+        - '#'
+        marks:
+        - 2
+        ghosts:
+        - 0
+        - 3
+      - label: Parts
+        cells:
+        - '3'
+topological-order:
+  kind: explore
+  alt: Arrows lead from Maths to Statistics, and from Statistics and Programming to Data Science. The plan Maths,
+    Statistics, Programming, Data Science meets all needs. A plan that begins with Statistics fails.
+  caption: An arrow leads from a need to the course that waits for it. The numbers show the order of the plan.
+  control: Step
+  frames:
+  - t: '1'
+    figure:
+      kind: graph
+      alt: 'Four courses, joined by arrows from each need to the course that waits. Done: Maths. Maths has its turn.'
+      caption: Maths needs nothing.
+      height: 70
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+        mark: true
+      - id: Programming
+        x: 22
+        y: 56
+        t: Programming
+        shape: box
+      - id: Statistics
+        x: 66
+        y: 10
+        t: Statistics
+        shape: box
+      - id: Data Science
+        x: 76
+        y: 38
+        t: Data Science
+        shape: box
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: '2'
+    figure:
+      kind: graph
+      alt: 'Four courses, joined by arrows from each need to the course that waits. Done: Maths, Statistics. Statistics
+        has its turn.'
+      caption: Statistics needs Maths, and Maths is done.
+      height: 70
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+      - id: Programming
+        x: 22
+        y: 56
+        t: Programming
+        shape: box
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 2. Statistics
+        shape: box
+        mark: true
+      - id: Data Science
+        x: 76
+        y: 38
+        t: Data Science
+        shape: box
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: '3'
+    figure:
+      kind: graph
+      alt: 'Four courses, joined by arrows from each need to the course that waits. Done: Maths, Statistics, Programming.
+        Programming has its turn.'
+      caption: Programming needs nothing. It could also have been first.
+      height: 70
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+      - id: Programming
+        x: 22
+        y: 56
+        t: 3. Programming
+        shape: box
+        mark: true
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 2. Statistics
+        shape: box
+      - id: Data Science
+        x: 76
+        y: 38
+        t: Data Science
+        shape: box
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: '4'
+    figure:
+      kind: graph
+      alt: 'Four courses, joined by arrows from each need to the course that waits. Done: Maths, Statistics, Programming,
+        Data Science. Data Science has its turn.'
+      caption: Data Science needs two courses, and both are done. The plan is good.
+      height: 70
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+      - id: Programming
+        x: 22
+        y: 56
+        t: 3. Programming
+        shape: box
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 2. Statistics
+        shape: box
+      - id: Data Science
+        x: 76
+        y: 38
+        t: 4. Data Science
+        shape: box
+        mark: true
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: Another plan
+    figure:
+      kind: graph
+      alt: 'Four courses, joined by arrows from each need to the course that waits. Done: nothing. Statistics has
+        its turn, but a need is missing.'
+      caption: This plan begins with Statistics. Maths is not done, so the plan fails at once.
+      height: 70
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: Maths
+        shape: box
+      - id: Programming
+        x: 22
+        y: 56
+        t: Programming
+        shape: box
+      - id: Statistics
+        x: 66
+        y: 10
+        t: Statistics
+        shape: box
+        mark: true
+      - id: Data Science
+        x: 76
+        y: 38
+        t: Data Science
+        shape: box
+      - id: w0
+        x: 50
+        y: 66
+        t: Maths is missing
+        shape: text
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+incoming-edge-counts:
+  kind: explore
+  alt: Maths and Programming start with 0 open needs, Statistics with 1 and Data Science with 2. After Maths, Statistics
+    falls to 0. After Programming and Statistics, Data Science falls to 1 and then 0.
+  caption: The number is the count of open needs. At 0 a course is ready. A place in front of the name, as in "1.
+    Maths", means that the course is done.
+  control: Step
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: 'Open needs: Maths 0, Programming 0, Statistics 1, Data Science 2. Ready: Maths, Programming. Order: empty.'
+      caption: Maths and Programming have no needs, so they are ready.
+      height: 77
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 'Maths: 0'
+        shape: box
+      - id: Programming
+        x: 22
+        y: 56
+        t: 'Programming: 0'
+        shape: box
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 'Statistics: 1'
+        shape: box
+      - id: Data Science
+        x: 76
+        y: 38
+        t: 'Data Science: 2'
+        shape: box
+      - id: w0
+        x: 50
+        y: 73
+        t: 'Ready: Maths, Programming'
+        shape: text
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: '1'
+    figure:
+      kind: graph
+      alt: 'Open needs: Maths 0, Programming 0, Statistics 0, Data Science 2. Ready: Programming, Statistics. Order:
+        Maths.'
+      caption: Maths is done. Statistics falls from 1 to 0 and is ready.
+      height: 77
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+        mark: true
+      - id: Programming
+        x: 22
+        y: 56
+        t: 'Programming: 0'
+        shape: box
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 'Statistics: 0'
+        shape: box
+      - id: Data Science
+        x: 76
+        y: 38
+        t: 'Data Science: 2'
+        shape: box
+      - id: w0
+        x: 50
+        y: 73
+        t: 'Ready: Programming, Statistics'
+        shape: text
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: '2'
+    figure:
+      kind: graph
+      alt: 'Open needs: Maths 0, Programming 0, Statistics 0, Data Science 1. Ready: Statistics. Order: Maths, Programming.'
+      caption: Programming is done. Data Science falls from 2 to 1 and still waits.
+      height: 77
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+        ghost: true
+      - id: Programming
+        x: 22
+        y: 56
+        t: 2. Programming
+        shape: box
+        mark: true
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 'Statistics: 0'
+        shape: box
+      - id: Data Science
+        x: 76
+        y: 38
+        t: 'Data Science: 1'
+        shape: box
+      - id: w0
+        x: 50
+        y: 73
+        t: 'Ready: Statistics'
+        shape: text
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: '3'
+    figure:
+      kind: graph
+      alt: 'Open needs: Maths 0, Programming 0, Statistics 0, Data Science 0. Ready: Data Science. Order: Maths, Programming,
+        Statistics.'
+      caption: Statistics is done. Data Science falls to 0 and is ready.
+      height: 77
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+        ghost: true
+      - id: Programming
+        x: 22
+        y: 56
+        t: 2. Programming
+        shape: box
+        ghost: true
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 3. Statistics
+        shape: box
+        mark: true
+      - id: Data Science
+        x: 76
+        y: 38
+        t: 'Data Science: 0'
+        shape: box
+      - id: w0
+        x: 50
+        y: 73
+        t: 'Ready: Data Science'
+        shape: text
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+  - t: '4'
+    figure:
+      kind: graph
+      alt: 'Open needs: Maths 0, Programming 0, Statistics 0, Data Science 0. Ready: nobody. Order: Maths, Programming,
+        Statistics, Data Science.'
+      caption: Data Science is done. All four courses are in the order.
+      height: 77
+      nodes:
+      - id: Maths
+        x: 15
+        y: 10
+        t: 1. Maths
+        shape: box
+        ghost: true
+      - id: Programming
+        x: 22
+        y: 56
+        t: 2. Programming
+        shape: box
+        ghost: true
+      - id: Statistics
+        x: 66
+        y: 10
+        t: 3. Statistics
+        shape: box
+        ghost: true
+      - id: Data Science
+        x: 76
+        y: 38
+        t: 4. Data Science
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 73
+        t: 'Ready: nobody'
+        shape: text
+      edges:
+      - a: Maths
+        b: Statistics
+      - a: Statistics
+        b: Data Science
+      - a: Programming
+        b: Data Science
+dependency-cycles:
+  kind: explore
+  alt: Drawing has no needs. Physics needs Labs, Labs needs Safety, and Safety needs Physics. Robotics needs Physics.
+    Only Drawing can be done. The other four are left over, and three of them form the circle.
+  caption: An arrow leads from a need to the course that waits for it. The number is the count of open needs.
+  control: Step
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: 'Arrows form a ring of Physics, Safety and Labs. Highlighted: Drawing. Ready: Drawing.'
+      caption: Only Drawing has the count 0.
+      height: 80
+      nodes:
+      - id: Drawing
+        x: 82
+        y: 54
+        t: 'Drawing: 0'
+        shape: box
+        mark: true
+      - id: Physics
+        x: 34
+        y: 12
+        t: 'Physics: 1'
+        shape: box
+      - id: Robotics
+        x: 80
+        y: 12
+        t: 'Robotics: 1'
+        shape: box
+      - id: Safety
+        x: 17
+        y: 54
+        t: 'Safety: 1'
+        shape: box
+      - id: Labs
+        x: 50
+        y: 54
+        t: 'Labs: 1'
+        shape: box
+      - id: w0
+        x: 50
+        y: 75
+        t: 'Ready: Drawing'
+        shape: text
+      edges:
+      - a: Safety
+        b: Labs
+      - a: Labs
+        b: Physics
+      - a: Physics
+        b: Safety
+      - a: Physics
+        b: Robotics
+  - t: '1'
+    figure:
+      kind: graph
+      alt: 'Arrows form a ring of Physics, Safety and Labs. Highlighted: nothing. Ready: nobody. Done: 1 of 5.'
+      caption: Drawing is done. No arrow leads away from it, so no count falls.
+      height: 80
+      nodes:
+      - id: Drawing
+        x: 82
+        y: 54
+        t: Drawing
+        shape: box
+        ghost: true
+      - id: Physics
+        x: 34
+        y: 12
+        t: 'Physics: 1'
+        shape: box
+      - id: Robotics
+        x: 80
+        y: 12
+        t: 'Robotics: 1'
+        shape: box
+      - id: Safety
+        x: 17
+        y: 54
+        t: 'Safety: 1'
+        shape: box
+      - id: Labs
+        x: 50
+        y: 54
+        t: 'Labs: 1'
+        shape: box
+      - id: w0
+        x: 50
+        y: 75
+        t: 'Ready: nobody. Done: 1 of 5'
+        shape: text
+      edges:
+      - a: Safety
+        b: Labs
+      - a: Labs
+        b: Physics
+      - a: Physics
+        b: Safety
+      - a: Physics
+        b: Robotics
+  - t: '2'
+    figure:
+      kind: graph
+      alt: 'Arrows form a ring of Physics, Safety and Labs. Highlighted: Physics, Robotics, Safety, Labs. Left over:
+        4 courses.'
+      caption: Four courses are left over. That proves that there is a circle.
+      height: 80
+      nodes:
+      - id: Drawing
+        x: 82
+        y: 54
+        t: Drawing
+        shape: box
+        ghost: true
+      - id: Physics
+        x: 34
+        y: 12
+        t: 'Physics: 1'
+        shape: box
+        mark: true
+      - id: Robotics
+        x: 80
+        y: 12
+        t: 'Robotics: 1'
+        shape: box
+        mark: true
+      - id: Safety
+        x: 17
+        y: 54
+        t: 'Safety: 1'
+        shape: box
+        mark: true
+      - id: Labs
+        x: 50
+        y: 54
+        t: 'Labs: 1'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 75
+        t: 'Left over: 4 courses'
+        shape: text
+      edges:
+      - a: Safety
+        b: Labs
+      - a: Labs
+        b: Physics
+      - a: Physics
+        b: Safety
+      - a: Physics
+        b: Robotics
+  - t: '3'
+    figure:
+      kind: graph
+      alt: 'Arrows form a ring of Physics, Safety and Labs. Highlighted: Robotics, Physics. Way: Robotics, Physics.'
+      caption: To find the circle, begin at any leftover course and ask for its open need. Robotics needs Physics.
+      height: 80
+      nodes:
+      - id: Drawing
+        x: 82
+        y: 54
+        t: Drawing
+        shape: box
+        ghost: true
+      - id: Physics
+        x: 34
+        y: 12
+        t: 'Physics: 1'
+        shape: box
+        mark: true
+      - id: Robotics
+        x: 80
+        y: 12
+        t: 'Robotics: 1'
+        shape: box
+        mark: true
+      - id: Safety
+        x: 17
+        y: 54
+        t: 'Safety: 1'
+        shape: box
+      - id: Labs
+        x: 50
+        y: 54
+        t: 'Labs: 1'
+        shape: box
+      - id: w0
+        x: 50
+        y: 75
+        t: 'Way: Robotics, Physics'
+        shape: text
+      edges:
+      - a: Safety
+        b: Labs
+      - a: Labs
+        b: Physics
+      - a: Physics
+        b: Safety
+      - a: Physics
+        b: Robotics
+  - t: '4'
+    figure:
+      kind: graph
+      alt: 'Arrows form a ring of Physics, Safety and Labs. Highlighted: Physics, Labs, Safety. Way: Robotics, Physics,
+        Labs, Safety.'
+      caption: Physics needs Labs, and Labs needs Safety.
+      height: 80
+      nodes:
+      - id: Drawing
+        x: 82
+        y: 54
+        t: Drawing
+        shape: box
+        ghost: true
+      - id: Physics
+        x: 34
+        y: 12
+        t: 'Physics: 1'
+        shape: box
+        mark: true
+      - id: Robotics
+        x: 80
+        y: 12
+        t: 'Robotics: 1'
+        shape: box
+      - id: Safety
+        x: 17
+        y: 54
+        t: 'Safety: 1'
+        shape: box
+        mark: true
+      - id: Labs
+        x: 50
+        y: 54
+        t: 'Labs: 1'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 75
+        t: 'Way: Robotics, Physics, Labs, Safety'
+        shape: text
+      edges:
+      - a: Safety
+        b: Labs
+      - a: Labs
+        b: Physics
+      - a: Physics
+        b: Safety
+      - a: Physics
+        b: Robotics
+  - t: '5'
+    figure:
+      kind: graph
+      alt: 'Arrows form a ring of Physics, Safety and Labs. Highlighted: Physics, Labs, Safety. Circle: Physics, Labs,
+        Safety.'
+      caption: Safety needs Physics, which is on the way already. The circle is Physics, Labs, Safety. Robotics only
+        waits behind it.
+      height: 80
+      nodes:
+      - id: Drawing
+        x: 82
+        y: 54
+        t: Drawing
+        shape: box
+        ghost: true
+      - id: Physics
+        x: 34
+        y: 12
+        t: 'Physics: 1'
+        shape: box
+        mark: true
+      - id: Robotics
+        x: 80
+        y: 12
+        t: 'Robotics: 1'
+        shape: box
+        ghost: true
+      - id: Safety
+        x: 17
+        y: 54
+        t: 'Safety: 1'
+        shape: box
+        mark: true
+      - id: Labs
+        x: 50
+        y: 54
+        t: 'Labs: 1'
+        shape: box
+        mark: true
+      - id: w0
+        x: 50
+        y: 75
+        t: 'Circle: Physics, Labs, Safety'
+        shape: text
+      edges:
+      - a: Safety
+        b: Labs
+      - a: Labs
+        b: Physics
+      - a: Physics
+        b: Safety
+      - a: Physics
+        b: Robotics
