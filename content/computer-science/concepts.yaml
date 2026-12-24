@@ -30,22 +30,22 @@
   - types-and-expressions
 - slug: loops
   name: Loops
-  definition: A loop repeats a block. A for loop runs once per item; a while loop runs as long as its condition
-    is true when checked.
+  definition: A loop repeats a block. A for loop runs once per item; a while loop runs as long as its condition is
+    true when checked.
   prereqs:
   - conditionals
   - assignment
 - slug: lists-and-aliasing
   name: Lists and shared references
-  definition: 'A list is an ordered, changeable sequence, indexed from 0. Assigning a list to a second name does
-    not copy it: both names refer to one list.'
+  definition: 'A list is an ordered, changeable sequence, indexed from 0. Assigning a list to a second name does not
+    copy it: both names refer to one list.'
   prereqs:
   - loops
   - assignment
 - slug: dictionaries
   name: Dictionaries
-  definition: A dictionary maps unique keys to values, and finds a value from its key without searching through
-    every entry.
+  definition: A dictionary maps unique keys to values, and finds a value from its key without searching through every
+    entry.
   prereqs:
   - lists-and-aliasing
 - slug: base-case
@@ -63,15 +63,15 @@
   - scope
 - slug: binary-search
   name: Binary search
-  definition: A search of sorted data that checks the middle item and discards the half that cannot contain the
-    target.
+  definition: A search in sorted data that reads the middle item and then leaves out the half that cannot contain
+    the wanted one.
   prereqs:
   - loops
   - lists-and-aliasing
 - slug: big-o
   name: Growth and Big O
-  definition: Big O describes how the work an algorithm does grows as its input grows, ignoring constant factors
-    and smaller terms.
+  definition: Big O describes how the work an algorithm does grows as its input grows, ignoring constant factors and
+    smaller terms.
   prereqs:
   - binary-search
 - slug: tables-and-rows
@@ -87,8 +87,8 @@
   - tables-and-rows
 - slug: select-and-where
   name: SELECT and WHERE
-  definition: SELECT names the columns you want, FROM names the table, and WHERE keeps only the rows for which a
-    condition is true.
+  definition: SELECT names the columns you want, FROM names the table, and WHERE keeps only the rows for which a condition
+    is true.
   prereqs:
   - tables-and-rows
 - slug: null-values
@@ -118,8 +118,8 @@
   - select-and-where
 - slug: outer-joins
   name: Outer joins
-  definition: A left join keeps every row of the left table. Where there is no partner, the columns of the right
-    table are NULL.
+  definition: A left join keeps every row of the left table. Where there is no partner, the columns of the right table
+    are NULL.
   prereqs:
   - inner-joins
   - null-values
@@ -139,21 +139,20 @@
   - null-values
 - slug: query-plans
   name: Query plans
-  definition: The steps that the database has chosen to answer a query. The plan shows whether it reads a whole
-    table or uses an index.
+  definition: The steps that the database has chosen to answer a query. The plan shows whether it reads a whole table
+    or uses an index.
   prereqs:
   - inner-joins
   - big-o
 - slug: sql-injection
   name: SQL injection
-  definition: An attack in which input from a user becomes part of the SQL. Placeholders prevent it, since they
-    keep code and data apart.
+  definition: An attack in which input from a user becomes part of the SQL. Placeholders prevent it, since they keep
+    code and data apart.
   prereqs:
   - select-and-where
 - slug: urls
   name: URLs
-  definition: The address of something on the web. It says how to reach it, on which host, and which path to ask
-    for.
+  definition: The address of something on the web. It says how to reach it, on which host, and which path to ask for.
   prereqs: []
 - slug: domain-name-system
   name: DNS
@@ -175,13 +174,13 @@
   - http-requests
 - slug: html-structure
   name: HTML
-  definition: The language for the content and structure of a page. Elements say what each part is, and can lie
-    inside each other.
+  definition: The language for the content and structure of a page. Elements say what each part is, and can lie inside
+    each other.
   prereqs: []
 - slug: css-rules
   name: CSS
-  definition: The language for the look of a page. A rule picks elements with a selector and sets properties. If
-    rules conflict, the more specific one wins.
+  definition: The language for the look of a page. A rule picks elements with a selector and sets properties. If rules
+    conflict, the more specific one wins.
   prereqs:
   - html-structure
 - slug: dom-manipulation
@@ -193,8 +192,8 @@
   - functions
 - slug: event-listeners
   name: Events
-  definition: Telling the browser to run a function when something happens, such as a click. The function is not
-    run before that.
+  definition: Telling the browser to run a function when something happens, such as a click. The function is not run
+    before that.
   prereqs:
   - dom-manipulation
 - slug: web-apis-and-json
@@ -206,8 +205,8 @@
   - dictionaries
 - slug: async-fetch
   name: Fetching data
-  definition: Asking a server for data without freezing the page. The code waits for a promise, and has to check
-    that the answer is a success.
+  definition: Asking a server for data without freezing the page. The code waits for a promise, and has to check that
+    the answer is a success.
   prereqs:
   - web-apis-and-json
   - event-listeners
@@ -252,8 +251,8 @@
   - switch-logic
 - slug: half-and-full-adders
   name: Binary adders
-  definition: Gates that add one column of a binary sum. A full adder also takes in the carry from the column to
-    its right.
+  definition: Gates that add one column of a binary sum. A full adder also takes in the carry from the column to its
+    right.
   prereqs:
   - logic-gate-circuits
   - binary-place-value
@@ -285,8 +284,8 @@
   - half-and-full-adders
 - slug: machine-code-and-assembly
   name: Machine code and assembly
-  definition: Machine code is instructions as numbers. Assembly writes the same instructions with names, and an
-    assembler translates them.
+  definition: Machine code is instructions as numbers. Assembly writes the same instructions with names, and an assembler
+    translates them.
   prereqs:
   - fetch-execute-cycle
 - slug: systems-and-languages
@@ -329,22 +328,22 @@
   - functions
 - slug: instruction-pipelining
   name: Pipelining
-  definition: The processor starts new instructions before earlier ones are finished. Steps that depend on each
-    other, and wrongly guessed branches, hold it up.
+  definition: The processor starts new instructions before earlier ones are finished. Steps that depend on each other,
+    and wrongly guessed branches, hold it up.
   prereqs:
   - registers-and-stack-frames
   - loops
 - slug: memory-locality
   name: Locality
-  definition: Programs run faster if they use the same data again soon, or data that lies close by, because fast
-    memory is small.
+  definition: Programs run faster if they use the same data again soon, or data that lies close by, because fast memory
+    is small.
   prereqs:
   - contiguous-arrays
   - big-o
 - slug: cache-lines
   name: Cache lines
-  definition: The processor's cache copies memory in small blocks of fixed size, often 64 bytes. One slow access
-    brings in the neighbours as well.
+  definition: The processor's cache copies memory in small blocks of fixed size, often 64 bytes. One slow access brings
+    in the neighbours as well.
   prereqs:
   - memory-locality
   - caching
@@ -356,8 +355,8 @@
   - call-stack
 - slug: virtual-memory
   name: Virtual memory
-  definition: Each process uses its own addresses. The hardware and the kernel translate them, page by page, to
-    places in real memory.
+  definition: Each process uses its own addresses. The hardware and the kernel translate them, page by page, to places
+    in real memory.
   prereqs:
   - processes-and-signals
   - cache-lines
@@ -388,14 +387,13 @@
   - supervised-learning
 - slug: calibrated-reliance
   name: Trusting a machine the right amount
-  definition: Following a machine when it is likely to be right, and not when it is likely to be wrong. Too much
-    and too little trust both cost something.
+  definition: Following a machine when it is likely to be right, and not when it is likely to be wrong. Too much and
+    too little trust both cost something.
   prereqs:
   - rules-or-learning
 - slug: automation-irony
   name: The irony of automation
-  definition: The more a machine does, the less practice people get, and the harder the moments that are left to
-    them.
+  definition: The more a machine does, the less practice people get, and the harder the moments that are left to them.
   prereqs:
   - calibrated-reliance
 - slug: inferred-profiles
@@ -419,8 +417,8 @@
   - precision-recall
 - slug: fairness-trade-offs
   name: Fairness measures that conflict
-  definition: If an outcome is more common in one group than in another, an imperfect score cannot meet all the
-    usual tests of fairness at once.
+  definition: If an outcome is more common in one group than in another, an imperfect score cannot meet all the usual
+    tests of fairness at once.
   prereqs:
   - screening-errors
   - dataset-bias
@@ -438,8 +436,8 @@
   - conformity
 - slug: human-machine-teams
   name: People and machines as a team
-  definition: Dividing the work so that each side covers errors of the other, and checking that the team really
-    beats both.
+  definition: Dividing the work so that each side covers errors of the other, and checking that the team really beats
+    both.
   prereqs:
   - calibrated-reliance
   - automation-irony
@@ -476,22 +474,20 @@
   - linked-lists
 - slug: hash-tables
   name: Hash tables
-  definition: A table that computes from the key where to look, so that a lookup does not have to search all the
-    entries.
+  definition: A table that computes from the key where to look, so that a lookup does not have to search all the entries.
   prereqs:
   - dictionaries
   - contiguous-arrays
 - slug: hash-collisions
   name: Collisions and resizing
-  definition: Two keys can land in the same slot. A table handles this by keeping both and by growing before it
-    gets too full.
+  definition: Two keys can land in the same slot. A table handles this by keeping both and by growing before it gets
+    too full.
   prereqs:
   - hash-tables
   - linked-lists
 - slug: binary-search-trees
   name: Binary search trees
-  definition: A tree where smaller keys go left and larger keys go right, so each step down can rule out a whole
-    branch.
+  definition: A tree where smaller keys go left and larger keys go right, so each step down can rule out a whole branch.
   prereqs:
   - binary-search
   - linked-lists
@@ -518,8 +514,8 @@
   - hash-tables
 - slug: greedy-algorithms
   name: Greedy algorithms
-  definition: Taking the choice that looks best now and never going back. Fast, but only right for problems with
-    a suitable structure.
+  definition: Taking the choice that looks best now and never going back. Fast, but only right for problems with a
+    suitable structure.
   prereqs:
   - merge-sort
 - slug: dynamic-programming
@@ -537,8 +533,8 @@
   - binary-place-value
 - slug: generating-permutations
   name: Generating all orders
-  definition: Stepping through every order of some items, each exactly once, by a rule that turns one order into
-    the next.
+  definition: Stepping through every order of some items, each exactly once, by a rule that turns one order into the
+    next.
   prereqs:
   - contiguous-arrays
   - big-o
@@ -549,3 +545,450 @@
   - base-case
   - call-stack
   - generating-permutations
+- slug: seen-set
+  name: Remembering what you have seen
+  definition: Walking through a list once with a set of the items so far, and checking each item before it is added.
+  prereqs:
+  - hash-tables
+  - big-o
+- slug: group-by-key
+  name: Grouping by a key
+  definition: Giving each item a label that is equal exactly for items that belong together, and keeping one list
+    for each label in a dictionary.
+  prereqs:
+  - hash-tables
+- slug: two-pointers
+  name: Two pointers
+  definition: Two places in a list that move towards each other. In a sorted list, each move rules out one item for
+    good.
+  prereqs:
+  - lists-and-aliasing
+  - big-o
+- slug: sliding-window
+  name: Sliding window
+  definition: A stretch of neighbours whose two ends only move forward. It grows at one end and gives up its oldest
+    items at the other, so that it keeps a rule.
+  prereqs:
+  - two-pointers
+  - seen-set
+- slug: check-before-store
+  name: Check first, then store
+  definition: Looking an item up before adding it, so that the set holds only earlier items and no item finds itself.
+  prereqs:
+  - seen-set
+- slug: set-or-sort
+  name: A set or a sort?
+  definition: Two ways to bring equal items together. A set remembers them in extra memory; a sort puts them side
+    by side and gives up the old order.
+  prereqs:
+  - seen-set
+  - big-o
+- slug: complement-lookup
+  name: Looking up the missing partner
+  definition: When two items must fit together exactly, the first one tells which value is missing, and one lookup
+    says whether it was seen.
+  prereqs:
+  - seen-set
+  - dictionaries
+- slug: value-to-position-map
+  name: From a value to its place
+  definition: A dictionary with the value as the key and its place as the stored answer, so that a lookup also says
+    where the item was.
+  prereqs:
+  - complement-lookup
+- slug: frequency-map
+  name: Counting with a dictionary
+  definition: A dictionary that holds for each different item how often it has occurred so far.
+  prereqs:
+  - dictionaries
+- slug: comparing-counts
+  name: Comparing two counts
+  definition: Two collections hold the same items, in any order, exactly when each item occurs equally often in both.
+  prereqs:
+  - frequency-map
+- slug: buckets-by-frequency
+  name: Buckets by frequency
+  definition: A list of lists in which place n holds the items that occur n times. Read from the end, it gives the
+    most frequent items first.
+  prereqs:
+  - frequency-map
+- slug: prefix-accumulation
+  name: Running results from the left
+  definition: One value that is updated at each step from the left, so that each place gets the result of everything
+    before it.
+  prereqs:
+  - loops
+- slug: suffix-accumulation
+  name: Running results from the right
+  definition: The same walk from the last place to the first, so that each place gets the result of everything after
+    it.
+  prereqs:
+  - prefix-accumulation
+- slug: two-pass-combination
+  name: Two passes in one list
+  definition: One walk writes the result of everything before each place. A second walk from the right combines it
+    with everything after.
+  prereqs:
+  - suffix-accumulation
+- slug: safe-pointer-moves
+  name: Why the move is safe
+  definition: A pointer may leave an item when its best remaining partner has just failed, because then every other
+    partner fails too.
+  prereqs:
+  - two-pointers
+- slug: two-pointers-or-map
+  name: Pointers or a dictionary?
+  definition: Two ways to find a pair. Pointers need a sorted list and store two places; a dictionary takes any order
+    and stores up to all items.
+  prereqs:
+  - safe-pointer-moves
+  - complement-lookup
+- slug: read-and-write-pointers
+  name: A reader and a writer
+  definition: 'Two places that move through one list in the same direction: one inspects every item, the other marks
+    where the next keeper goes.'
+  prereqs:
+  - lists-and-aliasing
+- slug: write-boundary-rule
+  name: What is true left of the writer
+  definition: 'A statement that holds after every step: the part before the writer is the right answer for all items
+    read so far.'
+  prereqs:
+  - read-and-write-pointers
+- slug: in-place-filtering
+  name: Filtering in place
+  definition: 'Removing items from the list itself: copy each keeper once to its final place, then cut off what is
+    left behind the writer.'
+  prereqs:
+  - write-boundary-rule
+- slug: fix-one-then-scan
+  name: Fix one, scan the rest
+  definition: Holding one number in a loop turns a search for three numbers into a search for two among the numbers
+    after it.
+  prereqs:
+  - safe-pointer-moves
+  - merge-sort
+- slug: skipping-equal-values
+  name: Skipping equal values
+  definition: In a sorted list, stepping over a number that is equal to the one just used, so that each different
+    answer comes once.
+  prereqs:
+  - fix-one-then-scan
+- slug: sorted-scan-cost
+  name: What the sort and the scans cost
+  definition: The sort runs once and takes O(n log n). One scan for each of n held numbers takes O(n²) together, and
+    this part decides.
+  prereqs:
+  - fix-one-then-scan
+  - big-o
+- slug: limiting-side
+  name: The side that limits
+  definition: When a result depends on the smaller of two ends, only a change of the smaller end can raise it.
+  prereqs:
+  - two-pointers
+- slug: discarding-by-argument
+  name: Leaving pairs out for a reason
+  definition: Giving up one item with all its remaining pairs, because none of them can beat a result that is already
+    recorded.
+  prereqs:
+  - limiting-side
+  - safe-pointer-moves
+- slug: best-so-far
+  name: Remember the best so far
+  definition: One value that is compared with each new result and replaced only by a better one, so that it is right
+    for everything seen so far.
+  prereqs:
+  - limiting-side
+- slug: fixed-size-window
+  name: A window of fixed size
+  definition: A stretch of neighbours in a list with a given number of items. It moves one place at a time, so a list
+    of n items has n - k + 1 windows of size k.
+  prereqs:
+  - loops
+- slug: add-one-drop-one
+  name: Add one, drop one
+  definition: Updating the result of a moving window with the item that comes in and the item that goes out, in place
+    of working it out again.
+  prereqs:
+  - fixed-size-window
+- slug: window-edges
+  name: The first and the last window
+  definition: 'The places where a moving window needs care: it must be full before its first result, and it must stop
+    when its last item is the last of the list.'
+  prereqs:
+  - add-one-drop-one
+- slug: shrink-until-valid
+  name: Shrink until the rule holds
+  definition: Taking the oldest items out of a window, one after another, until it keeps its rule again. Only then
+    is it measured.
+  prereqs:
+  - sliding-window
+- slug: window-cost-argument
+  name: Two loops, but linear
+  definition: 'A loop inside a loop takes O(n) moves together when each end of the window only moves forward: every
+    item comes in once and goes out at most once.'
+  prereqs:
+  - shrink-until-valid
+  - big-o
+- slug: window-frequency-map
+  name: Counts inside a window
+  definition: A dictionary that always says how many of each item are in the window. One count goes up or down at
+    each move, and an entry that falls to 0 is deleted.
+  prereqs:
+  - sliding-window
+  - frequency-map
+- slug: needs-met-counter
+  name: How many needs are met
+  definition: One number that says for how many kinds a window holds enough. It changes only when a count reaches
+    its need or falls below it.
+  prereqs:
+  - window-frequency-map
+- slug: shortest-valid-window
+  name: The shortest window that works
+  definition: 'The search for the shortest stretch that is complete: the window grows until it is complete, and shrinks
+    and is measured as long as it stays complete.'
+  prereqs:
+  - needs-met-counter
+- slug: prefix-sum-difference
+  name: A range as a difference
+  definition: The sum of any range of a list is the running total at its end minus the running total before its start.
+  prereqs:
+  - prefix-accumulation
+- slug: prefix-sum-counting
+  name: Counting earlier totals
+  definition: Finding stretches with an exact sum by looking up, at each place, how often the running total minus
+    this sum has come before.
+  prereqs:
+  - prefix-sum-difference
+  - complement-lookup
+- slug: when-windows-fail
+  name: When a window does not work
+  definition: A sliding window for sums needs numbers that are not negative. Otherwise a sum that is too large can
+    become right again, and running totals with a dictionary are used.
+  prereqs:
+  - prefix-sum-counting
+  - sliding-window
+- slug: matching-pairs-stack
+  name: Matching pairs
+  definition: 'Checking things that open and close inside each other: each opening sign goes on a stack, and each
+    closing sign takes the top off and must fit it.'
+  prereqs:
+  - stacks
+- slug: closing-order-check
+  name: The last opened closes first
+  definition: A closing sign may only belong to the opening sign on top of the stack. If the top does not fit, or
+    the stack is empty, the order is wrong and the check stops.
+  prereqs:
+  - matching-pairs-stack
+- slug: leftover-openers
+  name: What is left at the end
+  definition: Opening signs that are still on the stack when the input ends. They were never closed, so a correct
+    text leaves the stack empty.
+  prereqs:
+  - closing-order-check
+- slug: stack-with-saved-state
+  name: State saved beside each item
+  definition: Storing with each item on a stack what will be needed when it is on top again, such as the lowest value
+    so far or a sum that was paused.
+  prereqs:
+  - stacks
+- slug: postfix-evaluation
+  name: Calculating with a stack
+  definition: 'Working out a calculation in which each sign follows its numbers: a number is pushed, and a sign takes
+    two values off and pushes the result.'
+  prereqs:
+  - stack-with-saved-state
+- slug: operand-order
+  name: Which operand comes first
+  definition: 'A stack gives values back in reverse order: the first value that is popped stands on the right of the
+    sign, the second one on the left.'
+  prereqs:
+  - postfix-evaluation
+- slug: next-greater-item
+  name: The next greater item
+  definition: For an item of a list, the first later item that is greater. Some items have none, and the program needs
+    a value for that.
+  prereqs:
+  - stacks
+- slug: monotonic-stack
+  name: A stack that stays in order
+  definition: A stack whose values only fall or only rise, because each new item first pops all items that would break
+    the order. It holds only the questions that are still open.
+  prereqs:
+  - next-greater-item
+- slug: amortised-pops
+  name: Each item leaves once
+  definition: 'An argument about cost: one round may pop many items, but each item is pushed once and popped at most
+    once, so n items cause at most 2n moves.'
+  prereqs:
+  - monotonic-stack
+  - big-o
+- slug: nearest-smaller-bounds
+  name: The nearest smaller on both sides
+  definition: The first smaller item to the left and to the right of an item. Between these two limits, no value is
+    smaller than the item itself.
+  prereqs:
+  - monotonic-stack
+- slug: width-from-bounds
+  name: From limits to a width
+  definition: 'The number of items between two limits that do not belong to the stretch: right - left - 1. Times the
+    lowest height, it gives an area.'
+  prereqs:
+  - nearest-smaller-bounds
+- slug: end-sentinel
+  name: A last bar of height zero
+  definition: An extra item at the end of a list that is lower than all others. It makes the normal loop finish everything
+    that is still on the stack.
+  prereqs:
+  - width-from-bounds
+- slug: search-range-rule
+  name: What the range still promises
+  definition: 'The rule that holds before every round of a binary search: if the item is in the list, its place is
+    from low to high. It proves the result when the range is empty.'
+  prereqs:
+  - binary-search
+- slug: midpoint-updates
+  name: Moving past the middle
+  definition: After a look, the limit moves to the place beside the middle, because the middle has been read. This
+    makes the range smaller in every round, so the loop ends.
+  prereqs:
+  - search-range-rule
+- slug: first-true-search
+  name: The first yes
+  definition: A search by halving in a row of answers that change only once from no to yes. A yes is remembered, and
+    the search goes on to the left.
+  prereqs:
+  - search-range-rule
+- slug: lower-and-upper-bound
+  name: First and last place
+  definition: The lower bound is the first place with at least a given value, the upper bound the first place with
+    more. The difference counts how often the value occurs.
+  prereqs:
+  - first-true-search
+- slug: half-open-ranges
+  name: Ranges that leave out the end
+  definition: A range that includes its start but not its end. Its length is the end minus the start, and it is empty
+    when both are equal.
+  prereqs:
+  - first-true-search
+- slug: rotated-order
+  name: One half is still sorted
+  definition: A sorted list with different items that was shifted has only one break. So at least one half is in order,
+    and a comparison of its ends shows it.
+  prereqs:
+  - search-range-rule
+- slug: which-half-to-keep
+  name: Which half can hold it?
+  definition: In a shifted sorted list, the half in order tells by its two ends whether the wanted item can be in
+    it. If not, only the other half is left.
+  prereqs:
+  - rotated-order
+- slug: rotation-with-repeats
+  name: When repeats hide the order
+  definition: If the first, middle and last item of a shifted list are equal, nobody can tell where the break is.
+    Then only the two ends can be left out, and the search can take O(n).
+  prereqs:
+  - which-half-to-keep
+- slug: search-on-the-answer
+  name: Searching among the answers
+  definition: Guessing an answer, testing it and leaving out half of the other answers. It finds the smallest value
+    that is enough or the largest one that fits.
+  prereqs:
+  - first-true-search
+- slug: feasibility-check
+  name: 'The test: is it enough?'
+  definition: 'A function that says yes or no for one guess: can the task be done with this value? The search around
+    it only chooses the next guess.'
+  prereqs:
+  - search-on-the-answer
+- slug: monotone-answers
+  name: Once yes, always yes
+  definition: Answers that change at most once along a row of values. Only then does one test rule out a whole side.
+  prereqs:
+  - feasibility-check
+- slug: reversing-links
+  name: Turning a link around
+  definition: Letting the link of each node point to the node before it. One walk with two names turns the whole chain
+    around, and no value moves.
+  prereqs:
+  - linked-lists
+- slug: save-before-overwrite
+  name: Save the rest first
+  definition: Before a link is overwritten, the node that it leads to gets a name. Without that, the rest of the chain
+    cannot be reached any more.
+  prereqs:
+  - reversing-links
+- slug: recursive-reversal
+  name: The same with recursion
+  definition: A call turns the rest of the chain first and then adds its own node at the end. It is short, but each
+    node needs a waiting call.
+  prereqs:
+  - reversing-links
+  - base-case
+- slug: fast-and-slow-pointers
+  name: A fast and a slow pointer
+  definition: Two names walk through a chain, one with two steps in each round and one with a single step. If they
+    meet again, the chain has a loop.
+  prereqs:
+  - linked-lists
+- slug: cycle-meeting-argument
+  name: Why they must meet
+  definition: In a ring, the fast pointer gains exactly one node on the slow one in each round. So the gap falls by
+    1 until it is 0, and the fast one cannot jump over the slow one.
+  prereqs:
+  - fast-and-slow-pointers
+- slug: middle-of-a-list
+  name: Stopping in the middle
+  definition: When the fast pointer reaches the end, the slow one has gone half of the way. The stop condition decides
+    which of two middle nodes it finds.
+  prereqs:
+  - fast-and-slow-pointers
+- slug: dummy-head-node
+  name: The dummy head
+  definition: An extra node in front of the first one. It gives every real node a node before it, so a change at the
+    head needs no rule of its own.
+  prereqs:
+  - linked-lists
+- slug: fixed-gap-pointers
+  name: Two pointers with a gap
+  definition: Two names that walk with the same distance between them. When the front one is at the end, the back
+    one is a known number of nodes before it.
+  prereqs:
+  - dummy-head-node
+  - fast-and-slow-pointers
+- slug: rewiring-past-a-node
+  name: Linking past a node
+  definition: Removing a node by letting the node before it point to the one behind it. After that, the new next node
+    still has to be tested.
+  prereqs:
+  - dummy-head-node
+- slug: merging-sorted-lists
+  name: Take the smaller head
+  definition: Joining two sorted chains by always taking the smaller of the two front nodes. The order makes sure
+    that no smaller node is hidden behind them.
+  prereqs:
+  - dummy-head-node
+  - merge-sort
+- slug: tail-pointer
+  name: Always add at the tail
+  definition: A name for the last node of a chain that is being built. Each new node is attached there, and the name
+    moves on to it, so no walk to the end is needed.
+  prereqs:
+  - merging-sorted-lists
+- slug: attaching-the-rest
+  name: Attach what is left
+  definition: When one of two sorted chains is empty, the other one is added with a single link. Its nodes are in
+    order already and not smaller than the row so far.
+  prereqs:
+  - tail-pointer
+- slug: valid-values
+  name: Types and valid values
+  definition: A type says which values are allowed. A well-chosen type leaves no room for a value that makes no sense.
+  prereqs:
+  - codes-from-bits
+- slug: optional-results
+  name: A result or nothing
+  definition: 'A lookup has two kinds of answer: a result, or a clear sign that nothing was found. The program must
+    deal with both.'
+  prereqs:
+  - valid-values

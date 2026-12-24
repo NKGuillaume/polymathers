@@ -219,7 +219,7 @@ exercises:
   difficulty: 3
 ---
 
-## How good is good enough? {#service-level-objectives}
+## Good enough {#service-level-objectives}
 <!-- locator: Idea 1 -->
 <!-- concept: service-level-objectives -->
 <!-- level: beginner -->

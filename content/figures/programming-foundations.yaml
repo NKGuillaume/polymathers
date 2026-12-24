@@ -122,36 +122,196 @@ dictionaries:
   marks:
   - [4, 2]
 base-case:
-  kind: cells
-  alt: Two rows of calls. With a base case the calls are for 3, 2, 1 and 0, and they stop at 0. Without a base case they go on to minus 1, minus 2 and further.
-  caption: The base case at 0 answers without another call. Without it, `factorial` never stops calling itself.
-  rows:
-  - label: '`factorial(3)` with a base case'
-    cells: ['3', '2', '1', '0']
-    marks: [3]
-    note: '`0` returns 1, and the answers go back'
-  - label: Without a base case
-    cells: ['3', '2', '1', '0', −1, −2, '...']
-    ghosts: [4, 5, 6]
-    note: until Python stops with a `RecursionError`
+  kind: explore
+  alt: 'Seven steps of number(3). First the calls go down: 3, 2, 1, 0. At 0 the first answer appears, 1. Then the answers come back: 2, 3 and 4.'
+  caption: Find the first call that answers without asking. What happens to the answers after that?
+  control: Step
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: The first box holds 3, the people ahead of you. No answers yet.
+      caption: You have 3 people ahead. `number(3)` cannot answer yet, so it asks `number(2)`.
+      rows:
+      - label: 'People ahead: `number(...)`'
+        cells: ['3', '', '', '']
+        ghosts: [1, 2, 3]
+        index: [you, '', '', front]
+        marks: [0]
+      - label: Answer
+        cells: ['', '', '', '']
+        ghosts: [0, 1, 2, 3]
+  - t: '2'
+    figure:
+      kind: cells
+      alt: The first two boxes hold 3 and 2. No answers yet.
+      caption: '`number(2)` does not know either. It asks `number(1)`.'
+      rows:
+      - label: 'People ahead: `number(...)`'
+        cells: ['3', '2', '', '']
+        ghosts: [2, 3]
+        index: [you, '', '', front]
+        marks: [1]
+      - label: Answer
+        cells: ['', '', '', '']
+        ghosts: [0, 1, 2, 3]
+  - t: '3'
+    figure:
+      kind: cells
+      alt: The first three boxes hold 3, 2 and 1. No answers yet.
+      caption: '`number(1)` asks `number(0)`. Three calls are waiting now.'
+      rows:
+      - label: 'People ahead: `number(...)`'
+        cells: ['3', '2', '1', '']
+        ghosts: [3]
+        index: [you, '', '', front]
+        marks: [2]
+      - label: Answer
+        cells: ['', '', '', '']
+        ghosts: [0, 1, 2, 3]
+  - t: '4'
+    figure:
+      kind: cells
+      alt: The boxes hold 3, 2, 1 and 0. Below 0 stands the first answer, 1.
+      caption: 'Nobody ahead: the base case answers 1 without asking.'
+      rows:
+      - label: 'People ahead: `number(...)`'
+        cells: ['3', '2', '1', '0']
+        index: [you, '', '', front]
+        marks: [3]
+      - label: Answer
+        cells: ['', '', '', '1']
+        ghosts: [0, 1, 2]
+        marks: [3]
+  - t: '5'
+    figure:
+      kind: cells
+      alt: The answers 1 and 2 are there, below 0 and 1.
+      caption: '`number(1)` adds one to that answer: 1 + 1 = 2.'
+      rows:
+      - label: 'People ahead: `number(...)`'
+        cells: ['3', '2', '1', '0']
+        index: [you, '', '', front]
+      - label: Answer
+        cells: ['', '', '2', '1']
+        ghosts: [0, 1]
+        marks: [2]
+  - t: '6'
+    figure:
+      kind: cells
+      alt: The answers 1, 2 and 3 are there, below 0, 1 and 2.
+      caption: '`number(2)` adds one: 1 + 2 = 3.'
+      rows:
+      - label: 'People ahead: `number(...)`'
+        cells: ['3', '2', '1', '0']
+        index: [you, '', '', front]
+      - label: Answer
+        cells: ['', '3', '2', '1']
+        ghosts: [0]
+        marks: [1]
+  - t: '7'
+    figure:
+      kind: cells
+      alt: 'All answers are there: 1, 2, 3 and 4. The 4 is below you.'
+      caption: '`number(3)` adds one: 1 + 3 = 4. You are fourth in the queue.'
+      rows:
+      - label: 'People ahead: `number(...)`'
+        cells: ['3', '2', '1', '0']
+        index: [you, '', '', front]
+      - label: Answer
+        cells: ['4', '3', '2', '1']
+        marks: [0]
+
 call-stack:
-  kind: cells
-  alt: Four rows, one for each call, over seven moments. factorial(3) is there from start to end. factorial(0) is there only in the middle. The calls return 1, 1, 2 and 6, from top to bottom.
-  caption: Time runs to the right, dots mean waiting. The last call to start is the first to return, and each result frees the call below.
-  rows:
-  - label: '`factorial(0)`'
-    cells: ['', '', '', '1', '', '', '']
-    ghosts: [0, 1, 2, 4, 5, 6]
-    marks: [3]
-  - label: '`factorial(1)`'
-    cells: ['', '', '...', '...', '1', '', '']
-    ghosts: [0, 1, 5, 6]
-  - label: '`factorial(2)`'
-    cells: ['', '...', '...', '...', '...', '2', '']
-    ghosts: [0, 6]
-  - label: '`factorial(3)`'
-    cells: ['...', '...', '...', '...', '...', '...', '6']
-    ghosts: []
+  kind: explore
+  alt: Six steps of visit(3). The pile grows to three calls while in 3, in 2, in 1 are printed. Then it shrinks while out 1, out 2, out 3 are printed.
+  caption: '`visit(3)`, one printed line at a time. Find the two steps where all three calls are on the pile.'
+  control: Step
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: 'On the pile: visit(3). Running: visit(3). Printed so far: in 3.'
+      caption: '`visit(3)` prints its first line and calls `visit(2)`.'
+      rows:
+      - label: On the pile, with the running call highlighted
+        cells: [visit(3), '', '']
+        marks: [0]
+        ghosts: [1, 2]
+      - label: Printed so far
+        cells: [in 3, '', '', '', '', '']
+        marks: [0]
+        ghosts: [1, 2, 3, 4, 5]
+  - t: '2'
+    figure:
+      kind: cells
+      alt: 'On the pile: visit(3), visit(2). Running: visit(2). Printed so far: in 3, in 2.'
+      caption: '`visit(2)` prints its first line and calls `visit(1)`. `visit(3)` waits.'
+      rows:
+      - label: On the pile, with the running call highlighted
+        cells: [visit(3), visit(2), '']
+        marks: [1]
+        ghosts: [2]
+      - label: Printed so far
+        cells: [in 3, in 2, '', '', '', '']
+        marks: [1]
+        ghosts: [2, 3, 4, 5]
+  - t: '3'
+    figure:
+      kind: cells
+      alt: 'On the pile: visit(3), visit(2), visit(1). Running: visit(1). Printed so far: in 3, in 2, in 1.'
+      caption: '`visit(1)` prints its first line. It makes no further call.'
+      rows:
+      - label: On the pile, with the running call highlighted
+        cells: [visit(3), visit(2), visit(1)]
+        marks: [2]
+      - label: Printed so far
+        cells: [in 3, in 2, in 1, '', '', '']
+        marks: [2]
+        ghosts: [3, 4, 5]
+  - t: '4'
+    figure:
+      kind: cells
+      alt: 'On the pile: visit(3), visit(2), visit(1). Running: visit(1). Printed so far: in 3, in 2, in 1, out 1.'
+      caption: 'Still in `visit(1)`: it reaches its last line and ends.'
+      rows:
+      - label: On the pile, with the running call highlighted
+        cells: [visit(3), visit(2), visit(1)]
+        marks: [2]
+      - label: Printed so far
+        cells: [in 3, in 2, in 1, out 1, '', '']
+        marks: [3]
+        ghosts: [4, 5]
+  - t: '5'
+    figure:
+      kind: cells
+      alt: 'On the pile: visit(3), visit(2). Running: visit(2). Printed so far: in 3, in 2, in 1, out 1, out 2.'
+      caption: '`visit(2)` goes on where it was paused, and prints its last line.'
+      rows:
+      - label: On the pile, with the running call highlighted
+        cells: [visit(3), visit(2), '']
+        marks: [1]
+        ghosts: [2]
+      - label: Printed so far
+        cells: [in 3, in 2, in 1, out 1, out 2, '']
+        marks: [4]
+        ghosts: [5]
+  - t: '6'
+    figure:
+      kind: cells
+      alt: 'On the pile: visit(3). Running: visit(3). Printed so far: in 3, in 2, in 1, out 1, out 2, out 3.'
+      caption: '`visit(3)` has waited longest. It prints the last line of all.'
+      rows:
+      - label: On the pile, with the running call highlighted
+        cells: [visit(3), '', '']
+        marks: [0]
+        ghosts: [1, 2]
+      - label: Printed so far
+        cells: [in 3, in 2, in 1, out 1, out 2, out 3]
+        marks: [5]
+
 binary-search:
   kind: cells
   alt: A sorted list of nine numbers, three times. Looking for 58, the search looks at 27, then at 45, then at 58. After each look the numbers on the wrong side are out.

@@ -239,7 +239,7 @@ exercises:
   difficulty: 2
 ---
 
-## How much does it change? {#newtons-second-law}
+## How much it changes {#newtons-second-law}
 <!-- locator: Idea 1 -->
 <!-- concept: newtons-second-law -->
 <!-- level: beginner -->

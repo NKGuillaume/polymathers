@@ -227,7 +227,7 @@ exercises:
   difficulty: 3
 ---
 
-## Which cards, and which fields? {#select-and-where}
+## Choose cards, then fields {#select-and-where}
 <!-- locator: Idea 1 -->
 <!-- concept: select-and-where -->
 <!-- level: beginner -->

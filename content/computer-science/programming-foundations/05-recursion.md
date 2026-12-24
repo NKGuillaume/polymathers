@@ -37,7 +37,7 @@ exercises:
   - text: It has fewer parameters
     note: The number of parameters stays the same. Their values must get closer to the base case.
   - text: It returns a number
-    note: A recursive function may return any type.
+    note: A recursive function may return a text or a list just as well. That does not make it stop.
   reference_answer: Each call has to make progress, or the base case is never reached.
   difficulty: 1
 - key: base-case-apply-1
@@ -197,34 +197,86 @@ exercises:
   concept: base-case
   kind: check
   dimension: application
-  format: order
-  prompt: You ask "what number am I in the queue?" and pass the question forward. Put the steps in order.
-  items:
-  - You ask the person in front of you
-  - The question reaches the first person
-  - The first person answers "1"
-  - Each person adds one and passes it back
-  - You get your number
-  reference_answer: Questions travel forward until somebody can answer without asking. Then the answers come back.
+  format: choice
+  prompt: You are in a long queue and cannot see the front. You ask the person ahead, "What number are you?" They
+    do not know, so they ask the person ahead of them, and so on. Who answers first?
+  options:
+  - text: The person at the front
+    correct: true
+  - text: The person just ahead of you
+    note: They hear the question first, but they cannot answer yet. They have to wait for the person ahead of them.
+  - text: You, by counting the heads
+    note: You cannot see the front, so you cannot count. All you can do is ask and wait.
+  - text: Nobody, the question goes on for ever
+    note: It would, if everybody had to ask somebody else. The person at the front sees nobody ahead, and knows
+      the answer without asking.
+  reference_answer: 'The person at the front needs nobody else to answer: "I am number 1". In code this is the **base
+    case**. The others then add one each, back along the queue.'
   difficulty: 2
 - key: base-case-do-2
   concept: base-case
   kind: check
   dimension: application
+  format: blanks
+  prompt: |-
+    Fold a sheet of paper, and each fold doubles the layers.
+
+    ```python
+    def layers(folds):
+        if folds == 0:
+            return 1
+        return 2 * layers(folds - 1)
+    ```
+
+    You call `layers(3)`. The calls have gone down to 0. Finish the way back.
+  code: true
+  text: |-
+    layers(0) = 1
+    layers(1) = 2 * layers(0) = 2
+    layers(2) = 2 * layers(1) = {{4}}
+    layers(3) = 2 * layers(2) = {{8}}
+  decoys:
+  - '3'
+  - '6'
+  replies:
+  - piece: '3'
+    gap: 1
+    note: That adds 1 to the answer below. The last line of the function doubles it.
+  - piece: '6'
+    gap: 2
+    note: That uses a number from the brackets, 2 × 3, or adds 2. Double the answer that `layers(2)` gives back.
+  - piece: '8'
+    gap: 1
+    note: 8 comes one step later. `layers(2)` doubles the answer of `layers(1)`, which is 2.
+  reference_answer: 'Each call doubles the answer that comes back to it: 1, 2, 4, 8. The number in the brackets
+    only says which question was asked.'
+  difficulty: 2
+- key: base-case-do-3
+  concept: base-case
+  kind: check
+  dimension: application
   format: fix
-  prompt: This never stops calling itself. Find the line to fix.
+  prompt: This function should count the letters of a word without `len`. `word[1:]` is the word without its first
+    letter. But `letters("cat")` gives 4. Find the line to fix.
   code: true
   lines:
-  - 'def countdown(n):'
-  - '    if n == 0:'
-  - '        return "Go"'
-  - '    return countdown(n)'
-  wrong: 3
-  fix: '    return countdown(n - 1)'
+  - 'def letters(word):'
+  - '    if word == "":'
+  - '        return 1'
+  - '    return 1 + letters(word[1:])'
+  wrong: 2
+  fix: '        return 0'
   decoys:
-  - '    return countdown(n + 1)'
-  - '    return n'
-  reference_answer: Each call must move closer to the base case. `countdown(n)` asks the same question for ever.
+  - '        return 3'
+  - '        return letters("")'
+  replies:
+  - piece: '        return 3'
+    note: That is the answer for "cat", not for the empty word. Each of the three calls would add 1 to it and give
+      6.
+  - piece: '        return letters("")'
+    note: Now the empty word asks about the empty word again. A base case has to answer without another call.
+  reference_answer: 'The base case must be true by itself. In the queue the smallest answer was 1, but an empty
+    word has 0 letters. Then each call adds 1: 0, 1, 2, 3.'
   difficulty: 2
 - key: base-case-solve-3
   concept: base-case
@@ -234,6 +286,7 @@ exercises:
   format: blanks
   prompt: Fill the gaps so that `factorial(4)` gives 24.
   code: true
+  typed: true
   text: |-
     def factorial(n):
         if n == {{1}}:
@@ -243,37 +296,171 @@ exercises:
   - n
   - n + 1
   - '24'
+  accept:
+  - - '0'
+  - - -1 + n
+  replies:
+  - piece: n
+    gap: 1
+    note: '`n == n` is always true, so every call would return 1 at once.'
+  - piece: n
+    gap: 2
+    note: That asks the same question again. The call must be for a smaller number.
+  - piece: n + 1
+    gap: 2
+    note: That moves away from the base case, so the calls never stop.
+  - piece: n + 1
+    gap: 1
+    note: '`n` is never equal to `n + 1`, so the calls never stop.'
+  - piece: '24'
+    gap: 1
+    note: 24 is the answer you want in the end. This gap needs the input at which the calls stop.
   reference_answer: The base case answers directly at 1. Every other call multiplies `n` by the answer for a smaller
-    number.
+    number. Stopping at 0 works as well, because it only adds a step that multiplies by 1.
   difficulty: 2
+- key: base-case-solve-4
+  concept: base-case
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: blanks
+  prompt: '`digit_sum(472)` should give 13, because 4 + 7 + 2 = 13. `n % 10` is the last digit of `n`. Fill the
+    gaps.'
+  code: true
+  typed: true
+  text: |-
+    def digit_sum(n):
+        if n == {{0}}:
+            return 0
+        return n % 10 + digit_sum({{n // 10}})
+  decoys:
+  - n - 1
+  - n % 10
+  - '10'
+  accept:
+  - []
+  - - int(n / 10)
+    - (n - n % 10) // 10
+  replies:
+  - piece: n - 1
+    gap: 2
+    note: That goes from 472 to 471, so it adds the last digits of all the numbers on the way. Drop a whole digit
+      instead.
+  - piece: n % 10
+    gap: 2
+    note: That keeps only the last digit, 2, and then asks about 2 for ever. You need the number without its last
+      digit.
+  - piece: '10'
+    gap: 1
+    note: The calls go 472, 47, 4, 0 and never meet 10. Stop when no digits are left.
+  reference_answer: 'Smaller does not always mean one less. `n // 10` drops the last digit: 472, 47, 4, 0. At 0
+    no digits are left.'
+  difficulty: 3
 - key: call-stack-do-1
   concept: call-stack
   kind: check
   dimension: application
-  format: order
-  prompt: '`f` calls `g`, and `g` calls `h`. Put the events in order.'
-  items:
-  - '`f` starts'
-  - '`g` starts, and `f` waits'
-  - '`h` starts, and `g` waits'
-  - '`h` finishes'
-  - '`g` finishes'
-  - '`f` finishes'
-  reference_answer: The last one to start is the first to finish, like plates on a pile.
+  format: choice
+  prompt: You are cooking when the phone rings, so you stop and talk. Then the doorbell rings, so you put the phone
+    down and open the door. Each thing you finish takes you back to what it interrupted. What happens after the
+    door?
+  options:
+  - text: You finish the call, then the cooking
+    correct: true
+  - text: You finish the cooking, then the call
+    note: The door did not interrupt the cooking. It interrupted the call, so the call goes on first. The cooking
+      has waited longest and is finished last.
+  - text: You start the recipe again from step 1
+    note: The cooking was paused, not cancelled. You go on from the step where you stopped, and only after the call.
+  - text: Nothing, everything is done
+    note: Only the door is done. The call and the cooking are both paused, each at its own place.
+  reference_answer: The door interrupted the call, and the call interrupted the cooking. So the last thing you started
+    is the first thing you finish. Function calls work like this too.
   difficulty: 2
 - key: call-stack-do-2
   concept: call-stack
   kind: check
   dimension: application
   format: blanks
-  prompt: Complete the picture of the pile of plates.
-  text: Each call puts a plate on the {{top}}. When a call ends, its plate {{comes off}}. The function underneath
-    has been {{waiting}}.
+  prompt: |-
+    The pile shows all calls that have started and not finished, the last one on the right.
+
+    ```python
+    def fill():
+        print("water in")
+
+    def boil():
+        fill()
+
+    def tea():
+        boil()
+
+    tea()
+    ```
+
+    Finish the way back.
+  code: true
+  text: |-
+    tea starts:  tea
+    boil starts: tea, boil
+    fill starts: tea, boil, fill
+    fill ends:   {{tea, boil}}
+    boil ends:   {{tea}}
   decoys:
-  - bottom
-  - stays on
-  - finished
-  reference_answer: Only the top call is running. The ones below wait for it.
+  - boil, fill
+  - boil
+  replies:
+  - piece: boil, fill
+    note: That removes `tea`, the first to start. But `tea` still waits for `boil`. The one that ends is `fill`.
+  - piece: boil
+    note: '`tea` started first and is still waiting. It stays until everything it called has ended.'
+  - piece: tea
+    gap: 1
+    note: Only `fill` has ended here. `boil` goes on after its call, so it is still on the pile.
+  reference_answer: Each end removes only the call on the right. The call beside it goes on. Python calls each entry
+    a **frame**. It holds the names of that one call and the place to go on.
+  difficulty: 2
+- key: call-stack-do-3
+  concept: call-stack
+  kind: check
+  dimension: application
+  format: order
+  prompt: |-
+    You put a gift into a box, and that box into a bigger one. What does this print, from the first line to the last? One piece is not needed.
+
+    ```python
+    def pack(n):
+        if n == 0:
+            print("gift")
+            return
+        print("open", n)
+        pack(n - 1)
+        print("close", n)
+
+    pack(2)
+    ```
+  items:
+  - open 2
+  - open 1
+  - gift
+  - close 1
+  - close 2
+  decoys:
+  - open 0
+  replies:
+  - piece: open 0
+    note: '`pack(0)` is the base case. It prints "gift" and returns before it reaches the line with "open".'
+  - piece: open 1
+    before: open 2
+    note: The first call is `pack(2)`. It prints its own line before it calls `pack(1)`.
+  - piece: close 1
+    before: gift
+    note: '`pack(1)` has to wait for `pack(0)`, which prints "gift". Only then does it reach its last line.'
+  - piece: close 2
+    before: close 1
+    note: '`pack(2)` waits for `pack(1)` to finish completely. So "close 1" is printed first, as with real boxes.'
+  reference_answer: 'What stands before the inner call happens on the way in: 2, 1. What stands after it waits,
+    and happens on the way out: 1, 2.'
   difficulty: 2
 - key: call-stack-solve-3
   concept: call-stack
@@ -291,6 +478,15 @@ exercises:
     - total(1)
     Not on the pile:
     - total(0)
+  replies:
+  - piece: total(3)
+    note: It started first, but it cannot add anything before `total(2)` answers. So it waits.
+  - piece: total(2)
+    note: It needs the answer of `total(1)`, so it waits on the pile.
+  - piece: total(1)
+    note: It is the base case and has just been called, so it is the one that runs.
+  - piece: total(0)
+    note: Here the base case is `total(1)`. It answers without another call, so `total(0)` never starts.
   reference_answer: Two calls wait for an answer and one runs. `total(0)` is never called, because the base case
     stops at 1.
   difficulty: 2
@@ -301,35 +497,45 @@ exercises:
 <!-- concept: base-case -->
 <!-- level: beginner -->
 
-You are in a queue and want to know your place. You ask the person in front, "What number are you?" They ask the person in front of them, and so on.
+The person at the front sees nobody ahead and says "1". The next one adds one and says "2". So the answers come back along the queue to you.
 
-The first person can see nobody ahead and says "1". The answers come back along the queue, each person adding one.
+Everybody was asked the same question, but each time with fewer people ahead. A function can do this too. It calls itself with a smaller number:
 
-Recursion works the same way. Everyone asks a smaller version of the same question. The person at the front, who can answer without asking, is the **base case**. Without them the question would go on for ever.
+```python
+def number(ahead):
+    if ahead == 0:
+        return 1
+    return 1 + number(ahead - 1)
+```
+
+The `if` is the **base case**: with nobody ahead, the answer is 1. Without it, the question would go on for ever.
+
+The picture stops here: a queue has many people, but there is only one function. It is called again and again, each time with its own number. Step through the calls.
 
 <!-- level: intermediate -->
 
-A recursive function has two parts:
+The person at the front sees nobody ahead and says "1". The next one adds one and says "2". Each person adds one and passes the answer back, until it reaches you.
 
-- **Base case**: an input so simple that it is answered directly.
-- **Recursive case**: the function calls itself on a smaller input and uses the result.
+Now as a [function](concept:functions). `ahead` is the number of people in front of you. The last line asks the same question for one person fewer, and adds one:
 
 ```python
-def factorial(n):
-    if n == 0:
-        return 1                    # base case
-    return n * factorial(n - 1)     # smaller problem
+def number(ahead):
+    if ahead == 0:
+        return 1
+    return 1 + number(ahead - 1)
 ```
 
-To write one, assume that the function already works for smaller inputs. Then ask only how to use that answer to solve this one. Finally, check that every call moves towards the base case.
+The `if` is the **base case**: an input answered without another call. The last line is the **recursive case**: the function calls itself on a smaller input.
 
-If the base case is missing or never reached, Python stops with a `RecursionError`.
+To write one, pretend that the function already works for the person ahead. Ask only how you get your answer from theirs. Then check that every call comes closer to the base case. If it never gets there, Python stops with a `RecursionError`.
+
+The picture has a limit. A queue has many people, but here one function is called many times, and each call has its own `ahead`. Step through `number(3)`.
 
 <!-- level: advanced -->
 
-The "leap of faith" is mathematical induction. The base case proves the claim for the smallest input. The recursive case proves that if it holds for `n - 1`, it holds for `n`. Together they cover every input.
+Pretending that the function already works is [mathematical induction](concept:mathematical-induction). The base case proves the claim for the smallest input. The recursive case proves that if it holds for `n - 1`, it holds for `n`. Together they cover every whole number from the base case up.
 
-Recursion suits data that contains smaller copies of itself: folders inside folders, nested comments, expressions in brackets. There a loop would need its own list of work still to do.
+Recursion suits data that contains smaller copies of itself: folders inside folders, nested comments, expressions in brackets. A loop would need its own list of work to do.
 
 It can also be disastrous. The obvious Fibonacci function,
 
@@ -338,7 +544,7 @@ def fib(n):
     return n if n < 2 else fib(n - 1) + fib(n - 2)
 ```
 
-solves the same small problems again and again, and the number of calls grows exponentially. Storing each answer the first time (**memoisation**) makes the work proportional to `n`.
+solves the same small problems again and again, and the number of calls grows exponentially. Storing each answer the first time makes the work proportional to `n`. This is **memoisation**, a form of [dynamic programming](concept:dynamic-programming).
 
 
 ## Unfinished business {#call-stack}
@@ -346,34 +552,51 @@ solves the same small problems again and again, and the number of calls grows ex
 <!-- concept: call-stack -->
 <!-- level: beginner -->
 
-Picture a pile of plates. Each time a function is called, a plate goes on top. When it finishes, its plate comes off. You can only remove the top one.
+The door interrupted the phone call, and the phone call interrupted the cooking. So they finish the other way round: door, phone, cooking.
 
-If `f` calls `g`, then `f` must wait. Its plate stays in the pile until `g` is done.
+Functions do the same. If `f` calls `g`, then `f` stops in the middle and waits until `g` is done. Think of a pile of plates. Each call puts a plate on top, and only the top plate can come off.
 
-In recursion the plates are all the same function with different numbers written on them. The pile grows until the base case, then shrinks as each waiting call gets its answer.
+A function that calls itself makes a pile of its own calls. Each one is paused at the inner `visit`:
+
+```python
+def visit(n):
+    print("in", n)
+    if n > 1:
+        visit(n - 1)
+    print("out", n)
+```
+
+"in" is printed on the way down. "out" has to wait, and is printed on the way back up.
+
+The picture stops here: you could decide to look after the cooking first. Python never decides. The call on top always goes on, and all the others wait. Step through `visit(3)` and watch the pile grow and shrink.
 
 <!-- level: intermediate -->
 
-Python keeps a **stack** of calls in progress. Each entry, called a **frame**, holds that call's own local names and the place to go back to.
+The door interrupted the phone call, and the phone call interrupted the cooking. So they finish the other way round: door, phone, cooking. The last to start is the first to finish.
 
-For `factorial(3)`:
+When `f` calls `g`, `f` pauses until `g` is done. Python keeps the paused calls on a pile, the **call stack**. Each entry is a **frame**. It holds the [local names](concept:scope) of that one call, and the place where it goes on.
 
-1. `factorial(3)` waits for `factorial(2)`
-2. `factorial(2)` waits for `factorial(1)`
-3. `factorial(1)` waits for `factorial(0)`, which returns 1
-4. The answers come back: 1, then 1, then 2, then 6
+In recursion, the waiting calls all belong to the same function. Each one is paused at the inner `visit`:
 
-Code before the recursive call runs on the way down. Code after it runs on the way back up, in reverse order. That single fact explains most surprising output.
+```python
+def visit(n):
+    print("in", n)
+    if n > 1:
+        visit(n - 1)
+    print("out", n)
+```
 
-An error message's traceback is a picture of this stack.
+What stands before the inner call is printed on the way down. What stands after it has to wait, and is printed on the way back up.
+
+The picture stops here: you could look after the cooking first. Python never chooses, only the call on top runs. And its pile is limited. At about 1,000 waiting calls you get a `RecursionError`. Step through `visit(3)`.
 
 <!-- level: advanced -->
 
-Every waiting frame uses memory, so recursion to depth `n` needs space in proportion to `n`, even when a loop would need almost none. Python limits the depth to about 1000 by default.
+Every waiting frame uses memory, so recursion to depth `n` needs space in proportion to `n`, even when a loop would need almost none. Python limits the depth to about 1,000 by default.
 
 When the recursive call is the very last action (a **tail call**), the waiting frame has nothing left to do. Some languages, such as Scheme, reuse it, which makes tail recursion as cheap as a loop. Python deliberately does not, partly to keep tracebacks complete.
 
-Any recursion can be rewritten as a loop with your own stack. Depth-first search is often written that way. Swap the stack for a queue and you get breadth-first search: the order in which you take up waiting work is the whole difference.
+Any recursion can be rewritten as a loop with your own [stack](concept:stacks). Depth-first search is often written that way. Swap the stack for a queue and you get [breadth-first search](concept:breadth-first-search): the order in which you take up waiting work is the whole difference.
 
 
 ## Go deeper {#go-deeper}

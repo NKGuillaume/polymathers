@@ -219,7 +219,7 @@ exercises:
   difficulty: 3
 ---
 
-## A course or a note? {#when-to-fine-tune}
+## A course and a note {#when-to-fine-tune}
 <!-- locator: Idea 1 -->
 <!-- concept: when-to-fine-tune -->
 <!-- level: beginner -->

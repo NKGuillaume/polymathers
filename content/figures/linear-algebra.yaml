@@ -1,6 +1,6 @@
 vector-arithmetic:
   kind: plot
-  alt: Two arrows, one after the other. The first goes from the origin to (3, 2). The second starts there and goes 1 east and 4 north. One yellow arrow runs from
+  alt: Two arrows, one after the other. The first goes from the origin to (3, 2). The second starts there and goes 1 east and 4 north. One highlighted arrow runs from
     the origin straight to the end, (4, 6).
   caption: Put the start of the second arrow at the tip of the first. The sum goes from the first start to the last tip.
   x: [0, 7]
@@ -305,7 +305,7 @@ solution-sets:
     at: [9.8, -1.1]
 linear-independence:
   kind: plot
-  alt: Two steps east and three steps north lead from the origin to (2, 3). A yellow arrow goes there directly.
+  alt: Two steps east and three steps north lead from the origin to (2, 3). A highlighted arrow goes there directly.
   caption: East and north already reach $(2, 3)$, so the third arrow brings nothing new. It is spare, and the three together are dependent.
   x: [-1.6, 4]
   y: [-0.5, 3.4]
@@ -486,7 +486,7 @@ orthogonal-projection:
     mark: true
 least-squares-fit:
   kind: plot
-  alt: 'Three points, (0, 1), (1, 0) and (2, 5), and the line y = 2x. Yellow vertical strokes show the misses: 1 above the line, 2 below it, and 1 above it.'
+  alt: 'Three points, (0, 1), (1, 0) and (2, 5), and the line y = 2x. Highlighted vertical strokes show the misses: 1 above the line, 2 below it, and 1 above it.'
   caption: No line hits all three points. This one has the smallest sum of squared misses, $1 + 4 + 1 = 6$.
   x: [-0.3, 2.7]
   y: [-0.6, 5.6]

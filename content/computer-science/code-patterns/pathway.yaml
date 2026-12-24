@@ -1,0 +1,8 @@
+slug: code-patterns
+title: 'Code Patterns: Rebuild and Repair'
+objectives:
+- Recognise which common interview pattern a problem calls for
+- Rebuild a short solution from its lines and leave the wrong ones out
+- Explain what a tempting mistake does on a small input
+- Say what a solution costs and when another pattern fits better
+source: polymathers-code-patterns

@@ -1,6 +1,6 @@
 average-velocity:
   kind: plot
-  alt: The height of a ball over time. It is at 16 feet after 0.5 seconds and at 20 feet after 1 second. A straight yellow line joins the two points.
+  alt: The height of a ball over time. It is at 16 feet after 0.5 seconds and at 20 feet after 1 second. A straight highlighted line joins the two points.
   caption: 'The ball rose 4 feet in 0.5 seconds: 8 feet per second. That is the slope of the straight line, whatever the curve does in between.'
   x: [0, 1.6]
   y: [0, 24]

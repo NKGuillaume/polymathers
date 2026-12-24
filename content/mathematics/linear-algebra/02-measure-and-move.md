@@ -209,7 +209,7 @@ exercises:
   difficulty: 2
 ---
 
-## Do they pull the same way? {#dot-product}
+## Pulling the same way {#dot-product}
 <!-- locator: Idea 1 -->
 <!-- concept: dot-product -->
 <!-- level: beginner -->

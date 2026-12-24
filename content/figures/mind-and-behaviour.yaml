@@ -160,7 +160,7 @@ operant-conditioning:
   marks: [[0, 2]]
 heuristics:
   kind: plot
-  alt: Forty-eight dots, one for each tidy person in a made-up town. Eight yellow dots are librarians and the other forty are salespeople, so most tidy people are in sales.
+  alt: Forty-eight dots, one for each tidy person in a made-up town. Eight highlighted dots are librarians and the other forty are salespeople, so most tidy people are in sales.
   caption: Each dot is a tidy person. Suppose 8 of 10 librarians and 40 of 200 salespeople are tidy. Then a tidy stranger is five times as likely to be in sales.
   x: [-0.6, 11.4]
   y: [-5.6, 0.6]

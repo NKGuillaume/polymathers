@@ -21,8 +21,8 @@
   - functions
 - slug: tracer-bullets
   name: Tracer bullets and prototypes
-  definition: A tracer bullet is a thin but real slice through the whole system. A prototype is a throwaway that
-    answers one question.
+  definition: A tracer bullet is a thin but real slice through the whole system. A prototype is a throwaway that answers
+    one question.
   prereqs: []
 - slug: estimating
   name: Estimating
@@ -58,8 +58,7 @@
   - deliberate-programming
 - slug: testing-as-feedback
   name: Tests as feedback
-  definition: Tests are the first users of your code. They show early whether it works and whether it is easy to
-    use.
+  definition: Tests are the first users of your code. They show early whether it works and whether it is easy to use.
   prereqs:
   - refactoring
   - fail-early
@@ -75,8 +74,8 @@
   - software-complexity
 - slug: deep-modules
   name: Deep modules
-  definition: A deep module does a lot behind a simple interface. A shallow one costs almost as much to learn as
-    it saves.
+  definition: A deep module does a lot behind a simple interface. A shallow one costs almost as much to learn as it
+    saves.
   prereqs:
   - software-complexity
 - slug: information-hiding
@@ -92,8 +91,8 @@
   - deep-modules
 - slug: layers-of-abstraction
   name: Different layer, different abstraction
-  definition: Each layer should offer another way of thinking than the ones next to it. A layer that only passes
-    calls on adds cost.
+  definition: Each layer should offer another way of thinking than the ones next to it. A layer that only passes calls
+    on adds cost.
   prereqs:
   - information-hiding
 - slug: pulling-complexity-down
@@ -131,28 +130,28 @@
   - software-complexity
 - slug: reliability
   name: Faults and failures
-  definition: A fault is one part going wrong. A failure is the whole system no longer doing its job. A reliable
-    system keeps faults from becoming failures.
+  definition: A fault is one part going wrong. A failure is the whole system no longer doing its job for its users.
+    A reliable system keeps faults from becoming failures.
   prereqs: []
 - slug: tail-latency
   name: Response time percentiles
-  definition: The p95 is the time that 95% of requests stay under. High percentiles show what the slowest requests
-    feel like, which an average hides.
+  definition: The p99 is the time within which 99% of requests are answered. High percentiles show what the slowest
+    requests feel like, which an average hides.
   prereqs: []
 - slug: relational-and-document-models
   name: Relational and document models
-  definition: The relational model keeps facts in tables that are joined. The document model keeps a whole record
-    together as one nested unit.
+  definition: The relational model keeps facts in tables that are joined by ids. The document model keeps a whole
+    record together as one nested unit.
   prereqs: []
 - slug: normalisation
   name: Normalisation
-  definition: Storing each fact in one place and referring to it by an id. Copies make reading quicker and updating
-    harder.
+  definition: Storing each fact in one place and referring to it by an id. Changes are easy, and reading needs a join.
   prereqs:
   - relational-and-document-models
 - slug: log-structured-storage
   name: Log-structured storage
-  definition: Writing by adding to the end of files, and merging the files later. It suits workloads with many writes.
+  definition: Writing by adding to the end of a file, and never changing what is there. The newest record of a key
+    counts.
   prereqs:
   - dictionaries
 - slug: b-tree-indexes
@@ -164,13 +163,14 @@
   - big-o
 - slug: leader-replication
   name: Replication with a leader
-  definition: All writes go to one leader, which sends them to followers that hold copies. Reads can be served by
-    any copy.
+  definition: All writes go to one leader, which puts them in order and sends its log to followers that hold copies.
+    Reads can be served by any copy.
   prereqs:
   - reliability
 - slug: replication-lag
   name: Replication lag
-  definition: With asynchronous replication, followers are a little behind the leader, so a reader may see old data.
+  definition: How far a follower is behind the leader, in time or in log records. Until it has caught up, a reader
+    may see old data.
   prereqs:
   - leader-replication
 - slug: partitioning
@@ -187,7 +187,8 @@
   - partitioning
 - slug: atomic-transactions
   name: Transactions and atomicity
-  definition: A transaction groups several operations into one unit. Either all of them take effect or none does.
+  definition: A transaction groups several operations into one unit. Either all of them take effect or none does,
+    even after an error or a crash.
   prereqs:
   - reliability
 - slug: isolation-levels
@@ -198,26 +199,27 @@
   - atomic-transactions
 - slug: partial-failure
   name: Partial failure
-  definition: In a distributed system some parts can fail while others work, and a missing reply does not tell you
-    which.
+  definition: In a distributed system, some parts can fail while others go on working. A missing reply does not tell
+    you which part failed, or whether the request was carried out.
   prereqs:
   - reliability
 - slug: consensus
-  name: Consensus and quorums
-  definition: Getting several machines to agree on one decision, for example who the leader is, even if some of
-    them fail.
+  name: Consensus and majorities
+  definition: Several machines agree on one result and never change it, even if some of them fail. A majority is enough,
+    since any two majorities share a member.
   prereqs:
   - partial-failure
   - leader-replication
 - slug: batch-processing
   name: Batch processing
-  definition: Reading a large, fixed input and producing an output from it, without changing the input. It can be
-    run again safely.
+  definition: A batch job reads a finished set of data and writes a new result. It never changes its input, so it
+    can be run again after a crash or a bug.
   prereqs:
   - big-o
 - slug: event-streams
   name: Event streams
-  definition: An unending series of events, handled as they arrive. A log of events can feed many other systems.
+  definition: An endless sequence of events that is handled piece by piece as it arrives. A result is always up to
+    date and never final.
   prereqs:
   - batch-processing
   - replication-lag
@@ -229,14 +231,14 @@
   - relational-and-document-models
 - slug: column-oriented-storage
   name: Column-oriented storage
-  definition: Keeping all values of one column together on disk, in place of whole rows. Reports that read few columns
-    of many rows become much faster.
+  definition: Keeping all values of one column together, in place of whole rows. Reports that read few columns of
+    many rows have much less to read, and the position holds a row together.
   prereqs:
   - b-tree-indexes
 - slug: data-encoding
   name: Encoding data
-  definition: Turning data in memory into a sequence of bytes that can be stored or sent, and back again. JSON is
-    one format for this, and Protocol Buffers is another.
+  definition: Turning data in memory into a sequence of bytes that can be stored or sent, and back again. JSON sends
+    the field names, Protocol Buffers sends numbers, and Avro sends only the values.
   prereqs:
   - relational-and-document-models
 - slug: schema-evolution
@@ -254,26 +256,26 @@
 - slug: quorum-reads-and-writes
   name: Quorum reads and writes
   definition: Without a leader, a client writes to several copies and reads from several. If the two groups overlap,
-    a read meets the latest write.
+    a read meets the latest complete write.
   prereqs:
   - replication-lag
 - slug: unreliable-clocks
   name: Unreliable clocks
-  definition: The clocks of two machines never agree exactly, and a clock can jump. Counters that follow cause and
-    effect are a safer way to order events.
+  definition: The clocks of two machines never agree exactly, and a time-of-day clock can jump. So timestamps from
+    different machines cannot safely order events that are close together.
   prereqs:
   - partial-failure
 - slug: linearizability
   name: Linearizability
-  definition: A replicated system behaves as if there were a single copy. Once anybody has seen the new value, nobody
-    sees the old one again.
+  definition: A replicated system behaves as if there were a single copy, and each operation takes effect at one moment
+    between its start and its end. Once anybody has seen the new value, nobody who reads later gets the old one.
   prereqs:
   - consensus
   - unreliable-clocks
 - slug: system-requirements
   name: Requirements
-  definition: What a system must do (functional) and how well it must do it (quality), written so that you could
-    check it.
+  definition: What a system must do (functional) and how well it must do it (quality), written so that you could check
+    it.
   prereqs: []
 - slug: capacity-estimates
   name: Rough numbers
@@ -290,8 +292,8 @@
   - tail-latency
 - slug: availability-arithmetic
   name: Availability in numbers
-  definition: The share of time in which a service works. Parts that are all needed multiply their availability.
-    Copies of which one is enough multiply their failures.
+  definition: The share of time in which a service works. Parts that are all needed multiply their availability. Copies
+    of which one is enough multiply their failures.
   prereqs:
   - reliability
 - slug: load-balancing
@@ -347,8 +349,8 @@
   - cache-invalidation
 - slug: sql-or-nosql
   name: SQL or NoSQL
-  definition: Choosing a relational, key-value, document, wide-column or graph database by the questions that it
-    has to answer.
+  definition: Choosing a relational, key-value, document, wide-column or graph database by the questions that it has
+    to answer.
   prereqs:
   - relational-and-document-models
   - graph-data-models
@@ -363,8 +365,8 @@
   - caching
 - slug: failover-patterns
   name: Fail-over
-  definition: 'How a spare server takes over when another fails: active-passive or active-active, without losing
-    writes or having two leaders.'
+  definition: 'How a spare server takes over when another fails: active-passive or active-active, without losing writes
+    or having two leaders.'
   prereqs:
   - availability-arithmetic
   - leader-replication
@@ -431,8 +433,8 @@
   - cross-site-scripting
 - slug: service-level-objectives
   name: Goals and monitoring
-  definition: A measurable goal for a service, such as 99.9% good requests in 30 days. What is left over is the
-    error budget.
+  definition: A measurable goal for a service, such as 99.9% good requests in 30 days. What is left over is the error
+    budget.
   prereqs:
   - tail-latency
   - reliability
@@ -446,8 +448,8 @@
   - message-queues
 - slug: design-interview-steps
   name: The four steps of a design interview
-  definition: Scope the problem, draw a high-level design, work out the core parts, then scale it. You lead the
-    conversation through these steps.
+  definition: Scope the problem, draw a high-level design, work out the core parts, then scale it. You lead the conversation
+    through these steps.
   prereqs:
   - design-walkthrough
 - slug: scoping-questions
@@ -458,8 +460,8 @@
   - system-requirements
 - slug: monthly-to-per-second
   name: From monthly totals to rates
-  definition: A month has about 2.5 million seconds. So 1 request per second is about 2.5 million a month, and a
-    billion a month is about 400 per second.
+  definition: A month has about 2.5 million seconds. So 1 request per second is about 2.5 million a month, and a billion
+    a month is about 400 per second.
   prereqs:
   - capacity-estimates
   - fixed-width-integers
@@ -537,8 +539,8 @@
   - latency-sums
 - slug: working-set-size
   name: Working set and cache size
-  definition: The part of the data that gets most of the requests. Its size in bytes tells you how much memory a
-    cache needs.
+  definition: The part of the data that gets most of the requests. Its size in bytes tells you how much memory a cache
+    needs.
   prereqs:
   - caching
   - monthly-to-per-second
@@ -558,8 +560,8 @@
   - batch-processing
 - slug: mergeable-top-lists
   name: Merging top lists
-  definition: Building an overall top list from the top lists of several servers. It is exact only if each item
-    is counted on one server.
+  definition: Building an overall top list from the top lists of several servers. It is exact only if each item is
+    counted on one server.
   prereqs:
   - heaps
   - partitioning
@@ -600,16 +602,16 @@
   - b-tree-indexes
 - slug: scatter-gather
   name: Scatter and gather
-  definition: Sending one query to all partitions at once and merging the partial answers. The slowest partition
-    sets the time.
+  definition: Sending one query to all partitions at once and merging the partial answers. The slowest partition sets
+    the time.
   prereqs:
   - inverted-index
   - partitioning
   - tail-latency
 - slug: scaling-stages
   name: Growing in stages
-  definition: Starting with one server, and adding one part at a time when a measurement shows which resource is
-    running out.
+  definition: Starting with one server, and adding one part at a time when a measurement shows which resource is running
+    out.
   prereqs:
   - design-interview-steps
   - load-balancing
@@ -625,3 +627,639 @@
   - stateless-servers
   - scaling-stages
   - availability-arithmetic
+- slug: systems-of-record
+  name: Systems of record
+  definition: The place where a fact is written first and counts as right. If another copy disagrees with it, the
+    other copy is wrong.
+  prereqs: []
+- slug: derived-data
+  name: Derived data
+  definition: Data computed from other data, such as an average, a search index or a cached page. It makes reading
+    quicker, and it can be out of date.
+  prereqs:
+  - systems-of-record
+- slug: rebuilding-derived-data
+  name: Rebuilding derived data
+  definition: If the complete source and the code are still there, derived data can be thrown away and computed again.
+    If the source is gone, the derived copy is all you have.
+  prereqs:
+  - derived-data
+- slug: operational-workloads
+  name: Operational workloads
+  definition: Many small requests that each read or change a few records, found by a key. A checkout is an example.
+    Each request needs a quick answer. Also called OLTP, online transaction processing.
+  prereqs:
+  - systems-of-record
+- slug: analytical-workloads
+  name: Analytical workloads
+  definition: A few large queries that read very many records but only some of their fields, and return a summary.
+    Sales by month is an example. Also called OLAP, online analytical processing.
+  prereqs:
+  - operational-workloads
+- slug: data-warehouse-loading
+  name: Moving data to a warehouse
+  definition: Copying data from operational databases into a separate database for analysis, often on a schedule.
+    Heavy queries then no longer slow down customers, but the copy is behind.
+  prereqs:
+  - analytical-workloads
+  - derived-data
+- slug: managed-services
+  name: Managed services
+  definition: 'A provider runs the machines and the database software for you: patches, backups, replacing broken
+    parts. The data model, the queries, the access rights and tested restores stay with your team.'
+  prereqs:
+  - operational-workloads
+- slug: storage-and-compute-split
+  name: Separating storage from compute
+  definition: The data lives in shared storage, and the machines that run queries keep only temporary copies. Each
+    side can grow, shrink or fail without the other.
+  prereqs:
+  - managed-services
+- slug: service-boundaries
+  name: Service boundaries
+  definition: A line between two parts of a system that run separately. Each part owns its data, and the others ask
+    it over the network. Teams become more independent, and every call can now be slow or fail.
+  prereqs:
+  - managed-services
+- slug: redundant-parts
+  name: Redundant parts
+  definition: More parts than the work needs, so that one can break. It helps only if the fault is noticed, the work
+    moves to another part, and the parts that remain can carry the load.
+  prereqs:
+  - reliability
+- slug: correlated-faults
+  name: Correlated faults
+  definition: Faults that hit several parts at once because they share a cause, such as one power line, one bug or
+    one wrong setting. Spares that share the cause do not help.
+  prereqs:
+  - redundant-parts
+- slug: queueing-under-load
+  name: Queueing under load
+  definition: Requests that arrive while a server is busy have to wait. The closer the server is to its limit, the
+    faster the waiting time grows, and the slowest requests feel it most.
+  prereqs:
+  - tail-latency
+- slug: finding-the-bottleneck
+  name: Finding the bottleneck
+  definition: The bottleneck is the stage that reaches its limit first. It sets the limit for the whole path, so only
+    a change there raises the number of requests the system can handle.
+  prereqs:
+  - queueing-under-load
+- slug: operability
+  name: Operability
+  definition: 'How easy it is for people to keep a system running well: to see what it does, to find a problem, to
+    repair it, and to do routine work without risk.'
+  prereqs:
+  - reliability
+- slug: accidental-complexity
+  name: Accidental complexity
+  definition: Difficulty that comes from the way a system is built, not from the problem it solves. Hidden links between
+    parts are an example. Unlike the difficulty of the problem itself, it can be removed.
+  prereqs:
+  - operability
+- slug: evolvability
+  name: Evolvability
+  definition: How easy it is to change a system when needs change. Small steps that can be undone keep a change safe.
+  prereqs:
+  - accidental-complexity
+- slug: many-to-many-links
+  name: Many-to-many links
+  definition: A relationship in which both sides can have many partners, such as orders and products. A link table
+    stores it, with one row for each pair.
+  prereqs:
+  - relational-and-document-models
+- slug: schema-on-read
+  name: Schema on read
+  definition: The database accepts any structure, and the code that reads has to know it. With schema-on-write, the
+    database checks the structure at each write.
+  prereqs:
+  - relational-and-document-models
+- slug: graph-traversal-queries
+  name: Queries that follow links
+  definition: A search that follows links round by round until nothing new appears. It remembers what it has visited,
+    so that circles cannot trap it.
+  prereqs:
+  - graph-data-models
+- slug: recursive-sql-queries
+  name: Recursive SQL
+  definition: A query with a start and a step that is repeated on the newest rows. It ends when a round adds no new
+    row.
+  prereqs:
+  - graph-traversal-queries
+  - inner-joins
+- slug: update-anomalies
+  name: Update anomalies
+  definition: 'Problems that arise when a fact is stored in many rows: a change misses a copy, a deletion takes the
+    fact along, or there is no row to put it in.'
+  prereqs:
+  - normalisation
+- slug: deliberate-duplication
+  name: Copies on purpose
+  definition: Keeping extra copies of a fact to save work on reads. It is safe if one original is named and the copies
+    can be made again from it.
+  prereqs:
+  - update-anomalies
+  - derived-data
+- slug: event-sourcing
+  name: Event sourcing
+  definition: Storing every change as an event that is never altered. The current state is computed from the events.
+  prereqs:
+  - systems-of-record
+- slug: read-models
+  name: Read models
+  definition: A view built from the events and shaped for one kind of question. It can be thrown away and built again.
+  prereqs:
+  - event-sourcing
+  - derived-data
+- slug: event-replay-pitfalls
+  name: Replaying events safely
+  definition: Reading old events again must have no effect outside the view, and the view must remember the last event
+    it has used. Otherwise emails go out twice and sums are wrong.
+  prereqs:
+  - read-models
+- slug: sorted-segment-files
+  name: Sorted segment files
+  definition: Records are collected in memory and written to disk as files sorted by key. A read goes from the newest
+    place to the oldest.
+  prereqs:
+  - log-structured-storage
+- slug: compaction-and-tombstones
+  name: Compaction and tombstones
+  definition: Compaction merges files and keeps only the newest record of each key. A tombstone is a record that marks
+    a key as deleted.
+  prereqs:
+  - sorted-segment-files
+- slug: write-ahead-logging
+  name: The write-ahead log
+  definition: A change is made safe in a log on disk before the data page itself is written. After a crash, the log
+    is used to complete the pages.
+  prereqs:
+  - b-tree-indexes
+- slug: storage-amplification
+  name: Read, write and space costs
+  definition: 'Three ratios that compare what a storage engine does with what the app asked for: extra reads, extra
+    writes and extra space.'
+  prereqs:
+  - b-tree-indexes
+  - compaction-and-tombstones
+- slug: secondary-indexes
+  name: Secondary indexes
+  definition: An index on something other than the primary key. Each entry holds a value and a way to its row, and
+    many rows may share a value.
+  prereqs:
+  - b-tree-indexes
+- slug: multicolumn-index-order
+  name: Column order in an index
+  definition: An index on several columns is sorted by the first, and inside equal values by the next. It helps queries
+    that fix its first columns.
+  prereqs:
+  - secondary-indexes
+- slug: covering-indexes
+  name: Covering indexes
+  definition: An index covers a query if it contains every column that the query uses. The database then answers from
+    the index and does not visit the table.
+  prereqs:
+  - multicolumn-index-order
+- slug: column-compression
+  name: Compressing columns
+  definition: Storing a column in less space without losing a value, for example with small numbers for long values
+    or with counts of equal neighbours. It works best on sorted columns with few different values.
+  prereqs:
+  - column-oriented-storage
+- slug: star-schemas
+  name: Facts and dimensions
+  definition: 'A layout for analysis: a large table of facts records what happened, and small dimension tables describe
+    who, what, where and when.'
+  prereqs:
+  - column-oriented-storage
+  - analytical-workloads
+- slug: full-text-search-index
+  name: Full-text search
+  definition: An inverted index leads from each word to the documents that contain it. Texts and search words are
+    prepared in the same way, and the hits are ranked.
+  prereqs:
+  - secondary-indexes
+- slug: vector-similarity-search
+  name: Searching by meaning
+  definition: A model turns each text into a list of numbers, and similar texts get similar numbers. The search returns
+    the closest ones, even if they share no word with the question.
+  prereqs:
+  - full-text-search-index
+- slug: approximate-neighbour-indexes
+  name: Approximate nearest neighbours
+  definition: Indexes that look only at the most promising vectors. They save most of the work and may miss a close
+    match, which is measured as recall.
+  prereqs:
+  - vector-similarity-search
+- slug: rolling-schema-changes
+  name: Rolling out a schema change
+  definition: 'Replacing a format in steps: write old and new, move all readers, then remove the old. At each step
+    every running program can read what it meets.'
+  prereqs:
+  - schema-evolution
+- slug: dataflow-through-databases
+  name: Data that flows through a database
+  definition: A database carries data from a program that writes to one that reads later, perhaps years later. So
+    old and new forms of the data exist side by side.
+  prereqs:
+  - schema-evolution
+- slug: remote-call-pitfalls
+  name: Remote calls are not local calls
+  definition: A call over a network can stay without an answer, and then the caller does not know whether the work
+    was done. It needs a time limit and a plan for repeats.
+  prereqs:
+  - data-encoding
+- slug: asynchronous-messaging
+  name: Messages instead of calls
+  definition: The sender gives a message to a broker and goes on. The broker keeps it until a receiver has done the
+    work and confirmed it, so a message may be delivered twice.
+  prereqs:
+  - remote-call-pitfalls
+- slug: synchronous-replication
+  name: Waiting for a follower
+  definition: With synchronous replication, the leader reports "saved" only after a follower has confirmed. This protects
+    a write against the loss of the leader and makes each write slower.
+  prereqs:
+  - leader-replication
+- slug: leader-failover
+  name: When the leader fails
+  definition: A follower takes over from a leader that no longer answers. The danger lies in missing writes and in
+    an old leader that goes on accepting writes.
+  prereqs:
+  - synchronous-replication
+- slug: read-your-own-writes
+  name: Read your own writes
+  definition: 'A guarantee for one user: they always see the changes that they made themselves. Others may see them
+    later.'
+  prereqs:
+  - replication-lag
+- slug: monotonic-reads
+  name: Monotonic reads and consistent prefix
+  definition: With monotonic reads, nobody sees an older state after a newer one. With a consistent prefix, writes
+    are seen in the order in which they were made.
+  prereqs:
+  - read-your-own-writes
+- slug: version-vectors
+  name: Detecting concurrent writes
+  definition: A list with one counter for each copy that accepts writes. Comparing two lists shows whether one value
+    replaces the other or whether they are in conflict.
+  prereqs:
+  - write-conflicts
+- slug: range-and-hash-sharding
+  name: By range or by hash
+  definition: By range, neighbouring keys stay together in one shard. By hash, they are spread evenly, and a query
+    over a range has to ask every shard.
+  prereqs:
+  - partitioning
+- slug: rebalancing-shards
+  name: Rebalancing shards
+  definition: Moving data when nodes are added or lost. With many fixed shards, only whole shards move, and the shard
+    of a key never changes.
+  prereqs:
+  - range-and-hash-sharding
+- slug: shard-request-routing
+  name: Finding the right shard
+  definition: A map says which node holds which shard. A client, a router or the nodes keep it, and a node refuses
+    requests for a shard that it no longer owns.
+  prereqs:
+  - rebalancing-shards
+- slug: live-shard-moves
+  name: Moving a shard while it is in use
+  definition: Copy a snapshot, apply the changes made meanwhile, hold writes for a moment, and then change the map.
+    The old node must stop before the new one begins.
+  prereqs:
+  - rebalancing-shards
+  - leader-replication
+- slug: local-secondary-indexes
+  name: Local indexes
+  definition: Each shard has an index for its own records only. Writes stay on one machine, and a search that does
+    not name the partition key asks every shard.
+  prereqs:
+  - secondary-indexes
+  - partitioning
+- slug: global-secondary-indexes
+  name: Global indexes
+  definition: One index covers the records of all shards and is itself split by the value that is searched for. Searches
+    are short, and a write can touch several machines.
+  prereqs:
+  - local-secondary-indexes
+- slug: choosing-a-sharded-index
+  name: Which index for which query
+  definition: Local indexes make searches dear, and global ones make writes dear. So the choice depends on how often
+    each happens and on whether the search names the partition key.
+  prereqs:
+  - global-secondary-indexes
+  - tail-latency
+- slug: acid-properties
+  name: The four letters of ACID
+  definition: Atomicity, consistency, isolation and durability. They protect against half-done work, broken rules,
+    disturbance by others and the loss of confirmed data.
+  prereqs:
+  - atomic-transactions
+- slug: transaction-durability
+  name: What durable means
+  definition: Data whose commit was confirmed survives a crash. A database reaches this by flushing its log to disk
+    before it answers.
+  prereqs:
+  - acid-properties
+  - write-ahead-logging
+- slug: read-committed-isolation
+  name: Read committed
+  definition: An isolation level at which a transaction reads and overwrites only committed data. Two queries in one
+    transaction may still see different states.
+  prereqs:
+  - isolation-levels
+- slug: lost-updates
+  name: Lost updates
+  definition: Two transactions read the same value, and the second one writes a result that is based on the old value.
+    The first change disappears without an error.
+  prereqs:
+  - read-committed-isolation
+- slug: snapshot-isolation
+  name: Snapshot isolation
+  definition: Each transaction reads the committed data of one moment. The database keeps several versions of each
+    row, so readers and writers do not wait for each other.
+  prereqs:
+  - read-committed-isolation
+- slug: write-skew
+  name: Write skew
+  definition: Two transactions read the same facts and then change different rows. Each change is fine alone, but
+    together they break a rule.
+  prereqs:
+  - snapshot-isolation
+  - lost-updates
+- slug: enforcing-shared-rules
+  name: Enforcing a shared rule
+  definition: A rule over several rows needs serialisable isolation with retries, a lock on a shared record before
+    the check, or a constraint that the database can enforce.
+  prereqs:
+  - write-skew
+- slug: serialisability
+  name: Serialisability
+  definition: The result of overlapping transactions is the same as if they had run one after another in some order.
+  prereqs:
+  - write-skew
+- slug: two-phase-locking
+  name: Two-phase locking
+  definition: A transaction first only takes locks and then only releases them. Readers share a lock, a writer needs
+    the row alone, and deadlocks are ended by an abort.
+  prereqs:
+  - serialisability
+- slug: serialisable-snapshots
+  name: Serialisable snapshot isolation
+  definition: Transactions run on snapshots without waiting. The database tracks which reads became out of date and
+    aborts a transaction if no order may fit.
+  prereqs:
+  - two-phase-locking
+  - snapshot-isolation
+- slug: two-phase-commit
+  name: Two-phase commit
+  definition: A coordinator first asks all databases whether they can commit and then tells all of them one common
+    decision. One "no" leads to an abort for all.
+  prereqs:
+  - atomic-transactions
+- slug: in-doubt-transactions
+  name: Transactions in doubt
+  definition: A database that has voted "yes" and has not heard the decision. It may neither commit nor abort, and
+    it keeps its locks.
+  prereqs:
+  - two-phase-commit
+- slug: avoiding-distributed-transactions
+  name: Doing without distributed transactions
+  definition: Each system commits on its own. An outbox makes sure that no message is lost, and compensations put
+    right what cannot be completed.
+  prereqs:
+  - in-doubt-transactions
+- slug: ambiguous-retries
+  name: Retrying without knowing
+  definition: After a timeout, a client cannot tell whether its request was carried out. A blind retry may do the
+    work twice.
+  prereqs:
+  - atomic-transactions
+- slug: deduplication-keys
+  name: One key per request
+  definition: The client gives each request a key that stays the same for all attempts. The server saves the key together
+    with the effect and recognises repeats.
+  prereqs:
+  - ambiguous-retries
+  - idempotent-operations
+- slug: end-to-end-deduplication
+  name: Duplicates from end to end
+  definition: Only the ends know that two messages mean the same thing. So one key must travel from the first sender
+    to the place where the effect happens.
+  prereqs:
+  - deduplication-keys
+- slug: choosing-timeouts
+  name: Choosing a timeout
+  definition: A timeout is the time after which a client gives up waiting. A short one cuts off healthy but slow answers,
+    and a long one notices a crash late.
+  prereqs:
+  - partial-failure
+  - queueing-under-load
+- slug: failure-detection
+  name: Is it dead or only slow?
+  definition: A monitor suspects a machine when its regular heartbeats are missing. This is a guess, because a crash,
+    a pause and a broken network look the same from outside.
+  prereqs:
+  - choosing-timeouts
+- slug: happens-before
+  name: What happened before what
+  definition: One event happened before another if a chain of steps and messages leads from the first to the second.
+    If there is no chain in either direction, the two are concurrent.
+  prereqs:
+  - unreliable-clocks
+- slug: logical-clocks
+  name: Logical clocks
+  definition: Counters that travel with messages, so that an effect always gets a higher number than its cause. A
+    higher number alone does not prove a link.
+  prereqs:
+  - happens-before
+- slug: leases-and-locks
+  name: Leases
+  definition: A lease is a lock that ends by itself after a set time unless its holder renews it. So a crashed holder
+    cannot block the others for ever.
+  prereqs:
+  - failure-detection
+  - unreliable-clocks
+- slug: process-pauses
+  name: Process pauses
+  definition: A program can stand still at any point for any length of time and go on without noticing. So a check
+    that it made before may be out of date.
+  prereqs:
+  - leases-and-locks
+- slug: fencing-tokens
+  name: Fencing tokens
+  definition: A number that grows with each lease and goes along with each write. The storage refuses a number lower
+    than one it has already seen, and so stops an old holder.
+  prereqs:
+  - process-pauses
+- slug: checking-a-history
+  name: Checking a history
+  definition: A history of reads and writes is linearizable if some order respects real time and gives each read the
+    latest value written before it. Only operations that overlap may be swapped.
+  prereqs:
+  - linearizability
+- slug: where-one-copy-matters
+  name: Where a single copy matters
+  definition: Locks, unique names and limits such as the last item need one up-to-date value, because there can be
+    only one winner. Most other data may be a little behind, which is faster.
+  prereqs:
+  - checking-a-history
+  - leases-and-locks
+- slug: leader-election-terms
+  name: Terms and votes
+  definition: Each election has a higher number, the term, and each server votes once in a term. So there is at most
+    one leader for each term, and an old leader is recognised by its lower number.
+  prereqs:
+  - consensus
+- slug: replicated-logs
+  name: One log, many copies
+  definition: A leader sends numbered entries to all servers, and an entry is committed when a majority has stored
+    it. Servers that apply the same log in the same order reach the same state.
+  prereqs:
+  - leader-election-terms
+- slug: network-partitions
+  name: Cut off from each other
+  definition: In a network partition, groups of machines go on running but cannot reach each other. To each side it
+    looks as if the other had crashed, and both may change data.
+  prereqs:
+  - partial-failure
+  - linearizability
+- slug: availability-or-consistency
+  name: Answer now or answer right
+  definition: The CAP theorem says that during a network partition, a system cannot both act like one copy and have
+    every working node answer each request. Without a partition, both are possible.
+  prereqs:
+  - network-partitions
+- slug: coordination-by-operation
+  name: Decide for each operation
+  definition: An operation needs coordination only if two sides that act at the same time could break a rule together.
+    Shares given out in advance or later corrections can replace some of it.
+  prereqs:
+  - availability-or-consistency
+- slug: shuffle-and-group
+  name: The shuffle
+  definition: The step of a distributed job that sends all rows with the same key to the same partition, so that each
+    partition can group and add up on its own.
+  prereqs:
+  - batch-processing
+  - partitioning
+- slug: distributed-joins
+  name: Joining over many workers
+  definition: To match two data sets that are spread over many machines, both are dealt out by the same key and the
+    same rule, or the small one is copied to every machine.
+  prereqs:
+  - shuffle-and-group
+- slug: append-only-event-logs
+  name: Logs with many readers
+  definition: A log to which events are only added at the end. Each consumer remembers its own position, the offset,
+    and reading removes nothing.
+  prereqs:
+  - asynchronous-messaging
+  - replicated-logs
+- slug: change-data-capture
+  name: Change data capture
+  definition: A service reads the changes of a database from its log and passes them on as events, so that other systems
+    can follow the database.
+  prereqs:
+  - append-only-event-logs
+  - derived-data
+- slug: log-compaction
+  name: Keeping the latest of each key
+  definition: A clean-up that keeps at least the newest event for each key in a log. The log still shows the current
+    state, but no longer the history.
+  prereqs:
+  - change-data-capture
+- slug: event-time-windows
+  name: Event time and windows
+  definition: A window is a part of a stream, cut out by time, for one result. By event time, each event counts in
+    the window in which it happened, however late it arrives.
+  prereqs:
+  - event-streams
+  - unreliable-clocks
+- slug: late-events-and-watermarks
+  name: Late events and watermarks
+  definition: A watermark is an estimate that all events up to a certain time have arrived. It decides when a window
+    is closed. An event that comes after that is late.
+  prereqs:
+  - event-time-windows
+- slug: stateful-stream-processing
+  name: Streams that remember
+  definition: A stream processor that keeps something from earlier events, such as totals or open windows. This state
+    is lost in a crash if it is not saved elsewhere.
+  prereqs:
+  - event-time-windows
+- slug: stream-checkpoints
+  name: Checkpoints and replay
+  definition: A checkpoint saves the state together with the position in the input that belongs to it. After a crash,
+    the processor loads both and reads on from there.
+  prereqs:
+  - stateful-stream-processing
+- slug: effectively-once-results
+  name: Counting each event once
+  definition: Events may be processed again after a crash, but each one affects the result once. Outside the processor,
+    this needs writes that are idempotent or part of a transaction.
+  prereqs:
+  - stream-checkpoints
+  - deduplication-keys
+- slug: composing-data-systems
+  name: Putting systems together
+  definition: One system of record feeds several views, each made for one purpose. Changes flow in one direction,
+    and each view is a little behind.
+  prereqs:
+  - change-data-capture
+  - read-models
+- slug: dual-write-problem
+  name: Writing in two places
+  definition: A program that writes the same change to two systems, one after the other, can crash in between or be
+    overtaken. Then the two differ, and nothing reports it.
+  prereqs:
+  - composing-data-systems
+- slug: view-recovery-paths
+  name: A way back for each view
+  definition: 'For each store, a written and tested way to bring it back: a backup for the system of record, and a
+    rebuild from the source for derived views.'
+  prereqs:
+  - dual-write-problem
+  - rebuilding-derived-data
+- slug: feedback-loops-in-data
+  name: Feedback loops
+  definition: A system changes the behaviour that later supplies its own data. Its past choices then look like evidence
+    that they were right.
+  prereqs:
+  - derived-data
+- slug: data-minimisation
+  name: Keep less data
+  definition: Collect and keep only the data that a stated purpose needs, and delete them everywhere when their time
+    is over.
+  prereqs:
+  - systems-of-record
+- slug: accountable-data-systems
+  name: Who answers for the result
+  definition: For each automatic decision, a record shows the inputs, the version and the reason, and a responsible
+    person can check and correct it.
+  prereqs:
+  - feedback-loops-in-data
+  - data-minimisation
+- slug: workload-first-design
+  name: Start from the workload
+  definition: Count the reads and writes, their size and their peak, and compare them with what one machine can do,
+    before you choose any part of a system.
+  prereqs:
+  - operational-workloads
+  - analytical-workloads
+  - finding-the-bottleneck
+- slug: justified-components
+  name: Add a part only with a reason
+  definition: A new store, copy or log joins the design only when a measured load or a correctness need asks for it,
+    since every part has to be run and kept in step.
+  prereqs:
+  - workload-first-design
+  - composing-data-systems
+- slug: failure-drills
+  name: Test the design with failures
+  definition: Write down what users should see when a part fails, cause the failure on purpose at a quiet time, and
+    compare.
+  prereqs:
+  - justified-components
+  - view-recovery-paths

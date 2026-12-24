@@ -202,7 +202,7 @@ exercises:
   difficulty: 2
 ---
 
-## Does this one bring anything new? {#linear-independence}
+## An arrow that adds nothing new {#linear-independence}
 <!-- locator: Idea 1 -->
 <!-- concept: linear-independence -->
 <!-- level: beginner -->

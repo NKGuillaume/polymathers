@@ -359,7 +359,7 @@ reverse-proxy-layers:
 service-discovery:
   kind: plot
   alt: Heartbeats of two instances over 100 seconds. Instance 10.0.0.4 sent its last beat at 98, inside the last 15 seconds. The beats of 10.0.0.7 stopped at 62, so it is dropped from the list.
-  caption: The registry looks at the last 15 seconds only (yellow). 10.0.0.4 has a beat there. 10.0.0.7 fell silent at 62, so callers no longer get its address.
+  caption: The registry looks at the last 15 seconds only (highlighted). 10.0.0.4 has a beat there. 10.0.0.7 fell silent at 62, so callers no longer get its address.
   x: [0, 102]
   y: [0, 10]
   xlabel: seconds

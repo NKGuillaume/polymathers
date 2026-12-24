@@ -210,7 +210,7 @@ exercises:
   difficulty: 2
 ---
 
-## Is the game worth it? {#expected-value}
+## What a game is worth {#expected-value}
 <!-- locator: Idea 1 -->
 <!-- concept: expected-value -->
 <!-- level: beginner -->

@@ -225,7 +225,7 @@ exercises:
   difficulty: 3
 ---
 
-## How large must it be? {#working-set-size}
+## How large it must be {#working-set-size}
 <!-- locator: Idea 1 -->
 <!-- concept: working-set-size -->
 <!-- level: beginner -->

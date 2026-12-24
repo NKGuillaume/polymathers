@@ -1,0 +1,798 @@
+codes-from-bits:
+  kind: explore
+  alt: Patterns of bits. One bit has the patterns 0 and 1. With a second bit there are four, and with a third bit
+    eight. Six of the eight are given to the programs of a washing machine, and two stay unused.
+  caption: Each new bit doubles the number of patterns. Step to the end to give them a meaning.
+  control: Bits
+  start: 0
+  frames:
+  - t: 1 bit
+    figure:
+      kind: cells
+      alt: One bit has two patterns, 0 and 1. They are the first row.
+      caption: One bit has 2 patterns.
+      rows:
+      - label: 1 bit
+        cells:
+        - '0'
+        - '1'
+  - t: 2 bits
+    figure:
+      kind: cells
+      alt: 'Two rows. Old patterns followed by 0: 00 and 10. Old patterns followed by 1: 01 and 11.'
+      caption: Each old pattern is followed by 0 or by 1. That makes 2 + 2 = 4 patterns.
+      rows:
+      - label: then 0
+        cells:
+        - '00'
+        - '10'
+      - label: then 1
+        cells:
+        - '01'
+        - '11'
+        marks:
+        - 0
+        - 1
+  - t: 3 bits
+    figure:
+      kind: cells
+      alt: 'Two rows of four. Followed by 0: 000, 010, 100, 110. Followed by 1: 001, 011, 101, 111.'
+      caption: 'The same step again: 4 + 4 = 8 patterns.'
+      rows:
+      - label: then 0
+        cells:
+        - '000'
+        - '010'
+        - '100'
+        - '110'
+      - label: then 1
+        cells:
+        - '001'
+        - '011'
+        - '101'
+        - '111'
+        marks:
+        - 0
+        - 1
+        - 2
+        - 3
+  - t: 6 programs
+    figure:
+      kind: cells
+      alt: The eight patterns of three bits. 000 to 101 are programs 1 to 6. 110 and 111 are unused.
+      caption: A washing machine with 6 programs uses 6 of the 8 patterns. Two have no meaning.
+      rows:
+      - label: Programs
+        cells:
+        - '000'
+        - '001'
+        - '010'
+        - '011'
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+      - label: Programs
+        cells:
+        - '100'
+        - '101'
+        - '110'
+        - '111'
+        index:
+        - '5'
+        - '6'
+        - unused
+        - unused
+        ghosts:
+        - 2
+        - 3
+binary-place-value:
+  kind: explore
+  alt: The number 13 is turned into binary from the largest place to the smallest. 8 fits and leaves 5. 4 fits and
+    leaves 1. 2 is too much. 1 fits and leaves 0. The bits are 1101.
+  caption: Turn 13 into binary, one place at a time.
+  control: Step
+  start: 0
+  frames:
+  - t: Start
+    figure:
+      kind: cells
+      alt: 'Places 8, 4, 2, 1. All four bits are empty. Still to do: 13.'
+      caption: The number is 13. No place has been used yet.
+      rows:
+      - label: Place
+        cells:
+        - '8'
+        - '4'
+        - '2'
+        - '1'
+      - label: Bit
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+      - label: Still to do
+        cells:
+        - '13'
+  - t: Place 8
+    figure:
+      kind: cells
+      alt: 'Place 8 is used, so its bit is 1. The other bits are empty. Still to do: 5.'
+      caption: 8 fits into 13. Write 1. 13 - 8 leaves 5.
+      rows:
+      - label: Place
+        cells:
+        - '8'
+        - '4'
+        - '2'
+        - '1'
+        marks:
+        - 0
+      - label: Bit
+        cells:
+        - '1'
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 1
+        - 2
+        - 3
+        marks:
+        - 0
+      - label: Still to do
+        cells:
+        - '5'
+  - t: Place 4
+    figure:
+      kind: cells
+      alt: 'The bits for the places 8 and 4 are 1. Still to do: 1.'
+      caption: 4 fits into 5. Write 1. 5 - 4 leaves 1.
+      rows:
+      - label: Place
+        cells:
+        - '8'
+        - '4'
+        - '2'
+        - '1'
+        marks:
+        - 1
+      - label: Bit
+        cells:
+        - '1'
+        - '1'
+        - ''
+        - ''
+        ghosts:
+        - 2
+        - 3
+        marks:
+        - 1
+      - label: Still to do
+        cells:
+        - '1'
+  - t: Place 2
+    figure:
+      kind: cells
+      alt: 'The bits so far are 1, 1, 0. Still to do: 1.'
+      caption: 2 is more than 1. Write 0. The 0 keeps the place.
+      rows:
+      - label: Place
+        cells:
+        - '8'
+        - '4'
+        - '2'
+        - '1'
+        marks:
+        - 2
+      - label: Bit
+        cells:
+        - '1'
+        - '1'
+        - '0'
+        - ''
+        ghosts:
+        - 3
+        marks:
+        - 2
+      - label: Still to do
+        cells:
+        - '1'
+  - t: Place 1
+    figure:
+      kind: cells
+      alt: 'The bits are 1, 1, 0, 1. Still to do: 0.'
+      caption: 1 fits. Write 1. Nothing is left, so 13 is 1101.
+      rows:
+      - label: Place
+        cells:
+        - '8'
+        - '4'
+        - '2'
+        - '1'
+        marks:
+        - 3
+      - label: Bit
+        cells:
+        - '1'
+        - '1'
+        - '0'
+        - '1'
+        marks:
+        - 3
+      - label: Still to do
+        cells:
+        - '0'
+character-encoding:
+- kind: explore
+  alt: The byte 01000001 with different labels. Without a label its meaning is open. As a number it is 65. As text
+    it is the letter A. As eight switches it means that switches 2 and 8 are on.
+  caption: The byte in the first row never changes. Change the label and see what it becomes.
+  control: Label
+  start: 0
+  frames:
+  - t: No label
+    figure:
+      kind: cells
+      alt: Byte 01000001, no label, meaning unknown.
+      caption: Eight bits, but nothing says how to read them.
+      rows:
+      - label: Byte
+        cells: &id001
+        - '0'
+        - '1'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '1'
+      - label: Label
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Read as
+        cells:
+        - '?'
+  - t: Number
+    figure:
+      kind: cells
+      alt: Byte 01000001 with the label number is read as 65.
+      caption: As a number, the places 64 and 1 are added up.
+      rows:
+      - label: Byte
+        cells: *id001
+        marks:
+        - 1
+        - 7
+      - label: Label
+        cells:
+        - number
+      - label: Read as
+        cells:
+        - '65'
+        marks:
+        - 0
+  - t: Text
+    figure:
+      kind: cells
+      alt: Byte 01000001 with the label text is read as the letter A.
+      caption: As text, 65 is looked up in the shared list. On line 65 is the letter A.
+      rows:
+      - label: Byte
+        cells: *id001
+      - label: Label
+        cells:
+        - text
+      - label: Read as
+        cells:
+        - A
+        marks:
+        - 0
+  - t: Switches
+    figure:
+      kind: cells
+      alt: Byte 01000001 with the label 8 switches means that switches 2 and 8 are on.
+      caption: As a row of switches, each bit answers its own question.
+      rows:
+      - label: Byte
+        cells: *id001
+        marks:
+        - 1
+        - 7
+      - label: Label
+        cells:
+        - 8 switches
+      - label: Read as
+        cells:
+        - 2 and 8 are on
+        marks:
+        - 0
+- kind: table
+  alt: The two bytes 195 and 169, read in two ways. With the label UTF-8 they are the one letter é. With the label
+    Latin-1 they are the two characters Ã and ©.
+  caption: In UTF-8, the letter é is stored as two bytes, 195 and 169. With the wrong label, the same two bytes show
+    two other characters.
+  head:
+  - Label
+  - Bytes
+  - On the screen
+  rows:
+  - - UTF-8
+    - 195 169
+    - é
+  - - Latin-1
+    - 195 169
+    - Ã©
+  marks:
+  - - 1
+    - 2
+switch-logic:
+  kind: explore
+  alt: Two switches A and B between the power and a lamp. One after the other, the lamp is lit only if both are 1.
+    Side by side, it is lit if at least one is 1.
+  caption: First on one wire (AND), then side by side (OR). 1 means closed. A solid line carries current, a dashed
+    line does not.
+  control: Case
+  start: 0
+  frames:
+  - t: 0 AND 1
+    figure:
+      kind: graph
+      alt: Switches A and B one after the other between the power and a lamp. A is 0, B is 1. The lamp is dark.
+      caption: One wire. A is open, so no current flows. The lamp is dark.
+      height: 60
+      nodes:
+      - id: s
+        x: 11
+        y: 30
+        t: Power
+      - id: a
+        x: 37
+        y: 30
+        t: 'A: 0'
+        mark: false
+      - id: b
+        x: 62
+        y: 30
+        t: 'B: 1'
+        mark: true
+      - id: l
+        x: 88
+        y: 30
+        t: Lamp
+        mark: false
+        shape: circle
+      edges:
+      - a: s
+        b: a
+        dashed: true
+      - a: a
+        b: b
+        dashed: true
+      - a: b
+        b: l
+        dashed: true
+  - t: 1 AND 0
+    figure:
+      kind: graph
+      alt: Switches A and B one after the other between the power and a lamp. A is 1, B is 0. The lamp is dark.
+      caption: One wire. A is closed, but B is open. No current flows, and the lamp is dark.
+      height: 60
+      nodes:
+      - id: s
+        x: 11
+        y: 30
+        t: Power
+      - id: a
+        x: 37
+        y: 30
+        t: 'A: 1'
+        mark: true
+      - id: b
+        x: 62
+        y: 30
+        t: 'B: 0'
+        mark: false
+      - id: l
+        x: 88
+        y: 30
+        t: Lamp
+        mark: false
+        shape: circle
+      edges:
+      - a: s
+        b: a
+        dashed: true
+      - a: a
+        b: b
+        dashed: true
+      - a: b
+        b: l
+        dashed: true
+  - t: 1 AND 1
+    figure:
+      kind: graph
+      alt: Switches A and B one after the other between the power and a lamp. A is 1, B is 1. The lamp is lit.
+      caption: One wire. Both switches are closed. The lamp is lit.
+      height: 60
+      nodes:
+      - id: s
+        x: 11
+        y: 30
+        t: Power
+      - id: a
+        x: 37
+        y: 30
+        t: 'A: 1'
+        mark: true
+      - id: b
+        x: 62
+        y: 30
+        t: 'B: 1'
+        mark: true
+      - id: l
+        x: 88
+        y: 30
+        t: Lamp
+        mark: true
+        shape: circle
+      edges:
+      - a: s
+        b: a
+        dashed: false
+      - a: a
+        b: b
+        dashed: false
+      - a: b
+        b: l
+        dashed: false
+  - t: 0 OR 0
+    figure:
+      kind: graph
+      alt: Switches A and B side by side between the power and a lamp. A is 0, B is 0. The lamp is dark.
+      caption: Two wires. Both are open. The lamp is dark.
+      height: 60
+      nodes:
+      - id: s
+        x: 11
+        y: 30
+        t: Power
+      - id: a
+        x: 49
+        y: 12
+        t: 'A: 0'
+        mark: false
+      - id: b
+        x: 49
+        y: 48
+        t: 'B: 0'
+        mark: false
+      - id: l
+        x: 87
+        y: 30
+        t: Lamp
+        mark: false
+        shape: circle
+      edges:
+      - a: s
+        b: a
+        dashed: true
+      - a: s
+        b: b
+        dashed: true
+      - a: a
+        b: l
+        dashed: true
+      - a: b
+        b: l
+        dashed: true
+  - t: 0 OR 1
+    figure:
+      kind: graph
+      alt: Switches A and B side by side between the power and a lamp. A is 0, B is 1. The lamp is lit.
+      caption: Two wires. The current goes through B. The lamp is lit.
+      height: 60
+      nodes:
+      - id: s
+        x: 11
+        y: 30
+        t: Power
+      - id: a
+        x: 49
+        y: 12
+        t: 'A: 0'
+        mark: false
+      - id: b
+        x: 49
+        y: 48
+        t: 'B: 1'
+        mark: true
+      - id: l
+        x: 87
+        y: 30
+        t: Lamp
+        mark: true
+        shape: circle
+      edges:
+      - a: s
+        b: a
+        dashed: true
+      - a: s
+        b: b
+        dashed: false
+      - a: a
+        b: l
+        dashed: true
+      - a: b
+        b: l
+        dashed: false
+  - t: 1 OR 1
+    figure:
+      kind: graph
+      alt: Switches A and B side by side between the power and a lamp. A is 1, B is 1. The lamp is lit.
+      caption: Two wires. Both let the current through. The lamp is lit.
+      height: 60
+      nodes:
+      - id: s
+        x: 11
+        y: 30
+        t: Power
+      - id: a
+        x: 49
+        y: 12
+        t: 'A: 1'
+        mark: true
+      - id: b
+        x: 49
+        y: 48
+        t: 'B: 1'
+        mark: true
+      - id: l
+        x: 87
+        y: 30
+        t: Lamp
+        mark: true
+        shape: circle
+      edges:
+      - a: s
+        b: a
+        dashed: false
+      - a: s
+        b: b
+        dashed: false
+      - a: a
+        b: l
+        dashed: false
+      - a: b
+        b: l
+        dashed: false
+logical-connectives:
+  kind: explore
+  alt: Four guests at a swimming pool, and two versions of the rule for half price. Both versions agree for a student
+    on Tuesday, a student on Sunday and another adult. They differ for a child on Sunday.
+  caption: The same guest, with and without brackets. For one guest, the two results differ.
+  control: Guest
+  start: 0
+  frames:
+  - t: Student, Tuesday
+    figure:
+      kind: cells
+      alt: Child False, student True, Tuesday True. With brackets the result is True, without brackets it is True.
+      caption: A student on a Tuesday gets half price in both versions.
+      rows:
+      - label: Guest
+        cells:
+        - 'False'
+        - 'True'
+        - 'True'
+        index:
+        - child
+        - student
+        - Tuesday
+      - label: (child or student) and Tuesday
+        cells:
+        - 'True'
+        marks:
+        - 0
+      - label: child or student and Tuesday
+        cells:
+        - 'True'
+        marks:
+        - 0
+  - t: Student, Sunday
+    figure:
+      kind: cells
+      alt: Child False, student True, Tuesday False. With brackets the result is False, without brackets it is False.
+      caption: A student on a Sunday pays the full price in both versions.
+      rows:
+      - label: Guest
+        cells:
+        - 'False'
+        - 'True'
+        - 'False'
+        index:
+        - child
+        - student
+        - Tuesday
+      - label: (child or student) and Tuesday
+        cells:
+        - 'False'
+      - label: child or student and Tuesday
+        cells:
+        - 'False'
+  - t: Adult, Tuesday
+    figure:
+      kind: cells
+      alt: Child False, student False, Tuesday True. With brackets the result is False, without brackets it is False.
+      caption: The day fits, but the guest is neither a child nor a student.
+      rows:
+      - label: Guest
+        cells:
+        - 'False'
+        - 'False'
+        - 'True'
+        index:
+        - child
+        - student
+        - Tuesday
+      - label: (child or student) and Tuesday
+        cells:
+        - 'False'
+      - label: child or student and Tuesday
+        cells:
+        - 'False'
+  - t: Child, Sunday
+    figure:
+      kind: cells
+      alt: Child True, student False, Tuesday False. With brackets the result is False, without brackets it is True.
+      caption: Without brackets, being a child is enough on any day. The sign did not mean that.
+      rows:
+      - label: Guest
+        cells:
+        - 'True'
+        - 'False'
+        - 'False'
+        index:
+        - child
+        - student
+        - Tuesday
+      - label: (child or student) and Tuesday
+        cells:
+        - 'False'
+      - label: child or student and Tuesday
+        cells:
+        - 'True'
+        marks:
+        - 0
+valid-values:
+  kind: explore
+  alt: The state of a parcel stored as separate yes-or-no values, or as one type. With one value both ways have 2
+    cases. With two there are 4 patterns for 3 states, and with three there are 8 patterns for 4 states.
+  caption: Add states to a parcel. On the left, patterns that make no sense appear. On the right, they cannot.
+  control: States
+  start: 0
+  frames:
+  - t: 2 states
+    figure:
+      kind: compare
+      alt: 'Left: sent no is waiting, sent yes is sent. Right: WAITING and SENT.'
+      caption: One yes-or-no value, two states. Both ways fit exactly.
+      columns:
+      - t: Yes or no
+        lines:
+        - 'sent: no'
+        - 'sent: yes'
+      - t: One type
+        lines:
+        - WAITING
+        - SENT
+        mark: true
+  - t: 3 states
+    figure:
+      kind: compare
+      alt: 'Left: four patterns of sent and delivered, and the last one, not sent but delivered, makes no sense. Right:
+        WAITING, SENT and DELIVERED.'
+      caption: Now the program must also know if a parcel is delivered. The last pattern on the left makes no sense.
+      columns:
+      - t: Yes or no
+        lines:
+        - not sent, not delivered
+        - sent, not delivered
+        - sent, delivered
+        - 'not sent, delivered: nonsense'
+      - t: One type
+        lines:
+        - WAITING
+        - SENT
+        - DELIVERED
+        mark: true
+  - t: 4 states
+    figure:
+      kind: compare
+      alt: 'Left: three values with 8 patterns, of which 4 are real states and 4 make no sense. Right: WAITING, SENT,
+        DELIVERED and RETURNED.'
+      caption: Parcels can now come back. Three yes-or-no values have 8 patterns for 4 real states.
+      columns:
+      - t: Yes or no
+        lines:
+        - 3 values
+        - 8 patterns
+        - 4 real states
+        - 4 make no sense
+      - t: One type
+        lines:
+        - WAITING
+        - SENT
+        - DELIVERED
+        - RETURNED
+        mark: true
+optional-results:
+  kind: explore
+  alt: Four lookups in a phone list. For Ana the program gets a number and calls it. For Cleo it gets None and says
+    so. Without the check the program stops with an error. With 0 in place of None it calls a wrong number.
+  caption: Look up a name. Then see what happens without the check, and with a 0 that means "nothing".
+  control: Lookup
+  start: 0
+  frames:
+  - t: Ana
+    figure:
+      kind: flow
+      alt: Look up Ana, get 555 22, it is not None, call 555 22.
+      caption: Ana is in the list. The answer is a number, and the program uses it.
+      steps:
+      - t: Look up Ana
+      - t: 555 22
+        mark: true
+        n: a number
+      - t: Is it None?
+        n: 'no'
+      - t: Call 555 22
+  - t: Cleo
+    figure:
+      kind: flow
+      alt: Look up Cleo, get None, it is None, print not in the list.
+      caption: Cleo is not in the list. The answer is None, and the program asks for it first.
+      steps:
+      - t: Look up Cleo
+      - t: None
+        mark: true
+        n: nothing here
+      - t: Is it None?
+        n: 'yes'
+      - t: Say "not in the list"
+  - t: No check
+    figure:
+      kind: flow
+      alt: Look up Cleo, get None, no question is asked, the program stops with a TypeError.
+      caption: The program forgets the question. It tries to use None as a text and stops.
+      steps:
+      - t: Look up Cleo
+      - t: None
+        mark: true
+        n: nothing here
+      - t: No question
+      - t: TypeError
+        n: the program stops
+  - t: 0 for nothing
+    figure:
+      kind: flow
+      alt: Look up Cleo, get 0, it is not None, the program calls the number 0.
+      caption: The list returns 0 for a missing name. Nothing stops the program, and it calls a wrong number.
+      steps:
+      - t: Look up Cleo
+      - t: '0'
+        mark: true
+        n: looks like a number
+      - t: Is it None?
+        n: 'no'
+      - t: Call 0
+        n: wrong, and no error

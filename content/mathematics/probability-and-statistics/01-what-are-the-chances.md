@@ -83,9 +83,9 @@ exercises:
   - text: When the events are independent
     correct: true
   - text: When the events cannot happen together
-    note: Then the chance of both is 0.
+    note: Then the chance of both is 0, and the product would be larger.
   - text: When both of the chances are small
-    note: Size does not matter.
+    note: Rare events can be linked too. One cause can bring about both.
   reference_answer: Otherwise the first event changes the chance of the second.
   difficulty: 1
 - key: independent-events-apply-1
@@ -121,27 +121,71 @@ exercises:
   concept: sample-spaces
   kind: check
   dimension: application
-  format: blanks
-  prompt: Two coins are tossed.
-  text: There are {{4}} equally likely outcomes. In {{1}} of them both are heads, so the chance is {{$\frac{1}{4}$}}.
-  decoys:
-  - '3'
-  - '2'
-  - $\frac{1}{3}$
-  reference_answer: HH, HT, TH, TT.
+  format: choice
+  prompt: In a board game you throw two dice and add them up. Which sum comes up most often?
+  options:
+  - text: '7'
+    correct: true
+  - text: '6'
+    note: Close. But 6 can be made in only five ways, as neither dice may show a 6. The sum 7 has six ways.
+  - text: '12'
+    note: 12 is the largest sum, but it needs a 6 on both dice. That is one way out of 36.
+  - text: All sums from 2 to 12 are equally likely
+    note: Every *throw* is equally likely. But one throw makes 2, and six different throws make 7.
+  reference_answer: 'Seven can be made in six ways: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2 and 6 + 1. No other sum has
+    that many.'
   difficulty: 2
 - key: sample-spaces-do-2
   concept: sample-spaces
   kind: check
   dimension: application
-  format: order
-  prompt: Two dice are thrown. Order the sums from the least likely to the most likely.
-  items:
-  - '12'
+  format: blanks
+  prompt: You throw a red dice and a blue dice. What is the chance that they add up to 5? Finish the working.
+  text: |-
+    All throws: 6 × 6 = 36
+    Red 1 needs blue 4
+    Red 2 needs blue 3
+    and so on, as far as it goes
+    Good throws: {{4}}
+    Chance: {{1/9}}
+  decoys:
+  - '2'
+  - 1/11
+  - 1/18
+  replies:
+  - piece: '2'
+    note: You counted 1 and 4 only once, and 2 and 3 only once. Red 4 with blue 1 is a throw of its own, and so
+      is red 3 with blue 2.
+  - piece: 1/11
+    note: There are eleven different sums, but they are not equally likely. Count throws, not sums.
+  - piece: 1/18
+    note: That is 2 of 36 throws. Red 4 with blue 1 and red 3 with blue 2 count as well.
+  reference_answer: 'Red 1 to 4 each have one partner: (1, 4), (2, 3), (3, 2) and (4, 1). Four of 36 throws is one
+    in nine.'
+  difficulty: 2
+- key: sample-spaces-do-3
+  concept: sample-spaces
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Two flatmates each pick a cleaning day from Monday to Friday, at random and without talking. What is the
+    chance that they pick the same day?
+  text: There are {{25}} equally likely pairs of days. In {{5}} of them both days are the same. So the chance is
+    {{$\frac{1}{5}$}}.
+  decoys:
   - '10'
-  - '8'
-  - '7'
-  reference_answer: They can happen in 1, 3, 5 and 6 ways out of 36.
+  - $\frac{1}{25}$
+  - $\frac{1}{2}$
+  replies:
+  - piece: '10'
+    note: That adds the days, 5 + 5. But each day of the first person goes with every day of the second, so multiply.
+  - piece: $\frac{1}{25}$
+    note: That is the chance for one fixed day, such as Monday for both. There are five such days.
+  - piece: $\frac{1}{2}$
+    note: '"Same" and "different" are two results, but they are not equally likely. Only 5 of the 25 pairs are the
+      same.'
+  reference_answer: Each of the first person's 5 days goes with 5 days of the other. Counting like this works only
+    if they really pick at random. If both like Fridays, the pairs are not equally likely.
   difficulty: 2
 - key: sample-spaces-solve-3
   concept: sample-spaces
@@ -159,34 +203,90 @@ exercises:
   decoys:
   - 'Good ones: 1 and 3, 3 and 1, 2 and 2, 2 and 2'
   - 'Good ones: 1 and 3, 3 and 1'
+  replies:
+  - piece: 'Good ones: 1 and 3, 3 and 1, 2 and 2, 2 and 2'
+    note: If you swap the dice in 2 and 2, you get the same throw. It counts once.
+  - piece: 'Good ones: 1 and 3, 3 and 1'
+    note: This leaves out 2 and 2, which also makes 4.
   reference_answer: (1, 3) and (3, 1) are two outcomes, but (2, 2) is only one. So $\frac{3}{36} = \frac{1}{12}$.
   difficulty: 2
 - key: independent-events-do-1
   concept: independent-events
   kind: check
   dimension: application
-  format: sort
-  prompt: Are the two events independent?
-  groups:
-    Independent:
-    - Two tosses of the same coin
-    - A dice shows 6, and it is Tuesday
-    Not independent:
-    - Two cards drawn without putting one back
-    - Rain today, and wet streets today
-  reference_answer: 'Ask: does knowing the first change the chance of the second?'
+  format: choice
+  prompt: There are two traffic lights on your way to class. Each is green half of the time, and one tells you nothing
+    about the other. How often are both green?
+  options:
+  - text: On one morning in four
+    correct: true
+  - text: On one morning in two
+    note: That is how often *one* light is green. On half of those mornings the other one is red.
+  - text: On one morning in three
+    note: '"Both, one, none" are three results, but they are not equally likely. "One green" can happen in two ways.'
+  - text: On every morning
+    note: That adds the two halves. But two lights that are each red half of the time cannot always be green together.
+  reference_answer: Half of the time the first is green, and in half of *those* cases the second is too. Half of
+    a half is a quarter.
   difficulty: 2
 - key: independent-events-do-2
   concept: independent-events
   kind: check
   dimension: application
-  format: order
-  prompt: Find the chance of at least one six in two throws.
-  items:
-  - The chance of no six in one throw is $\frac{5}{6}$
-  - 'No six in two throws: $\frac{5}{6} \cdot \frac{5}{6} = \frac{25}{36}$'
-  - 'At least one six: $1 - \frac{25}{36} = \frac{11}{36}$'
-  reference_answer: '"At least one" is the opposite of "none".'
+  format: blanks
+  prompt: You throw a dice twice. What is the chance of at least one six? It is easier to start with the opposite.
+    Finish the working.
+  text: |-
+    No six in one throw: 5/6
+    No six in two throws:
+    5/6 × 5/6 = {{25/36}}
+    At least one six:
+    1 - no six = {{11/36}}
+  decoys:
+  - 10/36
+  - 1/3
+  - 1/36
+  replies:
+  - piece: 10/36
+    gap: 1
+    note: 5 × 5 is 25. This adds 5 and 5.
+  - piece: 10/36
+    gap: 2
+    note: That is the chance of *exactly* one six. Two sixes count as well.
+  - piece: 1/3
+    note: That adds 1/6 and 1/6. The throw with two sixes is then counted twice.
+  - piece: 1/36
+    note: That is the chance of two sixes. Here one six is enough.
+  - piece: 25/36
+    gap: 2
+    note: That is the chance of no six at all. Take it away from 1.
+  reference_answer: '"At least one" is the opposite of "none". The throws are independent, so the chances of no
+    six may be multiplied.'
+  difficulty: 2
+- key: independent-events-do-3
+  concept: independent-events
+  kind: check
+  dimension: application
+  format: sort
+  prompt: You know the chance of each event. May you multiply the two chances to get the chance of both?
+  groups:
+    Yes, multiply:
+    - A dice shows a six, and the next throw is a six too
+    - Your coin shows heads, and a friend's coin does too
+    No, they are linked:
+    - You miss the bus, and you are late for class
+    - Two friends share a salad, and both feel ill
+  replies:
+  - piece: A dice shows a six, and the next throw is a six too
+    note: The dice does not remember the first six. The second throw has the same chance as always.
+  - piece: Your coin shows heads, and a friend's coin does too
+    note: Neither coin affects the other, so knowing one tells you nothing about the other.
+  - piece: You miss the bus, and you are late for class
+    note: Missing the bus makes it more likely that you are late. The chance of both is larger than the product.
+  - piece: Two friends share a salad, and both feel ill
+    note: One bad salad can make both ill. If one is ill, the other is more likely to be ill too.
+  reference_answer: 'Ask: does knowing the first change the chance of the second? Dice and coins have no memory,
+    so there it does not.'
   difficulty: 2
 - key: independent-events-solve-3
   concept: independent-events
@@ -205,6 +305,11 @@ exercises:
   decoys:
   - So both fail together in 1 of 200 years.
   - So they never fail together.
+  replies:
+  - piece: So both fail together in 1 of 200 years.
+    note: 'That number has no basis: 200 comes from adding 100 and 100. And one broken cable still stops both.'
+  - piece: So they never fail together.
+    note: They can. If the shared cable breaks, both stop at once.
   reference_answer: Multiplying needs independence. A shared cable takes it away.
   difficulty: 2
 ---
@@ -214,65 +319,67 @@ exercises:
 <!-- concept: sample-spaces -->
 <!-- level: beginner -->
 
-Throw a dice. Six things can happen: 1, 2, 3, 4, 5 or 6. All are equally likely.
+Paint one dice red and one blue. Red has six results, and for each of them blue has six. That makes 36 different throws, all equally likely.
 
-How likely is an even number? Count the good ones: 2, 4 and 6. Three out of six. That is one half.
+Now count. The sum 2 needs a 1 on both dice, so there is one way. The sum 7 can be made in six ways. So 7 comes up six times as often.
 
-Now throw *two* dice. What is the most likely sum? A sum of 2 can happen in just one way: 1 and 1. A sum of 7 can happen in six ways. So 7 comes up far more often.
+First list everything that can happen. Then count what you want, and divide: 7 has a chance of 6 out of 36, or one sixth.
 
-First list everything. Then count.
+This works because every throw is equally likely. With a loaded dice it would be wrong. Step through the sums and watch the good throws.
 
 <!-- level: intermediate -->
 
-The set of all outcomes is the **sample space**. An **event** is a part of it. If all outcomes are *equally likely*:
+Paint one dice red and one blue. Red 2 with blue 5 is not the same throw as red 5 with blue 2. So there are 6 × 6 = 36 throws.
+
+The list of all outcomes is the **sample space**. An **event** is the part you care about, such as "the sum is 7". If all outcomes are *equally likely*, you only have to count:
 
 $$P(A) = \frac{\text{outcomes in } A}{\text{all outcomes}}$$
 
-Two dice have $6 \times 6 = 36$ outcomes, for (2, 5) and (5, 2) are different. Six of them have the sum 7: $P = \frac{6}{36} = \frac{1}{6}$.
+Sometimes what you do *not* want is easier to count: $P(\text{not } A) = 1 - P(A)$. For "A or B", add the two chances and take off what you counted twice: $P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)$.
 
-A probability lies between 0 and 1. And the **complement** helps often: $P(\text{not } A) = 1 - P(A)$.
-
-For "A or B", add the chances and take off what was counted twice: $P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)$.
+Counting stops working when the outcomes are not equally likely. A dropped drawing pin lands point up or on its side, and nothing tells you that both are equally likely. Then you need [many trials](concept:law-of-large-numbers). With fair dice you can count: step through the sums.
 
 <!-- level: advanced -->
 
 Counting works only if the outcomes really are equally likely. "Either I win the lottery or I do not" lists two outcomes, but nobody would say that the chance is one half. Leibniz himself is said to have thought that with two dice the sums 11 and 12 were equally likely, though 11 has two ways and 12 only one.
 
-What does "probability 0.3" *mean*? For **frequentists**, it is the share in a long series of repeats. For **Bayesians**, it is a degree of belief. The rules of calculation, which Kolmogorov set out in 1933, are the same for both. The difference shows when you ask for the chance of something that happens only once.
+What does "probability 0.3" *mean*? For **frequentists**, it is the share in a [long series of repeats](concept:law-of-large-numbers). For **Bayesians**, it is a degree of belief.
+
+The rules of calculation, which Kolmogorov set out in 1933, are the same for both. The difference shows when you ask for the chance of something that happens only once. Step to the sums 11 and 12 to see what Leibniz missed.
 
 
-## The coin has no memory {#independent-events}
+## Does one change the other? {#independent-events}
 <!-- locator: Idea 2 -->
 <!-- concept: independent-events -->
 <!-- level: beginner -->
 
-Heads, five times in a row. What comes next? Many people say: "Tails must be due now."
+Think of 100 mornings. On about 50 of them the first light is green. On about half of those 50, the second is green too. That leaves about 25 mornings, a quarter.
 
-But the coin does not know what came before. It has no memory. The chance is still one half.
+You may multiply like this because one light tells you nothing about the other. Such events are called **independent**.
 
-What is the chance of two heads in a row? Half of the time the first is a head. In half of *those* cases the second is as well. Half of a half is a quarter.
+A coin is the same. After five heads, many people say that tails must be due now. But the coin has no memory. The chance is still one half.
 
-So when events do not touch each other, multiply their chances.
+On a real street, lights are often timed together. Then one green makes the next more likely, and a quarter is wrong. Step through to see it.
 
 <!-- level: intermediate -->
 
-$A$ and $B$ are **independent** if knowing one does not change the chance of the other. Then
+Think of 100 mornings. On about 50 the first light is green. On about half of *those*, the second is green too. That leaves about 25, a quarter.
+
+You may multiply because the first light tells you nothing about the second. Such events are **independent**: knowing one does not change the chance of the other. Then
 
 $$P(A \text{ and } B) = P(A) \cdot P(B)$$
 
-Three sixes in a row: $\left(\frac{1}{6}\right)^3 = \frac{1}{216}$.
+Coins and dice work the same way. After five heads, the chance of another head is still one half. The coin has no memory. To think that tails must be due now is the **gambler's fallacy**.
 
-For **at least one**, take the way through the complement. At least one six in four throws:
-
-$$1 - \left(\frac{5}{6}\right)^4 \approx 0.52$$
-
-The belief that a run must be balanced out is the **gambler's fallacy**.
+The picture stops on a real street, where lights are often timed together. Then one green makes the next more likely, and you need [conditional probability](concept:conditional-probability). Step through to see what the link changes.
 
 <!-- level: advanced -->
 
-Independence is an assumption about the world, and often a wrong one. If two servers share a power supply, the chance that both fail is not the product of the two chances. In 1999 Sally Clark was convicted in England after an expert had squared the chance of one sudden infant death, as if two in a family were independent. They need not be, and the Royal Statistical Society protested. The conviction was quashed in 2003.
+Independence is an assumption about the world, and often a wrong one. If two servers share a power supply, the chance that both fail is not the product of the two chances.
 
-Independent is not the same as mutually exclusive. If two events cannot happen together, one tells you a great deal about the other. So, unless one of them has probability 0, they are *not* independent.
+In 1999 Sally Clark was convicted in England after an expert had squared the chance of one sudden infant death, as if two in a family were independent. They need not be, and the Royal Statistical Society protested. The conviction was quashed in 2003.
+
+Independent is not the same as mutually exclusive. If two events cannot happen together, one tells you a great deal about the other. So, unless one of them has probability 0, they are *not* independent. Step to 0% to see it with two lights, and read on in [conditional probability](concept:conditional-probability).
 
 
 ## Go deeper {#go-deeper}

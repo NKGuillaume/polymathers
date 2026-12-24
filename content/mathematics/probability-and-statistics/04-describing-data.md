@@ -214,7 +214,7 @@ exercises:
   difficulty: 2
 ---
 
-## What is typical? {#mean-and-median}
+## The typical value {#mean-and-median}
 <!-- locator: Idea 1 -->
 <!-- concept: mean-and-median -->
 <!-- level: beginner -->

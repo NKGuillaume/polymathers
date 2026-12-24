@@ -1,7 +1,7 @@
 software-complexity:
   kind: graph
-  alt: Two systems of five modules. In the first, the yellow module has one link. In the second, all five are linked with each other by ten links, and the yellow module touches four others.
-  caption: 'Both systems have five modules. Change the yellow one: on the left you check one neighbour, on the right all four.'
+  alt: Two systems of five modules. In the first, the highlighted module has one link. In the second, all five are linked with each other by ten links, and the highlighted module touches four others.
+  caption: 'Both systems have five modules. Change the highlighted one: on the left you check one neighbour, on the right all four.'
   height: 52
   nodes:
   - {id: h1, x: 22, y: 3, t: 4 links, shape: text}
@@ -95,7 +95,7 @@ strategic-programming:
 deep-modules:
   kind: plot
   alt: Two boxes. The deep module has a short top edge and is tall. The shallow module has a long top edge and is flat. The top edge stands for the interface, the area for what it does.
-  caption: The yellow edge is what you must learn. The box below it is what the module does for you.
+  caption: The highlighted edge is what you must learn. The box below it is what the module does for you.
   x: [0, 100]
   y: [-9, 72]
   equal: true
@@ -204,7 +204,7 @@ pulling-complexity-down:
 defining-errors-away:
   kind: table
   alt: A table with two meanings of remove. If the file is there, both meanings end with no file. If it is missing, Delete this file gives an error, while Make sure it is gone is content.
-  caption: Only the meaning of `remove` has changed. The yellow case and the code for it in each caller are gone on the right.
+  caption: Only the meaning of `remove` has changed. The highlighted case and the code for it in each caller are gone on the right.
   head: [The file is, '"Delete this file"', '"Make sure it is gone"']
   rows:
   - [there, done, done]
