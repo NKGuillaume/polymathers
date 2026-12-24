@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { pick, unspoiled, type PracticeItem } from "@/lib/practice";
 
-const item = (slug: string, concept_id: string) => ({ slug, concept_id });
+const item = (slug: string, concept_id: string) => ({ id: slug, slug, concept_id });
 const pool = ["a1", "a2", "a3", "a4", "b1", "b2", "c1"].map((s) => item(s, s[0]));
 
 describe("practice picker", () => {
@@ -34,5 +34,27 @@ describe("practice picker", () => {
     expect(unspoiled(q("check", null))).toBe(true);
     expect(unspoiled(q("end_check", null))).toBe(false);
     expect(unspoiled(q("end_check", "2026-12-01T00:00:00Z"))).toBe(true);
+  });
+  const many = ["w", "x", "a", "b", "c", "d", "e", "f"].flatMap((c) => Array.from({ length: 8 }, (_, i) => item(`${c}${i}`, c)));
+  const of = (concepts: string) => new Set(many.filter((q) => concepts.includes(q.concept_id)).map((q) => q.id));
+  const kinds = (weak: Set<string>, due: Set<string>) => pick(many, [], 10, { weak, due }).picked.map((q) => (weak.has(q.id) ? "weak" : due.has(q.id) ? "due" : "any"));
+  it("gives five questions in ten to weak ideas and three to due reviews, evenly spread", () => {
+    for (let run = 0; run < 200; run++) {
+      expect(kinds(of("wx"), of("abc"))).toEqual(["due", "weak", "any", "weak", "due", "weak", "any", "weak", "due", "weak"]);
+      expect(kinds(of("wx"), of(""))).toEqual(["any", "weak", "any", "weak", "any", "weak", "any", "weak", "any", "weak"]);
+    }
+  });
+  it("asks for each due review once in a batch, and gives reviews the turns that weak ideas leave free", () => {
+    for (let run = 0; run < 200; run++) {
+      const due = pick(many, [], 10, { weak: of(""), due: of("abcd") }).picked.filter((q) => "abcd".includes(q.concept_id));
+      expect(due.map((q) => q.concept_id).sort()).toEqual(["a", "b", "c", "d"]);
+    }
+  });
+  it("fills in with other questions when weak ones run out, and with weak ones when there is nothing else", () => {
+    const none = new Set<string>();
+    const got = pick(pool, [], 7, { weak: new Set(["c1"]), due: none }).picked.map((q) => q.slug);
+    expect(got[1]).toBe("c1");
+    expect(new Set(got).size).toBe(7);
+    expect(new Set(pick(pool, [], 7, { weak: new Set(pool.map((q) => q.id)), due: none }).picked).size).toBe(7);
   });
 });

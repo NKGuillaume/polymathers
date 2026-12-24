@@ -77,7 +77,7 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
                   <span className="tabular-nums">{count.answered}</span> answered, <span className="tabular-nums">{count.right}</span> right
                 </>
               ) : (
-                "Just practice. Nothing here is saved."
+                "Ideas you miss and reviews that are due come up more often."
               )}
             </p>
           </div>
@@ -114,6 +114,7 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
                 <Link href={`/lesson/${c.lesson.slug}/read`} className="inline-flex min-h-11 items-center font-semibold underline">
                   {c.lesson.title}
                 </Link>
+                {c.why && <span className="block">{c.why === "weak" ? "You missed this idea before." : "Due for review."}</span>}
               </p>
               <QuestionForm
                 question={c.question}

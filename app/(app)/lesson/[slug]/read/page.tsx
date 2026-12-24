@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { enroll } from "@/app/(app)/pathways/[slug]/actions";
 import { LessonLayout } from "@/components/lesson/LessonLayout";
+import { Opened } from "@/components/lesson/Opened";
 import { Reading } from "@/components/lesson/Reading";
 import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
 import { SubmitButton } from "@/components/ui/SubmitButton";
@@ -65,6 +66,7 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
       sections={sections.map(({ key, title, locator }) => ({ key, title, locator }))}
       reachedKey={progressRes.data?.section_reached ?? null}
     >
+      <Opened slug={lesson.slug} />
       {source && (
         <p className="mb-8 text-small text-text-2">
           From {source.title}
