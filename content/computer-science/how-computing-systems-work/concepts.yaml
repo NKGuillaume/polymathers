@@ -9,3 +9,22 @@
     deal with both.'
   prereqs:
   - valid-values
+- slug: steps-behind-a-line
+  name: The steps behind a line
+  definition: One line of a program is carried out as several smaller steps. Something else can happen between two
+    of them.
+  prereqs:
+  - codes-from-bits
+  - assignment
+  related:
+  - fetch-execute-cycle
+  - data-races
+- slug: return-to-the-caller
+  name: Back to the caller
+  definition: A call leaves the current place, does its work, and comes back to exactly that place with a result.
+  prereqs:
+  - steps-behind-a-line
+  - functions
+  related:
+  - call-stack
+  - registers-and-stack-frames

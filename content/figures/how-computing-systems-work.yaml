@@ -796,3 +796,123 @@ optional-results:
         n: 'no'
       - t: Call 0
         n: wrong, and no error
+steps-behind-a-line:
+  kind: explore
+  alt: Two gates run the same line on a stored 7. Both read 7, both work out 6, and both store 6. The stored number
+    ends at 6, although two cars came in.
+  caption: Two cars, two gates, one stored number. Go through the steps and watch when it changes.
+  control: Step
+  start: 0
+  frames:
+  - t: Start
+    figure:
+      kind: cells
+      alt: Gate A holds nothing, gate B holds nothing, and the stored number is 7.
+      caption: 7 places are free. No gate has started.
+      rows:
+      - label: Gate A holds
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Gate B holds
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Stored number
+        cells:
+        - '7'
+  - t: A reads
+    figure:
+      kind: cells
+      alt: Gate A holds 7, gate B holds nothing, and the stored number is 7.
+      caption: Gate A reads 7. It has not stored anything yet.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '7'
+        marks:
+        - 0
+      - label: Gate B holds
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Stored number
+        cells:
+        - '7'
+  - t: B reads
+    figure:
+      kind: cells
+      alt: Gate A holds 7, gate B holds 7, and the stored number is 7.
+      caption: Now gate B runs. It reads 7 too.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '7'
+      - label: Gate B holds
+        cells:
+        - '7'
+        marks:
+        - 0
+      - label: Stored number
+        cells:
+        - '7'
+  - t: A stores
+    figure:
+      kind: cells
+      alt: Gate A holds 6, gate B holds 7, and the stored number is 6.
+      caption: Gate A works out 6 and stores it.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '6'
+      - label: Gate B holds
+        cells:
+        - '7'
+      - label: Stored number
+        cells:
+        - '6'
+        marks:
+        - 0
+  - t: B stores
+    figure:
+      kind: cells
+      alt: Gate A holds 6, gate B holds 6, and the stored number is 6.
+      caption: Gate B works out 6 from its old 7. Two cars came in, but the number fell by one.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '6'
+      - label: Gate B holds
+        cells:
+        - '6'
+      - label: Stored number
+        cells:
+        - '6'
+        marks:
+        - 0
+return-to-the-caller:
+  kind: sequence
+  alt: The line total = 20 + shipping(4) + 5 holds 20 and calls shipping with 4. The function works out 11 and returns
+    it. The line goes on with 20 + 11 + 5 and gets 36.
+  caption: The line stops in the middle, waits for the function, and goes on at the same place.
+  who:
+  - The line
+  - shipping
+  steps:
+  - at: 0
+    note: holds 20
+  - a: 0
+    b: 1
+    t: call with 4
+  - at: 1
+    note: 3 + 2 x 4 = 11
+  - a: 1
+    b: 0
+    t: return 11
+    dashed: true
+  - at: 0
+    note: 20 + 11 + 5 = 36
+    mark: true
