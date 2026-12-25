@@ -9,7 +9,7 @@ python scripts/authoring/tasks.py . draft.tasks.txt <subject> <pathway>  # hands
 
 Run both, in this order. `build.py` checks number answers and code output, the size of each question bank, sources and long dashes, and writes the pathway's own `concepts.yaml`. An idea is defined once, in the pathway that teaches it first. To teach it again elsewhere, leave out its `CONCEPT` line and use its short name in `SEC`: learners keep one shared progress on it. It overwrites that pathway's lessons, so edit the draft, not the output. Needs Python 3 and PyYAML.
 
-A recall question (`Q r1`) can be typed in place of chosen. Under the prompt, write the sentence after `: ` with each gap as `{{answer}}`, or `{{answer | other spelling}}`. A line `- wrong | wrong` adds pieces to the word bank that opens after two misses, and `= ` gives the reference answer. Outside code, a whole number from zero to twenty also counts in the other form (`5` and `five`), and a gap answered in digits opens the number pad.
+A recall question (`Q r1`) can be typed in place of chosen. Under the prompt, write the sentence after `: ` with each gap as `{{answer}}`, or `{{answer | other spelling}}`. Capital letters count, so list those spellings too. A line `- wrong | wrong` adds pieces to the word bank that opens after two misses, and `= ` gives the reference answer. Outside code, a whole number from zero to twenty also counts in the other form (`5` and `five`), and a gap answered in digits opens the number pad.
 
 ```
 Q r1
