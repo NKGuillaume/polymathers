@@ -104,6 +104,24 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## The Art of Computer Programming extension for issue #43
+
+**Draft for the owner's review.** Start from the shelved pathway, but keep this a selected introduction to algorithm reasoning, not a survey of all of Knuth's volumes. The existing Data Structures and Algorithms pathway already covers bit masks, permutations, and backtracking. The Coding Interview plan (#34) already proposes counting/radix sort and a fair-shuffle lesson.
+
+| Proposed lesson | Two ideas | Builds on and boundary |
+|---|---|---|
+| 1. Trace a small algorithm | Trace Euclid's algorithm on concrete inputs; name what quantity or relationship is preserved | Builds on loops, divisibility, and the existing proof pathway |
+| 2. State what stays true | Write a loop invariant before the first iteration; show how one iteration preserves it | Gives a proof method for algorithm behavior, beyond tracing examples |
+| 3. Explain why it stops | Choose a nonnegative measure that decreases; find an input that exposes a loop that does not progress | Builds on loop invariants and termination in proof lessons |
+| 4. Count the work | Count a named operation exactly; compare best, worst, and average input cases | Extends Big O with concrete counts and assumptions |
+| 5. Sort while keeping evidence | Use a sorted-prefix invariant for insertion sort; count the comparisons and moves in a merge-based sort | Reuses existing sorting only as a refresher, then focuses on correctness and cost |
+| 6. Know the comparison limit | Model comparison outcomes as a decision tree; choose when a key-based method can avoid that model's limit | Links to #34 for counting/radix sort; does not repeat those implementation lessons |
+| 7. Generate repeatable numbers | Trace a simple recurrence and its seed; distinguish repeatability and period from a claim of uniform randomness | Keeps pseudo-random generation here; links to #34's fair-shuffle practice instead of duplicating it |
+
+**Not included:** permutations and backtracking, because Data Structures and Algorithms already teaches them; a second fair-shuffle lesson or second counting/radix-sort lesson, because #34 plans both. If #34 changes, revisit those links before writing content. The final lesson can end with an algorithm-choice scenario that asks for a correctness argument and a cost estimate.
+
+**Source boundary:** This is an original selection of topics associated with *The Art of Computer Programming*, by Donald E. Knuth. Write original explanations, examples, and exercises. Do not copy passages or reproduce the book's examples. The pathway title must say that it is an introduction to selected ideas, not coverage of the complete series.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
