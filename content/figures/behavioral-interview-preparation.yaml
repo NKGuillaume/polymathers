@@ -20,3 +20,19 @@ qualities-behind-questions:
   - [1, 1]
   - [2, 1]
   - [3, 1]
+star-method:
+  kind: flow
+  alt: 'Four steps from top to bottom. Situation: the parts of the quiz app did not fit. Task: I had to join them. Action, highlighted: I asked each person for one piece. Result: on Thursday the app ran.'
+  caption: Omar's story in four parts. The action is highlighted, as we suggest spending most of your time there.
+  steps:
+  - {t: Situation, n: The parts of our quiz app did not fit.}
+  - {t: Task, n: I had to join them.}
+  - {t: Action, n: I asked each person for one piece., mark: true}
+  - {t: Result, n: On Thursday the app ran.}
+one-real-moment:
+  kind: compare
+  alt: 'Two columns. A habit: "I usually help people", no date, nothing to picture. One moment, highlighted: "I helped Ana start a program", one evening in March, Ana and I, we read the error.'
+  caption: The same person and the same strength. Only on the right can the listener see it happen.
+  columns:
+  - {t: A habit, lines: ['"I usually help people."', no date, nobody there, no first step]}
+  - {t: One moment, mark: true, lines: ['"I helped Ana start a program."', one evening in March, Ana and I, we read the error]}

@@ -9,3 +9,13 @@
     you what to show.
   prereqs:
   - behavioral-questions
+- slug: star-method
+  name: STAR
+  definition: 'A way to put a true story in order, in four parts: situation, task, action and result.'
+  prereqs:
+  - behavioral-questions
+- slug: one-real-moment
+  name: One real moment
+  definition: Telling a single event that you could put a date on, instead of what you usually do.
+  prereqs:
+  - behavioral-questions
