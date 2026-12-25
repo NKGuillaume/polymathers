@@ -1020,7 +1020,7 @@ exercises:
   stage: distinguish
   dimension: analysis
   format: sort
-  prompt: A database has a follower, a nightly backup with an archived log, and a search index made from it. Which
+  prompt: A database has a follower that is up to date, a nightly backup with an archived log, and a search index made from it. Which
     way back fits each loss?
   groups:
     Switch to the follower:

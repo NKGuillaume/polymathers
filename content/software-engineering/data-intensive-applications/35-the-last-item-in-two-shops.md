@@ -1043,7 +1043,7 @@ exercises:
   stage: distinguish
   dimension: analysis
   format: sort
-  prompt: 'Two regions cannot reach each other. A club has two rules: at most 100 members, now 100 minus 1, and
+  prompt: 'Two regions cannot reach each other. A club has two rules: at most 100 members, now 99, and
     at least 2 admins, now exactly 2. For which operations may each region simply go on?'
   groups:
     Safe in both regions:
