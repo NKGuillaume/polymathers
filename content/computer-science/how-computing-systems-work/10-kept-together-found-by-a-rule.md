@@ -505,8 +505,8 @@ exercises:
   stage: connect
   dimension: synthesis
   format: blanks
-  prompt: Orders lie on 4 servers. The place is a number divided by 4, and of that the remainder. Customer 10 has
-    the orders 101, 102, 103 and 104. A page shows all four orders.
+  prompt: Orders lie on 4 servers. The rule divides a number by 4, and the remainder is the server. Customer 10
+    has the orders 101, 102, 103 and 104. A page shows all four orders.
   text: 'If the rule uses the order number, the page has to ask {{4}} servers.
 
 
