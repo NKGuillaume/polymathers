@@ -1,0 +1,76 @@
+- slug: assignment
+  name: Variables and assignment
+  definition: A variable is a name bound to a value. An assignment works out its right side first, then binds the
+    name on the left to the result.
+  prereqs: []
+- slug: types-and-expressions
+  name: Types and expressions
+  definition: Every value has a type, and the type decides what an operator does with it. An expression is evaluated
+    to a single value.
+  prereqs:
+  - assignment
+- slug: functions
+  name: Functions and return values
+  definition: A function packages steps behind a name. Arguments go in through parameters, and one value comes back
+    through return.
+  prereqs:
+  - types-and-expressions
+- slug: scope
+  name: Scope
+  definition: The part of a program where a name can be used. Names assigned inside a function belong to that call
+    and disappear when it ends.
+  prereqs:
+  - functions
+  - assignment
+- slug: conditionals
+  name: Conditionals
+  definition: An if statement chooses which code runs. In an if, elif, else chain, only the first branch whose condition
+    is true runs.
+  prereqs:
+  - types-and-expressions
+- slug: loops
+  name: Loops
+  definition: A loop repeats a block. A for loop runs once per item; a while loop runs as long as its condition is
+    true when checked.
+  prereqs:
+  - conditionals
+  - assignment
+- slug: lists-and-aliasing
+  name: Lists and shared references
+  definition: 'A list is an ordered, changeable sequence, indexed from 0. Assigning a list to a second name does not
+    copy it: both names refer to one list.'
+  prereqs:
+  - loops
+  - assignment
+- slug: dictionaries
+  name: Dictionaries
+  definition: A dictionary maps unique keys to values, and finds a value from its key without searching through every
+    entry.
+  prereqs:
+  - lists-and-aliasing
+- slug: base-case
+  name: Recursion and the base case
+  definition: A recursive function solves a problem by calling itself on a smaller one. The base case is the input
+    it answers without another call.
+  prereqs:
+  - functions
+  - conditionals
+- slug: call-stack
+  name: The call stack
+  definition: The record of function calls that have started but not finished. The most recent call finishes first.
+  prereqs:
+  - base-case
+  - scope
+- slug: binary-search
+  name: Binary search
+  definition: A search in sorted data that reads the middle item and then leaves out the half that cannot contain
+    the wanted one.
+  prereqs:
+  - loops
+  - lists-and-aliasing
+- slug: big-o
+  name: Growth and Big O
+  definition: Big O describes how the work an algorithm does grows as its input grows, ignoring constant factors and
+    smaller terms.
+  prereqs:
+  - binary-search

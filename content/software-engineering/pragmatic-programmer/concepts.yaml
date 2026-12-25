@@ -1,0 +1,64 @@
+- slug: owning-your-work
+  name: Owning your work
+  definition: 'Taking responsibility for the result: when something goes wrong, you say so early and bring options,
+    not excuses.'
+  prereqs: []
+- slug: software-entropy
+  name: Software entropy
+  definition: The tendency of a code base to decay. One neglected flaw makes the next one seem acceptable.
+  prereqs:
+  - owning-your-work
+- slug: dont-repeat-yourself
+  name: Don't repeat yourself
+  definition: Each piece of knowledge should have one clear home in a system. It is about knowledge, not about lines
+    that look alike.
+  prereqs:
+  - functions
+- slug: orthogonality
+  name: Orthogonality
+  definition: Two parts are orthogonal if you can change one without affecting the other.
+  prereqs:
+  - functions
+- slug: tracer-bullets
+  name: Tracer bullets and prototypes
+  definition: A tracer bullet is a thin but real slice through the whole system. A prototype is a throwaway that answers
+    one question.
+  prereqs: []
+- slug: estimating
+  name: Estimating
+  definition: Giving a range that fits what you know, saying what it assumes, and correcting it as you learn.
+  prereqs:
+  - tracer-bullets
+- slug: systematic-debugging
+  name: Debugging by evidence
+  definition: Reproduce the fault, read the message, form one guess, test it, and only then change the code.
+  prereqs:
+  - conditionals
+- slug: fail-early
+  name: Contracts and failing early
+  definition: Say what a routine needs and promises, and stop at once when that is broken, close to the cause.
+  prereqs:
+  - systematic-debugging
+  - functions
+- slug: decoupling
+  name: Decoupling
+  definition: Letting parts know as little as possible about each other, so that a change in one does not spread.
+  prereqs:
+  - orthogonality
+- slug: deliberate-programming
+  name: Programming on purpose
+  definition: Knowing why your code works, instead of keeping whatever happened to work.
+  prereqs:
+  - systematic-debugging
+- slug: refactoring
+  name: Refactoring
+  definition: Changing the structure of code in small steps without changing what it does.
+  prereqs:
+  - dont-repeat-yourself
+  - deliberate-programming
+- slug: testing-as-feedback
+  name: Tests as feedback
+  definition: Tests are the first users of your code. They show early whether it works and whether it is easy to use.
+  prereqs:
+  - refactoring
+  - fail-early

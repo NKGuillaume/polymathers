@@ -1,0 +1,87 @@
+- slug: state-space-search
+  name: Problems as search
+  definition: Describing a problem as states and moves, so that solving it means finding a path from the start to
+    a goal.
+  prereqs: []
+- slug: heuristic-search
+  name: Informed search
+  definition: Using an estimate of the distance to the goal to explore promising states first. The A* algorithm
+    adds the cost so far to that estimate.
+  prereqs:
+  - state-space-search
+  - big-o
+- slug: supervised-learning
+  name: Learning from examples
+  definition: Fitting a model to examples with known answers, so that it can predict the answer for new inputs.
+  prereqs: []
+- slug: loss-function
+  name: Loss
+  definition: A number that says how wrong a model's predictions are. Training searches for the parameters that
+    make it small.
+  prereqs:
+  - supervised-learning
+- slug: gradient-descent
+  name: Gradient descent
+  definition: Repeatedly changing each parameter a little in the direction that reduces the loss, as given by the
+    slope.
+  prereqs:
+  - loss-function
+  - derivative-at-a-point
+- slug: overfitting
+  name: Overfitting and generalisation
+  definition: A model overfits when it learns details of its training examples that do not hold for new ones. Generalisation
+    is doing well on new examples.
+  prereqs:
+  - supervised-learning
+  - loss-function
+- slug: held-out-testing
+  name: Testing on unseen data
+  definition: Judging a model on examples that played no part in building it, since only these show how it will
+    do on new cases.
+  prereqs:
+  - overfitting
+- slug: precision-recall
+  name: Precision and recall
+  definition: Precision is the share of flagged cases that are right. Recall is the share of real cases that are
+    found. Raising one often lowers the other.
+  prereqs:
+  - held-out-testing
+- slug: neural-networks
+  name: Neural networks
+  definition: Layers of simple units. Each one takes a weighted sum of its inputs, adds a bias and applies a nonlinear
+    function.
+  prereqs:
+  - supervised-learning
+- slug: backpropagation
+  name: Backpropagation
+  definition: An efficient way to find how much each weight contributed to the error, by applying the chain rule
+    backwards from the output.
+  prereqs:
+  - neural-networks
+  - gradient-descent
+- slug: next-token-prediction
+  name: Predicting the next token
+  definition: A language model turns text into tokens and gives a probability to every possible next one. Text is
+    made by choosing a token and repeating.
+  prereqs:
+  - neural-networks
+  - loss-function
+- slug: attention
+  name: Attention
+  definition: A mechanism by which each token draws information from the other tokens that matter most to it, in
+    proportion to learned weights.
+  prereqs:
+  - next-token-prediction
+- slug: hallucination
+  name: Hallucination
+  definition: Fluent output that is false or unsupported. It arises because a language model is trained to produce
+    likely text, not to check facts.
+  prereqs:
+  - next-token-prediction
+- slug: dataset-bias
+  name: Bias in data and systems
+  definition: Systematic unfairness or error that comes from what data were collected, how they were labelled, or
+    how a system is used.
+  prereqs:
+  - held-out-testing
+  - precision-recall
