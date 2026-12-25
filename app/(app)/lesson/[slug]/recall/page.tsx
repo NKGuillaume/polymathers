@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { finishSession, startRecall } from "@/app/(app)/assess-actions";
-import { QuestionScreen, ResultRows } from "@/components/assess/screens";
+import { questionView, QuestionScreen, ResultRows } from "@/components/assess/screens";
 import { Plate } from "@/components/Plate";
+import { PracticeCard } from "@/components/practice/PracticeCard";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { blocking } from "@/lib/assess/engine";
 import { resultRows } from "@/lib/assess/result";
 import { lastFinished, openAssessment, prereqMap, turn } from "@/lib/assess/session";
 import { visibleLesson } from "@/lib/lesson";
+import { practiceCard } from "@/lib/practice-card";
 import { serverClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Lesson recall · Polymathers" };
@@ -75,6 +77,8 @@ export default async function RecallPage({ params }: { params: Promise<{ slug: s
   const holds = next ? blocking(gaps.map((g) => g.id), next.lesson_concepts.map((c) => c.concept_id), prereqs) : [];
   const held = gaps.filter((g) => holds.includes(g.id)).map((g) => g.name);
 
+  const practice = await practiceCard(supabase, user.id, done.concepts, gaps.map((gap) => gap.id), prereqs);
+
   const says = gaps.length === 0
     ? rows.some((r) => r.status === "unknown")
       ? "Your answers are saved. Some are still waiting to be graded."
@@ -115,6 +119,7 @@ export default async function RecallPage({ params }: { params: Promise<{ slug: s
             </Link>
             {gaps.length > 0 && !held.length && retry(false)}
           </div>
+          {practice.length > 0 && <PracticeCard key={done.id} rows={practice.map((question) => ({ question: questionView(question, done.id), idea: question.concepts.name, reason: question.reason }))} />}
         </div>
       </div>
     </div>
