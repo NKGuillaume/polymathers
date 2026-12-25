@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Section } from "@/lib/content/schema";
 
-export type Idea = { id: string; slug: string; name: string; definition: string | null; lesson: { slug: string; title: string; position: number; pathway: string } | null };
+export type Idea = { id: string; slug: string; name: string; definition: string | null; lesson: { slug: string; title: string; position: number; pathway: string; pathwayTitle: string } | null };
 export type Around = { needs: Idea[]; leads: Idea[] };
 
 const TERM = /\]\(concept:([a-z0-9-]+)\)/g;
@@ -17,13 +17,13 @@ export async function findIdeas(db: SupabaseClient, slugs: string[], ids: string
   const { data, error } = await db
     .schema("learn")
     .from("concepts")
-    .select("id, slug, name, definition, lesson_concepts(lessons!inner(slug, title, position, pathways!inner(id)))")
+    .select("id, slug, name, definition, lesson_concepts(lessons!inner(slug, title, position, pathways!inner(id, title)))")
     .or([slugs.length && `slug.in.(${slugs.join(",")})`, ids.length && `id.in.(${ids.join(",")})`].filter(Boolean).join(","));
   if (error) throw new Error(`idea lookup failed: ${error.message}`);
   return data.map(({ id, slug, name, definition, lesson_concepts }) => {
-    const taught = (lesson_concepts as unknown as { lessons: { slug: string; title: string; position: number; pathways: { id: string } } }[]).map((r) => r.lessons);
+    const taught = (lesson_concepts as unknown as { lessons: { slug: string; title: string; position: number; pathways: { id: string; title: string } } }[]).map((r) => r.lessons);
     const first = taught.sort((a, b) => a.position - b.position)[0];
-    return { id, slug, name, definition, lesson: first ? { slug: first.slug, title: first.title, position: first.position, pathway: first.pathways.id } : null };
+    return { id, slug, name, definition, lesson: first ? { slug: first.slug, title: first.title, position: first.position, pathway: first.pathways.id, pathwayTitle: first.pathways.title } : null };
   });
 }
 
@@ -31,10 +31,12 @@ export function around(own: { id: string; needs: string[]; leads: string[] }[], 
   const inside = new Set(own.map((c) => c.id));
   const side = (ids: string[], nearest: 1 | -1) => {
     const far = (i: Idea) => (i.lesson?.pathway === pathway ? 0 : 1);
-    return ideas
+    const sorted = ideas
       .filter((i) => ids.includes(i.id) && !inside.has(i.id) && i.lesson)
-      .sort((a, b) => far(a) - far(b) || nearest * (a.lesson!.position - b.lesson!.position) || a.name.localeCompare(b.name))
-      .slice(0, MOST);
+      .sort((a, b) => far(a) - far(b) || nearest * (a.lesson!.position - b.lesson!.position) || a.name.localeCompare(b.name));
+    const shown = sorted.slice(0, MOST);
+    const elsewhere = sorted.find(far);
+    return elsewhere && !shown.some(far) ? [...shown.slice(0, MOST - 1), elsewhere] : shown;
   };
   return { needs: side(own.flatMap((c) => c.needs), -1), leads: side(own.flatMap((c) => c.leads), 1) };
 }

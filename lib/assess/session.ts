@@ -16,6 +16,7 @@ export type Material = { prereqs: Record<string, string[]>; wanted: string[]; ba
 export type Turn = { answered: number; next: { question: Question; reason: Reason } | null; outcome: Outcome; material: Material };
 
 const COLS = "id, lesson_id, concepts, prior, started_at, finished_at, outcome";
+const QUESTION_COLS = "id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit";
 type Res<T> = { data: T; error: { message: string } | null };
 const ok = <T>(r: Res<T>, what: string): NonNullable<T> => {
   if (r.error || r.data === null) throw new Error(`${what} failed: ${r.error?.message ?? "no data"}`);
@@ -71,16 +72,30 @@ async function findMaterial(db: SupabaseClient, userId: string, a: Assessment) {
   ]);
   const at = lesson && ok(lesson, "lesson lookup");
   const wanted = [...new Set([...a.concepts, ...a.concepts.flatMap((c) => prereqs[c] ?? [])])];
-  const inPathways = learn
+  const joined = ok(enrolled, "enrolment lookup").map((e) => e.pathway_id);
+  const questions = learn
     .from("exercises")
-    .select("id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit, lessons!inner(pathway_id, position)")
+    .select(`${QUESTION_COLS}, lessons!inner(pathway_id, position)`)
     .eq("kind", "end_check")
     .eq("lessons.status", "published")
     .in("concept_id", wanted)
-    .in("lessons.pathway_id", ok(enrolled, "enrolment lookup").map((e) => e.pathway_id));
+    .in("lessons.pathway_id", joined);
+  const earlierElsewhere = async () => {
+    const earlier = wanted.filter((concept) => !a.concepts.includes(concept));
+    if (!at || !earlier.length) return [];
+    return ok(await learn
+      .from("exercises")
+      .select(`${QUESTION_COLS}, lessons!inner(pathway_id, lesson_progress!inner(completed_at))`)
+      .eq("kind", "end_check")
+      .eq("lessons.status", "published")
+      .in("concept_id", earlier)
+      .in("lessons.pathway_id", joined.filter((id) => id !== at.pathway_id))
+      .eq("lessons.lesson_progress.user_id", userId)
+      .not("lessons.lesson_progress.completed_at", "is", null), "earlier question lookup");
+  };
   const loadBank = async (): Promise<Question[]> => {
-    const rows = ok(await (at ? inPathways.eq("lessons.pathway_id", at.pathway_id).lte("lessons.position", at.position) : inPathways), "question lookup");
-    return rows.map((r) => ({
+    const [here, elsewhere] = await Promise.all([at ? questions.eq("lessons.pathway_id", at.pathway_id).lte("lessons.position", at.position) : questions, earlierElsewhere()]);
+    return [...ok(here, "question lookup"), ...elsewhere].map((r) => ({
       id: r.id, slug: r.slug, conceptId: r.concept_id, stage: (r.stage ?? "apply") as Stage, setting: r.setting, format: r.format, difficulty: r.difficulty ?? 2,
       prompt: r.prompt, options: r.options, unit: r.unit,
     }));

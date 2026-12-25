@@ -17,6 +17,7 @@
   name: Normalisation
   definition: Storing each fact in one place and referring to it by an id. Changes are easy, and reading needs a join.
   prereqs:
+  - primary-and-foreign-keys
   - relational-and-document-models
 - slug: log-structured-storage
   name: Log-structured storage

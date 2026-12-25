@@ -48,7 +48,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const ideas = await findIdeas(supabase, termsIn(lesson.sections), [...new Set(own.flatMap((c) => [...c.needs, ...c.leads]))]);
   const terms = termCards(ideas, lesson.slug);
   const near = around(own, ideas, pathway.id);
-  const toNear = (i: Idea) => ({ name: i.name, href: `/lesson/${i.lesson!.slug}`, lesson: i.lesson!.title });
+  const toNear = (i: Idea) => ({ name: i.name, href: `/lesson/${i.lesson!.slug}`, lesson: i.lesson!.title, pathway: i.lesson!.pathway === pathway.id ? undefined : i.lesson!.pathwayTitle });
 
   const levels = Object.fromEntries(stateRes.data!.map((s) => [(s.concepts as unknown as Concept).slug, explanationLevel(s as unknown as ConceptState)]));
   const tasks = taskRes.data!.map((t) => ({ ...t, concept: (t.concepts as unknown as Concept).slug }));

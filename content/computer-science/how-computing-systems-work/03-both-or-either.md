@@ -456,7 +456,7 @@ The idea returns in the pathway **How to Prove It**, where whole arguments are c
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-The pathway **Code** goes on from here and builds circuits that add. **How to Prove It** uses the same three words to check arguments.
+The pathway [Code](/pathways/code-hidden-language) goes on from here and builds circuits that add. [How to Prove It](/pathways/how-to-prove-it) uses the same three words to check arguments.
 
 - [Basic logic gates](https://diveintosystems.org/book/C5-Arch/gates.html), from the free online textbook Dive into Systems.
 - [Boolean operations: and, or, not](https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not) in the Python documentation.

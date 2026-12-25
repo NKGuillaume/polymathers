@@ -1,4 +1,5 @@
 import "katex/dist/katex.min.css";
+import Link from "next/link";
 import Markdown, { type Components } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
@@ -6,6 +7,7 @@ import remarkMath from "remark-math";
 import { Term } from "./Term";
 
 export const safeUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : null);
+const IN_APP = /^\/pathways\/[a-z0-9-]+$/;
 export type Terms = Record<string, { name: string; definition: string | null; href?: string; lesson?: string }>;
 const termOf = (url: string | undefined, terms: Terms) => {
   const slug = /^concept:([a-z0-9-]+)$/.exec(url ?? "")?.[1];
@@ -49,7 +51,7 @@ export function Prose({ markdown, className = "", images = true, terms = {} }: {
       <Markdown
         skipHtml
         disallowedElements={images ? undefined : ["img"]}
-        urlTransform={(url, key) => (key === "href" && termOf(url, terms) ? url : safeUrl(url))}
+        urlTransform={(url, key) => (key === "href" && (termOf(url, terms) || IN_APP.test(url)) ? url : safeUrl(url))}
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[[rehypeKatex, KATEX]]}
         components={{
@@ -58,6 +60,7 @@ export function Prose({ markdown, className = "", images = true, terms = {} }: {
             const { href, children, ...props } = dom(p);
             const term = termOf(href, terms);
             if (term) return <Term name={term.name} definition={<Inline markdown={term.definition!} />} href={term.href} lesson={term.lesson}>{children}</Term>;
+            if (href && IN_APP.test(href)) return <Link href={href}>{children}</Link>;
             return href ? <a href={href} {...props}>{children}</a> : <>{children}</>;
           },
         }}

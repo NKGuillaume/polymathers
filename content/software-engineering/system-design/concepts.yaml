@@ -97,6 +97,8 @@
   - availability-arithmetic
   - leader-replication
   - consensus
+  related:
+  - leader-failover
 - slug: consistency-choices
   name: CAP and consistency
   definition: When the network between copies fails, a copy gives an error or perhaps an old value. Choose for each
