@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Prose } from "@/components/lesson/Prose";
+import { Inline, Prose } from "@/components/lesson/Prose";
 
 const render = (markdown: string) => renderToStaticMarkup(createElement(Prose, { markdown }));
 
@@ -13,6 +13,17 @@ describe("Prose KaTeX options", () => {
   });
   it("caps sizes at 20em", () => {
     expect(render("$\\rule{500em}{1em}$")).toContain("border-right-width:20em");
+  });
+});
+
+describe("Inline maths", () => {
+  const inline = (markdown: string) => renderToStaticMarkup(createElement(Inline, { markdown }));
+  it("draws the signs that are pictures, such as roots and wide arrows", () => {
+    for (const formula of ["$\\sqrt{x - 5}$", "$\\sqrt[3]{8}$", "$\\overrightarrow{AB}$"]) expect(inline(formula), formula).toMatch(/<svg[^>]*>.*<path d="M/);
+  });
+  it("still lets no picture or link through", () => {
+    const html = inline("![pic](https://example.org/a.png) [this](https://example.org) <svg><path d='M0'/></svg>");
+    expect(html).not.toMatch(/<(img|a|svg)/);
   });
 });
 
