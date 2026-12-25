@@ -134,7 +134,8 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment, kn
 export type Due = { concepts: string[]; dueCount: number; nextDue: string | null };
 
 export async function dueConcepts(db: SupabaseClient, userId: string, now = new Date()): Promise<Due> {
-  const rows = ok(await db.schema("learn").from("concept_state").select("concept_id, due").eq("user_id", userId).not("due", "is", null)
+  const rows = ok(await db.schema("learn").from("concept_state").select("concept_id, due, concepts!inner(exercises!inner(lessons!inner()))").eq("user_id", userId).not("due", "is", null)
+    .eq("concepts.exercises.kind", "end_check").eq("concepts.exercises.lessons.status", "published")
     .order("due").limit(200), "review lookup");
   const dueCount = rows.filter((r) => Date.parse(r.due) <= now.getTime()).length;
   return {
