@@ -229,6 +229,82 @@ exercises:
   - 'if int(total) == 1:'
   reference_answer: The total is 0.9999999999999999. That is below 1.0, and int() cuts it down to 0.
   difficulty: 2
+- key: fixed-width-integers-distinguish-1
+  concept: fixed-width-integers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: One byte holds the bits 11110000. Read it both ways.
+  text: |-
+    As unsigned: {{240}}
+    As signed (two's complement): {{-16}}
+  decoys:
+  - '-112'
+  - '-15'
+  - '112'
+  replies:
+  - piece: '-112'
+    note: This treats the top bit as a minus sign in front of 112. In two's complement it is worth -128.
+  - piece: '-15'
+    note: 'This only flips the bits. Two''s complement counts the top bit as -128: -128 + 112.'
+  - piece: '112'
+    note: This leaves the top bit out. It counts as 128 or as -128.
+  reference_answer: The bits are the same. Unsigned, the top bit is worth 128. In two's complement it is worth -128.
+  difficulty: 3
+- key: fixed-width-integers-transfer-1
+  concept: fixed-width-integers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A radio sensor numbers its messages in an unsigned 8-bit counter, which wraps round. The last message
+    was number 250. What number does the 10th message after it get?
+  answer: 4
+  tolerance: 0
+  reference_answer: $250 + 10 = 260$, and the counter keeps only what is left after taking away 256.
+  difficulty: 3
+- key: floating-point-rounding-distinguish-1
+  concept: floating-point-rounding
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What is the cause? The last two use integers.
+  groups:
+    Float rounding:
+    - '`0.1 + 0.2 == 0.3` is false'
+    - '`1e16 + 1 == 1e16` is true'
+    Integer overflow:
+    - '8 bits kept: 127 + 1 gives -128'
+    - '8 bits kept: 200 + 100 gives 44'
+  replies:
+  - piece: '`0.1 + 0.2 == 0.3` is false'
+    note: None of the three tenths is stored exactly.
+  - piece: '`1e16 + 1 == 1e16` is true'
+    note: The 1 is smaller than the gap between floats there.
+  - piece: '8 bits kept: 127 + 1 gives -128'
+    note: 128 is above the signed range.
+  - piece: '8 bits kept: 200 + 100 gives 44'
+    note: 300 needs a ninth bit, which is dropped.
+  reference_answer: A float rounds to the nearest value it has. A fixed-width integer is exact until the result
+    needs more bits than there are.
+  difficulty: 3
+- key: floating-point-rounding-transfer-1
+  concept: floating-point-rounding
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A game stores positions in metres as 32-bit floats. At 10,000,000 m, neighbouring floats are 1 m apart.
+    A player there moves forward 0.25 m in each frame, and each result is rounded to a float. How many metres have
+    they moved after 100 frames?
+  answer: 0
+  tolerance: 0
+  unit: m
+  reference_answer: Each sum lies much closer to the old position than to the next float, so it rounds back every
+    time. The 25 m are lost.
+  difficulty: 3
 ---
 
 ## A scoreboard with too few digits {#fixed-width-integers}

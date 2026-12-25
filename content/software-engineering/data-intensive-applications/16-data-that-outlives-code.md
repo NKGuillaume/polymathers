@@ -825,6 +825,167 @@ exercises:
     4 always had the field. Then version 5 fails on events of version 1. Test new code against every version that
     is stored, or convert old events step by step while reading.'
   difficulty: 4
+- key: data-encoding-distinguish-1
+  concept: data-encoding
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A program treats its data in several ways. Is each step encoding into a form for storing or sending, compression,
+    or encryption?
+  code: true
+  groups:
+    Encoding:
+    - json.dumps(order)
+    - base64.b64encode(photo)
+    Compression:
+    - gzip.compress(report)
+    - zlib.compress(log_bytes)
+    Encryption:
+    - AES on the file with a secret key
+    - Sealing a message with Ana's public key
+  replies:
+  - piece: json.dumps(order)
+    note: It turns an object into text that any JSON reader understands.
+  - piece: base64.b64encode(photo)
+    note: It writes bytes as letters, hides nothing and makes them longer.
+  - piece: gzip.compress(report)
+    note: It removes repetition so that the data gets smaller.
+  - piece: zlib.compress(log_bytes)
+    note: It shrinks the bytes, and anyone can unpack them.
+  - piece: AES on the file with a secret key
+    note: Without the key the bytes cannot be read.
+  - piece: Sealing a message with Ana's public key
+    note: Only the matching private key can open it.
+  reference_answer: Encoding gives data a byte or text form that others can read back. Compression makes it smaller. Encryption
+    hides it from anyone without the key.
+  difficulty: 3
+- key: data-encoding-transfer-1
+  concept: data-encoding
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'A radio receiver must decode numbers sent as variable-length integers: 7 bits in each byte, smallest part first,
+    and 128 added when more bytes follow. `decode([152, 17])` must give 2200. One line is wrong.'
+  code: true
+  lines:
+  - 'def decode(data):'
+  - '    number, shift = 0, 0'
+  - '    for byte in data:'
+  - '        number += (byte % 128) << shift'
+  - '        shift += 8'
+  - '    return number'
+  wrong: 4
+  fix: '        shift += 7'
+  decoys:
+  - '        shift += 1'
+  - '        shift += 128'
+  replies:
+  - piece: '        shift += 1'
+    note: This moves the next part by one bit only and gives 58.
+  - piece: '        shift += 128'
+    note: A shift counts bits, not values. The second part lands far too high.
+  reference_answer: 'Each byte carries 7 bits of the number, so the next part is shifted 7 places further: 24 + 17 × 128
+    = 2200.'
+  difficulty: 3
+- key: schema-evolution-distinguish-1
+  concept: schema-evolution
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: In a proto3 message, `currency` is a plain string. Writer A sets it to the empty string. Writer B does not set
+    it at all. What can a reader tell apart?
+  options:
+  - text: Nothing, both arrive as an empty string
+    correct: true
+  - text: A sends an empty string, B arrives as null
+    note: A plain string field is never null. An unset one reads as the empty string.
+  - text: B's message is rejected as incomplete
+    note: Proto3 has no required fields, so leaving one out is allowed.
+  reference_answer: A plain proto3 scalar does not record whether it was set, and the default is not sent. Declaring the
+    field `optional` would keep the difference.
+  difficulty: 3
+- key: schema-evolution-transfer-1
+  concept: schema-evolution
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'A game converts old save files step by step: version 1 to 2, then 2 to 3. A version 1 save must end as `{''version'':
+    3, ''health'': 300}`. One line is wrong. Find it and fix it.'
+  code: true
+  lines:
+  - 'def upgrade(save):'
+  - '    if save[''version''] == 1:'
+  - '        save = {''version'': 2, ''lives'': 3}'
+  - '    elif save[''version''] == 2:'
+  - '        save = {''version'': 3, ''health'': save[''lives''] * 100}'
+  - '    return save'
+  wrong: 3
+  fix: '    if save[''version''] == 2:'
+  decoys:
+  - '    else:'
+  - '    if save[''version''] == 1:'
+  replies:
+  - piece: '    else:'
+    note: A save that is already version 3 has no `lives`, so it raises a `KeyError`.
+  - piece: '    if save[''version''] == 1:'
+    note: After the first step the version is 2, so this is never true.
+  reference_answer: The second step must also run on a save that the first step has just upgraded, so it needs its own
+    `if`.
+  difficulty: 3
+- key: rolling-schema-changes-distinguish-1
+  concept: rolling-schema-changes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Writers and readers cannot be updated at the same moment. For each change, who should be updated first?
+  text: |-
+    New readers need a field with no default. Old readers ignore extras: update the {{writers}} first.
+    New readers take old and new values. Old readers fail on new ones: update the {{readers}} first.
+    The new field has a default and old readers skip it: {{either}} may go first.
+  decoys:
+  - neither
+  replies:
+  - piece: neither
+    gap: 3
+    note: Both orders work here, so one side can simply go first.
+  reference_answer: Update first the side that keeps working with the other side still old. Which that is depends on what
+    old readers and new readers can accept.
+  difficulty: 3
+- key: rolling-schema-changes-transfer-1
+  concept: rolling-schema-changes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Jobs go through a queue called `resize`. It must be replaced by a queue called `images` while jobs keep arriving,
+    and no job may be lost. Put the steps in order. One step is wrong. Leave it out.
+  items:
+  - Workers start reading both `resize` and `images`
+  - Senders are switched to `images`
+  - Wait until `resize` is empty and its jobs are done
+  - Workers stop reading `resize`, and it is deleted
+  decoys:
+  - Delete `resize`, then switch the senders
+  replies:
+  - piece: Delete `resize`, then switch the senders
+    note: Jobs sent in between have no queue to go to.
+  - piece: Senders are switched to `images`
+    before: Workers start reading both `resize` and `images`
+    note: Jobs would pile up in a queue that no worker reads.
+  - piece: Wait until `resize` is empty and its jobs are done
+    before: Senders are switched to `images`
+    note: Senders still add to `resize`, so it can fill up again.
+  - piece: Workers stop reading `resize`, and it is deleted
+    before: Wait until `resize` is empty and its jobs are done
+    note: Jobs still waiting in `resize` would be lost.
+  reference_answer: Somebody must be listening on a queue before anything is sent there, and the old queue may go only
+    when it can get no new jobs and is empty.
+  difficulty: 3
 ---
 
 ## Labels, numbers or nothing {#data-encoding}

@@ -221,6 +221,100 @@ exercises:
   reference_answer: 'The union keeps what is in either copy. The price: an item that was removed on one side can
     come back.'
   difficulty: 3
+- key: failover-patterns-distinguish-1
+  concept: failover-patterns
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A shop backs up its data every night at 02:00. At 14:00 the disk dies. The shop restores the backup and
+    is open again at 17:00. Fill in the hours that each limit is about.
+  text: |-
+    The RPO is about these {{12}} hours of lost data
+    The RTO is about these {{3}} hours of outage
+  decoys:
+  - '15'
+  - '14'
+  replies:
+  - piece: '15'
+    note: 02:00 to 17:00 mixes the lost data and the outage.
+  - piece: '14'
+    note: Data up to 02:00 is in the backup, so only what came after it is lost.
+  reference_answer: The RPO limits how much recent data may be lost. The RTO limits how long you may be down.
+  difficulty: 3
+- key: failover-patterns-transfer-1
+  concept: failover-patterns
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A fish farm's oxygen pump has a standby controller. It acts after 3 heartbeats are missing, so it notices
+    a failure after at most 3 beat intervals. Switching takes 12 seconds. The fish can wait 30 seconds. What is
+    the longest beat interval that is safe?
+  answer: 6
+  tolerance: 0
+  unit: seconds
+  reference_answer: 3 x interval + 12 must be at most 30, so the interval is at most 6 seconds.
+  difficulty: 3
+- key: consistency-choices-distinguish-1
+  concept: consistency-choices
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which kind of consistency is described?
+  groups:
+    Strong:
+    - A paid seat shows as taken on the very next read
+    - A finished transfer shows at every branch
+    Eventual:
+    - Some friends see your new photo seconds late
+    - Two cities show different like counts for a bit
+    Weak:
+    - Lost sound in a live call is never heard
+    - A lost player position in a game is skipped
+  replies:
+  - piece: A paid seat shows as taken on the very next read
+    note: No read after the write misses it.
+  - piece: A finished transfer shows at every branch
+    note: Every later read has it.
+  - piece: Some friends see your new photo seconds late
+    note: All of them see it in the end.
+  - piece: Two cities show different like counts for a bit
+    note: The copies agree a little later.
+  - piece: Lost sound in a live call is never heard
+    note: It is not sent again later.
+  - piece: A lost player position in a game is skipped
+    note: Newer positions replace it, and it is never seen.
+  reference_answer: 'Strong: every finished write is seen. Eventual: it is seen a little later. Weak: it may never
+    be seen.'
+  difficulty: 3
+- key: consistency-choices-transfer-1
+  concept: consistency-choices
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A museum has two ticket gates, and a ticket may be shown at either. Each ticket must let in one person
+    at most, even when the link between the gates is down. Fix the plan.
+  lines:
+  - Each ticket may be used once.
+  - The link between the gates fails.
+  - A gate admits any ticket it has not seen.
+  - Guards help people who are turned away.
+  wrong: 2
+  fix: A gate admits only after asking the other.
+  decoys:
+  - A gate admits tickets unused before the failure.
+  - A gate admits, and tells the other one later.
+  replies:
+  - piece: A gate admits tickets unused before the failure.
+    note: The other gate may have let that ticket in since then.
+  - piece: A gate admits, and tells the other one later.
+    note: By then the second person is already inside.
+  reference_answer: A cut-off gate cannot know what the other has just done. To be sure, it must refuse, which is
+    the CP choice.
+  difficulty: 3
 ---
 
 ## The second actor {#failover-patterns}

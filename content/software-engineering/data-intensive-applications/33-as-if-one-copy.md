@@ -850,6 +850,172 @@ exercises:
   reference_answer: Ana may tell Ben about a new price by telephone, outside the system. Linearizability covers this
     as well, because it looks at real time. A promise based on messages alone does not.
   difficulty: 4
+- key: linearizability-distinguish-1
+  concept: linearizability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A database only promises that its copies become equal some time after writes stop. A linearizable one
+    promises more. A write changes a price from 24 to 25. Which of these results may a linearizable database show?
+  groups:
+    Linearizable may:
+    - A read during the write gets 24
+    - A read during the write gets 25
+    It may not:
+    - A read after "done" gets 24
+    - A read gets 24 after another got 25
+  replies:
+  - piece: A read during the write gets 24
+    note: The write may not have taken effect yet.
+  - piece: A read during the write gets 25
+    note: The write may have taken effect already.
+  - piece: A read after "done" gets 24
+    note: The write ended before this read began.
+  - piece: A read gets 24 after another got 25
+    note: The later read may not go back, even while the write runs.
+  reference_answer: While a write runs, either value may be seen. Once it is confirmed, or once any read has seen
+    the new value, the old one is gone.
+  difficulty: 3
+- key: linearizability-transfer-1
+  concept: linearizability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A shop puts a cache in front of its database. At second 0, the cache loads the price 24 and keeps it for
+    60 seconds. At second 10, a write of 25 to the database is confirmed. The write does not touch the cache. All
+    reads go through the cache.
+  text: 'A read at second 20 returns {{24}}.
+
+    Reads first return the new price after second {{60}}.
+
+    In between, this setup is {{not linearizable}}.'
+  decoys:
+  - '25'
+  - '10'
+  - linearizable
+  replies:
+  - piece: '25'
+    gap: 1
+    note: The cache still holds what it loaded at second 0.
+  - piece: '10'
+    gap: 2
+    note: The database changes at second 10, but the cache is not told.
+  - piece: linearizable
+    note: A confirmed write is missing from later reads.
+  reference_answer: The cache is a second copy that nobody updates. Until it expires, reads that start after the
+    write still return the old price.
+  difficulty: 3
+- key: checking-a-history-distinguish-1
+  concept: checking-a-history
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A history lists the start and end of two operations, in seconds. For which pairs is the order fixed by
+    real time, and for which may a checker try both orders?
+  groups:
+    Order is fixed:
+    - A from 0 to 2, B from 3 to 4
+    - A from 6 to 7, B from 1 to 5
+    Both orders allowed:
+    - A from 0 to 4, B from 3 to 6
+    - A from 2 to 9, B from 4 to 5
+  replies:
+  - piece: A from 0 to 2, B from 3 to 4
+    note: A ended before B began.
+  - piece: A from 6 to 7, B from 1 to 5
+    note: B ended before A began, so B comes first.
+  - piece: A from 0 to 4, B from 3 to 6
+    note: They overlap from second 3 to 4.
+  - piece: A from 2 to 9, B from 4 to 5
+    note: A started earlier, but B runs entirely within it.
+  reference_answer: The order is fixed only if one operation ended before the other began. Who started first does
+    not decide it.
+  difficulty: 3
+- key: checking-a-history-transfer-1
+  concept: checking-a-history
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A like counter starts at 0. Three clients each add 1: from second 0 to 4, from 2 to 6 and from 8 to 12.
+    All three adds are confirmed. A read runs from second 7 to 9. The counter behaves like a single copy.'
+  text: 'The smallest value that the read may return is {{2}}.
+
+    The largest value that it may return is {{3}}.'
+  decoys:
+  - '0'
+  - '1'
+  - '4'
+  replies:
+  - piece: '1'
+    gap: 1
+    note: Both of the first two adds ended before second 7.
+  - piece: '0'
+    gap: 1
+    note: Confirmed adds that ended earlier cannot be missing.
+  - piece: '4'
+    gap: 2
+    note: There are only three adds.
+  reference_answer: The first two adds ended before the read began, so both count. The third overlaps the read and
+    may count or not.
+  difficulty: 3
+- key: where-one-copy-matters-distinguish-1
+  concept: where-one-copy-matters
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each task has to read the latest value. Which kind of case is it?
+  groups:
+    Lock or leader:
+    - Which machine runs tonight's backup
+    - Which server is the primary now
+    Unique value:
+    - Whether a short link is still unused
+    - Whether an invoice number is free
+    Limit:
+    - Whether a card is under its daily cap
+    - Whether a course has a free place
+  replies:
+  - piece: Which machine runs tonight's backup
+    note: Only one machine may hold this job.
+  - piece: Which server is the primary now
+    note: This names the leader.
+  - piece: Whether a short link is still unused
+    note: The same link must not be given to two people.
+  - piece: Whether an invoice number is free
+    note: No two invoices may carry it.
+  - piece: Whether a card is under its daily cap
+    note: A sum must stay within a bound.
+  - piece: Whether a course has a free place
+    note: The number of places is the bound.
+  reference_answer: A lock or leader names who may act. A unique value is given out only once. A limit is an amount
+    that must not be passed.
+  difficulty: 3
+- key: where-one-copy-matters-transfer-1
+  concept: where-one-copy-matters
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A tool saves a new price list in a store that is not linearizable. Then it sends a worker the message
+    "apply the new list". The message is often faster than the copying inside the store. Which change makes sure
+    that the worker loads the new list?
+  options:
+  - text: The worker waits 1 second before it reads
+    note: The delay between copies has no sure upper limit.
+  - text: The tool sends the same message a second time
+    note: The second message can be faster than the copying too.
+  - text: The worker reads the list from the leader
+    correct: true
+  - text: The worker reads from the copy nearest to it
+    note: That copy may still hold the old list.
+  reference_answer: The message overtakes the copying. Reading from the leader, which already has the write, closes
+    this second path.
+  difficulty: 3
 ---
 
 ## One price sheet on the wall {#linearizability}

@@ -629,6 +629,153 @@ exercises:
   reference_answer: The provider does the daily work, but you have to know which faults the product covers. Two copies
     in one building share its power, its network and its fire.
   difficulty: 3
+- key: reliability-distinguish-1
+  concept: reliability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop promises the right price within 2 seconds. Is each event only a fault, or a failure?
+  groups:
+    Fault only:
+    - A disk dies, and its mirror answers in time
+    - A worker crashes, and a retry answers in 1 second
+    - One network card breaks, the second takes over
+    Failure:
+    - All servers run, but prices are ten times too low
+    - All servers run, but each page takes 30 seconds
+    - Every page loads fast and shows yesterday's prices
+  replies:
+  - piece: A disk dies, and its mirror answers in time
+    note: A part broke, and the promise held.
+  - piece: A worker crashes, and a retry answers in 1 second
+    note: The user still got the price in time.
+  - piece: One network card breaks, the second takes over
+    note: One part failed, and users saw nothing.
+  - piece: All servers run, but prices are ten times too low
+    note: Users get wrong prices, though nothing has crashed.
+  - piece: All servers run, but each page takes 30 seconds
+    note: The promise of 2 seconds is broken.
+  - piece: Every page loads fast and shows yesterday's prices
+    note: A price that is no longer right breaks the promise.
+  reference_answer: Being up is not enough. A failure is a broken promise to users, whether or not any machine has stopped.
+  difficulty: 3
+- key: reliability-transfer-1
+  concept: reliability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A ticket service promises that at most 0.1% of the requests in a month fail. This month will have 5 million
+    requests. A crash has already made 3,000 fail. How many more may fail without breaking the promise?
+  answer: 2000
+  tolerance: 0
+  unit: requests
+  reference_answer: 0.1% of 5 million is 5,000. With 3,000 used, 2,000 are left. The crash was a fault, and so far not
+    a failure of the monthly promise.
+  difficulty: 3
+- key: redundant-parts-distinguish-1
+  concept: redundant-parts
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A team plans how to recover. It treats a live mirror as if it were a backup. Find that line and fix it.
+  lines:
+  - A mirror on a second server repeats each write at once.
+  - A backup is made each night and kept for 30 days.
+  - If the main disk dies, we switch to the mirror.
+  - If a command empties a table, we switch to the mirror.
+  wrong: 3
+  fix: If a command empties a table, we restore a backup.
+  decoys:
+  - If a command empties a table, we restart the mirror.
+  - If a command empties a table, we add a second mirror.
+  replies:
+  - piece: If a command empties a table, we restart the mirror.
+    note: After a restart the mirror still holds the empty table.
+  - piece: If a command empties a table, we add a second mirror.
+    note: A new mirror copies the empty table too.
+  reference_answer: A mirror covers a broken machine. It copies a bad command at once, so only an older state helps there.
+  difficulty: 3
+- key: redundant-parts-transfer-1
+  concept: redundant-parts
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A café takes card payments over a fixed internet line and has a mobile router as a spare. Plan a drill that
+    shows whether the spare really works.
+  items:
+  - Pick a quiet hour and tell the staff
+  - Unplug the fixed line
+  - Try a small card payment
+  - Plug the fixed line back in
+  decoys:
+  - Wait for the line to fail on a busy day
+  replies:
+  - piece: Wait for the line to fail on a busy day
+    note: That is not a drill. A spare that fails then costs you the day.
+  - piece: Unplug the fixed line
+    before: Pick a quiet hour and tell the staff
+    note: A drill without warning in a busy hour can lose real sales.
+  - piece: Try a small card payment
+    before: Unplug the fixed line
+    note: With the fixed line still in, the payment does not test the spare.
+  - piece: Plug the fixed line back in
+    before: Try a small card payment
+    note: Then the payment goes over the fixed line again and proves nothing.
+  reference_answer: A spare is only known to work after somebody has used it. Test it at a time when a problem costs little,
+    then go back.
+  difficulty: 3
+- key: correlated-faults-distinguish-1
+  concept: correlated-faults
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Several servers went down together. Did one outside cause hit them all, or did trouble spread from one to the
+    next?
+  groups:
+    One shared cause:
+    - A power strip trips, and both servers on it stop
+    - A leap day bug stops every server at midnight
+    - A bad setting is sent to all servers at once
+    Spreads in turn:
+    - One server dies, and its load sinks the next one
+    - A stuck service makes callers wait, then their callers
+    - Retries pile up and knock over one server after another
+  replies:
+  - piece: A power strip trips, and both servers on it stop
+    note: Both hang on the same strip.
+  - piece: A leap day bug stops every server at midnight
+    note: All run the same code on the same date.
+  - piece: A bad setting is sent to all servers at once
+    note: One mistake reaches all of them directly.
+  - piece: One server dies, and its load sinks the next one
+    note: The second fails because the first did.
+  - piece: A stuck service makes callers wait, then their callers
+    note: Each layer is blocked by the one below.
+  - piece: Retries pile up and knock over one server after another
+    note: Each fall adds load to those left.
+  reference_answer: A shared cause is removed by not sharing it. A spreading fault is stopped by spare room, limits on
+    retries and refusing load early.
+  difficulty: 3
+- key: correlated-faults-transfer-1
+  concept: correlated-faults
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: An office has two internet providers. Each fails on its own 1% of the time. Both also use one cable in the street,
+    which is cut 0.1% of the time. All of this is independent. What percentage of the time is the office offline? Give
+    two decimals.
+  answer: 0.11
+  tolerance: 0.004
+  unit: '%'
+  reference_answer: The cable is cut 0.1% of the time. In the other 99.9%, both fail together 1% × 1% of the time. 0.1
+    + 0.999 × 0.01 = 0.11%, about eleven times the 0.01% without the cable.
+  difficulty: 3
 ---
 
 ## The mains fail, the lights stay on {#reliability}

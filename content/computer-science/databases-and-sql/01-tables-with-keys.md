@@ -235,6 +235,112 @@ exercises:
   reference_answer: If the member moves, every old loan would have to be changed. With the key in the loan, the
     address is found in one place.
   difficulty: 3
+- key: tables-and-rows-distinguish-1
+  concept: tables-and-rows
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A library's table `books` has one row for each physical book. Does the change need a new row or a new
+    column?
+  groups:
+    New row:
+    - A new book arrives
+    - A second copy arrives, tracked by itself
+    New column:
+    - Staff want to note each book's shelf
+    - Record the language of every book
+  replies:
+  - piece: A new book arrives
+    note: It is one more book, with the same facts as the others.
+  - piece: Staff want to note each book's shelf
+    note: The shelf is a fact that every book has, so each row gets one more field.
+  - piece: A second copy arrives, tracked by itself
+    note: A copy is a physical book of its own, even if its title is already listed.
+  - piece: Record the language of every book
+    note: No book is added. Every existing row learns one more thing.
+  reference_answer: A new thing of the same sort is a row. A new fact about all the things is a column.
+  difficulty: 3
+- key: tables-and-rows-transfer-1
+  concept: tables-and-rows
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: |-
+    A bike hire shop keeps one row for each bike, and its table holds 6 bikes, among them `B2` and `B5`. These statements run. How many rows are there now?
+
+    ```sql
+    INSERT INTO bikes (code, station)
+    VALUES ('B7', 'Park'), ('B8', 'Pier');
+    UPDATE bikes SET station = 'Pier'
+    WHERE code = 'B5';
+    DELETE FROM bikes WHERE code = 'B2';
+    ```
+  answer: 7
+  tolerance: 0
+  unit: rows
+  reference_answer: 6 rows, 2 added, 1 removed. The `UPDATE` changes a field of a row that is already there.
+  difficulty: 3
+- key: primary-and-foreign-keys-distinguish-1
+  concept: primary-and-foreign-keys
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: In a clinic, `doctors.id` and `patients.id` are primary keys, and `patients.doctor_id` is a foreign key
+    to `doctors.id`. One statement is wrong. Fix it.
+  lines:
+  - No two doctors may share an `id`.
+  - No two patients may share an `id`.
+  - Each `doctor_id` given must exist in `doctors`.
+  - So no two patients may share a `doctor_id`.
+  wrong: 3
+  fix: So many patients may share a `doctor_id`.
+  decoys:
+  - So each `doctor_id` must equal the patient's `id`.
+  - So each doctor may have only one patient.
+  replies:
+  - piece: So each `doctor_id` must equal the patient's `id`.
+    note: The foreign key points into `doctors`. It has nothing to do with the patient's own number.
+  - piece: So each doctor may have only one patient.
+    note: That is the same limit in other words. A foreign key alone does not set it.
+  reference_answer: 'A primary key must be different in every row. A foreign key may repeat: many patients, one
+    doctor.'
+  difficulty: 3
+- key: primary-and-foreign-keys-transfer-1
+  concept: primary-and-foreign-keys
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A firm keeps everyone in one table, and each person's manager is in that table too. Fill the gaps. The
+    query lists the people whose manager has the number 1.
+  code: true
+  text: |-
+    CREATE TABLE staff (
+    id INTEGER {{PRIMARY KEY}},
+    name TEXT,
+    manager_id INTEGER REFERENCES {{staff}}(id)
+    );
+    INSERT INTO staff VALUES
+    (1, 'Ada', NULL), (2, 'Ben', 1),
+    (3, 'Cleo', 1), (4, 'Dev', 2);
+    SELECT name FROM staff
+    WHERE {{manager_id}} = 1;
+  decoys:
+  - FOREIGN KEY
+  - managers
+  - id
+  replies:
+  - piece: FOREIGN KEY
+    note: '`id` is the number that identifies this row. It does not point anywhere.'
+  - piece: managers
+    note: There is no such table. Managers are rows of `staff`.
+  - piece: id
+    note: '`id = 1` finds the person numbered 1, not the people who report to that person.'
+  reference_answer: A foreign key may point into its own table. The row holds the number of another row in `staff`.
+  difficulty: 3
 ---
 
 ## A card box with fixed fields {#tables-and-rows}

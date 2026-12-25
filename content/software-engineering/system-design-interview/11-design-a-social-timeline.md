@@ -209,6 +209,113 @@ exercises:
   - Show the first 20 that are left
   reference_answer: Remove before you cut to 20, or fewer than 20 may be left.
   difficulty: 2
+- key: fan-out-on-write-distinguish-1
+  concept: fan-out-on-write
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of these happens with fan-out on write, and which with fan-out on read?
+  groups:
+    Fan-out on write:
+    - One post causes 200 list inserts
+    - Opening reads one ready list
+    - A new post waits in a copy queue
+    Fan-out on read:
+    - Opening asks 150 accounts for posts
+    - Posting stores one row and no copies
+    - Opening merges many accounts by time
+  replies:
+  - piece: One post causes 200 list inserts
+    note: The post is copied to each follower.
+  - piece: Opening reads one ready list
+    note: The list was filled earlier.
+  - piece: A new post waits in a copy queue
+    note: The queue carries the copies to the followers.
+  - piece: Opening asks 150 accounts for posts
+    note: The list is built at view time.
+  - piece: Posting stores one row and no copies
+    note: Nothing is delivered when posting.
+  - piece: Opening merges many accounts by time
+    note: The merge is needed because no list is ready.
+  reference_answer: Fan-out on write does the work when a post is made. Fan-out on read does it when a timeline is
+    opened.
+  difficulty: 3
+- key: fan-out-on-write-transfer-1
+  concept: fan-out-on-write
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: A school can push each notice into every parent's inbox, or let parents fetch it when they look. One write
+    or one fetch is one operation. The counts are for one parent. Which needs fewer for each channel?
+  groups:
+    Push to inboxes:
+    - 2 notices a day, 9 looks a day
+    - 1 notice a week, a look every day
+    - 5 notices a day, 30 looks a day
+    Fetch when looking:
+    - 40 notices a day, 1 look a day
+    - 10 notices a day, a look each week
+    - 6 notices a day, 2 looks a day
+  replies:
+  - piece: 2 notices a day, 9 looks a day
+    note: 2 writes against 9 fetches.
+  - piece: 1 notice a week, a look every day
+    note: 1 write against 7 fetches.
+  - piece: 5 notices a day, 30 looks a day
+    note: 5 writes against 30 fetches.
+  - piece: 40 notices a day, 1 look a day
+    note: 40 writes against 1 fetch.
+  - piece: 10 notices a day, a look each week
+    note: 70 writes against 1 fetch.
+  - piece: 6 notices a day, 2 looks a day
+    note: 6 writes against 2 fetches.
+  reference_answer: Per follower, copying costs one operation per notice and fetching one per look. The smaller count
+    wins.
+  difficulty: 3
+- key: fan-out-on-read-distinguish-1
+  concept: fan-out-on-read
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A star posts once a day, and each fan opens the app 20 times a day. Counted over a day, copying the post
+    costs less than fetching it at each view. Why might the app still fetch it at read time?
+  options:
+  - text: One post is a burst that delays the others
+    correct: true
+  - text: Fetching needs fewer operations over the day
+    note: The question says that copying costs less over the day.
+  - text: Fans open the app less often than the star posts
+    note: They open it 20 times for one post.
+  reference_answer: The total favours copying, but millions of copies arrive at once and hold up everybody else's
+    posts.
+  difficulty: 3
+- key: fan-out-on-read-transfer-1
+  concept: fan-out-on-read
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A podcast app stores no ready list. You open it. Put the steps in order.
+  items:
+  - Look up the shows that you follow
+  - Fetch the newest episodes of each show
+  - Merge the episodes, newest first
+  - Show the first 20 of the merged list
+  replies:
+  - piece: Fetch the newest episodes of each show
+    before: Look up the shows that you follow
+    note: The app must know the shows before it can ask them.
+  - piece: Merge the episodes, newest first
+    before: Fetch the newest episodes of each show
+    note: There is nothing to merge until the episodes are fetched.
+  - piece: Show the first 20 of the merged list
+    before: Merge the episodes, newest first
+    note: Cutting to 20 before the merge could drop newer episodes.
+  reference_answer: Find the followed shows, ask each, merge, then cut. All this work happens at view time.
+  difficulty: 3
 ---
 
 ## Deliver to every door {#fan-out-on-write}

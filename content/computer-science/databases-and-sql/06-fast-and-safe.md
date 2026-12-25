@@ -220,6 +220,98 @@ exercises:
   reference_answer: With the placeholder, the whole odd text is just a name, and nobody has it. An f-string only
     joins the text in another way, and quotes around the `?` turn it into plain text.
   difficulty: 3
+- key: query-plans-distinguish-1
+  concept: query-plans
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A table has the columns `city`, `name` and `notes`, and one index on `(city, name)`. With which conditions
+    after `WHERE` can the database search with it, and not scan?
+  groups:
+    Search:
+    - '`city = ''Oslo''`'
+    - '`city = ''Oslo'' AND name = ''Ana''`'
+    Scan:
+    - '`name = ''Ana''`'
+    - '`lower(city) = ''oslo''`'
+  replies:
+  - piece: '`city = ''Oslo''`'
+    note: The first column of the index is enough to jump.
+  - piece: '`city = ''Oslo'' AND name = ''Ana''`'
+    note: Both columns of the index are given.
+  - piece: '`name = ''Ana''`'
+    note: The names are sorted only within each city, so there is no single place to jump to.
+  - piece: '`lower(city) = ''oslo''`'
+    note: The index holds the city as stored, not the result of `lower`.
+  reference_answer: The index is sorted by city first, then by name. It helps when the condition gives the city
+    itself.
+  difficulty: 3
+- key: query-plans-transfer-1
+  concept: query-plans
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A weather station saves thousands of readings a minute. The table is read once a month, for a report that
+    uses every row. What about indexes?
+  options:
+  - text: 'Add none for this: they only slow saving'
+    correct: true
+  - text: Index each column, so the report is fast
+    note: The report needs every row, so there is nothing to jump over.
+  - text: Index each column, as unused ones are free
+    note: Every insert has to update every index, used or not.
+  - text: Add one on the value, so saving is faster
+    note: An index never makes an insert faster. It is one more thing to write.
+  reference_answer: An index pays off when reads pick out a few rows. Here the report reads everything, and every
+    index would slow each insert.
+  difficulty: 3
+- key: sql-injection-distinguish-1
+  concept: sql-injection
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is this an opening for SQL injection?
+  groups:
+    SQL injection:
+    - A search box text is glued into the SQL
+    - A number from a web address is joined in
+    Not SQL injection:
+    - A thief guesses a weak password
+    - '`?` saves a comment containing `DROP TABLE`'
+  replies:
+  - piece: A search box text is glued into the SQL
+    note: The text can end a quote and add SQL of its own.
+  - piece: A number from a web address is joined in
+    note: A number field can carry words such as `OR 1=1`.
+  - piece: A thief guesses a weak password
+    note: This is a real attack, but the SQL is not changed.
+  - piece: '`?` saves a comment containing `DROP TABLE`'
+    note: With a placeholder, the words are only stored as text.
+  reference_answer: It is injection when outside input can become part of the SQL text. Frightening words that are
+    sent as data are harmless.
+  difficulty: 3
+- key: sql-injection-transfer-1
+  concept: sql-injection
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: |-
+    A ticket page reads `id` from the web address. The table holds 40 tickets, with the ids 1 to 40. Someone sends `7 OR 1=1` as the id. How many tickets come back?
+
+    ```python
+    sql = "SELECT * FROM tickets WHERE id = "
+    rows = db.execute(sql + ticket_id)
+    ```
+  answer: 40
+  tolerance: 0
+  unit: tickets
+  reference_answer: The condition becomes `id = 7 OR 1=1`, which is true for every row. No quote was needed, since
+    the value was never inside quotes.
+  difficulty: 3
 ---
 
 ## Ask for the route first {#query-plans}

@@ -794,6 +794,139 @@ exercises:
   reference_answer: 'This is often called hybrid search. The scores of the two methods cannot be compared directly,
     so many systems merge by rank: what stands high in both lists comes first.'
   difficulty: 4
+- key: full-text-search-index-distinguish-1
+  concept: full-text-search-index
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A search prepares words before indexing them. Its stemmer only cuts endings. Which step lets each search find
+    the text `Delays`?
+  text: |-
+    Lower case and no other step: the search {{delays}} finds it.
+    Lower case and stemming: the search {{delay}} now finds it too.
+    To find it with {{lateness}}, a synonym list is needed.
+  decoys:
+  - delayed ship
+  replies:
+  - piece: delayed ship
+    gap: 2
+    note: The text has no word for a ship, so this search asks for more than the text holds.
+  reference_answer: Lower case removes differences of capitals, stemming differences of endings. A different word with
+    the same meaning needs a synonym list.
+  difficulty: 3
+- key: full-text-search-index-transfer-1
+  concept: full-text-search-index
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A lyrics site stores, for each word and song, the positions of the word. `phrase` must say whether `second`
+    stands directly after `first` in a song. One line is wrong. Find it and fix it.
+  code: true
+  lines:
+  - 'def phrase(index, first, second, song):'
+  - '    a = index[first].get(song, [])'
+  - '    b = index[second].get(song, [])'
+  - '    return any(p in b for p in a)'
+  wrong: 3
+  fix: '    return any(p + 1 in b for p in a)'
+  decoys:
+  - '    return any(p - 1 in b for p in a)'
+  - '    return bool(a) and bool(b)'
+  replies:
+  - piece: '    return any(p - 1 in b for p in a)'
+    note: This finds `second` just before `first`, the phrase the wrong way round.
+  - piece: '    return bool(a) and bool(b)'
+    note: This only asks whether both words occur somewhere in the song.
+  reference_answer: 'For a phrase, both words being in the song is not enough: some position of the second word must be
+    one more than a position of the first.'
+  difficulty: 3
+- key: vector-similarity-search-distinguish-1
+  concept: vector-similarity-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: The vectors a = (3, 4) and b = (6, 8) have a cosine similarity of 1. What is the straight-line distance between
+    them?
+  answer: 5
+  tolerance: 0
+  reference_answer: The differences are 3 and 4, so the distance is the root of 9 + 16, which is 5. Cosine looks only
+    at direction, distance also at length.
+  difficulty: 3
+- key: vector-similarity-search-transfer-1
+  concept: vector-similarity-search
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A film app averages the vectors of films you liked and suggests the other film that points most nearly the same
+    way. `cosine` returns the cosine similarity. Fill the gaps.
+  code: true
+  text: |-
+    def recommend(liked, others):
+        taste = [sum(part) / len(liked) for part in {{zip(*liked)}}]
+        return {{max}}(others, key=lambda name: cosine(taste, others[name]))
+  decoys:
+  - liked
+  - min
+  replies:
+  - piece: liked
+    gap: 1
+    note: This averages within each film, so the taste gets one number per film.
+  - piece: min
+    gap: 2
+    note: This suggests the film that is least like the ones you liked.
+  reference_answer: '`zip(*liked)` gathers the numbers of each dimension, which are averaged. The highest cosine means
+    the closest direction, so take the maximum.'
+  difficulty: 3
+- key: approximate-neighbour-indexes-distinguish-1
+  concept: approximate-neighbour-indexes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: An index has split vectors into 1,000 groups. Which searches are certain to return the true nearest vectors
+    among those they are asked about?
+  groups:
+    Certain:
+    - Compare the query with every single vector
+    - Open all 1,000 groups and compare everything
+    - Filter to 300 rows, then compare all 300
+    Can miss:
+    - Open the 10 groups with the closest centres
+    - Open only the group with the closest centre
+    - Follow graph links to ever closer neighbours
+  replies:
+  - piece: Compare the query with every single vector
+    note: Nothing is skipped.
+  - piece: Open all 1,000 groups and compare everything
+    note: All vectors are compared after all.
+  - piece: Filter to 300 rows, then compare all 300
+    note: Every vector that passes the filter is compared.
+  - piece: Open the 10 groups with the closest centres
+    note: A close vector may sit in an 11th group.
+  - piece: Open only the group with the closest centre
+    note: A vector near a border may sit next door.
+  - piece: Follow graph links to ever closer neighbours
+    note: The walk can stop before it reaches the best one.
+  reference_answer: Only a search that compares with every vector in question is certain. Skipping vectors on the basis
+    of centres or links can miss one.
+  difficulty: 3
+- key: approximate-neighbour-indexes-transfer-1
+  concept: approximate-neighbour-indexes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A search compares the query with 4,000 centres, then with all 500 vectors of each group it opens. One comparison
+    takes 2 microseconds, and the search may take 20 ms. How many groups can it open at most?
+  answer: 12
+  tolerance: 0
+  unit: groups
+  reference_answer: 20 ms allow 10,000 comparisons. After 4,000 for the centres, 6,000 remain, which is 12 groups of 500.
+  difficulty: 3
 ---
 
 ## The index at the back of the book {#full-text-search-index}

@@ -237,6 +237,125 @@ exercises:
   - z.next = x
   reference_answer: The arrow has to go from "y" to "z". Written the other way round, nothing leads to "z".
   difficulty: 3
+- key: contiguous-arrays-distinguish-1
+  concept: contiguous-arrays
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A list holds one temperature per minute, so index 90 is minute 90. Which questions can be answered by
+    computing a place, and which need a look through the items?
+  groups:
+    Jump straight to it:
+    - The reading at minute 90
+    - The latest reading
+    Look through the items:
+    - The first minute above 40 degrees
+    - Whether any reading was 0
+    - The highest reading of all
+  replies:
+  - piece: The reading at minute 90
+    note: The position is given, so its place in memory is one sum.
+  - piece: The latest reading
+    note: The length is known, so the last position is known too.
+  - piece: The first minute above 40 degrees
+    note: The question is about values. No sum says where such a value sits.
+  - piece: Whether any reading was 0
+    note: Nothing points to a value. Each item may have to be checked.
+  - piece: The highest reading of all
+    note: The readings are in order of time, not of size, so all of them must be seen.
+  reference_answer: An array jumps to a position at once. It knows nothing about where a value is, so searching
+    by value means checking items one by one.
+  difficulty: 3
+- key: contiguous-arrays-transfer-1
+  concept: contiguous-arrays
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A small picture is stored as one long list of pixels, row after row. Fill the gap so that the program
+    prints `9`, the pixel in row 2, column 1. Rows and columns start at 0.
+  code: true
+  text: |-
+    width = 4
+    pixels = list(range(12))
+    row, col = 2, 1
+    print(pixels[{{row * width + col}}])
+  decoys:
+  - row + col
+  - col * width + row
+  - row * col
+  replies:
+  - piece: row + col
+    note: This moves one pixel for each row. A whole row is `width` pixels long.
+  - piece: col * width + row
+    note: Rows and columns have changed places. The rows are what lie one after another.
+  - piece: row * col
+    note: This gives 2, which is still in the first row.
+  reference_answer: Skip `row` full rows of `width` pixels, then move `col` pixels along. The place is computed,
+    so reading any pixel takes the same time.
+  difficulty: 3
+- key: linked-lists-distinguish-1
+  concept: linked-lists
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which structure fits each job better?
+  groups:
+    Linked list:
+    - Add right after a node you already hold
+    - Drop the first item again and again
+    Array:
+    - Read item number 7,000 very often
+    - Binary search through sorted data
+  replies:
+  - piece: Add right after a node you already hold
+    note: Two links change. An array would have to move every later item.
+  - piece: Drop the first item again and again
+    note: The head just moves to the next node. A plain array would shift everything each time.
+  - piece: Read item number 7,000 very often
+    note: A linked list walks 7,000 links to get there. An array computes the place.
+  - piece: Binary search through sorted data
+    note: Binary search jumps to the middle, which a linked list can only reach by walking.
+  reference_answer: A linked list is good at changing the links next to a node you already hold. An array is good
+    at going to a position.
+  difficulty: 3
+- key: linked-lists-transfer-1
+  concept: linked-lists
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A train is engine, mail wagon, coal wagon. Uncouple the mail wagon, so that the program prints `engine`
+    and then `coal`.
+  code: true
+  text: |-
+    class Wagon:
+        def __init__(self, name, next=None):
+            self.name = name
+            self.next = next
+
+    engine = Wagon("engine", Wagon("mail", Wagon("coal")))
+    engine.next = {{engine.next.next}}
+    wagon = engine
+    while wagon:
+        print(wagon.name)
+        wagon = wagon.next
+  decoys:
+  - engine.next
+  - engine
+  - None
+  replies:
+  - piece: engine.next
+    note: This gives the link the value it already has, so the mail wagon stays.
+  - piece: engine
+    note: The engine would point to itself, and the loop would print it for ever.
+  - piece: None
+    note: This cuts the train after the engine, so the coal wagon is lost too.
+  reference_answer: Point the wagon before at the wagon after. Nothing points to the mail wagon from the train any
+    more.
+  difficulty: 3
 ---
 
 ## Numbered seats in a row {#contiguous-arrays}

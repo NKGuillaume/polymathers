@@ -794,6 +794,141 @@ exercises:
   reference_answer: A queue keeps data between two versions of the code, as a database does. New code reads old data,
     so the change must be backward compatible.
   difficulty: 4
+- key: dataflow-through-databases-distinguish-1
+  concept: dataflow-through-databases
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: In which case is new code most likely to read data written by code that no longer runs anywhere?
+  options:
+  - text: A booking row that was saved three years ago
+    correct: true
+  - text: A reply from a service that was updated today
+    note: The writer is running right now, in its new version.
+  - text: A request sent during a ten minute rolling update
+    note: Both versions involved are still running at that moment.
+  reference_answer: A database keeps what old versions wrote long after they are gone. A request between running services
+    was written by code that is running now.
+  difficulty: 3
+- key: dataflow-through-databases-transfer-1
+  concept: dataflow-through-databases
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Old code renames a user. The table has since gained a column `theme`, which this code does not know and must
+    not lose. One line is wrong. Find it and fix it.
+  code: true
+  lines:
+  - 'def rename(db, user):'
+  - '    sql = ''REPLACE INTO users (id, name) VALUES (:id, :name)'''
+  - '    db.execute(sql, user)'
+  - '    db.commit()'
+  wrong: 1
+  fix: '    sql = ''UPDATE users SET name = :name WHERE id = :id'''
+  decoys:
+  - '    sql = ''UPDATE users SET name = :name'''
+  - '    sql = ''INSERT INTO users (id, name) VALUES (:id, :name)'''
+  replies:
+  - piece: '    sql = ''UPDATE users SET name = :name'''
+    note: Without a condition, every user gets this name.
+  - piece: '    sql = ''INSERT INTO users (id, name) VALUES (:id, :name)'''
+    note: The user's `id` is already there, so the database refuses the row with an error.
+  reference_answer: Replacing a row writes a new row from only the named columns, so the others fall back to their defaults.
+    An update changes just the column that it names.
+  difficulty: 3
+- key: remote-call-pitfalls-distinguish-1
+  concept: remote-call-pitfalls
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop asks a payment service to charge a card. The service either charges, or declines and does nothing. What
+    does the shop know in each case?
+  groups:
+    Charged:
+    - The reply says `ok`
+    Not charged:
+    - The reply says `declined, card expired`
+    - Connection refused before anything was sent
+    Unknown:
+    - No reply within 5 seconds
+    - The line drops after the request was sent
+  replies:
+  - piece: The reply says `ok`
+    note: The service did the work and said so.
+  - piece: The reply says `declined, card expired`
+    note: A decline means that nothing was done.
+  - piece: Connection refused before anything was sent
+    note: The service never got the request.
+  - piece: No reply within 5 seconds
+    note: The request may be lost, waiting or already done.
+  - piece: The line drops after the request was sent
+    note: The charge may have been made just before.
+  reference_answer: A reply settles what happened. So does a request that never left. When the request may have arrived
+    and no reply came, the shop cannot know.
+  difficulty: 3
+- key: remote-call-pitfalls-transfer-1
+  concept: remote-call-pitfalls
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A drone uploads a photo. Each attempt is given up after 2 s. After a failure it waits 1 s, then 2 s, then 4
+    s, doubling each time, and it makes 5 attempts in all. All fail. How many seconds pass until it gives up?
+  answer: 25
+  tolerance: 0
+  unit: seconds
+  reference_answer: 'Five attempts take 10 s. There are four waits between them: 1 + 2 + 4 + 8 = 15 s. In all 25 s.'
+  difficulty: 3
+- key: asynchronous-messaging-distinguish-1
+  concept: asynchronous-messaging
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: Ben orders while the mail server is down, and it returns an hour later. The shop sends mail through a queue,
+    not by calling the server. Put what happens in order. One step is wrong. Leave it out.
+  items:
+  - The shop saves the order and queues a mail job
+  - Ben sees the thank you page
+  - The mail server comes back
+  - A worker sends the mail
+  - The worker acknowledges the job
+  decoys:
+  - The shop waits for the mail server, then thanks Ben
+  replies:
+  - piece: The shop waits for the mail server, then thanks Ben
+    note: That is the direct call. The queue is there so that nobody waits.
+  - piece: Ben sees the thank you page
+    before: The shop saves the order and queues a mail job
+    note: Ben would be thanked for an order that is not saved yet.
+  - piece: The mail server comes back
+    before: Ben sees the thank you page
+    note: The page does not wait an hour for the mail server.
+  - piece: A worker sends the mail
+    before: The mail server comes back
+    note: No mail can go out while the server is down.
+  - piece: The worker acknowledges the job
+    before: A worker sends the mail
+    note: An early acknowledgement deletes the job, and a crash would lose the mail.
+  reference_answer: A queued message lets the order finish without the mail server. The job waits, and a worker does it
+    and acknowledges it once the server is back.
+  difficulty: 3
+- key: asynchronous-messaging-transfer-1
+  concept: asynchronous-messaging
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A queue holds 3,600 photos to shrink, and 12 more arrive each second. One worker shrinks 2 per second. What
+    is the smallest number of workers that empties the queue within 10 minutes?
+  answer: 9
+  tolerance: 0
+  unit: workers
+  reference_answer: Besides the 12 new ones, 3,600 ÷ 600 = 6 old ones must go each second. 18 per second need 9 workers.
+  difficulty: 3
 ---
 
 ## A note in the drawer {#dataflow-through-databases}

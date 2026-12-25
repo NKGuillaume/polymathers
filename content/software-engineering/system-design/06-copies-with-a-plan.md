@@ -227,6 +227,93 @@ exercises:
   - '    db[key] = cache; return "saved"'
   reference_answer: Write-through confirms only after both places have the value.
   difficulty: 3
+- key: content-delivery-networks-distinguish-1
+  concept: content-delivery-networks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop's servers are in Brazil. Its CDN only keeps copies of files. Does the CDN help with each problem?
+  groups:
+    It helps:
+    - Pictures load slowly in Japan
+    - A popular video uses up the origin's bandwidth
+    It does not help:
+    - Saving an order from Japan is slow
+    - A private balance is slow to compute
+  replies:
+  - piece: Pictures load slowly in Japan
+    note: A copy in Japan cuts the long trip.
+  - piece: A popular video uses up the origin's bandwidth
+    note: The edges send the video, not the origin.
+  - piece: Saving an order from Japan is slow
+    note: A write must reach the database in Brazil.
+  - piece: A private balance is slow to compute
+    note: It belongs to one person, so no shared copy may be kept.
+  reference_answer: A CDN helps when the same answer can be kept near many readers. A change or a private answer
+    still needs the origin.
+  difficulty: 3
+- key: content-delivery-networks-transfer-1
+  concept: content-delivery-networks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A radio station's new 50 MB episode is downloaded 20,000 times. The CDN has 30 edges and no origin shield.
+    Every edge gets requests, pulls the file once and keeps it. How many MB does the origin send?
+  answer: 1500
+  tolerance: 0
+  unit: MB
+  reference_answer: 'Each of the 30 edges misses once: 30 x 50 MB = 1,500 MB. The listeners get 1,000,000 MB from
+    the edges.'
+  difficulty: 3
+- key: cache-update-strategies-distinguish-1
+  concept: cache-update-strategies
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The database holds a score of 5. The app saves 10, then 20, and both are confirmed. Then the cache crashes
+    and loses its data. A write-behind cache here saves to the database only at night, and night has not come.
+  text: |-
+    With write-through, the database holds {{20}}
+    With write-behind, it holds {{5}}
+  decoys:
+  - '10'
+  - nothing
+  replies:
+  - piece: '10'
+    note: Both saves happened before the crash, and neither way keeps just the first one.
+  - piece: nothing
+    note: The database did not crash. It still has what it had.
+  reference_answer: Write-through confirms after the database has the value. Write-behind confirms first, so unsaved
+    changes die with the cache.
+  difficulty: 3
+- key: cache-update-strategies-transfer-1
+  concept: cache-update-strategies
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A school gradebook's cache loses its data when it restarts. No confirmed grade may be lost, and students
+    must see a new grade at once. Fix the plan.
+  lines:
+  - A teacher saves a grade.
+  - The app writes it into the cache.
+  - It says "saved", and fills the database at night.
+  - Students read grades from the cache.
+  wrong: 2
+  fix: It writes the database, then says "saved".
+  decoys:
+  - It says "saved", and fills the database hourly.
+  - It says "saved", and never fills the database.
+  replies:
+  - piece: It says "saved", and fills the database hourly.
+    note: Up to an hour of confirmed grades can still be lost.
+  - piece: It says "saved", and never fills the database.
+    note: Then every grade is lost at the next restart.
+  reference_answer: 'This is write-through: cache and database both have the grade before the teacher hears "saved".'
+  difficulty: 3
 ---
 
 ## A bookshop in every city {#content-delivery-networks}

@@ -490,6 +490,149 @@ exercises:
   reference_answer: Two calls wait for an answer and one runs. `total(0)` is never called, because the base case
     stops at 1.
   difficulty: 2
+- key: base-case-distinguish-1
+  concept: base-case
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each line comes from a recursive function. Is it a base case or a recursive case?
+  code: true
+  groups:
+    Base case:
+    - 'if n == 0: return 0'
+    - 'if word == "": return 0'
+    - 'if n > 100: return "big"'
+    Recursive case:
+    - return n + total(n - 1)
+    - 'if n % 2 == 0: return halve(n // 2)'
+  replies:
+  - piece: 'if n == 0: return 0'
+    note: This answers at once, with no further call.
+  - piece: 'if word == "": return 0'
+    note: The empty word is answered directly, so the calls stop here.
+  - piece: 'if n > 100: return "big"'
+    note: A base case need not test for 0. This one returns without calling again.
+  - piece: return n + total(n - 1)
+    note: It cannot answer before `total` has been called again.
+  - piece: 'if n % 2 == 0: return halve(n // 2)'
+    note: It starts with `if`, but it calls `halve` again, so it is not where the calls stop.
+  reference_answer: Look for a call to the function itself. A line that answers without one is a base case, whatever
+    its test looks like.
+  difficulty: 3
+- key: base-case-transfer-1
+  concept: base-case
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: This writes a whole number in binary. Fill the gaps so that `bits(13)` gives `1101`.
+  code: true
+  text: |-
+    def bits(n):
+        if n < {{2}}:
+            return str(n)
+        return bits({{n // 2}}) + str({{n % 2}})
+
+    print(bits(13))
+  decoys:
+  - '1'
+  - n - 1
+  - n
+  replies:
+  - piece: '1'
+    note: With `n < 1` the number 1 asks about 0 as well, and an extra 0 appears at the front.
+  - piece: n - 1
+    note: Counting down by one does not move to the next binary digit. Halving does.
+  - piece: n
+    note: A call on `n` itself never comes closer to the base case. A digit must also be 0 or 1.
+  reference_answer: A number below 2 is its own binary digit. Any other number is the digits of `n // 2` followed
+    by the remainder `n % 2`.
+  difficulty: 3
+- key: call-stack-distinguish-1
+  concept: call-stack
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: |-
+    Here `walk(3)` is called.
+
+    ```python
+    def walk(n):
+        if n == 0:
+            return
+        walk(n - 1)
+        walk(n - 1)
+    ```
+
+    Complete the two counts, including the first call.
+  text: |-
+    Calls made in total: {{15}}
+    Most calls on the stack at once: {{4}}
+  decoys:
+  - '3'
+  - '8'
+  - '7'
+  replies:
+  - piece: '3'
+    note: Count the calls for 3, 2, 1 and also the call for 0, which is on the stack as well.
+  - piece: '8'
+    note: These are only the calls with `n == 0`. The calls above them count too.
+  - piece: '7'
+    note: This leaves out the eight calls with `n == 0`. They are calls, even though they return at once.
+  reference_answer: 'All calls made over time is one count. The calls unfinished at one moment are only one chain:
+    3, 2, 1, 0. The first branch has left the stack before the second starts.'
+  difficulty: 3
+- key: call-stack-transfer-1
+  concept: call-stack
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: |-
+    This program crashes, and Python prints a traceback: the calls that were unfinished at that moment, oldest first.
+
+    ```python
+    def header():
+        print("Totals")
+
+    def price(text):
+        return int(text)
+
+    def total(rows):
+        return price(rows[0]) + price(rows[1])
+
+    def report():
+        header()
+        print(total(["4", "five"]))
+
+    report()
+    ```
+
+    Put the names in the order of the traceback. Two names are not on it.
+  items:
+  - the main program
+  - '`report`'
+  - '`total`'
+  - '`price`'
+  decoys:
+  - '`header`'
+  - '`print`'
+  replies:
+  - piece: '`header`'
+    note: '`header` returned before `total` was called, so its frame had already left the stack.'
+  - piece: '`print`'
+    note: The crash happens while the argument of `print` is being worked out. `print` has not been called yet.
+  - piece: '`price`'
+    before: '`total`'
+    note: The oldest call comes first. `price` is the newest, since `total` called it.
+  - piece: '`total`'
+    before: '`report`'
+    note: '`report` called `total`, so `report` is older.'
+  reference_answer: A traceback is a picture of the call stack at the moment of the crash. Calls that had already
+    returned are no longer on it.
+  difficulty: 3
 ---
 
 ## Smaller, smaller, stop {#base-case}

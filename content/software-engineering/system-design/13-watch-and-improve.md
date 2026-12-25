@@ -217,6 +217,91 @@ exercises:
   - -=
   reference_answer: Five characters give about 916 million codes, which is just too few. Six give nearly 57 billion.
   difficulty: 3
+- key: service-level-objectives-distinguish-1
+  concept: service-level-objectives
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Indicator, objective or error budget?
+  groups:
+    SLI:
+    - Last week 99.95% of requests succeeded
+    - Today 97% of pages loaded within 300 ms
+    SLO:
+    - At least 99.9% must succeed over 30 days
+    Error budget:
+    - 0.1% of the requests may fail in 30 days
+  replies:
+  - piece: Last week 99.95% of requests succeeded
+    note: A measured value.
+  - piece: Today 97% of pages loaded within 300 ms
+    note: A measured value.
+  - piece: At least 99.9% must succeed over 30 days
+    note: A target with a time window.
+  - piece: 0.1% of the requests may fail in 30 days
+    note: What the target leaves over.
+  reference_answer: The SLI is what you measured, the SLO is the goal for it, and the error budget is the failure
+    the goal allows.
+  difficulty: 3
+- key: service-level-objectives-transfer-1
+  concept: service-level-objectives
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A heating company's app should be up 99.5% of each 30 days. This month it has already been down for 2
+    hours. How many more minutes of outage does the goal allow?
+  answer: 96
+  tolerance: 0
+  unit: minutes
+  reference_answer: 0.5% of 720 hours is 3.6 hours, or 216 minutes. 216 - 120 = 96.
+  difficulty: 3
+- key: design-walkthrough-distinguish-1
+  concept: design-walkthrough
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A link service answers an opened short link with a redirect. A browser may remember one kind of redirect,
+    and then skip your server. Pick the status code for each need.
+  text: |-
+    Count every click and allow a new target: {{302}}
+    Target never changes, spare the servers: {{301}}
+  decoys:
+  - '404'
+  - '429'
+  replies:
+  - piece: '404'
+    note: This says that the link was not found, so nobody is sent anywhere.
+  - piece: '429'
+    note: This says that the caller asks too often.
+  reference_answer: A browser may remember a 301 and skip your server. With a 302 it asks again each time.
+  difficulty: 3
+- key: design-walkthrough-transfer-1
+  concept: design-walkthrough
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A school wants a web page with today's lunch menu. Put the design steps in order. Two are not needed.
+  items:
+  - Learn who reads the menu, and when
+  - Estimate the requests at the noon peak
+  - Build one server with one table
+  - 'Measure: reading the table is too slow'
+  - Add a cache for today's menu
+  decoys:
+  - Buy ten servers before any estimate
+  - Split the page into microservices
+  replies:
+  - piece: Buy ten servers before any estimate
+    note: Without numbers, you cannot say how many are needed.
+  - piece: Split the page into microservices
+    note: One small page has no teams or machines that differ.
+  reference_answer: Needs first, then numbers, then the simplest thing. Add a part only when a measurement asks
+    for it.
+  difficulty: 3
 ---
 
 ## Good enough {#service-level-objectives}

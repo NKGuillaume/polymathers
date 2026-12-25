@@ -738,6 +738,119 @@ exercises:
   reference_answer: 'Each move of a shard contains a small, planned change of leader. So it needs the same care: the
     old one must be out before the new one begins, and one place must decide who is in charge.'
   difficulty: 4
+- key: rebalancing-shards-distinguish-1
+  concept: rebalancing-shards
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A store splits its keys into shards and places the shards on nodes. Rebalancing moves whole shards, so each
+    key stays in its shard. Which step is not rebalancing, because it changes the shard of many keys?
+  options:
+  - text: Going from hash mod 8 to hash mod 12
+    correct: true
+  - text: A new node takes 100 of the 300 shards
+    note: Each key is in the same shard as before.
+  - text: A full node hands shard 7 to an empty one
+    note: Shard 7 keeps its keys. Only its node changes.
+  reference_answer: A new hash rule gives keys new shard numbers. The other steps only change where a shard lives.
+  difficulty: 3
+- key: rebalancing-shards-transfer-1
+  concept: rebalancing-shards
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Three equal nodes hold 400 shards each. A fourth joins that is twice as strong as one of them. Shards are to
+    be shared in proportion to strength, and no shard moves without need. How many shards move?
+  answer: 480
+  tolerance: 0
+  unit: shards
+  reference_answer: The strengths are 1, 1, 1 and 2, so 1,200 shards make 240 per unit. The new node takes 480, and each
+    old node gives away 160.
+  difficulty: 3
+- key: shard-request-routing-distinguish-1
+  concept: shard-request-routing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A review of a shop. Web servers keep no data, and the database is sharded by user. A load balancer spreads requests
+    over equal machines. Find the line that treats a shard like one of those, and fix it.
+  lines:
+  - Any web server renders a page.
+  - Any web server shrinks an upload.
+  - Any database node reads Ana's inbox.
+  - A router knows where each shard is.
+  wrong: 2
+  fix: The owner of Ana's shard reads it.
+  decoys:
+  - Any web server reads it from its disk.
+  - The least busy database node reads it.
+  replies:
+  - piece: Any web server reads it from its disk.
+    note: Web servers keep no data.
+  - piece: The least busy database node reads it.
+    note: Load does not decide this. Only one shard holds the inbox.
+  reference_answer: A load balancer may pick any of several equals. Data of a shard is in one place, and routing has to
+    find it.
+  difficulty: 3
+- key: shard-request-routing-transfer-1
+  concept: shard-request-routing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A client's map says that shard 3 is on node 1. Since then it moved to node 2 and later to node 4. A node that
+    gave a shard away answers only "moved to" the node it sent it to. How many requests does the client send to get its
+    value?
+  answer: 3
+  tolerance: 0
+  unit: requests
+  reference_answer: Node 1 points to node 2, node 2 points to node 4, and node 4 answers. That is 3 requests. Then the
+    client should reload the map.
+  difficulty: 3
+- key: live-shard-moves-distinguish-1
+  concept: live-shard-moves
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A shard can get a new node by a planned live move, or by a failover after its node died. Records are copied
+    asynchronously.
+  text: While data is copied in a {{live move}}, the old node takes writes. At the end, writes are held until the target
+    {{has every record}}. In a {{failover}}, records that were never sent {{may be lost}}.
+  decoys:
+  - has the snapshot
+  - arrive later by themselves
+  replies:
+  - piece: has the snapshot
+    gap: 2
+    note: The writes made since the snapshot would be missing.
+  - piece: arrive later by themselves
+    gap: 4
+    note: The node that had them is dead.
+  - piece: failover
+    gap: 1
+    note: In a failover the old node no longer takes writes.
+  reference_answer: A move has a healthy source, so it can wait until nothing is missing. A failover has to do without
+    its source.
+  difficulty: 3
+- key: live-shard-moves-transfer-1
+  concept: live-shard-moves
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: You move 90 GB to a new database while the old one stays in use. Copying the snapshot takes 900 seconds. Meanwhile
+    2,000 changes arrive per second. The new side applies 10,000 per second, and the changes go on. How many seconds after
+    the copy has it caught up?
+  answer: 225
+  tolerance: 0
+  unit: seconds
+  reference_answer: 900 × 2,000 = 1,800,000 changes wait. The gap shrinks by 10,000 - 2,000 = 8,000 per second, so it
+    needs 225 seconds.
+  difficulty: 3
 ---
 
 ## One more room {#rebalancing-shards}

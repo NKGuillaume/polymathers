@@ -238,6 +238,114 @@ exercises:
   - lock(accounts); lock(accounts);
   reference_answer: With one order for all, no two threads can each hold the lock that the other needs.
   difficulty: 2
+- key: heap-allocation-distinguish-1
+  concept: heap-allocation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: In a C program, where does it belong?
+  groups:
+    Stack:
+    - '`int total = 0;` inside a function'
+    - A local `char line[80]`
+    Heap:
+    - The 40 bytes from `malloc(40)`
+    - A list node that must outlive its maker
+  replies:
+  - piece: '`int total = 0;` inside a function'
+    note: An ordinary local variable lives in the frame, or in a register.
+  - piece: A local `char line[80]`
+    note: Its size is fixed and it ends with the function.
+  - piece: The 40 bytes from `malloc(40)`
+    note: '`malloc` takes from the heap, wherever the pointer itself is kept.'
+  - piece: A list node that must outlive its maker
+    note: A frame is gone on return, so the node cannot be in one.
+  reference_answer: Stack data disappears when its function returns. Heap data stays until it is freed.
+  difficulty: 3
+- key: heap-allocation-transfer-1
+  concept: heap-allocation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A chat server runs this for each message. `fill` and `handle` only use the buffer. After many broken messages
+    the server runs out of memory. Fix the line.
+  code: true
+  lines:
+  - char *buf = malloc(n);
+  - if (buf == NULL) return -1;
+  - if (!fill(buf, n)) return -1;
+  - handle(buf, n);
+  - free(buf);
+  - return 0;
+  wrong: 2
+  fix: if (!fill(buf, n)) { free(buf); return -1; }
+  decoys:
+  - if (!fill(buf, n)) { buf = NULL; return -1; }
+  - free(buf); if (!fill(buf, n)) return -1;
+  replies:
+  - piece: if (!fill(buf, n)) { buf = NULL; return -1; }
+    note: Forgetting the address does not give the block back. It still leaks.
+  - piece: free(buf); if (!fill(buf, n)) return -1;
+    note: Now the buffer is used after it was freed, and freed a second time later.
+  reference_answer: Every way out of the function has to give the block back, also the early one.
+  difficulty: 3
+- key: data-races-distinguish-1
+  concept: data-races
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Name the problem in each C program.
+  groups:
+    Data race:
+    - Two threads do `n++` with no lock
+    - One writes a flag while another reads it, no lock
+    Deadlock:
+    - Each holds a lock and waits for the other's
+    - A thread waits for a lock whose holder waits for it
+    Race, but no data race:
+    - Lock to check a seat, lock again to book
+    - Read, then write back, in two locked steps
+  replies:
+  - piece: Two threads do `n++` with no lock
+    note: Both write the same place with nothing to coordinate them.
+  - piece: One writes a flag while another reads it, no lock
+    note: One of the two writes, and nothing coordinates them.
+  - piece: Each holds a lock and waits for the other's
+    note: Neither can go on until the other lets go.
+  - piece: A thread waits for a lock whose holder waits for it
+    note: The two wait for each other in a circle.
+  - piece: Lock to check a seat, lock again to book
+    note: Every access is locked, yet two people can get the seat.
+  - piece: Read, then write back, in two locked steps
+    note: Each step is safe, but another thread can come in between.
+  reference_answer: A data race is unprotected access with a write. In a deadlock nobody moves. Locks that cover
+    only single steps stop data races, but not a bad order of the steps.
+  difficulty: 3
+- key: data-races-transfer-1
+  concept: data-races
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Four threads count four piles of votes, with no locks. Put a safe plan in order. Two steps are not needed.
+  items:
+  - Give each thread its own total
+  - Each thread counts its own pile
+  - Wait until all threads have ended
+  - Add up the four totals
+  decoys:
+  - Every thread adds each vote to one total
+  - Add up the totals while threads still count
+  replies:
+  - piece: Every thread adds each vote to one total
+    note: That is shared data being written without a lock. Votes get lost.
+  - piece: Add up the totals while threads still count
+    note: Reading a total while its thread changes it is a data race, and the sum may miss votes.
+  reference_answer: Nothing is shared while the threads write. The totals are read only after the writing has ended.
+  difficulty: 3
 ---
 
 ## Pitches at the market {#heap-allocation}

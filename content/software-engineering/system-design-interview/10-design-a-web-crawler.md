@@ -216,6 +216,98 @@ exercises:
   reference_answer: The wrong line drops `/a` completely, since it was found twice. Each key of the counter is there
     once.
   difficulty: 2
+- key: crawl-frontier-distinguish-1
+  concept: crawl-frontier
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'A crawler''s frontier answers two questions: which page matters most, and which site may be asked now.
+    Which one does each rule serve?'
+  groups:
+    Which page first:
+    - A news front page beats an old archive
+    - Pages with many links to them go first
+    - Pages that change often are ranked higher
+    Which site may be asked:
+    - Wait a second before the same host again
+    - Hold a site until its next time comes
+    - Give a slow site a longer pause
+  replies:
+  - piece: A news front page beats an old archive
+    note: This ranks pages by importance.
+  - piece: Pages with many links to them go first
+    note: This is a measure of importance.
+  - piece: Pages that change often are ranked higher
+    note: This ranks pages.
+  - piece: Wait a second before the same host again
+    note: This limits how often one site is asked.
+  - piece: Hold a site until its next time comes
+    note: This is a timer per site.
+  - piece: Give a slow site a longer pause
+    note: This changes when the site may be asked.
+  reference_answer: Priority ranks the waiting pages. Politeness decides when a site may be visited again.
+  difficulty: 3
+- key: crawl-frontier-transfer-1
+  concept: crawl-frontier
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A team phones companies for a survey, 8 calls a minute. No company may be called more than once in 5 minutes.
+    What is the smallest number of companies that keeps the team busy at that rate?
+  answer: 40
+  tolerance: 0
+  unit: companies
+  reference_answer: Each company gives at most 1 call in 5 minutes, so 8 calls a minute need 8 x 5 = 40 companies.
+    A crawler needs many sites for the same reason.
+  difficulty: 3
+- key: near-duplicate-pages-distinguish-1
+  concept: near-duplicate-pages
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'A crawler checks in this order: tidy up the address, hash the content, compare similarity. Which check
+    is the first to catch each pair? The pages are long.'
+  groups:
+    Address:
+    - The links differ only after a `#`
+    - One link writes the host in capitals
+    Content hash:
+    - Two sites show exactly the same text
+    - A page was copied unchanged to a new path
+    Similarity:
+    - A copy with a new date line
+    - A recipe with one sentence added
+  replies:
+  - piece: The links differ only after a `#`
+    note: 'The part after # is dropped, so the addresses match.'
+  - piece: One link writes the host in capitals
+    note: Host names ignore case, so the addresses match.
+  - piece: Two sites show exactly the same text
+    note: Other addresses, same bytes, same hash.
+  - piece: A page was copied unchanged to a new path
+    note: The path differs and the content does not.
+  - piece: A copy with a new date line
+    note: One change gives another hash, but most runs of words are shared.
+  - piece: A recipe with one sentence added
+    note: The hash differs, and the two sets of runs are nearly equal.
+  reference_answer: Tidying catches two spellings of one address, a hash catches identical text, and similarity catches
+    small changes.
+  difficulty: 3
+- key: near-duplicate-pages-transfer-1
+  concept: near-duplicate-pages
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Mo's playlist has 30 different songs and Ria's has 20. 10 songs are in both. What is the Jaccard index of
+    the two playlists?
+  answer: 0.25
+  tolerance: 0
+  reference_answer: 'In either list: 30 + 20 - 10 = 40. Then 10 / 40 = 0.25.'
+  difficulty: 3
 ---
 
 ## Whom to visit next {#crawl-frontier}

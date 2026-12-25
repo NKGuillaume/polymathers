@@ -797,6 +797,136 @@ exercises:
   reference_answer: Within one leader, the lock puts the two orders in a line. Between two leaders, nobody waits.
     That is why conflicts between leaders need another remedy, such as merging the changes.
   difficulty: 4
+- key: isolation-levels-distinguish-1
+  concept: isolation-levels
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Notes on PostgreSQL. One line takes a level by its name and gets it wrong. Find it and fix it.
+  lines:
+  - Read committed is the default level.
+  - Repeatable read works on one snapshot.
+  - Read uncommitted shows unfinished work.
+  - Serializable may abort a transaction.
+  wrong: 2
+  fix: Read uncommitted acts as read committed.
+  decoys:
+  - Read uncommitted acts as serializable.
+  - Read uncommitted cannot be asked for.
+  replies:
+  - piece: Read uncommitted acts as serializable.
+    note: It gives a weaker level than that, not the strongest.
+  - piece: Read uncommitted cannot be asked for.
+    note: It can be asked for. You get read committed.
+  reference_answer: The names are not exact. PostgreSQL has no level that shows uncommitted data.
+  difficulty: 3
+- key: isolation-levels-transfer-1
+  concept: isolation-levels
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Three museum rooms hold 40, 25 and 35 visitors. A report reads them in this order, one query each, at read committed.
+    After the first query, a move of 10 from room 3 to room 1 commits. After the second, a move of 5 from room 1 to room
+    2 commits. What total does it report?
+  answer: 90
+  tolerance: 0
+  unit: visitors
+  reference_answer: It reads 40, then 25, then 35 - 10 = 25, which makes 90. There were always 100 visitors.
+  difficulty: 3
+- key: read-committed-isolation-distinguish-1
+  concept: read-committed-isolation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'A price is 24. A writes 25 and commits a little later. B, at read committed, reads twice in one transaction:
+    once before A commits, and once at an unknown time after that first read. Which pairs can B get?'
+  groups:
+    Possible:
+    - 24, then 24
+    - 24, then 25
+    Impossible:
+    - 25, then 25
+    - 25, then 24
+  replies:
+  - piece: 24, then 24
+    note: The second read can also come before the commit.
+  - piece: 24, then 25
+    note: The second read can come after the commit.
+  - piece: 25, then 25
+    note: The first read comes before the commit, so it gets 24.
+  - piece: 25, then 24
+    note: The first read cannot see the 25.
+  reference_answer: The first read cannot show uncommitted work. The second sees whatever is committed by then, so it
+    may differ from the first.
+  difficulty: 3
+- key: read-committed-isolation-transfer-1
+  concept: read-committed-isolation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Shift 3 has no volunteer. In PostgreSQL at read committed, Ana and then Ben run `UPDATE shifts SET who = me
+    WHERE id = 3 AND who IS NULL`, each with their own name. Ben runs it before Ana commits. Then Ana commits.
+  text: Ben's update first has to {{wait}}. After Ana's commit it changes {{0}} rows. The shift belongs to {{Ana}}.
+  decoys:
+  - '1'
+  - Ben
+  - fail at once
+  replies:
+  - piece: fail at once
+    gap: 1
+    note: At this level a second writer of a row does not get an error. It waits.
+  - piece: '1'
+    gap: 2
+    note: After Ana's commit, `who IS NULL` is false.
+  - piece: Ben
+    gap: 3
+    note: Ben's update found nothing left to change.
+  reference_answer: The second writer waits, then checks the condition again on the committed row. It no longer holds.
+  difficulty: 3
+- key: lost-updates-distinguish-1
+  concept: lost-updates
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A database has no locks at all. Which cases are a dirty write, and which a lost update?
+  groups:
+    Dirty write:
+    - Ben overwrites Ana's price before Ana commits
+    - Ben moves a booking that Ana has not yet committed
+    Lost update:
+    - Both read 5 likes. Ana commits 6, then Ben writes 6
+    - Ana reads a list, Ben saves to it, Ana saves her copy
+  replies:
+  - piece: Ben overwrites Ana's price before Ana commits
+    note: Ana's change was not finished.
+  - piece: Ben moves a booking that Ana has not yet committed
+    note: Ben wrote over a row of an unfinished transaction.
+  - piece: Both read 5 likes. Ana commits 6, then Ben writes 6
+    note: Ana had committed. Ben's number came from an old read.
+  - piece: Ana reads a list, Ben saves to it, Ana saves her copy
+    note: Ben's save was complete. Ana's copy did not contain it.
+  reference_answer: 'A dirty write lands on a change that is not committed yet. A lost update can happen although every
+    write is committed before the next one starts: the writer worked from an old read.'
+  difficulty: 3
+- key: lost-updates-transfer-1
+  concept: lost-updates
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Six programs each want to add one name to a list with a version number. In each round, all that remain read
+    at the same moment, then each saves only if the version is unchanged. One succeeds, the others try again. How many
+    saves are attempted in all?
+  answer: 21
+  tolerance: 0
+  unit: attempts
+  reference_answer: 6 + 5 + 4 + 3 + 2 + 1 = 21. Compare and set loses nothing, but under a crowd much work is repeated.
+  difficulty: 3
 ---
 
 ## When work overlaps {#isolation-levels}

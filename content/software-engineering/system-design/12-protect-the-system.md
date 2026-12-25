@@ -228,6 +228,93 @@ exercises:
   - '    if user in owner.values(): return "order"'
   reference_answer: The old line only asks if somebody is logged in. The new one asks if the order is theirs.
   difficulty: 3
+- key: back-pressure-distinguish-1
+  concept: back-pressure
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Jobs arrive faster than they can be done. Which steps are back pressure?
+  groups:
+    Back pressure:
+    - Refuse new jobs when 200 are waiting
+    - Make the sender wait until there is room
+    Only hides it:
+    - Let the queue grow without a limit
+    - Add disk, so more jobs can wait
+  replies:
+  - piece: Refuse new jobs when 200 are waiting
+    note: The sender learns at once that it must slow down.
+  - piece: Make the sender wait until there is room
+    note: The sender is held back.
+  - piece: Let the queue grow without a limit
+    note: Nothing slows the sender, and waits keep growing.
+  - piece: Add disk, so more jobs can wait
+    note: The same, with a longer queue.
+  reference_answer: Back pressure tells the sender to slow down or refuses the work. More room only hides the trouble
+    and lets waits grow.
+  difficulty: 3
+- key: back-pressure-transfer-1
+  concept: back-pressure
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A clinic has 4 nurses, and each gives one vaccination in 5 minutes. People leave if they would wait more
+    than 30 minutes. What is the longest line that still makes sense?
+  answer: 24
+  tolerance: 0
+  unit: people
+  reference_answer: 4 nurses finish 0.8 people a minute. In 30 minutes that is 24.
+  difficulty: 3
+- key: service-security-basics-distinguish-1
+  concept: service-security-basics
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Match each danger with its protection.
+  text: |-
+    Somebody reads the traffic on café Wi-Fi: {{TLS}}
+    Somebody steals the password table: {{a slow salted hash}}
+    Ana opens Ben's order by its number: {{a rights check}}
+  decoys:
+  - a fast hash
+  - a longer order number
+  replies:
+  - piece: a fast hash
+    note: A thief could then try very many guesses each second.
+  - piece: a longer order number
+    note: Harder to guess is not a check. A link can still be copied.
+  reference_answer: Encryption protects data on its way, a slow hash protects stored passwords, and a check of rights
+    protects each thing.
+  difficulty: 3
+- key: service-security-basics-transfer-1
+  concept: service-security-basics
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A hotel kiosk looks up a guest by the typed name. `db` is a sqlite3 database, and table `g` holds two
+    guests, neither with the typed name. Typed text must never run as SQL, so it should print 0. Fix the line.
+  code: true
+  lines:
+  - name = "x' OR '1'='1"
+  - q = f"SELECT * FROM g WHERE n='{name}'"
+  - rows = db.execute(q).fetchall()
+  - print(len(rows))
+  wrong: 2
+  fix: rows = db.execute("SELECT * FROM g WHERE n=?", [name]).fetchall()
+  decoys:
+  - rows = db.execute(q.strip()).fetchall()
+  - rows = db.execute(q + " LIMIT 1").fetchall()
+  replies:
+  - piece: rows = db.execute(q.strip()).fetchall()
+    note: Trimming spaces leaves the quotes, so both guests are returned.
+  - piece: rows = db.execute(q + " LIMIT 1").fetchall()
+    note: The typed text still runs as SQL, and one stranger's row is returned.
+  reference_answer: With a placeholder, the database gets the text as a value, so it cannot change the query.
+  difficulty: 3
 ---
 
 ## The full waiting room {#back-pressure}

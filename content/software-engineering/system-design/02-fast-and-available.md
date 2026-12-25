@@ -218,6 +218,84 @@ exercises:
   - So the shop is up about 50% of the time.
   reference_answer: 'Both are needed, so multiply: 0.99 × 0.99 = 0.9801.'
   difficulty: 3
+- key: latency-and-throughput-distinguish-1
+  concept: latency-and-throughput
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A server has 4 workers. A request keeps one worker busy for 200 ms, and requests are always waiting. You
+    add 4 more workers that are just as fast and share nothing.
+  text: |-
+    Time a worker spends on one request: {{200 ms}}
+    Requests finished each second: {{40}}
+  decoys:
+  - 100 ms
+  - '20'
+  - '5'
+  replies:
+  - piece: 100 ms
+    note: A second worker does not help with your request. It takes another one.
+  - piece: '20'
+    note: This is what the first 4 workers did.
+  - piece: '5'
+    note: This is what one worker does in a second.
+  reference_answer: 'Each request still needs 200 ms. Twice the workers finish twice as many in a second: 8 / 0.2
+    = 40.'
+  difficulty: 3
+- key: latency-and-throughput-transfer-1
+  concept: latency-and-throughput
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A courier drives a disk that holds 9 TB of video to another city. The drive takes 5 hours. Counted over
+    those 5 hours, what throughput is that in MB per second? 1 TB is 1,000,000 MB.
+  answer: 500
+  tolerance: 0
+  unit: MB per second
+  reference_answer: 9,000,000 MB / 18,000 s = 500 MB per second. The throughput is high, although the first byte
+    takes 5 hours.
+  difficulty: 3
+- key: availability-arithmetic-distinguish-1
+  concept: availability-arithmetic
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two pumps each work 80% of the time and fail independently. Setup A needs both pumps. Setup B needs only
+    one of them.
+  text: |-
+    A works {{64%}} of the time
+    B works {{96%}} of the time
+  decoys:
+  - 80%
+  - 60%
+  - 4%
+  replies:
+  - piece: 80%
+    note: Two pumps do not behave like one. Needing both is worse, and needing one is better.
+  - piece: 60%
+    note: This adds the two downtimes. They overlap some of the time, so multiply the parts.
+  - piece: 4%
+    note: This is the time in which both are down, not the time in which B works.
+  reference_answer: 'A: 0.8 x 0.8 = 0.64. B: 1 - 0.2 x 0.2 = 0.96.'
+  difficulty: 3
+- key: availability-arithmetic-transfer-1
+  concept: availability-arithmetic
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A home has a fibre line (up 99% of the time) and a mobile link (up 95%). Either line is enough. Both go
+    through one router (up 99%). All fail independently. How available is the internet, in percent, to two decimal
+    places?
+  answer: 98.95
+  tolerance: 0.006
+  unit: '%'
+  reference_answer: 'The two lines are both down 1% x 5% = 0.05% of the time, so one of them works 99.95%. The router
+    is in series: 0.9995 x 0.99 = 0.989505.'
+  difficulty: 3
 ---
 
 ## A boat and a ferry {#latency-and-throughput}

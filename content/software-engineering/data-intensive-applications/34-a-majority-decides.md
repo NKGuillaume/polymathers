@@ -857,6 +857,144 @@ exercises:
   reference_answer: The purposes differ. In two-phase commit, each database does its own part of the work, so none
     may be missing. In consensus, all hold copies of the same thing, and some can be spared.
   difficulty: 3
+- key: consensus-distinguish-1
+  concept: consensus
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 'Three of the five servers of a cluster have crashed. A developer says: "Consensus never gives a wrong
+    answer. So the two that are left will still decide, only more slowly." What is right?'
+  options:
+  - text: They decide, but each decision takes longer
+    note: Two of five are no majority, however long they wait.
+  - text: They decide nothing until a third server works
+    correct: true
+  - text: They decide, and may now choose two values
+    note: They are not allowed to decide alone, so no second value can arise.
+  reference_answer: Never deciding two different things is one promise, deciding at all is another. The second one
+    needs a majority that works.
+  difficulty: 3
+- key: consensus-transfer-1
+  concept: consensus
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A firm spreads 5 servers over buildings and lets them decide by majority. A power cut takes one whole
+    building off the network. The servers elsewhere work and reach each other.
+  text: 'Plan A has buildings with 2, 2 and 1 servers.
+
+    Whichever building is lost, at least {{3}} are left, and the cluster {{goes on}}.
+
+    Plan B has buildings with 3 and 2 servers.
+
+    If the first is lost, {{2}} are left, and the cluster {{stops}}.'
+  decoys:
+  - '4'
+  - '1'
+  - splits in two
+  replies:
+  - piece: '4'
+    gap: 1
+    note: Losing a building of 2 leaves 3.
+  - piece: '1'
+    gap: 2
+    note: The second building of plan B has 2 servers.
+  - piece: splits in two
+    note: Only servers that reach each other act together. The lost building adds no second side.
+  reference_answer: What matters is how many of all 5 are left together. With two buildings, losing the larger one
+    always loses the majority.
+  difficulty: 3
+- key: leader-election-terms-distinguish-1
+  concept: leader-election-terms
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Three parts of Raft work together. Which one does each line describe?
+  groups:
+    Term:
+    - It rises when a server stands for election
+    - A message with a lower one is refused
+    Heartbeat:
+    - The leader sends it at short intervals
+    - While it arrives, followers stay followers
+    Election timeout:
+    - When it ends, a follower stands for election
+    - It is random, so that votes rarely split
+  replies:
+  - piece: It rises when a server stands for election
+    note: A candidate raises the term by 1.
+  - piece: A message with a lower one is refused
+    note: The term shows who is out of date.
+  - piece: The leader sends it at short intervals
+    note: This is the sign of life of the leader.
+  - piece: While it arrives, followers stay followers
+    note: It starts their waiting anew.
+  - piece: When it ends, a follower stands for election
+    note: It is the limit of the follower's patience.
+  - piece: It is random, so that votes rarely split
+    note: Followers then seldom start at the same moment.
+  reference_answer: The term numbers the elections, the heartbeat shows that a leader is there, and the timeout
+    is how long a follower waits for it.
+  difficulty: 3
+- key: leader-election-terms-transfer-1
+  concept: leader-election-terms
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A log of a Raft cluster is read after a bad night. The leader of term 6 crashed. In the first election
+    that followed, the votes were split. In the second, they were split again. The third produced a leader. Later
+    that leader was cut off, and one election gave the others a new leader. Which term is that newest leader in?
+  answer: 10
+  tolerance: 0
+  reference_answer: The three elections are terms 7, 8 and 9. The election after that is term 10, whether earlier
+    ones had a winner or not.
+  difficulty: 3
+- key: replicated-logs-distinguish-1
+  concept: replicated-logs
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A Raft cluster has 5 servers, and the leader writes these entries in its own term. Which entries are committed,
+    and which are only stored?
+  groups:
+    Committed:
+    - Entry on all 5 servers
+    - Entry on the leader and 2 followers
+    Not yet committed:
+    - Entry on the leader and 1 follower
+    - Entry on the disk of the leader only
+  replies:
+  - piece: Entry on all 5 servers
+    note: Five is more than a majority.
+  - piece: Entry on the leader and 2 followers
+    note: That is 3 of 5, and the leader counts.
+  - piece: Entry on the leader and 1 follower
+    note: Two of five are no majority.
+  - piece: Entry on the disk of the leader only
+    note: It is safe from a restart, but one server is not a majority.
+  reference_answer: Stored means that some server has it. Committed means that a majority has it, here 3 of the
+    5.
+  difficulty: 3
+- key: replicated-logs-transfer-1
+  concept: replicated-logs
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A shop replicates its stock with Raft. The log holds, in order: set stock to 10, take 3, take 2, add
+    20. All entries are of the present term. The first three are on 4 of 5 servers, the last one on 2. A follower
+    has learned what is committed and has carried it out. What stock does it show?'
+  answer: 5
+  tolerance: 0
+  unit: lamps
+  reference_answer: 'Only the committed entries are carried out: 10 - 3 - 2 = 5. The addition is on 2 of 5 servers
+    and still waits.'
+  difficulty: 3
 ---
 
 ## Three of five are enough {#consensus}

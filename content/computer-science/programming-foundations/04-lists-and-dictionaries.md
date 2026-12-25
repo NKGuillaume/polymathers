@@ -296,6 +296,126 @@ exercises:
   - '    counts = old + 1'
   reference_answer: Setting a key that already exists replaces its value. To count, store the old number plus one.
   difficulty: 2
+- key: lists-and-aliasing-distinguish-1
+  concept: lists-and-aliasing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: |-
+    What does this print?
+
+    ```python
+    a = [1]
+    b = a
+    c = a.copy()
+    b.append(2)
+    c.append(3)
+    b = b + [5]
+    print(a, b, c)
+    ```
+  options:
+  - text: '`[1] [1, 2, 5] [1, 3]`'
+    note: '`b = a` does not copy. The 2 was added to the list that `a` also names.'
+  - text: '`[1, 2] [1, 2, 5] [1, 3]`'
+    correct: true
+  - text: '`[1, 2, 5] [1, 2, 5] [1, 3]`'
+    note: '`b + [5]` does not change the old list. It builds a new one for `b`.'
+  - text: '`[1, 2, 3] [1, 2, 3, 5] [1, 2, 3]`'
+    note: '`a.copy()` is a separate list, so the 3 goes into `c` only.'
+  reference_answer: '`b = a` shares one list, so the append shows in `a`. `copy` made `c` a separate list. `b +
+    [5]` builds a new list and moves only `b`.'
+  difficulty: 3
+- key: lists-and-aliasing-transfer-1
+  concept: lists-and-aliasing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A race program should report the fastest time and keep `results` in the order of finish, so it should
+    print `47 52`. Find the wrong line and fix it.
+  code: true
+  lines:
+  - 'def fastest(times):'
+  - '    ranked = times'
+  - '    ranked.sort()'
+  - '    return ranked[0]'
+  - results = [52, 47, 50]
+  - print(fastest(results), results[0])
+  wrong: 1
+  fix: '    ranked = times.copy()'
+  decoys:
+  - '    ranked = [times]'
+  - '    ranked = times.sort()'
+  - '    times = ranked'
+  replies:
+  - piece: '    ranked = [times]'
+    note: This is a list that holds the old list. Sorting it does nothing, and the whole list comes back as the
+      fastest time.
+  - piece: '    ranked = times.sort()'
+    note: '`sort` changes the list in place and gives back `None`.'
+  - piece: '    times = ranked'
+    note: '`ranked` has no value yet at this point.'
+  reference_answer: A parameter is another name for the list of the caller. Sorting has to be done on a copy, or
+    the order of finish is lost.
+  difficulty: 3
+- key: dictionaries-distinguish-1
+  concept: dictionaries
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Here `price = {"fig": 3, "date": 5}`. Which expressions give `True`?'
+  groups:
+    'True':
+    - '`"fig" in price`'
+    - '`price["fig"] == 3`'
+    - '`price.get("kiwi", 0) == 0`'
+    'False':
+    - '`3 in price`'
+    - '`"kiwi" in price`'
+  replies:
+  - piece: '`"fig" in price`'
+    note: '"fig" is one of the keys.'
+  - piece: '`price["fig"] == 3`'
+    note: This looks up the value of "fig", which is 3.
+  - piece: '`price.get("kiwi", 0) == 0`'
+    note: '"kiwi" is missing, so `get` hands back the 0 that was given as the fallback.'
+  - piece: '`3 in price`'
+    note: 3 is a value. `in` searches the keys, which are "fig" and "date".
+  - piece: '`"kiwi" in price`'
+    note: There is no key "kiwi". Asking with `in` does not add one.
+  reference_answer: '`in` looks at the keys only. To test a value, look it up by its key and compare.'
+  difficulty: 3
+- key: dictionaries-transfer-1
+  concept: dictionaries
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A biology tool builds the matching strand of DNA: A pairs with T, and C pairs with G. Fill the gaps so
+    that it prints `CTAG`.'
+  code: true
+  text: |-
+    pair = {"A": "T", "T": "A", "C": "G", "G": "C"}
+    out = {{""}}
+    for base in "GATC":
+        out = out + {{pair[base]}}
+    print(out)
+  decoys:
+  - '0'
+  - base
+  - pair["base"]
+  replies:
+  - piece: '0'
+    note: The result is text, and Python cannot add text to a number.
+  - piece: base
+    note: This copies the strand unchanged. The partner has to be looked up.
+  - piece: pair["base"]
+    note: With quotes this asks for the key "base", which is not in the dictionary.
+  reference_answer: The result starts as empty text. Each letter of the strand is a key, and the value found for
+    it is added to the end.
+  difficulty: 3
 ---
 
 ## Lists, and who else can see them {#lists-and-aliasing}

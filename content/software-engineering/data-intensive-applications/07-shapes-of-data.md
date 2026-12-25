@@ -764,6 +764,153 @@ exercises:
   reference_answer: The shop left the check to its readers, and the first strict reader was the loading job. A validation
     rule in the shop would move the error to its cause.
   difficulty: 3
+- key: relational-and-document-models-distinguish-1
+  concept: relational-and-document-models
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A team picked a model for four kinds of data. One choice is wrong. Find it and fix it.
+  lines:
+  - 'A CV, edited and shown as one page: one document.'
+  - 'A survey reply, saved once and shown whole: one document.'
+  - 'A seating plan, loaded and drawn as one: one document.'
+  - 'Flights and passengers, asked from both sides: documents.'
+  wrong: 3
+  fix: 'Flights and passengers, asked from both sides: tables.'
+  decoys:
+  - 'Flights and passengers, asked from both sides: one blob.'
+  - 'Flights and passengers, asked from both sides: copies.'
+  replies:
+  - piece: 'Flights and passengers, asked from both sides: one blob.'
+    note: Every question would load all flights and all passengers.
+  - piece: 'Flights and passengers, asked from both sides: copies.'
+    note: A full copy of each side in the other has to be changed in many places.
+  reference_answer: A tree that is used as a whole suits a document. Links that are followed from both sides suit tables.
+  difficulty: 3
+- key: relational-and-document-models-transfer-1
+  concept: relational-and-document-models
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A gym keeps one document per class, with the coach's name copied inside. Ria coaches 35 classes and changes
+    her name. How many more records must be written than in tables where the name stands once, in `coaches`?
+  answer: 34
+  tolerance: 0
+  unit: records
+  reference_answer: 35 documents hold the copy, against 1 row in `coaches`, so 34 more. The document design pays at each
+    write for what it saves at each read.
+  difficulty: 3
+- key: many-to-many-links-distinguish-1
+  concept: many-to-many-links
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which pairs need a link table, and which need only a column on one side?
+  groups:
+    Link table:
+    - 'Songs and playlists: a song can be on many lists'
+    - 'Doctors and patients: each sees several of the other'
+    - 'Books and writers: some books have three writers'
+    One column:
+    - 'Rooms and houses: a room is in one house'
+    - 'Copies and books: each copy is of one book'
+    - 'Staff and teams: each person is in one team'
+  replies:
+  - piece: 'Songs and playlists: a song can be on many lists'
+    note: A list also holds many songs.
+  - piece: 'Doctors and patients: each sees several of the other'
+    note: Both sides can have many.
+  - piece: 'Books and writers: some books have three writers'
+    note: A writer also has many books.
+  - piece: 'Rooms and houses: a room is in one house'
+    note: The room holds the id of its house.
+  - piece: 'Copies and books: each copy is of one book'
+    note: The copy holds the id of its book.
+  - piece: 'Staff and teams: each person is in one team'
+    note: The person holds the id of the team.
+  reference_answer: Look at both directions. Only if each side can have several of the other does the pair need a table
+    of its own.
+  difficulty: 3
+- key: many-to-many-links-transfer-1
+  concept: many-to-many-links
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: The link table `enrolments (pupil_id, course_id)` says who takes what. The query should list the pupils who
+    share a course with pupil 1. Fix one line.
+  code: true
+  lines:
+  - SELECT DISTINCT b.pupil_id
+  - FROM enrolments AS a
+  - JOIN enrolments AS b ON b.pupil_id = a.pupil_id
+  - WHERE a.pupil_id = 1
+  - '  AND b.pupil_id <> 1;'
+  wrong: 2
+  fix: JOIN enrolments AS b ON b.course_id = a.course_id
+  decoys:
+  - JOIN enrolments AS b ON b.course_id = a.pupil_id
+  - JOIN enrolments AS b ON b.pupil_id = a.course_id
+  replies:
+  - piece: JOIN enrolments AS b ON b.course_id = a.pupil_id
+    note: This compares a course number with a pupil number.
+  - piece: JOIN enrolments AS b ON b.pupil_id = a.course_id
+    note: This treats a course number as a pupil number.
+  reference_answer: Go from pupil 1 to the courses, then from those courses back to pupils. The two copies of the table
+    meet at the course.
+  difficulty: 3
+- key: schema-on-read-distinguish-1
+  concept: schema-on-read
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Where is the type of a price checked: when it is written, or only by the code that reads it?'
+  groups:
+    Checked on write:
+    - A document store with a rule that the price is a number
+    - A PostgreSQL column of type `numeric`
+    - A SQLite `STRICT` table with a `REAL` column
+    Left to the reader:
+    - A `jsonb` column, for a price inside the JSON
+    - A SQLite `REAL` column in a table without `STRICT`
+    - A document store with no rules at all
+  replies:
+  - piece: A document store with a rule that the price is a number
+    note: The store refuses a text at once.
+  - piece: A PostgreSQL column of type `numeric`
+    note: The database refuses a text such as `'n/a'`.
+  - piece: A SQLite `STRICT` table with a `REAL` column
+    note: A strict table refuses a text that is no number.
+  - piece: A `jsonb` column, for a price inside the JSON
+    note: It checks only that the JSON is well formed.
+  - piece: A SQLite `REAL` column in a table without `STRICT`
+    note: It stores `'n/a'` as text.
+  - piece: A document store with no rules at all
+    note: Any value is accepted.
+  reference_answer: The kind of database does not settle it. What matters is whether a wrong value can get in.
+  difficulty: 3
+- key: schema-on-read-transfer-1
+  concept: schema-on-read
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A phone app saves settings straight into a document store without rules. Version 2 saves `size` as a number,
+    not as a word. Many phones will run version 1 for years. What must version 2 do?
+  options:
+  - text: Read both shapes for as long as old apps may write
+    correct: true
+  - text: Convert all documents once, then read only numbers
+    note: A phone on version 1 writes a word again the next day.
+  - text: Read only numbers, as the store has no schema
+    note: The reading code expects a number. That is its schema, and words still arrive.
+  reference_answer: Old apps keep writing the old shape, so the store holds both for years. The reading code has to carry
+    both.
+  difficulty: 3
 ---
 
 ## Cabinets and folders {#relational-and-document-models}

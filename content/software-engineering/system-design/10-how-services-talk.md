@@ -221,6 +221,86 @@ exercises:
   - left = used
   reference_answer: Only 180 ms are left. A call that takes 200 ms would finish when nobody is waiting any more.
   difficulty: 3
+- key: tcp-and-udp-distinguish-1
+  concept: tcp-and-udp
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of these does TCP do by itself?
+  groups:
+    TCP does this:
+    - Send lost bytes again
+    - Deliver bytes in the order sent
+    - Slow down when the network is full
+    TCP does not:
+    - Hide the bytes from eavesdroppers
+    - Say that the order was saved
+  replies:
+  - piece: Send lost bytes again
+    note: TCP notices the gap and repeats them.
+  - piece: Deliver bytes in the order sent
+    note: TCP numbers the bytes.
+  - piece: Slow down when the network is full
+    note: This is congestion control.
+  - piece: Hide the bytes from eavesdroppers
+    note: That is encryption, which TLS adds.
+  - piece: Say that the order was saved
+    note: Received bytes are not finished work. The program must answer.
+  reference_answer: TCP brings bytes across, in order. Secrecy comes from TLS, and only the program can say that
+    the work is done.
+  difficulty: 3
+- key: tcp-and-udp-transfer-1
+  concept: tcp-and-udp
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A parking meter sends 5 requests, one after another, over one new TCP and TLS 1.3 connection that stays
+    open. A round trip takes 200 ms, and the server's own time is ignored. How long until the last answer arrives?
+  answer: 1400
+  tolerance: 0
+  unit: ms
+  reference_answer: 'TCP takes one round trip and TLS one more, once. Then each request takes one: (2 + 5) x 200
+    ms = 1,400 ms.'
+  difficulty: 3
+- key: rpc-and-rest-distinguish-1
+  concept: rpc-and-rest
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A library wants a REST API. One line is in RPC style. Fix it.
+  lines:
+  - '`GET /books/9` reads book 9.'
+  - '`POST /loans` adds a loan.'
+  - '`GET /deleteReview?id=3` removes it.'
+  - '`GET /members/5` reads member 5.'
+  wrong: 2
+  fix: '`DELETE /reviews/3` removes it.'
+  decoys:
+  - '`POST /deleteReview/3` removes it.'
+  - '`GET /reviews/3/delete` removes it.'
+  replies:
+  - piece: '`POST /deleteReview/3` removes it.'
+    note: The path still names an action.
+  - piece: '`GET /reviews/3/delete` removes it.'
+    note: The action is still in the path, and a GET should not remove anything.
+  reference_answer: In REST the path names a thing, and the method says what to do with it.
+  difficulty: 3
+- key: rpc-and-rest-transfer-1
+  concept: rpc-and-rest
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A voice assistant must answer within 900 ms. Service A uses 150 ms, then calls service B with the time
+    that is left. B uses 400 ms, then calls service C. What deadline should B give C?
+  answer: 350
+  tolerance: 0
+  unit: ms
+  reference_answer: 900 - 150 - 400 = 350 ms. Each call passes on only what is left.
+  difficulty: 3
 ---
 
 ## Numbered pages or quick postcards {#tcp-and-udp}

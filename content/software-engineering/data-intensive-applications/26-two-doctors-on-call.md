@@ -865,6 +865,132 @@ exercises:
   reference_answer: A rule protects as far as the database that checks it can see. For the last lamp, one place has
     to decide.
   difficulty: 4
+- key: snapshot-isolation-distinguish-1
+  concept: snapshot-isolation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of these does snapshot isolation rule out, and which can still happen under it, although serialisable
+    isolation would stop them?
+  groups:
+    Ruled out:
+    - A report sees half of a transfer
+    - A read of a change that is later rolled back
+    Can still happen:
+    - Both doctors on call sign off
+    - One free room gets two new booking rows
+  replies:
+  - piece: A report sees half of a transfer
+    note: All its reads come from one moment.
+  - piece: A read of a change that is later rolled back
+    note: A snapshot holds committed data only.
+  - piece: Both doctors on call sign off
+    note: Each writes another row, so no clash is seen.
+  - piece: One free room gets two new booking rows
+    note: Each search found nothing, and the two rows differ.
+  reference_answer: A snapshot gives every read one committed moment. It does not notice that a decision rests on data
+    that others are changing.
+  difficulty: 3
+- key: snapshot-isolation-transfer-1
+  concept: snapshot-isolation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A row has versions committed at moments 2, 5, 9, 14, 17, 21 and 30. It is now moment 40. Two old transactions
+    still run, with snapshots at 10 and 20. No other old snapshot exists. Which versions can be cleaned away?
+  options:
+  - text: 2, 5, 14 and 21
+    correct: true
+  - text: 2, 5, 9, 14, 17 and 21
+    note: 9 and 17 are what the two old snapshots see.
+  - text: Only 2 and 5
+    note: 'No snapshot sees 14 or 21 either: 17 is newer than 14 at 20, and 21 is too new for it.'
+  reference_answer: The snapshot at 10 needs version 9, that at 20 needs 17, and new ones need 30. No one can see the
+    others.
+  difficulty: 3
+- key: write-skew-distinguish-1
+  concept: write-skew
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which cases are read skew, and which are write skew?
+  groups:
+    Read skew:
+    - A report counts 100 dollars twice during a transfer
+    - A backup has an order's new items and its old total
+    Write skew:
+    - Both guards read "two on duty" and both leave
+    - Two payments from two accounts break a joint limit
+  replies:
+  - piece: A report counts 100 dollars twice during a transfer
+    note: The accounts are right. Only the report is wrong.
+  - piece: A backup has an order's new items and its old total
+    note: The database is right. The copy mixes two moments.
+  - piece: Both guards read "two on duty" and both leave
+    note: The rule is now broken in the data.
+  - piece: Two payments from two accounts break a joint limit
+    note: Each was allowed on what it read. Together they are not.
+  reference_answer: Read skew is a wrong view of data that is fine. Write skew leaves the data itself breaking a rule.
+  difficulty: 3
+- key: write-skew-transfer-1
+  concept: write-skew
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A team's budget is 1,000 dollars, and 700 are spent. Two transactions run under snapshot isolation and overlap.
+    Each adds up the expense rows, sees room for 200, and inserts its own row of 200. What is the total spent afterwards?
+  answer: 1100
+  tolerance: 0
+  unit: dollars
+  reference_answer: Both saw 700, and the two new rows do not collide. 700 + 200 + 200 = 1,100, which is over the budget.
+  difficulty: 3
+- key: enforcing-shared-rules-distinguish-1
+  concept: enforcing-shared-rules
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A new colleague writes a script that inserts bookings. It takes no locks and sets no isolation level. Which
+    protection still stops it from booking a room twice for a night?
+  options:
+  - text: '`UNIQUE (room, night)` on the bookings'
+    correct: true
+  - text: The app locks the room's row before booking
+    note: The script never asks for that lock.
+  - text: The app books at the level serializable
+    note: The script runs at a weaker level and is not tracked in the same way.
+  reference_answer: A declared constraint is checked for every writer. A lock or an isolation level helps only the programs
+    that use it.
+  difficulty: 3
+- key: enforcing-shared-rules-transfer-1
+  concept: enforcing-shared-rules
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: An album may have many photos but at most one cover (`is_cover = 1`). Other albums have covers of their own.
+    The database must refuse a second cover. Find the wrong line and fix it.
+  code: true
+  lines:
+  - CREATE UNIQUE INDEX one_cover
+  - ON photos (album, id)
+  - WHERE is_cover = 1;
+  wrong: 1
+  fix: ON photos (album)
+  decoys:
+  - ON photos (is_cover)
+  - ON photos (id, is_cover)
+  replies:
+  - piece: ON photos (is_cover)
+    note: Then only one album in the whole table can have a cover.
+  - piece: ON photos (id, is_cover)
+    note: Each photo has its own `id`, so two covers in one album both pass.
+  reference_answer: A unique index over only the cover rows allows one such row per album and leaves ordinary photos alone.
+  difficulty: 3
 ---
 
 ## A photo of the data {#snapshot-isolation}

@@ -859,6 +859,124 @@ exercises:
   reference_answer: 'The receiver asks two different questions: "Have I seen this request?" and "Has somebody newer
     been here?"'
   difficulty: 3
+- key: leases-and-locks-distinguish-1
+  concept: leases-and-locks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A worker holds a lease of 30 seconds. The storage that it writes to checks nothing. What does the lease
+    give by itself, and what does it not give?
+  groups:
+    The lease gives this:
+    - The task becomes free after a crash
+    - Usually only one worker is at work
+    It does not:
+    - A paused holder can write no more
+    - The service learns why W1 is silent
+  replies:
+  - piece: The task becomes free after a crash
+    note: The end time passes and another worker can ask.
+  - piece: Usually only one worker is at work
+    note: While renewals arrive, nobody else gets the lease.
+  - piece: A paused holder can write no more
+    note: The holder may wake up and write. Nothing stands in its way.
+  - piece: The service learns why W1 is silent
+    note: It only sees that no renewal came.
+  reference_answer: A lease frees a task after a crash. It does not tell anybody why the holder is silent, and it
+    does not stop a late write.
+  difficulty: 3
+- key: leases-and-locks-transfer-1
+  concept: leases-and-locks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A nightly job uses a lease of 60 seconds. Worker X gets it at second 0, renews it at seconds 20 and 40,
+    and crashes at second 50. Worker Y asks for it at seconds 0, 15, 30, 45 and so on, every 15 seconds. At which
+    second does Y get the lease?
+  answer: 105
+  tolerance: 0
+  reference_answer: The last renewal at second 40 holds until second 100. The first request of Y after that is at
+    second 105.
+  difficulty: 3
+- key: process-pauses-distinguish-1
+  concept: process-pauses
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Worker W1 holds a lease and falls silent. Which of these can happen if W1 was paused, but not if its process
+    had crashed?
+  options:
+  - text: The lease of W1 runs out without a renewal
+    note: This happens after a crash as well.
+  - text: A monitor hears no heartbeat from W1 any more
+    note: Silence follows from both.
+  - text: W1 writes later on the strength of an old check
+    correct: true
+  reference_answer: A crashed process does nothing more. A paused one goes on where it was, with what it knew before.
+  difficulty: 3
+- key: process-pauses-transfer-1
+  concept: process-pauses
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A dosing device may pump only while its lease is valid. It checks that at least 3 seconds are left and
+    then pumps for 2 seconds. A check finds 5 seconds left. Right after it, the program is paused for 9 seconds.
+    How many seconds after the end of the lease does the pump stop?
+  answer: 6
+  tolerance: 0
+  unit: seconds
+  reference_answer: 'The pause ends 4 seconds after the lease did. Only then does the pump start, and it runs its
+    full 2 seconds: 4 + 2 = 6.'
+  difficulty: 3
+- key: fencing-tokens-distinguish-1
+  concept: fencing-tokens
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A storage must refuse writes from a holder that has been replaced. Which number, sent along with each
+    write, can do this job?
+  options:
+  - text: The fixed ID of the worker that sends the write
+    note: IDs do not rise with each new lease. A new holder may have a lower one.
+  - text: A counter that the lock service raises per lease
+    correct: true
+  - text: The time on the clock of the worker as it writes
+    note: A stale worker that wakes up writes with a later time than its successor did.
+  - text: How often this worker has renewed its own lease
+    note: Each worker counts by itself, so the counts of two holders cannot be compared.
+  reference_answer: A fencing token must grow with every new holder, so that the storage can tell old from new.
+  difficulty: 3
+- key: fencing-tokens-transfer-1
+  concept: fencing-tokens
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A table holds the live config and its token, now 33. A new leader with token 34 writes twice, and both
+    writes must work. Writes with a token below the stored one must fail. Fix the wrong line.
+  code: true
+  lines:
+  - UPDATE config
+  - SET value = 'v2', token = 34
+  - WHERE id = 1 AND token = 34;
+  wrong: 2
+  fix: WHERE id = 1 AND token <= 34;
+  decoys:
+  - WHERE id = 1 AND token < 34;
+  - WHERE id = 1 AND token >= 34;
+  replies:
+  - piece: WHERE id = 1 AND token < 34;
+    note: The first write works, but the second finds 34 stored and changes nothing.
+  - piece: WHERE id = 1 AND token >= 34;
+    note: The stored token is 33, so even the first write changes nothing.
+  reference_answer: '`token <= 34` lets the holder of token 34 write as often as it likes, and shuts out everybody
+    with a lower token once 34 is stored.'
+  difficulty: 3
 ---
 
 ## A booking with an end {#leases-and-locks}

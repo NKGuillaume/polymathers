@@ -212,6 +212,91 @@ exercises:
   reference_answer: 200 round trips take 100 ms, and one takes 0.5 ms. The other two options still make one call
     for each id.
   difficulty: 2
+- key: monthly-to-per-second-distinguish-1
+  concept: monthly-to-per-second
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A service gets 500 million requests a month. Its busiest hour is 3 times the average. Use 2.5 million seconds
+    for a month.
+  text: |-
+    Average: {{200}} requests a second
+    Peak: {{600}} requests a second
+  decoys:
+  - '67'
+  - 5,787
+  - '500'
+  replies:
+  - piece: '67'
+    note: This divides the average by 3. A peak lies above the average.
+  - piece: 5,787
+    note: This divides the monthly total by the seconds of one day.
+  - piece: '500'
+    note: This divides by 1 million seconds. A month has about 2.5 million.
+  reference_answer: 500 divided by 2.5 is 200 on average. The peak is 3 times that. Servers are chosen for the peak.
+  difficulty: 3
+- key: monthly-to-per-second-transfer-1
+  concept: monthly-to-per-second
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A toll bridge records 8 cars a second on average, day and night. Each record takes 100 bytes. About how
+    many GB is that in a month? Use 2.5 million seconds, and 1 GB is a billion bytes.
+  answer: 2
+  tolerance: 0
+  unit: GB
+  reference_answer: 8 x 2.5 million = 20 million records a month. At 100 bytes each, that is 2 billion bytes.
+  difficulty: 3
+- key: latency-sums-distinguish-1
+  concept: latency-sums
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A page calls A (30 ms) and B (50 ms). Then it calls C (20 ms), which needs both answers.
+  text: |-
+    A and B at once, then C: {{70}} ms
+    A, B and C in a row: {{100}} ms
+  decoys:
+  - '50'
+  - '80'
+  - '20'
+  replies:
+  - piece: '50'
+    note: This is only the wait for A and B. C still has to run.
+  - piece: '80'
+    note: This is A and B in a row, without C.
+  - piece: '20'
+    note: This is C alone. It cannot start before A and B have answered.
+  reference_answer: 'A and B run at once, so only the slower counts: 50 + 20 = 70. In a row, all three add up to 100.'
+  difficulty: 3
+- key: latency-sums-transfer-1
+  concept: latency-sums
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: 'A meal delivery goes through four steps in a row: order check 2 min, cooking 25 min, packing 3 min, driving
+    12 min. You may halve one step. Order them from the most time saved to the least.'
+  items:
+  - Halve the cooking
+  - Halve the driving
+  - Halve the packing
+  - Halve the order check
+  replies:
+  - piece: Halve the driving
+    before: Halve the cooking
+    note: Half of 12 is 6 minutes, and half of 25 is 12.5.
+  - piece: Halve the packing
+    before: Halve the driving
+    note: Half of 3 is 1.5 minutes, and half of 12 is 6.
+  - piece: Halve the order check
+    before: Halve the packing
+    note: Half of 2 is 1 minute, and half of 3 is 1.5.
+  reference_answer: Halving saves 12.5, 6, 1.5 and 1 minutes. Work on the largest part first.
+  difficulty: 3
 ---
 
 ## Two and a half million seconds {#monthly-to-per-second}

@@ -227,6 +227,99 @@ exercises:
   - '    count -= 1'
   reference_answer: Whoever changes the fact must change its copy too.
   difficulty: 3
+- key: sql-or-nosql-distinguish-1
+  concept: sql-or-nosql
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Wide-column and column-oriented storage sound alike. Which one is each job made for?
+  groups:
+    Wide-column:
+    - Take in a million meter readings a second
+    - Fetch today's readings of one meter
+    Column-oriented:
+    - Average one column over all rows
+    - Add up the price of every sale ever made
+  replies:
+  - piece: Take in a million meter readings a second
+    note: Very many writes, spread by key.
+  - piece: Fetch today's readings of one meter
+    note: One key, with its rows sorted by time.
+  - piece: Average one column over all rows
+    note: Only that column has to be read.
+  - piece: Add up the price of every sale ever made
+    note: A report over one column of everything.
+  reference_answer: Wide-column stores group rows under a key for heavy writes and known lookups. Column-oriented
+    storage keeps one column together, for reports.
+  difficulty: 3
+- key: sql-or-nosql-transfer-1
+  concept: sql-or-nosql
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: A city bike service is designed. Which store fits each need best?
+  groups:
+    Relational:
+    - Save a ride and its payment together
+    - Answer new, unplanned reports with joins
+    Wide-column:
+    - Billions of positions, read per bike per day
+    Graph:
+    - Find all stations linked by any chain of paths
+  replies:
+  - piece: Save a ride and its payment together
+    note: A transaction keeps the two in step.
+  - piece: Answer new, unplanned reports with joins
+    note: A relational database can join in new ways.
+  - piece: Billions of positions, read per bike per day
+    note: Very many writes, grouped by bike and sorted by time.
+  - piece: Find all stations linked by any chain of paths
+    note: This follows links to any depth.
+  reference_answer: 'Choose by the question: changes that belong together, one huge sorted series per key, or links
+    followed to any depth.'
+  difficulty: 3
+- key: federation-and-denormalisation-distinguish-1
+  concept: federation-and-denormalisation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Federation or partitioning?
+  groups:
+    Federation:
+    - Users in one database, invoices in another
+    - The chat gets a database server of its own
+    Partitioning:
+    - Users A to M here, users N to Z there
+    - Even order numbers here, odd ones there
+  replies:
+  - piece: Users in one database, invoices in another
+    note: Two subjects, two databases.
+  - piece: The chat gets a database server of its own
+    note: One whole subject moves away.
+  - piece: Users A to M here, users N to Z there
+    note: The same kind of row is split.
+  - piece: Even order numbers here, odd ones there
+    note: One table's rows are shared between two places.
+  reference_answer: Federation gives each subject its own database. Partitioning splits the rows of one table.
+  difficulty: 3
+- key: federation-and-denormalisation-transfer-1
+  concept: federation-and-denormalisation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A recipe page shows an average rating. Computing it takes 40 ms, and reading a stored one takes 2 ms.
+    Storing it makes each new rating cost 25 ms instead of 5 ms. In a minute there are 300 page views and 50 ratings.
+    How much database work is saved?
+  answer: 10400
+  tolerance: 0
+  unit: ms per minute
+  reference_answer: 'Without the copy: 300 x 40 + 50 x 5 = 12,250 ms. With it: 300 x 2 + 50 x 25 = 1,850 ms. The
+    difference is 10,400 ms.'
+  difficulty: 3
 ---
 
 ## What you will ask it {#sql-or-nosql}

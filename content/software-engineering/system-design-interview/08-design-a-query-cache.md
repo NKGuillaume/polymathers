@@ -223,6 +223,86 @@ exercises:
   - '    return ring[min(i, 2)]'
   reference_answer: For position 93, `i` is 3, which is past the end. The remainder leads back to the first server.
   difficulty: 3
+- key: working-set-size-distinguish-1
+  concept: working-set-size
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A shop has 2 million product pages of 4,000 bytes each. 50,000 of them get 90% of all views. 1 GB is a billion
+    bytes.
+  text: |-
+    All the data: {{8}} GB
+    The working set: {{0.2}} GB
+  decoys:
+  - '7.2'
+  - '0.18'
+  replies:
+  - piece: '7.2'
+    note: 90% is a share of the views, not of the data.
+  - piece: '0.18'
+    note: All 50,000 pages are kept whole. The 90% is the hit rate that they give.
+  reference_answer: 'All pages: 2 million x 4,000 bytes = 8 GB. The working set: 50,000 x 4,000 bytes = 0.2 GB.'
+  difficulty: 3
+- key: working-set-size-transfer-1
+  concept: working-set-size
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A school keeps its most watched lesson videos on a server in the building: 3,000 videos of 250 MB each,
+    plus 10% extra space for bookkeeping. How many GB is that? 1 GB is 1,000 MB.'
+  answer: 825
+  tolerance: 0
+  unit: GB
+  reference_answer: 3,000 x 250 MB = 750 GB, and 10% more is 825 GB. Only the popular videos are counted.
+  difficulty: 3
+- key: consistent-hashing-distinguish-1
+  concept: consistent-hashing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Cache keys can be placed with `hash(key) % N` or with consistent hashing on a ring with one position per
+    server. Which does each line describe?
+  groups:
+    Remainder % N:
+    - A tenth server moves about 9 keys in 10
+    - One lost server reshuffles the healthy ones
+    - The owner comes from dividing by N
+    Ring:
+    - A tenth server takes about 1 key in 10
+    - A lost server's keys go to the next one
+    - Only one neighbour gives keys to a new server
+  replies:
+  - piece: A tenth server moves about 9 keys in 10
+    note: The divisor changes from 9 to 10, so most remainders change.
+  - piece: One lost server reshuffles the healthy ones
+    note: A smaller N gives new remainders to most keys.
+  - piece: The owner comes from dividing by N
+    note: N is part of the formula.
+  - piece: A tenth server takes about 1 key in 10
+    note: On average it takes its own share and no more.
+  - piece: A lost server's keys go to the next one
+    note: The next server on the ring takes them over.
+  - piece: Only one neighbour gives keys to a new server
+    note: With one position per server, the new one splits one arc.
+  reference_answer: With the remainder, a new N changes the owner of most keys. On a ring, only the keys next to the
+    change move.
+  difficulty: 3
+- key: consistent-hashing-transfer-1
+  concept: consistent-hashing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A round path has marks 0 to 59, with guards at 5, 25 and 45. Each mark belongs to the first guard at or
+    after it, going round after 59. A new guard stands at 55. How many marks does the guard at 5 give up?
+  answer: 10
+  tolerance: 0
+  unit: marks
+  reference_answer: The guard at 5 had marks 46 to 59 and 0 to 5. The new guard takes 46 to 55, which is 10 marks.
+  difficulty: 3
 ---
 
 ## How large it must be {#working-set-size}
