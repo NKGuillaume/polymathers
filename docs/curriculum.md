@@ -137,6 +137,29 @@ The order matters: learners should see how instructions are stored before tracin
 
 **Source boundary:** the owner’s topic list and the existing lessons are the planning sources for this draft. The book is still needed to verify the chapter-level scope before authoring. Use original examples and wording; do not copy the book.
 
+## The Art of Computer Programming extension for issue #43
+
+**Draft coverage audit for owner review.** The issue's earlier seven-topic coverage count missed material that is already live. Do not restore shelved lessons wholesale or repeat these topics:
+
+| Owner topics | Current home | Scope already taught |
+|---|---|---|
+| 5, 7, 8, 9: growth and searching | `programming-foundations/searching-and-growth.md` | Linear and binary search, why binary search needs sorted data, and growth comparisons |
+| 11, 12: divide and conquer and comparing sorts | `data-structures-and-algorithms/05-sorting-and-exploring.md` | Merge sort, quicksort trade-offs, the comparison-sort lower bound, and counting/radix sort |
+| 13: subsets | `data-structures-and-algorithms/07-a-stencil-for-bits.md` | Bit masks and enumerating subsets |
+| 14, 15: permutations and exploring choices | `data-structures-and-algorithms/08-every-possibility.md` | Permutation generation and backtracking |
+
+That leaves topics 1-4, 6, 10 and 16 as candidates for deeper treatment, plus the issue's separate gap about random numbers. Keep the limit of comparison sorting and subsets out of the new scope; both are already taught. Issue #34's fair-shuffle overlap remains a reason to link shared material rather than author a second version.
+
+| Proposed lesson | Owner topics | Focus and boundary |
+|---|---|---|
+| Trace an algorithm's promise | 1-3 | Follow the changing state, name what must stay true, and explain why progress reaches a stopping condition |
+| Count the work in different cases | 4, 6 | Count basic operations and distinguish best, worst, and average cases; build on the existing growth lesson instead of reteaching Big O |
+| Insertion sort, step by step | 10 | Trace how input order changes comparisons and moves; compare with the existing merge-sort lesson |
+| Make random numbers repeatable | Additional gap | Explain a seed and a simple deterministic generator, with a clear note that repeatability is not proof of statistical quality; coordinate any shuffle example with issue #34 |
+| Choose with evidence | 16 | Build on the existing growth, greedy, and dynamic-programming lessons to justify a choice by correctness, input shape, time, and memory; make this a synthesis lesson, not another introduction to sorting or search |
+
+This is a smaller, provisional plan, not approval to author or publish lessons. Before authoring, check the relevant book chapters and record which chapters each lesson teaches, mentions, or leaves out. Use original wording and examples. The existing shelved lessons on comparison-sort limits, subsets, permutations, and backtracking are not gaps to restore.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
