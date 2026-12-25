@@ -230,6 +230,86 @@ exercises:
   reference_answer: As it was, each addition had to wait for the one before. Now there are two chains, and all the
     values are still counted once.
   difficulty: 2
+- key: symbol-linking-distinguish-1
+  concept: symbol-linking
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Who reports the mistake in this C program?
+  groups:
+    Compiler:
+    - A closing bracket is missing
+    - A variable is used but never declared
+    Linker:
+    - '`ping` is declared and called, never defined'
+    - Two files define `int total = 0;`
+  replies:
+  - piece: A closing bracket is missing
+    note: The file alone is not valid C.
+  - piece: A variable is used but never declared
+    note: While reading the file, the compiler does not know what the name is.
+  - piece: '`ping` is declared and called, never defined'
+    note: The declaration satisfies the compiler. No file supplies the function.
+  - piece: Two files define `int total = 0;`
+    note: Each file is fine alone. The clash appears when they are joined.
+  reference_answer: The compiler checks one file at a time. What only shows when the files are put together is left
+    to the linker.
+  difficulty: 3
+- key: symbol-linking-transfer-1
+  concept: symbol-linking
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Two teammates each write a helper `clamp` in their own C file. Each is used only in its own file, and
+    they differ. The build says "multiple definition of `clamp`". What is the best repair?
+  options:
+  - text: Put `static` before both helpers
+    correct: true
+  - text: Put `extern` before both helpers
+    note: Both still define a name that the whole program sees.
+  - text: Move one body into a shared header
+    note: Each file that includes it gets one more public definition.
+  - text: Compile the two files one at a time
+    note: They already are. The clash is found when they are linked.
+  reference_answer: '`static` keeps a function''s name private to its file, so the linker sees no clash.'
+  difficulty: 3
+- key: instruction-pipelining-distinguish-1
+  concept: instruction-pipelining
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A pipeline has 5 stages of 2 ns each, with no hold-ups. Fill the gaps.
+  text: |-
+    One instruction takes {{10}} ns from start to end.
+    Once full, one finishes every {{2}} ns.
+    That is {{500}} million per second.
+  decoys:
+  - '5'
+  - '100'
+  replies:
+  - piece: '5'
+    note: 5 is the number of stages. Each of them takes 2 ns.
+  - piece: '100'
+    note: 100 million would mean one every 10 ns, as if each waited for the one before to leave.
+  reference_answer: Latency is the whole way of one instruction. Throughput depends on how often one comes out of
+    the end.
+  difficulty: 3
+- key: instruction-pipelining-transfer-1
+  concept: instruction-pipelining
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A spam filter's loop checks 1000 messages. A round takes 4 cycles. The processor guesses the branch wrong
+    in 10% of rounds, and each wrong guess adds 15 cycles. How many cycles does the loop take?
+  answer: 5500
+  tolerance: 0
+  unit: cycles
+  reference_answer: $1000 \times 4 = 4000$, plus 100 wrong guesses at 15 cycles each, which is 1500.
+  difficulty: 3
 ---
 
 ## The missing page {#symbol-linking}

@@ -213,6 +213,107 @@ exercises:
   - for (int i = 0; i <= 6; i++)
   reference_answer: Five places have the numbers 0 to 4. There is no marks[5].
   difficulty: 2
+- key: registers-and-stack-frames-distinguish-1
+  concept: registers-and-stack-frames
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: '`main` calls `square(6)` on x86-64. One statement is wrong. Fix it.'
+  lines:
+  - '`main` calls `square` with 6.'
+  - '`call` stores where `main` goes on.'
+  - '`square` leaves 36 as its return address.'
+  - '`ret` jumps back into `main`.'
+  wrong: 2
+  fix: '`square` leaves 36 in `eax` as its result.'
+  decoys:
+  - '`square` stores 36 over its return address.'
+  - '`square` leaves 36 as the place to jump to.'
+  replies:
+  - piece: '`square` stores 36 over its return address.'
+    note: Then `ret` would jump to address 36 and not back into `main`.
+  - piece: '`square` leaves 36 as the place to jump to.'
+    note: The place to jump to is in `main`. 36 is the answer, not a place.
+  reference_answer: The return address says where to go on. The return value is the result, and comes back in a
+    register.
+  difficulty: 3
+- key: registers-and-stack-frames-transfer-1
+  concept: registers-and-stack-frames
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: '`main` has `x` only in register `ecx`, and needs it after calling `scale`, which is free to overwrite
+    `ecx`. Put the events in order. Two are not needed.'
+  items:
+  - '`main` stores `x` in its own frame'
+  - '`call` starts `scale`'
+  - '`scale` overwrites `ecx`'
+  - '`ret` goes back to `main`'
+  - '`main` loads `x` from its frame'
+  decoys:
+  - '`main` reads `x` straight from `ecx`'
+  - '`scale` keeps `x` in its own frame'
+  replies:
+  - piece: '`main` reads `x` straight from `ecx`'
+    note: '`scale` has written over that register.'
+  - piece: '`scale` keeps `x` in its own frame'
+    note: '`scale` was not given `x`, and its frame is gone after `ret`.'
+  reference_answer: A register is shared by everyone. What must survive a call is put in the caller's own frame
+    first.
+  difficulty: 3
+- key: buffer-overflows-distinguish-1
+  concept: buffer-overflows
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each happens in a C program with an 8 MB stack. Is it a buffer overflow or a stack overflow?
+  groups:
+    Buffer overflow:
+    - '`strcpy` puts 40 letters in `char a[8]`'
+    - A loop writes `a[10]` in `int a[10]`
+    Stack overflow:
+    - A recursion has no base case
+    - A local array of 100 million numbers
+  replies:
+  - piece: '`strcpy` puts 40 letters in `char a[8]`'
+    note: The array is too small for what is written into it.
+  - piece: A loop writes `a[10]` in `int a[10]`
+    note: The last place is `a[9]`, so this write is outside the array.
+  - piece: A recursion has no base case
+    note: Frame after frame is added until the stack is full.
+  - piece: A local array of 100 million numbers
+    note: One frame alone is larger than the whole stack.
+  reference_answer: A buffer overflow writes outside one array. A stack overflow uses up the whole space for frames.
+  difficulty: 3
+- key: buffer-overflows-transfer-1
+  concept: buffer-overflows
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A door lock receives a code by radio. `memcpy` copies `n` raw bytes, and all 16 places may be used. A
+    long message can still overflow `pin`. Fix the line.
+  code: true
+  lines:
+  - char pin[16];
+  - size_t n = packet_length(p);
+  - if (n > 64) return;
+  - memcpy(pin, packet_data(p), n);
+  wrong: 2
+  fix: if (n > sizeof pin) return;
+  decoys:
+  - if (n > 17) return;
+  - if (n < sizeof pin) return;
+  replies:
+  - piece: if (n > 17) return;
+    note: 17 bytes would still get through, one more than fits.
+  - piece: if (n < sizeof pin) return;
+    note: 'This turns the test round: short codes are refused, and long ones get through.'
+  reference_answer: The limit of the check has to be the size of the array that is written to.
+  difficulty: 3
 ---
 
 ## A small desk and a pile of trays {#registers-and-stack-frames}

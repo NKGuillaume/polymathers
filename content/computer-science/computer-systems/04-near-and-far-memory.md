@@ -223,6 +223,112 @@ exercises:
   - The second read of line 0 is not allowed.
   reference_answer: 'These are conflict misses: three places are empty, and the two lines still fight for one.'
   difficulty: 2
+- key: memory-locality-distinguish-1
+  concept: memory-locality
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is each change faster mainly because it does fewer steps, or because the data is nearer?
+  groups:
+    Fewer steps:
+    - Use binary search, not a full scan
+    - Look names up in a hash table, not a list
+    - Stop the search at the first match
+    Nearer data:
+    - Loop row by row, not column by column
+    - Sum an array copy of a list, many times
+  replies:
+  - piece: Loop row by row, not column by column
+    note: The same items are added, but neighbour after neighbour.
+  - piece: Sum an array copy of a list, many times
+    note: Each sum still visits every item, now side by side.
+  - piece: Use binary search, not a full scan
+    note: It looks at far fewer items, even though it jumps about.
+  - piece: Look names up in a hash table, not a list
+    note: It goes almost straight to the name.
+  - piece: Stop the search at the first match
+    note: The items after the match are never looked at.
+  reference_answer: Locality keeps the work and shortens the waiting. A better algorithm removes work, whatever
+    the memory does.
+  difficulty: 3
+- key: memory-locality-transfer-1
+  concept: memory-locality
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A sensor log is far too big for any cache. A script reads it all to find the highest value, again for
+    the lowest, and again for the total. What uses locality better?
+  options:
+  - text: One pass that does all three jobs
+    correct: true
+  - text: The same three passes, total first
+    note: Whichever goes first, the log is still fetched three times.
+  - text: Three passes, each one run backwards
+    note: The neighbours are still read in turn, three times over.
+  - text: Three passes over three copies of it
+    note: That is more data to fetch, and no value is used again sooner.
+  reference_answer: Each reading is fetched once and used three times straight away. That is temporal locality.
+  difficulty: 3
+- key: cache-lines-distinguish-1
+  concept: cache-lines
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What kind of miss is it? Nothing is fetched ahead.
+  groups:
+    Cold:
+    - The first ever read of a file's buffer
+    - A new array's first line is read
+    Capacity:
+    - A second pass over 1 MB, with a 32 KB cache
+    - A filter reads 100 MB again from the start
+    Conflict:
+    - Two lines evict each other; the other sets are empty
+    - Rows exactly 4 KB apart fight over one set
+  replies:
+  - piece: The first ever read of a file's buffer
+    note: It was never in the cache, so no cache size helps.
+  - piece: A new array's first line is read
+    note: A first use always misses.
+  - piece: A second pass over 1 MB, with a 32 KB cache
+    note: The data in use is far larger than the cache.
+  - piece: A filter reads 100 MB again from the start
+    note: By the time it starts again, the start is long gone.
+  - piece: Two lines evict each other; the other sets are empty
+    note: There is room, but these two lines may not use it.
+  - piece: Rows exactly 4 KB apart fight over one set
+    note: Their addresses pick the same set.
+  reference_answer: 'Cold: never loaded before. Capacity: more data in use than the cache holds. Conflict: room
+    elsewhere, but not in the set that is needed.'
+  difficulty: 3
+- key: cache-lines-transfer-1
+  concept: cache-lines
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A game has 1000 players. Each record is 128 bytes and holds a 4-byte score. A loop adds up the scores.
+    A line is 64 bytes, arrays start on a line, the cache starts empty, and nothing is fetched ahead.
+  text: |-
+    Reading the scores from the records costs {{1000}} misses.
+    From an array of scores only, it costs {{63}} misses.
+  decoys:
+  - '2000'
+  - '62'
+  - '16'
+  replies:
+  - piece: '2000'
+    note: Each record covers two lines, but the loop touches only the one with the score.
+  - piece: '62'
+    note: 62 lines hold 992 scores. The last 8 need one more line.
+  - piece: '16'
+    note: 16 is how many scores fit in a line, not how many lines are needed.
+  reference_answer: With whole records, each score sits in a line of its own. Alone, 16 scores share a line, and
+    1000 of them need 63 lines.
+  difficulty: 3
 ---
 
 ## Salt beside the stove {#memory-locality}

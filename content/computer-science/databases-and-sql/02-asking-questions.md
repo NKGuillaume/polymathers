@@ -225,6 +225,115 @@ exercises:
   - WHERE city <> 'Oslo' AND city IS NULL
   reference_answer: For Dev, the comparison is unknown, so the row is dropped. It has to be asked for with `IS NULL`.
   difficulty: 3
+- key: select-and-where-distinguish-1
+  concept: select-and-where
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A table `films` has columns for title, year and length. Which part of the query does each wish change?
+  groups:
+    SELECT:
+    - Show only the titles
+    - Also show the length
+    WHERE:
+    - Leave out films made before 2000
+    - Only films under 90 minutes
+    ORDER BY:
+    - Newest film first
+  replies:
+  - piece: Show only the titles
+    note: This is about which columns appear.
+  - piece: Also show the length
+    note: One more column in the result. No row is added or removed.
+  - piece: Leave out films made before 2000
+    note: Some rows must go, so it needs a condition.
+  - piece: Only films under 90 minutes
+    note: A condition on each row. Nothing is said about columns or order.
+  - piece: Newest film first
+    note: All the same films, in another order.
+  reference_answer: '`SELECT` picks columns, `WHERE` picks rows, and `ORDER BY` only arranges them.'
+  difficulty: 3
+- key: select-and-where-transfer-1
+  concept: select-and-where
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A flat finder should list flats under 900 in York or Leeds. It also shows an expensive flat in York. Fix
+    the line.
+  code: true
+  lines:
+  - SELECT street, rent
+  - FROM flats
+  - WHERE city = 'York' OR city = 'Leeds' AND rent < 900
+  - ORDER BY rent;
+  wrong: 2
+  fix: WHERE (city = 'York' OR city = 'Leeds') AND rent < 900
+  decoys:
+  - WHERE city = 'York' OR (city = 'Leeds' AND rent < 900)
+  - WHERE city = 'York' AND city = 'Leeds' AND rent < 900
+  replies:
+  - piece: WHERE city = 'York' OR (city = 'Leeds' AND rent < 900)
+    note: These brackets only show what happens already. York still has no limit.
+  - piece: WHERE city = 'York' AND city = 'Leeds' AND rent < 900
+    note: No flat is in both cities, so the list is empty.
+  reference_answer: '`AND` binds first, so the rent limit counted only for Leeds. Brackets make it count for both
+    cities.'
+  difficulty: 3
+- key: null-values-distinguish-1
+  concept: null-values
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop's table has number columns. What should be stored?
+  groups:
+    'NULL':
+    - Nobody has counted the stock yet
+    - The price is not decided yet
+    '0':
+    - The shelf was counted and is empty
+    - The sample is given away free
+  replies:
+  - piece: Nobody has counted the stock yet
+    note: There may be any number of items. 0 would claim that there are none.
+  - piece: The price is not decided yet
+    note: 0 would say that the item is free.
+  - piece: The shelf was counted and is empty
+    note: Someone looked, and the answer is none. That is knowledge.
+  - piece: The sample is given away free
+    note: The price is known. It is nothing.
+  reference_answer: 0 is a known amount. NULL says that the amount is not known.
+  difficulty: 3
+- key: null-values-transfer-1
+  concept: null-values
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A contacts app shows each person's nickname, or the real name if there is no nickname. Fill the gaps so
+    that it shows Bo, then Anna.
+  code: true
+  text: |-
+    CREATE TABLE people (name TEXT, nickname TEXT);
+    INSERT INTO people VALUES
+    ('Robert', 'Bo'), ('Anna', NULL);
+    SELECT {{COALESCE}}({{nickname}}, {{name}})
+    FROM people;
+  decoys:
+  - COUNT
+  - 'NULL'
+  - IS
+  replies:
+  - piece: COUNT
+    note: '`COUNT` counts rows. It does not choose between two values, and takes only one.'
+  - piece: 'NULL'
+    note: '`NULL` is the missing value itself, not a tool for replacing it.'
+  - piece: IS
+    note: '`IS` belongs in a test such as `IS NULL`. It cannot pick a value here.'
+  reference_answer: '`COALESCE` returns its first value that is not NULL, so the preferred value goes first.'
+  difficulty: 3
 ---
 
 ## Choose cards, then fields {#select-and-where}
