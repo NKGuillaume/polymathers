@@ -29,3 +29,13 @@
   definition: A fact that always holds for the input can save your code a job, if you use it.
   prereqs:
   - input-output-contract
+- slug: telling-example
+  name: Telling examples
+  definition: A small input on which a likely mistake gives a different answer from the right one.
+  prereqs:
+  - input-output-contract
+- slug: edge-case-list
+  name: A list of edge cases
+  definition: A short list of inputs at the limit of what the contract allows, tried on every task.
+  prereqs:
+  - telling-example

@@ -1,4 +1,4 @@
-from itertools import combinations
+from itertools import combinations, groupby
 
 
 def scores(rng, least_different):
@@ -15,6 +15,14 @@ def second_when_equal_count_once(scores):
 
 def smallest_distance(houses):
     return min(abs(one - other) for one, other in combinations(houses, 2))
+
+
+def longest_run(word):
+    return max(len(list(run)) for _, run in groupby(word))
+
+
+def word(rng, shortest):
+    return ("".join(rng.choice("ab") for _ in range(rng.randint(shortest, 8))),)
 
 
 PROOF = {
@@ -49,5 +57,13 @@ PROOF = {
         "random": lambda rng: ([rng.randint(0, 9) for _ in range(rng.randint(0, 15))],),
         "says": [(([9, 0, 9],), "IndexError")],
         "claims": [(([9, 0, 9],), "IndexError"), (([9, 0, 9],), "IndexError")],
+    },
+    "edge-case-list-solve-4": {
+        "call": "longest_run",
+        "brute": longest_run,
+        "tests": [("abbb",), ("aba",), ("aab",), ("b",), ("aaaa",), ("abcd",), ("aabba",)],
+        "random": lambda rng: word(rng, 1),
+        "says": [(("abbb",), "2")],
+        "claims": [(("aba",), "2"), (("aab",), "1")],
     },
 }

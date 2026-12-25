@@ -68,3 +68,23 @@ promises-in-the-input:
   - [Only digits 0 to 9, a table that grows with the input]
   marks:
   - [0, 1]
+telling-example:
+  kind: compare
+  alt: 'Two examples for the longest run of equal letters. For aaab, the right answer is 3 and the code that counts the most common letter also says 3, so the mistake hides. For aabba, the right answer is 2 and the wrong code says 3, so the mistake shows. The second example is highlighted.'
+  caption: The wrong code counts the most common letter. Only the second word gives it away.
+  columns:
+  - {t: aaab, lines: ['Right answer: 3', 'Wrong code: 3', The mistake hides]}
+  - {t: aabba, lines: ['Right answer: 2', 'Wrong code: 3', The mistake shows], mark: true}
+edge-case-list:
+  kind: table
+  alt: 'Five edge cases for the longest run of equal letters. Empty: no letters, answer 0. One: b, answer 1. All equal: aaaa, answer 4. All different: abcd, answer 1. At the very end: abbb, answer 3, highlighted.'
+  caption: Five short words, worked out by hand. The last one catches code that never counts the last run.
+  head: [Case, Word, Answer]
+  rows:
+  - [Empty, no letters, '0']
+  - [One, b, '1']
+  - [All equal, aaaa, '4']
+  - [All different, abcd, '1']
+  - [At the very end, abbb, '3']
+  marks:
+  - [4, 1]
