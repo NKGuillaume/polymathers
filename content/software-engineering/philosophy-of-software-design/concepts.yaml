@@ -2,6 +2,8 @@
   name: Complexity in software
   definition: Anything in the structure of a system that makes it hard to understand or to change.
   prereqs: []
+  related:
+  - accidental-complexity
 - slug: strategic-programming
   name: Strategic programming
   definition: Spending a little time on good design all along, instead of taking the quickest way to working code
@@ -19,6 +21,8 @@
   definition: Each module keeps a design decision to itself, so that the decision can change without others noticing.
   prereqs:
   - deep-modules
+  related:
+  - service-boundaries
 - slug: general-purpose-interfaces
   name: Somewhat general interfaces
   definition: An interface shaped by the kind of task and not by one caller. It is often simpler than one made for

@@ -78,6 +78,26 @@ test("a new learner's Today starts the first lesson in one press, and the lesson
   }
 });
 
+test("a lesson opened before its pathway was started can be begun at the top of the page, without scrolling", async ({ page }) => {
+  const hal = await userId("hal");
+  await cleanupLearner(hal);
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await signIn(page, "hal");
+    await page.goto("/lesson/averages/read");
+    const start = page.getByRole("button", { name: "Start this lesson" });
+    await expect(start).toBeInViewport({ ratio: 1 });
+    await start.click();
+    await expect(page).toHaveURL(/\/lesson\/averages$/);
+    await expect(page.getByText(/^Idea 1 of \d+$/)).toBeVisible();
+    await page.goto("/lesson/averages/read");
+    await expect(page.getByRole("heading", { name: "Averages", level: 1 })).toBeVisible();
+    await expect(start).toHaveCount(0);
+  } finally {
+    await cleanupLearner(hal);
+  }
+});
+
 test("a lesson opened before its pathway was started can be begun from its full version", async ({ page }) => {
   const hal = await userId("hal");
   await cleanupLearner(hal);
@@ -89,6 +109,24 @@ test("a lesson opened before its pathway was started can be begun from its full 
     await page.getByRole("button", { name: "Do the lesson step by step" }).click();
     await expect(page).toHaveURL(/\/lesson\/averages$/);
     await expect(page.getByText(/^Idea 1 of \d+$/)).toBeVisible();
+  } finally {
+    await cleanupLearner(hal);
+  }
+});
+
+test("a finished pathway names the one that builds on it", async ({ page }) => {
+  const hal = await userId("hal");
+  await cleanupLearner(hal);
+  try {
+    const { data } = await learn().from("pathways").select("id, lessons(id)").eq("slug", "series-basics").single().throwOnError();
+    await learn().from("enrollments").insert({ user_id: hal, pathway_id: data!.id }).throwOnError();
+    await learn().from("lesson_progress").insert(data!.lessons.map((lesson) => ({ user_id: hal, lesson_id: lesson.id, completed_at: new Date().toISOString() }))).throwOnError();
+    await signIn(page, "hal");
+    await page.goto("/pathways/series-basics");
+    await expect(page.getByText("Every lesson done. Reviews keep it fresh.")).toBeVisible();
+    await expect(page.getByText("Its lessons build on 1 idea you learned here.")).toBeVisible();
+    await page.getByRole("link", { name: "Next: Worked Examples" }).click();
+    await expect(page).toHaveURL(/\/pathways\/worked-examples$/);
   } finally {
     await cleanupLearner(hal);
   }

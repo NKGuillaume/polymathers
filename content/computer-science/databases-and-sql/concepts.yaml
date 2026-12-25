@@ -68,6 +68,8 @@
   prereqs:
   - inner-joins
   - big-o
+  related:
+  - b-tree-indexes
 - slug: sql-injection
   name: SQL injection
   definition: An attack in which input from a user becomes part of the SQL. Placeholders prevent it, since they keep

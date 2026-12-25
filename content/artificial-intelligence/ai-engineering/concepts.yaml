@@ -38,6 +38,32 @@
   prereqs:
   - evaluating-open-answers
   - sampling-variation
+- slug: judge-bias-tests
+  name: Testing a judge for bias
+  definition: Changing one thing that should not count, such as length or order, and seeing whether the judge changes
+    its verdict.
+  prereqs:
+  - ai-as-judge
+- slug: score-or-compare
+  name: Score or compare
+  definition: Comparing two answers shows which one is better. Only a score against a rule shows whether an answer
+    is good enough.
+  prereqs:
+  - ai-as-judge
+- slug: judge-human-agreement
+  name: Checking a judge against people
+  definition: Comparing a judge with human marks, separately for the answers that people called wrong and those
+    they called right.
+  prereqs:
+  - ai-as-judge
+  - precision-recall
+- slug: comparable-scores
+  name: Keeping scores comparable
+  definition: Comparing only scores that come from the same judge, and marking the old answers again whenever the
+    judge changes.
+  prereqs:
+  - ai-as-judge
+  - own-evaluation-sets
 - slug: prompt-and-context-design
   name: Designing prompts and context
   definition: 'Choosing what the model reads: clear instructions, examples and only the facts that the task needs,
@@ -65,6 +91,8 @@
   prereqs:
   - retrieval-augmented-generation
   - precision-recall
+  related:
+  - vector-similarity-search
 - slug: tool-using-agents
   name: Agents and tools
   definition: 'A model in a loop: it asks for a tool, a program runs it, and the result helps the model to choose

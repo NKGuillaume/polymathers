@@ -152,6 +152,8 @@
   prereqs:
   - hash-tables
   - b-tree-indexes
+  related:
+  - full-text-search-index
 - slug: scatter-gather
   name: Scatter and gather
   definition: Sending one query to all partitions at once and merging the partial answers. The slowest partition sets

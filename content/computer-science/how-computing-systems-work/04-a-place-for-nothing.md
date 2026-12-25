@@ -457,7 +457,7 @@ The idea returns in the pathway **Databases and SQL**, where NULL marks a value 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-The pathway **Databases and SQL** goes on from here with rules that a table enforces and with NULL for missing values. In **Designing Data-Intensive Applications**, you meet values that old and new programs must both understand.
+The pathway [Databases and SQL](/pathways/databases-and-sql) goes on from here with rules that a table enforces and with NULL for missing values. In [Designing Data-Intensive Applications](/pathways/data-intensive-applications), you meet values that old and new programs must both understand.
 
 - [Enum guide](https://docs.python.org/3/howto/enum.html) in the Python documentation: types with a fixed list of values.
 - [Functional error handling](https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html) in the Scala 3 book: `Option`, with `Some` and `None`.

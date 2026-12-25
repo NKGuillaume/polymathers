@@ -12,9 +12,11 @@ export const REVIEW_MAX = 10;
 export type Assessment = { id: string; lesson_id: string | null; concepts: string[]; prior: Record<string, number>; started_at: string; finished_at: string | null; outcome: Outcome | null };
 export type Option = { key: string; text: string };
 export type Question = Item & { slug: string; prompt: string; options: Option[] | TaskData | null; unit: string | null };
-export type Turn = { answered: number; next: { question: Question; reason: Reason } | null; outcome: Outcome };
+export type Material = { prereqs: Record<string, string[]>; wanted: string[]; bank: Question[] };
+export type Turn = { answered: number; next: { question: Question; reason: Reason } | null; outcome: Outcome; material: Material };
 
 const COLS = "id, lesson_id, concepts, prior, started_at, finished_at, outcome";
+const QUESTION_COLS = "id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit";
 type Res<T> = { data: T; error: { message: string } | null };
 const ok = <T>(r: Res<T>, what: string): NonNullable<T> => {
   if (r.error || r.data === null) throw new Error(`${what} failed: ${r.error?.message ?? "no data"}`);
@@ -61,7 +63,7 @@ export async function start(admin: SupabaseClient, userId: string, lessonId: str
   return winner;
 }
 
-export async function turn(db: SupabaseClient, userId: string, a: Assessment): Promise<Turn> {
+async function findMaterial(db: SupabaseClient, userId: string, a: Assessment) {
   const learn = db.schema("learn");
   const [enrolled, prereqs, lesson] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", userId),
@@ -70,23 +72,44 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment): P
   ]);
   const at = lesson && ok(lesson, "lesson lookup");
   const wanted = [...new Set([...a.concepts, ...a.concepts.flatMap((c) => prereqs[c] ?? [])])];
-  const inPathways = learn
+  const joined = ok(enrolled, "enrolment lookup").map((e) => e.pathway_id);
+  const questions = learn
     .from("exercises")
-    .select("id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit, lessons!inner(pathway_id, position)")
+    .select(`${QUESTION_COLS}, lessons!inner(pathway_id, position)`)
     .eq("kind", "end_check")
     .eq("lessons.status", "published")
     .in("concept_id", wanted)
-    .in("lessons.pathway_id", ok(enrolled, "enrolment lookup").map((e) => e.pathway_id));
-  const rows = ok(await (at ? inPathways.eq("lessons.pathway_id", at.pathway_id).lte("lessons.position", at.position) : inPathways), "question lookup");
-  const bank: Question[] = rows.map((r) => ({
-    id: r.id, slug: r.slug, conceptId: r.concept_id, stage: (r.stage ?? "apply") as Stage, setting: r.setting, format: r.format, difficulty: r.difficulty ?? 2,
-    prompt: r.prompt, options: r.options, unit: r.unit,
-  }));
+    .in("lessons.pathway_id", joined);
+  const earlierElsewhere = async () => {
+    const earlier = wanted.filter((concept) => !a.concepts.includes(concept));
+    if (!at || !earlier.length) return [];
+    return ok(await learn
+      .from("exercises")
+      .select(`${QUESTION_COLS}, lessons!inner(pathway_id, lesson_progress!inner(completed_at))`)
+      .eq("kind", "end_check")
+      .eq("lessons.status", "published")
+      .in("concept_id", earlier)
+      .in("lessons.pathway_id", joined.filter((id) => id !== at.pathway_id))
+      .eq("lessons.lesson_progress.user_id", userId)
+      .not("lessons.lesson_progress.completed_at", "is", null), "earlier question lookup");
+  };
+  const loadBank = async (): Promise<Question[]> => {
+    const [here, elsewhere] = await Promise.all([at ? questions.eq("lessons.pathway_id", at.pathway_id).lte("lessons.position", at.position) : questions, earlierElsewhere()]);
+    return [...ok(here, "question lookup"), ...elsewhere].map((r) => ({
+      id: r.id, slug: r.slug, conceptId: r.concept_id, stage: (r.stage ?? "apply") as Stage, setting: r.setting, format: r.format, difficulty: r.difficulty ?? 2,
+      prompt: r.prompt, options: r.options, unit: r.unit,
+    }));
+  };
+  return { prereqs, wanted, loadBank };
+}
 
-  const tries = ok(await learn.from("attempts")
+export async function turn(db: SupabaseClient, userId: string, a: Assessment, known?: Material): Promise<Turn> {
+  const { prereqs, wanted, loadBank } = known ? { ...known, loadBank: async () => known.bank } : await findMaterial(db, userId, a);
+  const [bank, newestTries] = await Promise.all([loadBank(), db.schema("learn").from("attempts")
     .select("exercise_id, assessment_id, status, score, helped, created_at, exercises!inner(concept_id, stage, setting, kind, lessons!inner(status))")
     .eq("user_id", userId).eq("exercises.kind", "end_check").in("exercises.concept_id", wanted).eq("exercises.lessons.status", "published")
-    .order("created_at", { ascending: false }).order("id").limit(1000), "answer lookup").reverse();
+    .order("created_at", { ascending: false }).order("id").limit(1000)]);
+  const tries = ok(newestTries, "answer lookup").reverse();
   const past = tries.flatMap((t): Past[] => {
     const e = t.exercises as unknown as { concept_id: string; stage: Stage | null; setting: string | null };
     return t.assessment_id === a.id || t.status !== "graded" ? [] : [{ conceptId: e.concept_id, stage: e.stage ?? "apply", score: Number(t.score), meeting: t.assessment_id, setting: e.setting, helped: t.helped }];
@@ -105,7 +128,7 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment): P
     lastSeen,
   };
   const n = nextItem(input);
-  return { answered: input.answers.length, next: n && { question: n.item as Question, reason: n.reason }, outcome: outcome(input) };
+  return { answered: input.answers.length, next: n && { question: n.item as Question, reason: n.reason }, outcome: outcome(input), material: { prereqs, wanted, bank } };
 }
 
 export type Due = { concepts: string[]; dueCount: number; nextDue: string | null };

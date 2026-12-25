@@ -3,6 +3,7 @@
   definition: An integer type with n bits has a smallest and a largest value. A result outside this range does not
     fit, and that is overflow.
   prereqs:
+  - binary-place-value
   - types-and-expressions
 - slug: floating-point-rounding
   name: Floating-point rounding
@@ -15,6 +16,7 @@
   definition: Registers are the few storage places inside the processor. A stack frame is the piece of memory that
     one function call uses for what does not fit there, and for the way back.
   prereqs:
+  - machine-code-and-assembly
   - call-stack
   - fixed-width-integers
 - slug: buffer-overflows
@@ -62,6 +64,7 @@
   definition: Each process uses its own addresses. The hardware and the kernel translate them, page by page, to places
     in real memory.
   prereqs:
+  - memory-addressing
   - processes-and-signals
   - cache-lines
 - slug: heap-allocation

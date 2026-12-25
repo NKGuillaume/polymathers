@@ -478,6 +478,6 @@ The idea returns in the pathway **Computer Systems**, where numbers run out of b
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-The pathway **Code** goes on from here: it builds letters, logic and in the end a small computer from two states. **Computer Systems** shows what happens when a number needs more bits than it has.
+The pathway [Code](/pathways/code-hidden-language) goes on from here: it builds letters, logic and in the end a small computer from two states. [Computer Systems](/pathways/computer-systems) shows what happens when a number needs more bits than it has.
 
 - [Number bases and unsigned integers](https://diveintosystems.org/book/C4-Binary/bases.html), from the free online textbook Dive into Systems.

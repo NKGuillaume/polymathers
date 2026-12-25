@@ -97,6 +97,13 @@ describe("loadContent", () => {
     expect(problems()).toMatch(/01-sums\.md.*nope/);
   });
 
+  it("rejects a link to a pathway that does not exist", () => {
+    edit(LESSON, (s) => s.replace("Each term adds", "[Next](/pathways/worked-examples)\n\nEach term adds"));
+    expect(() => loadContent(tmp)).not.toThrow();
+    edit(LESSON, (s) => s.replace("/pathways/worked-examples", "/pathways/nope"));
+    expect(problems()).toMatch(/01-sums\.md.*unknown pathway "nope"/);
+  });
+
   it("rejects a duplicate lesson slug", () => {
     edit("math/series-basics/02-averages.md", (s) => s.replace("slug: averages", "slug: sums"));
     expect(problems()).toMatch(/02-averages\.md.*duplicate lesson slug/);

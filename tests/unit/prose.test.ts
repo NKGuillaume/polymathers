@@ -30,6 +30,10 @@ describe("Prose links", () => {
     for (const slug of ["unknown", "bare", "constructor", "Known", "known/../x"]) expect(linked(`[this](concept:${slug})`), slug).toBe('<div class="reading "><p>this</p></div>');
     expect(render("[this](concept:known)")).toBe('<div class="reading "><p>this</p></div>');
   });
+  it("links to a pathway inside the app, and to nothing else there", () => {
+    expect(linked("[this](/pathways/code-patterns)")).toContain('href="/pathways/code-patterns"');
+    for (const url of ["/pathways/", "/pathways/../you", "/pathways/a?x=1", "//pathways/a"]) expect(linked(`[this](${url})`), url).not.toContain("href");
+  });
   it("lets no other scheme through", () => {
     for (const url of ["javascript:alert(1)", "data:text/html,x", "concepts:known", "/today", "//evil.org"]) expect(linked(`[this](${url})`), url).not.toContain("href");
     expect(linked("![pic](concept:known)")).not.toContain("concept:");
