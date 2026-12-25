@@ -9,7 +9,7 @@ python scripts/authoring/tasks.py . draft.tasks.txt <subject> <pathway>  # hands
 
 Run both, in this order. `build.py` checks number answers and code output, the size of each question bank, sources and long dashes, and writes the pathway's own `concepts.yaml`. An idea is defined once, in the pathway that teaches it first. To teach it again elsewhere, leave out its `CONCEPT` line and use its short name in `SEC`: learners keep one shared progress on it. It overwrites that pathway's lessons, so edit the draft, not the output. Needs Python 3 and PyYAML.
 
-A pathway with code tasks can have a `proof.py` beside its lessons, as `code-patterns` does. This runs every task shown as code and tries the wrong answers too:
+A pathway with code tasks can have a `proofs` folder beside its lessons, as `code-patterns` does, with one file for each part. This runs every task shown as code and tries the wrong answers too. `npm run prove` does it for `code-patterns`, and CI runs that on every pull request:
 
 ```bash
 python scripts/authoring/prove.py . <subject> <pathway>
