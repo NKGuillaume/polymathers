@@ -207,6 +207,95 @@ exercises:
   - 3  JUMPNZ 3
   reference_answer: A jump to 2 stores the same value for ever, without subtracting again.
   difficulty: 2
+- key: memory-addressing-distinguish-1
+  concept: memory-addressing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A memory has 8 address lines and 16 data lines. Fill the gaps.
+  text: |-
+    Number of cells: {{256}}
+    Bits in each cell: {{16}}
+    Bytes in the whole memory: {{512}}
+  decoys:
+  - "8"
+  - "128"
+  - "65536"
+  replies:
+  - piece: "8"
+    note: 8 counts the address lines. Together they can name far more than 8 cells.
+  - piece: "128"
+    note: This is $8 \times 16$. Each address line doubles the number of cells.
+  - piece: "65536"
+    note: This is $2^{16}$. The 16 lines carry data and do not choose cells.
+  reference_answer: $2^8 = 256$ cells of 16 bits, which is 2 bytes each.
+  difficulty: 3
+- key: memory-addressing-transfer-1
+  concept: memory-addressing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A badge has a display of 32 by 16 dots. Each dot is one memory cell with its own address. What is the
+    smallest number of address lines?
+  answer: 9
+  tolerance: 0
+  unit: lines
+  reference_answer: There are $32 \times 16 = 512$ dots, and $2^9 = 512$.
+  difficulty: 3
+- key: fetch-execute-cycle-distinguish-1
+  concept: fetch-execute-cycle
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The program is `0 LOAD 20`, `1 ADD 21`, and cell 20 holds 5. LOAD is done and ADD has just been fetched,
+    not yet executed. What do the registers hold?
+  text: |-
+    Program counter: {{2}}
+    Instruction register: {{ADD 21}}
+    Accumulator: {{5}}
+  decoys:
+  - "1"
+  - LOAD 20
+  - "21"
+  replies:
+  - piece: "1"
+    note: The counter moves on as the instruction is fetched, so it already points past ADD.
+  - piece: "21"
+    note: 21 is the address inside the instruction, not a value that has been calculated.
+  - piece: LOAD 20
+    note: That instruction is finished. The new one has replaced it.
+  reference_answer: The counter says what comes next, the instruction register what is being done, and the
+    accumulator the value so far.
+  difficulty: 3
+- key: fetch-execute-cycle-transfer-1
+  concept: fetch-execute-cycle
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: "A doorbell: cell 40 is 0 until the button is pressed, then 1. Storing 1 in cell 41 rings the bell. JUMPZ
+    jumps if the accumulator is 0. It should wait for a press, ring once and halt. Fix the line."
+  code: true
+  lines:
+  - 0  LOAD 40
+  - 1  JUMPZ 2
+  - 2  STORE 41
+  - 3  HALT
+  wrong: 1
+  fix: 1  JUMPZ 0
+  decoys:
+  - 1  JUMPNZ 0
+  - 1  JUMPZ 3
+  replies:
+  - piece: 1  JUMPNZ 0
+    note: This waits while the button is pressed, and rings the bell with a 0 when it is not.
+  - piece: 1  JUMPZ 3
+    note: With no press yet, the program halts and never looks again.
+  reference_answer: While cell 40 is 0, jump back and read it again. Once it is 1, go on and ring.
+  difficulty: 3
 ---
 
 ## A wall of lockers {#memory-addressing}

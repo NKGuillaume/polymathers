@@ -213,6 +213,91 @@ exercises:
   - Switch off the old server
   reference_answer: The low TTL only helps once nobody holds an answer with the long one.
   difficulty: 2
+- key: urls-distinguish-1
+  concept: urls
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: An address on a documentation site is changed as shown. Is the server now asked for something different?
+  groups:
+    Different request:
+    - "`/a?tab=1` to `/a?tab=2`"
+    - "`/a%23top` to `/a%23end`"
+    Same request:
+    - "`/a#top` to `/a#end`"
+    - "`/a#x?tab=1` to `/a#x?tab=2`"
+  replies:
+  - piece: "`/a?tab=1` to `/a?tab=2`"
+    note: The query is sent to the server.
+  - piece: "`/a%23top` to `/a%23end`"
+    note: An encoded `#`, written `%23`, is just a character in the path. It starts no fragment.
+  - piece: "`/a#top` to `/a#end`"
+    note: Only the fragment changes, and the browser keeps that to itself.
+  - piece: "`/a#x?tab=1` to `/a#x?tab=2`"
+    note: This `?` comes after the `#`, so it is part of the fragment and not a query.
+  reference_answer: Everything from the first `#` on stays in the browser. The path and the query before it are sent.
+  difficulty: 3
+- key: urls-transfer-1
+  concept: urls
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A QR code in a museum should open an exhibit page in French. The server picks the language, with no help
+    from scripts, but always sends English. Fix the wrong line.
+  lines:
+  - The visitor scans the code.
+  - It opens `https://museum.example/room/12#lang=fr`.
+  - The server reads the language and picks the text.
+  wrong: 1
+  fix: It opens `https://museum.example/room/12?lang=fr`.
+  decoys:
+  - It opens `https://museum.example/room/12/#lang=fr`.
+  - It opens `https://museum.example/room/12%3Flang=fr`.
+  replies:
+  - piece: It opens `https://museum.example/room/12/#lang=fr`.
+    note: The language is still in the fragment, which is never sent.
+  - piece: It opens `https://museum.example/room/12%3Flang=fr`.
+    note: An encoded `?` starts no query. It becomes part of the path, so this asks for another page.
+  reference_answer: What the server must know goes in the query. The fragment never reaches it.
+  difficulty: 3
+- key: domain-name-system-distinguish-1
+  concept: domain-name-system
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Which DNS record type does each job?
+  text: |-
+    IPv4 address of shop.example: {{A}}
+    IPv6 address of shop.example: {{AAAA}}
+    www is another name for shop.example: {{CNAME}}
+    Which host takes its mail: {{MX}}
+  decoys:
+  - TTL
+  - URL
+  replies:
+  - piece: TTL
+    note: The TTL is not a record type. It is the time for which any record may be kept.
+  - piece: URL
+    note: A URL is a whole web address. DNS only deals in names.
+  reference_answer: "`A` and `AAAA` hold addresses, `CNAME` points to another name, and `MX` is for mail."
+  difficulty: 3
+- key: domain-name-system-transfer-1
+  concept: domain-name-system
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A game studio moves its score server. At 14:00 a resolver fetched the old address, with a TTL of 3600
+    seconds. The record was changed at 14:20. For how many minutes after the change may this resolver still give
+    out the old address?
+  answer: 40
+  tolerance: 0
+  unit: minutes
+  reference_answer: The kept answer lasts 60 minutes from 14:00, so until 15:00. That is 40 minutes after the change.
+  difficulty: 3
 ---
 
 ## An address with several parts {#urls}
