@@ -104,6 +104,35 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## Functional Programming in Scala plan for issue #40
+
+**Draft outline pending book access and owner review.** This keeps the 16 planned lessons, fixes the base-case order, and adds the missing topics named in the issue. It assumes learners can already write simple programs in Python.
+
+| Lesson | Two ideas |
+|---|---|
+| 1. Read Scala as a Python learner | Read expressions and method calls; recognize immutable values and typed function signatures |
+| 2. Functions return results | Distinguish a pure calculation from an effect; replace shared mutation with a returned value |
+| 3. Separate calculation from I/O | Keep a deterministic core; pass input and output through a boundary |
+| 4. Update data without mutation | Represent a cart as a value; return an updated copy without changing the previous one |
+| 5. Recursion over a list | Handle the empty-list base case first; reduce a nonempty list to a smaller recursive case |
+| 6. Transform and select collections | Use `map` to transform each item; use `filter` to keep items that pass a predicate |
+| 7. Combine and compose work | Fold a collection into one result; connect small functions into a pipeline |
+| 8. Make absence and failure explicit | Use `Option` for a value that may be absent; use `Either` for a result or an explanation of failure |
+| 9. Combine fallible steps | Chain steps that may fail; preserve the first useful error |
+| 10. Choose where to handle errors | Propagate a failure to the right boundary; recover only when there is a safe alternative |
+| 11. Delay a computation | Explain when a lazy value is evaluated; identify repeated work or retained data caused by laziness |
+| 12. Model state as a sequence | Represent a state transition as input and output; thread the new state through several steps |
+| 13. Test properties, not only examples | State a property that should hold for many inputs; use a counterexample to refine a faulty property |
+| 14. Combine values with a monoid | Identify an associative combination; choose its identity value |
+| 15. Sequence computations with context | Trace how a context carries a value through steps; distinguish sequencing from introducing a new effect |
+| 16. Validate and store an order | Compose validation without losing errors; place storage behind an I/O boundary and test the pure rules separately |
+
+**Build order:** lessons 5 and 6 depend on the base case and recursion before list processing. The order-validation project belongs after pure functions, collection operations, explicit errors, and I/O boundaries.
+
+**Task validation gate:** `prove.py` currently runs Python code. Until a Scala compiler is available in the authoring and CI flow, keep tasks in the supported structured formats and manually check every Scala snippet and answer. Do not label Scala code as automatically proven. Adding compiler-backed tasks is a separate tooling change.
+
+**Source gate:** The issue says the publisher contents page is the only source consulted so far. Review the owner's copy of *Functional Programming in Scala* and mark chapters teach, mention, or leave out before writing lessons. This outline uses original descriptions and does not reproduce book passages or exercises.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
