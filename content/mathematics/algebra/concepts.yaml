@@ -61,3 +61,19 @@
   definition: The answer to "which power do I need?". A logarithm undoes an exponential.
   prereqs:
   - exponential-growth
+- slug: function-notation
+  name: Functions and f(x)
+  definition: A rule that gives each allowed input exactly one output. f(3) is the output for the input 3.
+  prereqs:
+  - algebraic-expressions
+  related:
+  - functions
+  - one-to-one-and-onto
+- slug: function-graphs
+  name: Reading the graph of a function
+  definition: 'All pairs of input and output drawn as points: the input across, the output up.'
+  prereqs:
+  - function-notation
+  - slope-and-intercept
+  related:
+  - average-rate-of-change
