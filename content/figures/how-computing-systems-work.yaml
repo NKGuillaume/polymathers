@@ -1425,3 +1425,119 @@ place-from-the-key:
         - ''
         ghosts:
         - 0
+work-in-progress:
+  kind: plot
+  alt: Guests in a café against minutes after opening. With 30 minutes for each guest, the line rises from 0 to
+    60 after 30 minutes and then stays flat. With 15 minutes, it rises to 30 after 15 minutes and stays there.
+  caption: Two guests come each minute in both cases. The line gets flat when the first guests leave. A shorter
+    stay needs fewer seats.
+  x:
+  - 0
+  - 60
+  y:
+  - 0
+  - 75
+  xlabel: minutes after opening
+  ylabel: guests
+  xticks:
+  - 0
+  - 15
+  - 30
+  - 45
+  - 60
+  yticks:
+  - 0
+  - 30
+  - 60
+  marks:
+  - line:
+    - - 0
+      - 0
+    - - 30
+      - 60
+    - - 60
+      - 60
+    mark: true
+    t: each stays 30 minutes
+    at:
+    - 42
+    - 67
+  - line:
+    - - 0
+      - 0
+    - - 15
+      - 30
+    - - 60
+      - 30
+    t: each stays 15 minutes
+    at:
+    - 42
+    - 23
+limit-of-a-speed-up:
+  kind: explore
+  alt: 'A page of 1,000 ms: 800 for the database and 200 for drawing. With a database twice as fast, it takes 600
+    ms. Four times as fast: 400 ms. If the database takes no time, 200 ms remain.'
+  caption: Make the database faster and faster. The page gets quicker, but the 200 ms for drawing always remain.
+  control: Database
+  start: 0
+  frames:
+  - t: as before
+    figure:
+      kind: bars
+      alt: Database 800 ms, drawing 200 ms, whole page 1000 ms.
+      caption: At the start, the database takes most of the time.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 800
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 1000
+        mark: true
+  - t: 2 times as fast
+    figure:
+      kind: bars
+      alt: Database 400 ms, drawing 200 ms, whole page 600 ms.
+      caption: The database takes half the time. The page is quicker, but not twice as quick.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 400
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 600
+        mark: true
+  - t: 4 times as fast
+    figure:
+      kind: bars
+      alt: Database 200 ms, drawing 200 ms, whole page 400 ms.
+      caption: Now both parts are equal. Another change to the database helps less.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 200
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 400
+        mark: true
+  - t: no time at all
+    figure:
+      kind: bars
+      alt: Database 0 ms, drawing 200 ms, whole page 200 ms.
+      caption: This is the limit. Now only drawing is left.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 0
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 200
+        mark: true

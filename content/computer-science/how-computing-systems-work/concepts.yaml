@@ -111,3 +111,19 @@
   related:
   - hash-tables
   - rebalancing-shards
+- slug: work-in-progress
+  name: Work under way
+  definition: Work under way is the number of arrivals per second times the time for each one. It says how many
+    places are needed.
+  prereqs:
+  - distance-ladder
+  related:
+  - queueing-under-load
+  - latency-and-throughput
+- slug: limit-of-a-speed-up
+  name: The limit of a speed-up
+  definition: Making one part faster helps only as much as that part's share of the time.
+  prereqs:
+  - steps-behind-a-line
+  related:
+  - finding-the-bottleneck
