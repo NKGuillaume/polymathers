@@ -516,9 +516,9 @@ A bag costs 100 euros. You hold a coupon for 10 euros off, and today everything 
 
 Nobody has calculated wrongly. You took 20% off first and then the 10 euros. The till used the coupon first.
 
-The clue was in the words "first" and "then". They tell you that functions work one after the other, so the order matters.
+Two things happen to one price, one after the other. That is the clue: these are functions put together, so ask what comes first and what comes then.
 
-Most problems give you such a clue. "How many times must it double?" asks for a logarithm. "When do both cost the same?" asks for an equation.
+Other problems give you other clues. "How many times must it double?" asks for a logarithm. "When do both cost the same?" asks for an equation.
 
 <!-- level: intermediate -->
 

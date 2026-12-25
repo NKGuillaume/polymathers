@@ -439,7 +439,9 @@ The **order of operations** is the agreement about which part of a calculation c
 3. Multiplication and division, from left to right
 4. Addition and subtraction, from left to right
 
-$$20 - 2 \cdot (5 - 2)^2 = 20 - 2 \cdot 3^2 = 20 - 2 \cdot 9 = 20 - 18 = 2$$
+$$20 - 2 \cdot (5 - 2)^2 = 20 - 2 \cdot 3^2$$
+
+$$= 20 - 2 \cdot 9 = 20 - 18 = 2$$
 
 "From left to right" matters: $10 - 4 + 3$ is $6 + 3 = 9$, and not $10 - 7$. In the same way $24 \div 4 \cdot 2 = 6 \cdot 2 = 12$.
 
