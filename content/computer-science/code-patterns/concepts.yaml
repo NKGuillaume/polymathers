@@ -615,3 +615,20 @@
   definition: Skipping a choice, and all that would follow it, as soon as it is certain that no result lies there.
   prereqs:
   - choose-and-undo
+- slug: entry-meaning
+  name: What a table entry means
+  definition: One sentence that says which smaller question an entry answers. The rule, the start cases and the order
+    follow from it.
+  prereqs:
+  - dynamic-programming
+- slug: start-cases-and-order
+  name: Start cases and fill order
+  definition: The entries that the rule cannot give are set by hand, and every other entry is filled after the entries
+    it reads.
+  prereqs:
+  - entry-meaning
+- slug: keep-the-last-values
+  name: Keep only the last values
+  definition: If each entry reads only a fixed number of the latest ones, a few variables can replace the table.
+  prereqs:
+  - start-cases-and-order
