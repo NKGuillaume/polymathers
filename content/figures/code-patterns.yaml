@@ -20975,3 +20975,340 @@ interval-events:
         - '11'
         - '12'
         - '13'
+furthest-reach:
+  kind: explore
+  alt: Five posts with lamps 2, 1, 1, 0 and 3. The light grows from post 2 to post 3 and stops there, so post 4 stays
+    dark.
+  caption: The number on a lamp says how many posts it lights ahead. Where does the light end?
+  control: Post
+  frames:
+  - t: '0'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 0 the light reaches post 2.
+      caption: Lamp 0 shows 2. The light reaches post 2.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 0
+        ghosts:
+        - 3
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '1'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 1 the light reaches post 2.
+      caption: 1 plus 1 is 2. The light does not grow.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 1
+        ghosts:
+        - 3
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '2'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 2 the light reaches post 3.
+      caption: 2 plus 1 is 3. The light reaches post 3.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 2
+        ghosts:
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - ''
+        marks:
+        - 3
+        ghosts:
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '3'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 3 the light reaches post 3.
+      caption: Lamp 3 adds nothing.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 3
+        ghosts:
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - ''
+        marks:
+        - 3
+        ghosts:
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '4'
+    figure:
+      kind: cells
+      alt: Post 4 is beyond the light, which ends at post 3. Its lamp with the number 3 is never switched on.
+      caption: Post 4 is dark. Its strong lamp is out of reach.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - ''
+        marks:
+        - 3
+        ghosts:
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+swap-argument:
+  kind: explore
+  alt: A best plan seats 90 with 60 and 80 with 50. Swapping 60 and 50 gives 90 with 50 and 80 with 60, still within
+    150 kg and with three kayaks.
+  caption: At most 150 kg in a kayak. Why does the swap never need an extra one?
+  control: Step
+  frames:
+  - t: Best plan
+    figure:
+      kind: cells
+      alt: 'A best plan: 90 with 60, 80 with 50, and 70 alone. The heaviest is not with the lightest.'
+      caption: A best plan. The heaviest, 90, sits with 60, not with the lightest.
+      rows:
+      - label: Kayak 1
+        cells:
+        - '90'
+        - '60'
+        marks:
+        - 0
+      - label: Kayak 2
+        cells:
+        - '80'
+        - '50'
+        marks:
+        - 1
+      - label: Kayak 3
+        cells:
+        - '70'
+        - ''
+        ghosts:
+        - 1
+  - t: Swap
+    figure:
+      kind: cells
+      alt: The 60 and the 50 have changed places. Now 90 sits with 50 and 80 with 60.
+      caption: Swap 60 and 50. The pairs make 140 and 140.
+      rows:
+      - label: Kayak 1
+        cells:
+        - '90'
+        - '50'
+        marks:
+        - 1
+      - label: Kayak 2
+        cells:
+        - '80'
+        - '60'
+        marks:
+        - 1
+      - label: Kayak 3
+        cells:
+        - '70'
+        - ''
+        ghosts:
+        - 1
+  - t: Rest
+    figure:
+      kind: cells
+      alt: The first kayak with 90 and 50 is done. The people with 80, 60 and 70 form a smaller puzzle of the same kind.
+      caption: The first kayak is settled. What is left is a smaller puzzle.
+      rows:
+      - label: Kayak 1
+        cells:
+        - '90'
+        - '50'
+        marks:
+        - 0
+        - 1
+      - label: Kayak 2
+        cells:
+        - '80'
+        - '60'
+      - label: Kayak 3
+        cells:
+        - '70'
+        - ''
+        ghosts:
+        - 1
+greedy-counterexample:
+  kind: explore
+  alt: Parcels of 6, 5 and 5 kg and a bag for 10 kg. The heaviest first rule packs only 6 kg. The two 5 kg parcels fill
+    the bag.
+  caption: The bag holds 10 kg. Which choice leaves room behind?
+  control: Step
+  frames:
+  - t: Take 6
+    figure:
+      kind: cells
+      alt: The rule takes the 6 kg parcel first. 4 kg are free.
+      caption: 'The rule takes the heaviest first: 6 kg.'
+      rows:
+      - label: Parcels
+        cells:
+        - '6'
+        - '5'
+        - '5'
+        marks:
+        - 0
+      - label: In the bag
+        cells:
+        - '6'
+        - ''
+        - ''
+        ghosts:
+        - 1
+        - 2
+      - label: Kg free
+        cells:
+        - '4'
+  - t: Try 5
+    figure:
+      kind: cells
+      alt: A 5 kg parcel does not fit into the 4 kg that are free.
+      caption: Neither 5 fits into 4 kg. The rule ends at 6 kg.
+      rows:
+      - label: Parcels
+        cells:
+        - '6'
+        - '5'
+        - '5'
+        marks:
+        - 1
+        - 2
+      - label: In the bag
+        cells:
+        - '6'
+        - ''
+        - ''
+        ghosts:
+        - 1
+        - 2
+      - label: Kg free
+        cells:
+        - '4'
+  - t: Best
+    figure:
+      kind: cells
+      alt: Without the 6, both 5 kg parcels fit and fill the bag with 10 kg.
+      caption: 'Leave the 6: two fives fill all 10 kg.'
+      rows:
+      - label: Parcels
+        cells:
+        - '6'
+        - '5'
+        - '5'
+        marks:
+        - 1
+        - 2
+      - label: In the bag
+        cells:
+        - '5'
+        - '5'
+        - ''
+        ghosts:
+        - 2
+      - label: Kg free
+        cells:
+        - '0'

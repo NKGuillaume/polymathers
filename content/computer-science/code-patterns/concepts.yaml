@@ -580,3 +580,21 @@
   prereqs:
   - interval-overlap
   - prefix-accumulation
+- slug: furthest-reach
+  name: The furthest reach so far
+  definition: Going through the places once while keeping the furthest one that can be reached. The pass stops at the
+    first place beyond it.
+  prereqs:
+  - greedy-algorithms
+  - best-so-far
+- slug: swap-argument
+  name: Why a greedy choice is safe
+  definition: Take any best plan and trade one of its choices for the greedy one. If the plan stays allowed and no worse,
+    the greedy choice is safe.
+  prereqs:
+  - greedy-algorithms
+- slug: greedy-counterexample
+  name: Breaking a greedy rule
+  definition: One input on which another choice does better than the greedy one shows that the rule is wrong.
+  prereqs:
+  - swap-argument
