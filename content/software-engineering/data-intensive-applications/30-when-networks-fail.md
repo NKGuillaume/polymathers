@@ -857,6 +857,149 @@ exercises:
   reference_answer: This is split brain. It follows directly from the fact that a detector can be wrong. So a failover
     must always shut out the old leader.
   difficulty: 2
+- key: partial-failure-distinguish-1
+  concept: partial-failure
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: The function turns the reply about an order into its status. A reply of None means that no answer came
+    before the timeout. The server may have saved the order all the same. Find the wrong line and fix it.
+  code: true
+  lines:
+  - 'def status(reply):'
+  - '    if reply == "saved":'
+  - '        return "done"'
+  - '    if reply == "no lamps":'
+  - '        return "refused"'
+  - '    return "refused"'
+  wrong: 5
+  fix: '    return "unknown"'
+  decoys:
+  - '    return "done"'
+  - '    return reply'
+  replies:
+  - piece: '    return "done"'
+    note: With no reply, the order may never have arrived, and this calls it done.
+  - piece: '    return reply'
+    note: With no reply this gives None, which tells the caller nothing about the order.
+  reference_answer: An answer of "no lamps" is a clear refusal. No answer is not an answer, so the status stays
+    open.
+  difficulty: 3
+- key: partial-failure-transfer-1
+  concept: partial-failure
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A card holds 20 euros. An app sends "add 5 euros". No answer comes, so it sends the same request again,
+    and once more after that. Only the third request is answered: "added". Each request that reaches the server
+    adds 5. By now, every request has arrived or is lost for good.'
+  text: 'The lowest balance that the card can have now is {{25}} euros.
+
+    The highest balance that it can have is {{35}} euros.'
+  decoys:
+  - '20'
+  - '30'
+  - '40'
+  replies:
+  - piece: '20'
+    gap: 1
+    note: The third request was answered, so at least one addition happened.
+  - piece: '30'
+    gap: 2
+    note: Both of the unanswered requests may have arrived.
+  - piece: '40'
+    gap: 2
+    note: Only three requests were sent.
+  reference_answer: The third request arrived for certain. Each of the first two may or may not have arrived.
+  difficulty: 3
+- key: choosing-timeouts-distinguish-1
+  concept: choosing-timeouts
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A thousand clients fail at the same moment. They already wait longer before each new attempt, yet they
+    all come back together each time. Fix the line so that their attempts spread out.
+  code: true
+  lines:
+  - import random
+  - 'def wait(base, attempt):'
+  - '    delay = base * 2 ** attempt'
+  - '    return delay'
+  wrong: 3
+  fix: '    return delay + random.random() * delay'
+  decoys:
+  - '    return delay * 2'
+  - '    return delay + base'
+  replies:
+  - piece: '    return delay * 2'
+    note: The waits are longer, but all clients still compute the same number.
+  - piece: '    return delay + base'
+    note: A fixed addition is the same for every client.
+  reference_answer: Backoff makes the waits longer. Only jitter, a random part, makes them differ from client to
+    client.
+  difficulty: 3
+- key: choosing-timeouts-transfer-1
+  concept: choosing-timeouts
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A warehouse scanner sends a booking with a timeout of 3 seconds and makes 3 attempts at most. It waits
+    1 second before the second attempt and 2 seconds before the third. The server is dead. How many seconds after
+    the first attempt starts does the scanner give up?
+  answer: 12
+  tolerance: 0
+  unit: seconds
+  reference_answer: 3 + 1 + 3 + 2 + 3 = 12 seconds. Every attempt waits for its whole timeout.
+  difficulty: 3
+- key: failure-detection-distinguish-1
+  concept: failure-detection
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A worker sends a heartbeat every second. Monitor M1 suspects it after 3 seconds of silence, monitor M2
+    after 10 seconds. Messages take no time. The last heartbeat came at second 20.
+  text: 'The worker was only paused and sends again at second 27.
+
+    M1 suspects it at second {{23}}.
+
+    M2 suspects it {{never}} during this pause.
+
+    If the worker had crashed instead, M2 would suspect it at second {{30}}.'
+  decoys:
+  - '27'
+  - at once
+  - '21'
+  replies:
+  - piece: '27'
+    gap: 1
+    note: M1 does not wait for the worker to return. Its 3 seconds are over earlier.
+  - piece: at once
+    gap: 2
+    note: M2 needs 10 seconds of silence, and the pause lasts 7.
+  - piece: '21'
+    gap: 3
+    note: One missing heartbeat is not 10 seconds of silence.
+  reference_answer: A short limit suspects a pause that a long one sits out. The long limit pays for this with a
+    later reaction to a real crash.
+  difficulty: 3
+- key: failure-detection-transfer-1
+  concept: failure-detection
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A greenhouse monitor looks at its sensors only every 4 seconds: at seconds 4, 8, 12 and so on. It suspects
+    a sensor at the first look at which the sensor has been silent for 10 seconds or more. The last message of one
+    sensor came at second 9. At which second is it suspected?'
+  answer: 20
+  tolerance: 0
+  reference_answer: At second 16 the silence is 7 seconds. The next look is at second 20, when it is 11 seconds.
+  difficulty: 3
 ---
 
 ## Silence has many causes {#partial-failure}

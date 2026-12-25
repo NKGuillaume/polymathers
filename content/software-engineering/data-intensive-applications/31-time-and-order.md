@@ -885,6 +885,134 @@ exercises:
   reference_answer: 'The order is clear only after you have heard from everybody. If one server is down, you wait.
     To decide at once and for good takes more: consensus, a later lesson.'
   difficulty: 4
+- key: unreliable-clocks-distinguish-1
+  concept: unreliable-clocks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Server A makes a pass that is valid for one hour. Server B later runs `time.time() < expires`. Both time-of-day
+    clocks agree within a second. The monotonic clock of A shows 500, that of B shows 90,000. Fix the wrong line.
+  code: true
+  lines:
+  - import time
+  - 'def pass_expiry():'
+  - '    now = time.monotonic()'
+  - '    return now + 3600'
+  wrong: 2
+  fix: '    now = time.time()'
+  decoys:
+  - '    now = time.perf_counter()'
+  - '    now = time.process_time()'
+  replies:
+  - piece: '    now = time.perf_counter()'
+    note: This is another clock for durations. B sees a tiny number and calls the pass expired at once.
+  - piece: '    now = time.process_time()'
+    note: This counts processor time of A. B calls the pass expired at once.
+  reference_answer: Another machine can only compare with the time of day. A monotonic value means nothing outside
+    the machine that made it.
+  difficulty: 3
+- key: unreliable-clocks-transfer-1
+  concept: unreliable-clocks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A ski race is timed by two devices. The one at the start runs 0.03 s fast. The one at the finish runs
+    0.02 s slow. A run is reported as finish stamp minus start stamp: 49.80 s. How many seconds did the run really
+    take?'
+  answer: 49.85
+  tolerance: 0
+  unit: seconds
+  reference_answer: 'The start stamp is 0.03 too high and the finish stamp 0.02 too low. Both make the run look
+    shorter: 49.80 + 0.05 = 49.85.'
+  difficulty: 3
+- key: happens-before-distinguish-1
+  concept: happens-before
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Server A sends a message to server B. B receives it, ignores its content and later writes a new price.
+    Did the sending of the message happen before that write?
+  options:
+  - text: No, since B ignored what the message said
+    note: The relation is about possible influence, not about actual use.
+  - text: Yes, a chain of steps and a message leads to it
+    correct: true
+  - text: Only if the clock of A shows the earlier time
+    note: No clock takes part in this relation.
+  reference_answer: Happened before means that a chain exists, so that influence was possible. Whether anything
+    was used does not matter.
+  difficulty: 3
+- key: happens-before-transfer-1
+  concept: happens-before
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A wrong total shows up at event c2. Server A does a1, a2, a3. Server B does b1, b2, b3. Server C does
+    c1, c2, c3. A sends a message in a2, and B receives it in b2. B sends one in b3, and C receives it in c2. No
+    other messages exist. How many other events happened before c2 and could have caused it?
+  answer: 6
+  tolerance: 0
+  unit: events
+  reference_answer: a1 and a2 reach c2 through both messages, b1, b2 and b3 through the second one, and c1 is on
+    the same server. a3 has no path.
+  difficulty: 3
+- key: logical-clocks-distinguish-1
+  concept: logical-clocks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A team plans its logs. Every event gets a Lamport number, and no wall clock is read. One line of the plan
+    expects something that these numbers cannot give. Fix it.
+  lines:
+  - Give each event a Lamport number
+  - Send the number along with each message
+  - On receipt, go past the number received
+  - Show the number as the time of the event
+  wrong: 3
+  fix: Read a wall clock to show the time
+  decoys:
+  - Divide the number by 1000 to get seconds
+  - Show the largest number as the time now
+  replies:
+  - piece: Divide the number by 1000 to get seconds
+    note: The number counts events, so no division turns it into time.
+  - piece: Show the largest number as the time now
+    note: A busy server has a large number early in the day.
+  reference_answer: A Lamport number orders causes before effects. It says nothing about the time of day or about
+    seconds.
+  difficulty: 3
+- key: logical-clocks-transfer-1
+  concept: logical-clocks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'A server restarts. `log` holds the Lamport numbers of all events that it saved. The function returns
+    the number for its next event, which must be higher than all of them. Fix the wrong line. Example: for [1, 2,
+    7, 8] it returns 9.'
+  code: true
+  lines:
+  - 'def next_number(log):'
+  - '    counter = len(log)'
+  - '    return counter + 1'
+  wrong: 1
+  fix: '    counter = max(log, default=0)'
+  decoys:
+  - '    counter = log[0]'
+  - '    counter = len(set(log))'
+  replies:
+  - piece: '    counter = log[0]'
+    note: The first entry is the oldest. The example then gives 2.
+  - piece: '    counter = len(set(log))'
+    note: This still counts entries. The example gives 5.
+  reference_answer: The counter continues from the highest number seen. The count of entries is smaller, since receiving
+    a message jumps ahead.
+  difficulty: 3
 ---
 
 ## Two witnesses and a broken window {#unreliable-clocks}
