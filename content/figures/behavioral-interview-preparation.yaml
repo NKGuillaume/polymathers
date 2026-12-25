@@ -68,3 +68,27 @@ results-you-can-show:
   bars:
   - {t: Before the index, v: 8}
   - {t: After the index, v: 2, mark: true}
+answer-first:
+  kind: flow
+  alt: 'Five steps from top to bottom. The answer, highlighted: I wrote a program that saves us two hours a week. Then the four parts of STAR. Situation: we copied 300 numbers by hand. Task: I had to find a faster way by November. Action: I wrote a program and tested it. Result: now the table is ready in a minute.'
+  caption: Zoe's answer. One sentence comes before the four parts of STAR, and it already answers the question.
+  steps:
+  - {t: The answer, n: I wrote a program that saves us two hours a week., mark: true}
+  - {t: Situation, n: We copied 300 numbers by hand.}
+  - {t: Task, n: I had to find a faster way by November.}
+  - {t: Action, n: I wrote a program and tested it.}
+  - {t: Result, n: Now the table is ready in a minute.}
+cutting-details:
+  kind: bars
+  alt: 'Eight bars with the number of words in each part of the answer, before and after cutting. Situation: 90 before, 20 after. Task: 20 before, 15 after. Action: 50 before, 40 after. Result: 40 before, 15 after.'
+  caption: Zoe's answer went from 200 words to 90. Most of the cut words were scene. The action lost the least of its length.
+  unit: ' words'
+  bars:
+  - {t: Situation before, v: 90}
+  - {t: Situation after, v: 20, mark: true}
+  - {t: Task before, v: 20}
+  - {t: Task after, v: 15, mark: true}
+  - {t: Action before, v: 50}
+  - {t: Action after, v: 40, mark: true}
+  - {t: Result before, v: 40}
+  - {t: Result after, v: 15, mark: true}

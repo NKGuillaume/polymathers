@@ -41,3 +41,14 @@
   definition: 'A change that somebody else could check: a number, or something that people could do afterwards.'
   prereqs:
   - actions-with-i
+- slug: answer-first
+  name: Answer first
+  definition: The first sentence already answers the question, in short. The story then shows how it happened.
+  prereqs:
+  - results-you-can-show
+- slug: cutting-details
+  name: Cutting what does not help
+  definition: Taking out everything that the listener would not miss, and keeping the small details that carry the
+    story.
+  prereqs:
+  - just-enough-situation
