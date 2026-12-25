@@ -104,6 +104,19 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## Code by Petzold extension for issue #42
+
+**Draft for the owner's review.** The six live lessons already cover binary representation, text and logic, adders, memory circuits, fetch and execute, and machine code and operating systems. Two lessons fill the remaining gaps. Teach the instruction storage model before asking learners to trace a complete program.
+
+| Lesson | Idea 1 | Idea 2 | Builds on |
+|---|---|---|---|
+| 7. Subtraction reuses addition | Represent a negative value with two's complement and negate it by inverting bits and adding one | Use one adder for addition and subtraction, then distinguish a representable result from signed overflow | Lesson 3's binary adder; Computer Systems' fixed-width integer lesson |
+| 8. A whole program, one step at a time | Treat instructions as encoded values stored in memory, separate from the data they use | Trace the program counter, instruction, registers, and memory through fetch, decode, execute, and store | Lesson 5's memory and fetch/execute ideas; Lesson 6's machine code |
+
+**Transfer practice:** For lesson 7, work a small signed example where the bit pattern wraps and explain the overflow. For lesson 8, trace an explicitly defined toy program that loads two values, adds them, stores the result, then stops. Show the program counter and state after each instruction. The toy instruction names are teaching notation, not a claim about a particular processor.
+
+**Source boundary:** Use *Code: The Hidden Language of Computer Hardware and Software* by Charles Petzold as a reading reference. Write all explanations, examples, and tasks in original words. Keep this pathway focused on the journey from switches to a stored program; avoid repeating the deeper C, memory hierarchy, and concurrency material in Computer Systems.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
