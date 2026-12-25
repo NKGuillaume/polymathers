@@ -307,7 +307,7 @@ exercises:
   - piece: '`for a in items: for b in items: print(a, b)`'
     note: For every `a` the inner loop runs through all items again.
   reference_answer: Loops one after another add up and stay $O(n)$. A loop inside a loop multiplies, also when the
-    inner loop is hidden in `in`.
+    inner loop is hidden in a call such as `count`.
   difficulty: 3
 - key: big-o-transfer-1
   concept: big-o
