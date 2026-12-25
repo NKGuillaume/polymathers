@@ -206,6 +206,89 @@ exercises:
   reference_answer: If the result hardly changes from world to world, it comes from the song. If it jumps, chance
     had a large part.
   difficulty: 2
+- key: predictive-feedback-loops-distinguish-1
+  concept: predictive-feedback-loops
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each system is run again and again. Does its output shape the data it learns from next?
+  groups:
+    A loop:
+    - A lender learns only from loans it gave
+    - Videos are shown because they were seen
+    No loop:
+    - A forecast is updated with new rain data
+    - Tide tables are fitted to new readings
+  replies:
+  - piece: A lender learns only from loans it gave
+    note: Those it refused can never show that they would have paid.
+  - piece: Videos are shown because they were seen
+    note: Being shown makes views, and views make it shown.
+  - piece: A forecast is updated with new rain data
+    note: It rains or not, whatever was forecast.
+  - piece: Tide tables are fitted to new readings
+    note: The sea does not react to the table.
+  reference_answer: Repeating is harmless. A loop needs the output to change what gets recorded.
+  difficulty: 3
+- key: predictive-feedback-loops-transfer-1
+  concept: predictive-feedback-loops
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A school program sorts pupils by their past work. Put the loop in order, starting from the program's first guess.
+  items:
+  - It guesses that Mo is weak at maths
+  - Mo is given only easy exercises
+  - Mo never attempts a hard one
+  - Mo's record shows no hard work solved
+  - Retrained, it rates Mo as weak again
+  replies:
+  - piece: Mo's record shows no hard work solved
+    before: Mo is given only easy exercises
+    note: The gap in the record comes from what Mo was given to do.
+  reference_answer: The guess limits what can be recorded, and the record then confirms the guess.
+  difficulty: 3
+- key: popularity-cascades-distinguish-1
+  concept: popularity-cascades
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Several food stalls are equally good. In which case can an early lead snowball into a cascade?
+  options:
+  - text: Diners see the queue at each stall
+    correct: true
+  - text: Each diner orders by app, seeing nothing
+    note: With nothing to copy, each choice stands alone.
+  - text: Diners all seal their choices in advance
+    note: Nobody can follow a choice that is hidden.
+  reference_answer: A cascade needs people to see what others chose before they choose.
+  difficulty: 3
+- key: popularity-cascades-transfer-1
+  concept: popularity-cascades
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Each app is `(name, times shown, installs)`. A store wants the app that people take most often **when they see it**. Fix the line.
+  code: true
+  lines:
+  - apps = [("Moth", 9000, 450), ("Newt", 500, 60)]
+  - 'best = max(apps, key=lambda a: a[2])'
+  wrong: 1
+  fix: 'best = max(apps, key=lambda a: a[2] / a[1])'
+  decoys:
+  - 'best = max(apps, key=lambda a: a[1])'
+  - 'best = max(apps, key=lambda a: a[1] / a[2])'
+  replies:
+  - piece: 'best = max(apps, key=lambda a: a[1])'
+    note: That picks the app shown most, which is the store's own doing.
+  - piece: 'best = max(apps, key=lambda a: a[1] / a[2])'
+    note: 'Upside down: this picks the most showings for each install.'
+  reference_answer: Installs per showing compares apps fairly, however often each was pushed.
+  difficulty: 3
 ---
 
 ## Look here, find it here {#predictive-feedback-loops}

@@ -218,6 +218,92 @@ exercises:
   - With the names removed, all the measures become equal.
   reference_answer: It is a matter of arithmetic. Only a perfect score or equal base rates would remove the conflict.
   difficulty: 3
+- key: screening-errors-distinguish-1
+  concept: screening-errors
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A test is run on 50 ill and 950 healthy people. Which measure can each count be turned into?
+  groups:
+    Sensitivity:
+    - 45 of the 50 ill test positive
+    - 5 of the 50 ill are missed
+    Specificity:
+    - 912 of the 950 healthy test negative
+    - 38 of the 950 healthy are alarmed
+    Predictive value:
+    - 45 of the 83 positives are ill
+    - 38 of the 83 positives are healthy
+  replies:
+  - piece: 45 of the 50 ill test positive
+    note: The count is taken out of the ill.
+  - piece: 5 of the 50 ill are missed
+    note: 'Still out of the ill: it is what sensitivity leaves over.'
+  - piece: 912 of the 950 healthy test negative
+    note: The count is taken out of the healthy.
+  - piece: 38 of the 950 healthy are alarmed
+    note: 'Out of the healthy: it is what specificity leaves over.'
+  - piece: 45 of the 83 positives are ill
+    note: The count is taken out of the positive results.
+  - piece: 38 of the 83 positives are healthy
+    note: 'Out of the positives: it is what predictive value leaves over.'
+  reference_answer: Sensitivity looks at the ill, specificity at the healthy, and predictive value at the positive results.
+  difficulty: 3
+- key: screening-errors-transfer-1
+  concept: screening-errors
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 20,000 people are screened and 400 are ill. Each gets a test, and each positive gets a second one. Both have 90% sensitivity and 95% specificity, and err independently. Only two positives count.
+  text: The plan gives {{49}} false alarms and misses {{76}} ill people.
+  decoys:
+  - '980'
+  - '40'
+  - '4'
+  replies:
+  - piece: '980'
+    note: That is the false alarms after one test. The second clears most of them.
+  - piece: '40'
+    note: That is what one test misses. A miss by either test now counts.
+  - piece: '4'
+    note: That counts only those missed by both tests. One negative is enough to clear a person.
+  reference_answer: 'Healthy: 19,600 × 0.05 × 0.05 = 49. Ill found: 400 × 0.9 × 0.9 = 324, so 76 are missed.'
+  difficulty: 3
+- key: fairness-trade-offs-distinguish-1
+  concept: fairness-trade-offs
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: In a group of 200 people, 80 miss court. A program warns about 60 people, and 45 of those miss court. Fill in the three figures.
+  text: The base rate is {{40%}}, the predictive value is {{75%}}, and the false positive rate is {{12.5%}}.
+  decoys:
+  - 30%
+  - 25%
+  - 7.5%
+  replies:
+  - piece: 30%
+    note: That is the share of the group that is warned, 60 of 200.
+  - piece: 25%
+    note: That is 15 of the 60 warned. The false positive rate is taken out of those who came.
+  - piece: 7.5%
+    note: That is 15 out of all 200. Only the 120 who came belong below the line.
+  reference_answer: Base rate 80 / 200, predictive value 45 / 60, false positive rate 15 / 120. Each has its own bottom line.
+  difficulty: 3
+- key: fairness-trade-offs-transfer-1
+  concept: fairness-trade-offs
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A school's cheating detector must be right in 40% of its warnings and catch 80% of cheaters, in every class year. One year has 1,000 students, of whom 200 cheat. What false positive rate follows there, in per cent?
+  answer: 30
+  tolerance: 0
+  unit: '%'
+  reference_answer: It catches 160. These are 40% of the warnings, so there are 400, and 240 are wrong. 240 of 800 honest students is 30%.
+  difficulty: 3
 ---
 
 ## Searching the healthy {#screening-errors}

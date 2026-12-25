@@ -213,6 +213,107 @@ exercises:
   - rules
   reference_answer: The model found a shortcut that was true in the photos and is not true in the world.
   difficulty: 2
+- key: algorithm-jobs-distinguish-1
+  concept: algorithm-jobs
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Does the step label items, hold some back, or put them in order?
+  groups:
+    Classification:
+    - Each film gets an age rating
+    - Each email is tagged work or home
+    Filtering:
+    - A child's list leaves out adult films
+    - Mail from blocked senders never shows
+    Ranking:
+    - The best film match is listed first
+    - Older support tickets move to the top
+  replies:
+  - piece: Each film gets an age rating
+    note: Every film stays, now with a class.
+  - piece: Each email is tagged work or home
+    note: Nothing is hidden or moved.
+  - piece: A child's list leaves out adult films
+    note: Some items do not get through.
+  - piece: Mail from blocked senders never shows
+    note: These items are stopped.
+  - piece: The best film match is listed first
+    note: The items are put in order by a score.
+  - piece: Older support tickets move to the top
+    note: All stay, in a new order.
+  reference_answer: Classification adds a label, filtering stops items, and ranking changes their order.
+  difficulty: 3
+- key: algorithm-jobs-transfer-1
+  concept: algorithm-jobs
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: '`shops` holds tuples of `(name, km, is_open)`, and at least one shop is open. Print the name of the nearest open shop: filter first, then rank.'
+  code: true
+  items:
+  - opened = [s for s in shops if s[2]]
+  - 'ranked = sorted(opened, key=lambda s: s[1])'
+  - name = ranked[0][0]
+  - print(name)
+  decoys:
+  - 'ranked = sorted(shops, key=lambda s: s[1])'
+  replies:
+  - piece: 'ranked = sorted(shops, key=lambda s: s[1])'
+    note: This ranks every shop, so a closed one can come first.
+  reference_answer: Filtering removes the closed shops, so that ranking by distance can only put an open one first.
+  difficulty: 3
+- key: rules-or-learning-distinguish-1
+  concept: rules-or-learning
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each system failed. Was it a written rule with a gap, or a learned shortcut?
+  groups:
+    Gap in a written rule:
+    - No line covers a parcel that got lost
+    - The frost rule never mentions wind
+    Learned shortcut:
+    - Photos with a ruler are called cancer
+    - An X-ray model reads the hospital tag
+  replies:
+  - piece: No line covers a parcel that got lost
+    note: The author of the refund rules did not think of this case.
+  - piece: The frost rule never mentions wind
+    note: Nobody wrote a condition for it.
+  - piece: Photos with a ruler are called cancer
+    note: In the examples, rulers came with the worrying cases.
+  - piece: An X-ray model reads the hospital tag
+    note: The tag predicted the answer in the examples, so it was learned.
+  reference_answer: A rule fails where its author did not look. A learned pattern can fail by leaning on the wrong clue.
+  difficulty: 3
+- key: rules-or-learning-transfer-1
+  concept: rules-or-learning
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: '`limit` should be learned from the examples, `(kg, heavy)`, so that it moves when they change. Every heavy one weighs more than every light one, and all examples must come out right. Fix the line.'
+  code: true
+  lines:
+  - seen = [(2, False), (3, False), (7, True), (9, True)]
+  - limit = 3
+  - 'def is_heavy(kg): return kg >= limit'
+  wrong: 1
+  fix: limit = min(kg for kg, heavy in seen if heavy)
+  decoys:
+  - limit = max(kg for kg, heavy in seen if heavy)
+  - limit = sum(kg for kg, heavy in seen if heavy)
+  replies:
+  - piece: limit = max(kg for kg, heavy in seen if heavy)
+    note: Only the heaviest example would then count as heavy, so 7 comes out wrong.
+  - piece: limit = sum(kg for kg, heavy in seen if heavy)
+    note: The total is larger than any example, so nothing comes out heavy.
+  reference_answer: The smallest heavy example marks where heavy begins in this data. Nobody typed the number.
+  difficulty: 3
 ---
 
 ## Order, class, link, filter {#algorithm-jobs}

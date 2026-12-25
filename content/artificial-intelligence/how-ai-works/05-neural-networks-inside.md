@@ -225,6 +225,81 @@ exercises:
   - The weights are then reset to zero.
   reference_answer: The whole point of sharing out the blame is that different weights deserve different changes.
   difficulty: 2
+- key: neural-networks-distinguish-1
+  concept: neural-networks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: One ReLU unit has weights 2 and -1 and bias -3. The code mixes up where the bias goes. Fix the line.
+  code: true
+  lines:
+  - 'def unit(x1, x2):'
+  - '    return max(0, 2*x1 - x2) - 3'
+  wrong: 1
+  fix: '    return max(0, 2*x1 - x2 - 3)'
+  decoys:
+  - '    return max(0, 2*x1 - x2) * -3'
+  - '    return 2*x1 - x2 - 3'
+  replies:
+  - piece: '    return max(0, 2*x1 - x2) * -3'
+    note: A bias is added to the sum. It does not multiply the result.
+  - piece: '    return 2*x1 - x2 - 3'
+    note: This drops the activation function, so it can give negative values.
+  reference_answer: The bias joins the weighted sum, and the activation function acts on the whole sum.
+  difficulty: 3
+- key: neural-networks-transfer-1
+  concept: neural-networks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Inputs $a$ and $b$ are each 0 or 1. A network computes $p = \text{ReLU}(a + b)$ and $q = \text{ReLU}(a + b - 1)$, then outputs $p - 2q$. When is the output 1?
+  options:
+  - text: When exactly one input is 1
+    correct: true
+  - text: When at least one input is 1
+    note: With both at 1, p is 2 and q is 1, so the output is 0.
+  - text: Only when both inputs are 1
+    note: With both at 1 the output is 2 - 2 = 0.
+  reference_answer: The four input pairs give 0, 1, 1 and 0. This is XOR, which needs more than one layer.
+  difficulty: 3
+- key: backpropagation-distinguish-1
+  concept: backpropagation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: 'A network computes $a = 4w$, with loss $L = (a - 10)^2$. Now $w = 2$ and the learning rate is 0.05. Order one round: forward pass, backward pass, then the gradient descent update.'
+  items:
+  - a = 8
+  - L = 4
+  - dL/da = -4
+  - dL/dw = -16
+  - w = 2.8
+  replies:
+  - piece: L = 4
+    before: a = 8
+    note: The loss is computed from a, so a comes first.
+  - piece: dL/dw = -16
+    before: dL/da = -4
+    note: The backward pass starts at the loss end.
+  - piece: w = 2.8
+    before: dL/dw = -16
+    note: The update uses the slope, so backpropagation must finish first.
+  reference_answer: The forward pass gets a and L, backpropagation gets the slopes from the loss back, and only then does the weight move.
+  difficulty: 3
+- key: backpropagation-transfer-1
+  concept: backpropagation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'Here one weight feeds two paths: $a = 3w$, $b = 5w$ and the loss is $L = a \times b$. What is $\frac{dL}{dw}$ when $w = 3$?'
+  answer: 90
+  tolerance: 0.001
+  reference_answer: 'Add the paths: through a it is b × 3 = 15 × 3 = 45, and through b it is a × 5 = 9 × 5 = 45. The slope is 90.'
+  difficulty: 3
 ---
 
 ## Many small votes {#neural-networks}

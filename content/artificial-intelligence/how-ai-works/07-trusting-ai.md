@@ -247,6 +247,101 @@ exercises:
   - in total
   reference_answer: One average can look fine while a smaller group gets much worse results.
   difficulty: 2
+- key: hallucination-distinguish-1
+  concept: hallucination
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A model summarises a memo that says the firm was founded in 1988 and has 40 staff. In fact it was founded in 1990 and now has 55 staff. Sort the claims it might make.
+  groups:
+    Faithful, but false:
+    - '"The firm has 40 staff."'
+    - '"It was founded in 1988."'
+    True, but not faithful:
+    - '"The firm has 55 staff."'
+    - '"It was founded in 1990."'
+  replies:
+  - piece: '"The firm has 40 staff."'
+    note: The memo says so, but the number is out of date.
+  - piece: '"It was founded in 1988."'
+    note: The memo says so, and the memo is wrong.
+  - piece: '"The firm has 55 staff."'
+    note: Right about the world, but not in the memo.
+  - piece: '"It was founded in 1990."'
+    note: Right about the world, but it contradicts the memo.
+  reference_answer: Faithful means it matches the source. True means it matches the world. They can come apart.
+  difficulty: 3
+- key: hallucination-transfer-1
+  concept: hallucination
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A model wrote this function using a method that Python strings do not have. It must return `True` exactly when `text` holds at least one `@`. Fix the line.
+  code: true
+  lines:
+  - 'def has_at(text):'
+  - '    return text.contains("@")'
+  wrong: 1
+  fix: '    return "@" in text'
+  decoys:
+  - '    return text.find("@")'
+  - '    return text.find("@") > 0'
+  - '    return text in "@"'
+  replies:
+  - piece: '    return text.find("@")'
+    note: '`find` gives a position, or -1, not `True` or `False`.'
+  - piece: '    return text.find("@") > 0'
+    note: An `@` at position 0 would be reported as missing.
+  - piece: '    return text in "@"'
+    note: This asks whether the whole text is inside `@`, which is backwards.
+  reference_answer: Invented names appear in code too, so run it. Python tests for a substring with `in`.
+  difficulty: 3
+- key: dataset-bias-distinguish-1
+  concept: dataset-bias
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Where does the bias enter?
+  groups:
+    Who is in the data:
+    - A voice tool heard few old voices
+    - Few dark faces in a face data set
+    A poor stand-in label:
+    - '"Need for care" measured as spending'
+    - '"Safe driver" means never stopped'
+    Used for another job:
+    - A shift planner now picks who to fire
+    - An adult reading test ranks children
+  replies:
+  - piece: A voice tool heard few old voices
+    note: It is meant for everyone, but one group is barely there.
+  - piece: Few dark faces in a face data set
+    note: A group is rare in what the model learned from.
+  - piece: '"Need for care" measured as spending'
+    note: Money spent is not the same as how ill someone is.
+  - piece: '"Safe driver" means never stopped'
+    note: Being stopped depends on where police look, not only on driving.
+  - piece: A shift planner now picks who to fire
+    note: It was built to fill rotas, not to judge people.
+  - piece: An adult reading test ranks children
+    note: It was made for different people and a different purpose.
+  reference_answer: Ask whether people are missing, the target is a poor stand-in, or a sound tool is used for something else.
+  difficulty: 3
+- key: dataset-bias-transfer-1
+  concept: dataset-bias
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A report shows only that a system is right for 93% of 1,000 people. You learn that it is right for 97% of the 900 people in group A. The other 100 form group B. What is its accuracy for group B, in per cent?
+  answer: 57
+  tolerance: 0
+  unit: '%'
+  reference_answer: 930 are right in all, and 873 of them are in A. That leaves 57 of the 100 in B.
+  difficulty: 3
 ---
 
 ## Fluent is not the same as true {#hallucination}
