@@ -93,3 +93,21 @@
   - big-o
   related:
   - storage-amplification
+- slug: stored-together
+  name: Stored together
+  definition: What lies together is read together. So store together what is used together.
+  prereqs:
+  - distance-ladder
+  - arrange-for-the-question
+  related:
+  - cache-lines
+  - relational-and-document-models
+- slug: place-from-the-key
+  name: The place from the key
+  definition: A rule works out the place from the key, so nobody has to search. If the number of places changes,
+    most things have to move.
+  prereqs:
+  - arrange-for-the-question
+  related:
+  - hash-tables
+  - rebalancing-shards

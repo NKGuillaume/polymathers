@@ -1272,3 +1272,156 @@ sort-now-or-scan:
     - - 20.408163265306122
       - 10204.081632653062
     mark: true
+stored-together:
+  kind: cells
+  alt: Blocks on a disk. Stored by time, the orders of Ana, marked A, lie in three blocks between the orders of
+    others. Stored by customer, all three lie in one block.
+  caption: Three orders of Ana (A), three orders in each block. By time, a page about Ana reads three blocks. By
+    customer, it reads one.
+  rows:
+  - label: 'By time: block 1, 2, 3'
+    cells:
+    - A
+    - B
+    - C
+    - D
+    - A
+    - B
+    - C
+    - D
+    - A
+    marks:
+    - 0
+    - 4
+    - 8
+    index:
+    - '1'
+    - '1'
+    - '1'
+    - '2'
+    - '2'
+    - '2'
+    - '3'
+    - '3'
+    - '3'
+  - label: 'By customer: block 1, 2, 3'
+    cells:
+    - A
+    - A
+    - A
+    - B
+    - B
+    - C
+    - C
+    - D
+    - D
+    marks:
+    - 0
+    - 1
+    - 2
+    index:
+    - '1'
+    - '1'
+    - '1'
+    - '2'
+    - '2'
+    - '2'
+    - '3'
+    - '3'
+    - '3'
+place-from-the-key:
+  kind: explore
+  alt: The keys 12, 21, 27 and 38. With 4 servers they lie on the servers 0, 1, 3 and 2. With 5 servers they lie
+    on 2, 1, 2 and 3. Only 21 stays. With 6 servers they lie on 0, 3, 3 and 2.
+  caption: The place is the remainder of the key. Change the number of servers and watch the keys. Highlighted keys
+    had to move for the new server.
+  control: Servers
+  start: 0
+  frames:
+  - t: 4 servers
+    figure:
+      kind: cells
+      alt: 'server 0: 12; server 1: 21; server 2: 38; server 3: 27.'
+      caption: With 4 servers, each key has a server of its own.
+      rows:
+      - label: Server 0
+        cells:
+        - '12'
+      - label: Server 1
+        cells:
+        - '21'
+      - label: Server 2
+        cells:
+        - '38'
+      - label: Server 3
+        cells:
+        - '27'
+  - t: 5 servers
+    figure:
+      kind: cells
+      alt: 'server 0: empty; server 1: 21; server 2: 12, 27; server 3: 38; server 4: empty.'
+      caption: With 5 servers, three of the four keys lie in another place. Only 21 is still on server 1.
+      rows:
+      - label: Server 0
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Server 1
+        cells:
+        - '21'
+      - label: Server 2
+        cells:
+        - '12'
+        - '27'
+        marks:
+        - 0
+        - 1
+      - label: Server 3
+        cells:
+        - '38'
+        marks:
+        - 0
+      - label: Server 4
+        cells:
+        - ''
+        ghosts:
+        - 0
+  - t: 6 servers
+    figure:
+      kind: cells
+      alt: 'server 0: 12; server 1: empty; server 2: 38; server 3: 21, 27; server 4: empty; server 5: empty.'
+      caption: With 6 servers, all four keys have to move again.
+      rows:
+      - label: Server 0
+        cells:
+        - '12'
+        marks:
+        - 0
+      - label: Server 1
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Server 2
+        cells:
+        - '38'
+        marks:
+        - 0
+      - label: Server 3
+        cells:
+        - '21'
+        - '27'
+        marks:
+        - 0
+        - 1
+      - label: Server 4
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Server 5
+        cells:
+        - ''
+        ghosts:
+        - 0
