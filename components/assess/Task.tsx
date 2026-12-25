@@ -331,7 +331,7 @@ function Fix({ view, solution, skipped, onAnswer }: Props) {
                 <span aria-hidden="true" className="w-4 shrink-0 text-text-2 tabular-nums">
                   {i + 1}
                 </span>
-                <span className={`min-w-0 flex-1 ${view.code ? "text-label md:text-ui" : ""}`}>
+                <span className={`min-w-0 flex-1 wrap-anywhere ${view.code ? "text-label md:text-ui" : ""}`}>
                   {wrong && shownFix !== null ? (
                     <>
                       <s className="text-text-2">
