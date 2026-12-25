@@ -14,6 +14,7 @@ export type PublishPlan = {
 
 type Row = Record<string, unknown>;
 
+const SLUGS_PER_REQUEST = 50;
 const batches = <T>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 const ok = <T>(r: { data: T; error: { message: string } | null }, what: string): T => {
   if (r.error) throw new Error(`publish: ${what}: ${r.error.message}`);
@@ -145,7 +146,7 @@ export async function publish(
   await upsert("exercises", exRows, "slug");
   upserted.exercises = exRows.length;
 
-  for (const b of batches(p.toDelete, IN_BATCH)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
-  for (const b of batches(p.toDraft, IN_BATCH)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
+  for (const b of batches(p.toDelete, SLUGS_PER_REQUEST)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
+  for (const b of batches(p.toDraft, SLUGS_PER_REQUEST)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
   return { upserted };
 }

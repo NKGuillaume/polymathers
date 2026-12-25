@@ -1,6 +1,7 @@
 import type { Exercise } from "./schema";
 
 export const TASK_FORMATS = ["blanks", "fix", "order", "sort"] as const;
+export const RULE_GRADED_FORMATS = ["choice", "numeric", ...TASK_FORMATS] as const;
 export type TaskFormat = (typeof TASK_FORMATS)[number];
 export const isTask = (format: string): format is TaskFormat => (TASK_FORMATS as readonly string[]).includes(format);
 

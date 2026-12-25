@@ -58,6 +58,24 @@ describe("practice picker", () => {
     expect(new Set(got).size).toBe(7);
     expect(new Set(pick(pool, [], 7, { weak: new Set(pool.map((q) => q.id)), due: none }).picked).size).toBe(7);
   });
+  const challenges = ["s1", "s2"].map((slug) => item(slug, "new"));
+  const slugsOf = (questions: { slug: string }[]) => questions.map((q) => q.slug);
+  it("gives one card in ten to a stretch question, without taking turns from weak ideas or due reviews", () => {
+    for (let run = 0; run < 200; run++) {
+      const { picked } = pick(many, [], 10, { weak: of("wx"), due: of("abc") }, challenges);
+      expect(picked.filter((q) => of("wx").has(q.id))).toHaveLength(5);
+      expect(picked.filter((q) => of("abc").has(q.id))).toHaveLength(3);
+      expect(slugsOf(picked).filter((slug) => slug.startsWith("s"))).toEqual([picked[6].slug]);
+    }
+  });
+  it("shows each stretch question once a round, and never fills other turns with them", () => {
+    const first = pick(many, [], 10, undefined, challenges);
+    const second = pick(many, first.seen, 10, undefined, challenges);
+    const third = pick(many, second.seen, 10, undefined, challenges);
+    expect([first.picked[6].slug, second.picked[6].slug].sort()).toEqual(["s1", "s2"]);
+    expect(slugsOf(third.picked).filter((slug) => slug.startsWith("s"))).toEqual([]);
+    expect(pick([], [], 10, undefined, challenges).picked).toEqual([]);
+  });
   it("reaches questions past the database's 1000-row page", async () => {
     const rows = Array.from({ length: 1298 }, (_, i) => ({ ...item(`q${i}`, `c${i % 50}`), kind: "check", lessons: { slug: "l", title: "L", lesson_progress: [{ completed_at: null }] } }));
     const query = (found: typeof rows) => ({

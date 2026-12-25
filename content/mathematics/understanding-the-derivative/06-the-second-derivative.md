@@ -372,7 +372,7 @@ exercises:
   - text: The last one, since it was trained the longest
     note: After hour 8 the error on new questions grows.
   - text: The one from the time when $E'$ was most negative
-    note: There the error fells fastest, but it went on falling.
+    note: There the error fell fastest, but it went on falling.
   - text: The one from hour 8
     correct: true
   reference_answer: The error falls up to hour 8 and rises after it, so it is smallest there. After that, the model
