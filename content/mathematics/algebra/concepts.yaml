@@ -106,3 +106,18 @@
   - slope-and-intercept
   related:
   - dot-product
+- slug: right-triangle-ratios
+  name: Sine, cosine and tangent in a right triangle
+  definition: Three ratios of two sides in a right triangle. Each depends only on the angle, and not on the size
+    of the triangle.
+  prereqs:
+  - distance-in-the-plane
+  - function-notation
+- slug: unit-circle
+  name: Sine and cosine on a circle
+  definition: On a circle with radius 1, the point at a given angle lies cosine across and sine up. This works for
+    every angle.
+  prereqs:
+  - right-triangle-ratios
+  related:
+  - dot-product
