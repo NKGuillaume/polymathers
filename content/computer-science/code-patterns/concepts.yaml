@@ -598,3 +598,20 @@
   definition: One input on which another choice does better than the greedy one shows that the rule is wrong.
   prereqs:
   - swap-argument
+- slug: choose-and-undo
+  name: Choose, go on, undo
+  definition: Add one choice to a shared list, search everything that follows from it, and take it off again before the
+    next choice.
+  prereqs:
+  - backtracking-search
+- slug: forward-only-picks
+  name: Pick only after the last pick
+  definition: When order does not matter, each next item is taken from behind the one just chosen, so that no group is
+    built twice.
+  prereqs:
+  - choose-and-undo
+- slug: early-pruning
+  name: Cut hopeless branches early
+  definition: Skipping a choice, and all that would follow it, as soon as it is certain that no result lies there.
+  prereqs:
+  - choose-and-undo

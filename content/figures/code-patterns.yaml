@@ -21312,3 +21312,422 @@ greedy-counterexample:
       - label: Kg free
         cells:
         - '0'
+choose-and-undo:
+  kind: explore
+  alt: 'One tray passes through four meals: soup with rice, soup with pasta, salad with rice and salad with pasta.'
+  caption: One tray for every meal. Which dish has to come off before the next photo?
+  control: Meal
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: The tray holds soup and rice. 1 of 4 meals have been photographed.
+      caption: Soup, then rice. The first photo.
+      rows:
+      - label: Tray
+        cells:
+        - soup
+        - rice
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+  - t: '2'
+    figure:
+      kind: cells
+      alt: The tray holds soup and pasta. 2 of 4 meals have been photographed.
+      caption: Rice off, pasta on. The soup stays.
+      rows:
+      - label: Tray
+        cells:
+        - soup
+        - pasta
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - soup
+        - ''
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - pasta
+        - ''
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+  - t: '3'
+    figure:
+      kind: cells
+      alt: The tray holds salad and rice. 3 of 4 meals have been photographed.
+      caption: Pasta off, soup off. Then salad and rice.
+      rows:
+      - label: Tray
+        cells:
+        - salad
+        - rice
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - soup
+        - salad
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - pasta
+        - rice
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+  - t: '4'
+    figure:
+      kind: cells
+      alt: The tray holds salad and pasta. 4 of 4 meals have been photographed.
+      caption: Rice off, pasta on. All four meals are done.
+      rows:
+      - label: Tray
+        cells:
+        - salad
+        - pasta
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - soup
+        - salad
+        - salad
+        marks:
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - pasta
+        - rice
+        - pasta
+        marks:
+        - 3
+forward-only-picks:
+  kind: explore
+  alt: Ada, Ben, Cem and Dua stand in a line. Each is paired only with players to the right, which gives 3, 2, 1 and
+    0 new pairs.
+  caption: A partner always stands to the right. Why can no pair come twice?
+  control: First player
+  frames:
+  - t: Ada
+    figure:
+      kind: cells
+      alt: 'Ada is first. Partners to the right: Ben, Cem, Dua.'
+      caption: 'Ada looks right: 3 new, 3 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 0
+        - 1
+        - 2
+        - 3
+      - label: First
+        cells:
+        - ↑
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+      - label: Partner
+        cells:
+        - ''
+        - ✓
+        - ✓
+        - ✓
+        marks:
+        - 1
+        - 2
+        - 3
+        ghosts:
+        - 0
+  - t: Ben
+    figure:
+      kind: cells
+      alt: 'Ben is first. Partners to the right: Cem, Dua.'
+      caption: 'Ben looks right: 2 new, 5 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 1
+        - 2
+        - 3
+        ghosts:
+        - 0
+      - label: First
+        cells:
+        - ''
+        - ↑
+        - ''
+        - ''
+        marks:
+        - 1
+      - label: Partner
+        cells:
+        - ''
+        - ''
+        - ✓
+        - ✓
+        marks:
+        - 2
+        - 3
+        ghosts:
+        - 0
+        - 1
+  - t: Cem
+    figure:
+      kind: cells
+      alt: 'Cem is first. Partners to the right: Dua.'
+      caption: 'Cem looks right: 1 new, 6 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 2
+        - 3
+        ghosts:
+        - 0
+        - 1
+      - label: First
+        cells:
+        - ''
+        - ''
+        - ↑
+        - ''
+        marks:
+        - 2
+      - label: Partner
+        cells:
+        - ''
+        - ''
+        - ''
+        - ✓
+        marks:
+        - 3
+        ghosts:
+        - 0
+        - 1
+        - 2
+  - t: Dua
+    figure:
+      kind: cells
+      alt: Dua is first. Nobody stands to the right.
+      caption: 'Dua looks right: 0 new, 6 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 3
+        ghosts:
+        - 0
+        - 1
+        - 2
+      - label: First
+        cells:
+        - ''
+        - ''
+        - ''
+        - ↑
+        marks:
+        - 3
+      - label: Partner
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+early-pruning:
+  kind: explore
+  alt: Snacks for 2, 3, 5 and 7 euros and a voucher of 10. Taking 2, 3 and 5 uses it up. With 2 and 3 in the basket,
+    the 7 is too dear and the loop stops.
+  caption: The voucher is 10 euros. When is it safe to stop looking?
+  control: Step
+  frames:
+  - t: Take 2
+    figure:
+      kind: cells
+      alt: The basket holds the 2 euro snack. 8 euros are left.
+      caption: Take the 2. There are 8 left.
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 0
+      - label: Basket
+        cells:
+        - ✓
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+      - label: Left
+        cells:
+        - '8'
+  - t: Take 3
+    figure:
+      kind: cells
+      alt: The basket holds 2 and 3 euros. 5 euros are left.
+      caption: Take the 3. There are 5 left.
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 0
+        - 1
+      - label: Basket
+        cells:
+        - ✓
+        - ✓
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Left
+        cells:
+        - '5'
+  - t: Take 5
+    figure:
+      kind: cells
+      alt: The basket holds 2, 3 and 5 euros. Nothing is left, so this basket is kept.
+      caption: 'Take the 5. Nothing is left: keep this basket.'
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 0
+        - 1
+        - 2
+      - label: Basket
+        cells:
+        - ✓
+        - ✓
+        - ✓
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        ghosts:
+        - 3
+      - label: Left
+        cells:
+        - '0'
+  - t: Try 7
+    figure:
+      kind: cells
+      alt: The 5 is back on the shelf. The 7 costs more than the 5 euros left, so nothing further is tried.
+      caption: 'Put the 5 back. 7 is more than 5: stop here.'
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 3
+      - label: Basket
+        cells:
+        - ✓
+        - ✓
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Left
+        cells:
+        - '5'
