@@ -27,6 +27,32 @@ python scripts/authoring/prove.py . <subject> <pathway>
 
 A pathway that adapts an openly licensed work needs a line `ADAPTED <title> by <maker>, <licence> (<link>)` under `PATHWAY`: it puts the credit that the licence asks for in the source, in place of "No text was copied".
 
+## Tasks inside a lesson
+
+A block in the tasks draft starts with `c` (inside the lesson) or `e1` to `e5` (checkpoint, with its difficulty; `d` asks to tell ideas apart, `t` to use one somewhere new), then the format: `blanks`, `fix`, `order`, `sort`, `choice` or `number`. Add ` code` to the first four for code. Every idea still needs two tasks that are not `choice` or `number`.
+
+`choice` takes one `+ right answer` and lines `- wrong answer :: why it is wrong`. `number` takes `# answer | tolerance | unit` (the unit may be left out) and `% sum`, which must compute the answer.
+
+A line `~ piece :: note` is a reply that learners see when they put this piece in a wrong place. In `blanks`, `~ piece | 2 :: note` replies only in the second gap. In `order`, `- piece` adds a wrong piece, which must have a reply, and `~ piece | before | other piece :: note` replies when a piece stands before one that it must follow.
+
+```
+c number
+? How many pairs can 5 boards form?
+# 10 | 0 | pairs
+% 5 * 4 / 2
+= Each of 5 boards meets 4 others, and each pair is counted twice.
+
+c order
+? Put the round in order.
+: Hear the problem
+: Agree on a plan
+: Write the code
+- Ask for the solution
+~ Ask for the solution :: The solution is your part.
+~ Write the code | before | Agree on a plan :: Without a plan, you may solve another problem.
+= The plan comes before the code.
+```
+
 ## Figures
 
 `content/figures/<pathway>.yaml` maps a concept slug to a figure, or to a list of two (a diagram and a picture). Figures are data: the kinds and their fields are in `lib/content/figure.ts`, and `components/lesson/Figure.tsx` draws them in both themes. Each is shown on its own screen after the text of the idea, and on the reading page.
