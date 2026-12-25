@@ -760,6 +760,97 @@ exercises:
   reference_answer: '`values[499]` is one step. In the tree, an in-order walk reads the smaller values first. The
     tree wins at other work: adding a value without moving all the others.'
   difficulty: 3
+- key: search-tree-bounds-distinguish-1
+  concept: search-tree-bounds
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'In a tree, node 50 has the children 30 and 70, and 30 has the children 20 and 60. It is searched for
+    60 as a search tree is searched: smaller goes left, larger goes right.'
+  text: 'The search reads 50, then {{70}}
+
+    The search says: {{not found}}
+
+    The 60 hangs on the wrong side of node {{50}}'
+  decoys:
+  - '30'
+  - found
+  replies:
+  - piece: '30'
+    gap: 1
+    note: 60 is larger than 50, so the search goes right.
+  - piece: found
+    gap: 2
+    note: The search never goes to the left of 50, and the 60 is there.
+  - piece: '30'
+    gap: 3
+    note: 'Compared with 30 the 60 is in order: larger, and on the right.'
+  reference_answer: Every node on the way down limits the place. The 60 fits below 30, but not on the left of 50,
+    so the search cannot find it.
+  difficulty: 3
+- key: passing-bounds-down-distinguish-1
+  concept: passing-bounds-down
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A check can also work from below: each node gets the smallest and largest value of each branch. The root
+    50 has the children 30 and 70. 30 has the children 20 and 60, and 70 has 65 and 80. Finish what the root gets
+    and decides.'
+  text: 'Smallest value on the left: {{20}}
+
+    Largest value on the left: {{60}}
+
+    Smallest value on the right: {{65}}
+
+    The root is broken by its {{left}} side'
+  decoys:
+  - '30'
+  - right
+  replies:
+  - piece: '30'
+    gap: 2
+    note: The branch of 30 holds 60 as well, and 60 is larger.
+  - piece: '30'
+    gap: 1
+    note: The 20 hangs below 30 and is smaller.
+  - piece: right
+    gap: 4
+    note: All values on the right, 65, 70 and 80, are larger than 50.
+  reference_answer: From below, a node compares its value with the largest on the left and the smallest on the right.
+    Passing limits down asks the same question the other way round.
+  difficulty: 3
+- key: in-order-check-distinguish-1
+  concept: in-order-check
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: 'The root 50 has the children 30 and 70, and 30 has the children 20 and 60. Put the numbers in the order
+    in which an in-order walk reads them: left side, node, right side.'
+  items:
+  - '20'
+  - '30'
+  - '60'
+  - '50'
+  - '70'
+  replies:
+  - piece: '60'
+    before: '30'
+    note: 30 is read after its left side and before its right side, where 60 hangs.
+  - piece: '50'
+    before: '60'
+    note: The whole left side of 50 is read first, and 60 is part of it.
+  - piece: '70'
+    before: '50'
+    note: 70 is on the right of 50, so it is read after it.
+  - piece: '30'
+    before: '20'
+    note: 20 is on the left of 30, so it is read first.
+  reference_answer: The walk reads 20, 30, 60, 50, 70. It follows the shape of the tree and not the size of the
+    numbers, so the fall from 60 to 50 shows the fault.
+  difficulty: 3
 ---
 
 ## Every folder on the way sets a limit {#search-tree-bounds}

@@ -776,6 +776,106 @@ exercises:
   reference_answer: The number 10 is the distance. For the middle, the speeds differ. For the zeros, the distance
     grows with each item that is not kept.
   difficulty: 3
+- key: dummy-head-node-distinguish-1
+  concept: dummy-head-node
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 'A function should remove every 7. It has no dummy: it starts with `here = head`, looks only at `here.next`,
+    and returns `head`. Removing and moving on are right. For which chain is the result wrong?'
+  options:
+  - text: 7 -> 4 -> None
+    correct: true
+  - text: 4 -> 7 -> None
+    note: The 7 has a node before it, the 4. So it is removed.
+  - text: 4 -> 7 -> 7 -> None
+    note: Both 7s stand behind the 4, and `here` stays at the 4 while it removes them.
+  - text: 4 -> 5 -> 7 -> None
+    note: The last node has a node before it, so it is removed like any other.
+  reference_answer: Only the first node is never looked at, because no node stands before it. A dummy node gives
+    it one.
+  difficulty: 3
+- key: fixed-gap-pointers-distinguish-1
+  concept: fixed-gap-pointers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A chain has the nodes 1 to 12. In both methods, two pointers start at node 1. Method A: `front` takes
+    3 steps alone, then both take one step at a time until `front` is at node 12. Method B: one takes one step and
+    the other two, while the fast one and its next node exist.'
+  text: 'Method A ends with the back one at node {{9}}
+
+    Method B ends with the slow one at node {{7}}
+
+    In method A the two stay {{3}} links apart'
+  decoys:
+  - '6'
+  - '10'
+  replies:
+  - piece: '6'
+    gap: 2
+    note: The slow one starts at node 1, not at node 0. It makes 6 moves.
+  - piece: '10'
+    gap: 1
+    note: Then `front` would be at node 13. The back one stays 3 links behind node 12.
+  - piece: '6'
+    gap: 3
+    note: Six links is what lies between the start and the slow pointer. In method A the distance was set at the
+      start.
+  reference_answer: A fixed gap finds a place counted from the end. Two speeds find a place counted as a share of
+    the length.
+  difficulty: 3
+- key: fixed-gap-pointers-transfer-1
+  concept: fixed-gap-pointers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A chain has 200 nodes, and the last one is the 1st from the end. The nodes 6th, 5th and 4th from the end
+    should go with one relink. `front` and `back` start at a dummy node. `front` goes some steps alone, then both
+    move until `front` is at the last node. How many steps alone leave `back` just before the three nodes?
+  answer: 6
+  tolerance: 0
+  unit: steps
+  reference_answer: The node before the three is the 7th from the end. From there to the last node are 6 links,
+    and the gap between the two pointers stays the same.
+  difficulty: 3
+- key: rewiring-past-a-node-distinguish-1
+  concept: rewiring-past-a-node
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The chain is 1 -> 2 -> 3 -> 4 -> None, and the name `here` stands for node 1. Each line is run on its
+    own, on a fresh chain. What does it do to the chain that starts at node 1?
+  groups:
+    Nodes leave the chain:
+    - here.next = here.next.next
+    - here.next.next = None
+    Only a name moves:
+    - here = here.next
+    - here = here.next.next
+    Only a value changes:
+    - here.value = here.next.value
+    - here.next.value = 0
+  replies:
+  - piece: here.next = here.next.next
+    note: The link of node 1 now leads to node 3, so node 2 is out.
+  - piece: here.next.next = None
+    note: The link of node 2 is cut, so nodes 3 and 4 are no longer in the chain.
+  - piece: here = here.next
+    note: No link is written. A walk from node 1 finds all four nodes.
+  - piece: here = here.next.next
+    note: The name jumps two nodes ahead, but no link changes.
+  - piece: here.value = here.next.value
+    note: Node 1 gets the number 2. All four nodes are still linked.
+  - piece: here.next.value = 0
+    note: Node 2 holds 0 now, and it stays in the chain.
+  reference_answer: Only an assignment to a `next` changes the shape of the chain. Assigning to a name moves the
+    name, and assigning to a `value` changes data.
+  difficulty: 3
 ---
 
 ## A wire ring above the first one {#dummy-head-node}
