@@ -2253,3 +2253,98 @@ unit-circle:
       - dots:
         - [8.66, 7]
         mark: true
+number-families:
+  kind: plot
+  alt: Three boxes, one inside the other. The inner box holds the natural numbers 0, 1 and 12. The box around it
+    holds the integers and adds minus 2 and minus 7. The outer box holds the rational numbers and adds one half,
+    2.5 and minus three quarters.
+  caption: Each family holds the one before and adds what was missing.
+  x: [0, 10]
+  y: [0, 7.4]
+  axes: false
+  marks:
+  - line:
+    - [0.1, 0.1]
+    - [9.9, 0.1]
+    - [9.9, 7.3]
+    - [0.1, 7.3]
+    - [0.1, 0.1]
+  - line:
+    - [0.6, 0.5]
+    - [9.4, 0.5]
+    - [9.4, 5.1]
+    - [0.6, 5.1]
+    - [0.6, 0.5]
+  - area:
+    - [1.1, 0.9]
+    - [8.9, 0.9]
+    - [8.9, 2.9]
+    - [1.1, 2.9]
+    mark: true
+  - text: Rational numbers
+    at: [5, 6.7]
+  - text: 1/2, 2.5, −3/4
+    at: [5, 5.8]
+  - text: Integers
+    at: [5, 4.5]
+  - text: −2, −7
+    at: [5, 3.6]
+  - text: Natural numbers
+    at: [5, 2.3]
+  - text: 0, 1, 12
+    at: [5, 1.5]
+irrational-numbers:
+  kind: plot
+  alt: A number line from 0 to 2 with a square of side 1 standing on it. The diagonal of the square is highlighted.
+    An arc carries its length down to the number line, where it meets the line at about 1.414, between 1 and 1.5.
+  caption: Swing the diagonal down and it lands on $\sqrt{2}$, a real point on the line. No fraction hits it exactly.
+  x: [-0.15, 2.15]
+  y: [-0.32, 1.12]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [-0.1, 0]
+    - [2.1, 0]
+  - line:
+    - [0, 0]
+    - [1, 0]
+    - [1, 1]
+    - [0, 1]
+    - [0, 0]
+  - line:
+    - [0, 0]
+    - [1, 1]
+    mark: true
+  - line:
+    - [1, 1]
+    - [1.083, 0.909]
+    - [1.158, 0.811]
+    - [1.225, 0.707]
+    - [1.282, 0.598]
+    - [1.329, 0.484]
+    - [1.366, 0.366]
+    - [1.393, 0.246]
+    - [1.409, 0.123]
+    - [1.414, 0]
+    dashed: true
+  - dots:
+    - [1.414, 0]
+    mark: true
+  - dots:
+    - [0, 0]
+    - [1, 0]
+    - [1.5, 0]
+    - [2, 0]
+  - text: '0'
+    at: [0, -0.14]
+  - text: '1'
+    at: [1, -0.14]
+  - text: √2
+    at: [1.36, -0.14]
+  - text: 3/2
+    at: [1.58, -0.14]
+  - text: '2'
+    at: [2, -0.14]
+  - text: '1'
+    at: [-0.09, 0.5]

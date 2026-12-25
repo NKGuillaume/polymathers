@@ -121,3 +121,16 @@
   - right-triangle-ratios
   related:
   - dot-product
+- slug: number-families
+  name: Kinds of numbers
+  definition: Natural numbers count, integers also go below zero, and rational numbers also include fractions. Each
+    family holds the one before.
+  prereqs: []
+- slug: irrational-numbers
+  name: Decimals that never repeat
+  definition: Numbers that no fraction of two integers can give, such as the square root of 2. Their decimals never
+    end and never repeat.
+  prereqs:
+  - number-families
+  related:
+  - proof-by-contradiction
