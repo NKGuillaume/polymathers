@@ -852,6 +852,148 @@ exercises:
   reference_answer: 'Both use tombstones for deletions, too, and for the same reason: a deletion must be written down,
     or the old value comes back.'
   difficulty: 3
+- key: append-only-event-logs-distinguish-1
+  concept: append-only-event-logs
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A topic has 6 partitions. The services `search` and `reports` each have a consumer group of their own.
+    Within a group, each partition goes to exactly one member.
+  text: '`search` has 3 members, so each gets {{2}} partitions.
+
+    `reports` has 1 member, which reads {{6}} partitions.
+
+    If `search` grows to 9 members, {{3}} of them have no work.'
+  decoys:
+  - '1'
+  - '9'
+  - '0'
+  replies:
+  - piece: '1'
+    gap: 1
+    note: 6 partitions are shared by 3 members.
+  - piece: '0'
+    gap: 3
+    note: A partition is not split between members.
+  reference_answer: Members of one group share the partitions. Different groups each read everything.
+  difficulty: 3
+- key: append-only-event-logs-transfer-1
+  concept: append-only-event-logs
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A topic of meter readings has 4 partitions, and 2,000 readings a second arrive, spread evenly. One machine
+    handles 300 a second. The team runs 8 machines in one consumer group. By how many readings does the lag grow
+    in one minute?
+  answer: 48000
+  tolerance: 0
+  unit: readings
+  reference_answer: 'Only 4 of the 8 machines get a partition: 1,200 a second. The lag grows by 800 a second, which
+    is 48,000 a minute.'
+  difficulty: 3
+- key: change-data-capture-distinguish-1
+  concept: change-data-capture
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A team compares two ways to follow a table. One asks every minute for the rows changed since the last
+    question. The other is log-based change data capture. Which change does the first way never see?
+  options:
+  - text: A row that was added and is still there
+    note: It exists and is new, so the question returns it.
+  - text: A row that was deleted
+    correct: true
+  - text: A row that was changed once
+    note: It exists and its change is new.
+  reference_answer: A deleted row is no longer there to be asked for. The log of the database still records the
+    deletion.
+  difficulty: 3
+- key: change-data-capture-transfer-1
+  concept: change-data-capture
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A service copies product prices into a cache. After a crash, older events arrive again. `doc` holds the
+    price and the log position `pos` it came from. Events at position 10 (price 40), 20 (price 35) and 10 again
+    must leave 35. Fix the line.
+  code: true
+  lines:
+  - 'def apply(doc, event):'
+  - '    if event[''pos''] > 0:'
+  - '        doc.update(event)'
+  - '    return doc'
+  wrong: 1
+  fix: '    if event[''pos''] > doc[''pos'']:'
+  decoys:
+  - '    if event[''pos''] != doc[''pos'']:'
+  - '    if event[''pos''] < doc[''pos'']:'
+  replies:
+  - piece: '    if event[''pos''] != doc[''pos'']:'
+    note: The old event at position 10 differs from 20, so the price goes back to 40.
+  - piece: '    if event[''pos''] < doc[''pos'']:'
+    note: No newer event is ever applied to the cache.
+  reference_answer: An event counts only if it comes from a later position than the one already applied.
+  difficulty: 3
+- key: log-compaction-distinguish-1
+  concept: log-compaction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A topic holds prices. Key A was written once, on day 1, with 30. Key B was written on day 1 with 40 and
+    on day 9 with 50. It is day 10, and each cleaning rule has done its work.
+  text: 'With deletion after 7 days, A is {{gone}} and B shows {{50}}.
+
+    With compaction, A shows {{30}} and the topic holds {{2}} events.'
+  decoys:
+  - '40'
+  - '3'
+  - '1'
+  replies:
+  - piece: '40'
+    gap: 2
+    note: The event with 40 is 9 days old.
+  - piece: '3'
+    gap: 4
+    note: The first event of B has a newer one, so it is removed.
+  - piece: '1'
+    gap: 4
+    note: A keeps its only event, however old it is.
+  reference_answer: Deletion by age looks at how old an event is. Compaction looks at whether a newer event has
+    the same key.
+  difficulty: 3
+- key: log-compaction-transfer-1
+  concept: log-compaction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'An app builds its table of user settings from a compacted topic. An event is a pair of key and value.
+    The value None is a tombstone, and 0 is a real setting. `load([(''a'', 5), (''b'', 7), (''c'', 0), (''b'', None)])`
+    returns `{''a'': 5, ''c'': 0}`.'
+  code: true
+  text: "def load(events):\n    table = {}\n    for key, value in events:\n        if value {{is None}}:\n     \
+    \       table.{{pop(key, None)}}\n        else:\n            table[key] = {{value}}\n    return table"
+  decoys:
+  - == 0
+  - pop(value, None)
+  - key
+  replies:
+  - piece: == 0
+    gap: 1
+    note: This removes c, which is set to 0, and keeps b with None.
+  - piece: pop(value, None)
+    gap: 2
+    note: The value of a tombstone is None, so b stays.
+  - piece: key
+    gap: 3
+    note: The table then maps each key to itself.
+  reference_answer: A tombstone removes the key. Testing with `is None` keeps values such as 0.
+  difficulty: 3
 ---
 
 ## One ledger, many readers {#append-only-event-logs}

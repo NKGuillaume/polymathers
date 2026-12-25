@@ -884,6 +884,150 @@ exercises:
   reference_answer: Clocks of other machines cannot be trusted. Refuse events from the future, or limit them to the
     time of arrival.
   difficulty: 4
+- key: event-streams-distinguish-1
+  concept: event-streams
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A shop has 10 lamps. Its stream then says: 2 sold, 1 sold, 5 delivered. The program keeps the stock as
+    its current state.'
+  text: 'The stream holds {{3}} events, and the stock is {{12}}.
+
+    Then 1 more lamp is sold.
+
+    Now the stream holds {{4}} events, and the stock is {{11}}.'
+  decoys:
+  - '1'
+  - '8'
+  - '13'
+  replies:
+  - piece: '1'
+    gap: 1
+    note: A new event does not replace the older ones.
+  - piece: '8'
+    gap: 2
+    note: The delivery adds 5 lamps.
+  - piece: '13'
+    gap: 4
+    note: A sale takes a lamp away.
+  reference_answer: An event records something that happened and is added to the stream. The state is one value
+    that the events change.
+  difficulty: 3
+- key: event-streams-transfer-1
+  concept: event-streams
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A cold store sends temperature readings without end. A dashboard shows their average so far. The state
+    is the pair of sum and count. `update((10, 2), 8)` returns `(18, 3)`.
+  code: true
+  text: "def update(state, reading):\n    total, count = state\n    total = {{total + reading}}\n    count = {{count\
+    \ + 1}}\n    return (total, count)"
+  decoys:
+  - reading
+  - count + reading
+  - total + 1
+  replies:
+  - piece: reading
+    gap: 1
+    note: 'This keeps only the last reading: the result starts with 8.'
+  - piece: count + reading
+    gap: 2
+    note: The count becomes 10 and not 3.
+  - piece: total + 1
+    gap: 1
+    note: 'This adds 1 and not the reading: the result starts with 11.'
+  reference_answer: Sum and count are enough to continue the average, so no old reading is read again.
+  difficulty: 3
+- key: event-time-windows-distinguish-1
+  concept: event-time-windows
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop wants several figures from its stream of clicks and sales. Which kind of window does each one need?
+  groups:
+    Tumbling:
+    - Sales of each clock hour
+    - Sales of each calendar day
+    Sliding:
+    - Errors of the last 10 minutes, each minute
+    - Clicks of the last hour, every 5 minutes
+    Session:
+    - One visit, over after 20 quiet minutes
+    - One chat, over after 10 silent minutes
+  replies:
+  - piece: Sales of each clock hour
+    note: Each sale is in exactly one hour.
+  - piece: Sales of each calendar day
+    note: One day ends where the next begins.
+  - piece: Errors of the last 10 minutes, each minute
+    note: Each error is counted in several windows.
+  - piece: Clicks of the last hour, every 5 minutes
+    note: The hours overlap.
+  - piece: One visit, over after 20 quiet minutes
+    note: Its length depends on the pauses.
+  - piece: One chat, over after 10 silent minutes
+    note: A pause ends it, not the clock.
+  reference_answer: Tumbling windows follow each other without overlap. Sliding windows overlap. A session ends
+    after a pause.
+  difficulty: 3
+- key: event-time-windows-transfer-1
+  concept: event-time-windows
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A reading app counts sittings with session windows. A sitting ends after 30 minutes without a page turn.
+    One reader turns pages at the minutes 0, 5, 12, 50, 55, 80 and 120. How many sittings does the app count?
+  answer: 3
+  tolerance: 0
+  unit: sittings
+  reference_answer: The pauses are 5, 7, 38, 5, 25 and 40 minutes. Two of them reach 30, which gives three sittings.
+  difficulty: 3
+- key: late-events-and-watermarks-distinguish-1
+  concept: late-events-and-watermarks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A watermark is 2 minutes behind the highest event time. A closed window is kept for 5 more minutes of
+    watermark time, to correct it. Look at the window from 12:00 to 12:10.
+  text: 'The first result is sent when an event of {{12:12}} is seen.
+
+    At that moment, the watermark is {{12:10}}.
+
+    The window is deleted when an event of {{12:17}} is seen.'
+  decoys:
+  - '12:15'
+  - '12:08'
+  - '12:05'
+  replies:
+  - piece: '12:15'
+    gap: 3
+    note: At that event, the watermark is only 12:13.
+  - piece: '12:08'
+    gap: 2
+    note: The watermark is 2 minutes behind 12:12.
+  reference_answer: The delay of the watermark decides when the first result is sent. The extra time decides how
+    long it can still be corrected.
+  difficulty: 3
+- key: late-events-and-watermarks-transfer-1
+  concept: late-events-and-watermarks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A team measures how late 1,000 sensor readings are: 900 are at most 1 second late, 990 at most 10 seconds,
+    999 at most 60 seconds, and all at most 600 seconds. It may lose 10 in 1,000. What is the smallest of these
+    four delays, in seconds, that the watermark can use?'
+  answer: 10
+  tolerance: 0
+  unit: seconds
+  reference_answer: With 1 second, 100 readings would be lost. With 10 seconds, 10 are lost, which is allowed.
+  difficulty: 3
 ---
 
 ## The parcels never stop {#event-streams}

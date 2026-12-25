@@ -1103,6 +1103,136 @@ exercises:
   reference_answer: 'The order follows the data: one source, then the view, the stream and the check. Whoever knows
     which store is the system of record can work out this order without a manual.'
   difficulty: 5
+- key: workload-first-design-distinguish-1
+  concept: workload-first-design
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A team writes down what a ticket shop needs. Which kind of statement is each line?
+  groups:
+    Load or size:
+    - 800 searches per second at the peak
+    - 4 GB of tickets after five years
+    Speed goal:
+    - The p99 of a search is below 300 ms
+    - A booking is answered within 1 second
+    Rule:
+    - No seat is sold twice
+    - A paid order is never lost
+  replies:
+  - piece: 800 searches per second at the peak
+    note: This counts requests.
+  - piece: 4 GB of tickets after five years
+    note: This is an amount of data.
+  - piece: The p99 of a search is below 300 ms
+    note: A limit on waiting time.
+  - piece: A booking is answered within 1 second
+    note: A limit on waiting time.
+  - piece: No seat is sold twice
+    note: It must hold at any load.
+  - piece: A paid order is never lost
+    note: This is about correctness, not speed.
+  reference_answer: Load and size say how much there is. A latency goal says how fast it must be. A rule says what
+    must never be broken.
+  difficulty: 3
+- key: workload-first-design-transfer-1
+  concept: workload-first-design
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A school app serves 30,000 pupils. In the 10 minutes before the first lesson, each pupil opens 6 pages,
+    and each page needs 5 queries. The requests are spread evenly over these minutes. How many queries per second
+    must the database answer then?
+  answer: 1500
+  tolerance: 0
+  unit: queries per second
+  reference_answer: '30,000 × 6 × 5 = 900,000 queries in 600 seconds: 1,500 a second.'
+  difficulty: 3
+- key: justified-components-distinguish-1
+  concept: justified-components
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A team gives a reason for each part that it wants to add. Sort the reasons.
+  groups:
+    A measured load:
+    - Scans push the p99 to 900 ms, goal 200
+    - The server is 85% busy at the peak
+    Correctness:
+    - A confirmed price must survive a crash
+    - Index and database must not drift apart
+    Not justified:
+    - We may have ten times the users one day
+    - Large companies all run one
+  replies:
+  - piece: Scans push the p99 to 900 ms, goal 200
+    note: A number misses its goal.
+  - piece: The server is 85% busy at the peak
+    note: This is measured and near the limit.
+  - piece: A confirmed price must survive a crash
+    note: A rule that one server cannot keep.
+  - piece: Index and database must not drift apart
+    note: A rule about the data being right.
+  - piece: We may have ten times the users one day
+    note: No number asks for it today.
+  - piece: Large companies all run one
+    note: Their load is not yours.
+  reference_answer: A part is justified by a measured load or by a need for correctness. A guess or a fashion is
+    neither.
+  difficulty: 3
+- key: justified-components-transfer-1
+  concept: justified-components
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A library runs on one database. It is fast, except at noon on the first of each month, when a 40 second
+    statistics query makes the lending desk wait. Nobody needs the figures before the next day. What is the smallest
+    change?
+  options:
+  - text: Split the loans over four shards
+    note: The size and the load are no problem. Only one query is.
+  - text: Add a second leader for the lending desk
+    note: This brings write conflicts and does not move the query.
+  - text: Run the statistics query at night
+    correct: true
+  reference_answer: Nothing is wrong with the load except its timing. Moving the query needs no new part.
+  difficulty: 3
+- key: failure-drills-distinguish-1
+  concept: failure-drills
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A team already compares its view with the database every night. Which question can only a failure drill
+    answer before a real failure does?
+  options:
+  - text: Are three companies missing from the view?
+    note: The nightly comparison counts the rows and finds this.
+  - text: Do new commits wait when the follower stops?
+    correct: true
+  - text: Does a price in the view differ from the source?
+    note: Comparing samples finds this.
+  reference_answer: A comparison finds wrong data that is there now. A drill shows how the system behaves when a
+    part is missing.
+  difficulty: 3
+- key: failure-drills-transfer-1
+  concept: failure-drills
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: In a drill, a parcel tracking worker is stopped for 90 seconds while 5,000 scans per second keep arriving
+    in the log. Restarted, it handles 8,000 per second. New scans still arrive. How many seconds does it need to
+    catch up?
+  answer: 150
+  tolerance: 0
+  unit: seconds
+  reference_answer: '450,000 scans wait. The backlog shrinks by 8,000 - 5,000 = 3,000 a second: 150 seconds.'
+  difficulty: 3
 ---
 
 ## First count the journeys {#workload-first-design}

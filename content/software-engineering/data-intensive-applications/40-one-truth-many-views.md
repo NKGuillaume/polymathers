@@ -915,6 +915,154 @@ exercises:
   reference_answer: Both systems must also support the same protocol for it. The outbox needs only a normal
     transaction in one database and readers that can handle repeats.
   difficulty: 4
+- key: composing-data-systems-distinguish-1
+  concept: composing-data-systems
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A team sorts differences between the database and its views into normal lag and faults. The search index
+    is usually 5 seconds behind, and the report is made at 2:00. Fix the wrong rule.
+  lines:
+  - 'Dashboard misses a change of 1 s ago: lag'
+  - 'Report misses a change of 9:00 today: lag'
+  - 'Index misses a company of last week: lag'
+  - 'Index shows a price never stored: fault'
+  wrong: 2
+  fix: 'Index misses a company of last week: fault'
+  decoys:
+  - 'Index misses a company of last week: wait'
+  - 'Index misses a company of last week: copy the index to the database'
+  replies:
+  - piece: 'Index misses a company of last week: wait'
+    note: A week is far beyond 5 seconds. Waiting will not bring it.
+  - piece: 'Index misses a company of last week: copy the index to the database'
+    note: The database is the system of record, so repairs never go that way.
+  reference_answer: Lag ends by itself within the known delay. A difference that is far older than that delay points
+    to a fault.
+  difficulty: 3
+- key: composing-data-systems-transfer-1
+  concept: composing-data-systems
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A page shows data from two views of the same change log. The dashboard has read to position 812, the search
+    index to position 790. A user has just made the change at position 800 and wants both to show it.
+  text: 'The page has to wait for {{the search index}}.
+
+    It is {{10}} positions short of the change.
+
+    At that moment it is {{22}} positions behind the dashboard.'
+  decoys:
+  - the dashboard
+  - '12'
+  - '790'
+  replies:
+  - piece: the dashboard
+    gap: 1
+    note: It has read to 812, past the change.
+  - piece: '12'
+    gap: 2
+    note: 12 is how far the dashboard is past the change.
+  - piece: '12'
+    gap: 3
+    note: 812 minus 790 is 22.
+  reference_answer: Each view tells how far it has read. The reader waits for the one that has not reached the change.
+  difficulty: 3
+- key: dual-write-problem-distinguish-1
+  concept: dual-write-problem
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A database and a search index show different prices for a lamp. Which causes will be put right without
+    anybody doing anything, if no further change is made?
+  groups:
+    Goes away by itself:
+    - The index reads the change log slowly
+    - The indexing service is being restarted
+    Stays:
+    - The program died between its two writes
+    - Two programs wrote in opposite orders
+  replies:
+  - piece: The index reads the change log slowly
+    note: The change waits in the log and arrives.
+  - piece: The indexing service is being restarted
+    note: It goes on from its position in the log.
+  - piece: The program died between its two writes
+    note: Nobody knows that the second write is missing.
+  - piece: Two programs wrote in opposite orders
+    note: Both writes arrived. No further one is due.
+  reference_answer: A delayed view still receives the change. A lost or overtaken write is never sent again.
+  difficulty: 3
+- key: dual-write-problem-transfer-1
+  concept: dual-write-problem
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A bike rental saves each rental in its database. A message must then reach the service that opens the
+    bike lock, even if the app crashes at any point. Which design makes sure of this?
+  options:
+  - text: Save the rental, then retry the send until done
+    note: The retries end when the app crashes.
+  - text: Save both in one transaction, then relay
+    correct: true
+  - text: Send the message first, then save the rental
+    note: A crash in between opens a bike with no rental.
+  reference_answer: The rental and the message are stored together or not at all. A relay can send the stored message
+    after any crash.
+  difficulty: 3
+- key: view-recovery-paths-distinguish-1
+  concept: view-recovery-paths
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A database has a follower, a nightly backup with an archived log, and a search index made from it. Which
+    way back fits each loss?
+  groups:
+    Switch to the follower:
+    - The disk of the leader dies
+    - The leader's power supply burns out
+    Restore from the backup:
+    - A script has deleted all old orders
+    - A bug has overwritten all addresses
+    Rebuild from the database:
+    - The search index files are corrupt
+    - The index was dropped by mistake
+  replies:
+  - piece: The disk of the leader dies
+    note: The follower has the data.
+  - piece: The leader's power supply burns out
+    note: The data on the follower is up to date.
+  - piece: A script has deleted all old orders
+    note: The follower has deleted them too.
+  - piece: A bug has overwritten all addresses
+    note: The follower holds the same wrong values.
+  - piece: The search index files are corrupt
+    note: The index is derived data.
+  - piece: The index was dropped by mistake
+    note: The source still has everything.
+  reference_answer: A follower repeats every change, mistakes included. A backup goes back in time. A derived view
+    is built again from its source.
+  difficulty: 3
+- key: view-recovery-paths-transfer-1
+  concept: view-recovery-paths
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A new view is built from a snapshot of 36 million rows at 20,000 rows per second. Meanwhile, 200 changes
+    per second arrive in the log. Afterwards the view applies 2,000 changes per second while new ones keep arriving.
+    How many seconds does it then need to catch up?
+  answer: 200
+  tolerance: 0
+  unit: seconds
+  reference_answer: 'The snapshot takes 1,800 seconds, so 360,000 changes wait. The backlog shrinks by 1,800 a second:
+    200 seconds.'
+  difficulty: 3
 ---
 
 ## One book, many papers {#composing-data-systems}
