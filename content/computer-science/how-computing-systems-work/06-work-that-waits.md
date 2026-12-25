@@ -378,8 +378,8 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: "What does this program print?\n\n```python\ndef depth(box):\n    deepest = 0\n    for inner in box:\n\
-    \        deepest = max(deepest, depth(inner))\n    return deepest + 1\n\nprint(depth([[], [[], []]]))\n```"
+  prompt: "What does this program print?\n\n```python\ndef depth(box):\n    most = 0\n    for inner in box:\n\
+    \        most = max(most, depth(inner))\n    return most + 1\n\nprint(depth([[], [[], []]]))\n```"
   answer: 3
   reference_answer: 'An empty box has the depth 1. The second inner box holds empty ones, so its depth is 2. The
     outer box adds one more: 3.'
