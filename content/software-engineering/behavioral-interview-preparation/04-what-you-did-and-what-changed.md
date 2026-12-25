@@ -422,7 +422,7 @@ Give the **before** and the **after**. From 8 seconds to 2 saves 6 of the 8 seco
 
 What you *made* is not yet a result. "I wrote a checklist" is an action. "Since then no shift has forgotten the milk" is a result.
 
-It is like two photos, before and after. Where that stops: photos do not show what caused the change. Your actions must.
+It is like two photos, before and after. Where that stops: photos do not show the cause. Your actions must.
 
 Did it fail? Say so, and what you learned. Never invent a number.
 

@@ -477,13 +477,11 @@ It is easy to say something else instead:
 
 Where the relay race stops: there, somebody gives you your leg. In a project you may have taken the task yourself. Then say so.
 
-**Now on paper.** Pick one true moment. Write its situation and your task, in two or three sentences. Then check:
+**Now on paper**, for your eyes only. Pick one true moment. Write its situation and your task, in two or three sentences. Then check:
 
 1. Is it one moment?
 2. Can a stranger point to *your* task?
 3. Is there nothing left to cut?
-
-Nobody will see it but you.
 
 <!-- level: advanced -->
 
