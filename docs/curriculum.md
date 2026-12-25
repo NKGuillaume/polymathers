@@ -104,6 +104,35 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## Math and physics roadmap decisions
+
+**Draft decision for issue #45.** Add subjects in stages and keep the current lessons as the starting point. The proposed roadmap has 148 math lessons across seven pathways and 90 physics lessons. Discrete Mathematics is already live and should remain part of the math map even though it is missing from the proposed roadmap.
+
+### Assessment and authoring
+
+- Keep answers written in advance. Do not add an AI grader for mathematics. Check numerical answers and supported expressions by rules, and use structured tasks such as ordering proof steps or finding the first invalid step.
+- Use the formats the app already supports: choice, numeric answer, fill in the blanks, fix the mistake, put in order, and sort. Graph construction and diagram drawing require new app work; until then, assess those ideas with interpretation, ordering, matching, or numeric tasks.
+- Keep a lesson's main challenge solvable in the current app. Do not make all roadmap content wait for new question formats.
+
+### Suggested build order
+
+1. Extend Algebra into Mathematics Foundations (#55). Functions and trigonometry are missing, and calculus and physics both depend on them.
+2. Extend Calculus (#59) and connect its derivative lessons to the existing Motion, Forces and Energy pathway (#62). Add integrals before lessons that depend on them.
+3. Extend Linear Algebra (#58) and Probability and Statistics (#61), adding lesson-level links to later physics applications.
+4. Write Real Analysis (#60) after the prerequisite work in foundations, calculus, and proof skills is in place.
+5. Extend the existing mechanics pathway before adding later physics areas. Use the order in the roadmap for electromagnetism, thermodynamics, waves, and later topics, with concept links back to math prerequisites.
+
+This is a staged sequence, not a commitment to write all 238 proposed lessons before checking learner progress or lesson quality. Discrete Mathematics and the current seven math/physics pathways remain visible in the concept map.
+
+### Concept links to keep
+
+- Calculus derivatives to motion in mechanics: prerequisite.
+- Linear algebra eigenvalues to quantum measurement: prerequisite.
+- Probability and expectation to statistical physics: supports.
+- Proof by contradiction to Cauchy sequences: reinforces.
+
+Create links between individual lessons, not just pathway cards. A learner may study an available pathway out of sequence, so the app should recommend missing prerequisites without blocking unrelated study.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
