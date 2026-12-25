@@ -104,6 +104,36 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## Software Engineering Excellence plan for issue #39
+
+**Draft consolidation for review.** Keep one core pathway with 19 lessons and a final assessment. This consolidates the owner's 32 topics into paired practice while keeping design, testing, reliability, and team work distinct. Teach test selection and a behavioral baseline before refactoring.
+
+| Module | Lesson | Paired ideas |
+|---|---|---|
+| Understand the problem | 1. Define the problem | Separate problem from proposed solution; surface assumptions and constraints |
+|  | 2. Plan a useful change | Break work into increments; compare alternatives |
+| Design for change | 3. Find and contain complexity | Trace complexity sources; hide implementation details |
+|  | 4. Shape module boundaries | Evaluate coupling and cohesion; choose an abstraction |
+|  | 5. Make a design decision | Weigh trade-offs; choose a data model from access patterns |
+| Test and improve code | 6. Choose evidence | Match test level to risk; test failure paths and boundaries |
+|  | 7. Establish a baseline | Interpret code smells; capture current behavior without freezing accidental bugs |
+|  | 8. Change structure safely | Refactor in small steps; separate behavior changes from structural changes |
+|  | 9. Keep changes reviewable | Decide whether to refactor now; use version control and small merges |
+| Review and communicate | 10. Review for correctness | Find unintended effects; distinguish blockers from suggestions |
+|  | 11. Make feedback actionable | Write a useful review comment; review AI-written code against behavior and evidence |
+|  | 12. Record what others need | Document an interface or operation; record a decision and when to revisit it |
+| Reliability basics | 13. Reason about partial failure | Choose a data model and consistency boundary; identify effects when one component fails |
+|  | 14. Measure reliability | Define a service-level objective; monitor a user-facing signal |
+|  | 15. Release with a safety net | Plan overload behavior; define rollout and rollback signals |
+| Incident response | 16. Investigate and stabilize | Test a hypothesis; choose a safe mitigation |
+|  | 17. Learn from an incident | Coordinate roles and communication; write a blameless postmortem with owned follow-up |
+| Team effectiveness | 18. Help work move forward | Mentor without taking over; resolve disagreement with evidence |
+|  | 19. Improve a recurring constraint | Identify a bottleneck; propose a measurable, reversible improvement |
+
+**Pathway boundaries:** The existing *A Philosophy of Software Design* and *The Pragmatic Programmer* pathways remain optional deep dives. This core pathway introduces when to use their ideas in team work. System Design (#37) owns deeper architecture and system failure analysis. Refactoring and Testing and SRE (#44) own detailed transformation, test-double, alert, capacity, and on-call practice. Shared ideas should link in the concept map and be assessed in a new context rather than retaught.
+
+**Final assessment:** Give the learner a feature request and a small unfamiliar codebase. Ask them to identify the user problem, select and justify a design, review a change, order a safe refactor, choose a rollout signal, and respond to one incident symptom. Use structured tasks with answers written in advance; do not use an AI grader.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
