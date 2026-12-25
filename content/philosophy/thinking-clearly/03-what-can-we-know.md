@@ -244,6 +244,113 @@ exercises:
   - nothing
   reference_answer: This reply is called fallibilism. It rejects the demand for certainty instead of answering it.
   difficulty: 2
+- key: knowledge-distinguish-1
+  concept: knowledge
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: In each case you fail to **know**. On the traditional account, plus Gettier's challenge, why?
+  groups:
+    Not true:
+    - A usually good map shows a shop that has shut, and you trust it
+    No good reason:
+    - A hunch says your key is in the car, and it is
+    Right by luck:
+    - A thermometer stuck at 20 reads 20 in a room that is 20
+    - A friend invents a score, and it happens to be right
+  replies:
+  - piece: A usually good map shows a shop that has shut, and you trust it
+    note: You had a reason and a belief, but what you believed was false.
+  - piece: A hunch says your key is in the car, and it is
+    note: True belief, with nothing to justify it.
+  - piece: A thermometer stuck at 20 reads 20 in a room that is 20
+    note: You have all three parts, but the truth is a coincidence.
+  - piece: A friend invents a score, and it happens to be right
+    note: You trusted a friend, so you had a reason. The truth is still an accident.
+  reference_answer: Check truth, then justification, then whether the two are connected by more than luck.
+  difficulty: 3
+- key: knowledge-transfer-1
+  concept: knowledge
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'Apply Nozick''s test: if the thing were false, you would not believe it. A room is at 20 degrees.'
+  text: A working thermometer shows 20. Had the room been at 25, it would have shown {{25}}, so your belief {{passes}}
+    the test. A thermometer stuck at 20 would have shown {{20}} anyway, so that belief {{fails}}.
+  decoys:
+  - '30'
+  - proves
+  - repeats
+  replies:
+  - piece: '30'
+    note: A working thermometer shows the temperature of the room.
+  - piece: '25'
+    gap: 3
+    note: A stuck thermometer does not move.
+  - piece: '20'
+    gap: 1
+    note: A working one would follow the room up to 25.
+  - piece: proves
+    note: The test asks whether belief follows the truth. It does not prove the belief.
+  - piece: repeats
+    note: A test result here is pass or fail.
+  reference_answer: Only the working thermometer makes your belief follow the truth.
+  difficulty: 3
+- key: scepticism-distinguish-1
+  concept: scepticism
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'The argument: (1) If I know I have hands, I can know I am not a brain in a vat. (2) I cannot know that.
+    (3) So I do not know I have hands. Say where each reply strikes.'
+  text: '"I can know I have hands without ruling out vats" rejects premise {{1}}. "I can find out that I am no vat
+    brain" rejects premise {{2}}. Moore starts from being surer of his {{hands}} than of the premises.'
+  decoys:
+  - '3'
+  - dreams
+  - demon
+  replies:
+  - piece: '3'
+    note: Line 3 is the conclusion, not a premise.
+  - piece: '2'
+    gap: 1
+    note: This reply leaves vats unexcluded. It denies that knowledge of hands requires excluding them.
+  - piece: '1'
+    gap: 2
+    note: This reply claims the very thing that premise 2 denies.
+  - piece: dreams
+    note: Moore does not rest on anything about dreaming.
+  - piece: demon
+    note: The demon is the sceptic's device, not Moore's ground.
+  reference_answer: A valid argument can be resisted at either premise.
+  difficulty: 3
+- key: scepticism-transfer-1
+  concept: scepticism
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Build the same valid argument about your friend, who is wincing. A copy would act exactly like your friend
+    but feel nothing.
+  text: (1) If I know my friend is in pain, I can know they are not an {{unfeeling}} copy. (2) I cannot know that,
+    as the copy would {{behave}} the same. (3) So I do not know my friend is {{in pain}}. To deny (3), I must reject
+    a {{premise}}.
+  decoys:
+  - sleeping
+  - weigh
+  - conclusion
+  replies:
+  - piece: sleeping
+    note: The copy in the case acts like your friend and feels nothing. It is not asleep.
+  - piece: weigh
+    note: What matters is that nothing you observe would differ.
+  - piece: conclusion
+    note: Line 3 is the conclusion. The argument is valid, so a premise must go.
+  reference_answer: The same shape yields scepticism about other minds.
+  difficulty: 3
 ---
 
 ## More than being right {#knowledge}

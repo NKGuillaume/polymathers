@@ -211,6 +211,97 @@ exercises:
   - law
   reference_answer: In a wider frame, many judgments of size turn out to be mistaken.
   difficulty: 2
+- key: impermanence-distinguish-1
+  concept: impermanence
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: '"It will not last" undermines some aims and not others. Sort these.'
+  groups:
+    Undermined:
+    - Being remembered as the best
+    - Getting your name on a wall
+    Not undermined:
+    - Feeding a hungry neighbour tonight
+    - Enjoying a meal with friends
+  replies:
+  - piece: Being remembered as the best
+    note: The whole point was to last, and it will not.
+  - piece: Getting your name on a wall
+    note: It is wanted for lasting. The wall and its readers pass.
+  - piece: Feeding a hungry neighbour tonight
+    note: The good is done tonight, whether or not it is remembered.
+  - piece: Enjoying a meal with friends
+    note: A meal does not last, and still feeds you.
+  reference_answer: Only what is valued for lasting loses its value when you see that it does not last.
+  difficulty: 3
+- key: impermanence-transfer-1
+  concept: impermanence
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A student could win many followers by posting an invented story. Which thought uses impermanence as the
+    text does?
+  options:
+  - text: Followers soon pass, so why deceive for them?
+    correct: true
+  - text: All things pass, so the lie will harm no one
+    note: The people misled are harmed now, however briefly the post lasts.
+  - text: Fame fades, so I should grab it quickly
+    note: The thought is meant to loosen the grip of fame, not to hurry it.
+  - text: All things pass, so honesty is pointless too
+    note: An honest act has its worth when it is done.
+  reference_answer: If fame does not last, it is a poor reason to give up your honesty.
+  difficulty: 3
+- key: view-from-above-distinguish-1
+  concept: view-from-above
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Both exercises widen the frame. Say how each case does it.
+  text: Picturing your campus among all the cities of Earth widens the frame in {{space}}. Asking who sat in this
+    hall two centuries ago widens it in {{time}}. Both aim to show a worry at its real {{size}}.
+  decoys:
+  - anger
+  - date
+  - cause
+  replies:
+  - piece: anger
+    note: Neither case is about a feeling. One goes far away, the other far back.
+  - piece: date
+    note: A date does not tell you how much something matters.
+  - piece: cause
+    note: Neither exercise asks what brought the worry about.
+  reference_answer: Distance in space and distance in time both correct what looks huge up close.
+  difficulty: 3
+- key: view-from-above-transfer-1
+  concept: view-from-above
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Your demo failed before twenty people, and your teammate is very upset. One line misuses the view from
+    above. Fix it.
+  lines:
+  - Our demo failed before twenty people.
+  - From high up, it is one demo among many.
+  - So my teammate's distress is nothing.
+  - Now I can calmly look for the bug.
+  wrong: 2
+  fix: So my alarm can shrink, not my care.
+  decoys:
+  - So the demo did not really fail.
+  - So looking for the bug is pointless.
+  replies:
+  - piece: So the demo did not really fail.
+    note: The event stays the same. Only the judgment of its size changes.
+  - piece: So looking for the bug is pointless.
+    note: The exercise ends with a return to the task in front of you.
+  reference_answer: The exercise is for your own sense of proportion, not for overlooking what others feel.
+  difficulty: 3
 ---
 
 ## Nobody remembers the names {#impermanence}

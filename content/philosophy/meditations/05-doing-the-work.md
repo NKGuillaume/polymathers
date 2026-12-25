@@ -207,6 +207,86 @@ exercises:
   - In the evening, look back at how it went
   reference_answer: This is close to what ancient writers describe. The evening review is best known from Seneca.
   difficulty: 2
+- key: duty-and-role-distinguish-1
+  concept: duty-and-role
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Keep a role apart from the person who holds it. A nurse's manager asks her to lie to a patient.
+  text: Checking doses is a duty of her {{role}}. Dealing honestly with people belongs to the common {{work}} of
+    human beings. If the job is used to push her into lying, the {{person}} comes before the office.
+  decoys:
+  - salary
+  - office
+  - rank
+  replies:
+  - piece: salary
+    note: Being paid is not what gives the duty its content.
+  - piece: office
+    gap: 3
+    note: 'That reverses the order: first a human being, then a holder of an office.'
+  - piece: rank
+    note: Rank is part of a role, not what all human beings share.
+  reference_answer: Roles add duties to the common human work. They must not spoil the person.
+  difficulty: 3
+- key: duty-and-role-transfer-1
+  concept: duty-and-role
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A student elected to lead a club starts to enjoy ordering others about. What does Marcus's warning to
+    himself suggest?
+  options:
+  - text: Watch that the post does not spoil you
+    correct: true
+  - text: Resign at once, as any power spoils people
+    note: Marcus stayed emperor. The warning is about how you hold the post.
+  - text: Act as the post invites, since it is your work
+    note: The common human work comes before the office.
+  - text: Drop the club duties, as only reason counts
+    note: Roles do bring real duties.
+  reference_answer: He kept his office and guarded his character inside it.
+  difficulty: 3
+- key: philosophy-as-practice-distinguish-1
+  concept: philosophy-as-practice
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: '"Others are not my enemies." Which question treats this thought as an **exercise**, and not only as a
+    theory?'
+  options:
+  - text: Did it steady me when someone was rude?
+    correct: true
+  - text: Do the premises really support it?
+    note: This tests the reasoning, as you would test a theory.
+  - text: Is it true of every human being?
+    note: This asks only whether the claim is correct.
+  - text: Which school of thought first held it?
+    note: This is a question about history.
+  reference_answer: A theory is judged by whether it is true. An exercise is also judged by whether it works.
+  difficulty: 3
+- key: philosophy-as-practice-transfer-1
+  concept: philosophy-as-practice
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A friend finds "be patient" written twelve times in their journal and thinks this shows failure. Going
+    by the lesson's account of Marcus, what would you say?
+  options:
+  - text: Practice repeats what is needed again
+    correct: true
+  - text: A thought once grasped needs no repeating
+    note: That fits a theory to be learned, not an exercise to be done.
+  - text: Repeats show that the pages are mixed up
+    note: One writer can return to one thought on purpose.
+  - text: Writing it often is what makes it true
+    note: Repeating a thought trains you. It does not prove it.
+  reference_answer: Marcus wrote the same thoughts again because he needed them again.
+  difficulty: 3
 ---
 
 ## The emperor who did not want to get up {#duty-and-role}

@@ -219,6 +219,90 @@ exercises:
   - I will stop studying, since marks are not up to me.
   reference_answer: Being the best depends on the others too. Doing your best depends on you.
   difficulty: 2
+- key: judgment-and-event-distinguish-1
+  concept: judgment-and-event
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A plain report can be unpleasant, and an added judgment can be pleasant. Sort each sentence by what it
+    does.
+  groups:
+    Only reports:
+    - My essay got 42 out of 100
+    - 'My flatmate said: "You are lazy"'
+    Adds a judgment:
+    - Winning makes me better than them
+    - The rent went up to ruin me
+  replies:
+  - piece: My essay got 42 out of 100
+    note: A mark that anyone can read. Unwelcome, but nothing is added.
+  - piece: 'My flatmate said: "You are lazy"'
+    note: It reports what was said. Agreeing with it would be the judgment.
+  - piece: Winning makes me better than them
+    note: The win is the event. Being a better person is added.
+  - piece: The rent went up to ruin me
+    note: The rise is the event. The aim to ruin you is a guess.
+  reference_answer: The test is not whether a sentence stings or pleases, but whether it says more than what happened.
+  difficulty: 3
+- key: judgment-and-event-transfer-1
+  concept: judgment-and-event
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Ali and Bea sit on the same plane, delayed three hours. Both want to arrive on time. Ali fumes, and Bea
+    calmly reads. How does the claim in the text explain this?
+  options:
+  - text: They judge the same delay differently
+    correct: true
+  - text: The delay itself only reaches Ali
+    note: Both sit through the same three hours.
+  - text: Bea has stopped wanting to arrive
+    note: The case says that both want to. Calm does not need indifference.
+  - text: Reading makes the delay a different event
+    note: Reading changes what Bea does, not what happened.
+  reference_answer: 'One event and two reactions: the difference lies in the judgment each adds.'
+  difficulty: 3
+- key: in-our-power-distinguish-1
+  concept: in-our-power
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You have flu. Health is a preferred indifferent. Which thoughts fit that idea, and which misread it?
+  groups:
+    Fits the idea:
+    - I will rest and take my medicine
+    - I can still be honest while ill
+    Misreads it:
+    - Indifferent, so skip the medicine
+    - Being ill makes me a worse person
+  replies:
+  - piece: I will rest and take my medicine
+    note: Looking after your health is a choice, and health is worth choosing.
+  - piece: I can still be honest while ill
+    note: Character does not wait for good health.
+  - piece: Indifferent, so skip the medicine
+    note: 'Preferred means: choose it if you can.'
+  - piece: Being ill makes me a worse person
+    note: Your worth does not depend on your health.
+  reference_answer: Indifferent is about your worth, not about whether to care for your body.
+  difficulty: 3
+- key: in-our-power-transfer-1
+  concept: in-our-power
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A student sets six aims: try hard in every class, get an A, ask when lost, be praised by the professor,
+    hand in only their own work, and be picked for a lab place. How many are **fully** up to the student?'
+  answer: 3
+  tolerance: 0
+  unit: aims
+  reference_answer: Trying, asking and handing in their own work are choices. The mark, the praise and the place
+    also depend on other people.
+  difficulty: 3
 ---
 
 ## Two layers {#judgment-and-event}

@@ -249,6 +249,102 @@ exercises:
   reference_answer: People once disagreed about the shape of the Earth, and some were wrong. Disagreement alone
     does not show that there is nothing to be mistaken about.
   difficulty: 3
+- key: virtue-ethics-distinguish-1
+  concept: virtue-ethics
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Aristotle's mean is easy to confuse with an average. Fix the wrong line.
+  lines:
+  - Generosity avoids meanness and waste.
+  - The mean is what fits the situation.
+  - So of 100 coins, always give 50.
+  - Seeing what fits takes experience.
+  wrong: 2
+  fix: So the gift depends on who, and why.
+  decoys:
+  - So of 100 coins, always give 100.
+  - So any gift that feels good will do.
+  replies:
+  - piece: So of 100 coins, always give 100.
+    note: That is another fixed amount, and it looks like waste.
+  - piece: So any gift that feels good will do.
+    note: Feeling is trained to fit. It does not replace judging what fits.
+  reference_answer: The mean is not halfway on a scale. It is the right amount for this person in this case.
+  difficulty: 3
+- key: virtue-ethics-transfer-1
+  concept: virtue-ethics
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: You review a friend's draft. It has one serious flaw, and your friend wants to improve it. Sort the replies.
+  groups:
+    Too little:
+    - Say it is perfect to keep them happy
+    Fitting:
+    - Name the flaw kindly and suggest a fix
+    Too much:
+    - List every tiny slip with scorn
+    - Call the whole draft worthless
+  replies:
+  - piece: Say it is perfect to keep them happy
+    note: This fails the friend who wants to improve.
+  - piece: Name the flaw kindly and suggest a fix
+    note: The right thing, for the right reason, in the right way.
+  - piece: List every tiny slip with scorn
+    note: The aim has turned from helping to hurting.
+  - piece: Call the whole draft worthless
+    note: Far more than the one flaw calls for.
+  reference_answer: A virtue is what fits this case, between saying too little and too much.
+  difficulty: 3
+- key: moral-relativism-distinguish-1
+  concept: moral-relativism
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Relativism has neighbours. Which position does each claim state?
+  groups:
+    Relativism:
+    - '"Wrong" is true only relative to a culture'
+    Error theory:
+    - All claims that something is wrong are false
+    Expressivism:
+    - '"Theft is wrong" voices an attitude'
+  replies:
+  - piece: '"Wrong" is true only relative to a culture'
+    note: Moral claims can be true, but only for a standpoint.
+  - piece: All claims that something is wrong are false
+    note: Such claims aim at facts, and there are none.
+  - piece: '"Theft is wrong" voices an attitude'
+    note: It does not state a fact at all.
+  reference_answer: One says truth is relative, one that the claims are all false, one that they do not state facts.
+  difficulty: 3
+- key: moral-relativism-transfer-1
+  concept: moral-relativism
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Suppose "right" means "approved of by my group". A sports club approves of humiliating new members, and
+    one member objects.
+  text: By this definition the objector is {{mistaken}}. If the club later drops the practice, that is a {{change}}
+    but not an {{improvement}}.
+  decoys:
+  - correct
+  - crime
+  - reason
+  replies:
+  - piece: correct
+    note: The group approves, so by this definition the practice is right.
+  - piece: crime
+    note: The definition concerns approval, not the law.
+  - piece: reason
+    note: The sentence is about how to describe the club's new practice.
+  reference_answer: If approval is the standard, there is nothing for a new view to be better by.
+  difficulty: 3
 ---
 
 ## The sort of person you are {#virtue-ethics}
