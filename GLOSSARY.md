@@ -53,8 +53,12 @@ An adaptive session on ideas whose memory is fading, across every subject.
 _Avoid_: Revision, flashcards
 
 **Endless practice**:
-A feed of random rule-graded exercises from lessons the learner has started, with recall exercises only from lessons they have finished. Nothing in it is saved, so it never changes mastery or reviews.
+A feed of rule-graded exercises from lessons the learner has started, with recall exercises only from lessons they have finished. Ideas they missed and reviews that are due come up more often. An answer to a due review counts as that review; other answers never change mastery or reviews.
 _Avoid_: Quiz, drill, review
+
+**Stretch question**:
+A task in endless practice on an idea the learner has not been taught, when they have learned every idea it builds on: finished its checkpoint and hold it at Solid or better. The app labels it "Challenge". The answer is graded but never saved.
+_Avoid_: Bonus question, pre-test
 
 ## Learner knowledge
 
