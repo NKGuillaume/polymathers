@@ -1,5 +1,5 @@
 import type { GradeView } from "@/lib/ai/provider";
-import { HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreTask, type Reply, type Solution, type Typed } from "@/lib/content/task";
+import { HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreTask, smallNumber, type Reply, type Solution, type Typed } from "@/lib/content/task";
 
 export const SKIP = "I don't know yet";
 
@@ -9,6 +9,8 @@ const WITH_BANK = "Right, with the word bank. It will come back, so you can type
 
 export function parseNumber(raw: string): number | null {
   const s = raw.trim().replace(/[\u2212\u2013]/g, "-").replace(/\s*\/\s*/, "/").replace(/^\+/, "");
+  const word = smallNumber(s);
+  if (word !== null) return word;
   const plain = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s) ? s.replace(/,/g, "") : s;
   const m = /^(-?(?:\d+\.?\d*|\.\d+))(?:\/(-?(?:\d+\.?\d*|\.\d+)))?$/.exec(plain);
   if (!m) return null;

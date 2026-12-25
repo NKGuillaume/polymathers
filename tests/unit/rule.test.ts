@@ -11,6 +11,12 @@ it("parseNumber reads what learners type", () => {
   for (const [raw, want] of cases) expect(parseNumber(raw), raw).toBe(want);
 });
 
+it("parseNumber reads number words up to twenty, and nothing that only looks like one", () => {
+  const cases: [string, number | null][] = [["five", 5], [" Twenty ", 20], ["zero", 0], ["fife", null], ["twenty one", null], ["five5", null]];
+  for (const [raw, want] of cases) expect(parseNumber(raw), raw).toBe(want);
+  expect(gradeByRule("numeric", "five", { value: 5 }, "")!.score).toBe(1);
+});
+
 it("grades choice and numeric by rule, with the note for a wrong choice", () => {
   const key = { correct: "b", notes: { a: "Upside down." } };
   expect(gradeByRule("choice", "b", key, "Why.")).toMatchObject({ score: 1, grade: { misconceptions: [], feedback: "Why." } });
