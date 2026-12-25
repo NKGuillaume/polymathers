@@ -1194,3 +1194,81 @@ when-a-copy-pays:
     - - 6
       - 315
     mark: true
+arrange-for-the-question:
+  kind: compare
+  alt: Three arrangements of hotel guests. A row numbered by room is quick for room 12. A dictionary by name is
+    quick for Ana. A list sorted by date is quick for the days 5 to 8.
+  caption: The same guests, arranged for three different questions.
+  columns:
+  - t: Place
+    lines:
+    - '11: Ben'
+    - '12: Ana'
+    - '13: Cleo'
+    - 'quick: room 12'
+  - t: Key
+    lines:
+    - 'Ana: 12'
+    - 'Cleo: 13'
+    - 'Ben: 11'
+    - 'quick: Ana'
+  - t: Order
+    lines:
+    - '4th: Cleo'
+    - '6th: Ana'
+    - '7th: Ben'
+    - 'quick: 5th to 8th'
+sort-now-or-scan:
+  kind: plot
+  alt: Work against the number of searches, from 0 to 40. Scanning rises from 0 to 20,000. Sorting first starts
+    at 10,000 and rises only to 10,400. The lines cross at about 20 searches.
+  caption: Scanning starts at zero and climbs. Sorting starts high and stays nearly flat. The lines meet at about
+    20 searches.
+  x:
+  - 0
+  - 42
+  y:
+  - 0
+  - 22000
+  xlabel: searches
+  ylabel: steps
+  xticks:
+  - 0
+  - 10
+  - 20
+  - 30
+  - 40
+  yticks:
+  - 0
+  - - 5000
+    - 5,000
+  - - 10000
+    - 10,000
+  - - 15000
+    - 15,000
+  - - 20000
+    - 20,000
+  marks:
+  - line:
+    - - 0
+      - 0
+    - - 40
+      - 20000
+    t: scan each time
+    at:
+    - 24
+    - 17500
+  - line:
+    - - 0
+      - 10000
+    - - 40
+      - 10400
+    mark: true
+    t: sort first
+    at:
+    - 34
+    - 8600
+  - dots:
+    - - 20.408163265306122
+      - 10204.081632653062
+    mark: true

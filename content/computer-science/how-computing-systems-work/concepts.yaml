@@ -75,3 +75,21 @@
   related:
   - caching
   - cache-invalidation
+- slug: arrange-for-the-question
+  name: Arranged for the question
+  definition: 'The question decides how to arrange data: by place, by exact key, or in order for a range.'
+  prereqs:
+  - lists-and-aliasing
+  - dictionaries
+  related:
+  - hash-tables
+  - query-plans
+- slug: sort-now-or-scan
+  name: Sort first or scan
+  definition: Order costs work now and saves work at each search. Count the searches to see if it is worth it.
+  prereqs:
+  - arrange-for-the-question
+  - binary-search
+  - big-o
+  related:
+  - storage-amplification
