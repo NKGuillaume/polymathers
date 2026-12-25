@@ -798,6 +798,78 @@ exercises:
   reference_answer: If a window is too heavy, every longer one from the same start is too heavy. If a speed is too
     slow, every lower one is too slow. Without such a rule, nothing may be left out untested.
   difficulty: 4
+- key: search-on-the-answer-distinguish-1
+  concept: search-on-the-answer
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Each task is solved by halving. What do you halve: the places of a list that you were given, or a range
+    of possible answers?'
+  groups:
+    The places of a given list:
+    - Find a price in a sorted price list
+    - First name after "M" in sorted names
+    A range of possible answers:
+    - Least truck load to move all in 5 days
+    - Least print speed to finish by noon
+  replies:
+  - piece: Find a price in a sorted price list
+    note: The prices are there, in order. You look at the one in the middle of the list.
+  - piece: First name after "M" in sorted names
+    note: It is a search for a first yes, but the question is asked about items that you were given.
+  - piece: Least truck load to move all in 5 days
+    note: No list of loads is given. You guess a load and count the days.
+  - piece: Least print speed to finish by noon
+    note: You guess a speed and test whether the work is done in time.
+  reference_answer: A plain binary search halves the places of a sorted list and reads an item. A search on the
+    answer halves a range of numbers and tests each guess.
+  difficulty: 3
+- key: feasibility-check-distinguish-1
+  concept: feasibility-check
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: Each street takes whole hours, and the next one starts on the full hour. The streets have 9, 9, 9 and
+    2 parcels, and the speed is 4 parcels per hour. A wrong check adds all parcels first and rounds up only once.
+    By how many hours is its count too low?
+  answer: 2
+  tolerance: 0
+  unit: hours
+  reference_answer: 'Street by street: 3 + 3 + 3 + 1 = 10 hours. All 29 parcels at once: 8 hours. The check loses
+    2 hours, so it would accept a speed that is too low.'
+  difficulty: 3
+- key: monotone-answers-distinguish-1
+  concept: monotone-answers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each test asks about a whole number s that is at least 1. Which tests change their answer at most once
+    as s grows, so that halving is safe for every input?
+  groups:
+    At most one change:
+    - 's per hour: are all jobs done in 8 h?'
+    - 'Ropes cut to s metres: 5 pieces or more?'
+    - 'Bags of s: are 4 bags enough?'
+    May change more often:
+    - 'Teams of s: is nobody left over?'
+    - 'Bags of s: is the number of bags even?'
+  replies:
+  - piece: 's per hour: are all jobs done in 8 h?'
+    note: A faster speed never needs more time, so a yes stays a yes.
+  - piece: 'Ropes cut to s metres: 5 pieces or more?'
+    note: Longer pieces never give more of them, so the answer goes from yes to no at most once.
+  - piece: 'Bags of s: are 4 bags enough?'
+    note: Larger bags never mean more bags, so a yes stays a yes.
+  - piece: 'Teams of s: is nobody left over?'
+    note: For 12 people it is yes for 4, no for 5 and yes for 6.
+  - piece: 'Bags of s: is the number of bags even?'
+    note: For 24 apples there are 4 bags at size 6, 3 at size 8 and 2 at size 12.
+  reference_answer: Halving needs one border between yes and no. A limit such as "at most" or "at least" often gives
+    one. Exact fits and even numbers can jump back and forth.
+  difficulty: 3
 ---
 
 ## A guess is easy to test {#search-on-the-answer}

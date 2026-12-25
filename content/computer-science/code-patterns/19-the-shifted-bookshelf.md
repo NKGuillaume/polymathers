@@ -780,6 +780,96 @@ exercises:
   reference_answer: 'Before the break, all items are greater than the last one: no. From the smallest one on, all
     say yes. So the answers change only once.'
   difficulty: 4
+- key: rotated-order-distinguish-1
+  concept: rotated-order
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Each row holds different numbers. A search should find any of them. Sort the rows by the simplest tool
+    that is sure to work: a plain binary search, the search for a sorted list that was shifted, or neither of the
+    two.'
+  groups:
+    Plain binary search:
+    - 2 4 6 8 9
+    - 10 20 30 40
+    Search for a shifted list:
+    - 8 9 2 4 6
+    - 4 6 8 9 2
+    Neither of the two:
+    - 6 2 9 4 8
+    - 9 8 6 4 2
+  replies:
+  - piece: 2 4 6 8 9
+    note: This row rises all the way. Nothing was shifted, so the simplest search is enough.
+  - piece: 10 20 30 40
+    note: There is no break, so a plain binary search is enough.
+  - piece: 8 9 2 4 6
+    note: There is one break, after 9. A plain search for 9 reads the 2 in the middle, turns right and misses it.
+  - piece: 4 6 8 9 2
+    note: Only the 2 has moved to the end. That is one break, and a plain search would miss the 2.
+  - piece: 6 2 9 4 8
+    note: This row falls twice, after 6 and after 9. It is not a sorted list that was shifted.
+  - piece: 9 8 6 4 2
+    note: This row falls at every step. It was not made by shifting a rising list.
+  reference_answer: A plain binary search needs a list that rises from start to end. The other search allows one
+    break. With more breaks, or a falling list, neither promise holds.
+  difficulty: 3
+- key: which-half-to-keep-distinguish-1
+  concept: which-half-to-keep
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A search in a shifted sorted list uses `if books[low] < books[middle]:` where the lesson has `<=`. All
+    numbers differ, the middle is `(low + high) // 2`, and the rest of the code is right. Which search now returns
+    -1, although the number is there?
+  options:
+  - text: Look for 3 in the list 3, 1
+    note: The first middle is place 0 and holds 3. It is found at once.
+  - text: Look for 1 in the list 3, 1
+    correct: true
+  - text: Look for 3 in the list 1, 3
+    note: The other branch asks whether 1 < 3 <= 3. That is true, so the 3 is found.
+  - text: Look for 2 in the list 1, 2, 3
+    note: The first middle is place 1 and holds 2. No test of a half is needed.
+  reference_answer: With two books left, low and middle are the same place. The test with < then says that the left
+    half is not in order, and the code trusts the other half.
+  difficulty: 3
+- key: rotation-with-repeats-distinguish-1
+  concept: rotation-with-repeats
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A sorted list with repeats was shifted, so that somewhere one number is followed by a smaller one. You
+    read only the first, middle and last item. Sort these readings by what they tell you about the break.
+  groups:
+    Break in the left half:
+    - 6, 2, 3
+    - 7, 4, 4
+    Break in the right half:
+    - 6, 8, 3
+    - 7, 7, 4
+    The three cannot tell:
+    - 5, 5, 5
+    - 2, 2, 2
+  replies:
+  - piece: 6, 2, 3
+    note: The first item is greater than the middle one. A half in order cannot fall from 6 to 2.
+  - piece: 7, 4, 4
+    note: The left half goes from 7 to 4, so it falls somewhere, although two items are equal.
+  - piece: 6, 8, 3
+    note: The right half goes from 8 to 3. A half in order cannot do that.
+  - piece: 7, 7, 4
+    note: Two items are equal, but the right half still goes from 7 to 4.
+  - piece: 5, 5, 5
+    note: The break may be on either side. 5 1 5 5 5 and 5 5 5 1 5 show the same three items.
+  - piece: 2, 2, 2
+    note: All three are equal. A smaller number may hide on either side of the middle.
+  reference_answer: A middle item smaller than the first one puts the break on the left. A middle item greater than
+    the last one puts it on the right. Three equal items tell you nothing.
+  difficulty: 3
 ---
 
 ## One break, and one half in order {#rotated-order}

@@ -760,6 +760,84 @@ exercises:
   reference_answer: In a chain of n nodes, all n calls are open at the end. In a tree, only the calls on one path
     are open, so the height counts. For an evenly filled tree this is far less than n.
   difficulty: 3
+- key: tree-depth-first-search-distinguish-1
+  concept: tree-depth-first-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A recursive walk starts at the root 1 and always takes the left side before the right one. Node 1 has
+    the children 2 and 3. Node 2 has 4 and 5. Node 3 has 6 and 7, and node 7 has only a left child, 8. The call
+    for node 5 has just started. Count nodes, not empty places.
+  text: 'Calls that have returned: {{1}}
+
+    Calls that are open: {{3}}
+
+    Nodes not reached yet: {{4}}'
+  decoys:
+  - '2'
+  - '5'
+  replies:
+  - piece: '2'
+    gap: 1
+    note: Node 2 is still waiting for node 5. Only the call for node 4 is done.
+  - piece: '2'
+    gap: 2
+    note: The call for node 5 is open too, not only those above it.
+  - piece: '5'
+    gap: 3
+    note: Count 3, 6, 7 and 8. Node 5 has just been reached.
+  reference_answer: Only node 4 is finished. The open calls are the path 1, 2, 5. The whole right side of the root
+    still waits.
+  difficulty: 3
+- key: empty-tree-base-case-distinguish-1
+  concept: empty-tree-base-case
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A function for the largest value returns 0 for the empty tree. Every other node returns the largest of
+    its own value and the two answers. For which tree is the result wrong?
+  options:
+  - text: Root -4, children -7 and -2
+    correct: true
+  - text: Root 5, children -3 and -9
+    note: The 5 is larger than 0, so 5 comes out. That is right.
+  - text: Root 0, one child -1
+    note: The largest value really is 0.
+  - text: Root -6, children -8 and 3
+    note: The 3 is larger than 0, so 3 comes out. That is right.
+  reference_answer: The 0 of an empty place wins against negative values. A base value must never beat a real one,
+    as float("-inf") never does.
+  difficulty: 3
+- key: traversal-orders-distinguish-1
+  concept: traversal-orders
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A tree has the root 5. Its left child 3 has the children 2 and 4. Its right child 8 has only a right child,
+    9. Each list comes from a walk that takes the left side before the right one. Name the walk.
+  text: '2, 3, 4, 5, 8, 9 is {{in-order}}
+
+    5, 3, 2, 4, 8, 9 is {{pre-order}}
+
+    2, 4, 3, 9, 8, 5 is {{post-order}}'
+  decoys:
+  - level by level
+  replies:
+  - piece: level by level
+    gap: 2
+    note: Level by level would give 5, 3, 8, 2, 4, 9.
+  - piece: pre-order
+    gap: 3
+    note: In pre-order the root 5 comes first. Here it comes last.
+  - piece: post-order
+    gap: 1
+    note: In post-order a parent comes after its children. Here 3 stands between 2 and 4.
+  reference_answer: Pre-order starts with the root, post-order ends with it, and in-order has it between the left
+    and the right side.
+  difficulty: 3
 ---
 
 ## Finish one branch before you turn to the next {#tree-depth-first-search}

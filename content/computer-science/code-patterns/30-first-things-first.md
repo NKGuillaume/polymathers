@@ -786,6 +786,86 @@ exercises:
   reference_answer: If you come back to an item that lies on your present way, the way has closed. In a chain a set
     of seen nodes does this, because there is only one way.
   difficulty: 3
+- key: topological-order-distinguish-1
+  concept: topological-order
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: Put the five tasks in an order that respects all needs. B needs D. C needs B and D. A needs C. E needs
+    A.
+  items:
+  - D
+  - B
+  - C
+  - A
+  - E
+  replies:
+  - piece: B
+    before: D
+    note: B needs D, so D comes first.
+  - piece: C
+    before: B
+    note: C needs B, so B comes first.
+  - piece: A
+    before: C
+    note: A comes first in the alphabet, but it needs C.
+  - piece: E
+    before: A
+    note: E needs A.
+  reference_answer: D needs nothing, and everything else depends on it. The needs form one chain, D, B, C, A, E,
+    so this is the only good order. The letters play no part.
+  difficulty: 3
+- key: incoming-edge-counts-distinguish-1
+  concept: incoming-edge-counts
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: B needs A. C needs A. D needs A, B and C. E needs A. A needs nothing. A program counts for each task how
+    many of its needs are still open. Do not mix this up with the number of tasks that wait for it.
+  text: 'Count of A at the start: {{0}}
+
+    Count of D at the start: {{3}}
+
+    Tasks that wait for A: {{4}}
+
+    Count of D after A is done: {{2}}'
+  decoys:
+  - '1'
+  - '5'
+  replies:
+  - piece: '1'
+    gap: 4
+    note: B and C are still open.
+  - piece: '5'
+    gap: 3
+    note: A does not wait for itself. B, C, D and E wait for it.
+  - piece: '4'
+    gap: 1
+    note: Four tasks wait for A, but A itself needs nothing.
+  reference_answer: The count belongs to the task that waits. The list of waiting tasks says which counts fall.
+  difficulty: 3
+- key: dependency-cycles-distinguish-1
+  concept: dependency-cycles
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Each set of needs is about the tasks A, B, C and D. A task that is not said to need anything needs nothing.
+    In which set can some task never be done?
+  options:
+  - text: B needs A and D. C needs B. D needs C.
+    correct: true
+  - text: D needs B and C. B needs A. C needs A.
+    note: Two ways lead from D to A. A needs nothing, so work can start there.
+  - text: D needs A, B and C. C needs B. B needs A.
+    note: 'There are many needs, but all lead towards A: the order A, B, C, D works.'
+  - text: A needs B. B needs C. C needs D.
+    note: This is a line. D needs nothing, so D, C, B, A works.
+  reference_answer: A circle means that following the needs brings you back to a task. Two ways that meet again
+    are not a circle.
+  difficulty: 3
 ---
 
 ## A good order puts every need first {#topological-order}

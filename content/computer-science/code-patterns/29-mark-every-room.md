@@ -802,6 +802,86 @@ exercises:
   reference_answer: Fewest steps means level by level. For a count, only the marks matter, and every order marks the
     same rooms.
   difficulty: 2
+- key: grid-as-graph-distinguish-1
+  concept: grid-as-graph
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 'A program works out the neighbours of a room from its row and column: up, down, left, right. The plan
+    now changes in one of four ways. After which change can the links no longer all be worked out from the position
+    alone?'
+  options:
+  - text: The plan grows to 1,000 by 1,000 squares
+    note: The rule for neighbours is the same, whatever the size.
+  - text: Diagonal steps are allowed as well
+    note: Four more steps are still worked out from row and column.
+  - text: Some rooms are filled in with rock
+    note: The program already reads each square and skips rock.
+  - text: Ladders join listed pairs of far rooms
+    correct: true
+  reference_answer: Neighbours that follow from a rule about rows and columns can be computed. Links between arbitrary
+    squares must be stored.
+  difficulty: 3
+- key: visited-marking-distinguish-1
+  concept: visited-marking
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The grid has 2 rows and 2 columns, all rooms. A breadth-first search starts top left and lets a neighbour
+    join if it is not marked. Compare marking a room when it joins with marking it when it leaves. Count for the
+    whole search.
+  text: 'Mark on leaving: the far corner joins {{2}} times
+
+    Mark on leaving: rooms are taken out {{5}} times
+
+    Mark on joining: rooms are taken out {{4}} times'
+  decoys:
+  - '3'
+  - '6'
+  replies:
+  - piece: '3'
+    gap: 1
+    note: Only two rooms lie beside the far corner, and each lets it join once.
+  - piece: '6'
+    gap: 2
+    note: There are four rooms, and only one of them joins twice.
+  - piece: '5'
+    gap: 3
+    note: With the mark set at once, the second neighbour sees it and adds nothing.
+  reference_answer: Marked on leaving, the far corner is added by both of its neighbours. Marked on joining, each
+    room is in the queue once.
+  difficulty: 3
+- key: counting-components-distinguish-1
+  concept: counting-components
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The plan has the rows `..#.#`, `.##.#` and `##...`. A `.` is a room and a `#` is rock. Rooms are linked
+    up, down, left and right only. Give three different counts.
+  text: 'Separate parts: {{2}}
+
+    Rooms in all: {{8}}
+
+    Rooms in the largest part: {{5}}'
+  decoys:
+  - '3'
+  - '15'
+  replies:
+  - piece: '3'
+    gap: 1
+    note: The three rooms at the top left form one part. All the other rooms connect through the bottom row.
+  - piece: '15'
+    gap: 2
+    note: That is the number of squares. Rock is not a room.
+  - piece: '3'
+    gap: 3
+    note: The walk that starts at row 0, column 3 goes down and along the bottom row.
+  reference_answer: Each new walk adds 1 to the number of parts. The rooms that one walk marks give the size of
+    that part.
+  difficulty: 3
 ---
 
 ## The plan of a mine is a graph without lines {#grid-as-graph}

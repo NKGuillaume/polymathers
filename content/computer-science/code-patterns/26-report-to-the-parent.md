@@ -788,6 +788,65 @@ exercises:
   reference_answer: The adding line stands below both calls. So each node finishes after everything below it, and
     the root is last.
   difficulty: 2
+- key: bottom-up-recursion-distinguish-1
+  concept: bottom-up-recursion
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Node A has the children B and C. B has the children D and E, and D has one child, F. Two numbers are wanted.
+    "Down" counts the nodes from the root to this node. "Up" counts the levels from this node downwards. Both ends
+    count.
+  text: 'B: down {{2}}, up {{3}}
+
+    F: down {{4}}, up {{1}}'
+  decoys:
+  - '5'
+  - '0'
+  replies:
+  - piece: '5'
+    gap: 3
+    note: 'The longest way has 4 nodes: A, B, D, F.'
+  - piece: '0'
+    gap: 4
+    note: F is a level of its own. The empty places below it are the ones that count 0.
+  - piece: '1'
+    gap: 1
+    note: B and its parent A are two nodes.
+  reference_answer: The number "down" comes from the parent, so it is passed as an argument. The number "up" needs
+    the branches, so it is returned.
+  difficulty: 3
+- key: combined-return-values-distinguish-1
+  concept: combined-return-values
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: Node 1 has the children 2 and 3. Node 2 has only a left child 4, and 4 has only a left child 5. Node 3
+    has the children 6 and 7. Node 7 has only a right child 8, and 8 has only a right child 9. At how many nodes
+    do the levels of the two sides differ by more than one?
+  answer: 3
+  tolerance: 0
+  unit: nodes
+  reference_answer: At node 2 the sides have 2 and 0 levels, and at node 7 they have 0 and 2. At node 3 they have
+    1 and 3. At the root they have 3 and 4, which is allowed. So 3 nodes break the rule, and a test of the root
+    alone finds none.
+  difficulty: 3
+- key: repeated-subtree-work-distinguish-1
+  concept: repeated-subtree-work
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A tree is one line of 30 nodes. Function F walks through the whole tree once, starting at the root. Function
+    G starts such a walk at every node, through everything from that node down. How many more node visits does G
+    make than F?
+  answer: 435
+  tolerance: 0
+  unit: visits
+  reference_answer: F visits 30 nodes. G visits 30 + 29 + ... + 1 = 465. The difference is 435, although both use
+    the same walk.
+  difficulty: 3
 ---
 
 ## Each helper reports one step up {#bottom-up-recursion}

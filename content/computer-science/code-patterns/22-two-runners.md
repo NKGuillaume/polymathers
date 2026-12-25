@@ -811,6 +811,97 @@ exercises:
   reference_answer: In a list, the middle is one step away. In a chain, the walks take about 1,000, then 500, then
     250 steps, and that adds up to O(n). A simple walk is as good.
   difficulty: 3
+- key: fast-and-slow-pointers-distinguish-1
+  concept: fast-and-slow-pointers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You may keep only two pointers, and you may not mark nodes. Is moving them at one and two steps enough
+    for the job?
+  groups:
+    Two speeds are enough:
+    - Do one-way web redirects go in a ring?
+    - Find the middle, length unknown
+    Two speeds are not enough:
+    - Find a ring where nodes have 3 links out
+    - Find the value that occurs most often
+  replies:
+  - piece: Do one-way web redirects go in a ring?
+    note: Each address leads to at most one other, so in a ring the two meet.
+  - piece: Find the middle, length unknown
+    note: When the fast one reaches the end, the slow one is halfway.
+  - piece: Find a ring where nodes have 3 links out
+    note: With several ways out, the two can take different ways. Such a search needs marks.
+  - piece: Find the value that occurs most often
+    note: That needs a count for each value. Two pointers keep no counts.
+  reference_answer: The two speeds work when each node leads to at most one next node, and the question is about
+    the end, a ring or a place near halfway.
+  difficulty: 3
+- key: cycle-meeting-argument-distinguish-1
+  concept: cycle-meeting-argument
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A ring has 8 posts. In each round, the slow runner takes 1 step and the fast one takes 3. Both are in
+    the ring. The gap is the number of steps from the fast runner forward to the slow one. Sort the starting gaps.
+  groups:
+    They meet:
+    - Gap 2
+    - Gap 4
+    - Gap 6
+    They never meet:
+    - Gap 1
+    - Gap 3
+    - Gap 5
+  replies:
+  - piece: Gap 2
+    note: After one round the gap is 0.
+  - piece: Gap 4
+    note: The gap goes 4, 2, 0.
+  - piece: Gap 6
+    note: The gap goes 6, 4, 2, 0.
+  - piece: Gap 1
+    note: The gap goes 1, 7, 5, 3, 1 and never shows 0.
+  - piece: Gap 3
+    note: The gap goes 3, 1, 7, 5, 3 and never shows 0.
+  - piece: Gap 5
+    note: The gap goes 5, 3, 1, 7, 5 and never shows 0.
+  reference_answer: The gap falls by 2 in each round, and it is counted around the ring, so after 1 comes 7. An
+    even gap reaches 0. An odd gap stays odd for ever. With speeds 1 and 2 the gap falls by 1, so every gap reaches
+    0.
+  difficulty: 3
+- key: middle-of-a-list-distinguish-1
+  concept: middle-of-a-list
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Both pointers start at node 1, and the nodes are numbered from 1. Version A loops while `fast` and `fast.next`
+    are nodes. Version B loops while `fast.next` and `fast.next.next` are nodes. Where does `slow` stop?
+  text: '10 nodes, version A: node {{6}}
+
+    10 nodes, version B: node {{5}}
+
+    13 nodes, either version: node {{7}}'
+  decoys:
+  - '4'
+  - '8'
+  replies:
+  - piece: '4'
+    gap: 2
+    note: After 3 rounds `fast` is at node 7. Nodes 8 and 9 exist, so version B runs once more.
+  - piece: '8'
+    gap: 3
+    note: After 6 rounds `fast` is at node 13, and both versions stop there.
+  - piece: '5'
+    gap: 1
+    note: Version A also runs when `fast` is at node 9, because node 10 follows. So it goes one round further than
+      B.
+  reference_answer: For an even length, version A gives the second of the two middle nodes and version B the first.
+    For an odd length they give the same node.
+  difficulty: 3
 ---
 
 ## Two runners find out what one cannot {#fast-and-slow-pointers}
