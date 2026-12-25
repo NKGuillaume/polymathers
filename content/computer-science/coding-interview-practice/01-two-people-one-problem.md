@@ -401,14 +401,14 @@ Mia: "Here is a list of bus delays in minutes. Return the longest one."
 
 Sam first asks: "Can the list be empty?" Yes, then return 0. Then:
 
-- **Plan:** "I walk once and keep the largest so far." Mia agrees.
+- **Plan:** "I walk once and keep the largest so far." A wrong plan is still cheap to correct here.
 - **Code:** five lines.
-- **Test:** by hand on 4, 0, 9, 2. The largest is 4, 4, 9, 9.
+- **Test:** 4, 0, 9, 2 by hand. The largest so far: 4, 4, 9, 9.
 - **Cost:** "One look at each bus."
 
 A **coding round** is a talk in which you solve one small problem with another person, who sees how you get there. In an online test nobody answers you, and only the finished code counts.
 
-A visit to the doctor also goes from problem to questions to plan. But there, the doctor proposes the plan. Here, you do.
+A visit to the doctor has questions and a plan too. But there, the doctor proposes the plan. Here, you do.
 
 <!-- level: advanced -->
 
