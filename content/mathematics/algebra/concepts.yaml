@@ -134,3 +134,16 @@
   - number-families
   related:
   - proof-by-contradiction
+- slug: signed-arithmetic
+  name: Working with negative numbers
+  definition: Calculating below zero. Subtracting a number is the same as adding its opposite.
+  prereqs:
+  - number-families
+- slug: order-of-operations
+  name: Order of operations
+  definition: 'The agreement about which part of a calculation comes first: brackets, powers, multiplication and
+    division, then addition and subtraction.'
+  prereqs:
+  - signed-arithmetic
+  related:
+  - algebraic-expressions
