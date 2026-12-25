@@ -813,7 +813,7 @@ exercises:
   - piece: cli
     note: An arrow goes from cli to db.
   - piece: web
-    note: It needs log, as db does, but no path joins web and db.
+    note: It needs log, as db does, but no path along the arrows links web and db.
   - piece: tests
     note: It reaches web, log and fmt, but never db.
   reference_answer: Following the arrows from db finds what it needs. Following them backwards finds what needs it. The

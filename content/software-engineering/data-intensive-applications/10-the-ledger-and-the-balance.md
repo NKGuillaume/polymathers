@@ -745,6 +745,169 @@ exercises:
   reference_answer: 'Delete the row in the table, and the events point to nobody. It is the idea of the address book
     again: one place for the fact, and ids elsewhere.'
   difficulty: 4
+- key: event-sourcing-distinguish-1
+  concept: event-sourcing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A hotel system writes many kinds of records. Which are events of event sourcing, and which are only notes of
+    the database engine about its own storage?
+  groups:
+    Business event:
+    - 'GuestMovedRoom: guest 8, from 12 to 14'
+    - 'BookingCancelledByGuest: booking 51'
+    - 'LateCheckoutGranted: room 14, until 14:00'
+    Storage note:
+    - 'Page 81: bytes 40 to 47 now hold 14'
+    - Index page 7 was split into pages 7 and 9
+    - 'Record 902: set row 51, column 3 to ''x'''
+  replies:
+  - piece: 'GuestMovedRoom: guest 8, from 12 to 14'
+    note: It names something that happened to a guest.
+  - piece: 'BookingCancelledByGuest: booking 51'
+    note: It says what happened and who did it.
+  - piece: 'LateCheckoutGranted: room 14, until 14:00'
+    note: It records a decision of the hotel.
+  - piece: 'Page 81: bytes 40 to 47 now hold 14'
+    note: Pages and bytes belong to the engine, not to the hotel.
+  - piece: Index page 7 was split into pages 7 and 9
+    note: Nothing happened to any guest or booking.
+  - piece: 'Record 902: set row 51, column 3 to ''x'''
+    note: It gives the new value of a cell and no reason for it.
+  reference_answer: An event says what happened in the hotel, in its own words. A storage note says which bytes or rows
+    changed, and only makes sense to the engine.
+  difficulty: 3
+- key: event-sourcing-transfer-1
+  concept: event-sourcing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A text editor stores what the user did as events. For `[('type', 'cat'), ('delete', 1), ('type', 'r')]` the
+    function `text` must return `'car'`. One line is wrong. Find it and fix it.
+  code: true
+  lines:
+  - 'def text(events):'
+  - '    out = '''''
+  - '    for kind, value in events:'
+  - '        if kind == ''type'':'
+  - '            out += value'
+  - '        else:'
+  - '            out = out[:value]'
+  - '    return out'
+  wrong: 6
+  fix: '            out = out[:-value]'
+  decoys:
+  - '            out = out[value:]'
+  - '            out = out[-value:]'
+  replies:
+  - piece: '            out = out[value:]'
+    note: This removes characters from the start. The example then gives `'atr'`.
+  - piece: '            out = out[-value:]'
+    note: This keeps only the last characters and drops the rest. The example then gives `'tr'`.
+  reference_answer: Each delete removes the last characters of the text so far, so the slice has to count from the end.
+    Then replaying the events in order gives the text.
+  difficulty: 3
+- key: read-models-distinguish-1
+  concept: read-models
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A shop shows its top sellers. Design A keeps a table that a program updates on each sale event. Design B computes
+    the list when somebody asks, and then reuses it for 10 minutes. B computed it 2 minutes ago. A sale is now processed.
+    What is true?
+  options:
+  - text: A includes the sale, B will not for about 8 more minutes
+    correct: true
+  - text: Both include the sale, since both are derived from sales
+    note: Derived does not mean up to date. B returns the list that it computed before the sale.
+  - text: B includes the sale, and A only after it is rebuilt
+    note: A is updated on each sale event, so no rebuild is needed.
+  reference_answer: A read model follows the events. A result that is reused for a fixed time only changes when that time
+    is up, whatever has happened meanwhile.
+  difficulty: 3
+- key: read-models-transfer-1
+  concept: read-models
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A parking company stores an event each time a car enters or leaves a garage. Fill the gaps so that `view` returns
+    how many cars are in each garage.
+  code: true
+  text: |-
+    def view(events):
+        cars = {}
+        for kind, garage in events:
+            change = {{1 if kind == 'in' else -1}}
+            cars[garage] = {{cars.get(garage, 0) + change}}
+        return cars
+  decoys:
+  - 1 if kind else -1
+  - change
+  - cars[garage] + change
+  replies:
+  - piece: 1 if kind else -1
+    gap: 1
+    note: Both `'in'` and `'out'` are non-empty texts, so every event adds a car.
+  - piece: change
+    gap: 2
+    note: Each event then replaces the count, which ends at 1 or -1.
+  - piece: cars[garage] + change
+    gap: 2
+    note: The first event of a garage raises a `KeyError`.
+  reference_answer: 'Each event changes one count of the view: up by 1 for a car that enters, down by 1 for one that leaves.'
+  difficulty: 3
+- key: event-replay-pitfalls-distinguish-1
+  concept: event-replay-pitfalls
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A broker may deliver an event twice in a row. Which lines of a view's code leave the view the same after the
+    second delivery as after the first?
+  code: true
+  groups:
+    Same after a repeat:
+    - stock = event.new_stock
+    - seen.add(event.ticket)
+    - last = max(last, event.time)
+    Changes again:
+    - stock = stock + event.change
+    - seen.append(event.ticket)
+    - logins += 1
+  replies:
+  - piece: stock = event.new_stock
+    note: It sets the same value a second time.
+  - piece: seen.add(event.ticket)
+    note: A set holds each ticket once.
+  - piece: last = max(last, event.time)
+    note: The maximum of the same two times stays the same.
+  - piece: stock = stock + event.change
+    note: The change is applied twice.
+  - piece: seen.append(event.ticket)
+    note: A list then holds the ticket twice.
+  - piece: logins += 1
+    note: One login is counted as two.
+  reference_answer: Setting a value, adding to a set and taking a maximum give the same result when repeated. Adding a
+    number or appending to a list counts the event again.
+  difficulty: 3
+- key: event-replay-pitfalls-transfer-1
+  concept: event-replay-pitfalls
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A view is built again from a log of 27 million events. The rebuild handles 5,000 events per second, and 500
+    new events are added to the log each second meanwhile. After how many minutes has it caught up?
+  answer: 100
+  tolerance: 0.5
+  unit: minutes
+  reference_answer: The gap shrinks by 5,000 - 500 = 4,500 events per second. 27,000,000 ÷ 4,500 = 6,000 seconds, which
+    is 100 minutes.
+  difficulty: 3
 ---
 
 ## Write down what happened {#event-sourcing}

@@ -777,6 +777,135 @@ exercises:
   reference_answer: 'An index on the right columns does two jobs: it finds rows, and it delivers them in order. The
     engine goes to the last entry of company 2 and takes five steps back.'
   difficulty: 4
+- key: secondary-indexes-distinguish-1
+  concept: secondary-indexes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Orders are looked up by email, so there is an index on it. The rule is also that no two customers may share
+    an email. One line does not enforce this. Find it and fix it.
+  code: true
+  lines:
+  - CREATE TABLE customers (id INTEGER PRIMARY KEY, email TEXT);
+  - CREATE INDEX by_email ON customers (email);
+  wrong: 1
+  fix: CREATE UNIQUE INDEX by_email ON customers (email);
+  decoys:
+  - CREATE INDEX by_email ON customers (email, id);
+  - CREATE UNIQUE INDEX by_email ON customers (id, email);
+  replies:
+  - piece: CREATE INDEX by_email ON customers (email, id);
+    note: A wider ordinary index still accepts the same email twice.
+  - piece: CREATE UNIQUE INDEX by_email ON customers (id, email);
+    note: Only the pair must be unique, and each `id` already is. Two rows can share an email.
+  reference_answer: An ordinary secondary index only speeds up a search and accepts repeated values. A unique index also
+    refuses a second row with the same value.
+  difficulty: 3
+- key: secondary-indexes-transfer-1
+  concept: secondary-indexes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: In a database, an index on `city` leads to primary keys, and the rows live in the primary key's tree. Both trees
+    have 3 levels. A query for one city finds 10 matches in one index page, and fetches each row. Nothing is cached, and
+    each row is looked up from the root. How many pages are read?
+  answer: 33
+  tolerance: 0
+  unit: pages
+  reference_answer: The index costs 3 page reads. Each of the 10 rows costs another 3 in the primary tree, 30 in all.
+    Together 33.
+  difficulty: 3
+- key: multicolumn-index-order-distinguish-1
+  concept: multicolumn-index-order
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: 'A film table has an index on `(genre, year)`. Its four entries are films from: drama 2024, horror 2005, comedy
+    2021 and drama 1999. Put the entries in the order in which the index keeps them.'
+  items:
+  - comedy, 2021
+  - drama, 1999
+  - drama, 2024
+  - horror, 2005
+  replies:
+  - piece: drama, 1999
+    before: comedy, 2021
+    note: Genre comes first, and comedy is before drama.
+  - piece: drama, 2024
+    before: drama, 1999
+    note: Within drama, the earlier year comes first.
+  - piece: horror, 2005
+    before: drama, 2024
+    note: Horror comes after drama, even though 2005 is before 2024.
+  reference_answer: The index sorts by genre first. The year only decides between entries of the same genre.
+  difficulty: 3
+- key: multicolumn-index-order-transfer-1
+  concept: multicolumn-index-order
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'A shop app runs two frequent queries on `sales`: one with `shop = ? AND day = ?`, the other with only `day
+    = ?`. The engine cannot skip over a first column. Which single index serves both without scanning everything?'
+  options:
+  - text: An index on `(day, shop)`
+    correct: true
+  - text: An index on `(shop, day)`
+    note: The query on `day` alone has no first column to search with.
+  - text: An index on `(shop, id, day)`
+    note: Neither query gives `id`, and the query on `day` alone still lacks the first column.
+  reference_answer: With `day` first, the second query finds its day at once, and the first one can still narrow by both
+    columns.
+  difficulty: 3
+- key: covering-indexes-distinguish-1
+  concept: covering-indexes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A table `books(id, author, year, title)` has one index, on `(author, year)`. What does SQLite read for each
+    query?
+  text: |-
+    SELECT year FROM books WHERE author = 'Ba': {{the index only}}.
+    SELECT title FROM books WHERE author = 'Ba': {{the index, then rows}}.
+    SELECT title FROM books WHERE year = 1979: {{the whole table}}.
+  decoys:
+  - one row of the table
+  replies:
+  - piece: one row of the table
+    gap: 1
+    note: The index finds the entries, and they already hold the year.
+  reference_answer: An index covers a query only if it holds every column that the query needs. Without a condition on
+    its first column, it cannot narrow the search.
+  difficulty: 3
+- key: covering-indexes-transfer-1
+  concept: covering-indexes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'A screen lists one user''s events by time: `SELECT kind FROM events WHERE user_id = ? ORDER BY at`. The new
+    index must find that user, give the rows already in time order and cover the query. One line is wrong.'
+  code: true
+  lines:
+  - CREATE INDEX for_screen
+  - ON events (user_id, at);
+  wrong: 1
+  fix: ON events (user_id, at, kind);
+  decoys:
+  - ON events (kind, user_id, at);
+  - ON events (at, user_id, kind);
+  replies:
+  - piece: ON events (kind, user_id, at);
+    note: With `kind` first, SQLite cannot jump to the user and has to sort.
+  - piece: ON events (at, user_id, kind);
+    note: With `at` first, it has to read the entries of all users.
+  reference_answer: The condition column comes first, the sort column next, and `kind` is added so that the table is never
+    visited.
+  difficulty: 3
 ---
 
 ## A second list for the same facts {#secondary-indexes}
