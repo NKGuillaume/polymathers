@@ -1823,3 +1823,159 @@ finish-or-go-back:
   - a: h
     b: d
     t: finish
+accepted-is-not-done:
+  kind: sequence
+  alt: 'You send an order to the server. The server stores it and answers: accepted, 512. Later, a worker takes
+    order 512 and packs it. The worker tells the server: packed. The server tells you: packed.'
+  caption: Two answers, two promises. The first one comes at once, and the second one only after the work.
+  who:
+  - You
+  - Server
+  - Worker
+  steps:
+  - a: 0
+    b: 1
+    t: order
+  - at: 1
+    note: stores 512
+  - a: 1
+    b: 0
+    t: accepted
+    dashed: true
+    mark: true
+  - a: 1
+    b: 2
+    t: '512'
+  - at: 2
+    note: packs
+  - a: 2
+    b: 1
+    t: packed
+    dashed: true
+  - a: 1
+    b: 0
+    t: packed
+    dashed: true
+    mark: true
+size-of-a-batch:
+  kind: plot
+  alt: Milliseconds against the number of rows in a group, from 1 to 10. The cost per row falls from 11 to 2. The
+    wait of the first row rises from 0 to 45.
+  caption: Larger groups make each row cheaper, but less and less. The wait of the first row grows with each row.
+  x:
+  - 0
+  - 11
+  y:
+  - 0
+  - 50
+  xlabel: rows in a group
+  ylabel: ms
+  xticks:
+  - 1
+  - 2
+  - 4
+  - 6
+  - 8
+  - 10
+  yticks:
+  - 0
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  marks:
+  - line:
+    - - 1
+      - 0
+    - - 2
+      - 5
+    - - 3
+      - 10
+    - - 4
+      - 15
+    - - 5
+      - 20
+    - - 6
+      - 25
+    - - 7
+      - 30
+    - - 8
+      - 35
+    - - 9
+      - 40
+    - - 10
+      - 45
+    mark: true
+    t: first row waits
+    at:
+    - 5.2
+    - 34
+  - line:
+    - - 1
+      - 11.0
+    - - 2
+      - 6.0
+    - - 3
+      - 4.333
+    - - 4
+      - 3.5
+    - - 5
+      - 3.0
+    - - 6
+      - 2.667
+    - - 7
+      - 2.429
+    - - 8
+      - 2.25
+    - - 9
+      - 2.111
+    - - 10
+      - 2.0
+    t: cost per row
+    at:
+    - 8.4
+    - 7.5
+  - dots:
+    - - 1
+      - 0
+    - - 2
+      - 5
+    - - 3
+      - 10
+    - - 4
+      - 15
+    - - 5
+      - 20
+    - - 6
+      - 25
+    - - 7
+      - 30
+    - - 8
+      - 35
+    - - 9
+      - 40
+    - - 10
+      - 45
+    mark: true
+  - dots:
+    - - 1
+      - 11.0
+    - - 2
+      - 6.0
+    - - 3
+      - 4.333
+    - - 4
+      - 3.5
+    - - 5
+      - 3.0
+    - - 6
+      - 2.667
+    - - 7
+      - 2.429
+    - - 8
+      - 2.25
+    - - 9
+      - 2.111
+    - - 10
+      - 2.0

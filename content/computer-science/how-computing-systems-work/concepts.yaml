@@ -177,3 +177,18 @@
   - pause-and-resume
   related:
   - ambiguous-retries
+- slug: accepted-is-not-done
+  name: Accepted is not done
+  definition: '"We have your order" and "your order is packed" are two promises. Say which one you make.'
+  prereqs:
+  - state-between-steps
+  - one-deciding-step
+  related:
+  - message-queues
+- slug: size-of-a-batch
+  name: The size of a group
+  definition: Handling things in groups saves effort for each one, but the first has to wait for the last.
+  prereqs:
+  - work-in-progress
+  related:
+  - batch-processing
