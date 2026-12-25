@@ -122,6 +122,21 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 
 **Research reference:** [Computer Systems: A Programmer's Perspective, 3rd edition](https://csapp.cs.cmu.edu/3e/) covers machine-level C, memory hierarchy, system I/O, network programming, and concurrency. Its companion site notes that the 3rd edition uses x86-64 machine code. The outline and examples for Polymathers should be written in original words, with any architecture-specific example named.
 
+## Code by Petzold extension for issue #42
+
+**Draft lesson plan for owner review.** The six lessons in `content/computer-science/code-hidden-language/` already cover bits, text encoding, logic gates, adders, clocks, registers, fetch and execute, and machine code. Issue #31's pathway order and #32's shared-idea support are now complete.
+
+| Proposed lesson | Two ideas to practice | Builds on |
+|---|---|---|
+| 7. Subtraction and the arithmetic unit | Represent a negative value in a fixed-width format; use the same adder to subtract | Lessons 1 and 3; subtraction is mentioned in Lesson 3 but not explained |
+| 8. A stored program, step by step | Put instruction words in memory before tracing them; update the program counter, registers, and memory through a short loop | Lessons 5 and 6; this is an integrated trace, not a second introduction to fetch and execute |
+
+The order matters: learners should see how instructions are stored before tracing one. The clock is already taught in Lesson 4, and Lesson 5 already shows a subtract-and-jump example. Keep Lesson 8 focused on tracing a complete small program and its changing state rather than repeating those introductions.
+
+**Connection to issue #41:** this pathway builds the machine from logic and memory; Computer Systems explains how programs use those mechanisms, including pointers, machine steps, and concurrency. Link shared concepts instead of repeating them.
+
+**Source boundary:** the owner’s topic list and the existing lessons are the planning sources for this draft. The book is still needed to verify the chapter-level scope before authoring. Use original examples and wording; do not copy the book.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
