@@ -10,7 +10,7 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { TYPED, type Solution, type TaskFormat } from "@/lib/content/task";
 
 type Tok = { key: string; label: React.ReactNode };
-export type TaskView = { format: TaskFormat; code: boolean; typed?: true; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
+export type TaskView = { format: TaskFormat; code: boolean; typed?: true; digits?: boolean[]; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
 type Slot = string | number | null;
 export type Retry = { wrong: number[]; note: React.ReactNode; bank: boolean; sent: string };
 type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; wrong?: number[]; retry?: Retry | null; onAnswer: (answer: string) => void };
@@ -189,6 +189,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
           <input
             data-gap={i}
             data-drop={i}
+            inputMode={view.digits?.[i] ? "numeric" : undefined}
             aria-label={`Gap ${i + 1} of ${count}`}
             value={text}
             onChange={(e) => set(i, e.target.value.trim() ? TYPED + e.target.value : null)}

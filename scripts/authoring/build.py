@@ -26,6 +26,8 @@ for n,l in enumerate(lines,1):
     m=re.match(r'^\[([bia])\] ?(.*)$',l)
     if m: slot(S,m[1]); S[m[1]]=m[2]; continue
     if Q is not None and buf and buf[0] is Q or Q is not None and buf is None:
+        if l.startswith(': ') and 'st' in Q: Q.setdefault('gaps',[]).append(l[2:]); buf=None; continue
+        if 'gaps' in Q and l.startswith('- ') and ' :: ' not in l: Q.setdefault('dec',[]).extend(x.strip() for x in l[2:].split(' | ')); buf=None; continue
         if l.startswith('+ '): Q['opts'].append({'text':l[2:].strip(),'correct':True}); buf=None; continue
         if l.startswith('- ') and ' :: ' in l: t,note=l[2:].split(' :: ',1); Q['opts'].append({'text':t.strip(),'note':note.strip()}); buf=None; continue
         if l.startswith('# '):
@@ -36,6 +38,7 @@ for n,l in enumerate(lines,1):
         if l.startswith('% '): Q['expr']=l[2:]; buf=None; continue
     if buf: buf[0][buf[1]]+='\n'+l
     elif l.strip(): probs.append(f'{n}: stray text: {l[:60]}')
+GAP=r'\{\{(.*?)\}\}'
 def code(p): return '\n'.join(re.findall(r'```python\n(.*?)```',p,re.S))
 longest=tot=0; import math
 counts={}
@@ -49,6 +52,16 @@ def ex(q):
     if not R: probs.append(f"{q['n']}: no = reference")
     global longest,tot
     if q['kind']=='check': e.update(prompt=P,rubric=q['rub']); w=sum(r['weight'] for r in q['rub']); abs(w-1)<.001 or probs.append(f"{q['n']}: rubric {w}")
+    elif 'gaps' in q:
+        text='\n'.join(q['gaps']); gaps=[[w.strip() for w in g.split('|')] for g in re.findall(GAP,text)]; dec=q.get('dec',[])
+        if st!='r': probs.append(f"{q['n']}: only a recall question (Q r) can be typed")
+        if q['opts'] or q.keys()&{'num','run','expr'}: probs.append(f"{q['n']}: typed gaps cannot also have options or a number")
+        if not gaps or not all(all(g) for g in gaps): probs.append(f"{q['n']}: a typed question needs {{{{answer}}}} in every gap")
+        else:
+            firsts=[g[0] for g in gaps]
+            if len(set(firsts+dec))<len(firsts+dec) or {w for g in gaps for w in g}&set(dec): probs.append(f"{q['n']}: answers and decoys must differ")
+        e.update(format='blanks',prompt=P,typed=True,text=re.sub(GAP,lambda m:'{{'+m[1].split('|')[0].strip()+'}}',text),decoys=dec)
+        if any(g[1:] for g in gaps): e['accept']=[g[1:] for g in gaps]
     elif 'num' in q:
         v,t,u=q['num']; v=int(v) if v==int(v) else v; t=int(t) if t==int(t) else t
         e.update(format='numeric',prompt=P,answer=v,tolerance=t); u and e.update(unit=u)
