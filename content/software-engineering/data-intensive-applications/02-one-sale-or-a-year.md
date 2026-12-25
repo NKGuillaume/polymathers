@@ -648,6 +648,145 @@ exercises:
     correct: true
   reference_answer: The converted table is derived data. Its source, the raw rows, is still there, so it can be rebuilt.
   difficulty: 3
+- key: operational-workloads-distinguish-1
+  concept: operational-workloads
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A library has an index on every key. Sort these requests by the work they need, not by how short the answer
+    is.
+  groups:
+    Operational:
+    - Add up the late fees on Ana's own account
+    - Show the last 20 loans of one member
+    - Count the 6 books that Ben has out now
+    Analytical:
+    - 'One number: the average length of all loans'
+    - The one month with the most loans ever
+    - Which members never borrowed anything
+  replies:
+  - piece: Add up the late fees on Ana's own account
+    note: It reads the few rows of one member.
+  - piece: Show the last 20 loans of one member
+    note: The member id leads straight to them.
+  - piece: Count the 6 books that Ben has out now
+    note: A few rows, found by Ben's id.
+  - piece: 'One number: the average length of all loans'
+    note: The answer is tiny, but every loan is read.
+  - piece: The one month with the most loans ever
+    note: Every loan has to be counted.
+  - piece: Which members never borrowed anything
+    note: All members must be checked against all loans.
+  reference_answer: Count the rows that must be read. A sum over one loan slip is operational. A single number about every
+    loan is analytical.
+  difficulty: 3
+- key: operational-workloads-transfer-1
+  concept: operational-workloads
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A stadium gate scans 90 tickets a second and finds each ticket row by its key, with an index. Next season the
+    table of tickets grows from 20,000 to 80,000 rows. How many ticket rows does the gate then read each second?
+  answer: 90
+  tolerance: 0
+  unit: rows
+  reference_answer: Each scan still reads one row, so 90 a second. A lookup by key does not grow with the table in the
+    way a full read does.
+  difficulty: 3
+- key: analytical-workloads-distinguish-1
+  concept: analytical-workloads
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A school labels its requests as operational or analytical. One label is wrong. Find it and fix it.
+  lines:
+  - 'Show Ana her timetable: operational.'
+  - 'Enrol Ben in one course: operational.'
+  - 'Average grade per course over ten years: operational.'
+  - 'Dropout rate for each year since 2015: analytical.'
+  wrong: 2
+  fix: 'Average grade per course over ten years: analytical.'
+  decoys:
+  - 'Average grade per course over ten years: a single write.'
+  - 'Average grade per course over ten years: a key lookup.'
+  replies:
+  - piece: 'Average grade per course over ten years: a single write.'
+    note: Nothing is written. The request only reads.
+  - piece: 'Average grade per course over ten years: a key lookup.'
+    note: A key leads to a few rows. This request needs nearly all grades.
+  reference_answer: The number of rows read decides. An average returns little, but it reads ten years of grades.
+  difficulty: 3
+- key: analytical-workloads-transfer-1
+  concept: analytical-workloads
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A delivery firm has 40 million parcel rows of 250 bytes. A report needs depot, weight and day, 4 bytes each.
+    A column store without compression reads 400 MB a second. How many seconds does the reading take? (1 MB is a million
+    bytes.)
+  answer: 1.2
+  tolerance: 0.01
+  unit: seconds
+  reference_answer: 40 million × 12 bytes = 480 MB, and 480 ÷ 400 = 1.2 seconds. Reading whole rows, 10,000 MB, would
+    take 25 seconds.
+  difficulty: 3
+- key: data-warehouse-loading-distinguish-1
+  concept: data-warehouse-loading
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A shop has three copies of its data: a standby that follows every write within a second, a warehouse loaded
+    each night, and nightly backups kept for a month. Which one serves each need?'
+  text: |-
+    The main server dies at noon and sales must go on: {{the standby}}.
+    A report over five years of sales and staff hours: {{the warehouse}}.
+    A table was emptied by mistake an hour ago: {{a backup}}.
+  decoys:
+  - the main database
+  - a search index
+  replies:
+  - piece: the standby
+    gap: 3
+    note: The standby repeated the mistake within a second.
+  - piece: the warehouse
+    gap: 1
+    note: It is up to a day behind and is not built to take orders.
+  - piece: the standby
+    gap: 2
+    note: It holds only the shop's own tables, and a long report would load the spare.
+  reference_answer: A standby is current and takes over. A warehouse brings systems together for reports. A backup keeps
+    an older state.
+  difficulty: 3
+- key: data-warehouse-loading-transfer-1
+  concept: data-warehouse-loading
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A sports hall copies bookings to its warehouse every night. A cancelled booking keeps its row, and every change
+    sets `changed_at`. The warehouse never learns of cancellations. Find the step to fix.
+  lines:
+  - Read the bookings with an id above the highest one copied.
+  - Turn each price into dollars.
+  - Write the rows by booking id, replacing old ones.
+  - Note how far this load has read.
+  wrong: 0
+  fix: Read the bookings changed since the last load began.
+  decoys:
+  - Read the bookings with an id above the highest one, twice.
+  - Read the bookings made since the last load began.
+  replies:
+  - piece: Read the bookings with an id above the highest one, twice.
+    note: Reading twice finds the same new ids. The cancelled booking has an old one.
+  - piece: Read the bookings made since the last load began.
+    note: A booking made last month and cancelled today was not made since then.
+  reference_answer: A cancellation changes an old row, so its id is not new. Only a mark on the time of change finds it.
+  difficulty: 3
 ---
 
 ## One customer at the till {#operational-workloads}

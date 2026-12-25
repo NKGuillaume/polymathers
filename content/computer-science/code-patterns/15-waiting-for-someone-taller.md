@@ -794,6 +794,84 @@ exercises:
   reference_answer: 'The window drops its oldest item and the stack its newest one. For the cost, only the number
     of moves counts: at most 2n in both programs.'
   difficulty: 3
+- key: next-greater-item-distinguish-1
+  concept: next-greater-item
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The values are 6, 2, 4, 9, 5, in this order. Three questions sound alike. Finish the answers.
+  text: 'For the 2, the next greater value to its right is {{4}}.
+
+    For the 2, the largest value to its right is {{9}}.
+
+    For the 4, the nearest greater value to its left is {{6}}.'
+  decoys:
+  - '5'
+  replies:
+  - piece: '5'
+    gap: 1
+    note: 5 is greater than 2, but the 4 comes before it.
+  - piece: '5'
+    gap: 2
+    note: 9 stands to the right of the 2 as well and is larger.
+  - piece: '9'
+    gap: 3
+    note: The 9 stands to the right of the 4.
+  reference_answer: '"Next" stops at the first larger value, "largest" reads all of them, and "to the left" looks the other
+    way. The same list gives three different answers.'
+  difficulty: 3
+- key: monotonic-stack-distinguish-1
+  concept: monotonic-stack
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: This time each value waits for the next SMALLER one, so a new value pops all larger values before it is pushed.
+    The values 3, 6, 8, 5 arrive. Put the stacks after each arrival in order, with the top on the right. One stack never appears.
+  items:
+  - The stack holds 3
+  - The stack holds 3, 6
+  - The stack holds 3, 6, 8
+  - The stack holds 3, 5
+  decoys:
+  - The stack holds 3, 6, 8, 5
+  replies:
+  - piece: The stack holds 3, 6, 8, 5
+    note: The 8 and the 6 are larger than 5, so they have their answer and leave before the 5 is pushed.
+  reference_answer: 3, then 3, 6, then 3, 6, 8. The 5 pops the 8 and the 6, which leaves 3, 5. The stack rises from bottom
+    to top, the other way round from the stack for the next greater value.
+  difficulty: 3
+- key: amortised-pops-distinguish-1
+  concept: amortised-pops
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A stack looks for the next greater value. The list has 1,000 values: 999, 998 and so on down to 1, and then 5,000.
+    Two bounds are easy to mix up: the work of one round and the work of the whole run.'
+  text: 'The last round pops {{999}} values.
+
+    Pushes and pops of the whole run add up to {{1,999}}.
+
+    One value can be popped {{once}} at most.'
+  decoys:
+  - 1,000
+  - 999,000
+  - 999 times
+  replies:
+  - piece: 1,000
+    gap: 1
+    note: 5,000 itself has just arrived. It pops the 999 values that wait and is then pushed.
+  - piece: 999,000
+    gap: 2
+    note: Not every round pops 999. The first 999 rounds pop nothing.
+  - piece: 999 times
+    gap: 3
+    note: A popped value has left the stack for good and is never pushed again.
+  reference_answer: One round can cost O(n). All rounds together still cost O(n), because a value that was popped never comes
+    back.
+  difficulty: 3
 ---
 
 ## The first taller person after me {#next-greater-item}

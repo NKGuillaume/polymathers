@@ -230,6 +230,105 @@ exercises:
   reference_answer: 'Cutting before the merge gives the scores in the wrong order: 9, 7, 8. Without `reverse=True`
     you get the worst three.'
   difficulty: 3
+- key: inverted-index-distinguish-1
+  concept: inverted-index
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A forward index maps each post to its words. An inverted index maps each word to its posts. Which one is
+    each line?
+  groups:
+    Forward:
+    - '7: red, old, bike'
+    - '12: bike, for, sale'
+    - Which words are in post 7?
+    Inverted:
+    - 'bike: 7, 12, 30'
+    - 'red: 4, 7'
+    - Which posts contain sale?
+  replies:
+  - piece: '7: red, old, bike'
+    note: The key is a post, and the value is its words.
+  - piece: '12: bike, for, sale'
+    note: The key is a post id.
+  - piece: Which words are in post 7?
+    note: You start from a post.
+  - piece: 'bike: 7, 12, 30'
+    note: The key is a word, and the value is post ids.
+  - piece: 'red: 4, 7'
+    note: The key is a word.
+  - piece: Which posts contain sale?
+    note: You start from a word.
+  reference_answer: Look at what you start from. A forward index starts from a post, an inverted index from a word.
+  difficulty: 3
+- key: inverted-index-transfer-1
+  concept: inverted-index
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: 'A cookbook index lists recipe numbers. egg: 1, 4, 6, 9, 11. milk: 1, 4, 5, 9, 11. nut: 6, 9. You want egg
+    and milk, and no nuts.'
+  groups:
+    Matches:
+    - Recipe 1
+    - Recipe 4
+    - Recipe 11
+    Does not match:
+    - Recipe 5
+    - Recipe 6
+    - Recipe 9
+  replies:
+  - piece: Recipe 1
+    note: It is in both lists and has no nuts.
+  - piece: Recipe 4
+    note: It is in both lists and has no nuts.
+  - piece: Recipe 11
+    note: It is in both lists and has no nuts.
+  - piece: Recipe 5
+    note: It has milk but no egg.
+  - piece: Recipe 6
+    note: It has no milk, and it has nuts.
+  - piece: Recipe 9
+    note: It has egg and milk, but it is in the nut list.
+  reference_answer: Keep the numbers in both the egg and milk lists, then remove those in the nut list.
+  difficulty: 3
+- key: scatter-gather-distinguish-1
+  concept: scatter-gather
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 1,000 searches arrive each second, and you have 5 servers. Plan A cuts the index into 5 parts, one per server.
+    Plan B puts a full copy of the index on each server and shares the searches evenly.
+  text: |-
+    Plan A: each server gets {{1,000}} queries a second.
+    Plan B: each server gets {{200}} queries a second.
+  decoys:
+  - 5,000
+  - '40'
+  replies:
+  - piece: 5,000
+    note: This is the total over all servers in plan A.
+  - piece: '40'
+    note: This divides by 5 twice. No plan does that.
+  reference_answer: With parts, every search asks every server. With copies, one server answers each search.
+  difficulty: 3
+- key: scatter-gather-transfer-1
+  concept: scatter-gather
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A quote site asks 10 insurers at once and waits for all of them. Each is slow 5% of the time, independently.
+    In what percent of searches is at least one slow? Round to a whole number.
+  answer: 40
+  tolerance: 0
+  unit: '%'
+  reference_answer: All ten are quick with 0.95 to the power 10 = 0.599. So 1 - 0.599 = 40% of searches meet a slow
+    one.
+  difficulty: 3
 ---
 
 ## The pages at the back of the book {#inverted-index}

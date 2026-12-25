@@ -215,6 +215,111 @@ exercises:
   reference_answer: If you have it, there is nothing to do. If not, first plan what it needs, then add the goal
     itself.
   difficulty: 3
+- key: subgoals-distinguish-1
+  concept: subgoals
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Your goal is to cook a curry tonight. Name what each thought does.
+  text: |-
+    No rice at home, so: get rice.
+    This is {{a subgoal}}.
+
+    Too tired, so: order a pizza instead.
+    This is {{a new main goal}}.
+
+    Knife and onion are ready, so: chop.
+    This is {{a step you can take now}}.
+  decoys:
+  - the end of all goals
+  - a dead end
+  replies:
+  - piece: the end of all goals
+    note: There is still something to reach in every case.
+  - piece: a dead end
+    note: None of the three leads nowhere.
+  reference_answer: A subgoal serves the old goal. Giving up the old goal for another is not a subgoal.
+  difficulty: 3
+- key: subgoals-transfer-1
+  concept: subgoals
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A work log. Find the step that risks losing sight of the main goal, and fix it.
+  lines:
+  - 'Main goal: send the invoice to a client.'
+  - Their address is missing, so find it.
+  - While there, sort out all other addresses.
+  - Go back and send the invoice.
+  wrong: 2
+  fix: With the address found, stop looking.
+  decoys:
+  - While there, sort out only old addresses.
+  - Drop the invoice until all lists are tidy.
+  replies:
+  - piece: While there, sort out only old addresses.
+    note: It is still a new job that the invoice does not need.
+  - piece: Drop the invoice until all lists are tidy.
+    note: This gives up the main goal for a side job.
+  reference_answer: Close a subgoal before you open a neighbour of it, or the main goal can slip away.
+  difficulty: 3
+- key: general-problem-solver-distinguish-1
+  concept: general-problem-solver
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: GPS is set to work on the Tower of Hanoi. Which things are part of its general method, and which did people
+    supply for this task?
+  groups:
+    General method:
+    - Compare the present state with the goal
+    - Make a blocked operator the next goal
+    Supplied for the task:
+    - The three pegs and the discs
+    - Which move helps with which difference
+  replies:
+  - piece: Compare the present state with the goal
+    note: This is done for any task.
+  - piece: Make a blocked operator the next goal
+    note: Setting up subgoals does not depend on discs or pegs.
+  - piece: The three pegs and the discs
+    note: These are the objects of this puzzle.
+  - piece: Which move helps with which difference
+    note: The table is written for each kind of task.
+  reference_answer: The method stays the same from task to task. Objects, operators and the table of differences
+    are supplied anew.
+  difficulty: 3
+- key: general-problem-solver-transfer-1
+  concept: general-problem-solver
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: |-
+    The small planner gets a new table. What number does it print?
+
+    ```python
+    needs = {"sent": "signed",
+             "signed": "printed",
+             "printed": "ink",
+             "ink": "order"}
+
+    def plan(goal, have):
+        if goal in have:
+            return []
+        first = plan(needs[goal], have)
+        return first + [goal]
+
+    print(len(plan("sent", ["ink"])))
+    ```
+  answer: 3
+  tolerance: 0
+  reference_answer: The plan is printed, signed, sent. Ink is already there, so nothing is planned for it. The same
+    function handles a new task.
+  difficulty: 3
 ---
 
 ## Before that, I need... {#subgoals}

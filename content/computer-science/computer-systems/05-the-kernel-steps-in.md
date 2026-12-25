@@ -219,6 +219,87 @@ exercises:
     - The program reads through a null pointer
   reference_answer: 'A fault is a question to the kernel: is this access allowed, and just not prepared yet?'
   difficulty: 2
+- key: processes-and-signals-distinguish-1
+  concept: processes-and-signals
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is it `fork` or `exec`?
+  groups:
+    fork:
+    - Makes a second process
+    - Returns in both the parent and the child
+    exec:
+    - Swaps in another program
+    - On success, never returns to the old code
+  replies:
+  - piece: Makes a second process
+    note: Only `fork` adds a process.
+  - piece: Returns in both the parent and the child
+    note: After `fork`, two processes go on from the same line.
+  - piece: Swaps in another program
+    note: The process stays, and its program changes.
+  - piece: On success, never returns to the old code
+    note: The old program is gone, so there is nothing to return to.
+  reference_answer: '`fork` copies the process. `exec` keeps the process and replaces the program in it.'
+  difficulty: 3
+- key: processes-and-signals-transfer-1
+  concept: processes-and-signals
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A web server should save its data before it stops. Put a safe clean stop in order. Two steps are not needed.
+  items:
+  - The server installs a handler
+  - '`SIGTERM` arrives'
+  - The handler sets a flag
+  - The main loop sees the flag
+  - The server saves its data and exits
+  decoys:
+  - The handler saves all the data itself
+  - '`SIGKILL` arrives, and the handler runs'
+  replies:
+  - piece: The handler saves all the data itself
+    note: A handler can interrupt almost anything, even a half finished write. It should only take note.
+  - piece: '`SIGKILL` arrives, and the handler runs'
+    note: '`SIGKILL` cannot be caught, so no handler runs.'
+  reference_answer: The handler does very little. The real work happens in the normal flow of the program.
+  difficulty: 3
+- key: virtual-memory-distinguish-1
+  concept: virtual-memory
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Which of these causes a page fault, and not just a cache miss?
+  options:
+  - text: Reading a page that was moved to disk
+    correct: true
+  - text: Reading data that is in RAM but not cached
+    note: The hardware fetches the line by itself. The page is ready.
+  - text: Reading a line that another line pushed out
+    note: That is a conflict miss inside the cache. The page is still in memory.
+  - text: Reading the next line of a mapped page
+    note: The page is already mapped, so at most a line is fetched.
+  reference_answer: A cache miss is handled by the hardware. A page fault calls in the kernel, because the page
+    is not ready.
+  difficulty: 3
+- key: virtual-memory-transfer-1
+  concept: virtual-memory
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A database uses 1000 pages of memory. It calls `fork`, so that the child can write a backup. While the
+    child only reads, the parent changes data in 30 different pages. How many physical pages do the two now use
+    together?
+  answer: 1030
+  tolerance: 0
+  unit: pages
+  reference_answer: 'After `fork` they share all pages. Only a page that is written gets copied: $1000 + 30$.'
+  difficulty: 3
 ---
 
 ## One player, twenty boards {#processes-and-signals}

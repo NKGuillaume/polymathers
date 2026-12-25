@@ -216,6 +216,89 @@ exercises:
   - '    count = (count + 1) % 3'
   reference_answer: 3 bits have 8 patterns, 0 to 7. After 7 the counter goes back to 0.
   difficulty: 2
+- key: flip-flop-memory-distinguish-1
+  concept: flip-flop-memory
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each circuit holds 0. Then D goes from 0 to 1, while any enable or clock input stays as stated. What is Q?
+  groups:
+    Q becomes 1:
+    - D latch, enable stays 1
+    - SR latch, D to set, reset at 0
+    Q stays 0:
+    - D flip-flop, clock stays 1
+    - D latch, enable stays 0
+  replies:
+  - piece: D latch, enable stays 1
+    note: While it is open, Q follows D.
+  - piece: SR latch, D to set, reset at 0
+    note: Set becomes 1, and that stores a 1 at once. It waits for no clock.
+  - piece: D flip-flop, clock stays 1
+    note: It copies D only as the clock goes from 0 to 1, and here the clock does not move.
+  - piece: D latch, enable stays 0
+    note: A closed latch keeps its value.
+  reference_answer: A latch reacts to a level, a flip-flop to an edge.
+  difficulty: 3
+- key: flip-flop-memory-transfer-1
+  concept: flip-flop-memory
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A lift's call button should stay lit after you let go, until the lift arrives. Fill the gaps.
+  text: |-
+    Keep the call in {{an SR latch}}.
+    Wire the call button to {{set}}.
+    Wire the "lift is here" sensor to {{reset}}.
+  decoys:
+  - an AND gate
+  - the output Q
+  replies:
+  - piece: an AND gate
+    note: A gate without feedback forgets as soon as you let go.
+  - piece: the output Q
+    note: Q is what the latch gives out. It drives the light and is not fed by a button.
+  reference_answer: Set stores the call, the latch holds it, and reset clears it.
+  difficulty: 3
+- key: clocked-counters-distinguish-1
+  concept: clocked-counters
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which kind of counter does each line describe?
+  groups:
+    Ripple counter:
+    - Each stage is clocked by the one before
+    - May show wrong values for a moment
+    Synchronous:
+    - All flip-flops share one clock
+    - The bits change together
+  replies:
+  - piece: Each stage is clocked by the one before
+    note: The change travels along the chain.
+  - piece: May show wrong values for a moment
+    note: Some bits have changed while others have not yet.
+  - piece: All flip-flops share one clock
+    note: That is what "synchronous" means.
+  - piece: The bits change together
+    note: One edge reaches all of them at once.
+  reference_answer: A ripple counter is simpler. A synchronous one costs more gates and changes all at once.
+  difficulty: 3
+- key: clocked-counters-transfer-1
+  concept: clocked-counters
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A turnstile counts people with a 4-bit counter that starts at 0. 37 people pass. What number does the
+    counter show?
+  answer: 5
+  tolerance: 0
+  reference_answer: 4 bits count from 0 to 15 and start again. $37 = 2 \times 16 + 5$.
+  difficulty: 3
 ---
 
 ## Hands up, hands down {#flip-flop-memory}

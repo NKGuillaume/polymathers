@@ -788,6 +788,93 @@ exercises:
   reference_answer: 'Hold one, and the rest is the search for two prices. Any method for two will do: a dictionary
     from price to place gives the places at once.'
   difficulty: 3
+- key: fix-one-then-scan-distinguish-1
+  concept: fix-one-then-scan
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 'A version of the search for three tiles starts the left pointer at 0 and not at `i + 1`. The rest is right: hold
+    one size of the sorted list, then move two pointers. For which sizes does it give a wrong answer with a gap of 20?'
+  options:
+  - text: 2, 9, 16
+    correct: true
+  - text: 2, 9, 9
+    note: Here 2 + 9 + 9 is a real group, and this version finds the same one.
+  - text: 1, 2, 3
+    note: No total reaches 20, even with a tile used twice. It returns an empty list, which is right.
+  reference_answer: Holding the 2, the version reaches 2 + 2 + 16 = 20 and uses the one tile of 2 cm twice. No three different
+    tiles of 2, 9 and 16 make 20.
+  difficulty: 3
+- key: skipping-equal-values-distinguish-1
+  concept: skipping-equal-values
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You want all different ways to make 10 with three of the sizes 1, 2, 2, 3, 3, 4, 4, 5, 7. A friend first throws
+    every second copy out of the list and only then searches. Which ways does the friend still find?
+  groups:
+    Still found:
+    - 1 + 2 + 7
+    - 1 + 4 + 5
+    - 2 + 3 + 5
+    Lost:
+    - 2 + 4 + 4
+    - 3 + 3 + 4
+  replies:
+  - piece: 1 + 2 + 7
+    note: Three different sizes, so one copy of each is enough.
+  - piece: 1 + 4 + 5
+    note: Three different sizes, so one copy of each is enough.
+  - piece: 2 + 3 + 5
+    note: Three different sizes, so one copy of each is enough.
+  - piece: 2 + 4 + 4
+    note: This needs both 4s, and one was thrown out.
+  - piece: 3 + 3 + 4
+    note: This needs both 3s, and one was thrown out.
+  reference_answer: Skipping is about not holding or using a value again in the same position. The copies must stay in the
+    list, because one way can need two of them.
+  difficulty: 3
+- key: sorted-scan-cost-distinguish-1
+  concept: sorted-scan-cost
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each method starts with n numbers in no order. Count the work for very large n.
+  groups:
+    About n log n:
+    - Sort once, then compare neighbours
+    - Sort once, then two pointers for one pair
+    About n²:
+    - Sort once, then a scan for each number
+    - Add up every pair, with no sort
+  replies:
+  - piece: Sort once, then compare neighbours
+    note: One sort and one walk. The sort is the larger part.
+  - piece: Sort once, then two pointers for one pair
+    note: One sort and one walk of at most n - 1 totals.
+  - piece: Sort once, then a scan for each number
+    note: n scans, each of up to n totals.
+  - piece: Add up every pair, with no sort
+    note: There are n(n - 1)/2 pairs.
+  reference_answer: What happens once is added. What happens again for each number is multiplied by n.
+  difficulty: 3
+- key: sorted-scan-cost-transfer-1
+  concept: sorted-scan-cost
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A program finds three prices with a given total: it sorts, then scans once for each held price. No three fit, so
+    every scan runs to the end. With 1,000 prices it takes 2 seconds. Nearly all of that is scanning. About how many seconds
+    does it take with 3,000 prices?'
+  answer: 18
+  tolerance: 0
+  unit: seconds
+  reference_answer: 'The scans grow like n². Three times the prices means 3 × 3 = 9 times the totals: 9 × 2 = 18 seconds.'
+  difficulty: 3
 ---
 
 ## One tile in the hand {#fix-one-then-scan}

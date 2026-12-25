@@ -245,6 +245,98 @@ exercises:
   reference_answer: '"All poets are readers" leaves room for readers who are not poets. "All readers are poets"
     leaves no room, so the conclusion follows. It is valid now, though the premise is false.'
   difficulty: 3
+- key: arguments-distinguish-1
+  concept: arguments
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: An argument tries to show **that** something is so. An explanation says **why** something accepted is
+    so. In each case below, the speakers can already see what is marked (seen).
+  groups:
+    Argument:
+    - No lights on, so they must be out
+    - Sleep now, since the test is early
+    Explanation:
+    - The bus is late (seen) due to snow
+    - 'The screen is dead (seen): flat battery'
+    Report:
+    - The bus came and we got on
+  replies:
+  - piece: No lights on, so they must be out
+    note: The claim that they are out is being supported.
+  - piece: Sleep now, since the test is early
+    note: A reason is given to accept a piece of advice.
+  - piece: The bus is late (seen) due to snow
+    note: Nobody doubts the lateness. The snow says why.
+  - piece: 'The screen is dead (seen): flat battery'
+    note: The dead screen is accepted. The battery accounts for it.
+  - piece: The bus came and we got on
+    note: Two events in a row, with nothing supporting anything.
+  reference_answer: Ask what is in doubt. A reason for a doubted claim argues. A cause of an accepted fact explains.
+  difficulty: 3
+- key: arguments-transfer-1
+  concept: arguments
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: '"Close the old bridge: it has a crack, and besides, it floods every spring." Each reason alone is enough
+    to support closing it.'
+  text: The reasons are {{convergent}}. If the crack turns out to be only paint, the argument {{still stands}}.
+    "Close the old bridge" is its {{conclusion}}.
+  decoys:
+  - linked
+  - collapses
+  - premise
+  replies:
+  - piece: linked
+    note: Linked premises work only together. These each work alone.
+  - piece: collapses
+    note: That would happen to linked premises. The flooding still supports closing.
+  - piece: premise
+    note: It is what the reasons support, not a reason.
+  reference_answer: A convergent argument survives the loss of one reason.
+  difficulty: 3
+- key: validity-distinguish-1
+  concept: validity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Sort each argument. Ask first whether it follows, then whether the premises are true.
+  groups:
+    Sound:
+    - All whales are mammals. All mammals breathe air. So all whales breathe air.
+    Valid, not sound:
+    - All fish can fly. A cod is a fish. So a cod can fly.
+    Not valid:
+    - All dogs are animals. A cat is an animal. So a cat is a dog.
+    - If 7 is even, it halves exactly. 7 is not even. So it does not halve exactly.
+  replies:
+  - piece: All whales are mammals. All mammals breathe air. So all whales breathe air.
+    note: It follows, and both premises are true.
+  - piece: All fish can fly. A cod is a fish. So a cod can fly.
+    note: It follows, but not all fish can fly.
+  - piece: All dogs are animals. A cat is an animal. So a cat is a dog.
+    note: The premises leave room for animals that are not dogs.
+  - piece: If 7 is even, it halves exactly. 7 is not even. So it does not halve exactly.
+    note: This denies the antecedent. A true conclusion does not repair the form.
+  reference_answer: Sound needs both a valid form and true premises. A true conclusion alone gives neither.
+  difficulty: 3
+- key: validity-transfer-1
+  concept: validity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'Test this form: "P or Q. P. So not Q." Here "or" means at least one of the two. Of the four ways P and
+    Q can be true or false, how many make both premises true and the conclusion false?'
+  answer: 1
+  tolerance: 0
+  unit: cases
+  reference_answer: Only P true with Q true does it. One such case is enough to make the form invalid.
+  difficulty: 3
 ---
 
 ## Reasons and conclusions {#arguments}

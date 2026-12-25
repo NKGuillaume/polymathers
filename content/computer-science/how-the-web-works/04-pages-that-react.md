@@ -227,6 +227,90 @@ exercises:
   reference_answer: The count has to live outside the function, and each click must change it. `clicks + 1` alone
     shows a sum, but stores nothing.
   difficulty: 3
+- key: dom-manipulation-distinguish-1
+  concept: dom-manipulation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A script has changed a page. No script removes anything. Where can you find each thing?
+  groups:
+    Source and inspector:
+    - A `<h1>` typed in the HTML file
+    - An `alt` text typed in the HTML file
+    Inspector only:
+    - An `li` from `createElement`, appended
+    - A class added with `classList.add`
+  replies:
+  - piece: A `<h1>` typed in the HTML file
+    note: It was sent in the file, and the browser built it into the DOM.
+  - piece: An `alt` text typed in the HTML file
+    note: It was sent in the file, and the browser built it into the DOM.
+  - piece: An `li` from `createElement`, appended
+    note: It was made in the browser. The file that was sent has no such line.
+  - piece: A class added with `classList.add`
+    note: The script changed the object in memory, not the file.
+  reference_answer: '"View source" shows the file as it was sent. The inspector shows the DOM as it is now.'
+  difficulty: 3
+- key: dom-manipulation-transfer-1
+  concept: dom-manipulation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A screen at a clinic lists waiting tickets in `<ul class="queue">`. Fill the gaps to add ticket 42 at the end.
+  code: true
+  text: |-
+    const item = document.{{createElement}}("li");
+    item.{{textContent}} = "42";
+    document.querySelector("{{.queue}}").{{append}}(item);
+  decoys:
+  - querySelector
+  - "#queue"
+  - href
+  replies:
+  - piece: querySelector
+    note: This looks for an element that is already there. The new item does not exist yet.
+  - piece: "#queue"
+    note: "`#` picks by id, and this list has a class."
+  - piece: href
+    note: "`href` is where a link leads. A list item shows its text."
+  reference_answer: Make the element, give it its text, find the list and append.
+  difficulty: 3
+- key: event-listeners-distinguish-1
+  concept: event-listeners
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: One listener sits on the list `<ul><li>Soup</li></ul>`. A user clicks on Soup. What does the listener see?
+  code: true
+  text: |-
+    event.target.tagName         is  {{"LI"}}
+    event.currentTarget.tagName  is  {{"UL"}}
+  decoys:
+  - '"BODY"'
+  - "null"
+  replies:
+  - piece: '"BODY"'
+    note: The click may travel on up to the body, but neither value points there in this listener.
+  - piece: "null"
+    note: Both are set while the listener runs.
+  reference_answer: "`target` is where the event happened. `currentTarget` is the element whose listener is running."
+  difficulty: 3
+- key: event-listeners-transfer-1
+  concept: event-listeners
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A notes app saves a draft only after no key has been pressed for 2 seconds (debouncing). Keys are pressed
+    at 0, 1, 4, 5, 6 and 9 seconds, and then no more. How many times does it save?
+  answer: 3
+  tolerance: 0
+  unit: saves
+  reference_answer: The pauses of 2 seconds or more come after the keys at 1, 6 and 9. It saves at 3, 8 and 11 seconds.
+  difficulty: 3
 ---
 
 ## A page that you can move around {#dom-manipulation}

@@ -206,6 +206,92 @@ exercises:
     - Tragedy brings a catharsis of pity and fear
   reference_answer: Plato asked for a defence of poetry, and Aristotle gave one.
   difficulty: 2
+- key: decline-of-cities-distinguish-1
+  concept: decline-of-cities
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Sort each town by the kind of rule in Plato's account.
+  groups:
+    Timocracy:
+    - Posts go to those with most medals
+    Oligarchy:
+    - Only owners of large estates may rule
+    - A poor general is barred from office
+    Democracy:
+    - Officials are picked by lot from all
+    - Every wish is held to be as good
+  replies:
+  - piece: Posts go to those with most medals
+    note: Honour decides who rules.
+  - piece: Only owners of large estates may rule
+    note: Wealth is the ticket to power.
+  - piece: A poor general is barred from office
+    note: Even honour does not count without money.
+  - piece: Officials are picked by lot from all
+    note: The many rule, and each counts alike.
+  - piece: Every wish is held to be as good
+    note: All desires are treated as equal.
+  reference_answer: 'Look for what the city loves most: honour, wealth or freedom.'
+  difficulty: 3
+- key: decline-of-cities-transfer-1
+  concept: decline-of-cities
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: In a new colony only those who own ten houses may hold office. In Plato's order of decline, how many changes
+    of regime lie between this colony and tyranny?
+  answer: 2
+  tolerance: 0
+  unit: changes
+  reference_answer: Rule by wealth is oligarchy. It changes to democracy, and democracy to tyranny.
+  difficulty: 3
+- key: imitation-and-poetry-distinguish-1
+  concept: imitation-and-poetry
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Plato's charge against poets is often taken for a ban on all poetry. Fix the wrong line.
+  lines:
+  - Poets copy how things appear.
+  - Poetry feeds what reason should rule.
+  - So Plato bans every kind of poem.
+  - A good defence could win poetry back.
+  wrong: 2
+  fix: So he keeps hymns and praise of the good.
+  decoys:
+  - So he bans only long and dull poems.
+  - So he keeps tragedy and drops hymns.
+  replies:
+  - piece: So he bans only long and dull poems.
+    note: The charges concern truth and effect, not length or interest.
+  - piece: So he keeps tragedy and drops hymns.
+    note: 'It is the other way round: tragedy stirs the feelings he fears.'
+  reference_answer: Hymns to the gods and praises of good people are allowed.
+  difficulty: 3
+- key: imitation-and-poetry-transfer-1
+  concept: imitation-and-poetry
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A friend defends story games against Plato's charge about their **effect**. Which finding would answer
+    it?
+  options:
+  - text: Players govern their anger as well as before
+    correct: true
+  - text: The games copy real streets very closely
+    note: That concerns truth, and a close copy is still a copy.
+  - text: The games are loved by millions of people
+    note: Plato grants that such art is pleasant. That is the worry.
+  - text: The makers are highly skilled at their craft
+    note: Skill at imitating does not show what it does to the soul.
+  reference_answer: The charge is that imitation weakens the rule of reason over feeling, so the answer must be
+    about that.
+  difficulty: 3
 ---
 
 ## From freedom to tyranny {#decline-of-cities}

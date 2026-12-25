@@ -861,6 +861,125 @@ exercises:
   reference_answer: 'It is the same rule, "equal keys go to the same place", and so it has the same weak point. The
     remedy is the same too: split the hot key into parts and put them together again when reading.'
   difficulty: 3
+- key: batch-processing-distinguish-1
+  concept: batch-processing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Three nightly jobs read the same file of orders, which does not change. Each is run again a week later.
+    Which job is certain to write the same output as the first time?
+  options:
+  - text: It adds up the orders of yesterday by the clock
+    note: A week later, "yesterday" is a different day.
+  - text: It adds up the orders of a day named in its input
+    correct: true
+  - text: It adds up 100 orders that it picks at random
+    note: The second run picks other orders.
+  reference_answer: A repeat is safe if the output depends only on the input. The clock and chance are not part
+    of the input.
+  difficulty: 3
+- key: batch-processing-transfer-1
+  concept: batch-processing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A site turns each day's server log into a daily report. Raw logs are deleted after 14 days. A bug is found
+    that has spoiled the reports of the last 20 days, today's run included. How many of them can a fixed job build
+    again?
+  answer: 14
+  tolerance: 0
+  unit: reports
+  reference_answer: A batch job can only be repeated while its input is still there. That is the case for 14 of
+    the 20 days.
+  difficulty: 3
+- key: shuffle-and-group-distinguish-1
+  concept: shuffle-and-group
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: The rows of an orders table lie on 10 workers, dealt out by order number. Which job cannot finish without
+    a shuffle?
+  options:
+  - text: Keep only the orders above 100 dollars
+    note: Each row can be judged where it lies.
+  - text: Turn each amount from cents into dollars
+    note: Each row is changed by itself.
+  - text: Add up the sales of each customer
+    correct: true
+  reference_answer: A job needs a shuffle when rows from different workers have to meet. A rule that looks at one
+    row at a time does not.
+  difficulty: 3
+- key: shuffle-and-group-transfer-1
+  concept: shuffle-and-group
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Three workers count error codes in web logs. Each first adds up its own rows for each code. Worker 1 has
+    900 rows with the codes 404 and 500. Worker 2 has 700 rows, all 404. Worker 3 has 800 rows with 404, 500 and
+    503. How many rows go into the shuffle?
+  answer: 6
+  tolerance: 0
+  unit: rows
+  reference_answer: 'After combining, a worker sends one row for each code that it has: 2 + 1 + 3 = 6.'
+  difficulty: 3
+- key: distributed-joins-distinguish-1
+  concept: distributed-joins
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A cluster of 50 workers joins two tables. Neither is dealt out by the join key yet, and a worker can hold
+    2 GB in memory. Which kind of join fits each pair?
+  groups:
+    Broadcast join:
+    - Clicks of 900 GB, country names of 1 MB
+    - Trades of 2 TB, exchange rates of 5 MB
+    Shuffle join:
+    - Clicks of 900 GB, users of 300 GB
+    - Orders of 500 GB, customers of 200 GB
+  replies:
+  - piece: Clicks of 900 GB, country names of 1 MB
+    note: 50 copies of 1 MB are cheap.
+  - piece: Trades of 2 TB, exchange rates of 5 MB
+    note: The rates fit on every worker.
+  - piece: Clicks of 900 GB, users of 300 GB
+    note: 300 GB do not fit into 2 GB of memory.
+  - piece: Orders of 500 GB, customers of 200 GB
+    note: Both are far too large to copy.
+  reference_answer: A broadcast join copies the small table to every worker, so it has to be small. Two large tables
+    are both dealt out by the key.
+  difficulty: 3
+- key: distributed-joins-transfer-1
+  concept: distributed-joins
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A clinic joins patients with their visits on 4 workers. A visit has its own number `nr`, a `ward` and
+    the number of the `patient`. Patients are dealt out by their `id`. Fix the line so that each visit meets its
+    patient.
+  code: true
+  lines:
+  - 'def patient_part(p):'
+  - '    return p[''id''] % 4'
+  - 'def visit_part(v):'
+  - '    return v[''nr''] % 4'
+  wrong: 3
+  fix: '    return v[''patient''] % 4'
+  decoys:
+  - '    return v[''ward''] % 4'
+  - '    return v[''patient''] % 5'
+  replies:
+  - piece: '    return v[''ward''] % 4'
+    note: The ward says nothing about where the patient record lies.
+  - piece: '    return v[''patient''] % 5'
+    note: 'The key is right, but the rule differs: patient 14 goes to 2, their visit to 4.'
+  reference_answer: Both sides have to be dealt out by the join key, the patient number, with the same rule.
+  difficulty: 3
 ---
 
 ## The whole pile at once {#batch-processing}

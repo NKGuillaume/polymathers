@@ -1008,6 +1008,166 @@ exercises:
   reference_answer: The record makes decisions open to checks, and the random group shows how people buy without the
     influence of the program. After that, the team can cut the click history to what is needed.
   difficulty: 4
+- key: feedback-loops-in-data-distinguish-1
+  concept: feedback-loops-in-data
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Each of these programs learns from data. In which one do its own results shape that data?
+  options:
+  - text: A forecast learns from measured temperatures
+    note: The forecast does not change the temperature.
+  - text: A tide table is computed from past tides
+    note: The table has no effect on the sea.
+  - text: A job site shows the most clicked ads first
+    correct: true
+  reference_answer: A loop needs the output to change what is measured next. A forecast that nobody's behaviour
+    depends on does not.
+  difficulty: 3
+- key: feedback-loops-in-data-transfer-1
+  concept: feedback-loops-in-data
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A recipe site orders two dishes. Soup was shown 6,000 times and cooked 300 times. Salad was shown 900
+    times and cooked 90 times.
+  text: 'Per 100 views, soup was cooked {{5}} times.
+
+    Per 100 views, salad was cooked {{10}} times.
+
+    Sorted by total, {{soup}} comes first.
+
+    Sorted by rate, {{salad}} comes first.'
+  decoys:
+  - '20'
+  - '30'
+  - '50'
+  replies:
+  - piece: '20'
+    gap: 1
+    note: 300 of 6,000 is 5 in 100.
+  - piece: '30'
+    gap: 2
+    note: 90 of 900 is 10 in 100.
+  reference_answer: The total mostly tells how often a dish was shown. The rate per view compares the dishes fairly.
+  difficulty: 3
+- key: data-minimisation-distinguish-1
+  concept: data-minimisation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop takes five measures on personal data. Which ones reduce what it holds, and which only hide it while
+    all of it is kept?
+  groups:
+    Holds less data:
+    - Stop asking for the date of birth
+    - Delete addresses 90 days after delivery
+    - Keep click totals, delete single clicks
+    Keeps it all:
+    - Replace names by codes
+    - Encrypt the column of birth dates
+  replies:
+  - piece: Stop asking for the date of birth
+    note: What is not collected cannot leak.
+  - piece: Delete addresses 90 days after delivery
+    note: Old addresses are gone.
+  - piece: Keep click totals, delete single clicks
+    note: The totals name no person.
+  - piece: Replace names by codes
+    note: Whoever has the key finds the person again.
+  - piece: Encrypt the column of birth dates
+    note: Every date is still stored.
+  reference_answer: Minimisation means not collecting, or deleting. Codes and encryption protect data that is still
+    there.
+  difficulty: 3
+- key: data-minimisation-transfer-1
+  concept: data-minimisation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A library app keeps the log of visits for 30 days. A nightly job deletes what is older. `:today` is the
+    date of the run, and `day` is stored as text such as '2026-03-20'. Fix the wrong line.
+  code: true
+  lines:
+  - DELETE FROM visits
+  - WHERE day > date(:today, '-30 days');
+  wrong: 1
+  fix: WHERE day < date(:today, '-30 days');
+  decoys:
+  - WHERE day = date(:today, '-30 days');
+  - WHERE day <> date(:today, '-30 days');
+  replies:
+  - piece: WHERE day = date(:today, '-30 days');
+    note: One missed night leaves a day in the table for ever.
+  - piece: WHERE day <> date(:today, '-30 days');
+    note: This deletes the visits of yesterday as well.
+  reference_answer: Dates before the day 30 days ago are older than the period.
+  difficulty: 3
+- key: accountable-data-systems-distinguish-1
+  concept: accountable-data-systems
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A program refused Ben a payment plan. Ben complains. Which of the three safeguards does each line belong
+    to?
+  groups:
+    Decision record:
+    - Version 3 of the program decided
+    - The score then was 0.83
+    Lineage:
+    - The bill count came from a nightly job
+    - That job read the table of bills
+    Person who reviews:
+    - Dana can overturn the result
+    - Ben is told whom to write to
+  replies:
+  - piece: Version 3 of the program decided
+    note: Noted once, at the time of the decision.
+  - piece: The score then was 0.83
+    note: This is the result as it was.
+  - piece: The bill count came from a nightly job
+    note: A step on the way from the source to the input.
+  - piece: That job read the table of bills
+    note: This leads back to the source.
+  - piece: Dana can overturn the result
+    note: Somebody is able to change it.
+  - piece: Ben is told whom to write to
+    note: This is the way to the person.
+  reference_answer: The record says what was decided and on what. The lineage says where a value came from. A person
+    can change the outcome.
+  difficulty: 3
+- key: accountable-data-systems-transfer-1
+  concept: accountable-data-systems
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A gym's program decides who may pay later. Its record must still show, months later, the inputs used,
+    even though `member['inputs']` changes every night. Fix the wrong line.
+  code: true
+  lines:
+  - 'def record(member, version, score):'
+  - '    return {''who'': member[''id''],'
+  - '     ''program'': version,'
+  - '     ''inputs'': member[''inputs''],'
+  - '     ''score'': score}'
+  wrong: 3
+  fix: '     ''inputs'': dict(member[''inputs'']),'
+  decoys:
+  - '     ''inputs'': [member[''inputs'']],'
+  - '     ''inputs'': member[''inputs''].items(),'
+  replies:
+  - piece: '     ''inputs'': [member[''inputs'']],'
+    note: The list holds the same object, so the nightly change shows in the record.
+  - piece: '     ''inputs'': member[''inputs''].items(),'
+    note: This is a live view. It shows today's values.
+  reference_answer: A copy made at the time of the decision stays as it was. A reference shows today's values.
+  difficulty: 3
 ---
 
 ## The front shelf sells the bread {#feedback-loops-in-data}

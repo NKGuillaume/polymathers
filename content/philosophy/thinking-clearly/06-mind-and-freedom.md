@@ -249,6 +249,98 @@ exercises:
   reference_answer: For a compatibilist, it is not whether the choice had causes that matters. It is whether you
     acted on your own wishes.
   difficulty: 2
+- key: mind-body-distinguish-1
+  concept: mind-body
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Both views may be physicalist, but they differ. Sort the claims.
+  groups:
+    Identity theory:
+    - Pain just is one kind of brain activity
+    - With no brain cells, there can be no pain
+    Functionalism:
+    - Whatever does pain's job is in pain
+    - Causes and effects count, not material
+  replies:
+  - piece: Pain just is one kind of brain activity
+    note: Pain is identified with a type of physical state.
+  - piece: With no brain cells, there can be no pain
+    note: If pain is that brain activity, nothing else is pain.
+  - piece: Whatever does pain's job is in pain
+    note: The role makes the state what it is.
+  - piece: Causes and effects count, not material
+    note: A different body could fill the same role.
+  reference_answer: One ties pain to what it is made of, the other to what it does.
+  difficulty: 3
+- key: mind-body-transfer-1
+  concept: mind-body
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A chef knows every physical fact about durian fruit but has never tasted it. On first tasting, she seems
+    to learn something. Which reply would a physicalist make?
+  options:
+  - text: She gains a new way to grasp a known fact
+    correct: true
+  - text: She learns a fact that is not physical
+    note: That is the conclusion that the physicalist resists.
+  - text: Her taste is not part of the physical world
+    note: A physicalist holds that all of the mind is physical.
+  - text: Her brain plays no part in the tasting
+    note: A physicalist says that the tasting is something physical.
+  reference_answer: The reply allows that something changes in her, without adding a non physical fact.
+  difficulty: 3
+- key: free-will-distinguish-1
+  concept: free-will
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Determinism is often mistaken for fatalism. Fix the line that makes this mistake.
+  lines:
+  - The past and laws fix one future.
+  - My studying has causes of its own.
+  - So my mark is the same if I do not study.
+  - Skipping study would have causes too.
+  wrong: 2
+  fix: So my mark still depends on studying.
+  decoys:
+  - So I never really study at all.
+  - So my studying can have no causes.
+  replies:
+  - piece: So I never really study at all.
+    note: A caused act is still an act that you do.
+  - piece: So my studying can have no causes.
+    note: Determinism says that everything has causes.
+  reference_answer: Fatalism says that the outcome is the same whatever you do. Determinism says that it runs through
+    what you do.
+  difficulty: 3
+- key: free-will-transfer-1
+  concept: free-will
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A hidden app would send Rae's donation if Rae began to hesitate. Rae gives without hesitating. Apply Frankfurt's
+    argument.
+  text: Rae {{could not}} have failed to donate, yet the app {{played no part}}. So on this view Rae is {{fully}}
+    responsible.
+  decoys:
+  - could easily
+  - did the giving
+  - not
+  replies:
+  - piece: could easily
+    note: Any hesitation would have set off the app.
+  - piece: did the giving
+    note: Rae never hesitated, so the app never acted.
+  - piece: not
+    note: Frankfurt's point is that responsibility remains when the device plays no part.
+  reference_answer: Responsibility can be there even when the person could not have done otherwise.
+  difficulty: 3
 ---
 
 ## Where the pain is {#mind-body}

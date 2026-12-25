@@ -809,6 +809,81 @@ exercises:
   reference_answer: In a sorted row, one comparison with an end item speaks for all items behind it. Without the order,
     both methods give wrong results.
   difficulty: 3
+- key: merging-sorted-lists-distinguish-1
+  concept: merging-sorted-lists
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The sorted chains 2 -> 6 -> 8 -> 15 and 3 -> 4 -> 11 are being merged. Four nodes have been taken. Say
+    what holds at this moment.
+  text: 'Largest value taken so far: {{6}}
+
+    Smallest value not yet taken: {{8}}
+
+    Front node of the second chain: {{11}}'
+  decoys:
+  - '4'
+  - '15'
+  replies:
+  - piece: '4'
+    gap: 1
+    note: The four smallest values are 2, 3, 4 and one more.
+  - piece: '15'
+    gap: 2
+    note: 15 is left, but two smaller values are left too.
+  - piece: '4'
+    gap: 3
+    note: The 4 is one of the four nodes that were taken.
+  reference_answer: At each moment, everything taken is at most as large as everything left. So the next node is
+    the smaller of the two front nodes.
+  difficulty: 3
+- key: tail-pointer-distinguish-1
+  concept: tail-pointer
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A program keeps the first node of a chain and does one job many times. It knows nothing else about the
+    chain. For which jobs does a second name for the last node save long walks?
+  groups:
+    A tail saves walks:
+    - Add each new order at the end
+    - Copy a chain, keeping its order
+    The first node is enough:
+    - Add each new page at the front
+    - Take the oldest job off the front
+  replies:
+  - piece: Add each new order at the end
+    note: Without a tail, each new order needs a walk past all older ones.
+  - piece: Copy a chain, keeping its order
+    note: Each copied node goes behind the one before it.
+  - piece: Add each new page at the front
+    note: The new node points to the old first node. No walk is needed.
+  - piece: Take the oldest job off the front
+    note: The first name just moves on by one node.
+  reference_answer: A tail is for work at the end. Work at the front is already one step away from the first node.
+  difficulty: 3
+- key: attaching-the-rest-distinguish-1
+  concept: attaching-the-rest
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 'A merge takes the smaller front node, from `a` if both are equal, while both chains have nodes. Then
+    one line runs: `tail.next = a`. It should attach whichever chain is left. For which input is the result wrong?'
+  options:
+  - text: 'a: 1, 9 and b: 2, 3'
+    note: b runs out first, so the 9 that is left is in a.
+  - text: 'a: 5, 8 and b: 1, 2'
+    note: b runs out first, and a is attached as a whole.
+  - text: 'a: 1, 4 and b: 2, 9'
+    correct: true
+  - text: 'a: 2, 7 and b: 1, 3'
+    note: After 1, 2 and 3 are taken, b is empty. The 7 is in a.
+  reference_answer: The line is right whenever the rest is in a. It loses nodes when a runs out first and b still
+    has some.
+  difficulty: 3
 ---
 
 ## The smallest card is on top {#merging-sorted-lists}

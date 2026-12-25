@@ -302,6 +302,104 @@ exercises:
   - total + 1
   reference_answer: 'Start from nothing, then add each item to the running total: 2, 6, 12.'
   difficulty: 2
+- key: conditionals-distinguish-1
+  concept: conditionals
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which jobs need one `if`, `elif`, `else` chain, and which need separate `if` statements?
+  groups:
+    One chain:
+    - Give a parcel exactly one size label
+    - Pick one greeting for the hour of the day
+    Separate ifs:
+    - Add each extra that a buyer ticked
+    - List every rule that a new password breaks
+  replies:
+  - piece: Give a parcel exactly one size label
+    note: With separate `if` statements one parcel could get two labels.
+  - piece: Pick one greeting for the hour of the day
+    note: Only one greeting is wanted, so the first true test has to end the search.
+  - piece: Add each extra that a buyer ticked
+    note: A chain stops at the first true test, so a second extra would be left out.
+  - piece: List every rule that a new password breaks
+    note: A password can break several rules. A chain would report only the first.
+  reference_answer: Ask whether two answers can apply at once. If only one may apply, use a chain. If each one is
+    decided on its own, use separate `if` statements.
+  difficulty: 3
+- key: conditionals-transfer-1
+  concept: conditionals
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A greenhouse should leave its vents alone only when the temperature is above 15 and below 30. At 40 it
+    must act. Find the wrong line and fix it.
+  code: true
+  lines:
+  - temp = 40
+  - 'if temp > 15 or temp < 30:'
+  - '    print("leave")'
+  - 'else:'
+  - '    print("act")'
+  wrong: 1
+  fix: 'if temp > 15 and temp < 30:'
+  decoys:
+  - 'if temp > 15 or 30:'
+  - 'if temp < 15 and temp > 30:'
+  - 'if temp > 15 or temp <= 30:'
+  replies:
+  - piece: 'if temp > 15 or 30:'
+    note: This reads as `(temp > 15) or (30)`, and 30 counts as true, so the test always passes.
+  - piece: 'if temp < 15 and temp > 30:'
+    note: No number is both below 15 and above 30, so the vents would act even at 20.
+  - piece: 'if temp > 15 or temp <= 30:'
+    note: Every number is above 15 or at most 30, so the test still always passes.
+  reference_answer: Both limits have to hold at the same time, so they are joined with `and`. With `or`, every number
+    passes at least one of the two tests.
+  difficulty: 3
+- key: loops-distinguish-1
+  concept: loops
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Which job calls for a `while` loop and not a `for` loop?
+  options:
+  - text: Count the vowels in a typed word
+    note: The word gives the letters to go through, so a `for` loop fits.
+  - text: Add up the rainfall of 30 days
+    note: The count of days is known before the loop starts.
+  - text: Halve a number until it is below 1
+    correct: true
+  - text: Print the squares of 1 up to 10
+    note: '`range(1, 11)` gives exactly these ten numbers.'
+  reference_answer: A `for` loop fits when the things to go through, or their count, are known at the start. Halving
+    until a limit is reached goes on for as long as the condition says.
+  difficulty: 3
+- key: loops-transfer-1
+  concept: loops
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: |-
+    A lab starts with 3 cells, and their number doubles every hour. What does this print?
+
+    ```python
+    cells = 3
+    hours = 0
+    while cells < 1000:
+        cells = cells * 2
+        hours = hours + 1
+    print(hours)
+    ```
+  answer: 9
+  tolerance: 0
+  unit: hours
+  reference_answer: The counts are 6, 12, 24, 48, 96, 192, 384, 768 and 1536. The test fails after the ninth pass.
+  difficulty: 3
 ---
 
 ## Choosing what runs {#conditionals}

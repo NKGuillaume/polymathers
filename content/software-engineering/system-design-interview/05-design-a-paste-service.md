@@ -223,6 +223,100 @@ exercises:
   - Lock the table, then delete the 5 million expired rows.
   reference_answer: Small batches hold their locks only briefly, and followers can keep up.
   difficulty: 2
+- key: short-key-generation-distinguish-1
+  concept: short-key-generation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A link service can number its links with a counter or draw random keys with a safe generator. Which does
+    each line describe?
+  groups:
+    Counter:
+    - A clash can never happen
+    - The next key is easy to guess
+    - A link shows roughly how many came before
+    Random key:
+    - An insert may fail and need a new try
+    - One link tells nothing about the next
+    - A unique constraint is what stops clashes
+  replies:
+  - piece: A clash can never happen
+    note: Each number is handed out once.
+  - piece: The next key is easy to guess
+    note: It is the last one plus one.
+  - piece: A link shows roughly how many came before
+    note: The number itself counts them.
+  - piece: An insert may fail and need a new try
+    note: The same key can be drawn twice.
+  - piece: One link tells nothing about the next
+    note: Each key is drawn on its own.
+  - piece: A unique constraint is what stops clashes
+    note: Two draws can give the same key.
+  reference_answer: A counter never clashes but gives the next key away. A random key hides the next one but can clash.
+  difficulty: 3
+- key: short-key-generation-transfer-1
+  concept: short-key-generation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Parcel lockers open with a random 6 digit code, from 000000 to 999999. Right now 2,000 different codes open
+    a locker. A stranger types one random code. The chance that it opens a locker is 1 in how many?
+  answer: 500
+  tolerance: 0
+  reference_answer: 'There are 1,000,000 codes and 2,000 are in use: 1,000,000 / 2,000 = 500. A longer code would
+    make guessing harder.'
+  difficulty: 3
+- key: data-expiry-distinguish-1
+  concept: data-expiry
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A coupon ends at 12:00. The app checks the date at each use. A clean-up job deletes ended rows at 03:00
+    each night. A customer tries the coupon at 12:05.
+  text: |-
+    The row is {{still in the table}}.
+    The coupon is {{refused}}.
+  decoys:
+  - already deleted
+  - accepted
+  replies:
+  - piece: already deleted
+    note: The job runs at 03:00, so it has not run since 12:00.
+  - piece: accepted
+    note: The app checks the date at each use, and 12:00 has passed.
+  reference_answer: The check on read is exact. The clean-up may be hours late without harm.
+  difficulty: 3
+- key: data-expiry-transfer-1
+  concept: data-expiry
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  code: true
+  prompt: A gym pass must stop working at its end time, although ended passes are removed only at night. At time 20
+    this should print False True. Fix the line.
+  lines:
+  - from types import SimpleNamespace as GymPass
+  - 'def may_enter(p, now):'
+  - '    return not p.removed_by_job'
+  - old = GymPass(ends=10, removed_by_job=False)
+  - new = GymPass(ends=30, removed_by_job=False)
+  - print(may_enter(old, 20), may_enter(new, 20))
+  wrong: 2
+  fix: '    return now < p.ends'
+  decoys:
+  - '    return now > p.ends'
+  - '    return p.ends > 0'
+  replies:
+  - piece: '    return now > p.ends'
+    note: This lets in only the passes that have ended.
+  - piece: '    return p.ends > 0'
+    note: This never looks at the time now, so no pass ever ends.
+  reference_answer: Check the end time when the pass is used. The night job only tidies up.
+  difficulty: 3
 ---
 
 ## Names for 360 million notes {#short-key-generation}

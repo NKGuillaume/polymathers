@@ -223,6 +223,92 @@ exercises:
   - Each server keeps the log-ins of the other two in a file from yesterday.
   reference_answer: With round robin, the next request goes to a server that has never seen this log-in.
   difficulty: 2
+- key: load-balancing-distinguish-1
+  concept: load-balancing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A balancer has servers A, B and C. They have 7, 2 and 4 open requests. Round robin goes A, B, C and then
+    A again, and it sent the last request to B. Who gets the next request under each rule?
+  text: |-
+    Round robin: {{C}}
+    Least connections: {{B}}
+  decoys:
+  - A
+  replies:
+  - piece: A
+    note: A comes after C in the turn, and it has the most open requests.
+  reference_answer: Round robin only follows the turn, so C is next. Least connections looks at the load, and B
+    has the fewest.
+  difficulty: 3
+- key: load-balancing-transfer-1
+  concept: load-balancing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A ticket site expects 1,100 requests a second at its peak. One server handles 300 a second. The balancer
+    shares requests evenly. What is the smallest number of servers that still carries the peak when one of them
+    fails?
+  answer: 5
+  tolerance: 0
+  unit: servers
+  reference_answer: 4 servers carry 1,200 a second. One more covers a failure, so 5. This is N + 1.
+  difficulty: 3
+- key: stateless-servers-distinguish-1
+  concept: stateless-servers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Several servers stand behind a balancer. After each change, can any server take a user's next request?
+  groups:
+    Any server can:
+    - The basket is in a shared store
+    - The browser sends a signed log-in token
+    Only one server can:
+    - Each user is sent back to the same server
+    - Uploads stay on the server's own disk
+  replies:
+  - piece: The basket is in a shared store
+    note: Every server can read it.
+  - piece: The browser sends a signed log-in token
+    note: Each server can check the token itself.
+  - piece: Each user is sent back to the same server
+    note: That is a sticky session. The data is still in one server.
+  - piece: Uploads stay on the server's own disk
+    note: The other servers cannot read that disk.
+  reference_answer: A server is stateless when nothing that the next request needs is kept in that server alone.
+  difficulty: 3
+- key: stateless-servers-transfer-1
+  concept: stateless-servers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A museum counts visits to show returning guests a badge. Each `{}` below stands for the own memory of
+    a different server. Kim's second visit should count as 2, so it should print 1 2. Fix the line.
+  code: true
+  lines:
+  - shared = {}
+  - 'def visit(local, guest):'
+  - '    seen = local'
+  - '    seen[guest] = seen.get(guest, 0) + 1'
+  - '    return seen[guest]'
+  - print(visit({}, "kim"), visit({}, "kim"))
+  wrong: 2
+  fix: '    seen = shared'
+  decoys:
+  - '    seen = dict(local)'
+  - '    seen = {}'
+  replies:
+  - piece: '    seen = dict(local)'
+    note: This copies one server's own memory. The other server still starts from nothing.
+  - piece: '    seen = {}'
+    note: This starts from nothing at each visit.
+  reference_answer: The count must live where both servers can read it, in the shared store.
+  difficulty: 3
 ---
 
 ## One line, many tills {#load-balancing}

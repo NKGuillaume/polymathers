@@ -797,6 +797,70 @@ exercises:
   reference_answer: The newest node comes next, so a child comes before the siblings of its parent. The `deque` now
     works as a stack, and takes over the job of the call stack.
   difficulty: 2
+- key: breadth-first-search-distinguish-1
+  concept: breadth-first-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A breadth-first search on a tree takes nodes from the front of a queue and adds their children at the
+    end. The root is level 1. Right now four nodes wait. From front to back, which levels can they have?
+  options:
+  - text: 2, 3, 3, 4
+    note: A node of level 4 joins only when a node of level 3 is taken. By then every node of level 2 has left.
+  - text: 2, 2, 3, 3
+    correct: true
+  - text: 3, 3, 2, 2
+    note: All nodes of level 2 joined before any node of level 3. So they stand in front.
+  - text: 1, 3, 3, 3
+    note: A node of level 3 joins when a node of level 2 is taken. All of level 1 has left before that.
+  reference_answer: The queue holds at most two neighbouring levels, and the earlier level stands in front.
+  difficulty: 3
+- key: level-size-snapshot-distinguish-1
+  concept: level-size-snapshot
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Node 1 has the children 2 and 3, and node 2 has the children 4 and 5. A program builds one list per level.
+    Its inner loop sets `i = 0`, then runs `while i < len(waiting)` and adds 1 to `i` for each node taken. So it
+    reads the length again each time.
+  text: 'The first list ends with node {{3}}
+
+    The second list ends with node {{4}}
+
+    The third list ends with node {{5}}'
+  decoys:
+  - '1'
+  - '2'
+  replies:
+  - piece: '1'
+    gap: 1
+    note: After 1 is taken, two nodes wait and `i` is 1. So the loop goes on.
+  - piece: '2'
+    gap: 1
+    note: After 2 is taken, the queue holds 3, 4, 5 and `i` is 2. So it goes on once more.
+  - piece: '5'
+    gap: 2
+    note: When 4 has been taken, one node waits and `i` is 1. The loop stops there.
+  reference_answer: The lists are [1, 2, 3], [4] and [5]. A length that is read once, before the level starts, gives
+    [1], [2, 3], [4, 5].
+  difficulty: 3
+- key: depth-or-breadth-distinguish-1
+  concept: depth-or-breadth
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A full tree has 10 levels, so the lowest level has 512 nodes. Breadth-first search keeps waiting nodes
+    in a queue. Depth-first search keeps one open call for each node on the way down. Count nodes only. At their
+    fullest, how many more does the queue hold than the call stack?
+  answer: 502
+  tolerance: 0
+  unit: nodes
+  reference_answer: The queue holds the whole lowest level, 512 nodes. The stack holds one path of 10. The difference
+    is 502. For one long line it would be the other way round.
+  difficulty: 3
 ---
 
 ## The waiting list keeps the floors in order {#breadth-first-search}

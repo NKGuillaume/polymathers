@@ -227,6 +227,112 @@ exercises:
   - 'Content-Type: application/json'
   reference_answer: The browser goes by the `Content-Type`, not by what the text looks like.
   difficulty: 3
+- key: http-requests-distinguish-1
+  concept: http-requests
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: "Sort each request by what HTTP promises about it. Safe: it changes nothing. Idempotent: twice has the same
+    effect as once."
+  groups:
+    Safe:
+    - "`GET /rooms`"
+    - "`GET /rooms/2`"
+    Idempotent, not safe:
+    - "`DELETE /bookings/4`"
+    - "`PUT /rooms/2` with a full room"
+    Neither:
+    - "`POST /bookings`"
+  replies:
+  - piece: "`GET /rooms`"
+    note: Reading a list changes nothing.
+  - piece: "`GET /rooms/2`"
+    note: Reading one room changes nothing.
+  - piece: "`DELETE /bookings/4`"
+    note: It does change something, but after two tries the booking is just as gone.
+  - piece: "`PUT /rooms/2` with a full room"
+    note: It changes the room, and sending the same version again leaves it the same.
+  - piece: "`POST /bookings`"
+    note: Each one may create another booking.
+  reference_answer: Every safe method is also idempotent, but not every idempotent method is safe.
+  difficulty: 3
+- key: http-requests-transfer-1
+  concept: http-requests
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A phone app switches a heater on over a weak connection, and sends the request again if no answer comes.
+    Which request switches it on, is safe to repeat and keeps the promises of HTTP?
+  options:
+  - text: '`PUT /heater` with `{"on": true}`'
+    correct: true
+  - text: '`POST /heater` with `{"flip": true}`'
+    note: A repeat flips it back. If the first one did arrive, the heater ends up off.
+  - text: "`GET /heater?switch=on`"
+    note: "`GET` should change nothing. A browser or a robot may follow such a link on its own."
+  - text: '`DELETE /heater` with `{"on": true}`'
+    note: "`DELETE` means remove. This would ask to get rid of the heater."
+  reference_answer: Say which state you want, with `PUT`. Sending it twice still means "on".
+  difficulty: 3
+- key: http-responses-distinguish-1
+  concept: http-responses
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A shop answers four requests. Give each one its status code.
+  text: |-
+    The page has a new address for good: {{301}}
+    Your saved copy of the logo is still fresh: {{304}}
+    One visitor sent 500 requests in a minute: {{429}}
+    The shop is closed for an hour of repairs: {{503}}
+  decoys:
+  - "302"
+  - "403"
+  - "500"
+  replies:
+  - piece: "302"
+    note: A `302` is a redirect for the time being, not for good.
+  - piece: "403"
+    note: A `403` says that you may not see this. It says nothing about how often you ask.
+  - piece: "500"
+    note: A `500` means an unexpected error. `503` says that the service is not available just now.
+  reference_answer: 3 means look elsewhere, 4 points to the request, and 5 to the server.
+  difficulty: 3
+- key: http-responses-transfer-1
+  concept: http-responses
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: A script fetches exchange rates every night. What should it do after each answer?
+  groups:
+    Wait, then retry:
+    - "`503`"
+    - "`429`"
+    Change the request:
+    - "`400`"
+    - "`401`"
+    Go to a new address:
+    - "`301`"
+    - "`302`"
+  replies:
+  - piece: "`503`"
+    note: The service is not available just now. Later the same request may work.
+  - piece: "`429`"
+    note: There were too many requests. After a pause the same one may be accepted.
+  - piece: "`400`"
+    note: The request is faulty, so sending it unchanged fails again.
+  - piece: "`401`"
+    note: The server does not know who is asking. The script has to send a log-in or a key.
+  - piece: "`301`"
+    note: The data has moved for good.
+  - piece: "`302`"
+    note: The data is elsewhere for the time being.
+  reference_answer: The first digit tells the script whether to move, to change the request or to be patient.
+  difficulty: 3
 ---
 
 ## Order at the counter {#http-requests}

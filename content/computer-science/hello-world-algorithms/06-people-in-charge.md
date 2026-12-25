@@ -215,6 +215,92 @@ exercises:
   reference_answer: $2{,}000 \times 0.06 = 120$, and only 20 were put right. Appeals alone show neither the share
     nor the number.
   difficulty: 3
+- key: human-machine-teams-distinguish-1
+  concept: human-machine-teams
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: There are 100 faults. An inspector misses numbers 1 to 20. Partner X misses 5, all among those 20. Partner Y misses 30, numbers 41 to 70. A fault is caught if either flags it. Which pair catches more?
+  options:
+  - text: The inspector with Y
+    correct: true
+  - text: The inspector with X
+    note: X is better alone, but the 5 it misses are missed by the inspector too.
+  - text: Both pairs catch the same
+    note: 'Count the faults that both members miss: 5 with X, 0 with Y.'
+  reference_answer: With X, 5 faults are missed by both. With Y, none is, though Y alone is much worse than X.
+  difficulty: 3
+- key: human-machine-teams-transfer-1
+  concept: human-machine-teams
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A machine handles the 800 cases it is sure of, claiming 1% errors. In a new season, a check of 200 of them finds 30 wrong. A person gets 5% wrong on any case.
+  text: About {{15%}} of the sure cases are now wrong, about {{120}} of the 800. The person would get about {{40}} of them wrong.
+  decoys:
+  - 5%
+  - '30'
+  - '8'
+  replies:
+  - piece: 5%
+    note: That is the person's error rate. The check found 30 in 200.
+  - piece: '30'
+    note: That is the number found in the sample of 200, not in all 800.
+  - piece: '8'
+    note: That is 1% of 800, the claim that the check has just overturned.
+  reference_answer: 30 / 200 = 15%, so about 120 of 800 are wrong, against 40 for the person. Sureness has to be checked again.
+  difficulty: 3
+- key: contestable-decisions-distinguish-1
+  concept: contestable-decisions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A firm refuses a request. Can the refusal be contested, or does it only look that way?
+  groups:
+    Can be contested:
+    - Reason given, and a manager can reverse
+    - Facts shown, and a reviewer can redo it
+    Only looks that way:
+    - Code is public, but results are final
+    - Help line explains but cannot change it
+  replies:
+  - piece: Reason given, and a manager can reverse
+    note: There is something to answer and someone with power.
+  - piece: Facts shown, and a reviewer can redo it
+    note: You can correct the facts, and the result can change.
+  - piece: Code is public, but results are final
+    note: Reading the program changes nothing for you.
+  - piece: Help line explains but cannot change it
+    note: An explanation without power is not a review.
+  reference_answer: Telling and explaining are not enough. Someone must be able to change the result.
+  difficulty: 3
+- key: contestable-decisions-transfer-1
+  concept: contestable-decisions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A market site suspends sellers by program. One step stops the appeal from being real. Fix it.
+  lines:
+  - Tell the seller that a program suspended them.
+  - Say which listing broke which rule.
+  - Staff who can only confirm it read the reply.
+  - Fix a faulty rule, for other sellers too.
+  wrong: 2
+  fix: Staff who can restore the account read the reply.
+  decoys:
+  - A second program with the same rule reads it.
+  - Staff read the reply and send the same letter.
+  replies:
+  - piece: A second program with the same rule reads it.
+    note: The same rule will give the same answer, and no person looks.
+  - piece: Staff read the reply and send the same letter.
+    note: Reading is not reviewing if the answer is fixed in advance.
+  reference_answer: A review needs someone who can restore the account.
+  difficulty: 3
 ---
 
 ## Who does what {#human-machine-teams}

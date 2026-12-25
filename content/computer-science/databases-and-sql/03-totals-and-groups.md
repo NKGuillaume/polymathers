@@ -224,6 +224,94 @@ exercises:
   reference_answer: A sum exists only after the grouping, so the filter has to be a `HAVING`. (`HAVING quantity`
     would look at a single order, not at the total.)
   difficulty: 3
+- key: aggregate-functions-distinguish-1
+  concept: aggregate-functions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A table `sales` has one row per sale. The column `pieces` holds 4, 1 and 5. What does each give?
+  text: |-
+    COUNT(pieces) gives {{3}}
+    SUM(pieces) gives {{10}}
+    MAX(pieces) gives {{5}}
+  decoys:
+  - '4'
+  - '1'
+  replies:
+  - piece: '4'
+    note: 4 is the value in the first row. No function here asks for the first row.
+  - piece: '1'
+    note: 1 is the smallest value, which `MIN` would give.
+  reference_answer: '`COUNT` says how many values there are. `SUM` adds them, and `MAX` picks the largest one.'
+  difficulty: 3
+- key: aggregate-functions-transfer-1
+  concept: aggregate-functions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: An app store shows one average rating. Version 1 of an app has 2 ratings that average 5. Version 2 has
+    8 ratings that average 3. What is the average over all the ratings?
+  answer: 3.4
+  tolerance: 0.001
+  reference_answer: 'Add up all the stars first: $2 \times 5 + 8 \times 3 = 34$, and $34 / 10 = 3.4$. The mean of
+    the two averages, 4, gives too much weight to 2 ratings.'
+  difficulty: 3
+- key: group-by-having-distinguish-1
+  concept: group-by-having
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A music app has one row per song. Which clause does each wish need?
+  groups:
+    GROUP BY:
+    - One line per genre, with its song count
+    - Total play time for each artist
+    ORDER BY:
+    - Longest song first
+    - All songs from A to Z
+    HAVING:
+    - Only artists with more than 5 songs
+  replies:
+  - piece: One line per genre, with its song count
+    note: Many songs become one line.
+  - piece: Total play time for each artist
+    note: Each artist's songs are added into one figure.
+  - piece: Longest song first
+    note: Every song keeps its own line. Only the order changes.
+  - piece: All songs from A to Z
+    note: 'Sorting is not grouping: no rows are put together.'
+  - piece: Only artists with more than 5 songs
+    note: It tests the size of a group, after the groups are made.
+  reference_answer: '`GROUP BY` puts rows together, `ORDER BY` only arranges them, and `HAVING` drops whole groups.'
+  difficulty: 3
+- key: group-by-having-transfer-1
+  concept: group-by-having
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A newsletter table has one row per sign up, each with its own `id`. Build a query that finds the addresses
+    that signed up more than once, from A to Z. Two lines are not needed.
+  code: true
+  items:
+  - SELECT email, COUNT(*)
+  - FROM signups
+  - GROUP BY email
+  - HAVING COUNT(*) > 1
+  - ORDER BY email;
+  decoys:
+  - WHERE COUNT(*) > 1
+  - GROUP BY id
+  replies:
+  - piece: WHERE COUNT(*) > 1
+    note: '`WHERE` acts before there are any groups, so there is nothing to count yet.'
+  - piece: GROUP BY id
+    note: Every `id` is different, so each group would hold one row.
+  reference_answer: Make one group per address, then keep the groups that have more than one row.
+  difficulty: 3
 ---
 
 ## Many cards, one number {#aggregate-functions}

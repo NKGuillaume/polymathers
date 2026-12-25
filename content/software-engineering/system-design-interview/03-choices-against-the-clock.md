@@ -217,6 +217,102 @@ exercises:
   - 'Core components: 35 minutes'
   reference_answer: 45 - 8 - 7 - 10 - 5 = 15.
   difficulty: 2
+- key: trade-off-statements-distinguish-1
+  concept: trade-off-statements
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each line comes from a trade-off statement. Is it a cost or a condition?
+  groups:
+    Cost:
+    - Each write now takes 20 ms longer
+    - We must run two more servers
+    - A new photo shows up 5 seconds late
+    Condition:
+    - If writes doubled, I would split the data
+    - If it had to show at once, I would skip it
+    - With 10 reads a day, I would not bother
+  replies:
+  - piece: Each write now takes 20 ms longer
+    note: You pay this whenever you make the choice.
+  - piece: We must run two more servers
+    note: This is money and work that the choice needs.
+  - piece: A new photo shows up 5 seconds late
+    note: Users pay this with the choice.
+  - piece: If writes doubled, I would split the data
+    note: It names when the choice would change.
+  - piece: If it had to show at once, I would skip it
+    note: It names a need that would rule the choice out.
+  - piece: With 10 reads a day, I would not bother
+    note: It names a load at which the choice is not worth it.
+  reference_answer: A cost is what you pay if you make the choice. A condition says when you would choose differently.
+  difficulty: 3
+- key: trade-off-statements-transfer-1
+  concept: trade-off-statements
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: 'You explain where you will live. Put the statement in the usual order: choice, gain, cost, condition.'
+  items:
+  - I will rent the room near the office.
+  - It saves me 50 minutes of travel a day.
+  - It costs 200 dollars more each month.
+  - If I worked from home, I would not move.
+  replies:
+  - piece: It saves me 50 minutes of travel a day.
+    before: I will rent the room near the office.
+    note: A gain needs a choice that brings it.
+  - piece: It costs 200 dollars more each month.
+    before: It saves me 50 minutes of travel a day.
+    note: In the usual order, the gain comes before the cost.
+  - piece: If I worked from home, I would not move.
+    before: It costs 200 dollars more each month.
+    note: The condition closes the statement, after the cost is known.
+  reference_answer: The same four parts work outside software. The number ties the gain to your own case.
+  difficulty: 3
+- key: interview-time-plan-distinguish-1
+  concept: interview-time-plan
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A topic is about to run past its slot. Follow it, or park it and move on?
+  groups:
+    Follow it now:
+    - The interviewer asks how two keys can clash
+    - The interviewer wants more on a failure
+    Park it and move on:
+    - You enjoy tuning the key length further
+    - You could still list every table column
+    - You want to compare a third queue product
+  replies:
+  - piece: The interviewer asks how two keys can clash
+    note: They asked, so they have a reason.
+  - piece: The interviewer wants more on a failure
+    note: This is their pull, and a plan is no contract.
+  - piece: You enjoy tuning the key length further
+    note: This is the detail you love. Note it and go on.
+  - piece: You could still list every table column
+    note: Nobody asked, and the next step is waiting.
+  - piece: You want to compare a third queue product
+    note: Nobody asked for it, and it uses up scaling time.
+  reference_answer: A topic that the interviewer asks for is worth the time. A detail that only you want can wait.
+  difficulty: 3
+- key: interview-time-plan-transfer-1
+  concept: interview-time-plan
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Your club gives you a 30 minute slot. You keep 5 minutes for questions, 4 for the opening and 3 for the
+    end. Three topics share the rest equally. How many minutes does each topic get?
+  answer: 6
+  tolerance: 0
+  unit: minutes
+  reference_answer: 30 - 5 - 4 - 3 = 18, and 18 / 3 = 6. Share out the time before you start.
+  difficulty: 3
 ---
 
 ## Say what it costs {#trade-off-statements}

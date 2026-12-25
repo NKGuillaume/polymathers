@@ -235,6 +235,73 @@ exercises:
   - fresh = now + saved_at > ttl
   reference_answer: The copy runs out at `saved_at + ttl`, which is second 60. Now is later than that.
   difficulty: 3
+- key: caching-distinguish-1
+  concept: caching
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A cache raises its hit rate from 90% to 99%, with the same traffic. Every miss goes to the database. How
+    many times smaller is the database's load now?
+  answer: 10
+  tolerance: 0
+  unit: times
+  reference_answer: The misses fall from 10% to 1%. It is the miss rate that the database feels.
+  difficulty: 3
+- key: caching-transfer-1
+  concept: caching
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A map app answers a tile from its cache in 3 ms. A miss takes 83 ms in all. The average must be 11 ms
+    at most. What is the lowest hit rate, in percent, that meets this?
+  answer: 90
+  tolerance: 0
+  unit: '%'
+  reference_answer: 3h + 83(1 - h) = 11 gives h = 0.9.
+  difficulty: 3
+- key: cache-invalidation-distinguish-1
+  concept: cache-invalidation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Why does each copy leave the cache?
+  groups:
+    It may be out of date:
+    - Its time to live of 60 seconds ended
+    - The price changed, so the app deleted it
+    The cache is full:
+    - It was unused the longest, and space ran out
+    - It was used least often, and space ran out
+  replies:
+  - piece: Its time to live of 60 seconds ended
+    note: The TTL limits how old a copy may get.
+  - piece: The price changed, so the app deleted it
+    note: This is invalidation on write.
+  - piece: It was unused the longest, and space ran out
+    note: This is LRU eviction.
+  - piece: It was used least often, and space ran out
+    note: This is LFU eviction.
+  reference_answer: Invalidation and a TTL remove copies that may be wrong. Eviction, such as LRU, removes copies
+    to free space, even if they are still right.
+  difficulty: 3
+- key: cache-invalidation-transfer-1
+  concept: cache-invalidation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A server caches a bus timetable for 300 seconds. Each stop sign keeps what it got from the server for
+    60 more seconds, counted from when it got it. After the timetable changes, for how many seconds at most can
+    a sign still show the old one?
+  answer: 360
+  tolerance: 0
+  unit: seconds
+  reference_answer: 'The server can take a copy just before the change and hand it out almost 300 seconds later.
+    The sign then keeps it for 60: 300 + 60 = 360.'
+  difficulty: 3
 ---
 
 ## Milk in the fridge {#caching}

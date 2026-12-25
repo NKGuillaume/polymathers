@@ -867,6 +867,159 @@ exercises:
   reference_answer: With 100 requests per second for this row, about 300 are in line after 3 seconds. The median may
     look normal if most requests use other rows. So keep transactions with locks short.
   difficulty: 3
+- key: serialisability-distinguish-1
+  concept: serialisability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: x and y are both 5. Transaction A sets x to y + 1. Transaction B sets y to x + 1. Which end results fit running
+    them one after the other?
+  groups:
+    Fits an order:
+    - x = 6, y = 7
+    - x = 7, y = 6
+    Fits no order:
+    - x = 6, y = 6
+    - x = 7, y = 7
+  replies:
+  - piece: x = 6, y = 7
+    note: A runs first, then B reads 6.
+  - piece: x = 7, y = 6
+    note: B runs first, then A reads 6.
+  - piece: x = 6, y = 6
+    note: Both must have read the old 5. In any order, the second reads a 6.
+  - piece: x = 7, y = 7
+    note: Each would have to run after the other.
+  reference_answer: A first gives x = 6 and then y = 7. B first gives y = 6 and then x = 7. Both reading the old 5 gives
+    6 and 6, which snapshot isolation allows and serialisable isolation does not.
+  difficulty: 3
+- key: serialisability-transfer-1
+  concept: serialisability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A game score is 10. Three transactions run under serialisable isolation: add 10, double, and take off 5. All
+    commit. How many different final scores are possible?'
+  answer: 4
+  tolerance: 0
+  unit: scores
+  reference_answer: The six orders give 35, 30, 25, 25, 30 and 20. That makes 4 different results, and each of them is
+    correct.
+  difficulty: 3
+- key: two-phase-locking-distinguish-1
+  concept: two-phase-locking
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'Two names sound alike: two-phase locking and two-phase commit.'
+  text: 'A writer waits until the readers of a row are done: two-phase {{locking}}. Several databases vote and then follow
+    one decision: two-phase {{commit}}. After its first released lock, a transaction {{takes no new one}}. After voting
+    yes, a database {{has to wait}} for the decision.'
+  decoys:
+  - may abort alone
+  - locks them again
+  replies:
+  - piece: may abort alone
+    gap: 4
+    note: With its yes it gave up that right.
+  - piece: locks them again
+    gap: 3
+    note: Then there would be no second phase of releasing only.
+  - piece: commit
+    gap: 1
+    note: A vote does not make a writer wait for a reader.
+  reference_answer: Two-phase locking keeps overlapping transactions apart. Two-phase commit makes several databases reach
+    one decision.
+  difficulty: 3
+- key: two-phase-locking-transfer-1
+  concept: two-phase-locking
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: Two transactions take exclusive locks one at a time, in the order shown, and keep them until they commit. A,
+    B and C are rows. Which pairs can end in a deadlock?
+  groups:
+    Can deadlock:
+    - A then B, and B then A
+    - A, B, C, and C then A
+    Cannot:
+    - A then B, and A then B
+    - A then B, and B then C
+    - A, B, C, and A then C
+  replies:
+  - piece: A then B, and B then A
+    note: Each can get its first row and then wait for the other's.
+  - piece: A, B, C, and C then A
+    note: One holds A, the other C, and each goes on to want it.
+  - piece: A then B, and A then B
+    note: Both start with A. The second waits there and holds nothing.
+  - piece: A then B, and B then C
+    note: Only B is shared, so only one of them can ever wait.
+  - piece: A, B, C, and A then C
+    note: Both start with A, so the second holds nothing while it waits.
+  reference_answer: 'A deadlock needs a circle of waiting: each holds a row that the other still wants. Locking shared
+    rows in the same order rules that out.'
+  difficulty: 3
+- key: serialisable-snapshots-distinguish-1
+  concept: serialisable-snapshots
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two doctors' transactions each read both rows of a list, then each changes its own row. Compare two-phase locking
+    with PostgreSQL at the level serializable.
+  text: With two-phase locking, Amir's write has to {{wait}} for Berg's read lock, and the two end in a {{deadlock}}.
+    With serialisable snapshots both writes {{go through}}, and the second commit gets {{an error}}.
+  decoys:
+  - a warning
+  - fail at once
+  replies:
+  - piece: fail at once
+    gap: 3
+    note: Neither writer is stopped while it works.
+  - piece: a warning
+    gap: 4
+    note: The transaction is aborted, not just warned.
+  - piece: go through
+    gap: 1
+    note: Berg holds a shared lock on the row.
+  reference_answer: Locks stop a transaction before it can do harm. Serialisable snapshots let it go on and check before
+    the commit.
+  difficulty: 3
+- key: serialisable-snapshots-transfer-1
+  concept: serialisable-snapshots
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A booking program retries after a serialisation error. No lamp may be promised when none is free. On a retry
+    it still sells a lamp that is gone. Find the line and fix it.
+  code: true
+  lines:
+  - free = count_free(db)
+  - 'for attempt in range(3):'
+  - '    db.begin()'
+  - '    if free > 0:'
+  - '        db.reserve()'
+  - '    if db.commit():'
+  - '        break'
+  wrong: 3
+  fix: '    if count_free(db) > 0:'
+  decoys:
+  - '    if free >= 0:'
+  - '    if count_free(db) >= 0:'
+  replies:
+  - piece: '    if free >= 0:'
+    note: It still uses the old count, and it even reserves when that count is 0.
+  - piece: '    if count_free(db) >= 0:'
+    note: With 0 lamps free, this still reserves one.
+  reference_answer: A retry must repeat the whole transaction, the reading too. The old count comes from a snapshot that
+    was thrown away.
+  difficulty: 3
 ---
 
 ## The coordinator's promise {#serialisability}

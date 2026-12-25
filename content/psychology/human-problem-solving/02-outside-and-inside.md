@@ -222,6 +222,93 @@ exercises:
   - seen
   reference_answer: Both jugs are empty at the start, and any state with a 2 in it is a goal.
   difficulty: 3
+- key: task-environment-distinguish-1
+  concept: task-environment
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Four friends solve a river crossing puzzle with a small boat. Which statements belong to the task itself,
+    and which to one solver's version of it?
+  groups:
+    The task itself:
+    - The boat holds two at most
+    - Everyone must end on the far bank
+    One solver's version:
+    - Ben thinks that nobody may row back
+    - Ana has not thought of rowing back alone
+  replies:
+  - piece: The boat holds two at most
+    note: A rule that binds all four of them.
+  - piece: Everyone must end on the far bank
+    note: The goal as it was set, the same for everyone.
+  - piece: Ben thinks that nobody may row back
+    note: No rule says so. Ben has added it.
+  - piece: Ana has not thought of rowing back alone
+    note: The move is allowed, but it is missing from Ana's space.
+  reference_answer: The task environment is the same for all four. The problem space is each solver's own version,
+    gaps included.
+  difficulty: 3
+- key: task-environment-transfer-1
+  concept: task-environment
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Two cashiers ring up goods. With a screen that shows every price, both work equally fast and in the same
+    way. Where would differences between them most likely show?
+  options:
+  - text: When prices must be kept in their heads
+    correct: true
+  - text: When the screen shows prices more clearly
+    note: That makes it even easier to adapt, so they look more alike.
+  - text: When they are watched for twice as long
+    note: More of the same task shows more of the same adapted behaviour.
+  reference_answer: When the task is easy to adapt to, both look alike. Only a task that presses against a limit,
+    such as memory, lets the inside show.
+  difficulty: 3
+- key: problem-space-distinguish-1
+  concept: problem-space
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'The puzzle: with six matches, make four triangles whose sides are each one whole match. It can be solved only by building upwards, as
+    a pyramid.'
+  text: |-
+    Ines tries flat shapes only, one careful
+    shape after another. Their space
+    {{lacks the solution}}.
+
+    Omar knows that sticks may stand up, but
+    builds the same shape again and again.
+    Omar searches {{a good space badly}}.
+
+    For Ines, the remedy is to {{change the representation}}.
+  decoys:
+  - try more flat shapes
+  - has too many states
+  replies:
+  - piece: try more flat shapes
+    note: No number of flat shapes gives four triangles from six matches.
+  - piece: has too many states
+    note: Flat work fails because the answer is not in it, however many states there are.
+  reference_answer: Ines searches a space that does not hold the solution. Omar searches the right space, but badly.
+  difficulty: 3
+- key: problem-space-transfer-1
+  concept: problem-space
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A counter shows 2. One button doubles it. The other button subtracts 3. The goal is to show 23. What is
+    the fewest number of presses?
+  answer: 6
+  tolerance: 0
+  unit: presses
+  reference_answer: '2 → 4 → 8 → 16 → 13 → 26 → 23: six presses. The states are the numbers, and the buttons are
+    the operators.'
+  difficulty: 3
 ---
 
 ## Look at the ground first {#task-environment}

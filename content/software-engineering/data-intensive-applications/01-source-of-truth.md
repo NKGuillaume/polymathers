@@ -641,6 +641,145 @@ exercises:
   reference_answer: Restore the system of record first. Then the other two can be computed from it, and all three
     agree.
   difficulty: 3
+- key: systems-of-record-distinguish-1
+  concept: systems-of-record
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A hotel writes down how it treats its room rates. One rule mistakes the newest change for the original. Find
+    it and fix it.
+  lines:
+  - New room rates are entered in the table `rates` first.
+  - The website copies them from `rates` every hour.
+  - If the two differ, the value changed last is right.
+  - A wrong rate is corrected in `rates`.
+  wrong: 2
+  fix: If the two differ, the value in `rates` is right.
+  decoys:
+  - If the two differ, the value most guests saw is right.
+  - If the two differ, the lower of the two is right.
+  replies:
+  - piece: If the two differ, the value most guests saw is right.
+    note: Many guests can read the same stale copy. Being seen often does not make it the original.
+  - piece: If the two differ, the lower of the two is right.
+    note: That may be kind to guests, but it says nothing about which value was entered as the rate.
+  reference_answer: The newest change may have been typed into a copy. What decides is where a rate is written first,
+    not when somebody last touched it.
+  difficulty: 3
+- key: systems-of-record-transfer-1
+  concept: systems-of-record
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Two flatmates keep a shopping list. Each phone has its own list, both can be edited, and at night the two are
+    merged by hand. They keep disagreeing. What gives the list one system of record?
+  options:
+  - text: All edits go to one shared list that phones show
+    correct: true
+  - text: The two phones swap their new entries every hour
+    note: There are still two places that take edits. Between two swaps they disagree, with no rule for who is right.
+  - text: At night the longer of the two lists always wins
+    note: Something bought and struck off on one phone comes back from the other. Length is no rule about where facts
+      are written.
+  reference_answer: With one list that takes every edit, each phone only shows a copy. A difference then has a clear answer.
+  difficulty: 3
+- key: derived-data-distinguish-1
+  concept: derived-data
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The disk that held the table `orders` is destroyed. All the things below are on other disks, and no order came
+    in since they were last updated. Which can bring back every column of every order?
+  groups:
+    Can bring them back:
+    - Last night's full copy of the table
+    - A second server that repeats each write
+    - This morning's export of all columns
+    Cannot:
+    - The sales total of each day
+    - A search index of customer names
+    - The count of orders for each product
+  replies:
+  - piece: Last night's full copy of the table
+    note: It holds every row and column.
+  - piece: A second server that repeats each write
+    note: It has made every change that the first one made.
+  - piece: This morning's export of all columns
+    note: Every row and every column is in the file.
+  - piece: The sales total of each day
+    note: A total cannot be split back into single orders.
+  - piece: A search index of customer names
+    note: It holds names, not amounts or dates.
+  - piece: The count of orders for each product
+    note: A count does not say who ordered, or when.
+  reference_answer: A full copy can replace the original. A summary or an index is derived data that has lost most of
+    the source on the way.
+  difficulty: 3
+- key: derived-data-transfer-1
+  concept: derived-data
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A game has 300,000 scores, and its top ten list is viewed 2,000 times a day. Today each view reads all scores.
+    Instead, a job could read all scores every 10 minutes and store the list. How many million score rows fewer would
+    be read per day? Ignore reading the stored list.
+  answer: 556.8
+  tolerance: 0.05
+  unit: million rows
+  reference_answer: 'Now: 2,000 × 300,000 = 600 million. The job runs 144 times a day: 144 × 300,000 = 43.2 million. That
+    is 556.8 million fewer.'
+  difficulty: 3
+- key: rebuilding-derived-data-distinguish-1
+  concept: rebuilding-derived-data
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A photo shop has backups of everything. In each case, do you compute the lost data again from a source, or must
+    you restore it from a backup?
+  groups:
+    Compute it again:
+    - Small preview images are erased, the photos are fine
+    - The search index over captions is corrupted
+    - A bug wrote wrong monthly totals, sales are fine
+    Restore a backup:
+    - The only disk with the uploaded photos fails
+    - A command empties the table of payments
+    - Every customer address is overwritten with blanks
+  replies:
+  - piece: Small preview images are erased, the photos are fine
+    note: Each preview is made from a photo.
+  - piece: The search index over captions is corrupted
+    note: All captions are still in the source.
+  - piece: A bug wrote wrong monthly totals, sales are fine
+    note: Fix the code and add up the sales again.
+  - piece: The only disk with the uploaded photos fails
+    note: No other data can produce the photos.
+  - piece: A command empties the table of payments
+    note: Payments are recorded there first.
+  - piece: Every customer address is overwritten with blanks
+    note: Only the customers knew them, and the source now holds blanks.
+  reference_answer: Derived data can be computed again while its source is intact. A source can only come back from a
+    copy of itself.
+  difficulty: 3
+- key: rebuilding-derived-data-transfer-1
+  concept: rebuilding-derived-data
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A parcel firm changes how it computes delivery scores. 72 million scan events are stored, and 4,000 new ones
+    arrive each second. The rebuild must catch up in exactly one hour. How many events per second must it read?
+  answer: 24000
+  tolerance: 0
+  unit: events per second
+  reference_answer: In 3,600 seconds it must read the 72 million stored events, 20,000 a second, and also keep pace with
+    4,000 new ones. Together that is 24,000.
+  difficulty: 3
 ---
 
 ## The copy that is right {#systems-of-record}

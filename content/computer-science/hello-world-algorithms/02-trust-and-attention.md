@@ -212,6 +212,89 @@ exercises:
     - The system hands over without notice when it fails
   reference_answer: Practice, early notice and a safe stop help. Long watching and sudden handovers do not.
   difficulty: 2
+- key: calibrated-reliance-distinguish-1
+  concept: calibrated-reliance
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A tool reads print with 95% accuracy and handwriting with 40%. A person gets 80% right on both. There are 100 pages of each. Count the errors.
+  text: Always following the tool gives {{65}} errors. Never following it gives {{40}}. Following it for print only gives {{25}}.
+  decoys:
+  - '135'
+  - '45'
+  - '5'
+  replies:
+  - piece: '135'
+    note: That counts the pages the tool gets right, 95 + 40.
+  - piece: '45'
+    note: Count both kinds of page, using the accuracy of whoever does each.
+  - piece: '5'
+    note: That counts only the print pages. The handwriting has errors too.
+  reference_answer: 'Always: 5 + 60 = 65. Never: 20 + 20 = 40. By kind of page: 5 + 20 = 25.'
+  difficulty: 3
+- key: calibrated-reliance-transfer-1
+  concept: calibrated-reliance
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: For four kinds of case you know how often a tool and you are each right, and nothing else. Whom should you go with to make the fewest errors?
+  groups:
+    Follow the tool:
+    - Tool right 92%, you 85%
+    - Tool right 65%, you 55%
+    Keep your own view:
+    - Tool right 70%, you 90%
+    - Tool right 96%, you 99%
+  replies:
+  - piece: Tool right 92%, you 85%
+    note: The tool errs less here.
+  - piece: Tool right 65%, you 55%
+    note: 65% is weak, but it still beats your 55%.
+  - piece: Tool right 70%, you 90%
+    note: You err far less here.
+  - piece: Tool right 96%, you 99%
+    note: 96% sounds high, but you are right more often.
+  reference_answer: Compare the two for the case in hand. A high score is not enough if yours is higher.
+  difficulty: 3
+- key: automation-irony-distinguish-1
+  concept: automation-irony
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is it automation bias, or the irony of automation?
+  groups:
+    Automation bias:
+    - A nurse gives the app's odd-looking dose
+    - No alarm, so nobody checks the gauge
+    Irony of automation:
+    - A rusty pilot must suddenly fly by hand
+    - A clerk now gets only the hardest claims
+  replies:
+  - piece: A nurse gives the app's odd-looking dose
+    note: The machine's advice was followed against the person's doubt.
+  - piece: No alarm, so nobody checks the gauge
+    note: Silence from the machine was taken as good news.
+  - piece: A rusty pilot must suddenly fly by hand
+    note: The autopilot took the practice and left the emergency.
+  - piece: A clerk now gets only the hardest claims
+    note: The machine took the easy ones and left the rest.
+  reference_answer: Bias is leaning on what the machine says or does not say. The irony is that people are left the hard part, with less practice.
+  difficulty: 3
+- key: automation-irony-transfer-1
+  concept: automation-irony
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A self-driving tram moves at 15 metres per second and warns its driver when an obstacle is 90 m ahead. Once the driver acts, braking takes 45 m. What is the longest the driver may take to act, in seconds, and still stop in time?
+  answer: 3
+  tolerance: 0
+  unit: s
+  reference_answer: 90 m less 45 m of braking leaves 45 m, and 45 / 15 = 3 seconds.
+  difficulty: 3
 ---
 
 ## Too much, too little {#calibrated-reliance}

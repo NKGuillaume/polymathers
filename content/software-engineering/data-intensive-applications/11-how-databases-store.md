@@ -727,6 +727,166 @@ exercises:
   reference_answer: The files are the original for the index and the filters. For the newest writes, the log on disk
     is the original. So each part has its own way back.
   difficulty: 3
+- key: log-structured-storage-distinguish-1
+  concept: log-structured-storage
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: Engine A overwrites each value in its old place. Engine B appends every write to the end of a file. Both store
+    100 keys, each record has 32 bytes, and each key is written 50 times. Before any cleanup, how many bytes larger is
+    B's file than A's?
+  answer: 156800
+  tolerance: 0
+  unit: bytes
+  reference_answer: 'A holds one record per key: 100 × 32 = 3,200 bytes. B holds every write: 5,000 × 32 = 160,000 bytes.
+    The difference is 156,800.'
+  difficulty: 3
+- key: log-structured-storage-transfer-1
+  concept: log-structured-storage
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A game saves settings by appending lines. It crashed during the last write, so that line is cut off and has
+    no newline. Fill the gaps so that `load` returns `{''theme'': ''light'', ''font'': ''12''}` for `''theme=dark\nfont=12\ntheme=light\nfon''`.'
+  code: true
+  text: |-
+    def load(data):
+        latest = {}
+        for line in {{data.split('\n')[:-1]}}:
+            key, value = line.split('=')
+            {{latest[key] = value}}
+        return latest
+  decoys:
+  - data.split('\n')
+  - data.split('\n')[1:]
+  - latest.setdefault(key, value)
+  replies:
+  - piece: data.split('\n')
+    gap: 1
+    note: The cut piece `fon` has no `=`, so unpacking it raises a `ValueError`.
+  - piece: data.split('\n')[1:]
+    gap: 1
+    note: This drops the first record and keeps the cut one, which raises a `ValueError`.
+  - piece: latest.setdefault(key, value)
+    gap: 2
+    note: The first value of each key is kept, so theme stays `dark`.
+  reference_answer: Splitting at newlines leaves the unfinished piece last, so drop it. Among the finished records, a
+    later one replaces an earlier one.
+  difficulty: 3
+- key: sorted-segment-files-distinguish-1
+  concept: sorted-segment-files
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Compare a sorted segment file with a log that keeps records in the order of arrival. Both are on disk with no
+    full index in memory. Which does each statement describe?
+  groups:
+    Sorted segment:
+    - All keys from D to F lie in one stretch
+    - Two files merge in one pass, a record of each at hand
+    - An index of one key per block is enough
+    Append-only log:
+    - A write can go to the end the moment it arrives
+    - A key may be anywhere, so all of it may be read
+    - The last record in the file is the latest write
+  replies:
+  - piece: All keys from D to F lie in one stretch
+    note: Sorted keys keep neighbours together.
+  - piece: Two files merge in one pass, a record of each at hand
+    note: The smaller key of the two is always next.
+  - piece: An index of one key per block is enough
+    note: The key between two indexed keys can only be in one block.
+  - piece: A write can go to the end the moment it arrives
+    note: Nothing has to be sorted first.
+  - piece: A key may be anywhere, so all of it may be read
+    note: Without order or an index there is no shortcut.
+  - piece: The last record in the file is the latest write
+    note: Records are in the order of time.
+  reference_answer: Sorting is what allows ranges, one-pass merging and a sparse index. A log pays nothing at write time
+    and offers none of these.
+  difficulty: 3
+- key: sorted-segment-files-transfer-1
+  concept: sorted-segment-files
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A dictionary file is sorted and cut into blocks. `first_keys` holds the first word of each block. `block_for`
+    must return the block that would hold a word, for every word from the first key on. One line is wrong. Find it and
+    fix it.
+  code: true
+  lines:
+  - import bisect
+  - 'def block_for(first_keys, word):'
+  - '    return bisect.bisect_left(first_keys, word) - 1'
+  wrong: 2
+  fix: '    return bisect.bisect_right(first_keys, word) - 1'
+  decoys:
+  - '    return bisect.bisect_right(first_keys, word)'
+  - '    return bisect.bisect_left(first_keys, word)'
+  replies:
+  - piece: '    return bisect.bisect_right(first_keys, word)'
+    note: 'This is one block too far: `ant` of `[''ant'', ''fox'', ''owl'']` gives 1 in place of 0.'
+  - piece: '    return bisect.bisect_left(first_keys, word)'
+    note: 'A word inside a block then gets the next block: `cat` gives 1.'
+  reference_answer: The block is the last one whose first word is not larger than the word. `bisect_right` minus 1 gives
+    exactly that, also when the word starts a block.
+  difficulty: 3
+- key: compaction-and-tombstones-distinguish-1
+  concept: compaction-and-tombstones
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: An engine's memory table is flushed to a new file whenever you are told so. Put the life of the key `eve` in
+    order, from its first write until no file holds it. One step is wrong. Leave it out.
+  items:
+  - '`eve = 5` is written into the memory table'
+  - A flush makes a file that holds `eve = 5`
+  - Deleting `eve` puts a tombstone into memory
+  - A second flush makes a file with the tombstone
+  - Compaction of all files leaves `eve` out
+  decoys:
+  - The delete removes `eve` from the first file
+  replies:
+  - piece: The delete removes `eve` from the first file
+    note: A finished file is never changed.
+  - piece: A flush makes a file that holds `eve = 5`
+    before: '`eve = 5` is written into the memory table'
+    note: A flush writes what is in memory, so the value must be there first.
+  - piece: Deleting `eve` puts a tombstone into memory
+    before: A flush makes a file that holds `eve = 5`
+    note: Deleted before the first flush, the value would never reach a file as `eve = 5`.
+  - piece: A second flush makes a file with the tombstone
+    before: Deleting `eve` puts a tombstone into memory
+    note: The second file can hold the tombstone only once it is in memory.
+  - piece: Compaction of all files leaves `eve` out
+    before: A second flush makes a file with the tombstone
+    note: Compaction works on files, and the tombstone is not in one yet.
+  reference_answer: A flush only writes memory to a new file and never edits an old one. Compaction is the step that reads
+    the files and can drop both the value and the tombstone.
+  difficulty: 3
+- key: compaction-and-tombstones-transfer-1
+  concept: compaction-and-tombstones
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'A contacts app syncs a phone and a laptop: each sync keeps every contact that either one has, with the newest
+    edit. Ana deletes Eve on the phone by removing the row. What happens at the next sync, and what prevents it?'
+  options:
+  - text: Eve returns. The phone must keep a dated deletion mark
+    correct: true
+  - text: Eve stays deleted, as the phone made the newest change
+    note: Removing the row leaves no change to compare. The merge only sees a contact on the laptop.
+  - text: Eve comes back. The phone must sync twice in a row
+    note: The second sync finds Eve on both devices, so nothing improves.
+  reference_answer: A missing row cannot say that something was deleted. A marker with a time is a newer edit than the
+    laptop's copy, so it wins.
+  difficulty: 3
 ---
 
 ## The notebook that only grows {#log-structured-storage}

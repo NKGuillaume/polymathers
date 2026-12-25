@@ -234,6 +234,94 @@ exercises:
   reference_answer: '"Was tired" belongs to the cat, even though "dogs" is closer. Attention can reach over the
     nearer word.'
   difficulty: 2
+- key: next-token-prediction-distinguish-1
+  concept: next-token-prediction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Compare pre-training a language model with using it to write. Fill the gaps.
+  text: In pre-training, the right next token is {{already in the text}}, and the weights {{change}}. In writing, the next token is {{chosen by the model}}, and the weights {{stay fixed}}.
+  decoys:
+  - typed in by a labeller
+  - looked up in a database
+  replies:
+  - piece: typed in by a labeller
+    note: Nobody labels it. The text itself shows what came next.
+  - piece: looked up in a database
+    note: There is no store of answers. The model computes probabilities.
+  reference_answer: Pre-training checks predictions against real text and adjusts the weights. Writing only uses them.
+  difficulty: 3
+- key: next-token-prediction-transfer-1
+  concept: next-token-prediction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: 'A tiny model is built from a few pages: `counts[w]` is a `Counter` of the words seen after the word `w`. Write three words after `the`, each chosen from the word just before it, then print the text once.'
+  code: true
+  items:
+  - text = ["the"]
+  - 'for _ in range(3):'
+  - '    nxt = counts[text[-1]].most_common(1)[0][0]'
+  - '    text.append(nxt)'
+  - print(" ".join(text))
+  decoys:
+  - '    nxt = counts[text[0]].most_common(1)[0][0]'
+  replies:
+  - piece: '    nxt = counts[text[0]].most_common(1)[0][0]'
+    note: '`text[0]` is always `the`, so the new words are ignored and one word repeats.'
+  reference_answer: Predict from the latest word, pick, append, and repeat. It is the same loop as in a large model.
+  difficulty: 3
+- key: attention-distinguish-1
+  concept: attention
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A transformer has two kinds of weights. Which is each line about?
+  groups:
+    Attention weights:
+    - Worked out again for each new text
+    - One token's set adds up to 1
+    Trained weights:
+    - Stay the same when you ask anew
+    - Were set by gradient descent
+  replies:
+  - piece: Worked out again for each new text
+    note: They depend on the tokens in front of the model.
+  - piece: One token's set adds up to 1
+    note: They are shares used to mix the values.
+  - piece: Stay the same when you ask anew
+    note: Asking a question does not change them.
+  - piece: Were set by gradient descent
+    note: Training adjusted them to lower the loss.
+  reference_answer: Trained weights are fixed once training ends. Attention weights are computed again from each text.
+  difficulty: 3
+- key: attention-transfer-1
+  concept: attention
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: '`blend` mixes readings from nearby sensors the way attention mixes values: by shares that add up to 1. `scores` are positive but do not add up to 1. Fix the line.'
+  code: true
+  lines:
+  - 'def blend(scores, values):'
+  - '    total = sum(s * v for s, v in zip(scores, values))'
+  - '    return total'
+  wrong: 2
+  fix: '    return total / sum(scores)'
+  decoys:
+  - '    return total / len(values)'
+  - '    return total / sum(values)'
+  replies:
+  - piece: '    return total / len(values)'
+    note: That divides by the number of sensors, so the shares do not add up to 1.
+  - piece: '    return total / sum(values)'
+    note: The shares come from the scores, not from the readings.
+  reference_answer: Dividing by the total score turns the scores into shares that add up to 1.
+  difficulty: 3
 ---
 
 ## One piece at a time {#next-token-prediction}

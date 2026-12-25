@@ -249,6 +249,89 @@ exercises:
   - It becomes smooth and needs little thought
   reference_answer: The path through the grass gets clearer the more it is walked.
   difficulty: 2
+- key: neurons-distinguish-1
+  concept: neurons
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Glutamate and GABA are both being released onto a cell. Compared with normal signalling, what does each
+    change do to the chance that the cell fires?
+  groups:
+    Firing gets more likely:
+    - Extra glutamate reaches its receptors
+    - A drug blocks the receptors for GABA
+    Firing gets less likely:
+    - Extra GABA reaches its receptors
+    - A drug blocks the receptors for glutamate
+  replies:
+  - piece: Extra glutamate reaches its receptors
+    note: Glutamate excites the next cell.
+  - piece: A drug blocks the receptors for GABA
+    note: The calming signal no longer gets through.
+  - piece: Extra GABA reaches its receptors
+    note: GABA calms the next cell.
+  - piece: A drug blocks the receptors for glutamate
+    note: The exciting signal no longer gets through.
+  reference_answer: Glutamate excites and GABA inhibits. Blocking a receptor removes that transmitter's effect.
+  difficulty: 3
+- key: neurons-transfer-1
+  concept: neurons
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A toy neuron fires if its total reaches 15. Each exciting signal adds 3, and each calming signal takes
+    away 2. Nine exciting signals arrive. What is the largest number of calming signals that still lets it fire?
+  answer: 6
+  tolerance: 0
+  unit: signals
+  reference_answer: 9 × 3 = 27. With 6 calming signals the total is 27 − 12 = 15, which reaches the threshold. A
+    seventh makes it 13.
+  difficulty: 3
+- key: brain-plasticity-distinguish-1
+  concept: brain-plasticity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Which study gives the best evidence that practice changes the brain, and not merely that different brains
+    choose to practise?
+  options:
+  - text: Scan novices before and after, plus a control
+    correct: true
+  - text: Scan experts and beginners once, and compare
+    note: The experts may have differed before they ever began.
+  - text: Scan experts twice on the same afternoon
+    note: Nothing has had time to change through practice.
+  reference_answer: Measuring the same people before and after, next to people who did not train, separates change
+    from differences that were there before.
+  difficulty: 3
+- key: brain-plasticity-transfer-1
+  concept: brain-plasticity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: An advert for a training app. Find the claim that the evidence does not support, and fix it.
+  lines:
+  - Practising a task changes connections.
+  - Adults' brains can still change.
+  - Our app wakes the 90% you never use.
+  - 'Test it: compare users with non-users.'
+  wrong: 2
+  fix: Our app gives practice in a set task.
+  decoys:
+  - Our app regrows any brain area you lost.
+  - Our app wakes the half you never use.
+  replies:
+  - piece: Our app regrows any brain area you lost.
+    note: Plasticity has limits. Lost areas do not simply grow back.
+  - piece: Our app wakes the half you never use.
+    note: There is no unused half. We use all of the brain.
+  reference_answer: Practice changes connections in networks that already work. There is no idle part waiting to
+    be woken.
+  difficulty: 3
 ---
 
 ## Cells that talk {#neurons}

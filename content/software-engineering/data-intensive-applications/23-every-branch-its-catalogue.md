@@ -750,6 +750,127 @@ exercises:
     a better partition key puts the matching records together. It also helps to find out why single shards are sometimes
     slow.
   difficulty: 4
+- key: local-secondary-indexes-distinguish-1
+  concept: local-secondary-indexes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Orders are split by customer number. Each shard has a local index by product. Which searches can go to one shard,
+    and which must ask every shard?
+  groups:
+    One shard:
+    - All orders of customer 17
+    - Customer 17's orders of product 9
+    Every shard:
+    - Who bought product 9
+    - How often product 4 was ordered today
+  replies:
+  - piece: All orders of customer 17
+    note: The customer number names the shard.
+  - piece: Customer 17's orders of product 9
+    note: The customer picks the shard, and its index finds the product.
+  - piece: Who bought product 9
+    note: Buyers of one product are on any shard.
+  - piece: How often product 4 was ordered today
+    note: The product says nothing about the customer.
+  reference_answer: The partition key says which shard. A local index only helps each shard to search inside itself.
+  difficulty: 3
+- key: local-secondary-indexes-transfer-1
+  concept: local-secondary-indexes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A shop''s products are split over 8 shards, each with a local index by price. The site shows page 3 of the
+    cheapest lamps: places 21 to 30. No shard knows how the others compare, and each sends all it might need to. How many
+    lamps does the router receive? Every shard has plenty.'
+  answer: 240
+  tolerance: 0
+  unit: lamps
+  reference_answer: All 30 cheapest could be on one shard, so each shard sends its own 30. 8 × 30 = 240, of which 10 are
+    shown.
+  difficulty: 3
+- key: global-secondary-indexes-distinguish-1
+  concept: global-secondary-indexes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Users are split by user number. Login searches by email and asks every shard. A colleague proposes to give each
+    shard a follower, "so that there is a second way to look users up". What would change?
+  options:
+  - text: Each search still has to ask every shard
+    correct: true
+  - text: A search by email now asks only one follower
+    note: Each follower holds the users of its own shard, chosen by number.
+  - text: The followers together form a global index
+    note: A global index is split by email. These copies are still split by number.
+  reference_answer: A follower is the same data in the same split. A global index is another arrangement, split by the
+    value that you search for.
+  difficulty: 3
+- key: global-secondary-indexes-transfer-1
+  concept: global-secondary-indexes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'Products are split by product number. A global index by colour has two parts. This function lists the machines
+    that a repaint must write to: the product''s shard and the index. Find the wrong line and fix it.'
+  code: true
+  lines:
+  - 'def part(c):'
+  - '    return ''i1'' if c < ''n'' else ''i2'''
+  - 'def writes(shard, old, new):'
+  - '    return {shard, part(new)}'
+  wrong: 3
+  fix: '    return {shard, part(old), part(new)}'
+  decoys:
+  - '    return {shard, part(old)}'
+  - '    return {part(old), part(new)}'
+  - '    return {shard, part(old), part(old)}'
+  replies:
+  - piece: '    return {shard, part(old)}'
+    note: For blue to red this gives the shard and `i1`. The entry for red is never added.
+  - piece: '    return {part(old), part(new)}'
+    note: The product itself is not repainted.
+  - piece: '    return {shard, part(old), part(old)}'
+    note: The old colour is named twice, so the entry for the new one is never added.
+  reference_answer: The entry has to leave the list of the old colour and join that of the new one, and the two lists
+    can be on different machines.
+  difficulty: 3
+- key: choosing-a-sharded-index-distinguish-1
+  concept: choosing-a-sharded-index
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A store has 16 shards and 600 writes per second. With a local index, a search costs 16 units and a write 1.
+    With a global index, a search costs 1 unit and a write 2. At how many searches per second do the two cost the same?
+  answer: 40
+  tolerance: 0
+  unit: searches per second
+  reference_answer: Local costs 16s + 600, global costs s + 1,200. They are equal when 15s = 600, so s = 40. Above that,
+    the global index does less work.
+  difficulty: 3
+- key: choosing-a-sharded-index-transfer-1
+  concept: choosing-a-sharded-index
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Accounts are split by account number over 20 shards. No two accounts may ever have the same email, even when
+    two people sign up at once. Which design lets the database refuse the second one?
+  options:
+  - text: A unique global index on email, written with the account
+    correct: true
+  - text: A unique local index on email, kept inside every single shard
+    note: The two accounts can land on two shards, and each sees only its own.
+  - text: A global index on email, filled a few seconds later
+    note: Both accounts are confirmed before either entry is there.
+  reference_answer: Both sign-ups must meet in one place before either is confirmed. The email decides that place, and
+    it must be up to date.
+  difficulty: 3
 ---
 
 ## Each branch keeps its own {#local-secondary-indexes}

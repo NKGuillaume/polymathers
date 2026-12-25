@@ -218,6 +218,106 @@ exercises:
   reference_answer: Phone numbers, names and e-mail addresses change for reasons that have nothing to do with your
     system.
   difficulty: 2
+- key: dont-repeat-yourself-distinguish-1
+  concept: dont-repeat-yourself
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Rooms hold 8 people and passwords need 8 characters. The room size will change again, and the password
+    rule will not follow it. Fix the line that repeats a fact.
+  code: true
+  lines:
+  - SEATS = 8
+  - 'def fits(n): return n <= 8'
+  - 'def strong(pw): return len(pw) >= 8'
+  wrong: 1
+  fix: 'def fits(n): return n <= SEATS'
+  decoys:
+  - 'def fits(n): return n <= 10'
+  - 'def strong(pw): return len(pw) >= SEATS'
+  replies:
+  - piece: 'def fits(n): return n <= 10'
+    note: The room size still has two homes, and they now disagree.
+  - piece: 'def strong(pw): return len(pw) >= SEATS'
+    note: This joins two facts that only happen to share a number.
+  reference_answer: The two uses of the room size are one fact. The password length is another.
+  difficulty: 3
+- key: dont-repeat-yourself-transfer-1
+  concept: dont-repeat-yourself
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A board game will try other board sizes by editing only the first line. Fill the gaps.
+  code: true
+  text: |-
+    SIDE = 8
+    SQUARES = {{SIDE * SIDE}}
+    LAST_INDEX = {{SQUARES - 1}}
+  decoys:
+  - '64'
+  - '63'
+  - SIDE + SIDE
+  replies:
+  - piece: '64'
+    note: Right for a side of 8 only. The fact is written a second time.
+  - piece: '63'
+    note: This stays 63 when the side changes.
+  - piece: SIDE + SIDE
+    note: That is 16 for a side of 8, not the number of squares.
+  reference_answer: Each value is worked out from the one fact it depends on.
+  difficulty: 3
+- key: orthogonality-distinguish-1
+  concept: orthogonality
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which principle does each case break?
+  groups:
+    DRY:
+    - The VAT rate is typed into two services
+    - The age rule is written in the app and in SQL
+    Orthogonality:
+    - One global `mode` steers both billing and search
+    - One function saves a user and draws the page
+  replies:
+  - piece: The VAT rate is typed into two services
+    note: One fact has two homes.
+  - piece: The age rule is written in the app and in SQL
+    note: The same knowledge must be changed twice.
+  - piece: One global `mode` steers both billing and search
+    note: Two unrelated things share one switch, so changing one moves the other.
+  - piece: One function saves a user and draws the page
+    note: A change to the page puts the saving at risk.
+  reference_answer: 'DRY: one fact, one home. Orthogonality: different facts do not share one.'
+  difficulty: 3
+- key: orthogonality-transfer-1
+  concept: orthogonality
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Prices will soon be rounded to whole numbers. Map positions must be rounded to 5 decimals, whatever happens
+    to prices. Fix the line.
+  code: true
+  lines:
+  - PLACES = 2
+  - 'def price(x): return round(x, PLACES)'
+  - 'def position(x): return round(x, PLACES)'
+  wrong: 2
+  fix: 'def position(x): return round(x, 5)'
+  decoys:
+  - 'def price(x): return round(x, 0)'
+  - 'def position(x): return round(x, PLACES + 3)'
+  replies:
+  - piece: 'def price(x): return round(x, 0)'
+    note: Positions are still rounded to 2 decimals, and follow the shared setting.
+  - piece: 'def position(x): return round(x, PLACES + 3)'
+    note: It gives 5 decimals today, but 3 once prices drop to 0.
+  reference_answer: Positions now have their own rule, so a change to prices leaves them alone.
+  difficulty: 3
 ---
 
 ## One home for each fact {#dont-repeat-yourself}

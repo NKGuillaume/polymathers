@@ -790,6 +790,82 @@ exercises:
   reference_answer: 'A window loses its oldest item, first in, first out. Nested pairs need the opposite: last in,
     first out.'
   difficulty: 3
+- key: matching-pairs-stack-distinguish-1
+  concept: matching-pairs-stack
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A stack takes the newest opening sign at each closing sign. A faulty version uses a queue and takes the oldest one.
+    Compare them on the texts `([])` and `()[]`.
+  text: 'In `([])`, the first closing sign is `]`. The stack gives it {{[}}, and the queue gives it {{(}}.
+
+    For `([])` the queue version answers {{False}}.
+
+    For `()[]` the queue version answers {{True}}.'
+  decoys:
+  - '{'
+  replies:
+  - piece: '{'
+    gap: 1
+    note: There is no curly bracket in either text.
+  - piece: '{'
+    gap: 2
+    note: The queue gives the oldest sign, which is the `(`.
+  - piece: '['
+    gap: 2
+    note: '`[` is the newest sign. A queue gives the oldest one first.'
+  reference_answer: Stack and queue agree only while at most one box is open. As soon as boxes are inside each other, the
+    newest one has to close first.
+  difficulty: 3
+- key: closing-order-check-distinguish-1
+  concept: closing-order-check
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'One program keeps a counter for each kind of bracket: no counter may fall below 0, and all must end at 0. Another
+    program uses a stack. What do they say about each text?'
+  groups:
+    Both say yes:
+    - ([])[]
+    - '[()()]'
+    Only the counters say yes:
+    - ([)]
+    - '[(])'
+    Both say no:
+    - )(
+    - '[[]'
+  replies:
+  - piece: ([])[]
+    note: Every pair closes inside the one around it.
+  - piece: '[()()]'
+    note: The two round pairs close before the square one.
+  - piece: ([)]
+    note: Each count is right, but the ) comes while [ is still open.
+  - piece: '[(])'
+    note: Each count is right, but the ] comes while ( is still open.
+  - piece: )(
+    note: The round counter falls below 0, and the stack is empty at the ).
+  - piece: '[[]'
+    note: One [ is left over, in the count and on the stack.
+  reference_answer: Counters see how many of each kind are open, not which was opened last. That matters only when two kinds
+    cross each other.
+  difficulty: 3
+- key: leftover-openers-distinguish-1
+  concept: leftover-openers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: How many brackets must be added, at the least, to make the text `))((()` correct? Every `(` needs a later `)` of
+    its own.
+  answer: 4
+  tolerance: 0
+  unit: brackets
+  reference_answer: The first two `)` have no partner, so each needs a `(`. At the end two `(` still wait, and each needs
+    a `)`. That is 4, although the text holds as many `(` as `)`.
+  difficulty: 3
 ---
 
 ## The last opened box closes first {#matching-pairs-stack}

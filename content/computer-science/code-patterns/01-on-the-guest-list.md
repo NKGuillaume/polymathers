@@ -764,6 +764,76 @@ exercises:
   reference_answer: The set keeps what it knows between two badges. With a sort, you would have to sort again after
     each badge.
   difficulty: 3
+- key: seen-set-distinguish-1
+  concept: seen-set
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A function should return `True` if any number comes twice. Instead of a set it keeps only the previous number, and
+    answers `True` when a number equals the one before it. On which list is its answer wrong?
+  options:
+  - text: 4, 9, 4, 1
+    correct: true
+  - text: 4, 4, 9, 1
+    note: The two 4s are neighbours, so the previous number is enough. The answer `True` is right.
+  - text: 4, 9, 1, 6
+    note: No number comes twice here, and no neighbours are equal. The answer `False` is right.
+  reference_answer: In 4, 9, 4, 1 the two 4s have a 9 between them. The previous number has forgotten the first 4. A set of
+    all earlier numbers has not.
+  difficulty: 3
+- key: check-before-store-distinguish-1
+  concept: check-before-store
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two functions should return the first name that is read a second time, or `None`. One looks in the set and then
+    stores. The other stores and then looks. What does each return?
+  text: 'Names Bo, Ana, Ana. Looking first returns {{Ana}}. Storing first returns {{Bo}}.
+
+    Names Eve, Cy, Dan. Looking first returns {{None}}. Storing first returns {{Eve}}.'
+  decoys:
+  - Dan
+  - Cy
+  replies:
+  - piece: Dan
+    gap: 3
+    note: Dan comes only once, so it is never found by a function that looks first.
+  - piece: Cy
+    gap: 4
+    note: 'Storing first never reaches Cy: it stops at the first name, which finds itself.'
+  reference_answer: Storing first makes every name find itself, so it returns the first name of any list. Looking first compares
+    a name with earlier names only.
+  difficulty: 3
+- key: set-or-sort-distinguish-1
+  concept: set-or-sort
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'You have two tools for a list of numbers: a set of the items seen so far, and a sorted copy compared neighbour
+    by neighbour. In the live tasks the numbers arrive one at a time, and the answer is due at once. In the other tasks the
+    whole list is saved. Which tool fits each task?'
+  groups:
+    Set:
+    - 'Live: stop at the first repeated ticket'
+    - 'Live: ring when a code comes again'
+    Sorted copy:
+    - 'Saved: any two ages at most 1 apart?'
+    - 'Saved: which two prices are closest?'
+  replies:
+  - piece: 'Live: stop at the first repeated ticket'
+    note: You cannot sort tickets that have not arrived.
+  - piece: 'Live: ring when a code comes again'
+    note: Each code must be judged as it arrives.
+  - piece: 'Saved: any two ages at most 1 apart?'
+    note: After sorting, close ages lie side by side. A set finds only equal ones.
+  - piece: 'Saved: which two prices are closest?'
+    note: The closest two prices are neighbours in sorted order. A set cannot say what is near.
+  reference_answer: A set answers during the walk, but only about equal items. Sorting needs the whole list, and then it shows
+    which items are close.
+  difficulty: 3
 ---
 
 ## The list at the door {#seen-set}

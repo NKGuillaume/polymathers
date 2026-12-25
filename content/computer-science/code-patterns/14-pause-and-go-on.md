@@ -773,6 +773,69 @@ exercises:
   reference_answer: On a stack, everything below an item is still there when the item is on top. In a window, the
     older items leave first, and the stored value may be one of them.
   difficulty: 4
+- key: stack-with-saved-state-distinguish-1
+  concept: stack-with-saved-state
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Beside the pile of offers, a second stack holds the lowest prices. After `"back"`, its top is removed if it equals
+    the removed offer. One version pushes a new price there if it is `<=` the top, another only if it is `<`. The moves are
+    9, 4, 4, back.
+  text: 'The number of offers left is {{2}}.
+
+    With `<=`, the top of the second stack is {{4}}.
+
+    With `<`, the top is {{9}}, which is wrong.'
+  decoys:
+  - '3'
+  - '5'
+  replies:
+  - piece: '3'
+    gap: 1
+    note: Three offers were made and `back` took one of them away.
+  - piece: '5'
+    gap: 2
+    note: The second stack only ever holds prices that were offered.
+  reference_answer: With `<`, the two equal offers share one note, and removing either of them takes it away. Each equal lowest
+    price needs a note of its own.
+  difficulty: 3
+- key: postfix-evaluation-distinguish-1
+  concept: postfix-evaluation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: The cards 8, 2, 3, +, × are played, one at a time. A sign takes the two cards that were put down last. Put the piles
+    in the order in which they appear, with the top on the right. One pile never appears.
+  items:
+  - The pile holds 8
+  - The pile holds 8 2
+  - The pile holds 8 2 3
+  - The pile holds 8 5
+  - The pile holds 40
+  decoys:
+  - The pile holds 3 10
+  replies:
+  - piece: The pile holds 3 10
+    note: This comes from adding 8 and 2, the two oldest cards. A sign takes the two newest.
+  reference_answer: 8, then 8 2, then 8 2 3, then 8 5 after the +, then 40 after the ×. The 8 waits at the bottom until the
+    sum above it is finished.
+  difficulty: 3
+- key: operand-order-distinguish-1
+  concept: operand-order
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A program takes `left = pile.pop()` first and `right = pile.pop()` second, then works out `left - right` or `left
+    * right`. What does it get for the cards 20, 2, 3, ×, -? Give the program's result, not the right one.
+  answer: -14
+  tolerance: 0
+  unit: ''
+  reference_answer: 'The × takes 3 and 2 and gives 6, which is right in either order. The - then takes 6 as `left` and 20
+    as `right`: 6 - 20 = -14. The right result is 14. Only the minus shows the mistake.'
+  difficulty: 3
 ---
 
 ## Leave a note, then go on {#stack-with-saved-state}

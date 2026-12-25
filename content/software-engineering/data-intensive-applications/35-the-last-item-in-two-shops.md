@@ -935,6 +935,160 @@ exercises:
   reference_answer: Put both lists together and drop repeated numbers. The stock can then be worked out again. This
     is why an event history is so useful in a distributed system.
   difficulty: 3
+- key: network-partitions-distinguish-1
+  concept: network-partitions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop runs on two servers. Server South goes silent for an hour. In one story the network between them
+    broke, in the other South crashed. Which lines fit which story?
+  groups:
+    Network broke:
+    - South sells lamps during the hour
+    - Afterwards two sets of sales must be merged
+    South crashed:
+    - South's stock stays as it was all hour
+    - South must start again before it serves
+  replies:
+  - piece: South sells lamps during the hour
+    note: Only a running server can sell.
+  - piece: Afterwards two sets of sales must be merged
+    note: Both servers went on and changed data.
+  - piece: South's stock stays as it was all hour
+    note: A crashed server changes nothing.
+  - piece: South must start again before it serves
+    note: A server that was only cut off never stopped.
+  reference_answer: Both look the same from outside. The difference is that a cut off server goes on working and
+    changing data.
+  difficulty: 3
+- key: network-partitions-transfer-1
+  concept: network-partitions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Five servers, A to E, keep data by majority. After a fault at a switch, A reaches only B. B, C, D and
+    E all reach each other.
+  text: 'Counting itself, A reaches {{2}} servers.
+
+    B reaches {{5}} servers.
+
+    C, D and E together with B are {{a majority}}.
+
+    A alone with B is {{a minority}}.'
+  decoys:
+  - '3'
+  - '4'
+  - a tie
+  replies:
+  - piece: '3'
+    gap: 1
+    note: A has one link, to B.
+  - piece: '4'
+    gap: 2
+    note: B still has its link to A.
+  - piece: a tie
+    note: Five cannot split into equal halves.
+  reference_answer: A partial break leaves B with links to everybody, while A with B is only a pair. The others
+    are a majority without A.
+  difficulty: 3
+- key: availability-or-consistency-distinguish-1
+  concept: availability-or-consistency
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A database has copies on five nodes, and the network splits them into 3 and 2. All nodes run, and clients
+    reach both sides. Which behaviour is available in the sense of CAP, but not consistent?
+  options:
+  - text: The side of 3 answers, and the side of 2 refuses
+    note: Two working nodes refuse, so it is not available. Its answers stay correct.
+  - text: Every node refuses until the network is whole
+    note: No node gives an answer, so this is not available.
+  - text: Every node answers, and some answers are old
+    correct: true
+  reference_answer: Available means that every working node answers each request. The smaller side cannot know the
+    newest writes, so its answers may be old.
+  difficulty: 3
+- key: availability-or-consistency-transfer-1
+  concept: availability-or-consistency
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A door lock in a cellar is cut off from the front desk. It holds an old list of valid cards. An hour ago
+    the desk cancelled card 7, a lost one. The lock has not heard of this.
+  text: 'If the lock goes by its old list, card 7 {{opens}} the door. It chose {{availability}}.
+
+    If it opens for no card until the line is back, the owner of a valid card {{stays out}}. It chose {{consistency}}.'
+  decoys:
+  - does not open
+  - durability
+  - gets in
+  replies:
+  - piece: does not open
+    gap: 1
+    note: On the old list, card 7 is still valid.
+  - piece: durability
+    note: Durability is about keeping confirmed writes.
+  - piece: gets in
+    gap: 3
+    note: A lock that opens for no card shuts out valid cards too.
+  reference_answer: While the line is down, the lock cannot both serve everybody and follow the newest list.
+  difficulty: 3
+- key: coordination-by-operation-distinguish-1
+  concept: coordination-by-operation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Two regions cannot reach each other. A club has two rules: at most 100 members, now 99, and
+    at least 2 admins, now exactly 2. For which operations may each region simply go on?'
+  groups:
+    Safe in both regions:
+    - A member leaves the club
+    - A member is made an admin
+    Must coordinate:
+    - A new member joins
+    - An admin gives up the role
+  replies:
+  - piece: A member leaves the club
+    note: Fewer members never break the upper limit.
+  - piece: A member is made an admin
+    note: More admins never break the lower limit.
+  - piece: A new member joins
+    note: Each region sees one free place, and both may fill it.
+  - piece: An admin gives up the role
+    note: Only 2 admins exist, so the rule breaks at once.
+  reference_answer: The same kind of operation can be safe or unsafe. What counts is whether two regions together
+    can break a rule.
+  difficulty: 3
+- key: coordination-by-operation-transfer-1
+  concept: coordination-by-operation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Regions share a stock in advance, so that each can sell without asking, even during a break. No lamp may
+    be sold twice, and every lamp should belong to a region. For 12 lamps and 3 regions, fix the wrong line.
+  code: true
+  lines:
+  - 'def shares(stock, regions):'
+  - '    part = stock'
+  - '    return [part] * regions'
+  wrong: 1
+  fix: '    part = stock // regions'
+  decoys:
+  - '    part = stock // regions + 1'
+  - '    part = stock - regions'
+  replies:
+  - piece: '    part = stock // regions + 1'
+    note: Three shares of 5 are 15 lamps, but only 12 exist.
+  - piece: '    part = stock - regions'
+    note: Three shares of 9 are 27 lamps, far more than exist.
+  reference_answer: Each region gets its own part, 12 // 3 = 4. Together that is 12, so no sale needs a call.
+  difficulty: 3
 ---
 
 ## Two shops and a dead telephone line {#network-partitions}

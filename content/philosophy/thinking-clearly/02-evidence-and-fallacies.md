@@ -252,6 +252,107 @@ exercises:
   - weather
   reference_answer: This is an ad hominem. Somebody can act badly and still be right.
   difficulty: 2
+- key: induction-distinguish-1
+  concept: induction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: '"200 riders at six stations mostly want later trains, so most riders do." New facts can weaken a good
+    bet. Which of these do?'
+  groups:
+    Weakens it:
+    - All six stations serve night workers
+    - Only riders on late trains were asked
+    Does not:
+    - A survey on every line agrees
+    - The people asking wore blue coats
+  replies:
+  - piece: All six stations serve night workers
+    note: The riders asked are not like riders in general.
+  - piece: Only riders on late trains were asked
+    note: Those people are the most likely to want late trains.
+  - piece: A survey on every line agrees
+    note: More and wider evidence makes the bet better.
+  - piece: The people asking wore blue coats
+    note: The colour of a coat has no bearing on the sample.
+  reference_answer: A new fact can sink an inductive argument even though the old premise stays true.
+  difficulty: 3
+- key: induction-transfer-1
+  concept: induction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Name the form of each new piece of reasoning.
+  text: '"Pigs digest much as we do, so this sugar probably acts alike in us" is from {{analogy}}. "The lock is
+    cut and the bike is gone, so it was likely stolen" is inference to the best {{explanation}}. "Eggs sampled from
+    all farms were mostly fresh, so most eggs are" is a {{generalisation}}.'
+  decoys:
+  - deduction
+  - guess
+  - definition
+  replies:
+  - piece: deduction
+    note: None of these claims that the conclusion must be true.
+  - piece: guess
+    note: 'The form is called inference to the best explanation: it weighs what accounts for the facts.'
+  - piece: definition
+    note: No word is being defined. Evidence is being used.
+  reference_answer: Likeness, best account of the facts, and sample to whole are three inductive forms.
+  difficulty: 3
+- key: fallacies-distinguish-1
+  concept: fallacies
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Some moves look like fallacies but are reasonable. Sort these.
+  groups:
+    Fallacy:
+    - One late essay, and you will end up homeless
+    - A famous singer says this cures flu, so it does
+    Reasonable:
+    - The contract adds a fee monthly, so debt will grow
+    - My dentist sees decay, so I likely need a filling
+  replies:
+  - piece: One late essay, and you will end up homeless
+    note: 'A slippery slope: no step in between is supported.'
+  - piece: A famous singer says this cures flu, so it does
+    note: Fame in music is no expertise in medicine.
+  - piece: The contract adds a fee monthly, so debt will grow
+    note: Each step of this slope is supported.
+  - piece: My dentist sees decay, so I likely need a filling
+    note: Relying on a genuine expert in their field is reasonable.
+  reference_answer: Whether a move is a fallacy depends on whether it really supports the conclusion here.
+  difficulty: 3
+- key: fallacies-transfer-1
+  concept: fallacies
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: Which fallacy is each new case?
+  groups:
+    Equivocation:
+    - A sign says "fine for parking", so parking is fine
+    - A feather is light, and light is not dark, so no feather is dark
+    Begging the question:
+    - 'The app is honest: it says so, and honest apps do not lie'
+    Appeal to popularity:
+    - Millions follow this diet, so it works
+  replies:
+  - piece: A sign says "fine for parking", so parking is fine
+    note: '"Fine" shifts from a penalty to all right.'
+  - piece: A feather is light, and light is not dark, so no feather is dark
+    note: '"Light" shifts from weight to colour.'
+  - piece: 'The app is honest: it says so, and honest apps do not lie'
+    note: Trusting what it says already assumes that it is honest.
+  - piece: Millions follow this diet, so it works
+    note: Numbers of followers are not evidence that it works.
+  reference_answer: 'Say what goes wrong: a word changes meaning, the conclusion is assumed, or a head count replaces
+    evidence.'
+  difficulty: 3
 ---
 
 ## Probably, not certainly {#induction}

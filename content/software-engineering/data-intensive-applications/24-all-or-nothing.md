@@ -771,6 +771,131 @@ exercises:
   reference_answer: How durable a commit is depends on what the leader waits for. If it waits for a follower too,
     the loss of one machine is covered, and each commit takes longer.
   difficulty: 4
+- key: atomic-transactions-distinguish-1
+  concept: atomic-transactions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A script runs two UPDATE statements without BEGIN, on a database that commits each statement by itself. The
+    first changes 1,000 rows. The second touches 1,000 rows, and at row 600 it breaks a rule. What is left?
+  options:
+  - text: All of the first update, none of the second
+    correct: true
+  - text: All of the first, and 599 rows of the second
+    note: One statement is itself all or nothing.
+  - text: Neither update, since the script has failed
+    note: The first one was committed as soon as it ended.
+  reference_answer: Each statement is atomic on its own. Only a transaction around both would undo the first one too.
+  difficulty: 3
+- key: atomic-transactions-transfer-1
+  concept: atomic-transactions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A job imports 1,000 rows, with one transaction for every 100 rows in order. Row 537 is broken. The job rolls
+    back that transaction and stops. How many rows are in the table afterwards?
+  answer: 500
+  tolerance: 0
+  unit: rows
+  reference_answer: Five transactions of 100 rows had committed. The sixth, rows 501 to 600, is undone as a whole.
+  difficulty: 3
+- key: acid-properties-distinguish-1
+  concept: acid-properties
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The word consistency has two common meanings. Which lines are about the C in ACID, and which about copies that
+    agree?
+  groups:
+    The C in ACID:
+    - A balance may never go below 0
+    - Each order names a customer that exists
+    Copies agreeing:
+    - A follower still shows yesterday's price
+    - Two copies hold version 8, one holds version 7
+  replies:
+  - piece: A balance may never go below 0
+    note: A rule about the data itself. One machine is enough to break it.
+  - piece: Each order names a customer that exists
+    note: A rule between two tables, not between two copies.
+  - piece: A follower still shows yesterday's price
+    note: No rule is broken. One copy is behind.
+  - piece: Two copies hold version 8, one holds version 7
+    note: This is about copies of the same record.
+  reference_answer: The C in ACID is about rules that the data must keep, even on one machine. In talk about replication
+    it means that copies show the same.
+  difficulty: 3
+- key: acid-properties-transfer-1
+  concept: acid-properties
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'A cinema table says how many seats are free. Booking takes 1 off. One seat is left and two bookings arrive:
+    the first must pass and the second must be refused. Find the line and fix it.'
+  code: true
+  lines:
+  - CREATE TABLE shows (
+  - '  id INTEGER PRIMARY KEY,'
+  - '  free INTEGER'
+  - );
+  wrong: 2
+  fix: '  free INTEGER CHECK (free >= 0)'
+  decoys:
+  - '  free INTEGER CHECK (free > 0)'
+  - '  free INTEGER CHECK (free <= 200)'
+  replies:
+  - piece: '  free INTEGER CHECK (free > 0)'
+    note: Selling the last seat would leave 0, so the first booking is refused.
+  - piece: '  free INTEGER CHECK (free <= 200)'
+    note: Going from 0 to -1 is still allowed, so both bookings pass.
+  reference_answer: The database keeps only rules that are declared. With `>= 0`, the last seat can be sold and nothing
+    beyond it.
+  difficulty: 3
+- key: transaction-durability-distinguish-1
+  concept: transaction-durability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A single database flushes its log to disk before it answers "committed", and the disk reports honestly. Which
+    events does this alone protect a committed change from?
+  groups:
+    Protected:
+    - The power fails
+    - The database program is killed
+    Not protected:
+    - The disk is crushed
+    - Someone commits a wrong DELETE
+  replies:
+  - piece: The power fails
+    note: The log is on disk and is read at the restart.
+  - piece: The database program is killed
+    note: What was flushed does not depend on the program.
+  - piece: The disk is crushed
+    note: The log was only there.
+  - piece: Someone commits a wrong DELETE
+    note: The deletion is made durable as faithfully as any change.
+  reference_answer: Durability covers a crash and a restart. A lost disk needs another copy, and a committed mistake needs
+    an older one.
+  difficulty: 3
+- key: transaction-durability-transfer-1
+  concept: transaction-durability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A factory database records sensor events, each in its own transaction. A flush of the log takes 5 ms, and flushes
+    run one after another. With group commit, one flush can carry up to 40 waiting commits. How many commits per second
+    are possible at most?
+  answer: 8000
+  tolerance: 0
+  unit: commits per second
+  reference_answer: '1,000 ÷ 5 = 200 flushes per second, each with up to 40 commits: 8,000.'
+  difficulty: 3
 ---
 
 ## The clerk who was called away {#atomic-transactions}

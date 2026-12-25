@@ -133,6 +133,65 @@ exercises:
   - pizza = pizza & HAM
   reference_answer: The mask for "all but olives" is ~OLIVES. With & OLIVES, only the olives would stay.
   difficulty: 2
+- key: bit-masks-distinguish-1
+  concept: bit-masks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Some lines can safely run twice. Does running each line twice leave `x` as running it once would?
+  code: true
+  groups:
+    Same as once:
+    - x = x | 4
+    - x = x & ~4
+    Differs from once:
+    - x = x ^ 4
+    - x = x + 4
+  replies:
+  - piece: x = x | 4
+    note: The bit is already on the second time, and OR leaves it on.
+  - piece: x = x & ~4
+    note: The bit is already off the second time, and it stays off.
+  - piece: x = x ^ 4
+    note: XOR turns the bit over. The second run turns it back.
+  - piece: x = x + 4
+    note: '`+` knows nothing about bits being set already. The second run adds another 4.'
+  reference_answer: OR switches a bit on and AND with `~` switches it off, and both stay that way. XOR turns the
+    bit back on the second run, and `+` adds again.
+  difficulty: 3
+- key: bit-masks-transfer-1
+  concept: bit-masks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A file system stores permissions as bits: read is 4, write is 2, run is 1. The file starts as read only.
+    Fill the gaps to check whether it may be run, then switch write on, then switch read off. The program should
+    print `False`, then `6`, then `2`.'
+  code: true
+  text: |-
+    READ, WRITE, RUN = 4, 2, 1
+    mode = READ
+    print(mode & {{RUN}} != 0)
+    mode = mode | {{WRITE}}
+    print(mode)
+    mode = mode & {{~READ}}
+    print(mode)
+  decoys:
+  - READ
+  - ~WRITE
+  - -READ
+  replies:
+  - piece: READ
+    note: This is the mask of the read bit. Here you need to ask about running, or to switch writing on.
+  - piece: ~WRITE
+    note: A turned-round mask holds every bit but one. It does not pick out the write bit.
+  - piece: -READ
+    note: A minus sign is not the same as `~`. `-4` still has the read bit set.
+  reference_answer: AND with the mask tests a bit, OR switches it on, and AND with the turned-round mask switches
+    it off.
+  difficulty: 3
 ---
 
 ## One hole in a card {#bit-masks}

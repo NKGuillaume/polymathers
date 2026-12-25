@@ -217,6 +217,93 @@ exercises:
   - 'def greeting(): hour = random_hour()'
   reference_answer: Pass in what the function needs. The caller reads the clock, and the test picks any hour.
   difficulty: 2
+- key: refactoring-distinguish-1
+  concept: refactoring
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is the rewrite a refactoring, with the same result for every allowed input?
+  groups:
+    Same behaviour:
+    - 'list `x`: `len(x) == 0` to `not x`'
+    - 'ints: `a > b` to `b < a`'
+    Changed behaviour:
+    - 'text `s`: `split(" ")` to `split()`'
+    - 'float `x`: `round(x)` to `int(x)`'
+  replies:
+  - piece: 'list `x`: `len(x) == 0` to `not x`'
+    note: An empty list is the only list that counts as false.
+  - piece: 'ints: `a > b` to `b < a`'
+    note: The same question asked from the other side.
+  - piece: 'text `s`: `split(" ")` to `split()`'
+    note: With two spaces in a row, the old one gives an empty string and the new one does not.
+  - piece: 'float `x`: `round(x)` to `int(x)`'
+    note: '`int` cuts off the decimals, so 2.7 gives 2 and not 3.'
+  reference_answer: Looking tidier proves nothing. The results must match for every input you promise to accept.
+  difficulty: 3
+- key: refactoring-transfer-1
+  concept: refactoring
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: An old payroll routine has no tests and needs a new structure. Put a safe plan in order.
+  items:
+  - Record in tests what it does now
+  - Write the new version beside the old one
+  - Move the callers over, one at a time
+  - Delete the old version
+  decoys:
+  - Correct its odd results while moving them
+  replies:
+  - piece: Correct its odd results while moving them
+    note: A change of behaviour is a separate job. Mixed in, a failed test tells you nothing.
+  reference_answer: The tests hold the behaviour still, and the old version stays until nothing uses it.
+  difficulty: 3
+- key: testing-as-feedback-distinguish-1
+  concept: testing-as-feedback
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: 'The code is `def adult(age): return age >= 18`, and its tests are `assert adult(30)` and `assert not
+    adult(5)`. They run every line. You try four wrong versions of the return value: `age >= 17`, `age > 18`, `age
+    <= 18` and `True`. How many of the four do the tests catch?'
+  answer: 2
+  tolerance: 0
+  reference_answer: Only `age <= 18` and `True` fail a test. The other two pass, because nothing checks near 18.
+    Running a line is not the same as checking it.
+  difficulty: 3
+- key: testing-as-feedback-transfer-1
+  concept: testing-as-feedback
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A raffle function is hard to test. Change it so that a test can decide the winner, while real draws stay
+    random.
+  code: true
+  text: |-
+    import random
+
+    def draw(names, {{choose=random.choice}}):
+        return {{choose(names)}}
+
+    assert draw(["Ana", "Bo"], lambda n: n[-1]) == "Bo"
+  decoys:
+  - seed=1
+  - random.choice(names)
+  - names[-1]
+  replies:
+  - piece: seed=1
+    note: A seed adds a number to the call, but the test still cannot name the winner.
+  - piece: random.choice(names)
+    note: The chooser passed in is ignored, so the winner stays random.
+  - piece: names[-1]
+    note: The test passes, but the last name wins every real draw.
+  reference_answer: The randomness is now passed in, like the hour in a greeting. The default keeps normal use unchanged.
+  difficulty: 3
 ---
 
 ## A garden, not a building {#refactoring}

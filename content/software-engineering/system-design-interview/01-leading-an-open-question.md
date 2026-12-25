@@ -221,6 +221,123 @@ exercises:
     - A mobile app
   reference_answer: Two use cases done properly are enough. Say aloud what you leave out.
   difficulty: 2
+- key: design-interview-steps-distinguish-1
+  concept: design-interview-steps
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Step 2 sketches the main parts and how they connect. Step 3 details the parts that matter most. You design
+    a food order app. Which step is each note from?
+  groups:
+    High-level design:
+    - Boxes for the app, server and database
+    - An arrow from the app to the server
+    - A box for the outside payment service
+    Core components:
+    - The columns of the orders table
+    - What the place-order call sends back
+    - How an order number is made
+  replies:
+  - piece: Boxes for the app, server and database
+    note: These are the main parts.
+  - piece: An arrow from the app to the server
+    note: This is a link between parts.
+  - piece: A box for the outside payment service
+    note: It is one more main part. Its details come later.
+  - piece: The columns of the orders table
+    note: This is detail inside the database.
+  - piece: What the place-order call sends back
+    note: This is detail of the API.
+  - piece: How an order number is made
+    note: This is how one key is made.
+  reference_answer: 'A sketch shows which parts exist. The core components say what is inside them: tables, API calls
+    and keys.'
+  difficulty: 3
+- key: design-interview-steps-transfer-1
+  concept: design-interview-steps
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A club asks you to organise a charity run. Treat it like a design interview, and put your notes in the order
+    of the four steps.
+  items:
+  - Ask how many runners come, and what they need
+  - 'Sketch the route: start, water and finish'
+  - Write out the sign-up form and timing list
+  - Find where runners will queue, and widen it
+  replies:
+  - piece: 'Sketch the route: start, water and finish'
+    before: Ask how many runners come, and what they need
+    note: A route cannot be chosen before you know how many run and what they need.
+  - piece: Write out the sign-up form and timing list
+    before: 'Sketch the route: start, water and finish'
+    note: The details belong to parts that the sketch has not shown yet.
+  - piece: Find where runners will queue, and widen it
+    before: Write out the sign-up form and timing list
+    note: You look for the bottleneck when there is a whole plan to look at.
+  reference_answer: Needs first, then the whole route, then the details, and last the place that will jam.
+  difficulty: 3
+- key: scoping-questions-distinguish-1
+  concept: scoping-questions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You design a chat app. Is each question about use cases, load or quality?
+  groups:
+    Use cases:
+    - Can a sent message be edited?
+    - Are voice calls part of it?
+    Load:
+    - How many messages a second at the peak?
+    - How many reads for each message written?
+    Quality:
+    - Must a message arrive within a second?
+    - May chat stop for an hour a month?
+  replies:
+  - piece: Can a sent message be edited?
+    note: It asks what a user can do.
+  - piece: Are voice calls part of it?
+    note: It asks what is in scope.
+  - piece: How many messages a second at the peak?
+    note: It counts requests.
+  - piece: How many reads for each message written?
+    note: It counts reads against writes.
+  - piece: Must a message arrive within a second?
+    note: It asks how fast.
+  - piece: May chat stop for an hour a month?
+    note: It asks how available.
+  reference_answer: Use cases say what must work, load says how much of it there is, and quality says how well it
+    must work.
+  difficulty: 3
+- key: scoping-questions-transfer-1
+  concept: scoping-questions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Friends ask for a site to share the photos of their wedding. Find the question that would change nothing
+    in the system, and replace it with one that would.
+  lines:
+  - How many guests will upload photos?
+  - Must guests sign in to see the photos?
+  - Which font do you like for the title?
+  - May a new photo take a minute to appear?
+  wrong: 2
+  fix: How long must the photos be kept?
+  decoys:
+  - What colour should the upload button be?
+  - Do you prefer round or square corners?
+  replies:
+  - piece: What colour should the upload button be?
+    note: Any colour gives the same system.
+  - piece: Do you prefer round or square corners?
+    note: This changes the look only.
+  reference_answer: How long the photos are kept decides how much storage is needed and whether old data must be removed.
+    A font changes only the look.
+  difficulty: 3
 ---
 
 ## Four steps, and you lead {#design-interview-steps}

@@ -793,6 +793,149 @@ exercises:
     it. A classic paper of 1995 builds a register out of majorities in this way. The price is a second round of messages
     for such a read.
   difficulty: 5
+- key: write-conflicts-distinguish-1
+  concept: write-conflicts
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: North and South both accept writes and send them to each other. Which cases are a write conflict, and which
+    are only replication lag?
+  groups:
+    Write conflict:
+    - Each region renames the same file while the line is down
+    - Each region sells seat 7 before it hears from the other
+    Only lag:
+    - South does not yet show a file that North just added
+    - South shows North's old price for 2 seconds
+  replies:
+  - piece: Each region renames the same file while the line is down
+    note: Neither write knew of the other. Waiting settles nothing.
+  - piece: Each region sells seat 7 before it hears from the other
+    note: Two writes of one thing, made without knowing of each other.
+  - piece: South does not yet show a file that North just added
+    note: There is one write. It is still on its way.
+  - piece: South shows North's old price for 2 seconds
+    note: Only North wrote. South catches up by itself.
+  reference_answer: A conflict needs two writes that did not know of each other. A copy that is just behind becomes right
+    by waiting.
+  difficulty: 3
+- key: write-conflicts-transfer-1
+  concept: write-conflicts
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A store room shows 40 boxes on two tablets, which then go offline. On A, 12 boxes arrive and 5 leave. Later,
+    on B, 8 leave and 2 arrive. Each tablet saves its new total. On reconnecting, the later total wins. By how many boxes
+    is the count wrong?
+  answer: 7
+  tolerance: 0
+  unit: boxes
+  reference_answer: A saves 47 and B saves 34. All changes together give 40 + 12 - 5 - 8 + 2 = 41, so 34 is 7 boxes short.
+  difficulty: 3
+- key: version-vectors-distinguish-1
+  concept: version-vectors
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The vectors are [North, South]. North saves a price of 20 with [1, 0], at 10:09 by its clock, which runs fast.
+    South receives it and saves 25 with [1, 1], at 10:02 by its clock.
+  text: The vectors show that {{25}} is the newer price. A rule that keeps the later clock time keeps {{20}}. By their
+    vectors, the two values are {{not in conflict}}.
+  decoys:
+  - in conflict
+  - '45'
+  replies:
+  - piece: '20'
+    gap: 1
+    note: '[1, 1] contains everything that [1, 0] does, and one change more.'
+  - piece: '25'
+    gap: 2
+    note: 10:02 is earlier than 10:09.
+  - piece: in conflict
+    gap: 3
+    note: '[1, 1] is at least as high as [1, 0] in both places.'
+  reference_answer: A version vector says who had seen what. A clock time says only what some clock showed.
+  difficulty: 3
+- key: version-vectors-transfer-1
+  concept: version-vectors
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'A notes app syncs a phone, a laptop and a tablet. The vectors are [phone, laptop, tablet]. The server holds
+    five versions of a note: [1,0,0], [2,0,0], [2,1,0], [0,0,1] and [1,0,1]. A version may be deleted if another contains
+    all its changes. Which must stay?'
+  options:
+  - text: '[2,1,0] and [1,0,1]'
+    correct: true
+  - text: Only [2,1,0]
+    note: It has not seen the tablet change that [1,0,1] holds.
+  - text: '[2,1,0], [1,0,1] and [0,0,1]'
+    note: '[1,0,1] is at least as high as [0,0,1] in every place.'
+  reference_answer: '[2,1,0] covers [1,0,0] and [2,0,0], and [1,0,1] covers [0,0,1]. Of the two that remain, each has
+    a change that the other lacks.'
+  difficulty: 3
+- key: quorum-reads-and-writes-distinguish-1
+  concept: quorum-reads-and-writes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: No write is under way, and there are no stand-ins. n is the number of copies, w the confirmations for a write
+    and r the copies that a read asks. In which settings does every read meet the latest complete write?
+  groups:
+    Always:
+    - n = 3, w = 2, r = 2
+    - n = 5, w = 4, r = 2
+    - n = 5, w = 3, r = 3
+    Not always:
+    - n = 5, w = 2, r = 3
+    - n = 4, w = 2, r = 2
+    - n = 7, w = 4, r = 3
+  replies:
+  - piece: n = 3, w = 2, r = 2
+    note: 2 + 2 is more than 3.
+  - piece: n = 5, w = 4, r = 2
+    note: 4 + 2 is more than 5.
+  - piece: n = 5, w = 3, r = 3
+    note: 3 + 3 is more than 5.
+  - piece: n = 5, w = 2, r = 3
+    note: 2 + 3 is only 5. The read can ask exactly the other three.
+  - piece: n = 4, w = 2, r = 2
+    note: 2 + 2 is only 4. The two groups can be apart.
+  - piece: n = 7, w = 4, r = 3
+    note: 4 + 3 is only 7.
+  reference_answer: What counts is w + r > n. Neither many copies nor a large w is enough by itself.
+  difficulty: 3
+- key: quorum-reads-and-writes-transfer-1
+  concept: quorum-reads-and-writes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A store keeps 6 copies of each record, 2 in each of 3 buildings. A write needs 4 confirmations and a read needs
+    3 answers. There are no stand-ins.
+  text: With one building dark, {{4}} copies are left and writes {{go on}}. If one more copy then fails, reads work and
+    writes {{stop}}. With two buildings dark, reads {{fail as well}}.
+  decoys:
+  - '5'
+  - '3'
+  - still work
+  replies:
+  - piece: '5'
+    gap: 1
+    note: A building holds 2 of the 6 copies.
+  - piece: '3'
+    gap: 1
+    note: Only one building, with 2 copies, is dark.
+  - piece: still work
+    gap: 4
+    note: 2 copies are left, and a read needs 3.
+  reference_answer: Count the copies that are left and compare with 4 and with 3.
+  difficulty: 3
 ---
 
 ## Two branches, one card {#write-conflicts}

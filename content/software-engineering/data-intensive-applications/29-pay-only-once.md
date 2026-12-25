@@ -810,6 +810,156 @@ exercises:
   reference_answer: The outbox makes sure that no message is lost, and the key makes sure that no repeat has an effect.
     Together they give one charge for each order.
   difficulty: 3
+- key: ambiguous-retries-distinguish-1
+  concept: ambiguous-retries
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The stock is 10. Program P sends "set the stock to 9" and the answer is lost. Then another sale takes 2 lamps
+    off. After that, P sends the same request again.
+  text: Before the retry the stock is {{7}}. After the retry it is {{9}}. The other sale is {{undone}}.
+  decoys:
+  - '8'
+  - '6'
+  - kept
+  replies:
+  - piece: '8'
+    gap: 1
+    note: The first request took effect (9), and the sale took 2 more.
+  - piece: '6'
+    gap: 2
+    note: The request sets a number. It does not subtract.
+  - piece: kept
+    gap: 3
+    note: The count no longer shows the 2 lamps that were sold.
+  reference_answer: Idempotent means that repeating changes nothing more when nothing happens in between. It does not
+    protect what others did meanwhile.
+  difficulty: 3
+- key: ambiguous-retries-transfer-1
+  concept: ambiguous-retries
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A program must close a garage door, which is open. The command arrives, but the answer is lost, so it is sent
+    again. With this code the door ends up open. Find the line and fix it.
+  code: true
+  lines:
+  - 'for attempt in range(3):'
+  - '    reply = send(''toggle'')'
+  - '    if reply == ''ok'':'
+  - '        break'
+  wrong: 1
+  fix: '    reply = send(''close'')'
+  decoys:
+  - '    reply = send(''open'')'
+  - '    reply = send(''stop'')'
+  replies:
+  - piece: '    reply = send(''open'')'
+    note: The door stays open however often this is sent.
+  - piece: '    reply = send(''stop'')'
+    note: The door is standing still already, so it stays open.
+  reference_answer: Name the state that you want, not a change from the present one. Then a repeat does no harm.
+  difficulty: 3
+- key: deduplication-keys-distinguish-1
+  concept: deduplication-keys
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A request key recognises the same request again. A version check recognises that a request worked from old
+    data. Case 1: "add 5 points" is sent again after a timeout. Case 2: two editors opened a page at version 7, and both
+    save.'
+  text: In case 1, the two requests carry {{the same key}}, and the {{key check}} stops the second. In case 2, the saves
+    carry {{two different keys}}, and the {{version check}} stops the second.
+  decoys:
+  - no key at all
+  replies:
+  - piece: two different keys
+    gap: 1
+    note: A retry is the same intention, so it keeps its key.
+  - piece: the same key
+    gap: 3
+    note: Each editor's save is a request of its own.
+  - piece: key check
+    gap: 4
+    note: The keys differ, so the server takes both as new.
+  reference_answer: A key stops a repeat of one intention. Two different intentions need a check of what each was based
+    on.
+  difficulty: 3
+- key: deduplication-keys-transfer-1
+  concept: deduplication-keys
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A worker may get the same message twice. `SEEN` is `INSERT OR IGNORE INTO seen VALUES (?)` into a unique column.
+    `add` adds points to an account in the same database. The points must be added once. Find the line and fix it.
+  code: true
+  lines:
+  - 'def handle(db, msg, points):'
+  - '    with db:'
+  - '        new = db.execute(SEEN,'
+  - '              [msg]).rowcount'
+  - '        add(db, points)'
+  wrong: 4
+  fix: '        if new: add(db, points)'
+  decoys:
+  - '        if not new: add(db, points)'
+  - '        if msg: add(db, points)'
+  replies:
+  - piece: '        if not new: add(db, points)'
+    note: A new message adds nothing, and only its repeat does.
+  - piece: '        if msg: add(db, points)'
+    note: A repeat has the same `msg`, so it adds again.
+  reference_answer: The insert tells whether the message is new, through the number of rows it added. The effect must
+    depend on that, in the same transaction.
+  difficulty: 3
+- key: end-to-end-deduplication-distinguish-1
+  concept: end-to-end-deduplication
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A web server makes a new key for every request that reaches it, and uses that key for all its calls to the bank.
+    Which of these can still charge Ana twice?
+  options:
+  - text: Ana taps "Pay" twice on the page
+    correct: true
+  - text: The server calls the bank again after a timeout
+    note: Both calls belong to one request and carry its key.
+  - text: The server's HTTP library resends one call
+    note: The call is the same, with the same key.
+  reference_answer: A key protects only the stretch that it travels. One made at the server cannot join two requests from
+    the browser.
+  difficulty: 3
+- key: end-to-end-deduplication-transfer-1
+  concept: end-to-end-deduplication
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A booking form makes one key for each booking. The booking then passes through a queue to a partner hotel, and
+    a worker may try several times. Find the line that allows double bookings, and fix it.
+  lines:
+  - The form makes a key for the booking.
+  - The site puts booking and key in a queue.
+  - A worker sends it with a new ID per try.
+  - The partner books each ID only once.
+  wrong: 2
+  fix: A worker sends it with the form's key.
+  decoys:
+  - A worker sends it with the worker's ID.
+  - A worker sends it with the time of sending.
+  replies:
+  - piece: A worker sends it with the worker's ID.
+    note: All of a worker's bookings share one ID, so the partner books only the first.
+  - piece: A worker sends it with the time of sending.
+    note: Each try has another time, so each try books again.
+  reference_answer: The key from the form stays the same on every try and differs between bookings. So it has to reach
+    the partner.
+  difficulty: 3
 ---
 
 ## No answer from the bank {#ambiguous-retries}

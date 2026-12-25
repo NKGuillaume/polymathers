@@ -208,6 +208,98 @@ exercises:
     - People would think badly of me
   reference_answer: The ring removes what depends on being seen. What is left are reasons that lie in the act itself.
   difficulty: 2
+- key: might-is-right-distinguish-1
+  concept: might-is-right
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two accounts of where rules about justice come from appear in Books 1 and 2. Keep them apart.
+  text: '{{Thrasymachus}} says that the powerful write laws to serve themselves. {{Glaucon}} sketches a compromise:
+    people agree neither to do nor to suffer wrong, mostly out of fear of being {{wronged}}.'
+  decoys:
+  - Socrates
+  - praised
+  - paid
+  replies:
+  - piece: Socrates
+    note: Socrates argues against both accounts.
+  - piece: praised
+    note: The fear behind the agreement is of suffering wrong with no remedy.
+  - piece: paid
+    note: Pay comes up in the talk about crafts, not in this agreement.
+  reference_answer: For Thrasymachus the rules serve the strong. In Glaucon's sketch they are a bargain among people
+    who can be hurt.
+  difficulty: 3
+- key: might-is-right-transfer-1
+  concept: might-is-right
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: 'Sort each rule by whom it serves: the one who makes it, as Thrasymachus expects, or those ruled, as Socrates
+    says a true craft does.'
+  groups:
+    Serves its maker:
+    - A landlord's rule that keeps deposits
+    - A boss's rule that takes workers' tips
+    Serves the ruled:
+    - A captain's rule that the crew eats first
+    - A coach's rest day to protect players
+  replies:
+  - piece: A landlord's rule that keeps deposits
+    note: The one who writes it gains, and the tenants pay.
+  - piece: A boss's rule that takes workers' tips
+    note: The money moves to the person in power.
+  - piece: A captain's rule that the crew eats first
+    note: The captain waits so that those under them gain.
+  - piece: A coach's rest day to protect players
+    note: The rule is for the good of those it governs.
+  reference_answer: Socrates holds that a ruler, as a ruler, seeks the good of the ruled.
+  difficulty: 3
+- key: ring-of-gyges-distinguish-1
+  concept: ring-of-gyges
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Suppose an experiment finds that most people stay honest when nobody is watching. Does this answer Glaucon's
+    challenge?
+  options:
+  - text: 'No: he asks what reason they would have'
+    correct: true
+  - text: 'Yes: it shows that the ring changes nothing'
+    note: Staying honest may be habit. It does not yet show a reason.
+  - text: 'Yes: it shows that wrongdoers get caught'
+    note: Nobody is watching, so it shows nothing of the kind.
+  - text: 'No: he needs every single person to cheat'
+    note: His question is not about how many people cheat.
+  reference_answer: What people would do and what they have reason to do are different questions.
+  difficulty: 3
+- key: ring-of-gyges-transfer-1
+  concept: ring-of-gyges
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: You can post fake reviews that nobody can ever trace. One step in this reasoning goes too far. Fix it.
+  lines:
+  - Nobody can trace my fake reviews.
+  - So fear of exposure cannot stop me.
+  - So there is no reason at all to stop.
+  - I must ask what the act itself is.
+  wrong: 2
+  fix: So a reason must lie somewhere else.
+  decoys:
+  - So posting fake reviews is just.
+  - So I shall surely be found out.
+  replies:
+  - piece: So posting fake reviews is just.
+    note: Being untraceable does not make an act just.
+  - piece: So I shall surely be found out.
+    note: The case says that nobody can ever trace them.
+  reference_answer: The ring removes reasons that depend on being seen. Whether any others remain is the open question.
+  difficulty: 3
 ---
 
 ## Who writes the rules {#might-is-right}

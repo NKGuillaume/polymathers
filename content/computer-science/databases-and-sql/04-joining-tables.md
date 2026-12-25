@@ -228,6 +228,106 @@ exercises:
   reference_answer: The left join keeps one row for Dev, with NULL in all the order columns. `COUNT(o.id)` skips
     that NULL.
   difficulty: 3
+- key: inner-joins-distinguish-1
+  concept: inner-joins
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: |-
+    `books` has 4 books with the ids 1 to 4. `loans` has 5 rows. Their `book_id` values are 1, 1, 1, 3 and NULL. How many rows does this return?
+
+    ```sql
+    SELECT * FROM books AS b
+    JOIN loans AS l ON l.book_id = b.id;
+    ```
+  answer: 4
+  tolerance: 0
+  unit: rows
+  reference_answer: 'Only matching pairs count: three loans of book 1 and one of book 3. A left join would also
+    keep books 2 and 4, and a join with no condition would give every pair.'
+  difficulty: 3
+- key: inner-joins-transfer-1
+  concept: inner-joins
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A flight has two airports. Fill the gaps so that the query shows `AB1`, then Oslo (where it starts), then
+    Lagos (where it lands).
+  code: true
+  text: |-
+    CREATE TABLE airports (id INTEGER, city TEXT);
+    CREATE TABLE flights
+    (code TEXT, from_id INTEGER, to_id INTEGER);
+    INSERT INTO airports VALUES
+    (1, 'Lagos'), (2, 'Oslo');
+    INSERT INTO flights VALUES ('AB1', 2, 1);
+    SELECT f.code, a.city, b.city
+    FROM flights AS f
+    JOIN airports AS a ON a.id = f.{{from_id}}
+    {{JOIN}} airports AS b ON b.id = f.{{to_id}};
+  decoys:
+  - id
+  - code
+  - WHERE
+  replies:
+  - piece: id
+    note: '`flights` has no `id`. Its links to the airports are `from_id` and `to_id`.'
+  - piece: code
+    note: '`code` is the name of the flight. It is not the number of an airport.'
+  - piece: WHERE
+    note: '`WHERE` cannot bring a second copy of the table into the query.'
+  reference_answer: One table can be joined twice, under two names, once for each foreign key.
+  difficulty: 3
+- key: outer-joins-distinguish-1
+  concept: outer-joins
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: |-
+    There are 4 rooms. Room 1 has bookings for 5, 6 and 1 guests, room 2 has one for 1 guest, and rooms 3 and 4 have none. How many rows does this return?
+
+    ```sql
+    SELECT * FROM rooms AS r
+    LEFT JOIN bookings AS b
+    ON b.room_id = r.id AND b.guests > 3;
+    ```
+  answer: 5
+  tolerance: 0
+  unit: rows
+  reference_answer: 'The condition in `ON` only decides which bookings match. Room 1 has two matches, and rooms
+    2, 3 and 4 stay with NULL: 5 rows. In `WHERE`, only 2 rows would be left.'
+  difficulty: 3
+- key: outer-joins-transfer-1
+  concept: outer-joins
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A gym report should show every class with its sign ups in week 12, also classes with 0. Yoga had sign
+    ups only in week 11, Box never had any, and both are missing. Fix the line.
+  code: true
+  lines:
+  - SELECT c.name, COUNT(s.id)
+  - FROM classes AS c
+  - LEFT JOIN signups AS s ON s.class_id = c.id
+  - WHERE s.week = 12
+  - GROUP BY c.id, c.name;
+  wrong: 3
+  fix: AND s.week = 12
+  decoys:
+  - WHERE s.week = 12 OR s.week IS NULL
+  - WHERE s.week = 12 OR s.week = NULL
+  replies:
+  - piece: WHERE s.week = 12 OR s.week IS NULL
+    note: 'This brings back Box, but not Yoga: Yoga has a sign up row, and its week is 11.'
+  - piece: WHERE s.week = 12 OR s.week = NULL
+    note: '`= NULL` is never true, so nothing changes.'
+  reference_answer: '`WHERE` removes rows after the join. As part of `ON`, the week only decides which sign ups
+    count, and every class stays.'
+  difficulty: 3
 ---
 
 ## Matching two lists {#inner-joins}

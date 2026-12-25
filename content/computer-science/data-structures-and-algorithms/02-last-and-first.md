@@ -251,6 +251,116 @@ exercises:
   - '    print(jobs[0])'
   reference_answer: '`pop` takes the newest job, which makes it a stack. `popleft` takes the oldest.'
   difficulty: 2
+- key: stacks-distinguish-1
+  concept: stacks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'One `deque` can be used from either end. Fill the gaps so that the program prints `3 1 2`: first the
+    newest item, then the oldest.'
+  code: true
+  text: |-
+    from collections import deque
+    items = deque()
+    for n in [1, 2, 3]:
+        items.append(n)
+    newest = items.{{pop}}()
+    oldest = items.{{popleft}}()
+    print(newest, oldest, items.pop())
+  decoys:
+  - append
+  - peek
+  replies:
+  - piece: append
+    note: '`append` adds an item and needs one to add. It takes nothing out.'
+  - piece: peek
+    note: A `deque` has no `peek`. To look without taking, use `items[-1]` or `items[0]`.
+  reference_answer: Taking the newest item is what a stack does, from the same end where items are added. Taking
+    the oldest is what a queue does, from the other end.
+  difficulty: 3
+- key: stacks-transfer-1
+  concept: stacks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A file tool shortens paths: `..` means go back out of the last folder. Fill the gaps so that it prints
+    `music/jazz`.'
+  code: true
+  text: |-
+    stack = []
+    for part in "music/rock/../jazz".split("/"):
+        if part == "..":
+            stack.{{pop}}()
+        else:
+            stack.{{append}}({{part}})
+    print("/".join(stack))
+  decoys:
+  - clear
+  - '".."'
+  - insert
+  replies:
+  - piece: clear
+    note: '`clear` leaves every folder at once, but `..` leaves only one.'
+  - piece: '".."'
+    note: This stores the two dots and not the folder name.
+  - piece: insert
+    note: '`insert` also needs a position. Adding on top of a stack is `append`.'
+  reference_answer: The folder to leave is always the one entered last, so the open folders form a stack.
+  difficulty: 3
+- key: queues-distinguish-1
+  concept: queues
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Which job needs a plain queue, rather than a stack or a heap?
+  options:
+  - text: A repair shop takes the most urgent bike next
+    note: Urgency decides here, not arrival. That is work for a heap.
+  - text: An editor takes back your newest change first
+    note: The newest goes first, which is a stack.
+  - text: A game keeps only its ten highest scores
+    note: The smallest of the ten has to be found again and again, which suits a heap.
+  - text: A chat server passes messages on as they came
+    correct: true
+  reference_answer: A queue serves in order of arrival and nothing else. "Newest first" means a stack, and "most
+    urgent" or "best" means a heap.
+  difficulty: 3
+- key: queues-transfer-1
+  concept: queues
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A processor shares its time. Each program runs for at most 2 units, and if it is not done it joins the
+    back of the queue. The queue starts as A (needs 3 units), B (needs 2), C (needs 5). Put the turns in order.
+    Two pieces are not needed.
+  items:
+  - A runs 2 units, 1 is left
+  - B runs 2 units and is done
+  - C runs 2 units, 3 are left
+  - A runs 1 unit and is done
+  - C runs 2 units, 1 is left
+  - C runs 1 unit and is done
+  decoys:
+  - A runs 3 units and is done
+  - C runs 5 units and is done
+  replies:
+  - piece: A runs 3 units and is done
+    note: A turn is at most 2 units, so A cannot finish in one.
+  - piece: C runs 5 units and is done
+    note: C gets at most 2 units before it has to queue again.
+  - piece: A runs 1 unit and is done
+    before: C runs 2 units, 3 are left
+    note: A went to the back of the queue, behind C, which was already waiting.
+  - piece: A runs 1 unit and is done
+    before: B runs 2 units and is done
+    note: B was waiting before A joined the queue again.
+  reference_answer: Always take the program at the front. An unfinished one goes behind everybody who is already
+    waiting.
+  difficulty: 3
 ---
 
 ## A pile of plates {#stacks}

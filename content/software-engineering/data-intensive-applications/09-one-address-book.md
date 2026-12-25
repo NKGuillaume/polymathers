@@ -680,6 +680,179 @@ exercises:
   reference_answer: An anomaly comes from repeating a fact, not from using tables or documents. One document for each
     customer with the orders inside would also store the city once.
   difficulty: 3
+- key: normalisation-distinguish-1
+  concept: normalisation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Equal values are not always one fact stored twice. Each teacher here has one room. Sort the cases.
+  groups:
+    One fact twice:
+    - A teacher's room, written in each of their lessons
+    - A supplier's phone, in each of its product rows
+    - A customer's birthday, in each of their orders
+    Separate facts:
+    - The price paid on an order, equal to today's price
+    - Two pupils born on the same day
+    - Where a parcel was sent, equal to the home address
+  replies:
+  - piece: A teacher's room, written in each of their lessons
+    note: The room depends on the teacher.
+  - piece: A supplier's phone, in each of its product rows
+    note: The phone depends on the supplier.
+  - piece: A customer's birthday, in each of their orders
+    note: The birthday depends on the customer.
+  - piece: The price paid on an order, equal to today's price
+    note: What was paid then and what it costs now differ in meaning.
+  - piece: Two pupils born on the same day
+    note: Each birthday belongs to another pupil.
+  - piece: Where a parcel was sent, equal to the home address
+    note: A later move does not change where the parcel went.
+  reference_answer: A fact is repeated when one change in the world would have to be written in several places. Equal
+    values about different things are not.
+  difficulty: 3
+- key: normalisation-transfer-1
+  concept: normalisation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: An airline keeps one wide row per booking. Here a flight means one departure on one day. To which table does
+    each column belong?
+  groups:
+    flights:
+    - Departure time
+    - Destination
+    passengers:
+    - Date of birth
+    - Passport number
+    bookings:
+    - Seat number
+    - Meal for this flight
+  replies:
+  - piece: Departure time
+    note: It is the same for everybody on the flight.
+  - piece: Destination
+    note: It depends on the flight.
+  - piece: Date of birth
+    note: It stays the same on every flight.
+  - piece: Passport number
+    note: It belongs to the person.
+  - piece: Seat number
+    note: A passenger has a seat on one flight.
+  - piece: Meal for this flight
+    note: It is chosen for this passenger on this flight.
+  reference_answer: 'Ask what each column depends on: the flight alone, the passenger alone, or this passenger on this
+    flight.'
+  difficulty: 3
+- key: update-anomalies-distinguish-1
+  concept: update-anomalies
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of these are update anomalies, and which are other problems?
+  groups:
+    Update anomaly:
+    - A supplier's new address reached 3 of its 8 rows
+    - After a new number, one member's loans show two phones
+    - Two exam rows give room R4 different seat counts
+    Another problem:
+    - A clerk mistypes the address in its only row
+    - A report shows yesterday's address until tonight
+    - Last week's backup holds the old prices
+  replies:
+  - piece: A supplier's new address reached 3 of its 8 rows
+    note: Some copies changed and others did not.
+  - piece: After a new number, one member's loans show two phones
+    note: One fact now has two values.
+  - piece: Two exam rows give room R4 different seat counts
+    note: The copies of one fact disagree.
+  - piece: A clerk mistypes the address in its only row
+    note: It is wrong, but there is only one value.
+  - piece: A report shows yesterday's address until tonight
+    note: A copy that will be rebuilt is only behind.
+  - piece: Last week's backup holds the old prices
+    note: A backup keeps an older state on purpose.
+  reference_answer: An update anomaly is a change that reached only some copies, so the data now contradicts itself.
+  difficulty: 3
+- key: update-anomalies-transfer-1
+  concept: update-anomalies
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Six programs each keep the address of the payment service in a settings file of their own. It changed twice,
+    and each time one program was missed. What removes the cause?
+  options:
+  - text: All six programs read it from one shared setting
+    correct: true
+  - text: A list of the six files is ticked after each change
+    note: There are still six copies, and a list can be forgotten too.
+  - text: A test checks the setting of the busiest program
+    note: Five programs can still hold the old address.
+  reference_answer: It is the same flaw as a city repeated in order rows. One fact in one place leaves nothing to miss.
+  difficulty: 3
+- key: deliberate-duplication-distinguish-1
+  concept: deliberate-duplication
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A team keeps copies of addresses on purpose. One line makes a copy that nobody keeps in step. Find it and fix
+    it.
+  lines:
+  - The customer table is the original of each address.
+  - A job copies new addresses into the search index.
+  - Staff retype each new address into billing by hand.
+  - A weekly check compares billing with the customer table.
+  wrong: 2
+  fix: A job copies new addresses into billing.
+  decoys:
+  - Staff retype each new address into billing twice over.
+  - Staff type new addresses into billing and nowhere else.
+  replies:
+  - piece: Staff retype each new address into billing twice over.
+    note: Typing twice does not help on the day nobody types it at all.
+  - piece: Staff type new addresses into billing and nowhere else.
+    note: Then the customer table is out of date, and there are two originals.
+  reference_answer: A copy on purpose has a named original and a repeatable way to bring changes over. A value typed twice
+    has neither.
+  difficulty: 3
+- key: deliberate-duplication-transfer-1
+  concept: deliberate-duplication
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A forum wants to store the number of replies on each thread, while people keep posting. Put the steps in order.
+  items:
+  - Measure that counting replies is too slow
+  - Add the column `reply_count`
+  - Raise it with each new reply
+  - Recount the replies of all old threads
+  - Let the page read the column
+  decoys:
+  - Delete the replies once they are counted
+  replies:
+  - piece: Delete the replies once they are counted
+    note: The replies are the original, and the count is only a copy.
+  - piece: Add the column `reply_count`
+    before: Measure that counting replies is too slow
+    note: Without a measurement you may be adding upkeep for nothing.
+  - piece: Raise it with each new reply
+    before: Add the column `reply_count`
+    note: A new reply cannot raise a column that does not exist.
+  - piece: Recount the replies of all old threads
+    before: Raise it with each new reply
+    note: A reply posted after the recount would never be counted.
+  - piece: Let the page read the column
+    before: Recount the replies of all old threads
+    note: Old threads would show no replies until they are counted.
+  reference_answer: Copy only after measuring. Keep new replies counted before filling the old threads, and switch the
+    page last.
+  difficulty: 3
 ---
 
 ## Write each fact once {#normalisation}

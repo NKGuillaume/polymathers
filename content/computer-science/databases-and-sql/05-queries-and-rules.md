@@ -237,6 +237,113 @@ exercises:
   - CHECK (show_id = seat));
   reference_answer: Only the *pair* of show and seat must be unique. A show alone may appear many times.
   difficulty: 3
+- key: subqueries-distinguish-1
+  concept: subqueries
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: |-
+    Ana has 3 orders, Ben has 1, and Cleo has none. How many rows does this return?
+
+    ```sql
+    SELECT name FROM customers
+    WHERE id IN
+    (SELECT customer_id FROM orders);
+    ```
+  answer: 2
+  tolerance: 0
+  unit: rows
+  reference_answer: A subquery in `IN` only answers yes or no for each customer, so Ana and Ben appear once each.
+    A join would give one row per order, 4 rows.
+  difficulty: 3
+- key: subqueries-transfer-1
+  concept: subqueries
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: |-
+    A quiz app has these scores. Red team: 2, 4 and 12. Blue team: 40, 50 and 90. How many players does this list?
+
+    ```sql
+    SELECT name FROM players AS p
+    WHERE score > (
+    SELECT AVG(score) FROM players
+    WHERE team = p.team
+    );
+    ```
+  answer: 2
+  tolerance: 0
+  unit: players
+  reference_answer: The inner query runs for each player's own team. The averages are 6 and 60, so only the 12 and
+    the 90 are above their team.
+  difficulty: 3
+- key: table-constraints-distinguish-1
+  concept: table-constraints
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: |-
+    The table `users` is empty. Is each row accepted or refused?
+
+    ```sql
+    CREATE TABLE users (
+    name TEXT NOT NULL,
+    age INTEGER CHECK (age >= 0),
+    code TEXT UNIQUE
+    );
+    ```
+  groups:
+    Accepted:
+    - '`(''Ana'', NULL, NULL)`'
+    - '`('''', 30, ''x1'')`'
+    Refused:
+    - '`(NULL, 30, ''x2'')`'
+    - '`(''Ben'', -1, ''x3'')`'
+  replies:
+  - piece: '`(''Ana'', NULL, NULL)`'
+    note: The name is there. For a NULL age the check is unknown, which passes, and `UNIQUE` allows NULL.
+  - piece: '`('''', 30, ''x1'')`'
+    note: Empty text is not NULL, so `NOT NULL` is satisfied.
+  - piece: '`(NULL, 30, ''x2'')`'
+    note: The name is NULL, which `NOT NULL` forbids.
+  - piece: '`(''Ben'', -1, ''x3'')`'
+    note: -1 >= 0 is false, so the check refuses the row.
+  reference_answer: Only `NOT NULL` objects to a missing value. A check that gives "unknown" passes, and empty text
+    is a value.
+  difficulty: 3
+- key: table-constraints-transfer-1
+  concept: table-constraints
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: In a voting app, each member may vote once in each poll, and may vote in many polls. An answer is 1, 2
+    or 3. Fill the gaps.
+  code: true
+  text: |-
+    CREATE TABLE votes (
+    poll INTEGER NOT NULL,
+    member INTEGER NOT NULL,
+    answer INTEGER NOT NULL
+    CHECK (answer {{BETWEEN}} 1 AND 3),
+    {{UNIQUE}} ({{poll, member}})
+    );
+  decoys:
+  - member
+  - IN
+  - CHECK
+  replies:
+  - piece: member
+    note: Unique on the member alone would allow one vote ever, not one in each poll.
+  - piece: IN
+    note: '`IN` needs a list in brackets, such as `IN (1, 2, 3)`.'
+  - piece: CHECK
+    note: A check looks at one row. It cannot see that the same vote exists in another row.
+  reference_answer: The pair of poll and member must be unique, and the check limits the answer.
+  difficulty: 3
 ---
 
 ## First this, then that {#subqueries}

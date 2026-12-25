@@ -226,6 +226,102 @@ exercises:
   - '    if goal - here >= size:'
   reference_answer: The gap is 23. Two trains leave 3, a bus would be too long, and three walks close the gap.
   difficulty: 3
+- key: hill-climbing-distinguish-1
+  concept: hill-climbing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which remarks show hill climbing, and which show means-ends analysis?
+  groups:
+    Hill climbing:
+    - Keep the change only if the score rose
+    - Of these tweaks, take the one that tastes best
+    Means-ends analysis:
+    - The gap is a missing visa, so how do I get one?
+    - My file is too big, so what makes it smaller?
+  replies:
+  - piece: Keep the change only if the score rose
+    note: It needs a number that goes up, nothing more.
+  - piece: Of these tweaks, take the one that tastes best
+    note: It compares the next steps and picks the best of them.
+  - piece: The gap is a missing visa, so how do I get one?
+    note: A named difference leads to a step, even if that step costs time.
+  - piece: My file is too big, so what makes it smaller?
+    note: The kind of difference points to the kind of tool.
+  reference_answer: Hill climbing asks whether the score went up. Means-ends analysis asks what is different and
+    which step removes that difference.
+  difficulty: 3
+- key: hill-climbing-transfer-1
+  concept: hill-climbing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'A sliding tile puzzle is unsolved. Your only rule: make a move if it puts more tiles in their right places.
+    Every move possible now puts fewer tiles there. What happens?'
+  options:
+  - text: The rule stops, with the puzzle unsolved
+    correct: true
+  - text: The rule takes the move that loses least
+    note: That move goes down, and this rule only goes up.
+  - text: The rule shows that no solution exists
+    note: A solution may lie beyond some moves that go down.
+  reference_answer: 'This is a local maximum: better than all its neighbours, yet not the goal.'
+  difficulty: 3
+- key: means-ends-analysis-distinguish-1
+  concept: means-ends-analysis
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A form accepts photos under 1 MB only. Yours is 4 MB. Find the step that is not chosen in the way of means-ends
+    analysis, and fix it.
+  lines:
+  - The goal is a photo under 1 MB.
+  - 'The difference is its size: 4 MB.'
+  - Rotate it, as that step is the easiest.
+  - Then compare with the goal again.
+  wrong: 2
+  fix: Shrink it, as that step reduces the size.
+  decoys:
+  - Rename it, as that step is just as quick.
+  - Try each button and see which one helps.
+  replies:
+  - piece: Rename it, as that step is just as quick.
+    note: A new name leaves the size the same.
+  - piece: Try each button and see which one helps.
+    note: That is trial and error. It does not start from the difference.
+  reference_answer: The difference is size, so the operator must be one that reduces size. Ease has nothing to do
+    with it.
+  difficulty: 3
+- key: means-ends-analysis-transfer-1
+  concept: means-ends-analysis
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A program should show a name as: Ada Lovelace. It shows: lovelace ada. Work through it by differences.'
+  text: |-
+    First difference: {{word order}}.
+    Operator: swap the two words.
+
+    Now it shows: ada lovelace
+    Difference left: {{capital letters}}.
+    Operator: {{capitalise each word}}.
+  decoys:
+  - spelling
+  - swap the words again
+  - add a space
+  replies:
+  - piece: spelling
+    note: Every letter is already the right one.
+  - piece: swap the words again
+    note: That brings back the wrong order.
+  - piece: add a space
+    note: There is already a space between the words.
+  reference_answer: Each difference is named, and each has its own operator. Then the states are compared again.
+  difficulty: 3
 ---
 
 ## Uphill in the fog {#hill-climbing}

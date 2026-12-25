@@ -725,6 +725,192 @@ exercises:
   reference_answer: The tables are the system of record, and the graph is derived data. Fill it again, and look for
     the reason why it fell behind.
   difficulty: 3
+- key: graph-data-models-distinguish-1
+  concept: graph-data-models
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which data is a tree that nests well in a document, and which is a graph?
+  groups:
+    Tree:
+    - 'A form: sections, each with its own questions'
+    - 'A menu: headings, and dishes listed once each'
+    - 'A manual: chapters, sections and paragraphs'
+    Graph:
+    - Roads between towns
+    - Courses that need other courses
+    - Who follows whom
+  replies:
+  - piece: 'A form: sections, each with its own questions'
+    note: Each question sits in one section.
+  - piece: 'A menu: headings, and dishes listed once each'
+    note: Each dish has one heading.
+  - piece: 'A manual: chapters, sections and paragraphs'
+    note: Each paragraph has one place.
+  - piece: Roads between towns
+    note: Many ways lead to a town, and roads form loops.
+  - piece: Courses that need other courses
+    note: One course can be needed by many.
+  - piece: Who follows whom
+    note: Anyone can be linked with anyone, in both directions.
+  reference_answer: In a tree each item has one place under one parent. Once items are shared or links form loops, it
+    is a graph.
+  difficulty: 3
+- key: graph-data-models-transfer-1
+  concept: graph-data-models
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A food web has a row for each (eater, food): (rabbit, grass), (mouse, grass), (fox, rabbit), (fox, mouse),
+    (owl, mouse), (hawk, mouse), (hawk, rabbit). Read it as a graph with an arrow from eater to food.'
+  text: |-
+    The graph has {{6}} vertices and {{7}} edges.
+    The number of arrows that arrive at mouse is {{3}}.
+  decoys:
+  - '14'
+  - '4'
+  - '2'
+  replies:
+  - piece: '14'
+    gap: 1
+    note: That counts every name in every row. A thing named twice is still one vertex.
+  - piece: '4'
+    gap: 3
+    note: Mouse stands in four rows, but in one of them the arrow leaves mouse.
+  - piece: '2'
+    gap: 3
+    note: Fox, owl and hawk all eat mice.
+  reference_answer: Each animal or plant is one vertex, and each row is one edge. Mouse is named four times but drawn
+    once.
+  difficulty: 3
+- key: graph-traversal-queries-distinguish-1
+  concept: graph-traversal-queries
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Arrows go from a package to what it needs: app to web, app to db, web to log, db to log, cli to db, log to
+    fmt, tests to web. Sort the others by their relation to db, directly or through others.'
+  groups:
+    db needs it:
+    - log
+    - fmt
+    It needs db:
+    - app
+    - cli
+    Neither:
+    - web
+    - tests
+  replies:
+  - piece: log
+    note: An arrow goes from db to log.
+  - piece: fmt
+    note: From db to log, then from log to fmt.
+  - piece: app
+    note: An arrow goes from app to db.
+  - piece: cli
+    note: An arrow goes from cli to db.
+  - piece: web
+    note: It needs log, as db does, but no path along the arrows links web and db.
+  - piece: tests
+    note: It reaches web, log and fmt, but never db.
+  reference_answer: Following the arrows from db finds what it needs. Following them backwards finds what needs it. The
+    two searches give different sets.
+  difficulty: 3
+- key: graph-traversal-queries-transfer-1
+  concept: graph-traversal-queries
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A spreadsheet holds `B1 = A1 * 2`, `C1 = B1 + 1`, `D1 = A1 + C1`, `E1 = D1 * 10` and `F1 = G1 + 1`. A1 changes.
+    Put the cells to recalculate in order, so that each is worked out once.
+  items:
+  - B1
+  - C1
+  - D1
+  - E1
+  decoys:
+  - F1
+  replies:
+  - piece: F1
+    note: F1 reads only G1. No path leads from A1 to it.
+  - piece: C1
+    before: B1
+    note: C1 reads B1, which would still hold the old value.
+  - piece: D1
+    before: C1
+    note: D1 reads C1, which would still hold the old value.
+  - piece: E1
+    before: D1
+    note: E1 reads D1, which would still hold the old value.
+  reference_answer: Follow the links from A1 to everything that uses it, and work out a cell only after the cells it reads.
+  difficulty: 3
+- key: recursive-sql-queries-distinguish-1
+  concept: recursive-sql-queries
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: The query should list everything that comes before Cloud, at any depth, and nothing else. It also lists courses
+    that have nothing to do with Cloud. Fix one line.
+  code: true
+  lines:
+  - WITH RECURSIVE needed(course) AS (
+  - '  SELECT needs FROM requires WHERE course = ''Cloud'''
+  - '  UNION'
+  - '  SELECT r.needs FROM requires AS r'
+  - '  JOIN requires AS p ON r.course = p.needs'
+  - )
+  - SELECT course FROM needed;
+  wrong: 4
+  fix: '  JOIN needed ON r.course = needed.course'
+  decoys:
+  - '  JOIN needed ON r.needs = needed.course'
+  - '  JOIN requires AS p ON r.needs = p.course'
+  replies:
+  - piece: '  JOIN needed ON r.needs = needed.course'
+    note: This asks which courses need a found course, and then returns what was found already.
+  - piece: '  JOIN requires AS p ON r.needs = p.course'
+    note: It still never looks at the rows found, so other courses stay in.
+  reference_answer: A recursive step has to join with the query's own name. A join of the table with itself knows nothing
+    about the rows found for Cloud.
+  difficulty: 3
+- key: recursive-sql-queries-transfer-1
+  concept: recursive-sql-queries
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: The table `folders (id, parent, mb)` holds a tree of folders. Return the total size of folder 2, counting the
+    folder itself and everything below it.
+  code: true
+  text: |-
+    WITH RECURSIVE inside(id, mb) AS (
+      SELECT id, mb FROM folders WHERE {{id = 2}}
+      UNION ALL
+      SELECT f.id, f.mb FROM folders AS f
+      JOIN inside ON {{f.parent = inside.id}}
+    )
+    SELECT {{SUM(mb)}} FROM inside;
+  decoys:
+  - parent = 2
+  - f.id = inside.parent
+  - COUNT(mb)
+  replies:
+  - piece: parent = 2
+    gap: 1
+    note: This starts below folder 2, so its own size is left out.
+  - piece: f.id = inside.parent
+    gap: 2
+    note: '`inside` has no column `parent`, so the database stops with an error.'
+  - piece: COUNT(mb)
+    gap: 3
+    note: That counts the folders, not their size.
+  reference_answer: The start is the folder itself. Each round adds the folders whose parent was found in the round before.
+  difficulty: 3
 ---
 
 ## Dots and arrows {#graph-data-models}

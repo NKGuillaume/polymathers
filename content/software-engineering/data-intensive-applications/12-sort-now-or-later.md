@@ -720,6 +720,130 @@ exercises:
   reference_answer: B-tree or LSM-tree is a choice for many small reads and writes. A yearly report is another kind
     of work, and it belongs in a warehouse.
   difficulty: 4
+- key: b-tree-indexes-distinguish-1
+  concept: b-tree-indexes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A column has either a B-tree index or a hash index. Which requests can both index types serve directly, and
+    which need the order of the B-tree?
+  groups:
+    Either index:
+    - The customer whose email is `ana@x.org`
+    - The order with the number 501
+    - Whether the username `bo` is taken
+    Only the B-tree:
+    - Prices from 10 to 20
+    - Surnames that begin with `Har`
+    - The three latest dates
+  replies:
+  - piece: The customer whose email is `ana@x.org`
+    note: This is one exact value.
+  - piece: The order with the number 501
+    note: This is one exact value.
+  - piece: Whether the username `bo` is taken
+    note: It asks for one exact value.
+  - piece: Prices from 10 to 20
+    note: A range needs neighbouring keys side by side.
+  - piece: Surnames that begin with `Har`
+    note: A hash of `Har` says nothing about longer names.
+  - piece: The three latest dates
+    note: Latest is a question about order.
+  reference_answer: A hash index finds one exact value. Anything about ranges, prefixes, smallest or newest needs keys
+    that are kept in order.
+  difficulty: 3
+- key: b-tree-indexes-transfer-1
+  concept: b-tree-indexes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'You must index 40 million keys in a B-tree. Every page holds up to 100 entries: keys on the lowest level, pointers
+    to 100 child pages above it. What is the smallest number of levels?'
+  answer: 4
+  tolerance: 0
+  unit: levels
+  reference_answer: Three levels hold 100 × 100 × 100 = 1 million keys, which is too few. Four levels hold 100 million.
+  difficulty: 3
+- key: write-ahead-logging-distinguish-1
+  concept: write-ahead-logging
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A database runs with a write-ahead log and takes checkpoints, without any archive of old log files. A manager
+    asks for the price an article had last month, before it was overwritten. Can the log answer?
+  options:
+  - text: No, records are dropped once a checkpoint covers them
+    correct: true
+  - text: Yes, since every change went to the log before the page
+    note: It did, but the log is not kept. After the checkpoint it is no longer needed for recovery.
+  - text: Yes, after crashing the server to run recovery
+    note: Recovery brings pages to the newest state. It does not return old values.
+  reference_answer: A write-ahead log exists for crash recovery and is recycled after checkpoints. History that the business
+    needs must be stored as data.
+  difficulty: 3
+- key: write-ahead-logging-transfer-1
+  concept: write-ahead-logging
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A backup tool must move two files into an archive folder. If power fails halfway, it has to finish the job after
+    the restart. Put the steps in order. One step is wrong. Leave it out.
+  items:
+  - 'Write to a journal: move a and b to the archive'
+  - Force the journal to disk
+  - Move both files
+  - Force the folder changes to disk
+  - Mark the plan in the journal as done
+  decoys:
+  - After a restart, delete plans that are not done
+  replies:
+  - piece: After a restart, delete plans that are not done
+    note: Those are exactly the plans that have to be finished.
+  - piece: Force the journal to disk
+    before: 'Write to a journal: move a and b to the archive'
+    note: There is nothing to force to disk before the plan is written.
+  - piece: Move both files
+    before: Force the journal to disk
+    note: After a power failure there might be no plan, with one file moved.
+  - piece: Force the folder changes to disk
+    before: Move both files
+    note: There are no changes to force before the move.
+  - piece: Mark the plan in the journal as done
+    before: Force the folder changes to disk
+    note: A crash could lose a move that the journal calls done.
+  reference_answer: The plan must be safely on disk before anything changes, and it may be marked done only when the changes
+    are safe too.
+  difficulty: 3
+- key: storage-amplification-distinguish-1
+  concept: storage-amplification
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A store holds 60 GB of live data in 90 GB of files. Today the app wrote 8 GB, and the disk wrote 56 GB for it.
+    By how much is the write amplification larger than the space amplification?
+  answer: 5.5
+  tolerance: 0.01
+  reference_answer: 'Write amplification compares bytes written: 56 ÷ 8 = 7. Space amplification compares bytes kept:
+    90 ÷ 60 = 1.5. The difference is 5.5.'
+  difficulty: 3
+- key: storage-amplification-transfer-1
+  concept: storage-amplification
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A drive is rated for 600 TB of writes. An app writes 50 GB a day, and its storage engine has a write amplification
+    of 12. After how many days is the rating reached? Use 1 TB = 1,000 GB.
+  answer: 1000
+  tolerance: 0
+  unit: days
+  reference_answer: The disk writes 50 × 12 = 600 GB a day. 600,000 GB ÷ 600 = 1,000 days.
+  difficulty: 3
 ---
 
 ## Everything in its drawer {#b-tree-indexes}

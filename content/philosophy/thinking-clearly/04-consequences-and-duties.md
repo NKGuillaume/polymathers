@@ -245,6 +245,88 @@ exercises:
   reference_answer: '"Your friend would be sad" is a result. For a duty-based thinker, giving your word is reason
     enough.'
   difficulty: 2
+- key: consequentialism-distinguish-1
+  concept: consequentialism
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A surgeon could save five by secretly killing one. Tell the two kinds of utilitarian apart.
+  text: An {{act}} utilitarian asks what this one deed would bring about. A {{rule}} utilitarian asks what would
+    follow if surgeons {{generally}} did so, and sees that patients would stop {{trusting}} them.
+  decoys:
+  - duty
+  - once
+  - paying
+  replies:
+  - piece: duty
+    note: A duty based view does not rest on what follows.
+  - piece: once
+    note: A rule is judged by being followed widely, not a single time.
+  - piece: paying
+    note: The harm is that people would fear to seek help at all.
+  reference_answer: One judges the single act, the other the general rule.
+  difficulty: 3
+- key: consequentialism-transfer-1
+  concept: consequentialism
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A new bus route saves 400 riders 6 minutes each per day, and costs 150 residents 10 minutes each per day.
+    Counting everyone's minutes equally, what is the net daily gain?
+  answer: 900
+  tolerance: 0
+  unit: minutes
+  reference_answer: 400 riders gain 2400 minutes and 150 residents lose 1500, so the net gain is 900.
+  difficulty: 3
+- key: deontology-distinguish-1
+  concept: deontology
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Kant forbids using people **merely** as a means. Sort these.
+  groups:
+    Merely a means:
+    - Lying to get a friend to sign for a loan
+    - Threatening a classmate to get their notes
+    Not merely:
+    - Paying a tutor the rate they agreed
+    - Asking a friend to help you move
+  replies:
+  - piece: Lying to get a friend to sign for a loan
+    note: The friend cannot agree to what is hidden from them.
+  - piece: Threatening a classmate to get their notes
+    note: Force removes their free consent.
+  - piece: Paying a tutor the rate they agreed
+    note: You use their help, and they freely agree and gain.
+  - piece: Asking a friend to help you move
+    note: They can say no, and know what they agree to.
+  reference_answer: Using someone's help is allowed. What is ruled out is leaving them no real say.
+  difficulty: 3
+- key: deontology-transfer-1
+  concept: deontology
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A student plans: "I will invent a source whenever I am short of one." Run the universal law test.'
+  text: If {{everyone}} did this, readers would {{stop trusting}} citations, and an invented one would {{fail}}
+    to do its job. So the plan breaks the law of {{universal law}}.
+  decoys:
+  - nobody
+  - keep checking
+  - succeed
+  replies:
+  - piece: nobody
+    note: The test imagines all people acting on the plan.
+  - piece: keep checking
+    note: If everyone invented sources, a citation would carry no weight at all.
+  - piece: succeed
+    note: It works only while others cite honestly.
+  reference_answer: The plan depends on others not doing what you do.
+  difficulty: 3
 ---
 
 ## Judge it by what happens {#consequentialism}

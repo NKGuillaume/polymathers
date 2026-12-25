@@ -214,6 +214,103 @@ exercises:
   - '    return len(cart) == 0'
   reference_answer: A function named item_count should count. Nobody expects it to empty the cart.
   difficulty: 2
+- key: design-it-twice-distinguish-1
+  concept: design-it-twice
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which activity is each one?
+  groups:
+    Designing it twice:
+    - Sketch two unlike interfaces, then pick one
+    - Compare a list of edits with full snapshots
+    Refactoring:
+    - Rename methods in working code, same behaviour
+    - Split a long function that already ships
+    Prototyping:
+    - Run a throwaway script to see if a library copes
+    - Click through fake screens with five users
+  replies:
+  - piece: Sketch two unlike interfaces, then pick one
+    note: Two approaches are compared before the code exists.
+  - piece: Compare a list of edits with full snapshots
+    note: Two answers to the same need, weighed on paper.
+  - piece: Rename methods in working code, same behaviour
+    note: There is one design, and its inside is being tidied.
+  - piece: Split a long function that already ships
+    note: This improves the chosen design. No rival is compared.
+  - piece: Run a throwaway script to see if a library copes
+    note: It answers one question about one risk.
+  - piece: Click through fake screens with five users
+    note: It tests one idea on people, and is then thrown away.
+  reference_answer: Designing twice compares real alternatives before you commit to one.
+  difficulty: 3
+- key: design-it-twice-transfer-1
+  concept: design-it-twice
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: You compare two designs for undo in a paint app. One saves a 200 KB copy of the picture after each edit.
+    The other saves only the edit, 2 KB. After 50 edits, how many KB more does the first one hold?
+  answer: 9900
+  tolerance: 0
+  unit: KB
+  reference_answer: $50 \times 200 - 50 \times 2 = 10000 - 100 = 9900$. A comparison like this on paper costs minutes.
+  difficulty: 3
+- key: obvious-code-distinguish-1
+  concept: obvious-code
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: This returns the right three scores, but a caller would not expect their own list to change. Fix the line.
+  code: true
+  lines:
+  - 'def top_three(scores):'
+  - '    scores.sort(reverse=True)'
+  - '    return scores[:3]'
+  wrong: 1
+  fix: '    scores = sorted(scores, reverse=True)'
+  decoys:
+  - '    scores = scores.sort(reverse=True)'
+  - '    scores.reverse()'
+  - '    scores = sorted(scores)'
+  replies:
+  - piece: '    scores = scores.sort(reverse=True)'
+    note: '`sort` returns None, so the next line fails, and the caller''s list still changes.'
+  - piece: '    scores.reverse()'
+    note: This still changes the caller's list, and does not sort it.
+  - piece: '    scores = sorted(scores)'
+    note: The caller's list is safe, but these are the three lowest.
+  reference_answer: '`sorted` builds a new list. Correct results are not enough if the code surprises.'
+  difficulty: 3
+- key: obvious-code-transfer-1
+  concept: obvious-code
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'In this game, every lookup should behave the same way: return None for a missing name and change nothing.
+    Fix the line that would surprise a reader.'
+  code: true
+  lines:
+  - 'def find_hero(n): return heroes.get(n)'
+  - 'def find_item(n): return items[n]'
+  - 'def find_map(n): return maps.get(n)'
+  wrong: 1
+  fix: 'def find_item(n): return items.get(n)'
+  decoys:
+  - 'def find_item(n): return items.get(n, False)'
+  - 'def find_item(n): return items.pop(n, None)'
+  replies:
+  - piece: 'def find_item(n): return items.get(n, False)'
+    note: A missing item gives False, not None as the others do.
+  - piece: 'def find_item(n): return items.pop(n, None)'
+    note: This removes the item while looking for it.
+  reference_answer: Now what a reader learns from one lookup is true of all three.
+  difficulty: 3
 ---
 
 ## Your first idea has a rival {#design-it-twice}

@@ -784,6 +784,142 @@ exercises:
     and dimensions are small compared with facts. If the sectors are moved to their own table, it is called a snowflake
     schema.
   difficulty: 4
+- key: column-oriented-storage-distinguish-1
+  concept: column-oriented-storage
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop has one copy of its sales in a row store and one in a column store. Which copy suits each request best?
+  groups:
+    Row store:
+    - Save one new order with all 30 fields
+    - Show everything about order 88,104
+    - Change the address on one order
+    Column store:
+    - Average price over 90 million sales
+    - Sales per country for a whole year
+    - Total tax and total price of all sales
+  replies:
+  - piece: Save one new order with all 30 fields
+    note: All fields are written in one place.
+  - piece: Show everything about order 88,104
+    note: All fields of the row lie together.
+  - piece: Change the address on one order
+    note: One row is found and changed.
+  - piece: Average price over 90 million sales
+    note: Only the price column has to be read.
+  - piece: Sales per country for a whole year
+    note: A few columns of very many rows are needed.
+  - piece: Total tax and total price of all sales
+    note: Two columns are read and the rest skipped.
+  reference_answer: A request for whole rows, or a change to one, suits rows kept together. A report over a few columns
+    of many rows suits columns.
+  difficulty: 3
+- key: column-oriented-storage-transfer-1
+  concept: column-oriented-storage
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A tiny column store is a dictionary of lists, one per column. Fill the gaps so that `delete_row` removes the
+    whole row at a position.
+  code: true
+  text: |-
+    def delete_row(columns, position):
+        for values in {{columns.values()}}:
+            values.{{pop(position)}}
+  decoys:
+  - columns
+  - remove(position)
+  replies:
+  - piece: columns
+    gap: 1
+    note: This loops over the column names, which are texts without that method.
+  - piece: remove(position)
+    gap: 2
+    note: '`remove` looks for a value equal to the number, not for that place in the list.'
+  reference_answer: A row is the values at one position in every column, so that position has to leave every list. Otherwise
+    the columns no longer line up.
+  difficulty: 3
+- key: column-compression-distinguish-1
+  concept: column-compression
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Which encoding shrinks each column most? Each may be used once.
+  text: |-
+    A temperature that stays the same for hours: {{run-length}}.
+    Order numbers 5000001, 5000002, 5000003: {{delta}}.
+    Five long browser names in random order: {{dictionary}}.
+  decoys:
+  - no encoding
+  replies:
+  - piece: no encoding
+    gap: 3
+    note: Five long names that repeat can each be replaced by a small code.
+  reference_answer: Long runs of one value suit run-length encoding. Numbers that rise in equal small steps suit delta
+    encoding. A few long texts in random order suit a dictionary.
+  difficulty: 3
+- key: column-compression-transfer-1
+  concept: column-compression
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A sensor stores 100,000 rising timestamps of 8 bytes each. With delta encoding, the first stays at 8 bytes and
+    every later one is stored as a 1 byte difference. How many bytes does this save?
+  answer: 699993
+  tolerance: 0
+  unit: bytes
+  reference_answer: 'Plain: 800,000 bytes. Delta: 8 + 99,999 = 100,007 bytes. The saving is 699,993 bytes.'
+  difficulty: 3
+- key: star-schemas-distinguish-1
+  concept: star-schemas
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Design A has a table `products` with a column `category_name`. Design B has `category_id` there and a separate
+    table `categories`. A report adds up sales per category name. Which is right?
+  options:
+  - text: A is a star, and B needs one join more
+    correct: true
+  - text: B is a star, since it repeats no category name
+    note: Removing the repetition by a further table is what turns a star into a snowflake.
+  - text: Both are stars, and both need the same joins
+    note: In B the name is one table further from the sales.
+  reference_answer: A star keeps each dimension in one wide table. Splitting a dimension into further tables makes it
+    a snowflake, which adds a join.
+  difficulty: 3
+- key: star-schemas-transfer-1
+  concept: star-schemas
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A cinema's fact table `sales` has one row per purchase, with `quantity` tickets at `unit_price` each. The query
+    should give the money taken per month. One line is wrong. Find it and fix it.
+  code: true
+  lines:
+  - SELECT d.month, SUM(f.unit_price)
+  - FROM sales f
+  - JOIN days d ON d.id = f.day_id
+  - GROUP BY d.month;
+  wrong: 0
+  fix: SELECT d.month, SUM(f.quantity * f.unit_price)
+  decoys:
+  - SELECT d.month, SUM(f.quantity) * SUM(f.unit_price)
+  - SELECT d.month, SUM(f.quantity)
+  replies:
+  - piece: SELECT d.month, SUM(f.quantity) * SUM(f.unit_price)
+    note: This multiplies all tickets by all prices, which gives far too much.
+  - piece: SELECT d.month, SUM(f.quantity)
+    note: This counts tickets, not money.
+  reference_answer: The price is per ticket, so it has to be multiplied by the quantity in each row before the rows are
+    added.
+  difficulty: 3
 ---
 
 ## Down the column, not along the rows {#column-oriented-storage}

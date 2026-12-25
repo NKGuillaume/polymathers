@@ -746,6 +746,153 @@ exercises:
   reference_answer: 'In an index, the first column decides where the search begins. With shards, it decides which
     machine is asked. The mistake costs more there: a question without the first part goes to every machine.'
   difficulty: 4
+- key: partitioning-distinguish-1
+  concept: partitioning
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'You have 12 TB of data and 4 machines. Plan A: one leader and 3 followers, each with all the data. Plan B:
+    4 equal shards, one per machine, with no copies.'
+  text: If one machine dies, plan A loses {{nothing}} and plan B loses {{a quarter}} of the data. A machine holds {{12}}
+    TB in plan A and {{3}} TB in plan B.
+  decoys:
+  - '48'
+  - a half
+  - all
+  replies:
+  - piece: '48'
+    gap: 3
+    note: 48 TB is what the four machines of plan A hold together.
+  - piece: a half
+    gap: 2
+    note: One of four equal shards is gone.
+  - piece: all
+    gap: 2
+    note: The other three shards are untouched.
+  reference_answer: Copies protect the data, but each holds everything. Shards divide the data, but each record lives
+    in one place.
+  difficulty: 3
+- key: partitioning-transfer-1
+  concept: partitioning
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A photo service has 9 TB of data. A machine has a 2 TB disk, which may be filled to 75% at most. Each shard
+    is kept as 3 copies, and each machine holds one copy of one shard. How many machines are needed?
+  answer: 18
+  tolerance: 0
+  unit: machines
+  reference_answer: One machine takes 1.5 TB, so 9 TB needs 6 shards. With 3 copies of each, that is 18 machines.
+  difficulty: 3
+- key: range-and-hash-sharding-distinguish-1
+  concept: range-and-hash-sharding
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Orders 1 to 4,000 are split over 4 shards. By range: 1 to 1,000 on the first shard, 1,001 to 2,000 on the second,
+    and so on. By hash: shard = order number mod 4. Where does the range split ask fewer shards?'
+  groups:
+    Range asks fewer:
+    - Orders 1,001 to 1,004
+    - Orders 2,990 to 3,010
+    - Orders 10 and 11
+    Both ask the same number:
+    - Order 2,345 alone
+    - All 4,000 orders
+  replies:
+  - piece: Orders 1,001 to 1,004
+    note: By range one shard. By hash the four numbers land on all four.
+  - piece: Orders 2,990 to 3,010
+    note: By range two shards, by hash all four.
+  - piece: Orders 10 and 11
+    note: By range one shard, by hash two.
+  - piece: Order 2,345 alone
+    note: Either rule leads to exactly one shard.
+  - piece: All 4,000 orders
+    note: Either rule has to ask all four.
+  reference_answer: A range keeps neighbours together, which helps a query over a few neighbours. For one key, or for
+    everything, it makes no difference.
+  difficulty: 3
+- key: range-and-hash-sharding-transfer-1
+  concept: range-and-hash-sharding
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A library splits its loans by date. `borders` holds the first day of each shard except the first. `bisect_right(borders,
+    day)` gives the shard of a day. Return the shards that a query from `lo` to `hi` must ask, both days included.
+  code: true
+  text: |-
+    from bisect import bisect_right
+
+    def shards_for(lo, hi, borders):
+        first = bisect_right(borders, {{lo}})
+        last = bisect_right(borders, {{hi}})
+        return list(range(first, {{last + 1}}))
+  decoys:
+  - last
+  - len(borders)
+  - borders
+  replies:
+  - piece: last
+    gap: 3
+    note: '`range` stops before its end, so the shard of `hi` is left out.'
+  - piece: len(borders)
+    gap: 3
+    note: For a query inside the first shard, this asks every shard but the last.
+  - piece: hi
+    gap: 1
+    note: Then only the shards from that of `hi` are asked.
+  - piece: borders
+    gap: 2
+    note: '`hi` is the day to look up. A list cannot be looked up among its own items.'
+  reference_answer: The keys of a range lie next to each other, so the answer is every shard from that of the first day
+    to that of the last.
+  difficulty: 3
+- key: hot-spots-distinguish-1
+  concept: hot-spots
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: In each case one shard gets almost all of the load. Where does another partition key spread it, and where is
+    a single item too popular for any choice of key column?
+  groups:
+    Another key spreads it:
+    - Sensor readings, split by hour, all written now
+    - Users split by sign-up date, and new ones are busiest
+    One item is the trouble:
+    - One video gets most views, split by video
+    - One auction gets most bids, split by auction
+  replies:
+  - piece: Sensor readings, split by hour, all written now
+    note: Split by sensor, and the writes of this hour go to many shards.
+  - piece: Users split by sign-up date, and new ones are busiest
+    note: Split by a hash of the user, and the busy ones are spread.
+  - piece: One video gets most views, split by video
+    note: All its views ask for the same key.
+  - piece: One auction gets most bids, split by auction
+    note: All its bids ask for the same key.
+  reference_answer: If many items pile up because of the rule, change the rule. If one item draws the load, it must be
+    cached or split.
+  difficulty: 3
+- key: hot-spots-transfer-1
+  concept: hot-spots
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: One live chat room gets 9,000 messages per second. A shard can take 2,000 writes per second, and each already
+    takes 500 for other rooms. You split the room's key into parts, each on a different shard, with equal load. How many
+    parts do you need at least?
+  answer: 6
+  tolerance: 0
+  unit: parts
+  reference_answer: A shard has room for 2,000 - 500 = 1,500 more. 9,000 ÷ 1,500 = 6 parts.
+  difficulty: 3
 ---
 
 ## One room is not enough {#partitioning}

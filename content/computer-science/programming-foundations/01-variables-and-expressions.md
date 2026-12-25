@@ -283,6 +283,131 @@ exercises:
   - print
   reference_answer: '`int` turns the text into the number 10, and `+` then adds 2.'
   difficulty: 2
+- key: assignment-distinguish-1
+  concept: assignment
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: '`lives` already holds 3. Which lines give a name a new value, and which only ask a question and then
+    drop the answer?'
+  groups:
+    Gives a name a value:
+    - '`lives = 3`'
+    - '`lives = lives - 1`'
+    - '`over = lives == 0`'
+    Only asks a question:
+    - '`lives == 3`'
+    - '`lives - 1 == 0`'
+  replies:
+  - piece: '`lives = 3`'
+    note: A single `=` stores a value, even when the name already holds that value.
+  - piece: '`lives = lives - 1`'
+    note: The right side is worked out first, then `lives` is moved to the result.
+  - piece: '`over = lives == 0`'
+    note: The `==` asks a question, but the single `=` then stores the answer in `over`.
+  - piece: '`lives == 3`'
+    note: Two equals signs compare. `lives` is not changed and nothing is stored.
+  - piece: '`lives - 1 == 0`'
+    note: This works out a sum and compares it. `lives` is still 3 afterwards.
+  reference_answer: Look for a single `=`. It stores something under the name on its left, even when the thing stored
+    is the answer to a `==` question. A line with only `==` stores nothing.
+  difficulty: 3
+- key: assignment-transfer-1
+  concept: assignment
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A rota program holds the drivers in `mon`, `tue` and `wed`. Each driver moves one day later, and the driver
+    of `wed` goes to `mon`. Put the lines in order. Two pieces are not needed.
+  code: true
+  items:
+  - spare = wed
+  - wed = tue
+  - tue = mon
+  - mon = spare
+  decoys:
+  - mon = wed
+  - wed = mon
+  replies:
+  - piece: mon = wed
+    note: By the end `wed` holds the old Tuesday driver. The old Wednesday driver is the one kept in `spare`.
+  - piece: wed = mon
+    note: Wednesday must get the Tuesday driver. This hands it the Monday driver.
+  - piece: wed = tue
+    before: spare = wed
+    note: This overwrites `wed` before anybody has saved its driver.
+  - piece: tue = mon
+    before: wed = tue
+    note: This overwrites `tue` before `wed` has taken its driver.
+  - piece: mon = spare
+    before: tue = mon
+    note: This overwrites `mon` before `tue` has taken its driver.
+  reference_answer: Save the value that will be overwritten first. Then work backwards from that day, so that every
+    value is read before its name is moved.
+  difficulty: 3
+- key: types-and-expressions-distinguish-1
+  concept: types-and-expressions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What type is the value of each expression?
+  groups:
+    int:
+    - '`9 // 3`'
+    - '`9 % 3`'
+    float:
+    - '`9 / 3`'
+    - '`9 + 0.0`'
+    bool:
+    - '`"9" == 9`'
+    - '`9 // 3 > 2`'
+  replies:
+  - piece: '`9 // 3`'
+    note: '`//` rounds down and keeps whole numbers whole, so this is the int 3.'
+  - piece: '`9 % 3`'
+    note: '`%` gives the remainder. Here it is the int 0, not a yes or no.'
+  - piece: '`9 / 3`'
+    note: '`/` gives a float even when the division comes out even: 3.0.'
+  - piece: '`9 + 0.0`'
+    note: 'One float in the sum makes the result a float: 9.0.'
+  - piece: '`"9" == 9`'
+    note: A comparison gives `True` or `False`. Here text is not equal to a number, so it is `False`, not an error.
+  - piece: '`9 // 3 > 2`'
+    note: The division is done first, and `>` then turns the result into `True` or `False`.
+  reference_answer: The operator decides. `/` always gives a float, `//` and `%` between whole numbers give an int,
+    and a comparison gives a bool.
+  difficulty: 3
+- key: types-and-expressions-transfer-1
+  concept: types-and-expressions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A chess program numbers the squares 0 to 63, row by row, 8 to a row. Fill the gaps so that square 42
+    gives `5 2`: row 5, column 2.'
+  code: true
+  text: |-
+    square = 42
+    row = square {{//}} 8
+    column = square {{%}} 8
+    print(row, column)
+  decoys:
+  - /
+  - '*'
+  - '-'
+  replies:
+  - piece: /
+    note: '`/` keeps the fraction: 42 / 8 is 5.25, and there is no row 5.25.'
+  - piece: '*'
+    note: Multiplying makes the number much larger than the board.
+  - piece: '-'
+    note: 42 - 8 takes away one row only. It does not count the rows.
+  reference_answer: '`//` counts how many full rows lie before the square. `%` gives what is left over inside its
+    row.'
+  difficulty: 3
 ---
 
 ## A name for a value {#assignment}

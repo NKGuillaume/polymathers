@@ -216,6 +216,89 @@ exercises:
   - In future, the team should work harder.
   reference_answer: Now there is a start, a set of allowed steps, and a test for the goal.
   difficulty: 2
+- key: problem-representation-distinguish-1
+  concept: problem-representation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A puzzle about who is related to whom will not come out. Which steps change the representation, and which
+    only search harder in the same one?
+  groups:
+    New representation:
+    - Draw the people as a family tree
+    - Put the facts into a table
+    Same one, searched harder:
+    - Read the same sentences ten more times
+    - Try more guesses, and try them faster
+  replies:
+  - piece: Draw the people as a family tree
+    note: Lines now show what sentences hid.
+  - piece: Put the facts into a table
+    note: Empty cells show what is still unknown.
+  - piece: Read the same sentences ten more times
+    note: The description stays as it was.
+  - piece: Try more guesses, and try them faster
+    note: The guesses come from the same space.
+  reference_answer: A new representation gives new states and operators. More of the same stays in the old space.
+  difficulty: 3
+- key: problem-representation-transfer-1
+  concept: problem-representation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A chocolate bar has 6 by 4 squares. Each break cuts one piece into two along a line. How many breaks are
+    needed to get all the single squares?
+  answer: 23
+  tolerance: 0
+  unit: breaks
+  reference_answer: 'Count pieces: each break adds exactly one. From 1 piece to 24 pieces takes 23 breaks, in any
+    order.'
+  difficulty: 3
+- key: ill-defined-problems-distinguish-1
+  concept: ill-defined-problems
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Somebody sorts problems into well defined and ill defined. Find the wrong line, and fix it.
+  lines:
+  - A huge jigsaw takes weeks to finish.
+  - You can tell when every piece fits.
+  - So it is ill defined, as it is so hard.
+  - A fair rota is open until fair is said.
+  wrong: 2
+  fix: So it is well defined, although hard.
+  decoys:
+  - So it is ill defined, as it takes weeks.
+  - So it is well defined, as it is easy.
+  replies:
+  - piece: So it is ill defined, as it takes weeks.
+    note: Time does not leave the start, the steps or the goal open.
+  - piece: So it is well defined, as it is easy.
+    note: It takes weeks. The clear test makes it well defined, not ease.
+  reference_answer: Hard is not the same as ill defined. With a clear start, clear steps and a clear test, a problem
+    is well defined.
+  difficulty: 3
+- key: ill-defined-problems-transfer-1
+  concept: ill-defined-problems
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'A team defined "fast shop" as: pages open in under 2 seconds. They reached this, yet buyers still complain
+    that ordering takes too long. What is the best next step?'
+  options:
+  - text: Rework the goal to cover the whole order
+    correct: true
+  - text: Close the task, since the goal was met
+    note: The goal was only a stand-in for what buyers need.
+  - text: Push page loading under 1 second
+    note: This tightens a measure that has already missed the trouble.
+  reference_answer: A definition is a guess too. If the conditions are met and the result is still bad, step back
+    and change them.
+  difficulty: 3
 ---
 
 ## The same problem in other clothes {#problem-representation}

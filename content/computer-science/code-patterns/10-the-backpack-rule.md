@@ -805,6 +805,87 @@ exercises:
   reference_answer: In A, a name that was seen stays important for ever. In B, only the names inside the window matter,
     so the set has to follow the window.
   difficulty: 3
+- key: sliding-window-distinguish-1
+  concept: sliding-window
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'A sliding window that only moves forward needs this of its rule: if a stretch keeps it, every shorter piece of
+    the stretch keeps it too. All numbers in these lists are above 0. Which rules have this property?'
+  groups:
+    Has it:
+    - At most 9 kg together
+    - No letter comes twice
+    - At most 2 different kinds
+    Does not have it:
+    - At least 9 kg together
+    - An average of at least 5 minutes
+  replies:
+  - piece: At most 9 kg together
+    note: Taking items away only lowers the total.
+  - piece: No letter comes twice
+    note: A piece of a stretch cannot gain a second copy.
+  - piece: At most 2 different kinds
+    note: A piece holds no kind that the stretch lacks.
+  - piece: At least 9 kg together
+    note: A shorter piece weighs less and may fall below 9.
+  - piece: An average of at least 5 minutes
+    note: The piece 1 has an average of 1, although 1, 9 has 5.
+  reference_answer: Test a rule by cutting an item off a stretch that keeps it. If that can break the rule, the window cannot
+    tell when to shrink.
+  difficulty: 3
+- key: shrink-until-valid-distinguish-1
+  concept: shrink-until-valid
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A pack may weigh 9 kg. Things of 3, 2, 4 and 8 kg come in, in this order. When the pack is too heavy, the oldest
+    things go out. One program uses `while total > 9`, another uses `if total > 9`. Look at both packs at the very end.
+  text: 'With `while`, the pack holds {{1}} thing of {{8}} kg in all.
+
+    With `if`, it holds {{3}} things of {{14}} kg in all.'
+  decoys:
+  - '4'
+  - '12'
+  replies:
+  - piece: '4'
+    gap: 3
+    note: '`if` does run when the 8 comes in, so the 3 goes out.'
+  - piece: '12'
+    gap: 4
+    note: 'The 3 goes out and 2, 4 and 8 stay: 14 kg.'
+  reference_answer: The 8 pushes out three things. A `while` goes on until the rule holds. An `if` takes out one and leaves
+    a pack that is still too heavy.
+  difficulty: 3
+- key: window-cost-argument-distinguish-1
+  concept: window-cost-argument
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each program looks for the longest stretch that keeps a rule in a list of n items. How does its time grow in the
+    worst case?
+  groups:
+    Like n:
+    - Keep a total; the start only moves forward
+    - Jump the start with a table of last places
+    Like n²:
+    - Add up the whole window again at each test
+    - After a break, read again from start + 1
+  replies:
+  - piece: Keep a total; the start only moves forward
+    note: Each item goes in once and out at most once.
+  - piece: Jump the start with a table of last places
+    note: The start never goes back, and each jump is one step.
+  - piece: Add up the whole window again at each test
+    note: Both ends still move forward, but one test can read up to n items.
+  - piece: After a break, read again from start + 1
+    note: The end goes back, so items are read many times.
+  reference_answer: 'The argument needs two things: neither end goes back, and each test is cheap. Without one of them the
+    work can grow like n².'
+  difficulty: 3
 ---
 
 ## A window that grows and shrinks {#sliding-window}

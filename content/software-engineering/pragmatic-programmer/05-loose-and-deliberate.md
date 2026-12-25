@@ -213,6 +213,107 @@ exercises:
   - Then we send the request twice.
   reference_answer: '"Usually" is the clue. Check for the condition that you need.'
   difficulty: 2
+- key: decoupling-distinguish-1
+  concept: decoupling
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Counting dots is not the test. Does the line depend on the insides of other parts?
+  groups:
+    Reaches inside:
+    - '`app.db.pool.links[0].send(q)`'
+    - '`car.engine.pump.valve.open()`'
+    Just a pipeline:
+    - '`text.strip().lower().split()`'
+    - '`name.title().replace(" ", "")`'
+  replies:
+  - piece: '`app.db.pool.links[0].send(q)`'
+    note: It relies on a database, a pool, a list and which entry counts.
+  - piece: '`car.engine.pump.valve.open()`'
+    note: Any change to how a car is built can break it.
+  - piece: '`text.strip().lower().split()`'
+    note: Each step gives an ordinary string or list. Nothing private is exposed.
+  - piece: '`name.title().replace(" ", "")`'
+    note: Every call is part of the public string type.
+  reference_answer: Long chains of the same well-known types are fine. Walking through other objects is not.
+  difficulty: 3
+- key: decoupling-transfer-1
+  concept: decoupling
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: '`warn` should use only methods of the car, so that cars without a tank, such as electric ones, can work
+    too. Fix the line.'
+  code: true
+  lines:
+  - 'class Car:'
+  - '    def __init__(self, tank): self.tank = tank'
+  - '    def low(self): return self.tank.is_low()'
+  - 'def warn(car): return car.tank.ml < 500'
+  wrong: 3
+  fix: 'def warn(car): return car.low()'
+  decoys:
+  - 'def warn(car): return car.tank.is_low()'
+  - 'def warn(car): return car.is_low()'
+  replies:
+  - piece: 'def warn(car): return car.tank.is_low()'
+    note: Better than reading the number, but it still needs the car to have a tank.
+  - piece: 'def warn(car): return car.is_low()'
+    note: A car has no method of that name, so this fails.
+  reference_answer: The car answers for itself, and how it stores its fuel or charge is its own business.
+  difficulty: 3
+- key: deliberate-programming-distinguish-1
+  concept: deliberate-programming
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: In Python 3.7 or later, what can your code rely on?
+  groups:
+    Documented:
+    - A dict keeps the order keys were added
+    - '`sorted` keeps equal items in their old order'
+    Only luck:
+    - A set of words loops in the same order each run
+    - '`os.listdir` gives names in alphabetical order'
+  replies:
+  - piece: A dict keeps the order keys were added
+    note: The language promises this since version 3.7.
+  - piece: '`sorted` keeps equal items in their old order'
+    note: The documentation promises a stable sort.
+  - piece: A set of words loops in the same order each run
+    note: A set has no promised order, and for strings it can differ between runs.
+  - piece: '`os.listdir` gives names in alphabetical order'
+    note: The documentation says that the order is arbitrary.
+  reference_answer: Something you have seen happen is not something you have been promised.
+  difficulty: 3
+- key: deliberate-programming-transfer-1
+  concept: deliberate-programming
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Tests with a limit of 100 passed. With the limit at 1000, `full` answers False for a count of 1000 read
+    from a file. Fix the line.
+  code: true
+  lines:
+  - LIMIT = 1000
+  - 'def full(count):'
+  - '    return count is LIMIT'
+  wrong: 2
+  fix: '    return count == LIMIT'
+  decoys:
+  - '    return count is int(LIMIT)'
+  - '    return id(count) == id(LIMIT)'
+  replies:
+  - piece: '    return count is int(LIMIT)'
+    note: '`is` still asks whether both names point at one object, not whether the numbers are equal.'
+  - piece: '    return id(count) == id(LIMIT)'
+    note: Comparing ids is the same test as `is`, written differently.
+  reference_answer: '`is` happened to work because CPython reuses small numbers. Only `==` promises to compare values.'
+  difficulty: 3
 ---
 
 ## Do not reach into other people's pockets {#decoupling}

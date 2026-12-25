@@ -222,6 +222,87 @@ exercises:
   - tokens = tokens + min(1, seconds)
   reference_answer: Without the upper limit, a quiet caller could save up tokens and then flood the server.
   difficulty: 3
+- key: api-contracts-distinguish-1
+  concept: api-contracts
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A list shows newest first: 9, 8, 7, 6, 5. A reader gets page 1, which is 9 and 8. Then item 9 is deleted,
+    and the reader asks for the next 2.'
+  text: |-
+    Skip 2 rows (offset): {{6 and 5}}
+    Take 2 after item 8 (cursor): {{7 and 6}}
+  decoys:
+  - 8 and 7
+  - 5 and 4
+  replies:
+  - piece: 8 and 7
+    note: 'Page 2 does not start again at 8: an offset skips 8 and 7, and the cursor starts after 8.'
+  - piece: 5 and 4
+    note: There is no item 4, and nothing skips that far.
+  reference_answer: The offset skips two rows of the new list, so 7 is never shown. The cursor continues after item
+    8.
+  difficulty: 3
+- key: api-contracts-transfer-1
+  concept: api-contracts
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A smart lamp's old phone apps stay installed and read `level` as 0 to 100. New lamps have 256 steps, which
+    the new app should use. What do you change in the API?
+  options:
+  - text: Add `level_fine` and keep `level`
+    correct: true
+  - text: Send 0 to 255 in `level` from now on
+    note: Old apps would read a new meaning into an old field.
+  - text: Rename `level` to `level_fine`
+    note: Old apps would no longer find `level`.
+  - text: Make `level` a text such as "128 of 255"
+    note: Old apps expect a number, so this breaks them.
+  reference_answer: Old callers keep the field and its meaning. New callers read the new field.
+  difficulty: 3
+- key: rate-limiting-distinguish-1
+  concept: rate-limiting
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A rate limit or load shedding?
+  groups:
+    Rate limit:
+    - One key sends ten times its allowed calls
+    - A script tries 500 passwords for one account
+    Load shedding:
+    - All stay in their limits, but servers are full
+    - In a big sale, suggestions are dropped first
+  replies:
+  - piece: One key sends ten times its allowed calls
+    note: This is about one greedy caller.
+  - piece: A script tries 500 passwords for one account
+    note: Limit the attempts for that account.
+  - piece: All stay in their limits, but servers are full
+    note: No single caller is at fault.
+  - piece: In a big sale, suggestions are dropped first
+    note: The least important work goes, so that payment goes on.
+  reference_answer: A rate limit holds one caller to their share. Load shedding drops less important work when all
+    together are too much.
+  difficulty: 3
+- key: rate-limiting-transfer-1
+  concept: rate-limiting
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A bank sends log-in codes by text message. Each user has a bucket of 3 tokens, full at minute 0, and it
+    gains one whole token every 10 minutes. A user presses "send code" again and again. How many codes are sent
+    by minute 65?
+  answer: 9
+  tolerance: 0
+  unit: codes
+  reference_answer: '3 at once, then one at each of minutes 10, 20, 30, 40, 50 and 60: 3 + 6 = 9.'
+  difficulty: 3
 ---
 
 ## A menu is a promise {#api-contracts}

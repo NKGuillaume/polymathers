@@ -223,6 +223,72 @@ exercises:
   reference_answer: The queue gives the node that has waited longest. The record of seen nodes stops A and B from
     calling each other for ever.
   difficulty: 3
+- key: merge-sort-distinguish-1
+  concept: merge-sort
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Both halve a problem. Is each statement about merge sort or about binary search?
+  groups:
+    Merge sort:
+    - Works on both halves
+    - Accepts items in any order
+    - Takes about n log n steps
+    Binary search:
+    - Throws one half away
+    - Needs sorted input
+    - Takes about log n steps
+  replies:
+  - piece: Works on both halves
+    note: Every item has to end up in the result, so no half can be dropped.
+  - piece: Accepts items in any order
+    note: Sorting is what it is for. Searching by halves fails on a shuffled list.
+  - piece: Takes about n log n steps
+    note: There are about log n levels, and each one handles all n items.
+  - piece: Throws one half away
+    note: One comparison shows which half cannot hold the target.
+  - piece: Needs sorted input
+    note: Without order, the middle item says nothing about either half.
+  - piece: Takes about log n steps
+    note: Only one item is checked for each halving.
+  reference_answer: Binary search needs sorted data and throws one half away. Merge sort makes sorted data and has
+    to work on both halves.
+  difficulty: 3
+- key: merge-sort-transfer-1
+  concept: merge-sort
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Two servers each keep a log sorted by time, with 500 and 700 lines. You merge them into one. What is the
+    largest number of time comparisons this can need?
+  answer: 1199
+  tolerance: 0
+  unit: comparisons
+  reference_answer: 'Each comparison writes one line. The last line needs no comparison, since one log is empty
+    by then: 1,200 - 1.'
+  difficulty: 3
+- key: breadth-first-search-distinguish-1
+  concept: breadth-first-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: In this graph A links to B and C, B links to D, and C links to E. Which visiting order from A is breadth-first
+    and could never be depth-first?
+  options:
+  - text: A, B, D, C, E
+    note: This runs down to D before it looks at C. That is depth-first.
+  - text: A, C, E, B, D
+    note: This follows C to its end first, which is depth-first too.
+  - text: A, B, D, E, C
+    note: E is reached only through C, so it cannot come before C in either search.
+  - text: A, B, C, D, E
+    correct: true
+  reference_answer: Breadth-first finishes all nodes one step away before any node two steps away. Depth-first follows
+    B to D, or C to E, before going back.
+  difficulty: 3
 ---
 
 ## Two sorted piles make one {#merge-sort}

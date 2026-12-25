@@ -796,6 +796,93 @@ exercises:
   reference_answer: It joins two ideas. The sorted letters are a key that is equal for matching words, and the set
     remembers the keys you have seen.
   difficulty: 3
+- key: complement-lookup-distinguish-1
+  concept: complement-lookup
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You walk once through a list of different positive whole numbers. You hold one number and look for an earlier partner.
+    For which rules does the number in your hand fix the exact value of the partner, so that one lookup in a set is enough?
+  groups:
+    One lookup:
+    - The two add up to 100
+    - The two multiply to 360
+    - The two average exactly 50
+    Many values fit:
+    - The two add up to more than 100
+    - The two differ by at most 3
+  replies:
+  - piece: The two add up to 100
+    note: Holding 35, the partner is 65.
+  - piece: The two multiply to 360
+    note: Holding 8, the partner is 45.
+  - piece: The two average exactly 50
+    note: Holding 35, the partner is 65.
+  - piece: The two add up to more than 100
+    note: Holding 35, every number above 65 would do.
+  - piece: The two differ by at most 3
+    note: Holding 35, any of several numbers near it would do.
+  reference_answer: A lookup answers about one exact value. An equation gives that value. A range leaves many, and you cannot
+    look them all up as one.
+  difficulty: 3
+- key: value-to-position-map-distinguish-1
+  concept: value-to-position-map
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'Codes are read at places 0 to 5: Q, R, Q, S, T, Q. One dictionary stores the place of every code each time. A second
+    one stores a place only when the code is new. Later, at place 8, Q is read again.'
+  text: 'The first dictionary holds {{5}} for Q, the second holds {{0}}.
+
+    The distance back from place 8 is {{3}} in the first and {{8}} in the second.'
+  decoys:
+  - '2'
+  replies:
+  - piece: '2'
+    gap: 1
+    note: Place 2 was replaced when Q came again at place 5.
+  - piece: '2'
+    gap: 2
+    note: The second dictionary keeps the first place. Place 2 is the second Q.
+  reference_answer: Storing every time keeps the latest place and so the shortest distance back. Storing only new codes keeps
+    the first place and the longest distance.
+  difficulty: 3
+- key: group-by-key-distinguish-1
+  concept: group-by-key
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Two ways to make the key of a word: its letters in order, `tuple(sorted(word))`, or its set of letters, `frozenset(word)`.
+    Words with equal keys share a group. Where does each pair of words end up?'
+  groups:
+    Same under both keys:
+    - tea and eat
+    - pots and stop
+    Same only under the set key:
+    - aab and abb
+    - noon and on
+    Different under both:
+    - ab and abc
+    - pit and pat
+  replies:
+  - piece: tea and eat
+    note: Both have the sorted letters a, e, t and the set a, e, t.
+  - piece: pots and stop
+    note: The same four letters, each once.
+  - piece: aab and abb
+    note: The sets are both a, b. Sorted, they are a a b and a b b.
+  - piece: noon and on
+    note: The sets are both n, o. The counts differ.
+  - piece: ab and abc
+    note: Only abc holds a c.
+  - piece: pit and pat
+    note: One holds an i, the other an a.
+  reference_answer: A set of letters forgets how often each one comes. The sorted letters keep that, so they group only words
+    made of exactly the same tiles.
+  difficulty: 3
 ---
 
 ## The missing price {#complement-lookup}

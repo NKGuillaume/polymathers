@@ -629,6 +629,174 @@ exercises:
   reference_answer: Speed beyond the target was bought with coupling. From now on, none of the four teams can change
     its tables without breaking the dashboard.
   difficulty: 3
+- key: operability-distinguish-1
+  concept: operability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is each complaint about reliability, whether the system does its job, or about operability, how easily people
+    can keep it running?
+  groups:
+    Reliability:
+    - Two paid orders were lost last week
+    - Nobody could pay for an hour on Friday
+    - Invoices showed wrong totals on Monday
+    Operability:
+    - Finding one log line takes a whole morning
+    - Only one person can renew the certificate
+    - A restart needs twelve commands typed in order
+  replies:
+  - piece: Two paid orders were lost last week
+    note: The system did not do its job.
+  - piece: Nobody could pay for an hour on Friday
+    note: Users did not get the service.
+  - piece: Invoices showed wrong totals on Monday
+    note: The users got wrong results.
+  - piece: Finding one log line takes a whole morning
+    note: It is hard to see what happens.
+  - piece: Only one person can renew the certificate
+    note: The work depends on one head.
+  - piece: A restart needs twelve commands typed in order
+    note: Routine work is slow and easy to get wrong.
+  reference_answer: A system can do its job well and still be hard to look after, and the other way round.
+  difficulty: 3
+- key: operability-transfer-1
+  concept: operability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A museum plans how to look after its new ticket kiosks. One rule will make the staff stop listening. Find it
+    and fix it.
+  lines:
+  - An alarm rings when a kiosk cannot sell tickets.
+  - The alarm names the kiosk and the failing part.
+  - An alarm rings for each card read that works on retry.
+  - One button brings back the last version.
+  wrong: 2
+  fix: Card reads that work on retry are only counted.
+  decoys:
+  - Each card read that works on retry rings at night only.
+  - Each card read that works on retry mails the whole team.
+  replies:
+  - piece: Each card read that works on retry rings at night only.
+    note: Nobody has anything to do, and now the useless alarm wakes people.
+  - piece: Each card read that works on retry mails the whole team.
+    note: Hundreds of mails that need no action hide the one that does.
+  reference_answer: An alarm should mean that a person has to act now. What heals by itself belongs on a graph.
+  difficulty: 3
+- key: accidental-complexity-distinguish-1
+  concept: accidental-complexity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A team lists what is hard about its payroll, as part of the problem itself. One entry is not. Find it, and replace
+    it with one that is.
+  lines:
+  - Tax rates differ between countries.
+  - Some months have more working days than others.
+  - Three scripts each keep their own list of tax rates.
+  - Some workers are paid by the hour, others by the month.
+  wrong: 2
+  fix: The law changes a tax rate during a year.
+  decoys:
+  - Two jobs work only if started in a secret order.
+  - Dates are saved in three different formats.
+  replies:
+  - piece: Two jobs work only if started in a secret order.
+    note: A program could hold this order, or remove the link. It was built in.
+  - piece: Dates are saved in three different formats.
+    note: The team chose these formats and can use one.
+  reference_answer: A perfect program would still face the law and the calendar. It would not keep three lists of one
+    rate.
+  difficulty: 3
+- key: accidental-complexity-transfer-1
+  concept: accidental-complexity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A smart home has a phone app, a wall panel and a voice control. Each talks to every kind of lamp in its own
+    way, so a new kind of lamp means changing all three. What removes this difficulty, and keeps what users want?
+  options:
+  - text: One lamp interface that all three controls use
+    correct: true
+  - text: A manual that lists all three places to change
+    note: The three places are still there. The manual only describes them.
+  - text: A rule that only one kind of lamp may be bought
+    note: That changes what users can do. It cuts the problem, not the added difficulty.
+  reference_answer: The lamps really do differ, so some code must know each kind. One shared boundary puts that knowledge
+    in one place.
+  difficulty: 3
+- key: evolvability-distinguish-1
+  concept: evolvability
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A small shop wants to stay easy to change. Which measures make any later change safer, and which guess at one
+    particular change that nobody has asked for?
+  groups:
+    Makes changes safer:
+    - Tests that run before each release
+    - All code uses storage through one module
+    - A new version runs for 1% of users first
+    Guesses a need:
+    - Price fields for 40 currencies, with one in use
+    - Support for five databases, with one in use
+    - A plugin system for partners that do not exist
+  replies:
+  - piece: Tests that run before each release
+    note: They catch breakage, whatever the change is.
+  - piece: All code uses storage through one module
+    note: One place changes when storage changes.
+  - piece: A new version runs for 1% of users first
+    note: Mistakes are seen early and can be undone.
+  - piece: Price fields for 40 currencies, with one in use
+    note: It serves a market that nobody has planned.
+  - piece: Support for five databases, with one in use
+    note: Every change must now work five ways.
+  - piece: A plugin system for partners that do not exist
+    note: It adds parts for a wish that may never come.
+  reference_answer: Being easy to change comes from boundaries, tests and ways back. Parts built for guessed needs make
+    changing harder.
+  difficulty: 3
+- key: evolvability-transfer-1
+  concept: evolvability
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A column `name` must become `full_name` while several servers keep running and users keep saving. No save may
+    be lost. Put the steps in order.
+  items:
+  - Add the column `full_name`
+  - Make every save write both columns
+  - Copy the old names into `full_name`
+  - Make all code read `full_name`
+  - Drop the column `name`
+  decoys:
+  - Rename the column in one step at noon
+  replies:
+  - piece: Rename the column in one step at noon
+    note: Servers still running the old code would fail at once.
+  - piece: Make every save write both columns
+    before: Add the column `full_name`
+    note: A save cannot write a column that is not there yet.
+  - piece: Copy the old names into `full_name`
+    before: Make every save write both columns
+    note: A name saved after the copy would be missing from `full_name`.
+  - piece: Make all code read `full_name`
+    before: Copy the old names into `full_name`
+    note: Old rows still have an empty `full_name`, so readers would see no name.
+  - piece: Drop the column `name`
+    before: Make all code read `full_name`
+    note: Code that still reads `name` would stop with an error.
+  reference_answer: This is expand, migrate, contract. Add the new form, keep it filled, move the readers, and remove
+    the old form last.
+  difficulty: 3
 ---
 
 ## Pipes you can reach {#operability}

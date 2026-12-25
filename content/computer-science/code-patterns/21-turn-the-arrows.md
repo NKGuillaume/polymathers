@@ -762,6 +762,92 @@ exercises:
   reference_answer: The right pointer must move to the left, and a chain has links in one direction only. So the loop
     walks forward and turns each link as it goes.
   difficulty: 3
+- key: reversing-links-distinguish-1
+  concept: reversing-links
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You have one chain whose links lead one way. For each job, should you turn its links in place, or must
+    the links stay as they are?
+  groups:
+    Turn the links in place:
+    - It must run backwards from now on
+    - Reverse it with three names of memory
+    Leave the links as they are:
+    - Print it backwards while others read it
+    - Make a reversed copy, keep the old one
+  replies:
+  - piece: It must run backwards from now on
+    note: The chain itself should change, and nobody needs the old direction.
+  - piece: Reverse it with three names of memory
+    note: There is no room for a copy, so the links of the old nodes must change.
+  - piece: Print it backwards while others read it
+    note: The others would find a half turned chain. Put the values on a stack.
+  - piece: Make a reversed copy, keep the old one
+    note: The old chain stays, so you build new nodes and change no old link.
+  reference_answer: Turning the links changes the chain for everybody who holds a name for it. That is wanted when
+    the chain itself should run the other way, and harmful when you only want to read it backwards.
+  difficulty: 3
+- key: save-before-overwrite-distinguish-1
+  concept: save-before-overwrite
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A loop turns the chain 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> None in place. `head` still stands for node
+    1. Exactly three full rounds have run. Count the nodes that a walk reaches from each name, the first one included.
+  text: 'From before: {{3}} nodes
+
+    From here: {{4}} nodes
+
+    Number of nodes from head: {{1}}'
+  decoys:
+  - '7'
+  - '2'
+  replies:
+  - piece: '7'
+    gap: 2
+    note: The link from node 3 to node 4 has been turned back. A walk from node 4 only goes forward.
+  - piece: '7'
+    gap: 3
+    note: Node 1 was turned in the first round, and now it points to None.
+  - piece: '2'
+    gap: 1
+    note: After three rounds, `before` is node 3, and it leads over node 2 to node 1.
+  reference_answer: The turned part is 3 -> 2 -> 1, and the rest is 4 -> 5 -> 6 -> 7. Saving the link before each
+    change is what keeps the second part reachable.
+  difficulty: 3
+- key: recursive-reversal-distinguish-1
+  concept: recursive-reversal
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A recursive function turns 1 -> 2 -> 3 -> 4 -> 5 -> None. Each call waits for the call for the rest, then
+    turns one link. Look at the moment when the call for node 3 has just returned.
+  text: 'Node 5 points to node {{4}}
+
+    The link of node 3 is {{None}}
+
+    Node 2 points to node {{3}}'
+  decoys:
+  - '1'
+  - '5'
+  replies:
+  - piece: '1'
+    gap: 3
+    note: A loop would have turned node 2 by now. The recursion starts at the far end, and the call for node 2 is
+      still waiting.
+  - piece: '5'
+    gap: 1
+    note: That is the old direction. The call for node 4 has turned it round.
+  - piece: '1'
+    gap: 1
+    note: Node 1 comes last of all. It is nowhere near node 5 at this moment.
+  reference_answer: 'The part behind node 2 is turned: 5 -> 4 -> 3 -> None. Nodes 1 and 2 still have their old links.
+    A loop turns from the front, this recursion from the back.'
+  difficulty: 3
 ---
 
 ## Turn one arrow, then walk on {#reversing-links}

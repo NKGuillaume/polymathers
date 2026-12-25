@@ -854,6 +854,134 @@ exercises:
   reference_answer: The number of the order and the new stock go into one transaction. This is the same idea as the
     outbox, on the side of the receiver.
   difficulty: 3
+- key: two-phase-commit-distinguish-1
+  concept: two-phase-commit
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: In each system below, one of the three other parties does not answer. Which one can then not finish?
+  options:
+  - text: A two-phase commit over 3 databases
+    correct: true
+  - text: A write to 3 copies that needs w = 2
+    note: The other two copies give the two confirmations.
+  - text: A leader that waits for any 1 of 3 followers
+    note: One of the other two followers can confirm.
+  reference_answer: Two-phase commit joins parts of one change, so no part may be missing. A quorum or a confirmation
+    counts copies of the same data, so some are enough.
+  difficulty: 3
+- key: two-phase-commit-transfer-1
+  concept: two-phase-commit
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A coordinator sends "prepare" to three databases at the same moment. Their "yes" answers arrive after 10, 30
+    and 80 ms. It then needs 4 ms to flush the decision to its log. After how many milliseconds is the commit decided?
+  answer: 84
+  tolerance: 0
+  unit: ms
+  reference_answer: 'It must have all three votes, so it waits for the slowest: 80 ms, then 4 ms for the log.'
+  difficulty: 3
+- key: in-doubt-transactions-distinguish-1
+  concept: in-doubt-transactions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each line is about transactions that wait. Which is a deadlock, and which a transaction in doubt?
+  groups:
+    Deadlock:
+    - Each of two waits for a row the other has locked
+    - The database aborts one of them on its own
+    In doubt:
+    - It voted yes and hears nothing from the coordinator
+    - The database may not abort it, however long it takes
+  replies:
+  - piece: Each of two waits for a row the other has locked
+    note: This is a circle of waiting.
+  - piece: The database aborts one of them on its own
+    note: It may do so, since neither has promised anything.
+  - piece: It voted yes and hears nothing from the coordinator
+    note: It waits for a message, not for a lock.
+  - piece: The database may not abort it, however long it takes
+    note: It has given up that right with its vote.
+  reference_answer: A deadlock is a circle inside one database, which it can break itself. A transaction in doubt waits
+    for a decision that only comes from outside.
+  difficulty: 3
+- key: in-doubt-transactions-transfer-1
+  concept: in-doubt-transactions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: A, B and C take part in one two-phase commit. B has voted yes, and the coordinator is down. An operator looks
+    at the others. What does each finding allow for B?
+  groups:
+    B can commit:
+    - A has committed on the coordinator's order
+    B can abort:
+    - A voted no
+    - C never received the request to prepare
+    B must go on waiting:
+    - A and C voted yes and heard nothing
+  replies:
+  - piece: A has committed on the coordinator's order
+    note: That order is only given after a decision to commit.
+  - piece: A voted no
+    note: With one no, the decision cannot be commit.
+  - piece: C never received the request to prepare
+    note: Without C's vote, commit cannot have been decided.
+  - piece: A and C voted yes and heard nothing
+    note: The coordinator may have logged either decision, or none.
+  reference_answer: A commit needs every yes, and an abort anywhere means there was no commit. If the others are also
+    only prepared, the decision is known to the coordinator alone.
+  difficulty: 3
+- key: avoiding-distributed-transactions-distinguish-1
+  concept: avoiding-distributed-transactions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A shop must tell its warehouse of each order. The warehouse system is offline for an hour. Design P uses two-phase
+    commit between shop and warehouse. Design Q saves the order with a message in an outbox. Which can still accept orders?
+  options:
+  - text: Only Q
+    correct: true
+  - text: Only P
+    note: P cannot get the warehouse's vote, so no order commits.
+  - text: Both
+    note: P needs the warehouse to answer before anything is saved for good.
+  reference_answer: Two-phase commit needs every part at the moment of the order. An outbox needs only the shop's own
+    database, and delivers later.
+  difficulty: 3
+- key: avoiding-distributed-transactions-transfer-1
+  concept: avoiding-distributed-transactions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A relay sends outbox messages 1 to 500 in batches of 50. It marks a batch as sent after all of it has gone out.
+    It crashes right after sending message 180, restarts and finishes.
+  text: After the restart, the first message it sends is number {{151}}. {{30}} messages reach the receiver twice. In
+    all there are {{530}} sends.
+  decoys:
+  - '181'
+  - '50'
+  - '500'
+  replies:
+  - piece: '181'
+    gap: 1
+    note: The relay only knows what it has marked, and that ends at 150.
+  - piece: '50'
+    gap: 2
+    note: Only 151 to 180 had gone out before the crash.
+  - piece: '500'
+    gap: 3
+    note: That is the number of messages, without the repeats.
+  reference_answer: The fourth batch was not marked, so all of it goes again. Receivers must skip repeats.
+  difficulty: 3
 ---
 
 ## The move of three offices {#two-phase-commit}

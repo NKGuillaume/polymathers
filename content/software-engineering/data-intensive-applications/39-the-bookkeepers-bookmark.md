@@ -832,6 +832,137 @@ exercises:
   reference_answer: In both cases, the key comes from the *event* and not from the attempt. A random number made at
     each attempt would be useless.
   difficulty: 3
+- key: stateful-stream-processing-distinguish-1
+  concept: stateful-stream-processing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Four stream jobs run for years and never delete anything from their state. For which does the state stay
+    small, and for which does it keep growing?
+  groups:
+    Stays small:
+    - Sales for each of 200 countries
+    - Highest speed on each of 40 roads
+    Keeps growing:
+    - Each order number seen so far
+    - A page count for each new visit
+  replies:
+  - piece: Sales for each of 200 countries
+    note: No more than 200 totals.
+  - piece: Highest speed on each of 40 roads
+    note: 40 numbers, however many cars pass.
+  - piece: Each order number seen so far
+    note: Every order adds an entry.
+  - piece: A page count for each new visit
+    note: Every visit adds a counter.
+  reference_answer: State has one entry for each key. It grows without end when new keys keep coming.
+  difficulty: 3
+- key: stateful-stream-processing-transfer-1
+  concept: stateful-stream-processing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A service limits requests. For each user it keeps a count for the current minute, and it deletes the count
+    when the minute is over. In the busiest minute, 50,000 different users are active. An entry takes 200 bytes.
+    How many MB of state is that? Use 1 MB = 1,000,000 bytes.
+  answer: 10
+  tolerance: 0
+  unit: MB
+  reference_answer: 50,000 entries of 200 bytes are 10,000,000 bytes, or 10 MB.
+  difficulty: 3
+- key: stream-checkpoints-distinguish-1
+  concept: stream-checkpoints
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A Flink job has completed a checkpoint with next offset 200. In Kafka, the offset that Flink stores for
+    watching progress says 250. The job crashes. From where does it read again?
+  options:
+  - text: From offset 250, the newer one in Kafka
+    note: The saved totals do not contain the events 200 to 249, so they would be lost.
+  - text: From offset 0, since the two numbers differ
+    note: The difference is expected. The checkpoint is complete.
+  - text: From offset 200, taken from the checkpoint
+    correct: true
+  reference_answer: Recovery needs the offset that belongs to the saved state. That is the one inside the checkpoint.
+  difficulty: 3
+- key: stream-checkpoints-transfer-1
+  concept: stream-checkpoints
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A job reads meter values from a log that deletes events 24 hours after they are written. The job stops
+    on Friday at 18:00, right after a checkpoint. It is started again on Monday at 9:00. Meters kept sending. For
+    how many hours of events is the data gone?
+  answer: 39
+  tolerance: 0
+  unit: hours
+  reference_answer: On Monday at 9:00 the log reaches back to Sunday at 9:00. From Friday 18:00 until then are 39
+    hours.
+  difficulty: 3
+- key: effectively-once-results-distinguish-1
+  concept: effectively-once-results
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A sender passes payments to a receiver over an unreliable network. Which guarantee does each rule give?
+  groups:
+    At most once:
+    - Send it once and never again
+    - Delete it before sending, never resend
+    At least once:
+    - Resend until confirmed, book every copy
+    - Delete only after a confirmation
+    Exactly-once effect:
+    - Resend, and drop a number seen before
+    - Resend, and overwrite by payment number
+  replies:
+  - piece: Send it once and never again
+    note: A lost message is never repeated.
+  - piece: Delete it before sending, never resend
+    note: After a crash there is nothing left to send.
+  - piece: Resend until confirmed, book every copy
+    note: A lost confirmation leads to a double booking.
+  - piece: Delete only after a confirmation
+    note: A crash before the deletion sends it again, and nothing filters it.
+  - piece: Resend, and drop a number seen before
+    note: The repeat arrives and changes nothing.
+  - piece: Resend, and overwrite by payment number
+    note: Writing the same payment again changes nothing.
+  reference_answer: Sending once risks a loss. Repeating risks a double. Repeats that the receiver recognises give
+    the effect of exactly once.
+  difficulty: 3
+- key: effectively-once-results-transfer-1
+  concept: effectively-once-results
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A job books loyalty points and may see an order twice. The total is `sum(db.values())`. Orders 1 and 2
+    are both by Ann and give 5 points each. Order 2 arrives twice. The total must be 10. Fix the wrong line.
+  code: true
+  lines:
+  - 'def book(db, order):'
+  - '    total = db.get(''all'', 0)'
+  - '    db[''all''] = total + order[''pts'']'
+  wrong: 2
+  fix: '    db[order[''id'']] = order[''pts'']'
+  decoys:
+  - '    db[order[''user'']] = order[''pts'']'
+  - '    db[order[''pts'']] = order[''pts'']'
+  replies:
+  - piece: '    db[order[''user'']] = order[''pts'']'
+    note: Both orders of Ann share one entry, so the total is 5.
+  - piece: '    db[order[''pts'']] = order[''pts'']'
+    note: Both orders give 5 points and share one entry, so the total is 5.
+  reference_answer: 'Writing under the order number is idempotent: a repeat writes the same entry, and another order
+    gets its own.'
+  difficulty: 3
 ---
 
 ## The sum in the head {#stateful-stream-processing}

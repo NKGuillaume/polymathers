@@ -212,6 +212,99 @@ exercises:
   - cure
   reference_answer: A clear note or a ticket keeps the flaw from becoming normal.
   difficulty: 2
+- key: owning-your-work-distinguish-1
+  concept: owning-your-work
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You deleted a folder your team needs. What does each reply do?
+  groups:
+    Owns the result:
+    - I can restore Monday's copy by 3 pm
+    - That copy lacks two files. Shall I redo them?
+    Only takes blame:
+    - I am so sorry, I am useless at this
+    - It is all my fault, please forgive me
+    Passes it on:
+    - The sync tool should have warned me
+    - Nobody said that folder mattered
+  replies:
+  - piece: I can restore Monday's copy by 3 pm
+    note: A way forward, with a time.
+  - piece: That copy lacks two files. Shall I redo them?
+    note: It says what is lost and offers the next step.
+  - piece: I am so sorry, I am useless at this
+    note: It sounds responsible, but the folder is still gone.
+  - piece: It is all my fault, please forgive me
+    note: Accepting fault is a start. It offers nothing to do.
+  - piece: The sync tool should have warned me
+    note: The fault is moved to a tool.
+  - piece: Nobody said that folder mattered
+    note: The fault is moved to other people.
+  reference_answer: Owning a result means working on it. Saying sorry, or finding a culprit, does not restore anything.
+  difficulty: 3
+- key: owning-your-work-transfer-1
+  concept: owning-your-work
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: You agreed to print the posters for Saturday's club fair. On Wednesday the print shop's machine breaks.
+    What do you send?
+  options:
+  - text: Shop broke. Pay 20 EUR more, or print on A4?
+    correct: true
+  - text: The shop's machine broke, so it is not on me
+    note: True or not, nobody can act on it.
+  - text: Leave it with me, I am sure it will work out
+    note: The others cannot plan, and a choice that may be theirs is hidden.
+  reference_answer: It reports early and gives options that others can decide on.
+  difficulty: 3
+- key: software-entropy-distinguish-1
+  concept: software-entropy
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is it a broken window, or technical debt accepted openly?
+  groups:
+    Broken window:
+    - A warning everyone has ignored since spring
+    - A test switched off, with no note or owner
+    Open debt:
+    - A shortcut with a ticket due next sprint
+    - 'A note: replace this search at 10,000 users'
+  replies:
+  - piece: A warning everyone has ignored since spring
+    note: Nobody tracks it, and it teaches people not to care.
+  - piece: A test switched off, with no note or owner
+    note: It looks forgotten, so the next one is easier to switch off.
+  - piece: A shortcut with a ticket due next sprint
+    note: It is known, visible and has a date.
+  - piece: 'A note: replace this search at 10,000 users'
+    note: The condition for paying it back is written down.
+  reference_answer: 'The difference is care that others can see: an owner, a date or a condition.'
+  difficulty: 3
+- key: software-entropy-transfer-1
+  concept: software-entropy
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A lab's shared freezer goes the way of a neglected code base. Put the slide in order.
+  items:
+  - One tube goes in with no label, and stays
+  - Others skip labels, as some are bare already
+  - Nobody can tell whose old samples are whose
+  - No one dares to throw anything away
+  decoys:
+  - Someone labels the bare tube that same day
+  replies:
+  - piece: Someone labels the bare tube that same day
+    note: That would stop the slide. It is not a step of it.
+  reference_answer: One flaw left alone says that it is normal, and the rest follows.
+  difficulty: 3
 ---
 
 ## Options, not excuses {#owning-your-work}
