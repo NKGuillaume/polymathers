@@ -144,3 +144,19 @@
   - packets-and-routes
   related:
   - layers-of-abstraction
+- slug: copies-show-the-past
+  name: Copies show the past
+  definition: Every copy shows an earlier moment. So ask how old it may be.
+  prereqs:
+  - when-a-copy-pays
+  related:
+  - replication-lag
+  - cache-invalidation
+- slug: newer-by-number
+  name: Newer by number
+  definition: A number that grows with each change tells which copy is newer, without a clock.
+  prereqs:
+  - copies-show-the-past
+  related:
+  - version-vectors
+  - read-your-own-writes

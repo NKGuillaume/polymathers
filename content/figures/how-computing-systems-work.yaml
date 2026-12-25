@@ -1613,3 +1613,93 @@ network-layers:
   - t: Request
     n: send me /news
     mark: true
+copies-show-the-past:
+  kind: explore
+  alt: The number of lamps in the original and in a copy that is renewed at each full minute. At 12:00:00 both say
+    5. At 12:00:40 the original says 3 and the copy 5. At 12:01:00 both say 3. At 12:01:10 the original says 2 and
+    the copy 3.
+  caption: The copy is renewed at each full minute. Move through the time and compare the two numbers.
+  control: Time
+  start: 0
+  frames:
+  - t: '12:00:00'
+    figure:
+      kind: cells
+      alt: At 12:00:00, the original says 5 and the copy says 5.
+      caption: The copy has just been renewed. Both numbers are the same.
+      rows:
+      - label: Original
+        cells:
+        - '5'
+      - label: Copy
+        cells:
+        - '5'
+        marks:
+        - 0
+  - t: '12:00:40'
+    figure:
+      kind: cells
+      alt: At 12:00:40, the original says 3 and the copy says 5.
+      caption: Two lamps were sold. The copy still shows the moment 12:00:00.
+      rows:
+      - label: Original
+        cells:
+        - '3'
+        marks:
+        - 0
+      - label: Copy
+        cells:
+        - '5'
+  - t: '12:01:00'
+    figure:
+      kind: cells
+      alt: At 12:01:00, the original says 3 and the copy says 3.
+      caption: The copy is renewed. Now it knows of the two sales.
+      rows:
+      - label: Original
+        cells:
+        - '3'
+      - label: Copy
+        cells:
+        - '3'
+        marks:
+        - 0
+  - t: '12:01:10'
+    figure:
+      kind: cells
+      alt: At 12:01:10, the original says 2 and the copy says 3.
+      caption: One more lamp was sold, and the copy is behind again.
+      rows:
+      - label: Original
+        cells:
+        - '2'
+        marks:
+        - 0
+      - label: Copy
+        cells:
+        - '3'
+newer-by-number:
+  kind: sequence
+  alt: Ana and Ben both have version 7. Ana sends a change of 7, and the server stores version 8. Then Ben sends
+    a change of 7. The server refuses, because it already has version 8.
+  caption: Both begin with version 7. The number shows the server that the change of Ben comes too late.
+  who:
+  - Ana
+  - Server
+  - Ben
+  steps:
+  - at: 1
+    note: has version 7
+  - a: 0
+    b: 1
+    t: change of 7
+  - at: 1
+    note: stores version 8
+  - a: 2
+    b: 1
+    t: change of 7
+  - a: 1
+    b: 2
+    t: refused
+    dashed: true
+    mark: true
