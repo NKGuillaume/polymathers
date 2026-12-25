@@ -19745,3 +19745,2726 @@ dependency-cycles:
         b: Safety
       - a: Physics
         b: Robotics
+bounded-heap:
+  kind: explore
+  alt: A podium with three places. The jumps 5, 8, 3, 9 and 6 come one after another. When there are four, the smallest
+    leaves. At the end 6, 8 and 9 are left.
+  caption: The podium is shown from weak to strong. Who has to leave when it is too full?
+  control: Jump
+  frames:
+  - t: 5, 8, 3
+    figure:
+      kind: cells
+      alt: The jumps 5, 8 and 3 have been made. The podium holds 3, 5 and 8, and 3 is the weakest.
+      caption: Three jumps, three places. The weakest is 3.
+      rows:
+      - label: Jumps
+        cells:
+        - '5'
+        - '8'
+        - '3'
+        - '9'
+        - '6'
+        marks:
+        - 0
+        - 1
+        - 2
+        ghosts:
+        - 3
+        - 4
+      - label: Podium
+        cells:
+        - '3'
+        - '5'
+        - '8'
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 3
+  - t: '9'
+    figure:
+      kind: cells
+      alt: The jump 9 joins the podium of 3, 5 and 8. Now there are four, and the weakest is 3.
+      caption: 9 joins. Four are too many, so the weakest has to go.
+      rows:
+      - label: Jumps
+        cells:
+        - '5'
+        - '8'
+        - '3'
+        - '9'
+        - '6'
+        marks:
+        - 3
+        ghosts:
+        - 4
+      - label: Podium
+        cells:
+        - '3'
+        - '5'
+        - '8'
+        - '9'
+        marks:
+        - 0
+  - t: 3 leaves
+    figure:
+      kind: cells
+      alt: After 3 has left, the podium holds 5, 8 and 9. Now 5 is the weakest.
+      caption: 3 has left. Now 5 is the one to beat.
+      rows:
+      - label: Jumps
+        cells:
+        - '5'
+        - '8'
+        - '3'
+        - '9'
+        - '6'
+        marks:
+        - 3
+        ghosts:
+        - 2
+        - 4
+      - label: Podium
+        cells:
+        - '5'
+        - '8'
+        - '9'
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 3
+  - t: '6'
+    figure:
+      kind: cells
+      alt: The jump 6 joins the podium of 5, 8 and 9. Now there are four, and the weakest is 5.
+      caption: '6 joins. Again the weakest has to go: 5.'
+      rows:
+      - label: Jumps
+        cells:
+        - '5'
+        - '8'
+        - '3'
+        - '9'
+        - '6'
+        marks:
+        - 4
+        ghosts:
+        - 2
+      - label: Podium
+        cells:
+        - '5'
+        - '6'
+        - '8'
+        - '9'
+        marks:
+        - 0
+  - t: End
+    figure:
+      kind: cells
+      alt: After 5 has left, the podium holds 6, 8 and 9. These are the three longest jumps.
+      caption: The three longest jumps are left. The third best, 6, is on top.
+      rows:
+      - label: Jumps
+        cells:
+        - '5'
+        - '8'
+        - '3'
+        - '9'
+        - '6'
+        marks:
+        - 1
+        - 3
+        - 4
+        ghosts:
+        - 0
+        - 2
+      - label: Podium
+        cells:
+        - '6'
+        - '8'
+        - '9'
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 3
+heap-entries:
+  kind: explore
+  alt: 'Three cafés: Luna 4 minutes, Nord 9 and Oslo 2. Stored with a minus, Nord has the smallest number, -9, and
+    leaves. Luna and Oslo stay.'
+  caption: Two places for the nearest cafés. Which number is the smallest once the minus is there?
+  control: Step
+  frames:
+  - t: Luna
+    figure:
+      kind: cells
+      alt: Luna is 4 minutes away. It is stored as -4.
+      caption: Luna comes first and gets a place.
+      rows:
+      - label: Café
+        cells:
+        - Luna
+        - Nord
+        - Oslo
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+      - label: Minutes
+        cells:
+        - '4'
+        - '9'
+        - '2'
+        ghosts:
+        - 1
+        - 2
+      - label: Stored
+        cells:
+        - '-4'
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+  - t: Nord
+    figure:
+      kind: cells
+      alt: Nord is 9 minutes away. It is stored as -9. This is the smallest number, so Nord is on top.
+      caption: -9 is smaller than -4. Nord goes to the top.
+      rows:
+      - label: Café
+        cells:
+        - Luna
+        - Nord
+        - Oslo
+        marks:
+        - 1
+        ghosts:
+        - 2
+      - label: Minutes
+        cells:
+        - '4'
+        - '9'
+        - '2'
+        ghosts:
+        - 2
+      - label: Stored
+        cells:
+        - '-4'
+        - '-9'
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 2
+  - t: Oslo
+    figure:
+      kind: cells
+      alt: Oslo is 2 minutes away. It is stored as -2. Now there are three entries, and -9 is on top.
+      caption: Now there are three. On top is still Nord.
+      rows:
+      - label: Café
+        cells:
+        - Luna
+        - Nord
+        - Oslo
+        marks:
+        - 2
+      - label: Minutes
+        cells:
+        - '4'
+        - '9'
+        - '2'
+      - label: Stored
+        cells:
+        - '-4'
+        - '-9'
+        - '-2'
+        marks:
+        - 1
+  - t: Nord leaves
+    figure:
+      kind: cells
+      alt: Nord has left. Luna and Oslo are the two nearest cafés.
+      caption: The farthest café leaves. The two nearest stay.
+      rows:
+      - label: Café
+        cells:
+        - Luna
+        - Nord
+        - Oslo
+        marks:
+        - 0
+        - 2
+        ghosts:
+        - 1
+      - label: Minutes
+        cells:
+        - '4'
+        - '9'
+        - '2'
+        ghosts:
+        - 1
+      - label: Stored
+        cells:
+        - '-4'
+        - '-9'
+        - '-2'
+        ghosts:
+        - 1
+heap-or-sort:
+  kind: explore
+  alt: 'Bars compare the levels that one value passes. A full sort of a million values: 20. A heap of 8: 3. A heap
+    of 1,000: 10. A heap of a million: 20.'
+  caption: There are 1,000,000 values. How much does a heap with k entries save?
+  control: Entries kept
+  frames:
+  - t: '8'
+    figure:
+      kind: bars
+      alt: Two bars. One value passes about 3 levels in a heap of 8 entries, and about 20 levels in a full sort.
+      caption: 'The best 8: about 3 levels instead of 20.'
+      bars:
+      - t: Heap of 8
+        v: 3
+        s: 3 levels
+        mark: true
+      - t: Full sort
+        v: 20
+        s: 20 levels
+      top: 20
+  - t: 1,000
+    figure:
+      kind: bars
+      alt: Two bars. One value passes about 10 levels in a heap of 1,000 entries, and about 20 levels in a full
+        sort.
+      caption: 'The best 1,000: still only half the levels.'
+      bars:
+      - t: Heap of 1,000
+        v: 10
+        s: 10 levels
+        mark: true
+      - t: Full sort
+        v: 20
+        s: 20 levels
+      top: 20
+  - t: 1,000,000
+    figure:
+      kind: bars
+      alt: Two bars. One value passes about 20 levels in a heap of 1,000,000 entries, and about 20 levels in a full
+        sort.
+      caption: 'All of them: the heap saves nothing. Then simply sort.'
+      bars:
+      - t: Heap of 1,000,000
+        v: 20
+        s: 20 levels
+        mark: true
+      - t: Full sort
+        v: 20
+        s: 20 levels
+      top: 20
+interval-overlap:
+  kind: explore
+  alt: Ana has a room from 9 to 11. Bookings by Ben are moved past it. 10 to 13 shares one hour, 8 to 14 covers
+    Ana, and 11 to 13 only touches.
+  caption: Each cell is one hour, named by its start. Ana stays, and Ben moves.
+  control: Ben
+  frames:
+  - t: 10 to 13
+    figure:
+      kind: cells
+      alt: Ana from 9 to 11, Ben from 10 to 13. They share the hour that starts at 10.
+      caption: Both start before the other ends. They share the hour from 10 to 11.
+      rows:
+      - label: Ana
+        cells:
+        - ''
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 3
+        - 4
+        - 5
+        - 6
+      - label: Ben
+        cells:
+        - ''
+        - ''
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 5
+        - 6
+      - label: Both
+        cells:
+        - ''
+        - ''
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 0
+        - 1
+        - 3
+        - 4
+        - 5
+        - 6
+        index:
+        - '8'
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+  - t: 8 to 14
+    figure:
+      kind: cells
+      alt: Ana from 9 to 11, Ben from 8 to 14. Ben is there the whole time, so they share two hours.
+      caption: Ben comes earlier and leaves later. They share both hours of Ana.
+      rows:
+      - label: Ana
+        cells:
+        - ''
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 3
+        - 4
+        - 5
+        - 6
+      - label: Ben
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - •
+        - •
+        - ''
+        ghosts:
+        - 6
+      - label: Both
+        cells:
+        - ''
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 1
+        - 2
+        ghosts:
+        - 0
+        - 3
+        - 4
+        - 5
+        - 6
+        index:
+        - '8'
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+  - t: 11 to 13
+    figure:
+      kind: cells
+      alt: Ana from 9 to 11, Ben from 11 to 13. They share no hour.
+      caption: Ben starts at 11, not before 11. They share nothing.
+      rows:
+      - label: Ana
+        cells:
+        - ''
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 3
+        - 4
+        - 5
+        - 6
+      - label: Ben
+        cells:
+        - ''
+        - ''
+        - ''
+        - •
+        - •
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 5
+        - 6
+      - label: Both
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        index:
+        - '8'
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+merging-intervals:
+  kind: explore
+  alt: Bookings 9 to 12, 10 to 11, 11 to 14 and 16 to 17, sorted by start. The first three grow into one block from
+    9 to 14. The last one opens a second block.
+  caption: Each cell is one hour, named by its start. The last row is what the caretaker writes down.
+  control: Booking
+  frames:
+  - t: First
+    figure:
+      kind: cells
+      alt: 'Booking 9 to 12 has its turn. The first booking opens a block: 9 to 12.'
+      caption: 'The first booking opens a block: 9 to 12.'
+      rows:
+      - label: 9 to 12
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        ghosts:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 10 to 11
+        cells:
+        - ''
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 11 to 14
+        cells:
+        - ''
+        - ''
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 16 to 17
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - •
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 8
+      - label: In use
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        ghosts:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        - '17'
+  - t: Second
+    figure:
+      kind: cells
+      alt: Booking 10 to 11 has its turn. 10 to 11 lies inside. The block stays as it is.
+      caption: 10 to 11 lies inside. The block stays as it is.
+      rows:
+      - label: 9 to 12
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 10 to 11
+        cells:
+        - ''
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 0
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 11 to 14
+        cells:
+        - ''
+        - ''
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 16 to 17
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - •
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 8
+      - label: In use
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        ghosts:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        - '17'
+  - t: Third
+    figure:
+      kind: cells
+      alt: Booking 11 to 14 has its turn. 11 to 14 begins before 12. The block grows to 14.
+      caption: 11 to 14 begins before 12. The block grows to 14.
+      rows:
+      - label: 9 to 12
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 10 to 11
+        cells:
+        - ''
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 11 to 14
+        cells:
+        - ''
+        - ''
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 2
+        - 3
+        - 4
+        ghosts:
+        - 0
+        - 1
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 16 to 17
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - •
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 8
+      - label: In use
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        ghosts:
+        - 5
+        - 6
+        - 7
+        - 8
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        - '17'
+  - t: Fourth
+    figure:
+      kind: cells
+      alt: Booking 16 to 17 has its turn. 16 is after 14. A new block begins.
+      caption: 16 is after 14. A new block begins.
+      rows:
+      - label: 9 to 12
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 10 to 11
+        cells:
+        - ''
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 11 to 14
+        cells:
+        - ''
+        - ''
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 5
+        - 6
+        - 7
+        - 8
+      - label: 16 to 17
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - •
+        - ''
+        marks:
+        - 7
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 8
+      - label: In use
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        - •
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 7
+        ghosts:
+        - 5
+        - 6
+        - 8
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        - '17'
+interval-events:
+  kind: explore
+  alt: Events for the visits 9 to 12, 10 to 11 and 11 to 13. The number inside goes 1, 2, 1, 2, 1, 0. The largest
+    number is 2.
+  caption: Below each event stands its time. What is the largest number in the row "Inside"?
+  control: Event
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: Event 1 of 6. At 9 the first visitor comes. The counter shows 1.
+      caption: At 9 the first visitor comes.
+      rows:
+      - label: Event
+        cells:
+        - '+1'
+        - '+1'
+        - '-1'
+        - '+1'
+        - '-1'
+        - '-1'
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+      - label: Inside
+        cells:
+        - '1'
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '11'
+        - '12'
+        - '13'
+  - t: '2'
+    figure:
+      kind: cells
+      alt: Event 2 of 6. At 10 the second comes. Two are inside. The counter shows 2.
+      caption: At 10 the second comes. Two are inside.
+      rows:
+      - label: Event
+        cells:
+        - '+1'
+        - '+1'
+        - '-1'
+        - '+1'
+        - '-1'
+        - '-1'
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+        - 4
+        - 5
+      - label: Inside
+        cells:
+        - '1'
+        - '2'
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+        - 4
+        - 5
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '11'
+        - '12'
+        - '13'
+  - t: '3'
+    figure:
+      kind: cells
+      alt: Event 3 of 6. At 11 one leaves. This is counted first. The counter shows 1.
+      caption: At 11 one leaves. This is counted first.
+      rows:
+      - label: Event
+        cells:
+        - '+1'
+        - '+1'
+        - '-1'
+        - '+1'
+        - '-1'
+        - '-1'
+        marks:
+        - 2
+        ghosts:
+        - 3
+        - 4
+        - 5
+      - label: Inside
+        cells:
+        - '1'
+        - '2'
+        - '1'
+        - ''
+        - ''
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+        - 4
+        - 5
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '11'
+        - '12'
+        - '13'
+  - t: '4'
+    figure:
+      kind: cells
+      alt: Event 4 of 6. Still at 11 the third comes. Again two. The counter shows 2.
+      caption: Still at 11 the third comes. Again two.
+      rows:
+      - label: Event
+        cells:
+        - '+1'
+        - '+1'
+        - '-1'
+        - '+1'
+        - '-1'
+        - '-1'
+        marks:
+        - 3
+        ghosts:
+        - 4
+        - 5
+      - label: Inside
+        cells:
+        - '1'
+        - '2'
+        - '1'
+        - '2'
+        - ''
+        - ''
+        marks:
+        - 3
+        ghosts:
+        - 4
+        - 5
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '11'
+        - '12'
+        - '13'
+  - t: '5'
+    figure:
+      kind: cells
+      alt: Event 5 of 6. At 12 one leaves. The counter shows 1.
+      caption: At 12 one leaves.
+      rows:
+      - label: Event
+        cells:
+        - '+1'
+        - '+1'
+        - '-1'
+        - '+1'
+        - '-1'
+        - '-1'
+        marks:
+        - 4
+        ghosts:
+        - 5
+      - label: Inside
+        cells:
+        - '1'
+        - '2'
+        - '1'
+        - '2'
+        - '1'
+        - ''
+        marks:
+        - 4
+        ghosts:
+        - 5
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '11'
+        - '12'
+        - '13'
+  - t: '6'
+    figure:
+      kind: cells
+      alt: Event 6 of 6. At 13 the last one leaves. The counter is back at 0. The counter shows 0.
+      caption: At 13 the last one leaves. The counter is back at 0.
+      rows:
+      - label: Event
+        cells:
+        - '+1'
+        - '+1'
+        - '-1'
+        - '+1'
+        - '-1'
+        - '-1'
+        marks:
+        - 5
+      - label: Inside
+        cells:
+        - '1'
+        - '2'
+        - '1'
+        - '2'
+        - '1'
+        - '0'
+        marks:
+        - 5
+        index:
+        - '9'
+        - '10'
+        - '11'
+        - '11'
+        - '12'
+        - '13'
+furthest-reach:
+  kind: explore
+  alt: Five posts with lamps 2, 1, 1, 0 and 3. The light grows from post 2 to post 3 and stops there, so post 4 stays
+    dark.
+  caption: The number on a lamp says how many posts it lights ahead. Where does the light end?
+  control: Post
+  frames:
+  - t: '0'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 0 the light reaches post 2.
+      caption: Lamp 0 shows 2. The light reaches post 2.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 0
+        ghosts:
+        - 3
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '1'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 1 the light reaches post 2.
+      caption: 1 plus 1 is 2. The light does not grow.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 1
+        ghosts:
+        - 3
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - ''
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '2'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 2 the light reaches post 3.
+      caption: 2 plus 1 is 3. The light reaches post 3.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 2
+        ghosts:
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - ''
+        marks:
+        - 3
+        ghosts:
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '3'
+    figure:
+      kind: cells
+      alt: Lamps 2, 1, 1, 0 and 3 on posts 0 to 4. At post 3 the light reaches post 3.
+      caption: Lamp 3 adds nothing.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 3
+        ghosts:
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - ''
+        marks:
+        - 3
+        ghosts:
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '4'
+    figure:
+      kind: cells
+      alt: Post 4 is beyond the light, which ends at post 3. Its lamp with the number 3 is never switched on.
+      caption: Post 4 is dark. Its strong lamp is out of reach.
+      rows:
+      - label: Lamp
+        cells:
+        - '2'
+        - '1'
+        - '1'
+        - '0'
+        - '3'
+        marks:
+        - 4
+      - label: Lit
+        cells:
+        - •
+        - •
+        - •
+        - •
+        - ''
+        marks:
+        - 3
+        ghosts:
+        - 4
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+swap-argument:
+  kind: explore
+  alt: A best plan seats 90 with 60 and 80 with 50. Swapping 60 and 50 gives 90 with 50 and 80 with 60, still within
+    150 kg and with three kayaks.
+  caption: At most 150 kg in a kayak. Why does the swap never need an extra one?
+  control: Step
+  frames:
+  - t: Best plan
+    figure:
+      kind: cells
+      alt: 'A best plan: 90 with 60, 80 with 50, and 70 alone. The heaviest is not with the lightest.'
+      caption: A best plan. The heaviest, 90, sits with 60, not with the lightest.
+      rows:
+      - label: Kayak 1
+        cells:
+        - '90'
+        - '60'
+        marks:
+        - 0
+      - label: Kayak 2
+        cells:
+        - '80'
+        - '50'
+        marks:
+        - 1
+      - label: Kayak 3
+        cells:
+        - '70'
+        - ''
+        ghosts:
+        - 1
+  - t: Swap
+    figure:
+      kind: cells
+      alt: The 60 and the 50 have changed places. Now 90 sits with 50 and 80 with 60.
+      caption: Swap 60 and 50. The pairs make 140 and 140.
+      rows:
+      - label: Kayak 1
+        cells:
+        - '90'
+        - '50'
+        marks:
+        - 1
+      - label: Kayak 2
+        cells:
+        - '80'
+        - '60'
+        marks:
+        - 1
+      - label: Kayak 3
+        cells:
+        - '70'
+        - ''
+        ghosts:
+        - 1
+  - t: Rest
+    figure:
+      kind: cells
+      alt: The first kayak with 90 and 50 is done. The people with 80, 60 and 70 form a smaller puzzle of the same kind.
+      caption: The first kayak is settled. What is left is a smaller puzzle.
+      rows:
+      - label: Kayak 1
+        cells:
+        - '90'
+        - '50'
+        marks:
+        - 0
+        - 1
+      - label: Kayak 2
+        cells:
+        - '80'
+        - '60'
+      - label: Kayak 3
+        cells:
+        - '70'
+        - ''
+        ghosts:
+        - 1
+greedy-counterexample:
+  kind: explore
+  alt: Parcels of 6, 5 and 5 kg and a bag for 10 kg. The heaviest first rule packs only 6 kg. The two 5 kg parcels fill
+    the bag.
+  caption: The bag holds 10 kg. Which choice leaves room behind?
+  control: Step
+  frames:
+  - t: Take 6
+    figure:
+      kind: cells
+      alt: The rule takes the 6 kg parcel first. 4 kg are free.
+      caption: 'The rule takes the heaviest first: 6 kg.'
+      rows:
+      - label: Parcels
+        cells:
+        - '6'
+        - '5'
+        - '5'
+        marks:
+        - 0
+      - label: In the bag
+        cells:
+        - '6'
+        - ''
+        - ''
+        ghosts:
+        - 1
+        - 2
+      - label: Kg free
+        cells:
+        - '4'
+  - t: Try 5
+    figure:
+      kind: cells
+      alt: A 5 kg parcel does not fit into the 4 kg that are free.
+      caption: Neither 5 fits into 4 kg. The rule ends at 6 kg.
+      rows:
+      - label: Parcels
+        cells:
+        - '6'
+        - '5'
+        - '5'
+        marks:
+        - 1
+        - 2
+      - label: In the bag
+        cells:
+        - '6'
+        - ''
+        - ''
+        ghosts:
+        - 1
+        - 2
+      - label: Kg free
+        cells:
+        - '4'
+  - t: Best
+    figure:
+      kind: cells
+      alt: Without the 6, both 5 kg parcels fit and fill the bag with 10 kg.
+      caption: 'Leave the 6: two fives fill all 10 kg.'
+      rows:
+      - label: Parcels
+        cells:
+        - '6'
+        - '5'
+        - '5'
+        marks:
+        - 1
+        - 2
+      - label: In the bag
+        cells:
+        - '5'
+        - '5'
+        - ''
+        ghosts:
+        - 2
+      - label: Kg free
+        cells:
+        - '0'
+choose-and-undo:
+  kind: explore
+  alt: 'One tray passes through four meals: soup with rice, soup with pasta, salad with rice and salad with pasta.'
+  caption: One tray for every meal. Which dish has to come off before the next photo?
+  control: Meal
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: The tray holds soup and rice. 1 of 4 meals have been photographed.
+      caption: Soup, then rice. The first photo.
+      rows:
+      - label: Tray
+        cells:
+        - soup
+        - rice
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+  - t: '2'
+    figure:
+      kind: cells
+      alt: The tray holds soup and pasta. 2 of 4 meals have been photographed.
+      caption: Rice off, pasta on. The soup stays.
+      rows:
+      - label: Tray
+        cells:
+        - soup
+        - pasta
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - soup
+        - ''
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - pasta
+        - ''
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+  - t: '3'
+    figure:
+      kind: cells
+      alt: The tray holds salad and rice. 3 of 4 meals have been photographed.
+      caption: Pasta off, soup off. Then salad and rice.
+      rows:
+      - label: Tray
+        cells:
+        - salad
+        - rice
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - soup
+        - salad
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - pasta
+        - rice
+        - ''
+        marks:
+        - 2
+        ghosts:
+        - 3
+  - t: '4'
+    figure:
+      kind: cells
+      alt: The tray holds salad and pasta. 4 of 4 meals have been photographed.
+      caption: Rice off, pasta on. All four meals are done.
+      rows:
+      - label: Tray
+        cells:
+        - salad
+        - pasta
+        marks:
+        - 1
+      - label: Starter
+        cells:
+        - soup
+        - soup
+        - salad
+        - salad
+        marks:
+        - 3
+      - label: Main
+        cells:
+        - rice
+        - pasta
+        - rice
+        - pasta
+        marks:
+        - 3
+forward-only-picks:
+  kind: explore
+  alt: Ada, Ben, Cem and Dua stand in a line. Each is paired only with players to the right, which gives 3, 2, 1 and
+    0 new pairs.
+  caption: A partner always stands to the right. Why can no pair come twice?
+  control: First player
+  frames:
+  - t: Ada
+    figure:
+      kind: cells
+      alt: 'Ada is first. Partners to the right: Ben, Cem, Dua.'
+      caption: 'Ada looks right: 3 new, 3 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 0
+        - 1
+        - 2
+        - 3
+      - label: First
+        cells:
+        - ↑
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+      - label: Partner
+        cells:
+        - ''
+        - ✓
+        - ✓
+        - ✓
+        marks:
+        - 1
+        - 2
+        - 3
+        ghosts:
+        - 0
+  - t: Ben
+    figure:
+      kind: cells
+      alt: 'Ben is first. Partners to the right: Cem, Dua.'
+      caption: 'Ben looks right: 2 new, 5 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 1
+        - 2
+        - 3
+        ghosts:
+        - 0
+      - label: First
+        cells:
+        - ''
+        - ↑
+        - ''
+        - ''
+        marks:
+        - 1
+      - label: Partner
+        cells:
+        - ''
+        - ''
+        - ✓
+        - ✓
+        marks:
+        - 2
+        - 3
+        ghosts:
+        - 0
+        - 1
+  - t: Cem
+    figure:
+      kind: cells
+      alt: 'Cem is first. Partners to the right: Dua.'
+      caption: 'Cem looks right: 1 new, 6 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 2
+        - 3
+        ghosts:
+        - 0
+        - 1
+      - label: First
+        cells:
+        - ''
+        - ''
+        - ↑
+        - ''
+        marks:
+        - 2
+      - label: Partner
+        cells:
+        - ''
+        - ''
+        - ''
+        - ✓
+        marks:
+        - 3
+        ghosts:
+        - 0
+        - 1
+        - 2
+  - t: Dua
+    figure:
+      kind: cells
+      alt: Dua is first. Nobody stands to the right.
+      caption: 'Dua looks right: 0 new, 6 in all.'
+      rows:
+      - label: Players
+        cells:
+        - Ada
+        - Ben
+        - Cem
+        - Dua
+        marks:
+        - 3
+        ghosts:
+        - 0
+        - 1
+        - 2
+      - label: First
+        cells:
+        - ''
+        - ''
+        - ''
+        - ↑
+        marks:
+        - 3
+      - label: Partner
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+early-pruning:
+  kind: explore
+  alt: Snacks for 2, 3, 5 and 7 euros and a voucher of 10. Taking 2, 3 and 5 uses it up. With 2 and 3 in the basket,
+    the 7 is too dear and the loop stops.
+  caption: The voucher is 10 euros. When is it safe to stop looking?
+  control: Step
+  frames:
+  - t: Take 2
+    figure:
+      kind: cells
+      alt: The basket holds the 2 euro snack. 8 euros are left.
+      caption: Take the 2. There are 8 left.
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 0
+      - label: Basket
+        cells:
+        - ✓
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+      - label: Left
+        cells:
+        - '8'
+  - t: Take 3
+    figure:
+      kind: cells
+      alt: The basket holds 2 and 3 euros. 5 euros are left.
+      caption: Take the 3. There are 5 left.
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 0
+        - 1
+      - label: Basket
+        cells:
+        - ✓
+        - ✓
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Left
+        cells:
+        - '5'
+  - t: Take 5
+    figure:
+      kind: cells
+      alt: The basket holds 2, 3 and 5 euros. Nothing is left, so this basket is kept.
+      caption: 'Take the 5. Nothing is left: keep this basket.'
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 0
+        - 1
+        - 2
+      - label: Basket
+        cells:
+        - ✓
+        - ✓
+        - ✓
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        ghosts:
+        - 3
+      - label: Left
+        cells:
+        - '0'
+  - t: Try 7
+    figure:
+      kind: cells
+      alt: The 5 is back on the shelf. The 7 costs more than the 5 euros left, so nothing further is tried.
+      caption: 'Put the 5 back. 7 is more than 5: stop here.'
+      rows:
+      - label: Price
+        cells:
+        - '2'
+        - '3'
+        - '5'
+        - '7'
+        marks:
+        - 3
+      - label: Basket
+        cells:
+        - ✓
+        - ✓
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Left
+        cells:
+        - '5'
+entry-meaning:
+  kind: explore
+  alt: Daily pay 6, 7, 5 and 9. The most money from the days so far is 6, 7, 11 and then 16, never working two days in
+    a row.
+  caption: Each note is the most money from the days up to that day. Which older notes does it read?
+  control: Day
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: Day 1 pays 6. With only one day, the first note is 6.
+      caption: 'One day: open it, 6.'
+      rows:
+      - label: Pay
+        cells:
+        - '6'
+        - '7'
+        - '5'
+        - '9'
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+      - label: Best
+        cells:
+        - '6'
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '2'
+    figure:
+      kind: cells
+      alt: Day 2 pays 7. The note is 7, the better of the two days.
+      caption: 'Two neighbours: take the better one, 7.'
+      rows:
+      - label: Pay
+        cells:
+        - '6'
+        - '7'
+        - '5'
+        - '9'
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Best
+        cells:
+        - '6'
+        - '7'
+        - ''
+        - ''
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '3'
+    figure:
+      kind: cells
+      alt: Day 3 pays 5. Added to the note of day 1 it gives 11, which beats 7.
+      caption: Keep 7, or 6 plus 5. The note is 11.
+      rows:
+      - label: Pay
+        cells:
+        - '6'
+        - '7'
+        - '5'
+        - '9'
+        marks:
+        - 2
+        ghosts:
+        - 3
+      - label: Best
+        cells:
+        - '6'
+        - '7'
+        - '11'
+        - ''
+        marks:
+        - 0
+        - 2
+        ghosts:
+        - 3
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+  - t: '4'
+    figure:
+      kind: cells
+      alt: Day 4 pays 9. Added to the note of day 2 it gives 16, which beats 11.
+      caption: Keep 11, or 7 plus 9. The note is 16.
+      rows:
+      - label: Pay
+        cells:
+        - '6'
+        - '7'
+        - '5'
+        - '9'
+        marks:
+        - 3
+      - label: Best
+        cells:
+        - '6'
+        - '7'
+        - '11'
+        - '16'
+        marks:
+        - 1
+        - 3
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+start-cases-and-order:
+  kind: explore
+  alt: A table of ways for paths of 0 to 6 metres with slabs of 1 and 3 metres. It starts with 1, 1, 1 and grows to 2,
+    3, 4 and 6.
+  caption: The row below the boxes is the length in metres. Which two entries feed the next one?
+  control: Length
+  frames:
+  - t: Start
+    figure:
+      kind: cells
+      alt: 'Start cases: one way each for 0, 1 and 2 metres.'
+      caption: 'Set by hand: one way each for 0, 1 and 2 m.'
+      rows:
+      - label: Ways
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - ''
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        - 1
+        - 2
+        - 2
+        ghosts:
+        - 3
+        - 4
+        - 5
+        - 6
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+  - t: '3'
+    figure:
+      kind: cells
+      alt: The entry for 3 metres is 2, from the entries for 2 and 0 metres.
+      caption: '3 m: 1 for 2 m plus 1 for 0 m is 2.'
+      rows:
+      - label: Ways
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '2'
+        - ''
+        - ''
+        - ''
+        marks:
+        - 2
+        - 0
+        - 3
+        ghosts:
+        - 4
+        - 5
+        - 6
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+  - t: '4'
+    figure:
+      kind: cells
+      alt: The entry for 4 metres is 3, from the entries for 3 and 1 metres.
+      caption: '4 m: 2 plus 1 is 3.'
+      rows:
+      - label: Ways
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '2'
+        - '3'
+        - ''
+        - ''
+        marks:
+        - 3
+        - 1
+        - 4
+        ghosts:
+        - 5
+        - 6
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+  - t: '5'
+    figure:
+      kind: cells
+      alt: The entry for 5 metres is 4, from the entries for 4 and 2 metres.
+      caption: '5 m: 3 plus 1 is 4.'
+      rows:
+      - label: Ways
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - ''
+        marks:
+        - 4
+        - 2
+        - 5
+        ghosts:
+        - 6
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+  - t: '6'
+    figure:
+      kind: cells
+      alt: The entry for 6 metres is 6, from the entries for 5 and 3 metres.
+      caption: '6 m: 4 plus 2 is 6.'
+      rows:
+      - label: Ways
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '6'
+        marks:
+        - 5
+        - 3
+        - 6
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+keep-the-last-values:
+  kind: explore
+  alt: Daily pay 3, 8, 6 and 7. Only two numbers are kept, and they move from 0 and 3 to 3 and 8, to 8 and 9, to 9 and
+    15.
+  caption: The left box is the best before the last day, the right box the best so far. What is thrown away?
+  control: Day
+  frames:
+  - t: '1'
+    figure:
+      kind: cells
+      alt: After day 1 the two kept numbers are 0 and 3.
+      caption: 'Day 1: the new best is 3.'
+      rows:
+      - label: Pay
+        cells:
+        - '3'
+        - '8'
+        - '6'
+        - '7'
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+      - label: Kept
+        cells:
+        - '0'
+        - '3'
+        marks:
+        - 1
+  - t: '2'
+    figure:
+      kind: cells
+      alt: After day 2 the two kept numbers are 3 and 8.
+      caption: 'Day 2: 0 plus 8 beats 3. Keep 3 and 8.'
+      rows:
+      - label: Pay
+        cells:
+        - '3'
+        - '8'
+        - '6'
+        - '7'
+        marks:
+        - 1
+        ghosts:
+        - 2
+        - 3
+      - label: Kept
+        cells:
+        - '3'
+        - '8'
+        marks:
+        - 1
+  - t: '3'
+    figure:
+      kind: cells
+      alt: After day 3 the two kept numbers are 8 and 9.
+      caption: 'Day 3: 3 plus 6 is 9, more than 8.'
+      rows:
+      - label: Pay
+        cells:
+        - '3'
+        - '8'
+        - '6'
+        - '7'
+        marks:
+        - 2
+        ghosts:
+        - 3
+      - label: Kept
+        cells:
+        - '8'
+        - '9'
+        marks:
+        - 1
+  - t: '4'
+    figure:
+      kind: cells
+      alt: After day 4 the two kept numbers are 9 and 15.
+      caption: 'Day 4: 8 plus 7 is 15. The most is 15.'
+      rows:
+      - label: Pay
+        cells:
+        - '3'
+        - '8'
+        - '6'
+        - '7'
+        marks:
+        - 3
+      - label: Kept
+        cells:
+        - '9'
+        - '15'
+        marks:
+        - 1
+grid-path-table:
+  kind: explore
+  alt: A grid of 3 rows and 4 columns with a wall in the second row. Each square holds the number of routes to it, and
+    the last one holds 4.
+  caption: '# is a wall. Each number is the one above plus the one to the left.'
+  control: Fill
+  frames:
+  - t: Edges
+    figure:
+      kind: cells
+      alt: The top row and the left column all hold 1.
+      caption: Along the edges there is one route.
+      rows:
+      - label: Row 1
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '1'
+        marks:
+        - 0
+        - 1
+        - 2
+        - 3
+      - label: Row 2
+        cells:
+        - '1'
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+      - label: Row 3
+        cells:
+        - '1'
+        - ''
+        - ''
+        - ''
+        marks:
+        - 0
+        ghosts:
+        - 1
+        - 2
+        - 3
+  - t: Row 2
+    figure:
+      kind: cells
+      alt: The second row holds 1, a wall, 1 and 2.
+      caption: The wall counts 0. Then 0 plus 1, and 1 plus 1.
+      rows:
+      - label: Row 1
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '1'
+      - label: Row 2
+        cells:
+        - '1'
+        - '#'
+        - '1'
+        - '2'
+        marks:
+        - 1
+        - 2
+        - 3
+      - label: Row 3
+        cells:
+        - '1'
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 1
+        - 2
+        - 3
+  - t: Row 3
+    figure:
+      kind: cells
+      alt: The third row holds 1, 1, 2 and 4. The last square has 4 routes.
+      caption: 'The last square: 2 from above plus 2 from the left.'
+      rows:
+      - label: Row 1
+        cells:
+        - '1'
+        - '1'
+        - '1'
+        - '1'
+      - label: Row 2
+        cells:
+        - '1'
+        - '#'
+        - '1'
+        - '2'
+      - label: Row 3
+        cells:
+        - '1'
+        - '1'
+        - '2'
+        - '4'
+        marks:
+        - 1
+        - 2
+        - 3
+common-subsequence:
+  kind: explore
+  alt: A table for the words AB and BAB. With nothing from one word the entry is 0. The last entry is 2, for the shared
+    letters AB.
+  caption: Rows are beginnings of AB, columns are beginnings of BAB. Where does a 1 get added?
+  control: Rows
+  frames:
+  - t: Start
+    figure:
+      kind: table
+      alt: The first row holds zeros, because an empty word shares nothing.
+      caption: 'An empty beginning shares nothing: all 0.'
+      head: &id001
+      - ''
+      - none
+      - B
+      - BA
+      - BAB
+      rows:
+      - - none
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - - A
+        - ''
+        - ''
+        - ''
+        - ''
+      - - AB
+        - ''
+        - ''
+        - ''
+        - ''
+      marks:
+      - - 0
+        - 1
+      - - 0
+        - 2
+      - - 0
+        - 3
+      - - 0
+        - 4
+  - t: A
+    figure:
+      kind: table
+      alt: The row for A holds 0, 0, 1 and 1. The 1 appears where BA ends in A.
+      caption: 'BA ends in A: diagonal 0 plus 1.'
+      head: *id001
+      rows:
+      - - none
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - - A
+        - '0'
+        - '0'
+        - '1'
+        - '1'
+      - - AB
+        - ''
+        - ''
+        - ''
+        - ''
+      marks:
+      - - 1
+        - 3
+  - t: AB
+    figure:
+      kind: table
+      alt: The row for AB holds 0, 1, 1 and 2. The last entry is 2.
+      caption: 'Both end in B: diagonal 1 plus 1 gives 2.'
+      head: *id001
+      rows:
+      - - none
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - - A
+        - '0'
+        - '0'
+        - '1'
+        - '1'
+      - - AB
+        - '0'
+        - '1'
+        - '1'
+        - '2'
+      marks:
+      - - 2
+        - 4
+zero-one-knapsack:
+  kind: explore
+  alt: Best values for limits 0 to 5 kg. With no item all are 0. Item one, 2 kg worth 3, fills 2 to 5 with 3. Item two,
+    3 kg worth 4, gives 4 at 3 kg and 7 at 5 kg.
+  caption: The numbers below are limits in kg. Which older entry does a new item build on?
+  control: Items
+  frames:
+  - t: None
+    figure:
+      kind: cells
+      alt: With no item every limit has the value 0.
+      caption: 'No item yet: every limit is worth 0.'
+      rows:
+      - label: None
+        cells:
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - label: 2 kg, 3
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+      - label: 3 kg, 4
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+  - t: First
+    figure:
+      kind: cells
+      alt: With the 2 kg item the limits 2 to 5 hold 3.
+      caption: The 2 kg item fits from limit 2 on.
+      rows:
+      - label: None
+        cells:
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - label: 2 kg, 3
+        cells:
+        - '0'
+        - '0'
+        - '3'
+        - '3'
+        - '3'
+        - '3'
+        marks:
+        - 2
+        - 3
+        - 4
+        - 5
+      - label: 3 kg, 4
+        cells:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+  - t: Second
+    figure:
+      kind: cells
+      alt: With the 3 kg item, limit 3 holds 4 and limit 5 holds 7.
+      caption: 'Limit 5: the 3 kg item plus the best for 2 kg, 4 plus 3.'
+      rows:
+      - label: None
+        cells:
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - label: 2 kg, 3
+        cells:
+        - '0'
+        - '0'
+        - '3'
+        - '3'
+        - '3'
+        - '3'
+      - label: 3 kg, 4
+        cells:
+        - '0'
+        - '0'
+        - '3'
+        - '4'
+        - '4'
+        - '7'
+        marks:
+        - 3
+        - 4
+        - 5
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'

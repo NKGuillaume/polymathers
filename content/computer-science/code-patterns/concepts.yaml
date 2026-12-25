@@ -543,3 +543,111 @@
     early and leaves them over.
   prereqs:
   - incoming-edge-counts
+- slug: bounded-heap
+  name: A heap that holds only the best k
+  definition: Going through many values and keeping the k largest in a min-heap. The weakest of them sits on top,
+    so it is the one that leaves when a better value comes.
+  prereqs:
+  - heaps
+- slug: heap-entries
+  name: What a heap entry holds
+  definition: A heap compares whole entries. A pair is compared by its first part, and by the second part if the
+    first parts are equal. A minus sign turns the order around.
+  prereqs:
+  - bounded-heap
+- slug: heap-or-sort
+  name: A small heap or a full sort
+  definition: A heap of k entries needs about log k steps per value and room for k values. A full sort needs log
+    n steps per value and room for all. The heap also copes with values that keep coming.
+  prereqs:
+  - bounded-heap
+- slug: interval-overlap
+  name: Two stretches overlap
+  definition: Two stretches overlap exactly when each of them starts before the other one ends. The shared part
+    runs from the later start to the earlier end.
+  prereqs: []
+- slug: merging-intervals
+  name: Merge in one pass
+  definition: Sort the stretches by their start. Each next one either begins inside the last block and may lengthen
+    it, or it opens a new block.
+  prereqs:
+  - interval-overlap
+  - best-so-far
+- slug: interval-events
+  name: Count who is there
+  definition: 'Turn each stretch into two events: plus 1 at the start and minus 1 at the end. Go through all events
+    in the order of time, and the running total tells how many are open.'
+  prereqs:
+  - interval-overlap
+  - prefix-accumulation
+- slug: furthest-reach
+  name: The furthest reach so far
+  definition: Going through the places once while keeping the furthest one that can be reached. The pass stops at the
+    first place beyond it.
+  prereqs:
+  - greedy-algorithms
+  - best-so-far
+- slug: swap-argument
+  name: Why a greedy choice is safe
+  definition: Take any best plan and trade one of its choices for the greedy one. If the plan stays allowed and no worse,
+    the greedy choice is safe.
+  prereqs:
+  - greedy-algorithms
+- slug: greedy-counterexample
+  name: Breaking a greedy rule
+  definition: One input on which another choice does better than the greedy one shows that the rule is wrong.
+  prereqs:
+  - swap-argument
+- slug: choose-and-undo
+  name: Choose, go on, undo
+  definition: Add one choice to a shared list, search everything that follows from it, and take it off again before the
+    next choice.
+  prereqs:
+  - backtracking-search
+- slug: forward-only-picks
+  name: Pick only after the last pick
+  definition: When order does not matter, each next item is taken from behind the one just chosen, so that no group is
+    built twice.
+  prereqs:
+  - choose-and-undo
+- slug: early-pruning
+  name: Cut hopeless branches early
+  definition: Skipping a choice, and all that would follow it, as soon as it is certain that no result lies there.
+  prereqs:
+  - choose-and-undo
+- slug: entry-meaning
+  name: What a table entry means
+  definition: One sentence that says which smaller question an entry answers. The rule, the start cases and the order
+    follow from it.
+  prereqs:
+  - dynamic-programming
+- slug: start-cases-and-order
+  name: Start cases and fill order
+  definition: The entries that the rule cannot give are set by hand, and every other entry is filled after the entries
+    it reads.
+  prereqs:
+  - entry-meaning
+- slug: keep-the-last-values
+  name: Keep only the last values
+  definition: If each entry reads only a fixed number of the latest ones, a few variables can replace the table.
+  prereqs:
+  - start-cases-and-order
+- slug: grid-path-table
+  name: A table over a grid
+  definition: One entry for each square, filled from the entries above and to the left, such as the number of routes
+    that reach it.
+  prereqs:
+  - start-cases-and-order
+- slug: common-subsequence
+  name: Longest common subsequence
+  definition: The longest row of items found in both lists in the same order, gaps allowed, from a table over the beginnings
+    of the two.
+  prereqs:
+  - grid-path-table
+- slug: zero-one-knapsack
+  name: A bag with a limit, each item once
+  definition: 'For each item and each limit: leave the item out, or take it and add the best value for the room that
+    remains.'
+  prereqs:
+  - start-cases-and-order
+  - keep-the-last-values
