@@ -49,7 +49,7 @@ exercises:
     - At how many km do two taxis cost the same?
     - Which price leaves 90 euros after 10 euros off?
     Logarithm:
-    - After how many folds has the paper 512 layers?
+    - Each fold doubles the layers. When are there 512?
     - When has money at 5% a year doubled?
     Sine, cosine or tangent:
     - How high is a kite on 40 m of string at 35 degrees?
@@ -59,7 +59,7 @@ exercises:
     note: '"The same" is the clue: set the two prices equal.'
   - piece: Which price leaves 90 euros after 10 euros off?
     note: $x - 10 = 90$ has one unknown.
-  - piece: After how many folds has the paper 512 layers?
+  - piece: Each fold doubles the layers. When are there 512?
     note: '$2^n = 512$: the unknown is the exponent, and it is 9.'
   - piece: When has money at 5% a year doubled?
     note: '$1.05^t = 2$: the unknown is the exponent.'

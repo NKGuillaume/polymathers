@@ -402,7 +402,7 @@ exercises:
     all fractions. It stops when the square of a fraction is **exactly** 2. It calculates without rounding. What
     happens?'
   options:
-  - text: It never stops, though some fractions come very close
+  - text: It never stops
     correct: true
   - text: It stops after a very long time
     note: It would have to find a fraction that equals $\sqrt{2}$. There is none.
