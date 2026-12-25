@@ -59,3 +59,19 @@
   related:
   - processes-and-signals
   - stream-checkpoints
+- slug: distance-ladder
+  name: Near and far storage
+  definition: Small storage is close and fast, and large storage is far and slow. This is true from the processor
+    to another continent.
+  prereqs:
+  - state-between-steps
+  related:
+  - memory-locality
+- slug: when-a-copy-pays
+  name: When a copy pays
+  definition: A copy close by pays only if it is read several times before the original changes.
+  prereqs:
+  - distance-ladder
+  related:
+  - caching
+  - cache-invalidation

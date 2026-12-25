@@ -1105,3 +1105,92 @@ pause-and-resume:
   links:
   - saves
   - loads
+distance-ladder:
+  kind: layers
+  alt: 'Four places, from close to far. Cache: about 1 nanosecond. Main memory: 100 nanoseconds. Disk: 100,000 nanoseconds.
+    Another continent: 150,000,000 nanoseconds.'
+  caption: From top to bottom, storage gets larger, farther away and slower. If the first step took 1 second, the
+    last would take 5 years.
+  layers:
+  - t: Cache
+    n: 1 ns
+    mark: true
+  - t: Main memory
+    n: 100 ns
+  - t: Disk (SSD)
+    n: 100,000 ns
+  - t: Another continent
+    n: 150,000,000 ns
+when-a-copy-pays:
+  kind: plot
+  alt: Time in milliseconds against the number of reads, from 1 to 6. Always far rises from 300 to 1,800. With a
+    copy starts at 310 and stays nearly flat, at 315 after six reads.
+  caption: After one read, the copy has cost a little more. From the second read on, it saves nearly the whole trip.
+  x:
+  - 0.5
+  - 7
+  y:
+  - 0
+  - 2000
+  xlabel: reads before the original changes
+  ylabel: ms
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  yticks:
+  - 0
+  - 500
+  - 1000
+  - 1500
+  - 2000
+  marks:
+  - line:
+    - - 1
+      - 300
+    - - 6
+      - 1800
+    t: always far
+    at:
+    - 3.6
+    - 1500
+  - line:
+    - - 1
+      - 310
+    - - 6
+      - 315
+    mark: true
+    t: with a copy
+    at:
+    - 5.2
+    - 480
+  - dots:
+    - - 1
+      - 300
+    - - 2
+      - 600
+    - - 3
+      - 900
+    - - 4
+      - 1200
+    - - 5
+      - 1500
+    - - 6
+      - 1800
+  - dots:
+    - - 1
+      - 310
+    - - 2
+      - 311
+    - - 3
+      - 312
+    - - 4
+      - 313
+    - - 5
+      - 314
+    - - 6
+      - 315
+    mark: true
