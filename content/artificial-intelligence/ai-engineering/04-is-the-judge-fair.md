@@ -203,11 +203,11 @@ exercises:
   format: sort
   prompt: What explains the judge's choice?
   groups:
-    The order:
+    Order:
     - It picks the second reply, and after a swap the second one again
-    The length:
+    Length:
     - One reply says the same thing three times, and it wins in both orders
-    The content:
+    Content:
     - Both replies have ten words, and the one with the right date wins in both orders
   reference_answer: Ask what was different between the two replies, and what stayed the same after the swap.
   difficulty: 3
@@ -255,16 +255,17 @@ exercises:
   format: sort
   prompt: Which way of judging fits each question?
   groups:
-    Compare two:
+    Compare:
     - Which of two greetings sounds friendlier?
     - Which of two summaries is easier to read?
-    Score by a rule:
+    Score:
     - Does each reply avoid giving medical advice?
     - Is each reply polite enough to send?
-    Check the known answer:
+    Known answer:
     - Is 17 × 3 worked out correctly?
     - Did it name the right capital of Peru?
-  reference_answer: Taste calls for a comparison, a limit for a rule, and a fact for the right answer.
+  reference_answer: Taste calls for a comparison. A limit calls for a score by a rule. If the right answer is known,
+    look at that.
   difficulty: 2
 - key: score-or-compare-solve-3
   concept: score-or-compare

@@ -170,9 +170,9 @@ exercises:
   format: sort
   prompt: A judge marks answers. What happened in each case?
   groups:
-    Caught a mistake:
+    Caught:
     - '"7 × 8 = 54." The judge says: wrong'
-    Missed a mistake:
+    Missed:
     - '"Rome is in Spain." The judge says: right'
     False alarm:
     - '"Ice floats on water." The judge says: wrong'
@@ -209,12 +209,12 @@ exercises:
   format: sort
   prompt: Which number is it?
   groups:
-    Overall agreement:
+    Agreement:
     - The judge and the teacher gave the same mark 45 times in 50
     - 90 of 100 verdicts match
-    Mistakes caught:
+    Caught:
     - Of 20 wrong answers, 18 were marked wrong
-    False alarms:
+    False alarm:
     - Of 80 right answers, 8 were marked wrong
   reference_answer: 'Look at the group you divide by: all answers, only the wrong ones, or only the right ones.'
   difficulty: 3
@@ -303,7 +303,7 @@ exercises:
     - The same saved answers get 88 in May and 82 in June
     The answers:
     - One unchanged judge gives the old answers 70 and the new ones 85
-    You cannot tell yet:
+    Cannot tell:
     - A new tutor and a new judge arrive together, and the score rises from 80 to 86
   reference_answer: Look for the thing that stayed the same. If nothing stayed the same, you cannot tell.
   difficulty: 3
@@ -318,7 +318,7 @@ exercises:
   - Last year, 200 thefts were reported, all at the police station
   - This year, people can also report online, and there were 300 reports
   - In a survey with the same question in both years, 4% said that their bicycle had been stolen
-  - So this year, half as many bicycles again were stolen
+  - So this year, 50% more bicycles were stolen
   wrong: 3
   fix: So the extra reports probably come from the easier way to report
   decoys:
