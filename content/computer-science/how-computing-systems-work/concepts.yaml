@@ -160,3 +160,20 @@
   related:
   - version-vectors
   - read-your-own-writes
+- slug: one-deciding-step
+  name: One deciding step
+  definition: Prepare everything aside, then make it count with one small step.
+  prereqs:
+  - steps-behind-a-line
+  - state-between-steps
+  related:
+  - atomic-transactions
+  - transaction-durability
+- slug: finish-or-go-back
+  name: Finish or go back
+  definition: 'After a crash there are two safe ways: finish the work, or go back to the last good state.'
+  prereqs:
+  - one-deciding-step
+  - pause-and-resume
+  related:
+  - ambiguous-retries

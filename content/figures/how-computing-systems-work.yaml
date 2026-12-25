@@ -1703,3 +1703,123 @@ newer-by-number:
     t: refused
     dashed: true
     mark: true
+one-deciding-step:
+  kind: explore
+  alt: Two files, each with three pages. While book.new is written, book.txt keeps its three old pages. With the
+    renaming, book.txt has three new pages at once, and book.new is gone.
+  caption: Imagine that the power fails after any of these steps. The file book.txt is always whole.
+  control: Step
+  start: 0
+  frames:
+  - t: Start
+    figure:
+      kind: cells
+      alt: 'book.txt: old 1, old 2, old 3. book.new: empty, empty, empty.'
+      caption: The old book has three pages.
+      rows:
+      - label: book.txt
+        cells:
+        - old 1
+        - old 2
+        - old 3
+      - label: book.new
+        cells:
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+  - t: Writing
+    figure:
+      kind: cells
+      alt: 'book.txt: old 1, old 2, old 3. book.new: new 1, new 2, empty.'
+      caption: Two pages are written aside. The old book has not been touched.
+      rows:
+      - label: book.txt
+        cells:
+        - old 1
+        - old 2
+        - old 3
+      - label: book.new
+        cells:
+        - new 1
+        - new 2
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+  - t: Written
+    figure:
+      kind: cells
+      alt: 'book.txt: old 1, old 2, old 3. book.new: new 1, new 2, new 3.'
+      caption: The new book is ready, but it does not count yet.
+      rows:
+      - label: book.txt
+        cells:
+        - old 1
+        - old 2
+        - old 3
+      - label: book.new
+        cells:
+        - new 1
+        - new 2
+        - new 3
+        marks:
+        - 0
+        - 1
+        - 2
+  - t: Renamed
+    figure:
+      kind: cells
+      alt: 'book.txt: new 1, new 2, new 3. book.new: empty, empty, empty.'
+      caption: One step, and all three pages are new.
+      rows:
+      - label: book.txt
+        cells:
+        - new 1
+        - new 2
+        - new 3
+        marks:
+        - 0
+        - 1
+        - 2
+      - label: book.new
+        cells:
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+finish-or-go-back:
+  kind: graph
+  height: 88
+  alt: From the state halfway after a crash, one arrow leads up to the last good state, with the label go back.
+    Another arrow leads down to all done, with the label finish.
+  caption: After a crash, the work is halfway. Both arrows lead to a safe place. Staying in the middle does not.
+  nodes:
+  - id: g
+    x: 50
+    y: 10
+    t: last good state
+  - id: h
+    x: 50
+    y: 44
+    t: 'crash: halfway'
+    mark: true
+  - id: d
+    x: 50
+    y: 78
+    t: all done
+  edges:
+  - a: h
+    b: g
+    t: go back
+  - a: h
+    b: d
+    t: finish
