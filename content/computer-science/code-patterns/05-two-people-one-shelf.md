@@ -787,6 +787,69 @@ exercises:
   reference_answer: Both take one walk. The set may grow to n prices, while two pointers store two places. The order
     is there already, so use it.
   difficulty: 2
+- key: two-pointers-distinguish-1
+  concept: two-pointers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: In the sorted list 3, 8, 12, 20 you want two numbers that differ by exactly 5. You put one pointer at each end.
+    The first difference, 17, is too large. Why can you not tell which pointer to move?
+  options:
+  - text: Moving either one makes it smaller
+    correct: true
+  - text: Moving either one makes it larger
+    note: Both moves go inwards, towards each other. The two numbers get closer.
+  - text: Neither move can change it
+    note: The next numbers inwards are 8 and 12, and each gives a smaller difference.
+  reference_answer: With a sum, one end can only raise the total and the other can only lower it. With a difference both moves
+    lower it, so a result that is too large does not choose between them.
+  difficulty: 3
+- key: safe-pointer-moves-distinguish-1
+  concept: safe-pointer-moves
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'This shelf is sorted from thick to thin: 40, 27, 20, 12, 8. Two books must make exactly 47. One pointer starts
+    at each end. Finish the argument.'
+  text: '40 + 8 = 48 is too large. The size {{40}} can go,
+
+    since even its {{smallest}} partner is too much.
+
+    27 + 8 = 35 is too small. The size {{8}} can go,
+
+    since even its {{largest}} partner is too little.'
+  decoys:
+  - '27'
+  replies:
+  - piece: '27'
+    gap: 1
+    note: 27 has not been tried yet, and 27 with 20 makes exactly 47.
+  - piece: '27'
+    gap: 3
+    note: 27 goes on to fit with 20. It is 8 that has met its largest partner.
+  reference_answer: A total that is too large removes the larger number, a total that is too small removes the smaller one.
+    Which end that is depends on the direction of the sort.
+  difficulty: 3
+- key: two-pointers-or-map-distinguish-1
+  concept: two-pointers-or-map
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A list of a million numbers is in no order. You must find out whether two of them add up to a given total. You may
+    not change the list, and there is no memory for a copy or for a set of that size. Time does not matter. What can you do?
+  options:
+  - text: Sort the list in place, then use two pointers
+    note: Sorting in place changes the list, which is not allowed.
+  - text: Compare each number with every later one
+    correct: true
+  - text: Walk once and keep a set of the numbers seen
+    note: The set can grow to a million numbers, and there is no memory for that.
+  reference_answer: 'The set and the pointers each need something: memory, or an order. With neither, the two loops over all
+    pairs are what is left.'
+  difficulty: 3
 ---
 
 ## From both ends {#two-pointers}

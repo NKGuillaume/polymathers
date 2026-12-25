@@ -732,6 +732,79 @@ exercises:
   reference_answer: Both take O(n) time. The frame needs O(1) extra memory and the totals O(n). The totals pay off
     if you also need ranges of other lengths.
   difficulty: 3
+- key: prefix-sum-difference-distinguish-1
+  concept: prefix-sum-difference
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: The running totals of 5, 1, 4, 2, 7, 3, 6, 8 are built, with the extra 0 at the start. Then the 4, at place 2, is
+    changed to 9. How many entries of the list of totals are now wrong?
+  answer: 6
+  tolerance: 0
+  unit: entries
+  reference_answer: The totals have 9 entries. The first three, the sums of 0, 1 and 2 numbers, do not contain place 2. The
+    other 6 do. Totals are cheap to ask and costly to keep up to date.
+  difficulty: 3
+- key: prefix-sum-counting-distinguish-1
+  concept: prefix-sum-counting
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You walk once through a list of gains and losses and look up earlier running totals. What is the least that you
+    must remember about them for each question?
+  groups:
+    Which totals came:
+    - Is there a stretch with the sum 20?
+    How often each came:
+    - How many stretches have the sum 20?
+    - How many stretches cancel out to 0?
+    Where each first came:
+    - How long is the longest with the sum 20?
+    - How long is the longest that cancels out?
+  replies:
+  - piece: Is there a stretch with the sum 20?
+    note: One earlier total with the right value is enough.
+  - piece: How many stretches have the sum 20?
+    note: Each earlier copy of the total starts another stretch.
+  - piece: How many stretches cancel out to 0?
+    note: Each earlier copy of the same total starts one.
+  - piece: How long is the longest with the sum 20?
+    note: The longest stretch starts as early as possible.
+  - piece: How long is the longest that cancels out?
+    note: It runs back to the first time this total came.
+  reference_answer: A set answers yes or no, counts answer how many, and first places answer how long.
+  difficulty: 3
+- key: when-windows-fail-distinguish-1
+  concept: when-windows-fail
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You want the longest stretch with a total of at most 100. In which of these lists can a sliding window be trusted?
+  groups:
+    Safe for a window:
+    - Steps walked on each day
+    - Parcel weights, some of them 0 kg
+    Not safe:
+    - Temperature change from day to day
+    - Money paid into and out of an account
+    - Floors a lift moves, up as + and down as -
+  replies:
+  - piece: Steps walked on each day
+    note: No day has a negative number of steps.
+  - piece: Parcel weights, some of them 0 kg
+    note: A 0 never makes a total smaller.
+  - piece: Temperature change from day to day
+    note: Changes can be negative, so a longer stretch can have a smaller total.
+  - piece: Money paid into and out of an account
+    note: A payment out lowers the total again.
+  - piece: Floors a lift moves, up as + and down as -
+    note: A way down can repair a total that is too large.
+  reference_answer: A window is safe when adding an item never lowers the total. Zeros are allowed. One negative number can
+    break the argument.
+  difficulty: 3
 ---
 
 ## A range as a difference {#prefix-sum-difference}

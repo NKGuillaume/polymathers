@@ -806,6 +806,72 @@ exercises:
   reference_answer: Sales are never negative, so the running totals never fall. "Is the total above 10,000?" changes
     from no to yes only once.
   difficulty: 3
+- key: first-true-search-distinguish-1
+  concept: first-true-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The sorted list 1, 2, 2, 2, 2, 2, 3 has the places 0 to 6. One search looks for 2 and stops as soon as the middle
+    holds 2. Another looks for the first number that is at least 2. The middle is (low + high) // 2.
+  text: 'The first search returns place {{3}}.
+
+    The second search returns place {{1}}.
+
+    Asked for the first number that is at least 3, the second returns place {{6}}.'
+  decoys:
+  - '5'
+  - '0'
+  replies:
+  - piece: '5'
+    gap: 1
+    note: The first middle is place 3, and it holds 2. The search stops there.
+  - piece: '0'
+    gap: 2
+    note: Place 0 holds 1, which is not at least 2.
+  - piece: '5'
+    gap: 3
+    note: Place 5 holds 2, which is not at least 3.
+  reference_answer: A hit ends the exact search, wherever in the block it is. The search for the first yes remembers a hit
+    and goes on to the left.
+  difficulty: 3
+- key: lower-and-upper-bound-distinguish-1
+  concept: lower-and-upper-bound
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A sorted list has 200 whole numbers. The first place with at least 40 is 57, and the first with more than 40 is
+    61. The first place with at least 60 is 120, and the first with more than 60 is 126. How many numbers are above 40 and
+    below 60?
+  answer: 59
+  tolerance: 0
+  unit: numbers
+  reference_answer: 'They start at the upper bound of 40, place 61, and stop before the lower bound of 60, place 120: 120
+    - 61 = 59.'
+  difficulty: 3
+- key: half-open-ranges-distinguish-1
+  concept: half-open-ranges
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: A half-open search looks for the first number that is at least 30 in 2, 5, 9, 12, 20, 31, 40, 52. `high` is not
+    part of the range. The middle is (low + high) // 2. Put the values of `low` and `high` in the order in which they appear.
+    One pair never appears.
+  items:
+  - low is 0, high is 8
+  - low is 5, high is 8
+  - low is 5, high is 6
+  - low is 5, high is 5
+  decoys:
+  - low is 5, high is 7
+  replies:
+  - piece: low is 5, high is 7
+    note: After the yes at place 6, `high` becomes 6 itself. Setting it to 7 or to middle - 1 would be a different rule.
+  reference_answer: low 0 high 8, then low 5 after a no at place 4, then high 6 after a yes at place 6, then high 5 after
+    a yes at place 5. The range is then empty.
+  difficulty: 3
 ---
 
 ## A good seat is not yet the first one {#first-true-search}

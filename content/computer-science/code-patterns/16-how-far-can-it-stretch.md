@@ -798,6 +798,66 @@ exercises:
   reference_answer: 'Both ends inside: one more than the difference. Both ends outside: one less. It helps to test
     each formula with a stretch of one item.'
   difficulty: 2
+- key: nearest-smaller-bounds-distinguish-1
+  concept: nearest-smaller-bounds
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The houses at the places 0 to 4 have 1, 5, 3, 8 and 6 floors. A banner hangs on the house at place 4 and is as high
+    as that house. Look to its left.
+  text: 'The nearest lower house is at place {{2}}.
+
+    The lowest house is at place {{0}}.
+
+    The banner reaches from place {{3}} to place 4.'
+  decoys:
+  - '1'
+  replies:
+  - piece: '3'
+    gap: 1
+    note: Place 3 has 8 floors, which is higher than 6.
+  - piece: '2'
+    gap: 2
+    note: Place 2 has 3 floors. The house at place 0 has only 1.
+  - piece: '1'
+    gap: 3
+    note: Place 2 has 3 floors, so the banner stops in front of it. It cannot reach place 1.
+  reference_answer: The banner is stopped by the first lower house, not by the lowest one. A house further away never matters.
+  difficulty: 3
+- key: width-from-bounds-distinguish-1
+  concept: width-from-bounds
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: The houses have 9, 6, 8, 5 and 1 floors. A colleague measures each popped house with the width `place - top`, where
+    `place` is the house that popped it. The extra house of height 0 comes at the end. What is the largest area this program
+    finds?
+  answer: 12
+  tolerance: 0
+  unit: ''
+  reference_answer: '`place - top` leaves out everything to the left of the house. The 6 gets width 2 and area 12, which is
+    the largest it finds. The right answer is 5 × 4 = 20: the banner of the 5 covers 9, 6, 8 and 5.'
+  difficulty: 3
+- key: end-sentinel-distinguish-1
+  concept: end-sentinel
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A stack handles an item when a smaller one comes, and pops with `>`. At the end of the list an extra 0 is added.
+    For which list does an item still wait after that?
+  options:
+  - text: 3, 1, 2
+    note: All three are above 0, so the extra 0 pops whatever still waits.
+  - text: 4, 4, 4
+    note: Equal items do not pop each other, but each 4 is larger than 0. The extra 0 pops all of them.
+  - text: 5, -1, 4
+    correct: true
+  reference_answer: The extra item must be smaller than every value in the list. The -1 is below 0 and stays. With negative
+    values, use `float("-inf")`.
+  difficulty: 3
 ---
 
 ## Two lower houses are the limits {#nearest-smaller-bounds}
