@@ -216,6 +216,89 @@ exercises:
   - mb_in_a_tb = 1_000_000_000
   reference_answer: A thousand MB make a GB, and a thousand GB make a TB. So a TB is a million MB.
   difficulty: 3
+- key: system-requirements-distinguish-1
+  concept: system-requirements
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Notes for a clinic booking app. Which lines say what is needed, and which say how to build it?
+  groups:
+    A need:
+    - Patients can cancel a visit
+    - Free times show within 1 second
+    - No booking is lost in a power cut
+    A way to build it:
+    - Keep the bookings in PostgreSQL
+    - Put a cache before the database
+    - Run three copies of the server
+  replies:
+  - piece: Patients can cancel a visit
+    note: This is something a user can do.
+  - piece: Free times show within 1 second
+    note: This says how well. It names no way to do it.
+  - piece: No booking is lost in a power cut
+    note: This is a promise about the data, not a method.
+  - piece: Keep the bookings in PostgreSQL
+    note: This picks a product.
+  - piece: Put a cache before the database
+    note: This picks a part of the design.
+  - piece: Run three copies of the server
+    note: This is one way to stay up.
+  reference_answer: A requirement says what must be true. A product, a number of servers or a technique is one way
+    to get there.
+  difficulty: 3
+- key: system-requirements-transfer-1
+  concept: system-requirements
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A lift company promises that 95% of calls are answered within 40 seconds. In a test of 400 calls, 372
+    were answered within 40 seconds. How many more calls had to be that quick to keep the promise?
+  answer: 8
+  tolerance: 0
+  unit: calls
+  reference_answer: 95% of 400 is 380, and 380 - 372 = 8. A requirement with a share and a time can be checked like
+    this.
+  difficulty: 3
+- key: capacity-estimates-distinguish-1
+  concept: capacity-estimates
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: An app gets 4,320,000 requests a day. In the busiest hour, requests arrive at 4 times the average rate
+    of the day.
+  text: |-
+    Average: {{50}} requests a second
+    Peak: {{200}} requests a second
+  decoys:
+  - '12.5'
+  - 1,200
+  - 180,000
+  replies:
+  - piece: '12.5'
+    note: This divides the average by 4. The busiest hour is above the average.
+  - piece: 1,200
+    note: 4,320,000 / 3,600 is the rate if the whole day arrived in one hour.
+  - piece: 180,000
+    note: This is the number in an average hour, not in a second.
+  reference_answer: A day has 86,400 seconds, so the average is 50. The peak is 4 times that.
+  difficulty: 3
+- key: capacity-estimates-transfer-1
+  concept: capacity-estimates
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 40 door cameras each record 2 GB a day. The videos are kept for 30 days, and each one is stored twice.
+    How many terabytes are needed? 1 TB is 1,000 GB.
+  answer: 4.8
+  tolerance: 0
+  unit: TB
+  reference_answer: 40 x 2 GB x 30 x 2 = 4,800 GB, which is 4.8 TB.
+  difficulty: 3
 ---
 
 ## Ask before you build {#system-requirements}

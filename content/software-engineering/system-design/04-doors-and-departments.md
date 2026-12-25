@@ -220,6 +220,96 @@ exercises:
   - It finishes the open requests and stops
   reference_answer: It leaves the registry before it stops, so that nobody is sent to a dead address.
   difficulty: 2
+- key: reverse-proxy-layers-distinguish-1
+  concept: reverse-proxy-layers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two servers stand behind a proxy. One client opens a single HTTP/2 connection and sends 1,000 requests
+    over it. How many does the busier server get?
+  text: |-
+    Layer 4, connections in turn: {{1,000}}
+    Layer 7, requests in turn: {{500}}
+  decoys:
+  - 2,000
+  - '1'
+  - '250'
+  replies:
+  - piece: 2,000
+    note: No request is copied. Each goes to one server.
+  - piece: '1'
+    note: There is one connection, but the question counts requests.
+  - piece: '250'
+    note: There are two servers, so each gets half, not a quarter.
+  reference_answer: Layer 4 picks a server once, for the connection. Layer 7 picks one for each request.
+  difficulty: 3
+- key: reverse-proxy-layers-transfer-1
+  concept: reverse-proxy-layers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A hospital portal uses HTTPS on port 443 for every page. Paths under `/scans` must go to the X-ray servers.
+    One line of the plan cannot work. Fix it.
+  lines:
+  - Patients reach one public address.
+  - A proxy there stands in front of all servers.
+  - It passes TCP on unread, and picks by path.
+  - The X-ray servers return the scans.
+  wrong: 2
+  fix: It decrypts each request, and picks by path.
+  decoys:
+  - It passes TCP on unread, and picks by port.
+  - It reads each path without decrypting.
+  replies:
+  - piece: It passes TCP on unread, and picks by port.
+    note: Every page uses port 443, so the port cannot tell the scans apart.
+  - piece: It reads each path without decrypting.
+    note: With HTTPS, the path is encrypted on the way.
+  reference_answer: The path is inside the encrypted HTTP request. The proxy must decrypt it and read it, which
+    is layer 7 work.
+  difficulty: 3
+- key: service-discovery-distinguish-1
+  concept: service-discovery
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: '`orders` calls `payments`, which has several copies. Whose job is each of these?'
+  groups:
+    Service registry:
+    - Keep the addresses of the live copies
+    - Drop a copy whose heartbeats stopped
+    Load balancer:
+    - Send request 1 to A and request 2 to B
+    - Give a request to the least busy copy
+  replies:
+  - piece: Keep the addresses of the live copies
+    note: This is the list that callers ask for.
+  - piece: Drop a copy whose heartbeats stopped
+    note: Heartbeats are how the registry knows who is alive.
+  - piece: Send request 1 to A and request 2 to B
+    note: This shares out the requests.
+  - piece: Give a request to the least busy copy
+    note: This chooses a server for one request.
+  reference_answer: The registry knows which copies are alive. The load balancer chooses one of them for each request.
+  difficulty: 3
+- key: service-discovery-transfer-1
+  concept: service-discovery
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A taxi app keeps a registry of drivers on duty. It drops a driver once 15 seconds pass without a heartbeat.
+    A phone sends its last heartbeat at second 40 and dies at second 42. For how many seconds after it dies is the
+    driver still listed?
+  answer: 13
+  tolerance: 0
+  unit: seconds
+  reference_answer: The 15 seconds run from the last heartbeat, so the driver is dropped at second 55. That is 13
+    seconds after second 42.
+  difficulty: 3
 ---
 
 ## Read the envelope, or open the letter {#reverse-proxy-layers}

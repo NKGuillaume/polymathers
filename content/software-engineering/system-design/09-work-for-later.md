@@ -222,6 +222,92 @@ exercises:
   - '    wait = wait * 2'
   reference_answer: Check for success first. After a failure, wait, and double the time for the next one.
   difficulty: 3
+- key: message-queues-distinguish-1
+  concept: message-queues
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A team wants to add a queue. Does it solve each problem?
+  groups:
+    A queue helps:
+    - Uploads burst at 9:00; all done by 10:00
+    - The mail service is down for ten minutes
+    A queue does not help:
+    - All day, jobs arrive faster than they are done
+    - The next screen needs this result right now
+  replies:
+  - piece: Uploads burst at 9:00; all done by 10:00
+    note: The burst waits and is worked off.
+  - piece: The mail service is down for ten minutes
+    note: The messages wait until it is back.
+  - piece: All day, jobs arrive faster than they are done
+    note: The queue only grows. More capacity is needed.
+  - piece: The next screen needs this result right now
+    note: Waiting in a queue only makes it later.
+  reference_answer: A queue lets work wait. It smooths peaks and short outages, but adds no capacity and no speed
+    to an answer that is needed now.
+  difficulty: 3
+- key: message-queues-transfer-1
+  concept: message-queues
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A print shop gets 300 orders evenly over its first hour, then 60 evenly in each later hour. Its printers
+    finish 100 orders an hour. The queue is empty at opening. How many hours after opening is it empty again?
+  answer: 6
+  tolerance: 0
+  unit: hours
+  reference_answer: After hour 1, 200 orders wait. Then the queue shrinks by 40 an hour, which takes 5 more hours.
+  difficulty: 3
+- key: idempotent-operations-distinguish-1
+  concept: idempotent-operations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A speaker takes these commands. Which one changes something and is still idempotent?
+  options:
+  - text: Set the volume to 5
+    correct: true
+  - text: Turn the volume up one step
+    note: Each repeat makes it louder.
+  - text: Read the current volume
+    note: Repeating it is harmless, but it changes nothing.
+  - text: Switch mute on or off
+    note: A second press undoes the first.
+  reference_answer: '"Set the volume to 5" changes the volume, and sending it again leaves it at 5.'
+  difficulty: 3
+- key: idempotent-operations-transfer-1
+  concept: idempotent-operations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A café stamps a loyalty card once per visit day, but the till may send the same stamp twice. Kim came
+    on Monday and Friday, so it should print 2. Fix the line.
+  code: true
+  lines:
+  - cards = {}
+  - 'def stamp(card, day):'
+  - '    cards.setdefault(card, []).append(day)'
+  - stamp("kim", "mon")
+  - stamp("kim", "mon")
+  - stamp("kim", "fri")
+  - print(len(cards["kim"]))
+  wrong: 2
+  fix: '    cards.setdefault(card, set()).add(day)'
+  decoys:
+  - '    cards[card] = [day]'
+  - '    cards.setdefault(card, set()).add(card)'
+  replies:
+  - piece: '    cards[card] = [day]'
+    note: This keeps only the last day, so it prints 1.
+  - piece: '    cards.setdefault(card, set()).add(card)'
+    note: This stores the card's name, not the day, so it prints 1.
+  reference_answer: A set keeps each day once, so a repeated stamp changes nothing.
+  difficulty: 3
 ---
 
 ## The rail in the kitchen {#message-queues}
