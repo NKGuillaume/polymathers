@@ -2582,3 +2582,130 @@ percent-and-ratio:
     at: [28, -0.6]
   - text: '100'
     at: [100, -0.6]
+radicals:
+  kind: plot
+  alt: A large square divided into 25 equal small squares, five in each row and column. One small square is highlighted.
+    It has the area 2 and the side root of 2. The large square has the area 50 and the side 5 times the root of
+    2.
+  caption: '25 small squares of area 2 make a square of area 50. Its side is 5 small sides: $5\sqrt{2}$.'
+  x: [-1.4, 6.4]
+  y: [-1, 5.7]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [0, 4]
+    - [1, 4]
+    - [1, 5]
+    - [0, 5]
+    t: '2'
+    mark: true
+  - line:
+    - [0, 0]
+    - [0, 5]
+  - line:
+    - [1, 0]
+    - [1, 5]
+  - line:
+    - [2, 0]
+    - [2, 5]
+  - line:
+    - [3, 0]
+    - [3, 5]
+  - line:
+    - [4, 0]
+    - [4, 5]
+  - line:
+    - [5, 0]
+    - [5, 5]
+  - line:
+    - [0, 0]
+    - [5, 0]
+  - line:
+    - [0, 1]
+    - [5, 1]
+  - line:
+    - [0, 2]
+    - [5, 2]
+  - line:
+    - [0, 3]
+    - [5, 3]
+  - line:
+    - [0, 4]
+    - [5, 4]
+  - line:
+    - [0, 5]
+    - [5, 5]
+  - text: √2
+    at: [0.5, 5.35]
+  - text: 'side: 5 · √2'
+    at: [2.5, -0.5]
+polynomial-operations:
+  kind: plot
+  alt: A sheet 10 cm wide and 8 cm high. A highlighted square with side x is cut out of each corner. Dashed lines
+    join them. The floor of the box in the middle is 10 minus 2x wide and 8 minus 2x high.
+  caption: Cut out the corners and fold along the dashed lines. The floor is $10 - 2x$ by $8 - 2x$, and the height
+    is $x$.
+  x: [-1.6, 11.6]
+  y: [-1.2, 9.2]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [0, 0]
+    - [10, 0]
+    - [10, 8]
+    - [0, 8]
+    - [0, 0]
+  - area:
+    - [0, 0]
+    - [1.6, 0]
+    - [1.6, 1.6]
+    - [0, 1.6]
+    t: x
+    mark: true
+  - area:
+    - [8.4, 0]
+    - [10, 0]
+    - [10, 1.6]
+    - [8.4, 1.6]
+    t: x
+    mark: true
+  - area:
+    - [0, 6.4]
+    - [1.6, 6.4]
+    - [1.6, 8]
+    - [0, 8]
+    t: x
+    mark: true
+  - area:
+    - [8.4, 6.4]
+    - [10, 6.4]
+    - [10, 8]
+    - [8.4, 8]
+    t: x
+    mark: true
+  - line:
+    - [1.6, 1.6]
+    - [8.4, 1.6]
+    dashed: true
+  - line:
+    - [1.6, 6.4]
+    - [8.4, 6.4]
+    dashed: true
+  - line:
+    - [1.6, 1.6]
+    - [1.6, 6.4]
+    dashed: true
+  - line:
+    - [8.4, 1.6]
+    - [8.4, 6.4]
+    dashed: true
+  - text: 10 − 2x
+    at: [5, 2.3]
+  - text: 8 − 2x
+    at: [7.1, 4]
+  - text: '10'
+    at: [5, -0.6]
+  - text: '8'
+    at: [-0.6, 4]

@@ -96,6 +96,7 @@
   definition: The length of the straight line between two points. The differences across and up are the short sides
     of a right triangle.
   prereqs:
+  - radicals
   - slope-and-intercept
   - exponent-rules
 - slug: parallel-and-perpendicular-lines
@@ -160,3 +161,15 @@
   - fraction-arithmetic
   related:
   - exponential-growth
+- slug: radicals
+  name: Roots
+  definition: 'A square root undoes a square: the root of a is the number, never negative, whose square is a.'
+  prereqs:
+  - exponent-rules
+  - irrational-numbers
+- slug: polynomial-operations
+  name: Adding and multiplying polynomials
+  definition: Sums of terms such as 3x². Add the terms with the same power, and multiply each term by each term.
+  prereqs:
+  - distributive-law
+  - exponent-rules
