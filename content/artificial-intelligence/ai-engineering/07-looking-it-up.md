@@ -214,6 +214,120 @@ exercises:
   reference_answer: The quick search narrows the field, and the careful one sorts what is left, with the highest
     score first.
   difficulty: 3
+- key: retrieval-augmented-generation-distinguish-1
+  concept: retrieval-augmented-generation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: A sports club answers members with RAG, and the rule about guests has just changed. Put the events in order,
+    from the change to the first answer with the new rule. One piece is not needed. Leave it out.
+  items:
+  - Replace the old page in the documents
+  - Split the new page into chunks
+  - Put the new chunks into the index
+  - A search fetches them for a question
+  - The model answers from these chunks
+  decoys:
+  - Train the model again on the new page
+  replies:
+  - piece: Train the model again on the new page
+    note: That is fine-tuning. In RAG the model reads the new page in its prompt.
+  - piece: Put the new chunks into the index
+    before: Split the new page into chunks
+    note: There are no chunks to store yet.
+  - piece: A search fetches them for a question
+    before: Put the new chunks into the index
+    note: The search can only find what is in the index.
+  reference_answer: RAG takes in a new fact by changing the documents and the index. The weights of the model stay as
+    they are.
+  difficulty: 3
+- key: retrieval-augmented-generation-transfer-1
+  concept: retrieval-augmented-generation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A company searches its files for staff. An intern may read five of the chunks, but not the pay list, which
+    scores highest for their question. The prompt should get the three best chunks that the intern may read, and
+    never the pay list. Find the wrong line and fix it.
+  code: true
+  lines:
+  - 'def context(chunks, user, score):'
+  - '    ok = [c for c in chunks'
+  - '          if user in c["readers"]]'
+  - '    best = sorted(chunks, key=score,'
+  - '                  reverse=True)'
+  - '    return best[:3]'
+  wrong: 3
+  fix: '    best = sorted(ok, key=score,'
+  decoys:
+  - '    best = sorted(ok + chunks, key=score,'
+  - '    best = sorted(ok, key=lambda c: -score(c),'
+  replies:
+  - piece: '    best = sorted(ok + chunks, key=score,'
+    note: All chunks are back in the list, so the pay list comes first.
+  - piece: '    best = sorted(ok, key=lambda c: -score(c),'
+    note: With reverse=True, the negated scores put the worst readable chunks first.
+  reference_answer: Filter by what this user may read, and rank only what is left. A passage in the prompt can end up
+    in the answer.
+  difficulty: 3
+- key: keyword-and-embedding-search-distinguish-1
+  concept: keyword-and-embedding-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A first search passes 50 passages to a reranker, and 3 of them go into the prompt. On 40 test questions, the
+    right passage is among the 50 for 30 questions, and in the final 3 for 27.
+  text: The first search finds the passage for {{75%}} of the questions. The whole system has it in the top 3 for {{67.5%}}.
+    With a perfect reranker and the same first search, this would reach at most {{30}} of the 40 questions.
+  decoys:
+  - 90%
+  - '40'
+  replies:
+  - piece: 90%
+    gap: 2
+    note: 27 of 30 judges the reranker alone. The whole system is measured on all 40.
+  - piece: 90%
+    gap: 1
+    note: 90% is 27 of 30. The first search is asked about 30 of 40.
+  - piece: '40'
+    gap: 3
+    note: For 10 questions the passage is not among the 50, and no reranker can bring it back.
+  reference_answer: 'The first search limits what the reranker can reach: 30 of 40. The reranker then decides how many
+    of these get to the top: 27.'
+  difficulty: 3
+- key: keyword-and-embedding-search-transfer-1
+  concept: keyword-and-embedding-search
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A shop's help search is to move to a new embedding model. Vectors from the two models cannot be compared, and
+    customers must be able to search all the time. Put the steps in order. One piece is not needed. Leave it out.
+  items:
+  - Embed all documents with the new model
+  - Test the new index on known questions
+  - Send questions to the new model and index
+  - Delete the old index
+  decoys:
+  - Add the new vectors to the old index
+  replies:
+  - piece: Add the new vectors to the old index
+    note: One index would then hold vectors that cannot be compared.
+  - piece: Test the new index on known questions
+    before: Embed all documents with the new model
+    note: There is no new index to test yet.
+  - piece: Send questions to the new model and index
+    before: Test the new index on known questions
+    note: Customers would get an index that nobody has tested.
+  - piece: Delete the old index
+    before: Send questions to the new model and index
+    note: Customers would have nothing to search.
+  reference_answer: Build the new index beside the old one, test it, switch questions and index together, and only then
+    remove the old one.
+  difficulty: 3
 ---
 
 ## An exam with the book open {#retrieval-augmented-generation}

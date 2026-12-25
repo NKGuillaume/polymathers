@@ -227,6 +227,111 @@ exercises:
   - 'Usable replies: 10 of 50, which is 20%.'
   reference_answer: Divide by all the replies, as an unreadable one is a failure too.
   difficulty: 2
+- key: structured-model-output-distinguish-1
+  concept: structured-model-output
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Constrained decoding forces each reply to be exactly this: a JSON object with a text field "name" and a whole
+    number field "age", both required, and nothing else. No range is set for age, and no reply is cut off. Which faults
+    can still happen?'
+  groups:
+    The format rules it out:
+    - A friendly sentence follows the object
+    - The age field is missing
+    - The age is the word "forty"
+    It can still happen:
+    - The age is 340
+    - The name is that of another person
+  replies:
+  - piece: A friendly sentence follows the object
+    note: Nothing but the object is allowed, so these tokens get probability zero.
+  - piece: The age field is missing
+    note: Both fields are required, so the object cannot be closed without it.
+  - piece: The age is the word "forty"
+    note: The field takes a whole number, not text.
+  - piece: The age is 340
+    note: It is a whole number, and no range was set.
+  - piece: The name is that of another person
+    note: Any text fits the field, right or wrong.
+  reference_answer: A format limit decides the shape of the reply. Whether the values are true or sensible needs its
+    own check.
+  difficulty: 3
+- key: structured-model-output-transfer-1
+  concept: structured-model-output
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'A hotel reads booking letters. The model replies with JSON, and "nights" is null when the letter does not
+    say. Then the function must return None, so that the guest gets asked. For {"nights": null} it now does something
+    else. Find the wrong line and fix it.'
+  code: true
+  lines:
+  - import json
+  - 'def read_nights(reply):'
+  - '    n = json.loads(reply)["nights"]'
+  - '    if n is None:'
+  - '        return 1'
+  - '    return int(n)'
+  wrong: 4
+  fix: '        return None'
+  decoys:
+  - '        return 0'
+  - '        return int(n)'
+  replies:
+  - piece: '        return 0'
+    note: The guest did not ask for zero nights. The caller would not know that the value is missing.
+  - piece: '        return int(n)'
+    note: n is None here, and int(None) raises a TypeError.
+  reference_answer: null means "not stated". Pass that on as it is, and do not fill in a value that nobody wrote.
+  difficulty: 3
+- key: evaluating-open-answers-distinguish-1
+  concept: evaluating-open-answers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The reference answer is "The shop opens at nine." A reply is right only if it gives the same opening time.
+    Shared words do not count. Sort the replies.
+  groups:
+    Right:
+    - We unlock the doors at 9 a.m.
+    - From 9 in the morning you can come in
+    Wrong:
+    - The shop opens at ten
+    - The shop closes at nine
+    - The shop does not open at nine
+  replies:
+  - piece: We unlock the doors at 9 a.m.
+    note: Other words, same opening time.
+  - piece: From 9 in the morning you can come in
+    note: It shares few words, but the time is the same.
+  - piece: The shop opens at ten
+    note: Nearly the same words, but another time.
+  - piece: The shop closes at nine
+    note: One word differs, and it is about closing.
+  - piece: The shop does not open at nine
+    note: It holds the reference words and says the opposite.
+  reference_answer: Overlap with a reference and being right are different things. A reply can share most words and be
+    wrong, or few and be right.
+  difficulty: 3
+- key: evaluating-open-answers-transfer-1
+  concept: evaluating-open-answers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Before using an automatic score for poems, two teachers each mark the same 40 poems as "good" or "not good".
+    Both say "good" for 22 poems and both say "not good" for 10. On the rest they differ. On what percentage of the poems
+    do they agree?
+  answer: 80
+  tolerance: 0
+  unit: '%'
+  reference_answer: (22 + 10) / 40 = 80%. An automatic score should not be trusted more than the people agree with each
+    other.
+  difficulty: 3
 ---
 
 ## Fill in the form, please {#structured-model-output}
