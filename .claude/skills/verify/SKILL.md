@@ -75,4 +75,6 @@ Stop the server you started and delete the `verify-` account from the local data
 
 If asked only to check, report the problems and ask before fixing. When fixing, first write a test that fails because of the bug.
 
+Run this skill before opening a pull request, and again on the pushed branch once the pull request is open. Say which of the two runs the report is about.
+
 Report the verdict (works, broken or could not verify), what you ran and saw, what you tried to break, and what you did not check.
