@@ -1,5 +1,6 @@
 import { expect, it, vi } from "vitest";
 
+const COLD_IMPORT_TIMEOUT_MS = 20_000;
 const slugs = Array.from({ length: 1005 }, (_, i) => `q${i}`);
 vi.mock("next/server", () => ({ after: () => {} }));
 vi.mock("@/lib/supabase/admin", () => ({ adminClient: () => ({}) }));
@@ -11,4 +12,4 @@ it("practice goes on after a thousand questions, forgetting the oldest", async (
   const { seen } = await morePractice([]);
   expect(seen).toEqual(slugs.slice(-1000));
   await expect(morePractice(seen)).resolves.toBeDefined();
-});
+}, COLD_IMPORT_TIMEOUT_MS);
