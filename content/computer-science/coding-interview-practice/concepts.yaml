@@ -8,3 +8,13 @@
   definition: Naming what you chose and why, and leaving out what the other person can already see.
   prereqs:
   - coding-round
+- slug: input-output-contract
+  name: What goes in, what comes out
+  definition: The contract of a function says what goes in, what comes out, and what is promised about the input.
+  prereqs:
+  - coding-round
+- slug: questions-that-change-code
+  name: Questions that change the code
+  definition: A question is worth asking if two possible answers lead to two different programs.
+  prereqs:
+  - input-output-contract

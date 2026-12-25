@@ -21,3 +21,30 @@ saying-your-decisions:
   - t: Decisions, told aloud
     mark: true
     lines: ['One walk, because I only need the largest.', 'Start at 0, because the list may be empty.', 'Only a larger delay counts, because ties change nothing.']
+input-output-contract:
+  kind: table
+  alt: 'The task, return the second best score, as a contract. Input: a list of whole numbers, for example 70, 90, 80. Output: one score, here 80, highlighted. Promise: at least two scores, here there are three.'
+  caption: One sentence from Mia becomes three parts. The example shows that a score comes out, and not a place.
+  head: [Part, What Sam says, Example]
+  rows:
+  - [Input, a list of whole numbers, '70, 90, 80']
+  - [Output, the second best score, '80']
+  - [Promise, at least two scores, there are three]
+  marks:
+  - [1, 2]
+questions-that-change-code:
+  kind: graph
+  alt: 'The scores 90, 90, 70 and the question which is second best. If each score counts, the code is sorted scores, and the result is 90. If equal scores count once, the code sorts the set of scores, and the result is 70.'
+  caption: The arrows lead to two programs and two results, so the question is worth asking.
+  height: 100
+  nodes:
+  - {id: q, x: 50, y: 9, t: '90, 90, 70:|which is second best?', mark: true}
+  - {id: a, x: 23, y: 58, t: sorted(|scores)}
+  - {id: b, x: 77, y: 58, t: sorted(|set(scores))}
+  - {id: x, x: 23, y: 91, t: '90', shape: circle}
+  - {id: y, x: 77, y: 91, t: '70', shape: circle}
+  edges:
+  - {a: q, b: a, t: each score|counts}
+  - {a: q, b: b, t: equal scores|count once}
+  - {a: a, b: x}
+  - {a: b, b: y}
