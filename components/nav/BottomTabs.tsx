@@ -22,7 +22,7 @@ export function BottomTabs() {
   const pathname = usePathname();
   if (inLesson(pathname) || isCurrent(pathname, "/practice")) return null;
   return (
-    <nav aria-label="Main" className="shell sticky bottom-0 z-10 grid grid-cols-5 px-1 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))] md:hidden">
+    <nav aria-label="Main" className="shell sticky bottom-0 z-10 grid grid-cols-5 px-1 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))] peer-has-data-bar:hidden md:hidden">
       {TABS.map(({ label, href, Icon }) => {
         const current = isCurrent(pathname, href);
         return (
