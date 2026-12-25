@@ -243,6 +243,137 @@ exercises:
   reference_answer: '`tasks.pop()` takes the last item of the list, which can be any of the larger ones. `heappop`
     takes the top.'
   difficulty: 3
+- key: binary-search-trees-distinguish-1
+  concept: binary-search-trees
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is each statement true of a binary search tree or of a min-heap?
+  groups:
+    Binary search tree:
+    - Everything in the left branch is smaller
+    - Left, node, right gives sorted order
+    - A search for 37 follows one path down
+    Min-heap:
+    - A parent is never larger than its children
+    - The smallest item is always at the top
+  replies:
+  - piece: Everything in the left branch is smaller
+    note: A heap says nothing about left against right.
+  - piece: Left, node, right gives sorted order
+    note: This works because of the left and right rule, which a heap does not have.
+  - piece: A search for 37 follows one path down
+    note: In a heap, 37 may be under either child, so both sides may need a look.
+  - piece: A parent is never larger than its children
+    note: In a search tree the left child is smaller than its parent.
+  - piece: The smallest item is always at the top
+    note: In a search tree the smallest sits at the far left, not at the top.
+  reference_answer: A search tree orders left against right. A heap only orders parent against child.
+  difficulty: 3
+- key: binary-search-trees-transfer-1
+  concept: binary-search-trees
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Ferry departure hours are kept in a binary search tree. Fill the gaps so that it prints `14`, the first
+    departure at hour 13 or later.
+  code: true
+  text: |-
+    def node(key, left=None, right=None):
+        return {"key": key, "left": left, "right": right}
+
+    tree = node(12, node(9), node(17, node(14), node(20)))
+
+    def next_ferry(at, hour):
+        best = None
+        while at:
+            if at["key"] >= hour:
+                best = at["key"]
+                at = at[{{"left"}}]
+            else:
+                at = at[{{"right"}}]
+        return {{best}}
+
+    print(next_ferry(tree, 13))
+  decoys:
+  - '"key"'
+  - at
+  - hour
+  replies:
+  - piece: '"key"'
+    note: That gives a number, not the next node to visit.
+  - piece: at
+    note: The loop ends when `at` is `None`, so returning it gives nothing.
+  - piece: hour
+    note: That is the hour asked about, not a departure.
+  reference_answer: A departure that is late enough is remembered, and the search then goes left for an earlier
+    one. One that is too early sends the search right.
+  difficulty: 3
+- key: heaps-distinguish-1
+  concept: heaps
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: |-
+    What does this print?
+
+    ```python
+    import heapq
+    h = []
+    for n in [5, 1, 8, 3]:
+        heapq.heappush(h, n)
+    print(h)
+    ```
+  options:
+  - text: '`[1, 3, 5, 8]`'
+    note: That is a fully sorted list. A heap does less work than sorting.
+  - text: '`[5, 1, 8, 3]`'
+    note: That is the order of arrival. Each push moves a smaller item up.
+  - text: '`[1, 3, 8, 5]`'
+    correct: true
+  - text: '`[8, 5, 3, 1]`'
+    note: This would put the largest on top. `heapq` keeps the smallest there.
+  reference_answer: A heap is not a sorted list. It only promises that no parent is larger than its children, so
+    8 may stand before 5.
+  difficulty: 3
+- key: heaps-transfer-1
+  concept: heaps
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Ropes are tied together two at a time, and each knot job costs the combined length. Always tie the two
+    shortest. Fill the gaps so that the total cost printed is `29`.
+  code: true
+  text: |-
+    import heapq
+    ropes = [4, 3, 2, 6]
+    heapq.heapify(ropes)
+    total = 0
+    while len(ropes) > 1:
+        a = heapq.heappop(ropes)
+        b = heapq.{{heappop}}(ropes)
+        joined = {{a + b}}
+        total = total + joined
+        heapq.{{heappush}}(ropes, joined)
+    print(total)
+  decoys:
+  - max(a, b)
+  - a * b
+  - heapify
+  replies:
+  - piece: max(a, b)
+    note: Tying ropes adds their lengths. This loses one of them.
+  - piece: a * b
+    note: The new rope is as long as both together, not their product.
+  - piece: heapify
+    note: '`heapify` only rearranges a list. It takes one argument and adds or removes nothing.'
+  reference_answer: The two shortest ropes are needed at every step, and the new rope goes back among the others.
+    A heap does both cheaply.
+  difficulty: 3
 ---
 
 ## Left for smaller, right for larger {#binary-search-trees}

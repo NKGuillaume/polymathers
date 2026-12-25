@@ -212,6 +212,106 @@ exercises:
   - '        if k != key: found = v'
   reference_answer: Keys 1 and 4 share slot 1. Only comparing the keys themselves tells the two entries apart.
   difficulty: 3
+- key: hash-tables-distinguish-1
+  concept: hash-tables
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A dictionary maps each user name to an email address. Which question forces the program to look through
+    the entries one by one?
+  options:
+  - text: What is the address of user kim?
+    note: kim is the key, so the slot is computed.
+  - text: Who has the address k@example.org?
+    correct: true
+  - text: Is there already a user called kim?
+    note: This is a key test, which goes straight to one slot.
+  - text: Change the address of user kim.
+    note: The key leads to the slot, and the value there is replaced.
+  reference_answer: A hash table finds by key. Going from a value back to its key is not helped by the hash at all.
+  difficulty: 3
+- key: hash-tables-transfer-1
+  concept: hash-tables
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A till looks for two gift vouchers that together are worth exactly 50. Fill the gaps so that it prints
+    `1 2`, their positions.
+  code: true
+  text: |-
+    seen = {}
+    for i, value in enumerate([20, 35, 15, 30]):
+        if {{50 - value}} in seen:
+            print(seen[50 - value], i)
+            break
+        seen[{{value}}] = i
+  decoys:
+  - 50 + value
+  - i
+  - value - 50
+  replies:
+  - piece: 50 + value
+    note: No voucher is worth more than 50, so the partner is 50 minus this one.
+  - piece: i
+    note: The position is what you want back. The search is by amount, so the amount has to be the key.
+  - piece: value - 50
+    note: This is below zero for these vouchers. The missing amount is 50 minus the value.
+  reference_answer: For each voucher, ask whether the missing amount has been seen. The dictionary is keyed by amount,
+    so that question takes one step.
+  difficulty: 3
+- key: hash-collisions-distinguish-1
+  concept: hash-collisions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A table has 5 slots, the rule is key modulo 5, and each case starts empty. What happens at the second
+    store?
+  groups:
+    Collision:
+    - 7 is stored, then 12
+    - 9 is stored, then 4
+    Value replaced:
+    - 7 is stored, then 7
+    - 10 is stored, then 10
+    Separate slots:
+    - 6 is stored, then 8
+  replies:
+  - piece: 7 is stored, then 12
+    note: Both give 2 and the keys differ, so the slot now holds two entries.
+  - piece: 9 is stored, then 4
+    note: Both give 4, and 9 is not 4.
+  - piece: 7 is stored, then 7
+    note: It is the same key. The table compares keys and replaces the value.
+  - piece: 10 is stored, then 10
+    note: One key can only be in the table once.
+  - piece: 6 is stored, then 8
+    note: 6 goes to slot 1 and 8 to slot 3.
+  reference_answer: 'A collision needs two different keys with one slot. The same key again is no collision: its
+    old value is replaced.'
+  difficulty: 3
+- key: hash-collisions-transfer-1
+  concept: hash-collisions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A link shortener turns each long web address into a 4 character code by hashing it. What must it do when
+    a new address is given a code that is already taken?
+  options:
+  - text: Nothing, since two addresses cannot share a code
+    note: There are endless addresses and only so many 4 character codes, so some must share.
+  - text: Replace the old address with the new one
+    note: Everybody who has the old short link would now land on the wrong page.
+  - text: Hash the new address again in the same way
+    note: The same input gives the same hash, so the clash stays.
+  - text: Compare the addresses and pick another code
+    correct: true
+  reference_answer: Far more addresses exist than short codes, so two will share one. The service has to compare
+    the stored address and, if it differs, pick another code.
+  difficulty: 3
 ---
 
 ## A cloakroom with a rule {#hash-tables}

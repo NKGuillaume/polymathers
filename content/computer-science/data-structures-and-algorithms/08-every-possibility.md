@@ -227,6 +227,114 @@ exercises:
   - '            row.remove(n)'
   reference_answer: Undo exactly the last step. Clearing the row throws away the earlier steps too.
   difficulty: 2
+- key: generating-permutations-distinguish-1
+  concept: generating-permutations
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is each count a count of permutations, where every item is used exactly once, or may items repeat?
+  groups:
+    Each item used once:
+    - Orders in which 4 speakers can talk
+    - Ways to line up 4 books on a shelf
+    Items may repeat:
+    - Door codes of 4 digits
+    - Answer sheets of 4 true or false items
+  replies:
+  - piece: Orders in which 4 speakers can talk
+    note: Nobody speaks twice, so there are 4 x 3 x 2 x 1 orders.
+  - piece: Ways to line up 4 books on a shelf
+    note: A book cannot stand in two places.
+  - piece: Door codes of 4 digits
+    note: A code such as 7777 is allowed, so there are 10 x 10 x 10 x 10.
+  - piece: Answer sheets of 4 true or false items
+    note: You may answer true every time, so there are 2 x 2 x 2 x 2.
+  reference_answer: In a permutation a used item is gone. If the same choice is open again at the next place, it
+    is not a permutation.
+  difficulty: 3
+- key: generating-permutations-transfer-1
+  concept: generating-permutations
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A puzzle asks for the smallest number that is larger than 2653 and uses the same four digits, each once.
+    What is it?
+  answer: 3256
+  tolerance: 0
+  reference_answer: 'The end 653 only falls, so the 2 in front of it has to go up. It swaps with the 3, the smallest
+    larger digit, and the rest is turned round: 3256.'
+  difficulty: 3
+- key: backtracking-search-distinguish-1
+  concept: backtracking-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: In the shirt puzzle with 4 people, is each rule for cutting a branch safe, or can it lose a solution?
+  groups:
+    Safe to cut:
+    - The last two numbers differ by 1
+    - No unused number may sit next to the last
+    Can lose solutions:
+    - The last number is smaller than the one before
+    - The row begins with an even number
+  replies:
+  - piece: The last two numbers differ by 1
+    note: Those two stay side by side in every longer row, so all of them break the rule.
+  - piece: No unused number may sit next to the last
+    note: While the row is not full, somebody has to sit there. Nobody can.
+  - piece: The last number is smaller than the one before
+    note: The answer 2, 4, 1, 3 goes down from 4 to 1.
+  - piece: The row begins with an even number
+    note: The answer 2, 4, 1, 3 begins with 2.
+  reference_answer: A cut is safe only if no full row can grow from the start that is dropped. A guess about what
+    looks unlikely is not enough.
+  difficulty: 3
+- key: backtracking-search-transfer-1
+  concept: backtracking-search
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: |-
+    This paints a map so that neighbours get different colours. The start is given:
+
+    ```python
+    next_to = {"A": ["E"], "B": ["C", "D"], "C": ["B", "D", "E"], "D": ["B", "C", "E"], "E": ["A", "C", "D"]}
+    areas = ["A", "B", "C", "D", "E"]
+    colour = {}
+
+    def paint(i):
+        if i == len(areas):
+            return True
+        area = areas[i]
+    ```
+
+    Put the rest of `paint` in order. One piece is not needed.
+  code: true
+  items:
+  - '    for c in ["red", "green", "blue"]:'
+  - '        if all(colour.get(n) != c for n in next_to[area]):'
+  - '            colour[area] = c'
+  - '            if paint(i + 1): return True'
+  - '            del colour[area]'
+  - '    return False'
+  decoys:
+  - '            colour.clear()'
+  replies:
+  - piece: '            colour.clear()'
+    note: This wipes the choices of every level above, not just the choice made here.
+  - piece: '            if paint(i + 1): return True'
+    before: '            colour[area] = c'
+    note: Colour the area before going deeper, or the next areas cannot see its colour.
+  - piece: '            del colour[area]'
+    before: '            if paint(i + 1): return True'
+    note: The colour has to stay while the deeper search uses it.
+  reference_answer: Choose a colour that fits, go deeper, and if that fails, take back only this one choice. After
+    the last colour, report failure to the level above.
+  difficulty: 3
 ---
 
 ## The next one, please {#generating-permutations}

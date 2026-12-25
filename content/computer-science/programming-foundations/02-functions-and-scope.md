@@ -300,6 +300,123 @@ exercises:
   - print(add)
   reference_answer: The function returned 30, but nobody kept it. Storing the result in `total` does.
   difficulty: 3
+- key: functions-distinguish-1
+  concept: functions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: |-
+    Both functions are defined. Which line stores 10 in `total`?
+
+    ```python
+    def show(n):
+        print(n * 2)
+
+    def give(n):
+        return n * 2
+    ```
+  options:
+  - text: '`total = show(4) + show(1)`'
+    note: Both calls print and give back `None`. Python cannot add `None` to `None`.
+  - text: '`total = give + give`'
+    note: Without brackets nothing is called. These are the functions themselves.
+  - text: '`total = give(4) + give(1)`'
+    correct: true
+  - text: '`total = show(4) + give(1)`'
+    note: '`show(4)` prints 8 but gives back `None`, so the sum stops with an error.'
+  reference_answer: A call can be used in a sum only if the function returns a value. Printing puts text on the
+    screen and gives back `None`.
+  difficulty: 3
+- key: functions-transfer-1
+  concept: functions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A weather station stores Celsius and shows Fahrenheit. Fill the gaps so that the program prints `18.0`,
+    the difference between the two readings in Fahrenheit.
+  code: true
+  text: |-
+    def to_fahrenheit({{c}}):
+        {{return}} c * 9 / 5 + 32
+
+    gap = {{to_fahrenheit(30)}} - to_fahrenheit(20)
+    print(gap)
+  decoys:
+  - degrees
+  - print
+  - to_fahrenheit
+  replies:
+  - piece: degrees
+    note: The body works with `c`. A parameter with another name leaves `c` without a value.
+  - piece: print
+    note: Printing shows the number but gives back `None`, so there is nothing to subtract from.
+  - piece: to_fahrenheit
+    note: The bare name is the function itself. It has to be called with a temperature.
+  reference_answer: The parameter is the name the body uses. `return` hands the number back, and each call with
+    brackets and an argument becomes that number.
+  difficulty: 3
+- key: scope-distinguish-1
+  concept: scope
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A function has the parameters `n` and `basket`. The caller passes in their own number and their own list.
+    Which lines in the body change what the caller sees afterwards?
+  groups:
+    The caller sees a change:
+    - '`basket.append("fig")`'
+    - '`basket[0] = "fig"`'
+    The caller sees no change:
+    - '`n = n + 1`'
+    - '`basket = ["fig"]`'
+    - '`basket = basket + ["fig"]`'
+  replies:
+  - piece: '`basket.append("fig")`'
+    note: '`append` changes the shared list itself. No name is moved.'
+  - piece: '`basket[0] = "fig"`'
+    note: This puts a new item inside the shared list. Only `basket = ...` would move the local name.
+  - piece: '`n = n + 1`'
+    note: '`n` is a local name. It moves to a new number, and the caller keeps the old one.'
+  - piece: '`basket = ["fig"]`'
+    note: This points the local name at a new list. The list of the caller is not touched.
+  - piece: '`basket = basket + ["fig"]`'
+    note: '`+` builds a new list, and only the local name moves to it.'
+  reference_answer: Giving a parameter a new value only moves the local name. Changing the list that the name points
+    to is seen by everyone who shares that list.
+  difficulty: 3
+- key: scope-transfer-1
+  concept: scope
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: |-
+    A fitness tracker runs this. What number does it print?
+
+    ```python
+    steps = 500
+
+    def walk(steps):
+        steps = steps + 200
+        return steps
+
+    def reset():
+        steps = 0
+
+    walk(steps)
+    reset()
+    steps = walk(steps) + walk(0)
+    print(steps)
+    ```
+  answer: 900
+  tolerance: 0
+  unit: steps
+  reference_answer: 'The first call drops its result, and `reset` only makes a local name. So the global is still
+    500: `walk(500) + walk(0)` is 700 + 200.'
+  difficulty: 3
 ---
 
 ## Give it something, get something back {#functions}

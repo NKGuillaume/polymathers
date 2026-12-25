@@ -260,6 +260,75 @@ exercises:
   - two times
   reference_answer: n turns of n steps is n × n. Doubling n gives 2 × 2 = 4 times the work.
   difficulty: 2
+- key: binary-search-distinguish-1
+  concept: binary-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: In which case is checking the items one by one the better choice than sorting and then using binary search?
+  options:
+  - text: An unsorted list, searched only once
+    correct: true
+  - text: A sorted list, searched only once
+    note: The list is already sorted, so binary search costs nothing extra and checks far fewer items.
+  - text: An unsorted list, searched all day
+    note: One sort is paid once and then every later search is short.
+  - text: A sorted list, searched all day
+    note: This is where binary search is at its best.
+  reference_answer: Binary search needs sorted data, and sorting costs more than one pass. It pays off only when
+    the same data is searched many times.
+  difficulty: 3
+- key: big-o-distinguish-1
+  concept: big-o
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Here `items` has length $n$. How does the work of each piece grow?
+  groups:
+    $O(1)$:
+    - '`items[len(items) // 2]`'
+    $O(n)$:
+    - '`max(items) - min(items)`'
+    - '`for x in items: print(x)`, twice in a row'
+    $O(n^2)$:
+    - '`[x for x in items if items.count(x) > 1]`'
+    - '`for a in items: for b in items: print(a, b)`'
+  replies:
+  - piece: '`items[len(items) // 2]`'
+    note: The length is stored and an index is computed, so the size of the list does not matter.
+  - piece: '`max(items) - min(items)`'
+    note: Each of the two looks at every item once. Two passes are still $O(n)$.
+  - piece: '`for x in items: print(x)`, twice in a row'
+    note: The second loop starts after the first ends, so the work is $n + n$, not $n \times n$.
+  - piece: '`[x for x in items if items.count(x) > 1]`'
+    note: '`count` walks the whole list, and it is called once for every item.'
+  - piece: '`for a in items: for b in items: print(a, b)`'
+    note: For every `a` the inner loop runs through all items again.
+  reference_answer: Loops one after another add up and stay $O(n)$. A loop inside a loop multiplies, also when the
+    inner loop is hidden in `in`.
+  difficulty: 3
+- key: big-o-transfer-1
+  concept: big-o
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: In a chess league everyone plays everyone else once. With 40 players that is 780 games. About how many
+    games are there with 80 players?
+  options:
+  - text: About 1,560
+    note: This doubles the games. Each new player meets all the others, so games grow faster than players.
+  - text: About 6,400
+    note: This is $80 \times 80$. It counts each game twice and lets people play themselves.
+  - text: About 3,160
+    correct: true
+  - text: About 820
+    note: This adds 40 to the old count. Each of the 40 new players brings many games, not one.
+  reference_answer: 'The number of pairs is $n(n - 1) / 2$, which grows as $n^2$. Twice the players gives about
+    four times the games: 3,160.'
+  difficulty: 3
 ---
 
 ## Throw half away {#binary-search}

@@ -225,6 +225,92 @@ exercises:
   - print(ways[4])
   reference_answer: The two known answers come first. Each new one is built from the two before it.
   difficulty: 3
+- key: greedy-algorithms-distinguish-1
+  concept: greedy-algorithms
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is each greedy rule always right, or can it give a worse answer than the best?
+  groups:
+    Always best:
+    - 'Most meetings: the one that ends first'
+    - 'Coins 1, 5, 10: the biggest that fits'
+    Can fail:
+    - 'Most meetings: the shortest one first'
+    - 'Coins 1, 30, 40: the biggest that fits'
+    - 'Most meetings: the earliest start first'
+  replies:
+  - piece: 'Most meetings: the one that ends first'
+    note: Ending early leaves the most room for the rest. This can be proved.
+  - piece: 'Coins 1, 5, 10: the biggest that fits'
+    note: Each coin is a whole multiple of the smaller ones, so swapping small coins for a big one never hurts.
+  - piece: 'Most meetings: the shortest one first'
+    note: A short meeting can sit across the border of two others and block both.
+  - piece: 'Coins 1, 30, 40: the biggest that fits'
+    note: For 60 it takes 40 and twenty 1s, though two 30s will do.
+  - piece: 'Most meetings: the earliest start first'
+    note: One long early meeting can block the whole day.
+  reference_answer: A greedy rule is right only if it can be proved. One counterexample is enough to show that it
+    is not.
+  difficulty: 3
+- key: greedy-algorithms-transfer-1
+  concept: greedy-algorithms
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: An electric van can drive 200 km on a full battery and starts full. The trip is 500 km, with chargers
+    at km 90, 180, 250, 320 and 410. It always drives to the farthest charger it can reach. How many times does
+    it stop to charge?
+  answer: 2
+  tolerance: 0
+  unit: stops
+  reference_answer: It reaches km 180 first, then km 320, and from there the 180 km to the end are within range.
+  difficulty: 3
+- key: dynamic-programming-distinguish-1
+  concept: dynamic-programming
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Both styles store answers. Does each statement fit memoisation (top-down) or a table (bottom-up)?
+  groups:
+    Memoisation:
+    - A function calls itself and checks a dictionary
+    - Solves only the cases that are asked for
+    - A large input can hit the recursion limit
+    Table:
+    - A loop fills a list from the smallest case
+    - Can often keep just the last few values
+  replies:
+  - piece: A function calls itself and checks a dictionary
+    note: The calls of the function show that this works from the top down.
+  - piece: Solves only the cases that are asked for
+    note: A call is made only when a case is needed. A loop fills every case on its way.
+  - piece: A large input can hit the recursion limit
+    note: Only the recursive style piles up calls.
+  - piece: A loop fills a list from the smallest case
+    note: No call waits for another. The smaller answers are already there.
+  - piece: Can often keep just the last few values
+    note: A loop knows which answers come next, so older ones can be dropped.
+  reference_answer: Memoisation keeps the recursion and looks an answer up before working it out. A table has no
+    recursion and fills the answers from the smallest upwards.
+  difficulty: 3
+- key: dynamic-programming-transfer-1
+  concept: dynamic-programming
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A warehouse floor is a grid of 3 rows and 4 columns. A robot starts top left, moves only right or down,
+    and must reach bottom right. The square in the second row, second column is blocked. How many routes are there?
+  answer: 4
+  tolerance: 0
+  unit: routes
+  reference_answer: 'Write in each square the number of ways to reach it: the number above plus the number to the
+    left, and 0 on the blocked square. The last square gets 4.'
+  difficulty: 3
 ---
 
 ## Take the biggest coin first {#greedy-algorithms}
