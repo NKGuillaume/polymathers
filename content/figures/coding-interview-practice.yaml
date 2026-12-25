@@ -1,0 +1,23 @@
+coding-round:
+  kind: sequence
+  alt: 'A coding round as messages between Mia and Sam. Mia gives the problem. Sam asks if the list can be empty, and Mia says yes, return 0. Sam proposes one walk that keeps the largest. Sam writes the code, runs it by hand, and says that it looks at each bus once.'
+  caption: Most of the round is talk. The code is one step of seven, and the plan was said before it.
+  who: [Mia, Sam]
+  steps:
+  - {a: 0, b: 1, t: Return the|longest delay}
+  - {a: 1, b: 0, t: Can the list|be empty?}
+  - {a: 0, b: 1, t: 'Yes: return 0'}
+  - {a: 1, b: 0, t: 'Plan: one walk,|keep the largest', mark: true}
+  - {at: 1, note: writes the code}
+  - {a: 1, b: 0, t: 'Test: 4, 4, 9, 9'}
+  - {a: 1, b: 0, t: 'Cost: one look|at each bus'}
+saying-your-decisions:
+  kind: compare
+  alt: 'The same three lines of code, told in two ways. On the left typing: now a for loop, best is zero, now an if. On the right decisions: one walk, because only the largest is needed; start at 0, because the list may be empty; replace it only for a larger delay, because ties change nothing.'
+  caption: The left side can be read on the screen. Only the right side tells Mia something new.
+  columns:
+  - t: Typing, told aloud
+    lines: [Now a for loop., Best is zero., Now an if.]
+  - t: Decisions, told aloud
+    mark: true
+    lines: ['One walk, because I only need the largest.', 'Start at 0, because the list may be empty.', 'Only a larger delay counts, because ties change nothing.']

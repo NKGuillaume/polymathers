@@ -1,0 +1,10 @@
+- slug: coding-round
+  name: A coding round
+  definition: A talk in which you solve one small programming problem together with another person, who watches
+    how you get there.
+  prereqs: []
+- slug: saying-your-decisions
+  name: Saying your decisions
+  definition: Naming what you chose and why, and leaving out what the other person can already see.
+  prereqs:
+  - coding-round
