@@ -228,9 +228,6 @@ exercises:
     - earlier
     - Earlier
     - EARLIER
-    - last
-    - Last
-    - LAST
     - original
     - Original
     - ORIGINAL
@@ -604,14 +601,14 @@ The picture stops here: on a road, you see where you are. After a crash, a progr
 
 <!-- level: intermediate -->
 
-A program gives new names to 300 photos. After 120, the power fails. Now there are two kinds of names.
+A program gives new names to 300 photos. After 120, the power fails.
 
 Before the work, the program wrote down a plan: each old name with its new name. So it can choose:
 
 - **Finish:** rename the other 180.
 - **Go back:** give the 120 their old names.
 
-**After a crash there are two safe ways: finish the work, or go back to the last good state.**
+**After a crash there are two safe ways: finish the work, or go back to the last good state.** If one way is blocked, take the other.
 
 A second crash can come. So each step must do no harm if it is done twice.
 

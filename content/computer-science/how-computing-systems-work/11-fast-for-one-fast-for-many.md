@@ -339,9 +339,6 @@ exercises:
     - part
     - Part
     - PART
-    - percent
-    - Percent
-    - PERCENT
     - size
     - Size
     - SIZE
