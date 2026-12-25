@@ -632,3 +632,22 @@
   definition: If each entry reads only a fixed number of the latest ones, a few variables can replace the table.
   prereqs:
   - start-cases-and-order
+- slug: grid-path-table
+  name: A table over a grid
+  definition: One entry for each square, filled from the entries above and to the left, such as the number of routes
+    that reach it.
+  prereqs:
+  - start-cases-and-order
+- slug: common-subsequence
+  name: Longest common subsequence
+  definition: The longest row of items found in both lists in the same order, gaps allowed, from a table over the beginnings
+    of the two.
+  prereqs:
+  - grid-path-table
+- slug: zero-one-knapsack
+  name: A bag with a limit, each item once
+  definition: 'For each item and each limit: leave the item out, or take it and add the best value for the room that
+    remains.'
+  prereqs:
+  - start-cases-and-order
+  - keep-the-last-values
