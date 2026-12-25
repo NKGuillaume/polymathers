@@ -1319,3 +1319,74 @@ function-composition:
     lines: ['Start: 100', '10 off: 90', '20% off: 72']
   - t: 'Sale first: $c(s(100))$'
     lines: ['Start: 100', '20% off: 80', '10 off: 70']
+distance-in-the-plane:
+  kind: plot
+  alt: A cafe at (1, 2) and a library at (7, 10). Dashed lines go 6 across and 8 up. The straight line between the
+    two points is highlighted and labelled 10.
+  caption: Along the blocks it is $6 + 8 = 14$. The straight way is the long side of the triangle, and it is 10.
+  x: [0, 10]
+  y: [0, 11]
+  equal: true
+  xticks: [0, 1, 7]
+  yticks: [0, 2, 10]
+  marks:
+  - line:
+    - [1, 2]
+    - [7, 2]
+    t: '6'
+    at: [4, 1.2]
+    dashed: true
+  - line:
+    - [7, 2]
+    - [7, 10]
+    t: '8'
+    at: [7.7, 6]
+    dashed: true
+  - line:
+    - [1, 2]
+    - [7, 10]
+    t: '10'
+    at: [3.2, 6.4]
+    mark: true
+  - dots:
+    - [1, 2]
+    t: cafe
+    at: [1.3, 1.1]
+  - dots:
+    - [7, 10]
+    t: library
+    at: [5.2, 10.3]
+parallel-and-perpendicular-lines:
+  kind: plot
+  alt: Two parallel lines with slope three quarters, one above the other. A highlighted line with slope minus four
+    thirds crosses both at right angles, marked by a small square.
+  caption: The two streets with slope $\frac{3}{4}$ never meet. The one with slope $-\frac{4}{3}$ crosses both at
+    a right angle.
+  x: [-5, 7]
+  y: [-5, 6]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [-5, -3.75]
+    - [7, 5.25]
+    t: slope 3/4
+    at: [5.2, 2]
+  - line:
+    - [-5, 0]
+    - [2.6, 5.7]
+    t: slope 3/4
+    at: [-2.7, 0.1]
+  - line:
+    - [-4, 5.333]
+    - [3.7, -4.933]
+    t: slope −4/3
+    at: [0.6, -4.3]
+    mark: true
+  - line:
+    - [0.64, 0.48]
+    - [1.12, -0.16]
+    - [0.48, -0.64]
+  - dots:
+    - [0, 0]
+    mark: true

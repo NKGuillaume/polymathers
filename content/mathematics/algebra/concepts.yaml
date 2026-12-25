@@ -91,3 +91,18 @@
   - function-notation
   related:
   - inverse-functions
+- slug: distance-in-the-plane
+  name: Distance between two points
+  definition: The length of the straight line between two points. The differences across and up are the short sides
+    of a right triangle.
+  prereqs:
+  - slope-and-intercept
+  - exponent-rules
+- slug: parallel-and-perpendicular-lines
+  name: Parallel and perpendicular lines
+  definition: Parallel lines have the same slope. Perpendicular lines cross at a right angle, and their slopes multiply
+    to -1.
+  prereqs:
+  - slope-and-intercept
+  related:
+  - dot-product
