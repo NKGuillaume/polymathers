@@ -1,0 +1,22 @@
+behavioral-questions:
+  kind: compare
+  alt: 'Two columns. A question about the past, "Tell me about a time you were late", needs an event, such as "I told my group that day". A question about knowledge, "What is a deadline?", needs a fact, such as "the last day to hand it in".'
+  caption: Two questions about the same thing. Only the left one needs something that happened to you.
+  columns:
+  - {t: Asks what you did, mark: true, lines: ['"Tell me about a time you were late."', 'needs an event', '"I told my group that day."']}
+  - {t: Asks what you know, lines: ['"What is a deadline?"', 'needs a fact', '"The last day to hand it in."']}
+qualities-behind-questions:
+  kind: table
+  alt: 'A table with four questions and the quality that each one looks for. A difficult teammate: working with people. A changed plan: adapting. Something learned fast: learning. A mistake of yours: responsibility.'
+  caption: On the left the topic of the question, on the right what the interviewer most likely wants to find out.
+  head: [Tell me about, They want to know if you can]
+  rows:
+  - [a difficult teammate, work with people]
+  - [a plan that changed, adapt]
+  - [something you learned fast, learn]
+  - [a mistake you made, take responsibility]
+  marks:
+  - [0, 1]
+  - [1, 1]
+  - [2, 1]
+  - [3, 1]

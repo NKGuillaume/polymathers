@@ -1,0 +1,11 @@
+- slug: behavioral-questions
+  name: Questions about the past
+  definition: A behavioral question asks what you did in a real situation in the past, so the answer is something
+    that happened.
+  prereqs: []
+- slug: qualities-behind-questions
+  name: The quality behind the question
+  definition: Each question is there to show something the job needs, such as teamwork or learning. Naming it tells
+    you what to show.
+  prereqs:
+  - behavioral-questions
