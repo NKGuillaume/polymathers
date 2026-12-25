@@ -91,6 +91,8 @@
   prereqs:
   - retrieval-augmented-generation
   - precision-recall
+  related:
+  - vector-similarity-search
 - slug: tool-using-agents
   name: Agents and tools
   definition: 'A model in a loop: it asks for a tool, a program runs it, and the result helps the model to choose

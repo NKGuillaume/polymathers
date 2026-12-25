@@ -7,6 +7,7 @@ import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
 import { Pending } from "@/components/ui/Pending";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
+import { nextPathway } from "@/lib/next-pathway";
 import { partsOf } from "@/lib/parts";
 import { serverClient } from "@/lib/supabase/server";
 import { enroll } from "./actions";
@@ -45,6 +46,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   const enrolled = !!enrolRes.data;
   const next = lessons.find((l) => !done.has(l.id));
   const subject = pathway.subjects as unknown as { slug: string; name: string } | null;
+  const suggested = enrolled && !next ? await nextPathway(supabase, user.id, slug) : null;
   const count = `${done.size} of ${lessons.length} lessons`;
 
   return (
@@ -73,7 +75,20 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
                 </p>
               </>
             ) : (
-              <p className="font-semibold">Every lesson done. Reviews keep it fresh.</p>
+              <>
+                <p className="font-semibold">Every lesson done. Reviews keep it fresh.</p>
+                {suggested && (
+                  <>
+                    <Link href={`/pathways/${suggested.slug}`} className={`${BUTTON} ${PRIMARY} mt-4 h-auto text-balance`}>
+                      Next: {suggested.title}
+                      <Pending />
+                    </Link>
+                    <p className="mt-3 text-small text-text-2">
+                      {suggested.ideasBuiltOn ? `Its lessons build on ${suggested.ideasBuiltOn} ${suggested.ideasBuiltOn === 1 ? "idea" : "ideas"} you learned here.` : `Another pathway in ${subject?.name}.`}
+                    </p>
+                  </>
+                )}
+              </>
             )}
           </div>
         </div>

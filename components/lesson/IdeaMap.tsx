@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 
-export type Near = { name: string; href: string; lesson: string };
+export type Near = { name: string; href: string; lesson: string; pathway?: string };
 
 const NODE = "flex min-h-14 flex-col justify-center rounded-ui border-[1.5px] px-3 py-2";
 
@@ -52,12 +52,13 @@ export function IdeaMap({ needs, here, leads }: { needs: Near[]; here: string[];
   );
 }
 
-const Neighbour = ({ name, href, lesson }: Near) => (
+const Neighbour = ({ name, href, lesson, pathway }: Near) => (
   <Link href={href} className={`${NODE} border-field bg-surface hover:bg-surface-2`}>
     <span className="font-semibold">{name}</span>
     <span className="text-small text-text-2">
       <span className="sr-only">, in the lesson </span>
       {lesson}
     </span>
+    {pathway && <span className="text-small text-text-2">In {pathway}</span>}
   </Link>
 );

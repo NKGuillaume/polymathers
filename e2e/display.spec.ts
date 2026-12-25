@@ -147,6 +147,7 @@ test("a lesson opens with its explanation, a figure can be operated, a term expl
     const map = page.getByRole("region", { name: "Where this fits" });
     await expect(map.getByRole("heading", { level: 3 })).toHaveText(["Builds on", "This lesson"]);
     await expect(map.getByRole("link", { name: /Sequence/ })).toHaveAttribute("href", "/lesson/sums");
+    await expect(map.getByRole("link", { name: /Sequence/ })).toContainText("In Series Basics");
     await axe(page);
     await page.setViewportSize({ width: 320, height: 740 });
     await fits(page);

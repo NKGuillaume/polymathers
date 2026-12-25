@@ -113,3 +113,21 @@ test("a lesson opened before its pathway was started can be begun from its full 
     await cleanupLearner(hal);
   }
 });
+
+test("a finished pathway names the one that builds on it", async ({ page }) => {
+  const hal = await userId("hal");
+  await cleanupLearner(hal);
+  try {
+    const { data } = await learn().from("pathways").select("id, lessons(id)").eq("slug", "series-basics").single().throwOnError();
+    await learn().from("enrollments").insert({ user_id: hal, pathway_id: data!.id }).throwOnError();
+    await learn().from("lesson_progress").insert(data!.lessons.map((lesson) => ({ user_id: hal, lesson_id: lesson.id, completed_at: new Date().toISOString() }))).throwOnError();
+    await signIn(page, "hal");
+    await page.goto("/pathways/series-basics");
+    await expect(page.getByText("Every lesson done. Reviews keep it fresh.")).toBeVisible();
+    await expect(page.getByText("Its lessons build on 1 idea you learned here.")).toBeVisible();
+    await page.getByRole("link", { name: "Next: Worked Examples" }).click();
+    await expect(page).toHaveURL(/\/pathways\/worked-examples$/);
+  } finally {
+    await cleanupLearner(hal);
+  }
+});
