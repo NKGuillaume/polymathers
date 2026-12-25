@@ -1,0 +1,80 @@
+- slug: fixed-width-integers
+  name: Integers of fixed size
+  definition: An integer type with n bits has a smallest and a largest value. A result outside this range does not
+    fit, and that is overflow.
+  prereqs:
+  - types-and-expressions
+- slug: floating-point-rounding
+  name: Floating-point rounding
+  definition: A float keeps a fixed number of significant bits. A result that falls between two floats is rounded,
+    normally to the nearest one.
+  prereqs:
+  - fixed-width-integers
+- slug: registers-and-stack-frames
+  name: Registers and stack frames
+  definition: Registers are the few storage places inside the processor. A stack frame is the piece of memory that
+    one function call uses for what does not fit there, and for the way back.
+  prereqs:
+  - call-stack
+  - fixed-width-integers
+- slug: buffer-overflows
+  name: Buffer overflows
+  definition: Writing past the end of an array, into memory that belongs to something else. Checked bounds prevent
+    it.
+  prereqs:
+  - registers-and-stack-frames
+  - contiguous-arrays
+- slug: symbol-linking
+  name: Linking
+  definition: Joining separately compiled files into one program, by matching each name that is used with the one
+    place that defines it.
+  prereqs:
+  - functions
+- slug: instruction-pipelining
+  name: Pipelining
+  definition: The processor starts new instructions before earlier ones are finished. Steps that depend on each other,
+    and wrongly guessed branches, hold it up.
+  prereqs:
+  - registers-and-stack-frames
+  - loops
+- slug: memory-locality
+  name: Locality
+  definition: Programs run faster if they use the same data again soon, or data that lies close by, because fast memory
+    is small.
+  prereqs:
+  - contiguous-arrays
+  - big-o
+- slug: cache-lines
+  name: Cache lines
+  definition: The processor's cache copies memory in small blocks of fixed size, often 64 bytes. One slow access brings
+    in the neighbours as well.
+  prereqs:
+  - memory-locality
+  - caching
+- slug: processes-and-signals
+  name: Processes and signals
+  definition: A process is a running program with its own state. Interrupts, faults and system calls hand control
+    to the kernel, and signals tell a process that something happened.
+  prereqs:
+  - call-stack
+- slug: virtual-memory
+  name: Virtual memory
+  definition: Each process uses its own addresses. The hardware and the kernel translate them, page by page, to places
+    in real memory.
+  prereqs:
+  - processes-and-signals
+  - cache-lines
+- slug: heap-allocation
+  name: Heap allocation
+  definition: Asking for blocks of memory while the program runs, and giving them back. The heap serves data that
+    must outlive one function call.
+  prereqs:
+  - virtual-memory
+  - linked-lists
+- slug: data-races
+  name: Threads and data races
+  definition: Threads of one process share memory. If two use the same data at once, at least one of them writes,
+    and nothing coordinates them, the result can be wrong.
+  prereqs:
+  - heap-allocation
+  - processes-and-signals

@@ -120,14 +120,26 @@ describe("loadContent", () => {
   });
 
   it("names the real file for duplicate concept and pathway slugs", () => {
-    edit("math/concepts.yaml", (s) => s.replace("slug: series", "slug: sequence"));
-    expect(problems()).toContain('math/concepts.yaml: duplicate concept slug "sequence"');
+    edit("math/series-basics/concepts.yaml", (s) => s.replace("slug: series", "slug: sequence"));
+    expect(problems()).toContain('math/series-basics/concepts.yaml: duplicate concept slug "sequence"');
     fs.cpSync(path.join(tmp, "math/series-basics"), path.join(tmp, "math/copy"), { recursive: true });
     expect(problems()).toMatch(/^math\/series-basics\/pathway\.yaml: duplicate pathway slug/m);
   });
 
+  it("lets a second pathway teach an idea that another one defines, and defines it once", () => {
+    edit("math/worked-examples/01-halve-it.md", (s) => s.replace("concepts: [halving, binary-search]", "concepts: [sequence, halving, binary-search]"));
+    const tree = loadContent(tmp);
+    expect(tree.lessons.filter((lesson) => lesson.concepts.includes("sequence")).map((lesson) => lesson.pathway).sort()).toEqual(["series-basics", "worked-examples"]);
+    expect(tree.concepts.filter((concept) => concept.slug === "sequence")).toHaveLength(1);
+  });
+
+  it("rejects one list of ideas for a whole subject, which two pathway branches would both change", () => {
+    fs.writeFileSync(path.join(tmp, "math/concepts.yaml"), "[]");
+    expect(problems()).toContain("math/concepts.yaml: ideas belong in the concepts.yaml of the pathway that teaches them first");
+  });
+
   it("rejects a related concept that is unknown, itself, or already linked", () => {
-    const file = "math/concepts.yaml";
+    const file = "math/series-basics/concepts.yaml";
     const start = fs.readFileSync(path.join(tmp, file), "utf8");
     const relate = (to: string) => edit(file, () => start.replace("slug: series\n", `slug: series\n  related: [${to}]\n`));
     relate("halving");

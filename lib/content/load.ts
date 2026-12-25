@@ -90,16 +90,7 @@ export function loadContent(root: string): ContentTree {
     if (subject) tree.subjects.push({ ...subject, file: `${sub}/subject.yaml` });
     const subSlug = subject?.slug ?? sub;
 
-    const cf = path.join(sd, "concepts.yaml");
-    if (fs.existsSync(cf)) {
-      const list = yaml(cf);
-      if (!Array.isArray(list)) fail(rel(cf), "must be a list of concepts");
-      else list.forEach((c, i) => {
-        const v = parse(ConceptSchema, c, `${rel(cf)}`);
-        if (v) tree.concepts.push({ ...v, subject: subSlug, file: rel(cf) });
-        else bad[bad.length - 1] += ` (item ${i + 1})`;
-      });
-    }
+    if (fs.existsSync(path.join(sd, "concepts.yaml"))) fail(`${sub}/concepts.yaml`, "ideas belong in the concepts.yaml of the pathway that teaches them first");
 
     for (const pdir of dirs(sd)) {
       const pd = path.join(sd, pdir);
@@ -107,6 +98,16 @@ export function loadContent(root: string): ContentTree {
       if (!fs.existsSync(path.join(pd, "pathway.yaml"))) { fail(`${sub}/${pdir}`, "not a pathway (no pathway.yaml)"); continue; }
       const pw = parse(PathwaySchema, yaml(path.join(pd, "pathway.yaml")), pf);
       if (pw) tree.pathways.push({ ...pw, subject: subSlug, file: pf });
+      const conceptsFile = `${sub}/${pdir}/concepts.yaml`;
+      if (fs.existsSync(path.join(pd, "concepts.yaml"))) {
+        const list = yaml(path.join(pd, "concepts.yaml"));
+        if (!Array.isArray(list)) fail(conceptsFile, "must be a list of concepts");
+        else list.forEach((c, i) => {
+          const v = parse(ConceptSchema, c, conceptsFile);
+          if (v) tree.concepts.push({ ...v, subject: subSlug, file: conceptsFile });
+          else bad[bad.length - 1] += ` (item ${i + 1})`;
+        });
+      }
       const byPos = new Map<number, string>();
       for (const f of fs.readdirSync(pd).filter((x) => x.endsWith(".md")).sort()) {
         const file = rel(path.join(pd, f));
@@ -197,14 +198,14 @@ export function loadContent(root: string): ContentTree {
   const sourceSlugs = slugs(tree.sources);
   const conceptSlugs = slugs(tree.concepts);
   for (const c of tree.concepts)
-    for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" has unknown prereq "${p}"`);
+    for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(c.file, `concept "${c.slug}" has unknown prereq "${p}"`);
   const joined = new Set(tree.concepts.flatMap((c) => c.prereqs.map((p) => [c.slug, p].sort().join(" "))));
   for (const c of tree.concepts)
     for (const r of c.related) {
       const pair = [c.slug, r].sort().join(" ");
-      if (!conceptSlugs.has(r)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" has unknown related concept "${r}"`);
-      else if (r === c.slug) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" is related to itself`);
-      else if (joined.has(pair)) fail(`${c.subject}/concepts.yaml`, `concept "${c.slug}" is already linked to "${r}"`);
+      if (!conceptSlugs.has(r)) fail(c.file, `concept "${c.slug}" has unknown related concept "${r}"`);
+      else if (r === c.slug) fail(c.file, `concept "${c.slug}" is related to itself`);
+      else if (joined.has(pair)) fail(c.file, `concept "${c.slug}" is already linked to "${r}"`);
       joined.add(pair);
     }
   for (const p of tree.pathways)

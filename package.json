@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check": "tsc --noEmit && eslint . && vitest run",
+    "prove": "python scripts/authoring/prove.py . computer-science code-patterns",
     "test": "vitest run",
     "test:int": "vitest run -c vitest.integration.config.ts",
     "test:db": "supabase test db",

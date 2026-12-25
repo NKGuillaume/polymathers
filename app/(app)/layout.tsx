@@ -22,7 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         Skip to content
       </a>
       <Sidebar />
-      <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+      <main id="main" tabIndex={-1} className="peer min-w-0 flex-1 outline-none">
         {children}
       </main>
       <BottomTabs />

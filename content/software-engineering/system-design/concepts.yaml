@@ -1,0 +1,174 @@
+- slug: system-requirements
+  name: Requirements
+  definition: What a system must do (functional) and how well it must do it (quality), written so that you could check
+    it.
+  prereqs: []
+- slug: capacity-estimates
+  name: Rough numbers
+  definition: Quick sums for requests per second, storage and traffic. They only have to be right to within a factor
+    of a few.
+  prereqs:
+  - system-requirements
+- slug: latency-and-throughput
+  name: Latency and throughput
+  definition: Latency is the time for one request, throughput the number finished per second. A system that scales
+    well keeps both good as the load grows.
+  prereqs:
+  - capacity-estimates
+  - tail-latency
+- slug: availability-arithmetic
+  name: Availability in numbers
+  definition: The share of time in which a service works. Parts that are all needed multiply their availability. Copies
+    of which one is enough multiply their failures.
+  prereqs:
+  - reliability
+- slug: load-balancing
+  name: Load balancing
+  definition: Sharing requests among several servers, and leaving out the ones that do not answer health checks.
+  prereqs:
+  - capacity-estimates
+  - reliability
+- slug: stateless-servers
+  name: Stateless servers
+  definition: Servers that keep nothing of their own between requests. Any of them can then serve anybody, and can
+    be added or removed.
+  prereqs:
+  - load-balancing
+- slug: reverse-proxy-layers
+  name: Reverse proxy, layers 4 and 7
+  definition: A server that stands in front of the others and answers for them. At layer 4 it sees only addresses
+    and ports, at layer 7 it reads the request.
+  prereqs:
+  - load-balancing
+  - http-requests
+- slug: service-discovery
+  name: Microservices and discovery
+  definition: Splitting a program into services that are released separately, and a registry that tells them which
+    instances of each are alive.
+  prereqs:
+  - stateless-servers
+  - decoupling
+  - availability-arithmetic
+- slug: caching
+  name: Caching
+  definition: Keeping a copy of an answer in a faster place, so that most requests never reach the slow one.
+  prereqs:
+  - capacity-estimates
+  - dictionaries
+- slug: cache-invalidation
+  name: Stale copies
+  definition: A cached copy can be out of date. Decide how old it may be, and when to throw it away.
+  prereqs:
+  - caching
+- slug: content-delivery-networks
+  name: Content delivery networks
+  definition: Copies of files on servers near the users. They are fetched at the first request (pull) or uploaded
+    in advance (push).
+  prereqs:
+  - cache-invalidation
+  - latency-and-throughput
+- slug: cache-update-strategies
+  name: When to write the cache
+  definition: Cache-aside, write-through, write-behind and refresh-ahead differ in who fills the cache, and in when
+    the database gets the value.
+  prereqs:
+  - cache-invalidation
+- slug: sql-or-nosql
+  name: SQL or NoSQL
+  definition: Choosing a relational, key-value, document, wide-column or graph database by the questions that it has
+    to answer.
+  prereqs:
+  - relational-and-document-models
+  - graph-data-models
+  - atomic-transactions
+- slug: federation-and-denormalisation
+  name: Federation and denormalisation
+  definition: Federation splits a database by subject. Denormalisation keeps an extra copy of a fact, to save work
+    on each read.
+  prereqs:
+  - normalisation
+  - partitioning
+  - caching
+- slug: failover-patterns
+  name: Fail-over
+  definition: 'How a spare server takes over when another fails: active-passive or active-active, without losing writes
+    or having two leaders.'
+  prereqs:
+  - availability-arithmetic
+  - leader-replication
+  - consensus
+- slug: consistency-choices
+  name: CAP and consistency
+  definition: When the network between copies fails, a copy gives an error or perhaps an old value. Choose for each
+    operation.
+  prereqs:
+  - linearizability
+  - replication-lag
+- slug: message-queues
+  name: Work queues
+  definition: A waiting line between the part that accepts work and the part that does it. The user need not wait,
+    and peaks are smoothed.
+  prereqs:
+  - stateless-servers
+- slug: idempotent-operations
+  name: Safe repeats
+  definition: An operation that can be done twice with the same effect as once. It makes retries harmless.
+  prereqs:
+  - message-queues
+  - partial-failure
+- slug: tcp-and-udp
+  name: TCP and UDP
+  definition: TCP delivers every byte in order and repeats what is lost. UDP sends single packets with no promise.
+    HTTP/3 uses UDP by way of QUIC.
+  prereqs:
+  - http-requests
+  - latency-and-throughput
+- slug: rpc-and-rest
+  name: RPC and REST
+  definition: Two styles of interface. RPC names actions and looks like a function call. REST names things and uses
+    the methods of HTTP.
+  prereqs:
+  - web-apis-and-json
+  - partial-failure
+  - tcp-and-udp
+- slug: api-contracts
+  name: API design
+  definition: 'The promise that a service makes to its callers: names, fields, errors and paging. Changes must not
+    break those who rely on it.'
+  prereqs:
+  - system-requirements
+- slug: rate-limiting
+  name: Rate limiting
+  definition: Allowing each caller only so many requests in a given time, so that one of them cannot use up everything.
+  prereqs:
+  - api-contracts
+  - capacity-estimates
+- slug: back-pressure
+  name: Back pressure
+  definition: A busy part slows down or refuses new work, so that the queue stays short enough to be of use.
+  prereqs:
+  - message-queues
+  - rate-limiting
+- slug: service-security-basics
+  name: Basic security of a service
+  definition: Know who is asking, check each right, encrypt data, check input, and give each part only the rights
+    it needs.
+  prereqs:
+  - cookies-and-sessions
+  - sql-injection
+  - cross-site-scripting
+- slug: service-level-objectives
+  name: Goals and monitoring
+  definition: A measurable goal for a service, such as 99.9% good requests in 30 days. What is left over is the error
+    budget.
+  prereqs:
+  - tail-latency
+  - reliability
+  - availability-arithmetic
+- slug: design-walkthrough
+  name: A design, step by step
+  definition: Going from needs to numbers to a simple design, then finding the weakest part and improving only that.
+  prereqs:
+  - caching
+  - load-balancing
+  - message-queues
