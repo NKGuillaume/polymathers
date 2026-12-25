@@ -106,27 +106,63 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 
 ## System Design consolidation for issue #37
 
-**Draft for review.** The repository has 13 System Design lessons and 13 System Design Interview Prep lessons. The roadmap review recommends one pathway of about 35 lessons plus a final assessment, with nine new lessons. Treat combining the paths as a proposal until the owner confirms it; keep existing lesson and question IDs stable.
+**Owner-approved plan:** combine System Design and System Design Interview Prep into the `system-design` pathway with 35 lessons and a final assessment. Preserve all 26 existing lesson and question short names. Write the nine new lessons first. Combining the pathways and migrating learner memberships is a separate change requiring the owner's approval before touching the live database.
 
-| New lesson | Two ideas | Where it fits |
-|---|---|---|
-| Derive an API and data model from needs | Turn user actions into API operations; choose tables and keys from the access patterns | After requirements and scope |
-| Design the first timeline | Express timeline requirements; model followers and publishing | Before fan-out trade-offs |
-| Keep a timeline current at scale | Page without skipping or repeating items; balance fresh search results with indexing delay | After fan-out and search basics |
-| Store and deliver media | Separate metadata from large media objects; use a CDN and reason about cache freshness | After storage and caching |
-| Degrade safely when a dependency fails | Set timeouts and bounded retries; choose a useful fallback that protects the remaining service | Failure module |
-| Monitor and recover | Choose a user-facing signal and alert; recover from a partial failure and confirm the service is healthy | After graceful degradation |
-| Revisit a finance service | Redesign Mint with new traffic, correctness, and availability constraints; explain what changed | Applied design case |
-| Revisit a crawler | Redesign the crawler for a growing frontier and duplicates; show which bottleneck moved | Applied design case |
-| Revisit a key-value store | Redesign the store for growth and hot keys; compare partitioning and recovery choices | Applied design case |
+| # | Lesson | Status |
+|---:|---|---|
+| 1 | Needs and numbers | Existing |
+| 2 | Fast and available | Existing |
+| 3 | Numbers out loud | Existing |
+| 4 | How services talk | Existing |
+| 5 | Open to others | Existing |
+| 6 | From needs to calls and tables | **New** |
+| 7 | Spreading the load | Existing |
+| 8 | Doors and departments | Existing |
+| 9 | Copies close by | Existing |
+| 10 | Copies with a plan | Existing |
+| 11 | Choosing a store | Existing |
+| 12 | When a copy fails | Existing |
+| 13 | Work for later | Existing |
+| 14 | Protect the system | Existing |
+| 15 | Failing gracefully | **New** |
+| 16 | Watch and improve | Existing |
+| 17 | Find it, then undo it | **New** |
+| 18 | Leading an open question | Existing |
+| 19 | Choices against the clock | Existing |
+| 20 | What they see, and how to practise | Existing |
+| 21 | Paste service | Existing |
+| 22 | Personal finance service | Existing |
+| 23 | Query cache | Existing |
+| 24 | Sales ranking | Existing |
+| 25 | Who follows whom | **New** |
+| 26 | Social timeline | Existing |
+| 27 | Search over posts | Existing |
+| 28 | The next page, and the newest post | **New** |
+| 29 | Photos and video | **New** |
+| 30 | Social graph | Existing |
+| 31 | Web crawler | Existing |
+| 32 | Grow to millions of users | Existing |
+| 33 | The finance service again | **New** |
+| 34 | The web crawler again | **New** |
+| 35 | A key-value store | **New** |
+| Final | Find the problem, pick the right fix | **New assessment** |
 
-The remaining 26 lessons are the current 13 core lessons and 13 interview lessons. The combined pathway should preserve their short names. Use the existing cases as practice on the same concepts, then place each new lesson where it fills a real gap. Do not rewrite answered questions or migrate learner progress as part of this planning change.
+### New lesson boundaries
 
-**Boundary with coding interviews:** the system-design pathway teaches requirements, architecture, trade-offs, and case design. Coding Interview (#34) may link to the interview-practice modules but should not duplicate these lesson explanations.
+- **6:** derive API calls and tables from user actions and access needs.
+- **15:** show a useful fallback and stop calling a dependency that keeps failing. Link to DDIA for timeout and retry mechanics.
+- **17:** trace a slow request across services and roll back to a known good version.
+- **25:** state timeline requirements and model follower relationships in both directions.
+- **28:** page a changing list without omissions or repeats, and reason about indexing delay. The cursor itself is already covered in lesson 5.
+- **29:** upload media directly to storage and create alternate sizes in background work.
+- **33–35:** redesign familiar services after one requirement changes and explain the consequences.
 
-**Boundary with the rest of the app:** How Computing Systems Work and the existing Software Engineering pathways teach the individual building blocks. System Design asks when and why a design uses them. Failure and SRE depth can link to the SRE pathway proposed in #44.
+### Boundaries and implementation order
 
-The existing System Design lessons adapt material from [The System Design Primer](https://github.com/donnemartin/system-design-primer), CC BY 4.0. Preserve its attribution on adapted lessons and keep new examples in original wording.
+- Coding interviews (#34) may link to these system design lessons. It should not teach their architecture explanations again.
+- Link to existing building-block lessons for deeper coverage, including How Computing Systems Work, Designing Data-Intensive Applications, and the SRE pathway.
+- Preserve the System Design Primer attribution (CC BY 4.0) on adapted lessons and write original examples and questions.
+- Author the nine new lesson files first on the pathway branch. Do not migrate memberships, hide or redirect the old pathway, or publish as part of lesson writing. Those affect learners and require a separate reviewed change and owner approval.
 
 ## Evidence behind the lesson format
 
