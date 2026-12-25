@@ -2709,3 +2709,68 @@ polynomial-operations:
     at: [5, -0.6]
   - text: '8'
     at: [-0.6, 4]
+sequence-rules:
+  kind: cells
+  alt: 'A row with the numbers of seats 20, 23, 26, 29 and 32 for the theatre rows 1 to 5. Below it, a second row
+    shows how each number is made: 20 plus zero, one, two, three and four times 3.'
+  caption: In row $n$ the 3 has been added $n - 1$ times. That is why the rule has $n - 1$ in it.
+  rows:
+  - label: Seats in rows 1 to 5
+    cells: ['20', '23', '26', '29', '32']
+    index: [n = 1, n = 2, n = 3, n = 4, n = 5]
+  - label: How many steps of 3 since row 1
+    cells: ['0', '1', '2', '3', '4']
+    marks: [1, 2, 3, 4]
+summation-notation:
+  kind: graph
+  alt: The sum sign with its three parts. Above it stands 4, the last n. Below it stands n = 1, the first n. To
+    the right stands 3n + 17, which is what gets added each time.
+  caption: 'Start at $n = 1$, stop at $n = 4$, and add $3n + 17$ each time: $20 + 23 + 26 + 29 = 98$.'
+  height: 62
+  nodes:
+  - id: s
+    x: 24
+    y: 31
+    t: Σ
+    shape: circle
+    mark: true
+  - id: top
+    x: 24
+    y: 16
+    t: '4'
+    shape: text
+  - id: bot
+    x: 24
+    y: 46
+    t: n = 1
+    shape: text
+  - id: what
+    x: 44
+    y: 31
+    t: 3n + 17
+    shape: text
+  - id: a
+    x: 80
+    y: 8
+    t: stop here
+    shape: box
+  - id: b
+    x: 80
+    y: 54
+    t: start here
+    shape: box
+  - id: c
+    x: 82
+    y: 31
+    t: add this
+    shape: box
+  edges:
+  - a: a
+    b: top
+    dashed: true
+  - a: b
+    b: bot
+    dashed: true
+  - a: c
+    b: what
+    dashed: true

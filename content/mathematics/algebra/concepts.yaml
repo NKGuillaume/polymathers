@@ -173,3 +173,19 @@
   prereqs:
   - distributive-law
   - exponent-rules
+- slug: sequence-rules
+  name: The rule for the nth term
+  definition: A formula that gives each term of a list directly from its place, without the terms before it.
+  prereqs:
+  - function-notation
+  - exponent-rules
+  related:
+  - recursive-definitions
+- slug: summation-notation
+  name: The sum sign
+  definition: 'A short way to write a sum: where to start, where to stop, and what to add each time.'
+  prereqs:
+  - sequence-rules
+  related:
+  - arithmetic-sums
+  - geometric-sums
