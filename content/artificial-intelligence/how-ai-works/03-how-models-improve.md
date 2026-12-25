@@ -240,6 +240,106 @@ exercises:
   - It keeps improving on old examples, but gets worse on new ones
   reference_answer: The best moment to stop is just before the new examples start to get worse.
   difficulty: 2
+- key: gradient-descent-distinguish-1
+  concept: gradient-descent
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Three ways to find good weights. Which is each?
+  groups:
+    Gradient descent:
+    - The slope is -6, so w is raised
+    - Take 0.1 × slope from each weight
+    Random search:
+    - Nudge w by chance, keep what helps
+    - Draw 50 random w and keep the best
+    Try every value:
+    - Test w = 0, 0.01, 0.02 and so on to 10
+    - Test all pairs from two fixed lists
+  replies:
+  - piece: The slope is -6, so w is raised
+    note: The sign of the slope sets the direction.
+  - piece: Take 0.1 × slope from each weight
+    note: That is the update rule itself.
+  - piece: Nudge w by chance, keep what helps
+    note: The direction is a guess, tested afterwards.
+  - piece: Draw 50 random w and keep the best
+    note: The values are picked by chance, with no slope.
+  - piece: Test w = 0, 0.01, 0.02 and so on to 10
+    note: Every value on a fixed list is measured.
+  - piece: Test all pairs from two fixed lists
+    note: Nothing is left to chance or to slope.
+  reference_answer: Only gradient descent uses the slope to decide which way to move.
+  difficulty: 3
+- key: gradient-descent-transfer-1
+  concept: gradient-descent
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: You fit a price rule $y = wx$ to one sale, $x = 3$ and $y = 12$. The loss is $(wx - 12)^2$ with $x = 3$. Start at $w = 1$ with a learning rate of 0.05. What is $w$ after one step?
+  answer: 3.7
+  tolerance: 0.001
+  reference_answer: The slope is 2 × (wx − y) × x = 2 × (3 − 12) × 3 = −54. So w = 1 − 0.05 × (−54) = 3.7.
+  difficulty: 3
+- key: overfitting-distinguish-1
+  concept: overfitting
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What has gone wrong with each model?
+  groups:
+    Overfitting:
+    - Error 1% in training, 19% on unseen
+    - Curve through every point, then poor
+    Underfitting:
+    - Error 30% in training, 31% on unseen
+    - A straight line for clearly bent data
+    The world changed:
+    - Good on unseen data, poor a year on
+    - Fails after a new camera is fitted
+  replies:
+  - piece: Error 1% in training, 19% on unseen
+    note: It learned the examples, not the pattern.
+  - piece: Curve through every point, then poor
+    note: It bent to fit the accidents in the training points.
+  - piece: Error 30% in training, 31% on unseen
+    note: It cannot even fit what it was shown.
+  - piece: A straight line for clearly bent data
+    note: The model is too simple for the pattern.
+  - piece: Good on unseen data, poor a year on
+    note: It passed on fresh examples of the same time. Later cases differ.
+  - piece: Fails after a new camera is fitted
+    note: It worked before. The inputs are no longer like the examples.
+  reference_answer: Overfitting shows from the start on unused examples. Underfitting shows even on the training set. A shift comes later, when the world changes.
+  difficulty: 3
+- key: overfitting-transfer-1
+  concept: overfitting
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: This script picks which saved model to use. `train` and `val` hold the error of each on the training and validation sets. It should pick the one likely to do best on new cases. Fix the line.
+  code: true
+  lines:
+  - rounds = [2, 4, 8, 16, 32]
+  - train = [28, 14, 9, 4, 1]
+  - val = [29, 17, 12, 15, 22]
+  - keep = rounds[train.index(min(train))]
+  wrong: 3
+  fix: keep = rounds[val.index(min(val))]
+  decoys:
+  - keep = val.index(min(val))
+  - keep = rounds[val.index(max(val))]
+  replies:
+  - piece: keep = val.index(min(val))
+    note: That is a position in the list, 2, not a number of rounds.
+  - piece: keep = rounds[val.index(max(val))]
+    note: That keeps the model with the highest validation error.
+  reference_answer: Training error nearly always favours the longest training. Validation error is the estimate for new cases.
+  difficulty: 3
 ---
 
 ## Walk downhill {#gradient-descent}

@@ -212,6 +212,97 @@ exercises:
     - The digits they have already written down
   reference_answer: What is on the paper is safe, so the mind is free for the next step.
   difficulty: 2
+- key: information-processing-view-distinguish-1
+  concept: information-processing-view
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A student describes the two levels of success for a program that models a solver. Find the claim that
+    does not follow, and fix it.
+  lines:
+  - The program solves the puzzle.
+  - So its steps are enough to solve it.
+  - So people solve it by these steps.
+  - Records of real solvers could add to this.
+  wrong: 2
+  fix: That alone says little about people.
+  decoys:
+  - So people use the same steps, only slower.
+  - So no other steps could solve it.
+  replies:
+  - piece: So people use the same steps, only slower.
+    note: Speed is not the gap. Nothing here shows that people take these steps at all.
+  - piece: So no other steps could solve it.
+    note: One program that works does not rule out others. Many programs give the same answer.
+  reference_answer: Solving the problem shows that the steps are enough to solve it. Only a comparison with people's
+    routes says something about people.
+  difficulty: 3
+- key: information-processing-view-transfer-1
+  concept: information-processing-view
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'Mia has a subtraction bug: in each column she takes the smaller digit from the larger one. So she writes
+    52 − 17 = 45. A program is built as a theory of how Mia subtracts. What must it give for 74 − 38?'
+  answer: 44
+  tolerance: 0
+  reference_answer: 'Tens: 7 − 3 = 4. Ones: 8 − 4 = 4. A theory of Mia''s thinking has to make Mia''s mistake, so
+    44 and not the correct 36.'
+  difficulty: 3
+- key: solver-memories-distinguish-1
+  concept: solver-memories
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: You are about to phone for a pizza. Where is each thing held at that moment?
+  groups:
+    Short-term memory:
+    - The number you are repeating while you dial
+    Long-term memory:
+    - Your own address, which you have not thought of
+    Outside the head:
+    - The order your friend wrote on a napkin
+    - The prices on the menu in front of you
+  replies:
+  - piece: The number you are repeating while you dial
+    note: It was just read and will be gone soon after the call.
+  - piece: Your own address, which you have not thought of
+    note: You were not holding it in mind. It is stored and can be fetched.
+  - piece: The order your friend wrote on a napkin
+    note: It stays there whether or not you think of it.
+  - piece: The prices on the menu in front of you
+    note: You can look again, so you need not hold them.
+  reference_answer: What you hold just now is short-term, what you have known for long is long-term, and what is
+    written down is outside your head.
+  difficulty: 3
+- key: solver-memories-transfer-1
+  concept: solver-memories
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A sign-up flow uses a code of 16 random characters. Find the step that puts the most strain on short-term
+    memory, and change it so that the screen takes the load.
+  lines:
+  - The first page shows a 16 character code.
+  - The next page asks you to type it.
+  - The code is hidden while you type.
+  - The site then checks what you typed.
+  wrong: 2
+  fix: The code stays in view while you type.
+  decoys:
+  - The code flashes once more, very briefly.
+  - You get more time on the typing page.
+  replies:
+  - piece: The code flashes once more, very briefly.
+    note: A short flash still leaves all 16 characters to be held in mind.
+  - piece: You get more time on the typing page.
+    note: More time does not bring back a code that you cannot see.
+  reference_answer: Short-term memory holds only a few items. A code that stays in view does not have to be held.
+  difficulty: 3
 ---
 
 ## How you got there {#information-processing-view}

@@ -213,6 +213,101 @@ exercises:
   - A teacher carries the sun into the cave.
   reference_answer: The power to learn is there already. It was only looking in the wrong direction.
   difficulty: 2
+- key: platonic-forms-distinguish-1
+  concept: platonic-forms
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A Form is neither a thing we see nor an idea in somebody's head. According to the text, sort these.
+  groups:
+    A Form:
+    - Equality itself
+    - Beauty itself
+    A changing thing:
+    - Two sticks of about equal length
+    - This evening's sunset
+    An idea in a mind:
+    - My memory of those two sticks
+    - Your notion of a fine sunset
+  replies:
+  - piece: Equality itself
+    note: Unchanging, grasped by thought, and there whether or not anyone thinks of it.
+  - piece: Beauty itself
+    note: The pattern that beautiful things share in.
+  - piece: Two sticks of about equal length
+    note: They share in equality, only roughly.
+  - piece: This evening's sunset
+    note: It is beautiful for a while, and then gone.
+  - piece: My memory of those two sticks
+    note: It depends on my mind, and may fade.
+  - piece: Your notion of a fine sunset
+    note: It is yours and can change. A Form does neither.
+  reference_answer: Thinking is how we reach a Form, but the Form is not the thought.
+  difficulty: 3
+- key: platonic-forms-transfer-1
+  concept: platonic-forms
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Two kitchen weights marked 1 kg are each a little off. Apply the theory of Forms.
+  text: We judge both against a weight of {{exactly}} one kilogram, which our senses have never {{shown}} us. Plato
+    would say that we grasp such a standard by {{thinking}}, and that the two weights {{share}} in it only roughly.
+  decoys:
+  - roughly
+  - seeing
+  - replace
+  replies:
+  - piece: roughly
+    note: The standard is the perfect one. It is the real weights that are rough.
+  - piece: seeing
+    note: Sight gives only the changing things.
+  - piece: replace
+    note: Things do not replace a Form. They are like it to some degree.
+  reference_answer: The imperfect things are judged by a pattern that none of them matches.
+  difficulty: 3
+- key: allegory-of-the-cave-distinguish-1
+  concept: allegory-of-the-cave
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: In the terms of the cave, which student has been **turned round**, and has not only grown better at the
+    shadows?
+  options:
+  - text: One who asks what lies behind the claims
+    correct: true
+  - text: One who predicts the exam questions best
+    note: Guessing what comes next is skill with the shadows.
+  - text: One who recites the most textbook facts
+    note: Filling a mind with facts is what Socrates rejects.
+  - text: One who wins prizes for quick answers
+    note: The prisoners give prizes too, for naming shadows.
+  reference_answer: Education changes which way the learner looks, not only how much they can name.
+  difficulty: 3
+- key: allegory-of-the-cave-transfer-1
+  concept: allegory-of-the-cave
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Sofi has always taken the dots on a planetarium dome for the night sky. Put Sofi's story in the order
+    the allegory gives.
+  items:
+  - Sofi takes the dots on the dome for the sky
+  - Told of the projector, Sofi is upset and unsure
+  - Outside, Sofi slowly learns the real sky
+  - Back inside, Sofi tells friends, who scoff
+  replies:
+  - piece: Outside, Sofi slowly learns the real sky
+    before: Told of the projector, Sofi is upset and unsure
+    note: Turning round comes before the way out, and it hurts first.
+  - piece: Back inside, Sofi tells friends, who scoff
+    before: Outside, Sofi slowly learns the real sky
+    note: Sofi can only report the real sky after seeing it.
+  reference_answer: Comfort, then a painful turn, then slow sight, then a return that is not welcomed.
+  difficulty: 3
 ---
 
 ## The circle nobody has drawn {#platonic-forms}

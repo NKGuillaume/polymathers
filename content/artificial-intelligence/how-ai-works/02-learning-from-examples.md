@@ -240,6 +240,98 @@ exercises:
     - Readers who are well informed
   reference_answer: A machine follows the number you give it, even when that number and your real goal come apart.
   difficulty: 2
+- key: supervised-learning-distinguish-1
+  concept: supervised-learning
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which kind of learning is each one?
+  groups:
+    Supervised:
+    - X-rays, each marked broken or not
+    - Old flats with the rent each one got
+    Unsupervised:
+    - Untagged songs to split into groups
+    - Spot odd entries in unmarked logs
+    Reinforcement:
+    - A game player learns from its score
+    - A robot is rewarded for staying up
+  replies:
+  - piece: X-rays, each marked broken or not
+    note: Every input comes with its right answer.
+  - piece: Old flats with the rent each one got
+    note: The rent is the label for each flat.
+  - piece: Untagged songs to split into groups
+    note: No groups are given. The structure has to be found.
+  - piece: Spot odd entries in unmarked logs
+    note: Nobody says which entries are odd.
+  - piece: A game player learns from its score
+    note: It acts, and a reward tells it how well that went.
+  - piece: A robot is rewarded for staying up
+    note: It learns from the results of its own actions.
+  reference_answer: 'Ask what the learner is given: right answers, no answers, or rewards for what it did.'
+  difficulty: 3
+- key: supervised-learning-transfer-1
+  concept: supervised-learning
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: '`predict` should give a new fruit the label of the training example closest to it in width, in centimetres. Fix the line.'
+  code: true
+  lines:
+  - seen = [(3, "plum"), (8, "apple"), (20, "melon")]
+  - 'def predict(cm):'
+  - '    near = min(seen, key=lambda e: abs(e[0] - cm))'
+  - '    return near[0]'
+  wrong: 3
+  fix: '    return near[1]'
+  decoys:
+  - '    return near'
+  - '    return seen[0][1]'
+  replies:
+  - piece: '    return near'
+    note: That gives back the whole example, width and all, not a label.
+  - piece: '    return seen[0][1]'
+    note: That answers with the first example's label, whatever the width.
+  reference_answer: The closest example lends the new case its label. The width was only used to find it.
+  difficulty: 3
+- key: loss-function-distinguish-1
+  concept: loss-function
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: '`loss` must be the **mean squared error**. As written it only counts how many guesses are wrong, so a near miss costs as much as a wild one. Fix the line.'
+  code: true
+  lines:
+  - 'def loss(guess, true):'
+  - '    errors = [g != t for g, t in zip(guess, true)]'
+  - '    return sum(e * e for e in errors) / len(errors)'
+  wrong: 1
+  fix: '    errors = [g - t for g, t in zip(guess, true)]'
+  decoys:
+  - '    errors = [abs(g - t) > 1 for g, t in zip(guess, true)]'
+  - '    errors = [sum(guess) - sum(true)]'
+  replies:
+  - piece: '    errors = [abs(g - t) > 1 for g, t in zip(guess, true)]'
+    note: This still counts misses. It only forgives the small ones.
+  - piece: '    errors = [sum(guess) - sum(true)]'
+    note: Errors above and below cancel in the totals before anything is squared.
+  reference_answer: Squared error needs how far off each guess is, not just whether it is off.
+  difficulty: 3
+- key: loss-function-transfer-1
+  concept: loss-function
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A baker scores a daily plan: each unsold loaf costs 1 and each customer turned away costs 4. Demand on four days was 18, 23, 20 and 25 loaves. What is the total loss of baking 23 loaves every day?'
+  answer: 16
+  tolerance: 0
+  reference_answer: 'Unsold: 5 + 0 + 3 + 0 = 8. Turned away: 2, on the last day. The loss is 8 × 1 + 2 × 4 = 16.'
+  difficulty: 3
 ---
 
 ## Show, don't tell {#supervised-learning}

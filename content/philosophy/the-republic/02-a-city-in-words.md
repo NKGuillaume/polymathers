@@ -212,6 +212,102 @@ exercises:
     - Who can correct the rulers if they are wrong?
   reference_answer: The word "justice" is asked to do different work in the two columns.
   difficulty: 2
+- key: city-and-soul-distinguish-1
+  concept: city-and-soul
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Plato's method is how he looks for justice, not yet what he finds. One line skips part of the method.
+    Fix it.
+  lines:
+  - We want to know justice in a person.
+  - A city is larger, so look there first.
+  - In it, each class does its own work.
+  - So a person must too, with no test.
+  wrong: 3
+  fix: Then test this on a single person.
+  decoys:
+  - 'Then stop: the city was the real aim.'
+  - So a just city just needs rich people.
+  replies:
+  - piece: 'Then stop: the city was the real aim.'
+    note: The city is a detour. The question is about a person.
+  - piece: So a just city just needs rich people.
+    note: Nothing in the search says that wealth makes a city just.
+  reference_answer: What is read in the large letters has to be checked against the small ones.
+  difficulty: 3
+- key: city-and-soul-transfer-1
+  concept: city-and-soul
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Borrow Socrates's method to find what makes two friends fair to each other, which you find hard to see.
+  text: First study fairness in a {{large team}}, where it is easier to {{see}}. Then {{check}} whether the same
+    pattern holds between the two friends.
+  decoys:
+  - single pair
+  - hide
+  - assume
+  replies:
+  - piece: single pair
+    note: That starts with the small letters, which are the hard ones.
+  - piece: hide
+    note: The point of the detour is to make the thing easier to read.
+  - piece: assume
+    note: What holds for a whole may not hold for a pair. It has to be tested.
+  reference_answer: Look where the pattern is large, then test it where it is small.
+  difficulty: 3
+- key: justice-as-own-work-distinguish-1
+  concept: justice-as-own-work
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Justice in Plato's city is not the same as equality or staying where you were born. Which of these is
+    **unjust** in his sense?
+  groups:
+    Unjust:
+    - A rich trader buys a place as ruler
+    - The defenders start making the laws
+    Not unjust:
+    - A gifted farm child becomes a guardian
+    - Rulers own less than the farmers
+  replies:
+  - piece: A rich trader buys a place as ruler
+    note: A producer takes over the work of the rulers.
+  - piece: The defenders start making the laws
+    note: The auxiliaries take over work that is not theirs.
+  - piece: A gifted farm child becomes a guardian
+    note: The child moves to the work that suits their nature.
+  - piece: Rulers own less than the farmers
+    note: Plato requires this. Equal wealth is not the test.
+  reference_answer: Ask whether each does the work they are suited for, not whether all are equal or stay put.
+  difficulty: 3
+- key: justice-as-own-work-transfer-1
+  concept: justice-as-own-work
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Picture a hospital run on the pattern of Plato's city.
+  text: Those who judge what is good for the whole hospital are like the {{rulers}}. Guards who carry out their
+    orders and protect it are like the {{auxiliaries}}. Cooks are like the {{producers}}. A cook who takes over
+    hospital policy commits an {{injustice}}.
+  decoys:
+  - sophists
+  - favour
+  - tyrants
+  replies:
+  - piece: sophists
+    note: Sophists are not one of the three classes of the city.
+  - piece: favour
+    note: Taking over another class's work is the greatest harm, not a help.
+  - piece: tyrants
+    note: A tyrant rules for their own desires. That is none of the three classes.
+  reference_answer: Three kinds of work, and justice is each kept to those suited for it.
+  difficulty: 3
 ---
 
 ## Read the large letters first {#city-and-soul}

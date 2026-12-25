@@ -210,6 +210,100 @@ exercises:
     - It could not survive being made public
   reference_answer: The debate is about whether a good end can justify a lie to those who have to live with it.
   difficulty: 2
+- key: philosopher-rulers-distinguish-1
+  concept: philosopher-rulers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'A modern reply to Plato splits the work: citizens choose the **goals**, and experts advise on the **means**.
+    Sort these questions for a town.'
+  groups:
+    'Goal: citizens':
+    - Should we favour parks or parking?
+    - Do we care more for quiet or speed?
+    'Means: experts':
+    - Which trees survive in this soil?
+    - What light timing cuts queues?
+  replies:
+  - piece: Should we favour parks or parking?
+    note: This asks what the town should want.
+  - piece: Do we care more for quiet or speed?
+    note: This weighs one aim against another.
+  - piece: Which trees survive in this soil?
+    note: The aim is fixed. This asks how to reach it.
+  - piece: What light timing cuts queues?
+    note: Shorter queues are assumed. This asks how to get them.
+  reference_answer: Navigation skill tells you how to reach a port, not which port to want.
+  difficulty: 3
+- key: philosopher-rulers-transfer-1
+  concept: philosopher-rulers
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A club needs a treasurer. Applying Plato's demands that a ruler both **know** the task and be **reluctant**
+    to hold power, who should it be?
+  options:
+  - text: Ben, who knows accounts and would rather not
+    correct: true
+  - text: Ana, a fine speaker who badly wants it
+    note: Skill in speaking and eagerness are what he distrusts.
+  - text: Cy, who dislikes power and knows no accounts
+    note: Reluctance alone does not steer the ship.
+  - text: Dee, who knows accounts and craves control
+    note: Knowledge without reluctance fails the second demand.
+  reference_answer: Only Ben meets both demands.
+  difficulty: 3
+- key: noble-lie-distinguish-1
+  concept: noble-lie
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Two different tests can be put to the noble lie: judging it by its **results**, or by whether it survives
+    **publicity**. Sort the questions.'
+  groups:
+    Results:
+    - Did the story keep the peace?
+    - Are people better off believing it?
+    Publicity:
+    - Would it work if all knew it was made up?
+    - Could the rulers announce the plan openly?
+  replies:
+  - piece: Did the story keep the peace?
+    note: This looks at what the story brought about.
+  - piece: Are people better off believing it?
+    note: This weighs outcomes, not openness.
+  - piece: Would it work if all knew it was made up?
+    note: This asks whether the policy depends on secrecy.
+  - piece: Could the rulers announce the plan openly?
+    note: A policy that cannot be announced fails this test.
+  reference_answer: A lie may do well on results and still fail when it has to be made public.
+  difficulty: 3
+- key: noble-lie-transfer-1
+  concept: noble-lie
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A teacher says a "seating computer" chose each pupil's place. In fact the teacher did, and the plan works
+    only while pupils believe the story. The class is calm.
+  text: The plan {{fails}} the publicity test, because it could not survive being {{made known}}. That the class
+    is calm speaks only to its {{results}}.
+  decoys:
+  - passes
+  - kept secret
+  - honesty
+  replies:
+  - piece: passes
+    note: It depends on the pupils not knowing, so it does not pass.
+  - piece: kept secret
+    note: It survives being kept secret. The test asks about the opposite.
+  - piece: honesty
+    note: Calm is an outcome. It says nothing about truthfulness.
+  reference_answer: Good results do not show that a policy could be defended openly.
+  difficulty: 3
 ---
 
 ## The ship without a navigator {#philosopher-rulers}

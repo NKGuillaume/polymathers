@@ -211,6 +211,87 @@ exercises:
   reference_answer: The first kind often stands in other lists too, and links them. The second kind is what the
     attacker learns.
   difficulty: 2
+- key: inferred-profiles-distinguish-1
+  concept: inferred-profiles
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: 1% of all customers keep snakes, but 20% of heat lamp buyers do. 50% of all customers have a dog, and 70% of leash buyers do. A shop marks each buyer. Which mark is more often right?
+  options:
+  - text: '"Has a dog", for a leash'
+    correct: true
+  - text: '"Keeps snakes", for a lamp'
+    note: Its lift is much larger, but only 20 marks in 100 are right.
+  - text: Both are right equally often
+    note: The shares among buyers are 20% and 70%.
+  reference_answer: 'The lamp raises the chance far more (lift 20 against 1.4), but the dog mark is still right more often: 70% against 20%.'
+  difficulty: 3
+- key: inferred-profiles-transfer-1
+  concept: inferred-profiles
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A library has 2,000 members, and 100 of them rent a garden plot. Of 50 who borrowed a seed book, 20 rent one. `lift` should say how many times as likely a plot is for a borrower as for any member. Fix the line.
+  code: true
+  lines:
+  - members, plots = 2000, 100
+  - borrowers, both = 50, 20
+  - lift = both / plots
+  wrong: 2
+  fix: lift = (both / borrowers) / (plots / members)
+  decoys:
+  - lift = both / borrowers
+  - lift = (both / borrowers) - (plots / members)
+  replies:
+  - piece: lift = both / borrowers
+    note: That is the share of borrowers with a plot, not how many times the usual share.
+  - piece: lift = (both / borrowers) - (plots / members)
+    note: Lift is a ratio of the two shares, not their difference.
+  reference_answer: The share among borrowers is 0.4 and the share among all members is 0.05, so the lift is 8.
+  difficulty: 3
+- key: re-identification-distinguish-1
+  concept: re-identification
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Does each one find out who a record is about, or guess something new about a known person?
+  groups:
+    Puts a name to data:
+    - A nameless medical row meets a name list
+    - A nameless run route ends at your door
+    Guesses a new fact:
+    - Your account is marked likely pregnant
+    - Your likes suggest your politics
+  replies:
+  - piece: A nameless medical row meets a name list
+    note: Shared details tie the row to one person.
+  - piece: A nameless run route ends at your door
+    note: The owner of the house names the runner.
+  - piece: Your account is marked likely pregnant
+    note: The shop knew who you were. It added a guess.
+  - piece: Your likes suggest your politics
+    note: The person is known. The trait is worked out.
+  reference_answer: Re-identification puts a name on data. Inference adds a fact to a profile.
+  difficulty: 3
+- key: re-identification-transfer-1
+  concept: re-identification
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A library shows only totals. 7 members aged 30 to 39 borrowed a certain book. Among those aged 30 to 39 who joined before this month, 6 did. Ray is the only one that age who joined this month. What can you learn?
+  options:
+  - text: That Ray borrowed the book
+    correct: true
+  - text: Nothing, as only totals are shown
+    note: The two totals differ by one person, and you know who.
+  - text: That Ray did not borrow it
+    note: If Ray had not, the two totals would be the same.
+  reference_answer: 7 minus 6 leaves one borrower among those who joined this month, and that is Ray alone.
+  difficulty: 3
 ---
 
 ## Things you never said {#inferred-profiles}

@@ -250,6 +250,110 @@ exercises:
   reference_answer: Lazarus and Folkman called these the two appraisals. Two people can face the same event and
     feel very different stress.
   difficulty: 2
+- key: cognitive-development-distinguish-1
+  concept: cognitive-development
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: In Piaget's terms, a child can fit something new into what they know, or change what they know. Complete
+    the examples.
+  text: |-
+    Noor sees a zebra for the first time and
+    calls it a horse.
+    This is {{assimilation}}.
+
+    Noor learns that striped ones are zebras,
+    and horses are something else.
+    This is {{accommodation}}.
+  decoys:
+  - conservation
+  - object permanence
+  replies:
+  - piece: conservation
+    note: That is knowing that an amount stays the same when its shape changes.
+  - piece: object permanence
+    note: That is knowing that hidden things still exist.
+  reference_answer: Assimilation fits the new into an old idea. Accommodation changes the idea when the new will
+    not fit.
+  difficulty: 3
+- key: cognitive-development-transfer-1
+  concept: cognitive-development
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: A cooking teacher sorts tasks for one learner, using Vygotsky's idea. Where does each task belong?
+  groups:
+    Can already do:
+    - Makes toast with nobody there
+    In the zone:
+    - Makes a sauce while you talk them through it
+    - Rolls dough if you start it off
+    Beyond it for now:
+    - Fails at pastry even with you guiding
+  replies:
+  - piece: Makes toast with nobody there
+    note: No help is needed.
+  - piece: Makes a sauce while you talk them through it
+    note: It works with help, so teaching fits here.
+  - piece: Rolls dough if you start it off
+    note: A little support is what makes it possible.
+  - piece: Fails at pastry even with you guiding
+    note: Help does not yet close the gap.
+  reference_answer: The zone of proximal development holds what a learner can do with help but not yet alone.
+  difficulty: 3
+- key: stress-distinguish-1
+  concept: stress
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Ana's flat has damp, and she is worried. Her notes name each kind of coping. Find the wrong line, and
+    fix it.
+  lines:
+  - 'I write to the landlord: problem-focused.'
+  - 'I buy a dehumidifier: problem-focused.'
+  - 'I talk over my worry: problem-focused.'
+  - 'I run to calm down: emotion-focused.'
+  wrong: 2
+  fix: 'I talk over my worry: emotion-focused.'
+  decoys:
+  - 'I talk over my worry: it is not coping.'
+  - 'I talk over my worry: it is denial.'
+  replies:
+  - piece: 'I talk over my worry: it is not coping.'
+    note: Sharing a worry is a way of managing how you feel.
+  - piece: 'I talk over my worry: it is denial.'
+    note: Denial pretends there is no problem. Ana is facing hers.
+  reference_answer: Coping that changes the situation is problem-focused. Coping that changes how you feel is emotion-focused.
+  difficulty: 3
+- key: stress-transfer-1
+  concept: stress
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: Ravi dreads a driving test. In Lazarus's terms, which question does each change speak to most directly?
+  groups:
+    How bad is this?:
+    - He learns that he may retake it next month
+    - He learns that his job does not depend on it
+    Can I handle it?:
+    - He practises the test route five times
+    - An instructor agrees to coach him
+  replies:
+  - piece: He learns that he may retake it next month
+    note: Failing now costs less.
+  - piece: He learns that his job does not depend on it
+    note: Less is at stake.
+  - piece: He practises the test route five times
+    note: His skill, one of his resources, grows.
+  - piece: An instructor agrees to coach him
+    note: Help adds to what he has.
+  reference_answer: One appraisal asks how big the threat is. The other asks whether you have what it takes to meet
+    it.
+  difficulty: 3
 ---
 
 ## How children come to think {#cognitive-development}

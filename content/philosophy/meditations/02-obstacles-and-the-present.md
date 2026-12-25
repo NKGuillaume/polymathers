@@ -210,6 +210,94 @@ exercises:
   - He says that death never happens.
   reference_answer: The objection is Nagel's, and a fair one. It has to start from what Marcus really says.
   difficulty: 3
+- key: obstacle-as-material-distinguish-1
+  concept: obstacle-as-material
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Your lab partner is very slow. Which replies make the delay material for good action, and which only give
+    in to it?
+  groups:
+    Uses it:
+    - Practise explaining a step patiently
+    - Check your own part while you wait
+    Only gives in:
+    - Sigh and wait for it to be over
+    - Say it is hopeless and stop
+  replies:
+  - piece: Practise explaining a step patiently
+    note: The delay becomes the occasion for patience.
+  - piece: Check your own part while you wait
+    note: The waiting time goes into careful work.
+  - piece: Sigh and wait for it to be over
+    note: Nothing good is done with the obstacle.
+  - piece: Say it is hopeless and stop
+    note: This lets the obstacle end all action, not just one plan.
+  reference_answer: 'Marcus asks for more than putting up with a hindrance: find the good action it makes room for.'
+  difficulty: 3
+- key: obstacle-as-material-transfer-1
+  concept: obstacle-as-material
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A flooded road stops a volunteer from delivering food to two families. Which reply treats the obstacle
+    as material?
+  options:
+  - text: Phone them and find a neighbour who can help
+    correct: true
+  - text: Wait at home until the road is open again
+    note: This only endures the flood. The families still need food today.
+  - text: Trust that the flood will help your career
+    note: Marcus promises a chance to act well, not later success.
+  - text: Drive into the water, as nothing may stop you
+    note: The obstacle can stop the action. It cannot stop the aim of acting well.
+  reference_answer: One way of helping is blocked, so care for the families takes another way.
+  difficulty: 3
+- key: living-in-the-present-distinguish-1
+  concept: living-in-the-present
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A student has an exam on Friday. One line confuses attending to the present with not planning. Fix it.
+  lines:
+  - My exam is on Friday.
+  - I can act only in the present.
+  - So I should make no plan for Friday.
+  - Today I can study one chapter.
+  wrong: 2
+  fix: So I plan now and do the first step.
+  decoys:
+  - So Friday does not really exist.
+  - So I should think only of Friday.
+  replies:
+  - piece: So Friday does not really exist.
+    note: Friday is not here yet, but that is no reason to deny it will come.
+  - piece: So I should think only of Friday.
+    note: That puts all attention on a time that is not here.
+  reference_answer: Planning is something you do now. The point is where your attention rests while you act.
+  difficulty: 3
+- key: living-in-the-present-transfer-1
+  concept: living-in-the-present
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: At kilometre 12 of a 42 kilometre race, a runner is crushed by the thought of the 30 still to go. What
+    would Marcus's advice about the present be?
+  options:
+  - text: Run well the stretch you are on now
+    correct: true
+  - text: Picture all 30 at once to get used to them
+    note: That is carrying the whole week at once, instead of this hour.
+  - text: Tell yourself the first 12 never happened
+    note: The past happened. It is just not yours to change.
+  - text: Stop, since the finish line is not real yet
+    note: The future is not here yet, but that does not cancel the task before you.
+  reference_answer: You never have to run all 30 kilometres at once, only the one under your feet.
+  difficulty: 3
 ---
 
 ## What stands in the way {#obstacle-as-material}

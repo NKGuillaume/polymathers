@@ -221,6 +221,89 @@ exercises:
   reference_answer: If the middle works, the fault comes later. If not, it is there or earlier. When the two are
     neighbours, the later one is the bad one.
   difficulty: 3
+- key: theory-scope-distinguish-1
+  concept: theory-scope
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which findings are evidence about how people think, and which only show what machines can do?
+  groups:
+    About people:
+    - Solvers' records show a selective search
+    - Felt closeness jumps late on insight tasks
+    About machines only:
+    - Deep Blue won by searching massively
+    - A tree of tries raised a model's score
+  replies:
+  - piece: Solvers' records show a selective search
+    note: This is taken from what people did.
+  - piece: Felt closeness jumps late on insight tasks
+    note: People rated their own progress.
+  - piece: Deep Blue won by searching massively
+    note: No person searches like this.
+  - piece: A tree of tries raised a model's score
+    note: It is a result about a language model.
+  reference_answer: A machine that wins by other means corrects a forecast about machines. It says nothing about
+    how people search.
+  difficulty: 3
+- key: theory-scope-transfer-1
+  concept: theory-scope
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'While solving, two people rate every 30 seconds how close they feel, from 1 to 7. On task A: 2, 3, 4,
+    5, 6, solved. On task B: 2, 2, 2, 2, 7, solved. What fits the research?'
+  options:
+  - text: Task B behaves like an insight problem
+    correct: true
+  - text: Task A behaves like an insight problem
+    note: A steady rise is what algebra problems showed.
+  - text: Task B was not solved by any search
+    note: A search among representations can feel sudden from the inside.
+  reference_answer: With insight problems the felt closeness stays low and then jumps. With step by step problems
+    it rises bit by bit.
+  difficulty: 3
+- key: debugging-as-search-distinguish-1
+  concept: debugging-as-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A team's notes on a bug. Find the step that only hides the symptom, and fix it.
+  lines:
+  - The export fails for one customer.
+  - Make it happen again with their file.
+  - Delete the line that reports the error.
+  - Test a fix, and note why it works.
+  wrong: 2
+  fix: Compare their file with one that works.
+  decoys:
+  - Change lines at random until it is quiet.
+  - Hide the error from this one customer.
+  replies:
+  - piece: Change lines at random until it is quiet.
+    note: A quiet program can still be wrong. This is climbing with a poor measure.
+  - piece: Hide the error from this one customer.
+    note: The export still fails. Only the message is gone.
+  reference_answer: The goal is that the tests pass and you know why. Silencing a message changes the measure, not
+    the cause.
+  difficulty: 3
+- key: debugging-as-search-transfer-1
+  concept: debugging-as-search
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A game has 100 mods, and exactly one of them causes a crash. Each test run can use any set of mods, and
+    the crash shows reliably. What is the fewest number of runs that always finds the culprit?
+  answer: 7
+  tolerance: 0
+  unit: runs
+  reference_answer: 'Each run halves the suspects: 100, 50, 25, 13, 7, 4, 2, 1. That is 7 runs, since 2 to the power
+    6 is only 64.'
+  difficulty: 3
 ---
 
 ## Fifty years later {#theory-scope}

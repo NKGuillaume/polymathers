@@ -211,6 +211,98 @@ exercises:
   - Injustice is bad because the law forbids it.
   reference_answer: Any answer that needs punishment or a bad name fails, as the ring takes both away.
   difficulty: 2
+- key: three-part-soul-distinguish-1
+  concept: three-part-soul
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Spirit is easy to mistake for reason. Plato notes that children and animals have spirit before or without
+    reasoning. Sort these.
+  groups:
+    Spirit:
+    - A toddler rages when a toy is grabbed
+    - A dog bristles to guard its bed
+    Reason:
+    - Judging what is best for the whole week
+    - Working out that the water may be unsafe
+  replies:
+  - piece: A toddler rages when a toy is grabbed
+    note: Anger at being wronged, with no weighing up.
+  - piece: A dog bristles to guard its bed
+    note: An animal shows spirit without reasoning.
+  - piece: Judging what is best for the whole week
+    note: Asking what is good on the whole is the work of reason.
+  - piece: Working out that the water may be unsafe
+    note: This draws a conclusion about what is good to do.
+  reference_answer: Spirit flares up. Reason asks what is good on the whole. In a good soul spirit backs reason.
+  difficulty: 3
+- key: three-part-soul-transfer-1
+  concept: three-part-soul
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Jo wants to eat the cake tonight and also wants to fit a suit next month. A critic says this shows no
+    separate parts. Which reply uses the wording of Plato's premise?
+  options:
+  - text: The wants may differ in respect, not in owner
+    correct: true
+  - text: One person can never want two opposed things
+    note: Jo plainly does. The question is what that shows.
+  - text: Both wants are appetite, so neither is real
+    note: Two wants from one source are still real wants.
+  - text: Reason wants nothing, so there is no clash
+    note: Plato gives reason its own aims.
+  reference_answer: The premise forbids opposites in the same respect. If the respects differ, one subject may hold
+    both.
+  difficulty: 3
+- key: justice-as-health-distinguish-1
+  concept: justice-as-health
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: David Sachs said that Plato answers about an inner order, but was asked about ordinary justice. Which
+    case would press this objection?
+  options:
+  - text: A calm, well ordered person who steals
+    correct: true
+  - text: A greedy person who steals and is caught
+    note: Greed in charge already counts as disorder for Plato.
+  - text: A person torn by cravings who steals
+    note: Here the inner and the outer fail together.
+  - text: An honest person who is thought a thief
+    note: Here inner order and honest acts still go together.
+  reference_answer: If an ordered soul could still steal, inner health and ordinary justice would come apart.
+  difficulty: 3
+- key: justice-as-health-transfer-1
+  concept: justice-as-health
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: Kim quietly takes money from a club, is never found out, and grows greedier each time. Read this with
+    the picture from Book 9.
+  text: Kim is feeding the {{monster}} and starving the {{human}}. The harm to Kim is done {{already}}, whether
+    or not anyone ever {{finds out}}.
+  decoys:
+  - lion
+  - later
+  - approves
+  replies:
+  - piece: lion
+    gap: 1
+    note: The lion stands for spirit. Greed belongs to the many headed monster.
+  - piece: lion
+    gap: 2
+    note: The part that loses the lead is the human, which stands for reason.
+  - piece: later
+    note: Plato does not wait for a later penalty. The disorder is the harm.
+  - piece: approves
+    note: Others' approval is an outside reward, which the argument sets aside.
+  reference_answer: Injustice harms the one who does it by putting the lowest part in charge.
+  difficulty: 3
 ---
 
 ## Thirsty, but not drinking {#three-part-soul}

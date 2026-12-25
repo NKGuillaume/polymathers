@@ -250,6 +250,93 @@ exercises:
   - We asked five customers who had already praised it, twice.
   reference_answer: Asking only fans can only give you good news. Look where you might find that you are wrong.
   difficulty: 2
+- key: heuristics-distinguish-1
+  concept: heuristics
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which shortcut is at work in each judgement?
+  groups:
+    Availability:
+    - After a viral clip, theft seems to be everywhere
+    Representativeness:
+    - 'Glasses and tweed: surely a professor'
+    - A shy reader must be a poet
+    Anchoring:
+    - A first price of 900 makes 600 seem cheap
+  replies:
+  - piece: After a viral clip, theft seems to be everywhere
+    note: A vivid, recent example comes to mind easily.
+  - piece: 'Glasses and tweed: surely a professor'
+    note: The person looks like the type, however rare the type is.
+  - piece: A shy reader must be a poet
+    note: Likeness is used, and the small number of poets is ignored.
+  - piece: A first price of 900 makes 600 seem cheap
+    note: The first number pulls the judgement towards it.
+  reference_answer: Availability uses what comes to mind, representativeness uses likeness to a type, and anchoring
+    uses a number just seen.
+  difficulty: 3
+- key: heuristics-transfer-1
+  concept: heuristics
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Of 2,000 emails, 100 are scams. A filter flags 90 of the scams. It also flags 10% of the 1,900 honest
+    emails. If an email is flagged, what is the chance in per cent that it is a scam?
+  answer: 32.1
+  tolerance: 0.5
+  unit: '%'
+  reference_answer: 'Flagged: 90 scams and 190 honest emails, 280 in all. 90 of 280 is about 32%. Most flagged emails
+    are honest.'
+  difficulty: 3
+- key: confirmation-bias-distinguish-1
+  concept: confirmation-bias
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two habits are easy to mix up. Name each one.
+  text: |-
+    Raj thinks a switch works the lamp, and
+    flips that switch to see. This is
+    {{positive testing}}.
+
+    Lia accepts weak studies for their view
+    and picks holes in strong ones against
+    it. This is {{motivated reasoning}}.
+
+    Raj's test {{can still prove Raj wrong}}.
+  decoys:
+  - can only agree with Raj
+  - the base rate
+  replies:
+  - piece: can only agree with Raj
+    note: The lamp may stay dark, and that would count against the idea.
+  - piece: the base rate
+    note: That is how common something is in general.
+  reference_answer: Positive testing is a way of searching. Motivated reasoning holds unwelcome evidence to a higher
+    bar because you want an answer.
+  difficulty: 3
+- key: confirmation-bias-transfer-1
+  concept: confirmation-bias
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: You believe that your function crashes only when it gets an empty list. Which test can best show that
+    you are wrong?
+  options:
+  - text: Run it on several lists that are not empty
+    correct: true
+  - text: Run it on the empty list a few more times
+    note: This checks the case you already expect to fail.
+  - text: Reread the report of the empty list crash
+    note: Old support for your idea cannot count against it.
+  reference_answer: The claim says that no other input crashes it. So try inputs that are not empty, where a crash
+    would count against you.
+  difficulty: 3
 ---
 
 ## Fast answers {#heuristics}

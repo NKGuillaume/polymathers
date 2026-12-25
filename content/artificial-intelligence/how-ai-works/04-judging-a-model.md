@@ -245,6 +245,107 @@ exercises:
   - 2 out of 10
   reference_answer: Precision looks at the flags. Recall looks at everyone who should have been flagged.
   difficulty: 3
+- key: held-out-testing-distinguish-1
+  concept: held-out-testing
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which of the three sets is each line about?
+  groups:
+    Training:
+    - Gradient descent lowers loss on it
+    - The weights are fitted to it
+    Validation:
+    - Three learning rates are compared on it
+    - It tells you when to stop training
+    Test:
+    - It gives the final figure you report
+    - Nothing is chosen after you see it
+  replies:
+  - piece: Gradient descent lowers loss on it
+    note: Fitting the weights is the training set's job.
+  - piece: The weights are fitted to it
+    note: These are the examples the model learns from.
+  - piece: Three learning rates are compared on it
+    note: Choosing settings is what validation is for.
+  - piece: It tells you when to stop training
+    note: Stopping is a choice, so it uses validation data.
+  - piece: It gives the final figure you report
+    note: It is kept unseen so that this figure is fair.
+  - piece: Nothing is chosen after you see it
+    note: A choice based on it would turn it into validation data.
+  reference_answer: Weights are fitted on training data, choices are made on validation data, and the test set only reports.
+  difficulty: 3
+- key: held-out-testing-transfer-1
+  concept: held-out-testing
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A model should understand speakers it has never heard. `held` names the speakers kept for testing. All other recordings are for training. Fix the line.
+  code: true
+  lines:
+  - rows = [("ana", 1), ("bo", 2), ("ana", 3), ("cy", 4)]
+  - held = {"ana"}
+  - test = [r for r in rows if r[0] in held]
+  - train = rows
+  wrong: 3
+  fix: train = [r for r in rows if r[0] not in held]
+  decoys:
+  - train = [r for r in rows if r[1] not in held]
+  - train = [r for r in rows if r not in test[:1]]
+  replies:
+  - piece: train = [r for r in rows if r[1] not in held]
+    note: '`r[1]` is the recording number, never a name, so nothing is left out.'
+  - piece: train = [r for r in rows if r not in test[:1]]
+    note: Only one of Ana's recordings is removed. The other still leaks her voice.
+  reference_answer: Splitting by speaker keeps every test voice new.
+  difficulty: 3
+- key: precision-recall-distinguish-1
+  concept: precision-recall
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A spam filter is checked. Which measure answers each question?
+  groups:
+    Precision:
+    - How much of the spam folder is spam?
+    - Can I trust a spam flag?
+    Recall:
+    - How much of all spam was caught?
+    - What share of spam slips through?
+    Accuracy:
+    - What share of all emails went right?
+    - What share of all calls were wrong?
+  replies:
+  - piece: How much of the spam folder is spam?
+    note: The share is taken out of what was flagged.
+  - piece: Can I trust a spam flag?
+    note: It asks how often a flag is right.
+  - piece: How much of all spam was caught?
+    note: The share is taken out of the real spam.
+  - piece: What share of spam slips through?
+    note: That is the share of real spam missed, which is 1 minus recall.
+  - piece: What share of all emails went right?
+    note: Every email counts, spam or not.
+  - piece: What share of all calls were wrong?
+    note: That is 1 minus accuracy, over every email.
+  reference_answer: 'Look at what each share is taken out of: the flagged emails, the real spam, or everything.'
+  difficulty: 3
+- key: precision-recall-transfer-1
+  concept: precision-recall
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A factory camera flags faulty parts with a precision of 80% and a recall of 60%. A batch holds 200 faulty parts. How many parts do you expect it to flag in all?
+  answer: 150
+  tolerance: 0
+  unit: parts
+  reference_answer: It finds 60% of 200, which is 120. Those 120 are 80% of its flags, so it flags 150.
+  difficulty: 3
 ---
 
 ## The exam must be secret {#held-out-testing}

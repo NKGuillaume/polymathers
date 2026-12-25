@@ -258,6 +258,100 @@ exercises:
     - The test itself
   reference_answer: Change one thing, measure one thing and hold the rest steady.
   difficulty: 2
+- key: correlation-distinguish-1
+  concept: correlation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each line reports a link and the likely story behind it. Is it reverse causation or a third variable?
+  groups:
+    Reverse causation:
+    - 'Tutored pupils score low: low marks bring tutors'
+    - 'Cane users fall more: falls lead to canes'
+    Third variable:
+    - 'Big shoes, good reading: age raises both'
+    - 'More fire crews, more damage: big fires do both'
+  replies:
+  - piece: 'Tutored pupils score low: low marks bring tutors'
+    note: The marks come first and lead to the tutoring.
+  - piece: 'Cane users fall more: falls lead to canes'
+    note: The falls are why the cane was bought.
+  - piece: 'Big shoes, good reading: age raises both'
+    note: Age is a separate thing that drives the two.
+  - piece: 'More fire crews, more damage: big fires do both'
+    note: The size of the fire brings the crews and the damage.
+  reference_answer: In reverse causation the supposed effect drives the supposed cause. A third variable drives
+    both.
+  difficulty: 3
+- key: correlation-transfer-1
+  concept: correlation
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A street keeps a cafe open only if it has good food, or a great location, or both. Among all cafes that
+    open, the two are unrelated. What should you expect among those still open?
+  options:
+  - text: Those in poor spots tend to have better food
+    correct: true
+  - text: Those in great spots tend to have better food
+    note: A great spot lets a cafe survive with weaker food.
+  - text: Food and spot stay unrelated, as before
+    note: Selecting the survivors creates a link among them.
+  reference_answer: This is collider bias. A surviving cafe in a poor spot needs good food to be there at all.
+  difficulty: 3
+- key: experiments-distinguish-1
+  concept: experiments
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A school tests a new reading app. Complete the description.
+  text: |-
+    Drawing 200 names from all pupils to
+    invite them is random {{sampling}}.
+    It shapes {{whom the results apply to}}.
+
+    Tossing a coin to decide who gets the
+    app is random {{assignment}}.
+    It lets you speak of {{cause}}.
+  decoys:
+  - blinding
+  - how large the effect is
+  replies:
+  - piece: blinding
+    note: Blinding is about who knows the condition.
+  - piece: how large the effect is
+    note: Who is invited does not set the size of the effect in advance.
+  reference_answer: Sampling decides whom the results apply to. Assignment decides whether you can speak of cause.
+  difficulty: 3
+- key: experiments-transfer-1
+  concept: experiments
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A company tests whether its new drink tastes better. Find the step that lets expectations in, and fix
+    it.
+  lines:
+  - A coin decides which drink each person gets.
+  - The server knows which is new, and says so.
+  - Each taster rates the drink from 1 to 10.
+  - The two average ratings are compared.
+  wrong: 1
+  fix: Neither server nor taster knows which is new.
+  decoys:
+  - The server knows which is new, but smiles.
+  - Only the taster is told which one is new.
+  replies:
+  - piece: The server knows which is new, but smiles.
+    note: The server can still give it away, and may treat the two differently.
+  - piece: Only the taster is told which one is new.
+    note: Knowing it is new can change the rating.
+  reference_answer: If the server or the taster knows which drink is new, expectations can differ. Keeping both
+    unaware is double-blind.
+  difficulty: 3
 ---
 
 ## Going together is not causing {#correlation}

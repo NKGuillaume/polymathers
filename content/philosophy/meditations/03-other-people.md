@@ -210,6 +210,98 @@ exercises:
     - A good person is angry at the right time and in the right measure
   reference_answer: They agree that wrongs must be opposed. They disagree on whether anger can be a part of it.
   difficulty: 2
+- key: made-for-each-other-distinguish-1
+  concept: made-for-each-other
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A teammate has made a serious mistake and is defensive about it. Which reply is cooperation as Marcus
+    means it, and not just keeping the peace?
+  options:
+  - text: Tell them calmly and help put it right
+    correct: true
+  - text: Agree that all is well, to avoid a quarrel
+    note: Keeping quiet keeps the peace but does nothing for the shared work.
+  - text: Fix it in secret and never speak to them
+    note: Avoiding them is a way of turning away.
+  - text: Help only teammates who take advice well
+    note: Marcus expects difficult people and still means to work with them.
+  reference_answer: Parts of one body work together, and that includes honest correction.
+  difficulty: 3
+- key: made-for-each-other-transfer-1
+  concept: made-for-each-other
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A classmate in your study group mocked your question. One line of this reasoning goes against Marcus.
+    Fix it.
+  lines:
+  - A classmate mocked my question.
+  - We are made to work together.
+  - So I will leave the group for good.
+  - I can say that the remark did not help.
+  wrong: 2
+  fix: So I will go on working with them.
+  decoys:
+  - So I will mock their next question.
+  - So I must act as if I enjoyed it.
+  replies:
+  - piece: So I will mock their next question.
+    note: That is one hand striking the other.
+  - piece: So I must act as if I enjoyed it.
+    note: Cooperation does not ask you to say what is false.
+  reference_answer: Leaving for good is turning away. Staying still allows an honest word.
+  difficulty: 3
+- key: answering-anger-distinguish-1
+  concept: answering-anger
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A colleague got a figure wrong in your shared report. Sort the reactions.
+  groups:
+    Calm correction:
+    - 'Say in private: "Let us fix this figure"'
+    Bottled anger:
+    - Smile, say nothing and stew all week
+    Revenge:
+    - Mock the mistake in front of everyone
+    - Hide the next error to embarrass them
+  replies:
+  - piece: 'Say in private: "Let us fix this figure"'
+    note: Gentle, private and aimed at putting it right.
+  - piece: Smile, say nothing and stew all week
+    note: Silence is not calm. The anger is still there and still hurts you.
+  - piece: Mock the mistake in front of everyone
+    note: Shaming someone is a way of striking back.
+  - piece: Hide the next error to embarrass them
+    note: This answers a wrong with a wrong.
+  reference_answer: Not being angry does not mean keeping silent. Marcus advises gentle correction in private.
+  difficulty: 3
+- key: answering-anger-transfer-1
+  concept: answering-anger
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A driver cuts in front of you and you are furious. Apply three of Marcus's reasons for calm.
+  text: The driver may wrongly take haste to be something {{good}}. I do not know {{why}} they did it. And my anger
+    is likely to hurt {{me}} more than their act did.
+  decoys:
+  - evil
+  - where
+  - them
+  replies:
+  - piece: evil
+    note: On this view people do wrong because they mistake something for good.
+  - piece: where
+    note: The reason on the list concerns their motive, not the place.
+  - piece: them
+    note: The driver has not even noticed your anger.
+  reference_answer: Ignorance, unknown motives and the cost of anger to the angry person all apply.
+  difficulty: 3
 ---
 
 ## Like the rows of teeth {#made-for-each-other}

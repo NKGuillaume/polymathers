@@ -213,6 +213,90 @@ exercises:
   - Compare the path that the rules take with the person's path
   reference_answer: The rules are a theory. The comparison shows how much of the path it explains.
   difficulty: 2
+- key: think-aloud-protocols-distinguish-1
+  concept: think-aloud-protocols
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two studies give people the same puzzle with different instructions. Complete what to expect.
+  text: |-
+    Study A: say what comes into your mind.
+    This is {{plain thinking aloud}}.
+    People often become {{slower}}.
+
+    Study B: explain why you take each step.
+    This tends to {{change the results}}.
+  decoys:
+  - faster
+  - an interview afterwards
+  - leave the work as it was
+  replies:
+  - piece: faster
+    note: Talking takes time, so it does not speed people up.
+  - piece: an interview afterwards
+    note: Both instructions apply while the person is working.
+  - piece: leave the work as it was
+    note: Asking for reasons did change the results.
+  reference_answer: Plain thinking aloud mostly costs time. Asking for explanations changes how people work.
+  difficulty: 3
+- key: think-aloud-protocols-transfer-1
+  concept: think-aloud-protocols
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A skilled proofreader thinks aloud while checking a page, and spots most errors at a glance. What is the
+    record most likely to miss?
+  options:
+  - text: How each error was recognised
+    correct: true
+  - text: Which errors were found
+    note: These are the answers, and experts do name them.
+  - text: The order in which errors were found
+    note: The record runs in time, so the order is there.
+  reference_answer: Recognition is too quick to pass through words. Experts name the answer, not the way to it.
+  difficulty: 3
+- key: problem-behaviour-graphs-distinguish-1
+  concept: problem-behaviour-graphs
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Lena looked for a way out of a building, and you draw her problem behaviour graph. What belongs in her
+    graph, and what is only part of the larger space of possible paths?
+  groups:
+    In Lena's graph:
+    - A dead end that she walked into
+    - Her return to a crossing
+    Only in the space:
+    - A door that she never tried
+    - A short cut that she never noticed
+  replies:
+  - piece: A dead end that she walked into
+    note: She was there, so it gets a box.
+  - piece: Her return to a crossing
+    note: A return starts a new line in her graph.
+  - piece: A door that she never tried
+    note: It could have been reached, but she did not.
+  - piece: A short cut that she never noticed
+    note: No step of hers went that way.
+  reference_answer: The graph records what one person did. The space also holds what could have been done.
+  difficulty: 3
+- key: problem-behaviour-graphs-transfer-1
+  concept: problem-behaviour-graphs
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'Draw the graph for this record: "I try gear A: it jams. Back to the start. I try gear B: it turns. I
+    add a belt: it slips. Back to where B turns. I add a chain: it works." How many new lines do you start below
+    the first one?'
+  answer: 2
+  tolerance: 0
+  unit: lines
+  reference_answer: 'A new line starts at each return: once to the start and once to the state where B turns.'
+  difficulty: 3
 ---
 
 ## Just keep talking {#think-aloud-protocols}
