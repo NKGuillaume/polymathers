@@ -1,6 +1,6 @@
 ---
 slug: what-you-did-and-what-changed
-title: What you did and what changed
+title: What you did, what changed
 objectives:
 - Tell your own steps in order, and say why you took them
 - End a story with a change that somebody else could check
