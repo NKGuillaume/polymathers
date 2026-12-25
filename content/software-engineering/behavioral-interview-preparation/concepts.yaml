@@ -19,3 +19,15 @@
   definition: Telling a single event that you could put a date on, instead of what you usually do.
   prereqs:
   - behavioral-questions
+- slug: just-enough-situation
+  name: Just enough situation
+  definition: 'The opening of a story: when, where and what was wrong, in two or three sentences, and nothing that
+    the story works without.'
+  prereqs:
+  - star-method
+- slug: your-own-task
+  name: Your own task
+  definition: The one thing that you were responsible for in the story, said with "I" and with its limit, such as
+    a date.
+  prereqs:
+  - star-method

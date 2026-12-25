@@ -36,3 +36,19 @@ one-real-moment:
   columns:
   - {t: A habit, lines: ['"I usually help people."', no date, nobody there, no first step]}
   - {t: One moment, mark: true, lines: ['"I helped Ana start a program."', one evening in March, Ana and I, we read the error]}
+just-enough-situation:
+  kind: compare
+  alt: 'Two columns with the opening of the same story. Too much: started in 2009, met in the old library, had three websites, the newest is blue, and no problem yet. Just enough, highlighted: last spring, our film club, the sign-up form did not work, one week to go.'
+  caption: The same film club, twice. After four details on the left there is still no problem.
+  columns:
+  - {t: Too much, lines: [club began in 2009, met in the old library, had three websites, the newest is blue, no problem yet]}
+  - {t: Just enough, mark: true, lines: [last spring, our film club, sign-up form broken, one week to go]}
+your-own-task:
+  kind: flow
+  alt: 'Three steps from top to bottom. The group''s goal: a new website by the launch. Your own task, highlighted: I had to make the sign-up form work by Friday. Your actions: what you then did.'
+  caption: From what the group wanted to what was yours to do. The middle box is easy to forget.
+  steps:
+  - {t: "The group's goal", n: We wanted a new website.}
+  - {t: Your own task, n: I had to make the sign-up form work by Friday., mark: true}
+  - {t: Your actions, n: 'I did this, then that.'}
+  links: [what was your part?, what did you do?]
