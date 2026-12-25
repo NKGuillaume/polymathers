@@ -40,7 +40,7 @@ test("M1 path: sign in, start a pathway, open lesson 1, read more, finish the re
 
     await learn().from("concept_state").update({ due: new Date(Date.now() - 60_000).toISOString() }).eq("user_id", fay).throwOnError();
     await page.goto("/today");
-    await page.getByRole("link", { name: /^Review 2/ }).click();
+    await page.getByRole("link", { name: /^Review 1 idea/ }).click();
     await page.setViewportSize(PHONE);
     await page.getByRole("button", { name: "Start review" }).click();
     const checkButton = page.getByRole("button", { name: "Check", exact: true });
