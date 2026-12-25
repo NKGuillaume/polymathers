@@ -88,3 +88,19 @@ edge-case-list:
   - [At the very end, abbb, '3']
   marks:
   - [4, 1]
+slow-but-right:
+  kind: cells
+  alt: 'Each board is added to every earlier board, 10 sums in all. Board 4 with 3 makes 7. Board 10 makes 13 and 14. Board 11 makes 14, 15 and 21. Board 7 makes 10, 11, 17 and 18. The four multiples of 7 are highlighted: 7, 14, 14 and 21.'
+  caption: 'Each row adds one board to all boards before it: 3, 4, 10, 11. Ten sums, and four are multiples of 7.'
+  rows:
+  - {label: Board 4, cells: ['7'], index: ['+ 3'], marks: [0]}
+  - {label: Board 10, cells: ['13', '14'], index: ['+ 3', '+ 4'], marks: [1]}
+  - {label: Board 11, cells: ['14', '15', '21'], index: ['+ 3', '+ 4', '+ 10'], marks: [0, 2]}
+  - {label: Board 7, cells: ['10', '11', '17', '18'], index: ['+ 3', '+ 4', '+ 10', '+ 11']}
+repeated-question:
+  kind: compare
+  alt: 'Two versions for 1,000 boards. Slow version: take a board, read all earlier boards again, count the ones that fit, 499,500 looks in all. Swapped version, highlighted: take a board, look up the remainder it needs, then store its own remainder, 1,000 looks in all.'
+  caption: The search through all earlier boards becomes one look at a note.
+  columns:
+  - {t: Slow, lines: [Take a board, Read all earlier boards again, Count the ones that fit, '499,500 looks']}
+  - {t: Swapped, lines: [Take a board, Look up the remainder it needs, Store its own remainder, '1,000 looks'], mark: true}

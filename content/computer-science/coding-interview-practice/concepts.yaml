@@ -39,3 +39,16 @@
   definition: A short list of inputs at the limit of what the contract allows, tried on every task.
   prereqs:
   - telling-example
+- slug: slow-but-right
+  name: Slow but right
+  definition: A first answer that tries everything the task allows, so that you can trust it and compare a faster
+    one with it.
+  prereqs:
+  - limits-as-clues
+  - telling-example
+- slug: repeated-question
+  name: The repeated question
+  definition: A question that slow code answers from scratch again and again. Store its answer, and look it up.
+  prereqs:
+  - slow-but-right
+  - dictionaries

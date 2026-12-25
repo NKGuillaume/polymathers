@@ -25,6 +25,17 @@ def word(rng, shortest):
     return ("".join(rng.choice("ab") for _ in range(rng.randint(shortest, 8))),)
 
 
+def whole_pairs(boards):
+    return sum((one + other) % 7 == 0 for one, other in combinations(boards, 2))
+
+
+def some_boards(rng):
+    return ([rng.randint(1, 25) for _ in range(rng.randint(0, 7))],)
+
+
+BOARD_TESTS = [([3, 4, 10, 11, 7],), ([],), ([7],), ([3, 4],), ([3, 4, 7],), ([3, 10, 4],), ([7, 14, 21],), ([5, 9, 14, 7],), ([1, 2, 3],)]
+
+
 PROOF = {
     "input-output-contract-solve-3": {
         "call": "second_best",
@@ -65,5 +76,29 @@ PROOF = {
         "random": lambda rng: word(rng, 1),
         "says": [(("abbb",), "2")],
         "claims": [(("aba",), "2"), (("aab",), "1")],
+    },
+    "slow-but-right-do-2": {
+        "call": "whole_pairs",
+        "brute": whole_pairs,
+        "tests": BOARD_TESTS,
+        "random": some_boards,
+        "says": [(([3, 4],), "2")],
+        "claims": [(([7],), "1"), (([3, 4],), "0")],
+    },
+    "repeated-question-do-2": {
+        "call": "whole_pairs",
+        "brute": whole_pairs,
+        "tests": BOARD_TESTS,
+        "random": some_boards,
+        "says": [(([3, 4, 10, 11, 7],), "4")],
+        "claims": [(([3, 4, 10, 11, 7],), "2", 5), (([3, 4, 10, 11, 7],), "5")],
+    },
+    "repeated-question-solve-4": {
+        "call": "whole_pairs",
+        "brute": whole_pairs,
+        "tests": BOARD_TESTS,
+        "random": some_boards,
+        "says": [(([3, 4],), "0")],
+        "claims": [(([3, 4, 7],), "0"), (([3, 10, 4],), "1")],
     },
 }
