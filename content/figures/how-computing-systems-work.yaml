@@ -1541,3 +1541,75 @@ limit-of-a-speed-up:
       - t: Whole page
         v: 200
         mark: true
+packets-and-routes:
+  kind: graph
+  height: 104
+  alt: A phone in Rome sends the packets 1, 2 and 3 to a phone in Sydney. The packets 1 and 3 go by the routers
+    A, B and D. Packet 2 goes by the routers A, C and D.
+  caption: Each router chooses only the next step. Here, packet 2 takes another way. In Sydney, the numbers put
+    the packets in order.
+  nodes:
+  - id: p
+    x: 50
+    y: 8
+    t: Rome
+  - id: a
+    x: 50
+    y: 32
+    t: A
+    shape: circle
+  - id: b
+    x: 20
+    y: 52
+    t: B
+    shape: circle
+  - id: c
+    x: 80
+    y: 52
+    t: C
+    shape: circle
+    mark: true
+  - id: d
+    x: 50
+    y: 72
+    t: D
+    shape: circle
+  - id: s
+    x: 50
+    y: 96
+    t: Sydney
+  edges:
+  - a: p
+    b: a
+    t: 1, 2, 3
+  - a: a
+    b: b
+    t: 1, 3
+  - a: a
+    b: c
+    t: '2'
+  - a: b
+    b: d
+    t: 1, 3
+  - a: c
+    b: d
+    t: '2'
+  - a: d
+    b: s
+    t: 1, 2, 3
+network-layers:
+  kind: layers
+  alt: 'A packet from the outside to the inside. Wi-Fi: the next machine. IP: the address of the receiver. TCP:
+    the number of the packet. Innermost, the request of the browser: send me /news.'
+  caption: One packet, from the outermost wrapping at the top to the message at the bottom. Each layer reads only
+    its own line.
+  layers:
+  - t: Wi-Fi
+    n: the next machine
+  - t: IP
+    n: the address of the receiver
+  - t: TCP
+    n: the number of the packet
+  - t: Request
+    n: send me /news
+    mark: true

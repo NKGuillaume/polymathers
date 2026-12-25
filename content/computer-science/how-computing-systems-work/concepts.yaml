@@ -127,3 +127,20 @@
   - steps-behind-a-line
   related:
   - finding-the-bottleneck
+- slug: packets-and-routes
+  name: Packets and routes
+  definition: A message is cut into numbered packets, and each is passed on from machine to machine.
+  prereqs:
+  - codes-from-bits
+  - steps-behind-a-line
+  related:
+  - tcp-and-udp
+  - domain-name-system
+- slug: network-layers
+  name: Layers of a network
+  definition: Each layer puts the message into its own wrapping and does not look inside. So one layer can be replaced
+    without the others.
+  prereqs:
+  - packets-and-routes
+  related:
+  - layers-of-abstraction
