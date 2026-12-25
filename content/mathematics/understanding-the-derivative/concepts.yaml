@@ -1,0 +1,99 @@
+- slug: average-velocity
+  name: Average velocity
+  definition: For an object moving in a straight line with position $s(t)$, the average velocity on $[a, b]$ is
+    $\frac{s(b) - s(a)}{b - a}$, in units of position per unit of time. It is the slope of the line through $(a,
+    s(a))$ and $(b, s(b))$.
+  prereqs: []
+- slug: instantaneous-velocity
+  name: Instantaneous velocity
+  definition: The value that average velocities approach as the time interval containing t = a shrinks; formally
+    $\lim_{h \to 0} \frac{s(a + h) - s(a)}{h}$.
+  prereqs:
+  - average-velocity
+- slug: limit
+  name: Limit of a function
+  definition: $\lim_{x \to a} f(x) = L$ means we can make $f(x)$ as close to $L$ as we like by taking $x$ sufficiently
+    close (but not equal) to $a$. The value $f(a)$ itself does not matter.
+  prereqs: []
+- slug: average-rate-of-change
+  name: Average rate of change
+  definition: '$\frac{f(b) - f(a)}{b - a}$, in units of $f$ per unit of $x$: the slope of the secant line through
+    $(a, f(a))$ and $(b, f(b))$.'
+  prereqs:
+  - average-velocity
+- slug: derivative-at-a-point
+  name: Derivative at a point
+  definition: '$f''(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$, when the limit exists: the instantaneous rate
+    of change of $f$ at $x = a$ and the slope of the tangent line to $y = f(x)$ at $(a, f(a))$.'
+  prereqs:
+  - average-rate-of-change
+  - limit
+- slug: derivative-function
+  name: Derivative function
+  definition: The function $f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$. Heights on the graph of $f'$ are
+    slopes on the graph of $f$.
+  prereqs:
+  - derivative-at-a-point
+- slug: derivative-units
+  name: Units and meaning of the derivative
+  definition: The derivative has units of output per unit of input. $f'(a)$ estimates how much $f$ changes when
+    the input increases by one unit from $a$.
+  prereqs:
+  - derivative-at-a-point
+- slug: central-difference
+  name: Central difference
+  definition: 'The estimate $f''(a) \approx \frac{f(a + h) - f(a - h)}{2h}$: the average of the forward and backward
+    differences, and the slope of the secant line through $(a - h, f(a - h))$ and $(a + h, f(a + h))$.'
+  prereqs:
+  - average-rate-of-change
+  - derivative-at-a-point
+- slug: increasing-decreasing
+  name: Increasing and decreasing functions
+  definition: $f$ is increasing on $(a, b)$ if $x_1 < x_2$ implies $f(x_1) < f(x_2)$, and decreasing if it implies
+    $f(x_1) > f(x_2)$. If $f' > 0$ on an interval, $f$ is increasing there; if $f' < 0$, $f$ is decreasing.
+  prereqs:
+  - derivative-function
+- slug: second-derivative
+  name: Second derivative
+  definition: '$f''''$ is the derivative of $f''$: the rate of change of the rate of change of $f$, in units of
+    $f$ per unit of $x$ per unit of $x$.'
+  prereqs:
+  - derivative-function
+- slug: concavity
+  name: Concavity
+  definition: $f$ is concave up on an interval where $f'$ is increasing ($f'' > 0$) and concave down where $f'$
+    is decreasing ($f'' < 0$). Tangent lines lie below a concave-up graph and above a concave-down graph.
+  prereqs:
+  - second-derivative
+  - increasing-decreasing
+- slug: one-sided-limits
+  name: One-sided limits
+  definition: The left-hand limit ($x \to a^-$) and right-hand limit ($x \to a^+$) of $f$. The limit at $a$ exists
+    exactly when both one-sided limits exist and are equal.
+  prereqs:
+  - limit
+- slug: continuity
+  name: Continuity at a point
+  definition: $f$ is continuous at $x = a$ when $f$ has a limit as $x \to a$, $f(a)$ is defined, and $\lim_{x \to
+    a} f(x) = f(a)$.
+  prereqs:
+  - one-sided-limits
+- slug: differentiability
+  name: Differentiability at a point
+  definition: '$f$ is differentiable at $x = a$ when $f''(a)$ exists. Differentiable implies continuous, but not
+    conversely: a function is not differentiable at a corner or cusp. A differentiable function is locally linear.'
+  prereqs:
+  - continuity
+  - derivative-at-a-point
+- slug: tangent-line
+  name: Tangent line
+  definition: 'The line through $(a, f(a))$ with slope $f''(a)$: $y = f''(a)(x - a) + f(a)$.'
+  prereqs:
+  - derivative-at-a-point
+- slug: local-linearization
+  name: Local linearization
+  definition: '$L(x) = f(a) + f''(a)(x - a)$, the tangent line used as a function: $f(x) \approx L(x)$ for $x$ near
+    $a$. Concavity tells whether $L$ over- or under-estimates $f$.'
+  prereqs:
+  - tangent-line
+  - concavity

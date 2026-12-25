@@ -1,0 +1,66 @@
+- slug: software-complexity
+  name: Complexity in software
+  definition: Anything in the structure of a system that makes it hard to understand or to change.
+  prereqs: []
+- slug: strategic-programming
+  name: Strategic programming
+  definition: Spending a little time on good design all along, instead of taking the quickest way to working code
+    each time.
+  prereqs:
+  - software-complexity
+- slug: deep-modules
+  name: Deep modules
+  definition: A deep module does a lot behind a simple interface. A shallow one costs almost as much to learn as it
+    saves.
+  prereqs:
+  - software-complexity
+- slug: information-hiding
+  name: Information hiding
+  definition: Each module keeps a design decision to itself, so that the decision can change without others noticing.
+  prereqs:
+  - deep-modules
+- slug: general-purpose-interfaces
+  name: Somewhat general interfaces
+  definition: An interface shaped by the kind of task and not by one caller. It is often simpler than one made for
+    a special case.
+  prereqs:
+  - deep-modules
+- slug: layers-of-abstraction
+  name: Different layer, different abstraction
+  definition: Each layer should offer another way of thinking than the ones next to it. A layer that only passes calls
+    on adds cost.
+  prereqs:
+  - information-hiding
+- slug: pulling-complexity-down
+  name: Pulling complexity down
+  definition: It is better for a module to be hard to write than hard to use, as it is written once and used many
+    times.
+  prereqs:
+  - deep-modules
+  - layers-of-abstraction
+- slug: defining-errors-away
+  name: Defining errors away
+  definition: Choosing what an operation means so that a case is no longer an error at all.
+  prereqs:
+  - pulling-complexity-down
+- slug: useful-comments
+  name: Useful comments
+  definition: 'Comments that say what the code cannot: why, what is promised, and what is not obvious.'
+  prereqs:
+  - information-hiding
+- slug: precise-names
+  name: Precise names
+  definition: A good name creates a clear picture of the thing, and is used for that thing only.
+  prereqs:
+  - useful-comments
+- slug: design-it-twice
+  name: Designing it twice
+  definition: Sketching at least two really different designs before choosing one.
+  prereqs:
+  - strategic-programming
+- slug: obvious-code
+  name: Consistency and obvious code
+  definition: Code is obvious if a reader's first quick guess about it is right.
+  prereqs:
+  - precise-names
+  - software-complexity

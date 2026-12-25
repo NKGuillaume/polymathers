@@ -1,0 +1,98 @@
+- slug: vector-arithmetic
+  name: Adding and scaling vectors
+  definition: A vector is a list of numbers, often drawn as an arrow. Vectors are added place by place, and scaled
+    by multiplying every number.
+  prereqs: []
+- slug: vector-span
+  name: Linear combinations and span
+  definition: A linear combination scales some vectors and adds them. The span is everything that can be reached
+    in this way.
+  prereqs:
+  - vector-arithmetic
+  - simultaneous-equations
+- slug: dot-product
+  name: The dot product
+  definition: 'Multiply matching numbers and add: $v \cdot w = v_1 w_1 + v_2 w_2 + \dots$. It gives lengths and
+    angles.'
+  prereqs:
+  - vector-arithmetic
+- slug: matrix-transformations
+  name: Matrices as movements
+  definition: A matrix is a function on vectors that keeps the grid straight and the origin fixed. Its columns say
+    where the basic arrows land.
+  prereqs:
+  - vector-span
+  - dot-product
+- slug: matrix-multiplication
+  name: Matrix multiplication
+  definition: The product $AB$ is one matrix that does $B$ first and then $A$.
+  prereqs:
+  - matrix-transformations
+- slug: matrix-determinant
+  name: The determinant
+  definition: The number by which a square matrix multiplies areas or volumes. A minus sign means that space is
+    flipped.
+  prereqs:
+  - matrix-multiplication
+- slug: row-reduction
+  name: Row reduction
+  definition: Solving a system by safe steps on the rows of its table of numbers, until the answer can be read off.
+  prereqs:
+  - simultaneous-equations
+- slug: solution-sets
+  name: Solution sets
+  definition: A linear system has no solution, exactly one, or infinitely many. The reduced rows show which.
+  prereqs:
+  - row-reduction
+  - vector-span
+- slug: linear-independence
+  name: Linear independence
+  definition: Vectors are independent if none of them can be built from the others.
+  prereqs:
+  - vector-span
+  - solution-sets
+- slug: basis-and-dimension
+  name: Basis and dimension
+  definition: A basis is an independent set that reaches the whole space. The dimension is the number of vectors
+    in it.
+  prereqs:
+  - linear-independence
+- slug: inverse-matrices
+  name: Inverse matrices
+  definition: The inverse $A^{-1}$ undoes $A$. It exists exactly when $A$ is square and its determinant is not zero.
+  prereqs:
+  - matrix-determinant
+- slug: rank-and-null-space
+  name: Column space, rank and null space
+  definition: The column space holds all outputs of a matrix, and the null space all inputs that it sends to zero.
+    The rank is the dimension of the column space.
+  prereqs:
+  - basis-and-dimension
+  - matrix-transformations
+- slug: orthogonal-projection
+  name: Orthogonal projection
+  definition: The point of a line or plane that is closest to a given vector. What is left over stands at a right
+    angle.
+  prereqs:
+  - dot-product
+  - vector-span
+- slug: least-squares-fit
+  name: Least squares
+  definition: 'The best answer to a system without a solution: the one that makes the sum of the squared misses
+    smallest.'
+  prereqs:
+  - orthogonal-projection
+  - rank-and-null-space
+- slug: eigenvectors-and-eigenvalues
+  name: Eigenvectors and eigenvalues
+  definition: 'An eigenvector is only scaled by a matrix: $Av = \lambda v$ with $v \ne 0$. The factor $\lambda$
+    is its eigenvalue.'
+  prereqs:
+  - matrix-determinant
+  - rank-and-null-space
+- slug: repeated-matrix-steps
+  name: Repeating a matrix step
+  definition: Written in eigenvectors, a step repeated $k$ times just multiplies each part by $\lambda^k$.
+  prereqs:
+  - eigenvectors-and-eigenvalues
+  - basis-and-dimension
