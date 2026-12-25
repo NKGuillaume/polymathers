@@ -2515,3 +2515,70 @@ order-of-operations:
   - a: g
     b: j
     plain: true
+fraction-arithmetic:
+  kind: cells
+  alt: Three rows with six equal pieces each. In the row for one half, three pieces are highlighted. In the row
+    for one third, two are highlighted. In the row for both together, five are highlighted.
+  caption: 'Once all pieces are sixths, you can count them: $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.'
+  rows:
+  - label: One half
+    cells: [1/6, 1/6, 1/6, 1/6, 1/6, 1/6]
+    marks: [0, 1, 2]
+    note: 3 sixths
+  - label: One third
+    cells: [1/6, 1/6, 1/6, 1/6, 1/6, 1/6]
+    marks: [0, 1]
+    note: 2 sixths
+  - label: Together
+    cells: [1/6, 1/6, 1/6, 1/6, 1/6, 1/6]
+    marks: [0, 1, 2, 3, 4]
+    note: 5 sixths
+percent-and-ratio:
+  kind: plot
+  alt: Two battery bars from 0 to 100. The first is filled up to 20. The second is filled up to 25, and its last
+    part from 20 to 25 is highlighted.
+  caption: 'The highlighted piece is 5 points of the full battery. Of the 20 before, it is a quarter: 25 percent.'
+  x: [-4, 104]
+  y: [-1.6, 7.6]
+  axes: false
+  marks:
+  - line:
+    - [0, 4]
+    - [100, 4]
+    - [100, 5.6]
+    - [0, 5.6]
+    - [0, 4]
+  - area:
+    - [0, 4]
+    - [20, 4]
+    - [20, 5.6]
+    - [0, 5.6]
+  - text: 'before: 20 of 100'
+    at: [60, 4.8]
+  - line:
+    - [0, 0.6]
+    - [100, 0.6]
+    - [100, 2.2]
+    - [0, 2.2]
+    - [0, 0.6]
+  - area:
+    - [0, 0.6]
+    - [20, 0.6]
+    - [20, 2.2]
+    - [0, 2.2]
+  - area:
+    - [20, 0.6]
+    - [25, 0.6]
+    - [25, 2.2]
+    - [20, 2.2]
+    mark: true
+  - text: 'after: 25 of 100'
+    at: [60, 1.4]
+  - text: '0'
+    at: [0, -0.6]
+  - text: '20'
+    at: [18, -0.6]
+  - text: '25'
+    at: [28, -0.6]
+  - text: '100'
+    at: [100, -0.6]

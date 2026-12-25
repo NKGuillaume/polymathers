@@ -111,6 +111,7 @@
   definition: Three ratios of two sides in a right triangle. Each depends only on the angle, and not on the size
     of the triangle.
   prereqs:
+  - percent-and-ratio
   - distance-in-the-plane
   - function-notation
 - slug: unit-circle
@@ -147,3 +148,15 @@
   - signed-arithmetic
   related:
   - algebraic-expressions
+- slug: fraction-arithmetic
+  name: Calculating with fractions
+  definition: Adding, multiplying and dividing fractions. To add them, the pieces must have the same size first.
+  prereqs:
+  - order-of-operations
+- slug: percent-and-ratio
+  name: Ratios and percentages
+  definition: A percentage is a share out of 100 of some whole. A ratio compares two amounts by dividing them.
+  prereqs:
+  - fraction-arithmetic
+  related:
+  - exponential-growth
