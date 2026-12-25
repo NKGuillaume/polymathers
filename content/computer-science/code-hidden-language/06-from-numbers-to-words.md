@@ -228,6 +228,102 @@ exercises:
   - 1  JUMPZ 2
   reference_answer: The two middle steps have to be skipped when x is not 0.
   difficulty: 2
+- key: machine-code-and-assembly-distinguish-1
+  concept: machine-code-and-assembly
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: In our machine, LOAD is 0001, ADD is 0010 and STORE is 0011. Take the instruction 0011 0010 apart.
+  text: |-
+    The opcode means {{STORE}}.
+    The operand is cell {{2}}.
+    In hexadecimal the whole instruction is {{32}}.
+  decoys:
+  - ADD
+  - "3"
+  - "50"
+  replies:
+  - piece: "3"
+    note: 3 is the opcode, 0011. The operand is the last four bits.
+  - piece: "50"
+    note: 50 is the value in decimal. In hexadecimal each half is one digit.
+  - piece: ADD
+    note: ADD is 0010. Here that is the second half, which is the operand.
+  reference_answer: The first four bits say what to do, the last four with which cell.
+  difficulty: 3
+- key: machine-code-and-assembly-transfer-1
+  concept: machine-code-and-assembly
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: "A toy robot has 8-bit instructions: 3 bits for the opcode, then 5 for the operand. What are its limits?"
+  text: |-
+    Kinds of instruction, at most: {{8}}
+    Cells it can name: {{32}}
+  decoys:
+  - "3"
+  - "5"
+  - "256"
+  replies:
+  - piece: "3"
+    note: 3 is the number of opcode bits. They give $2^3$ patterns.
+  - piece: "5"
+    note: 5 is the number of operand bits. They give $2^5$ patterns.
+  - piece: "256"
+    note: 256 counts all 8 bits together, but they are split between two parts.
+  reference_answer: $2^3 = 8$ opcodes and $2^5 = 32$ cells.
+  difficulty: 3
+- key: systems-and-languages-distinguish-1
+  concept: systems-and-languages
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Who does each job?
+  groups:
+    Compiler:
+    - Translates the source before it runs
+    Interpreter:
+    - Reads source code and carries it out
+    Operating system:
+    - Shares the screen between programs
+    - Answers a system call to open a file
+  replies:
+  - piece: Translates the source before it runs
+    note: Its result is a program in other instructions, to be run later.
+  - piece: Reads source code and carries it out
+    note: It is itself the program that does what your code says.
+  - piece: Shares the screen between programs
+    note: This goes on while programs run, whatever language they were written in.
+  - piece: Answers a system call to open a file
+    note: The kernel serves running programs.
+  reference_answer: A compiler translates, an interpreter carries out source code, and the operating system serves running programs.
+  difficulty: 3
+- key: systems-and-languages-transfer-1
+  concept: systems-and-languages
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A camera app takes a photo. Put the events in order. Two are not needed.
+  items:
+  - The app asks for a photo with a system call
+  - The kernel checks that the app may do this
+  - The kernel has the camera take a picture
+  - The picture is handed to the app
+  - The app adds a frame to the picture
+  decoys:
+  - The app drives the camera chip itself
+  - The compiler checks that the app may do this
+  replies:
+  - piece: The app drives the camera chip itself
+    note: An ordinary program asks the operating system, which knows the hardware.
+  - piece: The compiler checks that the app may do this
+    note: The compiler did its work before the app ran.
+  reference_answer: The app asks, the kernel decides and acts, and then the app works on the result.
+  difficulty: 3
 ---
 
 ## Names instead of numbers {#machine-code-and-assembly}

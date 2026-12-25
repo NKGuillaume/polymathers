@@ -222,6 +222,89 @@ exercises:
   - 'p { color: inherit; }'
   reference_answer: The element has a class, so the selector needs a dot. The class then beats the rule for `p`.
   difficulty: 3
+- key: html-structure-distinguish-1
+  concept: html-structure
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A cafe builds its page. Link or button?
+  groups:
+    "Link: `a`":
+    - Opens the page with the menu
+    - Jumps to "Contact" lower down
+    "Action: `button`":
+    - Adds a coffee to the basket
+    - Closes a pop-up
+  replies:
+  - piece: Opens the page with the menu
+    note: It leads to another address.
+  - piece: Jumps to "Contact" lower down
+    note: It leads to a place, given by a fragment in `href`.
+  - piece: Adds a coffee to the basket
+    note: It does something and leads nowhere.
+  - piece: Closes a pop-up
+    note: It does something on this page. There is no address to go to.
+  reference_answer: A link takes you somewhere. A button does something.
+  difficulty: 3
+- key: html-structure-transfer-1
+  concept: html-structure
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A park's page has a list of maps. Build one list item that holds a link to `/north`, with a picture inside
+    the link that a screen reader can describe. One line is not needed.
+  code: true
+  items:
+  - <li>
+  - <a href="/north">
+  - <img src="north.png" alt="Map of the north trail">
+  - </a>
+  - </li>
+  decoys:
+  - <img src="north.png">
+  replies:
+  - piece: <img src="north.png">
+    note: With no `alt` text, a screen reader cannot say where this picture link leads.
+  reference_answer: The item holds the link, and the link holds the picture. Close them in the reverse order.
+  difficulty: 3
+- key: css-rules-distinguish-1
+  concept: css-rules
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Each button on a page has a blue background. Which property does each wish need?
+  text: |-
+    More blue on all four sides of the text: {{padding}}
+    More empty space between two buttons: {{margin}}
+    A line around the edge of each button: {{border}}
+  decoys:
+  - width
+  - color
+  replies:
+  - piece: width
+    note: "`width` only changes how wide the content is. It adds no room above or below the text."
+  - piece: color
+    note: "`color` sets the colour of the text."
+  reference_answer: "From inside to outside: content, `padding`, `border`, `margin`. The background reaches under the
+    padding, not the margin."
+  difficulty: 3
+- key: css-rules-transfer-1
+  concept: css-rules
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: "A bus company shows three ticket cards side by side. Each has `width: 100px`, 8 px of padding and a 2 px
+    border on each side, no margin, and the default `box-sizing`. How many pixels wide are the three together, with
+    no gaps?"
+  answer: 360
+  tolerance: 0
+  unit: px
+  reference_answer: Each card is $100 + 2 \times 8 + 2 \times 2 = 120$ px, and three make 360 px.
+  difficulty: 3
 ---
 
 ## Labels on the boxes {#html-structure}

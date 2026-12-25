@@ -210,6 +210,98 @@ exercises:
   - harm
   reference_answer: A dispatcher also calls other methods, but it decides which one. That is work.
   difficulty: 2
+- key: general-purpose-interfaces-distinguish-1
+  concept: general-purpose-interfaces
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A playlist screen has two buttons, to move a song up or down. Nothing else is planned. Sort the proposed
+    methods.
+  groups:
+    General, for today:
+    - '`move(song, position)`'
+    - '`position_of(song)`'
+    Made for one caller:
+    - '`on_up_arrow(song)`'
+    - '`move_down_button(song)`'
+    Feature nobody needs:
+    - '`shuffle(seed)`'
+    - '`export_as_pdf()`'
+  replies:
+  - piece: '`move(song, position)`'
+    note: Both buttons can be built from it, and it knows nothing about buttons.
+  - piece: '`position_of(song)`'
+    note: A plain question that both buttons need, with no screen in it.
+  - piece: '`on_up_arrow(song)`'
+    note: The playlist now knows about an arrow on a screen.
+  - piece: '`move_down_button(song)`'
+    note: Named after a button, so no other caller can sensibly use it.
+  - piece: '`shuffle(seed)`'
+    note: A new feature. A general shape does not mean extra features.
+  - piece: '`export_as_pdf()`'
+    note: Nothing planned asks for it.
+  reference_answer: Make the shape general, and keep the features to what is needed now.
+  difficulty: 3
+- key: general-purpose-interfaces-transfer-1
+  concept: general-purpose-interfaces
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: 'A library system needs two things: the desk lists loans due today, and a mail job lists loans due in
+    three days. Nothing else is planned. Which interface fits best?'
+  options:
+  - text: '`loans_due(date)`'
+    correct: true
+  - text: '`due_for_desk()` and `due_for_mail()`'
+    note: One method for each caller, and a third caller would need a third.
+  - text: '`search(table, filter, sort, join)`'
+    note: Far more than is needed, and each caller has to build the query.
+  reference_answer: One operation covers both needs, and each caller picks the date.
+  difficulty: 3
+- key: layers-of-abstraction-distinguish-1
+  concept: layers-of-abstraction
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each line is the body of a `get(key)` method in an upper layer. Does the layer add something?
+  groups:
+    Only passes through:
+    - '`return store.get(key)`'
+    - '`value = db.get(key); return value`'
+    Adds something:
+    - '`return shards[key % 4].get(key)`'
+    - '`return json.loads(store.get(key))`'
+  replies:
+  - piece: '`return store.get(key)`'
+    note: The same call with the same result.
+  - piece: '`value = db.get(key); return value`'
+    note: An extra variable changes nothing about what the caller sees.
+  - piece: '`return shards[key % 4].get(key)`'
+    note: It chooses which store to ask. A dispatcher does real work.
+  - piece: '`return json.loads(store.get(key))`'
+    note: 'Text goes in below and a value comes out above: a different abstraction.'
+  reference_answer: Looking alike is not the test. Ask whether the layer decides or translates anything.
+  difficulty: 3
+- key: layers-of-abstraction-transfer-1
+  concept: layers-of-abstraction
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A drawing program has a `Canvas` with `draw_line(a, b)` and `draw_text(p, s)`. Which new class earns its
+    place?
+  options:
+  - text: '`Chart`, with `show(sales)`'
+    correct: true
+  - text: '`Painter`, with the same two methods'
+    note: It would pass every call on and add nothing.
+  - text: '`Pen`, where `line` calls `draw_line`'
+    note: A new name for the same operation is still a pass-through.
+  reference_answer: A chart thinks in sales figures and turns them into lines and text. That is a different abstraction.
+  difficulty: 3
 ---
 
 ## A knife, not an egg slicer {#general-purpose-interfaces}

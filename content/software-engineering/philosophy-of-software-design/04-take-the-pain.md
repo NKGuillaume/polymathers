@@ -220,6 +220,118 @@ exercises:
   reference_answer: For a Python set, remove raises an error if the item is missing, and discard does not. The promise
     is now "afterwards, it is not there".
   difficulty: 2
+- key: pulling-complexity-down-distinguish-1
+  concept: pulling-complexity-down
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A file storage library can measure the network. It knows nothing about the law or the company's rules.
+    Who should decide?
+  groups:
+    The library:
+    - How long to pause before trying again
+    - How large each uploaded piece is
+    The application:
+    - How many years invoices must be kept
+    - Which staff may open a salary file
+  replies:
+  - piece: How long to pause before trying again
+    note: It can watch the failures and timing, which the caller cannot see well.
+  - piece: How large each uploaded piece is
+    note: It can measure the speed and pick a size.
+  - piece: How many years invoices must be kept
+    note: That is a legal rule. The library has no way to know it.
+  - piece: Which staff may open a salary file
+    note: That is company policy, not a technical detail.
+  reference_answer: Pull down technical choices the module can make well. Leave policy with those who answer for
+    it.
+  difficulty: 3
+- key: pulling-complexity-down-transfer-1
+  concept: pulling-complexity-down
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'Callers pass `read_port` the raw text of a setting: it may be empty, or have spaces or a newline around
+    the number. They should need no checks of their own. Fill the gaps.'
+  code: true
+  text: |-
+    def read_port(raw):
+        text = {{raw.strip()}}
+        return {{int(text) if text else 8080}}
+  decoys:
+  - raw.rstrip("\n")
+  - raw.split()
+  - int(text)
+  - text or 8080
+  replies:
+  - piece: raw.rstrip("\n")
+    note: Spaces stay, so a setting of only spaces still breaks.
+  - piece: raw.split()
+    note: This gives a list, which `int` cannot read.
+  - piece: int(text)
+    note: An empty setting raises an error that each caller must handle.
+  - piece: text or 8080
+    note: A number that is given comes back as text, so callers must convert it.
+  reference_answer: The function takes the messy cases, and every caller gets a number.
+  difficulty: 3
+- key: defining-errors-away-distinguish-1
+  concept: defining-errors-away
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Three ways of dealing with an error. Which is which?
+  groups:
+    Defined away:
+    - '`clear_alarm()` means: afterwards no alarm is set'
+    - A search with no matches returns an empty list
+    Masked low down:
+    - The network layer resends a lost packet itself
+    - A disk driver reads a bad block a second time
+    Handled high up:
+    - One handler at the top answers every bad request
+    - The main loop logs any failed job and goes on
+  replies:
+  - piece: '`clear_alarm()` means: afterwards no alarm is set'
+    note: With no alarm set, the promise already holds. There is no error at all.
+  - piece: A search with no matches returns an empty list
+    note: No match is an ordinary answer under this meaning.
+  - piece: The network layer resends a lost packet itself
+    note: Loss still happens, but code above never hears of it.
+  - piece: A disk driver reads a bad block a second time
+    note: The failure is real, and it is repaired where it occurs.
+  - piece: One handler at the top answers every bad request
+    note: The errors travel up and are dealt with in one place.
+  - piece: The main loop logs any failed job and goes on
+    note: Many kinds of failure meet one handler.
+  reference_answer: Defining away removes the case. Masking and collecting still have an error to handle.
+  difficulty: 3
+- key: defining-errors-away-transfer-1
+  concept: defining-errors-away
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: '`bare(tag)` should return a tag without its leading `#`, and a tag that has none as it is. No input should
+    raise an error. Fix the line.'
+  code: true
+  lines:
+  - 'def bare(tag):'
+  - '    return tag[tag.index("#") + 1:]'
+  wrong: 1
+  fix: '    return tag.removeprefix("#")'
+  decoys:
+  - '    return tag[1:]'
+  - '    return tag.split("#")[1]'
+  replies:
+  - piece: '    return tag[1:]'
+    note: A tag with no `#` loses its first letter.
+  - piece: '    return tag.split("#")[1]'
+    note: With no `#` there is only one part, so this raises an error.
+  reference_answer: 'The meaning is now "the tag without a leading #", which every string can satisfy.'
+  difficulty: 3
 ---
 
 ## One suffers, a thousand do not {#pulling-complexity-down}

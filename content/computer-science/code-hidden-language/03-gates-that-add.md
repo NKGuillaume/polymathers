@@ -217,6 +217,88 @@ exercises:
   - '    carry = a or b or c'
   reference_answer: A carry comes from a and b, or from their sum together with c. The old line misses 1 + 0 + 1.
   difficulty: 2
+- key: logic-gate-circuits-distinguish-1
+  concept: logic-gate-circuits
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Each row shows what one gate gives for the inputs 00, 01, 10 and 11, in that order. Name the gates.
+  text: |-
+    0 1 1 1  is  {{OR}}
+    0 1 1 0  is  {{XOR}}
+    1 1 1 0  is  {{NAND}}
+    1 0 0 0  is  {{NOR}}
+  decoys:
+  - AND
+  replies:
+  - piece: AND
+    note: AND gives 0 0 0 1.
+  reference_answer: OR and XOR differ only for 1, 1. NAND is 0 only for 1, 1, and NOR is 1 only for 0, 0.
+  difficulty: 3
+- key: logic-gate-circuits-transfer-1
+  concept: logic-gate-circuits
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A stairwell lamp has a switch at the bottom and one at the top. With both at 0 it is dark, and flipping
+    either switch must always change the lamp. Which gate does this?
+  options:
+  - text: XOR
+    correct: true
+  - text: OR
+    note: With both at 1 the lamp stays on, so going from 0, 1 to 1, 1 changes nothing.
+  - text: AND
+    note: From 0, 0, flipping one switch leaves the lamp dark.
+  - text: NAND
+    note: With both at 0 it is already on, and it should be dark.
+  reference_answer: The lamp is on when exactly one switch is at 1, so every flip changes it.
+  difficulty: 3
+- key: half-and-full-adders-distinguish-1
+  concept: half-and-full-adders
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: What is the smallest adder that does each job?
+  groups:
+    Half adder:
+    - The rightmost column of a long sum
+    - Adding two single bits
+    Full adder:
+    - A column that receives a carry
+    - Counting the 1s among three bits
+  replies:
+  - piece: The rightmost column of a long sum
+    note: Nothing comes in from the right, so there are two inputs.
+  - piece: Adding two single bits
+    note: Two inputs, a sum and a carry.
+  - piece: A column that receives a carry
+    note: "It has two digits and the carry: three inputs."
+  - piece: Counting the 1s among three bits
+    note: Three inputs. Carry and sum together write the count, from 00 to 11.
+  reference_answer: A half adder takes two bits, a full adder three.
+  difficulty: 3
+- key: half-and-full-adders-transfer-1
+  concept: half-and-full-adders
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: Three judges each press a button (1) or not (0). The three bits go into a full adder. A green lamp should
+    light if at least two judges press. What do you connect it to?
+  options:
+  - text: The carry output
+    correct: true
+  - text: The sum output
+    note: The sum is 1 for one or three presses, and 0 for two.
+  - text: The XOR of the first two inputs
+    note: This is 1 when just one of those two judges presses.
+  - text: The AND of the first two inputs
+    note: This misses a pair that includes the third judge.
+  reference_answer: The carry is worth two, so it is 1 exactly when two or three inputs are 1.
+  difficulty: 3
 ---
 
 ## Switches that press switches {#logic-gate-circuits}

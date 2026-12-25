@@ -221,6 +221,108 @@ exercises:
   - '    item.innerHTML = "<p>" + c.text + "</p>";'
   reference_answer: Everything else can stay. `textContent` shows the text and never runs it.
   difficulty: 3
+- key: cookies-and-sessions-distinguish-1
+  concept: cookies-and-sessions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A log-in cookie can hold a random session id, or a signed token with the user's data (such as a JWT). Which
+    design is it?
+  groups:
+    Session id:
+    - Each request is looked up in a table
+    - Deleting one entry ends the log-in
+    Signed token:
+    - The cookie carries the user's data
+    - A signature check replaces the look-up
+  replies:
+  - piece: Each request is looked up in a table
+    note: The id means nothing by itself. The server keeps what belongs to it.
+  - piece: Deleting one entry ends the log-in
+    note: Without its entry, the id is worthless at once.
+  - piece: The cookie carries the user's data
+    note: A token contains the data itself.
+  - piece: A signature check replaces the look-up
+    note: The server can trust the data without a table, but cannot easily cancel it early.
+  reference_answer: A session keeps the data on the server. A signed token sends it along, and is harder to cancel.
+  difficulty: 3
+- key: cookies-and-sessions-transfer-1
+  concept: cookies-and-sessions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: On a library computer, somebody plants a session id in the browser and walks away. The next person logs in,
+    and the first one, who knows that id, is in as well. Fix the line.
+  lines:
+  - The browser arrives with a session id.
+  - The user sends name and password over https.
+  - The server marks that same id as logged in.
+  - The browser sends the id with later requests.
+  wrong: 2
+  fix: The server makes a new id and marks that one as logged in.
+  decoys:
+  - The server marks that same id and adds `HttpOnly`.
+  - The server marks that same id and adds `Secure`.
+  replies:
+  - piece: The server marks that same id and adds `HttpOnly`.
+    note: "`HttpOnly` keeps scripts away. The first person already knows the id."
+  - piece: The server marks that same id and adds `Secure`.
+    note: "`Secure` protects the cookie on the way. The first person already knows the id."
+  reference_answer: A new session id at log-in makes any planted one useless.
+  difficulty: 3
+- key: cross-site-scripting-distinguish-1
+  concept: cross-site-scripting
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: XSS runs an attacker's code inside a site. CSRF makes your browser send a request from somewhere else.
+    Which is each attack?
+  groups:
+    XSS:
+    - Code in a review runs on the shop page
+    - A link makes a search page run code
+    CSRF:
+    - A hidden form elsewhere pays from your bank
+    - Another site posts your new password
+  replies:
+  - piece: Code in a review runs on the shop page
+    note: The code runs as part of the shop itself.
+  - piece: A link makes a search page run code
+    note: The search page runs the code from the link. This is the reflected kind of XSS.
+  - piece: A hidden form elsewhere pays from your bank
+    note: Nothing runs inside the bank's pages. The browser just adds your cookie to the request.
+  - piece: Another site posts your new password
+    note: The request comes from outside, and relies on your cookie being sent along.
+  reference_answer: "Ask where the attacker's code runs: inside the attacked site, or on another one."
+  difficulty: 3
+- key: cross-site-scripting-transfer-1
+  concept: cross-site-scripting
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A club page links to each member's homepage. Only https addresses should become links, but `javascript:`
+    ones get through. Fix the line.
+  code: true
+  lines:
+  - const url = new URL(member.homepage);
+  - if (url.protocol === "") return;
+  - link.href = url.href;
+  wrong: 1
+  fix: if (url.protocol !== "https:") return;
+  decoys:
+  - if (url.protocol === "javascript") return;
+  - if (url.href.includes("<")) return;
+  replies:
+  - piece: if (url.protocol === "javascript") return;
+    note: "`protocol` ends in a colon, so this never matches. A list of bad kinds is easy to get wrong."
+  - piece: if (url.href.includes("<")) return;
+    note: A `javascript:` link needs no `<` to run code.
+  reference_answer: A `javascript:` address in `href` runs code. Allow only the kinds you want.
+  difficulty: 3
 ---
 
 ## A ticket for your coat {#cookies-and-sessions}

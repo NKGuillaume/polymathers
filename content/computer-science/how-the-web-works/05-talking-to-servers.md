@@ -220,6 +220,95 @@ exercises:
   - word
   reference_answer: '`Promise.all` waits for both, and gives the results in the order in which you listed them.'
   difficulty: 3
+- key: web-apis-and-json-distinguish-1
+  concept: web-apis-and-json
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: The data is stored and sent as JSON. Which call does each job need?
+  groups:
+    "`JSON.parse`":
+    - Get the fields of a reply text
+    - Read settings from a saved file
+    "`JSON.stringify`":
+    - Fill the body of a `POST`
+    - Turn a shopping cart into text
+  replies:
+  - piece: Get the fields of a reply text
+    note: You have text and want an object.
+  - piece: Read settings from a saved file
+    note: A file holds text. The program wants objects.
+  - piece: Fill the body of a `POST`
+    note: You have an object, and a request body carries text.
+  - piece: Turn a shopping cart into text
+    note: Object in, text out.
+  reference_answer: "`parse` reads text into an object. `stringify` writes an object as text."
+  difficulty: 3
+- key: web-apis-and-json-transfer-1
+  concept: web-apis-and-json
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A parcel tracker should print order number 9007199254740993, but the last digit comes out as 2. The server
+    can change what it sends. Fix the line.
+  code: true
+  lines:
+  - "const body = '{\"order\": 9007199254740993}';"
+  - const data = JSON.parse(body);
+  - console.log(String(data.order));
+  wrong: 0
+  fix: "const body = '{\"order\": \"9007199254740993\"}';"
+  decoys:
+  - "const body = '{\"order\": 9007199254740993.0}';"
+  - "const body = '{order: 9007199254740993}';"
+  replies:
+  - piece: "const body = '{\"order\": 9007199254740993.0}';"
+    note: It is still a number, and too large to be held exactly.
+  - piece: "const body = '{order: 9007199254740993}';"
+    note: Without quotes around the name this is not JSON, and `parse` throws an error.
+  reference_answer: JavaScript numbers are exact only up to $2^{53} - 1$. Send long ids as strings.
+  difficulty: 3
+- key: async-fetch-distinguish-1
+  concept: async-fetch
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The server answers with JSON. What does each name hold?
+  code: true
+  text: |-
+    const a = fetch(url);
+    const b = await fetch(url);
+    const c = await b.json();
+
+    a holds {{a promise}}
+    b holds {{a response}}
+    c holds {{parsed data}}
+  decoys:
+  - JSON text
+  - a status number
+  replies:
+  - piece: JSON text
+    note: "`json()` reads the text and also parses it. `response.text()` would give the text."
+  - piece: a status number
+    note: "The number is only one part of the response: `b.status`."
+  reference_answer: Without `await` you hold the promise. `await fetch` gives the response, and `await json()` the data.
+  difficulty: 3
+- key: async-fetch-transfer-1
+  concept: async-fetch
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A travel app logs the user in, which takes 1 second. Then it needs the trips (4 seconds) and the messages
+    (2 seconds). Both need the log-in, but not each other. How long does it all take at best?
+  answer: 5
+  tolerance: 0
+  unit: seconds
+  reference_answer: "The log-in comes first: 1 second. Then both run side by side, and the slower one takes 4 seconds."
+  difficulty: 3
 ---
 
 ## A form that machines can read {#web-apis-and-json}

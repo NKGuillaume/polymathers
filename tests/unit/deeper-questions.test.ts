@@ -4,7 +4,7 @@ import { loadContent } from "@/lib/content/load";
 
 const tree = loadContent(path.resolve(__dirname, "../../content"));
 
-const GUARDED = ["mathematics/", "physics/", "computer-science/programming-foundations/", "computer-science/data-structures-and-algorithms/", "computer-science/databases-and-sql/", "computer-science/computer-systems/", "software-engineering/system-design/", "software-engineering/system-design-interview/", "software-engineering/data-intensive-applications/"];
+const GUARDED = ["mathematics/", "physics/", "computer-science/programming-foundations/", "computer-science/data-structures-and-algorithms/", "computer-science/databases-and-sql/", "computer-science/computer-systems/", "software-engineering/system-design/", "software-engineering/system-design-interview/", "software-engineering/data-intensive-applications/", "computer-science/how-the-web-works/", "computer-science/code-hidden-language/", "software-engineering/philosophy-of-software-design/", "software-engineering/pragmatic-programmer/"];
 
 describe("the guarded subjects and pathways", () => {
   it.each(["distinguish", "transfer"])("have a %s question for every idea, so that reviews can get harder", (stage) => {

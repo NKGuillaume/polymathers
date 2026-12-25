@@ -302,7 +302,13 @@ exercises:
     This paints a map so that neighbours get different colours. The start is given:
 
     ```python
-    next_to = {"A": ["E"], "B": ["C", "D"], "C": ["B", "D", "E"], "D": ["B", "C", "E"], "E": ["A", "C", "D"]}
+    next_to = {
+        "A": ["E"],
+        "B": ["C", "D"],
+        "C": ["B", "D", "E"],
+        "D": ["B", "C", "E"],
+        "E": ["A", "C", "D"],
+    }
     areas = ["A", "B", "C", "D", "E"]
     colour = {}
 
