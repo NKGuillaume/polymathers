@@ -98,11 +98,61 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 |---|---|---|
 | Computer science | `how-computing-systems-work` (started), `code-patterns` (started), `programming-foundations`, `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works` | Operating systems, Computer architecture, Networks, Cybersecurity |
 | Software engineering | distributed systems and data storage, in `data-intensive-applications`; `system-design` and `system-design-interview` (adapted from The System Design Primer, CC BY 4.0); software design, in `philosophy-of-software-design` | Design patterns, Architecture, Testing, Refactoring |
-| Mathematics | `understanding-the-derivative`; proof and logic, in `how-to-prove-it`; `algebra`; `probability-and-statistics`; `linear-algebra` | Integrals, Discrete mathematics, Mathematical logic, Computability |
+| Mathematics | `understanding-the-derivative`; proof and logic, in `how-to-prove-it`; `algebra`; `discrete-mathematics`; `probability-and-statistics`; `linear-algebra` | Integrals, Mathematical logic beyond `how-to-prove-it`, Computability |
 | Physics | `motion-and-forces` | Electromagnetism, Thermodynamics, Waves and optics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |
 | Psychology | `mind-and-behaviour` | Cognitive, Behavioural, Developmental and Social psychology, Neuroscience, Cognitive science |
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
+
+## Math and physics roadmap review
+
+This records the decisions and comparison for [issue #45](https://github.com/NKGuillaume/polymathers/issues/45). The roadmap is planning input, not approval to build all 148 proposed math lessons or the 90-lesson physics pathway.
+
+The owner decided on 2026-12-25 that math answers stay written in advance and are checked by rules, not AI, and that Mathematics Foundations (#55) comes first. No later pathway order is approved here.
+
+### Existing coverage
+
+The roadmap should extend the 56 lessons already in `content/`, not count them as new:
+
+| Existing pathway | Lessons | Roadmap relationship |
+|---|---:|---|
+| Algebra | 6 | Extend into Mathematics Foundations (#55); foundational functions and trigonometry remain gaps. |
+| Discrete Mathematics | 14 | Not listed in the roadmap. Keep it as a separate, existing pathway; do not drop or duplicate it. |
+| How to Prove It | 8 | Extend into Mathematical Logic and Proofs (#56), while preserving its existing logic and proof lessons. |
+| Linear Algebra | 8 | Extend this pathway (#58). |
+| Understanding the Derivative | 8 | Extend into Calculus (#59); integration is not covered yet. |
+| Probability and Statistics | 6 | Extend this pathway (#61). |
+| Motion, Forces and Energy | 6 | The existing physics coverage is mechanics; the 90-lesson plan is a much broader pathway (#62). |
+| **Total** | **56** | **50 mathematics and 6 physics lessons.** |
+
+Other planned overlaps also need to stay distinct: Problem Solving and Mathematical Reasoning (#57) overlaps with the psychology pathway `human-problem-solving`; Real Analysis (#60) builds on proof and calculus foundations. These are reasons to link and scope the new pathways, not reasons to duplicate existing lessons.
+
+### Assessment formats in the roadmap
+
+The app has six rule-graded formats: choice, numeric, fill in the blanks, fix the mistake, order, and sort. Math must use written answer keys and rule-based checks. Open-text grading is not part of this plan.
+
+| Proposed format | Current support |
+|---|---|
+| Fill in the blank | Directly supported. |
+| Numerical answer | Directly supported, with a configured tolerance. |
+| Multiple valid answers | Not generic; choice requires one correct option. Use only a constrained numeric answer or another format with a complete answer key. |
+| Equation completion | Supported with blanks or numeric answers when the accepted answer is unambiguous; there is no general symbolic-equivalence checker. |
+| Missing step | Supported with blanks or ordering. |
+| Mistake detection | Supported with the fix format. |
+| Counterexample | Only when the answer can be constrained to fixed choices or numbers; there is no free-form answer format for math. |
+| Graph interpretation | A static graph can be paired with a choice or number question; there is no graph-specific response format. |
+| Graph construction | Not supported; it needs graph-input UI and grading. |
+| Diagram completion | Not supported as a learner-drawn response; it needs diagram-input UI and grading. |
+| Matching | Sort can classify items into groups, but cannot express arbitrary one-to-one pairs. |
+| Ordering | Directly supported. |
+| Multi-step problem | Can be split across several fixed-answer tasks; there is no dedicated partial-credit multi-step response. |
+| Cross-disciplinary problem | This is a problem context, not an answer format; use one of the supported formats for its answer. |
+
+### Concept-map links
+
+Some of the roadmap's math-to-physics links already exist as cross-pathway `related` concepts: `velocity-and-speed` links to `average-velocity` and `slope-and-intercept`; `acceleration` links to `second-derivative`; `net-force` links to `vector-arithmetic`; and `work` links to `dot-product`.
+
+The remaining roadmap links point to concepts that are not written yet, including integrals to Gauss's law, eigenvalues to quantum operators, adjoints to Hilbert spaces, probability to entropy or the Boltzmann distribution, and Fourier analysis to quantum field theory. Add those links when both concepts exist. Use a prerequisite link only when one idea is actually needed to learn the other; use a related link for supporting connections. The map should recommend useful next steps without requiring learners to finish all of mathematics before starting physics.
 
 ## Evidence behind the lesson format
 
