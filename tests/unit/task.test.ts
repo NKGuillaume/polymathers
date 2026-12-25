@@ -45,6 +45,13 @@ describe("tasks", () => {
   });
 });
 
+describe("sort group names", () => {
+  it('refuses a group named "Check", which clashes with the Check button', () => {
+    for (const name of ["Check", " check ", "CHECK"]) expect(() => make({ format: "sort", groups: { [name]: ["1"], Even: ["2"] } })).toThrow(/Check button/);
+    expect(() => make({ format: "sort", groups: { "Check first": ["1"], Even: ["2"] } })).not.toThrow();
+  });
+});
+
 describe("steps", () => {
   it("cuts text into cards and keeps code with the line that introduces it", () => {
     const long = Array(40).fill("word").join(" ");
