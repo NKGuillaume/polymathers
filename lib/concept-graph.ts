@@ -89,6 +89,13 @@ export function readyToLearn(concepts: string[], prereqs: Record<string, string[
   return new Set(concepts.filter((id) => isNew(id) && (prereqs[id] ?? []).every((p) => !known.has(p) || !isNew(p))));
 }
 
+export function searchConcepts<Concept extends { name: string; subject: string }>(concepts: Concept[], searchText: string, hiddenSubjects: string[]) {
+  const wanted = searchText.trim().toLowerCase();
+  const matches = concepts.filter((concept) => concept.name.toLowerCase().includes(wanted));
+  const isHidden = (concept: Concept) => hiddenSubjects.includes(concept.subject);
+  return { listed: matches.filter((concept) => !isHidden(concept)), hidden: matches.filter(isHidden) };
+}
+
 export type Tie = { id: string; edge: GraphEdge };
 
 export function tiesOf(id: string, edges: GraphEdge[]): Tie[] {

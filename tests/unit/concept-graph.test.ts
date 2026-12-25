@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildGraph, needsPractice, readyToLearn, shownNodes, statusOf, type GraphInput } from "@/lib/concept-graph";
+import { buildGraph, needsPractice, readyToLearn, searchConcepts, shownNodes, statusOf, type GraphInput } from "@/lib/concept-graph";
 import { allRows } from "@/lib/supabase/all";
 
 const big = (): GraphInput => {
@@ -11,6 +11,13 @@ const big = (): GraphInput => {
 };
 
 describe("concept graph", () => {
+  it("separates search results in hidden subjects from the ones to list", () => {
+    const concepts = [{ name: "Limit", subject: "mathematics" }, { name: "Rate limit", subject: "systems" }, { name: "Queue", subject: "systems" }];
+    const [limit, rateLimit] = concepts;
+    expect(searchConcepts(concepts, " LIMIT ", ["systems"])).toEqual({ listed: [limit], hidden: [rateLimit] });
+    expect(searchConcepts(concepts, "rate", ["systems"])).toEqual({ listed: [], hidden: [rateLimit] });
+    expect(searchConcepts(concepts, "", ["systems"]).listed).toEqual([limit]);
+  });
   it("shows every concept once, apart from the others, in the same place every time", () => {
     const g = buildGraph(big());
     const concepts = g.nodes.filter((n) => n.kind === "concept");

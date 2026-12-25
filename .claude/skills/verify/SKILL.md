@@ -20,6 +20,13 @@ Prove the change works by using the app. Report only what you ran and saw.
 
 Read `git status`, `git diff HEAD` and `git log --oneline @{u}..`. If the user named something, check that. Write one sentence: "When a learner does X, Y happens."
 
+Then read every changed line of code for names and numbers:
+
+- No magic numbers. Give a number that carries a meaning a named constant, such as `MASTERY_SCORE = 0.7`. Plain ones like 0, 1 or halving with 2 can stay.
+- Every variable name says what the variable holds: `hiddenMatches`, not `hm` or `data`. A counter in a short loop can stay `i`.
+
+Fix these in the lines you changed. Report older ones without changing them.
+
 ## 2. Run the checks
 
 If the local stack is off, start it with `npx supabase start`.
