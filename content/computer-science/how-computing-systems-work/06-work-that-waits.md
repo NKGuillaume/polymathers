@@ -565,13 +565,13 @@ def count(box):
 print(count([[], [[], []]]))
 ```
 
-It prints 5. Each call counts its own box and adds what the inner calls return. An empty box makes no more calls.
+It prints 5. The function calls itself for each inner box: this is **recursion**. An empty box makes no more calls.
 
 **Recursion suits things that contain smaller things of the same kind. A loop suits a plain row.**
 
-It uses both: a loop for the boxes side by side, and recursion for the way inside.
+`count` uses both: a loop for the boxes side by side, and recursion for the way inside.
 
-You would open real boxes in this way. But you could also put them all on the floor and take one after the other. A program can do that with a loop and a list of things to do.
+You would open real boxes in this way. But you could also put them all on the floor and take one after the other. A program can do that with a loop and a to-do list.
 
 <!-- level: advanced -->
 

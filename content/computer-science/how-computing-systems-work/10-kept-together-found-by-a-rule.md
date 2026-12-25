@@ -556,7 +556,7 @@ A page shows the last 8 orders of Ana. A disk does not hand over single orders. 
 
 **What lies together is read together. So store together what is used together.**
 
-But now "all orders of today" lie all over the disk.
+But then "all orders of today" lie all over the disk.
 
 A lunch bag is packed in this way: sandwich, drink and napkin together. But a sandwich can lie in only one bag. Data can be stored twice, and then each change is made twice.
 
@@ -592,7 +592,7 @@ The picture stops here: a clerk may look on the next shelf too. A program says "
 
 A shop has 4 servers. A customer number divided by 4 leaves a remainder, in Python `key % 4`. This is the server. Then a fifth server comes.
 
-| key | of 4 | of 5 | |
+| key | of 4 | of 5 | result |
 |---|---|---|---|
 | 12 | 0 | 2 | moves |
 | 21 | 1 | 1 | stays |

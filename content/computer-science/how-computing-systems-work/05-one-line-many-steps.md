@@ -543,7 +543,7 @@ The picture stops here: a cook who comes back looks into the bowl first. A progr
 The idea returns in **Computer Systems**, as a [data race](concept:data-races).
 
 
-## There and back again {#return-to-the-caller}
+## Over to Ali, and back {#return-to-the-caller}
 <!-- locator: Idea 2 -->
 <!-- concept: return-to-the-caller -->
 <!-- level: beginner -->

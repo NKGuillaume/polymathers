@@ -510,7 +510,7 @@ You open a photo from a server in Sydney. The second time, it is there at once: 
 
 A hiker has such a ladder: pocket, backpack, car, house. But a backpack is only a little slower than a pocket.
 
-So count the far trips. 100 trips of 150 ms take 15 seconds. One trip for all 100 things takes 0.15.
+So count the far trips. 100 trips of 150 ms take 15 seconds. One trip for all 100 things takes 0.15 seconds.
 
 <!-- level: advanced -->
 

@@ -452,7 +452,7 @@ exercises:
 <!-- concept: arrange-for-the-question -->
 <!-- level: beginner -->
 
-A hotel has 200 rooms. The front desk gets three kinds of question.
+The front desk of a hotel gets three kinds of question.
 
 - "Who is in room 12?" Numbered boxes, one for each room, answer this at once.
 - "Where is Ana Diaz?" Here, a dictionary from names to rooms is better.
@@ -462,7 +462,7 @@ A hotel has 200 rooms. The front desk gets three kinds of question.
 
 A bookshelf can be sorted by author or by size, but not by both.
 
-The picture stops here: a program can keep a second list in another order. It only has to change both.
+The picture stops here: a program can keep a second list in another order. Then each change has to be made in both.
 
 <!-- level: intermediate -->
 
@@ -478,7 +478,7 @@ The front desk of a hotel gets three kinds of question.
 
 Each one is slow for other questions. For "all names from A to C", the dictionary has to look at every entry.
 
-A bookshelf sorted by author is no help for "all red books". But a program can keep a second list in another order. It only has to change both.
+A bookshelf sorted by author is no help for "all red books". But a program can keep a second list in another order. Then each change has to be made in both.
 
 <!-- level: advanced -->
 

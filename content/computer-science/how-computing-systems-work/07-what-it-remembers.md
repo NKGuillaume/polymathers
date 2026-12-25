@@ -553,7 +553,7 @@ Knitters hand over a scarf with a note: "row 48, pattern B". But a knitter can l
 
 **It happens all the time.** The system stops your program many times each second, saves its state, and lets another one run.
 
-**How often should you save?** Saving after each step costs time. Saving once an hour can cost an hour of work.
+**How often should you save?** Saving after each step costs time. If you save once an hour, a crash can cost an hour of work.
 
 **What cannot be saved.** An open connection has another side, so the program has to connect again.
 
