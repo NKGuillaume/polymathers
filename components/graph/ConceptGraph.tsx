@@ -8,7 +8,7 @@ import { PlusIcon } from "@phosphor-icons/react/dist/ssr/Plus";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { conceptHistory, type History } from "@/app/(app)/concepts/actions";
 import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
-import { shownNodes, tiesOf, type EdgeKind, type Graph, type GraphNode, type Status } from "@/lib/concept-graph";
+import { searchConcepts, shownNodes, tiesOf, type EdgeKind, type Graph, type GraphNode, type Status } from "@/lib/concept-graph";
 import type { ConceptInfo, PathwayInfo } from "@/lib/concepts";
 import { ARROWS, DASH, GraphView, NEW } from "./view";
 
@@ -63,12 +63,12 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
     return graph.nodes.filter((n) => n.kind === "concept" && (!inView || n.pathways.some((p) => inView.has(p))) && (!show || (set ? set.has(n.id) : (status[n.id] ?? "new") === show)));
   }, [graph, view, show, enrolled, ready, weak, status]);
   const counts = useMemo(() => Map.groupBy(fits, (n) => n.subject), [fits]);
+  const found = useMemo(() => searchConcepts(fits, find, off), [fits, find, off]);
   const list = useMemo(() => {
-    const words = find.trim().toLowerCase();
     const open = new Set(ready);
     const turn = (n: GraphNode) => ["due", "progress", "new", "mastered"].indexOf(status[n.id] ?? "new") + (open.has(n.id) ? -0.5 : 0);
-    return fits.filter((n) => !off.includes(n.subject) && n.name.toLowerCase().includes(words)).toSorted((a, b) => turn(a) - turn(b) || a.name.localeCompare(b.name));
-  }, [fits, off, find, ready, status]);
+    return found.listed.toSorted((a, b) => turn(a) - turn(b) || a.name.localeCompare(b.name));
+  }, [found, ready, status]);
   const edges = useMemo(() => graph.edges.filter((e) => kinds.includes(e.kind)), [graph, kinds]);
   const scene = useMemo(() => {
     const on = new Set(fits.filter((n) => !off.includes(n.subject)).map((n) => n.id));
@@ -201,6 +201,12 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
               <h2 id="list" className="mt-4 text-title">
                 {list.length === 1 ? "1 concept" : `${list.length} concepts`}
               </h2>
+              {find.trim() && found.hidden.length > 0 && (
+                <div className="mt-2">
+                  <p>{found.hidden.length === 1 ? "1 match is" : `${found.hidden.length} matches are`} in subjects you have hidden.</p>
+                  <button type="button" onClick={() => { setOff([]); choose(null); }} className={`${BUTTON} ${GHOST} mt-2`}>Show every subject</button>
+                </div>
+              )}
               <p className="text-small text-text-2">{links === 1 ? "1 link" : `${links} links`} between the {dots} drawn</p>
               <ul className="mt-2">
                 {list.slice(0, most).map((n) => (
