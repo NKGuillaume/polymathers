@@ -1021,3 +1021,87 @@ recursion-or-loop:
     b: c
   - a: b
     b: d
+state-between-steps:
+  kind: explore
+  alt: A drinks machine with a price of 150 cents gets three coins of 50. The answers are 100 to go, 50 to go and
+    a drink. The number for paid goes from 0 to 50, to 100 and back to 0.
+  caption: The same coin three times. Watch what the machine keeps between the steps.
+  control: Coin
+  start: 0
+  frames:
+  - t: First coin
+    figure:
+      kind: cells
+      alt: Coin 50, paid before 0, paid after 50, the machine says 100 to go.
+      caption: Nothing was paid before. 100 cents are still missing.
+      rows:
+      - label: Input
+        cells:
+        - '50'
+      - label: Paid before
+        cells:
+        - '0'
+      - label: Answer
+        cells:
+        - 100 to go
+        marks:
+        - 0
+      - label: Paid after
+        cells:
+        - '50'
+  - t: Second coin
+    figure:
+      kind: cells
+      alt: Coin 50, paid before 50, paid after 100, the machine says 50 to go.
+      caption: The same coin, but now the machine remembers 50.
+      rows:
+      - label: Input
+        cells:
+        - '50'
+      - label: Paid before
+        cells:
+        - '50'
+      - label: Answer
+        cells:
+        - 50 to go
+        marks:
+        - 0
+      - label: Paid after
+        cells:
+        - '100'
+  - t: Third coin
+    figure:
+      kind: cells
+      alt: Coin 50, paid before 100, paid after 0, the machine says a drink.
+      caption: The same coin again. With the 100 from before, the price is reached, and the state goes back to 0.
+      rows:
+      - label: Input
+        cells:
+        - '50'
+      - label: Paid before
+        cells:
+        - '100'
+      - label: Answer
+        cells:
+        - a drink
+        marks:
+        - 0
+      - label: Paid after
+        cells:
+        - '0'
+pause-and-resume:
+  kind: flow
+  alt: Machine A adds up invoices 1 to 600. It saves the next number, 601, and the sum, 48,200. Machine B loads
+    both and goes on with number 601 to the end.
+  caption: 'What goes from one machine to the other is the state: the place and the sum, saved at the same moment.'
+  steps:
+  - t: Machine A
+    n: adds invoices 1 to 600
+  - t: Saved state
+    n: 'next: 601, sum: 48,200'
+    mark: true
+  - t: Machine B
+    n: adds invoices 601 to 1,000
+  links:
+  - saves
+  - loads

@@ -42,3 +42,20 @@
   - cost-of-waiting-calls
   - base-case
   - loops
+- slug: state-between-steps
+  name: State
+  definition: State is what a system keeps from one step to the next. With state, the same input can give another
+    answer.
+  prereqs:
+  - steps-behind-a-line
+  related:
+  - flip-flop-memory
+  - stateless-servers
+- slug: pause-and-resume
+  name: Pause and go on
+  definition: If all the state of some work is saved, the work can stop and go on later, or on another machine.
+  prereqs:
+  - state-between-steps
+  related:
+  - processes-and-signals
+  - stream-checkpoints
