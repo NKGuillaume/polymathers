@@ -211,6 +211,121 @@ exercises:
   - '16'
   reference_answer: 21 - 9 = 12. 12 - 8 = 4. And 12 × 45 minutes = 540 minutes = 9 hours.
   difficulty: 2
+- key: interview-signals-distinguish-1
+  concept: interview-signals
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Heard in a design interview. Which lines give a reason, and which only name a thing?
+  groups:
+    Gives a reason:
+    - A queue, as uploads outrun the resizing
+    - Two servers, so that one may fail
+    - A cache, as 100 pages get most reads
+    Only names a thing:
+    - We will use Redis here
+    - Kafka, because everyone uses it
+    - A NoSQL store, to be modern
+  replies:
+  - piece: A queue, as uploads outrun the resizing
+    note: It says which load calls for the part.
+  - piece: Two servers, so that one may fail
+    note: It names the failure that the part is for.
+  - piece: A cache, as 100 pages get most reads
+    note: It points to how the data is read.
+  - piece: We will use Redis here
+    note: No load or failure is given.
+  - piece: Kafka, because everyone uses it
+    note: What others use says nothing about this system.
+  - piece: A NoSQL store, to be modern
+    note: Being modern is not a need of the system.
+  reference_answer: A reason points to a number or a failure. A product name alone shows no thinking.
+  difficulty: 3
+- key: interview-signals-transfer-1
+  concept: interview-signals
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A student presents a plant experiment to a judge. Find the line that the judge cannot give marks for, and
+    fix it.
+  lines:
+  - I measured the plants every day for two weeks.
+  - I measured daily because the plants grew fast.
+  - I ruled out other causes, but only in my head.
+  - Here are the heights, in a table.
+  wrong: 2
+  fix: 'I ruled out poor soil: all pots had the same.'
+  decoys:
+  - I thought about other causes for a long time.
+  - I know more causes than I will mention.
+  replies:
+  - piece: I thought about other causes for a long time.
+    note: The judge still hears no cause and no test.
+  - piece: I know more causes than I will mention.
+    note: What is not mentioned cannot be judged.
+  reference_answer: Only what is said or shown can be judged. A doubt or a rejected idea counts once it is spoken.
+  difficulty: 3
+- key: practice-plans-distinguish-1
+  concept: practice-plans
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which activities make you recall, and which are only rereading?
+  groups:
+    Recall:
+    - Design it on a blank page, then compare
+    - Say the four steps with your notes shut
+    - Answer a quiz question before you look
+    Rereading:
+    - Read the same solution once more
+    - Highlight the key lines of a solution
+    - Watch the same design video again
+  replies:
+  - piece: Design it on a blank page, then compare
+    note: You produce the design first.
+  - piece: Say the four steps with your notes shut
+    note: The steps come from your memory.
+  - piece: Answer a quiz question before you look
+    note: You try before you see the answer.
+  - piece: Read the same solution once more
+    note: The answer is in front of you.
+  - piece: Highlight the key lines of a solution
+    note: You mark text that you can already see.
+  - piece: Watch the same design video again
+    note: You follow somebody else a second time.
+  reference_answer: In recall you produce the answer before you see it. It feels harder, and it lasts longer.
+  difficulty: 3
+- key: practice-plans-transfer-1
+  concept: practice-plans
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: 'You have a short speech to give next week. Practise it by recall: put the steps in order.'
+  items:
+  - Read only the title of the speech
+  - Give it aloud without your notes
+  - Compare what you said with your notes
+  - Write down one point you left out
+  - Give it again two days later
+  replies:
+  - piece: Give it aloud without your notes
+    before: Read only the title of the speech
+    note: You need the title to know which speech to give.
+  - piece: Compare what you said with your notes
+    before: Give it aloud without your notes
+    note: Looking at the notes first turns recall into rereading.
+  - piece: Write down one point you left out
+    before: Compare what you said with your notes
+    note: You find the missing point only by comparing.
+  - piece: Give it again two days later
+    before: Write down one point you left out
+    note: Note the gap first, so that the next try can close it.
+  reference_answer: Try first, compare after, and come back later. The gap tells you what to work on.
+  difficulty: 3
 ---
 
 ## Only what they can see {#interview-signals}

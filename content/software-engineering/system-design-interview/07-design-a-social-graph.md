@@ -205,6 +205,85 @@ exercises:
   - people = [server_of(i).get(friend_ids) for i in friend_ids]
   reference_answer: The groups were ready, but nobody used them. The other two options still make one call per friend.
   difficulty: 2
+- key: two-sided-search-distinguish-1
+  concept: two-sided-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A search from both ends is running. Ana's side has reached 300 people, and 40 of them in its last step.
+    Kim's side has reached 250, and 200 in its last step. Which side do you extend next?
+  options:
+  - text: Ana's side, as its frontier is smaller
+    correct: true
+  - text: Kim's side, as it has reached fewer people
+    note: The total reached is already paid for. The next step grows from the last 200.
+  - text: Both sides, to keep them equally deep
+    note: The sides need not be equally deep. Extending the 200 costs the most.
+  reference_answer: The next step grows from the people reached last, the frontier. 40 of them cost far less than
+    200.
+  difficulty: 3
+- key: two-sided-search-transfer-1
+  concept: two-sided-search
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: In a toy puzzle every move can be undone. Count 6 new positions after each position, as if none repeat.
+    A solution takes 8 moves. You search 4 moves from the start and 4 from the goal. Leaving out the start and the
+    goal, how many positions do you visit?
+  answer: 3108
+  tolerance: 0
+  unit: positions
+  reference_answer: Each side visits 6 + 36 + 216 + 1,296 = 1,554, so both visit 3,108. One side with 8 moves would
+    visit about 2 million.
+  difficulty: 3
+- key: batched-lookups-distinguish-1
+  concept: batched-lookups
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A page needs 60 items from another server. Does each change make fewer calls, or only wait less for the
+    same calls?
+  groups:
+    Fewer calls:
+    - Send all 60 ids in one request
+    - Fetch the items with one joined query
+    - Send the ids in 3 lists of 20
+    Same calls, less waiting:
+    - Start all 60 requests at once
+    - Let 10 threads fetch one id at a time
+    - Move the two servers closer together
+  replies:
+  - piece: Send all 60 ids in one request
+    note: One call replaces 60.
+  - piece: Fetch the items with one joined query
+    note: One query replaces the query for each item.
+  - piece: Send the ids in 3 lists of 20
+    note: 3 calls replace 60.
+  - piece: Start all 60 requests at once
+    note: They overlap, but there are still 60.
+  - piece: Let 10 threads fetch one id at a time
+    note: Ten run together, and 60 are still made.
+  - piece: Move the two servers closer together
+    note: Each call is quicker, and the count is the same.
+  reference_answer: A batch puts many ids into one call. Running calls in parallel saves waiting, but the other side
+    still gets all 60.
+  difficulty: 3
+- key: batched-lookups-transfer-1
+  concept: batched-lookups
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A report lists 30 orders, then runs one query per order to get its customer, one after another, 4 ms each.
+    You replace those 30 queries with a single one that takes 6 ms. How many ms do you save?
+  answer: 114
+  tolerance: 0
+  unit: ms
+  reference_answer: 30 x 4 ms = 120 ms before and 6 ms after. This is the N+1 problem and its cure.
+  difficulty: 3
 ---
 
 ## Dig the tunnel from both ends {#two-sided-search}

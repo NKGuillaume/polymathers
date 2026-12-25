@@ -216,6 +216,97 @@ exercises:
   - Set the maximum to one server.
   reference_answer: A bug or an attack looks like growth too. Without a limit, you pay for it.
   difficulty: 2
+- key: scaling-stages-distinguish-1
+  concept: scaling-stages
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Does each measurement call for relieving reads, or for splitting the data?
+  groups:
+    Cache or followers:
+    - The same 50 pages make most of the load
+    - 100 reads per write fill the database
+    - Nightly reports slow down the live reads
+    Split the data:
+    - Writes exceed what the largest machine does
+    - The data outgrows the largest disk you can get
+  replies:
+  - piece: The same 50 pages make most of the load
+    note: Repeated reads are what a cache is for.
+  - piece: 100 reads per write fill the database
+    note: The load is reads, which copies can serve.
+  - piece: Nightly reports slow down the live reads
+    note: Reports can read from a follower.
+  - piece: Writes exceed what the largest machine does
+    note: Every follower must apply all writes, so followers do not help.
+  - piece: The data outgrows the largest disk you can get
+    note: Each follower holds all of the data too.
+  reference_answer: A cache and followers take reads off the database. They do not reduce writes or the size of the
+    data.
+  difficulty: 3
+- key: scaling-stages-transfer-1
+  concept: scaling-stages
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A café wants shorter waits. Find the step that does not follow from the measurement, and fix it.
+  lines:
+  - 'Measured: orders wait for the one coffee machine.'
+  - 'Also measured: the till is mostly idle.'
+  - 'Step: hire a second person for the till.'
+  - Then measure the waits again.
+  wrong: 2
+  fix: 'Step: buy a second coffee machine.'
+  decoys:
+  - 'Step: hire two more cooks.'
+  - 'Step: open a second café.'
+  replies:
+  - piece: 'Step: hire two more cooks.'
+    note: Nothing shows that orders wait for the cooks.
+  - piece: 'Step: open a second café.'
+    note: This is far larger than the one full part calls for.
+  reference_answer: Repair the place that is full, which is the coffee machine, then measure again.
+  difficulty: 3
+- key: autoscaling-headroom-distinguish-1
+  concept: autoscaling-headroom
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: One server handles 250 requests a second, and the peak is 3,000. Servers stand in 3 zones. A new server
+    takes 3 minutes to start, and traffic can grow by 200 requests a second each minute.
+  text: |-
+    Spares for a lost zone: {{6}}
+    Spares to cover the start-up time: {{3}}
+  decoys:
+  - '2'
+  - '18'
+  - '4'
+  replies:
+  - piece: '2'
+    note: 600 / 250 is 2.4, and 2 servers carry only 500.
+  - piece: '18'
+    note: This is the total with a zone to spare, not the number of extra servers.
+  - piece: '4'
+    note: This is the share of one zone when all three work.
+  reference_answer: For a lost zone, 2 zones must hold 12, so 6 each and 18 in all. For the start-up time, 600 more
+    requests a second need 3 servers.
+  difficulty: 3
+- key: autoscaling-headroom-transfer-1
+  concept: autoscaling-headroom
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Extra cashiers take 15 minutes to arrive. With each minute that passes, 1 more shopper a minute can be arriving.
+    One cashier serves 2 shoppers a minute. How many spare cashiers cover the wait?
+  answer: 8
+  tolerance: 0
+  unit: cashiers
+  reference_answer: After 15 minutes, 15 more shoppers arrive each minute. 15 / 2 = 7.5, so 8 cashiers.
+  difficulty: 3
 ---
 
 ## One step at a time {#scaling-stages}

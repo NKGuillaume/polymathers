@@ -214,6 +214,101 @@ exercises:
   reference_answer: If the id exists, the addition is never reached. If something fails in between, neither change
     stays.
   difficulty: 3
+- key: spread-out-refreshes-distinguish-1
+  concept: spread-out-refreshes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A daily job refreshes every account. Does each change only move the work, or remove some of it?
+  groups:
+    Same work, moved:
+    - Give each account its own minute
+    - Spread a one hour run over six hours
+    - Put the biggest bank at night
+    Less work:
+    - Skip users who were away for 30 days
+    - Refresh every second day, not daily
+    - Drop accounts that were closed
+  replies:
+  - piece: Give each account its own minute
+    note: Each account is still refreshed once a day.
+  - piece: Spread a one hour run over six hours
+    note: The same refreshes take more time.
+  - piece: Put the biggest bank at night
+    note: It is done at another hour, and still done.
+  - piece: Skip users who were away for 30 days
+    note: Their refreshes are not made at all.
+  - piece: Refresh every second day, not daily
+    note: Half as many refreshes are made.
+  - piece: Drop accounts that were closed
+    note: These refreshes are gone.
+  reference_answer: Spreading lowers the peak and leaves the total the same. Skipping or refreshing less often lowers
+    the total.
+  difficulty: 3
+- key: spread-out-refreshes-transfer-1
+  concept: spread-out-refreshes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A water company reads 1,296,000 smart meters once each, spread evenly over a 6 hour night. Each reading
+    keeps a connection open for 5 seconds. How many connections are open at any time, once the flow is steady?
+  answer: 300
+  tolerance: 0
+  unit: connections
+  reference_answer: '1,296,000 / 21,600 s = 60 starts per second, and each lasts 5 s: 60 x 5 = 300.'
+  difficulty: 3
+- key: running-totals-distinguish-1
+  concept: running-totals
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A new payment arrives. With it, a user has 300 payments this month in 5 categories. Later the user opens
+    the overview by category.
+  text: |-
+    Running totals: the payment writes {{2}} rows, the view reads {{5}}.
+    Adding up on read: it writes {{1}} row, the view reads {{300}}.
+  decoys:
+  - '301'
+  - '10'
+  replies:
+  - piece: '301'
+    note: The new payment is one of the 300 named in the question.
+  - piece: '10'
+    note: There are 5 categories for this user and month, so 5 total rows.
+  reference_answer: 'Running totals do more on writing: the payment and its total. Then a view reads 5 rows and not
+    300.'
+  difficulty: 3
+- key: running-totals-transfer-1
+  concept: running-totals
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  code: true
+  prompt: A shop keeps a running stock count, starting at 10. A scanner may report the same box twice. The program
+    should print 17. Fix the line.
+  lines:
+  - seen = set()
+  - stock = 10
+  - 'for box, n in [(''b1'', 5), (''b1'', 5), (''b2'', 2)]:'
+  - '    stock += n'
+  - '    seen.add(box)'
+  - print(stock)
+  wrong: 3
+  fix: '    if box not in seen: stock += n'
+  decoys:
+  - '    if box in seen: stock += n'
+  - '    if box not in seen: stock = n'
+  replies:
+  - piece: '    if box in seen: stock += n'
+    note: This counts only the repeated scans.
+  - piece: '    if box not in seen: stock = n'
+    note: This replaces the running total with one box.
+  reference_answer: A running total must not count a repeat. Each box has an id, so check it before you add.
+  difficulty: 3
 ---
 
 ## Not everybody at midnight {#spread-out-refreshes}

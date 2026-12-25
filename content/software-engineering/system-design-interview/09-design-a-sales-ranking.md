@@ -206,6 +206,113 @@ exercises:
   - Merge these lists into the final top 10
   reference_answer: Bring the counts of one product together first. Only then may each server cut its list to ten.
   difficulty: 2
+- key: sliding-window-counts-distinguish-1
+  concept: sliding-window-counts
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'Sales in the hour from 09:00: 4. From 10:00: 7. From 11:00: 3. From 12:00: 6. From 13:00: 2. It is now
+    14:00.'
+  text: |-
+    Sales in the past 4 hours: {{18}}
+    Sales since 09:00: {{22}}
+  decoys:
+  - '20'
+  - '2'
+  replies:
+  - piece: '20'
+    note: These are the hours from 09:00 to 13:00. The window must end now.
+  - piece: '2'
+    note: This is the newest bucket alone.
+  reference_answer: The window of 4 hours holds 10:00 to 14:00 and drops the oldest hour. A count since 09:00 only
+    grows.
+  difficulty: 3
+- key: sliding-window-counts-transfer-1
+  concept: sliding-window-counts
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  code: true
+  prompt: A watch shows the steps of the last 3 days. For these five days it should print 19. Fix the line.
+  lines:
+  - from collections import deque
+  - window, total = deque(), 0
+  - 'for steps in [5, 7, 4, 6, 9]:'
+  - '    window.append(steps)'
+  - '    total += steps'
+  - '    if len(window) > 3:'
+  - '        total -= window.pop()'
+  - print(total)
+  wrong: 6
+  fix: '        total -= window.popleft()'
+  decoys:
+  - '        total -= window[0]'
+  - '        window.popleft()'
+  replies:
+  - piece: '        total -= window[0]'
+    note: This subtracts the oldest day but never removes it, so it is subtracted again.
+  - piece: '        window.popleft()'
+    note: The day leaves the window but stays in the total.
+  reference_answer: 'The newest day is added, and the oldest one is removed and subtracted: 4 + 6 + 9 = 19.'
+  difficulty: 3
+- key: mergeable-top-lists-distinguish-1
+  concept: mergeable-top-lists
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Several servers each send their top 3, and the lists are merged. Is the overall top 3 surely right?
+  groups:
+    Surely right:
+    - Longest calls, each call logged once
+    - Biggest sellers, data split by product
+    - Top single game scores, games anywhere
+    May be wrong:
+    - Players by total points, games anywhere
+    - Most read pages, visits sent at random
+    - Top donors by sum, data split by city
+  replies:
+  - piece: Longest calls, each call logged once
+    note: A call is whole on one server, so no score is split.
+  - piece: Biggest sellers, data split by product
+    note: Each product's total is on one server.
+  - piece: Top single game scores, games anywhere
+    note: Each game sits whole on one server, and nothing is added up.
+  - piece: Players by total points, games anywhere
+    note: A player's total is split over servers.
+  - piece: Most read pages, visits sent at random
+    note: No server sees a page's full count.
+  - piece: Top donors by sum, data split by city
+    note: A donor may give in several cities.
+  reference_answer: Merging is safe if each item's whole score sits on one server. It can fail if a score is a sum
+    spread over several.
+  difficulty: 3
+- key: mergeable-top-lists-transfer-1
+  concept: mergeable-top-lists
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'Lunch votes in two halls. Hall A: pizza 40, soup 35. Hall B: salad 45, soup 38. Each hall reports only
+    its favourite.'
+  text: |-
+    Real winner: {{soup}}, with {{73}} votes.
+    Winner from the two reports: {{salad}}.
+  decoys:
+  - pizza
+  - '80'
+  - '38'
+  replies:
+  - piece: pizza
+    note: Pizza has 40 votes. Another dish has more.
+  - piece: '80'
+    note: This adds soup from one hall to salad from the other.
+  - piece: '38'
+    note: These are the soup votes of one hall only.
+  reference_answer: Soup is second in both halls, so neither reports it, although 35 + 38 = 73 beats every other dish.
+  difficulty: 3
 ---
 
 ## One in, one out {#sliding-window-counts}
