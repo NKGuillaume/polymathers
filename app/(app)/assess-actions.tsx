@@ -2,17 +2,18 @@
 
 import { after } from "next/server";
 import { redirect } from "next/navigation";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { QuestionView } from "@/components/assess/QuestionForm";
 import type { RunnerQuestion } from "@/components/assess/Runner";
 import { questionView, runnerQuestion } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
-import { dueConcepts, start, turn, type Assessment, type Question } from "@/lib/assess/session";
+import { dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
 import { visibleLesson } from "@/lib/lesson";
-import { drawPractice, MIX, overdue, practiceQuestions, type PracticeQuestion } from "@/lib/practice";
+import { drawPractice, MIX, overdue, practiceQuestions, type PracticeQuestion, type Why } from "@/lib/practice";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
 import { openedToday } from "@/lib/weak";
@@ -33,6 +34,7 @@ export type AnswerResult =
   | { status: "rejected"; reason: "empty" | "too_long" | "not_a_number" | "signed_out" }
   | { status: "moved" };
 
+const SLUG_MAX_LENGTH = 200;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function session() {
@@ -57,7 +59,7 @@ function gradeWaiting(userId: string) {
 }
 
 export async function startRecall(lessonSlug: string): Promise<void> {
-  if (typeof lessonSlug !== "string" || lessonSlug.length > 200) throw new Error("startRecall: bad lesson");
+  if (typeof lessonSlug !== "string" || lessonSlug.length > SLUG_MAX_LENGTH) throw new Error("startRecall: bad lesson");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
   const found = await visibleLesson(supabase, user.id, lessonSlug);
@@ -83,9 +85,9 @@ export async function startReview(): Promise<void> {
   redirect("/review");
 }
 
-async function nextOrClose(userId: string, a: Assessment): Promise<RunnerQuestion | null> {
+async function nextOrClose(userId: string, a: Assessment, material?: Material): Promise<RunnerQuestion | null> {
   const admin = adminClient();
-  const t = await turn(admin, userId, a);
+  const t = await turn(admin, userId, a, material);
   if (t.next) return runnerQuestion(a, t);
   const { error } = await admin.schema("learn").rpc("finish_assessment", { p_user: userId, p_assessment: a.id, p_outcome: t.outcome });
   if (error) throw new Error(`finish_assessment failed: ${error.message}`);
@@ -94,16 +96,19 @@ async function nextOrClose(userId: string, a: Assessment): Promise<RunnerQuestio
 
 export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId) || typeof exerciseSlug !== "string") return { status: "moved" };
-  const { supabase, user } = await session();
+  const supabase = await serverClient();
+  const [{ data: { user } }, { data: a, error }] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.schema("learn").from("assessments")
+      .select("id, user_id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", assessmentId).is("finished_at", null).maybeSingle(),
+  ]);
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
   if (typeof answer !== "string") return { status: "rejected", reason: answer.reason };
-
-  const { data: a, error } = await supabase.schema("learn").from("assessments")
-    .select("id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", assessmentId).eq("user_id", user.id).is("finished_at", null).maybeSingle();
   if (error) throw new Error(`answerQuestion: ${error.message}`);
-  if (!a) return { status: "moved" };
-  const q = (await turn(supabase, user.id, a as Assessment)).next?.question;
+  if (!a || a.user_id !== user.id) return { status: "moved" };
+  const { next: asked, material } = await turn(supabase, user.id, a as Assessment);
+  const q = asked?.question;
   if (!q || q.slug !== exerciseSlug) return { status: "moved" };
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
@@ -126,22 +131,19 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
     console.error("answerQuestion:", e);
     return null;
   });
-  const next = await nextOrClose(user.id, a as Assessment);
-  return { status: "ok", feedback: await feedbackFor(q, answer, graded, !next), next };
+  const [next, feedback] = await Promise.all([nextOrClose(user.id, a as Assessment, material), feedbackFor(q, answer, graded, false)]);
+  return { status: "ok", feedback: { ...feedback, last: !next }, next };
 }
 
 export async function answerTask(exerciseSlug: string, raw: string): Promise<AnswerResult> {
-  if (typeof exerciseSlug !== "string" || exerciseSlug.length > 200) return { status: "moved" };
+  if (typeof exerciseSlug !== "string" || exerciseSlug.length > SLUG_MAX_LENGTH) return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
   if (typeof answer !== "string") return { status: "rejected", reason: answer.reason };
-  const { data: q, error } = await supabase.schema("learn").from("exercises").select("id, slug, format, options, lessons(slug)")
-    .eq("slug", exerciseSlug).eq("kind", "check").maybeSingle();
-  if (error) throw new Error(`answerTask: ${error.message}`);
-  const lesson = q?.lessons as unknown as { slug: string } | null;
-  if (!q || !lesson || !(await visibleLesson(supabase, user.id, lesson.slug))) return { status: "moved" };
-  const bad = unusable(q as Asked, answer);
+  const q = await lessonTask(supabase, user.id, exerciseSlug);
+  if (!q) return { status: "moved" };
+  const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
   const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer });
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
@@ -149,15 +151,23 @@ export async function answerTask(exerciseSlug: string, raw: string): Promise<Ans
     console.error("answerTask:", e);
     return null;
   });
-  return { status: "ok", feedback: await feedbackFor(q as Asked, answer, graded, false) };
+  return { status: "ok", feedback: await feedbackFor(q, answer, graded, false) };
 }
 
-export type PracticeBatch = { cards: { question: QuestionView; lesson: { slug: string; title: string }; why: "weak" | "due" | null }[]; seen: string[] };
+async function lessonTask(supabase: SupabaseClient, userId: string, exerciseSlug: string): Promise<Asked | null> {
+  const { data: task, error } = await supabase.schema("learn").from("exercises").select("id, format, options, lessons(slug)")
+    .eq("slug", exerciseSlug).eq("kind", "check").maybeSingle();
+  if (error) throw new Error(`task lookup failed: ${error.message}`);
+  const lesson = task?.lessons as unknown as { slug: string } | null;
+  return task && lesson && (await visibleLesson(supabase, userId, lesson.slug)) ? (task as unknown as Asked) : null;
+}
+
+export type PracticeBatch = { cards: { question: QuestionView; lesson: { slug: string; title: string }; why: Why }[]; seen: string[] };
 
 const SEEN_MAX = 1000;
 
 export async function morePractice(seen: string[]): Promise<PracticeBatch> {
-  if (!Array.isArray(seen) || seen.length > SEEN_MAX || seen.some((s) => typeof s !== "string" || s.length > 200)) throw new Error("morePractice: bad input");
+  if (!Array.isArray(seen) || seen.length > SEEN_MAX || seen.some((s) => typeof s !== "string" || s.length > SLUG_MAX_LENGTH)) throw new Error("morePractice: bad input");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
   const draw = await drawPractice(supabase, user.id, seen, MIX.length);
@@ -166,7 +176,7 @@ export async function morePractice(seen: string[]): Promise<PracticeBatch> {
 }
 
 export async function answerPractice(exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
-  if (typeof exerciseSlug !== "string" || exerciseSlug.length > 200) return { status: "moved" };
+  if (typeof exerciseSlug !== "string" || exerciseSlug.length > SLUG_MAX_LENGTH) return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
@@ -177,10 +187,7 @@ export async function answerPractice(exerciseSlug: string, raw: string, tries = 
   if (bad) return { status: "rejected", reason: bad };
   const again = await retry(q, answer, tries);
   if (again) return again;
-  const { data: key, error } = await adminClient().schema("learn").from("exercises").select("answer_key").eq("id", q.id).single<{ answer_key: AnswerKey | null }>();
-  if (error) throw new Error(`answerPractice: ${error.message}`);
-  const graded = gradeByRule(q.format, answer, key.answer_key, "");
-  if (!graded) throw new Error(`answerPractice: no answer key for ${exerciseSlug}`);
+  const graded = await gradeUnsaved(q, answer);
   try {
     const [late, opened] = await Promise.all([overdue(supabase, user.id), openedToday(supabase, user.id, q.lessons.slug)]);
     const helped = tries > 0 || opened;
@@ -191,6 +198,27 @@ export async function answerPractice(exerciseSlug: string, raw: string, tries = 
     console.error("answerPractice: answer not saved:", e);
   }
   return { status: "ok", feedback: await feedbackFor(q, answer, { status: "graded", ...graded }, false) };
+}
+
+export async function answerStretch(exerciseSlug: string, raw: string): Promise<AnswerResult> {
+  if (typeof exerciseSlug !== "string" || exerciseSlug.length > SLUG_MAX_LENGTH) return { status: "moved" };
+  const { supabase, user } = await session();
+  if (!user) return { status: "rejected", reason: "signed_out" };
+  const answer = cleanAnswer(raw);
+  if (typeof answer !== "string") return { status: "rejected", reason: answer.reason };
+  const task = await lessonTask(supabase, user.id, exerciseSlug);
+  if (!task) return { status: "moved" };
+  const problem = unusable(task, answer);
+  if (problem) return { status: "rejected", reason: problem };
+  return { status: "ok", feedback: await feedbackFor(task, answer, { status: "graded", ...(await gradeUnsaved(task, answer)) }, false) };
+}
+
+async function gradeUnsaved(question: Asked, answer: string) {
+  const { data: key, error } = await adminClient().schema("learn").from("exercises").select("answer_key").eq("id", question.id).single<{ answer_key: AnswerKey | null }>();
+  if (error) throw new Error(`answer key lookup failed: ${error.message}`);
+  const graded = gradeByRule(question.format, answer, key.answer_key, "");
+  if (!graded) throw new Error(`no answer key for exercise ${question.id}`);
+  return graded;
 }
 
 async function countAsReview(userId: string, q: PracticeQuestion, answer: string, helped: boolean): Promise<void> {

@@ -55,7 +55,11 @@ const asked = async (lesson: string | null) => {
   const { error } = await own.auth.signInWithPassword({ email: `ladder-${tag}@example.test`, password: tag });
   if (error) throw error;
   const [admin, mine] = [await turn(db, user, a), await turn(own, user, a)];
-  expect(mine).toEqual(admin);
+  const { material: loaded, ...minePicked } = mine;
+  const { material, ...adminPicked } = admin;
+  expect(minePicked).toEqual(adminPicked);
+  expect(await turn(db, user, a, loaded)).toMatchObject(adminPicked);
+  expect(loaded.wanted).toEqual(material.wanted);
   await learn.from("assessments").delete().eq("id", a.id).throwOnError();
   return admin.next!.question.slug.replace(`-${tag}--`, " ");
 };

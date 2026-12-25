@@ -155,6 +155,40 @@ test("a lesson opens with its explanation, a figure can be operated, a term expl
   }
 });
 
+const MIN_READABLE_ITEM_WIDTH = 100;
+const SORT_SCREENS = [
+  { width: 1280, height: 900 },
+  { width: 390, height: 844 },
+];
+const WRONG_GROUPS = [
+  ["Open a phone book in the middle", "Walks through the items in order"],
+  ["Read a list from the top", "Removes a single card each step"],
+  ["Take one card off a pile", "Throws away half of what is left"],
+];
+
+for (const screen of SORT_SCREENS)
+  test(`a wrongly sorted item stays readable at ${screen.width}x${screen.height}`, async ({ page }) => {
+    const ivy = await start(page, "ivy");
+    try {
+      await page.setViewportSize(screen);
+      await page.goto("/lesson/halve-it");
+      await advance(page, button(page, WRONG_GROUPS[0][0]));
+      for (const [item, group] of WRONG_GROUPS) {
+        await button(page, item).click();
+        await button(page, `Put it in ${group}`).click();
+      }
+      await button(page, "Check").click();
+      await expect(page.getByLabel("Not right")).toHaveCount(WRONG_GROUPS.length);
+      for (const [item] of WRONG_GROUPS) {
+        const box = (await page.getByText(item, { exact: true }).first().boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(MIN_READABLE_ITEM_WIDTH);
+      }
+      await fits(page);
+    } finally {
+      await cleanupLearner(ivy);
+    }
+  });
+
 test("typed gaps: two free tries with a reply, then a word bank, and help is not a full answer", async ({ page }) => {
   test.setTimeout(120_000);
   const jon = await start(page, "jon");

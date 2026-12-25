@@ -1,4 +1,13 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "code-patterns": [
+    ["on-the-guest-list", "Arrays and hashing"],
+    ["two-people-one-shelf", "Two pointers"],
+    ["the-moving-frame", "Sliding window and prefix sums"],
+    ["nested-boxes", "Stacks"],
+    ["open-in-the-middle", "Binary search"],
+    ["turn-the-arrows", "Linked lists"],
+    ["down-one-branch", "Trees and graphs"],
+  ],
   "data-intensive-applications": [
     ["source-of-truth", "Data systems and requirements"],
     ["shapes-of-data", "Data models, storage and evolution"],

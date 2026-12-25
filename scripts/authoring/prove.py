@@ -1,5 +1,6 @@
-import sys,re,ast,copy,random,itertools,subprocess,importlib.util,yaml,pathlib
-STEPS,LIMIT=5000,60
+import sys,os,re,ast,copy,json,random,itertools,subprocess,runpy,yaml,pathlib
+from concurrent.futures import ThreadPoolExecutor
+STEPS,SECONDS_PER_LESSON,LESSONS_AT_ONCE=5000,60,4
 class Endless(BaseException): pass
 class Ticks(ast.NodeTransformer):
     def loop(self,n):
@@ -85,21 +86,37 @@ def prove(e,p):
     if not p.get('says'): say('the prompt shows no example')
     print(f'{key}: {tried} variants, {forms} accepted forms, {len(tests)} tests, {len(claims)} claims, 1000 random inputs')
     return bad,tried
+def lessons(folder): return sorted(folder.glob('[0-9]*.md'))
+def exercises(lesson): return yaml.safe_load(lesson.read_text(encoding='utf8').split('---\n',2)[1])['exercises']
+def load_proofs(folder):
+    proofs={}
+    for f in sorted((folder/'proofs').glob('*.py')):
+        for key,proof in runpy.run_path(str(f))['PROOF'].items():
+            if key in proofs: raise SystemExit(f'{key}: proved twice')
+            proofs[key]=proof
+    return proofs
+def check_lesson(folder,lesson):
+    proofs=load_proofs(folder); bad=[]; shown=total=0
+    for e in exercises(folder/lesson):
+        if re.search(r'\bdecoys?\b',repr({**e,'decoys':0}).replace("'decoys'",''),re.I): bad.append(f'{e["key"]}: learners do not know the word "decoy"')
+        if not e.get('code'): continue
+        shown+=1
+        if e['key'] not in proofs: bad.append(f'{e["key"]}: no proof'); continue
+        b,n=prove(e,proofs[e['key']]); bad+=b; total+=n
+    print(json.dumps({'shown':shown,'tried':total,'bad':bad}))
+def run_lesson(folder,lesson):
+    try: r=subprocess.run([sys.executable,'-B',__file__,'--lesson',str(folder),lesson.name],capture_output=True,encoding='utf8',timeout=SECONDS_PER_LESSON,env={**os.environ,'PYTHONIOENCODING':'utf8'})
+    except subprocess.TimeoutExpired: return {'shown':0,'tried':0,'bad':[f'{lesson.name}: stopped after {SECONDS_PER_LESSON} seconds']}
+    if r.returncode: return {'shown':0,'tried':0,'bad':[f'{lesson.name}: {r.stderr.strip()}']}
+    *told,last=r.stdout.splitlines(); print(*told,sep='\n'); return json.loads(last)
 def main(repo,subject,pathway):
-    folder=pathlib.Path(repo)/'content'/subject/pathway
-    spec=importlib.util.spec_from_file_location('proof',folder/'proof.py'); proof=importlib.util.module_from_spec(spec); spec.loader.exec_module(proof)
-    bad=[]; total=0; seen=set()
-    for f in sorted(folder.glob('[0-9]*.md')):
-        for e in yaml.safe_load(f.read_text(encoding='utf8').split('---\n',2)[1])['exercises']:
-            if re.search(r'\bdecoys?\b',repr({**e,'decoys':0}).replace("'decoys'",''),re.I): bad.append(f'{e["key"]}: learners do not know the word "decoy"')
-            if not e.get('code'): continue
-            seen.add(e['key'])
-            if e['key'] not in proof.PROOF: bad.append(f'{e["key"]}: no proof'); continue
-            b,n=prove(e,proof.PROOF[e['key']]); bad+=b; total+=n
-    bad+=[f'{k}: no such task' for k in set(proof.PROOF)-seen]
-    print(f'{len(seen)} tasks shown as code, {total} variants tried, {len(bad)} problems'); print(*bad,sep='\n'); return bool(bad)
+    folder=pathlib.Path(repo)/'content'/subject/pathway; found=lessons(folder)
+    if not found: sys.exit(f'no lessons in {folder}')
+    code_tasks={e['key'] for lesson in found for e in exercises(lesson) if e.get('code')}
+    with ThreadPoolExecutor(LESSONS_AT_ONCE) as pool: done=list(pool.map(lambda lesson:run_lesson(folder,lesson),found))
+    bad=[line for r in done for line in r['bad']]+[f'{k}: no such task' for k in sorted(set(load_proofs(folder))-code_tasks)]
+    print(f'{sum(r["shown"] for r in done)} tasks shown as code, {sum(r["tried"] for r in done)} variants tried, {len(bad)} problems'); print(*bad,sep='\n'); return bool(bad)
 if __name__=='__main__':
-    if sys.argv[1:2]==['--run']: sys.exit(main(*sys.argv[2:]))
+    if sys.argv[1:2]==['--lesson']: sys.exit(check_lesson(pathlib.Path(sys.argv[2]),sys.argv[3]))
     if len(sys.argv)!=4: sys.exit('usage: prove.py <repo> <subject> <pathway>')
-    try: sys.exit(subprocess.run([sys.executable,'-B',__file__,'--run',*sys.argv[1:]],timeout=LIMIT).returncode)
-    except subprocess.TimeoutExpired: sys.exit(f'stopped after {LIMIT} seconds')
+    sys.exit(main(*sys.argv[1:]))

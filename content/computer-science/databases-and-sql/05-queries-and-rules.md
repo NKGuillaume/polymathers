@@ -190,7 +190,7 @@ exercises:
     - Every ticket has a date
     UNIQUE:
     - No two tickets have the same code
-    CHECK:
+    CHECK (...):
     - The price is not below zero
     - The row is between 1 and 40
   reference_answer: A value must exist, must not repeat, or must meet a condition.

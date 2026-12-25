@@ -1,0 +1,93 @@
+- slug: logical-connectives
+  name: And, or, not
+  definition: Ways to build statements from smaller ones. "P and Q" needs both, "P or Q" needs at least one, and
+    "not P" reverses P.
+  prereqs: []
+- slug: conditional-statements
+  name: If and then
+  definition: '"If P then Q" is false only when P is true and Q is false. It means the same as its contrapositive,
+    "if not Q then not P".'
+  prereqs:
+  - logical-connectives
+- slug: quantifiers
+  name: For all and there exists
+  definition: '"For all x, P(x)" says P holds for every x. "There exists x with P(x)" says it holds for at least
+    one.'
+  prereqs:
+  - logical-connectives
+- slug: negating-quantifiers
+  name: Negating quantifiers
+  definition: To deny "for all x, P(x)", say "there exists x with not P(x)". To deny "there exists", say "for all
+    x, not P(x)".
+  prereqs:
+  - quantifiers
+- slug: direct-proof
+  name: Direct proof and the contrapositive
+  definition: To prove "if P then Q", assume P and reason to Q, or assume not Q and reason to not P.
+  prereqs:
+  - conditional-statements
+- slug: proof-by-contradiction
+  name: Proof by contradiction
+  definition: Assume the opposite of what you want and reason to something impossible. The assumption must then
+    be false.
+  prereqs:
+  - direct-proof
+- slug: quantifier-proofs
+  name: Proving for all and there exists
+  definition: To prove "for all x", take an arbitrary x. To prove "there exists x", give one that works.
+  prereqs:
+  - quantifiers
+  - direct-proof
+- slug: proof-by-cases
+  name: Proof by cases
+  definition: Split into cases that cover every possibility, and prove the goal in each one.
+  prereqs:
+  - direct-proof
+- slug: relations
+  name: Relations
+  definition: A relation on a set says which pairs of elements are related. It may be reflexive, symmetric or transitive.
+  prereqs:
+  - quantifiers
+- slug: equivalence-relations
+  name: Equivalence relations
+  definition: A relation that is reflexive, symmetric and transitive. It splits a set into separate classes of elements
+    that count as the same.
+  prereqs:
+  - relations
+- slug: one-to-one-and-onto
+  name: One-to-one and onto
+  definition: A function is one-to-one if different inputs give different outputs, and onto if every element of
+    the target is an output.
+  prereqs:
+  - relations
+  - quantifier-proofs
+- slug: inverse-functions
+  name: Inverse functions
+  definition: A function has an inverse, which undoes it, exactly when it is both one-to-one and onto.
+  prereqs:
+  - one-to-one-and-onto
+- slug: mathematical-induction
+  name: Mathematical induction
+  definition: To prove P(n) for every natural number n, prove P(0), then prove that P(n) always leads to P(n + 1).
+  prereqs:
+  - direct-proof
+  - quantifiers
+- slug: strong-induction
+  name: Strong induction
+  definition: To prove P(n), you may assume P(k) for every smaller k, not only for the one just before.
+  prereqs:
+  - mathematical-induction
+- slug: divisibility
+  name: Divisibility and primes
+  definition: An integer a divides b if b = ak for some integer k. Every integer above 1 is a product of primes
+    in just one way.
+  prereqs:
+  - direct-proof
+  - quantifiers
+- slug: countable-sets
+  name: Countable and uncountable sets
+  definition: A set is countable if its elements can be listed. The integers and the rationals can be. The real
+    numbers cannot.
+  prereqs:
+  - one-to-one-and-onto
+  - proof-by-contradiction
