@@ -52,3 +52,19 @@ your-own-task:
   - {t: Your own task, n: I had to make the sign-up form work by Friday., mark: true}
   - {t: Your actions, n: 'I did this, then that.'}
   links: [what was your part?, what did you do?]
+actions-with-i:
+  kind: flow
+  alt: 'Three steps from top to bottom, each with a reason. I timed each step, so that I did not have to guess. I looked at the slowest one, a database search, because it took most of the time. I added an index, so that the search is quick.'
+  caption: Teo's actions. Each box is a step that somebody could watch, and below it the reason.
+  steps:
+  - {t: I timed each step, n: so that I did not have to guess}
+  - {t: I looked at the slowest one, n: because it took most of the time}
+  - {t: I added an index, n: so that the search is quick}
+results-you-can-show:
+  kind: bars
+  alt: 'Two bars for the time until the page opens. Before the index: 8 seconds. After it, highlighted: 2 seconds, a quarter of the length.'
+  caption: Teo's result, with a before and an after. 6 of the 8 seconds are gone, which is 75% less time.
+  unit: ' seconds'
+  bars:
+  - {t: Before the index, v: 8}
+  - {t: After the index, v: 2, mark: true}

@@ -31,3 +31,13 @@
     a date.
   prereqs:
   - star-method
+- slug: actions-with-i
+  name: Actions you took
+  definition: The steps that you took yourself, in order, with the reason for the important ones.
+  prereqs:
+  - your-own-task
+- slug: results-you-can-show
+  name: Results you can show
+  definition: 'A change that somebody else could check: a number, or something that people could do afterwards.'
+  prereqs:
+  - actions-with-i
