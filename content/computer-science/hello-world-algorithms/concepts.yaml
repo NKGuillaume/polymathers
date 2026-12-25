@@ -1,0 +1,73 @@
+- slug: algorithm-jobs
+  name: Four jobs for algorithms
+  definition: Most algorithms we meet put things in order, put them into classes, link them, or filter them.
+  prereqs: []
+- slug: rules-or-learning
+  name: Written rules and learned rules
+  definition: In some algorithms people wrote each rule. In others the rules were found in examples. They fail and
+    are explained in different ways.
+  prereqs:
+  - algorithm-jobs
+  - supervised-learning
+- slug: calibrated-reliance
+  name: Trusting a machine the right amount
+  definition: Following a machine when it is likely to be right, and not when it is likely to be wrong. Too much and
+    too little trust both cost something.
+  prereqs:
+  - rules-or-learning
+- slug: automation-irony
+  name: The irony of automation
+  definition: The more a machine does, the less practice people get, and the harder the moments that are left to them.
+  prereqs:
+  - calibrated-reliance
+- slug: inferred-profiles
+  name: Profiles and inferred facts
+  definition: Facts that nobody told a system, but that it guesses from other data about a person and about people
+    like them.
+  prereqs:
+  - rules-or-learning
+  - correlation
+- slug: re-identification
+  name: Finding the person in anonymous data
+  definition: Data without names can still point to one person, once a few ordinary details are combined.
+  prereqs:
+  - inferred-profiles
+- slug: screening-errors
+  name: Two error rates in screening
+  definition: Sensitivity is the share of ill people who are found. Specificity is the share of healthy people who
+    are cleared. Screening needs both.
+  prereqs:
+  - bayes-rule
+  - precision-recall
+- slug: fairness-trade-offs
+  name: Fairness measures that conflict
+  definition: If an outcome is more common in one group than in another, an imperfect score cannot meet all the usual
+    tests of fairness at once.
+  prereqs:
+  - screening-errors
+  - dataset-bias
+- slug: predictive-feedback-loops
+  name: Predictions that feed themselves
+  definition: A prediction changes what people do, and this changes the data that the next prediction learns from.
+  prereqs:
+  - fairness-trade-offs
+- slug: popularity-cascades
+  name: Popularity, luck and taste
+  definition: When people see what others chose, early luck can grow into a hit. Popularity is then a poor measure
+    of quality.
+  prereqs:
+  - predictive-feedback-loops
+  - conformity
+- slug: human-machine-teams
+  name: People and machines as a team
+  definition: Dividing the work so that each side covers errors of the other, and checking that the team really beats
+    both.
+  prereqs:
+  - calibrated-reliance
+  - automation-irony
+- slug: contestable-decisions
+  name: Decisions you can challenge
+  definition: A decision is contestable if people learn of it, get a reason, and reach someone who is able to change
+    it.
+  prereqs:
+  - human-machine-teams
