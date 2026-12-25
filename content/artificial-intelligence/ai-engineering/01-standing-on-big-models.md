@@ -219,6 +219,97 @@ exercises:
   reference_answer: Dividing by a small t widens the gaps between scores. Adding or subtracting t changes nothing
     in the end, as all weights grow by the same factor.
   difficulty: 3
+- key: building-on-foundation-models-distinguish-1
+  concept: building-on-foundation-models
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A museum adapts a model to answer visitors. Some steps only change what the model reads. Others change or create
+    its weights. Which is which?
+  groups:
+    Changes only the input:
+    - Paste the ticket prices into the input
+    - Show three sample answers in the prompt
+    - Say in the prompt to answer in French
+    Changes or creates weights:
+    - Train further on 2,000 past answers
+    - Start from random weights and train
+  replies:
+  - piece: Paste the ticket prices into the input
+    note: The model reads the prices. Nothing inside it changes.
+  - piece: Show three sample answers in the prompt
+    note: Examples in the prompt are part of the input. No training happens.
+  - piece: Say in the prompt to answer in French
+    note: This is an instruction that the model reads.
+  - piece: Train further on 2,000 past answers
+    note: 'This is fine-tuning: the existing weights are moved.'
+  - piece: Start from random weights and train
+    note: 'This is pre-training: the weights are created by training.'
+  reference_answer: Prompting and adding context only change the input. Fine-tuning and pre-training change the weights.
+  difficulty: 3
+- key: building-on-foundation-models-transfer-1
+  concept: building-on-foundation-models
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A bank, a school and a clinic each build a helper on the same model from a provider. Each team writes its own
+    prompt, and they share no data. All three helpers misread the same unusual way of writing dates. What is the likeliest
+    reason?
+  options:
+  - text: The shared model carries the flaw into all three
+    correct: true
+  - text: The three prompts happen to hold the same mistake
+    note: Each team wrote its own prompt. What the three share is the model.
+  - text: The helpers have passed the habit on to each other
+    note: They share no data, so nothing can travel between them.
+  - text: Each team chose a temperature that is too high
+    note: Chance would give scattered errors, not the same one in all three.
+  reference_answer: A flaw of a shared model is inherited by the applications built on it. Each team has to test for
+    it.
+  difficulty: 3
+- key: token-sampling-distinguish-1
+  concept: token-sampling
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: At step A, four tokens have the probabilities 0.9, 0.05, 0.03 and 0.02. At step B they have 0.3, 0.25, 0.25
+    and 0.2. Compare top-k with k = 3 and top-p with p = 0.85.
+  text: Top-k keeps {{3}} tokens at each of the two steps. Top-p keeps {{1}} at step A and {{4}} at step B.
+  decoys:
+  - '2'
+  - '0.85'
+  replies:
+  - piece: '1'
+    gap: 1
+    note: That is top-p at step A. Top-k keeps k tokens, however likely they are.
+  - piece: '3'
+    gap: 2
+    note: Top-p has no fixed number. The first token alone already reaches 0.85.
+  - piece: '3'
+    gap: 3
+    note: The first three add up to 0.8, which is still below 0.85.
+  - piece: '2'
+    gap: 3
+    note: The first two add up to only 0.55.
+  reference_answer: Top-k keeps a fixed number. Top-p keeps few tokens when one is very likely, and more when the probabilities
+    are close together.
+  difficulty: 3
+- key: token-sampling-transfer-1
+  concept: token-sampling
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A weather assistant chooses between two tokens: "rain" with probability 0.6 and "sun" with 0.4. You set the
+    temperature to 0.5. This has the same effect as raising each probability to the power 1/T and scaling them to sum
+    to 1. What is the new probability of "rain"? Round to two decimals.'
+  answer: 0.69
+  tolerance: 0.005
+  reference_answer: 1/T is 2. The squares are 0.36 and 0.16, and 0.36 / 0.52 is about 0.69.
+  difficulty: 3
 ---
 
 ## Do not grow your own wheat {#building-on-foundation-models}

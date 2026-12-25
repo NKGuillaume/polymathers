@@ -221,6 +221,84 @@ exercises:
   reference_answer: Hard limits first, then the price. Choosing from the earlier lists would bring back models that
     broke a limit.
   difficulty: 3
+- key: ai-as-judge-distinguish-1
+  concept: ai-as-judge
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A recipe site plans who checks each quality of a written recipe. One job should not go to a judge model. Find
+    that line and fix it.
+  lines:
+  - 'Friendly tone: ask a judge model.'
+  - 'Amounts add up: ask a judge model.'
+  - 'Steps are easy to follow: ask a judge model.'
+  wrong: 1
+  fix: 'Amounts add up: let a program add them.'
+  decoys:
+  - 'Amounts add up: ask two judge models.'
+  - 'Amounts add up: ask the writing model.'
+  replies:
+  - piece: 'Amounts add up: ask two judge models.'
+    note: Judges can share a blind spot. A sum can be computed exactly.
+  - piece: 'Amounts add up: ask the writing model.'
+    note: It would check its own work, and a sum needs no model at all.
+  reference_answer: What a program or a source can verify, let it verify. Keep the judge for qualities such as tone and
+    clarity.
+  difficulty: 3
+- key: ai-as-judge-transfer-1
+  concept: ai-as-judge
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A college uses a judge model to flag weak essays. Teachers have marked 200 essays and found 30 weak ones. The
+    judge flags 12 of those 30, and also 5 of the other 170. What percentage of the weak essays does the judge catch?
+  answer: 40
+  tolerance: 0
+  unit: '%'
+  reference_answer: 12 of 30 is 40%. It agrees with the teachers on 177 of 200 essays, which is 88.5% and hides that
+    it misses most weak ones.
+  difficulty: 3
+- key: own-evaluation-sets-distinguish-1
+  concept: own-evaluation-sets
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A library picks a model to answer questions from its own readers. Which of these belong in its evaluation set,
+    and which can only help to make a shortlist?
+  groups:
+    Evaluation set:
+    - A reader question that failed last month
+    - A rare request found in your own logs
+    Only for a shortlist:
+    - A public ranking of models on exam papers
+    - A maker's score on a coding benchmark
+  replies:
+  - piece: A reader question that failed last month
+    note: A real failure from your own work is just what the set should hold.
+  - piece: A rare request found in your own logs
+    note: Rare cases from real use belong in the set, as their own group.
+  - piece: A public ranking of models on exam papers
+    note: These are other people's cases for another task.
+  - piece: A maker's score on a coding benchmark
+    note: Coding tasks say little about questions from readers.
+  reference_answer: An evaluation set holds your own cases with a way of marking them. Public scores measure other tasks.
+  difficulty: 3
+- key: own-evaluation-sets-transfer-1
+  concept: own-evaluation-sets
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A translation team tests with 150 sentences, and the pass rate is uncertain by about 4 points. The uncertainty
+    shrinks with the square root of the number of cases. About how many sentences bring it down to 1 point?
+  answer: 2400
+  tolerance: 0
+  unit: sentences
+  reference_answer: '4 points to 1 point is a quarter. That takes 4 x 4 = 16 times as many cases: 16 x 150 = 2,400.'
+  difficulty: 3
 ---
 
 ## The judge has habits {#ai-as-judge}

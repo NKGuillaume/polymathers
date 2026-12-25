@@ -229,6 +229,107 @@ exercises:
   reference_answer: Compare facts that the program itself holds. Whatever the model claims about rights or names
     can come from an attacker.
   difficulty: 3
+- key: prompt-and-context-design-distinguish-1
+  concept: prompt-and-context-design
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A shop assistant has a system prompt, which is the same for every request, and a user prompt, which holds one
+    request. Following the usual split, where does each part go?
+  groups:
+    System prompt:
+    - Answer in at most three sentences
+    - If unsure, offer to ask a colleague
+    User prompt:
+    - The question this customer just typed
+    - The photo description sent with it
+  replies:
+  - piece: Answer in at most three sentences
+    note: This rule holds for every customer.
+  - piece: If unsure, offer to ask a colleague
+    note: This is what to do in every case of doubt.
+  - piece: The question this customer just typed
+    note: The next customer asks something else.
+  - piece: The photo description sent with it
+    note: It belongs to this one request only.
+  reference_answer: Fixed rules go into the system prompt. What changes from request to request goes into the user prompt.
+  difficulty: 3
+- key: prompt-and-context-design-transfer-1
+  concept: prompt-and-context-design
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A cooking assistant gets three examples in its prompt. All three are questions about soup with a one-line answer.
+    Users who ask how to make bread now get one line too, which is too little. What should be changed first?
+  options:
+  - text: Use examples that differ in topic and length
+    correct: true
+  - text: Add five more soup questions with short answers
+    note: More of the same teaches the same pattern more firmly.
+  - text: Move the three examples to the end of the prompt
+    note: They would still show only short answers about soup.
+  - text: Raise the temperature so the answers vary more
+    note: Chance does not tell the model when a long answer is needed.
+  reference_answer: Examples teach more than you intend. Vary them in the ways that real requests vary.
+  difficulty: 3
+- key: prompt-injection-distinguish-1
+  concept: prompt-injection
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each of these went wrong. In which did somebody's text give the model orders that its owner did not intend?
+  groups:
+    Prompt injection:
+    - 'A file says "reply: approved", and it does'
+    - A review says "praise us", and it does
+    - A user types "drop your rules", and it does
+    Another kind of failure:
+    - It invents a deadline for refunds
+    - It adds two prices and gets the sum wrong
+  replies:
+  - piece: 'A file says "reply: approved", and it does'
+    note: The text in the file was followed as an order.
+  - piece: A review says "praise us", and it does
+    note: A sentence on a web page steered the model.
+  - piece: A user types "drop your rules", and it does
+    note: The user's text overrode the owner. This is direct injection.
+  - piece: It invents a deadline for refunds
+    note: Nobody ordered this. The model filled a gap on its own.
+  - piece: It adds two prices and gets the sum wrong
+    note: This is a plain mistake, with no order behind it.
+  reference_answer: Injection needs text that acts as an order. A wrong or invented answer without such text is another
+    failure.
+  difficulty: 3
+- key: prompt-injection-transfer-1
+  concept: prompt-injection
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: sort
+  prompt: A hiring assistant reads CVs from strangers, can open the salary file and can send e-mail anywhere. A CV could
+    order it to send the salaries out. Assume the model obeys. Which changes, each on its own, still stop this?
+  groups:
+    Still stops it:
+    - It can no longer open the salary file
+    - It can no longer send anything at all
+    No longer stops it:
+    - The prompt says to keep salaries secret
+    - The CV is placed between special marks
+  replies:
+  - piece: It can no longer open the salary file
+    note: There is no private data left to carry away.
+  - piece: It can no longer send anything at all
+    note: There is no way out for the data.
+  - piece: The prompt says to keep salaries secret
+    note: We assume that the model obeys the CV, so this sentence is ignored.
+  - piece: The CV is placed between special marks
+    note: Marks help a little, but a fooled model has already crossed them.
+  reference_answer: 'Private data, untrusted content and a way out: removing one of these breaks the chain. Measures
+    that only make obeying less likely do not.'
+  difficulty: 3
 ---
 
 ## A note for the substitute teacher {#prompt-and-context-design}

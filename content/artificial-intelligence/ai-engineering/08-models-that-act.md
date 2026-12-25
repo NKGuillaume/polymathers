@@ -220,6 +220,100 @@ exercises:
   reference_answer: Refuse only if the tool is risky and nobody said yes. The wrong version refuses just what was
     approved.
   difficulty: 3
+- key: tool-using-agents-distinguish-1
+  concept: tool-using-agents
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which jobs are best done by a fixed sequence in ordinary code, and which need an agent, where the model picks
+    each next step?
+  groups:
+    Fixed sequence:
+    - 'Each night: total the sales, mail the sum'
+    - Shrink every new photo to 800 pixels wide
+    Agent:
+    - Find why a build fails, clue by clue
+    - Trace a lost parcel through any leads
+  replies:
+  - piece: 'Each night: total the sales, mail the sum'
+    note: The same two steps every time.
+  - piece: Shrink every new photo to 800 pixels wide
+    note: One known step for each photo.
+  - piece: Find why a build fails, clue by clue
+    note: What to open next depends on the last error.
+  - piece: Trace a lost parcel through any leads
+    note: Each reply decides whom to ask next.
+  reference_answer: If the steps are known in advance, write them as code. Use an agent when the next step depends on
+    what was just found.
+  difficulty: 3
+- key: tool-using-agents-transfer-1
+  concept: tool-using-agents
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: An agent books a trip in 5 steps. Each try of a step succeeds with probability 0.9, independently. A check
+    now spots every failed try, and the step is tried once more. What is the chance in per cent that all 5 steps succeed?
+    Round to a whole number.
+  answer: 95
+  tolerance: 0.5
+  unit: '%'
+  reference_answer: 'A step fails only if both tries fail: 0.1 x 0.1 = 0.01. Then 0.99^5 is about 0.95, far better than
+    0.59 without the check.'
+  difficulty: 3
+- key: agent-permissions-distinguish-1
+  concept: agent-permissions
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A school plans three remedies for its assistant. One remedy does not remove its problem. Find that line and
+    fix it.
+  lines:
+  - 'Extra delete tool: offer a read tool only.'
+  - 'Opens every file: a teacher approves reads.'
+  - 'Mails parents alone: a teacher approves.'
+  wrong: 1
+  fix: 'Opens every file: use the asker''s rights.'
+  decoys:
+  - 'Opens every file: tell it to open few.'
+  - 'Opens every file: log each file it opens.'
+  replies:
+  - piece: 'Opens every file: tell it to open few.'
+    note: The account can still open everything. A prompt is not a limit.
+  - piece: 'Opens every file: log each file it opens.'
+    note: A log shows the harm afterwards. It does not prevent it.
+  reference_answer: Too many permissions are cured by narrower access. Approval is the cure for too much autonomy.
+  difficulty: 3
+- key: agent-permissions-transfer-1
+  concept: agent-permissions
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A shop's agent may call pay() again after a timeout. Order "A7" for 500 cents must be paid only once, even
+    when pay() is called twice for it. Find the wrong line and fix it.
+  code: true
+  lines:
+  - 'def pay(bank, paid, order, cents):'
+  - '    if order in paid:'
+  - '        return "already paid"'
+  - '    bank(order, cents)'
+  - '    paid.add(cents)'
+  - '    return "paid"'
+  wrong: 4
+  fix: '    paid.add(order)'
+  decoys:
+  - '    paid.add((order, cents))'
+  - '    paid.add("order")'
+  replies:
+  - piece: '    paid.add((order, cents))'
+    note: The test looks for "A7" alone, which is not in the set, so it pays again.
+  - piece: '    paid.add("order")'
+    note: This stores the word "order", not "A7", so it pays again.
+  reference_answer: Remember which order was paid, and check for the same thing. Then a repeated call does no harm.
+  difficulty: 3
 ---
 
 ## A cook who calls through the hatch {#tool-using-agents}

@@ -217,6 +217,104 @@ exercises:
   - '        if text not in kept:'
   reference_answer: The set holds tidied keys, so look for the tidied key. The original text is what you keep.
   difficulty: 3
+- key: when-to-fine-tune-distinguish-1
+  concept: when-to-fine-tune
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A firm compares full fine-tuning with LoRA for a weight matrix W. It wants a different habit for each of two
+    customers.
+  text: Full fine-tuning leaves W {{changed}}. LoRA leaves W {{frozen}} and uses {{W + BA}}. To serve both customers,
+    LoRA needs one W and two {{add-ons}}.
+  decoys:
+  - BA
+  - copies of W
+  replies:
+  - piece: frozen
+    gap: 1
+    note: Full fine-tuning trains the weights of W themselves.
+  - piece: changed
+    gap: 2
+    note: In LoRA the original weights are not trained.
+  - piece: BA
+    gap: 3
+    note: BA is only the change. Without W the model has lost what it knew.
+  - piece: copies of W
+    gap: 4
+    note: W can be shared, as it never changes. Only the small parts differ.
+  reference_answer: Full fine-tuning changes W itself. LoRA leaves W frozen and trains a small add-on, B times A, which
+    can be swapped.
+  difficulty: 3
+- key: when-to-fine-tune-transfer-1
+  concept: when-to-fine-tune
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A model is fine-tuned to write legal letters, and its pass rate on letters rises from 40% to 90%. It used to
+    pass 46 of 50 translation cases. Now it passes 37 of them. By how many percentage points did the translation pass
+    rate fall?
+  answer: 18
+  tolerance: 0
+  unit: points
+  reference_answer: 46/50 is 92% and 37/50 is 74%, a fall of 18 points. Training for one task can weaken others, so test
+    the old ones too.
+  difficulty: 3
+- key: fine-tuning-data-distinguish-1
+  concept: fine-tuning-data
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A team checks its training data for three different faults: in quality, in coverage and in quantity.'
+  text: 'Many answers state a wrong price: a fault of {{quality}}. No example asks about refunds, though users do: a
+    fault of {{coverage}}. All is correct and varied, but results still improve with each added portion: a fault of {{quantity}}.'
+  decoys:
+  - duplicates
+  - speed
+  replies:
+  - piece: coverage
+    gap: 1
+    note: The topic is there. The answers about it are wrong.
+  - piece: quality
+    gap: 2
+    note: No answer is wrong here. A whole kind of request is missing.
+  - piece: duplicates
+    gap: 3
+    note: Copies add nothing new. Here new examples still help.
+  reference_answer: Quality asks whether each answer is right. Coverage asks whether the variety is there. Quantity asks
+    whether more examples still help.
+  difficulty: 3
+- key: fine-tuning-data-transfer-1
+  concept: fine-tuning-data
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: 'A model wrote sums to train on: (a, b, answer). Only correct sums may be kept, each question once. From [(2,
+    3, 5), (4, 4, 9), (2, 3, 5), (4, 4, 8)] the result must be [(2, 3, 5), (4, 4, 8)]. Find the wrong line and fix it.'
+  code: true
+  lines:
+  - 'def keep(examples):'
+  - '    seen, good = set(), []'
+  - '    for a, b, s in examples:'
+  - '        if (a, b) not in seen:'
+  - '            seen.add((a, b))'
+  - '            good.append((a, b, s))'
+  - '    return good'
+  wrong: 3
+  fix: '        if s == a+b and (a, b) not in seen:'
+  decoys:
+  - '        if s == a+b or (a, b) not in seen:'
+  - '        if s > 0 and (a, b) not in seen:'
+  replies:
+  - piece: '        if s == a+b or (a, b) not in seen:'
+    note: A new question passes even when its sum is wrong, so (4, 4, 9) is kept.
+  - piece: '        if s > 0 and (a, b) not in seen:'
+    note: 9 is above zero too, so the wrong sum for 4 and 4 is kept.
+  reference_answer: Generated examples need a check and a filter. Keep a sum only if it is right and new.
+  difficulty: 3
 ---
 
 ## A course and a note {#when-to-fine-tune}

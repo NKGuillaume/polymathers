@@ -222,6 +222,106 @@ exercises:
   reference_answer: Check what the model wrote, not only what the user asked. A harmless question can get a harmful
     answer.
   difficulty: 3
+- key: inference-speed-and-cost-distinguish-1
+  concept: inference-speed-and-cost
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Alone, a user gets 50 tokens per second. In a batch of 8, each user gets 20 tokens per second. Every reply
+    has 100 tokens. Ignore the wait for the first token.
+  text: In the batch, one reply takes {{5}} seconds. The throughput of the server is {{160}} tokens per second, against
+    {{50}} with a single user.
+  decoys:
+  - '2'
+  - '20'
+  - '400'
+  replies:
+  - piece: '2'
+    gap: 1
+    note: That is 100 tokens at 50 per second, the time for a user who is alone.
+  - piece: '20'
+    gap: 2
+    note: 20 is the speed for one user. Throughput counts all 8 together.
+  - piece: '400'
+    gap: 2
+    note: 400 assumes that each of the 8 still gets 50 tokens per second.
+  - piece: '20'
+    gap: 3
+    note: A single user gets 50 per second.
+  reference_answer: Each user waits longer, 5 seconds instead of 2, while the server writes 160 tokens per second instead
+    of 50. Speed for one and throughput for all are different measures.
+  difficulty: 3
+- key: inference-speed-and-cost-transfer-1
+  concept: inference-speed-and-cost
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A help desk sends 1,000 tasks to a small model at 1 cent each, and it solves 600. The other 400 then go to
+    a large model at 5 cents each, which solves all of them. How many cents does one solved task cost on average?
+  answer: 3
+  tolerance: 0
+  unit: cents
+  reference_answer: '1,000 x 1 + 400 x 5 = 3,000 cents for 1,000 solved tasks: 3 cents each. The failed tries count too.'
+  difficulty: 3
+- key: guardrails-and-feedback-distinguish-1
+  concept: guardrails-and-feedback
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Name what each part of a ticket system's assistant is.
+  text: 'A check stops a reply that holds a card number: a {{guardrail}}. A chart shows the cost per day going up: {{monitoring}}.
+    Users often ask the same thing again in new words: {{implicit}} feedback. A user clicks "this was wrong": {{explicit}}
+    feedback.'
+  decoys:
+  - batching
+  - cache
+  replies:
+  - piece: monitoring
+    gap: 1
+    note: Monitoring records what happened. This check prevents the reply from going out.
+  - piece: guardrail
+    gap: 2
+    note: A chart stops nothing. It shows what is going on.
+  - piece: explicit
+    gap: 3
+    note: The users did not give a verdict. You read it from what they did.
+  - piece: implicit
+    gap: 4
+    note: Here the user states a verdict on purpose.
+  reference_answer: A guardrail acts before harm is done. Monitoring records how the system runs. Feedback comes from
+    what users say or do.
+  difficulty: 3
+- key: guardrails-and-feedback-transfer-1
+  concept: guardrails-and-feedback
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A bus company tests the filter on its chat assistant. Each case is (bad, blocked). The function must count
+    the bad replies that got through and the good replies that were blocked. Find the wrong line and fix it.
+  code: true
+  lines:
+  - 'def errors(cases):'
+  - '    miss = sum(1 for bad, blocked in cases'
+  - '               if bad and not blocked)'
+  - '    false = sum(1 for bad, blocked in cases'
+  - '                if bad and blocked)'
+  - '    return miss, false'
+  wrong: 4
+  fix: '                if not bad and blocked)'
+  decoys:
+  - '                if not bad and not blocked)'
+  - '                if bad or blocked)'
+  replies:
+  - piece: '                if not bad and not blocked)'
+    note: These are good replies that got through, which is no error.
+  - piece: '                if bad or blocked)'
+    note: This also counts misses and rightly blocked bad replies.
+  reference_answer: A guardrail fails in two ways. A miss is bad and not blocked, and a false alarm is not bad but blocked.
+  difficulty: 3
 ---
 
 ## The bus or the taxi {#inference-speed-and-cost}
