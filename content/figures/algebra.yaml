@@ -1263,3 +1263,59 @@ function-graphs:
       - dots:
         - [4, 0]
         mark: true
+domain-and-range:
+  kind: plot
+  alt: The graph of the square root of x minus 5. It starts at the filled point 5 on the horizontal axis and rises
+    slowly to the right. The axis is highlighted from 5 onwards. To the left of 5 there is no curve.
+  caption: Only inputs from 5 upwards are allowed, so the curve of $\surd(x - 5)$ starts there. Its outputs begin
+    at 0 and go up.
+  x: [0, 14.5]
+  y: [-0.8, 3.8]
+  xlabel: input x
+  ylabel: output y
+  xticks: [0, 5, 9, 14]
+  yticks: [0, 1, 2, 3]
+  marks:
+  - line:
+    - [5, 0]
+    - [5.022, 0.15]
+    - [5.09, 0.3]
+    - [5.202, 0.45]
+    - [5.36, 0.6]
+    - [5.562, 0.75]
+    - [5.81, 0.9]
+    - [6.103, 1.05]
+    - [6.44, 1.2]
+    - [6.822, 1.35]
+    - [7.25, 1.5]
+    - [7.723, 1.65]
+    - [8.24, 1.8]
+    - [8.803, 1.95]
+    - [9.41, 2.1]
+    - [10.062, 2.25]
+    - [10.76, 2.4]
+    - [11.502, 2.55]
+    - [12.29, 2.7]
+    - [13.123, 2.85]
+    - [14, 3]
+  - line:
+    - [5, 0]
+    - [14.3, 0]
+    mark: true
+  - dots:
+    - [5, 0]
+    mark: true
+  - text: not|allowed
+    at: [2.4, 1]
+  - text: domain
+    at: [9.7, -0.5]
+function-composition:
+  kind: compare
+  alt: 'Two columns. Coupon first: start at 100, 10 off gives 90, 20 percent off gives 72. Sale first: start at
+    100, 20 percent off gives 80, 10 off gives 70.'
+  caption: The same two functions in two orders. The output of each step is the input of the next.
+  columns:
+  - t: 'Coupon first: $s(c(100))$'
+    lines: ['Start: 100', '10 off: 90', '20% off: 72']
+  - t: 'Sale first: $c(s(100))$'
+    lines: ['Start: 100', '20% off: 80', '10 off: 70']

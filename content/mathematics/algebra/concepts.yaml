@@ -77,3 +77,17 @@
   - slope-and-intercept
   related:
   - average-rate-of-change
+- slug: domain-and-range
+  name: Domain and range
+  definition: The domain is the set of all allowed inputs. The range is the set of all outputs that occur.
+  prereqs:
+  - function-notation
+  - function-graphs
+  - inequalities
+- slug: function-composition
+  name: Putting functions together
+  definition: Feeding the output of one function into the next. In f(g(x)) the inner function g works first.
+  prereqs:
+  - function-notation
+  related:
+  - inverse-functions
