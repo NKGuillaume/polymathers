@@ -769,6 +769,149 @@ exercises:
   reference_answer: And if one follower breaks down, all writes stop. Lag is not removed by this. It is moved from
     the readers to the writers.
   difficulty: 4
+- key: replication-lag-distinguish-1
+  concept: replication-lag
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A follower stands in the same building. A read sent to it is answered within 2 ms. It applies each change 40
+    seconds after the leader. At 9:00:00 the leader changes a price. A program reads from the follower at 9:00:10.
+  text: The answer arrives after about {{2 ms}}. It shows the {{old}} price. The follower shows the new price from {{9:00:40}}
+    on.
+  decoys:
+  - 40 seconds
+  - new
+  - '9:00:12'
+  replies:
+  - piece: 40 seconds
+    gap: 1
+    note: That is how far the follower is behind, not how long a request takes.
+  - piece: new
+    gap: 2
+    note: Only 10 of the 40 seconds have passed.
+  - piece: '9:00:12'
+    gap: 3
+    note: The quick answer to a request does not speed up the copying.
+  reference_answer: How long a request takes and how old its answer is are two different things. A quick follower can
+    be far behind.
+  difficulty: 3
+- key: replication-lag-transfer-1
+  concept: replication-lag
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A shop's leader writes 500 records per second during a sale. A follower can apply only 300 per second. It was
+    up to date when the sale began. After 10 minutes the sale ends, and the leader writes 100 per second. How many seconds
+    later has the follower caught up?
+  answer: 600
+  tolerance: 0
+  unit: seconds
+  reference_answer: In the sale it falls behind by 200 × 600 = 120,000 records. Afterwards it gains 300 - 100 = 200 per
+    second, so it needs 600 seconds.
+  difficulty: 3
+- key: read-your-own-writes-distinguish-1
+  concept: read-your-own-writes
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A site remembers for each user the log position of their last write. A follower may answer only if it has reached
+    that position. Ben has never written. Ben sees 5 comments, reloads and sees 3. Why does the rule not stop this?
+  options:
+  - text: It keeps track only of writes, not of reads
+    correct: true
+  - text: The followers apply the comments in a random order
+    note: A follower applies the log in order. The two followers have only got different distances.
+  - text: Ben's position is too high for any follower to meet
+    note: Ben has no position at all, so every follower may answer.
+  reference_answer: Read your own writes protects what you wrote. That what you have seen does not vanish is monotonic
+    reads, which needs the position of the last read.
+  difficulty: 3
+- key: read-your-own-writes-transfer-1
+  concept: read-your-own-writes
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A shopping list app keeps each login's last write position on the server. You add milk on your phone and then
+    look at your watch, which uses the same login. Put the events in order. One piece is not needed. Leave it out.
+  items:
+  - The phone sends "add milk" to the leader
+  - The leader saves it at position 90
+  - The server notes 90 for your login
+  - The watch asks for the list
+  - A follower that has reached 90 answers
+  decoys:
+  - The watch sends the position it saved
+  replies:
+  - piece: The watch sends the position it saved
+    note: The watch has written nothing, so it holds no position.
+  - piece: The server notes 90 for your login
+    before: The leader saves it at position 90
+    note: The position exists only once the leader has saved the write.
+  - piece: The watch asks for the list
+    before: The server notes 90 for your login
+    note: Then the server would not yet know which position to ask for.
+  - piece: A follower that has reached 90 answers
+    before: The watch asks for the list
+    note: The follower is chosen for a request that has arrived.
+  reference_answer: The position travels with the login and not with the device. So the watch is protected too.
+  difficulty: 3
+- key: monotonic-reads-distinguish-1
+  concept: monotonic-reads
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'A price only goes up: 22, then 24, then 25. Each line shows what one reader saw, in order. Which lines break
+    monotonic reads?'
+  groups:
+    Allowed:
+    - 22, then 22, then 22
+    - 22, then 25, then 25
+    Broken:
+    - 24, then 22
+    - 25, then 25, then 24
+  replies:
+  - piece: 22, then 22, then 22
+    note: The values are old, but they never go back.
+  - piece: 22, then 25, then 25
+    note: A step may be skipped.
+  - piece: 24, then 22
+    note: 22 is older than 24, which the reader had already seen.
+  - piece: 25, then 25, then 24
+    note: The last read is older than the two before it.
+  reference_answer: Old data is allowed, and so is standing still. Only going back from a newer value to an older one
+    is not.
+  difficulty: 3
+- key: monotonic-reads-transfer-1
+  concept: monotonic-reads
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A browser keeps the highest log position that it has seen, so that no follower takes it back in time. Two pages
+    load at once. The answer with 212 arrives first, then the one with 208. Find the line and fix it.
+  code: true
+  lines:
+  - seen = 0
+  - 'def note(position):'
+  - '    global seen'
+  - '    seen = position'
+  wrong: 3
+  fix: '    seen = max(seen, position)'
+  decoys:
+  - '    seen = min(seen, position)'
+  - '    seen = seen + position'
+  replies:
+  - piece: '    seen = min(seen, position)'
+    note: '`seen` starts at 0 and stays there, so any follower may answer.'
+  - piece: '    seen = seen + position'
+    note: After 212 and 208 it is 420. No follower has got that far.
+  reference_answer: Answers can arrive out of order. The mark must only move forward, so it keeps the larger of the two.
+  difficulty: 3
 ---
 
 ## The printed copy {#replication-lag}

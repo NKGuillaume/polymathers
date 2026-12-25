@@ -793,6 +793,147 @@ exercises:
   reference_answer: The log protects against a crash. The follower protects against the loss of the whole machine.
     They are two copies of the same records in two places.
   difficulty: 3
+- key: leader-replication-distinguish-1
+  concept: leader-replication
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A database has one leader and two followers. The followers apply every change within a second. There is also
+    a copy of the data from last night, the backup. Which of the two helps?
+  groups:
+    A follower is enough:
+    - The leader's disk breaks for good
+    - Twice as many people want to read prices
+    Only the backup has the old data:
+    - A wrong command set all prices to 0 an hour ago
+    - A table was deleted by mistake at noon
+  replies:
+  - piece: The leader's disk breaks for good
+    note: A follower has the data up to the last second. The backup is a night old.
+  - piece: Twice as many people want to read prices
+    note: A follower can answer reads. A backup on a shelf answers nobody.
+  - piece: A wrong command set all prices to 0 an hour ago
+    note: The followers copied the command within a second.
+  - piece: A table was deleted by mistake at noon
+    note: The followers deleted it as well, just after the leader.
+  reference_answer: A follower repeats whatever the leader does, the mistakes too. It protects against the loss of a machine.
+    A backup keeps an older state.
+  difficulty: 3
+- key: leader-replication-transfer-1
+  concept: leader-replication
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: A news site keeps its articles on one leader, which sends every change to each follower itself. There are 500
+    changes per second of 2 KB each. 1 MB is 1,000 KB.
+  text: With 6 followers the leader sends {{6}} MB per second. Going to 10 followers adds {{4}} MB per second. With 10
+    followers each change leaves the leader {{10}} times.
+  decoys:
+  - '1'
+  - '60'
+  - '600'
+  replies:
+  - piece: '1'
+    gap: 1
+    note: 1 MB per second is the stream to one follower.
+  - piece: '10'
+    gap: 2
+    note: 10 MB is the new total. The question is what is added.
+  - piece: '1'
+    gap: 3
+    note: The leader sends each change to every follower itself.
+  reference_answer: Each follower is one more copy of the same stream, 1 MB per second. More followers serve more reads,
+    and each one costs the leader something.
+  difficulty: 3
+- key: synchronous-replication-distinguish-1
+  concept: synchronous-replication
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: A leader waits for Follower A before it says "saved". It does not wait for Follower B, which is 10 seconds behind.
+    A answers within 5 ms. Put the events for one write in order. One piece is not needed. Leave it out.
+  items:
+  - The program sends ALD = 25
+  - The leader stores it and sends it on
+  - Follower A confirms that it has it
+  - The program hears "saved"
+  - Follower B receives the write
+  decoys:
+  - The leader waits until B confirms too
+  replies:
+  - piece: The leader waits until B confirms too
+    note: B is the follower that the leader does not wait for.
+  - piece: The program hears "saved"
+    before: Follower A confirms that it has it
+    note: Then the leader would not be waiting for A.
+  - piece: Follower B receives the write
+    before: The program hears "saved"
+    note: B is 10 seconds behind, and nobody waits for it.
+  - piece: Follower A confirms that it has it
+    before: The leader stores it and sends it on
+    note: A cannot confirm a record that was not sent yet.
+  reference_answer: The leader is synchronous towards A and asynchronous towards B. Only A stands between the write and
+    the answer.
+  difficulty: 3
+- key: synchronous-replication-transfer-1
+  concept: synchronous-replication
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A museum imports 2,000 records. Its leader waits for a follower at each commit, and each commit takes 10 ms
+    of waiting. The program puts 50 records into each transaction and runs them one after the other. How many milliseconds
+    does it wait for commits in all?
+  answer: 400
+  tolerance: 0
+  unit: ms
+  reference_answer: 2,000 ÷ 50 = 40 commits, and 40 × 10 ms = 400 ms. With one commit for each record it would be 20,000
+    ms.
+  difficulty: 3
+- key: leader-failover-distinguish-1
+  concept: leader-failover
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A database has one leader and two followers. Which events call for a failover, and after which does a machine
+    only need to catch up?
+  groups:
+    Failover:
+    - The leader's disk dies
+    - The leader is taken away for a day of repair
+    Only catching up:
+    - A follower is restarted after an update
+    - A follower's cable is pulled for an hour
+  replies:
+  - piece: The leader's disk dies
+    note: Nobody can take writes until another machine leads.
+  - piece: The leader is taken away for a day of repair
+    note: Writes need a leader for that day.
+  - piece: A follower is restarted after an update
+    note: The leader goes on taking writes meanwhile.
+  - piece: A follower's cable is pulled for an hour
+    note: The leader is untouched. The follower asks for what it missed.
+  reference_answer: Failover replaces the leader. A follower that was away goes on from its last position, and the writes
+    never stopped.
+  difficulty: 3
+- key: leader-failover-transfer-1
+  concept: leader-failover
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A leader of a ticket system dies. Programs keep new writes in a waiting line, 40 per second. After 45 seconds
+    a follower has taken over. It can store 100 writes per second, and new writes still arrive. How many seconds after
+    the takeover is the line empty?
+  answer: 30
+  tolerance: 0
+  unit: seconds
+  reference_answer: 45 × 40 = 1,800 writes wait. The line shrinks by 100 - 40 = 60 per second, and 1,800 ÷ 60 = 30.
+  difficulty: 3
 ---
 
 ## One office takes the changes {#leader-replication}
