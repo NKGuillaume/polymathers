@@ -104,6 +104,16 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## AI Engineering completion checkpoint for issue #38
+
+The current `main` branch has 10 lesson files in `content/artificial-intelligence/ai-engineering/`. The two model-judge lessons from #29 are present as lessons 4 and 5 in the current file numbering. That prerequisite is complete, so the issue's older "8 live, finish #29 first" count is stale. The target remains 22 lessons, leaving 12 to write.
+
+**Keep stable:** preserve every published lesson and question ID. Add new lesson files after the current 10 and reuse the existing 16 ideas by linking to their current concept slugs. Do not move answered questions between lessons.
+
+**Keep the pathway boundary:** the AI tutor project is only the subject used to teach AI engineering. The app itself continues to grade with predefined answers; this pathway does not add AI grading. Transformer internals, perplexity, memory arithmetic, model merging, and AI chips stay out of the core plan, with a short pointer to deeper reading.
+
+**Authoring gate:** the owner has a 22-lesson book-checked plan, but the book file and plan artifact are not in the repository. Use the owner's copy to confirm chapter coverage before writing the 12 remaining lesson drafts. Keep original wording and examples, and check any model-specific facts against a current source before they enter a lesson.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
