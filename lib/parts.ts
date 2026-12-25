@@ -7,6 +7,8 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["open-in-the-middle", "Binary search"],
     ["turn-the-arrows", "Linked lists"],
     ["down-one-branch", "Trees and graphs"],
+    ["the-podium", "Heaps and intervals"],
+    ["the-furthest-lamp", "Choices and stored answers"],
   ],
   "data-intensive-applications": [
     ["source-of-truth", "Data systems and requirements"],
