@@ -104,6 +104,30 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## System Design consolidation for issue #37
+
+**Draft for review.** The repository has 13 System Design lessons and 13 System Design Interview Prep lessons. The roadmap review recommends one pathway of about 35 lessons plus a final assessment, with nine new lessons. Treat combining the paths as a proposal until the owner confirms it; keep existing lesson and question IDs stable.
+
+| New lesson | Two ideas | Where it fits |
+|---|---|---|
+| Derive an API and data model from needs | Turn user actions into API operations; choose tables and keys from the access patterns | After requirements and scope |
+| Design the first timeline | Express timeline requirements; model followers and publishing | Before fan-out trade-offs |
+| Keep a timeline current at scale | Page without skipping or repeating items; balance fresh search results with indexing delay | After fan-out and search basics |
+| Store and deliver media | Separate metadata from large media objects; use a CDN and reason about cache freshness | After storage and caching |
+| Degrade safely when a dependency fails | Set timeouts and bounded retries; choose a useful fallback that protects the remaining service | Failure module |
+| Monitor and recover | Choose a user-facing signal and alert; recover from a partial failure and confirm the service is healthy | After graceful degradation |
+| Revisit a finance service | Redesign Mint with new traffic, correctness, and availability constraints; explain what changed | Applied design case |
+| Revisit a crawler | Redesign the crawler for a growing frontier and duplicates; show which bottleneck moved | Applied design case |
+| Revisit a key-value store | Redesign the store for growth and hot keys; compare partitioning and recovery choices | Applied design case |
+
+The remaining 26 lessons are the current 13 core lessons and 13 interview lessons. The combined pathway should preserve their short names. Use the existing cases as practice on the same concepts, then place each new lesson where it fills a real gap. Do not rewrite answered questions or migrate learner progress as part of this planning change.
+
+**Boundary with coding interviews:** the system-design pathway teaches requirements, architecture, trade-offs, and case design. Coding Interview (#34) may link to the interview-practice modules but should not duplicate these lesson explanations.
+
+**Boundary with the rest of the app:** How Computing Systems Work and the existing Software Engineering pathways teach the individual building blocks. System Design asks when and why a design uses them. Failure and SRE depth can link to the SRE pathway proposed in #44.
+
+The existing System Design lessons adapt material from [The System Design Primer](https://github.com/donnemartin/system-design-primer), CC BY 4.0. Preserve its attribution on adapted lessons and keep new examples in original wording.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
