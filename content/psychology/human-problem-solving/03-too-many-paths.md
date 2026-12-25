@@ -322,6 +322,83 @@ exercises:
   reference_answer: The date is a clue. It shrinks the space from 200 files to 4, and the last step covers the case
     that the clue misleads.
   difficulty: 2
+- key: search-explosion-distinguish-1
+  concept: search-explosion
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: Somebody compares two tasks. Find the claim that does not follow, and fix it.
+  lines:
+  - 'Task A: 10,000 lockers, numbered in order.'
+  - You must open number 7,215.
+  - 'Task B: 200 keys that all look alike.'
+  - A is harder to search, as it is bigger.
+  wrong: 3
+  fix: B leaves more search, as it has no clue.
+  decoys:
+  - A is harder, as its numbers are longer.
+  - Both are easy, as both can be counted.
+  replies:
+  - piece: A is harder, as its numbers are longer.
+    note: The numbers in order lead you straight to the locker.
+  - piece: Both are easy, as both can be counted.
+    note: B still means trying key after key.
+  reference_answer: Size is not the same as difficulty. What counts is the search that is left after you have used
+    what you know.
+  difficulty: 3
+- key: search-explosion-transfer-1
+  concept: search-explosion
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A form has 8 yes or no questions, then 2 questions with 4 answers each. Every question gets one answer.
+    In how many different ways can the form be filled in?
+  answer: 4096
+  tolerance: 0
+  reference_answer: 'Each question multiplies: 2 to the power 8 is 256, and 256 × 4 × 4 = 4,096.'
+  difficulty: 3
+- key: selective-search-distinguish-1
+  concept: selective-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: An old email with a ticket is somewhere in your mailbox, and you must find it. Find the step that could
+    lose it for good, and fix it.
+  lines:
+  - Think of who sent the ticket.
+  - Search the mail from that sender.
+  - If it is not there, give up.
+  - Once found, save the ticket.
+  wrong: 2
+  fix: If it is not there, search all other mail.
+  decoys:
+  - If it is not there, search that sender again.
+  - If it is not there, search only this week.
+  replies:
+  - piece: If it is not there, search that sender again.
+    note: The same small part gives the same result.
+  - piece: If it is not there, search only this week.
+    note: That is another narrow guess. An old email is likely to be missed.
+  reference_answer: A heuristic may miss. Starting with the likely place and then searching the rest keeps the speed
+    and stays sure to find it.
+  difficulty: 3
+- key: selective-search-transfer-1
+  concept: selective-search
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: You forgot a 3 digit code, from 000 to 999. You are sure that it reads the same from both ends, like 272.
+    At most how many codes must you try?
+  answer: 100
+  tolerance: 0
+  unit: codes
+  reference_answer: 'The first and the middle digit are free, and the third copies the first: 10 × 10 = 100 instead
+    of 1,000.'
+  difficulty: 3
 ---
 
 ## One more dial {#search-explosion}

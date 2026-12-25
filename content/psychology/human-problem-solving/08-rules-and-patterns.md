@@ -219,6 +219,78 @@ exercises:
   - eyes
   reference_answer: A better memory in general would help with any position.
   difficulty: 2
+- key: production-systems-distinguish-1
+  concept: production-systems
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: The conditions of productions can test things that no outside stimulus shows. Which rule has such a condition?
+  options:
+  - text: If I want tea and see a cold kettle, fill it
+    correct: true
+  - text: If the kettle starts to whistle, lift it
+    note: The whistle is out there to be heard.
+  - text: If a cup handle feels hot, let go of it
+    note: The heat is an outside stimulus.
+  reference_answer: A condition tests what is in memory, and that includes goals. A goal cannot be seen outside
+    the head.
+  difficulty: 3
+- key: production-systems-transfer-1
+  concept: production-systems
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A rule system uses the first rule that fits. (1) If the number is above 10, subtract 8. (2) If the number
+    is odd, add 1. (3) Otherwise, add 3. It starts at 5. What is the number after 5 steps?
+  answer: 5
+  tolerance: 0
+  reference_answer: 5 → 6 (rule 2) → 9 (rule 3) → 10 (rule 2) → 13 (rule 3) → 5 (rule 1).
+  difficulty: 3
+- key: expert-chunks-distinguish-1
+  concept: expert-chunks
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each person sees something for a few seconds and then recalls it. Where should their skill help much,
+    and where little?
+  groups:
+    Skill helps much:
+    - A pianist sees a tune in a common style
+    - A cook sees the list for a classic sauce
+    Skill helps little:
+    - A pianist sees notes drawn at random
+    - A cook sees a list of random car parts
+  replies:
+  - piece: A pianist sees a tune in a common style
+    note: Familiar groups of notes count as single items.
+  - piece: A cook sees the list for a classic sauce
+    note: The ingredients belong together in the cook's memory.
+  - piece: A pianist sees notes drawn at random
+    note: Few known groups turn up by chance.
+  - piece: A cook sees a list of random car parts
+    note: These are not patterns of cooking.
+  reference_answer: Chunks are tied to known patterns. Without the patterns, most of the advantage goes.
+  difficulty: 3
+- key: expert-chunks-transfer-1
+  concept: expert-chunks
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A clinic wants new staff to spot faults on X-ray pictures at a glance. Which training fits what is known
+    about experts?
+  options:
+  - text: Many real pictures, each with feedback
+    correct: true
+  - text: Daily games that train digit memory
+    note: A better score on digits does not supply patterns for X-rays.
+  - text: Practice with pictures of random dots
+    note: Random pictures hold no patterns that will come back.
+  reference_answer: Skill lies in patterns of its own field, built over time from real cases with feedback.
+  difficulty: 3
 ---
 
 ## If this, then that {#production-systems}

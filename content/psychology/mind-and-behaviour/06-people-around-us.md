@@ -253,6 +253,98 @@ exercises:
   reference_answer: Two missed deadlines are a fact. "Lazy" is a guess about character, made before asking about
     the situation.
   difficulty: 2
+- key: conformity-distinguish-1
+  concept: conformity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is each case conformity to a group, or obedience to an authority?
+  groups:
+    Conformity:
+    - Everyone stands for the song, so you do
+    - Your team all say 40, so you say 40 too
+    Obedience:
+    - Your boss orders you to delete the files
+    - A researcher tells you to go on, and you do
+  replies:
+  - piece: Everyone stands for the song, so you do
+    note: Nobody told you to. You followed the others.
+  - piece: Your team all say 40, so you say 40 too
+    note: The pressure comes from equals who answered.
+  - piece: Your boss orders you to delete the files
+    note: One person in charge gives an instruction.
+  - piece: A researcher tells you to go on, and you do
+    note: This is what Milgram studied.
+  reference_answer: Conformity follows what others do or say. Obedience follows an instruction from someone in charge.
+  difficulty: 3
+- key: conformity-transfer-1
+  concept: conformity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A chair wants each member's honest view of a plan. Find the step that invites conformity, and fix it.
+  lines:
+  - The team reads the plan.
+  - Each says their view aloud, in turn.
+  - The chair notes every view.
+  - Then the team discusses the plan.
+  wrong: 1
+  fix: Each writes their view in private first.
+  decoys:
+  - The chair says a view, then each in turn.
+  - All raise a hand for or against, at once.
+  replies:
+  - piece: The chair says a view, then each in turn.
+    note: Now there is a lead to follow, and answers are still public.
+  - piece: All raise a hand for or against, at once.
+    note: Hands are public, and people can watch and follow.
+  reference_answer: Views given in private are free from the wish not to stand out, and nobody can copy the others.
+  difficulty: 3
+- key: attribution-distinguish-1
+  concept: attribution
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Is each remark the fundamental attribution error about another person, or a way of flattering yourself?
+  groups:
+    Error about another:
+    - They missed the bus, so they are careless
+    - The waiter is slow, so they do not care
+    Flattering yourself:
+    - I passed because I am clever
+    - I failed because the test was unfair
+  replies:
+  - piece: They missed the bus, so they are careless
+    note: Character is blamed with no look at the situation.
+  - piece: The waiter is slow, so they do not care
+    note: A busy night is not considered.
+  - piece: I passed because I am clever
+    note: Credit for a success goes to yourself.
+  - piece: I failed because the test was unfair
+    note: Blame for a failure goes outside.
+  reference_answer: The attribution error judges others by character and forgets their situation. Flattering yourself
+    takes credit for good results and blames bad ones outside.
+  difficulty: 3
+- key: attribution-transfer-1
+  concept: attribution
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: On moving day your new flatmate snaps at you once. Which judgement is soundest?
+  options:
+  - text: One act on a hard day says little so far
+    correct: true
+  - text: They are a bad tempered person in general
+    note: This reads character from a single act under strain.
+  - text: They will surely snap again tomorrow
+    note: A single act is a poor guide to any single act to come.
+  reference_answer: Traits predict average behaviour over many occasions well, and one single act poorly, above
+    all on a hard day.
+  difficulty: 3
 ---
 
 ## Going along {#conformity}

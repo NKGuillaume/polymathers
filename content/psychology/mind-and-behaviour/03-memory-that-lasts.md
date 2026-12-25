@@ -249,6 +249,85 @@ exercises:
   - louder
   reference_answer: Ease while studying is a poor guide to what will last.
   difficulty: 2
+- key: working-memory-distinguish-1
+  concept: working-memory
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Two ways of dealing with a small working memory. Name them.
+  text: |-
+    Jo repeats a code under their breath until
+    it is typed in. This is {{rehearsal}}.
+
+    Kim reads 1 9 6 9 as the year of the
+    first Moon landing. This is {{chunking}}.
+
+    Kim's trick needs {{knowledge already stored}}.
+  decoys:
+  - spacing
+  - a bigger working memory
+  replies:
+  - piece: spacing
+    note: Spacing means spreading study over days.
+  - piece: a bigger working memory
+    note: The limit is the same. The items have been grouped.
+  reference_answer: Rehearsal keeps items alive by repeating them. Chunking turns several items into one by using
+    what you know.
+  difficulty: 3
+- key: working-memory-transfer-1
+  concept: working-memory
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Sam knows 1492 and 1776 as famous years. The other digits mean nothing to Sam. How many chunks is the
+    string 149217763850 for Sam?
+  answer: 6
+  tolerance: 0
+  unit: chunks
+  reference_answer: '1492 is one chunk, 1776 is one, and 3, 8, 5 and 0 are four more: 6 in all.'
+  difficulty: 3
+- key: retrieval-practice-distinguish-1
+  concept: retrieval-practice
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Retrieval and spacing are two different things. Which does each plan use?
+  groups:
+    Retrieval only:
+    - Five self-tests in a single evening
+    Spacing only:
+    - Rereading the notes on five separate days
+    Both:
+    - One self-test a day for five days
+    - Flashcards on Monday, Thursday and Sunday
+  replies:
+  - piece: Five self-tests in a single evening
+    note: Recalling yes, but all packed into one sitting.
+  - piece: Rereading the notes on five separate days
+    note: Spread out, but nothing is pulled from memory.
+  - piece: One self-test a day for five days
+    note: Recalling, and spread over days.
+  - piece: Flashcards on Monday, Thursday and Sunday
+    note: Answering cards is recall, and the days are apart.
+  reference_answer: Retrieval is recalling without looking. Spacing is spreading the work over days. A plan can
+    have one, the other or both.
+  difficulty: 3
+- key: retrieval-practice-transfer-1
+  concept: retrieval-practice
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A nurse must still know a procedure in 60 days. Use the rough guide of a gap of 10 to 20 per cent of the
+    delay. What is the shortest gap, in days, that fits the guide?
+  answer: 6
+  tolerance: 0
+  unit: days
+  reference_answer: 10 per cent of 60 days is 6 days. The guide then runs up to 12 days.
+  difficulty: 3
 ---
 
 ## A very small desk {#working-memory}

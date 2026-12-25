@@ -214,6 +214,77 @@ exercises:
   - before
   reference_answer: What you knew before the guess is still true. What rests on the guess has to go.
   difficulty: 2
+- key: most-constrained-first-distinguish-1
+  concept: most-constrained-first
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: You fill a programme with three talks, using the rule of this lesson. Which talk do you place first?
+  options:
+  - text: A short talk that fits one slot only
+    correct: true
+  - text: The main talk, which fits any of 6 slots
+    note: Importance does not limit where it can go.
+  - text: The longest talk, which fits 4 slots
+    note: It takes much room, but it still has four places to go.
+  reference_answer: What matters is how few choices are left, not how important or how long the talk is.
+  difficulty: 3
+- key: most-constrained-first-transfer-1
+  concept: most-constrained-first
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Four volunteers each need one day of their own, Monday to Thursday. Place first whoever has the fewest
+    possible days. Put them in the order in which you place them.
+  items:
+  - 'Ana: Monday only'
+  - 'Ben: Monday or Tuesday'
+  - 'Cy: Monday, Tuesday or Wednesday'
+  - 'Di: any of the four days'
+  reference_answer: Ana has one possible day, Ben two, Cy three and Di four. Each one placed leaves the next with
+    a single day.
+  difficulty: 3
+- key: progressive-deepening-distinguish-1
+  concept: progressive-deepening
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: fix
+  prompt: A description of progressive deepening in chess. Find the line that describes another way of searching,
+    and fix it.
+  lines:
+  - Pick a promising move.
+  - Follow it in the mind for a few moves.
+  - Keep a list of all open positions in mind.
+  - Try again, perhaps a little deeper.
+  wrong: 2
+  fix: Go back to the position on the board.
+  decoys:
+  - Follow every other move just as far.
+  - Start again from the first move of the game.
+  replies:
+  - piece: Follow every other move just as far.
+    note: That spreads the search wide, far beyond what memory holds.
+  - piece: Start again from the first move of the game.
+    note: The search starts from the position now on the board.
+  reference_answer: A person follows one line and returns to the board. Keeping a list of open positions needs more
+    memory than people have.
+  difficulty: 3
+- key: progressive-deepening-transfer-1
+  concept: progressive-deepening
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: In a sudoku, 6 digits that you wrote are certain. You then guess a 7th digit, and 5 more follow from the
+    guess. Now you meet a contradiction. How many of the digits that you wrote stay?
+  answer: 6
+  tolerance: 0
+  unit: digits
+  reference_answer: Only the 6 certain digits stay. The guess and the 5 digits that rest on it have to go.
+  difficulty: 3
 ---
 
 ## Begin where you have no choice {#most-constrained-first}

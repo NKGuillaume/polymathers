@@ -249,6 +249,101 @@ exercises:
   - This is classical conditioning.
   reference_answer: Something was added and the behaviour increased, so it is positive reinforcement.
   difficulty: 2
+- key: classical-conditioning-distinguish-1
+  concept: classical-conditioning
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which changes in behaviour are classical conditioning, and which are operant conditioning?
+  groups:
+    Classical:
+    - A jingle now makes you feel hungry
+    - A cat tenses at the sight of the vet's box
+    Operant:
+    - A cat meows more since meowing got it fed
+    - You stopped parking there after a fine
+  replies:
+  - piece: A jingle now makes you feel hungry
+    note: The jingle kept coming before food. Nothing you did was rewarded.
+  - piece: A cat tenses at the sight of the vet's box
+    note: The box signals what is coming.
+  - piece: A cat meows more since meowing got it fed
+    note: The food followed what the cat did.
+  - piece: You stopped parking there after a fine
+    note: The fine followed your own act.
+  reference_answer: In classical conditioning one thing signals another. In operant conditioning a consequence follows
+    what you did.
+  difficulty: 3
+- key: classical-conditioning-transfer-1
+  concept: classical-conditioning
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A beep already makes a person blink, as it has long come before a puff of air. Now a lamp lights with
+    the beep, then the puff, many times. What will the lamp alone most likely do?
+  options:
+  - text: Cause little or no blinking
+    correct: true
+  - text: Cause as much blinking as the beep
+    note: Being paired is not enough. The lamp predicted nothing new.
+  - text: Cause more blinking than the beep
+    note: The lamp was the weaker predictor, not the stronger one.
+  reference_answer: This is blocking. The puff was already predicted by the beep, so the lamp added no information.
+  difficulty: 3
+- key: operant-conditioning-distinguish-1
+  concept: operant-conditioning
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: In both cases something is taken away. Complete the difference.
+  text: |-
+    A chore is cancelled after good work,
+    so you work well more often.
+    This is negative {{reinforcement}}.
+
+    A phone is taken after shouting,
+    so the shouting happens less.
+    This is {{negative}} {{punishment}}.
+  decoys:
+  - positive
+  - extinction
+  replies:
+  - piece: positive
+    note: Positive would mean that something was added.
+  - piece: extinction
+    note: Extinction is when a response fades because nothing follows any more.
+  reference_answer: Both are negative, as something is removed. Reinforcement makes a behaviour more likely and
+    punishment less likely.
+  difficulty: 3
+- key: operant-conditioning-transfer-1
+  concept: operant-conditioning
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A family wants their dog to stop jumping up at guests. Find the step that will keep the jumping going
+    longest, and fix it.
+  lines:
+  - The dog jumps up to get attention.
+  - Guests are told not to pet it when it jumps.
+  - But now and then, one of them gives in.
+  - Guests praise the dog when it sits instead.
+  wrong: 2
+  fix: No guest ever pets the dog when it jumps.
+  decoys:
+  - But every time, one of them gives in.
+  - But now and then, one gives a big hug.
+  replies:
+  - piece: But every time, one of them gives in.
+    note: Rewarding every jump still rewards the jumping.
+  - piece: But now and then, one gives a big hug.
+    note: An unpredictable big reward also keeps the jumping alive.
+  reference_answer: A reward that comes only now and then makes a behaviour very hard to extinguish. No reward for
+    jumping, and one for sitting, works better.
+  difficulty: 3
 ---
 
 ## This means that is coming {#classical-conditioning}
