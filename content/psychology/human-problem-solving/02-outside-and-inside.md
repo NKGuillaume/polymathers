@@ -273,7 +273,7 @@ exercises:
   stage: distinguish
   dimension: analysis
   format: blanks
-  prompt: 'The puzzle: make four equal triangles with six matches. It can be solved only by building upwards, as
+  prompt: 'The puzzle: with six matches, make four triangles whose sides are each one whole match. It can be solved only by building upwards, as
     a pyramid.'
   text: |-
     Ines tries flat shapes only, one careful
