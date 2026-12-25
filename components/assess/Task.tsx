@@ -165,7 +165,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
 
   const gap = (i: number) => {
     const has = slots[i];
-    const room = view.code ? "mx-0.5" : parts[i + 1].glued ? "ml-1 mr-0.5" : "mx-1";
+    const room = view.code ? "mx-0.5" : parts[i + 1].glued ? "ml-1 mr-0.5" : "mx-1.5";
     if (solution) {
       const right = wrong ? !wrong.includes(i) : has === solution[i];
       return (
