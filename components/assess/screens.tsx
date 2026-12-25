@@ -30,6 +30,7 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
         format: q.format,
         code: d.code,
         typed: d.typed,
+        digits: d.digits,
         use: d.use,
         parts: d.text?.split("{{}}").map((text, i) => {
           const glued = (i && !d.code && /^[.,;:!?)]+(?=\s|$)/.exec(text)?.[0]) || "";

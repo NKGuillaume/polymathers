@@ -101,6 +101,34 @@ describe("typed gaps", () => {
   });
 });
 
+describe("typed numbers", () => {
+  const prose = { format: "blanks", typed: true, text: "{{5}} and {{five}} and {{mean}}" };
+  const { key, data } = deal(prose);
+  const right = (a: string[], k = key) => gradeByRule("blanks", JSON.stringify(a), k, "")!.score === 1;
+  it("count as digits or as words, from zero to twenty", () => {
+    for (const five of ["=5", "=five", "=Five", "= FIVE "]) expect(right([five, five, "=mean"]), five).toBe(true);
+    for (const wrong of ["=fife", "=15", "=fifteen", "=five5"]) expect(right([wrong, "=5", "=mean"]), wrong).toBe(false);
+    expect(right(["=5", "=5", "=5"])).toBe(false);
+    const edges = deal({ ...prose, text: "{{0}} {{20}} {{21}}" }).key;
+    expect(right(["=zero", "=twenty", "=21"], edges)).toBe(true);
+    expect(right(["=zero", "=twenty", "=twenty one"], edges)).toBe(false);
+  });
+  it("stay exact in code", () => {
+    const code = deal({ ...prose, code: true, text: "a = {{5}}" }).key;
+    expect(right(["=five"], code)).toBe(false);
+    expect(right(["=5"], code)).toBe(true);
+  });
+  it("open the number pad only where the answer is written in digits", () => {
+    expect(data.digits).toEqual([true, false, false]);
+    expect(deal(search).data.digits).toBeUndefined();
+    expect(deal({ ...prose, typed: false }).data.digits).toBeUndefined();
+  });
+  it("cannot be a decoy under another spelling", () => {
+    expect(parse({ ...prose, decoys: ["twelve", "Five"] }).success).toBe(false);
+    expect(parse({ ...prose, decoys: ["twelve"] }).success).toBe(true);
+  });
+});
+
 describe("figures to operate", () => {
   const alt = "A bar for each lock shows how long trying every code takes.";
   const frame = (t: string, v: number, top = 100) => ({ t, figure: { kind: "bars", alt, caption: "Time", top, bars: [{ t: "a", v }, { t: "b", v: 1 }] } });

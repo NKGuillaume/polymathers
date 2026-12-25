@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Figure } from "./figure";
-import { blanksIn, plainCode } from "./task";
+import { blanksIn, plainCode, smallNumber } from "./task";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a lowercase slug");
 
@@ -85,6 +85,7 @@ export const ExerciseSchema = z.preprocess(
       .refine((e) => !e.typed || e.kind === "end_check", "typed gaps belong in the checkpoint and reviews: a lesson's own task shows its word bank")
       .refine((e) => !e.accept.length || (e.typed && e.accept.length === blanksIn(e.text).length), "accept needs typed: true and one list for each gap")
       .refine((e) => !e.accept.flat().some((x) => e.decoys.some((d) => plainCode(d) === plainCode(x))), "an accepted answer is also a decoy")
+      .refine((e) => !e.typed || e.code || !blanksIn(e.text).some((w) => e.decoys.some((d) => smallNumber(plainCode(w)) !== null && smallNumber(plainCode(d)) === smallNumber(plainCode(w)))), "a decoy is the answer number in another spelling")
       .refine((e) => e.replies.every((r) => !r.before && [...blanksIn(e.text), ...e.decoys].includes(r.piece) && (r.gap ?? 1) <= blanksIn(e.text).length), "a reply names a piece or gap that is not there")
       .refine((e) => !e.replies.some((r) => (r.gap ? blanksIn(e.text)[r.gap - 1] === r.piece : blanksIn(e.text).includes(r.piece))), "a reply to a right answer: give the gap where the piece is wrong"),
     z

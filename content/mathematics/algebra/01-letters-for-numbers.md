@@ -40,6 +40,20 @@ exercises:
     note: $a$ and $b$ may stand for different numbers.
   reference_answer: 'Like terms join: $6a + 2a = 8a$.'
   difficulty: 1
+- key: algebraic-expressions-recall-3
+  concept: algebraic-expressions
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: blanks
+  prompt: A taxi ride of $k$ kilometres costs $3 + 2k$ euros. Type the missing number.
+  typed: true
+  text: For 6 kilometres the ride costs {{15}} euros.
+  decoys:
+  - '30'
+  - '11'
+  reference_answer: $2k$ means 2 times $k$, so $3 + 2 \times 6 = 15$.
+  difficulty: 1
 - key: algebraic-expressions-apply-1
   concept: algebraic-expressions
   kind: end_check
@@ -87,6 +101,20 @@ exercises:
   - text: $8 - x - 3$
     note: Only the first sign was changed. Both have to change.
   reference_answer: $8 - x + 3 = 11 - x$.
+  difficulty: 1
+- key: distributive-law-recall-3
+  concept: distributive-law
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: blanks
+  prompt: Remove the brackets and join the numbers. Type the missing number.
+  typed: true
+  text: $8 - (x - 3)$ is the same as {{11}} minus $x$.
+  decoys:
+  - '5'
+  - '8'
+  reference_answer: Both signs in the bracket change, so $8 - x + 3 = 11 - x$.
   difficulty: 1
 - key: distributive-law-apply-1
   concept: distributive-law
