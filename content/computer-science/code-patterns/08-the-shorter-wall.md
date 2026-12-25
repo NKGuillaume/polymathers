@@ -790,7 +790,7 @@ exercises:
   answer: 8
   tolerance: 0
   unit: ''
-  reference_answer: 'It sees 2 × 4 = 8, then moves away from the 5, the taller end: 2 × 3, 2 × 2 and 2 × 1 follow, so it reports
+  reference_answer: 'It sees 2 × 4 = 8, then moves away from the 5, the taller end: 1 × 3, 1 × 2 and 1 × 1 follow, so it reports
     8. The walls 8 and 5 hold 15. Giving up the taller wall is not backed by any argument.'
   difficulty: 3
 - key: best-so-far-distinguish-1
