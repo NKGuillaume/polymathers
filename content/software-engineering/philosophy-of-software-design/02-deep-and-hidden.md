@@ -212,6 +212,102 @@ exercises:
   - It makes its dictionary public.
   reference_answer: With the dictionary outside, nobody can change the way orders are stored any more.
   difficulty: 2
+- key: deep-modules-distinguish-1
+  concept: deep-modules
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Depth is not the same as size. Deep or shallow?
+  groups:
+    Deep:
+    - '`compress(data)`, with 900 lines behind it'
+    - '`local_time(t, city)`, 20 lines of tricky rules'
+    Shallow:
+    - 300 lines, and 40 settings the caller must fill in
+    - '`size_of(xs)`, which only returns `len(xs)`'
+  replies:
+  - piece: '`compress(data)`, with 900 lines behind it'
+    note: One simple call, and a lot of work done for you.
+  - piece: '`local_time(t, city)`, 20 lines of tricky rules'
+    note: Little code, but it spares you rules that are hard to get right.
+  - piece: 300 lines, and 40 settings the caller must fill in
+    note: It is big, but the caller has almost as much to learn as it does.
+  - piece: '`size_of(xs)`, which only returns `len(xs)`'
+    note: A new name to learn, and nothing gained.
+  reference_answer: Compare what the caller must learn with what the caller gets, not the line counts.
+  difficulty: 3
+- key: deep-modules-transfer-1
+  concept: deep-modules
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A heating library holds a room at one temperature. All three designs do it equally well, and no caller
+    ever needs values other than the built-in ones. Which module is deepest?
+  options:
+  - text: '`keep_at(degrees)`'
+    correct: true
+  - text: '`read_temp()`, `heater(on)`, `wait(secs)`'
+    note: The caller has to write the control loop, which is the hard part.
+  - text: '`keep_at(degrees, poll, margin, rest)`'
+    note: Three values that nobody needs to change still have to be chosen.
+  reference_answer: The smallest interface that still does the whole job.
+  difficulty: 3
+- key: information-hiding-distinguish-1
+  concept: information-hiding
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Every class here marks its field private. Which ones really hide how the data is stored?
+  groups:
+    Really hidden:
+    - '`add(x)` and `total()`; the list never leaves'
+    - '`is_open(day)`; callers never see the hours'
+    Private, but leaked:
+    - '`get_rows()` returns the private list'
+    - '`get_date_text()`, which callers split at `-`'
+  replies:
+  - piece: '`add(x)` and `total()`; the list never leaves'
+    note: Callers cannot tell that there is a list.
+  - piece: '`is_open(day)`; callers never see the hours'
+    note: The hours can be stored in any way at all.
+  - piece: '`get_rows()` returns the private list'
+    note: Every caller now depends on it being a list of rows.
+  - piece: '`get_date_text()`, which callers split at `-`'
+    note: Callers know the exact text format, so it cannot change.
+  reference_answer: A private field hides nothing if the decision about it still shows in the interface.
+  difficulty: 3
+- key: information-hiding-transfer-1
+  concept: information-hiding
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: '`receipt` must work with any cart that has a `total()` method, however that cart stores its items. Fill
+    the gaps.'
+  code: true
+  text: |-
+    class Cart:
+        def __init__(self): self._rows = []
+        def add(self, name, cents):
+            self._rows.append((name, cents))
+        def total(self):
+            return {{sum(c for _, c in self._rows)}}
+
+    def receipt(cart):
+        return "Total: " + str({{cart.total()}})
+  decoys:
+  - self._rows
+  - sum(r[1] for r in cart._rows)
+  replies:
+  - piece: self._rows
+    note: That hands out the stored rows, not an amount.
+  - piece: sum(r[1] for r in cart._rows)
+    note: It gives the right sum for this class, but it depends on the rows inside.
+  reference_answer: Cart adds up its own rows, so only Cart knows their shape.
+  difficulty: 3
 ---
 
 ## A small door to a large room {#deep-modules}

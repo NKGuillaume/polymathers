@@ -211,6 +211,103 @@ exercises:
   - high
   reference_answer: Overruns are larger than savings. This is why ranges and past experience matter.
   difficulty: 2
+- key: tracer-bullets-distinguish-1
+  concept: tracer-bullets
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Three ways to start a project. Which is which?
+  groups:
+    Tracer bullet:
+    - One real login, from screen to database
+    - Scan one ticket through app and server for real
+    Prototype:
+    - Paper screens shown to five people, then binned
+    - A rough script to time one search library
+    Layer by layer:
+    - Finish every table before any screen exists
+    - Build the whole server, then start the app
+  replies:
+  - piece: One real login, from screen to database
+    note: Thin, but real in every layer.
+  - piece: Scan one ticket through app and server for real
+    note: A narrow feature that reaches all the parts.
+  - piece: Paper screens shown to five people, then binned
+    note: It is made to learn from and thrown away.
+  - piece: A rough script to time one search library
+    note: One question, and no intention to keep the code.
+  - piece: Finish every table before any screen exists
+    note: Nothing runs from end to end until late.
+  - piece: Build the whole server, then start the app
+    note: The parts first meet at the end.
+  reference_answer: A tracer is thin and complete. A prototype is disposable. Layer by layer delays the joining.
+  difficulty: 3
+- key: tracer-bullets-transfer-1
+  concept: tracer-bullets
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: A team is making a smart doorbell and does not know if button, server and phone will work together. Put
+    the tracer bullet steps in order.
+  items:
+  - 'Choose one path: a press alerts one phone'
+  - Build that path for real through all parts
+  - Press the button and see what breaks
+  - Add video and more phones to the same path
+  decoys:
+  - Finish the whole server, then try the button
+  replies:
+  - piece: Finish the whole server, then try the button
+    note: That works layer by layer, so trouble between the parts shows up last.
+  reference_answer: One working path first, then growth on top of it.
+  difficulty: 3
+- key: estimating-distinguish-1
+  concept: estimating
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Estimate, target or commitment?
+  groups:
+    Estimate:
+    - Likely 4 to 6 weeks, if the API is ready
+    - About 3 days, going by the last two like it
+    Target:
+    - We would like it out before the trade fair
+    - The aim is pages that load in under a second
+    Commitment:
+    - I promise the fix by Friday noon
+    - We have signed to deliver on 1 May
+  replies:
+  - piece: Likely 4 to 6 weeks, if the API is ready
+    note: A forecast with a range and an assumption.
+  - piece: About 3 days, going by the last two like it
+    note: It says what to expect and what that rests on.
+  - piece: We would like it out before the trade fair
+    note: A wish about the date. It says nothing about how long the work takes.
+  - piece: The aim is pages that load in under a second
+    note: Something to steer towards, not a forecast.
+  - piece: I promise the fix by Friday noon
+    note: A promise that others will rely on.
+  - piece: We have signed to deliver on 1 May
+    note: An agreed duty, whatever the forecast said.
+  reference_answer: An estimate says what is likely. It becomes a promise only if somebody makes one.
+  difficulty: 3
+- key: estimating-transfer-1
+  concept: estimating
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: Your last three room paintings were planned at 4, 6 and 10 days and took 6, 9 and 15. A new room looks
+    like 8 days of work. Using the outside view, what do you estimate as the middle figure?
+  answer: 12
+  tolerance: 0
+  unit: days
+  reference_answer: Each job took 1.5 times the plan, and $8 \times 1.5 = 12$. Then give a range around it.
+  difficulty: 3
 ---
 
 ## A thin line all the way through {#tracer-bullets}

@@ -218,6 +218,107 @@ exercises:
   reference_answer: An average of 0 looks like a real result, and will be used as one. An error at this point names
     the cause.
   difficulty: 2
+- key: systematic-debugging-distinguish-1
+  concept: systematic-debugging
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A page fails now and then. Does the step find the cause, or only hide the fault?
+  groups:
+    Finds the cause:
+    - Log the input of each failure, then replay it
+    - Switch off half the steps and try again
+    Only hides it:
+    - Reload the page until it works
+    - Catch every error and show a blank box
+  replies:
+  - piece: Log the input of each failure, then replay it
+    note: It turns a random fault into one you can repeat.
+  - piece: Switch off half the steps and try again
+    note: Each try rules out part of the program.
+  - piece: Reload the page until it works
+    note: The fault is still there for the next person.
+  - piece: Catch every error and show a blank box
+    note: The message that could guide you is thrown away.
+  reference_answer: A fault that you no longer see is not a fault that you have understood.
+  difficulty: 3
+- key: systematic-debugging-transfer-1
+  concept: systematic-debugging
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: One row of a data file crashes an import. `fails(rows)` is true if the rows given contain it. The search
+    must find it in any file, cutting the rows about in half each time. Fix the line.
+  code: true
+  lines:
+  - 'def find(rows):'
+  - '    while len(rows) > 1:'
+  - '        half = rows[:len(rows) // 2]'
+  - '        if fails(half): rows = half'
+  - '        else: rows = rows[len(half) + 1:]'
+  - '    return rows[0]'
+  wrong: 4
+  fix: '        else: rows = rows[len(half):]'
+  decoys:
+  - '        else: rows = rows[:len(half)]'
+  - '        else: rows = rows[-len(half):]'
+  replies:
+  - piece: '        else: rows = rows[:len(half)]'
+    note: This keeps the half that just passed, so the bad row is gone.
+  - piece: '        else: rows = rows[-len(half):]'
+    note: With an odd number of rows, this skips the middle one.
+  reference_answer: If the first half is fine, everything after it is kept, with no row left out.
+  difficulty: 3
+- key: fail-early-distinguish-1
+  concept: fail-early
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: order
+  prompt: A request for more items than are in stock must be refused before anything changes. Build the function.
+  code: true
+  items:
+  - 'def ship(shop, n):'
+  - '    if n > shop["stock"]:'
+  - '        raise ValueError("too few")'
+  - '    shop["stock"] -= n'
+  decoys:
+  - '        print("too few")'
+  - '        return 0'
+  replies:
+  - piece: '        print("too few")'
+    note: It reports the problem and then carries on, so the stock goes below zero.
+  - piece: '        return 0'
+    note: The caller is not told that anything went wrong.
+  reference_answer: The check comes first, so a bad request stops with the stock untouched.
+  difficulty: 3
+- key: fail-early-transfer-1
+  concept: fail-early
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A hotel stay needs at least one night. Bad dates come only from a bug in the calling code, and must stop
+    with an error right away. Fix the line.
+  code: true
+  lines:
+  - 'def nights(first, last):'
+  - '    if last <= first: last = first + 1'
+  - '    return last - first'
+  wrong: 1
+  fix: '    if last <= first: raise ValueError("dates")'
+  decoys:
+  - '    if last <= first: return 0'
+  - '    if last < first: raise ValueError("dates")'
+  replies:
+  - piece: '    if last <= first: return 0'
+    note: The bug stays silent, and a stay of 0 nights travels on.
+  - piece: '    if last < first: raise ValueError("dates")'
+    note: Equal days still pass and give 0 nights.
+  reference_answer: Guessing a value would hide the bug. Raising shows it where the bad data arrives.
+  difficulty: 3
 ---
 
 ## Do not guess, look {#systematic-debugging}

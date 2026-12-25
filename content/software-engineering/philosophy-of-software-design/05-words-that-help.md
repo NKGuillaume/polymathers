@@ -218,6 +218,107 @@ exercises:
   - first = users[-1]
   reference_answer: In Python the index -1 is the last item. A name that lies is worse than a vague one.
   difficulty: 2
+- key: useful-comments-distinguish-1
+  concept: useful-comments
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: '`unique_emails(list)` removes repeats. Callers do not read its body. Which kind of comment is each note?'
+  groups:
+    Interface comment:
+    - Capitals are ignored when comparing
+    - The first spelling of each address is kept
+    Implementation comment:
+    - A set avoids a second loop over the list
+    - Lower-casing once here keeps the loop fast
+  replies:
+  - piece: Capitals are ignored when comparing
+    note: A caller must know this to predict the result.
+  - piece: The first spelling of each address is kept
+    note: It tells the caller what comes back.
+  - piece: A set avoids a second loop over the list
+    note: It explains a choice inside the body.
+  - piece: Lower-casing once here keeps the loop fast
+    note: Only someone changing the body needs this.
+  reference_answer: An interface comment serves the caller. An implementation comment serves whoever edits the body.
+  difficulty: 3
+- key: useful-comments-transfer-1
+  concept: useful-comments
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A report loops over `rows[:-1]`, so it skips the last row. The last row of the sheet holds the column
+    totals. Which comment helps the next reader most?
+  options:
+  - text: The last row holds totals, not a sale
+    correct: true
+  - text: Loop over all rows except the last one
+    note: The code already says this.
+  - text: 'Careful: think hard before you edit this'
+    note: It warns, but does not say what the danger is.
+  reference_answer: Without the reason, the next reader may take the slice for a mistake and remove it.
+  difficulty: 3
+- key: precise-names-distinguish-1
+  concept: precise-names
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each item is a name, then what it really holds or does. Judge the name.
+  groups:
+    Precise:
+    - '`max_retries`: the retry limit'
+    - '`size_bytes`: a size in bytes'
+    Vague:
+    - '`flag`: whether an order is paid'
+    - '`data`: last week''s sales'
+    Misleading:
+    - '`user_count`: a list of users'
+    - '`get_total()`: also empties the cart'
+  replies:
+  - piece: '`max_retries`: the retry limit'
+    note: It says both what is counted and that it is a limit.
+  - piece: '`size_bytes`: a size in bytes'
+    note: The unit cannot be mistaken.
+  - piece: '`flag`: whether an order is paid'
+    note: Nothing is wrong in it, but it says nothing about paying.
+  - piece: '`data`: last week''s sales'
+    note: Almost anything could be called data.
+  - piece: '`user_count`: a list of users'
+    note: A reader expects a number.
+  - piece: '`get_total()`: also empties the cart'
+    note: A name starting with get promises that nothing changes.
+  reference_answer: A vague name tells too little. A misleading name tells something false, which is worse.
+  difficulty: 3
+- key: precise-names-transfer-1
+  concept: precise-names
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: The values are right and must stay. Each name should give the true unit, and one does not. Fix that line.
+  code: true
+  lines:
+  - song_ms = 215000
+  - song_minutes = song_ms / 1000
+  - pause_ms = 2000
+  wrong: 1
+  fix: song_seconds = song_ms / 1000
+  decoys:
+  - song_minutes = song_ms / 60000
+  - song_length = song_ms / 1000
+  - song_ms = song_ms / 1000
+  replies:
+  - piece: song_minutes = song_ms / 60000
+    note: This changes the value, and the values were already right.
+  - piece: song_length = song_ms / 1000
+    note: No longer false, but it drops the unit the other names give.
+  - piece: song_ms = song_ms / 1000
+    note: The value is in seconds, and the name now says milliseconds.
+  reference_answer: Milliseconds divided by 1000 are seconds.
+  difficulty: 3
 ---
 
 ## Say what the code cannot {#useful-comments}

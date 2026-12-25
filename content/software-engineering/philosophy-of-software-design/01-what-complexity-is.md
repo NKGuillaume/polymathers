@@ -217,6 +217,103 @@ exercises:
   - We never change code that works.
   reference_answer: '"Later" without a date usually means never.'
   difficulty: 2
+- key: software-complexity-distinguish-1
+  concept: software-complexity
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: 'Which cause of complexity is at work: a dependency that everyone can see, or obscurity with no dependency?'
+  groups:
+    Visible dependency:
+    - Two files must change together, and each says so
+    - A new colour needs two edits; the build says so
+    Obscurity alone:
+    - A one-off script has `d = 7`, with no unit
+    - A pattern used once, that nobody can read
+  replies:
+  - piece: Two files must change together, and each says so
+    note: The link is stated in both places. You cannot change one alone, but you know it.
+  - piece: A new colour needs two edits; the build says so
+    note: Two places are tied, and the build shows you the tie.
+  - piece: A one-off script has `d = 7`, with no unit
+    note: No other code is involved. You just cannot tell what 7 means.
+  - piece: A pattern used once, that nobody can read
+    note: Nothing else is tied to it. What it matches is simply hidden.
+  reference_answer: A dependency ties parts together. Obscurity keeps something important from being plain.
+  difficulty: 3
+- key: software-complexity-transfer-1
+  concept: software-complexity
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: Adding `"phone"` to `COLUMNS` should be the only change needed to export phone numbers. Every user record
+    may hold extra keys, in any order. Fix the line.
+  code: true
+  lines:
+  - COLUMNS = ["name", "city"]
+  - 'def header(): return ",".join(COLUMNS)'
+  - 'def row(u): return ",".join([u["name"], u["city"]])'
+  wrong: 2
+  fix: 'def row(u): return ",".join(u[c] for c in COLUMNS)'
+  decoys:
+  - 'def row(u): return ",".join(u.values())'
+  - 'def row(u): return ",".join(COLUMNS)'
+  replies:
+  - piece: 'def row(u): return ",".join(u.values())'
+    note: This writes every key, in the record's order, so values land under the wrong headings.
+  - piece: 'def row(u): return ",".join(COLUMNS)'
+    note: This writes the column names, not the user's values.
+  reference_answer: The row now follows the same list as the header, so one change is enough.
+  difficulty: 3
+- key: strategic-programming-distinguish-1
+  concept: strategic-programming
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Which way of working does each one show?
+  groups:
+    Tactical:
+    - Paste the block and change two names
+    - Add a flag that skips the failing check
+    Strategic:
+    - Rename a misleading function while adding to it
+    - Move shared steps into one function, then add
+    Big design up front:
+    - Draw every class for two months before coding
+    - Settle all future reports before writing one
+  replies:
+  - piece: Paste the block and change two names
+    note: A quick result now, and two copies to maintain later.
+  - piece: Add a flag that skips the failing check
+    note: The problem stays, and there is one more special case.
+  - piece: Rename a misleading function while adding to it
+    note: A small investment made along with the task.
+  - piece: Move shared steps into one function, then add
+    note: The design improves a little, and the feature still ships.
+  - piece: Draw every class for two months before coding
+    note: This invests all at once, on guesses. Strategic work invests in small steps.
+  - piece: Settle all future reports before writing one
+    note: Nobody can foresee them all. Strategic work improves the design as needs appear.
+  reference_answer: Strategic programming invests steadily. It is neither rushing nor planning everything first.
+  difficulty: 3
+- key: strategic-programming-transfer-1
+  concept: strategic-programming
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: 'A team compares two ways of adding reports. Rushing: report 1 takes 4 days, and each later report takes
+    1 day more than the one before. Investing: every report takes 6 days. After how many reports is the investing
+    total first strictly smaller?'
+  answer: 6
+  tolerance: 0
+  unit: reports
+  reference_answer: Rushing totals 4, 9, 15, 22, 30, 39. Investing totals 6, 12, 18, 24, 30, 36. They tie at 5,
+    and investing wins at 6.
+  difficulty: 3
 ---
 
 ## Three symptoms {#software-complexity}
