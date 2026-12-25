@@ -104,6 +104,24 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## Computer Systems extension for issue #41
+
+**Draft lesson plan.** The six lessons already in `content/computer-science/computer-systems/` cover number representation, calls and stack frames, linking and pipelining, locality and cache lines, processes and virtual memory, and heap sharing and data races. These five proposed lessons fill the remaining gaps without repeating those introductions. Each lesson has two ideas and a concrete transfer task.
+
+| Lesson | Idea 1 | Idea 2 | Builds on |
+|---|---|---|---|
+| 7. From C to machine steps | Follow a C expression into registers and simple operations; distinguish a compiler's output from the source program | Trace a condition and loop through control flow; identify what state changes on each pass | Lessons 3 and 5; basic C expressions and loops |
+| 8. Addresses and arrays | Read a pointer as an address, and separate an address from the value stored there | Use contiguous array layout to trace an index and spot an out-of-bounds access | Lessons 2 and 6; arrays and memory addresses |
+| 9. Near memory, slow work | Explain why reuse and nearby data can reduce memory waiting; keep cache size and line size architecture-specific | Measure two implementations, control the comparison, and use a profile to locate a bottleneck | Lesson 4; algorithmic cost and basic timing |
+| 10. Files and network streams | Trace open, read, write, and close through an operating-system file descriptor | Explain that a TCP socket is a byte stream and that one read need not equal one application message | Lessons 3 and 5; processes and system calls |
+| 11. Concurrent requests and locks | Trace how request interleaving can expose shared state and produce a lost update | Use a mutex to protect one invariant; identify lock contention and a deadlock risk | Lesson 6; threads, shared memory, and data races |
+
+**Practice shape:** Each lesson should include two hands-on tasks per idea, recall and application checks, and one final scenario joining both ideas. The final scenarios can ask learners to repair an indexing bug, choose a fair memory benchmark, reconstruct a message from partial socket reads, or explain why a lock fixes a lost update but slows throughput.
+
+**Scope and accuracy:** Use a small, explicitly defined instruction trace where exact machine steps matter. Actual instruction names and compiler output depend on the target architecture, compiler, optimization, and language rules. Use the book's x86-64 examples only when clearly labelled as x86-64; never state them as universal.
+
+**Research reference:** [Computer Systems: A Programmer's Perspective, 3rd edition](https://csapp.cs.cmu.edu/3e/) covers machine-level C, memory hierarchy, system I/O, network programming, and concurrency. Its companion site notes that the 3rd edition uses x86-64 machine code. The outline and examples for Polymathers should be written in original words, with any architecture-specific example named.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.
