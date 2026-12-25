@@ -10,7 +10,7 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { TYPED, type Solution, type TaskFormat } from "@/lib/content/task";
 
 type Tok = { key: string; label: React.ReactNode };
-export type TaskView = { format: TaskFormat; code: boolean; typed?: true; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
+export type TaskView = { format: TaskFormat; code: boolean; typed?: true; digits?: boolean[]; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
 type Slot = string | number | null;
 export type Retry = { wrong: number[]; note: React.ReactNode; bank: boolean; sent: string };
 type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; wrong?: number[]; retry?: Retry | null; onAnswer: (answer: string) => void };
@@ -20,7 +20,7 @@ const LOOSE = `${TOKEN} touch-none cursor-grab border-field bg-surface select-no
 const MONO = "font-[ui-monospace,Consolas,monospace]";
 const CODE = `${MONO} whitespace-pre-wrap wrap-anywhere`;
 const Had = ({ children }: { children: React.ReactNode }) => (
-  <span className="flex shrink-0 items-center gap-2 text-label font-normal text-text-2">
+  <span className="flex min-w-0 items-center gap-2 text-label font-normal text-text-2">
     <span>{children}</span>
     <Mark right={false} />
   </span>
@@ -165,7 +165,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
 
   const gap = (i: number) => {
     const has = slots[i];
-    const room = view.code ? "mx-0.5" : parts[i + 1].glued ? "ml-1 mr-0.5" : "mx-1";
+    const room = view.code ? "mx-0.5" : parts[i + 1].glued ? "ml-1 mr-0.5" : "mx-1.5";
     if (solution) {
       const right = wrong ? !wrong.includes(i) : has === solution[i];
       return (
@@ -189,6 +189,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
           <input
             data-gap={i}
             data-drop={i}
+            inputMode={view.digits?.[i] ? "numeric" : undefined}
             aria-label={`Gap ${i + 1} of ${count}`}
             value={text}
             onChange={(e) => set(i, e.target.value.trim() ? TYPED + e.target.value : null)}
@@ -589,8 +590,8 @@ function Sort({ view, solution, skipped, onAnswer }: Props) {
               {solution
                 ? view.bank.map((t, i) =>
                     solution[i] === b ? (
-                      <span key={t.key} className={`${TOKEN} gap-2 ${skipped ? "border-text" : slots[i] === b ? "border-good bg-good-soft" : "border-wrong bg-wrong-soft"} ${view.code ? CODE : ""}`}>
-                        {t.label}
+                      <span key={t.key} className={`${TOKEN} gap-2 ${skipped ? "border-text" : slots[i] === b ? "border-good bg-good-soft" : "flex-wrap border-wrong bg-wrong-soft"} ${view.code ? CODE : ""}`}>
+                        <span className="min-w-0">{t.label}</span>
                         {!skipped && (slots[i] === b ? <Mark right /> : <Had>You: {view.bins![slots[i] as number]}</Had>)}
                       </span>
                     ) : null,

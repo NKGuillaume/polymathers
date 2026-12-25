@@ -73,6 +73,12 @@ export default async function ReadPage({ params }: { params: Promise<{ slug: str
           {source.authors?.length ? `, by ${source.authors.join(", ")}` : ""}
         </p>
       )}
+      {!enrolled && (
+        <form action={enroll.bind(null, pathway.slug, lesson.slug)} className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line pb-8">
+          <SubmitButton>Start this lesson</SubmitButton>
+          <p className="text-small text-text-2">Or read the full text below first.</p>
+        </form>
+      )}
       <Reading sections={sections} levels={levels} terms={termCards(ideas, lesson.slug)} />
       <div className="mt-12 border-t-2 border-text pt-6">
         {enrolled ? <Link href={`/lesson/${lesson.slug}`} className={`${BUTTON} ${PRIMARY}`}>

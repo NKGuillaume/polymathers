@@ -43,7 +43,7 @@ Run `npm run check` before you say that something works (types, lint, unit tests
 | A label may start with "+", "18." or "#" and stays text | `Inline` in `components/lesson/Prose.tsx` cannot make lists or headings |
 | No en or em dashes in our lessons and figures | `tests/unit/lessons.test.ts`, `FigureSchema` |
 | Figures are data in `content/figures/`; their text never overflows or collides | `FigureSchema`, `scripts/authoring/figures.cts` |
-| A task has exactly one defensible answer, and an error is the kind the task says it is | `prove.py` for a pathway with a `proof.py`; otherwise judgment: run every code task, its wrong line and its decoys |
+| A task has exactly one defensible answer, and an error is the kind the task says it is | `prove.py` for a pathway with a `proofs` folder, in CI for `code-patterns`; otherwise judgment: run every code task, its wrong line and its decoys |
 | Book pathways use the book's ideas in our own words; pasted book text serves only as a table of contents | judgment |
 | Research a pathway before writing it. Teach with examples and analogies | judgment |
 | Lessons speak to students who want to understand technology. A sitting takes 10 to 15 minutes | judgment |

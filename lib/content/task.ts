@@ -6,13 +6,21 @@ export type TaskFormat = (typeof TASK_FORMATS)[number];
 export const isTask = (format: string): format is TaskFormat => (TASK_FORMATS as readonly string[]).includes(format);
 
 export type Token = { key: string; text: string };
-export type TaskData = { code: boolean; typed?: true; use?: number; text?: string; lines?: string[]; bins?: string[]; bank: Token[] };
+export type TaskData = { code: boolean; typed?: true; use?: number; digits?: boolean[]; text?: string; lines?: string[]; bins?: string[]; bank: Token[] };
 export type Solution = (string | number)[];
 export type Reply = { piece: string; at?: number; before?: string; note: string };
-export type Typed = { accept: string[][]; bank: Record<string, string> };
+export type Typed = { accept: string[][]; bank: Record<string, string>; numbers?: (number | null)[] };
 
 export const plainCode = (s: string) =>
   s.replace(/[\u2018\u2019\u201c\u201d"]/g, "'").replace(/[\u2212\u2013\u2014]/g, "-").trim().replace(/\s+/g, " ").replace(/ ?([^\w ]) ?/g, "$1");
+
+const NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
+const DIGITS = /^\d+$/;
+
+export function smallNumber(s: string): number | null {
+  const n = DIGITS.test(s) ? Number(s) : NUMBER_WORDS.indexOf(s.toLowerCase());
+  return n >= 0 && n < NUMBER_WORDS.length ? n : null;
+}
 
 export const BLANK = /\{\{(.*?)\}\}/g;
 export const blanksIn = (text: string) => [...text.matchAll(BLANK)].map((m) => m[1]);
@@ -32,7 +40,11 @@ export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: strin
   const dealt = dealTask(e, seed);
   const key = (text: string) => dealt.data.bank.find((t) => t.text === text)!.key;
   const replies = e.replies.map((r): Reply => ({ piece: key(r.piece), ...(r.gap && { at: r.gap - 1 }), ...(r.before && { before: key(r.before) }), note: r.note }));
-  const typed = e.format === "blanks" && e.typed && { accept: blanksIn(e.text).map((w, i) => [w, ...(e.accept[i] ?? [])].map(plainCode)), bank: Object.fromEntries(dealt.data.bank.map((t) => [plainCode(t.text), t.key])) };
+  const typed = e.format === "blanks" && e.typed && {
+    accept: blanksIn(e.text).map((w, i) => [w, ...(e.accept[i] ?? [])].map(plainCode)),
+    bank: Object.fromEntries(dealt.data.bank.map((t) => [plainCode(t.text), t.key])),
+    ...(!e.code && { numbers: blanksIn(e.text).map((w) => smallNumber(plainCode(w))) }),
+  };
   return { ...dealt, ...(replies.length && { replies }), ...(typed && { typed }) };
 }
 
@@ -44,7 +56,8 @@ function dealTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): D
   if (e.format === "blanks") {
     const words = blanksIn(e.text);
     const { bank, key } = deal([...words, ...e.decoys]);
-    return { data: { code: e.code, ...(e.typed && { typed: true as const }), text: e.text.replace(BLANK, "{{}}"), bank }, solution: words.map(key) };
+    const digits = words.map((w) => DIGITS.test(plainCode(w)));
+    return { data: { code: e.code, ...(e.typed && { typed: true as const }), ...(e.typed && digits.includes(true) && { digits }), text: e.text.replace(BLANK, "{{}}"), bank }, solution: words.map(key) };
   }
   if (e.format === "fix") {
     const { bank, key } = deal([e.fix, ...e.decoys]);
@@ -89,7 +102,9 @@ export function readTyped(answer: string, solution: Solution, typed: Typed): { a
     answer: a.map((x, i) => {
       if (!isTyped(x)) return x;
       const said = plainCode(x.slice(TYPED.length));
-      return typed.accept[i].includes(said) ? solution[i] : Object.hasOwn(typed.bank, said) ? typed.bank[said] : x;
+      const number = typed.numbers?.[i] ?? null;
+      const right = typed.accept[i].includes(said) || (number !== null && smallNumber(said) === number);
+      return right ? solution[i] : Object.hasOwn(typed.bank, said) ? typed.bank[said] : x;
     }),
   };
 }
