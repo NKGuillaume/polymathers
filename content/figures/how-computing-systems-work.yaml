@@ -916,3 +916,108 @@ return-to-the-caller:
   - at: 0
     note: 20 + 11 + 5 = 36
     mark: true
+cost-of-waiting-calls:
+  kind: explore
+  alt: The unfinished calls of size for Photos, 2026 and Beach. The pile grows from two calls to three. When Beach
+    is done, its call goes away and its 9 is added to 2026. Then the 11 of 2026 is added to Photos.
+  caption: Each unfinished call keeps its own total. Step through the program and count the calls.
+  control: Step
+  start: 0
+  frames:
+  - t: 2026 starts
+    figure:
+      kind: layers
+      alt: 'Unfinished calls from the first to the last: Photos with total 5, 2026 with total 2.'
+      caption: Photos has noted its own 5 and waits for 2026.
+      layers:
+      - t: Photos
+        n: total 5, waits
+      - t: '2026'
+        n: total 2, at work
+        mark: true
+  - t: Beach starts
+    figure:
+      kind: layers
+      alt: 'Unfinished calls from the first to the last: Photos with total 5, 2026 with total 2, Beach with total
+        9.'
+      caption: Now three calls keep their values. This is the deepest point.
+      layers:
+      - t: Photos
+        n: total 5, waits
+      - t: '2026'
+        n: total 2, waits
+      - t: Beach
+        n: total 9, at work
+        mark: true
+  - t: Beach ends
+    figure:
+      kind: layers
+      alt: 'Unfinished calls from the first to the last: Photos with total 5, 2026 with total 11.'
+      caption: The call for Beach is gone. Its 9 was added to the 2 of the folder 2026.
+      layers:
+      - t: Photos
+        n: total 5, waits
+      - t: '2026'
+        n: total 11, at work
+        mark: true
+recursion-or-loop:
+  kind: graph
+  alt: Above, four letters, 1 to 4, in a plain row, joined one after the other. Below, a parcel that holds two boxes,
+    and the second of these holds two more boxes.
+  caption: 'Above, four letters in a plain row: a loop goes along it. Below, boxes in boxes: each box is a small
+    version of the whole, so recursion fits.'
+  height: 112
+  nodes:
+  - id: r0
+    x: 14
+    y: 12
+    t: '1'
+  - id: r1
+    x: 38
+    y: 12
+    t: '2'
+  - id: r2
+    x: 62
+    y: 12
+    t: '3'
+  - id: r3
+    x: 86
+    y: 12
+    t: '4'
+  - id: p
+    x: 50
+    y: 46
+    t: parcel
+    mark: true
+  - id: a
+    x: 28
+    y: 72
+    t: box
+  - id: b
+    x: 72
+    y: 72
+    t: box
+    mark: true
+  - id: c
+    x: 56
+    y: 98
+    t: box
+  - id: d
+    x: 88
+    y: 98
+    t: box
+  edges:
+  - a: r0
+    b: r1
+  - a: r1
+    b: r2
+  - a: r2
+    b: r3
+  - a: p
+    b: a
+  - a: p
+    b: b
+  - a: b
+    b: c
+  - a: b
+    b: d

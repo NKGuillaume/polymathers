@@ -28,3 +28,17 @@
   related:
   - call-stack
   - registers-and-stack-frames
+- slug: cost-of-waiting-calls
+  name: The cost of waiting calls
+  definition: Each unfinished call keeps its own values. So the memory grows with the depth of the calls, not with
+    their total number.
+  prereqs:
+  - return-to-the-caller
+  - call-stack
+- slug: recursion-or-loop
+  name: Recursion or a loop
+  definition: Recursion suits things that contain smaller things of the same kind. A loop suits a plain row.
+  prereqs:
+  - cost-of-waiting-calls
+  - base-case
+  - loops
