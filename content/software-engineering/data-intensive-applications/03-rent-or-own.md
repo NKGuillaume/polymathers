@@ -603,6 +603,162 @@ exercises:
   reference_answer: The copy is derived data. Only the team knows which data is the source, how old the copy may be,
     and how to rebuild it.
   difficulty: 3
+- key: managed-services-distinguish-1
+  concept: managed-services
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Compare PostgreSQL that you install on a rented virtual machine with a managed PostgreSQL, whose provider patches
+    it, backs it up and restarts it. In both, the provider owns the hardware. Sort the duties.
+  groups:
+    Yours on either:
+    - Add an index for a slow query
+    - Remove the login of a former colleague
+    - Check that a restore gives complete data
+    Yours only on the rented machine:
+    - Install a security patch of PostgreSQL
+    - Write and watch the nightly backup job
+    - Start the database again after it crashes
+  replies:
+  - piece: Add an index for a slow query
+    note: It depends on your tables.
+  - piece: Remove the login of a former colleague
+    note: Only you know who has left.
+  - piece: Check that a restore gives complete data
+    note: Only you know what complete means.
+  - piece: Install a security patch of PostgreSQL
+    note: On the rented machine, the software is yours.
+  - piece: Write and watch the nightly backup job
+    note: The managed service does this for you.
+  - piece: Start the database again after it crashes
+    note: The managed service does this for you.
+  reference_answer: Renting a machine hands over the hardware only. A managed database also hands over the care of the
+    database software, never your data or your people.
+  difficulty: 3
+- key: managed-services-transfer-1
+  concept: managed-services
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: fix
+  prompt: A studio moves its films to a managed file storage, where they are encrypted on the provider's disks. It notes
+    who does what. One line is dangerous. Find it and fix it.
+  lines:
+  - The provider replaces failed disks.
+  - The provider updates the storage software.
+  - We can skip checking who may open our folders.
+  - We watch what we pay each month.
+  wrong: 2
+  fix: We check who may open our folders.
+  decoys:
+  - The provider checks who may open our folders.
+  - We can skip that check, as the files are encrypted.
+  replies:
+  - piece: The provider checks who may open our folders.
+    note: The provider offers the settings, but does not know who should see your films.
+  - piece: We can skip that check, as the files are encrypted.
+    note: The service decrypts a file for anyone whom your settings let in.
+  reference_answer: The same line holds for any managed service. The provider runs the machines. Who may open your files
+    stays your decision.
+  difficulty: 3
+- key: storage-and-compute-split-distinguish-1
+  concept: storage-and-compute-split
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: In one design all data is in shared storage, and machines keep only a cache. In the other, each machine keeps
+    its own part on its disk. Which design does each sentence describe?
+  groups:
+    Shared storage:
+    - A new machine can answer before any data is moved
+    - Idle machines go off, and all data stays reachable
+    - A machine's first read of a file uses the network
+    Own parts:
+    - A new machine must be filled with data first
+    - A lost machine's part is copied from another copy
+    - Even the first query reads from the local disk
+  replies:
+  - piece: A new machine can answer before any data is moved
+    note: It fetches files when a query needs them.
+  - piece: Idle machines go off, and all data stays reachable
+    note: The data does not live on them.
+  - piece: A machine's first read of a file uses the network
+    note: Its cache starts empty.
+  - piece: A new machine must be filled with data first
+    note: Its part has to be moved to it.
+  - piece: A lost machine's part is copied from another copy
+    note: The data lived on that machine.
+  - piece: Even the first query reads from the local disk
+    note: The part is already there.
+  reference_answer: With shared storage, machines come and go and the data stays put. With own parts, the data is tied
+    to the machines, and reads are local.
+  difficulty: 3
+- key: storage-and-compute-split-transfer-1
+  concept: storage-and-compute-split
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A film studio keeps 30 TB of frames in equal parts on the disks of 5 render machines. It adds a sixth, and all
+    six must then hold equal parts. How many TB have to move to the new machine?
+  answer: 5
+  tolerance: 0
+  unit: TB
+  reference_answer: 30 ÷ 6 = 5 TB. With shared storage, the sixth machine could have started with no data moved at all.
+  difficulty: 3
+- key: service-boundaries-distinguish-1
+  concept: service-boundaries
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A team can run five copies of its whole program behind a load balancer, on one database, or cut it into five
+    services. Which does each sentence describe?
+  groups:
+    Five copies:
+    - Any machine can handle any request
+    - Every release puts the same code everywhere
+    - Checkout reads the stock table in one local step
+    Five services:
+    - One team can release its part alone
+    - Checkout asks for stock over the network
+    - Each part owns tables that others cannot read
+  replies:
+  - piece: Any machine can handle any request
+    note: Each one runs the whole program.
+  - piece: Every release puts the same code everywhere
+    note: There is only one program to release.
+  - piece: Checkout reads the stock table in one local step
+    note: The code is in the same program.
+  - piece: One team can release its part alone
+    note: Its part is a program of its own.
+  - piece: Checkout asks for stock over the network
+    note: Stock runs as a separate program.
+  - piece: Each part owns tables that others cannot read
+    note: Every service keeps its own data.
+  reference_answer: Copies add capacity and keep one program. Services cut the program itself, with their own data, releases
+    and network calls.
+  difficulty: 3
+- key: service-boundaries-transfer-1
+  concept: service-boundaries
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: choice
+  prompt: A school app is one program. One part of it is to become the first service. Which part gains most and loses
+    least?
+  options:
+  - text: 'Video conversion: it needs big machines and runs for minutes'
+    correct: true
+  - text: 'Saving a mark: it must succeed or fail with the report card'
+    note: Across two services one transaction is no longer simple.
+  - text: 'Date formatting: every page calls it a few hundred times'
+    note: Each call would cross the network, hundreds of times for one page.
+  reference_answer: A boundary pays when a part has different needs and seldom has to answer at once or together with
+    the rest.
+  difficulty: 3
 ---
 
 ## Who fixes the heating {#managed-services}

@@ -648,6 +648,151 @@ exercises:
   reference_answer: A fault does not have to be a crash. Slow parts appear in the tail first, long before the median
     moves.
   difficulty: 3
+- key: tail-latency-distinguish-1
+  concept: tail-latency
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: Of 1,000 requests, 980 took 10 ms and 20 took 500 ms. A percentile is the smallest time that covers that share
+    of the requests. Fill in the report.
+  text: |-
+    Median: {{10 ms}}
+    p99: {{500 ms}}
+    Average: {{19.8 ms}}
+  decoys:
+  - 255 ms
+  - 510 ms
+  replies:
+  - piece: 255 ms
+    gap: 3
+    note: That is halfway between 10 and 500. It ignores how many requests had each time.
+  - piece: 10 ms
+    gap: 2
+    note: Only 98% took 10 ms or less. To cover 99% you need the slow group.
+  - piece: 255 ms
+    gap: 1
+    note: The 500th request in order took 10 ms.
+  reference_answer: The median ignores the slow 2%, the p99 lands inside them, and the average, (9,800 + 10,000) ÷ 1,000
+    = 19.8, matches no request.
+  difficulty: 3
+- key: tail-latency-transfer-1
+  concept: tail-latency
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A map app sends each search to two servers at once and uses the first answer. Each server is slow 1% of the
+    time, independently. About how many of 200,000 searches are slow?
+  answer: 20
+  tolerance: 0
+  unit: searches
+  reference_answer: 'A search is slow only if both are: 0.01 × 0.01 = 0.0001, and 200,000 × 0.0001 = 20. With one server
+    it would be 2,000. The price is twice the requests.'
+  difficulty: 3
+- key: queueing-under-load-distinguish-1
+  concept: queueing-under-load
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A page is slow. Does each observation point to waiting in a queue, or to slow work?
+  groups:
+    Waiting in line:
+    - 20 ms at 3 a.m. and 600 ms at noon, for the same page
+    - The log shows 300 ms waiting for a worker, 5 ms working
+    - Quick pages get slow while a huge export runs
+    Slow work:
+    - Alone on an idle server it still takes 3 seconds
+    - The log shows no waiting and 900 ms of working
+    - It reads 2 million rows, even with no other users
+  replies:
+  - piece: 20 ms at 3 a.m. and 600 ms at noon, for the same page
+    note: Only the traffic differs.
+  - piece: The log shows 300 ms waiting for a worker, 5 ms working
+    note: Nearly all the time is waiting.
+  - piece: Quick pages get slow while a huge export runs
+    note: They stand behind the big job.
+  - piece: Alone on an idle server it still takes 3 seconds
+    note: Nobody is ahead of it.
+  - piece: The log shows no waiting and 900 ms of working
+    note: All the time goes into the request itself.
+  - piece: It reads 2 million rows, even with no other users
+    note: The work itself is large.
+  reference_answer: Slow work stays slow on an idle server. Queueing depends on what else is going on at the same time.
+  difficulty: 3
+- key: queueing-under-load-transfer-1
+  concept: queueing-under-load
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: order
+  prompt: Four copy shops each have one machine. Use mean response time = service time ÷ free share. Put the shops in
+    order, from the shortest mean response time to the longest.
+  items:
+  - 10 minute jobs, busy 50%
+  - 30 minute jobs, busy 20%
+  - 4 minute jobs, busy 90%
+  - 2 minute jobs, busy 98%
+  replies:
+  - piece: 30 minute jobs, busy 20%
+    before: 10 minute jobs, busy 50%
+    note: 30 ÷ 0.8 is 37.5 minutes, and 10 ÷ 0.5 is 20.
+  - piece: 4 minute jobs, busy 90%
+    before: 30 minute jobs, busy 20%
+    note: 4 ÷ 0.1 is 40 minutes, a little more than 37.5.
+  - piece: 2 minute jobs, busy 98%
+    before: 4 minute jobs, busy 90%
+    note: 2 ÷ 0.02 is 100 minutes. The short job does not make up for the full machine.
+  reference_answer: The times are 10 ÷ 0.5 = 20, 30 ÷ 0.8 = 37.5, 4 ÷ 0.1 = 40 and 2 ÷ 0.02 = 100 minutes. A fast machine
+    that is nearly full can be the slowest.
+  difficulty: 3
+- key: finding-the-bottleneck-distinguish-1
+  concept: finding-the-bottleneck
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'An upload passes three stages. Scan: 50 ms, 8 workers. Resize: 200 ms, 40 workers. Save: 10 ms, 1 worker. Finish
+    the notes.'
+  text: |-
+    The longest step for one upload is {{Resize}}.
+    The bottleneck is {{Save}}.
+    The whole path handles {{100}} uploads a second.
+  decoys:
+  - Scan
+  - '200'
+  - '460'
+  replies:
+  - piece: Resize
+    gap: 2
+    note: Resize takes long, but with 40 workers it can do 200 a second.
+  - piece: '200'
+    gap: 3
+    note: That is the limit of Resize. Save passes only 100 a second.
+  - piece: '460'
+    gap: 3
+    note: Limits are not added, since each upload needs all three stages.
+  - piece: Scan
+    gap: 2
+    note: Scan can do 160 a second, more than Save.
+  reference_answer: Scan does 8 × 20 = 160 a second, Resize 40 × 5 = 200, Save 100. The longest step is not the one that
+    fills up first.
+  difficulty: 3
+- key: finding-the-bottleneck-transfer-1
+  concept: finding-the-bottleneck
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: numeric
+  prompt: A shop's program shares a pool of 10 database connections, and each request holds one for 40 ms. With more connections,
+    the program could do 400 requests a second and the database 600. How many requests a second can the shop finish now?
+  answer: 250
+  tolerance: 0
+  unit: requests per second
+  reference_answer: One connection serves 1,000 ÷ 40 = 25 requests a second, so ten serve 250. The pool is the bottleneck
+    although no machine is full.
+  difficulty: 3
 ---
 
 ## The average hides the long wait {#tail-latency}
