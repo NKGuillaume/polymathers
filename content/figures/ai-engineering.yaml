@@ -66,6 +66,50 @@ own-evaluation-sets:
   - [S, allowed, 70%, 1 ct]
   marks:
   - [2, 0]
+judge-bias-tests:
+  kind: table
+  alt: A table with one pair of answers in both orders. Short first and filled up second, the judge picks the filled-up one. After the swap it picks the filled-up one again.
+  caption: Both answers say the same. The filled-up one wins from both places, so its length decides and not the order.
+  head: [First, Second, Judge picks]
+  rows:
+  - [short, filled up, filled up]
+  - [filled up, short, filled up]
+  marks:
+  - [0, 2]
+  - [1, 2]
+score-or-compare:
+  kind: table
+  alt: A table of two tutors. Tutor A wins 30 of 100 comparisons and passes the rule in 40 percent. Tutor B wins 70 and passes in 55 percent. The limit for the rule is 90 percent.
+  caption: The first row says that B is better. The second row says that neither is ready, because the limit is 90%.
+  head: ['', Tutor A, Tutor B]
+  rows:
+  - [Comparisons won, '30', '70']
+  - [No wrong step, 40%, 55%]
+  marks:
+  - [0, 2]
+judge-human-agreement:
+  kind: table
+  alt: A table of two judges. Judge A catches 10 of 20 wrong answers, rejects 0 of 80 right ones and agrees on 90 of 100. Judge B catches 18, rejects 8 and also agrees on 90.
+  caption: The last row is the same for both. Only the first two rows show that A misses half of the mistakes.
+  head: ['', Judge A, Judge B]
+  rows:
+  - [Mistakes caught, 10 of 20, 18 of 20]
+  - [False alarms, 0 of 80, 8 of 80]
+  - [Agrees with people, 90 of 100, 90 of 100]
+  marks:
+  - [0, 1]
+  - [0, 2]
+comparable-scores:
+  kind: table
+  alt: A table of two judges and two tutors. Judge 1 gives tutor 1 a score of 80 and never marked tutor 2. Judge 2 gives tutor 1 a score of 85 and tutor 2 a score of 86.
+  caption: Compare along a row, where the judge is the same. From 80 to 86 you would jump between two judges.
+  head: ['', Tutor 1, Tutor 2]
+  rows:
+  - [Judge 1, '80', not marked]
+  - [Judge 2, '85', '86']
+  marks:
+  - [1, 1]
+  - [1, 2]
 prompt-and-context-design:
   kind: layers
   alt: A prompt in four parts. The instruction to choose a label and what to do when unsure, an example, the context with the labels in use, and the message itself.

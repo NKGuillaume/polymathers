@@ -104,6 +104,7 @@ export const ExerciseSchema = z.preprocess(
       .object({ ...taskBase, format: z.literal("sort"), groups: z.record(z.string(), words.min(1)) })
       .refine((e) => Object.keys(e.groups).length >= 2 && Object.keys(e.groups).length <= 3, "sort needs 2 or 3 groups")
       .refine((e) => differ(Object.values(e.groups).flat()), "items must differ")
+      .refine((e) => !Object.keys(e.groups).some((g) => g.trim().toLowerCase() === "check"), 'a group cannot be named "Check": it clashes with the Check button')
       .refine((e) => e.replies.every((r) => !r.gap && !r.before && Object.values(e.groups).flat().includes(r.piece)), "a reply must name an item"),
   ]),
 );

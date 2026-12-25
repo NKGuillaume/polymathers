@@ -23,7 +23,7 @@ exercises:
     dimension: application
     format: sort
     prompt: Does the step halve what is left?
-    groups: { Halves: ["Open a phone book in the middle"], Does not: ["Read a list from the top", "Take one card off a pile"] }
+    groups: { Throws away half of what is left: ["Open a phone book in the middle"], Walks through the items in order: ["Read a list from the top"], Removes a single card each step: ["Take one card off a pile"] }
     replies:
       - { piece: "Take one card off a pile", note: "One card fewer is not half as many." }
     reference_answer: Only the middle cuts away half at once.

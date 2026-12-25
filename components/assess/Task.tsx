@@ -20,7 +20,7 @@ const LOOSE = `${TOKEN} touch-none cursor-grab border-field bg-surface select-no
 const MONO = "font-[ui-monospace,Consolas,monospace]";
 const CODE = `${MONO} whitespace-pre-wrap wrap-anywhere`;
 const Had = ({ children }: { children: React.ReactNode }) => (
-  <span className="flex shrink-0 items-center gap-2 text-label font-normal text-text-2">
+  <span className="flex min-w-0 items-center gap-2 text-label font-normal text-text-2">
     <span>{children}</span>
     <Mark right={false} />
   </span>
@@ -590,8 +590,8 @@ function Sort({ view, solution, skipped, onAnswer }: Props) {
               {solution
                 ? view.bank.map((t, i) =>
                     solution[i] === b ? (
-                      <span key={t.key} className={`${TOKEN} gap-2 ${skipped ? "border-text" : slots[i] === b ? "border-good bg-good-soft" : "border-wrong bg-wrong-soft"} ${view.code ? CODE : ""}`}>
-                        {t.label}
+                      <span key={t.key} className={`${TOKEN} gap-2 ${skipped ? "border-text" : slots[i] === b ? "border-good bg-good-soft" : "flex-wrap border-wrong bg-wrong-soft"} ${view.code ? CODE : ""}`}>
+                        <span className="min-w-0">{t.label}</span>
                         {!skipped && (slots[i] === b ? <Mark right /> : <Had>You: {view.bins![slots[i] as number]}</Had>)}
                       </span>
                     ) : null,
