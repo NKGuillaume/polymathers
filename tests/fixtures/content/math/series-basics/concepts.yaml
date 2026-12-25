@@ -1,0 +1,8 @@
+- slug: sequence
+  name: Sequence
+  definition: An ordered list of numbers.
+  prereqs: []
+- slug: series
+  name: Series
+  definition: The sum of the terms of a sequence.
+  prereqs: [sequence]

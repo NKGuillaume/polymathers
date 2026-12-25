@@ -1,0 +1,63 @@
+- slug: algebraic-expressions
+  name: Algebraic expressions
+  definition: A recipe for a calculation in which letters stand for numbers.
+  prereqs: []
+- slug: distributive-law
+  name: The distributive law
+  definition: 'Multiplying a sum gives the same as multiplying each part and adding: $a(b + c) = ab + ac$.'
+  prereqs:
+  - algebraic-expressions
+- slug: linear-equations
+  name: Linear equations
+  definition: Finding the unknown by doing the same thing to both sides until it stands alone.
+  prereqs:
+  - algebraic-expressions
+  - distributive-law
+- slug: inequalities
+  name: Inequalities
+  definition: Statements with "less than" or "greater than". They usually have a whole range of solutions.
+  prereqs:
+  - linear-equations
+- slug: slope-and-intercept
+  name: Slope and intercept
+  definition: 'The two numbers that fix a straight line $y = mx + b$: how steep it is, and where it starts.'
+  prereqs:
+  - linear-equations
+- slug: simultaneous-equations
+  name: Simultaneous equations
+  definition: Two conditions on the same two unknowns. The solution meets both at once.
+  prereqs:
+  - slope-and-intercept
+- slug: exponent-rules
+  name: Rules of exponents
+  definition: Powers count repeated factors, and all the rules follow from counting them.
+  prereqs:
+  - algebraic-expressions
+- slug: factoring
+  name: Factoring
+  definition: Writing a sum as a product. It is the distributive law read backwards.
+  prereqs:
+  - distributive-law
+  - exponent-rules
+- slug: quadratic-equations
+  name: Quadratic equations
+  definition: Equations with a squared unknown. They have two, one or no real solutions.
+  prereqs:
+  - factoring
+  - linear-equations
+- slug: parabolas
+  name: Parabolas
+  definition: The curve of a quadratic function. Its turning point is the largest or smallest value.
+  prereqs:
+  - quadratic-equations
+  - slope-and-intercept
+- slug: exponential-growth
+  name: Exponential growth
+  definition: Growth by the same factor in each step, not by the same amount.
+  prereqs:
+  - exponent-rules
+- slug: logarithms
+  name: Logarithms
+  definition: The answer to "which power do I need?". A logarithm undoes an exponential.
+  prereqs:
+  - exponential-growth

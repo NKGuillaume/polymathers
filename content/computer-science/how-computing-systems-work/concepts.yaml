@@ -1,0 +1,11 @@
+- slug: valid-values
+  name: Types and valid values
+  definition: A type says which values are allowed. A well-chosen type leaves no room for a value that makes no sense.
+  prereqs:
+  - codes-from-bits
+- slug: optional-results
+  name: A result or nothing
+  definition: 'A lookup has two kinds of answer: a result, or a clear sign that nothing was found. The program must
+    deal with both.'
+  prereqs:
+  - valid-values

@@ -8,7 +8,7 @@ import type { RunnerQuestion } from "@/components/assess/Runner";
 import { questionView, runnerQuestion } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
-import { dueConcepts, start, turn, type Assessment, type Question } from "@/lib/assess/session";
+import { dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
@@ -85,9 +85,9 @@ export async function startReview(): Promise<void> {
   redirect("/review");
 }
 
-async function nextOrClose(userId: string, a: Assessment): Promise<RunnerQuestion | null> {
+async function nextOrClose(userId: string, a: Assessment, material?: Material): Promise<RunnerQuestion | null> {
   const admin = adminClient();
-  const t = await turn(admin, userId, a);
+  const t = await turn(admin, userId, a, material);
   if (t.next) return runnerQuestion(a, t);
   const { error } = await admin.schema("learn").rpc("finish_assessment", { p_user: userId, p_assessment: a.id, p_outcome: t.outcome });
   if (error) throw new Error(`finish_assessment failed: ${error.message}`);
@@ -96,16 +96,19 @@ async function nextOrClose(userId: string, a: Assessment): Promise<RunnerQuestio
 
 export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId) || typeof exerciseSlug !== "string") return { status: "moved" };
-  const { supabase, user } = await session();
+  const supabase = await serverClient();
+  const [{ data: { user } }, { data: a, error }] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.schema("learn").from("assessments")
+      .select("id, user_id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", assessmentId).is("finished_at", null).maybeSingle(),
+  ]);
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
   if (typeof answer !== "string") return { status: "rejected", reason: answer.reason };
-
-  const { data: a, error } = await supabase.schema("learn").from("assessments")
-    .select("id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", assessmentId).eq("user_id", user.id).is("finished_at", null).maybeSingle();
   if (error) throw new Error(`answerQuestion: ${error.message}`);
-  if (!a) return { status: "moved" };
-  const q = (await turn(supabase, user.id, a as Assessment)).next?.question;
+  if (!a || a.user_id !== user.id) return { status: "moved" };
+  const { next: asked, material } = await turn(supabase, user.id, a as Assessment);
+  const q = asked?.question;
   if (!q || q.slug !== exerciseSlug) return { status: "moved" };
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
@@ -128,8 +131,8 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
     console.error("answerQuestion:", e);
     return null;
   });
-  const next = await nextOrClose(user.id, a as Assessment);
-  return { status: "ok", feedback: await feedbackFor(q, answer, graded, !next), next };
+  const [next, feedback] = await Promise.all([nextOrClose(user.id, a as Assessment, material), feedbackFor(q, answer, graded, false)]);
+  return { status: "ok", feedback: { ...feedback, last: !next }, next };
 }
 
 export async function answerTask(exerciseSlug: string, raw: string): Promise<AnswerResult> {

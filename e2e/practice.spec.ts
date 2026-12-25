@@ -197,3 +197,72 @@ test("a stretch question is marked as a challenge, and a miss on it is neither c
     await cleanupLearner(gus);
   }
 });
+
+async function finishWithOutcome(uid: string, lessonSlug: string, gapSlug: string | null) {
+  const lesson = (await learn().from("lessons").select("id, lesson_concepts(concepts(id, slug))").eq("slug", lessonSlug).single().throwOnError()).data!;
+  const concepts = lesson.lesson_concepts.map((row) => row.concepts as unknown as { id: string; slug: string });
+  const finished_at = new Date().toISOString();
+  await learn().from("lesson_progress").insert({ user_id: uid, lesson_id: lesson.id, completed_at: finished_at }).throwOnError();
+  await learn().from("assessments").insert({
+    user_id: uid, lesson_id: lesson.id, concepts: concepts.map((concept) => concept.id), prior: {}, finished_at,
+    outcome: { concepts: Object.fromEntries(concepts.map((concept) => [concept.id, concept.slug === gapSlug ? "gap" : "secure"])), connected: null },
+  }).throwOnError();
+}
+
+test("after a checkpoint, practice sits in its own card: the missed idea first, an earlier idea last", async ({ page }) => {
+  const gus = await userId("gus");
+  await cleanupLearner(gus);
+  try {
+    await finishWithOutcome(gus, "sums", null);
+    await finishWithOutcome(gus, "halve-it", "binary-search");
+    await signIn(page, "gus");
+    await page.goto("/lesson/halve-it/recall");
+    const card = page.getByRole("region", { name: "Practice", exact: true });
+    const rows = card.locator("ol > li");
+    await expect(rows).toHaveCount(4);
+    await expect(rows.first()).toContainText(/Binary search\s*You missed this idea/);
+    await expect(rows.last()).toContainText("From an earlier lesson");
+    await expect(card.getByRole("link", { name: "Keep practising" })).toHaveAttribute("href", "/practice");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await axe(page);
+
+    await rows.first().getByRole("button").focus();
+    await page.keyboard.press("Enter");
+    const skip = card.getByRole("button", { name: "I don't know yet" });
+    await expect(skip).toHaveCount(1);
+    await axe(page);
+    await skip.focus();
+    await page.keyboard.press("Enter");
+    await expect(card.getByRole("group", { name: "Here is how it works" })).toBeFocused();
+    await expect(card.getByText("1 of 4 answered")).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(rows.nth(1).getByRole("button").first()).toBeFocused();
+    await expect(rows.nth(1).getByRole("button").first()).toHaveAttribute("aria-expanded", "true");
+    for (let i = 1; i < 4; i++) {
+      await skip.click();
+      await card.getByRole("button", { name: i < 3 ? "Next" : "Done", exact: true }).click();
+    }
+    await expect(card.getByText("4 of 4 answered")).toBeVisible();
+    await expect(card.getByRole("link", { name: "Keep practising" })).toBeFocused();
+    expect((await learn().from("practice_answers").select("score").eq("user_id", gus).throwOnError()).data).toHaveLength(4);
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.scrollingElement!.scrollWidth, cw: document.scrollingElement!.clientWidth }));
+    expect(sw).toBeLessThanOrEqual(cw);
+  } finally {
+    await cleanupLearner(gus);
+  }
+});
+
+test("after a first lesson with nothing missed, the card holds only that lesson's questions", async ({ page }) => {
+  const gus = await userId("gus");
+  await cleanupLearner(gus);
+  try {
+    await finishWithOutcome(gus, "sums", null);
+    await signIn(page, "gus");
+    await page.goto("/lesson/sums/recall");
+    const rows = page.getByRole("region", { name: "Practice", exact: true }).locator("ol > li");
+    await expect(rows).toHaveCount(3);
+    await expect(rows.filter({ hasText: "From this lesson" })).toHaveCount(3);
+  } finally {
+    await cleanupLearner(gus);
+  }
+});

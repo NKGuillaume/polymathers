@@ -77,12 +77,15 @@ dump=lambda o: yaml.dump(o,Dumper=D,sort_keys=False,allow_unicode=True,width=110
 out={}; sd=f'content/{sub[0]}'; pd=f"{sd}/{pw['slug']}"
 out[f'{sd}/subject.yaml']=dump({'slug':sub[0],'name':sub[1]})
 for c in concepts: c['definition']=c['definition'].strip().replace('\n',' ')
-mine={c['slug'] for c in concepts}; cf=repo/sd/'concepts.yaml'
-old=[c for c in (yaml.safe_load(cf.read_text(encoding='utf8')) if cf.exists() else []) if c['slug'] not in mine]
-for f in (repo/sd).glob('*/[0-9]*.md') if cf.exists() else []:
-    if f.parent.name!=pw['slug']:
-        for c in mine & set(yaml.safe_load(f.read_text(encoding='utf8').split('---\n',2)[1])['concepts']): probs.append(f'{c}: already taught in {f.parent.name}')
-out[f'{sd}/concepts.yaml']=dump(old+[{k:c[k] for k in('slug','name','definition','prereqs')} for c in concepts])
+cf=repo/pd/'concepts.yaml'; mine={c['slug'] for c in concepts}
+ideas=lambda f: {c['slug']:c for c in yaml.safe_load(f.read_text(encoding='utf8')) or []}
+owner={slug:f.parent.name for f in (repo/'content').glob('*/*/concepts.yaml') if f!=cf for slug in ideas(f)}
+for c in mine & set(owner): probs.append(f'{c}: defined in {owner[c]}. To use it here, leave out its CONCEPT line and keep its SEC')
+for c in {s['concept'] for l in lessons for s in l['secs']}-mine-set(owner): probs.append(f'{c}: no CONCEPT line here, and no other pathway defines it')
+before=ideas(cf) if cf.exists() else {}
+used={c for f in (repo/'content').glob('*/*/[0-9]*.md') if f.parent!=repo/pd for c in yaml.safe_load(f.read_text(encoding='utf8').split('---\n',2)[1])['concepts']}
+kept=[c for slug,c in before.items() if slug in used-mine]
+out[f'{pd}/concepts.yaml']=dump(kept+[{**{k:c[k] for k in('slug','name','definition','prereqs')},**({'related':before[c['slug']]['related']} if before.get(c['slug'],{}).get('related') else {})} for c in concepts])
 src=f"polymathers-{pw['slug']}"
 out[f'{pd}/pathway.yaml']=dump({**pw,'source':src})
 out[f'content/sources/{src}.yaml']=dump({'slug':src,'title':('Companion to '+pw['title'] if book else pw['title']),'authors':['Polymathers'],'license':'cc-by-sa','attribution':(f'A companion to {book}. Independent of the author and publisher, and not a replacement for the book. ' if book else '')+'Original lessons and questions, drafted with AI for Polymathers and released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). '+(f'Adapted in part from {adapted}, with changes. ' if adapted else '' if 'public domain' in (book or '') else 'No text was copied from other books. ')+'The order of topics was informed by '+'; '.join(refs)+'.','ai_allowed':True})
