@@ -1,0 +1,79 @@
+- slug: arguments
+  name: Arguments
+  definition: A set of statements in which some, the premises, are offered as reasons for another, the conclusion.
+  prereqs: []
+- slug: validity
+  name: Validity and soundness
+  definition: An argument is valid if its conclusion must be true whenever its premises are. It is sound if it is
+    valid and its premises are in fact true.
+  prereqs:
+  - arguments
+  related:
+  - conditional-statements
+- slug: induction
+  name: Inductive reasoning
+  definition: Reasoning in which true premises make the conclusion probable, not certain. Its strength depends on
+    the amount and quality of the evidence.
+  prereqs:
+  - validity
+  related:
+  - sampling-variation
+- slug: fallacies
+  name: Fallacies
+  definition: Common patterns of reasoning that persuade although the premises do not support the conclusion.
+  prereqs:
+  - arguments
+  - validity
+- slug: knowledge
+  name: Knowledge
+  definition: Traditionally analysed as justified true belief. Gettier's cases show that a belief can be justified
+    and true, yet still not amount to knowledge.
+  prereqs:
+  - arguments
+- slug: scepticism
+  name: Scepticism
+  definition: The view that we lack knowledge in some area, often argued from the impossibility of ruling out that
+    we are deceived.
+  prereqs:
+  - knowledge
+- slug: consequentialism
+  name: Consequentialism
+  definition: The view that the right action is the one with the best consequences. Utilitarianism measures those
+    by everyone's wellbeing, counted equally.
+  prereqs:
+  - arguments
+- slug: deontology
+  name: Duty and Kant
+  definition: The view that some actions are right or wrong in themselves. Kant held that we must act only on principles
+    anyone could follow, and never treat people merely as a means.
+  prereqs:
+  - consequentialism
+- slug: virtue-ethics
+  name: Virtue ethics
+  definition: The view that ethics is first about being a good person. Virtues are stable dispositions, learned
+    by practice, to feel and act well.
+  prereqs:
+  - consequentialism
+  - deontology
+- slug: moral-relativism
+  name: Moral relativism
+  definition: The view that moral judgements are true or false only relative to a culture or standpoint, so that
+    none is correct for everyone.
+  prereqs:
+  - arguments
+  - consequentialism
+- slug: mind-body
+  name: The mind and body problem
+  definition: The question of how mental states, such as pain or thought, are related to physical states of the
+    brain and body.
+  prereqs:
+  - arguments
+  related:
+  - neurons
+- slug: free-will
+  name: Free will
+  definition: The question of whether we control our actions in the way that responsibility needs, and whether that
+    could be so if everything has a prior cause.
+  prereqs:
+  - arguments
+  - mind-body
