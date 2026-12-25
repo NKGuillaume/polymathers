@@ -766,6 +766,72 @@ exercises:
     note: The counts are right, but a dictionary can be changed. Python does not accept it as a key.
   reference_answer: Equal counts mean equal tiles, so the counts make a good key. Sorted letters would work too.
   difficulty: 4
+- key: frequency-map-distinguish-1
+  concept: frequency-map
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Each tile can be used once. A function says that a word can be laid if `set(word) <= set(tiles)`, that is, if each
+    letter of the word is among the tiles. You have the tiles p, o, t. For which word is its answer wrong?
+  options:
+  - text: top
+    note: Each of the three tiles is used once. The answer yes is right.
+  - text: toot
+    correct: true
+  - text: tap
+    note: There is no a among the tiles. The answer no is right.
+  reference_answer: For toot the sets agree, because t and o are present. But toot needs two t and two o. Only counts can
+    see that.
+  difficulty: 3
+- key: comparing-counts-distinguish-1
+  concept: comparing-counts
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Each tile can be used once. Compare the counts of the tiles with the counts of the word. Which answer does each
+    case get?
+  groups:
+    Same tiles:
+    - Tiles loop, word pool
+    - Tiles tab, word bat
+    Enough, with tiles left over:
+    - Tiles loops, word pool
+    - Tiles seed, word see
+    Not enough:
+    - Tiles lop, word pool
+    - Tiles aab, word abb
+  replies:
+  - piece: Tiles loop, word pool
+    note: Each side has one l, two o and one p.
+  - piece: Tiles tab, word bat
+    note: One t, one a and one b on each side.
+  - piece: Tiles loops, word pool
+    note: The word is covered and the s is left over.
+  - piece: Tiles seed, word see
+    note: The d is left over.
+  - piece: Tiles lop, word pool
+    note: There is one o and two are needed.
+  - piece: Tiles aab, word abb
+    note: There is one b and two are needed.
+  reference_answer: Same tiles means equal counts. Enough tiles means that no count of the word is larger than the count of
+    the tiles. Then tiles may be left over.
+  difficulty: 3
+- key: buckets-by-frequency-distinguish-1
+  concept: buckets-by-frequency
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: '500 votes were cast: Ana 260, Ben 140, Cy 100. The names go into buckets numbered 0 to 500. A walk starts at bucket
+    500, goes down and stops as soon as it has two names. How many buckets does it look at, counting empty ones?'
+  answer: 361
+  tolerance: 0
+  unit: buckets
+  reference_answer: It looks at buckets 500 down to 140, which is 500 - 140 + 1 = 361. Sorting three names would be far less
+    work. Buckets pay off when there are many different names.
+  difficulty: 3
 ---
 
 ## A stroke for each vote {#frequency-map}

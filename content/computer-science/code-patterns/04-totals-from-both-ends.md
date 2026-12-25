@@ -808,6 +808,63 @@ exercises:
     note: '"From this day on" means the day itself and everything later. Where do you know that?'
   reference_answer: 'Ask which items may play a part: those before, those after, or both.'
   difficulty: 3
+- key: prefix-accumulation-distinguish-1
+  concept: prefix-accumulation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: For each place, a program writes the largest number up to and including that place. It keeps a running value that
+    starts at 0, as a sum would, and takes `max` of it and each number. For which list is the output wrong?
+  options:
+  - text: 3, -2, 9
+    note: The first number is above 0, so it replaces the start value at once. The output 3, 3, 9 is right.
+  - text: 0, 4, 4
+    note: The start value equals the first number. The output 0, 4, 4 is right.
+  - text: -5, -2, -9
+    correct: true
+  reference_answer: All three numbers are below 0, so the start value 0 wins every time and the program writes 0, 0, 0. A
+    maximum needs a start below every number.
+  difficulty: 3
+- key: suffix-accumulation-distinguish-1
+  concept: suffix-accumulation
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The costs are 6, 1, 3. Two functions walk from the last cost to the first with a running total that starts at 0.
+    One writes the total and then adds the cost. The other adds the cost and then writes.
+  text: 'Writing first, the three places read {{4, 3, 0}}.
+
+    Adding first, they read {{10, 4, 3}}.'
+  decoys:
+  - 0, 6, 7
+  - 6, 7, 10
+  replies:
+  - piece: 0, 6, 7
+    gap: 1
+    note: These are the totals above each place, from a walk that starts at the first cost.
+  - piece: 6, 7, 10
+    gap: 2
+    note: This walk starts at the first cost. The walk here starts at the last one.
+  reference_answer: Writing first leaves the place's own cost out and gives what comes after it. Adding first gives the total
+    from that place on.
+  difficulty: 3
+- key: two-pass-combination-distinguish-1
+  concept: two-pass-combination
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: Each place should get the product of all other factors in 2, 5, 3. The walk from the left is right and leaves 1,
+    2, 10. The walk from the right multiplies `right` by the factor first, and only then multiplies `right` into the place.
+    Which number ends up at place 0?
+  answer: 30
+  tolerance: 0
+  unit: ''
+  reference_answer: '`right` is 3, then 15, then 30, so place 0 gets 1 × 30 = 30 and not 15. The walk took in the factor of
+    the place itself. Use `right` first, then multiply.'
+  difficulty: 3
 ---
 
 ## All that came before {#prefix-accumulation}

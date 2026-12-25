@@ -746,6 +746,80 @@ exercises:
   reference_answer: For a total, the step relies on "every other partner is smaller". For the pool, it relies on "every
     other partner is nearer", and that is true in any row. Always ask what the argument needs.
   difficulty: 4
+- key: limiting-side-distinguish-1
+  concept: limiting-side
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: Two amounts, a and b, go into each result. Which rule does the result follow?
+  groups:
+    The smaller one decides:
+    - Pairs of gloves from a left and b right ones
+    - Flow through two pipes joined end to end
+    The larger one decides:
+    - Wait for two ovens that started together
+    - Floors a lift climbs to serve floors a and b
+    Both always count:
+    - Price of two tickets costing a and b
+    - Length of two planks laid end to end
+  replies:
+  - piece: Pairs of gloves from a left and b right ones
+    note: Each pair needs one of each, so the shorter pile ends it.
+  - piece: Flow through two pipes joined end to end
+    note: Water cannot pass faster than the narrower pipe lets it.
+  - piece: Wait for two ovens that started together
+    note: You wait for the slower one, the larger of the two times.
+  - piece: Floors a lift climbs to serve floors a and b
+    note: Starting at the ground, it must reach the higher floor.
+  - piece: Price of two tickets costing a and b
+    note: Any change to either one changes the price.
+  - piece: Length of two planks laid end to end
+    note: Any change to either one changes the length.
+  reference_answer: With `min` only the smaller amount can help, with `max` only the larger one, and with a sum both.
+  difficulty: 3
+- key: discarding-by-argument-distinguish-1
+  concept: discarding-by-argument
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: Walls of 2, 8, 9, 1, 5 stand one metre apart. A colleague's search records each pool, the shorter height times the
+    distance, and then moves the TALLER wall inwards. With equal heights it moves the right one. Which largest amount does
+    it report?
+  answer: 8
+  tolerance: 0
+  unit: ''
+  reference_answer: 'It sees 2 × 4 = 8, then moves away from the 5, the taller end: 2 × 3, 2 × 2 and 2 × 1 follow, so it reports
+    8. The walls 8 and 5 hold 15. Giving up the taller wall is not backed by any argument.'
+  difficulty: 3
+- key: best-so-far-distinguish-1
+  concept: best-so-far
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: The amounts 8, 12, 12, 9 stand at the places 0 to 3. `best` starts at 0. A search remembers the best amount and
+    its place. One version replaces them when `amount > best`, the other when `amount >= best`.
+  text: 'With `>` the place at the end is {{1}} and `best` is {{12}}.
+
+    With `>=` the place at the end is {{2}}.'
+  decoys:
+  - '3'
+  - '9'
+  replies:
+  - piece: '3'
+    gap: 1
+    note: Place 3 holds 9, which is smaller than 12, so neither version takes it.
+  - piece: '9'
+    gap: 2
+    note: 9 is the last amount seen. `best` keeps the largest one.
+  - piece: '3'
+    gap: 3
+    note: '`>=` takes equal amounts, but 9 is smaller than 12.'
+  reference_answer: 'Both keep the same best amount. They differ only in which of the equal places they remember: `>` the
+    first, `>=` the last.'
+  difficulty: 3
 ---
 
 ## The wall that limits {#limiting-side}

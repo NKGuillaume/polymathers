@@ -771,6 +771,81 @@ exercises:
   reference_answer: A running total covers everything from the start of the list. A window covers only the last few
     items, so each move needs a subtraction too.
   difficulty: 2
+- key: fixed-size-window-distinguish-1
+  concept: fixed-size-window
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A shop sold 9, 2, 8, 1, 7 and 3 lamps on six days. One person adds up the three best days. Another looks for the
+    best three days in a row. By how many lamps is the first total larger?
+  answer: 5
+  tolerance: 0
+  unit: lamps
+  reference_answer: The three best days give 9 + 8 + 7 = 24. The windows give 19, 11, 16 and 11, so the best is 19. A window
+    may use only neighbours.
+  difficulty: 3
+- key: add-one-drop-one-distinguish-1
+  concept: add-one-drop-one
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A window of fixed size slides over a list of whole numbers. For each result, you keep only the old result, the number
+    that comes in and the number that goes out. Is that always enough?
+  groups:
+    Enough:
+    - The total of the window
+    - How many numbers in it are even
+    - How many zeros it holds
+    Not enough:
+    - The smallest number in it
+    - The product of its numbers
+  replies:
+  - piece: The total of the window
+    note: Subtract the one that goes and add the one that comes.
+  - piece: How many numbers in it are even
+    note: Count down if the one that goes is even, and up if the new one is.
+  - piece: How many zeros it holds
+    note: Count down for a zero that goes, up for a zero that comes.
+  - piece: The smallest number in it
+    note: If the smallest goes out, the old result does not name the next one.
+  - piece: The product of its numbers
+    note: After a 0 the product is 0, and no division brings the rest back.
+  reference_answer: The update works when the effect of the item that leaves can be taken back out of the old result.
+  difficulty: 3
+- key: window-edges-distinguish-1
+  concept: window-edges
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: A list has 20 items, and a window holds 6. The first window is added up. Then `for end in range(6, 20)` makes the
+    moves.
+  text: 'There are {{15}} windows and {{14}} moves.
+
+    The first move brings in the item at place {{6}}.
+
+    The last move drops the item at place {{13}}.'
+  decoys:
+  - '20'
+  - '5'
+  replies:
+  - piece: '20'
+    gap: 1
+    note: 'A window cannot start at each of the 20 places: the last five have too few items behind them.'
+  - piece: '15'
+    gap: 2
+    note: 15 counts the windows. The first one needs no move.
+  - piece: '5'
+    gap: 3
+    note: Place 5 is already in the first window.
+  - piece: '14'
+    gap: 4
+    note: The last move brings in place 19 and drops place 19 - 6 = 13. Place 14 stays.
+  reference_answer: n - k + 1 = 15 windows need n - k = 14 moves. `end` runs from 6 to 19, and the place that leaves is `end
+    - 6`.
+  difficulty: 3
 ---
 
 ## A frame of fixed size {#fixed-size-window}

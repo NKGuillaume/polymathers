@@ -784,6 +784,68 @@ exercises:
   reference_answer: The set answers "did I keep this?", and the writer puts the name down. In a sorted list one look
     at the last keeper replaces the set.
   difficulty: 3
+- key: read-and-write-pointers-distinguish-1
+  concept: read-and-write-pointers
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: Jars 3, 0, 4, 5 stand in a row, and 0 means empty. A helper does not use a reader and a writer. For each empty jar,
+    they take it away and put the last jar of the row into the gap. What stands in the row at the end?
+  options:
+  - text: 3, 4, 5
+    note: A reader and a writer give this. Here the last jar jumps forward into the gap.
+  - text: 5, 4, 3
+    note: Only the gap is filled. The jar with 3 never moves.
+  - text: 3, 5, 4
+    correct: true
+  reference_answer: Filling a gap with the last jar is one move per empty jar, but the order is lost. A reader and a writer
+    keep the order.
+  difficulty: 3
+- key: write-boundary-rule-distinguish-1
+  concept: write-boundary-rule
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: sort
+  prompt: A writer keeps one of each number in the sorted list 2, 2, 2, 5, 7, 7, inside the list. The reader has just finished
+    the first four numbers. Which sentences are true at this moment?
+  groups:
+    'True':
+    - Left of write stand 2 and 5
+    - write is 2
+    - The place at write still holds a 2
+    'False':
+    - write equals the count of numbers read
+    - From write on, all numbers are unread
+  replies:
+  - piece: Left of write stand 2 and 5
+    note: These are the different numbers read so far.
+  - piece: write is 2
+    note: 'Two numbers have been kept: 2 and 5.'
+  - piece: The place at write still holds a 2
+    note: That is the third 2 of the list. Nothing has been written there.
+  - piece: write equals the count of numbers read
+    note: Four numbers were read and only two were kept.
+  - piece: From write on, all numbers are unread
+    note: Places 2 and 3 are at or after write, and both have been read.
+  reference_answer: Only the part left of the writer is promised. From the writer to the reader lie old values, and behind
+    the reader lie unread ones.
+  difficulty: 3
+- key: in-place-filtering-distinguish-1
+  concept: in-place-filtering
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: The list A, B, C, D, E, F, G, H must lose A and C. A program deletes them one at a time, A first. After each deletion,
+    every later entry moves one place to the left. How many moves of an entry happen in all?
+  answer: 12
+  tolerance: 0
+  unit: moves
+  reference_answer: 'Deleting A moves 7 entries. C then stands at place 1, and deleting it moves 5 entries: 12 moves. A reader
+    and a writer would write each of the 6 keepers once.'
+  difficulty: 3
 ---
 
 ## Two jobs, one shelf {#read-and-write-pointers}

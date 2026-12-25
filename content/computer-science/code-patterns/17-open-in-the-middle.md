@@ -796,6 +796,89 @@ exercises:
   reference_answer: 'The two pointers go one place further each time, so they need O(n) steps. They solve another
     problem, though: a pair with a given sum. The binary search looks for one item in O(log n).'
   difficulty: 3
+- key: binary-search-distinguish-1
+  concept: binary-search
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: A list has a million numbers in no order. One walk through it costs 1,000,000 steps. Sorting it costs 20,000,000
+    steps once, and each binary search afterwards costs 20. From how many searches on is sorting first cheaper than one walk
+    for each search?
+  answer: 21
+  tolerance: 0
+  unit: searches
+  reference_answer: 20 walks cost 20,000,000 steps, while sorting and 20 searches cost 20,000,400. With 21, walking costs
+    21,000,000 and sorting only 20,000,420.
+  difficulty: 3
+- key: search-range-rule-distinguish-1
+  concept: search-range-rule
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A sorted list holds 1,000 numbers. A binary search for 22 ends without a hit, with `low` at 417 and `high` at 416.
+    What do you know?
+  options:
+  - text: 417 numbers are smaller than 22
+    correct: true
+  - text: The number 22 is at place 417
+    note: The search ended because no place is left, so 22 is nowhere in the list.
+  - text: 416 numbers are smaller than 22
+    note: The places 0 to 416 are all left of `low`. That is 417 places, not 416.
+  reference_answer: Everything left of `low` is too small and everything right of `high` too large. When the two have crossed,
+    `low` counts the smaller numbers.
+  difficulty: 3
+- key: search-range-rule-transfer-1
+  concept: search-range-rule
+  kind: end_check
+  stage: transfer
+  dimension: synthesis
+  format: blanks
+  prompt: 'A friend has picked a whole number from 1 to 100. You guess 50 and hear "higher". You guess 75 and hear "lower".
+    You guess 62 and hear "higher". Keep the promise: the number is from `low` to `high`.'
+  text: '`low` is now {{63}} and `high` is now {{74}}.
+
+    The count of numbers still possible is {{12}}.'
+  decoys:
+  - '62'
+  - '75'
+  - '13'
+  replies:
+  - piece: '62'
+    gap: 1
+    note: 62 was guessed and is too low, so it is out.
+  - piece: '75'
+    gap: 2
+    note: 75 was guessed and is too high, so it is out.
+  - piece: '13'
+    gap: 3
+    note: From 63 to 74 there are 74 - 63 + 1 = 12 numbers.
+  reference_answer: Each answer moves one limit past the guess, because the guess itself is ruled out. From 63 to 74 are 12
+    numbers.
+  difficulty: 3
+- key: midpoint-updates-distinguish-1
+  concept: midpoint-updates
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: blanks
+  prompt: 'A search has one mistake: after a middle that is too small, it sets `low = middle`. The other side is right, `high
+    = middle - 1`. It runs on the list 3, 7.'
+  text: 'Looking for 3, it {{finds it}}.
+
+    Looking for 7, it {{never ends}}.
+
+    Looking for 1, it {{ends with -1}}.'
+  decoys:
+  - stops with an error
+  replies:
+  - piece: stops with an error
+    gap: 2
+    note: The places stay inside the list, so no error occurs. The same middle is read again and again.
+  reference_answer: The faulty line runs only when the middle is too small. A test that never takes that path cannot find
+    the mistake.
+  difficulty: 3
 ---
 
 ## Forget half of the book {#binary-search}

@@ -820,6 +820,55 @@ exercises:
   reference_answer: A frame of 5 letters slides over the text. Each move raises one count and lowers one, and then
     the counts are compared with those of the word.
   difficulty: 3
+- key: window-frequency-map-distinguish-1
+  concept: window-frequency-map
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: 'A window holds three parts in a row from: nut, bolt, nut, ring. A program keeps a set, not a dictionary. When the
+    window moves, it adds the new part to the set and then removes the part that left. How many kinds does the set report
+    after the one move?'
+  answer: 2
+  tolerance: 0
+  unit: kinds
+  reference_answer: The set holds nut and bolt, gains ring and then loses nut, so it reports 2. The window bolt, nut, ring
+    has 3 kinds. Only a count knows that a second nut is still there.
+  difficulty: 3
+- key: needs-met-counter-distinguish-1
+  concept: needs-met-counter
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: choice
+  prompt: A basket needs 2 nuts and 1 bolt. A program raises `met` when a part arrives and `counts[part] >= need[part]`. The
+    basket is called complete when `met` is 2. For which parts, arriving in this order, is it wrong?
+  options:
+  - text: nut, bolt, nut
+    note: Each kind is raised once, and the basket really is complete.
+  - text: nut, nut, nut
+    correct: true
+  - text: bolt, nut
+    note: Only the bolt raises `met`. With `met` at 1 the basket is rightly incomplete.
+  reference_answer: The second and the third nut both raise `met`, which reaches 2 with no bolt. With `==` a kind is counted
+    only at the moment it becomes enough.
+  difficulty: 3
+- key: shortest-valid-window-distinguish-1
+  concept: shortest-valid-window
+  kind: end_check
+  stage: distinguish
+  dimension: analysis
+  format: numeric
+  prompt: 'Parts arrive: bolt, ring, ring, nut. You need one nut and one bolt. A colleague''s program drops old parts while
+    the window is complete, and measures the window only after that inner loop, if it has dropped anything. Which length does
+    it report?'
+  answer: 3
+  tolerance: 0
+  unit: parts
+  reference_answer: 'The window is complete at the nut, with 4 parts. The loop drops the bolt and stops, and only then is
+    the window measured: ring, ring, nut, which has 3 parts and no bolt. The right answer is 4. Measure inside the loop, where
+    the window is still complete.'
+  difficulty: 3
 ---
 
 ## Counts inside a window {#window-frequency-map}
