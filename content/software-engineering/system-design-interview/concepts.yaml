@@ -1,0 +1,181 @@
+- slug: design-interview-steps
+  name: The four steps of a design interview
+  definition: Scope the problem, draw a high-level design, work out the core parts, then scale it. You lead the conversation
+    through these steps.
+  prereqs:
+  - design-walkthrough
+- slug: scoping-questions
+  name: Scoping questions
+  definition: Questions about users, use cases, data and load that turn an open question into a problem small enough
+    to solve. What stays unanswered becomes a stated assumption.
+  prereqs:
+  - system-requirements
+- slug: monthly-to-per-second
+  name: From monthly totals to rates
+  definition: A month has about 2.5 million seconds. So 1 request per second is about 2.5 million a month, and a billion
+    a month is about 400 per second.
+  prereqs:
+  - capacity-estimates
+  - fixed-width-integers
+- slug: latency-sums
+  name: Adding up latencies
+  definition: Estimating how long a request takes by adding the times of its steps. Steps in a row add up. For parallel
+    steps only the slowest counts.
+  prereqs:
+  - monthly-to-per-second
+  - latency-and-throughput
+- slug: trade-off-statements
+  name: Trade-off statements
+  definition: A choice said aloud with its gain, its cost and the condition under which you would choose differently.
+  prereqs:
+  - scoping-questions
+  - design-it-twice
+- slug: interview-time-plan
+  name: A time plan for the interview
+  definition: Minutes set aside for each step before you begin, so that one interesting detail does not use up the
+    time for scaling.
+  prereqs:
+  - design-interview-steps
+- slug: interview-signals
+  name: What interviewers can observe
+  definition: 'An interviewer can judge only what you say and draw: the questions, reasons, numbers and reactions
+    to hints.'
+  prereqs:
+  - trade-off-statements
+  - interview-time-plan
+- slug: practice-plans
+  name: Practice plans
+  definition: 'Fitting preparation to the time left: breadth and a few practice questions first, then more questions
+    and more depth.'
+  prereqs:
+  - interview-signals
+- slug: short-key-generation
+  name: Generating short keys
+  definition: Making short, unique names for stored items, either from a counter or at random with a check for collisions.
+  prereqs:
+  - hash-collisions
+  - table-constraints
+  - monthly-to-per-second
+- slug: data-expiry
+  name: Expiring old data
+  definition: Checking the end date when an item is read, and deleting expired items later in small batches.
+  prereqs:
+  - short-key-generation
+  - cache-invalidation
+- slug: spread-out-refreshes
+  name: Spreading scheduled work
+  definition: Giving each account its own time slot, so that a daily job is an even flow and not a peak at midnight.
+  prereqs:
+  - message-queues
+  - monthly-to-per-second
+  - back-pressure
+- slug: running-totals
+  name: Running totals
+  definition: Keeping a sum up to date as each record arrives, so that a page reads a few rows and not every record.
+  prereqs:
+  - aggregate-functions
+  - idempotent-operations
+  - atomic-transactions
+  - federation-and-denormalisation
+- slug: two-sided-search
+  name: Searching from both ends
+  definition: Looking for a shortest path from the start and from the goal at the same time. Two shallow searches
+    visit far fewer nodes than one deep one.
+  prereqs:
+  - breadth-first-search
+- slug: batched-lookups
+  name: Batched lookups
+  definition: Grouping the ids that you need by the server that holds them, and asking each server once.
+  prereqs:
+  - partitioning
+  - latency-sums
+- slug: working-set-size
+  name: Working set and cache size
+  definition: The part of the data that gets most of the requests. Its size in bytes tells you how much memory a cache
+    needs.
+  prereqs:
+  - caching
+  - monthly-to-per-second
+  - cache-update-strategies
+- slug: consistent-hashing
+  name: Consistent hashing
+  definition: Placing servers and keys on a ring, so that a new server takes over keys from its neighbour only.
+  prereqs:
+  - partitioning
+  - hash-tables
+- slug: sliding-window-counts
+  name: Sliding windows from buckets
+  definition: Counting for "the past week" by keeping one count per hour. Each hour you add the newest bucket and
+    subtract the one that drops out.
+  prereqs:
+  - running-totals
+  - batch-processing
+- slug: mergeable-top-lists
+  name: Merging top lists
+  definition: Building an overall top list from the top lists of several servers. It is exact only if each item is
+    counted on one server.
+  prereqs:
+  - heaps
+  - partitioning
+  - sliding-window-counts
+- slug: crawl-frontier
+  name: The crawl frontier
+  definition: The waiting list of a crawler. It holds the pages still to fetch, the most important first, and never
+    asks one site too often.
+  prereqs:
+  - heaps
+  - message-queues
+  - monthly-to-per-second
+- slug: near-duplicate-pages
+  name: Near-duplicate pages
+  definition: Recognising addresses and pages that were seen before, by normalised addresses, hashes, and the share
+    of phrases that two pages have in common.
+  prereqs:
+  - hash-tables
+  - crawl-frontier
+- slug: fan-out-on-write
+  name: Fan-out on write
+  definition: Copying a new post into the ready-made list of each follower when it is posted, so that opening the
+    list is one quick read.
+  prereqs:
+  - message-queues
+  - monthly-to-per-second
+  - consistency-choices
+- slug: fan-out-on-read
+  name: Fan-out on read
+  definition: Collecting the posts of all followed accounts at the moment when somebody opens their timeline.
+  prereqs:
+  - fan-out-on-write
+- slug: inverted-index
+  name: The inverted index
+  definition: A table that leads from each word to the sorted list of the documents that contain it.
+  prereqs:
+  - hash-tables
+  - b-tree-indexes
+- slug: scatter-gather
+  name: Scatter and gather
+  definition: Sending one query to all partitions at once and merging the partial answers. The slowest partition sets
+    the time.
+  prereqs:
+  - inverted-index
+  - partitioning
+  - tail-latency
+- slug: scaling-stages
+  name: Growing in stages
+  definition: Starting with one server, and adding one part at a time when a measurement shows which resource is running
+    out.
+  prereqs:
+  - design-interview-steps
+  - load-balancing
+  - leader-replication
+  - sql-or-nosql
+  - failover-patterns
+  - federation-and-denormalisation
+- slug: autoscaling-headroom
+  name: Autoscaling and headroom
+  definition: Adding and removing servers with the load, while keeping enough spare capacity for the minutes until
+    a new server is ready.
+  prereqs:
+  - stateless-servers
+  - scaling-stages
+  - availability-arithmetic
