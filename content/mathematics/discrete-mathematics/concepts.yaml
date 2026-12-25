@@ -1,0 +1,168 @@
+- slug: set-operations
+  name: Combining sets
+  definition: A set is a collection in which each thing is either in or out. Two sets can be combined with "and",
+    "or" and "but not".
+  prereqs: []
+- slug: subsets
+  name: Subsets
+  definition: A subset is made by saying yes or no to each element of a set. A set with n elements has 2 to the
+    power n subsets.
+  prereqs: []
+- slug: product-rule
+  name: The product rule
+  definition: If a choice is made in steps, and each step has the same number of options whatever came before, multiply
+    the numbers of options.
+  prereqs: []
+- slug: sum-rule
+  name: The sum rule
+  definition: If a choice falls into separate cases that never overlap, count each case and add.
+  prereqs:
+  - product-rule
+- slug: arrangements
+  name: Arrangements
+  definition: Choices in which the order matters and nothing repeats. Each step has one option fewer than the step
+    before.
+  prereqs:
+  - product-rule
+- slug: selections
+  name: Selections
+  definition: Choices in which the order does not matter. Count the arrangements, then divide by the number of orders
+    of each group.
+  prereqs:
+  - arrangements
+- slug: overlapping-groups
+  name: Overlapping groups
+  definition: To count two groups that overlap, add their sizes and take away the overlap once. This is called inclusion-exclusion.
+  prereqs:
+  - set-operations
+  - sum-rule
+- slug: counting-the-opposite
+  name: Counting the opposite
+  definition: When the things you want are hard to count, count everything and take away the things you do not want.
+  prereqs:
+  - product-rule
+  - subsets
+- slug: pigeonhole-principle
+  name: The pigeonhole principle
+  definition: If there are more things than boxes, some box holds at least two things.
+  prereqs: []
+- slug: pascals-triangle
+  name: Pascal's triangle
+  definition: A triangle of numbers in which each number is the sum of the two above it. It lists the numbers of
+    selections.
+  prereqs:
+  - selections
+  - subsets
+- slug: arithmetic-sums
+  name: Sums with a fixed step
+  definition: In a list that grows by the same step each time, pair the first number with the last. The sum is the
+    number of terms times the average of first and last.
+  prereqs:
+  - product-rule
+- slug: geometric-sums
+  name: Sums that multiply
+  definition: In a list where each number is a fixed multiple of the one before, the largest term decides the size
+    of the whole sum.
+  prereqs:
+  - arithmetic-sums
+  - exponent-rules
+- slug: recursive-definitions
+  name: Recursive definitions
+  definition: A definition that uses itself on a smaller case, together with a base case where it stops.
+  prereqs:
+  - arrangements
+- slug: recurrences
+  name: Recurrences
+  definition: An equation that gives each number of a list from earlier ones. It describes the cost of a program
+    that calls itself.
+  prereqs:
+  - recursive-definitions
+  - geometric-sums
+  - sum-rule
+- slug: remainders
+  name: Remainders
+  definition: What is left when you divide a whole number by another. Numbers with the same remainder land on the
+    same place of a clock.
+  prereqs: []
+- slug: modular-arithmetic
+  name: Calculating with remainders
+  definition: When only the remainder of a result matters, you may replace each number by its remainder before you
+    add or multiply.
+  prereqs:
+  - remainders
+- slug: euclids-algorithm
+  name: Euclid's algorithm
+  definition: 'A fast way to find the largest number that divides two others: replace the larger one by the remainder
+    until nothing is left.'
+  prereqs:
+  - remainders
+  - recursive-definitions
+- slug: modular-inverses
+  name: Undoing a multiplication on a clock
+  definition: The inverse of a number is the one that multiplies with it to 1 on the clock. It exists only if number
+    and clock share no divisor above 1.
+  prereqs:
+  - modular-arithmetic
+  - euclids-algorithm
+- slug: fast-powers
+  name: Fast powers
+  definition: Reach a huge power in few steps by squaring again and again, and multiply the squares you need.
+  prereqs:
+  - modular-arithmetic
+  - geometric-sums
+- slug: public-key-encryption
+  name: Public-key encryption
+  definition: Encryption with two keys. Anybody can lock a message with the public key, and only the owner of the
+    private key can open it.
+  prereqs:
+  - fast-powers
+  - modular-inverses
+- slug: graph-models
+  name: Graphs as models
+  definition: A graph is a set of dots and the lines between some of them. It keeps who is connected with whom,
+    and drops everything else.
+  prereqs:
+  - selections
+- slug: degree-sum
+  name: Counting line ends
+  definition: Every line has two ends. So the numbers of lines at all the dots add up to twice the number of lines.
+  prereqs:
+  - graph-models
+- slug: connected-graphs
+  name: Paths and connection
+  definition: A graph is connected if you can walk from every dot to every other along its lines. Otherwise it falls
+    into pieces.
+  prereqs:
+  - graph-models
+- slug: tree-graphs
+  name: Trees
+  definition: A tree is a connected graph without a cycle. With n dots it has exactly n minus 1 lines, and losing
+    any of them cuts it in two.
+  prereqs:
+  - connected-graphs
+  - degree-sum
+- slug: directed-graphs
+  name: Directed graphs
+  definition: A graph whose lines are arrows. A connection from A to B says nothing about the way back.
+  prereqs:
+  - graph-models
+- slug: acyclic-graphs
+  name: Graphs without cycles
+  definition: If no walk along the arrows leads back to its start, the dots can be put in an order in which every
+    arrow points forward.
+  prereqs:
+  - directed-graphs
+  - pigeonhole-principle
+- slug: graph-colouring
+  name: Colouring
+  definition: Give every dot a colour so that neighbours differ, with as few colours as possible. It models anything
+    that must not happen together.
+  prereqs:
+  - graph-models
+- slug: graph-matching
+  name: Matching
+  definition: Choose lines that share no dot, so that each dot gets at most one partner. It models giving jobs to
+    people.
+  prereqs:
+  - graph-models
+  - subsets

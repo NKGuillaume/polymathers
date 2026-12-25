@@ -8,23 +8,16 @@ export type VisibleLesson = {
 };
 
 export async function visibleLesson(supabase: SupabaseClient, userId: string, slug: string): Promise<VisibleLesson | null> {
-  const learn = supabase.schema("learn");
-  const { data: lesson, error } = await learn
+  const { data, error } = await supabase
+    .schema("learn")
     .from("lessons")
-    .select("id, slug, title, position, objectives, sections, pathway_id")
+    .select("id, slug, title, position, objectives, sections, pathways!inner(id, slug, title, source_id, subject_id)")
     .eq("slug", slug)
     .eq("status", "published")
+    .or(`owner_id.is.null,owner_id.eq.${userId}`, { referencedTable: "pathways" })
     .maybeSingle();
   if (error) throw new Error(`lesson lookup failed: ${error.message}`);
-  if (!lesson) return null;
-  const { data: pathway, error: perr } = await learn
-    .from("pathways")
-    .select("id, slug, title, source_id, subject_id")
-    .eq("id", lesson.pathway_id)
-    .or(`owner_id.is.null,owner_id.eq.${userId}`)
-    .maybeSingle();
-  if (perr) throw new Error(`pathway lookup failed: ${perr.message}`);
-  if (!pathway) return null;
-  const { id, title, position, objectives, sections } = lesson;
-  return { lesson: { id, slug: lesson.slug, title, position, objectives, sections: (sections ?? []) as Section[] }, pathway };
+  if (!data) return null;
+  const { pathways, sections, ...lesson } = data;
+  return { lesson: { ...lesson, sections: (sections ?? []) as Section[] }, pathway: pathways as unknown as VisibleLesson["pathway"] };
 }
