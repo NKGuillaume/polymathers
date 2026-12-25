@@ -9,7 +9,7 @@ python scripts/authoring/tasks.py . draft.tasks.txt <subject> <pathway>  # hands
 
 Run both, in this order. `build.py` checks number answers and code output, the size of each question bank, sources and long dashes, and refuses a concept another pathway already teaches. It overwrites that pathway's lessons, so edit the draft, not the output. Needs Python 3 and PyYAML.
 
-A pathway with code tasks can have a `proof.py` beside its lessons, as `code-patterns` does. This runs every task shown as code and tries the wrong answers too:
+A pathway with code tasks can have a `proofs` folder beside its lessons, as `code-patterns` does, with one file for each part. This runs every task shown as code and tries the wrong answers too. `npm run prove` does it for `code-patterns`, and CI runs that on every pull request:
 
 ```bash
 python scripts/authoring/prove.py . <subject> <pathway>
