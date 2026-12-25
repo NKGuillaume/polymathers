@@ -1101,3 +1101,40 @@
     early and leaves them over.
   prereqs:
   - incoming-edge-counts
+- slug: bounded-heap
+  name: A heap that holds only the best k
+  definition: Going through many values and keeping the k largest in a min-heap. The weakest of them sits on top,
+    so it is the one that leaves when a better value comes.
+  prereqs:
+  - heaps
+- slug: heap-entries
+  name: What a heap entry holds
+  definition: A heap compares whole entries. A pair is compared by its first part, and by the second part if the
+    first parts are equal. A minus sign turns the order around.
+  prereqs:
+  - bounded-heap
+- slug: heap-or-sort
+  name: A small heap or a full sort
+  definition: A heap of k entries needs about log k steps per value and room for k values. A full sort needs log
+    n steps per value and room for all. The heap also copes with values that keep coming.
+  prereqs:
+  - bounded-heap
+- slug: interval-overlap
+  name: Two stretches overlap
+  definition: Two stretches overlap exactly when each of them starts before the other one ends. The shared part
+    runs from the later start to the earlier end.
+  prereqs: []
+- slug: merging-intervals
+  name: Merge in one pass
+  definition: Sort the stretches by their start. Each next one either begins inside the last block and may lengthen
+    it, or it opens a new block.
+  prereqs:
+  - interval-overlap
+  - best-so-far
+- slug: interval-events
+  name: Count who is there
+  definition: 'Turn each stretch into two events: plus 1 at the start and minus 1 at the end. Go through all events
+    in the order of time, and the running total tells how many are open.'
+  prereqs:
+  - interval-overlap
+  - prefix-accumulation
