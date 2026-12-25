@@ -192,3 +192,21 @@
   - work-in-progress
   related:
   - batch-processing
+- slug: measure-and-goal
+  name: The number and the goal
+  definition: A number can look better while the thing you care about gets worse. Write down the goal and the test
+    cases before you change anything.
+  prereqs:
+  - limit-of-a-speed-up
+  related:
+  - own-evaluation-sets
+  - held-out-testing
+- slug: useful-results-first
+  name: Useful results first
+  definition: Finding the right thing is not enough. It must be among the first few results.
+  prereqs:
+  - arrange-for-the-question
+  - measure-and-goal
+  related:
+  - full-text-search-index
+  - keyword-and-embedding-search

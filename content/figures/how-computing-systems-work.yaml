@@ -1979,3 +1979,129 @@ size-of-a-batch:
       - 2.111
     - - 10
       - 2.0
+measure-and-goal:
+  kind: explore
+  alt: A help desk in March, April and May. The minutes per call fall from 8 to 4 and rise to 6. The problems solved
+    per day fall from 30 to 24 and rise to 36.
+  caption: The time per call is easy to count. The problems solved are the goal. Compare the two bars from month
+    to month.
+  control: Month
+  start: 0
+  frames:
+  - t: March
+    figure:
+      kind: bars
+      alt: 'March: 8 minutes per call, 30 problems solved per day.'
+      caption: Calls are long, and 30 problems per day are solved.
+      top: 40
+      bars:
+      - t: Minutes per call
+        v: 8
+      - t: Problems solved per day
+        v: 30
+        mark: true
+  - t: April
+    figure:
+      kind: bars
+      alt: 'April: 4 minutes per call, 24 problems solved per day.'
+      caption: The desk now counts minutes. Calls are short, but fewer problems are solved.
+      top: 40
+      bars:
+      - t: Minutes per call
+        v: 4
+      - t: Problems solved per day
+        v: 24
+        mark: true
+  - t: May
+    figure:
+      kind: bars
+      alt: 'May: 6 minutes per call, 36 problems solved per day.'
+      caption: The desk now looks at the goal. Calls may be longer again, and more problems are solved.
+      top: 40
+      bars:
+      - t: Minutes per call
+        v: 6
+      - t: Problems solved per day
+        v: 36
+        mark: true
+useful-results-first:
+- kind: cells
+  alt: Two lists of results. In search A, the right recipe is on place 9. In search B, it is on place 2. A person
+    looks only at the first three places.
+  caption: The x is the right recipe. Both searches find it. But if you look only at the first three places, only
+    search B helps you.
+  rows:
+  - label: Search A
+    cells:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - x
+    marks:
+    - 8
+    index:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+  - label: Search B
+    cells:
+    - ''
+    - x
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    marks:
+    - 1
+    index:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+- kind: table
+  alt: 'One search, step by step, with the lessons of this pathway. Letters become bits: lessons 1 to 4. The program
+    runs its steps: 5 to 7. Packets carry the question: 12. A copy or an index: 8 to 10 and 13. Many people search
+    at once: 11. Your click is stored: 14 and 15. The best results come first: 16.'
+  caption: One search goes through the whole pathway. The numbers name the lessons.
+  head:
+  - One search
+  - Lessons
+  rows:
+  - - Your letters become bits
+    - 1 to 4
+  - - Packets carry them to a server
+    - '12'
+  - - A program runs, step by step
+    - 5 to 7
+  - - It looks for a copy, then in an index
+    - 8 to 10, 13
+  - - Others search at the same time
+    - '11'
+  - - The best results come first
+    - '16'
+  - - Your click is stored for later
+    - 14, 15
+  marks:
+  - - 5
+    - 0
+  - - 5
+    - 1
