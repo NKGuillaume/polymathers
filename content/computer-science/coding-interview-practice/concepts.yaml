@@ -18,3 +18,14 @@
   definition: A question is worth asking if two possible answers lead to two different programs.
   prereqs:
   - input-output-contract
+- slug: limits-as-clues
+  name: Limits as clues
+  definition: The largest input that a task allows hints at how many steps your plan may take.
+  prereqs:
+  - input-output-contract
+  - big-o
+- slug: promises-in-the-input
+  name: Promises you can use
+  definition: A fact that always holds for the input can save your code a job, if you use it.
+  prereqs:
+  - input-output-contract

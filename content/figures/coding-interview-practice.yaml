@@ -48,3 +48,23 @@ questions-that-change-code:
   - {a: q, b: b, t: equal scores|count once}
   - {a: a, b: x}
   - {a: b, b: y}
+limits-as-clues:
+  kind: bars
+  alt: 'Steps for 100,000 houses, drawn on a scale where each equal piece of length means ten times more. One walk takes 100,000 steps, sorting about 1.7 million, and comparing every pair about 5 billion.'
+  caption: 'Steps for 100,000 houses. The scale is logarithmic: each equal piece of length means ten times more. On a normal scale, the first two bars would be too short to see.'
+  top: 10
+  bars:
+  - {t: One walk, v: 5, s: '100,000'}
+  - {t: Sorting, v: 6.22, s: about 1.7 million}
+  - {t: Every pair, v: 9.7, s: about 5 billion, mark: true}
+promises-in-the-input:
+  kind: table
+  alt: 'What three promises let you leave out. Sorted: comparing all pairs. All different: a rule for equal values. Only digits from 0 to 9: a table that grows with the input. The first row is highlighted.'
+  caption: Read each promise as a job that you may leave out. If you cannot say which job, look again.
+  head: [Promise, What you leave out]
+  rows:
+  - [Sorted, comparing all pairs]
+  - [All different, a rule for equal values]
+  - [Only digits 0 to 9, a table that grows with the input]
+  marks:
+  - [0, 1]

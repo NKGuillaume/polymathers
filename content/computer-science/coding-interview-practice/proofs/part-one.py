@@ -1,3 +1,6 @@
+from itertools import combinations
+
+
 def scores(rng, least_different):
     while True:
         drawn = [rng.randint(0, 20) for _ in range(rng.randint(2, 7))]
@@ -8,6 +11,10 @@ def scores(rng, least_different):
 def second_when_equal_count_once(scores):
     best = max(scores)
     return max(score for score in scores if score < best)
+
+
+def smallest_distance(houses):
+    return min(abs(one - other) for one, other in combinations(houses, 2))
 
 
 PROOF = {
@@ -26,5 +33,21 @@ PROOF = {
         "random": lambda rng: scores(rng, lambda drawn: 2),
         "says": [(([90, 90, 70],), "70")],
         "claims": [(([90, 90, 70],), "90"), (([90, 90, 70],), "IndexError")],
+    },
+    "promises-in-the-input-do-2": {
+        "call": "closest",
+        "brute": smallest_distance,
+        "tests": [([3, 8, 10, 17],), ([1, 2],), ([1, 9],), ([4, 4],), ([0, 1, 5],), ([0, 5, 6],), ([0, 7, 9, 20, 21],)],
+        "random": lambda rng: (sorted(rng.randint(0, 50) for _ in range(rng.randint(2, 7))),),
+        "says": [(([3, 8, 10, 17],), "2")],
+        "claims": [(([3, 8, 10, 17],), "7", 4), (([3, 8, 10, 17],), "-7", 3)],
+    },
+    "promises-in-the-input-solve-4": {
+        "call": "count_digits",
+        "brute": lambda digits: [digits.count(digit) for digit in range(10)],
+        "tests": [([9, 0, 9],), ([],), ([0],), ([9],), ([1, 2, 3],), (list(range(10)),)],
+        "random": lambda rng: ([rng.randint(0, 9) for _ in range(rng.randint(0, 15))],),
+        "says": [(([9, 0, 9],), "IndexError")],
+        "claims": [(([9, 0, 9],), "IndexError"), (([9, 0, 9],), "IndexError")],
     },
 }
