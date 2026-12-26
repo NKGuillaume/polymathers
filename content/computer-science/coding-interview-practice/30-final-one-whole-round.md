@@ -332,7 +332,7 @@ exercises:
   prompt: On Saturday, you will cook for 30 people, and the dish is new to you. Use the five steps of a round. Put
     them in order.
   items:
-  - Ask the host how many will come, and what they cannot eat
+  - Ask the host what the guests cannot eat, and when they come
   - Choose the dish, and work out the amounts for two people
   - Cook it for two, just as the recipe says
   - Find a faster way for the step that you repeat all the time
