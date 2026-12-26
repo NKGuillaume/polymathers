@@ -300,3 +300,86 @@
   prereqs:
   - weighted-links
   - heaps
+- slug: quicksort-partition
+  name: Quicksort
+  definition: Choose one value as the splitter, put smaller values to its left and larger ones to its right, and
+    do the same with each side.
+  prereqs:
+  - merge-sort
+  - call-tree-cost
+- slug: quickselect
+  name: Only the k-th one
+  definition: After a split, the splitter knows its final place. So you go on only in the side that holds the place
+    you want.
+  prereqs:
+  - quicksort-partition
+- slug: equal-options-once
+  name: Equal options once
+  definition: If two options are equal, try only one of them on each level of the search. On the next level, the
+    other one may be used.
+  prereqs:
+  - forward-only-picks
+- slug: instant-rule-check
+  name: Check a rule at once
+  definition: Keep everything that is taken in a set, so that one look says whether a choice breaks a rule. Undo
+    the choice there too.
+  prereqs:
+  - choose-and-undo
+  - hash-tables
+- slug: state-in-arguments
+  name: The state is the arguments
+  definition: The arguments of a call must hold everything that the rest of the answer depends on, and nothing else.
+  prereqs:
+  - dynamic-programming
+  - call-tree-cost
+- slug: choices-behind-the-answer
+  name: Get the choices back
+  definition: Store with each best value the choice that gave it. Then walk back from the end and read off one choice
+    at a time.
+  prereqs:
+  - state-in-arguments
+  - start-cases-and-order
+- slug: who-knows-what
+  name: Who knows what?
+  definition: Give each fact to one class, and each question to the class that holds the facts for the answer.
+  prereqs:
+  - input-output-contract
+  - questions-that-change-code
+- slug: walk-one-use
+  name: Walk through one use
+  definition: Follow one complete use from start to end. Where a step has nobody to do it, or lacks a fact, something
+    is missing.
+  prereqs:
+  - who-knows-what
+  - tracing-what-is-written
+- slug: first-two-minutes
+  name: The first two minutes
+  definition: Before you choose an idea, say the task back, solve one small example by hand, and notice which question
+    you ask again and again.
+  prereqs:
+  - input-output-contract
+  - telling-example
+  - naming-the-pattern
+- slug: dropping-an-idea
+  name: Drop an idea cleanly
+  definition: When a small example breaks your idea, say what broke it, keep what is still true, and name the next
+    idea.
+  prereqs:
+  - when-to-change-course
+  - telling-example
+- slug: running-a-whole-round
+  name: Run a whole round
+  definition: Say the task back, shrink it, write the slow version, swap the repeated question, and show that it
+    works. At each step, say what you decided and why.
+  prereqs:
+  - first-two-minutes
+  - repeated-question
+  - saying-your-decisions
+- slug: judging-your-own-solution
+  name: Judge your own solution
+  definition: 'Ask four questions about your finished code, and answer each with evidence: something that you can
+    show, and not a feeling.'
+  prereqs:
+  - cost-with-a-reason
+  - edge-case-list
+  - running-a-whole-round

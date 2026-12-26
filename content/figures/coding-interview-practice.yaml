@@ -748,3 +748,150 @@ nearest-settled-first:
       - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
       - {id: C, x: 90, y: 45, t: 'C: 6', shape: box, mark: true}
       edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+quicksort-partition:
+  kind: cells
+  alt: 'Quicksort of 5, 2, 8, 1, 9. In the start row, the splitter 5 is highlighted. After the first split, the row is 2, 1, 5, 8, 9, and the 5 is final. After the second round, the splitters 2 and 8 stand at their final places too, and the row is 1, 2, 5, 8, 9.'
+  caption: 'Highlighted in the first row: the splitter. Below: all splitters so far. Each stands at its final place.'
+  rows:
+  - {label: Start, cells: ['5', '2', '8', '1', '9'], marks: [0]}
+  - {label: Split around 5, cells: ['2', '1', '5', '8', '9'], marks: [2]}
+  - {label: Split both sides, cells: ['1', '2', '5', '8', '9'], marks: [1, 2, 3]}
+quickselect:
+  kind: cells
+  alt: 'The search for the fourth smallest of 5, 2, 8, 1, 9. After the split around 5, the values 2, 1 and 5 are faded, because they are places 1 to 3. The larger side 8, 9 is split around 8, and the 8 is highlighted as the answer.'
+  caption: 'Looking for place 4. The faded values are never looked at again, and never sorted.'
+  rows:
+  - {label: Start, cells: ['5', '2', '8', '1', '9']}
+  - {label: Split around 5, cells: ['2', '1', '5', '8', '9'], ghosts: [0, 1, 2]}
+  - {label: Split around 8, cells: ['2', '1', '5', '8', '9'], ghosts: [0, 1, 2, 4], marks: [3], index: ['1', '2', '3', '4', '5']}
+equal-options-once:
+  kind: graph
+  alt: 'A choice tree for boxes of 2, 2 and 3 kg. From the start, three branches lead to the first 2, the second 2 and the 3. The branch to the second 2 is faded and dashed, with the note skip. Below the first 2, two branches lead to the pairs 2, 2 and 2, 3, both highlighted. Below the 3, nothing is left.'
+  caption: 'The second 2 is skipped for the first place. For the second place, below the first 2, it is used.'
+  height: 100
+  nodes:
+  - {id: s, x: 50, y: 10, t: start, shape: box}
+  - {id: a, x: 24, y: 48, t: '2', shape: circle}
+  - {id: b, x: 54, y: 48, t: '2', shape: circle, ghost: true}
+  - {id: c, x: 84, y: 48, t: '3', shape: circle}
+  - {id: aa, x: 12, y: 88, t: '2, 2', shape: box, mark: true}
+  - {id: ab, x: 38, y: 88, t: '2, 3', shape: box, mark: true}
+  - {id: n, x: 84, y: 88, t: nothing left, shape: text}
+  edges:
+  - {a: s, b: a}
+  - {a: s, b: b, t: skip, dashed: true}
+  - {a: s, b: c}
+  - {a: a, b: aa}
+  - {a: a, b: ab}
+  - {a: c, b: n, plain: true, dashed: true}
+instant-rule-check:
+  kind: table
+  alt: 'What is taken at which hour. Ito is taken at 9, room 4 at 9 and 10, and class 7b at 9. For a new lesson with Ito in room 4 for 7b, all three are taken at 9, the room is taken at 10, and at 11 all are free, highlighted.'
+  caption: 'A lesson with Ito, room 4 and 7b fits only where the whole column is free: at 11.'
+  head: ['', '9', '10', '11']
+  rows:
+  - [Ito, taken, free, free]
+  - [Room 4, taken, taken, free]
+  - [7b, taken, free, free]
+  marks:
+  - [0, 3]
+  - [1, 3]
+  - [2, 3]
+state-in-arguments:
+  kind: graph
+  alt: 'Calls for a plank of 4 m, drawn as places for the metres left: 4, 3, 2, 1 and 0. A cut of 2 m leads from 4 to 2. A cut of 1 m leads from 4 to 3, and another from 3 to 2. The two ways meet at 2, which is highlighted. From there, the way goes on to 1 and 0.'
+  caption: 'Two different ways lead to 2 m left. The rest is the same question, so one note is enough. The cuts of 3 and 4 m are left out.'
+  height: 82
+  nodes:
+  - {id: a, x: 8, y: 56, t: '4', shape: circle}
+  - {id: b, x: 29, y: 18, t: '3', shape: circle}
+  - {id: c, x: 50, y: 56, t: '2', shape: circle, mark: true}
+  - {id: d, x: 71, y: 18, t: '1', shape: circle}
+  - {id: e, x: 92, y: 56, t: '0', shape: circle}
+  edges:
+  - {a: a, b: b, t: 1 m}
+  - {a: b, b: c, t: 1 m}
+  - {a: a, b: c, t: 2 m}
+  - {a: c, b: d, t: 1 m}
+  - {a: d, b: e, t: 1 m}
+  - {a: c, b: e, t: 2 m}
+choices-behind-the-answer:
+  kind: table
+  alt: 'For each length the best money and the first cut. 1 m: 2 euros, cut 1 m. 2 m: 5 euros, cut 2 m, highlighted. 3 m: 7 euros, cut 3 m. 4 m: 10 euros, cut 2 m, highlighted.'
+  caption: 'Start in the row for 4 m: cut 2 m. Then 2 m are left, so go to the row for 2 m: cut 2 m. Done.'
+  head: [Length, Best, First cut]
+  rows:
+  - [1 m, '2', 1 m]
+  - [2 m, '5', 2 m]
+  - [3 m, '7', 3 m]
+  - [4 m, '10', 2 m]
+  marks:
+  - [1, 2]
+  - [3, 2]
+who-knows-what:
+  kind: table
+  alt: 'Three classes with the facts they hold and one question each can answer. Bike: its number, broken or not. Question: can I ride it? Station: its places and its bikes. Question: how many places are free? This row is highlighted. Rider: name and card. Question: who pays?'
+  caption: 'The free places need two facts: the places and the bikes. The station holds both, so it answers.'
+  head: [Class, Knows, Can answer]
+  rows:
+  - [Bike, 'number, broken or not', Can I ride it?]
+  - [Station, 'its places, its bikes', How many places are free?]
+  - [Rider, 'name, card', Who pays?]
+  marks:
+  - [1, 0]
+  - [1, 1]
+  - [1, 2]
+walk-one-use:
+  kind: sequence
+  alt: 'One ride as messages between Ana, the stations and a hire. Ana asks for a bike. The station tells a new hire: Ana, bike 7, 9:10, highlighted. Ana gets bike 7. Later Ana brings it back at 9:40. The station tells the hire the end. The hire tells Ana: 30 minutes.'
+  caption: 'Without the highlighted step, nobody knows the start, and the last step is impossible.'
+  who: [Ana, Stations, Hire]
+  steps:
+  - {a: 0, b: 1, t: A bike please}
+  - {a: 1, b: 2, t: 'Ana, bike 7,|9:10', mark: true}
+  - {a: 1, b: 0, t: Bike 7}
+  - {a: 0, b: 1, t: 'Bike 7 is back,|9:40'}
+  - {a: 1, b: 2, t: 'End: 9:40'}
+  - {a: 2, b: 0, t: 30 minutes}
+first-two-minutes:
+  kind: flow
+  alt: 'Four steps in a row. Say it back: in and out. Solve one small example by hand. Find the question that you ask again and again, highlighted. Then name an idea.'
+  caption: 'The idea comes last. The highlighted step tells you which one to try.'
+  steps:
+  - {t: Say it back, n: 'What goes in, and what comes out?'}
+  - {t: One small example, n: 'Solve it by hand.'}
+  - {t: Find the clue, n: 'Which question do you ask again and again?', mark: true}
+  - {t: Name an idea, n: 'It answers this question fast.'}
+dropping-an-idea:
+  kind: compare
+  alt: 'Two bags for things of 3, 3, 2, 2 and 2 kg. On the left the first idea: bag one gets 3, 2 and 2, which is 7 kg, and bag two gets 3 and 2, which is 5 kg. On the right, by hand and highlighted: bag one gets 3 and 3, bag two gets 2, 2 and 2, so both have 6 kg.'
+  caption: 'The same things, two results. The right side breaks the idea on the left.'
+  columns:
+  - t: Heaviest next
+    lines: ['Bag 1: 3 + 2 + 2 = 7', 'Bag 2: 3 + 2 = 5', 'So: not possible']
+  - t: By hand
+    mark: true
+    lines: ['Bag 1: 3 + 3 = 6', 'Bag 2: 2 + 2 + 2 = 6', 'So: possible']
+running-a-whole-round:
+  kind: flow
+  alt: 'The five steps of a round from top to bottom, each with the lessons behind it: say it back, shrink it, write the slow version, swap the repeated question, which is highlighted, and show that it works.'
+  caption: 'Each step has its lesson in this pathway. When a step feels hard, that is the one to repeat.'
+  steps:
+  - {t: Say it back, n: 'Lesson: Say it back'}
+  - {t: Shrink it, n: 'Lesson: Shrink it'}
+  - {t: Slow version, n: 'Lesson: Slow first, then swap'}
+  - {t: Swap the repeated question, n: 'Lessons 15 to 27', mark: true}
+  - {t: Show it, n: 'Lessons: Show that it works, Say what it costs'}
+judging-your-own-solution:
+  kind: table
+  alt: 'Four questions about the code for the river, each with its evidence. Right? The trace gives 5, as by hand. Edges? One level gives 0, and an empty list gives an error, highlighted. Cost? One look at each hour. Clear? The names say what they hold.'
+  caption: 'Three answers are fine. The highlighted one is a gap, and Sam says so before Mia finds it.'
+  head: [Question, Evidence]
+  rows:
+  - ['Right?', '4, 2, 5, 3, 7 gives 5, as by hand']
+  - ['Edges?', 'One level: 0. Empty list: an error']
+  - ['Cost?', 'One look at each hour']
+  - ['Clear?', 'The names say what they hold']
+  marks:
+  - [1, 0]
+  - [1, 1]
