@@ -61,3 +61,131 @@
   definition: The answer to "which power do I need?". A logarithm undoes an exponential.
   prereqs:
   - exponential-growth
+- slug: function-notation
+  name: Functions and f(x)
+  definition: A rule that gives each allowed input exactly one output. f(3) is the output for the input 3.
+  prereqs:
+  - algebraic-expressions
+  related:
+  - functions
+  - one-to-one-and-onto
+- slug: function-graphs
+  name: Reading the graph of a function
+  definition: 'All pairs of input and output drawn as points: the input across, the output up.'
+  prereqs:
+  - function-notation
+  - slope-and-intercept
+  related:
+  - average-rate-of-change
+- slug: domain-and-range
+  name: Domain and range
+  definition: The domain is the set of all allowed inputs. The range is the set of all outputs that occur.
+  prereqs:
+  - function-notation
+  - function-graphs
+  - inequalities
+- slug: function-composition
+  name: Putting functions together
+  definition: Feeding the output of one function into the next. In f(g(x)) the inner function g works first.
+  prereqs:
+  - function-notation
+  related:
+  - inverse-functions
+- slug: distance-in-the-plane
+  name: Distance between two points
+  definition: The length of the straight line between two points. The differences across and up are the short sides
+    of a right triangle.
+  prereqs:
+  - radicals
+  - slope-and-intercept
+  - exponent-rules
+- slug: parallel-and-perpendicular-lines
+  name: Parallel and perpendicular lines
+  definition: Parallel lines have the same slope. Perpendicular lines cross at a right angle, and their slopes multiply
+    to -1.
+  prereqs:
+  - slope-and-intercept
+  related:
+  - dot-product
+- slug: right-triangle-ratios
+  name: Sine, cosine and tangent in a right triangle
+  definition: Three ratios of two sides in a right triangle. Each depends only on the angle, and not on the size
+    of the triangle.
+  prereqs:
+  - percent-and-ratio
+  - distance-in-the-plane
+  - function-notation
+- slug: unit-circle
+  name: Sine and cosine on a circle
+  definition: On a circle with radius 1, the point at a given angle lies cosine across and sine up. This works for
+    every angle.
+  prereqs:
+  - right-triangle-ratios
+  related:
+  - dot-product
+- slug: number-families
+  name: Kinds of numbers
+  definition: Natural numbers count, integers also go below zero, and rational numbers also include fractions. Each
+    family holds the one before.
+  prereqs: []
+- slug: irrational-numbers
+  name: Decimals that never repeat
+  definition: Numbers that no fraction of two integers can give, such as the square root of 2. Their decimals never
+    end and never repeat.
+  prereqs:
+  - number-families
+  related:
+  - proof-by-contradiction
+- slug: signed-arithmetic
+  name: Working with negative numbers
+  definition: Calculating below zero. Subtracting a number is the same as adding its opposite.
+  prereqs:
+  - number-families
+- slug: order-of-operations
+  name: Order of operations
+  definition: 'The agreement about which part of a calculation comes first: brackets, powers, multiplication and
+    division, then addition and subtraction.'
+  prereqs:
+  - signed-arithmetic
+  related:
+  - algebraic-expressions
+- slug: fraction-arithmetic
+  name: Calculating with fractions
+  definition: Adding, multiplying and dividing fractions. To add them, the pieces must have the same size first.
+  prereqs:
+  - order-of-operations
+- slug: percent-and-ratio
+  name: Ratios and percentages
+  definition: A percentage is a share out of 100 of some whole. A ratio compares two amounts by dividing them.
+  prereqs:
+  - fraction-arithmetic
+  related:
+  - exponential-growth
+- slug: radicals
+  name: Roots
+  definition: 'A square root undoes a square: the root of a is the number, never negative, whose square is a.'
+  prereqs:
+  - exponent-rules
+  - irrational-numbers
+- slug: polynomial-operations
+  name: Adding and multiplying polynomials
+  definition: Sums of terms such as 3x². Add the terms with the same power, and multiply each term by each term.
+  prereqs:
+  - distributive-law
+  - exponent-rules
+- slug: sequence-rules
+  name: The rule for the nth term
+  definition: A formula that gives each term of a list directly from its place, without the terms before it.
+  prereqs:
+  - function-notation
+  - exponent-rules
+  related:
+  - recursive-definitions
+- slug: summation-notation
+  name: The sum sign
+  definition: 'A short way to write a sum: where to start, where to stop, and what to add each time.'
+  prereqs:
+  - sequence-rules
+  related:
+  - arithmetic-sums
+  - geometric-sums

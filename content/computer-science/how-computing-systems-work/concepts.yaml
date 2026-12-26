@@ -9,3 +9,204 @@
     deal with both.'
   prereqs:
   - valid-values
+- slug: steps-behind-a-line
+  name: The steps behind a line
+  definition: One line of a program is carried out as several smaller steps. Something else can happen between two
+    of them.
+  prereqs:
+  - codes-from-bits
+  - assignment
+  related:
+  - fetch-execute-cycle
+  - data-races
+- slug: return-to-the-caller
+  name: Back to the caller
+  definition: A call leaves the current place, does its work, and comes back to exactly that place with a result.
+  prereqs:
+  - steps-behind-a-line
+  - functions
+  related:
+  - call-stack
+  - registers-and-stack-frames
+- slug: cost-of-waiting-calls
+  name: The cost of waiting calls
+  definition: Each unfinished call keeps its own values. So the memory grows with the depth of the calls, not with
+    their total number.
+  prereqs:
+  - return-to-the-caller
+  - call-stack
+- slug: recursion-or-loop
+  name: Recursion or a loop
+  definition: Recursion suits things that contain smaller things of the same kind. A loop suits a plain row.
+  prereqs:
+  - cost-of-waiting-calls
+  - base-case
+  - loops
+- slug: state-between-steps
+  name: State
+  definition: State is what a system keeps from one step to the next. With state, the same input can give another
+    answer.
+  prereqs:
+  - steps-behind-a-line
+  related:
+  - flip-flop-memory
+  - stateless-servers
+- slug: pause-and-resume
+  name: Pause and go on
+  definition: If all the state of some work is saved, the work can stop and go on later, or on another machine.
+  prereqs:
+  - state-between-steps
+  related:
+  - processes-and-signals
+  - stream-checkpoints
+- slug: distance-ladder
+  name: Near and far storage
+  definition: Small storage is close and fast, and large storage is far and slow. This is true from the processor
+    to another continent.
+  prereqs:
+  - state-between-steps
+  related:
+  - memory-locality
+- slug: when-a-copy-pays
+  name: When a copy pays
+  definition: A copy close by pays only if it is read several times before the original changes.
+  prereqs:
+  - distance-ladder
+  related:
+  - caching
+  - cache-invalidation
+- slug: arrange-for-the-question
+  name: Arranged for the question
+  definition: 'The question decides how to arrange data: by place, by exact key, or in order for a range.'
+  prereqs:
+  - lists-and-aliasing
+  - dictionaries
+  related:
+  - hash-tables
+  - query-plans
+- slug: sort-now-or-scan
+  name: Sort first or scan
+  definition: Order costs work now and saves work at each search. Count the searches to see if it is worth it.
+  prereqs:
+  - arrange-for-the-question
+  - binary-search
+  - big-o
+  related:
+  - storage-amplification
+- slug: stored-together
+  name: Stored together
+  definition: What lies together is read together. So store together what is used together.
+  prereqs:
+  - distance-ladder
+  - arrange-for-the-question
+  related:
+  - cache-lines
+  - relational-and-document-models
+- slug: place-from-the-key
+  name: The place from the key
+  definition: A rule works out the place from the key, so nobody has to search. If the number of places changes,
+    most things have to move.
+  prereqs:
+  - arrange-for-the-question
+  related:
+  - hash-tables
+  - rebalancing-shards
+- slug: work-in-progress
+  name: Work under way
+  definition: Work under way is the number of arrivals per second times the time for each one. It says how many
+    places are needed.
+  prereqs:
+  - distance-ladder
+  related:
+  - queueing-under-load
+  - latency-and-throughput
+- slug: limit-of-a-speed-up
+  name: The limit of a speed-up
+  definition: Making one part faster helps only as much as that part's share of the time.
+  prereqs:
+  - steps-behind-a-line
+  related:
+  - finding-the-bottleneck
+- slug: packets-and-routes
+  name: Packets and routes
+  definition: A message is cut into numbered packets, and each is passed on from machine to machine.
+  prereqs:
+  - codes-from-bits
+  - steps-behind-a-line
+  related:
+  - tcp-and-udp
+  - domain-name-system
+- slug: network-layers
+  name: Layers of a network
+  definition: Each layer puts the message into its own wrapping and does not look inside. So one layer can be replaced
+    without the others.
+  prereqs:
+  - packets-and-routes
+  related:
+  - layers-of-abstraction
+- slug: copies-show-the-past
+  name: Copies show the past
+  definition: Every copy shows an earlier moment. So ask how old it may be.
+  prereqs:
+  - when-a-copy-pays
+  related:
+  - replication-lag
+  - cache-invalidation
+- slug: newer-by-number
+  name: Newer by number
+  definition: A number that grows with each change tells which copy is newer, without a clock.
+  prereqs:
+  - copies-show-the-past
+  related:
+  - version-vectors
+  - read-your-own-writes
+- slug: one-deciding-step
+  name: One deciding step
+  definition: Prepare everything aside, then make it count with one small step.
+  prereqs:
+  - steps-behind-a-line
+  - state-between-steps
+  related:
+  - atomic-transactions
+  - transaction-durability
+- slug: finish-or-go-back
+  name: Finish or go back
+  definition: 'After a crash there are two safe ways: finish the work, or go back to the last good state.'
+  prereqs:
+  - one-deciding-step
+  - pause-and-resume
+  related:
+  - ambiguous-retries
+- slug: accepted-is-not-done
+  name: Accepted is not done
+  definition: '"We have your order" and "your order is packed" are two promises. Say which one you make.'
+  prereqs:
+  - state-between-steps
+  - one-deciding-step
+  related:
+  - message-queues
+- slug: size-of-a-batch
+  name: The size of a group
+  definition: Handling things in groups saves effort for each one, but the first has to wait for the last.
+  prereqs:
+  - work-in-progress
+  related:
+  - batch-processing
+- slug: measure-and-goal
+  name: The number and the goal
+  definition: A number can look better while the thing you care about gets worse. Write down the goal and the test
+    cases before you change anything.
+  prereqs:
+  - limit-of-a-speed-up
+  related:
+  - own-evaluation-sets
+  - held-out-testing
+- slug: useful-results-first
+  name: Useful results first
+  definition: Finding the right thing is not enough. It must be among the first few results.
+  prereqs:
+  - arrange-for-the-question
+  - measure-and-goal
+  related:
+  - full-text-search-index
+  - keyword-and-embedding-search
