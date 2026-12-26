@@ -503,7 +503,9 @@ def ways(length):
         return 1
     if length < 0:
         return 0
-    return ways(length - 2) + ways(length - 3)
+    last_2 = ways(length - 2)
+    last_3 = ways(length - 3)
+    return last_2 + last_3
 ```
 
 A shelf of 0 dm is filled in one way: lay nothing.
