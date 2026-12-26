@@ -203,3 +203,14 @@
   definition: Seeing what has changed, keeping what still counts, and making a new plan for the rest.
   prereqs:
   - using-feedback
+- slug: getting-past-obstacles
+  name: Getting past an obstacle
+  definition: Keeping what you cannot change apart from what you can still do, and taking the next step that is
+    open.
+  prereqs:
+  - owning-a-failure
+- slug: small-steady-improvement
+  name: Small, steady improvement
+  definition: One small step that you repeat often, and a number that shows whether it helps.
+  prereqs:
+  - getting-past-obstacles

@@ -382,3 +382,31 @@ adapting-to-change:
   columns:
   - {t: Still counts, lines: [numbers for six charts, texts for six charts, 'the goal: ten charts'], mark: true}
   - {t: Has to be new, lines: [the ten drawings, how to use the program, the date]}
+getting-past-obstacles:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Iris''s story. Obstacle: the laptop is away for two weeks. Cannot change: how long the repair takes. Still open: paper, and the computers in the library. Step today, highlighted: draw the first screen on paper.'
+  caption: Iris's way around the obstacle. The laptop is still away, but the work goes on.
+  steps:
+  - {t: Obstacle, n: The laptop is away for two weeks.}
+  - {t: Cannot change, n: how long the repair takes}
+  - {t: Still open, n: 'paper, and the library computers'}
+  - {t: Step today, n: Draw the first screen on paper., mark: true}
+small-steady-improvement:
+  kind: plot
+  alt: 'A line with six points: errors on one page, week by week. Week 1: 20. Week 2: 16. Week 3: 17, a little higher than the week before. Week 4: 12. Week 5: 10. Week 6: 8. The whole line goes down.'
+  caption: Iris's errors on one page. Week 3 goes up by one, and the whole line goes down.
+  x: [0.5, 6.5]
+  y: [0, 24]
+  xlabel: week
+  ylabel: errors on one page
+  xticks: [1, 2, 3, 4, 5, 6]
+  yticks: [0, 5, 10, 15, 20]
+  marks:
+  - {line: [[1, 20], [2, 16], [3, 17], [4, 12], [5, 10], [6, 8]], mark: true}
+  - {dots: [[1, 20], [2, 16], [3, 17], [4, 12], [5, 10], [6, 8]]}
+  - {text: '20', at: [1, 22]}
+  - {text: '16', at: [2, 13.7]}
+  - {text: '17', at: [3, 19]}
+  - {text: '12', at: [4, 14.2]}
+  - {text: '10', at: [5, 12.2]}
+  - {text: '8', at: [6, 10.2]}
