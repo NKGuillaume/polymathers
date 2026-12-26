@@ -831,3 +831,54 @@ keys-from-reads:
   - a: n
     b: u
     dashed: true
+fallback-answers:
+  kind: compare
+  alt: Two versions of a train page while one part is down. The badly built page shows only an error. The well-built
+    page shows both trains and leaves out how full they are.
+  caption: The same failure, twice. Only one part is down, so the right page loses only one thing.
+  columns:
+  - t: Everything or nothing
+    lines:
+    - Error
+    - Please try again later
+  - t: A little less
+    lines:
+    - 17:12 to Lund
+    - 17:30 to Malmö
+    - (no word on free seats)
+    mark: true
+circuit-breakers:
+  kind: graph
+  alt: 'The three states of a circuit breaker. Closed: calls go through. Five failures lead to open: no calls. After
+    30 seconds it is half-open: one trial call. If the trial works, it closes. If it fails, it opens again.'
+  caption: Failures open the breaker, time leads to a trial, and the trial decides.
+  height: 100
+  nodes:
+  - id: c
+    x: 17
+    y: 12
+    t: Closed:|calls go
+  - id: o
+    x: 83
+    y: 12
+    t: Open:|no calls
+    mark: true
+  - id: h
+    x: 50
+    y: 88
+    t: Half-open:|one trial
+  edges:
+  - a: c
+    b: o
+    t: 5 failures
+  - a: o
+    b: h
+    t: 30 s
+    bend: 22
+  - a: h
+    b: o
+    t: fails
+    bend: 22
+  - a: h
+    b: c
+    t: works

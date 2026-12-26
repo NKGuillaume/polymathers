@@ -194,3 +194,22 @@
   related:
   - sql-or-nosql
   - multicolumn-index-order
+- slug: fallback-answers
+  name: Fallback answers
+  definition: When a part fails, the page shows less instead of nothing. For each part, it is decided in advance
+    what appears without it.
+  prereqs:
+  - availability-arithmetic
+  - cache-invalidation
+  related:
+  - remote-call-pitfalls
+- slug: circuit-breakers
+  name: Circuit breakers
+  definition: After several failures, a circuit breaker stops the calls to a part for a while. Then it lets a trial
+    call through and decides again.
+  prereqs:
+  - fallback-answers
+  - partial-failure
+  related:
+  - choosing-timeouts
+  - ambiguous-retries
