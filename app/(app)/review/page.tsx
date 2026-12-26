@@ -7,7 +7,7 @@ import { Plate } from "@/components/Plate";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import { resultRows } from "@/lib/assess/result";
-import { dueConcepts, openAssessment, turn, type Assessment } from "@/lib/assess/session";
+import { COLS, dueConcepts, openAssessment, turn, type Assessment } from "@/lib/assess/session";
 import { serverClient } from "@/lib/supabase/server";
 import { dueLabel } from "@/lib/time";
 
@@ -40,7 +40,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const when = due.nextDue && dueLabel(profile.data?.timezone, new Date(due.nextDue), now);
 
   if (typeof done === "string" && /^[0-9a-f-]{36}$/i.test(done)) {
-    const { data } = await learn.from("assessments").select("id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", done).eq("user_id", user.id).not("finished_at", "is", null).maybeSingle();
+    const { data } = await learn.from("assessments").select(COLS).eq("id", done).eq("user_id", user.id).not("finished_at", "is", null).maybeSingle();
     if (data) {
       const rows = await resultRows(supabase, data as Assessment);
       const kept = rows.filter((r) => r.status === "secure").length;

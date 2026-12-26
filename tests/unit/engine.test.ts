@@ -118,6 +118,22 @@ describe("nextItem", () => {
   });
 });
 
+describe("test-out", () => {
+  const own = [...bank, q("a-d1", "a", "distinguish"), q("a-t1", "a", "transfer"), q("b-d1", "b", "distinguish"), q("b-t1", "b", "transfer")];
+  const testOut = (score: (item: Item, n: number) => number | null, o: Partial<EngineInput> = {}) => play(score, { mode: "test_out", targets: ["a", "b"], bank: own, ...o });
+  it("asks the two harder kinds for each idea and nothing else", () => {
+    expect(testOut(() => 1)).toEqual({ asked: ["a-d1", "b-d1", "a-t1", "b-t1"], out: { concepts: { a: "secure", b: "secure" }, connected: null } });
+  });
+  it("ends at the first miss, and an idea with one right answer is not yet shown", () => {
+    expect(testOut((i) => (i.id === "b-d1" ? 0 : 1))).toEqual({ asked: ["a-d1", "b-d1"], out: { concepts: { a: "unknown", b: "gap" }, connected: null } });
+    expect(testOut((i) => (i.id === "a-t1" ? 0 : 1)).out.concepts).toEqual({ a: "gap", b: "unknown" });
+  });
+  it("never asks for a written answer and never passes an idea it could not check", () => {
+    expect(testOut(() => 1, { targets: ["a"], bank: [q("a-d1", "a", "distinguish"), q("a-t1", "a", "transfer", 2, "text")] })).toEqual({ asked: ["a-d1"], out: { concepts: { a: "unknown" }, connected: null } });
+    expect(testOut(() => null).out.concepts).toEqual({ a: "unknown", b: "unknown" });
+  });
+});
+
 describe("blocking", () => {
   const prereqs = { c: ["b"], b: ["a"], x: ["y"], y: ["x"] };
   it("finds gaps the next lesson needs, through other concepts too", () => {

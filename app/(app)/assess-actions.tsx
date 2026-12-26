@@ -8,9 +8,10 @@ import type { RunnerQuestion } from "@/components/assess/Runner";
 import { questionView, runnerQuestion } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
-import { dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
+import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
+import { canTestOut } from "@/lib/assess/test-out";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
 import { visibleLesson } from "@/lib/lesson";
 import { drawPractice, MIX, overdue, practiceQuestions, type PracticeQuestion, type Why } from "@/lib/practice";
@@ -59,19 +60,28 @@ function gradeWaiting(userId: string) {
 }
 
 export async function startRecall(lessonSlug: string): Promise<void> {
-  if (typeof lessonSlug !== "string" || lessonSlug.length > SLUG_MAX_LENGTH) throw new Error("startRecall: bad lesson");
+  await startCheckpoint(lessonSlug, false);
+}
+
+export async function startTestOut(lessonSlug: string): Promise<void> {
+  await startCheckpoint(lessonSlug, true);
+}
+
+async function startCheckpoint(lessonSlug: string, testOut: boolean): Promise<void> {
+  if (typeof lessonSlug !== "string" || lessonSlug.length > SLUG_MAX_LENGTH) throw new Error("startCheckpoint: bad lesson");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
   const found = await visibleLesson(supabase, user.id, lessonSlug);
-  if (!found) throw new Error("startRecall: lesson not found");
+  if (!found) throw new Error("startCheckpoint: lesson not found");
   const learn = supabase.schema("learn");
   const [{ data: enrolled }, { data: rows, error }] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", found.pathway.id).maybeSingle(),
     learn.from("lesson_concepts").select("concept_id").eq("lesson_id", found.lesson.id),
   ]);
   if (!enrolled) redirect(`/pathways/${found.pathway.slug}`);
-  if (error || !rows.length) throw new Error(`startRecall: no concepts for ${lessonSlug}: ${error?.message ?? "none"}`);
-  await start(adminClient(), user.id, found.lesson.id, rows.map((r) => r.concept_id));
+  if (error || !rows.length) throw new Error(`startCheckpoint: no concepts for ${lessonSlug}: ${error?.message ?? "none"}`);
+  if (testOut && !(await canTestOut(supabase, user.id, found.lesson.id))) redirect(`/lesson/${found.lesson.slug}/recall`);
+  await start(adminClient(), user.id, found.lesson.id, rows.map((r) => r.concept_id), testOut);
   gradeWaiting(user.id);
   redirect(`/lesson/${found.lesson.slug}/recall`);
 }
@@ -100,7 +110,7 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
   const [{ data: { user } }, { data: a, error }] = await Promise.all([
     supabase.auth.getUser(),
     supabase.schema("learn").from("assessments")
-      .select("id, user_id, lesson_id, concepts, prior, started_at, finished_at, outcome").eq("id", assessmentId).is("finished_at", null).maybeSingle(),
+      .select(`${COLS}, user_id` as const).eq("id", assessmentId).is("finished_at", null).maybeSingle(),
   ]);
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
@@ -113,7 +123,7 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
 
-  const again = await retry(q, answer, tries);
+  const again = a.test_out ? null : await retry(q, answer, tries);
   if (again) return again;
 
   const admin = adminClient();
@@ -276,7 +286,7 @@ export async function finishSession(assessmentId: string): Promise<void> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId)) throw new Error("finishSession: bad id");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
-  const { data: a } = await supabase.schema("learn").from("assessments").select("id, lesson_id, concepts, prior, started_at, finished_at, outcome, lessons(slug)")
+  const { data: a } = await supabase.schema("learn").from("assessments").select(`${COLS}, lessons(slug)` as const)
     .eq("id", assessmentId).eq("user_id", user.id).maybeSingle();
   if (!a) redirect("/today");
   if (!a.finished_at) await nextOrClose(user.id, a as unknown as Assessment);

@@ -6,6 +6,7 @@ import { Opened } from "@/components/lesson/Opened";
 import { Player, type Screen } from "@/components/lesson/Player";
 import { Prose } from "@/components/lesson/Prose";
 import type { Question } from "@/lib/assess/session";
+import { canTestOut } from "@/lib/assess/test-out";
 import { isShortPlainText, lessonSteps } from "@/lib/content/steps";
 import { around, findIdeas, termCards, termsIn, type Idea } from "@/lib/ideas";
 import { visibleLesson } from "@/lib/lesson";
@@ -29,13 +30,14 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (!found) notFound();
   const { lesson, pathway } = found;
 
-  const [enrolRes, progressRes, taskRes, stateRes, conceptRes, attemptRes] = await Promise.all([
+  const [enrolRes, progressRes, taskRes, stateRes, conceptRes, attemptRes, offersTestOut] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", pathway.id).maybeSingle(),
     learn.from("lesson_progress").select("section_reached, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
     learn.from("exercises").select("slug, format, prompt, options, unit, concepts!inner(slug)").eq("lesson_id", lesson.id).eq("kind", "check").order("slug"),
     learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id),
     learn.from("lesson_concepts").select("concepts!inner(id, slug, name, definition, needs:concept_prereqs!concept_id(prereq_id), leads:concept_prereqs!prereq_id(concept_id))").eq("lesson_id", lesson.id),
     learn.from("attempts").select("exercises!inner(slug)").eq("user_id", user.id).eq("exercises.lesson_id", lesson.id),
+    canTestOut(supabase, user.id, lesson.id),
   ]);
   for (const [what, r] of Object.entries({ enrolment: enrolRes, progress: progressRes, task: taskRes, mastery: stateRes, concept: conceptRes, attempt: attemptRes }))
     if (r.error) throw new Error(`${what} lookup failed: ${r.error.message}`);
@@ -75,6 +77,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         title={lesson.title}
         backHref={`/pathways/${pathway.slug}`}
         readHref={`/lesson/${lesson.slug}/read`}
+        testOutHref={offersTestOut ? `/lesson/${lesson.slug}/recall?test-out` : undefined}
         screens={screens}
         reached={progressRes.data?.completed_at ? undefined : reached}
         map={{ needs: near.needs.map(toNear), leads: near.leads.map(toNear) }}

@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(67);
+select plan(74);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -128,6 +128,23 @@ select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-0000000000
 select throws_ok($$select learn.take_ai_call('00000000-0000-0000-0000-00000000000a', 'grade', 5, 1000, null)$$, 'P0001', 'null_argument', 'take_ai_call: null p_reserve_cents');
 select throws_ok($$select learn.add_ai_spend('00000000-0000-0000-0000-00000000000a', 1, 1, null)$$, 'P0001', 'null_argument', 'add_ai_spend: null p_release_cents');
 select throws_ok($$select learn.email_for_username(null)$$, 'P0001', 'null_argument', 'email_for_username: null p_username');
+
+insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values ('00000000-0000-0000-0000-0000000000d5', '00000000-0000-0000-0000-0000000000c1', 'pgtap-e5', '00000000-0000-0000-0000-0000000000e1', 'end_check', 'recall', 'q');
+insert into learn.enrollments (user_id, pathway_id) values ('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-0000000000b1');
+select throws_ok($$insert into learn.assessments (user_id, concepts, test_out) values ('00000000-0000-0000-0000-00000000000c', array['00000000-0000-0000-0000-0000000000e1']::uuid[], true)$$, '23514', null, 'a test-out belongs to a lesson');
+insert into learn.assessments (id, user_id, lesson_id, concepts, test_out) values ('00000000-0000-0000-0000-000000000093', '00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[], true);
+create temp table t4 as select learn.save_attempt('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-0000000000d5', 'x', '00000000-0000-0000-0000-000000000093') as id;
+select throws_ok($$select learn.record_result((select id from t4), '{"ok":1}', 0, null, '{}', null, 0, 'm')$$, 'P0001', 'null_argument', 'a half-empty result is refused');
+select is(learn.record_result((select id from t4), '{"ok":1}', 0, null, null, null, 0, 'm'), 'ok', 'a missed test-out answer is graded');
+select is((select count(*) from learn.concept_state where user_id = '00000000-0000-0000-0000-00000000000c'), 0::bigint, 'and leaves an untaught idea out of the reviews');
+select learn.finish_assessment('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-000000000093', '{"concepts":{"00000000-0000-0000-0000-0000000000e1":"gap"}}');
+select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000c' and completed_at is not null), 0::bigint, 'a missed test-out does not complete the lesson');
+insert into learn.assessments (id, user_id, lesson_id, concepts, test_out) values ('00000000-0000-0000-0000-000000000094', '00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[], true);
+select learn.finish_assessment('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-000000000094', '{}');
+select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000c' and completed_at is not null), 0::bigint, 'nor does one without an outcome for each idea');
+insert into learn.assessments (id, user_id, lesson_id, concepts, test_out) values ('00000000-0000-0000-0000-000000000095', '00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[], true);
+select learn.finish_assessment('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-000000000095', '{"concepts":{"00000000-0000-0000-0000-0000000000e1":"secure"}}');
+select is((select count(*) from learn.lesson_progress where user_id = '00000000-0000-0000-0000-00000000000c' and completed_at is not null), 1::bigint, 'a passed test-out completes the lesson');
 
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname = 'learn' and (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute') or not has_function_privilege('service_role', p.oid, 'execute'))), 0::bigint, 'no learn function is executable by clients; all by service_role');

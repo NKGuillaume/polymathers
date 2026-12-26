@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { start, turn } from "@/lib/assess/session";
+import { canTestOut } from "@/lib/assess/test-out";
 import { localDb } from "./db";
 
 const db = localDb();
@@ -72,4 +73,21 @@ it("what a learner showed in one pathway decides where the next pathway starts",
   expect(await asked(lessons[0])).toBe("one recall");
   await meet(null, [["one-transfer", 1]]);
   expect(await asked(null)).toMatch(/ connect$/);
+});
+
+it("a test-out is offered once, needs both harder kinds of question, and turns into the checkpoint when the lesson ends first", async () => {
+  await learn.from("attempts").delete().eq("user_id", user).throwOnError();
+  await learn.from("assessments").delete().eq("user_id", user).throwOnError();
+  const lesson = lessons[0];
+  expect(await canTestOut(db, user, lesson)).toBe(true);
+  await learn.from("exercises").update({ format: "text" }).eq("id", exercise["one-transfer"]).throwOnError();
+  expect(await canTestOut(db, user, lesson)).toBe(false);
+  await learn.from("exercises").update({ format: "numeric" }).eq("id", exercise["one-transfer"]).throwOnError();
+
+  const a = await start(db, user, lesson, [concept], true);
+  expect((await turn(db, user, a)).next!.question.slug).toBe(`one-${tag}--distinguish`);
+  expect(await canTestOut(db, user, lesson)).toBe(false);
+  const checkpoint = await start(db, user, lesson, [concept]);
+  expect(checkpoint).toMatchObject({ id: a.id, test_out: false });
+  expect((await turn(db, user, checkpoint)).next!.question.slug).toBe(`one-${tag}--recall`);
 });
