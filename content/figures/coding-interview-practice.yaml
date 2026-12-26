@@ -284,3 +284,22 @@ smallest-repair:
   columns:
   - {t: Hides one case, lines: [Take 1 off if there was rain, 'SSRS: 2, right', 'RSS: 1, wrong']}
   - {t: Mends the cause, lines: [Set run to 0 when it rains, 'SSRS: 2, right', 'RSS: 2, right'], mark: true}
+cost-with-a-reason:
+  kind: compare
+  alt: 'Two ways to state a cost. Claim: it is O(n), and trust me. A claim with a reason, highlighted: count the moves, each guest joins once, each guest leaves at most once, at most 2n moves, so O(n).'
+  caption: Both columns name the same cost. Only the right one can be checked, line by line.
+  columns:
+  - {t: A claim, lines: [It is O(n)., Trust me.]}
+  - {t: With a reason, lines: [I count the moves., Each guest joins once., Each guest leaves at most once., 'At most 2n moves, so O(n).'], mark: true}
+which-case-you-mean:
+  kind: table
+  alt: 'Two operations in three cases. A dictionary lookup takes 1 step usually, n steps at worst, and n of them take up to n squared steps, highlighted. An append to a list takes 1 step usually, n steps at worst, but n of them take only about n steps, highlighted.'
+  caption: Steps for a dictionary lookup and a list append. The first two rows look the same. In the last one, only the append is still cheap.
+  head: ['', Lookup, Append]
+  rows:
+  - [Usually, '1', '1']
+  - [One at worst, n, n]
+  - ['n of them, at worst', n squared, about n]
+  marks:
+  - [2, 1]
+  - [2, 2]

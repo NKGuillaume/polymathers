@@ -139,3 +139,15 @@
   definition: A small change of the cause that is right for every input, and not only for the one that failed.
   prereqs:
   - first-wrong-row
+- slug: cost-with-a-reason
+  name: A cost with its reason
+  definition: Say what you count, how often it happens at most, and why. The Big O comes last.
+  prereqs:
+  - two-input-sizes
+  - saying-your-decisions
+- slug: which-case-you-mean
+  name: Which case do you mean?
+  definition: Say whether a cost holds on average, at worst, or spread over many steps.
+  prereqs:
+  - cost-with-a-reason
+  - hash-tables

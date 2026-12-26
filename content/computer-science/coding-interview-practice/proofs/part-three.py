@@ -66,4 +66,12 @@ PROOF = {
         "says": [(([3, -1, 2, -4],), "0")],
         "claims": [(([3, -1, 2, -4],), "3"), (([3, -1, 2, -4],), "9")],
     },
+    "cost-with-a-reason-do-3": {
+        "call": "most_inside",
+        "brute": lambda times: max((sum(now - 10 <= came <= now for came in times) for now in times), default=0),
+        "tests": [([0, 4, 8, 12, 30],), ([],), ([5],), ([0, 10],), ([0, 11],), ([3, 3, 3],), ([0, 20, 21, 22, 40],)],
+        "random": lambda rng: (sorted(rng.randint(0, 40) for _ in range(rng.randint(0, 9))),),
+        "says": [(([0, 4, 8, 12, 30],), "3")],
+        "claims": [(([0, 4, 8, 12, 30],), "1", 3), (([0, 4, 8, 12, 30],), "1", 5)],
+    },
 }
