@@ -1,3 +1,6 @@
+from itertools import accumulate
+
+
 def some_trains(rng):
     return ([(rng.choice(["Ulm", "Linz", "Graz", "Bern"]), rng.randint(0, 12)) for _ in range(rng.randint(0, 6))],)
 
@@ -46,5 +49,21 @@ PROOF = {
         "random": lambda rng: (rng.randint(1, 30), rng.random() < 0.5),
         "says": [((8, True), "1")],
         "claims": [((8, True), "3"), ((8, True), "7")],
+    },
+    "smallest-repair-do-1": {
+        "call": "best_run",
+        "brute": lambda days: max(map(len, days.split("R"))),
+        "tests": [("SSRS",), ("",), ("R",), ("S",), ("RSS",), ("SRSS",), ("SSRSSS",), ("RR",)],
+        "random": lambda rng: ("".join(rng.choice("SSR") for _ in range(rng.randint(0, 9))),),
+        "says": [(("SSRS",), "3")],
+        "claims": [(("R",), "1"), (("SSRS",), "1")],
+    },
+    "smallest-repair-do-2": {
+        "call": "most_inside",
+        "brute": lambda steps: max(accumulate(steps, initial=0)),
+        "tests": [([3, -1, 2, -4],), ([],), ([1],), ([5, -5],), ([2, 2, -1],), ([4, -1, -1, 1],)],
+        "random": lambda rng: ([rng.randint(-3, 5) for _ in range(rng.randint(0, 7))],),
+        "says": [(([3, -1, 2, -4],), "0")],
+        "claims": [(([3, -1, 2, -4],), "3"), (([3, -1, 2, -4],), "9")],
     },
 }

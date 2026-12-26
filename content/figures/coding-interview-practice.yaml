@@ -265,3 +265,22 @@ reaching-every-line:
   - {a: d, b: m}
   - {a: m, b: y, t: 'yes'}
   - {a: m, b: z, t: 'no'}
+first-wrong-row:
+  kind: table
+  alt: 'What run should be and what it is, for the days S, S, R and S. After the first S: 1 and 1. After the second S: 2 and 2. After R: it should be 0 but it is 2, highlighted, the first wrong row. After the last S: it should be 1 but it is 3.'
+  caption: Two rows are wrong. The mistake happened in the upper one, and the last row only carries it on.
+  head: [Day, run should be, run is]
+  rows:
+  - [S, '1', '1']
+  - [S, '2', '2']
+  - [R, '0', '2']
+  - [S, '1', '3']
+  marks:
+  - [2, 2]
+smallest-repair:
+  kind: compare
+  alt: 'Two repairs for code that finds the longest run of sunny days. Hides one case: take 1 off if there was rain. SSRS gives 2, right. RSS gives 1, wrong. Mends the cause, highlighted: set run to 0 when it rains. SSRS gives 2, right. RSS gives 2, right.'
+  caption: Both repairs are right for the input that failed. The second input shows the difference.
+  columns:
+  - {t: Hides one case, lines: [Take 1 off if there was rain, 'SSRS: 2, right', 'RSS: 1, wrong']}
+  - {t: Mends the cause, lines: [Set run to 0 when it rains, 'SSRS: 2, right', 'RSS: 2, right'], mark: true}

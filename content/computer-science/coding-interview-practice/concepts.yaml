@@ -128,3 +128,14 @@
   - tracing-what-is-written
   - edge-case-list
   - conditionals
+- slug: first-wrong-row
+  name: The first wrong row
+  definition: The earliest row of a trace in which a value is not what it should be. The mistake happens in that
+    round.
+  prereqs:
+  - tracing-what-is-written
+- slug: smallest-repair
+  name: The smallest repair
+  definition: A small change of the cause that is right for every input, and not only for the one that failed.
+  prereqs:
+  - first-wrong-row
