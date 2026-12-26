@@ -577,3 +577,26 @@ starting-again-midway:
   - {t: Turn round, n: 'Let me start that again, more simply.', mark: true}
   - {t: Answer first, n: I like to save people time.}
   - {t: What changed, n: An evening of work now takes a minute.}
+spreading-your-stories:
+  kind: table
+  alt: 'A table with six questions and what Amara takes for each. 1, about yourself: now, before, next. 2, teamwork: quiet week. 3, a hard problem: slow printer. 4, pressure: wet tent, highlighted. 5, a mistake: wrong key. 6, questions for us: three of my own. Sign language is left over.'
+  caption: Six questions, and four of them need a story. Sign language is still free. The tent was kept for question 4.
+  head: ['', They ask about, Amara takes]
+  rows:
+  - ['1', yourself, 'now, before, next']
+  - ['2', teamwork, quiet week]
+  - ['3', a hard problem, slow printer]
+  - ['4', pressure, wet tent]
+  - ['5', a mistake, wrong key]
+  - ['6', your questions, three of my own]
+  marks: [[3, 2]]
+after-the-interview:
+  kind: flow
+  alt: 'Four steps from top to bottom, and then back to the first one. Interview: what did I do? Two lines on the same day, highlighted: what worked, and one thing to change. One lesson: open the one that helps. Practice: aloud, with a friend. Then comes the next interview.'
+  caption: Each interview leaves two lines, and one of them is for the next one.
+  loop: next time
+  steps:
+  - {t: Interview, n: What did I do?}
+  - {t: "Two lines, same day", n: 'what worked, and one thing to change', mark: true}
+  - {t: One lesson, n: Open the one that helps.}
+  - {t: Practice, n: 'aloud, with a friend'}

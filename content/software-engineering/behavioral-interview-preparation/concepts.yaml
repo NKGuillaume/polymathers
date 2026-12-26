@@ -323,3 +323,16 @@
   prereqs:
   - notes-not-scripts
   - answer-first
+- slug: spreading-your-stories
+  name: Spreading your stories
+  definition: Taking, of the stories that fit and are still free, the one that shows the fewest other things.
+  prereqs:
+  - story-bank
+  - one-story-many-angles
+  - reading-the-question
+- slug: after-the-interview
+  name: Looking back after an interview
+  definition: 'Two lines on the same day: what worked, and one thing that you will do differently next time.'
+  prereqs:
+  - starting-again-midway
+  - small-steady-improvement
