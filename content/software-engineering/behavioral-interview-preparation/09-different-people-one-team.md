@@ -411,7 +411,7 @@ Four steps, and also a good order for the story:
 
 1. **See** what the person does: "Ana asked twice for a written plan."
 2. **Ask** what would help. You cannot see that from outside.
-3. **Change one thing** in how you work together.
+3. **Change one thing** in how you work together. Doing Ben's part yourself is not adapting, it is taking over.
 4. **Look** whether it helped.
 
 A **behavior** is something that you could film. A **label** is your judgment of the person: "difficult", "lazy", "chaotic". Test each word: could a camera show it?

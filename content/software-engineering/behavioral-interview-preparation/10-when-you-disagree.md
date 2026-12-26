@@ -443,18 +443,18 @@ It is like a flat bicycle tire. More air helps for an hour. You have to find the
 First ask yourself: *would more facts settle it?*
 
 - Yes: it is a disagreement about the **work**. Test it.
-- No, because somebody feels hurt or ignored: it is a conflict between **people**. Talk.
+- No, somebody feels hurt or ignored: it is a conflict between **people**. Talk.
 
 For the talk:
 
 1. **Alone and calm**, not in front of the group.
 2. Say what you **saw**, without a label.
-3. **Listen** first. Then name **your own part**.
+3. **Listen** first. Then name **your own part**: something that *you* did.
 4. Agree on **one thing** to change.
 
 In the interview, spend one sentence on the conflict and the rest on what you did.
 
-Where the tire stops: one person can mend a tire. A conflict needs both of you. You can begin, but you cannot do the other half.
+Where the tire stops: one person can mend a tire. A conflict needs both of you.
 
 <!-- level: advanced -->
 
