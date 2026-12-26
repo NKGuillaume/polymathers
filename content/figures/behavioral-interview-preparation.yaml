@@ -222,3 +222,20 @@ explaining-to-a-beginner:
   - {t: Begin with the known, n: Customers order by phone., mark: true}
   - {t: Add one new thing, n: An API is a phone line for programs.}
   - {t: Check, n: '"How would you explain it to your customers?"'}
+leadership-without-a-title:
+  kind: compare
+  alt: 'Two columns with answers about leading. Only a title: I was president, for two years, everybody knew me. How it helped, highlighted: two did the same work, I made a page with names, nothing is done twice.'
+  caption: The left side names a chair. The right side says what the group needed, what Yusuf did, and what was better then.
+  columns:
+  - {t: Only a title, lines: [I was president, for two years, everybody knew me]}
+  - {t: How it helped, mark: true, lines: [two did the same work, I made a page with names, nothing is done twice]}
+taking-initiative:
+  kind: flow
+  alt: 'Five steps from top to bottom. Notice: we search for old exams every week. Check, highlighted: does it bother you too? Start small: sort one year as a try. Share: does this help? Keep it going: sort the rest.'
+  caption: Yusuf's second try. The step that was missing the first time is highlighted.
+  steps:
+  - {t: Notice, n: We search for the old exams every week.}
+  - {t: Check, n: '"Does it bother you too?"', mark: true}
+  - {t: Start small, n: 'Sort one year, as a try.'}
+  - {t: Share, n: '"Does this help?"'}
+  - {t: Keep it going, n: Sort the rest.}

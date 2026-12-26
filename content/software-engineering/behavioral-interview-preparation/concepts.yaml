@@ -118,3 +118,13 @@
     that they use.
   prereqs:
   - adapting-to-people
+- slug: leadership-without-a-title
+  name: Leading without a title
+  definition: Doing something that helps a group to move forward, although nobody has put you in charge.
+  prereqs:
+  - actions-with-i
+- slug: taking-initiative
+  name: Taking initiative
+  definition: Seeing what is needed, asking whether it is wanted, and starting small without being told to.
+  prereqs:
+  - leadership-without-a-title
