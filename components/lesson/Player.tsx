@@ -21,7 +21,7 @@ export type Idea = { section: string; name: string; definition: React.ReactNode 
 
 type Place = { flow: Flow; shares: number[]; missedTasks: number[]; movedBy?: "next" | "back" };
 
-export function Player({ slug, title, backHref, readHref, screens, reached, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; screens: Screen[]; reached?: string; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+export function Player({ slug, title, backHref, readHref, testOutHref, screens, reached, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
   const [{ flow, shares, missedTasks, movedBy }, setPlace] = useState<Place>(() => {
     const flow = begin(screens, reached);
     return { flow, shares: ideaProgress(flow, screens), missedTasks: [] };
@@ -120,10 +120,15 @@ export function Player({ slug, title, backHref, readHref, screens, reached, idea
                 {screen.body && <div className={`mt-4 [&_.reading>:last-child]:mb-0 md:mt-6 ${screen.setLarge && !screen.figure ? "[&_.reading]:text-say-sm md:[&_.reading]:text-say" : "md:[&_.reading]:text-card"}`}>{screen.body}</div>}
               </div>
               {screen.figure && <div className={screen.body ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}>{screen.figure}</div>}
-              <p className={!screen.figure ? "mt-4" : screen.body ? "md:-mt-3 md:self-start" : ""}>
+              <p className={`flex flex-wrap gap-x-6 ${!screen.figure ? "mt-4" : screen.body ? "md:-mt-3 md:self-start" : ""}`}>
                 <Link href={`${readHref}#s-${screen.section}`} className="inline-flex min-h-11 items-center text-small font-semibold text-text-2 underline">
                   Read more
                 </Link>
+                {at === 0 && testOutHref && (
+                  <Link href={testOutHref} className="inline-flex min-h-11 items-center text-small font-semibold text-text-2 underline">
+                    I know this already
+                  </Link>
+                )}
               </p>
             </div>
             <div data-bar className={BAR}>

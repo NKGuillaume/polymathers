@@ -15,6 +15,11 @@ it("a miss keeps the level, and two misses in one meeting lower it", () => {
   expect(next(at("apply", 0, "m1"), at("apply", 0.2, "m2"))).toBe(2);
   expect(next(at("recall", 0), at("recall", 0))).toBe(1);
 });
+it("a missed test-out starts the checkpoint from memory, and a passed one counts like any pass", () => {
+  expect(next({ ...at("transfer", 0), testOut: true })).toBe(1);
+  expect(next({ ...at("distinguish", 1), testOut: true }, { ...at("transfer", 0), testOut: true })).toBe(1);
+  expect(next({ ...at("transfer", 1), testOut: true })).toBe(5);
+});
 it("a pass with help keeps the level", () => {
   expect(next(at("apply", 1, "m1", "a", null, true))).toBe(2);
 });

@@ -4,7 +4,7 @@ import { LADDER, rung } from "./level";
 
 export type Item = { id: string; conceptId: string; stage: Stage; format: Exercise["format"]; difficulty: number; setting?: string | null };
 export type Answer = { itemId: string; score: number | null };
-export type Mode = "recall" | "review";
+export type Mode = "recall" | "review" | "test_out";
 export type EngineInput = {
   mode: Mode;
   targets: string[];
@@ -25,6 +25,8 @@ export const PASS = 0.7;
 const WEAK = 0.5;
 const MAX = 8;
 const PER_CONCEPT = 4;
+export const TEST_OUT_STAGES: Stage[] = ["distinguish", "transfer"];
+export const TEST_OUT_IDEAS = MAX / TEST_OUT_STAGES.length;
 
 type Seen = { item: Item; score: number | null };
 const passed = (s: Seen) => s.score !== null && s.score >= PASS;
@@ -68,7 +70,7 @@ export function nextItem(i: EngineInput): Next | null {
   const pick = (concept: string, stage: Stage, hard: boolean): Item | undefined => {
     const setting = seen.findLast((s) => s.item.conceptId === concept && s.item.setting && missed(s))?.item.setting ?? i.weak[concept];
     return i.bank
-      .filter((x) => x.conceptId === concept && x.stage === stage && !used.has(x.id))
+      .filter((x) => x.conceptId === concept && x.stage === stage && !used.has(x.id) && (i.mode !== "test_out" || x.format !== "text"))
       .sort(
         (a, b) =>
           (aiDown ? Number(a.format === "text") - Number(b.format === "text") : 0) ||
@@ -100,6 +102,15 @@ export function nextItem(i: EngineInput): Next | null {
 
   const count = (c: string) => seen.filter((s) => s.item.conceptId === c).length;
   const order = i.targets.map((c, k) => ({ c, k })).sort((a, b) => count(a.c) - count(b.c) || a.k - b.k);
+  if (i.mode === "test_out") {
+    if (!seen.every(passed)) return null;
+    for (const { c } of order) {
+      const stage = TEST_OUT_STAGES[count(c)];
+      const item = stage && pick(c, stage, true);
+      if (item) return { item, reason: "apply" };
+    }
+    return null;
+  }
   for (const { c } of order) {
     const w = want(i, c, seen);
     if (!w) continue;
@@ -137,7 +148,8 @@ export function outcome(i: EngineInput): Outcome {
   for (const c of new Set([...i.targets, ...checked.map((s) => s.item.conceptId)])) {
     const graded = checked.filter((s) => s.item.conceptId === c && s.score !== null);
     const misses = graded.filter(missed).length;
-    concepts[c] = !graded.length ? "unknown" : passed(graded.at(-1)!) && misses < 2 ? "secure" : "gap";
+    const unproven = i.mode === "test_out" && !misses && graded.length < TEST_OUT_STAGES.length;
+    concepts[c] = !graded.length || unproven ? "unknown" : passed(graded.at(-1)!) && misses < 2 ? "secure" : "gap";
   }
   const connect = i.mode === "recall" && seen.find((s) => s.item.stage === "connect" && s.score !== null);
   return { concepts, connected: connect ? passed(connect) : null };

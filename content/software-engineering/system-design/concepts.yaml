@@ -174,3 +174,174 @@
   - caching
   - load-balancing
   - message-queues
+- slug: calls-from-user-actions
+  name: Calls from user actions
+  definition: Each action of a user becomes one API call. For each call, write down what goes in and what must come
+    back.
+  prereqs:
+  - system-requirements
+  - rpc-and-rest
+  related:
+  - api-contracts
+- slug: keys-from-reads
+  name: Keys chosen by the reads
+  definition: List how the data will be read. What each frequent read searches by becomes a key or an index of the
+    table.
+  prereqs:
+  - calls-from-user-actions
+  - primary-and-foreign-keys
+  - b-tree-indexes
+  related:
+  - sql-or-nosql
+  - multicolumn-index-order
+- slug: fallback-answers
+  name: Fallback answers
+  definition: When a part fails, the page shows less instead of nothing. For each part, it is decided in advance
+    what appears without it.
+  prereqs:
+  - availability-arithmetic
+  - cache-invalidation
+  related:
+  - remote-call-pitfalls
+- slug: circuit-breakers
+  name: Circuit breakers
+  definition: After several failures, a circuit breaker stops the calls to a part for a while. Then it lets a trial
+    call through and decides again.
+  prereqs:
+  - fallback-answers
+  - partial-failure
+  related:
+  - choosing-timeouts
+  - ambiguous-retries
+- slug: request-tracing
+  name: Following one request
+  definition: Each request gets a number that travels with it. All parts note their times under this number, so
+    one slow request can be followed through the system.
+  prereqs:
+  - latency-and-throughput
+  - service-discovery
+  related:
+  - tail-latency
+  - finding-the-bottleneck
+- slug: rollback-first
+  name: Rolling back first
+  definition: If a change caused the trouble, go back to the last good version first, and look for the cause afterwards.
+  prereqs:
+  - request-tracing
+  - service-level-objectives
+  related:
+  - rolling-schema-changes
+  - evolvability
+- slug: timeline-rules
+  name: The rules of a timeline
+  definition: 'A timeline is a set of rules: whose posts appear, in which order, how far back, and how soon a change
+    must show.'
+  prereqs:
+  - system-requirements
+  related:
+  - fan-out-on-write
+  - fan-out-on-read
+- slug: follows-both-ways
+  name: Followers in both directions
+  definition: Following goes in one direction, but it is asked about from both ends. So each follow is stored to
+    be found by follower and by followed.
+  prereqs:
+  - keys-from-reads
+  - timeline-rules
+  related:
+  - many-to-many-links
+  - derived-data
+- slug: paging-a-changing-list
+  name: Paging a changing list
+  definition: A bookmark in a list works only if each item has its own fixed place. Equal values need a tie-breaker,
+    and a moving order needs a frozen list.
+  prereqs:
+  - api-contracts
+  - timeline-rules
+  related:
+  - multicolumn-index-order
+- slug: search-freshness
+  name: How soon a post is found
+  definition: A new post can be found only after all the waits on its way into the search. The longest waits, added
+    up, give the worst case.
+  prereqs:
+  - message-queues
+  - inverted-index
+  related:
+  - read-your-own-writes
+  - derived-data
+- slug: direct-uploads
+  name: Uploading straight to storage
+  definition: The server signs a permit for one upload, and the file goes from the phone straight to the storage.
+    The server never carries the bytes.
+  prereqs:
+  - stateless-servers
+  - service-security-basics
+  related:
+  - content-delivery-networks
+- slug: media-variants
+  name: Other sizes, made later
+  definition: The original is kept. Smaller sizes of a photo or video are made from it in background work, and each
+    screen gets the size that it needs.
+  prereqs:
+  - direct-uploads
+  - message-queues
+  related:
+  - idempotent-operations
+  - derived-data
+- slug: notices-not-polling
+  name: Notices instead of asking
+  definition: If changes are rare but must be known soon, the source sends a notice for each change, and nobody
+    has to ask again and again.
+  prereqs:
+  - spread-out-refreshes
+  - message-queues
+  related:
+  - idempotent-operations
+  - change-data-capture
+- slug: limit-crossing-alerts
+  name: Alerts at the moment of crossing
+  definition: A warning belongs to the moment in which a total crosses its limit. Before the change it was not over
+    the limit, and after it, it is.
+  prereqs:
+  - notices-not-polling
+  - running-totals
+  related:
+  - lost-updates
+  - deduplication-keys
+- slug: adaptive-recrawl
+  name: Adaptive recrawl
+  definition: Each page has its own time until the next visit. The wait gets shorter when the page has changed,
+    and longer when it has not.
+  prereqs:
+  - crawl-frontier
+  related:
+  - spread-out-refreshes
+- slug: conditional-fetches
+  name: Conditional fetches
+  definition: The crawler sends along the label of its copy. If nothing has changed, the server answers with a few
+    bytes and not with the whole page.
+  prereqs:
+  - http-responses
+  - adaptive-recrawl
+  related:
+  - content-delivery-networks
+- slug: copies-along-the-ring
+  name: Copies along the ring
+  definition: Each value is saved on the next few different servers along the ring, and these servers stand in different
+    buildings.
+  prereqs:
+  - consistent-hashing
+  - quorum-reads-and-writes
+  related:
+  - partitioning
+  - replication-lag
+- slug: hinted-handoff
+  name: Hinted handoff
+  definition: If a server is down, another one takes the write for it, with a note saying whom it is for, and hands
+    it over later.
+  prereqs:
+  - copies-along-the-ring
+  related:
+  - choosing-timeouts
+  - fallback-answers

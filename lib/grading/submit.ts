@@ -32,6 +32,7 @@ type AttemptRow = {
   answer: string;
   score: number | string | null;
   grade: GradeView | null;
+  assessments: { test_out: boolean } | null;
   exercises: { format: string; stage: Stage | null; answer_key: AnswerKey | null; prompt: string; rubric: Rubric; reference_answer: string; concept_id: string | null; lessons: { slug: string; pathways: { sources: { ai_allowed: boolean } | null } | null } };
 };
 
@@ -41,7 +42,7 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
   const read = () =>
     learn
       .from("attempts")
-      .select("user_id, status, answer, score, grade, exercises(format, stage, answer_key, prompt, rubric, reference_answer, concept_id, lessons(slug, pathways(sources(ai_allowed))))")
+      .select("user_id, status, answer, score, grade, assessments(test_out), exercises(format, stage, answer_key, prompt, rubric, reference_answer, concept_id, lessons(slug, pathways(sources(ai_allowed))))")
       .eq("id", attemptId)
       .maybeSingle<AttemptRow>();
   const { data: row, error } = await read();
@@ -86,7 +87,7 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
     const rating = ratingForScore(score);
     const shown = ex.stage ? stageEvidence(score, ex.stage) : score;
     for (let i = 0; i < 2; i++) {
-      let mastery = nextMastery(0, shown, 0);
+      let mastery: number | null = nextMastery(0, shown, 0);
       let card: Card | null = null;
       let evidence = 0;
       if (ex.concept_id) {
@@ -102,6 +103,8 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
         mastery = nextMastery(before, shown, evidence);
         if (shown < score && score >= PASS) mastery = Math.max(before, mastery);
         card = scheduleCard(st?.card ?? null, rating, now());
+        const missedBeforeTheLesson = row.assessments?.test_out && score < PASS && evidence === 0;
+        if (missedBeforeTheLesson) mastery = card = null;
       }
       const { data: res, error: rerr } = await learn.rpc("record_result", {
         p_attempt: attemptId,

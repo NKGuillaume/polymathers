@@ -24,6 +24,14 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["as-the-crow-flies", "Shapes and angles"],
     ["the-rule-behind-the-list", "Patterns, sums and the final"],
   ],
+  "system-design": [
+    ["needs-and-numbers", "Needs, numbers and load"],
+    ["copies-close-by", "Caches and databases"],
+    ["work-for-later", "Queues, APIs and operation"],
+    ["needs-to-calls-and-tables", "Plan it, and keep it running"],
+    ["who-follows-whom", "Feeds, search and media"],
+    ["finance-service-again", "Design it again"],
+  ],
   "data-intensive-applications": [
     ["source-of-truth", "Data systems and requirements"],
     ["shapes-of-data", "Data models, storage and evolution"],
