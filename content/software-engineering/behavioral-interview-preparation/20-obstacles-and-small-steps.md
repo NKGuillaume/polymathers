@@ -484,4 +484,3 @@ Ten minutes a day sounds like little. In six weeks, it is seven hours.
 <!-- locator: Sources -->
 
 - [Does monitoring goal progress promote goal attainment?](https://pubmed.ncbi.nlm.nih.gov/26479070/), Harkin and others, 2016: 138 studies on keeping track of your own progress, taken together (summary).
-- [Meditations](/pathways/meditations), lesson 2: the old idea that what stands in the way can become material.

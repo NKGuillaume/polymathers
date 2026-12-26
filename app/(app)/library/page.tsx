@@ -13,7 +13,7 @@ export default async function LibraryPage() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/sign-in");
-  const { data, error } = await supabase.schema("learn").from("sources").select("id, title, authors, license, url, attribution, pathways(slug, title, subjects(slug))").order("title");
+  const { data, error } = await supabase.schema("learn").from("sources").select("id, title, authors, license, url, attribution, pathways!inner(slug, title, subjects(slug), lessons!inner(id))").eq("pathways.lessons.status", "published").limit(1, { referencedTable: "pathways.lessons" }).order("title");
   if (error) throw new Error(`library lookup failed: ${error.message}`);
 
   return (
@@ -21,7 +21,7 @@ export default async function LibraryPage() {
       <h1 className="text-display-sm md:text-display">Library</h1>
       <p className="mt-3 text-text-2">Where the lessons come from, and the pathways built on each source.</p>
       <ul className="mt-8">
-        {data.filter((s) => s.pathways.length > 0).map((s) => (
+        {data.map((s) => (
           <li key={s.id} className="mb-12">
             <h2 className="text-heading">{s.title}</h2>
             <ul className="-mx-2 mt-2">
