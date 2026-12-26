@@ -313,3 +313,16 @@
     you want.
   prereqs:
   - quicksort-partition
+- slug: equal-options-once
+  name: Equal options once
+  definition: If two options are equal, try only one of them on each level of the search. On the next level, the
+    other one may be used.
+  prereqs:
+  - forward-only-picks
+- slug: instant-rule-check
+  name: Check a rule at once
+  definition: Keep everything that is taken in a set, so that one look says whether a choice breaks a rule. Undo
+    the choice there too.
+  prereqs:
+  - choose-and-undo
+  - hash-tables
