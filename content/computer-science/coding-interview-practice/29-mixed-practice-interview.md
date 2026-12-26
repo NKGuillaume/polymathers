@@ -514,7 +514,7 @@ Mia: "Tram lines stop here in this order: 4, 7, 2, 7, 4. Which line came back so
 2. **Solve one small example by hand.** Line 7 comes back after 2 trams, line 4 after 4. The answer is 7.
 3. **Find the clue:** which question did you ask again and again? "When was this line here last?"
 
-Only now name an idea: a dictionary with each line's last place.
+Now name an idea: a dictionary with each line's last place.
 
 Jars without labels are like this: smell first, then cook. But an example can be tested as often as you like.
 
