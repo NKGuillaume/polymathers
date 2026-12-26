@@ -321,3 +321,64 @@ using-a-hint:
   columns:
   - {t: Heard as blame, lines: [My code is bad., I defend my plan., Nothing changes.]}
   - {t: Used, lines: [It points at the reading., I try five heights., The taller ones stand together., I go on myself.], mark: true}
+grid-line-keys:
+  kind: cells
+  alt: 'Five rows and nine columns, counted from 0. Each square shows row minus column. Row 0 goes from 0 down to -8, row 1 from 1 to -7, row 2 from 2 to -6, row 3 from 3 to -5 and row 4 from 4 to -4. The squares (0, 3), (1, 4), (2, 5), (3, 6) and (4, 7) all show -3 and are highlighted. They form a falling line.'
+  caption: Each square shows row minus column. All squares with -3 lie on one falling line, and -3 comes nowhere else.
+  rows:
+  - {label: Row 0, cells: ['0', '-1', '-2', '-3', '-4', '-5', '-6', '-7', '-8'], marks: [3], index: true}
+  - {label: Row 1, cells: ['1', '0', '-1', '-2', '-3', '-4', '-5', '-6', '-7'], marks: [4]}
+  - {label: Row 2, cells: ['2', '1', '0', '-1', '-2', '-3', '-4', '-5', '-6'], marks: [5]}
+  - {label: Row 3, cells: ['3', '2', '1', '0', '-1', '-2', '-3', '-4', '-5'], marks: [6]}
+  - {label: Row 4, cells: ['4', '3', '2', '1', '0', '-1', '-2', '-3', '-4'], marks: [7]}
+shrinking-borders:
+  kind: explore
+  alt: 'A walk round a grid of 3 rows and 4 columns with the numbers 1 to 12. Side by side it reads 1 2 3 4, then 8 12, then 11 10 9, then 5, and at last 6 7. After each side, the border of this side moves in.'
+  caption: Go from side to side. What has been read lies outside the borders.
+  control: Side
+  frames:
+  - t: Top
+    figure:
+      kind: cells
+      alt: 'The top row 1 2 3 4 is read and highlighted. The other rows are unread. The top border moves down to row 1.'
+      caption: 'Read 1, 2, 3, 4. Then top moves from 0 to 1.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], marks: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8']}
+      - {label: Row 2, cells: ['9', '10', '11', '12']}
+  - t: Right
+    figure:
+      kind: cells
+      alt: 'The rest of the right column, 8 and 12, is read and highlighted. The top row is faded. The right border moves to column 2.'
+      caption: 'Read 8, 12. Then right moves from 3 to 2.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], marks: [3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], marks: [3]}
+  - t: Bottom
+    figure:
+      kind: cells
+      alt: 'The rest of the bottom row, 11, 10 and 9, is read from right to left and highlighted. The bottom border moves up to row 1.'
+      caption: 'Read 11, 10, 9. Then bottom moves from 2 to 1.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], ghosts: [3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], marks: [0, 1, 2], ghosts: [3]}
+  - t: Left
+    figure:
+      kind: cells
+      alt: 'The rest of the left column is only the 5. It is read and highlighted. The left border moves to column 1. Now 6 and 7 are left.'
+      caption: 'Read 5. Then left moves from 0 to 1. Only 6 and 7 are unread.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], marks: [0], ghosts: [3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], ghosts: [0, 1, 2, 3]}
+  - t: Top again
+    figure:
+      kind: cells
+      alt: 'The last unread row holds 6 and 7. The top side reads both, highlighted. The top border moves to row 2, below the bottom border at row 1, so nothing is left.'
+      caption: 'Read 6, 7. Then top is 2 and bottom is 1: no row is left.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], marks: [1, 2], ghosts: [0, 3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], ghosts: [0, 1, 2, 3]}

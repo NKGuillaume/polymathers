@@ -163,3 +163,16 @@
   prereqs:
   - saying-your-decisions
   - repeated-question
+- slug: grid-line-keys
+  name: Lines and boxes as keys
+  definition: A value, worked out from row and column, that is equal for exactly the squares on one line or in one
+    box.
+  prereqs:
+  - telling-example
+  - group-by-key
+- slug: shrinking-borders
+  name: Four shrinking borders
+  definition: Four numbers say which rows and columns are still unread. After each side, one border moves in.
+  prereqs:
+  - edge-case-list
+  - grid-line-keys
