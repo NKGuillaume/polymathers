@@ -49,6 +49,15 @@ def numbers(rng):
     return ([rng.randint(0, 40) for _ in range(rng.randint(0, 6))],)
 
 
+def up_to_length(rng):
+    n = rng.randint(1, 8)
+    return ([rng.randint(1, n) for _ in range(n)],)
+
+
+def not_there(numbers):
+    return sorted(set(range(1, len(numbers) + 1)) - set(numbers))
+
+
 HALL = [[2, 1, 3], [4, 5, 1], [1, 2, 5]]
 
 PROOF = {
@@ -155,5 +164,37 @@ PROOF = {
         "random": lambda rng: ("".join(rng.choice("ab--") for _ in range(rng.randint(0, 12))).rstrip("-"),),
         "says": [(("--to---be",), "'to-be'")],
         "claims": [(("--to---be",), "'-to-be'"), (("--to---be",), "'-to---be'")],
+    },
+    "swap-it-home-do-2": {
+        "call": "hang",
+        "brute": sorted,
+        "tests": [([2, 3, 4, 1],), ([3, 1, 4, 2],), ([1],), ([2, 1],), ([1, 2, 3],), ([5, 4, 3, 2, 1],), ([4, 3, 1, 2],)],
+        "random": lambda rng: ((lambda n: rng.sample(range(1, n + 1), n))(rng.randint(0, 9)),),
+        "says": [(([2, 3, 4, 1],), "[1, 2, 3, 4]")],
+        "claims": [(([2, 3, 4, 1],), "[3, 2, 1, 4]", 2), (([2, 3, 4, 1],), "IndexError", 3)],
+    },
+    "swap-it-home-do-3": {
+        "call": "missing",
+        "brute": not_there,
+        "tests": [([2, 3, 1, 3],), ([2, 1],), ([1, 1],), ([4, 1, 1, 2],), ([1, 2, 3],), ([3, 3, 3],), ([5, 4, 2, 2, 1],)],
+        "random": up_to_length,
+        "says": [(([2, 1],), "[]")],
+        "claims": [(([2, 3, 1, 3],), "[1, 2, 3, 4]"), (([2, 3, 1, 3],), "[1, 2, 4]")],
+    },
+    "sign-as-a-mark-do-2": {
+        "call": "twice",
+        "brute": lambda numbers: next((x for i, x in enumerate(numbers) if x in numbers[:i]), None),
+        "tests": [([2, 3, 1, 3],), ([2, 4, 1, 4],), ([1, 2, 3],), ([1, 1],), ([3, 1, 2, 1],), ([2, 2, 1],), ([1],), ([4, 3, 2, 1],)],
+        "random": up_to_length,
+        "says": [(([2, 3, 1, 3],), "1")],
+        "claims": [(([2, 4, 1, 4],), "IndexError"), (([1, 2, 3],), "2")],
+    },
+    "sign-as-a-mark-solve-4": {
+        "call": "not_there",
+        "brute": not_there,
+        "tests": [([2, 3, 1, 3],), ([1],), ([2, 1],), ([1, 1],), ([3, 3, 3],), ([4, 1, 1, 2],), ([2, 2, 2, 2, 5],)],
+        "random": up_to_length,
+        "says": [(([2, 3, 1, 3],), "[4]")],
+        "claims": [(([2, 3, 1, 3],), "[3, 4]", 3), (([2, 3, 1, 3],), "[3]", 4)],
     },
 }

@@ -203,3 +203,16 @@
   prereqs:
   - extra-memory
   - dependent-loops
+- slug: swap-it-home
+  name: Swap it home
+  definition: If the numbers in a list are also the names of its places, swap each number to its own place, until
+    none is left to move.
+  prereqs:
+  - promises-in-the-input
+  - tracing-what-is-written
+- slug: sign-as-a-mark
+  name: A mark without extra memory
+  definition: If each number names a place of the list, a minus sign at this place can mean "this number has come".
+  prereqs:
+  - swap-it-home
+  - extra-memory
