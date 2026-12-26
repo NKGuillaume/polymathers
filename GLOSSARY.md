@@ -48,6 +48,10 @@ _Avoid_: Level (that is the explanation or the mastery), difficulty (that is a n
 The short adaptive session that ends a lesson, answered with the lesson closed. Learners see it as the checkpoint. It never locks the next lesson.
 _Avoid_: Quiz, final test, end-of-lesson check
 
+**Test-out**:
+One try, before a lesson, at two harder questions on each of its ideas. All right finishes the lesson; the first miss ends the try and the learner takes the lesson. The app calls it "I know this already".
+_Avoid_: Skip, placement test, pre-test
+
 **Review**:
 An adaptive session on ideas whose memory is fading, across every subject.
 _Avoid_: Revision, flashcards

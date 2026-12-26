@@ -3,12 +3,13 @@ import type { Stage } from "@/lib/content/schema";
 export const LADDER: Stage[] = ["recall", "apply", "distinguish", "transfer", "connect"];
 export const rung = (s: Stage) => LADDER.indexOf(s) + 1;
 
-export type Past = { conceptId: string; stage: Stage; score: number; meeting: string | null; setting: string | null; helped: boolean };
+export type Past = { conceptId: string; stage: Stage; score: number; meeting: string | null; setting: string | null; helped: boolean; testOut?: boolean };
 
 export function nextRung(past: Past[], pass: number): number | undefined {
   const last = past.at(-1);
   if (!last) return undefined;
   if (last.score >= pass) return Math.min(rung(last.stage) + (last.helped ? 0 : 1), LADDER.length);
+  if (last.testOut) return 1;
   const misses = past.filter((p) => p.meeting === last.meeting && p.score < pass).length;
   return Math.max(1, rung(last.stage) - (misses > 1 ? 1 : 0));
 }

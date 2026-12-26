@@ -1,5 +1,6 @@
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { RowLink } from "@/components/ui/Pending";
+import type { MasteryLevel } from "@/lib/pks/level";
 
 export type Lesson = { id: string; slug: string; title: string; position: number; sections: { concept?: string }[]; lesson_concepts: { concepts: { slug: string; name: string } | null }[] };
 const taughtIdeas = (l: Lesson) => {
@@ -7,11 +8,13 @@ const taughtIdeas = (l: Lesson) => {
   return l.lesson_concepts.flatMap((c) => c.concepts ?? []).sort((a, b) => place(a.slug) - place(b.slug));
 };
 
-export function LessonList({ lessons, done, next, groups }: { lessons: Lesson[]; done: Set<string>; next?: Lesson; groups?: { title: string; lessons: Lesson[] }[] | null }) {
+export function LessonList({ lessons, done, levels, next, groups }: { lessons: Lesson[]; done: Set<string>; levels: Map<string, MasteryLevel>; next?: Lesson; groups?: { title: string; lessons: Lesson[] }[] | null }) {
   const open = next ?? lessons.find((l) => !done.has(l.id)) ?? lessons[0];
   const row = (l: Lesson, i: number, list: Lesson[]) => {
     const isDone = done.has(l.id);
     const here = l === next;
+    const level = levels.get(l.id);
+    const showsLevel = level && level !== "New";
     return (
       <li key={l.id} className="relative">
         {i < list.length - 1 && <span aria-hidden="true" className={`pointer-events-none absolute top-12 -bottom-3 left-[29px] z-1 w-0.5 ${isDone ? "bg-text" : "bg-line"}`} />}
@@ -27,7 +30,17 @@ export function LessonList({ lessons, done, next, groups }: { lessons: Lesson[];
             <span className="block text-title">{l.title}</span>
             <span className="mt-0.5 block text-small text-text-2">{taughtIdeas(l).map((c) => c.name).join(", ")}</span>
           </span>
-          {isDone && <span className="pt-2 text-label text-text-2">Done</span>}
+          {(isDone || showsLevel) && (
+            <span className="shrink-0 pt-2 text-label text-text-2">
+              {isDone && <span className={showsLevel ? "sr-only" : ""}>Done</span>}
+              {showsLevel && (
+                <>
+                  <span className="sr-only">{isDone ? ", " : ""}your level: </span>
+                  {level}
+                </>
+              )}
+            </span>
+          )}
         </RowLink>
       </li>
     );

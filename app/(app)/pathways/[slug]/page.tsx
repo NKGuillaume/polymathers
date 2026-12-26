@@ -9,6 +9,8 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { nextPathway } from "@/lib/next-pathway";
 import { partsOf } from "@/lib/parts";
+import { weakestLevel, type ConceptState } from "@/lib/pks/level";
+import { allRows } from "@/lib/supabase/all";
 import { serverClient } from "@/lib/supabase/server";
 import { enroll } from "./actions";
 
@@ -34,15 +36,22 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   if (enrolRes.error) throw new Error(`enrolment lookup failed: ${enrolRes.error.message}`);
   const lessons = lessonsRes.data as unknown as Lesson[];
   if (!lessons.length) notFound();
-  const { data: progress, error: perr } = await learn
-    .from("lesson_progress")
-    .select("lesson_id")
-    .eq("user_id", user.id)
-    .in("lesson_id", lessons.map((l) => l.id))
-    .not("completed_at", "is", null);
+  type State = ConceptState & { concepts: { slug: string } };
+  const [{ data: progress, error: perr }, states] = await Promise.all([
+    learn
+      .from("lesson_progress")
+      .select("lesson_id")
+      .eq("user_id", user.id)
+      .in("lesson_id", lessons.map((l) => l.id))
+      .not("completed_at", "is", null),
+    allRows<State>("mastery lookup", (from, to) =>
+      learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id).order("concept_id").range(from, to).overrideTypes<State[], { merge: false }>()),
+  ]);
   if (perr) throw new Error(`progress lookup failed: ${perr.message}`);
 
   const done = new Set(progress.map((p) => p.lesson_id as string));
+  const stateOf = new Map(states.map((s) => [s.concepts.slug, s]));
+  const levels = new Map(lessons.map((l) => [l.id, weakestLevel(l.lesson_concepts.flatMap((c) => (c.concepts ? [stateOf.get(c.concepts.slug)] : [])))]));
   const enrolled = !!enrolRes.data;
   const next = lessons.find((l) => !done.has(l.id));
   const subject = pathway.subjects as unknown as { slug: string; name: string } | null;
@@ -115,7 +124,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
             <Pending />
           </Link>
         </div>
-        <LessonList lessons={lessons} done={done} next={enrolled ? next : undefined} groups={partsOf(slug, lessons)} />
+        <LessonList lessons={lessons} done={done} levels={levels} next={enrolled ? next : undefined} groups={partsOf(slug, lessons)} />
         {pathway.sources && <SourceFooter source={pathway.sources as unknown as Source} className="mt-12 max-w-(--measure)" />}
       </div>
     </div>

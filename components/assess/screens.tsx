@@ -66,8 +66,9 @@ export function QuestionScreen({ a, turn, title, exitHref, doneHref }: { a: Asse
 export type ConceptRow = { id: string; name: string; definition: string | null; status: Status; href: string | null };
 
 const SAYS: Record<Status, string> = { secure: "Shown", gap: "Needs practice", unknown: "Not graded yet" };
+const NOT_ASKED = "Not checked yet";
 
-export function ResultRows({ rows }: { rows: ConceptRow[] }) {
+export function ResultRows({ rows, testOut }: { rows: ConceptRow[]; testOut?: boolean }) {
   return (
     <ul className="mt-8 border-t border-line">
       {rows.map((r, i) => (
@@ -79,7 +80,7 @@ export function ResultRows({ rows }: { rows: ConceptRow[] }) {
               </span>
               <span className="text-title">{r.name}</span>
             </span>
-            <span className="shrink-0 pt-0.5 text-small text-text-2">{SAYS[r.status]}</span>
+            <span className="shrink-0 pt-0.5 text-small text-text-2">{testOut && r.status === "unknown" ? NOT_ASKED : SAYS[r.status]}</span>
           </p>
           {r.status === "gap" && (
             <>
