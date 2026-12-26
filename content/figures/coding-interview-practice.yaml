@@ -104,3 +104,33 @@ repeated-question:
   columns:
   - {t: Slow, lines: [Take a board, Read all earlier boards again, Count the ones that fit, '499,500 looks']}
   - {t: Swapped, lines: [Take a board, Look up the remainder it needs, Store its own remainder, '1,000 looks'], mark: true}
+easier-version-first:
+  kind: flow
+  alt: 'From a hard task to an easier one and back. The largest square in a hall, then drop a demand: the longest run in one row. Then put it back: with two rows, a place counts if it is free in both. Then go on: with three rows and more, a place counts if it is free in all.'
+  caption: The first arrow makes the task easier. The other arrows put back what was dropped.
+  steps:
+  - {t: Largest square in a hall}
+  - {t: One row, n: Find the longest run, mark: true}
+  - {t: Two rows, n: Keep places free in both}
+  - {t: Three rows and more, n: Keep places free in all}
+  links: [drop a demand, put a row back, and the next]
+start-from-the-last-step:
+  kind: graph
+  alt: 'The number of ways to fill 10 dm with boards of 2 and 3 dm. 10 dm has 7 ways. If the last board is 2 dm long, 8 dm are left, with 4 ways. If it is 3 dm long, 7 dm are left, with 3 ways. In the same way, 8 dm splits into 6 dm with 2 ways and 5 dm with 2 ways, and 7 dm splits into 5 dm with 2 ways and 4 dm with 1 way.'
+  caption: Each arrow takes away one possible last board. The numbers below a box add up to the number in it.
+  height: 100
+  nodes:
+  - {id: a, x: 50, y: 9, t: '10 dm:|7 ways', mark: true}
+  - {id: b, x: 27, y: 50, t: '8 dm:|4 ways'}
+  - {id: c, x: 73, y: 50, t: '7 dm:|3 ways'}
+  - {id: d, x: 11, y: 91, t: '6 dm:|2 ways'}
+  - {id: e, x: 37, y: 91, t: '5 dm:|2 ways'}
+  - {id: f, x: 63, y: 91, t: '5 dm:|2 ways'}
+  - {id: g, x: 89, y: 91, t: '4 dm:|1 way'}
+  edges:
+  - {a: a, b: b, t: 2 dm}
+  - {a: a, b: c, t: 3 dm}
+  - {a: b, b: d, t: 2 dm}
+  - {a: b, b: e, t: 3 dm}
+  - {a: c, b: f, t: 2 dm}
+  - {a: c, b: g, t: 3 dm}

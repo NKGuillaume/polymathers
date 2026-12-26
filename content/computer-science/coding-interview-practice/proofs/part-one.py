@@ -1,4 +1,4 @@
-from itertools import combinations, groupby
+from itertools import combinations, groupby, product
 
 
 def scores(rng, least_different):
@@ -34,6 +34,19 @@ def some_boards(rng):
 
 
 BOARD_TESTS = [([3, 4, 10, 11, 7],), ([],), ([7],), ([3, 4],), ([3, 4, 7],), ([3, 10, 4],), ([7, 14, 21],), ([5, 9, 14, 7],), ([1, 2, 3],)]
+
+
+def run_free_in_both(front, back):
+    return max((end - start for start in range(len(front)) for end in range(start + 1, len(front) + 1) if all(front[start:end]) and all(back[start:end])), default=0)
+
+
+def two_equal_rows(rng):
+    seats = rng.randint(1, 8)
+    return tuple([rng.randint(0, 1) for _ in range(seats)] for _ in range(2))
+
+
+def shelves_of_2_and_5(length):
+    return sum(sum(boards) == length for many in range(length // 2 + 1) for boards in product((2, 5), repeat=many))
 
 
 PROOF = {
@@ -100,5 +113,21 @@ PROOF = {
         "random": some_boards,
         "says": [(([3, 4],), "0")],
         "claims": [(([3, 4, 7],), "0"), (([3, 10, 4],), "1")],
+    },
+    "easier-version-first-do-3": {
+        "call": "two_rows",
+        "brute": run_free_in_both,
+        "tests": [([1, 1, 0, 1, 1], [1, 1, 1, 1, 0]), ([1], [0]), ([1], [1]), ([0, 1, 1, 1], [1, 1, 1, 1]), ([1, 0, 1], [1, 1, 1]), ([1, 1, 1, 0], [1, 1, 1, 1]), ([0, 0], [1, 1])],
+        "random": two_equal_rows,
+        "says": [(([1, 1, 0, 1, 1], [1, 1, 1, 1, 0]), "2")],
+        "claims": [(([1, 1, 0, 1, 1], [1, 1, 1, 1, 0]), "5", 3), (([1, 1, 0, 1, 1], [1, 1, 1, 1, 0]), "0", 4)],
+    },
+    "start-from-the-last-step-do-3": {
+        "call": "ways",
+        "brute": shelves_of_2_and_5,
+        "tests": [(0,), (1,), (2,), (3,), (5,), (7,), (9,), (10,), (14,)],
+        "random": lambda rng: (rng.randint(0, 14),),
+        "says": [((7,), "2")],
+        "claims": [((7,), "0"), ((7,), "3"), ((7,), "4")],
     },
 }

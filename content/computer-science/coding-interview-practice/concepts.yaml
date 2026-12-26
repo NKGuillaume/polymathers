@@ -52,3 +52,16 @@
   prereqs:
   - slow-but-right
   - dictionaries
+- slug: easier-version-first
+  name: An easier version first
+  definition: The task with one demand dropped, so that you can solve it and build on it.
+  prereqs:
+  - telling-example
+  - slow-but-right
+- slug: start-from-the-last-step
+  name: Start from the last step
+  definition: Ask what the last step of a finished answer could have been. Each possibility leaves a smaller task
+    of the same kind.
+  prereqs:
+  - slow-but-right
+  - base-case
