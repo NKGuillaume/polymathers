@@ -1272,3 +1272,75 @@ limit-crossing-alerts:
     at:
     - 3.6
     - 295
+adaptive-recrawl:
+  kind: plot
+  alt: The waiting time of one page over five visits. It starts at 8 hours, falls to 4 and to 2 after two changes,
+    then rises to 4 and 8 when nothing changes.
+  caption: Two changes halve the wait twice. Two quiet visits double it again.
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 9
+  xlabel: visits
+  ylabel: wait in hours
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  yticks:
+  - 2
+  - 4
+  - 8
+  marks:
+  - line:
+    - - 0
+      - 8
+    - - 1
+      - 8
+    - - 1
+      - 4
+    - - 2
+      - 4
+    - - 2
+      - 2
+    - - 3
+      - 2
+    - - 3
+      - 4
+    - - 4
+      - 4
+    - - 4
+      - 8
+    - - 5
+      - 8
+  - text: new
+    at:
+    - 1.4
+    - 6
+  - text: new
+    at:
+    - 1.6
+    - 3
+  - text: same
+    at:
+    - 3.5
+    - 3
+  - text: same
+    at:
+    - 4.5
+    - 6
+conditional-fetches:
+  kind: bars
+  alt: Ten visits to a page of 500 KB. Always loading everything takes 5,000 KB. Loading only what is new takes
+    1,008 KB.
+  caption: Ten visits, two of them with news. The eight short answers together take only 8 KB.
+  unit: ' KB'
+  bars:
+  - t: Always everything
+    v: 5000
+  - t: Only if new
+    v: 1008
+    mark: true

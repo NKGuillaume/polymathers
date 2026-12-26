@@ -309,3 +309,20 @@
   related:
   - lost-updates
   - deduplication-keys
+- slug: adaptive-recrawl
+  name: Adaptive recrawl
+  definition: Each page has its own time until the next visit. The wait gets shorter when the page has changed,
+    and longer when it has not.
+  prereqs:
+  - crawl-frontier
+  related:
+  - spread-out-refreshes
+- slug: conditional-fetches
+  name: Conditional fetches
+  definition: The crawler sends along the label of its copy. If nothing has changed, the server answers with a few
+    bytes and not with the whole page.
+  prereqs:
+  - http-responses
+  - adaptive-recrawl
+  related:
+  - content-delivery-networks
