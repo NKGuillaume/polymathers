@@ -59,11 +59,15 @@ exercises:
     - Home
     - Illness
     - Illnesses
+    - Mental health
+    - Trouble at home
     - family
     - family life
     - home
     - illness
     - illnesses
+    - mental health
+    - trouble at home
   reference_answer: You choose what you tell. An illness is not a failure.
   difficulty: 1
 - key: owning-a-failure-apply-1
