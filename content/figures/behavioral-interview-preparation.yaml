@@ -206,3 +206,19 @@ repairing-a-conflict:
   columns:
   - {t: About the work, lines: [file or database?, more facts help, test it, then decide]}
   - {t: Between people, mark: true, lines: [Eli feels ignored, more facts do not help, talk alone, change one thing]}
+help-that-teaches:
+  kind: compare
+  alt: 'Two columns. Fixed it for Finn: one minute, Tara types, Finn watches, next time Finn calls Tara. Helped Finn fix it, highlighted: ten minutes, Tara asks, Finn finds it, next time Finn does it alone.'
+  caption: The same fault, two kinds of help. Look at the last line of each.
+  columns:
+  - {t: Fixed it for Finn, lines: [one minute, Tara types, Finn watches, 'next time: calls Tara']}
+  - {t: Helped Finn fix it, mark: true, lines: [ten minutes, Tara asks, Finn finds it, 'next time: does it alone']}
+explaining-to-a-beginner:
+  kind: flow
+  alt: 'Four steps from top to bottom. Ask: what do you need it for? Begin with the known, highlighted: customers order by phone. Add one new thing: an API is a phone line for programs. Check: how would you explain it to your customers?'
+  caption: Tara's second try. The way begins in the flower shop, and not with the technical word.
+  steps:
+  - {t: Ask, n: '"What do you need it for?"'}
+  - {t: Begin with the known, n: Customers order by phone., mark: true}
+  - {t: Add one new thing, n: An API is a phone line for programs.}
+  - {t: Check, n: '"How would you explain it to your customers?"'}

@@ -107,3 +107,14 @@
   definition: Talking alone about what happened, naming your own part in it, and agreeing on one thing to change.
   prereqs:
   - adapting-to-people
+- slug: help-that-teaches
+  name: Help that teaches
+  definition: Helping in such a way that the other person finds the answer, and can do it alone next time.
+  prereqs:
+  - adapting-to-people
+- slug: explaining-to-a-beginner
+  name: Explaining to a beginner
+  definition: Starting from something that the person already knows, and going from there to the new thing in words
+    that they use.
+  prereqs:
+  - adapting-to-people
