@@ -110,7 +110,7 @@ export function QuestionForm({
           }}
         />
       ) : shown.format === "choice" ? (
-        <fieldset aria-labelledby={`${id}-q`} aria-describedby={error ? `${id}-err` : undefined} className="mt-6 grid gap-2">
+        <fieldset aria-labelledby={`${id}-q`} aria-describedby={error ? `${id}-err` : undefined} className="mt-6 grid min-w-0 grid-cols-1 gap-2">
           {shown.options.map((o) => {
             const chosen = answer === o.key;
             const isRight = feedback?.correct === o.key;
@@ -135,7 +135,7 @@ export function QuestionForm({
                   className="sr-only"
                 />
                 <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] after:size-2.5 after:rounded-full ${chosen ? "border-text after:bg-text" : "border-field"}`} />
-                <span className="min-w-0 flex-1 overflow-x-auto [&_.reading>:last-child]:mb-0 [&_.reading]:text-ui">{o.label}</span>
+                <span className="min-w-0 flex-1 overflow-x-auto wrap-anywhere [&_.reading>:last-child]:mb-0 [&_.reading]:text-ui">{o.label}</span>
                 {mark && (
                   <span className={`flex shrink-0 items-center gap-1 text-label font-semibold ${isRight ? "text-good" : "text-wrong"}`}>
                     {isRight ? <CheckIcon size={16} aria-hidden="true" /> : <XIcon size={16} aria-hidden="true" />}
@@ -224,7 +224,7 @@ export function QuestionForm({
       )}
 
       <div aria-hidden="true" className="min-h-6 flex-1" />
-      <div data-bar className={BAR}>
+      <div data-bar className={`${BAR} flex-wrap`}>
         {feedback ? (
           <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
             {nextLabel(feedback)}
