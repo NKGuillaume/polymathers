@@ -118,5 +118,8 @@ def main(repo,subject,pathway):
     print(f'{sum(r["shown"] for r in done)} tasks shown as code, {sum(r["tried"] for r in done)} variants tried, {len(bad)} problems'); print(*bad,sep='\n'); return bool(bad)
 if __name__=='__main__':
     if sys.argv[1:2]==['--lesson']: sys.exit(check_lesson(pathlib.Path(sys.argv[2]),sys.argv[3]))
-    if len(sys.argv)!=4: sys.exit('usage: prove.py <repo> <subject> <pathway>')
-    sys.exit(main(*sys.argv[1:]))
+    if len(sys.argv) not in (2,4): sys.exit('usage: prove.py <repo> [<subject> <pathway>]')
+    repo,*chosen=sys.argv[1:]
+    pathways=[chosen] if chosen else sorted(proofs.parts[-3:-1] for proofs in pathlib.Path(repo).glob('content/*/*/proofs'))
+    if not pathways: sys.exit(f'no proofs folder in {repo}')
+    sys.exit(any([main(repo,*pathway) for pathway in pathways]))
