@@ -150,3 +150,15 @@
     orders.
   prereqs:
   - leadership-without-a-title
+- slug: telling-a-hard-problem
+  name: Telling a hard problem
+  definition: 'Showing the way to the solution: what you knew, what you guessed, how you tested it, and what you
+    found.'
+  prereqs:
+  - actions-with-i
+- slug: steady-under-pressure
+  name: Steady under pressure
+  definition: 'Doing a few clear things when time is short: decide what must work, do one thing at a time, and tell
+    others early.'
+  prereqs:
+  - telling-a-hard-problem

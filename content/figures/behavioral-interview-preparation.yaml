@@ -278,3 +278,26 @@ influence-without-authority:
   - {a: 1, b: 2, t: look at this}
   - {a: 1, b: 2, t: two weeks?}
   - {a: 2, b: 1, t: 'yes, we try it'}
+telling-a-hard-problem:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Ivo''s story. Knew: it began on Monday, when we changed how names are saved. Guessed: names with an accent fail. Tested, highlighted: José fails, Jose works. Found: one step could not read the accent.'
+  caption: Ivo's way to the cause. The test decides whether the guess holds.
+  steps:
+  - {t: Knew, n: 'It began on Monday, when we changed how names are saved.'}
+  - {t: Guessed, n: Names with an accent fail.}
+  - {t: Tested, n: 'José fails, Jose works.', mark: true}
+  - {t: Found, n: One step could not read the accent.}
+steady-under-pressure:
+  kind: table
+  alt: 'A table with the time and what Ivo does. 4:00, decide that the login must work. 4:10, test one guess, until five. 5:00, highlighted: tell the team, with a plan B. 6:30, see that it works and tell the team. Next week, test the login before each event.'
+  caption: Ivo's afternoon. At five, there is still time for a plan B.
+  head: [Time, What Ivo does]
+  rows:
+  - ['4:00', decide that the login must work]
+  - ['4:10', 'test one guess, until five']
+  - ['5:00', 'tell the team, with a plan B']
+  - ['6:30', 'see that it works, and tell the team']
+  - [next week, test the login before each event]
+  marks:
+  - [2, 0]
+  - [2, 1]
