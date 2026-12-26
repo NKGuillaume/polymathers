@@ -767,3 +767,67 @@ design-walkthrough:
   - {a: s, b: q, dashed: true}
   - {a: s, b: c, t: first}
   - {a: s, b: t, t: after|a miss}
+calls-from-user-actions:
+  kind: table
+  alt: 'Three actions of a library user and their calls. Look: a day goes in, free rooms come back. Book: room,
+    day and hour go in, a booking number comes back. Cancel: the booking number goes in, a confirmation comes back.'
+  caption: One row for each action. The number that comes back from "book" is all that "cancel" needs.
+  head:
+  - Action
+  - In
+  - Back
+  rows:
+  - - look
+    - day
+    - free rooms
+  - - book
+    - room, day, hour
+    - number 81
+  - - cancel
+    - number 81
+    - '"cancelled"'
+  marks:
+  - - 1
+    - 2
+  - - 2
+    - 1
+keys-from-reads:
+  kind: graph
+  alt: Two reads lead to two lists. The screen at the door reads the bookings sorted by room, day and hour. The
+    phone of Nia reads a second list, sorted by user, day and hour. A new booking is written into both.
+  caption: 'Each read has a list in its own order. The price: every new booking is written twice.'
+  height: 92
+  nodes:
+  - id: d
+    x: 22
+    y: 10
+    t: Door screen:|room 4, today
+  - id: p
+    x: 78
+    y: 10
+    t: Phone:|my bookings
+  - id: t
+    x: 22
+    y: 47
+    t: sorted by|room, day, hour
+    mark: true
+  - id: u
+    x: 78
+    y: 47
+    t: sorted by|user, day, hour
+    mark: true
+  - id: n
+    x: 50
+    y: 84
+    t: New booking
+  edges:
+  - a: d
+    b: t
+  - a: p
+    b: u
+  - a: n
+    b: t
+    dashed: true
+  - a: n
+    b: u
+    dashed: true

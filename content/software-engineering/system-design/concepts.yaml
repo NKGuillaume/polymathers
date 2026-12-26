@@ -174,3 +174,23 @@
   - caching
   - load-balancing
   - message-queues
+- slug: calls-from-user-actions
+  name: Calls from user actions
+  definition: Each action of a user becomes one API call. For each call, write down what goes in and what must come
+    back.
+  prereqs:
+  - system-requirements
+  - rpc-and-rest
+  related:
+  - api-contracts
+- slug: keys-from-reads
+  name: Keys chosen by the reads
+  definition: List how the data will be read. What each frequent read searches by becomes a key or an index of the
+    table.
+  prereqs:
+  - calls-from-user-actions
+  - primary-and-foreign-keys
+  - b-tree-indexes
+  related:
+  - sql-or-nosql
+  - multicolumn-index-order
