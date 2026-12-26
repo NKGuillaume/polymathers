@@ -3,11 +3,25 @@ c sort
 ? A friend has not replied for a day. Sort the thoughts.
 > Event: There has been no reply for a day | I sent a message yesterday
 > Judgment: They do not care about me | This is an insult
+~ This is an insult :: Nobody can see an insult in silence. It is a reading of it.
 = Events can be seen by anyone. The judgments were added.
+c choice
+? "The train is late, and my day is ruined." Which part is the event?
++ The train is late
+- My day is ruined :: The day is not over. "Ruined" is what was added.
+- Both parts :: Only one of them can be read from the clock at the station.
+= The delay can be checked. The ruin is a judgment.
+c number
+? You write down 5 thoughts after an argument. 3 of them are guesses about what the other person wanted. How many can be events?
+# 2 | 0 | thoughts
+% 5 - 3
+= A guess about what somebody wants is a judgment, so at most 5 - 3 = 2 are events.
 c blanks
 ? Complete the thought from Book 8, section 47.
 : "If thou art pained by any external thing, it is not {{this thing}} that disturbs thee, but thy own {{judgment}} about it. And it is in {{thy power}} to wipe out this judgment now."
 - neighbour | the hands of fate
+~ neighbour :: The quotation is about any external thing, not only about people.
+~ the hands of fate | 3 :: Marcus says the opposite: the judgment is ours to wipe out.
 = Two claims: judgments disturb us, and judgments are up to us.
 e2 fix
 ? Someone tries to describe an evening "without adding anything". Find the line with an added judgment and fix it.
@@ -43,6 +57,9 @@ c order
 : Ask what is still up to you
 : Choose the best action that is now possible
 : Do it, and accept how it turns out
+- Tell yourself that the train will come after all
+~ Tell yourself that the train will come after all :: This denies what has happened. The first step is to see it plainly.
+~ Choose the best action that is now possible | before | Ask what is still up to you :: You cannot choose before you know what is open to you.
 = The obstacle ends one plan, and is material for the next.
 c sort
 ? An obstacle can help us on the road. Whose reading is each of these?

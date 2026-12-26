@@ -1,0 +1,475 @@
+coding-round:
+  kind: sequence
+  alt: 'A coding round as messages between Mia and Sam. Mia gives the problem. Sam asks if the list can be empty, and Mia says yes, return 0. Sam proposes one walk that keeps the largest. Sam writes the code, runs it by hand, and says that it looks at each bus once.'
+  caption: Most of the round is talk. The code is one step of seven, and the plan was said before it.
+  who: [Mia, Sam]
+  steps:
+  - {a: 0, b: 1, t: Return the|longest delay}
+  - {a: 1, b: 0, t: Can the list|be empty?}
+  - {a: 0, b: 1, t: 'Yes: return 0'}
+  - {a: 1, b: 0, t: 'Plan: one walk,|keep the largest', mark: true}
+  - {at: 1, note: writes the code}
+  - {a: 1, b: 0, t: 'Test: 4, 4, 9, 9'}
+  - {a: 1, b: 0, t: 'Cost: one look|at each bus'}
+saying-your-decisions:
+  kind: compare
+  alt: 'The same three lines of code, told in two ways. On the left typing: now a for loop, best is zero, now an if. On the right decisions: one walk, because only the largest is needed; start at 0, because the list may be empty; replace it only for a larger delay, because ties change nothing.'
+  caption: The left side can be read on the screen. Only the right side tells Mia something new.
+  columns:
+  - t: Typing, told aloud
+    lines: [Now a for loop., Best is zero., Now an if.]
+  - t: Decisions, told aloud
+    mark: true
+    lines: ['One walk, because I only need the largest.', 'Start at 0, because the list may be empty.', 'Only a larger delay counts, because ties change nothing.']
+input-output-contract:
+  kind: table
+  alt: 'The task, return the second best score, as a contract. Input: a list of whole numbers, for example 70, 90, 80. Output: one score, here 80, highlighted. Promise: at least two scores, here there are three.'
+  caption: One sentence from Mia becomes three parts. The example shows that a score comes out, and not a place.
+  head: [Part, What Sam says, Example]
+  rows:
+  - [Input, a list of whole numbers, '70, 90, 80']
+  - [Output, the second best score, '80']
+  - [Promise, at least two scores, there are three]
+  marks:
+  - [1, 2]
+questions-that-change-code:
+  kind: graph
+  alt: 'The scores 90, 90, 70 and the question which is second best. If each score counts, the code is sorted scores, and the result is 90. If equal scores count once, the code sorts the set of scores, and the result is 70.'
+  caption: The arrows lead to two programs and two results, so the question is worth asking.
+  height: 100
+  nodes:
+  - {id: q, x: 50, y: 9, t: '90, 90, 70:|which is second best?', mark: true}
+  - {id: a, x: 23, y: 58, t: sorted(|scores)}
+  - {id: b, x: 77, y: 58, t: sorted(|set(scores))}
+  - {id: x, x: 23, y: 91, t: '90', shape: circle}
+  - {id: y, x: 77, y: 91, t: '70', shape: circle}
+  edges:
+  - {a: q, b: a, t: each score|counts}
+  - {a: q, b: b, t: equal scores|count once}
+  - {a: a, b: x}
+  - {a: b, b: y}
+limits-as-clues:
+  kind: bars
+  alt: 'Steps for 100,000 houses, drawn on a scale where each equal piece of length means ten times more. One walk takes 100,000 steps, sorting about 1.7 million, and comparing every pair about 5 billion.'
+  caption: 'Steps for 100,000 houses. The scale is logarithmic: each equal piece of length means ten times more. On a normal scale, the first two bars would be too short to see.'
+  top: 10
+  bars:
+  - {t: One walk, v: 5, s: '100,000'}
+  - {t: Sorting, v: 6.22, s: about 1.7 million}
+  - {t: Every pair, v: 9.7, s: about 5 billion, mark: true}
+promises-in-the-input:
+  kind: table
+  alt: 'What three promises let you leave out. Sorted: comparing all pairs. All different: a rule for equal values. Only digits from 0 to 9: a table that grows with the input. The first row is highlighted.'
+  caption: Read each promise as a job that you may leave out. If you cannot say which job, look again.
+  head: [Promise, What you leave out]
+  rows:
+  - [Sorted, comparing all pairs]
+  - [All different, a rule for equal values]
+  - [Only digits 0 to 9, a table that grows with the input]
+  marks:
+  - [0, 1]
+telling-example:
+  kind: compare
+  alt: 'Two examples for the longest run of equal letters. For aaab, the right answer is 3 and the code that counts the most common letter also says 3, so the mistake hides. For aabba, the right answer is 2 and the wrong code says 3, so the mistake shows. The second example is highlighted.'
+  caption: The wrong code counts the most common letter. Only the second word gives it away.
+  columns:
+  - {t: aaab, lines: ['Right answer: 3', 'Wrong code: 3', The mistake hides]}
+  - {t: aabba, lines: ['Right answer: 2', 'Wrong code: 3', The mistake shows], mark: true}
+edge-case-list:
+  kind: table
+  alt: 'Five edge cases for the longest run of equal letters. Empty: no letters, answer 0. One: b, answer 1. All equal: aaaa, answer 4. All different: abcd, answer 1. At the very end: abbb, answer 3, highlighted.'
+  caption: Five short words, worked out by hand. The last one catches code that never counts the last run.
+  head: [Case, Word, Answer]
+  rows:
+  - [Empty, no letters, '0']
+  - [One, b, '1']
+  - [All equal, aaaa, '4']
+  - [All different, abcd, '1']
+  - [At the very end, abbb, '3']
+  marks:
+  - [4, 1]
+slow-but-right:
+  kind: cells
+  alt: 'Each board is added to every earlier board, 10 sums in all. Board 4 with 3 makes 7. Board 10 makes 13 and 14. Board 11 makes 14, 15 and 21. Board 7 makes 10, 11, 17 and 18. The four multiples of 7 are highlighted: 7, 14, 14 and 21.'
+  caption: 'Each row adds one board to all boards before it: 3, 4, 10, 11. Ten sums, and four are multiples of 7.'
+  rows:
+  - {label: Board 4, cells: ['7'], index: ['+ 3'], marks: [0]}
+  - {label: Board 10, cells: ['13', '14'], index: ['+ 3', '+ 4'], marks: [1]}
+  - {label: Board 11, cells: ['14', '15', '21'], index: ['+ 3', '+ 4', '+ 10'], marks: [0, 2]}
+  - {label: Board 7, cells: ['10', '11', '17', '18'], index: ['+ 3', '+ 4', '+ 10', '+ 11']}
+repeated-question:
+  kind: compare
+  alt: 'Two versions for 1,000 boards. Slow version: take a board, read all earlier boards again, count the ones that fit, 499,500 looks in all. Swapped version, highlighted: take a board, look up the remainder it needs, then store its own remainder, 1,000 looks in all.'
+  caption: The search through all earlier boards becomes one look at a note.
+  columns:
+  - {t: Slow, lines: [Take a board, Read all earlier boards again, Count the ones that fit, '499,500 looks']}
+  - {t: Swapped, lines: [Take a board, Look up the remainder it needs, Store its own remainder, '1,000 looks'], mark: true}
+easier-version-first:
+  kind: flow
+  alt: 'From a hard task to an easier one and back. The largest square in a hall, then drop a demand: the longest run in one row. Then put it back: with two rows, a place counts if it is free in both. Then go on: with three rows and more, a place counts if it is free in all.'
+  caption: The first arrow makes the task easier. The other arrows put back what was dropped.
+  steps:
+  - {t: Largest square in a hall}
+  - {t: One row, n: Find the longest run, mark: true}
+  - {t: Two rows, n: Keep places free in both}
+  - {t: Three rows and more, n: Keep places free in all}
+  links: [drop a demand, put a row back, and the next]
+start-from-the-last-step:
+  kind: graph
+  alt: 'The number of ways to fill 10 dm with boards of 2 and 3 dm. 10 dm has 7 ways. If the last board is 2 dm long, 8 dm are left, with 4 ways. If it is 3 dm long, 7 dm are left, with 3 ways. In the same way, 8 dm splits into 6 dm with 2 ways and 5 dm with 2 ways, and 7 dm splits into 5 dm with 2 ways and 4 dm with 1 way.'
+  caption: Each arrow takes away one possible last board. The numbers below a box add up to the number in it.
+  height: 100
+  nodes:
+  - {id: a, x: 50, y: 9, t: '10 dm:|7 ways', mark: true}
+  - {id: b, x: 27, y: 50, t: '8 dm:|4 ways'}
+  - {id: c, x: 73, y: 50, t: '7 dm:|3 ways'}
+  - {id: d, x: 11, y: 91, t: '6 dm:|2 ways'}
+  - {id: e, x: 37, y: 91, t: '5 dm:|2 ways'}
+  - {id: f, x: 63, y: 91, t: '5 dm:|2 ways'}
+  - {id: g, x: 89, y: 91, t: '4 dm:|1 way'}
+  edges:
+  - {a: a, b: b, t: 2 dm}
+  - {a: a, b: c, t: 3 dm}
+  - {a: b, b: d, t: 2 dm}
+  - {a: b, b: e, t: 3 dm}
+  - {a: c, b: f, t: 2 dm}
+  - {a: c, b: g, t: 3 dm}
+two-input-sizes:
+  kind: compare
+  alt: 'Two ways to find guests without a meal, for 1,000 guests and 1,000 meals. One after the other: read the meals, 1,000 looks, then look up the guests, 1,000 looks. Add: 2,000. One inside the other: for each of 1,000 guests, read 1,000 meals. Multiply: 1,000,000.'
+  caption: The lists are the same. Only the second way reads the meals again for each guest.
+  columns:
+  - {t: One after the other, lines: ['Read the meals: 1,000', 'Look up the guests: 1,000', 'Add: 2,000'], mark: true}
+  - {t: One inside the other, lines: ['For each of 1,000 guests', 'read 1,000 meals', 'Multiply: 1,000,000']}
+dependent-loops:
+  kind: cells
+  alt: 'Six people, numbered 0 to 5, and one row for each. Person 0 shakes hands with 1, 2, 3, 4 and 5. Person 1 with 2, 3, 4 and 5. Person 2 with 3, 4 and 5. Person 3 with 4 and 5. Person 4 with 5. Person 5 has nobody left. The 15 handshakes form a triangle, highlighted in a grid of 36 cells.'
+  caption: One row for each round of the outer loop. The highlighted cells are the inner loop, 5 + 4 + 3 + 2 + 1 + 0 = 15 of 36.
+  rows:
+  - {label: i = 0, cells: ['0', '1', '2', '3', '4', '5'], marks: [1, 2, 3, 4, 5], ghosts: [0]}
+  - {label: i = 1, cells: ['0', '1', '2', '3', '4', '5'], marks: [2, 3, 4, 5], ghosts: [0, 1]}
+  - {label: i = 2, cells: ['0', '1', '2', '3', '4', '5'], marks: [3, 4, 5], ghosts: [0, 1, 2]}
+  - {label: i = 3, cells: ['0', '1', '2', '3', '4', '5'], marks: [4, 5], ghosts: [0, 1, 2, 3]}
+  - {label: i = 4, cells: ['0', '1', '2', '3', '4', '5'], marks: [5], ghosts: [0, 1, 2, 3, 4]}
+  - {label: i = 5, cells: ['0', '1', '2', '3', '4', '5'], ghosts: [0, 1, 2, 3, 4, 5]}
+call-tree-cost:
+  kind: graph
+  alt: 'A tree of calls for 2 days. The first call has 2 days left. Below it are 3 calls for sun, cloud and rain, S, C and R. Each of them has 3 calls below it: SS, SC, SR, CS, CC, CR, RS, RC and RR. The levels have 1, 3 and 9 calls, 13 in all.'
+  caption: 'Two days, three kinds of weather: 1 + 3 + 9 = 13 calls. The last level has most of them.'
+  height: 90
+  nodes:
+  - {id: a, x: 50, y: 8, t: start, mark: true}
+  - {id: s, x: 17, y: 44, t: S, shape: circle}
+  - {id: c, x: 50, y: 44, t: C, shape: circle}
+  - {id: r, x: 83, y: 44, t: R, shape: circle}
+  - {id: ss, x: 6, y: 82, t: SS, shape: text}
+  - {id: sc, x: 17, y: 82, t: SC, shape: text}
+  - {id: sr, x: 28, y: 82, t: SR, shape: text}
+  - {id: cs, x: 39, y: 82, t: CS, shape: text}
+  - {id: cc, x: 50, y: 82, t: CC, shape: text}
+  - {id: cr, x: 61, y: 82, t: CR, shape: text}
+  - {id: rs, x: 72, y: 82, t: RS, shape: text}
+  - {id: rc, x: 83, y: 82, t: RC, shape: text}
+  - {id: rr, x: 94, y: 82, t: RR, shape: text}
+  edges:
+  - {a: a, b: s}
+  - {a: a, b: c}
+  - {a: a, b: r}
+  - {a: s, b: ss}
+  - {a: s, b: sc}
+  - {a: s, b: sr}
+  - {a: c, b: cs}
+  - {a: c, b: cc}
+  - {a: c, b: cr}
+  - {a: r, b: rs}
+  - {a: r, b: rc}
+  - {a: r, b: rr}
+extra-memory:
+  kind: bars
+  alt: 'Extra memory at the deepest point when 500 prices are added up, on a scale where each equal piece of length means ten times more. Handing over a slice keeps 124,750 copied prices. Handing over a start number keeps 501 open calls. A loop keeps 2 numbers.'
+  caption: 'What is kept at the deepest point, for 500 prices. The scale is logarithmic: each equal piece of length means ten times more.'
+  top: 6
+  bars:
+  - {t: Slice, v: 5.1, s: '124,750 copied prices', mark: true}
+  - {t: Start number, v: 2.7, s: 501 open calls}
+  - {t: Loop, v: 0.3, s: 2 numbers}
+cost-floor:
+  kind: layers
+  alt: 'Three layers for finding the largest of 1,000 numbers. At the top a slow solution: compare all pairs, 499,500 steps. Below it a good solution: one walk, 1,000 looks. At the bottom, highlighted, the floor: every number must be read, 1,000 looks. The good solution stands directly on the floor.'
+  caption: Better code moves down, but never through the floor. One walk already stands on it.
+  layers:
+  - {t: Compare all pairs, n: '499,500 steps'}
+  - {t: One walk, n: '1,000 looks'}
+  - {t: 'The floor: read every number', n: '1,000 looks', mark: true}
+choosing-between-right-answers:
+  kind: plot
+  alt: 'Cost of two plans for a million names, against the number of searches from 0 to 40. Scanning each time starts at 0 and rises by 1 million looks for each search. Sorting first, highlighted, starts at 20 million and stays almost flat. The lines cross at about 20 searches.'
+  caption: 'Millions of steps for 0 to 40 searches. Left of the crossing, scan. Right of it, sort first.'
+  x: [0, 40]
+  y: [0, 40]
+  xlabel: searches
+  ylabel: million steps
+  xticks: [0, 10, 20, 30, 40]
+  yticks: [0, 20, 40]
+  marks:
+  - {line: [[0, 0], [40, 40]], t: scan each time, at: [27, 36]}
+  - {line: [[0, 20], [40, 20]], t: sort first, at: [34, 16], mark: true}
+  - {dots: [[20, 20]]}
+outline-with-helpers:
+  kind: compare
+  alt: 'The report on late trains in two stages. First the outline, highlighted, with four names: read_trains, keep_late, longest_first and names_of. Later the bodies: split each line, keep more than 5 minutes, sort by delay, take the names.'
+  caption: The left side is written first, and it already shows the whole plan. Each line on the right fills in one name.
+  columns:
+  - {t: 'First: names', lines: [read_trains, keep_late, longest_first, names_of], mark: true}
+  - {t: 'Later: bodies', lines: [Split each line, Keep more than 5 minutes, Sort by delay, Take the names]}
+slips-without-an-editor:
+  kind: table
+  alt: 'Three kinds of slips and how to spot them on paper. No return: follow each way out. Wrong name: compare the spelling with the line that made it. One round too many: work out the last value of i.'
+  caption: One reading for each row. Look for only one thing at a time.
+  head: [Slip, How to spot it]
+  rows:
+  - [No return, follow each way out]
+  - [Wrong name, compare it with the line that made it]
+  - [One round too many, work out the last value of i]
+tracing-what-is-written:
+  kind: table
+  alt: 'A trace of Sam''s code for the scores 5, 8 and 6, one row for each round. After 5, first is 5 and second is 5, highlighted, although second should still be 0. After 8, first is 8 and second is 8. After 6, nothing changes: 8 and 8.'
+  caption: After the first score, second should still be 0. The table shows a 5, and that is what the code really does.
+  head: [Score, first, second]
+  rows:
+  - ['5', '5', '5']
+  - ['8', '8', '8']
+  - ['6', '8', '8']
+  marks:
+  - [0, 2]
+reaching-every-line:
+  kind: graph
+  alt: 'The ways through the parcel code. First question: more than 0 kg? No leads to no price, reached by 0 kg. Yes leads to the question: up to 5 kg? Yes leads to 4 euros, reached by 3 kg. No leads to the higher price, reached by 8 kg. Both go on to the question: member? Yes takes off 1 euro, reached by 3 kg. No takes off nothing, reached by 8 kg.'
+  caption: Three inputs, and every box is reached. 3 kg goes down the left side with a card, and 8 kg down the right side without one.
+  height: 128
+  nodes:
+  - {id: a, x: 36, y: 8, t: 'more than 0 kg?'}
+  - {id: n, x: 84, y: 8, t: 'no price|0 kg', mark: true}
+  - {id: b, x: 36, y: 38, t: 'up to 5 kg?'}
+  - {id: c, x: 20, y: 66, t: '4 euros|3 kg', mark: true}
+  - {id: d, x: 72, y: 66, t: 'more|8 kg', mark: true}
+  - {id: m, x: 46, y: 92, t: 'member?'}
+  - {id: y, x: 20, y: 119, t: '1 euro less|3 kg', mark: true}
+  - {id: z, x: 72, y: 119, t: 'full price|8 kg', mark: true}
+  edges:
+  - {a: a, b: n, t: 'no'}
+  - {a: a, b: b, t: 'yes'}
+  - {a: b, b: c, t: 'yes'}
+  - {a: b, b: d, t: 'no'}
+  - {a: c, b: m}
+  - {a: d, b: m}
+  - {a: m, b: y, t: 'yes'}
+  - {a: m, b: z, t: 'no'}
+first-wrong-row:
+  kind: table
+  alt: 'What run should be and what it is, for the days S, S, R and S. After the first S: 1 and 1. After the second S: 2 and 2. After R: it should be 0 but it is 2, highlighted, the first wrong row. After the last S: it should be 1 but it is 3.'
+  caption: Two rows are wrong. The mistake happened in the upper one, and the last row only carries it on.
+  head: [Day, run should be, run is]
+  rows:
+  - [S, '1', '1']
+  - [S, '2', '2']
+  - [R, '0', '2']
+  - [S, '1', '3']
+  marks:
+  - [2, 2]
+smallest-repair:
+  kind: compare
+  alt: 'Two repairs for code that finds the longest run of sunny days. Hides one case: take 1 off if there was rain. SSRS gives 2, right. RSS gives 1, wrong. Mends the cause, highlighted: set run to 0 when it rains. SSRS gives 2, right. RSS gives 2, right.'
+  caption: Both repairs are right for the input that failed. The second input shows the difference.
+  columns:
+  - {t: Hides one case, lines: [Take 1 off if there was rain, 'SSRS: 2, right', 'RSS: 1, wrong']}
+  - {t: Mends the cause, lines: [Set run to 0 when it rains, 'SSRS: 2, right', 'RSS: 2, right'], mark: true}
+cost-with-a-reason:
+  kind: compare
+  alt: 'Two ways to state a cost. Claim: it is O(n), and trust me. A claim with a reason, highlighted: count the moves, each guest joins once, each guest leaves at most once, at most 2n moves, so O(n).'
+  caption: Both columns name the same cost. Only the right one can be checked, line by line.
+  columns:
+  - {t: A claim, lines: [It is O(n)., Trust me.]}
+  - {t: With a reason, lines: [I count the moves., Each guest joins once., Each guest leaves at most once., 'At most 2n moves, so O(n).'], mark: true}
+which-case-you-mean:
+  kind: table
+  alt: 'Two operations in three cases. A dictionary lookup takes 1 step usually, n steps at worst, and n of them take up to n squared steps, highlighted. An append to a list takes 1 step usually, n steps at worst, but n of them take only about n steps, highlighted.'
+  caption: Steps for a dictionary lookup and a list append. The first two rows look the same. In the last one, only the append is still cheap.
+  head: ['', Lookup, Append]
+  rows:
+  - [Usually, '1', '1']
+  - [One at worst, n, n]
+  - ['n of them, at worst', n squared, about n]
+  marks:
+  - [2, 1]
+  - [2, 2]
+when-to-change-course:
+  kind: flow
+  alt: 'Four steps. Choose a sign: for example five minutes without anything new. Follow the idea. When the sign comes, save the slow answer, highlighted: say it, write it, test it. Then look on with the time that is left. A loop leads back to the first step for the next idea.'
+  caption: The sign is chosen before the idea is tried. The slow answer is saved before the next idea begins.
+  steps:
+  - {t: Choose a sign, n: '5 minutes, nothing new'}
+  - {t: Follow the idea}
+  - {t: Save the slow answer, n: 'say, write, test', mark: true}
+  - {t: Look on, n: in the time that is left}
+  links: ['', the sign comes, '']
+  loop: next idea
+using-a-hint:
+  kind: compare
+  alt: 'The hint is: what if they stood in order? Heard as blame: my code is bad, I defend my plan, nothing changes. Used, highlighted: it points at the reading, I try it with five heights, the taller ones stand together, I go on myself.'
+  caption: 'Mia asks: "What if they stood in order?" It is the same hint on both sides.'
+  columns:
+  - {t: Heard as blame, lines: [My code is bad., I defend my plan., Nothing changes.]}
+  - {t: Used, lines: [It points at the reading., I try five heights., The taller ones stand together., I go on myself.], mark: true}
+grid-line-keys:
+  kind: cells
+  alt: 'Five rows and nine columns, counted from 0. Each square shows row minus column. Row 0 goes from 0 down to -8, row 1 from 1 to -7, row 2 from 2 to -6, row 3 from 3 to -5 and row 4 from 4 to -4. The squares (0, 3), (1, 4), (2, 5), (3, 6) and (4, 7) all show -3 and are highlighted. They form a falling line.'
+  caption: Each square shows row minus column. All squares with -3 lie on one falling line, and -3 comes nowhere else.
+  rows:
+  - {label: Row 0, cells: ['0', '-1', '-2', '-3', '-4', '-5', '-6', '-7', '-8'], marks: [3], index: true}
+  - {label: Row 1, cells: ['1', '0', '-1', '-2', '-3', '-4', '-5', '-6', '-7'], marks: [4]}
+  - {label: Row 2, cells: ['2', '1', '0', '-1', '-2', '-3', '-4', '-5', '-6'], marks: [5]}
+  - {label: Row 3, cells: ['3', '2', '1', '0', '-1', '-2', '-3', '-4', '-5'], marks: [6]}
+  - {label: Row 4, cells: ['4', '3', '2', '1', '0', '-1', '-2', '-3', '-4'], marks: [7]}
+shrinking-borders:
+  kind: explore
+  alt: 'A walk round a grid of 3 rows and 4 columns with the numbers 1 to 12. Side by side it reads 1 2 3 4, then 8 12, then 11 10 9, then 5, and at last 6 7. After each side, the border of this side moves in.'
+  caption: Go from side to side. What has been read lies outside the borders.
+  control: Side
+  frames:
+  - t: Top
+    figure:
+      kind: cells
+      alt: 'The top row 1 2 3 4 is read and highlighted. The other rows are unread. The top border moves down to row 1.'
+      caption: 'Read 1, 2, 3, 4. Then top moves from 0 to 1.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], marks: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8']}
+      - {label: Row 2, cells: ['9', '10', '11', '12']}
+  - t: Right
+    figure:
+      kind: cells
+      alt: 'The rest of the right column, 8 and 12, is read and highlighted. The top row is faded. The right border moves to column 2.'
+      caption: 'Read 8, 12. Then right moves from 3 to 2.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], marks: [3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], marks: [3]}
+  - t: Bottom
+    figure:
+      kind: cells
+      alt: 'The rest of the bottom row, 11, 10 and 9, is read from right to left and highlighted. The bottom border moves up to row 1.'
+      caption: 'Read 11, 10, 9. Then bottom moves from 2 to 1.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], ghosts: [3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], marks: [0, 1, 2], ghosts: [3]}
+  - t: Left
+    figure:
+      kind: cells
+      alt: 'The rest of the left column is only the 5. It is read and highlighted. The left border moves to column 1. Now 6 and 7 are left.'
+      caption: 'Read 5. Then left moves from 0 to 1. Only 6 and 7 are unread.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], marks: [0], ghosts: [3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], ghosts: [0, 1, 2, 3]}
+  - t: Top again
+    figure:
+      kind: cells
+      alt: 'The last unread row holds 6 and 7. The top side reads both, highlighted. The top border moves to row 2, below the bottom border at row 1, so nothing is left.'
+      caption: 'Read 6, 7. Then top is 2 and bottom is 1: no row is left.'
+      rows:
+      - {label: Row 0, cells: ['1', '2', '3', '4'], ghosts: [0, 1, 2, 3]}
+      - {label: Row 1, cells: ['5', '6', '7', '8'], marks: [1, 2], ghosts: [0, 3]}
+      - {label: Row 2, cells: ['9', '10', '11', '12'], ghosts: [0, 1, 2, 3]}
+rectangle-sums:
+- kind: cells
+  alt: 'The tickets sold in a hall with 3 rows and 3 columns. Row 0 has 2, 1 and 3. Row 1 has 4, 5 and 1. Row 2 has 1, 2 and 5. The block of rows 1 and 2 and columns 1 and 2, with 5, 1, 2 and 5, is highlighted.'
+  caption: 'Tickets sold. How many are in the highlighted block?'
+  rows:
+  - {label: Row 0, cells: ['2', '1', '3']}
+  - {label: Row 1, cells: ['4', '5', '1'], marks: [1, 2]}
+  - {label: Row 2, cells: ['1', '2', '5'], marks: [1, 2]}
+- kind: cells
+  alt: 'The stored totals, with 0 to 3 rows and 0 to 3 columns. No rows: 0, 0, 0, 0. First row: 0, 2, 3, 6. First 2 rows: 0, 6, 12, 16. First 3 rows: 0, 7, 15, 24. Highlighted are 2, 6, 7 and 24, the four corners. 24 - 6 - 7 + 2 = 13.'
+  caption: 'Stored totals. Below each column stands how many columns it counts. The block is 24 - 6 - 7 + 2 = 13.'
+  rows:
+  - {label: No rows, cells: ['0', '0', '0', '0']}
+  - {label: First row, cells: ['0', '2', '3', '6'], marks: [1, 3]}
+  - {label: First 2 rows, cells: ['0', '6', '12', '16']}
+  - {label: First 3 rows, cells: ['0', '7', '15', '24'], marks: [1, 3], index: true}
+range-updates:
+  kind: cells
+  alt: 'Places 0 to 6. Pipe A has the mark +5 at place 1 and -5 at place 4. Pipe B has +2 at place 2 and -2 at place 6. The running total is 0, 5, 7, 7, 2, 2 and then 0. The first six are the litres for the beds 0 to 5, highlighted.'
+  caption: 'Two marks for each pipe, then one walk. Each total is the one before it plus the marks above it. Place 6 lies behind the last bed.'
+  rows:
+  - {label: Pipe A, cells: ['', '+5', '', '', '-5', '', '']}
+  - {label: Pipe B, cells: ['', '', '+2', '', '', '', '-2']}
+  - {label: Running total, cells: ['0', '5', '7', '7', '2', '2', '0'], marks: [0, 1, 2, 3, 4, 5], ghosts: [6], index: true}
+reading-by-state:
+- kind: flow
+  alt: 'Three steps. Read one sign. Is it a digit or a letter? Then change the state, highlighted: a digit makes the number longer, a letter uses the number up and sets it back to 0. A loop leads back to the first step for the next sign.'
+  caption: The loop never looks back at old signs. All it knows about them is in the state.
+  steps:
+  - {t: Read one sign}
+  - {t: Digit or letter?}
+  - {t: Change the state, n: 'a digit goes into the number, a letter uses it up', mark: true}
+  loop: next sign
+- kind: table
+  alt: 'The state while the text 3h20m is read. After 3: number 3, total 0. After h: number 0, total 180. After 2: number 2, total 180. After 0: number 20, total 180. After m: number 0, total 200. The rows for h and m are highlighted in the number column, where the number is set back to 0.'
+  caption: Reading 3h20m. After each letter, the number is set back to 0.
+  head: [Sign, Number so far, Total]
+  rows:
+  - ['3', '3', '0']
+  - [h, '0', '180']
+  - ['2', '2', '180']
+  - ['0', '20', '180']
+  - [m, '0', '200']
+  marks:
+  - [1, 1]
+  - [4, 1]
+collect-then-join:
+  kind: bars
+  alt: 'Copied signs for a text of only 100 signs. Adding each sign with plus copies 4,950 old signs. Collecting and joining once copies 100 signs, highlighted. The second bar is about 50 times shorter.'
+  caption: Copied signs for a text of only 100 signs, if each plus makes a new copy. For longer texts, the difference grows.
+  bars:
+  - {t: 'Plus, each time', v: 4950, s: '4,950 signs'}
+  - {t: 'Join, once', v: 100, s: 100 signs, mark: true}
+swap-it-home:
+  kind: cells
+  alt: 'Four hooks. At the start they hold the tickets 3, 1, 4, 2. After swap 1: 4, 1, 3, 2, and 3 is home, highlighted. After swap 2: 2, 1, 3, 4, and 3 and 4 are home. After swap 3: 1, 2, 3, 4, and all four are home.'
+  caption: 'Highlighted tickets are home. Each swap takes the ticket from the first hook to its own hook.'
+  rows:
+  - {label: Start, cells: ['3', '1', '4', '2']}
+  - {label: After swap 1, cells: ['4', '1', '3', '2'], marks: [2]}
+  - {label: After swap 2, cells: ['2', '1', '3', '4'], marks: [2, 3]}
+  - {label: After swap 3, cells: ['1', '2', '3', '4'], marks: [0, 1, 2, 3], index: ['hook 1', 'hook 2', 'hook 3', 'hook 4']}
+sign-as-a-mark:
+  kind: cells
+  alt: 'The list 2, 3, 1, 3. When 2 comes, the second value turns into -3. When 3 comes, the third value turns into -1. When 1 comes, the first value turns into -2. When 3 comes again, the third value is already -1, highlighted, so 3 comes twice.'
+  caption: 'The highlighted value belongs to the number that has just come. In the last row, it already has a minus: 3 comes twice.'
+  rows:
+  - {label: Start, cells: ['2', '3', '1', '3']}
+  - {label: 2 comes, cells: ['2', '-3', '1', '3'], marks: [1]}
+  - {label: 3 comes, cells: ['2', '-3', '-1', '3'], marks: [2]}
+  - {label: 1 comes, cells: ['-2', '-3', '-1', '3'], marks: [0]}
+  - {label: 3 comes again, cells: ['-2', '-3', '-1', '3'], marks: [2], index: ['for 1', 'for 2', 'for 3', 'for 4']}
+naming-the-pattern:
+  kind: flow
+  alt: 'Five steps of the route. Say it back: count stretches with average 60. Shrink it: a short list, counted by hand. Slow: try every stretch. Swap, highlighted: take 60 away, then use running totals and a dictionary. Show: trace it by hand and say what it costs.'
+  caption: The route of lessons 1 to 14, with this task in it. The name of the pattern belongs to the swap.
+  steps:
+  - {t: Say it back, n: count stretches with average 60}
+  - {t: Shrink it, n: 'a short list, counted by hand'}
+  - {t: Slow, n: try every stretch}
+  - {t: Swap, n: 'take 60 away, then running totals and a dictionary', mark: true}
+  - {t: Show, n: 'trace it, and say what it costs'}
+saying-the-invariant:
+  kind: cells
+  alt: 'Five houses. Their levels are 62, 58, 60, 57 and 63. Minus 60, they are 2, -2, 0, -3 and 3. The running totals after each house are 2, 0, 0, -3 and 0. Good stretches found so far: 0, 1, 3, 3 and 6. The totals that are 0 are highlighted.'
+  caption: 'Before the first house, the total is 0. Each time the 0 comes again, all its earlier visits count: 1, then 2, then 3 more.'
+  rows:
+  - {label: Level, cells: ['62', '58', '60', '57', '63']}
+  - {label: Minus 60, cells: ['2', '-2', '0', '-3', '3']}
+  - {label: Running total, cells: ['2', '0', '0', '-3', '0'], marks: [1, 2, 4]}
+  - {label: Good stretches so far, cells: ['0', '1', '3', '3', '6']}

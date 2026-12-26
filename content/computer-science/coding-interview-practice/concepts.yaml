@@ -1,0 +1,232 @@
+- slug: coding-round
+  name: A coding round
+  definition: A talk in which you solve one small programming problem together with another person, who watches
+    how you get there.
+  prereqs: []
+- slug: saying-your-decisions
+  name: Saying your decisions
+  definition: Naming what you chose and why, and leaving out what the other person can already see.
+  prereqs:
+  - coding-round
+- slug: input-output-contract
+  name: What goes in, what comes out
+  definition: The contract of a function says what goes in, what comes out, and what is promised about the input.
+  prereqs:
+  - coding-round
+- slug: questions-that-change-code
+  name: Questions that change the code
+  definition: A question is worth asking if two possible answers lead to two different programs.
+  prereqs:
+  - input-output-contract
+- slug: limits-as-clues
+  name: Limits as clues
+  definition: The largest input that a task allows hints at how many steps your plan may take.
+  prereqs:
+  - input-output-contract
+  - big-o
+- slug: promises-in-the-input
+  name: Promises you can use
+  definition: A fact that always holds for the input can save your code a job, if you use it.
+  prereqs:
+  - input-output-contract
+- slug: telling-example
+  name: Telling examples
+  definition: A small input on which a likely mistake gives a different answer from the right one.
+  prereqs:
+  - input-output-contract
+- slug: edge-case-list
+  name: A list of edge cases
+  definition: A short list of inputs at the limit of what the contract allows, tried on every task.
+  prereqs:
+  - telling-example
+- slug: slow-but-right
+  name: Slow but right
+  definition: A first answer that tries everything the task allows, so that you can trust it and compare a faster
+    one with it.
+  prereqs:
+  - limits-as-clues
+  - telling-example
+- slug: repeated-question
+  name: The repeated question
+  definition: A question that slow code answers from scratch again and again. Store its answer, and look it up.
+  prereqs:
+  - slow-but-right
+  - dictionaries
+- slug: easier-version-first
+  name: An easier version first
+  definition: The task with one demand dropped, so that you can solve it and build on it.
+  prereqs:
+  - telling-example
+  - slow-but-right
+- slug: start-from-the-last-step
+  name: Start from the last step
+  definition: Ask what the last step of a finished answer could have been. Each possibility leaves a smaller task
+    of the same kind.
+  prereqs:
+  - slow-but-right
+  - base-case
+- slug: two-input-sizes
+  name: Two inputs, two letters
+  definition: Each input that can grow by itself gets its own letter in the cost. Loops in a row add, loops inside
+    each other multiply.
+  prereqs:
+  - limits-as-clues
+- slug: dependent-loops
+  name: Loops that shrink
+  definition: If the rounds of an inner loop depend on the outer one, count them for each outer step and add them
+    up.
+  prereqs:
+  - two-input-sizes
+- slug: call-tree-cost
+  name: Counting calls as a tree
+  definition: Draw each call with the calls that it makes below it. Count the calls on every level, and add the
+    levels up.
+  prereqs:
+  - dependent-loops
+  - base-case
+- slug: extra-memory
+  name: Memory you add yourself
+  definition: 'What your code needs on top of the input: lists and sets that it builds, copies, and calls that wait.'
+  prereqs:
+  - two-input-sizes
+  - call-stack
+- slug: cost-floor
+  name: A floor under every solution
+  definition: A number of steps that no solution of the task can go below. If your code meets it, only small savings
+    are left.
+  prereqs:
+  - two-input-sizes
+- slug: choosing-between-right-answers
+  name: Two right answers
+  definition: If several solutions are right, name the fact that decides between them, and where the choice flips.
+  prereqs:
+  - cost-floor
+  - binary-search
+- slug: outline-with-helpers
+  name: Names first, bodies later
+  definition: Write the whole solution as calls to helpers with clear names, and fill in the helpers afterwards.
+  prereqs:
+  - input-output-contract
+  - functions
+- slug: slips-without-an-editor
+  name: Slips an editor would catch
+  definition: Small mistakes of the hand, such as a missing return or a misspelt name. On paper, read your code
+    once for each kind.
+  prereqs:
+  - outline-with-helpers
+  - loops
+- slug: tracing-what-is-written
+  name: Trace what is written
+  definition: 'Play the computer: do what each line says, not what you meant, and write down every value that changes.'
+  prereqs:
+  - slips-without-an-editor
+  - loops
+- slug: reaching-every-line
+  name: Inputs that reach every line
+  definition: A few small inputs that together run every line, and give each condition one yes and one no.
+  prereqs:
+  - tracing-what-is-written
+  - edge-case-list
+  - conditionals
+- slug: first-wrong-row
+  name: The first wrong row
+  definition: The earliest row of a trace in which a value is not what it should be. The mistake happens in that
+    round.
+  prereqs:
+  - tracing-what-is-written
+- slug: smallest-repair
+  name: The smallest repair
+  definition: A small change of the cause that is right for every input, and not only for the one that failed.
+  prereqs:
+  - first-wrong-row
+- slug: cost-with-a-reason
+  name: A cost with its reason
+  definition: Say what you count, how often it happens at most, and why. The Big O comes last.
+  prereqs:
+  - two-input-sizes
+  - saying-your-decisions
+- slug: which-case-you-mean
+  name: Which case do you mean?
+  definition: Say whether a cost holds on average, at worst, or spread over many steps.
+  prereqs:
+  - cost-with-a-reason
+  - hash-tables
+- slug: when-to-change-course
+  name: When to change course
+  definition: Before you follow an idea, decide which sign will make you stop. Then save the slow answer first.
+  prereqs:
+  - slow-but-right
+  - easier-version-first
+- slug: using-a-hint
+  name: What a hint tells you
+  definition: A hint points at one part of your solution. Say which part, try it on a small example, and go on yourself.
+  prereqs:
+  - saying-your-decisions
+  - repeated-question
+- slug: grid-line-keys
+  name: Lines and boxes as keys
+  definition: A value, worked out from row and column, that is equal for exactly the squares on one line or in one
+    box.
+  prereqs:
+  - telling-example
+  - group-by-key
+- slug: shrinking-borders
+  name: Four shrinking borders
+  definition: Four numbers say which rows and columns are still unread. After each side, one border moves in.
+  prereqs:
+  - edge-case-list
+  - grid-line-keys
+- slug: rectangle-sums
+  name: The sum of any rectangle
+  definition: Store the sum of every block that begins at the top left corner. Four of these totals then give the
+    sum of any block.
+  prereqs:
+  - grid-line-keys
+  - prefix-sum-difference
+- slug: range-updates
+  name: Mark both ends of a change
+  definition: Write a change at its first place, and take it back right after its last place. One walk with a running
+    total then gives all values.
+  prereqs:
+  - rectangle-sums
+  - prefix-accumulation
+- slug: reading-by-state
+  name: Reading with a state
+  definition: Read a text one sign at a time, and keep a small note, the state, with all you need to know about
+    the signs so far.
+  prereqs:
+  - tracing-what-is-written
+  - extra-memory
+- slug: collect-then-join
+  name: Collect, then join
+  definition: Build a long text by collecting its pieces in a list, and join them once at the end.
+  prereqs:
+  - extra-memory
+  - dependent-loops
+- slug: swap-it-home
+  name: Swap it home
+  definition: If the numbers in a list are also the names of its places, swap each number to its own place, until
+    none is left to move.
+  prereqs:
+  - promises-in-the-input
+  - tracing-what-is-written
+- slug: sign-as-a-mark
+  name: A mark without extra memory
+  definition: If each number names a place of the list, a minus sign at this place can mean "this number has come".
+  prereqs:
+  - swap-it-home
+  - extra-memory
+- slug: naming-the-pattern
+  name: Name the pattern
+  definition: Collect the signs in the question, name a pattern that fits all of them, and test it on a small example.
+  prereqs:
+  - using-a-hint
+  - prefix-sum-counting
+  - when-windows-fail
+- slug: saying-the-invariant
+  name: Say what stays true
+  definition: One sentence about your variables that is true before the loop and after every round. At the end,
+    it gives the answer.
+  prereqs:
+  - tracing-what-is-written
+  - cost-with-a-reason
