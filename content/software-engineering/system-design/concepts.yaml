@@ -326,3 +326,22 @@
   - adaptive-recrawl
   related:
   - content-delivery-networks
+- slug: copies-along-the-ring
+  name: Copies along the ring
+  definition: Each value is saved on the next few different servers along the ring, and these servers stand in different
+    buildings.
+  prereqs:
+  - consistent-hashing
+  - quorum-reads-and-writes
+  related:
+  - partitioning
+  - replication-lag
+- slug: hinted-handoff
+  name: Hinted handoff
+  definition: If a server is down, another one takes the write for it, with a note saying whom it is for, and hands
+    it over later.
+  prereqs:
+  - copies-along-the-ring
+  related:
+  - choosing-timeouts
+  - fallback-answers

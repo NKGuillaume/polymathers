@@ -1344,3 +1344,72 @@ conditional-fetches:
   - t: Only if new
     v: 1008
     mark: true
+copies-along-the-ring:
+  kind: graph
+  alt: 'A ring of five servers: A at 10, B at 30, C at 50, D at 70, E at 90. A key at 35 lies between B and C. Its
+    copies are on C, D and E.'
+  caption: The key falls on 35. The next three servers along the ring get a copy.
+  height: 100
+  nodes:
+  - id: a
+    x: 72
+    y: 14
+    t: A|10
+  - id: b
+    x: 86
+    y: 52
+    t: B|30
+  - id: c
+    x: 50
+    y: 86
+    t: C|50
+    mark: true
+  - id: d
+    x: 14
+    y: 52
+    t: D|70
+    mark: true
+  - id: e
+    x: 28
+    y: 14
+    t: E|90
+    mark: true
+  edges:
+  - a: a
+    b: b
+  - a: b
+    b: c
+    t: key 35
+  - a: c
+    b: d
+  - a: d
+    b: e
+  - a: e
+    b: a
+hinted-handoff:
+  kind: sequence
+  alt: A write goes to server D, which saves it. Server C is down, so the write for C goes to server A, with a note.
+    When C is back, A hands the basket over to C.
+  caption: A stands in for C. The note tells A where the basket belongs.
+  who:
+  - Shop
+  - A
+  - C
+  steps:
+  - at: 2
+    note: down
+  - a: 0
+    b: 1
+    t: basket, for C
+  - at: 2
+    note: back
+  - a: 1
+    b: 2
+    t: basket
+    mark: true
+  - a: 2
+    b: 1
+    t: saved
+    dashed: true
+  - at: 1
+    note: deletes
