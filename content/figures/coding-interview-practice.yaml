@@ -681,3 +681,70 @@ many-starts-search:
       caption: 'The rings meet between the houses 3 and 4. Now each house has its number.'
       rows:
       - {label: Distance to the nearest bakery, cells: ['1', '0', '1', '2', '2', '1', '0', '1'], marks: [3, 4], index: true}
+weighted-links:
+  kind: graph
+  alt: 'Three places. A direct arrow from A to C has the price 10. An arrow from A up to B has the price 3, and one from B down to C has the price 4. B is highlighted.'
+  caption: 'One link for 10, or two links for 3 + 4 = 7. The way over B has more links and costs less.'
+  height: 74
+  nodes:
+  - {id: A, x: 12, y: 58, t: A, shape: circle}
+  - {id: B, x: 50, y: 14, t: B, shape: circle, mark: true}
+  - {id: C, x: 88, y: 58, t: C, shape: circle}
+  edges:
+  - {a: A, b: B, t: '3'}
+  - {a: B, b: C, t: '4'}
+  - {a: A, b: C, t: '10'}
+nearest-settled-first:
+  kind: explore
+  alt: 'Four places with one-way links: S to A 4, S to B 1, B to A 2, B to C 7, A to C 3. S is settled at 0. Then B is settled at 1, and A falls from 4 to 3. Then A is settled at 3, and C falls from 8 to 6. At last, C is settled at 6.'
+  caption: 'Highlighted places are settled. The number in a place is its best price so far.'
+  control: Step
+  frames:
+  - t: S settled
+    figure:
+      kind: graph
+      alt: 'S is settled at 0. A now has the price 4, B has 1, and C has none yet.'
+      caption: 'From S you see A for 4 and B for 1. B is the cheapest open place.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 4', shape: box}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box}
+      - {id: C, x: 90, y: 45, t: 'C: ?', shape: box}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+  - t: B settled
+    figure:
+      kind: graph
+      alt: 'S and B are settled, B at 1. A has fallen from 4 to 3, and C has the price 8.'
+      caption: 'Over B, A costs 1 + 2 = 3 and no longer 4. C gets its first price: 1 + 7 = 8.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 3', shape: box}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
+      - {id: C, x: 90, y: 45, t: 'C: 8', shape: box}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+  - t: A settled
+    figure:
+      kind: graph
+      alt: 'S, B and A are settled, A at 3. C has fallen from 8 to 6.'
+      caption: 'Over A, C costs 3 + 3 = 6 and no longer 8.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 3', shape: box, mark: true}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
+      - {id: C, x: 90, y: 45, t: 'C: 6', shape: box}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+  - t: C settled
+    figure:
+      kind: graph
+      alt: 'All four places are settled: S at 0, B at 1, A at 3 and C at 6.'
+      caption: 'Nothing is open any more. All prices are final.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 3', shape: box, mark: true}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
+      - {id: C, x: 90, y: 45, t: 'C: 6', shape: box, mark: true}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]

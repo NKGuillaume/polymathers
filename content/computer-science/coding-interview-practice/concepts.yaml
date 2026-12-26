@@ -286,3 +286,17 @@
   prereqs:
   - breadth-first-search
   - state-as-node
+- slug: weighted-links
+  name: Links with a price
+  definition: If each link has a price, the cheapest way is the one with the smallest sum, and not the one with
+    the fewest links.
+  prereqs:
+  - breadth-first-search
+  - state-as-node
+- slug: nearest-settled-first
+  name: Settle the nearest first
+  definition: Always go on from the open place with the lowest price so far. If no price is below zero, this price
+    is final.
+  prereqs:
+  - weighted-links
+  - heaps

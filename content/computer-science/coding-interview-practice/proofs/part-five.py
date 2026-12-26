@@ -1,4 +1,5 @@
 import builtins
+import heapq
 
 
 class Node:
@@ -217,6 +218,56 @@ def some_group(rng):
     return group(*sorted(pairs), people=people), rng.sample(people, rng.randint(1, len(people)))
 
 
+def way_costs(prices, here, goal, passed=()):
+    if here == goal:
+        return [0]
+    return [price + rest for to, price in prices[here].items() if to not in passed for rest in way_costs(prices, to, goal, (*passed, here))]
+
+
+def lowest(prices, start):
+    found = {goal: min(way_costs(prices, start, goal), default=None) for goal in prices}
+    return {goal: found[goal] for goal in sorted(prices, key=lambda g: (found[g] is None, found[g], g)) if found[goal] is not None}
+
+
+def some_prices(rng):
+    places = "SABCD"[: rng.randint(1, 5)]
+    return {a: {b: rng.randint(1, 9) for b in places if b != a and rng.random() < 0.5} for a in places}
+
+
+def after_one_round(prices, heap, done):
+    (cost, here), *rest = sorted(heap)
+    offers = [] if here in done else [(cost + price, to) for to, price in prices[here].items()]
+    return sorted(rest + offers)
+
+
+def some_round(rng):
+    prices = some_prices(rng)
+    heap = sorted((rng.randint(1, 9), rng.choice(list(prices))) for _ in range(rng.randint(1, 4)))
+    return prices, heap, {place: 0 for place in prices if rng.random() < 0.3}
+
+
+def some_way(rng):
+    prices = {a: {b: rng.randint(1, 9) for b in "ABC" if b != a} for a in "ABC"}
+    way = rng.choice("ABC")
+    for _ in range(rng.randint(0, 4)):
+        way += rng.choice([b for b in "ABC" if b != way[-1]])
+    return prices, way
+
+
+def cheapest_tickets(tickets):
+    return {a: {b: min(p for x, y, p in tickets if (x, y) == (a, b)) for x, b, _ in tickets if x == a} for a, _, _ in tickets}
+
+
+def some_tickets(rng):
+    return ([(*rng.sample("ABC", 2), rng.randint(1, 9)) for _ in range(rng.randint(0, 6))],)
+
+
+builtins.heappop, builtins.heappush = heapq.heappop, heapq.heappush
+ABC = {"A": {"B": 3, "C": 9}, "B": {"C": 4}}
+FORK = {"S": {"A": 4, "B": 1}, "A": {"C": 3}, "B": {"A": 2, "C": 7}, "C": {}}
+RING = {"S": {"A": 1}, "A": {"S": 1, "B": 5}, "B": {"S": 2}}
+
+
 PROOF = {
     "weaving-two-chains-do-2": {
         "call": "weave",
@@ -353,5 +404,37 @@ PROOF = {
         "random": some_group,
         "says": [((group(("Ana", "Ben"), ("Ben", "Cem")), ["Ana"]), "2")],
         "claims": [((group(("Ana", "Ben")), ["Ana"]), "never ends", 4), ((group(("Ana", "Ben")), ["Ana"]), "2", 2)],
+    },
+    "weighted-links-do-3": {
+        "call": "cost",
+        "brute": lambda prices, way: sum(prices[way[i - 1]][way[i]] for i in range(1, len(way))),
+        "tests": [(ABC, "ABC"), (ABC, "AC"), (ABC, "AB"), (ABC, "A"), (ABC, "BC"), (RING, "SABSA")],
+        "random": some_way,
+        "says": [((ABC, "ABC"), "2")],
+        "claims": [((ABC, "ABC"), "4"), ((ABC, "ABC"), "12")],
+    },
+    "weighted-links-solve-4": {
+        "call": "price_map",
+        "brute": cheapest_tickets,
+        "tests": [([],), ([("A", "B", 5), ("A", "B", 3)],), ([("A", "B", 3), ("A", "B", 5)],), ([("A", "B", 3), ("A", "C", 5)],), ([("A", "B", 3), ("B", "A", 5)],), ([("A", "B", 4), ("A", "B", 2), ("A", "B", 3)],)],
+        "random": some_tickets,
+        "says": [(([("A", "B", 5), ("A", "B", 3)],), "{'A': {'B': 3}}")],
+        "claims": [(([("A", "B", 3), ("A", "B", 5)],), "{'A': {'B': 5}}", 4), (([("A", "B", 3), ("A", "C", 5)],), "{'A': {'C': 5}}", 3)],
+    },
+    "nearest-settled-first-do-2": {
+        "call": "one_round",
+        "brute": after_one_round,
+        "tests": [({"A": {"B": 3}, "B": {}}, [(4, "A")], {"S": 0}), (FORK, [(0, "S")], {}), (FORK, [(1, "B"), (4, "A")], {"S": 0}), (FORK, [(3, "A"), (4, "A"), (8, "C")], {"S": 0, "B": 1}), (FORK, [(4, "A"), (6, "C"), (8, "C")], {"S": 0, "B": 1, "A": 3}), (FORK, [(6, "C")], {"S": 0, "B": 1, "A": 3})],
+        "random": some_round,
+        "says": [(({"A": {"B": 3}, "B": {}}, [(4, "A")], {"S": 0}), "[(3, 'B')]")],
+        "claims": [(({"A": {"B": 3}, "B": {}}, [(4, "A")], {"S": 0}), "[(4, 'B')]"), (({"A": {"B": 3}, "B": {}}, [(4, "A")], {"S": 0}), "[(5, 'B')]")],
+    },
+    "nearest-settled-first-solve-4": {
+        "call": "within",
+        "brute": lambda prices, start, money: sorted(place for place, cost in lowest(prices, start).items() if cost <= money),
+        "tests": [({"S": {}}, "S", 0), ({"S": {"A": 2, "B": 9}, "A": {"B": 3}, "B": {}}, "S", 5), ({"S": {"A": 1, "B": 3}, "A": {"B": 1}, "B": {"C": 1}, "C": {}}, "S", 3), ({"S": {"A": 2}, "A": {}}, "S", 1), ({"S": {"A": 2}, "A": {"B": 2}, "B": {}}, "S", 3), (FORK, "S", 3), (FORK, "S", 6), (RING, "S", 5)],
+        "random": lambda rng: (some_prices(rng), "S", rng.randint(0, 12)),
+        "says": [(({"S": {"A": 2, "B": 9}, "A": {"B": 3}, "B": {}}, "S", 5), "['A', 'B', 'S']")],
+        "claims": [(({"S": {"A": 1, "B": 3}, "A": {"B": 1}, "B": {"C": 1}, "C": {}}, "S", 3), "['A', 'B', 'S']"), (({"S": {"A": 2}, "A": {}}, "S", 1), "UnboundLocalError"), (({"S": {"A": 2}, "A": {"B": 2}, "B": {}}, "S", 3), "['A', 'B', 'S']")],
     },
 }
