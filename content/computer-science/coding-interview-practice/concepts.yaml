@@ -273,3 +273,16 @@
   prereqs:
   - prefix-tree
   - call-tree-cost
+- slug: state-as-node
+  name: A state as a node
+  definition: In a search, a node is everything that decides which steps are possible next, and not only the place.
+  prereqs:
+  - breadth-first-search
+  - grid-as-graph
+- slug: many-starts-search
+  name: Start from many places at once
+  definition: Put all starts into the queue with distance 0. The first ring that reaches a place comes from its
+    nearest start.
+  prereqs:
+  - breadth-first-search
+  - state-as-node

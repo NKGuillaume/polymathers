@@ -158,6 +158,65 @@ def longest_start(root, text):
 assert repr(Tree("to", "ten")) == "tree('ten', 'to')" and repr(Tree()) == "tree()"
 
 
+def robot_moves(row, place, key):
+    closed = "#" if key else "#D"
+    return [(p, key or row[p] == "K") for p in (place - 1, place + 1) if row[p] not in closed]
+
+
+builtins.moves = robot_moves
+
+
+def robot_reaches(row, place, key, seen):
+    walls = "#" if key else "#D"
+    left = max(i for i in range(place + 1) if row[i] in walls and i != place) + 1
+    right = min(i for i in range(place, len(row)) if row[i] in walls and i != place)
+    part = row[left:right]
+    return "G" in part or not key and "K" in part and robot_reaches(row, place, True, seen)
+
+
+def some_corridor(rng):
+    row = [rng.choice("...KDG") for _ in range(rng.randint(1, 7))]
+    place = rng.randrange(len(row))
+    row[place] = "."
+    return f"#{''.join(row)}#", place + 1, rng.random() < 0.2, set()
+
+
+def wall_moves(row, place, left):
+    neighbours = [(p, left - (row[p] == "#")) for p in (place - 1, place + 1) if p in range(len(row))]
+    return [state for state in neighbours if state[1] >= 0]
+
+
+def to_nearest(n, shops):
+    return [min(abs(house - shop) for shop in shops) for house in range(n)]
+
+
+def some_street(rng):
+    n = rng.randint(1, 9)
+    return n, rng.sample(range(n), rng.randint(1, min(n, 3)))
+
+
+def days_until_all(friends, first):
+    def distance(person, seen=()):
+        return 0 if person in first else 1 + min((distance(f, (*seen, person)) for f in friends[person] if f not in seen), default=99)
+
+    return max(map(distance, friends))
+
+
+def group(*pairs, people=""):
+    friends = {person: [] for person in people}
+    for a, b in pairs:
+        friends.setdefault(a, []).append(b)
+        friends.setdefault(b, []).append(a)
+    return friends
+
+
+def some_group(rng):
+    people = "ABCDEF"[: rng.randint(1, 6)]
+    pairs = {(people[rng.randrange(i)], people[i]) for i in range(1, len(people))}
+    pairs |= {tuple(sorted(rng.sample(people, 2))) for _ in range(rng.randint(0, 2)) if len(people) > 1}
+    return group(*sorted(pairs), people=people), rng.sample(people, rng.randint(1, len(people)))
+
+
 PROOF = {
     "weaving-two-chains-do-2": {
         "call": "weave",
@@ -262,5 +321,37 @@ PROOF = {
         "random": lambda rng: (some_words(rng), some_word(rng)),
         "says": [((Tree("sit", "so"), "s"), "['it', 'o']")],
         "claims": [((Tree("so"), "s"), "['sso']"), ((Tree("tea"), "te"), "['ea']")],
+    },
+    "state-as-node-do-3": {
+        "call": "reaches",
+        "brute": robot_reaches,
+        "tests": [("#K.DG#", 2, False, set()), ("#..G#", 1, False, set()), ("#.DG#", 1, False, set()), ("#.DG#", 1, True, set()), ("#.DKG#", 1, False, set()), ("#.G#", 1, False, set()), ("#.#", 1, False, set()), ("#K..D.G#", 3, False, set()), ("#GD.K#", 3, False, set())],
+        "random": some_corridor,
+        "says": [(("#K.DG#", 2, False, set()), "False")],
+        "claims": [(("#..G#", 1, False, set()), "False"), (("#..G#", 1, False, set()), "False")],
+    },
+    "state-as-node-solve-4": {
+        "call": "moves",
+        "brute": wall_moves,
+        "tests": [(".#.", 0, 1), (".#.", 0, 0), ("..#", 0, 1), ("..#", 1, 1), ("#.#", 1, 2), (".", 0, 1), ("...", 1, 0), (".#.#.", 2, 1)],
+        "random": lambda rng: (lambda row: (row, rng.randrange(len(row)), rng.randint(0, 3)))("".join(rng.choice("..#") for _ in range(rng.randint(1, 7)))),
+        "says": [((".#.", 0, 1), "[(1, 0)]")],
+        "claims": [((".#.", 0, 1), "[]"), (("..#", 0, 1), "[(1, 0)]"), ((".#.", 0, 1), "[(1, 1)]")],
+    },
+    "many-starts-search-do-2": {
+        "call": "nearest",
+        "brute": to_nearest,
+        "tests": [(5, [0, 3]), (1, [0]), (2, [1]), (8, [1, 6]), (7, [4, 0]), (4, [0, 1, 2, 3]), (6, [5, 2])],
+        "random": some_street,
+        "says": [((5, [0, 3]), "[0, 1, 2, 3, 4]")],
+        "claims": [((5, [0, 3]), "KeyError"), ((5, [0, 3]), "KeyError")],
+    },
+    "many-starts-search-solve-4": {
+        "call": "days",
+        "brute": days_until_all,
+        "tests": [(group(("Ana", "Ben"), ("Ben", "Cem")), ["Ana"]), (group(("Ana", "Ben")), ["Ana"]), (group(("Ana", "Ben")), ["Ana", "Ben"]), (group(people=["Ana"]), ["Ana"]), (group("AB", "BC", "CD"), ["A", "D"]), (group("AB", "BC", "CD", "DE"), ["B"]), (group("AB", "AC", "AD"), ["B"])],
+        "random": some_group,
+        "says": [((group(("Ana", "Ben"), ("Ben", "Cem")), ["Ana"]), "2")],
+        "claims": [((group(("Ana", "Ben")), ["Ana"]), "never ends", 4), ((group(("Ana", "Ben")), ["Ana"]), "2", 2)],
     },
 }
