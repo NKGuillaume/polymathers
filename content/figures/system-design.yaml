@@ -767,3 +767,649 @@ design-walkthrough:
   - {a: s, b: q, dashed: true}
   - {a: s, b: c, t: first}
   - {a: s, b: t, t: after|a miss}
+calls-from-user-actions:
+  kind: table
+  alt: 'Three actions of a library user and their calls. Look: a day goes in, free rooms come back. Book: room,
+    day and hour go in, a booking number comes back. Cancel: the booking number goes in, a confirmation comes back.'
+  caption: One row for each action. The number that comes back from "book" is all that "cancel" needs.
+  head:
+  - Action
+  - In
+  - Back
+  rows:
+  - - look
+    - day
+    - free rooms
+  - - book
+    - room, day, hour
+    - number 81
+  - - cancel
+    - number 81
+    - '"cancelled"'
+  marks:
+  - - 1
+    - 2
+  - - 2
+    - 1
+keys-from-reads:
+  kind: graph
+  alt: Two reads lead to two lists. The screen at the door reads the bookings sorted by room, day and hour. The
+    phone of Nia reads a second list, sorted by user, day and hour. A new booking is written into both.
+  caption: 'Each read has a list in its own order. The price: every new booking is written twice.'
+  height: 92
+  nodes:
+  - id: d
+    x: 22
+    y: 10
+    t: Door screen:|room 4, today
+  - id: p
+    x: 78
+    y: 10
+    t: Phone:|my bookings
+  - id: t
+    x: 22
+    y: 47
+    t: sorted by|room, day, hour
+    mark: true
+  - id: u
+    x: 78
+    y: 47
+    t: sorted by|user, day, hour
+    mark: true
+  - id: n
+    x: 50
+    y: 84
+    t: New booking
+  edges:
+  - a: d
+    b: t
+  - a: p
+    b: u
+  - a: n
+    b: t
+    dashed: true
+  - a: n
+    b: u
+    dashed: true
+fallback-answers:
+  kind: compare
+  alt: Two versions of a train page while one part is down. The badly built page shows only an error. The well-built
+    page shows both trains and leaves out how full they are.
+  caption: The same failure, twice. Only one part is down, so the right page loses only one thing.
+  columns:
+  - t: Everything or nothing
+    lines:
+    - Error
+    - Please try again later
+  - t: A little less
+    lines:
+    - 17:12 to Lund
+    - 17:30 to Malmö
+    - (no word on free seats)
+    mark: true
+circuit-breakers:
+  kind: graph
+  alt: 'The three states of a circuit breaker. Closed: calls go through. Five failures lead to open: no calls. After
+    30 seconds it is half-open: one trial call. If the trial works, it closes. If it fails, it opens again.'
+  caption: Failures open the breaker, time leads to a trial, and the trial decides.
+  height: 100
+  nodes:
+  - id: c
+    x: 17
+    y: 12
+    t: Closed:|calls go
+  - id: o
+    x: 83
+    y: 12
+    t: Open:|no calls
+    mark: true
+  - id: h
+    x: 50
+    y: 88
+    t: Half-open:|one trial
+  edges:
+  - a: c
+    b: o
+    t: 5 failures
+  - a: o
+    b: h
+    t: 30 s
+    bend: 22
+  - a: h
+    b: o
+    t: fails
+    bend: 22
+  - a: h
+    b: c
+    t: works
+request-tracing:
+  kind: plot
+  alt: The trace of one order over 900 milliseconds as four bars. The website runs from 0 to 900, orders from 50
+    to 850, stock from 100 to 160 and prices, highlighted, from 170 to 820.
+  caption: One request, four parts. The upper two bars are long because they wait. The time is really spent in prices.
+  x:
+  - 0
+  - 900
+  y:
+  - 0
+  - 5
+  xlabel: milliseconds
+  xticks:
+  - 0
+  - 300
+  - 600
+  - 900
+  yticks: []
+  marks:
+  - area:
+    - - 0
+      - 4
+    - - 900
+      - 4
+    - - 900
+      - 4.7
+    - - 0
+      - 4.7
+  - area:
+    - - 50
+      - 2.8
+    - - 850
+      - 2.8
+    - - 850
+      - 3.5
+    - - 50
+      - 3.5
+  - area:
+    - - 100
+      - 1.6
+    - - 160
+      - 1.6
+    - - 160
+      - 2.3
+    - - 100
+      - 2.3
+  - area:
+    - - 170
+      - 0.4
+    - - 820
+      - 0.4
+    - - 820
+      - 1.1
+    - - 170
+      - 1.1
+    mark: true
+  - text: website
+    at:
+    - 450
+    - 4.35
+  - text: orders
+    at:
+    - 450
+    - 3.15
+  - text: stock
+    at:
+    - 230
+    - 1.95
+  - text: prices
+    at:
+    - 495
+    - 0.75
+rollback-first:
+  kind: plot
+  alt: Lost orders over 60 minutes. If the team searches first, the line climbs steadily to 1,200. If it goes back
+    first, the line stops at 100 after 5 minutes and stays flat.
+  caption: Both teams find the mistake in the end. The one that goes back first loses 100 orders, the other 1,200.
+  x:
+  - 0
+  - 60
+  y:
+  - 0
+  - 1300
+  xlabel: minutes since the trouble began
+  ylabel: orders lost
+  xticks:
+  - 0
+  - 5
+  - 30
+  - 60
+  yticks:
+  - 0
+  - 100
+  - - 1200
+    - 1,200
+  marks:
+  - line:
+    - - 0
+      - 0
+    - - 60
+      - 1200
+    t: search first
+    at:
+    - 27
+    - 820
+  - line:
+    - - 0
+      - 0
+    - - 5
+      - 100
+    - - 60
+      - 100
+    t: go back first
+    at:
+    - 42
+    - 215
+    mark: true
+timeline-rules:
+  kind: sequence
+  alt: Mo posts at 10:00, and the timeline service puts the id into the list for Nia a little later. Mo deletes
+    the post at 10:05. When Nia opens the app at 10:06, the service checks the id, finds the post deleted and leaves
+    it out.
+  caption: The list may be old, because each post is checked again just before it is shown.
+  who:
+  - Mo
+  - Timeline
+  - Nia
+  steps:
+  - a: 0
+    b: 1
+    t: 10:00 post 9
+  - at: 1
+    note: 9 goes into the list
+  - a: 0
+    b: 1
+    t: 10:05 delete 9
+  - a: 2
+    b: 1
+    t: 10:06 open
+  - at: 1
+    note: '9 is deleted: skip'
+    mark: true
+  - a: 1
+    b: 2
+    t: page without 9
+    dashed: true
+follows-both-ways:
+- kind: graph
+  alt: Three arrows between four people. Nia follows Kim, Nia follows Mo, and Eve follows Mo. No arrow goes back.
+  caption: Three follows. Each arrow has one direction.
+  height: 56
+  nodes:
+  - id: n
+    x: 20
+    y: 12
+    t: Nia
+  - id: e
+    x: 20
+    y: 46
+    t: Eve
+  - id: k
+    x: 80
+    y: 12
+    t: Kim
+  - id: m
+    x: 80
+    y: 46
+    t: Mo
+    mark: true
+  edges:
+  - a: n
+    b: k
+  - a: n
+    b: m
+  - a: e
+    b: m
+- kind: compare
+  alt: 'The same three follows in two lists. Sorted by follower: Eve has Mo, Nia has Kim and Mo. Sorted by followed:
+    Kim has Nia, Mo has Eve and Nia.'
+  caption: The same three arrows, stored twice. Each list answers one of the two questions.
+  columns:
+  - t: By follower
+    lines:
+    - 'Eve: Mo'
+    - 'Nia: Kim, Mo'
+  - t: By followed
+    lines:
+    - 'Kim: Nia'
+    - 'Mo: Eve, Nia'
+    mark: true
+paging-a-changing-list:
+  kind: cells
+  alt: 'Five posts, newest first: 84 from 10:06, then 83, 82 and 81 from 10:05, then 80 from 10:03. After post 83,
+    the bookmark "before 10:05" gives only 80. The bookmark "before 10:05 and 83" gives 82 and 81.'
+  caption: Page 1 was 84 and 83. The highlighted posts are page 2. With the time alone, 82 and 81 are lost.
+  rows:
+  - label: Before 10:05
+    cells:
+    - '84'
+    - '83'
+    - '82'
+    - '81'
+    - '80'
+    marks:
+    - 4
+    index:
+    - '10:06'
+    - '10:05'
+    - '10:05'
+    - '10:05'
+    - '10:03'
+  - label: Before (10:05, 83)
+    cells:
+    - '84'
+    - '83'
+    - '82'
+    - '81'
+    - '80'
+    marks:
+    - 2
+    - 3
+search-freshness:
+  kind: bars
+  alt: 'Three waits of a new post. Queue: 2 seconds. Adding in groups: 1 second. Saved result pages: 10 seconds,
+    by far the longest.'
+  caption: Together 13 seconds in the worst case. Shorten the longest bar first.
+  unit: ' s'
+  bars:
+  - t: Queue
+    v: 2
+  - t: Adding in groups
+    v: 1
+  - t: Saved results
+    v: 10
+    mark: true
+direct-uploads:
+  kind: sequence
+  alt: A phone asks the server for a permit and gets one for 15 minutes. The phone sends 40 MB straight to the storage.
+    Then it tells the server that it is done, and the server saves a row.
+  caption: Only the thick step, the 40 MB, goes to the storage. The server sees a few small messages.
+  who:
+  - Server
+  - Phone
+  - Storage
+  steps:
+  - a: 1
+    b: 0
+    t: may I?
+  - a: 0
+    b: 1
+    t: permit, 15 min
+    dashed: true
+  - a: 1
+    b: 2
+    t: video, 40 MB
+    mark: true
+  - a: 1
+    b: 0
+    t: done
+  - at: 0
+    note: saves a row
+media-variants:
+  kind: graph
+  alt: 'The original of 4,000 KB goes to a worker, which makes three files: large with 400 KB, medium with 100 KB
+    and small with 10 KB.'
+  caption: One original, three copies for three kinds of screen. If a copy is lost, the worker makes it again.
+  height: 92
+  nodes:
+  - id: o
+    x: 50
+    y: 10
+    t: Original|4,000 KB
+    mark: true
+  - id: w
+    x: 50
+    y: 44
+    t: Worker
+  - id: l
+    x: 16
+    y: 80
+    t: Large|400 KB
+  - id: m
+    x: 50
+    y: 80
+    t: Medium|100 KB
+  - id: s
+    x: 84
+    y: 80
+    t: Small|10 KB
+  edges:
+  - a: o
+    b: w
+    t: later
+  - a: w
+    b: l
+  - a: w
+    b: m
+  - a: w
+    b: s
+notices-not-polling:
+  kind: sequence
+  alt: First the app asks the bank twice and gets nothing new. Then, with notices, the bank calls the app when there
+    is a payment, and the app answers that it was received.
+  caption: Above, the app asks and mostly hears "nothing new". Below, the bank calls only when there is news.
+  who:
+  - App
+  - Bank
+  steps:
+  - a: 0
+    b: 1
+    t: anything new?
+  - a: 1
+    b: 0
+    t: nothing new
+    dashed: true
+  - a: 0
+    b: 1
+    t: anything new?
+  - a: 1
+    b: 0
+    t: nothing new
+    dashed: true
+  - at: 0
+    note: with notices
+  - a: 1
+    b: 0
+    t: 'new payment: 35'
+    mark: true
+  - a: 0
+    b: 1
+    t: received
+    dashed: true
+limit-crossing-alerts:
+  kind: plot
+  alt: 'The total for food rises in steps: 265, 280, 315, 320. The limit is a dashed line at 300. The step from
+    280 to 315 crosses it and is highlighted. The later step stays above the line.'
+  caption: Only one step crosses the dashed limit. That is the moment for the warning.
+  x:
+  - 0
+  - 4
+  y:
+  - 250
+  - 335
+  xlabel: payments
+  ylabel: euros
+  xticks: []
+  yticks:
+  - 265
+  - 280
+  - 300
+  - 315
+  marks:
+  - line:
+    - - 0
+      - 300
+    - - 4
+      - 300
+    dashed: true
+  - line:
+    - - 0
+      - 265
+    - - 1
+      - 265
+    - - 1
+      - 280
+    - - 2
+      - 280
+  - line:
+    - - 2
+      - 280
+    - - 2
+      - 315
+    mark: true
+    t: warn
+    at:
+    - 1.6
+    - 307
+  - line:
+    - - 2
+      - 315
+    - - 3
+      - 315
+    - - 3
+      - 320
+    - - 4
+      - 320
+  - text: limit
+    at:
+    - 3.6
+    - 295
+adaptive-recrawl:
+  kind: plot
+  alt: The waiting time of one page over five visits. It starts at 8 hours, falls to 4 and to 2 after two changes,
+    then rises to 4 and 8 when nothing changes.
+  caption: Two changes halve the wait twice. Two quiet visits double it again.
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 9
+  xlabel: visits
+  ylabel: wait in hours
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  yticks:
+  - 2
+  - 4
+  - 8
+  marks:
+  - line:
+    - - 0
+      - 8
+    - - 1
+      - 8
+    - - 1
+      - 4
+    - - 2
+      - 4
+    - - 2
+      - 2
+    - - 3
+      - 2
+    - - 3
+      - 4
+    - - 4
+      - 4
+    - - 4
+      - 8
+    - - 5
+      - 8
+  - text: new
+    at:
+    - 1.4
+    - 6
+  - text: new
+    at:
+    - 1.6
+    - 3
+  - text: same
+    at:
+    - 3.5
+    - 3
+  - text: same
+    at:
+    - 4.5
+    - 6
+conditional-fetches:
+  kind: bars
+  alt: Ten visits to a page of 500 KB. Always loading everything takes 5,000 KB. Loading only what is new takes
+    1,008 KB.
+  caption: Ten visits, two of them with news. The eight short answers together take only 8 KB.
+  unit: ' KB'
+  bars:
+  - t: Always everything
+    v: 5000
+  - t: Only if new
+    v: 1008
+    mark: true
+copies-along-the-ring:
+  kind: graph
+  alt: 'A ring of five servers: A at 10, B at 30, C at 50, D at 70, E at 90. A key at 35 lies between B and C. Its
+    copies are on C, D and E.'
+  caption: The key falls on 35. The next three servers along the ring get a copy.
+  height: 100
+  nodes:
+  - id: a
+    x: 72
+    y: 14
+    t: A|10
+  - id: b
+    x: 86
+    y: 52
+    t: B|30
+  - id: c
+    x: 50
+    y: 86
+    t: C|50
+    mark: true
+  - id: d
+    x: 14
+    y: 52
+    t: D|70
+    mark: true
+  - id: e
+    x: 28
+    y: 14
+    t: E|90
+    mark: true
+  edges:
+  - a: a
+    b: b
+  - a: b
+    b: c
+    t: key 35
+  - a: c
+    b: d
+  - a: d
+    b: e
+  - a: e
+    b: a
+hinted-handoff:
+  kind: sequence
+  alt: A write goes to server D, which saves it. Server C is down, so the write for C goes to server A, with a note.
+    When C is back, A hands the basket over to C.
+  caption: A stands in for C. The note tells A where the basket belongs.
+  who:
+  - Shop
+  - A
+  - C
+  steps:
+  - at: 2
+    note: down
+  - a: 0
+    b: 1
+    t: basket, for C
+  - at: 2
+    note: back
+  - a: 1
+    b: 2
+    t: basket
+    mark: true
+  - a: 2
+    b: 1
+    t: saved
+    dashed: true
+  - at: 1
+    note: deletes
