@@ -214,3 +214,60 @@
   definition: One small step that you repeat often, and a number that shows whether it helps.
   prereqs:
   - getting-past-obstacles
+- slug: present-past-next
+  name: Now, before, next
+  definition: 'A short answer about yourself in three parts: what you do now, what led to it, and what you want
+    next.'
+  prereqs:
+  - answer-first
+- slug: why-this-work
+  name: Why this kind of work
+  definition: Naming the part of the work that you like, and showing it with something that you did.
+  prereqs:
+  - present-past-next
+- slug: why-this-company
+  name: Why this company
+  definition: One fact that is true of this company only, joined to something that you did.
+  prereqs:
+  - why-this-work
+- slug: matching-the-job
+  name: Matching your proof to the job
+  definition: Putting a story beside each need in the job post, and telling the one for the most important need
+    first.
+  prereqs:
+  - why-this-company
+- slug: honest-career-goals
+  name: Honest goals
+  definition: What you want to get better at, why this job is a step towards it, and what you do not know yet.
+  prereqs:
+  - why-this-work
+- slug: strengths-with-proof
+  name: Strengths with proof
+  definition: One strength that the job needs, one real moment that shows it, and how it helps there.
+  prereqs:
+  - matching-the-job
+  - story-bank
+- slug: real-weakness
+  name: A real weakness
+  definition: A true weakness of middle size, together with a step against it that already runs.
+  prereqs:
+  - change-after-a-mistake
+  - strengths-with-proof
+- slug: questions-for-them
+  name: Questions for the interviewer
+  definition: Asking what you need to know for your own decision, and what no web page can tell you.
+  prereqs:
+  - why-this-company
+- slug: project-in-a-minute
+  name: A project in one minute
+  definition: For whom a project is, what it does, your part and what came of it, before any names of tools.
+  prereqs:
+  - answer-first
+  - explaining-to-a-beginner
+- slug: your-share-of-the-work
+  name: Your share of the work
+  definition: Sorting the parts of a group project into mine, ours and theirs, so that everybody in the group could
+    agree.
+  prereqs:
+  - actions-with-i
+  - project-in-a-minute

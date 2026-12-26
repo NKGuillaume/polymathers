@@ -410,3 +410,98 @@ small-steady-improvement:
   - {text: '12', at: [4, 14.2]}
   - {text: '10', at: [5, 12.2]}
   - {text: '8', at: [6, 10.2]}
+present-past-next:
+  kind: flow
+  alt: 'Three steps from top to bottom, with Noor''s answer. Now: I study computer science, and I build web tools. Before: I made a timetable page, and 300 students use it. Next, highlighted: I want to learn how a team builds such tools.'
+  caption: Noor's minute. The last part points at the job.
+  steps:
+  - {t: Now, n: 'I study computer science, and I build web tools.'}
+  - {t: Before, n: 'I made a timetable page, and 300 students use it.'}
+  - {t: Next, n: I want to learn how a team builds such tools., mark: true}
+why-this-work:
+  kind: compare
+  alt: 'Two columns with answers to why this kind of work. Only claimed: I love technology, it is my passion, I always liked it. Shown, highlighted: people missed classes, I built a page, 40 people looked, I liked to help.'
+  caption: Noor's two tries. Anybody could say the left side.
+  columns:
+  - {t: Claimed, lines: [I love technology, it is my passion, I always liked it]}
+  - {t: Shown, mark: true, lines: [people missed classes, I built a page, 40 people looked, I liked to help]}
+why-this-company:
+  kind: flow
+  alt: 'Three steps from top to bottom, with Emil''s answer. A fact: you repair every tool yourselves. Swap the name: it is not true for most companies, so it stays. Joined to me, highlighted: I have repaired 30 bikes for our club.'
+  caption: Emil's way to the answer. If the sentence were true for others too, Emil would look for a new fact.
+  steps:
+  - {t: Fact, n: You repair every tool yourselves.}
+  - {t: Swap the name, n: 'Not true for most companies, so keep it.'}
+  - {t: Join it, n: I have repaired 30 bikes for our club., mark: true}
+matching-the-job:
+  kind: graph
+  alt: 'Three lines of a job post on the left, and Emil''s stories on the right. Must, explain things, highlighted, leads to 12 people and a tire. Keep lists leads to the table of 30 bikes. Nice to have, Spanish, leads with a dashed arrow to: no story, say so.'
+  caption: Toolberry's post and Emil's stories. Emil begins with the "must" at the top.
+  height: 92
+  nodes:
+  - {id: a, x: 22, y: 12, t: 'Must:|explain things', mark: true}
+  - {id: b, x: 22, y: 46, t: Keep lists}
+  - {id: c, x: 22, y: 80, t: 'Nice to have:|Spanish'}
+  - {id: d, x: 78, y: 12, t: '12 people|and a tire', mark: true}
+  - {id: e, x: 78, y: 46, t: table of|30 bikes}
+  - {id: f, x: 78, y: 80, t: 'no story:|say so', ghost: true}
+  edges:
+  - {a: a, b: d}
+  - {a: b, b: e}
+  - {a: c, b: f, dashed: true}
+honest-career-goals:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Priya''s answer. Direction, highlighted: I want to get really good at testing. So far: I have tested two apps for a course. This job: your team tests every day. Open: whether I will lead a team one day.'
+  caption: Priya's goal. The first box is clear, and the last one may stay open.
+  steps:
+  - {t: Direction, n: I want to get really good at testing., mark: true}
+  - {t: So far, n: I have tested two apps for a course.}
+  - {t: This job, n: Your team tests every day.}
+  - {t: Open, n: whether I will lead a team one day}
+strengths-with-proof:
+  kind: table
+  alt: 'A table with two strengths of Priya. I keep order: one list, and nobody in the wrong room, helps with 20 visits a week. I am patient: six evenings of email with a neighbor, helps with new guests. The proof column is highlighted.'
+  caption: Two of Priya's strengths. Without the middle column, they are only claims.
+  head: [Strength, Proof, How it helps]
+  rows:
+  - [I keep order, 'one list, nobody in the wrong room', 20 visits a week]
+  - [I am patient, six evenings of email with a neighbor, new guests]
+  marks:
+  - [0, 1]
+  - [1, 1]
+real-weakness:
+  kind: compare
+  alt: 'Two columns with answers to what is your weakness. In disguise: I work too fast, no step, nothing is better. Real, highlighted: I begin too late, since September a first step on day one, two reports three days early.'
+  caption: Marek's two tries. Only the right side has a step that already runs.
+  columns:
+  - {t: In disguise, lines: [I work too fast for most people, no step, nothing is better]}
+  - {t: Real, mark: true, lines: [I begin too late, 'since September: a first step on day one', two reports were early]}
+questions-for-them:
+  kind: sequence
+  alt: 'Messages between Marek and the interviewer, from top to bottom. Interviewer: any questions? Marek: who teaches me? Interviewer: that would be Tomas. Marek, highlighted as the follow-up: what matters most to Tomas? Interviewer: that you ask early.'
+  caption: Marek's second question grows out of the first answer. It is a follow-up.
+  who: [Interviewer, Marek]
+  steps:
+  - {a: 0, b: 1, t: any questions?}
+  - {a: 1, b: 0, t: who teaches me?}
+  - {a: 0, b: 1, t: that would be Tomas}
+  - {a: 1, b: 0, t: what matters most?, mark: true}
+  - {a: 0, b: 1, t: that you ask early}
+project-in-a-minute:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Suki''s project. For whom, highlighted: students who need books that others throw away. What it does: you offer a book, or find one. My part: reading in long book lists. What came of it: 200 books have a new owner.'
+  caption: Suki's minute. There is no name of a tool in it.
+  steps:
+  - {t: For whom, n: students who need books that others throw away, mark: true}
+  - {t: What it does, n: 'You offer a book, or find one.'}
+  - {t: My part, n: reading in long book lists}
+  - {t: What came of it, n: 200 books have a new owner.}
+your-share-of-the-work:
+  kind: layers
+  alt: 'The app as four layers, from top to bottom, each with a name beside it. Screens: Lior. Search: Owen. What we store about a book: all three. Import of book lists, highlighted: Suki.'
+  caption: The app, with a name beside each part. Suki's own part is highlighted.
+  layers:
+  - {t: Screens, n: Lior}
+  - {t: Search, n: Owen}
+  - {t: What we store about a book, n: all three}
+  - {t: Import of book lists, n: Suki, mark: true}
