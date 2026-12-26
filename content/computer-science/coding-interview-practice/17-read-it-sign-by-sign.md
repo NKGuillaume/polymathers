@@ -510,7 +510,7 @@ def hide_digits(text):
 
 Why not `result = result + sign`? A text in Python cannot be changed. So each `+` can copy the whole text so far. For 10,000 signs these are 1 + 2 + 3 and so on, about 50 million.
 
-**Collect the pieces in a list, and join them once at the end.** That copies each sign once: 10,000.
+**Collect the pieces in a list, and join them once at the end.** That copies each sign once: 10,000. The text before `.join` goes between the pieces, and all pieces must be texts.
 
 It is like beads: thread them all, then tie the string once. But Python sometimes avoids the copy by itself, so the slow way may look fast when you try it. Do not count on it.
 

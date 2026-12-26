@@ -364,7 +364,7 @@ exercises:
   prompt: 'Step 6 goes on, about 1 minute: say what it costs. There are n houses.'
   text: |-
     Each house is read {{once}}.
-    Each look into the dictionary takes one step on {{average}}.
+    Each look into the dictionary takes one step, {{on average}}.
     So the time is {{O(n)}}, and the dictionary holds at most n + 1 totals.
   decoys:
   - O(n²)

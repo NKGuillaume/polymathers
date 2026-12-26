@@ -441,11 +441,13 @@ exercises:
 
 A floor has 9 rows of 9 tiles. Rows and columns are counted from 0. Some tiles are red. Mia asks: "Do two red tiles lie on the same falling line?" A falling line goes down and to the right.
 
-Sam looks at one such line: (2, 5), (3, 6), (4, 7). With each step, the row grows by 1 and the column grows by 1. So row **minus** column stays the same: always -3.
+Sam looks at one such line: (2, 5), (3, 6), (4, 7). Each step adds 1 to the row and 1 to the column. So row **minus** column stays the same: -3.
 
-So -3 is the name of this line, its **key**. Red tiles with the same key lie on the same line, and each other line has a different key.
+So -3 is the **key** of this line. Red tiles with the same key share a line, and each other line has a different key.
 
-A cinema ticket says "row F". Two guests see at once that they share a row. But a key must be the same for *exactly* the squares that belong together.
+Boxes of 3 by 3 have keys too. Count how many whole boxes come before the tile. For (4, 7) that is 1 above and 2 to the left.
+
+Two cinema tickets with "row F" share a key as well. But a key must be the same for *exactly* the squares that belong together.
 
 <!-- level: intermediate -->
 
