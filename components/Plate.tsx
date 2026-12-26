@@ -18,8 +18,6 @@ const DRAWN: Record<string, React.ReactNode> = {
   "understanding-the-derivative": <><path d="M20 96Q90 96 140 16" strokeWidth="5" /><path d="M28 114 145 36" /><circle cx="85" cy="76" r="9" {...SOLID} /></>,
   "motion-and-forces": <><path d="M16 102h128M22 24C40 28 52 66 56 94M56 94C62 40 88 40 96 94M96 94c5-32 23-32 28 0" strokeDasharray="4 7" /><Dots r={8} at={[[22, 24], [56, 92], [77, 53], [96, 92], [110, 70], [125, 92]]} /></>,
   "thinking-clearly": <><Bars of={[[24, 22, 104, 11], [24, 42, 80, 11], [66, 84, 70, 11]]} /><path d="M24 67h112" /><Dots r={5} at={[[39, 80], [29, 97], [49, 97]]} /></>,
-  meditations: <><circle cx="80" cy="60" r="46" /><circle cx="80" cy="60" r="31" /><circle cx="80" cy="60" r="17" /><Dots r={6} at={[[80, 60]]} /></>,
-  "the-republic": <><Dots r={9} at={[[26, 72]]} /><path d="M26 72 132 20M26 72l106 32M140 14v96" /><Bars of={[[62, 54, 10, 29], [116, 28, 24, 71]]} /></>,
   "mind-and-behaviour": <><path d="M44 58 22 34M44 58 16 56M44 58 24 84M22 34 12 32M22 34l2-14M24 84l-12 4M24 84l4 14M44 58h74M118 58l14-18M118 58h22M118 58l14 18" /><Dots r={13} at={[[46, 58]]} /><Dots r={5} at={[[134, 38], [142, 58], [134, 78]]} /></>,
   "human-problem-solving": <><path d="M16 98h128M42 34v64M80 34v64M118 34v64" /><Bars of={[[22, 85, 40, 12], [28, 71, 28, 12], [72, 85, 16, 12]]} /></>,
   "how-ai-works": <><path d={[36, 60, 84].flatMap((a) => [24, 48, 72, 96].map((b) => `M30 ${a} 80 ${b}`)).concat([24, 48, 72, 96].flatMap((b) => [48, 72].map((c) => `M80 ${b} 130 ${c}`))).join("")} strokeWidth="1.5" /><Dots r={8} at={[[30, 36], [30, 60], [30, 84], [80, 24], [80, 48], [80, 72], [80, 96], [130, 48], [130, 72]]} /></>,

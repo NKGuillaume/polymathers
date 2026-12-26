@@ -54,7 +54,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | | Secrets of Modern Chess Strategy (Watson) | |
 | | Think Like a Grandmaster (Kotov) | |
 | | Zurich International Chess Tournament 1953 (Bronstein) | |
-| Philosophy | Meditations (Marcus Aurelius) | **built**: `meditations`, quotes Long's public domain translation |
+| Philosophy | Meditations (Marcus Aurelius) | |
 | | Beyond Good and Evil (Nietzsche) | |
 | | Consilience (Wilson) | |
 | | Gödel, Escher, Bach (Hofstadter) | |
@@ -64,7 +64,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | | The Birth of Tragedy (Nietzsche) | |
 | | The Myth of Sisyphus (Camus) | |
 | | The Nicomachean Ethics (Aristotle) | |
-| | The Republic (Plato) | **built**: `the-republic`, quotes Jowett's public domain translation |
+| | The Republic (Plato) | |
 | | Zen in the Martial Arts (Hyams) | |
 | Psychology | Charisma (Lindholm) | |
 | | Don't Believe Everything You Think (Nguyen) | |

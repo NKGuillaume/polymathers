@@ -65,7 +65,7 @@ const SUBJECTS = [
   ["mathematics", "Mathematics", "understanding-the-derivative", "Mathematics Foundations, Probability and Statistics, Understanding the Derivative"],
   ["artificial-intelligence", "Artificial intelligence", "how-ai-works", "How AI Works, AI Engineering"],
   ["physics", "Physics", "motion-and-forces", "Motion, Forces and Energy"],
-  ["philosophy", "Philosophy", "meditations", "Thinking Clearly About Big Questions, Meditations, The Republic"],
+  ["philosophy", "Philosophy", "thinking-clearly", "Thinking Clearly About Big Questions"],
   ["psychology", "Psychology", "mind-and-behaviour", "Mind and Behaviour, Human Problem Solving"],
 ];
 

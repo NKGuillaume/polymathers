@@ -473,4 +473,3 @@ Threats, insults or harassment are not a conflict that you have to repair alone.
 - [Conflict resolution strategies](https://pressbooks.library.torontomu.ca/cmn279/chapter/11-2-conflict-resolution-strategies/), in Communication at Work by Jordan Smith (CC BY 4.0): listening, waiting until you are calm, and talking about the problem instead of the person.
 - [The paradox of team conflict revisited](https://researchonline.lse.ac.uk/id/eprint/129181/), Yuan and others, 2026: many studies of conflict in teams, taken together (summary).
 - [Thinking Clearly](/pathways/thinking-clearly), lesson 1: reasons, and what follows from them.
-- [Meditations](/pathways/meditations), lesson 3: how to answer anger.

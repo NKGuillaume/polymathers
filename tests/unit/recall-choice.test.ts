@@ -21,7 +21,6 @@ const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "how-to-prove-it": 8,
   "human-problem-solving": 10,
   "linear-algebra": 8,
-  "meditations": 5,
   "mind-and-behaviour": 7,
   "motion-and-forces": 6,
   "philosophy-of-software-design": 6,
@@ -30,7 +29,6 @@ const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "programming-foundations": 6,
   "system-design": 13,
   "system-design-interview": 13,
-  "the-republic": 6,
   "thinking-clearly": 6,
   "understanding-the-derivative": 8,
 };
