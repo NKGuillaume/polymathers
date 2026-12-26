@@ -18,7 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # Polymathers: rules, and what enforces them
 
-Run `npm run check` before you say that something works (types, lint, unit tests; CI runs the same). Browser tests: `npx playwright test`; afterwards restore the lessons with `npm run publish:content -- --target local --allow-draft`. Before you open or push to a pull request, run the project's `/verify` skill (`.claude/skills/verify`) and report what it found, including what you skipped. A change to lessons only needs the quick tests plus playing the changed lessons.
+Run `npm run check` before you say that something works (types, lint, unit tests; CI runs the same). Browser tests: `npx playwright test`; afterwards restore the lessons with `npm run publish:content -- --target local --allow-draft`. Before you open a pull request, run the project's `/verify` skill (`.claude/skills/verify`) and report what it found, including what you skipped. Run it again only if the code changed since. The skill says which tests each kind of change needs.
 
 ## Needs the owner's yes, every time
 
@@ -43,7 +43,7 @@ Run `npm run check` before you say that something works (types, lint, unit tests
 | A label may start with "+", "18." or "#" and stays text | `Inline` in `components/lesson/Prose.tsx` cannot make lists or headings |
 | No en or em dashes in our lessons and figures | `tests/unit/lessons.test.ts`, `FigureSchema` |
 | Figures are data in `content/figures/`; their text never overflows or collides | `FigureSchema`, `scripts/authoring/figures.cts` |
-| A task has exactly one defensible answer, and an error is the kind the task says it is | `prove.py` for a pathway with a `proofs` folder, in CI for `code-patterns`; otherwise judgment: run every code task, its wrong line and its decoys |
+| A task has exactly one defensible answer, and an error is the kind the task says it is | `prove.py` for a pathway with a `proofs` folder, and CI runs it for all of them; otherwise judgment: run every code task, its wrong line and its decoys |
 | Book pathways use the book's ideas in our own words; pasted book text serves only as a table of contents | judgment |
 | Research a pathway before writing it. Teach with examples and analogies | judgment |
 | Lessons speak to students who want to understand technology. A sitting takes 10 to 15 minutes | judgment |

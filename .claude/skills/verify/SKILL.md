@@ -29,6 +29,17 @@ Fix these in the lines you changed. Report older ones without changing them.
 
 ## 2. Run the checks
 
+Pick by what changed:
+
+| Change | Run |
+|---|---|
+| Lessons or figures only | step 1, `npm run prove` if a lesson has code tasks, and play the changed lessons |
+| Code for one page or component | step 1 and only the browser test files for the pages it touches: `npm run e2e -- e2e/<name>.spec.ts --trace off --reporter=list`. Load the sample lessons first and put the real ones back after, as in steps 2 and 3 |
+| The database, sign-in, saving progress, grading, publishing, or a component most pages share | everything below |
+| Before a release that joins several features | everything below |
+
+If you are not sure which row fits, run everything. Say what you skipped.
+
 If the local stack is off, start it with `npx supabase start`.
 
 1. At the same time: `npx tsc --noEmit --incremental false`, `npx eslint .`, `npx vitest run`.
@@ -42,8 +53,6 @@ If the local stack is off, start it with `npx supabase start`.
 If a browser test runs out of time, run that file again on its own before calling it a bug.
 
 If these fail with `orphan_slug`, a practice account has leftover progress in the local database. Find whose it is. Clear it only if it is an `@example.test` account that no running session is using.
-
-For a lesson-only change, step 1 plus playing the changed lessons is enough. Say that you skipped the rest.
 
 ## 3. Use the app
 
@@ -75,6 +84,6 @@ Stop the server you started and delete the `verify-` account from the local data
 
 If asked only to check, report the problems and ask before fixing. When fixing, first write a test that fails because of the bug.
 
-Run this skill before opening a pull request, and again on the pushed branch once the pull request is open. Say which of the two runs the report is about.
+Run this skill before opening a pull request. Once it is open, run it again only if the code changed since the last run, a merge from `main` that touches the same files included. GitHub repeats the types, lint, unit tests and proofs by itself.
 
 Report the verdict (works, broken or could not verify), what you ran and saw, what you tried to break, and what you did not check.
