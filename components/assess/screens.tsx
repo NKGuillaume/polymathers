@@ -78,7 +78,7 @@ export function ResultRows({ rows, testOut }: { rows: ConceptRow[]; testOut?: bo
               <span aria-hidden="true" className={`grid size-7 shrink-0 animate-cell place-items-center rounded-full border-[1.5px] ${r.status === "secure" ? "border-good bg-good text-ground" : "border-field"}`} style={{ animationDelay: `${i * 90}ms` }}>
                 {r.status === "secure" && <CheckIcon size={20} weight="bold" />}
               </span>
-              <span className="text-title">{r.name}</span>
+              <span className="min-w-0 text-title wrap-anywhere">{r.name}</span>
             </span>
             <span className="shrink-0 pt-0.5 text-small text-text-2">{(testOut ? TEST_OUT_SAYS : SAYS)[r.status]}</span>
           </p>

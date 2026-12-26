@@ -26,22 +26,24 @@ export function LessonList({ lessons, done, levels, next, groups }: { lessons: L
           >
             {l.position}
           </span>
-          <span className="min-w-0 flex-1 pt-1">
-            <span className="block text-title">{l.title}</span>
-            <span className="mt-0.5 block text-small text-text-2">{taughtIdeas(l).map((c) => c.name).join(", ")}</span>
-          </span>
-          {(isDone || showsLevel) && (
-            <span className="shrink-0 pt-2 text-label text-text-2">
-              {showsLevel ? (
-                <>
-                  <span className="sr-only">{isDone ? "Done, your level: " : "Your level: "}</span>
-                  {level}
-                </>
-              ) : (
-                "Done"
-              )}
+          <span className="flex min-w-0 flex-1 flex-col pt-1 wrap-anywhere sm:flex-row sm:gap-4">
+            <span className="min-w-0 flex-1">
+              <span className="block text-title">{l.title}</span>
+              <span className="mt-0.5 block text-small text-text-2">{taughtIdeas(l).map((c) => c.name).join(", ")}</span>
             </span>
-          )}
+            {(isDone || showsLevel) && (
+              <span className="shrink-0 pt-1 text-label text-text-2">
+                {showsLevel ? (
+                  <>
+                    <span className="sr-only">{isDone ? "Done, your level: " : "Your level: "}</span>
+                    {level}
+                  </>
+                ) : (
+                  "Done"
+                )}
+              </span>
+            )}
+          </span>
         </RowLink>
       </li>
     );
