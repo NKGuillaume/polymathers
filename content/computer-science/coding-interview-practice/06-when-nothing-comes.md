@@ -439,7 +439,7 @@ You learn a piano piece like this: first one hand, then the other. But two hands
 
 <!-- level: intermediate -->
 
-The task: `1` is a free seat. Return the side of the largest square of free seats.
+A hall has three rows, and `1` is a free seat. Return the side of the largest square of free seats.
 
 ```text
 front   11011
