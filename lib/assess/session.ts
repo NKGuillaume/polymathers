@@ -9,13 +9,13 @@ import { startRungs, weakSettings, type Past } from "./level";
 export const REVIEW_MIN = 5;
 export const REVIEW_MAX = 10;
 
-export type Assessment = { id: string; lesson_id: string | null; concepts: string[]; prior: Record<string, number>; started_at: string; finished_at: string | null; outcome: Outcome | null };
+export type Assessment = { id: string; lesson_id: string | null; concepts: string[]; prior: Record<string, number>; started_at: string; finished_at: string | null; outcome: Outcome | null; test_out: boolean };
 export type Option = { key: string; text: string };
 export type Question = Item & { slug: string; prompt: string; options: Option[] | TaskData | null; unit: string | null };
 export type Material = { prereqs: Record<string, string[]>; wanted: string[]; bank: Question[] };
 export type Turn = { answered: number; next: { question: Question; reason: Reason } | null; outcome: Outcome; material: Material };
 
-const COLS = "id, lesson_id, concepts, prior, started_at, finished_at, outcome";
+export const COLS = "id, lesson_id, concepts, prior, started_at, finished_at, outcome, test_out";
 const QUESTION_COLS = "id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit";
 type Res<T> = { data: T; error: { message: string } | null };
 const ok = <T>(r: Res<T>, what: string): NonNullable<T> => {
@@ -45,8 +45,13 @@ export async function lastFinished(db: SupabaseClient, userId: string, lessonId:
   return data as Assessment | null;
 }
 
-export async function start(admin: SupabaseClient, userId: string, lessonId: string | null, concepts: string[]): Promise<Assessment> {
+export async function start(admin: SupabaseClient, userId: string, lessonId: string | null, concepts: string[], testOut = false): Promise<Assessment> {
   const existing = await openAssessment(admin, userId, lessonId);
+  if (existing?.test_out && !testOut) {
+    const { error } = await admin.schema("learn").from("assessments").update({ test_out: false }).eq("id", existing.id);
+    if (error) throw new Error(`assessment change failed: ${error.message}`);
+    return { ...existing, test_out: false };
+  }
   if (existing) return existing;
   const prereqs = await prereqMap(admin);
   const around = [...new Set([...concepts, ...concepts.flatMap((c) => prereqs[c] ?? [])])];
@@ -56,7 +61,7 @@ export async function start(admin: SupabaseClient, userId: string, lessonId: str
   const depth = (c: string, path: string[] = []): number =>
     path.includes(c) ? 0 : Math.max(0, ...(prereqs[c] ?? []).filter((p) => concepts.includes(p)).map((p) => 1 + depth(p, [...path, c])));
   const order = lessonId ? concepts.toSorted((x, y) => depth(x) - depth(y)) : concepts;
-  const { data, error } = await learn.from("assessments").insert({ user_id: userId, lesson_id: lessonId, concepts: order, prior }).select(COLS).single();
+  const { data, error } = await learn.from("assessments").insert({ user_id: userId, lesson_id: lessonId, concepts: order, prior, test_out: testOut }).select(COLS).single();
   if (!error) return data as Assessment;
   const winner = error.code === "23505" ? await openAssessment(admin, userId, lessonId) : null;
   if (!winner) throw new Error(`assessment start failed: ${error.message}`);
@@ -106,18 +111,18 @@ async function findMaterial(db: SupabaseClient, userId: string, a: Assessment) {
 export async function turn(db: SupabaseClient, userId: string, a: Assessment, known?: Material): Promise<Turn> {
   const { prereqs, wanted, loadBank } = known ? { ...known, loadBank: async () => known.bank } : await findMaterial(db, userId, a);
   const [bank, newestTries] = await Promise.all([loadBank(), db.schema("learn").from("attempts")
-    .select("exercise_id, assessment_id, status, score, helped, created_at, exercises!inner(concept_id, stage, setting, kind, lessons!inner(status))")
+    .select("exercise_id, assessment_id, status, score, helped, created_at, assessments(test_out), exercises!inner(concept_id, stage, setting, kind, lessons!inner(status))")
     .eq("user_id", userId).eq("exercises.kind", "end_check").in("exercises.concept_id", wanted).eq("exercises.lessons.status", "published")
     .order("created_at", { ascending: false }).order("id").limit(1000)]);
   const tries = ok(newestTries, "answer lookup").reverse();
   const past = tries.flatMap((t): Past[] => {
     const e = t.exercises as unknown as { concept_id: string; stage: Stage | null; setting: string | null };
-    return t.assessment_id === a.id || t.status !== "graded" ? [] : [{ conceptId: e.concept_id, stage: e.stage ?? "apply", score: Number(t.score), meeting: t.assessment_id, setting: e.setting, helped: t.helped }];
+    return t.assessment_id === a.id || t.status !== "graded" ? [] : [{ conceptId: e.concept_id, stage: e.stage ?? "apply", score: Number(t.score), meeting: t.assessment_id, setting: e.setting, helped: t.helped, testOut: (t.assessments as unknown as { test_out: boolean } | null)?.test_out }];
   });
   const lastSeen: Record<string, number> = {};
   for (const t of tries) if (t.assessment_id !== a.id) lastSeen[t.exercise_id] = Date.parse(t.created_at);
   const input: EngineInput = {
-    mode: a.lesson_id ? "recall" : "review",
+    mode: !a.lesson_id ? "review" : a.test_out ? "test_out" : "recall",
     targets: a.concepts,
     bank,
     answers: tries.filter((t) => t.assessment_id === a.id).map((t) => ({ itemId: t.exercise_id, score: t.status === "graded" ? Number(t.score) : null })),

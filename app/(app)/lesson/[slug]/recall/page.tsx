@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { finishSession, startRecall } from "@/app/(app)/assess-actions";
+import { finishSession, startRecall, startTestOut } from "@/app/(app)/assess-actions";
 import { questionView, QuestionScreen, ResultRows } from "@/components/assess/screens";
 import { Plate } from "@/components/Plate";
 import { PracticeCard } from "@/components/practice/PracticeCard";
@@ -10,13 +10,14 @@ import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { blocking } from "@/lib/assess/engine";
 import { resultRows } from "@/lib/assess/result";
 import { lastFinished, openAssessment, prereqMap, turn } from "@/lib/assess/session";
+import { canTestOut } from "@/lib/assess/test-out";
 import { visibleLesson } from "@/lib/lesson";
 import { practiceCard } from "@/lib/practice-card";
 import { serverClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Lesson recall · Polymathers" };
 
-export default async function RecallPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function RecallPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ "test-out"?: string }> }) {
   const { slug } = await params;
   const supabase = await serverClient();
   const {
@@ -42,6 +43,19 @@ export default async function RecallPage({ params }: { params: Promise<{ slug: s
   }
 
   const done = await lastFinished(supabase, user.id, lesson.id);
+  const wantsTestOut = !done && (await searchParams)["test-out"] !== undefined;
+  if (wantsTestOut && (await canTestOut(supabase, user.id, lesson.id)))
+    return (
+      <Frame title="Show that you know it" back={back}>
+        <p className="mt-4">
+          Answer two harder questions on each idea in {lesson.title}. Get them all right and the lesson is done.
+        </p>
+        <p className="mt-3 text-text-2">You get one try at each question. The first miss ends it, and you take the lesson as normal.</p>
+        <form action={startTestOut.bind(null, lesson.slug)} className="mt-6">
+          <SubmitButton>Start</SubmitButton>
+        </form>
+      </Frame>
+    );
   if (!done)
     return (
       <Frame title={`Recall: ${lesson.title}`} back={back}>
@@ -54,6 +68,17 @@ export default async function RecallPage({ params }: { params: Promise<{ slug: s
         <form action={startRecall.bind(null, lesson.slug)} className="mt-6">
           <SubmitButton>Start</SubmitButton>
         </form>
+      </Frame>
+    );
+
+  if (done.test_out && Object.values(done.outcome?.concepts ?? {}).some((status) => status !== "secure"))
+    return (
+      <Frame title="Take the lesson" back={back}>
+        <p className="mt-4 text-read">You have not shown every idea yet, so take the lesson. Its checkpoint will ask about them again.</p>
+        <ResultRows rows={await resultRows(supabase, done)} testOut />
+        <Link href={back} className={`${BUTTON} ${PRIMARY} mt-8 min-h-12`}>
+          Start the lesson
+        </Link>
       </Frame>
     );
 
