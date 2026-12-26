@@ -365,3 +365,20 @@ change-after-a-mistake:
   - {t: Cause, n: Two folders had nearly the same name.}
   - {t: Change, n: 'A copy each night, and a second person looks.'}
   - {t: Proof, n: 'In March, it caught the next mistake.', mark: true}
+using-feedback:
+  kind: flow
+  alt: 'Four steps from top to bottom, with an arrow from the last one back to the first. Hear: the code is hard to read. Ask: which line did you read twice? Try: three clear names instead of a, b and c. Show it again, highlighted: Olga reads it once more, and may say something new.'
+  caption: Arlo's four steps. After the last one, it can begin again.
+  steps:
+  - {t: Hear, n: '"Your code is hard to read."'}
+  - {t: Ask, n: '"Which line did you read twice?"'}
+  - {t: Try, n: 'Three clear names, not a, b and c.'}
+  - {t: Show it again, n: Olga reads the new version., mark: true}
+  loop: if it is still unclear
+adapting-to-change:
+  kind: compare
+  alt: 'Two columns for Arlo''s report after the change of program. Still counts, highlighted: the numbers for six charts, the texts for six charts, and the goal of ten charts. Has to be new: the drawings of all ten charts, the way to draw, and the date.'
+  caption: Arlo's report after the change. The left column is work that was not for nothing.
+  columns:
+  - {t: Still counts, lines: [numbers for six charts, texts for six charts, 'the goal: ten charts'], mark: true}
+  - {t: Has to be new, lines: [the ten drawings, how to use the program, the date]}
