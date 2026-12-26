@@ -215,3 +215,19 @@ choosing-between-right-answers:
   - {line: [[0, 0], [40, 40]], t: scan each time, at: [27, 36]}
   - {line: [[0, 20], [40, 20]], t: sort first, at: [34, 16], mark: true}
   - {dots: [[20, 20]]}
+outline-with-helpers:
+  kind: compare
+  alt: 'The report on late trains in two stages. First the outline, highlighted, with four names: read_trains, keep_late, longest_first and names_of. Later the bodies: split each line, keep more than 5 minutes, sort by delay, take the names.'
+  caption: The left side is written first, and it already shows the whole plan. Each line on the right fills in one name.
+  columns:
+  - {t: 'First: names', lines: [read_trains, keep_late, longest_first, names_of], mark: true}
+  - {t: 'Later: bodies', lines: [Split each line, Keep more than 5 minutes, Sort by delay, Take the names]}
+slips-without-an-editor:
+  kind: table
+  alt: 'Three kinds of slips and how to spot them on paper. No return: follow each way out. Wrong name: compare the spelling with the line that made it. One round too many: work out the last value of i.'
+  caption: One reading for each row. Look for only one thing at a time.
+  head: [Slip, How to spot it]
+  rows:
+  - [No return, follow each way out]
+  - [Wrong name, compare it with the line that made it]
+  - [One round too many, work out the last value of i]

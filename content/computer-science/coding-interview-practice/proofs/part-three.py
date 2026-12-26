@@ -1,0 +1,42 @@
+def some_trains(rng):
+    return ([(rng.choice(["Ulm", "Linz", "Graz", "Bern"]), rng.randint(0, 12)) for _ in range(rng.randint(0, 6))],)
+
+
+def numbers(least, most=7, high=20):
+    return lambda rng: ([rng.randint(0, high) for _ in range(rng.randint(least, most))],)
+
+
+PROOF = {
+    "outline-with-helpers-do-1": {
+        "call": "late_names",
+        "brute": lambda trains: [name for name, delay in trains if delay > 5],
+        "tests": [([("Ulm", 3), ("Linz", 12)],), ([],), ([("Ulm", 5)],), ([("Ulm", 6)],), ([("Graz", 9), ("Bern", 8), ("Ulm", 0)],), ([("Ulm", 1), ("Graz", 2)],)],
+        "random": some_trains,
+        "says": [(([("Ulm", 3), ("Linz", 12)],), "['Linz']")],
+        "claims": [(([("Ulm", 3), ("Linz", 12)],), "['Ulm', 'Linz']"), (([("Ulm", 3), ("Linz", 12)],), "[('Linz', 12)]")],
+    },
+    "slips-without-an-editor-do-1": {
+        "call": "longest",
+        "brute": lambda delays: max(delays, default=0),
+        "tests": [([4, 0, 9, 2],), ([],), ([0],), ([7],), ([1, 2, 3],), ([3, 2, 1],), ([5, 5],)],
+        "random": numbers(0),
+        "says": [(([4, 0, 9, 2],), "None")],
+        "claims": [(([4, 0, 9, 2],), "None"), (([4, 0, 9, 2],), "2")],
+    },
+    "slips-without-an-editor-do-2": {
+        "call": "average",
+        "brute": lambda delays: sum(delays) / len(delays),
+        "tests": [([4, 8],), ([5],), ([0, 0],), ([1, 2, 3],), ([3, 2, 1, 9],), ([10, 0],)],
+        "random": numbers(1),
+        "says": [(([4, 8],), "TypeError")],
+        "claims": [(([4, 8],), "4.0"), (([4, 8],), "1.0")],
+    },
+    "slips-without-an-editor-solve-4": {
+        "call": "warmer_next",
+        "brute": lambda temps: sum(later > sooner for sooner, later in zip(temps, temps[1:])),
+        "tests": [([6, 7, 5],), ([5, 6, 7],), ([],), ([4],), ([1, 2],), ([2, 1],), ([3, 3, 4],)],
+        "random": numbers(0),
+        "says": [(([6, 7, 5],), "IndexError")],
+        "claims": [(([5, 6, 7],), "1"), (([6, 7, 5],), "0")],
+    },
+}

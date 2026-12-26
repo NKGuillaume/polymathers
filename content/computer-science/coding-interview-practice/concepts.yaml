@@ -102,3 +102,16 @@
   prereqs:
   - cost-floor
   - binary-search
+- slug: outline-with-helpers
+  name: Names first, bodies later
+  definition: Write the whole solution as calls to helpers with clear names, and fill in the helpers afterwards.
+  prereqs:
+  - input-output-contract
+  - functions
+- slug: slips-without-an-editor
+  name: Slips an editor would catch
+  definition: Small mistakes of the hand, such as a missing return or a misspelt name. On paper, read your code
+    once for each kind.
+  prereqs:
+  - outline-with-helpers
+  - loops
