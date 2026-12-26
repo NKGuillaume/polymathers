@@ -75,3 +75,15 @@
     change the meaning.
   prereqs:
   - one-real-moment
+- slug: story-bank
+  name: A small bank of stories
+  definition: About five true stories that you know well, chosen so that together they show many different qualities.
+  prereqs:
+  - story-worth-telling
+  - qualities-behind-questions
+- slug: one-story-many-angles
+  name: One story, several angles
+  definition: 'Telling the same true story for different questions: the facts stay, and the part that you tell slowly
+    changes.'
+  prereqs:
+  - story-bank

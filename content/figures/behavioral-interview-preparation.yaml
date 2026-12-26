@@ -137,3 +137,30 @@ only-true-stories:
   columns:
   - {t: Cropped, mark: true, lines: [no detour, no brand names, '"a classmate"', '"about 20, roughly"']}
   - {t: Painted over, lines: [a bigger role, somebody else's work, an invented number, a result that never came]}
+story-bank:
+  kind: table
+  alt: 'A table with four qualities down the side and two of Nadia''s stories across. Pressure: the demo and the choir. Learning: the demo. Teamwork: the choir. Leading: no story. Each fitting place says yes and is highlighted. The row for leading is empty.'
+  caption: Part of Nadia's bank. The row for leading is empty, so the next story should show that.
+  head: [Shows, Demo, Choir]
+  rows:
+  - [Pressure, 'yes', 'yes']
+  - [Learning, 'yes', '']
+  - [Teamwork, '', 'yes']
+  - [Leading, '', '']
+  marks:
+  - [0, 1]
+  - [0, 2]
+  - [1, 1]
+  - [2, 2]
+one-story-many-angles:
+  kind: table
+  alt: 'A table with three parts of the failed demo and two questions. The app fails: short for both questions. The evening: slowly for pressure, short for learning. The second laptop since then: short for pressure, slowly for learning. The two slow parts are highlighted.'
+  caption: The failed demo, told for two questions. The rows are the same facts. Only the slow part moves.
+  head: [Part, Pressure, Learning]
+  rows:
+  - [the app fails, short, short]
+  - [the evening, slowly, short]
+  - [the second laptop, short, slowly]
+  marks:
+  - [1, 1]
+  - [2, 2]
