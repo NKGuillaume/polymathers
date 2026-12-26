@@ -1181,3 +1181,94 @@ media-variants:
     b: m
   - a: w
     b: s
+notices-not-polling:
+  kind: sequence
+  alt: First the app asks the bank twice and gets nothing new. Then, with notices, the bank calls the app when there
+    is a payment, and the app answers that it was received.
+  caption: Above, the app asks and mostly hears "nothing new". Below, the bank calls only when there is news.
+  who:
+  - App
+  - Bank
+  steps:
+  - a: 0
+    b: 1
+    t: anything new?
+  - a: 1
+    b: 0
+    t: nothing new
+    dashed: true
+  - a: 0
+    b: 1
+    t: anything new?
+  - a: 1
+    b: 0
+    t: nothing new
+    dashed: true
+  - at: 0
+    note: with notices
+  - a: 1
+    b: 0
+    t: 'new payment: 35'
+    mark: true
+  - a: 0
+    b: 1
+    t: received
+    dashed: true
+limit-crossing-alerts:
+  kind: plot
+  alt: 'The total for food rises in steps: 265, 280, 315, 320. The limit is a dashed line at 300. The step from
+    280 to 315 crosses it and is highlighted. The later step stays above the line.'
+  caption: Only one step crosses the dashed limit. That is the moment for the warning.
+  x:
+  - 0
+  - 4
+  y:
+  - 250
+  - 335
+  xlabel: payments
+  ylabel: euros
+  xticks: []
+  yticks:
+  - 265
+  - 280
+  - 300
+  - 315
+  marks:
+  - line:
+    - - 0
+      - 300
+    - - 4
+      - 300
+    dashed: true
+  - line:
+    - - 0
+      - 265
+    - - 1
+      - 265
+    - - 1
+      - 280
+    - - 2
+      - 280
+  - line:
+    - - 2
+      - 280
+    - - 2
+      - 315
+    mark: true
+    t: warn
+    at:
+    - 1.6
+    - 307
+  - line:
+    - - 2
+      - 315
+    - - 3
+      - 315
+    - - 3
+      - 320
+    - - 4
+      - 320
+  - text: limit
+    at:
+    - 3.6
+    - 295

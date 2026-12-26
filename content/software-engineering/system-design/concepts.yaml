@@ -289,3 +289,23 @@
   related:
   - idempotent-operations
   - derived-data
+- slug: notices-not-polling
+  name: Notices instead of asking
+  definition: If changes are rare but must be known soon, the source sends a notice for each change, and nobody
+    has to ask again and again.
+  prereqs:
+  - spread-out-refreshes
+  - message-queues
+  related:
+  - idempotent-operations
+  - change-data-capture
+- slug: limit-crossing-alerts
+  name: Alerts at the moment of crossing
+  definition: A warning belongs to the moment in which a total crosses its limit. Before the change it was not over
+    the limit, and after it, it is.
+  prereqs:
+  - notices-not-polling
+  - running-totals
+  related:
+  - lost-updates
+  - deduplication-keys
