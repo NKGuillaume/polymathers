@@ -152,3 +152,44 @@ dependent-loops:
   - {label: i = 3, cells: ['0', '1', '2', '3', '4', '5'], marks: [4, 5], ghosts: [0, 1, 2, 3]}
   - {label: i = 4, cells: ['0', '1', '2', '3', '4', '5'], marks: [5], ghosts: [0, 1, 2, 3, 4]}
   - {label: i = 5, cells: ['0', '1', '2', '3', '4', '5'], ghosts: [0, 1, 2, 3, 4, 5]}
+call-tree-cost:
+  kind: graph
+  alt: 'A tree of calls for 2 days. The first call has 2 days left. Below it are 3 calls for sun, cloud and rain, S, C and R. Each of them has 3 calls below it: SS, SC, SR, CS, CC, CR, RS, RC and RR. The levels have 1, 3 and 9 calls, 13 in all.'
+  caption: 'Two days, three kinds of weather: 1 + 3 + 9 = 13 calls. The last level has most of them.'
+  height: 90
+  nodes:
+  - {id: a, x: 50, y: 8, t: start, mark: true}
+  - {id: s, x: 17, y: 44, t: S, shape: circle}
+  - {id: c, x: 50, y: 44, t: C, shape: circle}
+  - {id: r, x: 83, y: 44, t: R, shape: circle}
+  - {id: ss, x: 6, y: 82, t: SS, shape: text}
+  - {id: sc, x: 17, y: 82, t: SC, shape: text}
+  - {id: sr, x: 28, y: 82, t: SR, shape: text}
+  - {id: cs, x: 39, y: 82, t: CS, shape: text}
+  - {id: cc, x: 50, y: 82, t: CC, shape: text}
+  - {id: cr, x: 61, y: 82, t: CR, shape: text}
+  - {id: rs, x: 72, y: 82, t: RS, shape: text}
+  - {id: rc, x: 83, y: 82, t: RC, shape: text}
+  - {id: rr, x: 94, y: 82, t: RR, shape: text}
+  edges:
+  - {a: a, b: s}
+  - {a: a, b: c}
+  - {a: a, b: r}
+  - {a: s, b: ss}
+  - {a: s, b: sc}
+  - {a: s, b: sr}
+  - {a: c, b: cs}
+  - {a: c, b: cc}
+  - {a: c, b: cr}
+  - {a: r, b: rs}
+  - {a: r, b: rc}
+  - {a: r, b: rr}
+extra-memory:
+  kind: bars
+  alt: 'Extra memory at the deepest point when 500 prices are added up, on a scale where each equal piece of length means ten times more. Handing over a slice keeps 124,750 copied prices. Handing over a start number keeps 501 open calls. A loop keeps 2 numbers.'
+  caption: 'What is kept at the deepest point, for 500 prices. The scale is logarithmic: each equal piece of length means ten times more.'
+  top: 6
+  bars:
+  - {t: Slice, v: 5.1, s: '124,750 copied prices', mark: true}
+  - {t: Start number, v: 2.7, s: 501 open calls}
+  - {t: Loop, v: 0.3, s: 2 numbers}

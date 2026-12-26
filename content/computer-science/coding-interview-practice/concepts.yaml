@@ -77,3 +77,16 @@
     up.
   prereqs:
   - two-input-sizes
+- slug: call-tree-cost
+  name: Counting calls as a tree
+  definition: Draw each call with the calls that it makes below it. Count the calls on every level, and add the
+    levels up.
+  prereqs:
+  - dependent-loops
+  - base-case
+- slug: extra-memory
+  name: Memory you add yourself
+  definition: 'What your code needs on top of the input: lists and sets that it builds, copies, and calls that wait.'
+  prereqs:
+  - two-input-sizes
+  - call-stack
