@@ -247,3 +247,14 @@
   prereqs:
   - matching-the-job
   - story-bank
+- slug: real-weakness
+  name: A real weakness
+  definition: A true weakness of middle size, together with a step against it that already runs.
+  prereqs:
+  - change-after-a-mistake
+  - strengths-with-proof
+- slug: questions-for-them
+  name: Questions for the interviewer
+  definition: Asking what you need to know for your own decision, and what no web page can tell you.
+  prereqs:
+  - why-this-company
