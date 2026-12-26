@@ -449,7 +449,8 @@ def whole_pairs(boards):
     count = 0
     for i in range(len(boards)):
         for j in range(i):
-            total = boards[i] + boards[j]
+            total = boards[i]
+            total += boards[j]
             if total % 7 == 0:
                 count += 1
     return count
@@ -468,8 +469,10 @@ With a computer, compare both versions on many small random lists:
 ```python
 for _ in range(1000):
     size = random.randint(0, 6)
-    boards = random.choices(range(1, 20), k=size)
-    assert fast(boards) == whole_pairs(boards)
+    boards = [random.randint(1, 19)
+              for _ in range(size)]
+    right = whole_pairs(boards)
+    assert fast(boards) == right
 ```
 
 Is the slow code always right? No. If `j` runs over all places, each pair counts twice, and 7 is paired with itself. For our five boards that gives 9. So check the slow code by hand once, on a small example.
@@ -496,9 +499,11 @@ For each board, the inner loop asks: "How many **earlier** boards have the **rem
 def whole_pairs(boards):
     seen, count = {}, 0
     for board in boards:
-        rest, need = board % 7, -board % 7
+        rest = board % 7
+        need = -board % 7
         count += seen.get(need, 0)
-        seen[rest] = seen.get(rest, 0) + 1
+        old = seen.get(rest, 0)
+        seen[rest] = old + 1
     return count
 ```
 

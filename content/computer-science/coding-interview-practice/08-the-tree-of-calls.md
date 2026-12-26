@@ -428,7 +428,8 @@ def write(diary, days):
         print(diary)
         return
     for weather in "SCR":
-        write(diary + weather, days - 1)
+        longer = diary + weather
+        write(longer, days - 1)
 ```
 
 Draw it as a **tree of calls**: below each call stand the calls that it makes. For 2 days, the levels have 1, 3 and 9 calls, so 13 in all.
@@ -471,7 +472,8 @@ Add up 500 prices:
 def total(prices):
     if not prices:
         return 0
-    return prices[0] + total(prices[1:])
+    rest = total(prices[1:])
+    return prices[0] + rest
 ```
 
 `prices[1:]` is a copy of all prices except the first one. So 499 are copied, then 498, down to 0: 124,750 in all. Each call waits for the next one and keeps its copy.
