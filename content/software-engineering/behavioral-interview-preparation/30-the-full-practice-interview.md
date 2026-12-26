@@ -499,7 +499,7 @@ Where the recipe stops: the cook can taste the soup. You often do not hear why i
 
 <!-- level: advanced -->
 
-Does looking back help? A paper from 2013 took 46 groups of people together, 2,136 in all. Those who looked back on their work in an orderly way did about 25 percent better than those who did not. These were teams and single people in training and at work. Job interviews are not named in the summary.
+Does looking back help? A paper from 2013 put the results of 46 groups together, 2,136 people in all. Those who looked back on their work in an orderly way did about 25 percent better than those who did not. These were teams and single people in training and at work. Job interviews are not named in the summary.
 
 **A private exercise:** answer one question aloud, and record it on your own phone. Listen once, write your two lines, and delete it. This app never asks for a recording.
 

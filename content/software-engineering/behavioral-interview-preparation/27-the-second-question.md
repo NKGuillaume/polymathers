@@ -423,7 +423,7 @@ In lesson 4, Teo told how a slow class page became fast. Now the interviewer ask
 
 That is the whole story again. Second try:
 
-"I timed each step, and I added the index. The other two tested it on their phones."
+"I timed each step, and I added an index, a sorted list for quick searches. The others tested it on phones."
 
 "What would you do differently today?"
 
