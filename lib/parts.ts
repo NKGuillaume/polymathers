@@ -32,6 +32,9 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["the-first-step", "Leading without a title"],
     ["hard-problem-short-time", "Hard choices"],
     ["a-failure-worth-telling", "Growing"],
+    ["tell-me-about-yourself", "You and this job"],
+    ["your-project-in-one-minute", "Technical stories"],
+    ["the-second-question", "In the room, and practice"],
   ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],
