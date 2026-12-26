@@ -478,7 +478,7 @@ But snow comes by luck. A bad input can also be sent on purpose, by somebody who
 - **At worst:** if all n keys land in one slot, it reads n keys.
 - **Spread over many steps:** one `append` may have to copy the whole list. But that is rare. So n appends take about n steps **together**.
 
-The last two are easy to mix up with the first. The average needs luck: with bad keys, n lookups cost n squared. The appends need no luck. Their total holds for every input.
+The first and the last are easy to mix up. The average needs luck: with bad keys, n lookups cost n squared. The appends need no luck. Their total holds for every input.
 
 The way to work takes 20 minutes, except in heavy snow. But snow comes by chance, and a worst case can be sent on purpose.
 
