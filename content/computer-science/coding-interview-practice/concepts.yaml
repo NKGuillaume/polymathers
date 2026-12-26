@@ -300,3 +300,16 @@
   prereqs:
   - weighted-links
   - heaps
+- slug: quicksort-partition
+  name: Quicksort
+  definition: Choose one value as the splitter, put smaller values to its left and larger ones to its right, and
+    do the same with each side.
+  prereqs:
+  - merge-sort
+  - call-tree-cost
+- slug: quickselect
+  name: Only the k-th one
+  definition: After a split, the splitter knows its final place. So you go on only in the side that holds the place
+    you want.
+  prereqs:
+  - quicksort-partition

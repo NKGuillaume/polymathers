@@ -748,3 +748,19 @@ nearest-settled-first:
       - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
       - {id: C, x: 90, y: 45, t: 'C: 6', shape: box, mark: true}
       edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+quicksort-partition:
+  kind: cells
+  alt: 'Quicksort of 5, 2, 8, 1, 9. In the start row, the splitter 5 is highlighted. After the first split, the row is 2, 1, 5, 8, 9, and the 5 is final. After the second round, the splitters 2 and 8 stand at their final places too, and the row is 1, 2, 5, 8, 9.'
+  caption: 'Highlighted in the first row: the splitter. Below: all splitters so far. Each stands at its final place.'
+  rows:
+  - {label: Start, cells: ['5', '2', '8', '1', '9'], marks: [0]}
+  - {label: Split around 5, cells: ['2', '1', '5', '8', '9'], marks: [2]}
+  - {label: Split both sides, cells: ['1', '2', '5', '8', '9'], marks: [1, 2, 3]}
+quickselect:
+  kind: cells
+  alt: 'The search for the fourth smallest of 5, 2, 8, 1, 9. After the split around 5, the values 2, 1 and 5 are faded, because they are places 1 to 3. The larger side 8, 9 is split around 8, and the 8 is highlighted as the answer.'
+  caption: 'Looking for place 4. The faded values are never looked at again, and never sorted.'
+  rows:
+  - {label: Start, cells: ['5', '2', '8', '1', '9']}
+  - {label: Split around 5, cells: ['2', '1', '5', '8', '9'], ghosts: [0, 1, 2]}
+  - {label: Split around 8, cells: ['2', '1', '5', '8', '9'], ghosts: [0, 1, 2, 4], marks: [3], index: ['1', '2', '3', '4', '5']}
