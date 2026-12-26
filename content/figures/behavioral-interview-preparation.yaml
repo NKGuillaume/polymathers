@@ -260,3 +260,21 @@ motivating-others:
   marks:
   - [0, 0]
   - [0, 1]
+telling-responsibility:
+  kind: compare
+  alt: 'Two columns with the same event. An excuse: the import had problems, some data was lost, such things happen. Ownership, highlighted: I had not tested it, I told the manager, I put 40 numbers back, now I try ten rows first.'
+  caption: The same event, told twice. On the right, every line has an "I".
+  columns:
+  - {t: Excuse, lines: [the import had problems, some data was lost, such things happen]}
+  - {t: Ownership, mark: true, lines: [I had not tested it, I told the manager, I put 40 numbers back, now I try ten rows first]}
+influence-without-authority:
+  kind: sequence
+  alt: 'Messages between Cleo, Dara and the others, from top to bottom. Dara to Cleo, highlighted: please review. Cleo to Dara: one mistake. Dara to the others: look at this. Dara to the others: two weeks? The others to Dara: yes, we try it.'
+  caption: Dara goes first. Only then comes the question to the others.
+  who: [Cleo, Dara, The others]
+  steps:
+  - {a: 1, b: 0, t: please review, mark: true}
+  - {a: 0, b: 1, t: one mistake}
+  - {a: 1, b: 2, t: look at this}
+  - {a: 1, b: 2, t: two weeks?}
+  - {a: 2, b: 1, t: 'yes, we try it'}

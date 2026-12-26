@@ -139,3 +139,14 @@
   definition: Finding out what holds a person back, or what they care about, before you push.
   prereqs:
   - leadership-without-a-title
+- slug: telling-responsibility
+  name: A story of responsibility
+  definition: Saying plainly what was yours, how you repaired it, and what you do differently since then.
+  prereqs:
+  - results-you-can-show
+- slug: influence-without-authority
+  name: Influence without authority
+  definition: Winning people over with a shared goal, your own example and a short trial, when you cannot give them
+    orders.
+  prereqs:
+  - leadership-without-a-title
