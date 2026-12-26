@@ -96,7 +96,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 
 | Subject | Built | Not written yet |
 |---|---|---|
-| Computer science | `how-computing-systems-work` (started), `code-patterns` (started), `programming-foundations`, `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works` | Operating systems, Computer architecture, Networks, Cybersecurity |
+| Computer science | `how-computing-systems-work`, `code-patterns` (started), `programming-foundations`, `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works` | Operating systems, Computer architecture, Networks, Cybersecurity |
 | Software engineering | distributed systems and data storage, in `data-intensive-applications`; `system-design` and `system-design-interview` (adapted from The System Design Primer, CC BY 4.0); software design, in `philosophy-of-software-design` | Design patterns, Architecture, Testing, Refactoring |
 | Mathematics | `understanding-the-derivative`; proof and logic, in `how-to-prove-it`; `algebra`; `probability-and-statistics`; `linear-algebra` | Integrals, Discrete mathematics, Mathematical logic, Computability |
 | Physics | `motion-and-forces` | Electromagnetism, Thermodynamics, Waves and optics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |

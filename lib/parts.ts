@@ -1,4 +1,10 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "how-computing-systems-work": [
+    ["switches-with-a-value", "Bits, logic and types"],
+    ["one-line-many-steps", "Follow a computation"],
+    ["near-far-and-a-copy", "Store and retrieve"],
+    ["fast-for-one-fast-for-many", "Measure performance and grow"],
+  ],
   "code-patterns": [
     ["on-the-guest-list", "Arrays and hashing"],
     ["two-people-one-shelf", "Two pointers"],
@@ -9,6 +15,14 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["down-one-branch", "Trees and graphs"],
     ["the-podium", "Heaps and intervals"],
     ["the-furthest-lamp", "Choices and stored answers"],
+  ],
+  algebra: [
+    ["the-right-kind-of-number", "Numbers"],
+    ["letters-for-numbers", "Expressions and roots"],
+    ["keep-the-balance", "Equations"],
+    ["one-button-one-drink", "Functions and growth"],
+    ["as-the-crow-flies", "Shapes and angles"],
+    ["the-rule-behind-the-list", "Patterns, sums and the final"],
   ],
   "data-intensive-applications": [
     ["source-of-truth", "Data systems and requirements"],
