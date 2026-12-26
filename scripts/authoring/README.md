@@ -19,7 +19,7 @@ Work out the value.
 = $3 + 10 = 13$.
 ```
 
-A pathway with code tasks can have a `proofs` folder beside its lessons, as `code-patterns` does, with one file for each part. This runs every task shown as code and tries the wrong answers too. `npm run prove` does it for `code-patterns` and `coding-interview-practice`, and CI runs that on every pull request:
+A pathway with code tasks can have a `proofs` folder beside its lessons, as `code-patterns` does, with one file for each part. This runs every task shown as code and tries the wrong answers too. `npm run prove` does it for every pathway with a `proofs` folder, and CI runs that on every pull request. For one pathway:
 
 ```bash
 python scripts/authoring/prove.py . <subject> <pathway>
