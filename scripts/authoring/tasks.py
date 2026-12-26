@@ -1,11 +1,17 @@
-import sys,re,glob,yaml,io,contextlib,itertools
+import sys,re,glob,yaml,io,contextlib,itertools,math
 repo,src,subject,pathway=sys.argv[1:]
 T={};S={};cur=ex=None;short=None
+ROUNDING=1e-9
 STAGES={'d':'distinguish','t':'transfer'}
 def new(h):
-    m=re.match(r'^(c|[edt](\d)) (blanks|fix|order|sort)( code)?$',h)
+    m=re.match(r'^(c|[edt](\d)) (blanks|fix|order|sort|choice|number)( code)?$',h)
     if not m: return None
-    return {'kind':'check' if m[1]=='c' else 'end_check','st':STAGES.get(m[1][0]),'d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{}}
+    return {'kind':'check' if m[1]=='c' else 'end_check','st':STAGES.get(m[1][0]),'d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{},'options':[],'replies':[]}
+def number(s): v=float(s); return int(v) if v.is_integer() else v
+def reply(v,code):
+    target,note=v.split(' :: ',1); piece,*where=[x if code else x.strip() for x in target.split(' | ')]
+    place={} if not where else {'before':where[1]} if where[0]=='before' else {'gap':int(where[0])}
+    return {'piece':piece,**place,'note':note.strip()}
 for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     if short is not None:
         if l=='$': S[cur]=short; short=None
@@ -20,6 +26,11 @@ for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     if k=='?': ex['prompt']=v
     elif k==':': ex['L'].append(v)
     elif k=='!': a,b=v.split(' >> '); ex['wrong']=len(ex['L']); ex['L'].append(a.rstrip()); ex['fix']=b.rstrip()
+    elif k=='-' and ex['format']=='choice': text,_,note=v.partition(' :: '); ex['options'].append({'text':text.strip(),'note':note.strip()})
+    elif k=='+': ex['options'].append({'text':v.strip(),'correct':True})
+    elif k=='#': ex['answer'],ex['tolerance'],*ex['unit']=v.split(' | ')
+    elif k=='%': ex['sum']=v
+    elif k=='~': ex['replies'].append(reply(v,ex['code']))
     elif k=='-': ex['dec']+=[x if ex['code'] else x.strip() for x in v.split(' | ')]
     elif k=='>': a,b=v.split(': ',1); ex['g'][a]=[x.strip() for x in b.split(' | ')]
     elif k=='=': ex['ref']=v
@@ -29,6 +40,10 @@ def check(c,e):
     if f=='sort' and not 2<=len(e['g'])<=3: raise SystemExit(f'{c}: a sort task needs 2 or 3 groups, not {len(e["g"])}')
     for t in [e['prompt'],e.get('ref','')]+e['L']:
         if re.search(r'\bdecoys?\b',t,re.I): raise SystemExit(f'{c}: learners do not know the word "decoy": {t}')
+    if f=='number':
+        if not {'answer','sum'}<=e.keys(): raise SystemExit(f'{c}: a number task needs a "# " line with the answer and a "% " line that computes it')
+        got=eval(e['sum'],{'math':math})
+        if not math.isclose(got,number(e['answer']),rel_tol=0,abs_tol=max(number(e['tolerance']),ROUNDING)): raise SystemExit(f'{c}: answer {e["answer"]}, computed {got}')
     if f!='blanks' or not e['code']: return
     text='\n'.join(e['L']); right=re.findall(r'\{\{(.*?)\}\}',text); parts=re.split(r'\{\{.*?\}\}',text)
     if 'print(' not in text or re.search(r'\b(while|open|input|requests|subprocess|os)\b',text): return
@@ -48,13 +63,16 @@ def out(c,i,e):
     chk=e['kind']=='check'; r=e['d']==1 and not e['st']
     o={'key':f"{c}-{'do' if chk else 'solve'}-{i}",'concept':c,'kind':e['kind']}
     if not chk: o['stage']=e['st'] or ('recall' if r else 'apply')
-    o|={'dimension':'recall' if r else 'application','format':e['format'],'prompt':e['prompt']}
+    o|={'dimension':'recall' if r else 'application','format':'numeric' if e['format']=='number' else e['format'],'prompt':e['prompt']}
     if e['code']: o['code']=True
     f=e['format']
     if f=='blanks': o|={'text':'\n'.join(e['L']),'decoys':[x.strip() for x in e['dec']]}
     if f=='fix': o|={'lines':e['L'],'wrong':e['wrong'],'fix':e['fix'],'decoys':e['dec']}
-    if f=='order': o['items']=e['L']
+    if f=='order': o|={'items':e['L']}|({'decoys':e['dec']} if e['dec'] else {})
     if f=='sort': o['groups']=e['g']
+    if f=='choice': o['options']=e['options']
+    if f=='number': o|={'answer':number(e['answer']),'tolerance':number(e['tolerance'])}|({'unit':e['unit'][0].strip()} if e['unit'] else {})
+    if e['replies']: o['replies']=e['replies']
     return o|{'reference_answer':e['ref'],'difficulty':e['d']}
 class D(yaml.SafeDumper): pass
 D.add_representer(str,lambda d,s:d.represent_scalar('tag:yaml.org,2002:str',s,style='|' if '\n' in s else None))
