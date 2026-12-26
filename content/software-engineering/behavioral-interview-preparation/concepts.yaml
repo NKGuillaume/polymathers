@@ -271,3 +271,17 @@
   prereqs:
   - actions-with-i
   - project-in-a-minute
+- slug: decision-story
+  name: Telling a technical decision
+  definition: One technical choice, told with the need, the reason, its cost, and the point at which you would choose
+    again.
+  prereqs:
+  - options-you-rejected
+  - project-in-a-minute
+- slug: technical-story-for-all
+  name: A technical story for anyone
+  definition: 'A story about a fault that an outsider can follow: few technical words, each explained, and a lesson
+    that helps elsewhere too.'
+  prereqs:
+  - telling-a-hard-problem
+  - explaining-to-a-beginner

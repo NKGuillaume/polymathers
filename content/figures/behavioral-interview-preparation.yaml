@@ -505,3 +505,23 @@ your-share-of-the-work:
   - {t: Search, n: Owen}
   - {t: What we store about a book, n: all three}
   - {t: Import of book lists, n: Suki, mark: true}
+decision-story:
+  kind: table
+  alt: 'A table with three columns: a question, then, and today. How many members? 200 then, 50,000 today. Who makes changes? Only Zeynep then, six people today, highlighted. What fits? A file then, a database today.'
+  caption: The file was right then. The middle row is what changed the choice.
+  head: ['', Then, Today]
+  rows:
+  - [Members, '200', '50,000']
+  - [Who makes changes?, one person, six people]
+  - [What fits?, a file, a database]
+  marks: [[1, 2]]
+technical-story-for-all:
+  kind: flow
+  alt: 'Five steps from top to bottom. Clue: the program stops only on Mondays. Guess: yesterday was Sunday, and the shop was closed. Test: a day without sales gives the same error. Cause: it divided zero dollars by zero sales. Lesson, highlighted: ask of each list, what if it is empty?'
+  caption: The bug that came on Mondays. Only the last box helps in other projects too.
+  steps:
+  - {t: Clue, n: It stops only on Mondays.}
+  - {t: Guess, n: 'Yesterday was Sunday, and the shop was closed.'}
+  - {t: Test, n: A day without sales gives the same error.}
+  - {t: Cause, n: It divided zero dollars by zero sales.}
+  - {t: Lesson, n: 'Ask of each list: what if it is empty?', mark: true}
