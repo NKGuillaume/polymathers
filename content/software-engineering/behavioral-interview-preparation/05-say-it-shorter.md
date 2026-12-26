@@ -165,9 +165,9 @@ exercises:
   - Well, there is a lot that I could say about that.
   - Last spring nobody in the club could do it.
   - I had to make a two minute film by May.
-  - I took a short course and cut a test film first.
+  - I took a short course and made a test film first.
   wrong: 0
-  fix: I learned to cut video, so our club could show its first film.
+  fix: I learned to edit video, so our club could show its first film.
   decoys:
   - I have always enjoyed learning new things.
   - It all began when our club was founded.
@@ -319,7 +319,7 @@ exercises:
   format: choice
   prompt: You lost a bag and put up a note. Which note leaves out only what the reader would not miss?
   options:
-  - text: 'Lost on Monday in room 12: a red bag with a laptop. Call Kai at 555 0101.'
+  - text: 'Lost on Monday in room 12: a red bag with a blue strap. Call Kai at 555 0101.'
     correct: true
   - text: 'Lost: a red bag. It was a present from my sister. Call Kai at 555 0101.'
     note: Nobody needs the sister. But where and when was it lost?

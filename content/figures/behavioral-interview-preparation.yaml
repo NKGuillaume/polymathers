@@ -80,15 +80,15 @@ answer-first:
   - {t: Result, n: Now the table is ready in a minute.}
 cutting-details:
   kind: bars
-  alt: 'Eight bars with the number of words in each part of the answer, before and after cutting. Situation: 90 before, 20 after. Task: 20 before, 15 after. Action: 50 before, 40 after. Result: 40 before, 15 after.'
-  caption: Zoe's answer went from 200 words to 90. Most of the cut words were scene. The action lost the least of its length.
+  alt: 'Eight bars with the number of words in each part of the answer, before and after cutting. The first sentence is counted with the result. Situation: 90 before, 15 after. Task: 20 before, 15 after. Action: 50 before, 40 after. Result: 40 before, 20 after.'
+  caption: Zoe's answer went from 200 words to 90. Most of the cut words were scene. The first sentence is counted with the result.
   unit: ' words'
   bars:
   - {t: Situation before, v: 90}
-  - {t: Situation after, v: 20, mark: true}
+  - {t: Situation after, v: 15, mark: true}
   - {t: Task before, v: 20}
   - {t: Task after, v: 15, mark: true}
   - {t: Action before, v: 50}
   - {t: Action after, v: 40, mark: true}
   - {t: Result before, v: 40}
-  - {t: Result after, v: 15, mark: true}
+  - {t: Result after, v: 20, mark: true}
