@@ -298,3 +298,16 @@
     to find out.
   prereqs:
   - follow-up-questions
+- slug: reading-the-question
+  name: Hearing what is asked
+  definition: Counting the parts of a question before you begin, and checking at the end that each part has an answer.
+  prereqs:
+  - qualities-behind-questions
+  - follow-up-questions
+- slug: what-would-you-do
+  name: When they ask what you would do
+  definition: 'A question about a plan: ask for the missing fact, name your first step, say why, and add a true
+    moment that comes near.'
+  prereqs:
+  - reading-the-question
+  - deciding-with-gaps

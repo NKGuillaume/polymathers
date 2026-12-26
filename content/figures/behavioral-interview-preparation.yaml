@@ -543,3 +543,21 @@ saying-you-dont-know:
   columns:
   - {t: A bluff, lines: ['Yes, sure.', '"What did you build?"', no answer]}
   - {t: Honest, mark: true, lines: ['No, I have not used it.', I know Python well., I would begin with the free book.]}
+reading-the-question:
+  kind: table
+  alt: 'A table with four checks for the first answer that Ines gave. Every part answered? No, highlighted: what did I learn? One real moment? Yes, the two talks. A step that I took? Yes, I asked four friends. A result? Yes, three liked the short ones better.'
+  caption: Four checks for the first answer. Three are fine, and one part of the question is still open.
+  head: [Check, '', What we hear]
+  rows:
+  - [Every part answered?, 'no', nothing about learning]
+  - [One real moment?, 'yes', the two talks]
+  - [A step that I took?, 'yes', I asked four friends]
+  - [A result?, 'yes', three liked the short ones]
+  marks: [[0, 1]]
+what-would-you-do:
+  kind: compare
+  alt: 'Two columns. Tell me about a time: it has happened, I say I did, and I tell one moment. What would you do if, highlighted: it is a plan, I say I would, and I ask, name a first step and say why.'
+  caption: The left one wants a memory, and the right one wants a plan. The words "I did" and "I would" keep them apart.
+  columns:
+  - {t: Tell me about a time, lines: [a memory, '"I did ..."', one moment and its result]}
+  - {t: What would you do if, mark: true, lines: [a plan, '"I would ..."', 'ask, first step, why']}
