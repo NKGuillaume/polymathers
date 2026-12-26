@@ -449,3 +449,23 @@ matching-the-job:
   - {a: a, b: d}
   - {a: b, b: e}
   - {a: c, b: f, dashed: true}
+honest-career-goals:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Priya''s answer. Direction, highlighted: I want to get really good at testing. So far: I have tested two apps for a course. This job: your team tests every day. Open: whether I will lead a team one day.'
+  caption: Priya's goal. The first box is clear, and the last one may stay open.
+  steps:
+  - {t: Direction, n: I want to get really good at testing., mark: true}
+  - {t: So far, n: I have tested two apps for a course.}
+  - {t: This job, n: Your team tests every day.}
+  - {t: Open, n: whether I will lead a team one day}
+strengths-with-proof:
+  kind: table
+  alt: 'A table with two strengths of Priya. I keep order: one list, and nobody in the wrong room, helps with 20 visits a week. I am patient: six evenings of email with a neighbor, helps with new guests. The proof column is highlighted.'
+  caption: Two of Priya's strengths. Without the middle column, they are only claims.
+  head: [Strength, Proof, How it helps]
+  rows:
+  - [I keep order, 'one list, nobody in the wrong room', 20 visits a week]
+  - [I am patient, six evenings of email with a neighbor, new guests]
+  marks:
+  - [0, 1]
+  - [1, 1]

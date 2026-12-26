@@ -236,3 +236,14 @@
     first.
   prereqs:
   - why-this-company
+- slug: honest-career-goals
+  name: Honest goals
+  definition: What you want to get better at, why this job is a step towards it, and what you do not know yet.
+  prereqs:
+  - why-this-work
+- slug: strengths-with-proof
+  name: Strengths with proof
+  definition: One strength that the job needs, one real moment that shows it, and how it helps there.
+  prereqs:
+  - matching-the-job
+  - story-bank
