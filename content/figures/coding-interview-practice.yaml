@@ -853,3 +853,22 @@ walk-one-use:
   - {a: 0, b: 1, t: 'Bike 7 is back,|9:40'}
   - {a: 1, b: 2, t: 'End: 9:40'}
   - {a: 2, b: 0, t: 30 minutes}
+first-two-minutes:
+  kind: flow
+  alt: 'Four steps in a row. Say it back: in and out. Solve one small example by hand. Find the question that you ask again and again, highlighted. Then name an idea.'
+  caption: 'The idea comes last. The highlighted step tells you which one to try.'
+  steps:
+  - {t: Say it back, n: 'What goes in, and what comes out?'}
+  - {t: One small example, n: 'Solve it by hand.'}
+  - {t: Find the clue, n: 'Which question do you ask again and again?', mark: true}
+  - {t: Name an idea, n: 'It answers this question fast.'}
+dropping-an-idea:
+  kind: compare
+  alt: 'Two bags for things of 3, 3, 2, 2 and 2 kg. On the left the first idea: bag one gets 3, 2 and 2, which is 7 kg, and bag two gets 3 and 2, which is 5 kg. On the right, by hand and highlighted: bag one gets 3 and 3, bag two gets 2, 2 and 2, so both have 6 kg.'
+  caption: 'The same things, two results. The right side breaks the idea on the left.'
+  columns:
+  - t: Heaviest next
+    lines: ['Bag 1: 3 + 2 + 2 = 7', 'Bag 2: 3 + 2 = 5', 'So: not possible']
+  - t: By hand
+    mark: true
+    lines: ['Bag 1: 3 + 3 = 6', 'Bag 2: 2 + 2 + 2 = 6', 'So: possible']

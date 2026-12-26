@@ -352,3 +352,18 @@
   prereqs:
   - who-knows-what
   - tracing-what-is-written
+- slug: first-two-minutes
+  name: The first two minutes
+  definition: Before you choose an idea, say the task back, solve one small example by hand, and notice which question
+    you ask again and again.
+  prereqs:
+  - input-output-contract
+  - telling-example
+  - naming-the-pattern
+- slug: dropping-an-idea
+  name: Drop an idea cleanly
+  definition: When a small example breaks your idea, say what broke it, keep what is still true, and name the next
+    idea.
+  prereqs:
+  - when-to-change-course
+  - telling-example
