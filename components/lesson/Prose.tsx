@@ -80,7 +80,7 @@ function oneLine(this: { data: () => unknown }) {
 export function Inline({ markdown }: { markdown: string }) {
   return (
     <span className="reading [font-size:inherit] [line-height:inherit] [overflow-wrap:inherit]">
-      <Markdown skipHtml allowedElements={["p", "span", "em", "strong", "code"]} unwrapDisallowed remarkPlugins={[remarkMath, oneLine]} rehypePlugins={[[rehypeKatex, KATEX]]} components={{ p: ({ children }) => <>{children}</> }}>
+      <Markdown skipHtml allowedElements={["p", "span", "em", "strong", "code", "svg", "path"]} unwrapDisallowed remarkPlugins={[remarkMath, oneLine]} rehypePlugins={[[rehypeKatex, KATEX]]} components={{ p: ({ children }) => <>{children}</> }}>
         {markdown}
       </Markdown>
     </span>

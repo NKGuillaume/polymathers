@@ -747,3 +747,2030 @@ logarithms:
     t: which t?
     at: [11, 0.9]
     mark: true
+function-notation:
+  kind: flow
+  alt: Three boxes in a row. The input is 3 seconds. The rule h works out 20 times 3 minus 5 times 3 squared. The
+    output is 15 metres.
+  caption: 'One time goes in, one height comes out. In short: $h(3) = 15$.'
+  steps:
+  - t: 'Input: 3 seconds'
+  - t: Rule $h$
+    n: $20 \cdot 3 - 5 \cdot 3^2$
+    mark: true
+  - t: 'Output: 15 metres'
+function-graphs:
+  kind: explore
+  alt: The height of the ball over time. The curve rises from 0 to 20 metres at 2 seconds and falls back to 0 at
+    4 seconds. A point moves along it in steps of half a second.
+  caption: Move the time and read the height. Find the two times at which the ball is 15 metres high.
+  control: Time
+  start: 1
+  frames:
+  - t: 0 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 0 seconds and 0 metres.
+      caption: $h(0) = 0$. The ball leaves your hand.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - dots:
+        - [0, 0]
+        mark: true
+  - t: 0.5 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 0.5 seconds and 8.75 metres.
+      caption: $h(0.5) = 8.75$. It is climbing.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - line:
+        - [0.5, 0]
+        - [0.5, 8.75]
+        dashed: true
+      - line:
+        - [0, 8.75]
+        - [0.5, 8.75]
+        dashed: true
+      - dots:
+        - [0.5, 8.75]
+        mark: true
+  - t: 1 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 1 seconds and 15 metres.
+      caption: $h(1) = 15$. It is climbing.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - line:
+        - [1, 0]
+        - [1, 15]
+        dashed: true
+      - line:
+        - [0, 15]
+        - [1, 15]
+        dashed: true
+      - dots:
+        - [1, 15]
+        mark: true
+  - t: 1.5 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 1.5 seconds and 18.75 metres.
+      caption: $h(1.5) = 18.75$. It is climbing.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - line:
+        - [1.5, 0]
+        - [1.5, 18.75]
+        dashed: true
+      - line:
+        - [0, 18.75]
+        - [1.5, 18.75]
+        dashed: true
+      - dots:
+        - [1.5, 18.75]
+        mark: true
+  - t: 2 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 2 seconds and 20 metres.
+      caption: $h(2) = 20$. This is the highest point.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - line:
+        - [2, 0]
+        - [2, 20]
+        dashed: true
+      - line:
+        - [0, 20]
+        - [2, 20]
+        dashed: true
+      - dots:
+        - [2, 20]
+        mark: true
+  - t: 2.5 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 2.5 seconds and 18.75 metres.
+      caption: $h(2.5) = 18.75$. It is falling.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - line:
+        - [2.5, 0]
+        - [2.5, 18.75]
+        dashed: true
+      - line:
+        - [0, 18.75]
+        - [2.5, 18.75]
+        dashed: true
+      - dots:
+        - [2.5, 18.75]
+        mark: true
+  - t: 3 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 3 seconds and 15 metres.
+      caption: $h(3) = 15$. It is falling.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - line:
+        - [3, 0]
+        - [3, 15]
+        dashed: true
+      - line:
+        - [0, 15]
+        - [3, 15]
+        dashed: true
+      - dots:
+        - [3, 15]
+        mark: true
+  - t: 3.5 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 3.5 seconds and 8.75 metres.
+      caption: $h(3.5) = 8.75$. It is falling.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - line:
+        - [3.5, 0]
+        - [3.5, 8.75]
+        dashed: true
+      - line:
+        - [0, 8.75]
+        - [3.5, 8.75]
+        dashed: true
+      - dots:
+        - [3.5, 8.75]
+        mark: true
+  - t: 4 s
+    figure:
+      kind: plot
+      alt: The height curve of the ball with a point at 4 seconds and 0 metres.
+      caption: $h(4) = 0$. It is back where it started.
+      x: [0, 4.3]
+      y: [0, 23]
+      xlabel: seconds
+      ylabel: metres
+      xticks: [0, 1, 2, 3, 4]
+      yticks: [0, 5, 10, 15, 20]
+      marks:
+      - line:
+        - [0, 0]
+        - [0.125, 2.422]
+        - [0.25, 4.688]
+        - [0.375, 6.797]
+        - [0.5, 8.75]
+        - [0.625, 10.547]
+        - [0.75, 12.188]
+        - [0.875, 13.672]
+        - [1, 15]
+        - [1.125, 16.172]
+        - [1.25, 17.188]
+        - [1.375, 18.047]
+        - [1.5, 18.75]
+        - [1.625, 19.297]
+        - [1.75, 19.688]
+        - [1.875, 19.922]
+        - [2, 20]
+        - [2.125, 19.922]
+        - [2.25, 19.688]
+        - [2.375, 19.297]
+        - [2.5, 18.75]
+        - [2.625, 18.047]
+        - [2.75, 17.188]
+        - [2.875, 16.172]
+        - [3, 15]
+        - [3.125, 13.672]
+        - [3.25, 12.188]
+        - [3.375, 10.547]
+        - [3.5, 8.75]
+        - [3.625, 6.797]
+        - [3.75, 4.688]
+        - [3.875, 2.422]
+        - [4, 0]
+      - dots:
+        - [4, 0]
+        mark: true
+domain-and-range:
+  kind: plot
+  alt: The graph of the square root of x minus 5. It starts at the filled point 5 on the horizontal axis and rises
+    slowly to the right. The axis is highlighted from 5 onwards. To the left of 5 there is no curve.
+  caption: Only inputs from 5 upwards are allowed, so the curve of $\surd(x - 5)$ starts there. Its outputs begin
+    at 0 and go up.
+  x: [0, 14.5]
+  y: [-0.8, 3.8]
+  xlabel: input x
+  ylabel: output y
+  xticks: [0, 5, 9, 14]
+  yticks: [0, 1, 2, 3]
+  marks:
+  - line:
+    - [5, 0]
+    - [5.022, 0.15]
+    - [5.09, 0.3]
+    - [5.202, 0.45]
+    - [5.36, 0.6]
+    - [5.562, 0.75]
+    - [5.81, 0.9]
+    - [6.103, 1.05]
+    - [6.44, 1.2]
+    - [6.822, 1.35]
+    - [7.25, 1.5]
+    - [7.723, 1.65]
+    - [8.24, 1.8]
+    - [8.803, 1.95]
+    - [9.41, 2.1]
+    - [10.062, 2.25]
+    - [10.76, 2.4]
+    - [11.502, 2.55]
+    - [12.29, 2.7]
+    - [13.123, 2.85]
+    - [14, 3]
+  - line:
+    - [5, 0]
+    - [14.3, 0]
+    mark: true
+  - dots:
+    - [5, 0]
+    mark: true
+  - text: not|allowed
+    at: [2.4, 1]
+  - text: domain
+    at: [9.7, -0.5]
+function-composition:
+  kind: compare
+  alt: 'Two columns. Coupon first: start at 100, 10 off gives 90, 20 percent off gives 72. Sale first: start at
+    100, 20 percent off gives 80, 10 off gives 70.'
+  caption: The same two functions in two orders. The output of each step is the input of the next.
+  columns:
+  - t: 'Coupon first: $s(c(100))$'
+    lines: ['Start: 100', '10 off: 90', '20% off: 72']
+  - t: 'Sale first: $c(s(100))$'
+    lines: ['Start: 100', '20% off: 80', '10 off: 70']
+distance-in-the-plane:
+  kind: plot
+  alt: A cafe at (1, 2) and a library at (7, 10). Dashed lines go 6 across and 8 up. The straight line between the
+    two points is highlighted and labelled 10.
+  caption: Along the blocks it is $6 + 8 = 14$. The straight way is the long side of the triangle, and it is 10.
+  x: [0, 10]
+  y: [0, 11]
+  equal: true
+  xticks: [0, 1, 7]
+  yticks: [0, 2, 10]
+  marks:
+  - line:
+    - [1, 2]
+    - [7, 2]
+    t: '6'
+    at: [4, 1.2]
+    dashed: true
+  - line:
+    - [7, 2]
+    - [7, 10]
+    t: '8'
+    at: [7.7, 6]
+    dashed: true
+  - line:
+    - [1, 2]
+    - [7, 10]
+    t: '10'
+    at: [3.2, 6.4]
+    mark: true
+  - dots:
+    - [1, 2]
+    t: cafe
+    at: [1.3, 1.1]
+  - dots:
+    - [7, 10]
+    t: library
+    at: [5.2, 10.3]
+parallel-and-perpendicular-lines:
+  kind: plot
+  alt: Two parallel lines with slope three quarters, one above the other. A highlighted line with slope minus four
+    thirds crosses both at right angles, marked by a small square.
+  caption: The two streets with slope $\frac{3}{4}$ never meet. The one with slope $-\frac{4}{3}$ crosses both at
+    a right angle.
+  x: [-5, 7]
+  y: [-5, 6]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [-5, -3.75]
+    - [7, 5.25]
+    t: slope 3/4
+    at: [5.2, 2]
+  - line:
+    - [-5, 0]
+    - [2.6, 5.7]
+    t: slope 3/4
+    at: [-2.7, 0.1]
+  - line:
+    - [-4, 5.333]
+    - [3.7, -4.933]
+    t: slope −4/3
+    at: [0.6, -4.3]
+    mark: true
+  - line:
+    - [0.64, 0.48]
+    - [1.12, -0.16]
+    - [0.48, -0.64]
+  - dots:
+    - [0, 0]
+    mark: true
+right-triangle-ratios:
+  kind: plot
+  alt: A right triangle for the ladder. The angle A is at the floor on the left. The adjacent side on the floor
+    is 3, the opposite side on the wall is 4, and the hypotenuse, the ladder, is 5 and highlighted.
+  caption: 'Seen from $A$: $\sin A = \frac{4}{5}$, $\cos A = \frac{3}{5}$ and $\tan A = \frac{4}{3}$. The angle
+    is about $53^\circ$.'
+  x: [-2.4, 5.2]
+  y: [-0.8, 4.4]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [0, 0]
+    - [3, 0]
+    t: adjacent 3
+    at: [1.5, -0.45]
+  - line:
+    - [3, 0]
+    - [3, 4]
+    t: opposite 4
+    at: [4.15, 2]
+  - line:
+    - [0, 0]
+    - [3, 4]
+    t: hypotenuse 5
+    at: [-0.1, 2.4]
+    mark: true
+  - line:
+    - [2.7, 0]
+    - [2.7, 0.3]
+    - [3, 0.3]
+  - line:
+    - [0.75, 0]
+    - [0.747, 0.065]
+    - [0.739, 0.13]
+    - [0.724, 0.194]
+    - [0.705, 0.257]
+    - [0.68, 0.317]
+    - [0.65, 0.375]
+    - [0.614, 0.43]
+    - [0.575, 0.482]
+    - [0.53, 0.53]
+    - [0.482, 0.575]
+    - [0.45, 0.6]
+  - text: A
+    at: [1.08, 0.42]
+unit-circle:
+  kind: explore
+  alt: 'A big wheel with radius 10 metres and its centre 12 metres above the ground. The cabin turns in steps of
+    30 degrees. A highlighted line shows how far it is above or below the centre: 5 metres above at 30 degrees,
+    10 above at 90, 5 below at 210.'
+  caption: Turn the wheel. The highlighted line is 10 times the sine. Watch what happens to it after $180^\circ$.
+  control: Angle
+  start: 1
+  frames:
+  - t: 0°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 0 degrees is level with the centre,
+        at a height of 12 metres.
+      caption: '$\sin 0^\circ = 0$, so the cabin is level with the centre. Height: 12 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [10, 12]
+      - dots:
+        - [0, 12]
+      - dots:
+        - [10, 12]
+        mark: true
+  - t: 30°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 30 degrees is 5 metres above the centre,
+        at a height of 17 metres.
+      caption: '$\sin 30^\circ = 0.5$, so the cabin is 5 metres above the centre. Height: 17 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [8.66, 17]
+      - line:
+        - [8.66, 12]
+        - [8.66, 17]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [8.66, 17]
+        mark: true
+  - t: 60°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 60 degrees is 8.7 metres above the centre,
+        at a height of 20.7 metres.
+      caption: '$\sin 60^\circ \approx 0.87$, so the cabin is 8.7 metres above the centre. Height: 20.7 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [5, 20.66]
+      - line:
+        - [5, 12]
+        - [5, 20.66]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [5, 20.66]
+        mark: true
+  - t: 90°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 90 degrees is 10 metres above the centre,
+        at a height of 22 metres.
+      caption: '$\sin 90^\circ = 1$, so the cabin is 10 metres above the centre. Height: 22 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [0, 22]
+      - line:
+        - [0, 12]
+        - [0, 22]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [0, 22]
+        mark: true
+  - t: 120°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 120 degrees is 8.7 metres above the
+        centre, at a height of 20.7 metres.
+      caption: '$\sin 120^\circ \approx 0.87$, so the cabin is 8.7 metres above the centre. Height: 20.7 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [-5, 20.66]
+      - line:
+        - [-5, 12]
+        - [-5, 20.66]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [-5, 20.66]
+        mark: true
+  - t: 150°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 150 degrees is 5 metres above the centre,
+        at a height of 17 metres.
+      caption: '$\sin 150^\circ = 0.5$, so the cabin is 5 metres above the centre. Height: 17 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [-8.66, 17]
+      - line:
+        - [-8.66, 12]
+        - [-8.66, 17]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [-8.66, 17]
+        mark: true
+  - t: 180°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 180 degrees is level with the centre,
+        at a height of 12 metres.
+      caption: '$\sin 180^\circ = 0$, so the cabin is level with the centre. Height: 12 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [-10, 12]
+      - dots:
+        - [0, 12]
+      - dots:
+        - [-10, 12]
+        mark: true
+  - t: 210°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 210 degrees is 5 metres below the centre,
+        at a height of 7 metres.
+      caption: '$\sin 210^\circ = -0.5$, so the cabin is 5 metres below the centre. Height: 7 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [-8.66, 7]
+      - line:
+        - [-8.66, 12]
+        - [-8.66, 7]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [-8.66, 7]
+        mark: true
+  - t: 240°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 240 degrees is 8.7 metres below the
+        centre, at a height of 3.3 metres.
+      caption: '$\sin 240^\circ \approx -0.87$, so the cabin is 8.7 metres below the centre. Height: 3.3 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [-5, 3.34]
+      - line:
+        - [-5, 12]
+        - [-5, 3.34]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [-5, 3.34]
+        mark: true
+  - t: 270°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 270 degrees is 10 metres below the centre,
+        at a height of 2 metres.
+      caption: '$\sin 270^\circ = -1$, so the cabin is 10 metres below the centre. Height: 2 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [0, 2]
+      - line:
+        - [0, 12]
+        - [0, 2]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [0, 2]
+        mark: true
+  - t: 300°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 300 degrees is 8.7 metres below the
+        centre, at a height of 3.3 metres.
+      caption: '$\sin 300^\circ \approx -0.87$, so the cabin is 8.7 metres below the centre. Height: 3.3 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [5, 3.34]
+      - line:
+        - [5, 12]
+        - [5, 3.34]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [5, 3.34]
+        mark: true
+  - t: 330°
+    figure:
+      kind: plot
+      alt: A wheel with its centre 12 metres above the ground. The cabin at 330 degrees is 5 metres below the centre,
+        at a height of 7 metres.
+      caption: '$\sin 330^\circ = -0.5$, so the cabin is 5 metres below the centre. Height: 7 metres.'
+      x: [-12, 12]
+      y: [-0.6, 23]
+      equal: true
+      axes: false
+      marks:
+      - line:
+        - [10, 12]
+        - [9.848, 13.736]
+        - [9.397, 15.42]
+        - [8.66, 17]
+        - [7.66, 18.428]
+        - [6.428, 19.66]
+        - [5, 20.66]
+        - [3.42, 21.397]
+        - [1.736, 21.848]
+        - [0, 22]
+        - [-1.736, 21.848]
+        - [-3.42, 21.397]
+        - [-5, 20.66]
+        - [-6.428, 19.66]
+        - [-7.66, 18.428]
+        - [-8.66, 17]
+        - [-9.397, 15.42]
+        - [-9.848, 13.736]
+        - [-10, 12]
+        - [-9.848, 10.264]
+        - [-9.397, 8.58]
+        - [-8.66, 7]
+        - [-7.66, 5.572]
+        - [-6.428, 4.34]
+        - [-5, 3.34]
+        - [-3.42, 2.603]
+        - [-1.736, 2.152]
+        - [0, 2]
+        - [1.736, 2.152]
+        - [3.42, 2.603]
+        - [5, 3.34]
+        - [6.428, 4.34]
+        - [7.66, 5.572]
+        - [8.66, 7]
+        - [9.397, 8.58]
+        - [9.848, 10.264]
+        - [10, 12]
+      - line:
+        - [-11.5, 0]
+        - [11.5, 0]
+      - line:
+        - [-10, 12]
+        - [10, 12]
+        dashed: true
+      - line:
+        - [0, 12]
+        - [8.66, 7]
+      - line:
+        - [8.66, 12]
+        - [8.66, 7]
+        mark: true
+      - dots:
+        - [0, 12]
+      - dots:
+        - [8.66, 7]
+        mark: true
+number-families:
+  kind: plot
+  alt: Three boxes, one inside the other. The inner box holds the natural numbers 0, 1 and 12. The box around it
+    holds the integers and adds minus 2 and minus 7. The outer box holds the rational numbers and adds one half,
+    2.5 and minus three quarters.
+  caption: Each family holds the one before and adds what was missing.
+  x: [0, 10]
+  y: [0, 7.4]
+  axes: false
+  marks:
+  - line:
+    - [0.1, 0.1]
+    - [9.9, 0.1]
+    - [9.9, 7.3]
+    - [0.1, 7.3]
+    - [0.1, 0.1]
+  - line:
+    - [0.6, 0.5]
+    - [9.4, 0.5]
+    - [9.4, 5.1]
+    - [0.6, 5.1]
+    - [0.6, 0.5]
+  - area:
+    - [1.1, 0.9]
+    - [8.9, 0.9]
+    - [8.9, 2.9]
+    - [1.1, 2.9]
+    mark: true
+  - text: Rational numbers
+    at: [5, 6.7]
+  - text: 1/2, 2.5, −3/4
+    at: [5, 5.8]
+  - text: Integers
+    at: [5, 4.5]
+  - text: −2, −7
+    at: [5, 3.6]
+  - text: Natural numbers
+    at: [5, 2.3]
+  - text: 0, 1, 12
+    at: [5, 1.5]
+irrational-numbers:
+  kind: plot
+  alt: A number line from 0 to 2 with a square of side 1 standing on it. The diagonal of the square is highlighted.
+    An arc carries its length down to the number line, where it meets the line at about 1.414, between 1 and 1.5.
+  caption: Swing the diagonal down and it lands on $\sqrt{2}$, a real point on the line. No fraction hits it exactly.
+  x: [-0.15, 2.15]
+  y: [-0.32, 1.12]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [-0.1, 0]
+    - [2.1, 0]
+  - line:
+    - [0, 0]
+    - [1, 0]
+    - [1, 1]
+    - [0, 1]
+    - [0, 0]
+  - line:
+    - [0, 0]
+    - [1, 1]
+    mark: true
+  - line:
+    - [1, 1]
+    - [1.083, 0.909]
+    - [1.158, 0.811]
+    - [1.225, 0.707]
+    - [1.282, 0.598]
+    - [1.329, 0.484]
+    - [1.366, 0.366]
+    - [1.393, 0.246]
+    - [1.409, 0.123]
+    - [1.414, 0]
+    dashed: true
+  - dots:
+    - [1.414, 0]
+    mark: true
+  - dots:
+    - [0, 0]
+    - [1, 0]
+    - [1.5, 0]
+    - [2, 0]
+  - text: '0'
+    at: [0, -0.14]
+  - text: '1'
+    at: [1, -0.14]
+  - text: √2
+    at: [1.36, -0.14]
+  - text: 3/2
+    at: [1.58, -0.14]
+  - text: '2'
+    at: [2, -0.14]
+  - text: '1'
+    at: [-0.09, 0.5]
+signed-arithmetic:
+  kind: plot
+  alt: Two number lines. On the upper one a jump of 50 to the right goes from minus 30 over zero to 20. On the lower
+    one a highlighted jump of 10 to the right goes from minus 50 to minus 40.
+  caption: Above, 50 comes in. Below, a debt of 10 is taken away. Both steps go to the right.
+  x: [-60, 30]
+  y: [-1.6, 11.6]
+  axes: false
+  marks:
+  - line:
+    - [-57, 7]
+    - [27, 7]
+  - dots:
+    - [-30, 7]
+    - [0, 7]
+    - [20, 7]
+  - text: −30
+    at: [-30, 5.9]
+  - text: '0'
+    at: [0, 5.9]
+  - text: '20'
+    at: [20, 5.9]
+  - line:
+    - [-30, 7]
+    - [-26.875, 7.468]
+    - [-23.75, 7.918]
+    - [-20.625, 8.333]
+    - [-17.5, 8.697]
+    - [-14.375, 8.996]
+    - [-11.25, 9.217]
+    - [-8.125, 9.354]
+    - [-5, 9.4]
+    - [-1.875, 9.354]
+    - [1.25, 9.217]
+    - [4.375, 8.996]
+    - [7.5, 8.697]
+    - [10.625, 8.333]
+    - [13.75, 7.918]
+    - [16.875, 7.468]
+    - [20, 7]
+  - dots:
+    - [20, 7]
+    mark: true
+  - text: + 50
+    at: [-5, 10.3]
+  - line:
+    - [-57, 0]
+    - [27, 0]
+  - dots:
+    - [-50, 0]
+    - [-40, 0]
+    - [0, 0]
+  - text: −50
+    at: [-50, -1.1]
+  - text: −40
+    at: [-40, -1.1]
+  - text: '0'
+    at: [0, -1.1]
+  - line:
+    - [-50, 0]
+    - [-49.375, 0.371]
+    - [-48.75, 0.727]
+    - [-48.125, 1.056]
+    - [-47.5, 1.344]
+    - [-46.875, 1.58]
+    - [-46.25, 1.755]
+    - [-45.625, 1.863]
+    - [-45, 1.9]
+    - [-44.375, 1.863]
+    - [-43.75, 1.755]
+    - [-43.125, 1.58]
+    - [-42.5, 1.344]
+    - [-41.875, 1.056]
+    - [-41.25, 0.727]
+    - [-40.625, 0.371]
+    - [-40, 0]
+    mark: true
+  - dots:
+    - [-40, 0]
+    mark: true
+  - text: − (−10)
+    at: [-45, 2.8]
+order-of-operations:
+  kind: graph
+  alt: Two trees. In the left tree for 2 + 3 times 4, the plus sign is at the top and the times sign with 3 and
+    4 is below it, highlighted, so it is worked out first. In the right tree for (2 + 3) times 4, the times sign
+    is at the top and the plus sign with 2 and 3 is below it.
+  caption: 'What lies deeper is worked out first. Left: $2 + 3 \cdot 4 = 14$. Right: $(2 + 3) \cdot 4 = 20$.'
+  height: 62
+  nodes:
+  - id: a
+    x: 18
+    y: 8
+    t: +
+    shape: circle
+  - id: b
+    x: 7
+    y: 31
+    t: '2'
+    shape: circle
+  - id: c
+    x: 29
+    y: 31
+    t: ×
+    shape: circle
+    mark: true
+  - id: d
+    x: 20
+    y: 54
+    t: '3'
+    shape: circle
+  - id: e
+    x: 38
+    y: 54
+    t: '4'
+    shape: circle
+  - id: f
+    x: 82
+    y: 8
+    t: ×
+    shape: circle
+  - id: g
+    x: 71
+    y: 31
+    t: +
+    shape: circle
+    mark: true
+  - id: h
+    x: 93
+    y: 31
+    t: '4'
+    shape: circle
+  - id: i
+    x: 62
+    y: 54
+    t: '2'
+    shape: circle
+  - id: j
+    x: 80
+    y: 54
+    t: '3'
+    shape: circle
+  edges:
+  - a: a
+    b: b
+    plain: true
+  - a: a
+    b: c
+    plain: true
+  - a: c
+    b: d
+    plain: true
+  - a: c
+    b: e
+    plain: true
+  - a: f
+    b: g
+    plain: true
+  - a: f
+    b: h
+    plain: true
+  - a: g
+    b: i
+    plain: true
+  - a: g
+    b: j
+    plain: true
+fraction-arithmetic:
+  kind: cells
+  alt: Three rows with six equal pieces each. In the row for one half, three pieces are highlighted. In the row
+    for one third, two are highlighted. In the row for both together, five are highlighted.
+  caption: 'Once all pieces are sixths, you can count them: $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.'
+  rows:
+  - label: One half
+    cells: [1/6, 1/6, 1/6, 1/6, 1/6, 1/6]
+    marks: [0, 1, 2]
+    note: 3 sixths
+  - label: One third
+    cells: [1/6, 1/6, 1/6, 1/6, 1/6, 1/6]
+    marks: [0, 1]
+    note: 2 sixths
+  - label: Together
+    cells: [1/6, 1/6, 1/6, 1/6, 1/6, 1/6]
+    marks: [0, 1, 2, 3, 4]
+    note: 5 sixths
+percent-and-ratio:
+  kind: plot
+  alt: Two battery bars from 0 to 100. The first is filled up to 20. The second is filled up to 25, and its last
+    part from 20 to 25 is highlighted.
+  caption: 'The highlighted piece is 5 points of the full battery. Of the 20 before, it is a quarter: 25 percent.'
+  x: [-4, 104]
+  y: [-1.6, 7.6]
+  axes: false
+  marks:
+  - line:
+    - [0, 4]
+    - [100, 4]
+    - [100, 5.6]
+    - [0, 5.6]
+    - [0, 4]
+  - area:
+    - [0, 4]
+    - [20, 4]
+    - [20, 5.6]
+    - [0, 5.6]
+  - text: 'before: 20 of 100'
+    at: [60, 4.8]
+  - line:
+    - [0, 0.6]
+    - [100, 0.6]
+    - [100, 2.2]
+    - [0, 2.2]
+    - [0, 0.6]
+  - area:
+    - [0, 0.6]
+    - [20, 0.6]
+    - [20, 2.2]
+    - [0, 2.2]
+  - area:
+    - [20, 0.6]
+    - [25, 0.6]
+    - [25, 2.2]
+    - [20, 2.2]
+    mark: true
+  - text: 'after: 25 of 100'
+    at: [60, 1.4]
+  - text: '0'
+    at: [0, -0.6]
+  - text: '20'
+    at: [18, -0.6]
+  - text: '25'
+    at: [28, -0.6]
+  - text: '100'
+    at: [100, -0.6]
+radicals:
+  kind: plot
+  alt: A large square divided into 25 equal small squares, five in each row and column. One small square is highlighted.
+    It has the area 2 and the side root of 2. The large square has the area 50 and the side 5 times the root of
+    2.
+  caption: '25 small squares of area 2 make a square of area 50. Its side is 5 small sides: $5\sqrt{2}$.'
+  x: [-1.4, 6.4]
+  y: [-1, 5.7]
+  equal: true
+  axes: false
+  marks:
+  - area:
+    - [0, 4]
+    - [1, 4]
+    - [1, 5]
+    - [0, 5]
+    t: '2'
+    mark: true
+  - line:
+    - [0, 0]
+    - [0, 5]
+  - line:
+    - [1, 0]
+    - [1, 5]
+  - line:
+    - [2, 0]
+    - [2, 5]
+  - line:
+    - [3, 0]
+    - [3, 5]
+  - line:
+    - [4, 0]
+    - [4, 5]
+  - line:
+    - [5, 0]
+    - [5, 5]
+  - line:
+    - [0, 0]
+    - [5, 0]
+  - line:
+    - [0, 1]
+    - [5, 1]
+  - line:
+    - [0, 2]
+    - [5, 2]
+  - line:
+    - [0, 3]
+    - [5, 3]
+  - line:
+    - [0, 4]
+    - [5, 4]
+  - line:
+    - [0, 5]
+    - [5, 5]
+  - text: √2
+    at: [0.5, 5.35]
+  - text: 'side: 5 · √2'
+    at: [2.5, -0.5]
+polynomial-operations:
+  kind: plot
+  alt: A sheet 10 cm wide and 8 cm high. A highlighted square with side x is cut out of each corner. Dashed lines
+    join them. The floor of the box in the middle is 10 minus 2x wide and 8 minus 2x high.
+  caption: Cut out the corners and fold along the dashed lines. The floor is $10 - 2x$ by $8 - 2x$, and the height
+    is $x$.
+  x: [-1.6, 11.6]
+  y: [-1.2, 9.2]
+  equal: true
+  axes: false
+  marks:
+  - line:
+    - [0, 0]
+    - [10, 0]
+    - [10, 8]
+    - [0, 8]
+    - [0, 0]
+  - area:
+    - [0, 0]
+    - [1.6, 0]
+    - [1.6, 1.6]
+    - [0, 1.6]
+    t: x
+    mark: true
+  - area:
+    - [8.4, 0]
+    - [10, 0]
+    - [10, 1.6]
+    - [8.4, 1.6]
+    t: x
+    mark: true
+  - area:
+    - [0, 6.4]
+    - [1.6, 6.4]
+    - [1.6, 8]
+    - [0, 8]
+    t: x
+    mark: true
+  - area:
+    - [8.4, 6.4]
+    - [10, 6.4]
+    - [10, 8]
+    - [8.4, 8]
+    t: x
+    mark: true
+  - line:
+    - [1.6, 1.6]
+    - [8.4, 1.6]
+    dashed: true
+  - line:
+    - [1.6, 6.4]
+    - [8.4, 6.4]
+    dashed: true
+  - line:
+    - [1.6, 1.6]
+    - [1.6, 6.4]
+    dashed: true
+  - line:
+    - [8.4, 1.6]
+    - [8.4, 6.4]
+    dashed: true
+  - text: 10 − 2x
+    at: [5, 2.3]
+  - text: 8 − 2x
+    at: [7.1, 4]
+  - text: '10'
+    at: [5, -0.6]
+  - text: '8'
+    at: [-0.6, 4]
+sequence-rules:
+  kind: cells
+  alt: 'A row with the numbers of seats 20, 23, 26, 29 and 32 for the theatre rows 1 to 5. Below it, a second row
+    shows how each number is made: 20 plus zero, one, two, three and four times 3.'
+  caption: In row $n$ the 3 has been added $n - 1$ times. That is why the rule has $n - 1$ in it.
+  rows:
+  - label: Seats in rows 1 to 5
+    cells: ['20', '23', '26', '29', '32']
+    index: [n = 1, n = 2, n = 3, n = 4, n = 5]
+  - label: How many steps of 3 since row 1
+    cells: ['0', '1', '2', '3', '4']
+    marks: [1, 2, 3, 4]
+summation-notation:
+  kind: graph
+  alt: The sum sign with its three parts. Above it stands 4, the last n. Below it stands n = 1, the first n. To
+    the right stands 3n + 17, which is what gets added each time.
+  caption: 'Start at $n = 1$, stop at $n = 4$, and add $3n + 17$ each time: $20 + 23 + 26 + 29 = 98$.'
+  height: 62
+  nodes:
+  - id: s
+    x: 24
+    y: 31
+    t: Σ
+    shape: circle
+    mark: true
+  - id: top
+    x: 24
+    y: 16
+    t: '4'
+    shape: text
+  - id: bot
+    x: 24
+    y: 46
+    t: n = 1
+    shape: text
+  - id: what
+    x: 44
+    y: 31
+    t: 3n + 17
+    shape: text
+  - id: a
+    x: 80
+    y: 8
+    t: stop here
+    shape: box
+  - id: b
+    x: 80
+    y: 54
+    t: start here
+    shape: box
+  - id: c
+    x: 82
+    y: 31
+    t: add this
+    shape: box
+  edges:
+  - a: a
+    b: top
+    dashed: true
+  - a: b
+    b: bot
+    dashed: true
+  - a: c
+    b: what
+    dashed: true
