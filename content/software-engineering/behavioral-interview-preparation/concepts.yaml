@@ -97,3 +97,13 @@
   definition: Seeing what somebody does, asking what would help them, and changing one thing in how you work together.
   prereqs:
   - your-part-in-a-team
+- slug: disagreeing-with-reasons
+  name: Disagreeing with reasons
+  definition: Telling the other view fairly, giving your own reason, and letting a test or a shared goal decide.
+  prereqs:
+  - your-part-in-a-team
+- slug: repairing-a-conflict
+  name: Repairing a conflict
+  definition: Talking alone about what happened, naming your own part in it, and agreeing on one thing to change.
+  prereqs:
+  - adapting-to-people

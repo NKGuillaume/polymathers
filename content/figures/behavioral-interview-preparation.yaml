@@ -189,3 +189,20 @@ adapting-to-people:
   - {a: 1, b: 2, t: what helps?}
   - {a: 1, b: 2, t: a short talk}
   - {a: 1, b: 0, t: five lines after it, mark: true}
+disagreeing-with-reasons:
+  kind: flow
+  alt: 'Five steps from top to bottom, with the story of Lin and Ravi. Hear: Ravi wants a file, as it is quicker to build. Say back: so the time matters most to you? Test, highlighted: 1,000 recipes, both ways, with a clock. Decide: the file is fast enough. Support: Lin helps to build it.'
+  caption: How Lin and Ravi settled it. The test in the middle decides, and not the louder voice.
+  steps:
+  - {t: Hear, n: 'Ravi wants a file, as it is quicker to build.'}
+  - {t: Say back, n: '"So the time matters most to you?"'}
+  - {t: Test, n: '1,000 recipes, both ways, with a clock.', mark: true}
+  - {t: Decide, n: The file is fast enough.}
+  - {t: Support, n: Lin helps to build it.}
+repairing-a-conflict:
+  kind: compare
+  alt: 'Two columns. About the work: file or database, more facts help, test it, then decide. Between people, highlighted: Eli feels ignored, more facts do not help, talk alone, change one thing.'
+  caption: Two problems that both sound like "we did not agree". Ask first whether more facts would settle it.
+  columns:
+  - {t: About the work, lines: [file or database?, more facts help, test it, then decide]}
+  - {t: Between people, mark: true, lines: [Eli feels ignored, more facts do not help, talk alone, change one thing]}
