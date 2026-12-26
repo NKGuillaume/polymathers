@@ -213,3 +213,22 @@
   related:
   - choosing-timeouts
   - ambiguous-retries
+- slug: request-tracing
+  name: Following one request
+  definition: Each request gets a number that travels with it. All parts note their times under this number, so
+    one slow request can be followed through the system.
+  prereqs:
+  - latency-and-throughput
+  - service-discovery
+  related:
+  - tail-latency
+  - finding-the-bottleneck
+- slug: rollback-first
+  name: Rolling back first
+  definition: If a change caused the trouble, go back to the last good version first, and look for the cause afterwards.
+  prereqs:
+  - request-tracing
+  - service-level-objectives
+  related:
+  - rolling-schema-changes
+  - evolvability

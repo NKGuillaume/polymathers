@@ -882,3 +882,120 @@ circuit-breakers:
   - a: h
     b: c
     t: works
+request-tracing:
+  kind: plot
+  alt: The trace of one order over 900 milliseconds as four bars. The website runs from 0 to 900, orders from 50
+    to 850, stock from 100 to 160 and prices, highlighted, from 170 to 820.
+  caption: One request, four parts. The upper two bars are long because they wait. The time is really spent in prices.
+  x:
+  - 0
+  - 900
+  y:
+  - 0
+  - 5
+  xlabel: milliseconds
+  xticks:
+  - 0
+  - 300
+  - 600
+  - 900
+  yticks: []
+  marks:
+  - area:
+    - - 0
+      - 4
+    - - 900
+      - 4
+    - - 900
+      - 4.7
+    - - 0
+      - 4.7
+  - area:
+    - - 50
+      - 2.8
+    - - 850
+      - 2.8
+    - - 850
+      - 3.5
+    - - 50
+      - 3.5
+  - area:
+    - - 100
+      - 1.6
+    - - 160
+      - 1.6
+    - - 160
+      - 2.3
+    - - 100
+      - 2.3
+  - area:
+    - - 170
+      - 0.4
+    - - 820
+      - 0.4
+    - - 820
+      - 1.1
+    - - 170
+      - 1.1
+    mark: true
+  - text: website
+    at:
+    - 450
+    - 4.35
+  - text: orders
+    at:
+    - 450
+    - 3.15
+  - text: stock
+    at:
+    - 230
+    - 1.95
+  - text: prices
+    at:
+    - 495
+    - 0.75
+rollback-first:
+  kind: plot
+  alt: Lost orders over 60 minutes. If the team searches first, the line climbs steadily to 1,200. If it goes back
+    first, the line stops at 100 after 5 minutes and stays flat.
+  caption: Both teams find the mistake in the end. The one that goes back first loses 100 orders, the other 1,200.
+  x:
+  - 0
+  - 60
+  y:
+  - 0
+  - 1300
+  xlabel: minutes since the trouble began
+  ylabel: orders lost
+  xticks:
+  - 0
+  - 5
+  - 30
+  - 60
+  yticks:
+  - 0
+  - 100
+  - - 1200
+    - 1,200
+  marks:
+  - line:
+    - - 0
+      - 0
+    - - 60
+      - 1200
+    t: search first
+    at:
+    - 27
+    - 820
+  - line:
+    - - 0
+      - 0
+    - - 5
+      - 100
+    - - 60
+      - 100
+    t: go back first
+    at:
+    - 42
+    - 215
+    mark: true
