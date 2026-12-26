@@ -128,3 +128,14 @@
   definition: Seeing what is needed, asking whether it is wanted, and starting small without being told to.
   prereqs:
   - leadership-without-a-title
+- slug: leading-small-project
+  name: Leading a small project
+  definition: Agreeing on the goal, giving each part a name and a date, and checking often enough that the plan
+    can still change.
+  prereqs:
+  - leadership-without-a-title
+- slug: motivating-others
+  name: Finding what moves others
+  definition: Finding out what holds a person back, or what they care about, before you push.
+  prereqs:
+  - leadership-without-a-title

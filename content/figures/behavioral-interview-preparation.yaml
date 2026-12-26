@@ -239,3 +239,24 @@ taking-initiative:
   - {t: Start small, n: 'Sort one year, as a try.'}
   - {t: Share, n: '"Does this help?"'}
   - {t: Keep it going, n: Sort the rest.}
+leading-small-project:
+  kind: cells
+  alt: 'Four weeks, each a row with the days M, T, W, T and F. Each Friday is highlighted as the check day. Week 1: the parts have names and dates. Week 2: Levi is stuck. Week 3: the photos are late, two people help. Week 4: the guide is online.'
+  caption: Nina's four weeks. On the first three Fridays there is still time to change something.
+  rows:
+  - {label: Week 1, cells: [M, T, W, T, F], marks: [4], note: all parts have names and dates}
+  - {label: Week 2, cells: [M, T, W, T, F], marks: [4], note: Levi is stuck}
+  - {label: Week 3, cells: [M, T, W, T, F], marks: [4], note: 'photos are late, two help'}
+  - {label: Week 4, cells: [M, T, W, T, F], marks: [4], note: the guide is online}
+motivating-others:
+  kind: table
+  alt: 'A table with what holds somebody back and what helps. Not clear, highlighted as Levi''s case: show an example. Cannot do it now: a smaller piece, or help. Does not matter to them: another part, or show who will use it.'
+  caption: Three brakes, three steps. Levi's is highlighted.
+  head: [The brake, What helps]
+  rows:
+  - [It is not clear, show a finished example]
+  - [They cannot do it now, 'a smaller piece, or help']
+  - [It does not matter to them, 'a part they like, or who will use it']
+  marks:
+  - [0, 0]
+  - [0, 1]
