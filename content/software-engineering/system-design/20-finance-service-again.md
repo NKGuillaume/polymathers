@@ -468,7 +468,7 @@ exercises:
 
 An app shows people what they spend. Once a day, it asks the banks for new payments. Now one need changes: Nia wants a warning *within a minute* when she spends too much on food.
 
-Asking each bank once a minute would mean 1,440 questions a day for each account. About 6 of them would find a new payment.
+Asking each bank once a minute would mean 1,440 questions a day for each account. About 14 of them would find a new payment.
 
 So the bank calls the app: "New payment on account 81."
 
