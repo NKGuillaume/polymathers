@@ -473,3 +473,278 @@ saying-the-invariant:
   - {label: Minus 60, cells: ['2', '-2', '0', '-3', '3']}
   - {label: Running total, cells: ['2', '0', '0', '-3', '0'], marks: [1, 2, 4]}
   - {label: Good stretches so far, cells: ['0', '1', '3', '3', '6']}
+weaving-two-chains:
+  kind: explore
+  alt: 'The chain 1, 2, 3, 4, 5 in four pictures. Start: each node has an arrow to the next one. Cut: 1, 2, 3 and 4, 5 are two chains. Turn: the second chain is now 5, 4. Weave: the arrows go 1, 5, 2, 4, 3.'
+  caption: Go through the stages. The nodes stay the same, and only the arrows change.
+  control: Stage
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: 'One chain: 1 leads to 2, 2 to 3, 3 to 4 and 4 to 5.'
+      caption: 'Each arrow is the link `next`. It leads to the node that comes after.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 33, t: '1', shape: box}
+      - {id: '2', x: 30, y: 33, t: '2', shape: box}
+      - {id: '3', x: 50, y: 33, t: '3', shape: box}
+      - {id: '4', x: 70, y: 33, t: '4', shape: box}
+      - {id: '5', x: 90, y: 33, t: '5', shape: box}
+      edges: [{a: '1', b: '2'}, {a: '2', b: '3'}, {a: '3', b: '4'}, {a: '4', b: '5'}]
+  - t: Cut
+    figure:
+      kind: graph
+      alt: 'Two chains. The first is 1, 2, 3. The second, highlighted, is 4, 5. No arrow leads from 3 to 4 any more.'
+      caption: 'The link from 3 to 4 is cut. The longer part comes first.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 14, t: '1', shape: box}
+      - {id: '2', x: 50, y: 14, t: '2', shape: box}
+      - {id: '3', x: 90, y: 14, t: '3', shape: box}
+      - {id: '4', x: 30, y: 52, t: '4', shape: box, mark: true}
+      - {id: '5', x: 70, y: 52, t: '5', shape: box, mark: true}
+      edges: [{a: '1', b: '2'}, {a: '2', b: '3'}, {a: '4', b: '5'}]
+  - t: Turn
+    figure:
+      kind: graph
+      alt: 'The first chain is still 1, 2, 3. The second, highlighted, is now 5, 4: the arrow leads from 5 to 4.'
+      caption: 'The second part is turned. Now 5 comes first in it.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 14, t: '1', shape: box}
+      - {id: '2', x: 50, y: 14, t: '2', shape: box}
+      - {id: '3', x: 90, y: 14, t: '3', shape: box}
+      - {id: '5', x: 30, y: 52, t: '5', shape: box, mark: true}
+      - {id: '4', x: 70, y: 52, t: '4', shape: box, mark: true}
+      edges: [{a: '1', b: '2'}, {a: '2', b: '3'}, {a: '5', b: '4'}]
+  - t: Weave
+    figure:
+      kind: graph
+      alt: 'The arrows go up and down between the two rows: 1 leads to 5, 5 to 2, 2 to 4 and 4 to 3.'
+      caption: 'The two parts take turns: 1, 5, 2, 4, 3.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 14, t: '1', shape: box}
+      - {id: '2', x: 50, y: 14, t: '2', shape: box}
+      - {id: '3', x: 90, y: 14, t: '3', shape: box}
+      - {id: '5', x: 30, y: 52, t: '5', shape: box, mark: true}
+      - {id: '4', x: 70, y: 52, t: '4', shape: box, mark: true}
+      edges: [{a: '1', b: '5'}, {a: '5', b: '2'}, {a: '2', b: '4'}, {a: '4', b: '3'}]
+reversing-a-section:
+  kind: graph
+  alt: 'Two rows. Before: 1 leads to 2, 2 to 3, 3 to 4 and 4 to 5. The nodes 2, 3 and 4 are highlighted as the section. After: 1 leads over to 4, 4 leads back to 3, 3 back to 2, and 2 leads over to 5.'
+  caption: 'The highlighted section is turned. Two long links join it again: from 1 to 4, and from 2 to 5.'
+  height: 104
+  nodes:
+  - {id: before, x: 10, y: 6, t: Before, shape: text}
+  - {id: a1, x: 10, y: 24, t: '1', shape: box}
+  - {id: a2, x: 30, y: 24, t: '2', shape: box, mark: true}
+  - {id: a3, x: 50, y: 24, t: '3', shape: box, mark: true}
+  - {id: a4, x: 70, y: 24, t: '4', shape: box, mark: true}
+  - {id: a5, x: 90, y: 24, t: '5', shape: box}
+  - {id: after, x: 10, y: 52, t: After, shape: text}
+  - {id: b1, x: 10, y: 76, t: '1', shape: box}
+  - {id: b2, x: 30, y: 76, t: '2', shape: box, mark: true}
+  - {id: b3, x: 50, y: 76, t: '3', shape: box, mark: true}
+  - {id: b4, x: 70, y: 76, t: '4', shape: box, mark: true}
+  - {id: b5, x: 90, y: 76, t: '5', shape: box}
+  edges:
+  - {a: a1, b: a2}
+  - {a: a2, b: a3}
+  - {a: a3, b: a4}
+  - {a: a4, b: a5}
+  - {a: b1, b: b4, bend: -34}
+  - {a: b4, b: b3}
+  - {a: b3, b: b2}
+  - {a: b2, b: b5, bend: 34}
+two-way-links:
+  kind: graph
+  alt: 'Two rows. Before: map, plan and notes stand side by side, joined by arrows in both directions. After: plan is drawn faint, and one long arrow in both directions joins map and notes.'
+  caption: 'Each line has two arrowheads: one is `next`, the other is `prev`. When plan leaves, map and notes join hands.'
+  height: 100
+  nodes:
+  - {id: before, x: 12, y: 6, t: Before, shape: text}
+  - {id: a1, x: 14, y: 24, t: map, shape: box}
+  - {id: a2, x: 50, y: 24, t: plan, shape: box, mark: true}
+  - {id: a3, x: 86, y: 24, t: notes, shape: box}
+  - {id: after, x: 12, y: 50, t: After, shape: text}
+  - {id: b1, x: 14, y: 82, t: map, shape: box}
+  - {id: b2, x: 50, y: 82, t: plan, shape: box, ghost: true}
+  - {id: b3, x: 86, y: 82, t: notes, shape: box}
+  edges:
+  - {a: a1, b: a2, both: true}
+  - {a: a2, b: a3, both: true}
+  - {a: b1, b: b3, both: true, bend: -30}
+map-into-a-list:
+  kind: graph
+  alt: 'On top, three entries of a dictionary: notes, map and plan. Below, a chain with arrows in both directions: map, plan, notes. From each entry, a dashed arrow leads to the node with the same name. The node notes, at the end of the chain, is highlighted.'
+  caption: 'Dashed: from an entry of the dictionary to its node. The chain has the newest file first. The highlighted one leaves next.'
+  height: 92
+  nodes:
+  - {id: dict, x: 50, y: 5, t: Dictionary, shape: text}
+  - {id: d1, x: 14, y: 22, t: 'notes:', shape: text}
+  - {id: d2, x: 50, y: 22, t: 'map:', shape: text}
+  - {id: d3, x: 86, y: 22, t: 'plan:', shape: text}
+  - {id: c1, x: 14, y: 66, t: map, shape: box}
+  - {id: c2, x: 50, y: 66, t: plan, shape: box}
+  - {id: c3, x: 86, y: 66, t: notes, shape: box, mark: true}
+  - {id: new, x: 14, y: 85, t: newest, shape: text}
+  - {id: old, x: 86, y: 85, t: oldest, shape: text}
+  edges:
+  - {a: d1, b: c3, dashed: true}
+  - {a: d2, b: c1, dashed: true}
+  - {a: d3, b: c2, dashed: true}
+  - {a: c1, b: c2, both: true}
+  - {a: c2, b: c3, both: true}
+prefix-tree:
+  kind: graph
+  alt: 'A tree of letters. From the top, one line leads to t and one to i. Below t are e and o. Below e are a and n. Below i is n. The nodes where a word ends are highlighted: a for tea, n for ten, o for to, and n for in.'
+  caption: 'Four words with 10 letters, but only 7 nodes. At the highlighted nodes, a word ends: tea, ten, to, in.'
+  height: 104
+  nodes:
+  - {id: top, x: 54, y: 7, t: top, shape: text}
+  - {id: t, x: 38, y: 34, t: t, shape: circle}
+  - {id: i, x: 80, y: 34, t: i, shape: circle}
+  - {id: e, x: 22, y: 62, t: e, shape: circle}
+  - {id: o, x: 54, y: 62, t: o, shape: circle, mark: true}
+  - {id: in, x: 80, y: 62, t: n, shape: circle, mark: true}
+  - {id: a, x: 10, y: 92, t: a, shape: circle, mark: true}
+  - {id: n, x: 34, y: 92, t: n, shape: circle, mark: true}
+  edges:
+  - {a: top, b: t, plain: true}
+  - {a: top, b: i, plain: true}
+  - {a: t, b: e, plain: true}
+  - {a: t, b: o, plain: true}
+  - {a: i, b: in, plain: true}
+  - {a: e, b: a, plain: true}
+  - {a: e, b: n, plain: true}
+prefix-completion:
+  kind: flow
+  alt: 'Four steps from top to bottom. The user types te. Walk down two steps: t, then e. Highlighted: collect all words that end at this node or below it. The field offers tea and ten.'
+  caption: The walk down is short. The highlighted step can be long, so it gets a limit.
+  steps:
+  - {t: Letters typed, n: te}
+  - {t: Walk down, n: 't, then e: two steps'}
+  - {t: Collect, n: all words that end at this node or below it, mark: true}
+  - {t: Offer, n: 'tea, ten'}
+state-as-node:
+  kind: graph
+  alt: 'Two rows of the same five squares: key, empty, start, door, goal. In the upper row, without the key, the way goes from the start two squares to the left, to the key. The door in this row is drawn faint. From the key, an arrow leads down to the lower row, with the key. There the way goes to the right, over the start square and the door, to the goal. The start square is highlighted in both rows.'
+  caption: 'K is the key, S the start, D the door, G the goal. The corridor is drawn twice: without the key and with it. The way crosses the start in both rows.'
+  height: 92
+  nodes:
+  - {id: r1, x: 16, y: 6, t: Without key, shape: text}
+  - {id: a0, x: 10, y: 24, t: K, shape: box}
+  - {id: a1, x: 30, y: 24, t: ' ', shape: box}
+  - {id: a2, x: 50, y: 24, t: S, shape: box, mark: true}
+  - {id: a3, x: 70, y: 24, t: D, shape: box, ghost: true}
+  - {id: a4, x: 90, y: 24, t: G, shape: box, ghost: true}
+  - {id: b0, x: 10, y: 64, t: K, shape: box}
+  - {id: b1, x: 30, y: 64, t: ' ', shape: box}
+  - {id: b2, x: 50, y: 64, t: S, shape: box, mark: true}
+  - {id: b3, x: 70, y: 64, t: D, shape: box}
+  - {id: b4, x: 90, y: 64, t: G, shape: box}
+  - {id: r2, x: 14, y: 84, t: With key, shape: text}
+  edges:
+  - {a: a2, b: a1}
+  - {a: a1, b: a0}
+  - {a: a0, b: b0}
+  - {a: b0, b: b1}
+  - {a: b1, b: b2}
+  - {a: b2, b: b3}
+  - {a: b3, b: b4}
+many-starts-search:
+  kind: explore
+  alt: 'A street with the houses 0 to 7 in three pictures. Ring 0: houses 1 and 6, the bakeries, have the distance 0. Ring 1: houses 0, 2, 5 and 7 get a 1. Ring 2: houses 3 and 4 get a 2.'
+  caption: 'Bakeries are in the houses 1 and 6. Both rings grow at the same time.'
+  control: Ring
+  frames:
+  - t: Ring 0
+    figure:
+      kind: cells
+      alt: 'Houses 1 and 6 have the distance 0 and are highlighted. All other houses have no number yet.'
+      caption: 'Both bakeries stand in the queue from the start, with distance 0.'
+      rows:
+      - {label: Distance to the nearest bakery, cells: ['', '0', '', '', '', '', '0', ''], marks: [1, 6], index: true}
+  - t: Ring 1
+    figure:
+      kind: cells
+      alt: 'Houses 0, 2, 5 and 7 get the distance 1 and are highlighted. Houses 3 and 4 have no number yet.'
+      caption: 'The neighbours of both bakeries get a 1.'
+      rows:
+      - {label: Distance to the nearest bakery, cells: ['1', '0', '1', '', '', '1', '0', '1'], marks: [0, 2, 5, 7], index: true}
+  - t: Ring 2
+    figure:
+      kind: cells
+      alt: 'Houses 3 and 4 get the distance 2 and are highlighted. The whole row reads 1, 0, 1, 2, 2, 1, 0, 1.'
+      caption: 'The rings meet between the houses 3 and 4. Now each house has its number.'
+      rows:
+      - {label: Distance to the nearest bakery, cells: ['1', '0', '1', '2', '2', '1', '0', '1'], marks: [3, 4], index: true}
+weighted-links:
+  kind: graph
+  alt: 'Three places. A direct arrow from A to C has the price 10. An arrow from A up to B has the price 3, and one from B down to C has the price 4. B is highlighted.'
+  caption: 'One link for 10, or two links for 3 + 4 = 7. The way over B has more links and costs less.'
+  height: 74
+  nodes:
+  - {id: A, x: 12, y: 58, t: A, shape: circle}
+  - {id: B, x: 50, y: 14, t: B, shape: circle, mark: true}
+  - {id: C, x: 88, y: 58, t: C, shape: circle}
+  edges:
+  - {a: A, b: B, t: '3'}
+  - {a: B, b: C, t: '4'}
+  - {a: A, b: C, t: '10'}
+nearest-settled-first:
+  kind: explore
+  alt: 'Four places with one-way links: S to A 4, S to B 1, B to A 2, B to C 7, A to C 3. S is settled at 0. Then B is settled at 1, and A falls from 4 to 3. Then A is settled at 3, and C falls from 8 to 6. At last, C is settled at 6.'
+  caption: 'Highlighted places are settled. The number in a place is its best price so far.'
+  control: Step
+  frames:
+  - t: S settled
+    figure:
+      kind: graph
+      alt: 'S is settled at 0. A now has the price 4, B has 1, and C has none yet.'
+      caption: 'From S you see A for 4 and B for 1. B is the cheapest open place.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 4', shape: box}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box}
+      - {id: C, x: 90, y: 45, t: 'C: ?', shape: box}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+  - t: B settled
+    figure:
+      kind: graph
+      alt: 'S and B are settled, B at 1. A has fallen from 4 to 3, and C has the price 8.'
+      caption: 'Over B, A costs 1 + 2 = 3 and no longer 4. C gets its first price: 1 + 7 = 8.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 3', shape: box}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
+      - {id: C, x: 90, y: 45, t: 'C: 8', shape: box}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+  - t: A settled
+    figure:
+      kind: graph
+      alt: 'S, B and A are settled, A at 3. C has fallen from 8 to 6.'
+      caption: 'Over A, C costs 3 + 3 = 6 and no longer 8.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 3', shape: box, mark: true}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
+      - {id: C, x: 90, y: 45, t: 'C: 6', shape: box}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]
+  - t: C settled
+    figure:
+      kind: graph
+      alt: 'All four places are settled: S at 0, B at 1, A at 3 and C at 6.'
+      caption: 'Nothing is open any more. All prices are final.'
+      height: 92
+      nodes:
+      - {id: S, x: 10, y: 45, t: 'S: 0', shape: box, mark: true}
+      - {id: A, x: 50, y: 14, t: 'A: 3', shape: box, mark: true}
+      - {id: B, x: 50, y: 76, t: 'B: 1', shape: box, mark: true}
+      - {id: C, x: 90, y: 45, t: 'C: 6', shape: box, mark: true}
+      edges: [{a: S, b: A, t: '4'}, {a: S, b: B, t: '1'}, {a: B, b: A, t: '2'}, {a: B, b: C, t: '7'}, {a: A, b: C, t: '3'}]

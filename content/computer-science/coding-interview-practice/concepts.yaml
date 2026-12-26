@@ -230,3 +230,73 @@
   prereqs:
   - tracing-what-is-written
   - cost-with-a-reason
+- slug: weaving-two-chains
+  name: Weave two chains into one
+  definition: 'Let two chains take turns: each node gets a link to the next free node of the other chain.'
+  prereqs:
+  - middle-of-a-list
+  - reversing-links
+  - tracing-what-is-written
+- slug: reversing-a-section
+  name: Turn only one section
+  definition: Turn the links inside a section of a chain, and then join its two ends to the nodes just before and
+    just after it.
+  prereqs:
+  - reversing-links
+  - dummy-head-node
+  - weaving-two-chains
+- slug: two-way-links
+  name: Links in both directions
+  definition: If each node knows the node after it and the node before it, you can take it out at once, wherever
+    it stands.
+  prereqs:
+  - linked-lists
+  - dummy-head-node
+  - reversing-a-section
+- slug: map-into-a-list
+  name: A dictionary that points into a list
+  definition: A chain keeps the order, and a dictionary leads from each name straight to its node in the chain.
+  prereqs:
+  - two-way-links
+  - hash-tables
+- slug: prefix-tree
+  name: A tree of letters
+  definition: Each step down the tree adds one letter, so words with the same beginning share the first part of
+    their way.
+  prereqs:
+  - hash-tables
+  - binary-search-trees
+- slug: prefix-completion
+  name: All words with this beginning
+  definition: Walk down the letters of the beginning, and then collect every word that ends at this node or below
+    it.
+  prereqs:
+  - prefix-tree
+  - call-tree-cost
+- slug: state-as-node
+  name: A state as a node
+  definition: In a search, a node is everything that decides which steps are possible next, and not only the place.
+  prereqs:
+  - breadth-first-search
+  - grid-as-graph
+- slug: many-starts-search
+  name: Start from many places at once
+  definition: Put all starts into the queue with distance 0. The first ring that reaches a place comes from its
+    nearest start.
+  prereqs:
+  - breadth-first-search
+  - state-as-node
+- slug: weighted-links
+  name: Links with a price
+  definition: If each link has a price, the cheapest way is the one with the smallest sum, and not the one with
+    the fewest links.
+  prereqs:
+  - breadth-first-search
+  - state-as-node
+- slug: nearest-settled-first
+  name: Settle the nearest first
+  definition: Always go on from the open place with the lowest price so far. If no price is below zero, this price
+    is final.
+  prereqs:
+  - weighted-links
+  - heaps
