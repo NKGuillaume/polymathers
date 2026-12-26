@@ -39,4 +39,12 @@ PROOF = {
         "says": [(([6, 7, 5],), "IndexError")],
         "claims": [(([5, 6, 7],), "1"), (([6, 7, 5],), "0")],
     },
+    "reaching-every-line-do-3": {
+        "call": "price",
+        "brute": lambda kilos, member: 4 + max(0, kilos - 5) - (1 if member else 0),
+        "tests": [(8, True), (8, False), (3, True), (3, False), (5, True), (6, True), (6, False), (20, True)],
+        "random": lambda rng: (rng.randint(1, 30), rng.random() < 0.5),
+        "says": [((8, True), "1")],
+        "claims": [((8, True), "3"), ((8, True), "7")],
+    },
 }

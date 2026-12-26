@@ -115,3 +115,16 @@
   prereqs:
   - outline-with-helpers
   - loops
+- slug: tracing-what-is-written
+  name: Trace what is written
+  definition: 'Play the computer: do what each line says, not what you meant, and write down every value that changes.'
+  prereqs:
+  - slips-without-an-editor
+  - loops
+- slug: reaching-every-line
+  name: Inputs that reach every line
+  definition: A few small inputs that together run every line, and give each condition one yes and one no.
+  prereqs:
+  - tracing-what-is-written
+  - edge-case-list
+  - conditionals

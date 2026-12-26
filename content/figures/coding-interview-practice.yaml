@@ -231,3 +231,37 @@ slips-without-an-editor:
   - [No return, follow each way out]
   - [Wrong name, compare it with the line that made it]
   - [One round too many, work out the last value of i]
+tracing-what-is-written:
+  kind: table
+  alt: 'A trace of Sam''s code for the scores 5, 8 and 6, one row for each round. After 5, first is 5 and second is 5, highlighted, although second should still be 0. After 8, first is 8 and second is 8. After 6, nothing changes: 8 and 8.'
+  caption: After the first score, second should still be 0. The table shows a 5, and that is what the code really does.
+  head: [Score, first, second]
+  rows:
+  - ['5', '5', '5']
+  - ['8', '8', '8']
+  - ['6', '8', '8']
+  marks:
+  - [0, 2]
+reaching-every-line:
+  kind: graph
+  alt: 'The ways through the parcel code. First question: more than 0 kg? No leads to no price, reached by 0 kg. Yes leads to the question: up to 5 kg? Yes leads to 4 euros, reached by 3 kg. No leads to the higher price, reached by 8 kg. Both go on to the question: member? Yes takes off 1 euro, reached by 3 kg. No takes off nothing, reached by 8 kg.'
+  caption: Three inputs, and every box is reached. 3 kg goes down the left side with a card, and 8 kg down the right side without one.
+  height: 128
+  nodes:
+  - {id: a, x: 36, y: 8, t: 'more than 0 kg?'}
+  - {id: n, x: 84, y: 8, t: 'no price|0 kg', mark: true}
+  - {id: b, x: 36, y: 38, t: 'up to 5 kg?'}
+  - {id: c, x: 20, y: 66, t: '4 euros|3 kg', mark: true}
+  - {id: d, x: 72, y: 66, t: 'more|8 kg', mark: true}
+  - {id: m, x: 46, y: 92, t: 'member?'}
+  - {id: y, x: 20, y: 119, t: '1 euro less|3 kg', mark: true}
+  - {id: z, x: 72, y: 119, t: 'full price|8 kg', mark: true}
+  edges:
+  - {a: a, b: n, t: 'no'}
+  - {a: a, b: b, t: 'yes'}
+  - {a: b, b: c, t: 'yes'}
+  - {a: b, b: d, t: 'no'}
+  - {a: c, b: m}
+  - {a: d, b: m}
+  - {a: m, b: y, t: 'yes'}
+  - {a: m, b: z, t: 'no'}
