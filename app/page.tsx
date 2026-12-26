@@ -62,7 +62,7 @@ const HALVES: Fig = {
 const SUBJECTS = [
   ["computer-science", "Computer science", "data-structures-and-algorithms", "How Programs Work, How the Web Works, Data Structures and Algorithms"],
   ["software-engineering", "Software engineering", "system-design", "System Design, The Pragmatic Programmer, A Philosophy of Software Design"],
-  ["mathematics", "Mathematics", "understanding-the-derivative", "Algebra, Probability and Statistics, Understanding the Derivative"],
+  ["mathematics", "Mathematics", "understanding-the-derivative", "Mathematics Foundations, Probability and Statistics, Understanding the Derivative"],
   ["artificial-intelligence", "Artificial intelligence", "how-ai-works", "How AI Works, AI Engineering"],
   ["physics", "Physics", "motion-and-forces", "Motion, Forces and Energy"],
   ["philosophy", "Philosophy", "meditations", "Thinking Clearly About Big Questions, Meditations, The Republic"],

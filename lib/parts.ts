@@ -10,6 +10,14 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["the-podium", "Heaps and intervals"],
     ["the-furthest-lamp", "Choices and stored answers"],
   ],
+  algebra: [
+    ["the-right-kind-of-number", "Numbers"],
+    ["letters-for-numbers", "Expressions and roots"],
+    ["keep-the-balance", "Equations"],
+    ["one-button-one-drink", "Functions and growth"],
+    ["as-the-crow-flies", "Shapes and angles"],
+    ["the-rule-behind-the-list", "Patterns, sums and the final"],
+  ],
   "data-intensive-applications": [
     ["source-of-truth", "Data systems and requirements"],
     ["shapes-of-data", "Data models, storage and evolution"],
