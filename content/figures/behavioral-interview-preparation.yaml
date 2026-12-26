@@ -1,0 +1,412 @@
+behavioral-questions:
+  kind: compare
+  alt: 'Two columns. A question about the past, "Tell me about a time you were late", needs an event, such as "I told my group that day". A question about knowledge, "What is a deadline?", needs a fact, such as "the last day to hand it in".'
+  caption: Two questions about the same thing. Only the left one needs something that happened to you.
+  columns:
+  - {t: Asks what you did, mark: true, lines: ['"Tell me about a time you were late."', 'needs an event', '"I told my group that day."']}
+  - {t: Asks what you know, lines: ['"What is a deadline?"', 'needs a fact', '"The last day to hand it in."']}
+qualities-behind-questions:
+  kind: table
+  alt: 'A table with four questions and the quality that each one looks for. A difficult teammate: working with people. A changed plan: adapting. Something learned fast: learning. A mistake of yours: responsibility.'
+  caption: On the left the topic of the question, on the right what the interviewer most likely wants to find out.
+  head: [Tell me about, They want to know if you can]
+  rows:
+  - [a difficult teammate, work with people]
+  - [a plan that changed, adapt]
+  - [something you learned fast, learn]
+  - [a mistake you made, take responsibility]
+  marks:
+  - [0, 1]
+  - [1, 1]
+  - [2, 1]
+  - [3, 1]
+star-method:
+  kind: flow
+  alt: 'Four steps from top to bottom. Situation: the parts of the quiz app did not fit. Task: I had to join them. Action, highlighted: I asked each person for one piece. Result: on Thursday the app ran.'
+  caption: Omar's story in four parts. The action is highlighted, as we suggest spending most of your time there.
+  steps:
+  - {t: Situation, n: The parts of our quiz app did not fit.}
+  - {t: Task, n: I had to join them.}
+  - {t: Action, n: I asked each person for one piece., mark: true}
+  - {t: Result, n: On Thursday the app ran.}
+one-real-moment:
+  kind: compare
+  alt: 'Two columns. A habit: "I usually help people", no date, nothing to picture. One moment, highlighted: "I helped Ana start a program", one evening in March, Ana and I, we read the error.'
+  caption: The same person and the same strength. Only on the right can the listener see it happen.
+  columns:
+  - {t: A habit, lines: ['"I usually help people."', no date, nobody there, no first step]}
+  - {t: One moment, mark: true, lines: ['"I helped Ana start a program."', one evening in March, Ana and I, we read the error]}
+just-enough-situation:
+  kind: compare
+  alt: 'Two columns with the opening of the same story. Too much: started in 2009, met in the old library, had three websites, the newest is blue, and no problem yet. Just enough, highlighted: last spring, our film club, the sign-up form did not work, one week to go.'
+  caption: The same film club, twice. After four details on the left there is still no problem.
+  columns:
+  - {t: Too much, lines: [club began in 2009, met in the old library, had three websites, the newest is blue, no problem yet]}
+  - {t: Just enough, mark: true, lines: [last spring, our film club, sign-up form broken, one week to go]}
+your-own-task:
+  kind: flow
+  alt: 'Three steps from top to bottom. The group''s goal: a new website by the launch. Your own task, highlighted: I had to make the sign-up form work by Friday. Your actions: what you then did.'
+  caption: From what the group wanted to what was yours to do. The middle box is easy to forget.
+  steps:
+  - {t: "The group's goal", n: We wanted a new website.}
+  - {t: Your own task, n: I had to make the sign-up form work by Friday., mark: true}
+  - {t: Your actions, n: 'I did this, then that.'}
+  links: [what was your part?, what did you do?]
+actions-with-i:
+  kind: flow
+  alt: 'Three steps from top to bottom, each with a reason. I timed each step, so that I did not have to guess. I looked at the slowest one, a database search, because it took most of the time. I added an index, so that the search is quick.'
+  caption: Teo's actions. Each box is a step that somebody could watch, and below it the reason.
+  steps:
+  - {t: I timed each step, n: so that I did not have to guess}
+  - {t: I looked at the slowest one, n: because it took most of the time}
+  - {t: I added an index, n: so that the search is quick}
+results-you-can-show:
+  kind: bars
+  alt: 'Two bars for the time until the page opens. Before the index: 8 seconds. After it, highlighted: 2 seconds, a quarter of the length.'
+  caption: Teo's result, with a before and an after. 6 of the 8 seconds are gone, which is 75% less time.
+  unit: ' seconds'
+  bars:
+  - {t: Before the index, v: 8}
+  - {t: After the index, v: 2, mark: true}
+answer-first:
+  kind: flow
+  alt: 'Five steps from top to bottom. The answer, highlighted: I wrote a program that saves us two hours a week. Then the four parts of STAR. Situation: we copied 300 numbers by hand. Task: I had to find a faster way by November. Action: I wrote a program and tested it. Result: now the table is ready in a minute.'
+  caption: Zoe's answer. One sentence comes before the four parts of STAR, and it already answers the question.
+  steps:
+  - {t: The answer, n: I wrote a program that saves us two hours a week., mark: true}
+  - {t: Situation, n: We copied 300 numbers by hand.}
+  - {t: Task, n: I had to find a faster way by November.}
+  - {t: Action, n: I wrote a program and tested it.}
+  - {t: Result, n: Now the table is ready in a minute.}
+cutting-details:
+  kind: bars
+  alt: 'Eight bars with the number of words in each part of the answer, before and after cutting. The first sentence is counted with the result. Situation: 90 before, 15 after. Task: 20 before, 15 after. Action: 50 before, 40 after. Result: 40 before, 20 after.'
+  caption: Zoe's answer went from 200 words to 90. Most of the cut words were scene. The first sentence is counted with the result.
+  unit: ' words'
+  bars:
+  - {t: Situation before, v: 90}
+  - {t: Situation after, v: 15, mark: true}
+  - {t: Task before, v: 20}
+  - {t: Task after, v: 15, mark: true}
+  - {t: Action before, v: 50}
+  - {t: Action after, v: 40, mark: true}
+  - {t: Result before, v: 40}
+  - {t: Result after, v: 20, mark: true}
+experience-inventory:
+  kind: table
+  alt: 'A table with three moments from Lena''s list and three columns: what was hard, my choice, what changed. Lab: my partner left, asked for less, finished. Cafe: mix-ups, names on cups, none left. Chess: nobody came, a new day, 12 came. The column with the choice is highlighted.'
+  caption: Lena's inventory. Each row is one moment, and the middle of each row is something that Lena chose.
+  head: [Hard, My choice, Changed]
+  rows:
+  - ['Lab: partner left', asked for less, finished]
+  - ['Cafe: mix-ups', names on cups, none left]
+  - ['Chess: nobody came', a new day, 12 came]
+  marks:
+  - [0, 1]
+  - [1, 1]
+  - [2, 1]
+story-worth-telling:
+  kind: flow
+  alt: 'Three checks from top to bottom, with the chess player as the example. Was something hard? A new player wanted to quit. Did I choose? I asked why, and found an easier partner. Did something change? The player stayed. Then the story is worth telling, highlighted.'
+  caption: Three checks, in this order. At the first "no", ask whether you forgot something. Then try the next line.
+  steps:
+  - {t: Was something hard?, n: A new player wanted to quit.}
+  - {t: Did I choose?, n: 'I asked why, and found an easier partner.'}
+  - {t: Did something change?, n: The player stayed.}
+  - {t: Worth telling, mark: true}
+  links: ['yes', 'yes', 'yes']
+stories-without-a-job:
+  kind: table
+  alt: 'A table with four moments without a job title and the quality that each one can prove. A card with steps for a neighbor: explaining. Feeding the fish of the lab every day: being reliable. Learning to solder to repair a lamp: learning. Splitting a course project fairly: teamwork. The qualities are highlighted.'
+  caption: On the left, moments that nobody was paid for. On the right, the quality that each one can prove.
+  head: [What happened, Can prove]
+  rows:
+  - [a card with steps for a neighbor, explaining]
+  - ['feeding the lab''s fish, every day', being reliable]
+  - ['learning to solder, to repair a lamp', learning]
+  - [splitting a course project fairly, teamwork]
+  marks:
+  - [0, 1]
+  - [1, 1]
+  - [2, 1]
+  - [3, 1]
+only-true-stories:
+  kind: compare
+  alt: 'Two columns. Cropped, which is fine and highlighted: no detour, no brand names, "a classmate", "about 20, roughly". Painted over, which is not fine: a bigger role, somebody else''s work, an invented number, a result that never came.'
+  caption: Cropping is fine, painting is not. Only on the left would everybody who was there still agree.
+  columns:
+  - {t: Cropped, mark: true, lines: [no detour, no brand names, '"a classmate"', '"about 20, roughly"']}
+  - {t: Painted over, lines: [a bigger role, somebody else's work, an invented number, a result that never came]}
+story-bank:
+  kind: table
+  alt: 'A table with four qualities down the side and two of Nadia''s stories across. Pressure: the demo and the choir. Learning: the demo. Teamwork: the choir. Leading: no story. Each fitting place says yes and is highlighted. The row for leading is empty.'
+  caption: Part of Nadia's bank. The row for leading is empty, so the next story should show that.
+  head: [Shows, Demo, Choir]
+  rows:
+  - [Pressure, 'yes', 'yes']
+  - [Learning, 'yes', '']
+  - [Teamwork, '', 'yes']
+  - [Leading, '', '']
+  marks:
+  - [0, 1]
+  - [0, 2]
+  - [1, 1]
+  - [2, 2]
+one-story-many-angles:
+  kind: table
+  alt: 'A table with three parts of the failed demo and two questions. The app fails: short for both questions. The evening: slowly for pressure, short for learning. The second laptop since then: short for pressure, slowly for learning. The two slow parts are highlighted.'
+  caption: The failed demo, told for two questions. The rows are the same facts. Only the slow part moves.
+  head: [Part, Pressure, Learning]
+  rows:
+  - [the app fails, short, short]
+  - [the evening, slowly, short]
+  - [the second laptop, short, slowly]
+  marks:
+  - [1, 1]
+  - [2, 2]
+your-part-in-a-team:
+  kind: table
+  alt: 'A table with who did what in the weather app. Ana drew the screens. Ben wrote the search. Hana, highlighted, joined the parts and wrote the tests. Hana for the team, also highlighted, asked everybody to show their work on Fridays.'
+  caption: Hana's team. Each piece of work has a name beside it, and Hana has two kinds of part.
+  head: [Who, What]
+  rows:
+  - [Ana, drew the screens]
+  - [Ben, wrote the search]
+  - [Hana, 'joined the parts, wrote the tests']
+  - ['Hana, for the team', asked all to show their work on Fridays]
+  marks:
+  - [2, 1]
+  - [3, 1]
+adapting-to-people:
+  kind: sequence
+  alt: 'Messages between Ana, Hana and Ben, from top to bottom. Ana to Hana: write it down? Ben to Hana: can we talk? Hana to Ana: what helps? Hana to Ben: what helps? Hana to Ben: a short talk. Hana to Ana, highlighted: five lines after it.'
+  caption: Hana adapts to both. One thing changes, the five lines after each talk.
+  who: [Ana, Hana, Ben]
+  steps:
+  - {a: 0, b: 1, t: write it down?}
+  - {a: 2, b: 1, t: can we talk?}
+  - {a: 1, b: 0, t: what helps?}
+  - {a: 1, b: 2, t: what helps?}
+  - {a: 1, b: 2, t: a short talk}
+  - {a: 1, b: 0, t: five lines after it, mark: true}
+disagreeing-with-reasons:
+  kind: flow
+  alt: 'Five steps from top to bottom, with the story of Lin and Ravi. Hear: Ravi wants a file, as it is quicker to build. Say back: so the time matters most to you? Test, highlighted: 1,000 recipes, both ways, with a clock. Decide: the file is fast enough. Support: Lin helps to build it.'
+  caption: How Lin and Ravi settled it. The test in the middle decides, and not the louder voice.
+  steps:
+  - {t: Hear, n: 'Ravi wants a file, as it is quicker to build.'}
+  - {t: Say back, n: '"So the time matters most to you?"'}
+  - {t: Test, n: '1,000 recipes, both ways, with a clock.', mark: true}
+  - {t: Decide, n: The file is fast enough.}
+  - {t: Support, n: Lin helps to build it.}
+repairing-a-conflict:
+  kind: compare
+  alt: 'Two columns. About the work: file or database, more facts help, test it, then decide. Between people, highlighted: Eli feels ignored, more facts do not help, talk alone, change one thing.'
+  caption: Two problems that both sound like "we did not agree". Ask first whether more facts would settle it.
+  columns:
+  - {t: About the work, lines: [file or database?, more facts help, test it, then decide]}
+  - {t: Between people, mark: true, lines: [Eli feels ignored, more facts do not help, talk alone, change one thing]}
+help-that-teaches:
+  kind: compare
+  alt: 'Two columns. Fixed it for Finn: one minute, Tara types, Finn watches, next time Finn calls Tara. Helped Finn fix it, highlighted: ten minutes, Tara asks, Finn finds it, next time Finn does it alone.'
+  caption: The same fault, two kinds of help. Look at the last line of each.
+  columns:
+  - {t: Fixed it for Finn, lines: [one minute, Tara types, Finn watches, 'next time: calls Tara']}
+  - {t: Helped Finn fix it, mark: true, lines: [ten minutes, Tara asks, Finn finds it, 'next time: does it alone']}
+explaining-to-a-beginner:
+  kind: flow
+  alt: 'Four steps from top to bottom. Ask: what do you need it for? Begin with the known, highlighted: customers order by phone. Add one new thing: an API is a phone line for programs. Check: how would you explain it to your customers?'
+  caption: Tara's second try. The way begins in the flower shop, and not with the technical word.
+  steps:
+  - {t: Ask, n: '"What do you need it for?"'}
+  - {t: Begin with the known, n: Customers order by phone., mark: true}
+  - {t: Add one new thing, n: An API is a phone line for programs.}
+  - {t: Check, n: '"How would you explain it to your customers?"'}
+leadership-without-a-title:
+  kind: compare
+  alt: 'Two columns with answers about leading. Only a title: I was president, for two years, everybody knew me. How it helped, highlighted: two did the same work, I made a page with names, nothing is done twice.'
+  caption: The left side names a chair. The right side says what the group needed, what Yusuf did, and what was better then.
+  columns:
+  - {t: Only a title, lines: [I was president, for two years, everybody knew me]}
+  - {t: How it helped, mark: true, lines: [two did the same work, I made a page with names, nothing is done twice]}
+taking-initiative:
+  kind: flow
+  alt: 'Five steps from top to bottom. Notice: we search for old exams every week. Check, highlighted: does it bother you too? Start small: sort one year as a try. Share: does this help? Keep it going: sort the rest.'
+  caption: Yusuf's second try. The step that was missing the first time is highlighted.
+  steps:
+  - {t: Notice, n: We search for the old exams every week.}
+  - {t: Check, n: '"Does it bother you too?"', mark: true}
+  - {t: Start small, n: 'Sort one year, as a try.'}
+  - {t: Share, n: '"Does this help?"'}
+  - {t: Keep it going, n: Sort the rest.}
+leading-small-project:
+  kind: cells
+  alt: 'Four weeks, each a row with the days M, T, W, T and F. Each Friday is highlighted as the check day. Week 1: the parts have names and dates. Week 2: Levi is stuck. Week 3: the photos are late, two people help. Week 4: the guide is online.'
+  caption: Nina's four weeks. On the first three Fridays there is still time to change something.
+  rows:
+  - {label: Week 1, cells: [M, T, W, T, F], marks: [4], note: all parts have names and dates}
+  - {label: Week 2, cells: [M, T, W, T, F], marks: [4], note: Levi is stuck}
+  - {label: Week 3, cells: [M, T, W, T, F], marks: [4], note: 'photos are late, two help'}
+  - {label: Week 4, cells: [M, T, W, T, F], marks: [4], note: the guide is online}
+motivating-others:
+  kind: table
+  alt: 'A table with what holds somebody back and what helps. Not clear, highlighted as Levi''s case: show an example. Cannot do it now: a smaller piece, or help. Does not matter to them: another part, or show who will use it.'
+  caption: Three brakes, three steps. Levi's is highlighted.
+  head: [The brake, What helps]
+  rows:
+  - [It is not clear, show a finished example]
+  - [They cannot do it now, 'a smaller piece, or help']
+  - [It does not matter to them, 'a part they like, or who will use it']
+  marks:
+  - [0, 0]
+  - [0, 1]
+telling-responsibility:
+  kind: compare
+  alt: 'Two columns with the same event. An excuse: the import had problems, some data was lost, such things happen. Ownership, highlighted: I had not tested it, I told the manager, I put 40 numbers back, now I try ten rows first.'
+  caption: The same event, told twice. On the right, every line has an "I".
+  columns:
+  - {t: Excuse, lines: [the import had problems, some data was lost, such things happen]}
+  - {t: Ownership, mark: true, lines: [I had not tested it, I told the manager, I put 40 numbers back, now I try ten rows first]}
+influence-without-authority:
+  kind: sequence
+  alt: 'Messages between Cleo, Dara and the others, from top to bottom. Dara to Cleo, highlighted: please review. Cleo to Dara: one mistake. Dara to the others: look at this. Dara to the others: two weeks? The others to Dara: yes, we try it.'
+  caption: Dara goes first. Only then comes the question to the others.
+  who: [Cleo, Dara, The others]
+  steps:
+  - {a: 1, b: 0, t: please review, mark: true}
+  - {a: 0, b: 1, t: one mistake}
+  - {a: 1, b: 2, t: look at this}
+  - {a: 1, b: 2, t: two weeks?}
+  - {a: 2, b: 1, t: 'yes, we try it'}
+telling-a-hard-problem:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Ivo''s story. Knew: it began on Monday, when we changed how names are saved. Guessed: names with an accent fail. Tested, highlighted: José fails, Jose works. Found: one step could not read the accent.'
+  caption: Ivo's way to the cause. The test decides whether the guess holds.
+  steps:
+  - {t: Knew, n: 'It began on Monday, when we changed how names are saved.'}
+  - {t: Guessed, n: Names with an accent fail.}
+  - {t: Tested, n: 'José fails, Jose works.', mark: true}
+  - {t: Found, n: One step could not read the accent.}
+steady-under-pressure:
+  kind: table
+  alt: 'A table with the time and what Ivo does. 4:00, decide that the login must work. 4:10, test one guess, until five. 5:00, highlighted: tell the team, with a plan B. 6:30, see that it works and tell the team. Next week, test the login before each event.'
+  caption: Ivo's afternoon. At five, there is still time for a plan B.
+  head: [Time, What Ivo does]
+  rows:
+  - ['4:00', decide that the login must work]
+  - ['4:10', 'test one guess, until five']
+  - ['5:00', 'tell the team, with a plan B']
+  - ['6:30', 'see that it works, and tell the team']
+  - [next week, test the login before each event]
+  marks:
+  - [2, 0]
+  - [2, 1]
+options-you-rejected:
+  kind: table
+  alt: 'A table with three ways to get the bus times. Typing them in: ready on the first day, but too slow for 40 stops. Web page: easy to find, but it breaks when the page changes. Data file, highlighted as the choice: new every week, but hard to read.'
+  caption: Mila's three ways. The data file is chosen, and it has a cost too.
+  head: [Option, For it, Against it]
+  rows:
+  - [type them in, ready on day one, too slow for 40 stops]
+  - [web page, easy to find, breaks when it changes]
+  - [data file, new every week, hard to read]
+  marks:
+  - [2, 0]
+  - [2, 1]
+  - [2, 2]
+deciding-with-gaps:
+  kind: flow
+  alt: 'Three steps from top to bottom, with Mila''s decision. What is missing: will the file still be there next year? In time: no, the answer takes a month. Undo, highlighted: yes, Mila can swap the file in a day, so Mila decides now.'
+  caption: Mila's three questions. The last one allows a decision today.
+  steps:
+  - {t: Which fact is missing?, n: Will the file be there next year?}
+  - {t: Can I get it in time?, n: 'No, the answer takes a month.'}
+  - {t: Can I undo the choice?, n: 'Yes, in a day. So decide now.', mark: true}
+choosing-what-waits:
+  kind: table
+  alt: 'A table with the three tasks of Jonas, in the order in which they are done. First, highlighted, the sign-up page: it has no date, but nobody can sign up. Second, the exam on Thursday: the next one is in a year. Third, the club evening on Friday: it is a week later.'
+  caption: The order that Jonas chose. The last column decides, not the date.
+  head: [Task, Until when?, What if it waits?]
+  rows:
+  - [1. sign-up page, no date, nobody can sign up]
+  - [2. exam, Thursday, the next one is in a year]
+  - [3. club evening, Friday, we meet a week later]
+  marks:
+  - [0, 0]
+  - [0, 1]
+  - [0, 2]
+explaining-a-decision:
+  kind: table
+  alt: 'A table with what two listeners hear from Jonas. Decision: both hear that the evening is on the 12th now. Reason: both hear that the exam comes first. For you, highlighted: the friend hears "Can you still come?", and the head of the club hears "Please change the poster."'
+  caption: The first two rows are the same for both. Only the last one is different.
+  head: ['', To a friend, To the head]
+  rows:
+  - [decision, it is on the 12th now, it is on the 12th now]
+  - [reason, my exam comes first, my exam comes first]
+  - [for you, can you still come?, please change the poster]
+  marks:
+  - [2, 1]
+  - [2, 2]
+owning-a-failure:
+  kind: bars
+  alt: 'Three bars for an answer of 90 seconds. What went wrong: 20 seconds. How Elif repaired it: 15 seconds. What changed, and the proof, highlighted: 55 seconds, longer than the other two together.'
+  caption: Elif's answer in 90 seconds. The failure gets 20 of them, and the change gets 55.
+  unit: ' seconds'
+  bars:
+  - {t: What went wrong, v: 20}
+  - {t: How I repaired it, v: 15}
+  - {t: What changed and the proof, v: 55, mark: true}
+change-after-a-mistake:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Elif''s story. Failure: I deleted our only data. Cause: two folders had nearly the same name. Change: a copy each night, and a second person looks. Proof, highlighted: in March, it caught the next mistake.'
+  caption: From the failure to the proof. Without the last box, the change is only a promise.
+  steps:
+  - {t: Failure, n: I deleted our only data.}
+  - {t: Cause, n: Two folders had nearly the same name.}
+  - {t: Change, n: 'A copy each night, and a second person looks.'}
+  - {t: Proof, n: 'In March, it caught the next mistake.', mark: true}
+using-feedback:
+  kind: flow
+  alt: 'Four steps from top to bottom, with an arrow from the last one back to the first. Hear: the code is hard to read. Ask: which line did you read twice? Try: three clear names instead of a, b and c. Show it again, highlighted: Olga reads it once more, and may say something new.'
+  caption: Arlo's four steps. After the last one, it can begin again.
+  steps:
+  - {t: Hear, n: '"Your code is hard to read."'}
+  - {t: Ask, n: '"Which line did you read twice?"'}
+  - {t: Try, n: 'Three clear names, not a, b and c.'}
+  - {t: Show it again, n: Olga reads the new version., mark: true}
+  loop: if it is still unclear
+adapting-to-change:
+  kind: compare
+  alt: 'Two columns for Arlo''s report after the change of program. Still counts, highlighted: the numbers for six charts, the texts for six charts, and the goal of ten charts. Has to be new: the drawings of all ten charts, the way to draw, and the date.'
+  caption: Arlo's report after the change. The left column is work that was not for nothing.
+  columns:
+  - {t: Still counts, lines: [numbers for six charts, texts for six charts, 'the goal: ten charts'], mark: true}
+  - {t: Has to be new, lines: [the ten drawings, how to use the program, the date]}
+getting-past-obstacles:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Iris''s story. Obstacle: the laptop is away for two weeks. Cannot change: how long the repair takes. Still open: paper, and the computers in the library. Step today, highlighted: draw the first screen on paper.'
+  caption: Iris's way around the obstacle. The laptop is still away, but the work goes on.
+  steps:
+  - {t: Obstacle, n: The laptop is away for two weeks.}
+  - {t: Cannot change, n: how long the repair takes}
+  - {t: Still open, n: 'paper, and the library computers'}
+  - {t: Step today, n: Draw the first screen on paper., mark: true}
+small-steady-improvement:
+  kind: plot
+  alt: 'A line with six points: errors on one page, week by week. Week 1: 20. Week 2: 16. Week 3: 17, a little higher than the week before. Week 4: 12. Week 5: 10. Week 6: 8. The whole line goes down.'
+  caption: Iris's errors on one page. Week 3 goes up by one, and the whole line goes down.
+  x: [0.5, 6.5]
+  y: [0, 24]
+  xlabel: week
+  ylabel: errors on one page
+  xticks: [1, 2, 3, 4, 5, 6]
+  yticks: [0, 5, 10, 15, 20]
+  marks:
+  - {line: [[1, 20], [2, 16], [3, 17], [4, 12], [5, 10], [6, 8]], mark: true}
+  - {dots: [[1, 20], [2, 16], [3, 17], [4, 12], [5, 10], [6, 8]]}
+  - {text: '20', at: [1, 22]}
+  - {text: '16', at: [2, 13.7]}
+  - {text: '17', at: [3, 19]}
+  - {text: '12', at: [4, 14.2]}
+  - {text: '10', at: [5, 12.2]}
+  - {text: '8', at: [6, 10.2]}
