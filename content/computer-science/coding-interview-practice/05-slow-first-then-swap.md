@@ -434,7 +434,7 @@ exercises:
 
 Mia has five boards. They are 3, 4, 10, 11 and 7 dm long. She lays two of them end to end and cuts pieces of 7 dm. How many pairs leave nothing over?
 
-Sam starts with the slow way: try every pair. There are 10 pairs, and 4 of them fit. This is not clever, but nothing can be forgotten.
+Sam starts with the slow way: try every pair. There are 10 pairs, and 4 of them fit. This is **slow but right**: not clever, but nothing can be forgotten.
 
 Ben has a faster idea, and it says 2. Now Sam knows that Ben's idea is wrong.
 
@@ -486,7 +486,7 @@ Take the board of 10 dm. After one piece of 7 dm, 3 dm are left over. So it need
 
 Think of a clerk who hears one question all day. At some point the clerk writes the answer on the wall.
 
-Sam does the same. Sam keeps a note for each remainder: how many boards had it so far. Now each question takes one look.
+Sam does the same. Sam keeps a note for each remainder: how many boards had it so far. Now the **repeated question** takes one look.
 
 <!-- level: intermediate -->
 
@@ -502,7 +502,7 @@ def whole_pairs(boards):
     return count
 ```
 
-`rest` is what is left over, and `need` is what is missing to the next multiple of 7. For 10 they are 3 and 4. First look, then store, or a board could find itself.
+`rest` is what is left over, and `need` is what is missing to the next multiple of 7. For 10 they are 3 and 4. `get(need, 0)` gives 0 if there is no note yet. First look, then store, or a board could find itself.
 
 For 1,000 boards, 499,500 looks at boards become 1,000 looks at `seen`.
 
