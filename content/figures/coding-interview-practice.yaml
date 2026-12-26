@@ -597,3 +597,34 @@ map-into-a-list:
   - {a: d3, b: c2, dashed: true}
   - {a: c1, b: c2, both: true}
   - {a: c2, b: c3, both: true}
+prefix-tree:
+  kind: graph
+  alt: 'A tree of letters. From the top, one line leads to t and one to i. Below t are e and o. Below e are a and n. Below i is n. The nodes where a word ends are highlighted: a for tea, n for ten, o for to, and n for in.'
+  caption: 'Four words with 10 letters, but only 7 nodes. At the highlighted nodes, a word ends: tea, ten, to, in.'
+  height: 104
+  nodes:
+  - {id: top, x: 54, y: 7, t: top, shape: text}
+  - {id: t, x: 38, y: 34, t: t, shape: circle}
+  - {id: i, x: 80, y: 34, t: i, shape: circle}
+  - {id: e, x: 22, y: 62, t: e, shape: circle}
+  - {id: o, x: 54, y: 62, t: o, shape: circle, mark: true}
+  - {id: in, x: 80, y: 62, t: n, shape: circle, mark: true}
+  - {id: a, x: 10, y: 92, t: a, shape: circle, mark: true}
+  - {id: n, x: 34, y: 92, t: n, shape: circle, mark: true}
+  edges:
+  - {a: top, b: t, plain: true}
+  - {a: top, b: i, plain: true}
+  - {a: t, b: e, plain: true}
+  - {a: t, b: o, plain: true}
+  - {a: i, b: in, plain: true}
+  - {a: e, b: a, plain: true}
+  - {a: e, b: n, plain: true}
+prefix-completion:
+  kind: flow
+  alt: 'Four steps from top to bottom. The user types te. Walk down two steps: t, then e. Highlighted: collect all words that end at this node or below it. The field offers tea and ten.'
+  caption: The walk down is short. The highlighted step can be long, so it gets a limit.
+  steps:
+  - {t: Letters typed, n: te}
+  - {t: Walk down, n: 't, then e: two steps'}
+  - {t: Collect, n: all words that end at this node or below it, mark: true}
+  - {t: Offer, n: 'tea, ten'}

@@ -122,6 +122,42 @@ def some_opening(rng):
 assert repr(Line("ABC")) == "A <-> B <-> C" and repr(Line("")) == "empty"
 
 
+class Tree(dict):
+    def __init__(self, *words):
+        super().__init__()
+        for word in words:
+            node = self
+            for letter in word:
+                node = node.setdefault(letter, {})
+            node["end"] = True
+
+    def __repr__(self):
+        return f"tree({', '.join(repr(word) for word in below(self))})"
+
+
+def below(node, word=""):
+    deeper = (below(node[key], word + key) for key in sorted(node) if key != "end")
+    return [word] * ("end" in node) + [found for words in deeper for found in words]
+
+
+builtins.collect = below
+
+
+def some_word(rng, least=1):
+    return "".join(rng.choice("abc") for _ in range(rng.randint(least, 4)))
+
+
+def some_words(rng):
+    return Tree(*(some_word(rng) for _ in range(rng.randint(0, 6))))
+
+
+def longest_start(root, text):
+    return max((word for word in below(root) if text.startswith(word)), key=len, default="")
+
+
+assert repr(Tree("to", "ten")) == "tree('ten', 'to')" and repr(Tree()) == "tree()"
+
+
 PROOF = {
     "weaving-two-chains-do-2": {
         "call": "weave",
@@ -186,5 +222,45 @@ PROOF = {
         "random": some_opening,
         "says": [((Line("ABC", True), "D", 3), "D <-> A <-> B")],
         "claims": [((Line("AB", True), "C", 2), "C <-> B"), ((Line("A", True), "B", 2), "B"), ((Line("AB", True), "A", 2), "A <-> A")],
+    },
+    "prefix-tree-do-2": {
+        "call": "add",
+        "brute": lambda root, word: Tree(*below(root), word),
+        "tests": [(Tree(), "a"), (Tree("to"), "ten"), (Tree("to"), "in"), (Tree("to"), "to"), (Tree("tower"), "to"), (Tree("to"), "tower"), (Tree("tea", "ten"), "two")],
+        "random": lambda rng: (some_words(rng), some_word(rng)),
+        "says": [((Tree("to"), "ten"), "tree('ten', 'to')")],
+        "claims": [((Tree("to"), "in"), "tree('', 'to')", 5), ((Tree("to"), "tea"), "tree('tea')", 3)],
+    },
+    "prefix-tree-do-3": {
+        "call": "has",
+        "brute": lambda root, word: word in below(root),
+        "tests": [(Tree(), "a"), (Tree("tower"), "to"), (Tree("tower"), "tower"), (Tree("to", "tower"), "to"), (Tree("in"), "in"), (Tree("in"), "inn"), (Tree("in"), "on")],
+        "random": lambda rng: (some_words(rng), some_word(rng)),
+        "says": [((Tree("tower"), "to"), "True")],
+        "claims": [((Tree("to", "tower"), "to"), "False"), ((Tree("in"), "in"), "False")],
+    },
+    "prefix-tree-solve-4": {
+        "call": "longest",
+        "brute": longest_start,
+        "tests": [(Tree(), "in"), (Tree("in"), ""), (Tree("in", "inn", "to"), "inner"), (Tree("in"), "inner"), (Tree("in"), "in"), (Tree("inner"), "in"), (Tree("a", "abc"), "abd"), (Tree("to"), "ton"), (Tree("b"), "ab"), (Tree("aa"), "aaa")],
+        "random": lambda rng: (some_words(rng), some_word(rng, 0)),
+        "says": [((Tree("in", "inn", "to"), "inner"), "'inn'")],
+        "claims": [((Tree("in"), "inner"), "'i'"), ((Tree("in"), "inner"), "''")],
+    },
+    "prefix-completion-do-2": {
+        "call": "collect",
+        "brute": below,
+        "tests": [(Tree(), ""), (Tree("a"), ""), (Tree("to"), ""), (Tree("tea", "ten"), ""), (Tree("to", "tower"), ""), (Tree("b", "a", "ab"), ""), (Tree("n", "a"), "te")],
+        "random": lambda rng: (some_words(rng), some_word(rng, 0)),
+        "says": [((Tree("tea", "ten"), ""), "['tea', 'ten']")],
+        "claims": [((Tree("to"), ""), "['o']", 4), ((Tree("to"), ""), "['', 't', 'to']", 1)],
+    },
+    "prefix-completion-solve-4": {
+        "call": "offers",
+        "brute": lambda root, start: [word for word in below(root) if word.startswith(start)],
+        "tests": [(Tree(), "s"), (Tree("sit", "so"), "s"), (Tree("so"), "s"), (Tree("tea"), "te"), (Tree("tea", "ten", "to"), "te"), (Tree("so"), "so"), (Tree("so"), "x"), (Tree("so"), "sox")],
+        "random": lambda rng: (some_words(rng), some_word(rng)),
+        "says": [((Tree("sit", "so"), "s"), "['it', 'o']")],
+        "claims": [((Tree("so"), "s"), "['sso']"), ((Tree("tea"), "te"), "['ea']")],
     },
 }

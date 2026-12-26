@@ -259,3 +259,17 @@
   prereqs:
   - two-way-links
   - hash-tables
+- slug: prefix-tree
+  name: A tree of letters
+  definition: Each step down the tree adds one letter, so words with the same beginning share the first part of
+    their way.
+  prereqs:
+  - hash-tables
+  - binary-search-trees
+- slug: prefix-completion
+  name: All words with this beginning
+  definition: Walk down the letters of the beginning, and then collect every word that ends at this node or below
+    it.
+  prereqs:
+  - prefix-tree
+  - call-tree-cost
