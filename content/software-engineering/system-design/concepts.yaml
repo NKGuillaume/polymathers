@@ -270,3 +270,22 @@
   related:
   - read-your-own-writes
   - derived-data
+- slug: direct-uploads
+  name: Uploading straight to storage
+  definition: The server signs a permit for one upload, and the file goes from the phone straight to the storage.
+    The server never carries the bytes.
+  prereqs:
+  - stateless-servers
+  - service-security-basics
+  related:
+  - content-delivery-networks
+- slug: media-variants
+  name: Other sizes, made later
+  definition: The original is kept. Smaller sizes of a photo or video are made from it in background work, and each
+    screen gets the size that it needs.
+  prereqs:
+  - direct-uploads
+  - message-queues
+  related:
+  - idempotent-operations
+  - derived-data

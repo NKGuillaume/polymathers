@@ -1117,3 +1117,67 @@ search-freshness:
   - t: Saved results
     v: 10
     mark: true
+direct-uploads:
+  kind: sequence
+  alt: A phone asks the server for a permit and gets one for 15 minutes. The phone sends 40 MB straight to the storage.
+    Then it tells the server that it is done, and the server saves a row.
+  caption: Only the thick step, the 40 MB, goes to the storage. The server sees a few small messages.
+  who:
+  - Server
+  - Phone
+  - Storage
+  steps:
+  - a: 1
+    b: 0
+    t: may I?
+  - a: 0
+    b: 1
+    t: permit, 15 min
+    dashed: true
+  - a: 1
+    b: 2
+    t: video, 40 MB
+    mark: true
+  - a: 1
+    b: 0
+    t: done
+  - at: 0
+    note: saves a row
+media-variants:
+  kind: graph
+  alt: 'The original of 4,000 KB goes to a worker, which makes three files: large with 400 KB, medium with 100 KB
+    and small with 10 KB.'
+  caption: One original, three copies for three kinds of screen. If a copy is lost, the worker makes it again.
+  height: 92
+  nodes:
+  - id: o
+    x: 50
+    y: 10
+    t: Original|4,000 KB
+    mark: true
+  - id: w
+    x: 50
+    y: 44
+    t: Worker
+  - id: l
+    x: 16
+    y: 80
+    t: Large|400 KB
+  - id: m
+    x: 50
+    y: 80
+    t: Medium|100 KB
+  - id: s
+    x: 84
+    y: 80
+    t: Small|10 KB
+  edges:
+  - a: o
+    b: w
+    t: later
+  - a: w
+    b: l
+  - a: w
+    b: m
+  - a: w
+    b: s
