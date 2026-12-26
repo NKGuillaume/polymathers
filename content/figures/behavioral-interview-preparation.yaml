@@ -525,3 +525,21 @@ technical-story-for-all:
   - {t: Test, n: A day without sales gives the same error.}
   - {t: Cause, n: It divided zero dollars by zero sales.}
   - {t: Lesson, n: 'Ask of each list: what if it is empty?', mark: true}
+follow-up-questions:
+  kind: sequence
+  alt: 'Messages between the interviewer and Teo, from top to bottom. Teo: from 8 seconds to 2. Interviewer: your own part? Teo, highlighted: I added the index. Interviewer: what to change? Teo, highlighted: I would time it earlier.'
+  caption: Each question takes up one part. Each answer is about that part, and then it stops.
+  who: [Interviewer, Teo]
+  steps:
+  - {a: 1, b: 0, t: from 8 seconds to 2}
+  - {a: 0, b: 1, t: your own part?}
+  - {a: 1, b: 0, t: I added the index, mark: true}
+  - {a: 0, b: 1, t: what to change?}
+  - {a: 1, b: 0, t: I would time it earlier, mark: true}
+saying-you-dont-know:
+  kind: compare
+  alt: 'Two columns with answers to the question, have you worked with Rust? A bluff: yes, sure. Then they ask what you built, and there is no answer. Honest, highlighted: no, I have not used it. I know Python well. I would begin with the free book.'
+  caption: Tunde's two tries. The bluff ends at the next question, and the honest answer can go on.
+  columns:
+  - {t: A bluff, lines: ['Yes, sure.', '"What did you build?"', no answer]}
+  - {t: Honest, mark: true, lines: ['No, I have not used it.', I know Python well., I would begin with the free book.]}

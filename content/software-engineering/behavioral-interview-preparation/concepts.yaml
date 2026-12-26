@@ -285,3 +285,16 @@
   prereqs:
   - telling-a-hard-problem
   - explaining-to-a-beginner
+- slug: follow-up-questions
+  name: When they ask again
+  definition: The interviewer takes up one part of your answer. You speak about that part, in two or three sentences,
+    and stop.
+  prereqs:
+  - actions-with-i
+  - only-true-stories
+- slug: saying-you-dont-know
+  name: Saying that you do not know
+  definition: Saying plainly what you do not know, then something near it that you do know, and your first step
+    to find out.
+  prereqs:
+  - follow-up-questions
