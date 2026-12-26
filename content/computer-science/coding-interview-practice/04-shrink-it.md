@@ -434,9 +434,9 @@ Mia says: "Return the length of the longest run of equal letters." A run is a ro
 
 Ben has misunderstood. He counts how often the most common letter comes. For `aaab` he also gets 3. Nobody notices.
 
-Now try `aabba`. The longest run is `aa` or `bb`, so the answer is 2. But the letter `a` comes three times, and Ben says 3. Now everybody can see the mistake.
+Now try `aabba`. The longest run is `aa` or `bb`, so the answer is 2. But the letter `a` comes three times, and Ben says 3. Now everybody can see the mistake. So `aabba` is a **telling example**.
 
-It is like new shoes. If you only stand, they all fit. Walk, and you feel where they hurt.
+New shoes are like that. If you only stand, they all fit. Walk, and you feel where they hurt.
 
 <!-- level: intermediate -->
 
