@@ -232,3 +232,22 @@
   related:
   - rolling-schema-changes
   - evolvability
+- slug: timeline-rules
+  name: The rules of a timeline
+  definition: 'A timeline is a set of rules: whose posts appear, in which order, how far back, and how soon a change
+    must show.'
+  prereqs:
+  - system-requirements
+  related:
+  - fan-out-on-write
+  - fan-out-on-read
+- slug: follows-both-ways
+  name: Followers in both directions
+  definition: Following goes in one direction, but it is asked about from both ends. So each follow is stored to
+    be found by follower and by followed.
+  prereqs:
+  - keys-from-reads
+  - timeline-rules
+  related:
+  - many-to-many-links
+  - derived-data

@@ -999,3 +999,76 @@ rollback-first:
     - 42
     - 215
     mark: true
+timeline-rules:
+  kind: sequence
+  alt: Mo posts at 10:00, and the timeline service puts the id into the list for Nia a little later. Mo deletes
+    the post at 10:05. When Nia opens the app at 10:06, the service checks the id, finds the post deleted and leaves
+    it out.
+  caption: The list may be old, because each post is checked again just before it is shown.
+  who:
+  - Mo
+  - Timeline
+  - Nia
+  steps:
+  - a: 0
+    b: 1
+    t: 10:00 post 9
+  - at: 1
+    note: 9 goes into the list
+  - a: 0
+    b: 1
+    t: 10:05 delete 9
+  - a: 2
+    b: 1
+    t: 10:06 open
+  - at: 1
+    note: '9 is deleted: skip'
+    mark: true
+  - a: 1
+    b: 2
+    t: page without 9
+    dashed: true
+follows-both-ways:
+- kind: graph
+  alt: Three arrows between four people. Nia follows Kim, Nia follows Mo, and Eve follows Mo. No arrow goes back.
+  caption: Three follows. Each arrow has one direction.
+  height: 56
+  nodes:
+  - id: n
+    x: 20
+    y: 12
+    t: Nia
+  - id: e
+    x: 20
+    y: 46
+    t: Eve
+  - id: k
+    x: 80
+    y: 12
+    t: Kim
+  - id: m
+    x: 80
+    y: 46
+    t: Mo
+    mark: true
+  edges:
+  - a: n
+    b: k
+  - a: n
+    b: m
+  - a: e
+    b: m
+- kind: compare
+  alt: 'The same three follows in two lists. Sorted by follower: Eve has Mo, Nia has Kim and Mo. Sorted by followed:
+    Kim has Nia, Mo has Eve and Nia.'
+  caption: The same three arrows, stored twice. Each list answers one of the two questions.
+  columns:
+  - t: By follower
+    lines:
+    - 'Eve: Mo'
+    - 'Nia: Kim, Mo'
+  - t: By followed
+    lines:
+    - 'Kim: Nia'
+    - 'Mo: Eve, Nia'
+    mark: true
