@@ -164,3 +164,28 @@ one-story-many-angles:
   marks:
   - [1, 1]
   - [2, 2]
+your-part-in-a-team:
+  kind: table
+  alt: 'A table with who did what in the weather app. Ana drew the screens. Ben wrote the search. Hana, highlighted, joined the parts and wrote the tests. Hana for the team, also highlighted, asked everybody to show their work on Fridays.'
+  caption: Hana's team. Each piece of work has a name beside it, and Hana has two kinds of part.
+  head: [Who, What]
+  rows:
+  - [Ana, drew the screens]
+  - [Ben, wrote the search]
+  - [Hana, 'joined the parts, wrote the tests']
+  - ['Hana, for the team', asked all to show their work on Fridays]
+  marks:
+  - [2, 1]
+  - [3, 1]
+adapting-to-people:
+  kind: sequence
+  alt: 'Messages between Ana, Hana and Ben, from top to bottom. Ana to Hana: write it down? Ben to Hana: can we talk? Hana to Ana: what helps? Hana to Ben: what helps? Hana to Ben: a short talk. Hana to Ana, highlighted: five lines after it.'
+  caption: Hana adapts to both. One thing changes, the five lines after each talk.
+  who: [Ana, Hana, Ben]
+  steps:
+  - {a: 0, b: 1, t: write it down?}
+  - {a: 2, b: 1, t: can we talk?}
+  - {a: 1, b: 0, t: what helps?}
+  - {a: 1, b: 2, t: what helps?}
+  - {a: 1, b: 2, t: a short talk}
+  - {a: 1, b: 0, t: five lines after it, mark: true}

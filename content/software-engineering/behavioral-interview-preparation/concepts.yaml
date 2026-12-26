@@ -87,3 +87,13 @@
     changes.'
   prereqs:
   - story-bank
+- slug: your-part-in-a-team
+  name: Your part in a team
+  definition: Saying what you did and what the others did, so that your part can be heard and theirs is told fairly.
+  prereqs:
+  - actions-with-i
+- slug: adapting-to-people
+  name: Adapting to how others work
+  definition: Seeing what somebody does, asking what would help them, and changing one thing in how you work together.
+  prereqs:
+  - your-part-in-a-team
