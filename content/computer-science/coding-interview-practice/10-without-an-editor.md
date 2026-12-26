@@ -461,7 +461,7 @@ Mia shows lines such as "Linz 12". That is a train and its delay in minutes. "Re
 
 There is only a whiteboard. Sam does not begin with the details. Sam writes four calls: read the trains, keep the late ones, put the longest delay first, take the names.
 
-Now the whole plan can be seen, and Mia can object. Then Sam writes each helper, one at a time.
+For each name, Sam says what it takes and what it gives back. Now the whole plan can be seen, and Mia can object. Then Sam writes each helper, one at a time.
 
 If you draw a face, you begin with the outline and add the eyes later. But a sketch may stay rough, and code must be exact in the end.
 

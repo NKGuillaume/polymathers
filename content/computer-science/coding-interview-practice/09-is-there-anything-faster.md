@@ -433,7 +433,7 @@ exercises:
 
 Sam has found the largest of 1,000 numbers with one walk: 1,000 looks. Mia asks: "Is there anything faster?"
 
-Sam says: "No. If I leave out one number, it could be the largest. So I must look at all 1,000."
+Sam says: "No. If I leave out one number, it could be the largest. So I must look at all 1,000." In a sorted list this reason falls away: one look at the end is enough.
 
 That is a **floor**. It is not about Sam's code. It is about every code that anybody could write for this task.
 

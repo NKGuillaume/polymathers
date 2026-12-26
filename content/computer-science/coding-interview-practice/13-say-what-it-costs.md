@@ -464,7 +464,9 @@ Not quite. Usually it is one look. But if all names land in the same slot, Pytho
 
 So Sam says it more exactly: "One look **on average**, and n looks **at worst**."
 
-Your way to work is like that: 20 minutes on average, and an hour in heavy snow. If you must not be late, the hour counts.
+An `append` to a list is different. One may have to copy the whole list, but that is rare. So many appends **together** are always cheap.
+
+Your way to work takes 20 minutes on average, and an hour in heavy snow. If you must not be late, the hour counts.
 
 But snow comes by luck. A bad input can also be sent on purpose, by somebody who wants your program to be slow.
 

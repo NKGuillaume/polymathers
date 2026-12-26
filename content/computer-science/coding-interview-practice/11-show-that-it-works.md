@@ -482,9 +482,9 @@ A parcel up to 5 kg costs 4 euros. Each kilo above that costs 1 euro more. Membe
 
 Sam tries 3 kg for a member: 3 euros. Right! But which lines have run? The line for heavy parcels has not. A mistake could sit there, and nobody would see it.
 
-So Sam picks two more: 0 kg, and 8 kg without a card. Now every line has run at least once.
+So Sam picks two more: 0 kg, and 8 kg without a card. Now every line has run at least once, and each condition has had one yes and one no.
 
-Before you say that a house is empty, you walk through every room. But something can still hide in a room that you have visited. A line that has run can be wrong for another number.
+Before you say that a house is empty, you walk through every room. But a visited room can still hide something. A line that has run can still be wrong at the limit, for exactly 5 kg.
 
 <!-- level: intermediate -->
 

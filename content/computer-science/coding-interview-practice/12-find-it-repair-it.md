@@ -490,7 +490,7 @@ For S, S, R, S the code says 3, and 2 is right. Ben has a quick idea: "If there 
 
 Sam tries R, S, S. The right answer is 2. Ben's code says 1. Ben has mended one input and broken another.
 
-Sam changes the cause: when it rains, `run` goes back to 0. That is one small line, and now both inputs are right.
+Sam changes the cause: when it rains, `run` goes back to 0. Then Sam checks the failed input again, and after it the ones that were right before. All are right.
 
 If a pipe drips, you can put a bucket under it or change the seal. The bucket hides the trouble, and the seal ends it. In an emergency, though, the bucket comes first.
 
