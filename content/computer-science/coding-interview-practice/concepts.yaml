@@ -326,3 +326,16 @@
   prereqs:
   - choose-and-undo
   - hash-tables
+- slug: state-in-arguments
+  name: The state is the arguments
+  definition: The arguments of a call must hold everything that the rest of the answer depends on, and nothing else.
+  prereqs:
+  - dynamic-programming
+  - call-tree-cost
+- slug: choices-behind-the-answer
+  name: Get the choices back
+  definition: Store with each best value the choice that gave it. Then walk back from the end and read off one choice
+    at a time.
+  prereqs:
+  - state-in-arguments
+  - start-cases-and-order

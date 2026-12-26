@@ -51,6 +51,45 @@ def some_likes(rng):
     return likes, {rng.randint(1, 4)} if rng.random() < 0.3 else set()
 
 
+def most_money(left, parts, prices, notes):
+    bags = (bag for size in range(parts + 1) for bag in itertools.combinations_with_replacement(prices, size))
+    return max(sum(prices[s] for s in bag) for bag in bags if sum(bag) <= left)
+
+
+def some_plank(rng):
+    sizes = sorted(rng.sample(range(1, 5), rng.randint(1, 3)))
+    return rng.randint(0, 8), rng.randint(0, 4), {size: rng.randint(1, 9) for size in sizes}, {}
+
+
+def fewest_minutes(minutes, i, skipped, notes):
+    plans = itertools.product([False, True], repeat=len(minutes) - i)
+    allowed = (plan for plan in plans if not any(a and b for a, b in itertools.pairwise((skipped, *plan))))
+    return min(sum(m for m, out in zip(minutes[i:], plan) if not out) for plan in allowed)
+
+
+def cut_list(first, length):
+    return [first[length], *cut_list(first, length - first[length])] if length else []
+
+
+def some_firsts(rng):
+    first = [0] + [rng.randint(1, n) for n in range(1, rng.randint(2, 9))]
+    return first, rng.randrange(len(first))
+
+
+def best_firsts(length, prices):
+    def plans(n):
+        return [(s, *rest) for s in prices if s <= n for rest in plans(n - s)] if n else [()]
+    money = lambda plan: sum(prices[s] for s in plan)
+    return [max((money(plan), plan[0]) for plan in plans(n))[1] if n else 0 for n in range(length + 1)]
+
+
+def best_evenings(pay):
+    days = range(1, len(pay) + 1)
+    plans = [plan for size in range(len(pay) + 1) for plan in itertools.combinations(days, size)]
+    allowed = [plan for plan in plans if all(b - a > 1 for a, b in itertools.pairwise(plan))]
+    return list(min(allowed, key=lambda plan: (-sum(pay[day - 1] for day in plan), plan[::-1])))
+
+
 PROOF = {
     "quicksort-partition-do-2": {
         "call": "quicksort",
@@ -115,5 +154,45 @@ PROOF = {
         "random": some_likes,
         "says": [(([[1, 2], [2, 3], [3, 1]], set()), "3")],
         "claims": [(([[1, 2], [1]], set()), "0"), (([[1, 2]], set()), "KeyError")],
+    },
+    "state-in-arguments-do-2": {
+        "call": "best",
+        "brute": most_money,
+        "tests": [(0, 2, {1: 2}, {}), (3, 0, {1: 2}, {}), (1, 1, {2: 5}, {}), (3, 2, {1: 2, 2: 5}, {}), (4, 3, {1: 2, 2: 5, 3: 7}, {}), (6, 3, {1: 2, 2: 5}, {}), (5, 2, {1: 3, 2: 3}, {})],
+        "random": some_plank,
+        "says": [((6, 3, {1: 2, 2: 5}, {}), "12")],
+        "claims": [((3, 2, {1: 2, 2: 5}, {}), "10"), ((4, 3, {1: 2, 2: 5, 3: 7}, {}), "12")],
+    },
+    "state-in-arguments-solve-4": {
+        "call": "least",
+        "brute": fewest_minutes,
+        "tests": [([], 0, False, {}), ([10], 0, False, {}), ([10], 0, True, {}), ([10, 20], 0, False, {}), ([20, 10], 0, False, {}), ([10, 20, 30], 0, False, {}), ([5, 5, 5, 5], 0, False, {}), ([10, 40, 50, 20], 0, False, {}), ([40, 30, 20, 10], 0, False, {})],
+        "random": lambda rng: ([rng.randint(1, 9) * 5 for _ in range(rng.randint(0, 8))], 0, rng.random() < 0.3, {}),
+        "says": [(([10, 40, 50, 20], 0, False, {}), "60")],
+        "claims": [(([10, 40, 50, 20], 0, False, {}), "0"), (([10, 40, 50, 20], 0, False, {}), "20"), (([10, 40, 50, 20], 0, False, {}), "70"), (([10, 40, 50, 20], 0, False, {}), "0")],
+    },
+    "choices-behind-the-answer-do-2": {
+        "call": "read_back",
+        "brute": cut_list,
+        "tests": [([0], 0), ([0, 1], 1), ([0, 1, 1], 2), ([0, 1, 2], 2), ([0, 1, 2, 3, 2], 4), ([0, 1, 2, 3, 2], 3), ([0, 1, 2, 1, 3], 4), ([0, 1, 2, 3, 2, 2, 3, 2], 7)],
+        "random": some_firsts,
+        "says": [(([0, 1, 2, 3, 2], 4), "[2, 2]")],
+        "claims": [(([0, 1, 2, 3, 2], 4), "[2, 3, 2, 1]", 4), (([0, 1, 1], 2), "[1]", 2)],
+    },
+    "choices-behind-the-answer-do-3": {
+        "call": "first_cuts",
+        "brute": best_firsts,
+        "tests": [(0, {1: 2}), (1, {1: 2}), (2, {1: 2, 2: 5}), (4, {1: 2, 2: 5, 3: 7, 4: 8}), (4, {1: 3, 2: 7, 3: 8}), (3, {1: 2, 2: 4, 3: 6}), (5, {1: 1, 3: 9})],
+        "random": lambda rng: (rng.randint(0, 6), {size: rng.randint(1, 9) for size in range(1, rng.randint(2, 5))}),
+        "says": [((4, {1: 2, 2: 5, 3: 7, 4: 8}), "[0, 0, 0, 0, 2]")],
+        "claims": [((4, {1: 2, 2: 5, 3: 7, 4: 8}), "[0, 1, 2, 3, 4]"), ((2, {1: 2, 2: 5}), "[0, 1, 1]")],
+    },
+    "choices-behind-the-answer-solve-4": {
+        "call": "evenings",
+        "brute": best_evenings,
+        "tests": [([],), ([6],), ([1, 5],), ([5, 1],), ([5, 5],), ([6, 9, 5],), ([5, 2, 5],), ([3, 4, 5],), ([2, 9, 7],), ([4, 1, 1, 4],)],
+        "random": lambda rng: ([rng.randint(1, 9) for _ in range(rng.randint(0, 8))],),
+        "says": [(([6, 9, 5],), "[1, 3]")],
+        "claims": [(([6, 9, 5],), "[3]"), (([6, 9, 5],), "[1, 2, 3]"), (([6, 9, 5],), "[3, 1]")],
     },
 }
