@@ -322,3 +322,28 @@ deciding-with-gaps:
   - {t: Which fact is missing?, n: Will the file be there next year?}
   - {t: Can I get it in time?, n: 'No, the answer takes a month.'}
   - {t: Can I undo the choice?, n: 'Yes, in a day. So decide now.', mark: true}
+choosing-what-waits:
+  kind: table
+  alt: 'A table with the three tasks of Jonas, in the order in which they are done. First, highlighted, the sign-up page: it has no date, but nobody can sign up. Second, the exam on Thursday: the next one is in a year. Third, the club evening on Friday: it is a week later.'
+  caption: The order that Jonas chose. The last column decides, not the date.
+  head: [Task, Until when?, What if it waits?]
+  rows:
+  - [1. sign-up page, no date, nobody can sign up]
+  - [2. exam, Thursday, the next one is in a year]
+  - [3. club evening, Friday, we meet a week later]
+  marks:
+  - [0, 0]
+  - [0, 1]
+  - [0, 2]
+explaining-a-decision:
+  kind: table
+  alt: 'A table with what two listeners hear from Jonas. Decision: both hear that the evening is on the 12th now. Reason: both hear that the exam comes first. For you, highlighted: the friend hears "Can you still come?", and the head of the club hears "Please change the poster."'
+  caption: The first two rows are the same for both. Only the last one is different.
+  head: ['', To a friend, To the head]
+  rows:
+  - [decision, it is on the 12th now, it is on the 12th now]
+  - [reason, my exam comes first, my exam comes first]
+  - [for you, can you still come?, please change the poster]
+  marks:
+  - [2, 1]
+  - [2, 2]

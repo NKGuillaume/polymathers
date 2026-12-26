@@ -173,3 +173,13 @@
     your mind.
   prereqs:
   - options-you-rejected
+- slug: choosing-what-waits
+  name: Choosing what waits
+  definition: Deciding by a clear rule what comes first and what comes later, and telling those who have to wait.
+  prereqs:
+  - deciding-with-gaps
+- slug: explaining-a-decision
+  name: Explaining a decision
+  definition: Saying what you decided, why, and what it means for the person in front of you.
+  prereqs:
+  - options-you-rejected
