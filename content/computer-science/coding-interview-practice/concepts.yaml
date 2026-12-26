@@ -190,3 +190,16 @@
   prereqs:
   - rectangle-sums
   - prefix-accumulation
+- slug: reading-by-state
+  name: Reading with a state
+  definition: Read a text one sign at a time, and keep a small note, the state, with all you need to know about
+    the signs so far.
+  prereqs:
+  - tracing-what-is-written
+  - extra-memory
+- slug: collect-then-join
+  name: Collect, then join
+  definition: Build a long text by collecting its pieces in a list, and join them once at the end.
+  prereqs:
+  - extra-memory
+  - dependent-loops

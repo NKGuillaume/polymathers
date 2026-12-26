@@ -406,3 +406,32 @@ range-updates:
   - {label: Pipe A, cells: ['', '+5', '', '', '-5', '', '']}
   - {label: Pipe B, cells: ['', '', '+2', '', '', '', '-2']}
   - {label: Running total, cells: ['0', '5', '7', '7', '2', '2', '0'], marks: [0, 1, 2, 3, 4, 5], ghosts: [6], index: true}
+reading-by-state:
+- kind: flow
+  alt: 'Three steps. Read one sign. Is it a digit or a letter? Then change the state, highlighted: a digit makes the number longer, a letter uses the number up and sets it back to 0. A loop leads back to the first step for the next sign.'
+  caption: The loop never looks back at old signs. All it knows about them is in the state.
+  steps:
+  - {t: Read one sign}
+  - {t: Digit or letter?}
+  - {t: Change the state, n: 'a digit goes into the number, a letter uses it up', mark: true}
+  loop: next sign
+- kind: table
+  alt: 'The state while the text 3h20m is read. After 3: number 3, total 0. After h: number 0, total 180. After 2: number 2, total 180. After 0: number 20, total 180. After m: number 0, total 200. The rows for h and m are highlighted in the number column, where the number is set back to 0.'
+  caption: Reading 3h20m. After each letter, the number is set back to 0.
+  head: [Sign, Number so far, Total]
+  rows:
+  - ['3', '3', '0']
+  - [h, '0', '180']
+  - ['2', '2', '180']
+  - ['0', '20', '180']
+  - [m, '0', '200']
+  marks:
+  - [1, 1]
+  - [4, 1]
+collect-then-join:
+  kind: bars
+  alt: 'Copied signs for a text of only 100 signs. Adding each sign with plus copies 4,950 old signs. Collecting and joining once copies 100 signs, highlighted. The second bar is about 50 times shorter.'
+  caption: Copied signs for a text of only 100 signs, if each plus makes a new copy. For longer texts, the difference grows.
+  bars:
+  - {t: 'Plus, each time', v: 4950, s: '4,950 signs'}
+  - {t: 'Join, once', v: 100, s: 100 signs, mark: true}

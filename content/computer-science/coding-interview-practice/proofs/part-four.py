@@ -45,6 +45,10 @@ def some_jobs(rng):
     return n, [(first, last, rng.randint(-4, 9)) for first, last in ends]
 
 
+def numbers(rng):
+    return ([rng.randint(0, 40) for _ in range(rng.randint(0, 6))],)
+
+
 HALL = [[2, 1, 3], [4, 5, 1], [1, 2, 5]]
 
 PROOF = {
@@ -111,5 +115,45 @@ PROOF = {
         "random": lambda rng: ([rng.randint(-4, 6) for _ in range(rng.randint(0, 8))], rng.randint(1, 9)),
         "says": [(([0, 5, 2, 0, -5, 0, -2], 6), "2")],
         "claims": [(([0, 5, 2, 0, -5, 0, -2], 6), "None", 3), (([0, 5, 2, 0, -5, 0, -2], 6), "None", 4)],
+    },
+    "reading-by-state-do-2": {
+        "call": "count_words",
+        "brute": lambda line: len(line.replace("-", " ").split()),
+        "tests": [("to--be-or",), ("",), ("---",), ("one",), ("-one-",), ("a-b-c-d",), ("ab---cd--",)],
+        "random": lambda rng: ("".join(rng.choice("ab-") for _ in range(rng.randint(0, 12))),),
+        "says": [(("to--be-or",), "1")],
+        "claims": [(("to--be-or",), "4"), (("to--be-or",), "0")],
+    },
+    "reading-by-state-solve-4": {
+        "call": "add_up",
+        "brute": lambda text: sum(map(int, text.split(","))),
+        "tests": [("12,5,30",), ("7",), ("40",), ("0,0",), ("1,2,3",), ("100,20,3",)],
+        "random": lambda rng: (",".join(str(rng.randint(0, 300)) for _ in range(rng.randint(1, 6))),),
+        "says": [(("12,5,30",), "47")],
+        "claims": [(("12,5,30",), "17", 5), (("12,5,30",), "11", 4)],
+    },
+    "collect-then-join-do-2": {
+        "call": "first_letters",
+        "brute": lambda line: "".join(word.title()[0] for word in line.split(" ")),
+        "tests": [("very long word",), ("one",), ("a b",), ("big red bus stop",), ("x y z",), ("as soon as possible",)],
+        "random": lambda rng: (" ".join(rng.choice(["ab", "c", "def", "go"]) for _ in range(rng.randint(1, 6))),),
+        "says": [(("very long word",), "'VLW'")],
+        "claims": [(("very long word",), "['V', 'L', 'W']", 4), (("very long word",), "'W'", 3)],
+    },
+    "collect-then-join-do-3": {
+        "call": "price_line",
+        "brute": lambda prices: repr(prices)[1:-1],
+        "tests": [([3, 12, 5],), ([],), ([7],), ([0, 0],), ([10, 20, 30, 40],), ([1, 100],)],
+        "random": numbers,
+        "says": [(([3, 12, 5],), "TypeError")],
+        "claims": [(([3, 12, 5],), "'3, , 12, , 5, '"), (([3, 12, 5],), "'[3, 12, 5], [3, 12, 5], [3, 12, 5]'")],
+    },
+    "collect-then-join-solve-4": {
+        "call": "tidy",
+        "brute": lambda line: "-".join(line.replace("-", " ").split()),
+        "tests": [("--to---be",), ("",), ("one",), ("-a",), ("a-b",), ("a----b--c",), ("---x-y",)],
+        "random": lambda rng: ("".join(rng.choice("ab--") for _ in range(rng.randint(0, 12))).rstrip("-"),),
+        "says": [(("--to---be",), "'to-be'")],
+        "claims": [(("--to---be",), "'-to-be'"), (("--to---be",), "'-to---be'")],
     },
 }
