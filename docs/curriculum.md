@@ -104,6 +104,66 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
+## System Design consolidation for issue #37
+
+**Owner-approved plan:** combine System Design and System Design Interview Prep into the `system-design` pathway with 35 lessons and a final assessment. Preserve all 26 existing lesson and question short names. Write the nine new lessons first. Combining the pathways and migrating learner memberships is a separate change requiring the owner's approval before touching the live database.
+
+| # | Lesson | Status |
+|---:|---|---|
+| 1 | Needs and numbers | Existing |
+| 2 | Fast and available | Existing |
+| 3 | Numbers out loud | Existing |
+| 4 | How services talk | Existing |
+| 5 | Open to others | Existing |
+| 6 | From needs to calls and tables | **New** |
+| 7 | Spreading the load | Existing |
+| 8 | Doors and departments | Existing |
+| 9 | Copies close by | Existing |
+| 10 | Copies with a plan | Existing |
+| 11 | Choosing a store | Existing |
+| 12 | When a copy fails | Existing |
+| 13 | Work for later | Existing |
+| 14 | Protect the system | Existing |
+| 15 | Failing gracefully | **New** |
+| 16 | Watch and improve | Existing |
+| 17 | Find it, then undo it | **New** |
+| 18 | Leading an open question | Existing |
+| 19 | Choices against the clock | Existing |
+| 20 | What they see, and how to practise | Existing |
+| 21 | Paste service | Existing |
+| 22 | Personal finance service | Existing |
+| 23 | Query cache | Existing |
+| 24 | Sales ranking | Existing |
+| 25 | Who follows whom | **New** |
+| 26 | Social timeline | Existing |
+| 27 | Search over posts | Existing |
+| 28 | The next page, and the newest post | **New** |
+| 29 | Photos and video | **New** |
+| 30 | Social graph | Existing |
+| 31 | Web crawler | Existing |
+| 32 | Grow to millions of users | Existing |
+| 33 | The finance service again | **New** |
+| 34 | The web crawler again | **New** |
+| 35 | A key-value store | **New** |
+| Final | Find the problem, pick the right fix | **New assessment** |
+
+### New lesson boundaries
+
+- **6:** derive API calls and tables from user actions and access needs.
+- **15:** show a useful fallback and stop calling a dependency that keeps failing. Link to DDIA for timeout and retry mechanics.
+- **17:** trace a slow request across services and roll back to a known good version.
+- **25:** state timeline requirements and model follower relationships in both directions.
+- **28:** page a changing list without omissions or repeats, and reason about indexing delay. The cursor itself is already covered in lesson 5.
+- **29:** upload media directly to storage and create alternate sizes in background work.
+- **33–35:** redesign familiar services after one requirement changes and explain the consequences.
+
+### Boundaries and implementation order
+
+- Coding interviews (#34) may link to these system design lessons. It should not teach their architecture explanations again.
+- Link to existing building-block lessons for deeper coverage, including How Computing Systems Work, Designing Data-Intensive Applications, and the SRE pathway.
+- Preserve the System Design Primer attribution (CC BY 4.0) on adapted lessons and write original examples and questions.
+- Author the nine new lesson files first on the pathway branch. Do not migrate memberships, hide or redirect the old pathway, or publish as part of lesson writing. Those affect learners and require a separate reviewed change and owner approval.
+
 ## Evidence behind the lesson format
 
 What the research supports, how strongly, and where it stops.

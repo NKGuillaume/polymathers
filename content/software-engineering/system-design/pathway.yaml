@@ -8,4 +8,6 @@ objectives:
 - Move slow work into queues that survive repeats and overload
 - Design an API that is easy to use, hard to overload and safe
 - Set a goal for reliability, and work through one design from start to finish
+- Fail gracefully, trace a slow request, and undo a bad release
+- Design feeds, uploads, search freshness, alerts, recrawls and a store with copies
 source: polymathers-system-design
