@@ -23,6 +23,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["grids-with-a-rule", "Arrays and strings"],
     ["cut-turn-weave", "Lists, trees and graphs"],
     ["split-around-a-value", "Sorting, choices and stored answers"],
+    ["from-a-story-to-classes", "The whole round"],
   ],
   "behavioral-interview-preparation": [
     ["what-a-story-proves", "How it works, and STAR"],

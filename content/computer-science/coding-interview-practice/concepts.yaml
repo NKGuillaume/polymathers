@@ -339,3 +339,16 @@
   prereqs:
   - state-in-arguments
   - start-cases-and-order
+- slug: who-knows-what
+  name: Who knows what?
+  definition: Give each fact to one class, and each question to the class that holds the facts for the answer.
+  prereqs:
+  - input-output-contract
+  - questions-that-change-code
+- slug: walk-one-use
+  name: Walk through one use
+  definition: Follow one complete use from start to end. Where a step has nobody to do it, or lacks a fact, something
+    is missing.
+  prereqs:
+  - who-knows-what
+  - tracing-what-is-written

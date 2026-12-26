@@ -828,3 +828,28 @@ choices-behind-the-answer:
   marks:
   - [1, 2]
   - [3, 2]
+who-knows-what:
+  kind: table
+  alt: 'Three classes with the facts they hold and one question each can answer. Bike: its number, broken or not. Question: can I ride it? Station: its places and its bikes. Question: how many places are free? This row is highlighted. Rider: name and card. Question: who pays?'
+  caption: 'The free places need two facts: the places and the bikes. The station holds both, so it answers.'
+  head: [Class, Knows, Can answer]
+  rows:
+  - [Bike, 'number, broken or not', Can I ride it?]
+  - [Station, 'its places, its bikes', How many places are free?]
+  - [Rider, 'name, card', Who pays?]
+  marks:
+  - [1, 0]
+  - [1, 1]
+  - [1, 2]
+walk-one-use:
+  kind: sequence
+  alt: 'One ride as messages between Ana, the stations and a hire. Ana asks for a bike. The station tells a new hire: Ana, bike 7, 9:10, highlighted. Ana gets bike 7. Later Ana brings it back at 9:40. The station tells the hire the end. The hire tells Ana: 30 minutes.'
+  caption: 'Without the highlighted step, nobody knows the start, and the last step is impossible.'
+  who: [Ana, Stations, Hire]
+  steps:
+  - {a: 0, b: 1, t: A bike please}
+  - {a: 1, b: 2, t: 'Ana, bike 7,|9:10', mark: true}
+  - {a: 1, b: 0, t: Bike 7}
+  - {a: 0, b: 1, t: 'Bike 7 is back,|9:40'}
+  - {a: 1, b: 2, t: 'End: 9:40'}
+  - {a: 2, b: 0, t: 30 minutes}
