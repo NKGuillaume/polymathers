@@ -301,3 +301,24 @@ steady-under-pressure:
   marks:
   - [2, 0]
   - [2, 1]
+options-you-rejected:
+  kind: table
+  alt: 'A table with three ways to get the bus times. Typing them in: ready on the first day, but too slow for 40 stops. Web page: easy to find, but it breaks when the page changes. Data file, highlighted as the choice: new every week, but hard to read.'
+  caption: Mila's three ways. The data file is chosen, and it has a cost too.
+  head: [Option, For it, Against it]
+  rows:
+  - [type them in, ready on day one, too slow for 40 stops]
+  - [web page, easy to find, breaks when it changes]
+  - [data file, new every week, hard to read]
+  marks:
+  - [2, 0]
+  - [2, 1]
+  - [2, 2]
+deciding-with-gaps:
+  kind: flow
+  alt: 'Three steps from top to bottom, with Mila''s decision. What is missing: will the file still be there next year? In time: no, the answer takes a month. Undo, highlighted: yes, Mila can swap the file in a day, so Mila decides now.'
+  caption: Mila's three questions. The last one allows a decision today.
+  steps:
+  - {t: Which fact is missing?, n: Will the file be there next year?}
+  - {t: Can I get it in time?, n: 'No, the answer takes a month.'}
+  - {t: Can I undo the choice?, n: 'Yes, in a day. So decide now.', mark: true}

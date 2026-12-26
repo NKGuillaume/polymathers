@@ -162,3 +162,14 @@
     others early.'
   prereqs:
   - telling-a-hard-problem
+- slug: options-you-rejected
+  name: The options you rejected
+  definition: The other ways that you really considered, each with the reason why it lost.
+  prereqs:
+  - telling-a-hard-problem
+- slug: deciding-with-gaps
+  name: Deciding while facts are missing
+  definition: Naming what you do not know, choosing something that you can still change, and saying what would change
+    your mind.
+  prereqs:
+  - options-you-rejected
