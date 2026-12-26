@@ -22,6 +22,14 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["without-an-editor", "Paper, testing and talk"],
     ["grids-with-a-rule", "Arrays and strings"],
   ],
+  "behavioral-interview-preparation": [
+    ["what-a-story-proves", "How it works, and STAR"],
+    ["where-stories-hide", "Your own stories"],
+    ["different-people-one-team", "Working with people"],
+    ["the-first-step", "Leading without a title"],
+    ["hard-problem-short-time", "Hard choices"],
+    ["a-failure-worth-telling", "Growing"],
+  ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],
     ["letters-for-numbers", "Expressions and roots"],

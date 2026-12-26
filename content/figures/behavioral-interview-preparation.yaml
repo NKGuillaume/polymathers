@@ -301,3 +301,112 @@ steady-under-pressure:
   marks:
   - [2, 0]
   - [2, 1]
+options-you-rejected:
+  kind: table
+  alt: 'A table with three ways to get the bus times. Typing them in: ready on the first day, but too slow for 40 stops. Web page: easy to find, but it breaks when the page changes. Data file, highlighted as the choice: new every week, but hard to read.'
+  caption: Mila's three ways. The data file is chosen, and it has a cost too.
+  head: [Option, For it, Against it]
+  rows:
+  - [type them in, ready on day one, too slow for 40 stops]
+  - [web page, easy to find, breaks when it changes]
+  - [data file, new every week, hard to read]
+  marks:
+  - [2, 0]
+  - [2, 1]
+  - [2, 2]
+deciding-with-gaps:
+  kind: flow
+  alt: 'Three steps from top to bottom, with Mila''s decision. What is missing: will the file still be there next year? In time: no, the answer takes a month. Undo, highlighted: yes, Mila can swap the file in a day, so Mila decides now.'
+  caption: Mila's three questions. The last one allows a decision today.
+  steps:
+  - {t: Which fact is missing?, n: Will the file be there next year?}
+  - {t: Can I get it in time?, n: 'No, the answer takes a month.'}
+  - {t: Can I undo the choice?, n: 'Yes, in a day. So decide now.', mark: true}
+choosing-what-waits:
+  kind: table
+  alt: 'A table with the three tasks of Jonas, in the order in which they are done. First, highlighted, the sign-up page: it has no date, but nobody can sign up. Second, the exam on Thursday: the next one is in a year. Third, the club evening on Friday: it is a week later.'
+  caption: The order that Jonas chose. The last column decides, not the date.
+  head: [Task, Until when?, What if it waits?]
+  rows:
+  - [1. sign-up page, no date, nobody can sign up]
+  - [2. exam, Thursday, the next one is in a year]
+  - [3. club evening, Friday, we meet a week later]
+  marks:
+  - [0, 0]
+  - [0, 1]
+  - [0, 2]
+explaining-a-decision:
+  kind: table
+  alt: 'A table with what two listeners hear from Jonas. Decision: both hear that the evening is on the 12th now. Reason: both hear that the exam comes first. For you, highlighted: the friend hears "Can you still come?", and the head of the club hears "Please change the poster."'
+  caption: The first two rows are the same for both. Only the last one is different.
+  head: ['', To a friend, To the head]
+  rows:
+  - [decision, it is on the 12th now, it is on the 12th now]
+  - [reason, my exam comes first, my exam comes first]
+  - [for you, can you still come?, please change the poster]
+  marks:
+  - [2, 1]
+  - [2, 2]
+owning-a-failure:
+  kind: bars
+  alt: 'Three bars for an answer of 90 seconds. What went wrong: 20 seconds. How Elif repaired it: 15 seconds. What changed, and the proof, highlighted: 55 seconds, longer than the other two together.'
+  caption: Elif's answer in 90 seconds. The failure gets 20 of them, and the change gets 55.
+  unit: ' seconds'
+  bars:
+  - {t: What went wrong, v: 20}
+  - {t: How I repaired it, v: 15}
+  - {t: What changed and the proof, v: 55, mark: true}
+change-after-a-mistake:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Elif''s story. Failure: I deleted our only data. Cause: two folders had nearly the same name. Change: a copy each night, and a second person looks. Proof, highlighted: in March, it caught the next mistake.'
+  caption: From the failure to the proof. Without the last box, the change is only a promise.
+  steps:
+  - {t: Failure, n: I deleted our only data.}
+  - {t: Cause, n: Two folders had nearly the same name.}
+  - {t: Change, n: 'A copy each night, and a second person looks.'}
+  - {t: Proof, n: 'In March, it caught the next mistake.', mark: true}
+using-feedback:
+  kind: flow
+  alt: 'Four steps from top to bottom, with an arrow from the last one back to the first. Hear: the code is hard to read. Ask: which line did you read twice? Try: three clear names instead of a, b and c. Show it again, highlighted: Olga reads it once more, and may say something new.'
+  caption: Arlo's four steps. After the last one, it can begin again.
+  steps:
+  - {t: Hear, n: '"Your code is hard to read."'}
+  - {t: Ask, n: '"Which line did you read twice?"'}
+  - {t: Try, n: 'Three clear names, not a, b and c.'}
+  - {t: Show it again, n: Olga reads the new version., mark: true}
+  loop: if it is still unclear
+adapting-to-change:
+  kind: compare
+  alt: 'Two columns for Arlo''s report after the change of program. Still counts, highlighted: the numbers for six charts, the texts for six charts, and the goal of ten charts. Has to be new: the drawings of all ten charts, the way to draw, and the date.'
+  caption: Arlo's report after the change. The left column is work that was not for nothing.
+  columns:
+  - {t: Still counts, lines: [numbers for six charts, texts for six charts, 'the goal: ten charts'], mark: true}
+  - {t: Has to be new, lines: [the ten drawings, how to use the program, the date]}
+getting-past-obstacles:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Iris''s story. Obstacle: the laptop is away for two weeks. Cannot change: how long the repair takes. Still open: paper, and the computers in the library. Step today, highlighted: draw the first screen on paper.'
+  caption: Iris's way around the obstacle. The laptop is still away, but the work goes on.
+  steps:
+  - {t: Obstacle, n: The laptop is away for two weeks.}
+  - {t: Cannot change, n: how long the repair takes}
+  - {t: Still open, n: 'paper, and the library computers'}
+  - {t: Step today, n: Draw the first screen on paper., mark: true}
+small-steady-improvement:
+  kind: plot
+  alt: 'A line with six points: errors on one page, week by week. Week 1: 20. Week 2: 16. Week 3: 17, a little higher than the week before. Week 4: 12. Week 5: 10. Week 6: 8. The whole line goes down.'
+  caption: Iris's errors on one page. Week 3 goes up by one, and the whole line goes down.
+  x: [0.5, 6.5]
+  y: [0, 24]
+  xlabel: week
+  ylabel: errors on one page
+  xticks: [1, 2, 3, 4, 5, 6]
+  yticks: [0, 5, 10, 15, 20]
+  marks:
+  - {line: [[1, 20], [2, 16], [3, 17], [4, 12], [5, 10], [6, 8]], mark: true}
+  - {dots: [[1, 20], [2, 16], [3, 17], [4, 12], [5, 10], [6, 8]]}
+  - {text: '20', at: [1, 22]}
+  - {text: '16', at: [2, 13.7]}
+  - {text: '17', at: [3, 19]}
+  - {text: '12', at: [4, 14.2]}
+  - {text: '10', at: [5, 12.2]}
+  - {text: '8', at: [6, 10.2]}

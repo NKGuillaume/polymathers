@@ -162,3 +162,55 @@
     others early.'
   prereqs:
   - telling-a-hard-problem
+- slug: options-you-rejected
+  name: The options you rejected
+  definition: The other ways that you really considered, each with the reason why it lost.
+  prereqs:
+  - telling-a-hard-problem
+- slug: deciding-with-gaps
+  name: Deciding while facts are missing
+  definition: Naming what you do not know, choosing something that you can still change, and saying what would change
+    your mind.
+  prereqs:
+  - options-you-rejected
+- slug: choosing-what-waits
+  name: Choosing what waits
+  definition: Deciding by a clear rule what comes first and what comes later, and telling those who have to wait.
+  prereqs:
+  - deciding-with-gaps
+- slug: explaining-a-decision
+  name: Explaining a decision
+  definition: Saying what you decided, why, and what it means for the person in front of you.
+  prereqs:
+  - options-you-rejected
+- slug: owning-a-failure
+  name: Owning a failure
+  definition: Choosing a real failure that was partly yours, and saying it in one or two sentences, without a disguise.
+  prereqs:
+  - telling-responsibility
+- slug: change-after-a-mistake
+  name: What changed afterwards
+  definition: Something that you do differently since then, with proof that it held.
+  prereqs:
+  - owning-a-failure
+- slug: using-feedback
+  name: Using feedback
+  definition: Hearing it out, asking one question, trying one change, and showing it again.
+  prereqs:
+  - change-after-a-mistake
+- slug: adapting-to-change
+  name: Adapting when plans change
+  definition: Seeing what has changed, keeping what still counts, and making a new plan for the rest.
+  prereqs:
+  - using-feedback
+- slug: getting-past-obstacles
+  name: Getting past an obstacle
+  definition: Keeping what you cannot change apart from what you can still do, and taking the next step that is
+    open.
+  prereqs:
+  - owning-a-failure
+- slug: small-steady-improvement
+  name: Small, steady improvement
+  definition: One small step that you repeat often, and a number that shows whether it helps.
+  prereqs:
+  - getting-past-obstacles
