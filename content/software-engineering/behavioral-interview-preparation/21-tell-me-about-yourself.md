@@ -470,7 +470,7 @@ It is like hiking boots. If somebody loves hiking, you can see it on the boots.
 
 Three steps:
 
-1. **The part:** not "technology", but "finding out why something fails".
+1. **The part:** anybody can say "technology". Say "finding out why something fails".
 2. **The moment:** when did you do that, although nobody made you?
 3. **What you liked** about it, in one sentence.
 

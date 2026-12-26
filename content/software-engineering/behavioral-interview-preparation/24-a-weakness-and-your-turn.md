@@ -423,7 +423,7 @@ It is like climbing with a partner. You say which knot you always check twice. T
 Three checks:
 
 1. **True:** somebody who knows you would nod.
-2. **Middle size:** it matters at work, but this job does not depend on it. A driver should not say "I hate driving".
+2. **Middle size:** it matters at work, but it is not the heart of this job. A driver should not say "I hate driving".
 3. **A step that already runs:** since when, and what is better now? "I want to work on it" is only a plan.
 
 One weakness is enough.
@@ -466,7 +466,7 @@ It is like looking at a flat. The size is in the ad. You ask how loud it is at n
 
 <!-- level: intermediate -->
 
-Prepare three questions:
+Prepare three questions that help you to decide:
 
 1. **The work:** "What is hard about this job in the first month?"
 2. **The people:** "Who would I learn from?"

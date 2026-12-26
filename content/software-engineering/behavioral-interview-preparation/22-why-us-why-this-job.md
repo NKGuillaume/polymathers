@@ -451,7 +451,7 @@ Fifteen minutes on their page are often enough. That is our advice, not a rule.
 
 What if nothing on the page interests you? Then ask yourself whether you want to work there.
 
-Do not claim more than is true. This is honest: "I found you through the job post. One line on your page made me curious."
+Do not claim more than is true. Better: "I found you through the job post. One line on your page made me curious."
 
 A page can be old. So say where you have it from: "I read on your page that ..."
 
