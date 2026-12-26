@@ -63,3 +63,15 @@
   definition: A story is worth telling when something was hard, you made a choice, and something changed.
   prereqs:
   - experience-inventory
+- slug: stories-without-a-job
+  name: Stories without a job title
+  definition: A course, a hobby, your family or a favor for a neighbor can prove the same quality as a paid job,
+    if you name it plainly.
+  prereqs:
+  - story-worth-telling
+- slug: only-true-stories
+  name: Only true stories
+  definition: You may choose and shorten what you tell, but all of it happened, and nothing that you leave out would
+    change the meaning.
+  prereqs:
+  - one-real-moment

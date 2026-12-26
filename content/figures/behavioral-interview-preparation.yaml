@@ -115,3 +115,25 @@ story-worth-telling:
   - {t: Did something change?, n: The player stayed.}
   - {t: Worth telling, mark: true}
   links: ['yes', 'yes', 'yes']
+stories-without-a-job:
+  kind: table
+  alt: 'A table with four moments without a job title and the quality that each one can prove. A card with steps for a neighbor: explaining. Feeding the fish of the lab every day: being reliable. Learning to solder to repair a lamp: learning. Splitting a course project fairly: teamwork. The qualities are highlighted.'
+  caption: On the left, moments that nobody was paid for. On the right, the quality that each one can prove.
+  head: [What happened, Can prove]
+  rows:
+  - [a card with steps for a neighbor, explaining]
+  - ['feeding the lab''s fish, every day', being reliable]
+  - ['learning to solder, to repair a lamp', learning]
+  - [splitting a course project fairly, teamwork]
+  marks:
+  - [0, 1]
+  - [1, 1]
+  - [2, 1]
+  - [3, 1]
+only-true-stories:
+  kind: compare
+  alt: 'Two columns. Cropped, which is fine and highlighted: no detour, no brand names, "a classmate", "about 20, roughly". Painted over, which is not fine: a bigger role, somebody else''s work, an invented number, a result that never came.'
+  caption: Cropping is fine, painting is not. Only on the left would everybody who was there still agree.
+  columns:
+  - {t: Cropped, mark: true, lines: [no detour, no brand names, '"a classmate"', '"about 20, roughly"']}
+  - {t: Painted over, lines: [a bigger role, somebody else's work, an invented number, a result that never came]}
