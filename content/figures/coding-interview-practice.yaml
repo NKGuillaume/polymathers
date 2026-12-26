@@ -473,3 +473,88 @@ saying-the-invariant:
   - {label: Minus 60, cells: ['2', '-2', '0', '-3', '3']}
   - {label: Running total, cells: ['2', '0', '0', '-3', '0'], marks: [1, 2, 4]}
   - {label: Good stretches so far, cells: ['0', '1', '3', '3', '6']}
+weaving-two-chains:
+  kind: explore
+  alt: 'The chain 1, 2, 3, 4, 5 in four pictures. Start: each node has an arrow to the next one. Cut: 1, 2, 3 and 4, 5 are two chains. Turn: the second chain is now 5, 4. Weave: the arrows go 1, 5, 2, 4, 3.'
+  caption: Go through the stages. The nodes stay the same, and only the arrows change.
+  control: Stage
+  frames:
+  - t: Start
+    figure:
+      kind: graph
+      alt: 'One chain: 1 leads to 2, 2 to 3, 3 to 4 and 4 to 5.'
+      caption: 'Each arrow is the link `next`. It leads to the node that comes after.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 33, t: '1', shape: box}
+      - {id: '2', x: 30, y: 33, t: '2', shape: box}
+      - {id: '3', x: 50, y: 33, t: '3', shape: box}
+      - {id: '4', x: 70, y: 33, t: '4', shape: box}
+      - {id: '5', x: 90, y: 33, t: '5', shape: box}
+      edges: [{a: '1', b: '2'}, {a: '2', b: '3'}, {a: '3', b: '4'}, {a: '4', b: '5'}]
+  - t: Cut
+    figure:
+      kind: graph
+      alt: 'Two chains. The first is 1, 2, 3. The second, highlighted, is 4, 5. No arrow leads from 3 to 4 any more.'
+      caption: 'The link from 3 to 4 is cut. The longer part comes first.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 14, t: '1', shape: box}
+      - {id: '2', x: 50, y: 14, t: '2', shape: box}
+      - {id: '3', x: 90, y: 14, t: '3', shape: box}
+      - {id: '4', x: 30, y: 52, t: '4', shape: box, mark: true}
+      - {id: '5', x: 70, y: 52, t: '5', shape: box, mark: true}
+      edges: [{a: '1', b: '2'}, {a: '2', b: '3'}, {a: '4', b: '5'}]
+  - t: Turn
+    figure:
+      kind: graph
+      alt: 'The first chain is still 1, 2, 3. The second, highlighted, is now 5, 4: the arrow leads from 5 to 4.'
+      caption: 'The second part is turned. Now 5 comes first in it.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 14, t: '1', shape: box}
+      - {id: '2', x: 50, y: 14, t: '2', shape: box}
+      - {id: '3', x: 90, y: 14, t: '3', shape: box}
+      - {id: '5', x: 30, y: 52, t: '5', shape: box, mark: true}
+      - {id: '4', x: 70, y: 52, t: '4', shape: box, mark: true}
+      edges: [{a: '1', b: '2'}, {a: '2', b: '3'}, {a: '5', b: '4'}]
+  - t: Weave
+    figure:
+      kind: graph
+      alt: 'The arrows go up and down between the two rows: 1 leads to 5, 5 to 2, 2 to 4 and 4 to 3.'
+      caption: 'The two parts take turns: 1, 5, 2, 4, 3.'
+      height: 66
+      nodes:
+      - {id: '1', x: 10, y: 14, t: '1', shape: box}
+      - {id: '2', x: 50, y: 14, t: '2', shape: box}
+      - {id: '3', x: 90, y: 14, t: '3', shape: box}
+      - {id: '5', x: 30, y: 52, t: '5', shape: box, mark: true}
+      - {id: '4', x: 70, y: 52, t: '4', shape: box, mark: true}
+      edges: [{a: '1', b: '5'}, {a: '5', b: '2'}, {a: '2', b: '4'}, {a: '4', b: '3'}]
+reversing-a-section:
+  kind: graph
+  alt: 'Two rows. Before: 1 leads to 2, 2 to 3, 3 to 4 and 4 to 5. The nodes 2, 3 and 4 are highlighted as the section. After: 1 leads over to 4, 4 leads back to 3, 3 back to 2, and 2 leads over to 5.'
+  caption: 'The highlighted section is turned. Two long links join it again: from 1 to 4, and from 2 to 5.'
+  height: 104
+  nodes:
+  - {id: before, x: 10, y: 6, t: Before, shape: text}
+  - {id: a1, x: 10, y: 24, t: '1', shape: box}
+  - {id: a2, x: 30, y: 24, t: '2', shape: box, mark: true}
+  - {id: a3, x: 50, y: 24, t: '3', shape: box, mark: true}
+  - {id: a4, x: 70, y: 24, t: '4', shape: box, mark: true}
+  - {id: a5, x: 90, y: 24, t: '5', shape: box}
+  - {id: after, x: 10, y: 52, t: After, shape: text}
+  - {id: b1, x: 10, y: 76, t: '1', shape: box}
+  - {id: b2, x: 30, y: 76, t: '2', shape: box, mark: true}
+  - {id: b3, x: 50, y: 76, t: '3', shape: box, mark: true}
+  - {id: b4, x: 70, y: 76, t: '4', shape: box, mark: true}
+  - {id: b5, x: 90, y: 76, t: '5', shape: box}
+  edges:
+  - {a: a1, b: a2}
+  - {a: a2, b: a3}
+  - {a: a3, b: a4}
+  - {a: a4, b: a5}
+  - {a: b1, b: b4, bend: -34}
+  - {a: b4, b: b3}
+  - {a: b3, b: b2}
+  - {a: b2, b: b5, bend: 34}

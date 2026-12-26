@@ -230,3 +230,18 @@
   prereqs:
   - tracing-what-is-written
   - cost-with-a-reason
+- slug: weaving-two-chains
+  name: Weave two chains into one
+  definition: 'Let two chains take turns: each node gets a link to the next free node of the other chain.'
+  prereqs:
+  - middle-of-a-list
+  - reversing-links
+  - tracing-what-is-written
+- slug: reversing-a-section
+  name: Turn only one section
+  definition: Turn the links inside a section of a chain, and then join its two ends to the nodes just before and
+    just after it.
+  prereqs:
+  - reversing-links
+  - dummy-head-node
+  - weaving-two-chains

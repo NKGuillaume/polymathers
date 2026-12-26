@@ -21,6 +21,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["two-sizes-one-sentence", "Cost, said clearly"],
     ["without-an-editor", "Paper, testing and talk"],
     ["grids-with-a-rule", "Arrays and strings"],
+    ["cut-turn-weave", "Lists, trees and graphs"],
   ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],
