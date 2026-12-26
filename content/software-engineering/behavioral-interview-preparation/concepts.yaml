@@ -1,0 +1,164 @@
+- slug: behavioral-questions
+  name: Questions about the past
+  definition: A behavioral question asks what you did in a real situation in the past, so the answer is something
+    that happened.
+  prereqs: []
+- slug: qualities-behind-questions
+  name: The quality behind the question
+  definition: Each question is there to show something the job needs, such as teamwork or learning. Naming it tells
+    you what to show.
+  prereqs:
+  - behavioral-questions
+- slug: star-method
+  name: STAR
+  definition: 'A way to put a true story in order, in four parts: situation, task, action and result.'
+  prereqs:
+  - behavioral-questions
+- slug: one-real-moment
+  name: One real moment
+  definition: Telling a single event that you could put a date on, instead of what you usually do.
+  prereqs:
+  - behavioral-questions
+- slug: just-enough-situation
+  name: Just enough situation
+  definition: 'The opening of a story: when, where and what was wrong, in two or three sentences, and nothing that
+    the story works without.'
+  prereqs:
+  - star-method
+- slug: your-own-task
+  name: Your own task
+  definition: The one thing that you were responsible for in the story, said with "I" and with its limit, such as
+    a date.
+  prereqs:
+  - star-method
+- slug: actions-with-i
+  name: Actions you took
+  definition: The steps that you took yourself, in order, with the reason for the important ones.
+  prereqs:
+  - your-own-task
+- slug: results-you-can-show
+  name: Results you can show
+  definition: 'A change that somebody else could check: a number, or something that people could do afterwards.'
+  prereqs:
+  - actions-with-i
+- slug: answer-first
+  name: Answer first
+  definition: The first sentence already answers the question, in short. The story then shows how it happened.
+  prereqs:
+  - results-you-can-show
+- slug: cutting-details
+  name: Cutting what does not help
+  definition: Taking out everything that the listener would not miss, and keeping the small details that carry the
+    story.
+  prereqs:
+  - just-enough-situation
+- slug: experience-inventory
+  name: An inventory of experiences
+  definition: A list of real moments from every part of your life, one line each, written down before you judge
+    any of them.
+  prereqs:
+  - one-real-moment
+- slug: story-worth-telling
+  name: Is this story worth telling?
+  definition: A story is worth telling when something was hard, you made a choice, and something changed.
+  prereqs:
+  - experience-inventory
+- slug: stories-without-a-job
+  name: Stories without a job title
+  definition: A course, a hobby, your family or a favor for a neighbor can prove the same quality as a paid job,
+    if you name it plainly.
+  prereqs:
+  - story-worth-telling
+- slug: only-true-stories
+  name: Only true stories
+  definition: You may choose and shorten what you tell, but all of it happened, and nothing that you leave out would
+    change the meaning.
+  prereqs:
+  - one-real-moment
+- slug: story-bank
+  name: A small bank of stories
+  definition: About five true stories that you know well, chosen so that together they show many different qualities.
+  prereqs:
+  - story-worth-telling
+  - qualities-behind-questions
+- slug: one-story-many-angles
+  name: One story, several angles
+  definition: 'Telling the same true story for different questions: the facts stay, and the part that you tell slowly
+    changes.'
+  prereqs:
+  - story-bank
+- slug: your-part-in-a-team
+  name: Your part in a team
+  definition: Saying what you did and what the others did, so that your part can be heard and theirs is told fairly.
+  prereqs:
+  - actions-with-i
+- slug: adapting-to-people
+  name: Adapting to how others work
+  definition: Seeing what somebody does, asking what would help them, and changing one thing in how you work together.
+  prereqs:
+  - your-part-in-a-team
+- slug: disagreeing-with-reasons
+  name: Disagreeing with reasons
+  definition: Telling the other view fairly, giving your own reason, and letting a test or a shared goal decide.
+  prereqs:
+  - your-part-in-a-team
+- slug: repairing-a-conflict
+  name: Repairing a conflict
+  definition: Talking alone about what happened, naming your own part in it, and agreeing on one thing to change.
+  prereqs:
+  - adapting-to-people
+- slug: help-that-teaches
+  name: Help that teaches
+  definition: Helping in such a way that the other person finds the answer, and can do it alone next time.
+  prereqs:
+  - adapting-to-people
+- slug: explaining-to-a-beginner
+  name: Explaining to a beginner
+  definition: Starting from something that the person already knows, and going from there to the new thing in words
+    that they use.
+  prereqs:
+  - adapting-to-people
+- slug: leadership-without-a-title
+  name: Leading without a title
+  definition: Doing something that helps a group to move forward, although nobody has put you in charge.
+  prereqs:
+  - actions-with-i
+- slug: taking-initiative
+  name: Taking initiative
+  definition: Seeing what is needed, asking whether it is wanted, and starting small without being told to.
+  prereqs:
+  - leadership-without-a-title
+- slug: leading-small-project
+  name: Leading a small project
+  definition: Agreeing on the goal, giving each part a name and a date, and checking often enough that the plan
+    can still change.
+  prereqs:
+  - leadership-without-a-title
+- slug: motivating-others
+  name: Finding what moves others
+  definition: Finding out what holds a person back, or what they care about, before you push.
+  prereqs:
+  - leadership-without-a-title
+- slug: telling-responsibility
+  name: A story of responsibility
+  definition: Saying plainly what was yours, how you repaired it, and what you do differently since then.
+  prereqs:
+  - results-you-can-show
+- slug: influence-without-authority
+  name: Influence without authority
+  definition: Winning people over with a shared goal, your own example and a short trial, when you cannot give them
+    orders.
+  prereqs:
+  - leadership-without-a-title
+- slug: telling-a-hard-problem
+  name: Telling a hard problem
+  definition: 'Showing the way to the solution: what you knew, what you guessed, how you tested it, and what you
+    found.'
+  prereqs:
+  - actions-with-i
+- slug: steady-under-pressure
+  name: Steady under pressure
+  definition: 'Doing a few clear things when time is short: decide what must work, do one thing at a time, and tell
+    others early.'
+  prereqs:
+  - telling-a-hard-problem
