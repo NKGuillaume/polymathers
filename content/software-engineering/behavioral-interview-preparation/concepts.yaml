@@ -52,3 +52,14 @@
     story.
   prereqs:
   - just-enough-situation
+- slug: experience-inventory
+  name: An inventory of experiences
+  definition: A list of real moments from every part of your life, one line each, written down before you judge
+    any of them.
+  prereqs:
+  - one-real-moment
+- slug: story-worth-telling
+  name: Is this story worth telling?
+  definition: A story is worth telling when something was hard, you made a choice, and something changed.
+  prereqs:
+  - experience-inventory

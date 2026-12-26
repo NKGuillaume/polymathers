@@ -92,3 +92,26 @@ cutting-details:
   - {t: Action after, v: 40, mark: true}
   - {t: Result before, v: 40}
   - {t: Result after, v: 20, mark: true}
+experience-inventory:
+  kind: table
+  alt: 'A table with three moments from Lena''s list and three columns: what was hard, my choice, what changed. Lab: my partner left, asked for less, finished. Cafe: mix-ups, names on cups, none left. Chess: nobody came, a new day, 12 came. The column with the choice is highlighted.'
+  caption: Lena's inventory. Each row is one moment, and the middle of each row is something that Lena chose.
+  head: [Hard, My choice, Changed]
+  rows:
+  - ['Lab: partner left', asked for less, finished]
+  - ['Cafe: mix-ups', names on cups, none left]
+  - ['Chess: nobody came', a new day, 12 came]
+  marks:
+  - [0, 1]
+  - [1, 1]
+  - [2, 1]
+story-worth-telling:
+  kind: flow
+  alt: 'Three checks from top to bottom, with the chess player as the example. Was something hard? A new player wanted to quit. Did I choose? I asked why, and found an easier partner. Did something change? The player stayed. Then the story is worth telling, highlighted.'
+  caption: Three checks, in this order. At the first "no", ask whether you forgot something. Then try the next line.
+  steps:
+  - {t: Was something hard?, n: A new player wanted to quit.}
+  - {t: Did I choose?, n: 'I asked why, and found an easier partner.'}
+  - {t: Did something change?, n: The player stayed.}
+  - {t: Worth telling, mark: true}
+  links: ['yes', 'yes', 'yes']
