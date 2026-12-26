@@ -193,3 +193,25 @@ extra-memory:
   - {t: Slice, v: 5.1, s: '124,750 copied prices', mark: true}
   - {t: Start number, v: 2.7, s: 501 open calls}
   - {t: Loop, v: 0.3, s: 2 numbers}
+cost-floor:
+  kind: layers
+  alt: 'Three layers for finding the largest of 1,000 numbers. At the top a slow solution: compare all pairs, 499,500 steps. Below it a good solution: one walk, 1,000 looks. At the bottom, highlighted, the floor: every number must be read, 1,000 looks. The good solution stands directly on the floor.'
+  caption: Better code moves down, but never through the floor. One walk already stands on it.
+  layers:
+  - {t: Compare all pairs, n: '499,500 steps'}
+  - {t: One walk, n: '1,000 looks'}
+  - {t: 'The floor: read every number', n: '1,000 looks', mark: true}
+choosing-between-right-answers:
+  kind: plot
+  alt: 'Cost of two plans for a million names, against the number of searches from 0 to 40. Scanning each time starts at 0 and rises by 1 million looks for each search. Sorting first, highlighted, starts at 20 million and stays almost flat. The lines cross at about 20 searches.'
+  caption: 'Millions of steps for 0 to 40 searches. Left of the crossing, scan. Right of it, sort first.'
+  x: [0, 40]
+  y: [0, 40]
+  xlabel: searches
+  ylabel: million steps
+  xticks: [0, 10, 20, 30, 40]
+  yticks: [0, 20, 40]
+  marks:
+  - {line: [[0, 0], [40, 40]], t: scan each time, at: [27, 36]}
+  - {line: [[0, 20], [40, 20]], t: sort first, at: [34, 16], mark: true}
+  - {dots: [[20, 20]]}

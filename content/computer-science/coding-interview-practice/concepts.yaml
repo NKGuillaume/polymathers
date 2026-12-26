@@ -90,3 +90,15 @@
   prereqs:
   - two-input-sizes
   - call-stack
+- slug: cost-floor
+  name: A floor under every solution
+  definition: A number of steps that no solution of the task can go below. If your code meets it, only small savings
+    are left.
+  prereqs:
+  - two-input-sizes
+- slug: choosing-between-right-answers
+  name: Two right answers
+  definition: If several solutions are right, name the fact that decides between them, and where the choice flips.
+  prereqs:
+  - cost-floor
+  - binary-search

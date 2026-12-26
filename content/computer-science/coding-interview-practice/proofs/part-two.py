@@ -7,6 +7,10 @@ def some_names(rng):
     return tuple([rng.choice(NAMES) for _ in range(rng.randint(0, 6))] for _ in range(2))
 
 
+def earliest_repeat(names):
+    return next((name for place, name in enumerate(names) if name in names[:place]), None)
+
+
 PROOF = {
     "two-input-sizes-do-3": {
         "call": "without_meal",
@@ -47,5 +51,13 @@ PROOF = {
         "random": lambda rng: ([rng.randint(1, 30) for _ in range(rng.randint(0, 8))], 0),
         "says": [(([4, 6, 5], 0), "15")],
         "claims": [(([4, 6, 5], 0), "RecursionError", 3), (([4, 6, 5], 0), "12", 4)],
+    },
+    "choosing-between-right-answers-solve-4": {
+        "call": "first_repeat",
+        "brute": earliest_repeat,
+        "tests": [(["Di", "Bo", "Di", "Bo"],), ([],), (["Ana"],), (["Ana", "Ana"],), (["Cy", "Bo", "Ana"],), (["Bo", "Cy", "Cy", "Bo"],), (["Ana", "Di", "Cy", "Di", "Ana"],)],
+        "random": lambda rng: some_names(rng)[:1],
+        "says": [((["Di", "Bo", "Di", "Bo"],), "'Bo'")],
+        "claims": [((["Di", "Bo", "Di", "Bo"],), "None"), ((["Di", "Bo", "Di", "Bo"],), "'Bo'")],
     },
 }
