@@ -423,9 +423,9 @@ A badly built app now shows an error page, and nobody finds a train. A well-buil
 
 **When a part fails, show less instead of nothing.** What is shown in its place is called a **fallback**.
 
-A restaurant does this every evening. The salmon has run out, so the waiter crosses it off and serves everything else.
+A restaurant does this every evening. The salmon has run out, so the waiter serves everything else.
 
-The picture stops here: a guest sees the crossed-out line. In an app, a gap can lie. If delays are unknown and the app says "on time", people miss their trains.
+The picture stops here: a guest sees the crossed-out line. An app must say how old a saved value is, and a gap can lie. If delays are unknown and the app says "on time", people miss their trains.
 
 <!-- level: intermediate -->
 

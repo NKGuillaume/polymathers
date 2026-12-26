@@ -478,7 +478,7 @@ exercises:
 
 Nia opens the app of her library. She looks for a free study room, books room 4 for ten o'clock, and cancels it an hour later.
 
-Three actions, so three calls to the server. To book, it sends the room and the hour. It gets back a booking number. To cancel, it sends only that number.
+So the app makes three calls. To book, it sends the room and the hour. The server knows her name from her login, and sends back a booking number. To cancel, the app sends that number.
 
 **Each user action becomes one call: write down what goes in and what must come back.**
 

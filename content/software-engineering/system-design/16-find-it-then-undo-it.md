@@ -465,9 +465,9 @@ exercises:
 <!-- concept: request-tracing -->
 <!-- level: beginner -->
 
-A customer of a pizza shop taps "order" and waits almost a second. The request passes four parts: website, orders, stock and prices. Each team says: "Our part is fine."
+A customer of a pizza shop taps "order" and waits. The request passes four parts: website, orders, stock and prices. Each team says: "Our part is fine."
 
-So the website gives the request a number, 7f3, and passes it on. Each part writes down 7f3 with its start and end. The notes show that prices alone took 650 of the 900 milliseconds.
+So the website gives the request a number, 7f3, and passes it on. Each part writes down 7f3 with its start and end. The website and orders mostly waited for others. Prices alone took 650 of the 900 milliseconds.
 
 **Give each request a number and pass it on. The notes with this number show where the time went.** Together they are a **trace**.
 
