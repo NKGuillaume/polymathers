@@ -169,7 +169,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
     if (solution) {
       const right = wrong ? !wrong.includes(i) : has === solution[i];
       return (
-        <span className={`${room} my-1 inline-flex max-w-[calc(100%-1rem)] indent-0 flex-wrap items-center gap-x-2 rounded-ui border-[1.5px] ${skipped ? "border-text bg-surface" : right ? "border-good bg-good-soft" : "border-wrong bg-wrong-soft"} px-3 py-2 align-middle leading-normal font-semibold whitespace-pre-wrap`}>
+        <span className={`${room} my-1 inline-flex max-w-[calc(100%-1rem)] indent-0 flex-wrap wrap-anywhere items-center gap-x-2 rounded-ui border-[1.5px] ${skipped ? "border-text bg-surface" : right ? "border-good bg-good-soft" : "border-wrong bg-wrong-soft"} px-3 py-2 align-middle leading-normal font-semibold whitespace-pre-wrap`}>
           {has !== null && !right && !skipped && (
             <>
               <Mark right={false} />
@@ -223,7 +223,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
           if (view.typed) opened.current = i;
           set(i, null);
         }}
-        className={`${room} my-1 inline-flex min-h-11 max-w-[calc(100%-1rem)] min-w-20 items-center justify-center rounded-ui border-[1.5px] px-3 py-1 indent-0 align-middle leading-normal font-semibold whitespace-pre-wrap ${
+        className={`${room} my-1 inline-flex min-h-11 max-w-[calc(100%-1rem)] min-w-20 wrap-anywhere items-center justify-center rounded-ui border-[1.5px] px-3 py-1 indent-0 align-middle leading-normal font-semibold whitespace-pre-wrap ${
           has !== null ? "border-accent-edge bg-accent-soft" : `border-dashed border-field ${dragging ? "bg-surface" : ""}`
         }`}
       >
@@ -575,9 +575,9 @@ function Sort({ view, solution, skipped, onAnswer }: Props) {
           {loose.map((t) => item(t, () => setPicked(picked === t.key ? null : t.key)))}
         </div>
       )}
-      <div className={`mt-4 grid gap-3 ${view.bins!.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
+      <div className={`mt-4 grid grid-cols-1 gap-3 ${view.bins!.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
         {view.bins!.map((bin, b) => (
-          <div key={b} data-drop={b} className={`flex min-h-32 flex-col rounded-ui border-[1.5px] p-3 ${dragging || picked ? "border-text" : "border-field"}`}>
+          <div key={b} data-drop={b} className={`flex min-h-32 min-w-0 flex-col wrap-anywhere rounded-ui border-[1.5px] p-3 ${dragging || picked ? "border-text" : "border-field"}`}>
             {solution ? (
               <p className="py-2 font-bold">{bin}</p>
             ) : (
