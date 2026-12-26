@@ -134,3 +134,21 @@ start-from-the-last-step:
   - {a: b, b: e, t: 3 dm}
   - {a: c, b: f, t: 2 dm}
   - {a: c, b: g, t: 3 dm}
+two-input-sizes:
+  kind: compare
+  alt: 'Two ways to find guests without a meal, for 1,000 guests and 1,000 meals. One after the other: read the meals, 1,000 looks, then look up the guests, 1,000 looks. Add: 2,000. One inside the other: for each of 1,000 guests, read 1,000 meals. Multiply: 1,000,000.'
+  caption: The lists are the same. Only the second way reads the meals again for each guest.
+  columns:
+  - {t: One after the other, lines: ['Read the meals: 1,000', 'Look up the guests: 1,000', 'Add: 2,000'], mark: true}
+  - {t: One inside the other, lines: ['For each of 1,000 guests', 'read 1,000 meals', 'Multiply: 1,000,000']}
+dependent-loops:
+  kind: cells
+  alt: 'Six people, numbered 0 to 5, and one row for each. Person 0 shakes hands with 1, 2, 3, 4 and 5. Person 1 with 2, 3, 4 and 5. Person 2 with 3, 4 and 5. Person 3 with 4 and 5. Person 4 with 5. Person 5 has nobody left. The 15 handshakes form a triangle, highlighted in a grid of 36 cells.'
+  caption: One row for each round of the outer loop. The highlighted cells are the inner loop, 5 + 4 + 3 + 2 + 1 + 0 = 15 of 36.
+  rows:
+  - {label: i = 0, cells: ['0', '1', '2', '3', '4', '5'], marks: [1, 2, 3, 4, 5], ghosts: [0]}
+  - {label: i = 1, cells: ['0', '1', '2', '3', '4', '5'], marks: [2, 3, 4, 5], ghosts: [0, 1]}
+  - {label: i = 2, cells: ['0', '1', '2', '3', '4', '5'], marks: [3, 4, 5], ghosts: [0, 1, 2]}
+  - {label: i = 3, cells: ['0', '1', '2', '3', '4', '5'], marks: [4, 5], ghosts: [0, 1, 2, 3]}
+  - {label: i = 4, cells: ['0', '1', '2', '3', '4', '5'], marks: [5], ghosts: [0, 1, 2, 3, 4]}
+  - {label: i = 5, cells: ['0', '1', '2', '3', '4', '5'], ghosts: [0, 1, 2, 3, 4, 5]}

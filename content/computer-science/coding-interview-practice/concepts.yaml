@@ -65,3 +65,15 @@
   prereqs:
   - slow-but-right
   - base-case
+- slug: two-input-sizes
+  name: Two inputs, two letters
+  definition: Each input that can grow by itself gets its own letter in the cost. Loops in a row add, loops inside
+    each other multiply.
+  prereqs:
+  - limits-as-clues
+- slug: dependent-loops
+  name: Loops that shrink
+  definition: If the rounds of an inner loop depend on the outer one, count them for each outer step and add them
+    up.
+  prereqs:
+  - two-input-sizes
