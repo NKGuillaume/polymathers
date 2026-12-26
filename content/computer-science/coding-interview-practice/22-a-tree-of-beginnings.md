@@ -43,6 +43,7 @@ exercises:
     - sign
     - flag
     - marker
+    - end mark
   - - Ends
     - stops
     - finishes
@@ -98,6 +99,7 @@ exercises:
   - - Letter
     - node
     - branch
+    - step
   - - Empty
   reference_answer: You need not look at any other word. The missing step is proof enough.
   difficulty: 1
@@ -267,7 +269,7 @@ exercises:
   format: numeric
   prompt: A machine sorts letters by their postcode. Station 1 reads the first digit, and sends each letter to one
     of ten stations. These read the second digit, and so on, like a tree of digits. Two letters go to 47118 and
-    to 47150. How many digits are read before their ways split?
+    to 47150. How many digits must be read to send them to different stations?
   answer: 4
   tolerance: 0
   unit: digits
@@ -444,7 +446,7 @@ def add(root, word):
     node["end"] = True
 ```
 
-Without the mark, te would look like a stored word, because you can walk to it.
+Without the mark, te would look like a stored word, because you can walk to it. If you only ask for whole words, a set is enough. The tree helps when you ask for beginnings.
 
 An address works like this: town, street, house. But a town has a list of all its streets, and a node knows only the next letters.
 

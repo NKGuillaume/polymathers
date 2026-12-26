@@ -29,6 +29,8 @@ exercises:
   - - Walk
     - search
     - loop
+    - scan
+    - traversal
   reference_answer: Both neighbours are known at once, wherever the node stands.
   difficulty: 1
 - key: two-way-links-recall-2

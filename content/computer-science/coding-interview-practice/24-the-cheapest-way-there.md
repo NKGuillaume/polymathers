@@ -496,17 +496,17 @@ It is a bus map with the fare on each line. But a real fare can change with the 
 
 From S, a ticket to A costs 4, and one to B costs 1. From B, A costs 2 and C 7. From A, C costs 3.
 
-Sam notes the best known prices: A 4, B 1. **B is the cheapest open place.** Can B still get cheaper? No: every other way begins with a price of at least 4. So Sam **settles** B at 1.
+Sam notes the best known prices: A 4, B 1. Both are **open**: seen, but not final. **B is the cheapest open place.** Can B get cheaper? No: every other way begins with a price of at least 4. So Sam **settles** B at 1.
 
-Over B, A costs 1 + 2 = 3, better than 4, and C costs 8. Settle A at 3. Over A, C costs 3 + 3 = 6. Settle C at 6.
+Over B, A costs 1 + 2 = 3, better than 4, and C costs 8. Settle A at 3. Over A, C costs 3 + 3 = 6. Settle C.
 
-This fails if a price is **below zero**: then a longer way can become cheaper.
+With a price **below zero**, this fails: a longer way can become cheaper.
 
-Water in pipes also reaches the nearest tap first. But it flows everywhere at once.
+Water also reaches the nearest tap first. But it flows everywhere at once.
 
 <!-- level: intermediate -->
 
-From S, a ticket to A costs 4 and to B 1. From B, A costs 2 and C 7. From A, C costs 3. **Always go on from the open place with the lowest price so far. Then this price is final.** So B is settled at 1, A at 3, and C at 6.
+From S, a ticket to A costs 4 and to B 1. From B, A costs 2 and C 7. From A, C costs 3. A place is **open** when it has a price that is not final yet. **Always go on from the open place with the lowest price so far. Then this price is final.** So B is settled at 1, A at 3, and C at 6.
 
 A heap gives back the smallest entry first:
 

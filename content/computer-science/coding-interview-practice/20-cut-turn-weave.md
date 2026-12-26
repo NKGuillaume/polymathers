@@ -47,6 +47,9 @@ exercises:
   - - Forward
     - forwards
     - ahead
+    - one way
+    - in one direction
+    - to the next node
   - - Last
     - final
   reference_answer: Otherwise you would have to walk to the end again for each node.
