@@ -451,6 +451,6 @@ If a friend or an AI tool polished your story, check every line. Take out whatev
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [How to get work experience](https://nationalcareers.service.gov.uk/careers-advice/how-to-get-work-experience), UK National Careers Service (Open Government Licence 3.0): what counts as experience, from helping family to volunteering.
-- [Interview tips](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/interview-tips), from the same service: employers may not expect that you have done the job before.
+- [How to get work experience](https://nationalcareers.service.gov.uk/careers-advice/types-of-work-experience), UK National Careers Service (Open Government Licence 3.0): what counts as experience, from helping family to volunteering.
+- [Interview tips](https://nationalcareers.service.gov.uk/careers-advice/interview-advice), from the same service: employers may not expect that you have done the job before.
 - [To Fake or Not to Fake](https://www.frontiersin.org/articles/10.3389/fpsyg.2016.01771/full), Law and others, 2016 (CC BY): why people stretch the truth in interviews, and what makes them do it less.

@@ -474,5 +474,5 @@ What if something changed by luck? "I moved the evening, and then a film about c
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Interview tips](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/interview-tips), UK National Careers Service (Open Government Licence 3.0): prepare examples from your past, and why your education and interests count too.
+- [Interview tips](https://nationalcareers.service.gov.uk/careers-advice/interview-advice), UK National Careers Service (Open Government Licence 3.0): prepare examples from your past, and why your education and interests count too.
 - [The STAR method](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method), from the same service: examples can come from work, home or volunteering.
