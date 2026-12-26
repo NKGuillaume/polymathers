@@ -558,3 +558,42 @@ reversing-a-section:
   - {a: b4, b: b3}
   - {a: b3, b: b2}
   - {a: b2, b: b5, bend: 34}
+two-way-links:
+  kind: graph
+  alt: 'Two rows. Before: map, plan and notes stand side by side, joined by arrows in both directions. After: plan is drawn faint, and one long arrow in both directions joins map and notes.'
+  caption: 'Each line has two arrowheads: one is `next`, the other is `prev`. When plan leaves, map and notes join hands.'
+  height: 100
+  nodes:
+  - {id: before, x: 12, y: 6, t: Before, shape: text}
+  - {id: a1, x: 14, y: 24, t: map, shape: box}
+  - {id: a2, x: 50, y: 24, t: plan, shape: box, mark: true}
+  - {id: a3, x: 86, y: 24, t: notes, shape: box}
+  - {id: after, x: 12, y: 50, t: After, shape: text}
+  - {id: b1, x: 14, y: 82, t: map, shape: box}
+  - {id: b2, x: 50, y: 82, t: plan, shape: box, ghost: true}
+  - {id: b3, x: 86, y: 82, t: notes, shape: box}
+  edges:
+  - {a: a1, b: a2, both: true}
+  - {a: a2, b: a3, both: true}
+  - {a: b1, b: b3, both: true, bend: -30}
+map-into-a-list:
+  kind: graph
+  alt: 'On top, three entries of a dictionary: notes, map and plan. Below, a chain with arrows in both directions: map, plan, notes. From each entry, a dashed arrow leads to the node with the same name. The node notes, at the end of the chain, is highlighted.'
+  caption: 'Dashed: from an entry of the dictionary to its node. The chain has the newest file first. The highlighted one leaves next.'
+  height: 92
+  nodes:
+  - {id: dict, x: 50, y: 5, t: Dictionary, shape: text}
+  - {id: d1, x: 14, y: 22, t: 'notes:', shape: text}
+  - {id: d2, x: 50, y: 22, t: 'map:', shape: text}
+  - {id: d3, x: 86, y: 22, t: 'plan:', shape: text}
+  - {id: c1, x: 14, y: 66, t: map, shape: box}
+  - {id: c2, x: 50, y: 66, t: plan, shape: box}
+  - {id: c3, x: 86, y: 66, t: notes, shape: box, mark: true}
+  - {id: new, x: 14, y: 85, t: newest, shape: text}
+  - {id: old, x: 86, y: 85, t: oldest, shape: text}
+  edges:
+  - {a: d1, b: c3, dashed: true}
+  - {a: d2, b: c1, dashed: true}
+  - {a: d3, b: c2, dashed: true}
+  - {a: c1, b: c2, both: true}
+  - {a: c2, b: c3, both: true}

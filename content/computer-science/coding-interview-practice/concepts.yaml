@@ -245,3 +245,17 @@
   - reversing-links
   - dummy-head-node
   - weaving-two-chains
+- slug: two-way-links
+  name: Links in both directions
+  definition: If each node knows the node after it and the node before it, you can take it out at once, wherever
+    it stands.
+  prereqs:
+  - linked-lists
+  - dummy-head-node
+  - reversing-a-section
+- slug: map-into-a-list
+  name: A dictionary that points into a list
+  definition: A chain keeps the order, and a dictionary leads from each name straight to its node in the chain.
+  prereqs:
+  - two-way-links
+  - hash-tables

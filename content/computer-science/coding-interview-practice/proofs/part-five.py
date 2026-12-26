@@ -63,6 +63,65 @@ def some_lift(rng):
     return chain(0, *(rng.randrange(6) for _ in range(n))), rng.randint(0, max(n - 1, 0))
 
 
+class Line:
+    def __init__(self, names, watch_nodes=False):
+        self.front, self.end, self.watch_nodes = Node(None), Node(None), watch_nodes
+        self.nodes = {name: Node(name) for name in names}
+        row = [self.front, *self.nodes.values(), self.end]
+        for left, right in zip(row, row[1:]):
+            left.next, right.prev = right, left
+
+    def walk(self, node, link):
+        names, node = [], getattr(node, link)
+        while node is not None and node.value is not None and len(names) < 3 + len(self.nodes):
+            names.append(node.value)
+            node = getattr(node, link)
+        repeated = next((i for i, name in enumerate(names) if name in names[:i]), None)
+        return names if repeated is None or self.watch_nodes else [*names[: repeated + 1], "..."]
+
+    def __repr__(self):
+        there, back = self.walk(self.front, "next"), self.walk(self.end, "prev")
+        shown = " <-> ".join(there) or "empty"
+        if there != back[::-1]:
+            shown = f"forwards {', '.join(there)}, backwards {', '.join(back)}"
+        if self.watch_nodes and (set(self.nodes) != set(there) or any(self.nodes[n].value != n for n in self.nodes)):
+            shown += f", dictionary: {', '.join(sorted(self.nodes)) or 'empty'}"
+        return shown
+
+
+def names_in(line):
+    return line.walk(line.front, "next")
+
+
+def remove(line, name):
+    node = line.nodes.pop(name)
+    node.prev.next, node.next.prev = node.next, node.prev
+
+
+def add_first(line, name):
+    node = line.nodes[name] = Node(name, line.front.next, line.front)
+    node.next.prev = line.front.next = node
+
+
+builtins.remove, builtins.add_first = remove, add_first
+
+
+def opened(line, name, room):
+    return Line([name, *(n for n in names_in(line) if n != name)][:room], True)
+
+
+def some_line(rng, watch_nodes=False, least=0, most=6):
+    return Line(rng.sample("ABCDEFG", rng.randint(least, most)), watch_nodes)
+
+
+def some_opening(rng):
+    room = rng.randint(1, 5)
+    return some_line(rng, True, 0, room), rng.choice("ABCDEFG"), room
+
+
+assert repr(Line("ABC")) == "A <-> B <-> C" and repr(Line("")) == "empty"
+
+
 PROOF = {
     "weaving-two-chains-do-2": {
         "call": "weave",
@@ -95,5 +154,37 @@ PROOF = {
         "random": some_lift,
         "says": [((chain(0, 1, 2, 3, 4), 2), "0 -> 3 -> 1 -> 4 -> None")],
         "claims": [((chain(0, 1, 2), 1), "0 -> 2 -> back to 0"), ((chain(0, 1, 2), 1), "0 -> 2 -> None")],
+    },
+    "two-way-links-do-3": {
+        "call": "take_out",
+        "brute": lambda line, name: Line([n for n in names_in(line) if n != name]),
+        "tests": [(Line(""), "A"), (Line("A"), "A"), (Line("AB"), "A"), (Line("AB"), "B"), (Line("ABC"), "B"), (Line("ABC"), "D"), (Line("ABCD"), "A"), (Line("ABCD"), "C"), (Line("ABCDE"), "E")],
+        "random": lambda rng: (some_line(rng), rng.choice("ABCDEFG")),
+        "says": [((Line("ABC"), "B"), "forwards A, C, backwards C, B, A")],
+        "claims": [((Line("ABC"), "B"), "forwards A, C, backwards C"), ((Line("ABC"), "B"), "forwards A, C, backwards C, B, C, ...")],
+    },
+    "two-way-links-solve-4": {
+        "call": "drop_last",
+        "brute": lambda line: Line(names_in(line)[:-1]),
+        "tests": [(Line(before),) for before in ("", "A", "AB", "ABC", "ABCD", "BA", "ABCDE")],
+        "random": lambda rng: (some_line(rng),),
+        "says": [((Line("ABC"),), "A <-> B")],
+        "claims": [((Line("AB"),), "forwards A, B, backwards A"), ((Line("AB"),), "forwards A, backwards B, A")],
+    },
+    "map-into-a-list-do-3": {
+        "call": "push_out",
+        "brute": lambda line: Line(names_in(line)[:-1], True),
+        "tests": [(Line(before, True),) for before in ("", "A", "AB", "ABC", "ABCD", "BA", "ABCDE")],
+        "random": lambda rng: (some_line(rng, True),),
+        "says": [((Line("ABC", True),), "A <-> B, dictionary: A, C")],
+        "claims": [((Line("AB", True),), "A, dictionary: B"), ((Line("AB", True),), "A, dictionary: empty")],
+    },
+    "map-into-a-list-solve-4": {
+        "call": "open_file",
+        "brute": opened,
+        "tests": [(Line("", True), "A", 1), (Line("", True), "A", 3), (Line("A", True), "A", 1), (Line("A", True), "B", 1), (Line("A", True), "B", 2), (Line("AB", True), "A", 2), (Line("AB", True), "B", 2), (Line("AB", True), "C", 2), (Line("AB", True), "C", 3), (Line("ABC", True), "D", 3), (Line("ABC", True), "B", 3), (Line("ABC", True), "C", 4), (Line("ABCD", True), "E", 4)],
+        "random": some_opening,
+        "says": [((Line("ABC", True), "D", 3), "D <-> A <-> B")],
+        "claims": [((Line("AB", True), "C", 2), "C <-> B"), ((Line("A", True), "B", 2), "B"), ((Line("AB", True), "A", 2), "A <-> A")],
     },
 }
