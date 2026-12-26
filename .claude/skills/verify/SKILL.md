@@ -33,7 +33,7 @@ Pick by what changed:
 
 | Change | Run |
 |---|---|
-| Lessons or figures only | step 1, `npm run prove` if a lesson has code tasks, and play the changed lessons |
+| Lessons or figures only | step 1, and `npm run prove` if a lesson has code tasks. Play a changed lesson in the app only if it uses something no live lesson uses yet, such as a new question type or kind of figure |
 | Code for one page or component | step 1 and only the browser test files for the pages it touches: `npm run e2e -- e2e/<name>.spec.ts --trace off --reporter=list`. Load the sample lessons first and put the real ones back after, as in steps 2 and 3 |
 | The database, sign-in, saving progress, grading, publishing, or a component most pages share | everything below |
 | Before a release that joins several features | everything below |

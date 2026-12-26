@@ -42,6 +42,7 @@ Run `npm run check` before you say that something works (types, lint, unit tests
 | No two gaps or options with the same value (2 and 2.0) | `ExerciseSchema` |
 | A label may start with "+", "18." or "#" and stays text | `Inline` in `components/lesson/Prose.tsx` cannot make lists or headings |
 | No en or em dashes in our lessons and figures | `tests/unit/lessons.test.ts`, `FigureSchema` |
+| A code line in a lesson has at most 36 characters, so it fits a phone; older pathways may not gain more long ones | `tests/unit/code-width.test.ts` |
 | Figures are data in `content/figures/`; their text never overflows or collides | `FigureSchema`, `scripts/authoring/figures.cts` |
 | A task has exactly one defensible answer, and an error is the kind the task says it is | `prove.py` for a pathway with a `proofs` folder, and CI runs it for all of them; otherwise judgment: run every code task, its wrong line and its decoys |
 | Book pathways use the book's ideas in our own words; pasted book text serves only as a table of contents | judgment |
