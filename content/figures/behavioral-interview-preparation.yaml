@@ -425,3 +425,27 @@ why-this-work:
   columns:
   - {t: Claimed, lines: [I love technology, it is my passion, I always liked it]}
   - {t: Shown, mark: true, lines: [people missed classes, I built a page, 40 people looked, I liked to help]}
+why-this-company:
+  kind: flow
+  alt: 'Three steps from top to bottom, with Emil''s answer. A fact: you repair every tool yourselves. Swap the name: it is not true for most companies, so it stays. Joined to me, highlighted: I have repaired 30 bikes for our club.'
+  caption: Emil's way to the answer. If the sentence were true for others too, Emil would look for a new fact.
+  steps:
+  - {t: Fact, n: You repair every tool yourselves.}
+  - {t: Swap the name, n: 'Not true for most companies, so keep it.'}
+  - {t: Join it, n: I have repaired 30 bikes for our club., mark: true}
+matching-the-job:
+  kind: graph
+  alt: 'Three lines of a job post on the left, and Emil''s stories on the right. Must, explain things, highlighted, leads to 12 people and a tire. Keep lists leads to the table of 30 bikes. Nice to have, Spanish, leads with a dashed arrow to: no story, say so.'
+  caption: Toolberry's post and Emil's stories. Emil begins with the "must" at the top.
+  height: 92
+  nodes:
+  - {id: a, x: 22, y: 12, t: 'Must:|explain things', mark: true}
+  - {id: b, x: 22, y: 46, t: Keep lists}
+  - {id: c, x: 22, y: 80, t: 'Nice to have:|Spanish'}
+  - {id: d, x: 78, y: 12, t: '12 people|and a tire', mark: true}
+  - {id: e, x: 78, y: 46, t: table of|30 bikes}
+  - {id: f, x: 78, y: 80, t: 'no story:|say so', ghost: true}
+  edges:
+  - {a: a, b: d}
+  - {a: b, b: e}
+  - {a: c, b: f, dashed: true}

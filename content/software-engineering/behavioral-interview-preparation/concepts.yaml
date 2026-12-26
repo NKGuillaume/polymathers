@@ -225,3 +225,14 @@
   definition: Naming the part of the work that you like, and showing it with something that you did.
   prereqs:
   - present-past-next
+- slug: why-this-company
+  name: Why this company
+  definition: One fact that is true of this company only, joined to something that you did.
+  prereqs:
+  - why-this-work
+- slug: matching-the-job
+  name: Matching your proof to the job
+  definition: Putting a story beside each need in the job post, and telling the one for the most important need
+    first.
+  prereqs:
+  - why-this-company
