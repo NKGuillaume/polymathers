@@ -20,13 +20,13 @@ const WIDE_LINES_BEFORE_THIS_TEST: Record<string, number> = {
   "system-design": 29,
 };
 
-it("code in a lesson fits a phone screen, so split a line that is too long", () => {
+it("code in a lesson fits a phone screen, so split a long line, and lower the recorded number when an old one is split", () => {
   const wideLines = new Map<string, string[]>();
   for (const lesson of loadContent(path.resolve(__dirname, "../../content")).lessons) {
     const text = lesson.sections.flatMap((section) => [section.markdown, ...Object.values(section.levels ?? {})]).join("\n");
     const wide = [...text.matchAll(CODE_BLOCK)].flatMap(([, code]) => code.split(/\r?\n/)).filter((line) => line.length > PHONE_CODE_CHARACTERS);
     wideLines.set(lesson.pathway, [...(wideLines.get(lesson.pathway) ?? []), ...wide.map((line) => `${lesson.file}: ${line.trim()}`)]);
   }
-  const grown = [...wideLines].filter(([pathway, lines]) => lines.length > (WIDE_LINES_BEFORE_THIS_TEST[pathway] ?? 0));
-  expect(grown).toEqual([]);
+  const changed = [...wideLines].filter(([pathway, lines]) => lines.length !== (WIDE_LINES_BEFORE_THIS_TEST[pathway] ?? 0));
+  expect(changed).toEqual([]);
 });
