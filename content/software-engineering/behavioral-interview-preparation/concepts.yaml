@@ -214,3 +214,14 @@
   definition: One small step that you repeat often, and a number that shows whether it helps.
   prereqs:
   - getting-past-obstacles
+- slug: present-past-next
+  name: Now, before, next
+  definition: 'A short answer about yourself in three parts: what you do now, what led to it, and what you want
+    next.'
+  prereqs:
+  - answer-first
+- slug: why-this-work
+  name: Why this kind of work
+  definition: Naming the part of the work that you like, and showing it with something that you did.
+  prereqs:
+  - present-past-next

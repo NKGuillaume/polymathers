@@ -410,3 +410,18 @@ small-steady-improvement:
   - {text: '12', at: [4, 14.2]}
   - {text: '10', at: [5, 12.2]}
   - {text: '8', at: [6, 10.2]}
+present-past-next:
+  kind: flow
+  alt: 'Three steps from top to bottom, with Noor''s answer. Now: I study computer science, and I build web tools. Before: I made a timetable page, and 300 students use it. Next, highlighted: I want to learn how a team builds such tools.'
+  caption: Noor's minute. The last part points at the job.
+  steps:
+  - {t: Now, n: 'I study computer science, and I build web tools.'}
+  - {t: Before, n: 'I made a timetable page, and 300 students use it.'}
+  - {t: Next, n: I want to learn how a team builds such tools., mark: true}
+why-this-work:
+  kind: compare
+  alt: 'Two columns with answers to why this kind of work. Only claimed: I love technology, it is my passion, I always liked it. Shown, highlighted: people missed classes, I built a page, 40 people looked, I liked to help.'
+  caption: Noor's two tries. Anybody could say the left side.
+  columns:
+  - {t: Claimed, lines: [I love technology, it is my passion, I always liked it]}
+  - {t: Shown, mark: true, lines: [people missed classes, I built a page, 40 people looked, I liked to help]}
