@@ -271,3 +271,68 @@
   prereqs:
   - actions-with-i
   - project-in-a-minute
+- slug: decision-story
+  name: Telling a technical decision
+  definition: One technical choice, told with the need, the reason, its cost, and the point at which you would choose
+    again.
+  prereqs:
+  - options-you-rejected
+  - project-in-a-minute
+- slug: technical-story-for-all
+  name: A technical story for anyone
+  definition: 'A story about a fault that an outsider can follow: few technical words, each explained, and a lesson
+    that helps elsewhere too.'
+  prereqs:
+  - telling-a-hard-problem
+  - explaining-to-a-beginner
+- slug: follow-up-questions
+  name: When they ask again
+  definition: The interviewer takes up one part of your answer. You speak about that part, in two or three sentences,
+    and stop.
+  prereqs:
+  - actions-with-i
+  - only-true-stories
+- slug: saying-you-dont-know
+  name: Saying that you do not know
+  definition: Saying plainly what you do not know, then something near it that you do know, and your first step
+    to find out.
+  prereqs:
+  - follow-up-questions
+- slug: reading-the-question
+  name: Hearing what is asked
+  definition: Counting the parts of a question before you begin, and checking at the end that each part has an answer.
+  prereqs:
+  - qualities-behind-questions
+  - follow-up-questions
+- slug: what-would-you-do
+  name: When they ask what you would do
+  definition: 'A question about a plan: ask for the missing fact, name your first step, say why, and add a true
+    moment that comes near.'
+  prereqs:
+  - reading-the-question
+  - deciding-with-gaps
+- slug: notes-not-scripts
+  name: Notes, not scripts
+  definition: Practising a story from a few short notes, and finding the sentences new each time.
+  prereqs:
+  - story-bank
+  - change-after-a-mistake
+- slug: starting-again-midway
+  name: Starting again midway
+  definition: Stopping an answer that has lost its way, saying so in one sentence, and telling it again more simply.
+  prereqs:
+  - notes-not-scripts
+  - answer-first
+- slug: spreading-your-stories
+  name: Spreading your stories
+  definition: Taking, of the stories that fit and are still free, the one that shows the fewest other things.
+  prereqs:
+  - story-bank
+  - one-story-many-angles
+  - reading-the-question
+- slug: after-the-interview
+  name: Looking back after an interview
+  definition: 'Two lines on the same day: what worked, and one thing that you will do differently next time.'
+  prereqs:
+  - starting-again-midway
+  - small-steady-improvement

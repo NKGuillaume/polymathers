@@ -505,3 +505,98 @@ your-share-of-the-work:
   - {t: Search, n: Owen}
   - {t: What we store about a book, n: all three}
   - {t: Import of book lists, n: Suki, mark: true}
+decision-story:
+  kind: table
+  alt: 'A table with three columns: a question, then, and today. How many members? 200 then, 50,000 today. Who makes changes? Only Zeynep then, six people today, highlighted. What fits? A file then, a database today.'
+  caption: The file was right then. The middle row is what changed the choice.
+  head: ['', Then, Today]
+  rows:
+  - [Members, '200', '50,000']
+  - [Who makes changes?, one person, six people]
+  - [What fits?, a file, a database]
+  marks: [[1, 2]]
+technical-story-for-all:
+  kind: flow
+  alt: 'Five steps from top to bottom. Clue: the program stops only on Mondays. Guess: yesterday was Sunday, and the shop was closed. Test: a day without sales gives the same error. Cause: it divided zero dollars by zero sales. Lesson, highlighted: ask of each list, what if it is empty?'
+  caption: The bug that came on Mondays. Only the last box helps in other projects too.
+  steps:
+  - {t: Clue, n: It stops only on Mondays.}
+  - {t: Guess, n: 'Yesterday was Sunday, and the shop was closed.'}
+  - {t: Test, n: A day without sales gives the same error.}
+  - {t: Cause, n: It divided zero dollars by zero sales.}
+  - {t: Lesson, n: 'Ask of each list: what if it is empty?', mark: true}
+follow-up-questions:
+  kind: sequence
+  alt: 'Messages between the interviewer and Teo, from top to bottom. Teo: from 8 seconds to 2. Interviewer: your own part? Teo, highlighted: I added the index. Interviewer: what to change? Teo, highlighted: I would time it earlier.'
+  caption: Each question takes up one part. Each answer is about that part, and then it stops.
+  who: [Interviewer, Teo]
+  steps:
+  - {a: 1, b: 0, t: from 8 seconds to 2}
+  - {a: 0, b: 1, t: your own part?}
+  - {a: 1, b: 0, t: I added the index, mark: true}
+  - {a: 0, b: 1, t: what to change?}
+  - {a: 1, b: 0, t: I would time it earlier, mark: true}
+saying-you-dont-know:
+  kind: compare
+  alt: 'Two columns with answers to the question, have you worked with Rust? A bluff: yes, sure. Then they ask what you built, and there is no answer. Honest, highlighted: no, I have not used it. I know Python well. I would begin with the free book.'
+  caption: Tunde's two tries. The bluff ends at the next question, and the honest answer can go on.
+  columns:
+  - {t: A bluff, lines: ['Yes, sure.', '"What did you build?"', no answer]}
+  - {t: Honest, mark: true, lines: ['No, I have not used it.', I know Python well., I would begin with the free book.]}
+reading-the-question:
+  kind: table
+  alt: 'A table with four checks for the first answer that Ines gave. Every part answered? No, highlighted: what did I learn? One real moment? Yes, the two talks. A step that I took? Yes, I asked four friends. A result? Yes, three liked the short ones better.'
+  caption: Four checks for the first answer. Three are fine, and one part of the question is still open.
+  head: [Check, '', What we hear]
+  rows:
+  - [Every part answered?, 'no', nothing about learning]
+  - [One real moment?, 'yes', the two talks]
+  - [A step that I took?, 'yes', I asked four friends]
+  - [A result?, 'yes', three liked the short ones]
+  marks: [[0, 1]]
+what-would-you-do:
+  kind: compare
+  alt: 'Two columns. Tell me about a time: it has happened, I say I did, and I tell one moment. What would you do if, highlighted: it is a plan, I say I would, and I ask, name a first step and say why.'
+  caption: The left one wants a memory, and the right one wants a plan. The words "I did" and "I would" keep them apart.
+  columns:
+  - {t: Tell me about a time, lines: [a memory, '"I did ..."', one moment and its result]}
+  - {t: What would you do if, mark: true, lines: [a plan, '"I would ..."', 'ask, first step, why']}
+notes-not-scripts:
+  kind: compare
+  alt: 'Two columns. A script: 120 words by heart, somebody asks a question, the next sentence is gone. Five notes, highlighted: 40 shirts, list not checked, 25 too small, now a friend reads it aloud, in June it caught one.'
+  caption: Kofi's two ways to prepare. After a question in the middle, Kofi can go on at the next note.
+  columns:
+  - {t: A script, lines: [120 words by heart, somebody asks something, the next sentence is gone]}
+  - {t: Five notes, mark: true, lines: [40 shirts, list not checked, 25 too small, 'now: friend reads it aloud', 'June: caught one']}
+starting-again-midway:
+  kind: flow
+  alt: 'Four steps from top to bottom. Lost: my cousin, no, first the club. Turn round, highlighted: let me start that again, more simply. Answer first: I like to save people time. What changed: an evening of work now takes a minute.'
+  caption: Kofi's answer. One sentence turns it round, and then it is short.
+  steps:
+  - {t: Lost, n: 'My cousin, no, first the club ...'}
+  - {t: Turn round, n: 'Let me start that again, more simply.', mark: true}
+  - {t: Answer first, n: I like to save people time.}
+  - {t: What changed, n: An evening of work now takes a minute.}
+spreading-your-stories:
+  kind: table
+  alt: 'A table with six questions and what Amara takes for each. 1, about yourself: now, before, next. 2, teamwork: quiet week. 3, a hard problem: slow printer. 4, pressure: wet tent, highlighted. 5, a mistake: wrong key. 6, questions for us: three of my own. Sign language is left over.'
+  caption: Six questions, and four of them need a story. Sign language is still free. The tent was kept for question 4.
+  head: ['', They ask about, Amara takes]
+  rows:
+  - ['1', yourself, 'now, before, next']
+  - ['2', teamwork, quiet week]
+  - ['3', a hard problem, slow printer]
+  - ['4', pressure, wet tent]
+  - ['5', a mistake, wrong key]
+  - ['6', your questions, three of my own]
+  marks: [[3, 2]]
+after-the-interview:
+  kind: flow
+  alt: 'Four steps from top to bottom, and then back to the first one. Interview: what did I do? Two lines on the same day, highlighted: what worked, and one thing to change. One lesson: open the one that helps. Practice: aloud, with a friend. Then comes the next interview.'
+  caption: Each interview leaves two lines, and one of them is for the next one.
+  loop: next time
+  steps:
+  - {t: Interview, n: What did I do?}
+  - {t: "Two lines, same day", n: 'what worked, and one thing to change', mark: true}
+  - {t: One lesson, n: Open the one that helps.}
+  - {t: Practice, n: 'aloud, with a friend'}
