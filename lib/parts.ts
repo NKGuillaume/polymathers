@@ -16,6 +16,12 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["the-podium", "Heaps and intervals"],
     ["the-furthest-lamp", "Choices and stored answers"],
   ],
+  "coding-interview-practice": [
+    ["two-people-one-problem", "From a question to a plan"],
+    ["two-sizes-one-sentence", "Cost, said clearly"],
+    ["without-an-editor", "Paper, testing and talk"],
+    ["grids-with-a-rule", "Arrays and strings"],
+  ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],
     ["letters-for-numbers", "Expressions and roots"],

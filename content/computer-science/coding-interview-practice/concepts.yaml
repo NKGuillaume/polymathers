@@ -176,3 +176,17 @@
   prereqs:
   - edge-case-list
   - grid-line-keys
+- slug: rectangle-sums
+  name: The sum of any rectangle
+  definition: Store the sum of every block that begins at the top left corner. Four of these totals then give the
+    sum of any block.
+  prereqs:
+  - grid-line-keys
+  - prefix-sum-difference
+- slug: range-updates
+  name: Mark both ends of a change
+  definition: Write a change at its first place, and take it back right after its last place. One walk with a running
+    total then gives all values.
+  prereqs:
+  - rectangle-sums
+  - prefix-accumulation

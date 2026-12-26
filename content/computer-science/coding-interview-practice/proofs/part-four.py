@@ -20,6 +20,33 @@ def longest_line(red):
     return max((sum(any((r + k, c + k) == (row, col) for k in range(-9, 10)) for row, col in red) for r, c in red), default=0)
 
 
+def totals(grid):
+    return [[sum(sum(row[:c]) for row in grid[:r]) for c in range(len(grid[0]) + 1)] for r in range(len(grid) + 1)]
+
+
+def squares(t):
+    up_to = [[b - a for a, b in zip(row, row[1:])] for row in t]
+    return [[b - a for a, b in zip(above, row)] for above, row in zip(up_to, up_to[1:])]
+
+
+def some_block(rng):
+    rows, cols = rng.randint(1, 5), rng.randint(1, 5)
+    r1, c1 = rng.randrange(rows), rng.randrange(cols)
+    return totals(some_grid(rng, rows, cols)), r1, rng.randint(r1 + 1, rows), c1, rng.randint(c1 + 1, cols)
+
+
+def some_grid(rng, rows, cols):
+    return [[rng.randint(-5, 9) for _ in range(cols)] for _ in range(rows)]
+
+
+def some_jobs(rng):
+    n = rng.randint(1, 8)
+    ends = [sorted((rng.randrange(n), rng.randrange(n))) for _ in range(rng.randint(0, 5))]
+    return n, [(first, last, rng.randint(-4, 9)) for first, last in ends]
+
+
+HALL = [[2, 1, 3], [4, 5, 1], [1, 2, 5]]
+
 PROOF = {
     "grid-line-keys-do-3": {
         "call": "box_of",
@@ -52,5 +79,37 @@ PROOF = {
         "random": lambda rng: (numbered(rng.randint(1, 6), rng.randint(1, 6)),),
         "says": [(([[1, 2, 3], [4, 5, 6]],), "[1, 2, 3, 6, 5, 4]")],
         "claims": [(([[1, 2, 3]],), "[1, 2, 3, 2, 1]"), (([[1, 2, 3], [4, 5, 6]],), "[1, 2, 3, 6, 6, 5, 4]")],
+    },
+    "rectangle-sums-do-3": {
+        "call": "block",
+        "brute": lambda t, r1, r2, c1, c2: sum(sum(row[c1:c2]) for row in squares(t)[r1:r2]),
+        "tests": [([[0, 0, 0], [0, 2, 3], [0, 6, 12]], 1, 2, 1, 2), (totals(HALL), 1, 3, 1, 3), (totals(HALL), 0, 3, 0, 3), (totals(HALL), 0, 1, 1, 3), (totals(HALL), 2, 3, 0, 1), (totals(HALL), 1, 2, 2, 3)],
+        "random": some_block,
+        "says": [(([[0, 0, 0], [0, 2, 3], [0, 6, 12]], 1, 2, 1, 2), "3")],
+        "claims": [(([[0, 0, 0], [0, 2, 3], [0, 6, 12]], 1, 2, 1, 2), "15"), (([[0, 0, 0], [0, 2, 3], [0, 6, 12]], 1, 2, 1, 2), "1")],
+    },
+    "rectangle-sums-solve-4": {
+        "call": "totals",
+        "brute": totals,
+        "tests": [([[2, 1], [4, 5]],), (HALL,), ([[7]],), ([[1, 2, 3]],), ([[1], [2], [3]],), ([[0, 1], [1, 0], [-2, 5]],)],
+        "random": lambda rng: (some_grid(rng, rng.randint(1, 5), rng.randint(1, 5)),),
+        "says": [(([[2, 1], [4, 5]],), "[[0, 0, 0], [0, 2, 3], [0, 6, 12]]")],
+        "claims": [(([[2, 1], [4, 5]],), "[[0, 0, 0], [0, 2, 3], [0, 6, 16]]"), (([[2, 1], [4, 5]],), "IndexError")],
+    },
+    "range-updates-do-2": {
+        "call": "after",
+        "brute": lambda n, jobs: [sum(extra for first, last, extra in jobs if first <= place <= last) for place in range(n)],
+        "tests": [(4, [(1, 2, 5)]), (6, [(1, 3, 5), (2, 5, 2)]), (3, []), (1, [(0, 0, 4)]), (5, [(0, 4, 1), (4, 4, 2)]), (5, [(1, 1, 3), (2, 3, 3)])],
+        "random": some_jobs,
+        "says": [((4, [(1, 2, 5)]), "[0, 5, 0, 0]")],
+        "claims": [((4, [(1, 2, 5)]), "[0, 5, 5, 10]"), ((4, [(1, 2, 5)]), "[0, 5, 5, 5]")],
+    },
+    "range-updates-solve-4": {
+        "call": "first_wet",
+        "brute": lambda marks, limit: next((bed for bed in range(len(marks)) if sum(marks[:bed + 1]) >= limit), None),
+        "tests": [([0, 5, 2, 0, -5, 0, -2], 6), ([], 1), ([3, 0, -3], 3), ([3, 0, -3], 4), ([1, 1, 1, -3], 3), ([0, 9, -9], 5)],
+        "random": lambda rng: ([rng.randint(-4, 6) for _ in range(rng.randint(0, 8))], rng.randint(1, 9)),
+        "says": [(([0, 5, 2, 0, -5, 0, -2], 6), "2")],
+        "claims": [(([0, 5, 2, 0, -5, 0, -2], 6), "None", 3), (([0, 5, 2, 0, -5, 0, -2], 6), "None", 4)],
     },
 }
