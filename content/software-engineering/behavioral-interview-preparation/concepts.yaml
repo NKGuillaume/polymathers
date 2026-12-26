@@ -311,3 +311,15 @@
   prereqs:
   - reading-the-question
   - deciding-with-gaps
+- slug: notes-not-scripts
+  name: Notes, not scripts
+  definition: Practising a story from a few short notes, and finding the sentences new each time.
+  prereqs:
+  - story-bank
+  - change-after-a-mistake
+- slug: starting-again-midway
+  name: Starting again midway
+  definition: Stopping an answer that has lost its way, saying so in one sentence, and telling it again more simply.
+  prereqs:
+  - notes-not-scripts
+  - answer-first

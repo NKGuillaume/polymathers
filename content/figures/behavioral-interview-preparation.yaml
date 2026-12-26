@@ -561,3 +561,19 @@ what-would-you-do:
   columns:
   - {t: Tell me about a time, lines: [a memory, '"I did ..."', one moment and its result]}
   - {t: What would you do if, mark: true, lines: [a plan, '"I would ..."', 'ask, first step, why']}
+notes-not-scripts:
+  kind: compare
+  alt: 'Two columns. A script: 120 words by heart, somebody asks a question, the next sentence is gone. Five notes, highlighted: 40 shirts, list not checked, 25 too small, now a friend reads it aloud, in June it caught one.'
+  caption: Kofi's two ways to prepare. After a question in the middle, Kofi can go on at the next note.
+  columns:
+  - {t: A script, lines: [120 words by heart, somebody asks something, the next sentence is gone]}
+  - {t: Five notes, mark: true, lines: [40 shirts, list not checked, 25 too small, 'now: friend reads it aloud', 'June: caught one']}
+starting-again-midway:
+  kind: flow
+  alt: 'Four steps from top to bottom. Lost: my cousin, no, first the club. Turn round, highlighted: let me start that again, more simply. Answer first: I like to save people time. What changed: an evening of work now takes a minute.'
+  caption: Kofi's answer. One sentence turns it round, and then it is short.
+  steps:
+  - {t: Lost, n: 'My cousin, no, first the club ...'}
+  - {t: Turn round, n: 'Let me start that again, more simply.', mark: true}
+  - {t: Answer first, n: I like to save people time.}
+  - {t: What changed, n: An evening of work now takes a minute.}
