@@ -216,3 +216,17 @@
   prereqs:
   - swap-it-home
   - extra-memory
+- slug: naming-the-pattern
+  name: Name the pattern
+  definition: Collect the signs in the question, name a pattern that fits all of them, and test it on a small example.
+  prereqs:
+  - using-a-hint
+  - prefix-sum-counting
+  - when-windows-fail
+- slug: saying-the-invariant
+  name: Say what stays true
+  definition: One sentence about your variables that is true before the loop and after every round. At the end,
+    it gives the answer.
+  prereqs:
+  - tracing-what-is-written
+  - cost-with-a-reason

@@ -58,6 +58,15 @@ def not_there(numbers):
     return sorted(set(range(1, len(numbers) + 1)) - set(numbers))
 
 
+def good_stretches(levels, goal):
+    n = len(levels)
+    return sum(sum(levels[i:j]) == goal * (j - i) for i in range(n) for j in range(i + 1, n + 1))
+
+
+def some_levels(rng):
+    return [rng.randint(57, 63) for _ in range(rng.randint(0, 9))], 60
+
+
 HALL = [[2, 1, 3], [4, 5, 1], [1, 2, 5]]
 
 PROOF = {
@@ -196,5 +205,21 @@ PROOF = {
         "random": up_to_length,
         "says": [(([2, 3, 1, 3],), "[4]")],
         "claims": [(([2, 3, 1, 3],), "[3, 4]", 3), (([2, 3, 1, 3],), "[3]", 4)],
+    },
+    "saying-the-invariant-do-2": {
+        "call": "calm",
+        "brute": good_stretches,
+        "tests": [([62, 58, 60], 60), ([], 60), ([60], 60), ([59], 60), ([62, 58, 60, 57, 63], 60), ([59, 61, 60, 60], 60), ([62, 60], 60), ([5, 3, 6, 2], 4)],
+        "random": some_levels,
+        "says": [(([62, 58, 60], 60), "3")],
+        "claims": [(([62, 58, 60], 60), "1", 1), (([62, 58, 60], 60), "0", 3)],
+    },
+    "saying-the-invariant-do-3": {
+        "call": "calm",
+        "brute": good_stretches,
+        "tests": [([62, 58, 60], 60), ([], 60), ([60], 60), ([59], 60), ([62, 58, 60, 57, 63], 60), ([59, 61, 60, 60], 60), ([62, 60], 60), ([5, 3, 6, 2], 4)],
+        "random": some_levels,
+        "says": [(([62, 58, 60], 60), "2")],
+        "claims": [(([62, 58, 60], 60), "2"), (([62, 60], 60), "2")],
     },
 }
