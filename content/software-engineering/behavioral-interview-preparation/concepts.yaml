@@ -258,3 +258,16 @@
   definition: Asking what you need to know for your own decision, and what no web page can tell you.
   prereqs:
   - why-this-company
+- slug: project-in-a-minute
+  name: A project in one minute
+  definition: For whom a project is, what it does, your part and what came of it, before any names of tools.
+  prereqs:
+  - answer-first
+  - explaining-to-a-beginner
+- slug: your-share-of-the-work
+  name: Your share of the work
+  definition: Sorting the parts of a group project into mine, ours and theirs, so that everybody in the group could
+    agree.
+  prereqs:
+  - actions-with-i
+  - project-in-a-minute

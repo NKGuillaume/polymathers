@@ -487,3 +487,21 @@ questions-for-them:
   - {a: 0, b: 1, t: that would be Tomas}
   - {a: 1, b: 0, t: what matters most?, mark: true}
   - {a: 0, b: 1, t: that you ask early}
+project-in-a-minute:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Suki''s project. For whom, highlighted: students who need books that others throw away. What it does: you offer a book, or find one. My part: reading in long book lists. What came of it: 200 books have a new owner.'
+  caption: Suki's minute. There is no name of a tool in it.
+  steps:
+  - {t: For whom, n: students who need books that others throw away, mark: true}
+  - {t: What it does, n: 'You offer a book, or find one.'}
+  - {t: My part, n: reading in long book lists}
+  - {t: What came of it, n: 200 books have a new owner.}
+your-share-of-the-work:
+  kind: layers
+  alt: 'The app as four layers, from top to bottom, each with a name beside it. Screens: Lior. Search: Owen. What we store about a book: all three. Import of book lists, highlighted: Suki.'
+  caption: The app, with a name beside each part. Suki's own part is highlighted.
+  layers:
+  - {t: Screens, n: Lior}
+  - {t: Search, n: Owen}
+  - {t: What we store about a book, n: all three}
+  - {t: Import of book lists, n: Suki, mark: true}
