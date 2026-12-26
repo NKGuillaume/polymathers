@@ -504,7 +504,7 @@ A second equal key is no help at the same door. But at the next door, try it aga
 
 **Orders instead of groups:** if the order counts, you cannot look only forward. Then keep a set of the values that were tried on this level.
 
-**Clarify in the round:** Mia says "all pairs". Does she mean boxes or weights? For 2, 2 and 3, show her both results.
+**Clarify in the round:** Mia says "all pairs". Does Mia mean boxes or weights? For 2, 2 and 3, show both results.
 
 
 ## Taken or free? {#instant-rule-check}

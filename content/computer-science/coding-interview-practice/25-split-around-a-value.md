@@ -495,7 +495,7 @@ Now Mia wants only the **fourth smallest** of 5, 2, 8, 1, 9.
 
 Sam splits around 5 again: 2 and 1 left, 8 and 9 right. So 5 is the third smallest. The fourth one must be on the **right**. The left side is not needed any more, and nobody has to sort it.
 
-On the right are 8 and 9. Three values are already behind Sam: 2, 1 and 5. So he looks for place 4 - 3 = **1** there. It is the 8.
+On the right are 8 and 9. Three values are already behind Sam: 2, 1 and 5. So Sam looks for place 4 - 3 = **1** there. It is the 8.
 
 You also find a book like this: you need the right shelf, and not a tidy library. But a shelf is a small part of the library. With bad splitters, the "shelf" is nearly the whole list each time.
 
