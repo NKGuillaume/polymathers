@@ -65,6 +65,35 @@ def some_pile(weights, goal):
     return any(sum(pile) == goal for size in range(len(weights) + 1) for pile in itertools.combinations(weights, size))
 
 
+def some_booking(rng):
+    start = rng.randint(8, 20)
+    return [start, rng.randint(start + 1, 22)]
+
+
+def hours_of(booking):
+    return set(range(*booking))
+
+
+def court_is_free(booked, start, end):
+    return all(hours_of([start, end]).isdisjoint(hours_of(booking)) for booking in booked)
+
+
+def first_come(requests):
+    kept = []
+    for name, start, end in requests:
+        if court_is_free([times for _, times in kept], start, end):
+            kept.append((name, [start, end]))
+    return [name for name, _ in kept]
+
+
+def most_at_once(bookings):
+    return max(sum(hour in hours_of(booking) for booking in bookings) for hour in range(24))
+
+
+def first_that_fits(waiting, free_hours):
+    return next((name for name, hours in waiting if hours in range(free_hours + 1)), None)
+
+
 PROOF = {
     "who-knows-what-do-3": {
         "call": "sold_in",
@@ -129,5 +158,45 @@ PROOF = {
         "random": lambda rng: ([rng.randint(1, 7) for _ in range(rng.randint(0, 6))], rng.randint(0, 16)),
         "says": [(([5, 4, 4], 8), "True")],
         "claims": [(([5, 4, 4], 8), "False"), (([5], 8), "True"), (([5, 4, 4], 8), "False")],
+    },
+    "running-a-whole-round-do-4": {
+        "call": "is_free",
+        "brute": court_is_free,
+        "tests": [([], 9, 11), ([[9, 11]], 11, 14), ([[9, 11]], 8, 10), ([[9, 11]], 8, 9), ([[9, 12]], 10, 11), ([[10, 11]], 9, 12), ([[9, 11]], 9, 11), ([[9, 11], [14, 16]], 11, 14), ([[9, 11], [14, 16]], 11, 15)],
+        "random": lambda rng: ([some_booking(rng) for _ in range(rng.randint(0, 4))], *some_booking(rng)),
+        "says": [(([[9, 11], [14, 16]], 11, 14), "True")],
+        "claims": [(([[9, 11]], 11, 14), "False", 2), (([[9, 11]], 8, 10), "True", 2)],
+    },
+    "running-a-whole-round-do-5": {
+        "call": "accept",
+        "brute": first_come,
+        "tests": [([],), ([["Judo", 9, 11]],), ([["Judo", 9, 11], ["Chess", 11, 12]],), ([["Judo", 9, 11], ["Yoga", 9, 11]],), ([["Judo", 9, 12], ["Yoga", 10, 11]],), ([["Yoga", 10, 11], ["Judo", 9, 12]],), ([["Judo", 9, 11], ["Yoga", 10, 12], ["Chess", 11, 12]],)],
+        "random": lambda rng: ([[name, *some_booking(rng)] for name in ["Judo", "Yoga", "Chess", "Dance", "Tennis"][:rng.randint(0, 5)]],),
+        "says": [(([["Judo", 9, 11], ["Yoga", 10, 12], ["Chess", 11, 12]],), "['Judo', 'Chess']")],
+        "claims": [(([["Judo", 9, 11], ["Chess", 11, 12]],), "['Judo']", 3), (([["Judo", 9, 11], ["Chess", 11, 12]],), "['Judo']", 4)],
+    },
+    "running-a-whole-round-solve-6": {
+        "call": "busiest",
+        "brute": most_at_once,
+        "tests": [([],), ([[9, 11]],), ([[9, 10], [9, 10]],), ([[9, 11], [11, 12]],), ([[9, 11], [10, 12]],), ([[9, 11], [9, 11], [11, 12], [11, 12]],), ([[8, 22], [9, 10], [21, 22]],)],
+        "random": lambda rng: ([some_booking(rng) for _ in range(rng.randint(0, 7))],),
+        "says": [(([[9, 11], [11, 12]],), "2")],
+        "claims": [(([[9, 11], [10, 12]],), "1"), (([[9, 11], [9, 11], [11, 12], [11, 12]],), "3")],
+    },
+    "judging-your-own-solution-do-1": {
+        "call": "next_group",
+        "brute": first_that_fits,
+        "tests": [([], 2), ([["Yoga", 1]], 2), ([["Dance", 2]], 2), ([["Judo", 3]], 2), ([["Judo", 3], ["Dance", 2]], 2), ([["Yoga", 1], ["Dance", 2]], 2), ([["Yoga", 1]], 0)],
+        "random": lambda rng: ([[name, rng.randint(1, 5)] for name in ["Judo", "Yoga", "Chess", "Dance"][:rng.randint(0, 4)]], rng.randint(0, 6)),
+        "says": [(([["Judo", 3], ["Dance", 2]], 2), "None")],
+        "claims": [(([["Yoga", 1]], 2), "None"), (([["Judo", 3], ["Dance", 2]], 2), "'Judo'")],
+    },
+    "judging-your-own-solution-do-2": {
+        "call": "price",
+        "brute": lambda start, end: sum(30 if hour >= 18 else 20 for hour in range(start, end)),
+        "tests": [(9, 11), (16, 18), (16, 20), (17, 19), (18, 19), (19, 20), (8, 22)],
+        "random": lambda rng: tuple(some_booking(rng)),
+        "says": [((19, 20), "60")],
+        "claims": [((9, 11), "-170"), ((16, 20), "160")],
     },
 }

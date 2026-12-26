@@ -367,3 +367,19 @@
   prereqs:
   - when-to-change-course
   - telling-example
+- slug: running-a-whole-round
+  name: Run a whole round
+  definition: Say the task back, shrink it, write the slow version, swap the repeated question, and show that it
+    works. At each step, say what you decided and why.
+  prereqs:
+  - first-two-minutes
+  - repeated-question
+  - saying-your-decisions
+- slug: judging-your-own-solution
+  name: Judge your own solution
+  definition: 'Ask four questions about your finished code, and answer each with evidence: something that you can
+    show, and not a feeling.'
+  prereqs:
+  - cost-with-a-reason
+  - edge-case-list
+  - running-a-whole-round

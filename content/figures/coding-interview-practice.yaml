@@ -872,3 +872,26 @@ dropping-an-idea:
   - t: By hand
     mark: true
     lines: ['Bag 1: 3 + 3 = 6', 'Bag 2: 2 + 2 + 2 = 6', 'So: possible']
+running-a-whole-round:
+  kind: flow
+  alt: 'The five steps of a round from top to bottom, each with the lessons behind it: say it back, shrink it, write the slow version, swap the repeated question, which is highlighted, and show that it works.'
+  caption: 'Each step has its lesson in this pathway. When a step feels hard, that is the one to repeat.'
+  steps:
+  - {t: Say it back, n: 'Lesson: Say it back'}
+  - {t: Shrink it, n: 'Lesson: Shrink it'}
+  - {t: Slow version, n: 'Lesson: Slow first, then swap'}
+  - {t: Swap the repeated question, n: 'Lessons 15 to 27', mark: true}
+  - {t: Show it, n: 'Lessons: Show that it works, Say what it costs'}
+judging-your-own-solution:
+  kind: table
+  alt: 'Four questions about the code for the river, each with its evidence. Right? The trace gives 5, as by hand. Edges? One level gives 0, and an empty list gives an error, highlighted. Cost? One look at each hour. Clear? The names say what they hold.'
+  caption: 'Three answers are fine. The highlighted one is a gap, and Sam says so before Mia finds it.'
+  head: [Question, Evidence]
+  rows:
+  - ['Right?', '4, 2, 5, 3, 7 gives 5, as by hand']
+  - ['Edges?', 'One level: 0. Empty list: an error']
+  - ['Cost?', 'One look at each hour']
+  - ['Clear?', 'The names say what they hold']
+  marks:
+  - [1, 0]
+  - [1, 1]
