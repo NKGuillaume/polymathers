@@ -796,3 +796,1312 @@ optional-results:
         n: 'no'
       - t: Call 0
         n: wrong, and no error
+steps-behind-a-line:
+  kind: explore
+  alt: Two gates run the same line on a stored 7. Both read 7, both work out 6, and both store 6. The stored number
+    ends at 6, although two cars came in.
+  caption: Two cars, two gates, one stored number. Go through the steps and watch when it changes.
+  control: Step
+  start: 0
+  frames:
+  - t: Start
+    figure:
+      kind: cells
+      alt: Gate A holds nothing, gate B holds nothing, and the stored number is 7.
+      caption: 7 places are free. No gate has started.
+      rows:
+      - label: Gate A holds
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Gate B holds
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Stored number
+        cells:
+        - '7'
+  - t: A reads
+    figure:
+      kind: cells
+      alt: Gate A holds 7, gate B holds nothing, and the stored number is 7.
+      caption: Gate A reads 7. It has not stored anything yet.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '7'
+        marks:
+        - 0
+      - label: Gate B holds
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Stored number
+        cells:
+        - '7'
+  - t: B reads
+    figure:
+      kind: cells
+      alt: Gate A holds 7, gate B holds 7, and the stored number is 7.
+      caption: Now gate B runs. It reads 7 too.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '7'
+      - label: Gate B holds
+        cells:
+        - '7'
+        marks:
+        - 0
+      - label: Stored number
+        cells:
+        - '7'
+  - t: A stores
+    figure:
+      kind: cells
+      alt: Gate A holds 6, gate B holds 7, and the stored number is 6.
+      caption: Gate A works out 6 and stores it.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '6'
+      - label: Gate B holds
+        cells:
+        - '7'
+      - label: Stored number
+        cells:
+        - '6'
+        marks:
+        - 0
+  - t: B stores
+    figure:
+      kind: cells
+      alt: Gate A holds 6, gate B holds 6, and the stored number is 6.
+      caption: Gate B works out 6 from its old 7. Two cars came in, but the number fell by one.
+      rows:
+      - label: Gate A holds
+        cells:
+        - '6'
+      - label: Gate B holds
+        cells:
+        - '6'
+      - label: Stored number
+        cells:
+        - '6'
+        marks:
+        - 0
+return-to-the-caller:
+  kind: sequence
+  alt: The line total = 20 + shipping(4) + 5 holds 20 and calls shipping with 4. The function works out 11 and returns
+    it. The line goes on with 20 + 11 + 5 and gets 36.
+  caption: The line stops in the middle, waits for the function, and goes on at the same place.
+  who:
+  - The line
+  - shipping
+  steps:
+  - at: 0
+    note: holds 20
+  - a: 0
+    b: 1
+    t: call with 4
+  - at: 1
+    note: 3 + 2 x 4 = 11
+  - a: 1
+    b: 0
+    t: return 11
+    dashed: true
+  - at: 0
+    note: 20 + 11 + 5 = 36
+    mark: true
+cost-of-waiting-calls:
+  kind: explore
+  alt: The unfinished calls of size for Photos, 2026 and Beach. The pile grows from two calls to three. When Beach
+    is done, its call goes away and its 9 is added to 2026. Then the 11 of 2026 is added to Photos.
+  caption: Each unfinished call keeps its own total. Step through the program and count the calls.
+  control: Step
+  start: 0
+  frames:
+  - t: 2026 starts
+    figure:
+      kind: layers
+      alt: 'Unfinished calls from the first to the last: Photos with total 5, 2026 with total 2.'
+      caption: Photos has noted its own 5 and waits for 2026.
+      layers:
+      - t: Photos
+        n: total 5, waits
+      - t: '2026'
+        n: total 2, at work
+        mark: true
+  - t: Beach starts
+    figure:
+      kind: layers
+      alt: 'Unfinished calls from the first to the last: Photos with total 5, 2026 with total 2, Beach with total
+        9.'
+      caption: Now three calls keep their values. This is the deepest point.
+      layers:
+      - t: Photos
+        n: total 5, waits
+      - t: '2026'
+        n: total 2, waits
+      - t: Beach
+        n: total 9, at work
+        mark: true
+  - t: Beach ends
+    figure:
+      kind: layers
+      alt: 'Unfinished calls from the first to the last: Photos with total 5, 2026 with total 11.'
+      caption: The call for Beach is gone. Its 9 was added to the 2 of the folder 2026.
+      layers:
+      - t: Photos
+        n: total 5, waits
+      - t: '2026'
+        n: total 11, at work
+        mark: true
+recursion-or-loop:
+  kind: graph
+  alt: Above, four letters, 1 to 4, in a plain row, joined one after the other. Below, a parcel that holds two boxes,
+    and the second of these holds two more boxes.
+  caption: 'Above, four letters in a plain row: a loop goes along it. Below, boxes in boxes: each box is a small
+    version of the whole, so recursion fits.'
+  height: 112
+  nodes:
+  - id: r0
+    x: 14
+    y: 12
+    t: '1'
+  - id: r1
+    x: 38
+    y: 12
+    t: '2'
+  - id: r2
+    x: 62
+    y: 12
+    t: '3'
+  - id: r3
+    x: 86
+    y: 12
+    t: '4'
+  - id: p
+    x: 50
+    y: 46
+    t: parcel
+    mark: true
+  - id: a
+    x: 28
+    y: 72
+    t: box
+  - id: b
+    x: 72
+    y: 72
+    t: box
+    mark: true
+  - id: c
+    x: 56
+    y: 98
+    t: box
+  - id: d
+    x: 88
+    y: 98
+    t: box
+  edges:
+  - a: r0
+    b: r1
+  - a: r1
+    b: r2
+  - a: r2
+    b: r3
+  - a: p
+    b: a
+  - a: p
+    b: b
+  - a: b
+    b: c
+  - a: b
+    b: d
+state-between-steps:
+  kind: explore
+  alt: A drinks machine with a price of 150 cents gets three coins of 50. The answers are 100 to go, 50 to go and
+    a drink. The number for paid goes from 0 to 50, to 100 and back to 0.
+  caption: The same coin three times. Watch what the machine keeps between the steps.
+  control: Coin
+  start: 0
+  frames:
+  - t: First coin
+    figure:
+      kind: cells
+      alt: Coin 50, paid before 0, paid after 50, the machine says 100 to go.
+      caption: Nothing was paid before. 100 cents are still missing.
+      rows:
+      - label: Input
+        cells:
+        - '50'
+      - label: Paid before
+        cells:
+        - '0'
+      - label: Answer
+        cells:
+        - 100 to go
+        marks:
+        - 0
+      - label: Paid after
+        cells:
+        - '50'
+  - t: Second coin
+    figure:
+      kind: cells
+      alt: Coin 50, paid before 50, paid after 100, the machine says 50 to go.
+      caption: The same coin, but now the machine remembers 50.
+      rows:
+      - label: Input
+        cells:
+        - '50'
+      - label: Paid before
+        cells:
+        - '50'
+      - label: Answer
+        cells:
+        - 50 to go
+        marks:
+        - 0
+      - label: Paid after
+        cells:
+        - '100'
+  - t: Third coin
+    figure:
+      kind: cells
+      alt: Coin 50, paid before 100, paid after 0, the machine says a drink.
+      caption: The same coin again. With the 100 from before, the price is reached, and the state goes back to 0.
+      rows:
+      - label: Input
+        cells:
+        - '50'
+      - label: Paid before
+        cells:
+        - '100'
+      - label: Answer
+        cells:
+        - a drink
+        marks:
+        - 0
+      - label: Paid after
+        cells:
+        - '0'
+pause-and-resume:
+  kind: flow
+  alt: Machine A adds up invoices 1 to 600. It saves the next number, 601, and the sum, 48,200. Machine B loads
+    both and goes on with number 601 to the end.
+  caption: 'What goes from one machine to the other is the state: the place and the sum, saved at the same moment.'
+  steps:
+  - t: Machine A
+    n: adds invoices 1 to 600
+  - t: Saved state
+    n: 'next: 601, sum: 48,200'
+    mark: true
+  - t: Machine B
+    n: adds invoices 601 to 1,000
+  links:
+  - saves
+  - loads
+distance-ladder:
+  kind: layers
+  alt: 'Four places, from close to far. Cache: about 1 nanosecond. Main memory: 100 nanoseconds. Disk: 100,000 nanoseconds.
+    Another continent: 150,000,000 nanoseconds.'
+  caption: From top to bottom, storage gets larger, farther away and slower. If the first step took 1 second, the
+    last would take 5 years.
+  layers:
+  - t: Cache
+    n: 1 ns
+    mark: true
+  - t: Main memory
+    n: 100 ns
+  - t: Disk (SSD)
+    n: 100,000 ns
+  - t: Another continent
+    n: 150,000,000 ns
+when-a-copy-pays:
+  kind: plot
+  alt: Time in milliseconds against the number of reads, from 1 to 6. Always far rises from 300 to 1,800. With a
+    copy starts at 310 and stays nearly flat, at 315 after six reads.
+  caption: After one read, the copy has cost a little more. From the second read on, it saves nearly the whole trip.
+  x:
+  - 0.5
+  - 7
+  y:
+  - 0
+  - 2000
+  xlabel: reads before the original changes
+  ylabel: ms
+  xticks:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  yticks:
+  - 0
+  - 500
+  - 1000
+  - 1500
+  - 2000
+  marks:
+  - line:
+    - - 1
+      - 300
+    - - 6
+      - 1800
+    t: always far
+    at:
+    - 3.6
+    - 1500
+  - line:
+    - - 1
+      - 310
+    - - 6
+      - 315
+    mark: true
+    t: with a copy
+    at:
+    - 5.2
+    - 480
+  - dots:
+    - - 1
+      - 300
+    - - 2
+      - 600
+    - - 3
+      - 900
+    - - 4
+      - 1200
+    - - 5
+      - 1500
+    - - 6
+      - 1800
+  - dots:
+    - - 1
+      - 310
+    - - 2
+      - 311
+    - - 3
+      - 312
+    - - 4
+      - 313
+    - - 5
+      - 314
+    - - 6
+      - 315
+    mark: true
+arrange-for-the-question:
+  kind: compare
+  alt: Three arrangements of hotel guests. A row numbered by room is quick for room 12. A dictionary by name is
+    quick for Ana. A list sorted by date is quick for the days 5 to 8.
+  caption: The same guests, arranged for three different questions.
+  columns:
+  - t: Place
+    lines:
+    - '11: Ben'
+    - '12: Ana'
+    - '13: Cleo'
+    - 'quick: room 12'
+  - t: Key
+    lines:
+    - 'Ana: 12'
+    - 'Cleo: 13'
+    - 'Ben: 11'
+    - 'quick: Ana'
+  - t: Order
+    lines:
+    - '4th: Cleo'
+    - '6th: Ana'
+    - '7th: Ben'
+    - 'quick: 5th to 8th'
+sort-now-or-scan:
+  kind: plot
+  alt: Work against the number of searches, from 0 to 40. Scanning rises from 0 to 20,000. Sorting first starts
+    at 10,000 and rises only to 10,400. The lines cross at about 20 searches.
+  caption: Scanning starts at zero and climbs. Sorting starts high and stays nearly flat. The lines meet at about
+    20 searches.
+  x:
+  - 0
+  - 42
+  y:
+  - 0
+  - 22000
+  xlabel: searches
+  ylabel: steps
+  xticks:
+  - 0
+  - 10
+  - 20
+  - 30
+  - 40
+  yticks:
+  - 0
+  - - 5000
+    - 5,000
+  - - 10000
+    - 10,000
+  - - 15000
+    - 15,000
+  - - 20000
+    - 20,000
+  marks:
+  - line:
+    - - 0
+      - 0
+    - - 40
+      - 20000
+    t: scan each time
+    at:
+    - 24
+    - 17500
+  - line:
+    - - 0
+      - 10000
+    - - 40
+      - 10400
+    mark: true
+    t: sort first
+    at:
+    - 34
+    - 8600
+  - dots:
+    - - 20.408163265306122
+      - 10204.081632653062
+    mark: true
+stored-together:
+  kind: cells
+  alt: Blocks on a disk. Stored by time, the orders of Ana, marked A, lie in three blocks between the orders of
+    others. Stored by customer, all three lie in one block.
+  caption: Three orders of Ana (A), three orders in each block. By time, a page about Ana reads three blocks. By
+    customer, it reads one.
+  rows:
+  - label: 'By time: block 1, 2, 3'
+    cells:
+    - A
+    - B
+    - C
+    - D
+    - A
+    - B
+    - C
+    - D
+    - A
+    marks:
+    - 0
+    - 4
+    - 8
+    index:
+    - '1'
+    - '1'
+    - '1'
+    - '2'
+    - '2'
+    - '2'
+    - '3'
+    - '3'
+    - '3'
+  - label: 'By customer: block 1, 2, 3'
+    cells:
+    - A
+    - A
+    - A
+    - B
+    - B
+    - C
+    - C
+    - D
+    - D
+    marks:
+    - 0
+    - 1
+    - 2
+    index:
+    - '1'
+    - '1'
+    - '1'
+    - '2'
+    - '2'
+    - '2'
+    - '3'
+    - '3'
+    - '3'
+place-from-the-key:
+  kind: explore
+  alt: The keys 12, 21, 27 and 38. With 4 servers they lie on the servers 0, 1, 3 and 2. With 5 servers they lie
+    on 2, 1, 2 and 3. Only 21 stays. With 6 servers they lie on 0, 3, 3 and 2.
+  caption: The place is the remainder of the key. Change the number of servers and watch the keys. Highlighted keys
+    had to move for the new server.
+  control: Servers
+  start: 0
+  frames:
+  - t: 4 servers
+    figure:
+      kind: cells
+      alt: 'server 0: 12; server 1: 21; server 2: 38; server 3: 27.'
+      caption: With 4 servers, each key has a server of its own.
+      rows:
+      - label: Server 0
+        cells:
+        - '12'
+      - label: Server 1
+        cells:
+        - '21'
+      - label: Server 2
+        cells:
+        - '38'
+      - label: Server 3
+        cells:
+        - '27'
+  - t: 5 servers
+    figure:
+      kind: cells
+      alt: 'server 0: empty; server 1: 21; server 2: 12, 27; server 3: 38; server 4: empty.'
+      caption: With 5 servers, three of the four keys lie in another place. Only 21 is still on server 1.
+      rows:
+      - label: Server 0
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Server 1
+        cells:
+        - '21'
+      - label: Server 2
+        cells:
+        - '12'
+        - '27'
+        marks:
+        - 0
+        - 1
+      - label: Server 3
+        cells:
+        - '38'
+        marks:
+        - 0
+      - label: Server 4
+        cells:
+        - ''
+        ghosts:
+        - 0
+  - t: 6 servers
+    figure:
+      kind: cells
+      alt: 'server 0: 12; server 1: empty; server 2: 38; server 3: 21, 27; server 4: empty; server 5: empty.'
+      caption: With 6 servers, all four keys have to move again.
+      rows:
+      - label: Server 0
+        cells:
+        - '12'
+        marks:
+        - 0
+      - label: Server 1
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Server 2
+        cells:
+        - '38'
+        marks:
+        - 0
+      - label: Server 3
+        cells:
+        - '21'
+        - '27'
+        marks:
+        - 0
+        - 1
+      - label: Server 4
+        cells:
+        - ''
+        ghosts:
+        - 0
+      - label: Server 5
+        cells:
+        - ''
+        ghosts:
+        - 0
+work-in-progress:
+  kind: plot
+  alt: Guests in a café against minutes after opening. With 30 minutes for each guest, the line rises from 0 to
+    60 after 30 minutes and then stays flat. With 15 minutes, it rises to 30 after 15 minutes and stays there.
+  caption: Two guests come each minute in both cases. The line gets flat when the first guests leave. A shorter
+    stay needs fewer seats.
+  x:
+  - 0
+  - 60
+  y:
+  - 0
+  - 75
+  xlabel: minutes after opening
+  ylabel: guests
+  xticks:
+  - 0
+  - 15
+  - 30
+  - 45
+  - 60
+  yticks:
+  - 0
+  - 30
+  - 60
+  marks:
+  - line:
+    - - 0
+      - 0
+    - - 30
+      - 60
+    - - 60
+      - 60
+    mark: true
+    t: each stays 30 minutes
+    at:
+    - 42
+    - 67
+  - line:
+    - - 0
+      - 0
+    - - 15
+      - 30
+    - - 60
+      - 30
+    t: each stays 15 minutes
+    at:
+    - 42
+    - 23
+limit-of-a-speed-up:
+  kind: explore
+  alt: 'A page of 1,000 ms: 800 for the database and 200 for drawing. With a database twice as fast, it takes 600
+    ms. Four times as fast: 400 ms. If the database takes no time, 200 ms remain.'
+  caption: Make the database faster and faster. The page gets quicker, but the 200 ms for drawing always remain.
+  control: Database
+  start: 0
+  frames:
+  - t: as before
+    figure:
+      kind: bars
+      alt: Database 800 ms, drawing 200 ms, whole page 1000 ms.
+      caption: At the start, the database takes most of the time.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 800
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 1000
+        mark: true
+  - t: 2 times as fast
+    figure:
+      kind: bars
+      alt: Database 400 ms, drawing 200 ms, whole page 600 ms.
+      caption: The database takes half the time. The page is quicker, but not twice as quick.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 400
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 600
+        mark: true
+  - t: 4 times as fast
+    figure:
+      kind: bars
+      alt: Database 200 ms, drawing 200 ms, whole page 400 ms.
+      caption: Now both parts are equal. Another change to the database helps less.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 200
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 400
+        mark: true
+  - t: no time at all
+    figure:
+      kind: bars
+      alt: Database 0 ms, drawing 200 ms, whole page 200 ms.
+      caption: This is the limit. Now only drawing is left.
+      top: 1000
+      unit: ' ms'
+      bars:
+      - t: Database
+        v: 0
+      - t: Drawing
+        v: 200
+      - t: Whole page
+        v: 200
+        mark: true
+packets-and-routes:
+  kind: graph
+  height: 104
+  alt: A phone in Rome sends the packets 1, 2 and 3 to a phone in Sydney. The packets 1 and 3 go by the routers
+    A, B and D. Packet 2 goes by the routers A, C and D.
+  caption: Each router chooses only the next step. Here, packet 2 takes another way. In Sydney, the numbers put
+    the packets in order.
+  nodes:
+  - id: p
+    x: 50
+    y: 8
+    t: Rome
+  - id: a
+    x: 50
+    y: 32
+    t: A
+    shape: circle
+  - id: b
+    x: 20
+    y: 52
+    t: B
+    shape: circle
+  - id: c
+    x: 80
+    y: 52
+    t: C
+    shape: circle
+    mark: true
+  - id: d
+    x: 50
+    y: 72
+    t: D
+    shape: circle
+  - id: s
+    x: 50
+    y: 96
+    t: Sydney
+  edges:
+  - a: p
+    b: a
+    t: 1, 2, 3
+  - a: a
+    b: b
+    t: 1, 3
+  - a: a
+    b: c
+    t: '2'
+  - a: b
+    b: d
+    t: 1, 3
+  - a: c
+    b: d
+    t: '2'
+  - a: d
+    b: s
+    t: 1, 2, 3
+network-layers:
+  kind: layers
+  alt: 'A packet from the outside to the inside. Wi-Fi: the next machine. IP: the address of the receiver. TCP:
+    the number of the packet. Innermost, the request of the browser: send me /news.'
+  caption: One packet, from the outermost wrapping at the top to the message at the bottom. Each layer reads only
+    its own line.
+  layers:
+  - t: Wi-Fi
+    n: the next machine
+  - t: IP
+    n: the address of the receiver
+  - t: TCP
+    n: the number of the packet
+  - t: Request
+    n: send me /news
+    mark: true
+copies-show-the-past:
+  kind: explore
+  alt: The number of lamps in the original and in a copy that is renewed at each full minute. At 12:00:00 both say
+    5. At 12:00:40 the original says 3 and the copy 5. At 12:01:00 both say 3. At 12:01:10 the original says 2 and
+    the copy 3.
+  caption: The copy is renewed at each full minute. Move through the time and compare the two numbers.
+  control: Time
+  start: 0
+  frames:
+  - t: '12:00:00'
+    figure:
+      kind: cells
+      alt: At 12:00:00, the original says 5 and the copy says 5.
+      caption: The copy has just been renewed. Both numbers are the same.
+      rows:
+      - label: Original
+        cells:
+        - '5'
+      - label: Copy
+        cells:
+        - '5'
+        marks:
+        - 0
+  - t: '12:00:40'
+    figure:
+      kind: cells
+      alt: At 12:00:40, the original says 3 and the copy says 5.
+      caption: Two lamps were sold. The copy still shows the moment 12:00:00.
+      rows:
+      - label: Original
+        cells:
+        - '3'
+        marks:
+        - 0
+      - label: Copy
+        cells:
+        - '5'
+  - t: '12:01:00'
+    figure:
+      kind: cells
+      alt: At 12:01:00, the original says 3 and the copy says 3.
+      caption: The copy is renewed. Now it knows of the two sales.
+      rows:
+      - label: Original
+        cells:
+        - '3'
+      - label: Copy
+        cells:
+        - '3'
+        marks:
+        - 0
+  - t: '12:01:10'
+    figure:
+      kind: cells
+      alt: At 12:01:10, the original says 2 and the copy says 3.
+      caption: One more lamp was sold, and the copy is behind again.
+      rows:
+      - label: Original
+        cells:
+        - '2'
+        marks:
+        - 0
+      - label: Copy
+        cells:
+        - '3'
+newer-by-number:
+  kind: sequence
+  alt: Ana and Ben both have version 7. Ana sends a change of 7, and the server stores version 8. Then Ben sends
+    a change of 7. The server refuses, because it already has version 8.
+  caption: Both begin with version 7. The number shows the server that the change of Ben comes too late.
+  who:
+  - Ana
+  - Server
+  - Ben
+  steps:
+  - at: 1
+    note: has version 7
+  - a: 0
+    b: 1
+    t: change of 7
+  - at: 1
+    note: stores version 8
+  - a: 2
+    b: 1
+    t: change of 7
+  - a: 1
+    b: 2
+    t: refused
+    dashed: true
+    mark: true
+one-deciding-step:
+  kind: explore
+  alt: Two files, each with three pages. While book.new is written, book.txt keeps its three old pages. With the
+    renaming, book.txt has three new pages at once, and book.new is gone.
+  caption: Imagine that the power fails after any of these steps. The file book.txt is always whole.
+  control: Step
+  start: 0
+  frames:
+  - t: Start
+    figure:
+      kind: cells
+      alt: 'book.txt: old 1, old 2, old 3. book.new: empty, empty, empty.'
+      caption: The old book has three pages.
+      rows:
+      - label: book.txt
+        cells:
+        - old 1
+        - old 2
+        - old 3
+      - label: book.new
+        cells:
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+  - t: Writing
+    figure:
+      kind: cells
+      alt: 'book.txt: old 1, old 2, old 3. book.new: new 1, new 2, empty.'
+      caption: Two pages are written aside. The old book has not been touched.
+      rows:
+      - label: book.txt
+        cells:
+        - old 1
+        - old 2
+        - old 3
+      - label: book.new
+        cells:
+        - new 1
+        - new 2
+        - ''
+        marks:
+        - 0
+        - 1
+        ghosts:
+        - 2
+  - t: Written
+    figure:
+      kind: cells
+      alt: 'book.txt: old 1, old 2, old 3. book.new: new 1, new 2, new 3.'
+      caption: The new book is ready, but it does not count yet.
+      rows:
+      - label: book.txt
+        cells:
+        - old 1
+        - old 2
+        - old 3
+      - label: book.new
+        cells:
+        - new 1
+        - new 2
+        - new 3
+        marks:
+        - 0
+        - 1
+        - 2
+  - t: Renamed
+    figure:
+      kind: cells
+      alt: 'book.txt: new 1, new 2, new 3. book.new: empty, empty, empty.'
+      caption: One step, and all three pages are new.
+      rows:
+      - label: book.txt
+        cells:
+        - new 1
+        - new 2
+        - new 3
+        marks:
+        - 0
+        - 1
+        - 2
+      - label: book.new
+        cells:
+        - ''
+        - ''
+        - ''
+        ghosts:
+        - 0
+        - 1
+        - 2
+finish-or-go-back:
+  kind: graph
+  height: 88
+  alt: From the state halfway after a crash, one arrow leads up to the last good state, with the label go back.
+    Another arrow leads down to all done, with the label finish.
+  caption: After a crash, the work is halfway. Both arrows lead to a safe place. Staying in the middle does not.
+  nodes:
+  - id: g
+    x: 50
+    y: 10
+    t: last good state
+  - id: h
+    x: 50
+    y: 44
+    t: 'crash: halfway'
+    mark: true
+  - id: d
+    x: 50
+    y: 78
+    t: all done
+  edges:
+  - a: h
+    b: g
+    t: go back
+  - a: h
+    b: d
+    t: finish
+accepted-is-not-done:
+  kind: sequence
+  alt: 'You send an order to the server. The server stores it and answers: accepted, 512. Later, a worker takes
+    order 512 and packs it. The worker tells the server: packed. The server tells you: packed.'
+  caption: Two answers, two promises. The first one comes at once, and the second one only after the work.
+  who:
+  - You
+  - Server
+  - Worker
+  steps:
+  - a: 0
+    b: 1
+    t: order
+  - at: 1
+    note: stores 512
+  - a: 1
+    b: 0
+    t: accepted
+    dashed: true
+    mark: true
+  - a: 1
+    b: 2
+    t: '512'
+  - at: 2
+    note: packs
+  - a: 2
+    b: 1
+    t: packed
+    dashed: true
+  - a: 1
+    b: 0
+    t: packed
+    dashed: true
+    mark: true
+size-of-a-batch:
+  kind: plot
+  alt: Milliseconds against the number of rows in a group, from 1 to 10. The cost per row falls from 11 to 2. The
+    wait of the first row rises from 0 to 45.
+  caption: Larger groups make each row cheaper, but less and less. The wait of the first row grows with each row.
+  x:
+  - 0
+  - 11
+  y:
+  - 0
+  - 50
+  xlabel: rows in a group
+  ylabel: ms
+  xticks:
+  - 1
+  - 2
+  - 4
+  - 6
+  - 8
+  - 10
+  yticks:
+  - 0
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  marks:
+  - line:
+    - - 1
+      - 0
+    - - 2
+      - 5
+    - - 3
+      - 10
+    - - 4
+      - 15
+    - - 5
+      - 20
+    - - 6
+      - 25
+    - - 7
+      - 30
+    - - 8
+      - 35
+    - - 9
+      - 40
+    - - 10
+      - 45
+    mark: true
+    t: first row waits
+    at:
+    - 5.2
+    - 34
+  - line:
+    - - 1
+      - 11.0
+    - - 2
+      - 6.0
+    - - 3
+      - 4.333
+    - - 4
+      - 3.5
+    - - 5
+      - 3.0
+    - - 6
+      - 2.667
+    - - 7
+      - 2.429
+    - - 8
+      - 2.25
+    - - 9
+      - 2.111
+    - - 10
+      - 2.0
+    t: cost per row
+    at:
+    - 8.4
+    - 7.5
+  - dots:
+    - - 1
+      - 0
+    - - 2
+      - 5
+    - - 3
+      - 10
+    - - 4
+      - 15
+    - - 5
+      - 20
+    - - 6
+      - 25
+    - - 7
+      - 30
+    - - 8
+      - 35
+    - - 9
+      - 40
+    - - 10
+      - 45
+    mark: true
+  - dots:
+    - - 1
+      - 11.0
+    - - 2
+      - 6.0
+    - - 3
+      - 4.333
+    - - 4
+      - 3.5
+    - - 5
+      - 3.0
+    - - 6
+      - 2.667
+    - - 7
+      - 2.429
+    - - 8
+      - 2.25
+    - - 9
+      - 2.111
+    - - 10
+      - 2.0
+measure-and-goal:
+  kind: explore
+  alt: A help desk in March, April and May. The minutes per call fall from 8 to 4 and rise to 6. The problems solved
+    per day fall from 30 to 24 and rise to 36.
+  caption: The time per call is easy to count. The problems solved are the goal. Compare the two bars from month
+    to month.
+  control: Month
+  start: 0
+  frames:
+  - t: March
+    figure:
+      kind: bars
+      alt: 'March: 8 minutes per call, 30 problems solved per day.'
+      caption: Calls are long, and 30 problems per day are solved.
+      top: 40
+      bars:
+      - t: Minutes per call
+        v: 8
+      - t: Problems solved per day
+        v: 30
+        mark: true
+  - t: April
+    figure:
+      kind: bars
+      alt: 'April: 4 minutes per call, 24 problems solved per day.'
+      caption: The desk now counts minutes. Calls are short, but fewer problems are solved.
+      top: 40
+      bars:
+      - t: Minutes per call
+        v: 4
+      - t: Problems solved per day
+        v: 24
+        mark: true
+  - t: May
+    figure:
+      kind: bars
+      alt: 'May: 6 minutes per call, 36 problems solved per day.'
+      caption: The desk now looks at the goal. Calls may be longer again, and more problems are solved.
+      top: 40
+      bars:
+      - t: Minutes per call
+        v: 6
+      - t: Problems solved per day
+        v: 36
+        mark: true
+useful-results-first:
+- kind: cells
+  alt: Two lists of results. In search A, the right recipe is on place 9. In search B, it is on place 2. A person
+    looks only at the first three places.
+  caption: The x is the right recipe. Both searches find it. But if you look only at the first three places, only
+    search B helps you.
+  rows:
+  - label: Search A
+    cells:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - x
+    marks:
+    - 8
+    index:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+  - label: Search B
+    cells:
+    - ''
+    - x
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    marks:
+    - 1
+    index:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+- kind: table
+  alt: 'One search, step by step, with the lessons of this pathway. Letters become bits: lessons 1 to 4. The program
+    runs its steps: 5 to 7. Packets carry the question: 12. A copy or an index: 8 to 10 and 13. Many people search
+    at once: 11. Your click is stored: 14 and 15. The best results come first: 16.'
+  caption: One search goes through the whole pathway. The numbers name the lessons.
+  head:
+  - One search
+  - Lessons
+  rows:
+  - - Your letters become bits
+    - 1 to 4
+  - - Packets carry them to a server
+    - '12'
+  - - A program runs, step by step
+    - 5 to 7
+  - - It looks for a copy, then in an index
+    - 8 to 10, 13
+  - - Others search at the same time
+    - '11'
+  - - The best results come first
+    - '16'
+  - - Your click is stored for later
+    - 14, 15
+  marks:
+  - - 5
+    - 0
+  - - 5
+    - 1
