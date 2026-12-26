@@ -251,3 +251,22 @@
   related:
   - many-to-many-links
   - derived-data
+- slug: paging-a-changing-list
+  name: Paging a changing list
+  definition: A bookmark in a list works only if each item has its own fixed place. Equal values need a tie-breaker,
+    and a moving order needs a frozen list.
+  prereqs:
+  - api-contracts
+  - timeline-rules
+  related:
+  - multicolumn-index-order
+- slug: search-freshness
+  name: How soon a post is found
+  definition: A new post can be found only after all the waits on its way into the search. The longest waits, added
+    up, give the worst case.
+  prereqs:
+  - message-queues
+  - inverted-index
+  related:
+  - read-your-own-writes
+  - derived-data

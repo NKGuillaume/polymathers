@@ -1072,3 +1072,48 @@ follows-both-ways:
     - 'Kim: Nia'
     - 'Mo: Eve, Nia'
     mark: true
+paging-a-changing-list:
+  kind: cells
+  alt: 'Five posts, newest first: 84 from 10:06, then 83, 82 and 81 from 10:05, then 80 from 10:03. After post 83,
+    the bookmark "before 10:05" gives only 80. The bookmark "before 10:05 and 83" gives 82 and 81.'
+  caption: Page 1 was 84 and 83. The highlighted posts are page 2. With the time alone, 82 and 81 are lost.
+  rows:
+  - label: Before 10:05
+    cells:
+    - '84'
+    - '83'
+    - '82'
+    - '81'
+    - '80'
+    marks:
+    - 4
+    index:
+    - '10:06'
+    - '10:05'
+    - '10:05'
+    - '10:05'
+    - '10:03'
+  - label: Before (10:05, 83)
+    cells:
+    - '84'
+    - '83'
+    - '82'
+    - '81'
+    - '80'
+    marks:
+    - 2
+    - 3
+search-freshness:
+  kind: bars
+  alt: 'Three waits of a new post. Queue: 2 seconds. Adding in groups: 1 second. Saved result pages: 10 seconds,
+    by far the longest.'
+  caption: Together 13 seconds in the worst case. Shorten the longest bar first.
+  unit: ' s'
+  bars:
+  - t: Queue
+    v: 2
+  - t: Adding in groups
+    v: 1
+  - t: Saved results
+    v: 10
+    mark: true
