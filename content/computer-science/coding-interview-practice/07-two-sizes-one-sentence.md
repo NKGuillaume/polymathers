@@ -427,7 +427,7 @@ The two lists can have different lengths, so call them g and m, not both n.
 
 <!-- level: intermediate -->
 
-Which guests have no meal?
+A party has a list of guests, and a list with a name for each meal. The code finds the guests without a meal:
 
 ```python
 def without_meal(guests, meals):
