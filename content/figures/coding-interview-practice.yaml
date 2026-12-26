@@ -303,3 +303,21 @@ which-case-you-mean:
   marks:
   - [2, 1]
   - [2, 2]
+when-to-change-course:
+  kind: flow
+  alt: 'Four steps. Choose a sign: for example five minutes without anything new. Follow the idea. When the sign comes, save the slow answer, highlighted: say it, write it, test it. Then look on with the time that is left. A loop leads back to the first step for the next idea.'
+  caption: The sign is chosen before the idea is tried. The slow answer is saved before the next idea begins.
+  steps:
+  - {t: Choose a sign, n: '5 minutes, nothing new'}
+  - {t: Follow the idea}
+  - {t: Save the slow answer, n: 'say, write, test', mark: true}
+  - {t: Look on, n: in the time that is left}
+  links: ['', the sign comes, '']
+  loop: next idea
+using-a-hint:
+  kind: compare
+  alt: 'The hint is: what if they stood in order? Heard as blame: my code is bad, I defend my plan, nothing changes. Used, highlighted: it points at the reading, I try it with five heights, the taller ones stand together, I go on myself.'
+  caption: 'Mia asks: "What if they stood in order?" It is the same hint on both sides.'
+  columns:
+  - {t: Heard as blame, lines: [My code is bad., I defend my plan., Nothing changes.]}
+  - {t: Used, lines: [It points at the reading., I try five heights., The taller ones stand together., I go on myself.], mark: true}

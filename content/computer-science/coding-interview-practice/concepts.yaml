@@ -151,3 +151,15 @@
   prereqs:
   - cost-with-a-reason
   - hash-tables
+- slug: when-to-change-course
+  name: When to change course
+  definition: Before you follow an idea, decide which sign will make you stop. Then save the slow answer first.
+  prereqs:
+  - slow-but-right
+  - easier-version-first
+- slug: using-a-hint
+  name: What a hint tells you
+  definition: A hint points at one part of your solution. Say which part, try it on a small example, and go on yourself.
+  prereqs:
+  - saying-your-decisions
+  - repeated-question
