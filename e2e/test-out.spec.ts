@@ -102,6 +102,7 @@ test("a miss ends the try, sends the learner to the lesson, and is offered only 
   await answer(page, 1, WRONG);
   await expect(page.getByRole("heading", { name: "Take the lesson" })).toBeVisible();
   await expect(page.getByText("Not checked yet")).toBeVisible();
+  await expect(page.getByText("Read it again")).toHaveCount(0);
   await sound(page);
   const saved = async (table: string) => (await learn().from(table).select("*").eq("user_id", id).throwOnError()).data!;
   expect(await saved("concept_state")).toEqual([]);

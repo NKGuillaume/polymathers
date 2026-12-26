@@ -32,12 +32,13 @@ export function LessonList({ lessons, done, levels, next, groups }: { lessons: L
           </span>
           {(isDone || showsLevel) && (
             <span className="shrink-0 pt-2 text-label text-text-2">
-              {isDone && <span className={showsLevel ? "sr-only" : ""}>Done</span>}
-              {showsLevel && (
+              {showsLevel ? (
                 <>
-                  <span className="sr-only">{isDone ? ", " : ""}your level: </span>
+                  <span className="sr-only">{isDone ? "Done, your level: " : "Your level: "}</span>
                   {level}
                 </>
+              ) : (
+                "Done"
               )}
             </span>
           )}
