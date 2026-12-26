@@ -167,37 +167,43 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  prompt: A crawler compares two versions of a page. Type the missing word.
+  prompt: Type the missing word.
   typed: true
-  text: It ignores adverts and clocks, and compares only the main {{text}}.
+  text: Each page has its own waiting time, and every {{visit}} corrects it.
   decoys:
-  - address
+  - advert
   accept:
-  - - Text
-    - TEXT
-    - content
-    - Content
-    - CONTENT
-    - contents
-    - Contents
-    - CONTENTS
-    - article
-    - Article
-    - ARTICLE
-    - body
-    - Body
-    - BODY
-    - part
-    - Part
-    - PART
-    - texts
-    - Texts
-    - TEXTS
+  - - Visit
+    - VISIT
+    - crawl
+    - Crawl
+    - CRAWL
+    - fetch
+    - Fetch
+    - FETCH
+    - check
+    - Check
+    - CHECK
+    - look
+    - Look
+    - LOOK
+    - request
+    - Request
+    - REQUEST
+    - download
+    - Download
+    - DOWNLOAD
+    - recrawl
+    - Recrawl
+    - RECRAWL
+    - return
+    - Return
+    - RETURN
   replies:
-  - piece: address
+  - piece: advert
     gap: 1
-    note: The address is the same at every visit.
-  reference_answer: Otherwise, every page would seem to change at every visit.
+    note: When does the crawler learn whether the page has changed?
+  reference_answer: The crawler sees whether the page has changed, and halves or doubles the wait.
   difficulty: 1
 - key: adaptive-recrawl-apply-1
   concept: adaptive-recrawl
@@ -458,7 +464,7 @@ The first design of this crawler visited each page once a month. One need change
 | 2 | yes | 4 h to 2 h |
 | 3 | no | 2 h to 4 h |
 
-**Each page gets its own waiting time, and every visit corrects it.** Two borders keep it sensible: never under 1 hour, never over 30 days. The visits saved on quiet pages go to the news.
+**Each page gets its own waiting time, and every visit corrects it.** Two borders keep it sensible: never under 1 hour, never over 30 days. Only the main text counts, not a clock or an advert.
 
 You look into your letter box more often in a busy week. But you have one box. A crawler has billions, and a fixed number of visits to share out.
 

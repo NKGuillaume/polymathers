@@ -454,7 +454,7 @@ exercises:
 <!-- concept: copies-along-the-ring -->
 <!-- level: beginner -->
 
-A shop keeps the basket of each customer under a key, such as `basket:nia`. In [a cache](concept:consistent-hashing), servers stand on a ring, and each key belongs to the next server. If that server dies, its entries are gone. For a cache this is fine: they are computed again.
+A shop keeps the basket of each customer under a key. In [a cache](concept:consistent-hashing), servers stand on a ring, and each key belongs to the next server. If that server dies, its entries are gone. For a cache this is fine: they are computed again.
 
 Now one need changes: *nothing may be lost*. A basket cannot be computed again. So it is saved on the next three servers, not on one.
 
@@ -462,7 +462,7 @@ Now one need changes: *nothing may be lost*. A basket cannot be computed again. 
 
 It is like a spare key: one at home, one with a neighbour, one with your aunt in another town.
 
-The picture stops here: a spare key never changes. A basket does, so all three copies have to be updated.
+The picture stops here: a spare key never changes. A basket does, so a write goes to all three, and two must confirm.
 
 <!-- level: intermediate -->
 

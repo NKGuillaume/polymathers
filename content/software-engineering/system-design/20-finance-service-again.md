@@ -512,7 +512,7 @@ A doorbell saves many trips to the door. But a broken one is silent, just like a
 <!-- concept: limit-crossing-alerts -->
 <!-- level: beginner -->
 
-Nia has set a limit of 300 euros for food. The app keeps the total of each month. It stands at 280. A payment of 35 comes in, and the total is 315: the app warns her.
+Nia has set a limit of 300 euros for food. This month's total is 280. A payment of 35 comes in, and the total is 315: the app warns her.
 
 Then she buys bread for 5 euros. The total is 320. If the app only looks at "over 300", it warns again, and again with each apple.
 
@@ -520,7 +520,7 @@ Then she buys bread for 5 euros. The total is 320. If the app only looks at "ove
 
 It is like the bell of a shop door. It rings when you walk in, not all the time while you are inside.
 
-The picture stops here: whoever goes out and in again rings twice. After a refund, the total can cross the limit twice too.
+The picture stops here: whoever goes out and in again rings twice. After a refund, a total can do the same. So the app saves a note that it has warned her.
 
 <!-- level: intermediate -->
 

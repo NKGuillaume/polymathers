@@ -122,38 +122,34 @@ exercises:
   format: blanks
   prompt: Type the missing word.
   typed: true
-  text: A prepared timeline holds only the {{ids}} of the posts, so a deleted post disappears from every list at
-    once.
+  text: 'A timeline needs rules: whose posts, in which {{order}}, how far back, and how soon a change must show.'
   decoys:
-  - texts
+  - app
   accept:
-  - - Ids
-    - IDS
-    - id
-    - Id
-    - ID
-    - id numbers
-    - Id numbers
-    - numbers
-    - Numbers
-    - NUMBERS
-    - keys
-    - Keys
-    - KEYS
-    - identifiers
-    - Identifiers
-    - IDENTIFIERS
-    - references
-    - References
-    - REFERENCES
-    - links
-    - Links
-    - LINKS
+  - - Order
+    - ORDER
+    - sequence
+    - Sequence
+    - SEQUENCE
+    - ordering
+    - Ordering
+    - ORDERING
+    - arrangement
+    - Arrangement
+    - ARRANGEMENT
+    - sorting
+    - Sorting
+    - SORTING
+    - sort order
+    - Sort order
+    - succession
+    - Succession
+    - SUCCESSION
   replies:
-  - piece: texts
+  - piece: app
     gap: 1
-    note: Then each list would keep its own copy of the deleted text.
-  reference_answer: The text is kept in one place, and the lists only point to it.
+    note: 'Newest first, or most liked first: what does such a rule decide?'
+  reference_answer: With these four answers, "show the posts" can be built and checked.
   difficulty: 1
 - key: timeline-rules-recall-2
   concept: timeline-rules

@@ -445,7 +445,7 @@ But posts 82 and 81 are from 10:05 too. They are not older, so Nia never sees th
 
 In a bakery, everybody draws a number. "After number 83" is clear. "After the man with the hat" is not, if three men wear hats.
 
-The picture stops here: a number from the bakery never changes. In a list of the most liked posts, places change all the time.
+The picture stops here: a number from the bakery never changes. Among the most liked posts, places change all the time, so the app pages through a frozen copy.
 
 <!-- level: intermediate -->
 
