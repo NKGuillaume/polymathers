@@ -183,3 +183,13 @@
   definition: Saying what you decided, why, and what it means for the person in front of you.
   prereqs:
   - options-you-rejected
+- slug: owning-a-failure
+  name: Owning a failure
+  definition: Choosing a real failure that was partly yours, and saying it in one or two sentences, without a disguise.
+  prereqs:
+  - telling-responsibility
+- slug: change-after-a-mistake
+  name: What changed afterwards
+  definition: Something that you do differently since then, with proof that it held.
+  prereqs:
+  - owning-a-failure

@@ -347,3 +347,21 @@ explaining-a-decision:
   marks:
   - [2, 1]
   - [2, 2]
+owning-a-failure:
+  kind: bars
+  alt: 'Three bars for an answer of 90 seconds. What went wrong: 20 seconds. How Elif repaired it: 15 seconds. What changed, and the proof, highlighted: 55 seconds, longer than the other two together.'
+  caption: Elif's answer in 90 seconds. The failure gets 20 of them, and the change gets 55.
+  unit: ' seconds'
+  bars:
+  - {t: What went wrong, v: 20}
+  - {t: How I repaired it, v: 15}
+  - {t: What changed and the proof, v: 55, mark: true}
+change-after-a-mistake:
+  kind: flow
+  alt: 'Four steps from top to bottom, with Elif''s story. Failure: I deleted our only data. Cause: two folders had nearly the same name. Change: a copy each night, and a second person looks. Proof, highlighted: in March, it caught the next mistake.'
+  caption: From the failure to the proof. Without the last box, the change is only a promise.
+  steps:
+  - {t: Failure, n: I deleted our only data.}
+  - {t: Cause, n: Two folders had nearly the same name.}
+  - {t: Change, n: 'A copy each night, and a second person looks.'}
+  - {t: Proof, n: 'In March, it caught the next mistake.', mark: true}
