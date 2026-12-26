@@ -417,13 +417,13 @@ exercises:
 <!-- concept: fallback-answers -->
 <!-- level: beginner -->
 
-A train app shows the next trains and how full each one is. At 17:05, the part that knows how full the trains are breaks down.
+A train app shows the next trains and how full each one is. Then the part that knows how full they are breaks down.
 
-A badly built app now shows an error page, and nobody finds a train. A well-built one shows the trains and simply leaves out the little bar.
+A badly built app now shows an error page, and nobody finds a train. A well-built one shows the trains and leaves out the bar.
 
 **When a part fails, show less instead of nothing.** What is shown in its place is called a **fallback**.
 
-A restaurant does this every evening. The salmon has run out, so the waiter serves everything else.
+A restaurant does this every evening. The salmon has run out, so the waiter crosses it off and serves the rest.
 
 The picture stops here: a guest sees the crossed-out line. An app must say how old a saved value is, and a gap can lie. If delays are unknown and the app says "on time", people miss their trains.
 
