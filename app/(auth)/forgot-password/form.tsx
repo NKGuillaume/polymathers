@@ -20,7 +20,7 @@ export function ForgotPasswordForm() {
           <CheckIcon size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
           If you have an account, a link is on its way to your email.
         </p>
-        <p>Open it in this same browser. It works once.</p>
+        <p>Open the newest one in this same browser. It works once.</p>
         <p className="text-small text-text-2">Nothing there? Check your spam folder, or try again in a few minutes.</p>
         <p>
           <Link href="/sign-in" className="inline-flex min-h-11 items-center font-semibold underline">
