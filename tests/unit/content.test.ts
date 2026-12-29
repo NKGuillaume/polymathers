@@ -174,6 +174,9 @@ describe("loadContent", () => {
     ["a blank title", LESSON, "title: Sums", 'title: "  "', "title: must not be blank"],
     ["a blank question", LESSON, "prompt: Say what a sequence is.", 'prompt: "  "', "prompt: must not be blank"],
     ["a misspelled field, whose wrong pieces would vanish", LESSON, "decoys: [sum]", "decoy: [sum]", 'Unrecognized key: "decoy"'],
+    ["a character the database can't store in the name of a group", LESSON, "groups: { Sequence:", 'groups: { "Sequence\\0":', "a character that can't be saved"],
+    ["a blank piece", LESSON, "decoys: [sum]", 'decoys: ["  "]', "must not be blank"],
+    ["a section with no title", LESSON, "## Adding terms", "## ", "section heading must look like"],
     ["an answer so small that 0 would count as right", LESSON, "answer: 12", "answer: 0.000000000001", "too small"],
   ])("rejects %s", (_, file, before, after, problem) => {
     edit(file, (text) => {
@@ -186,6 +189,19 @@ describe("loadContent", () => {
   it("rejects a section with nothing in it", () => {
     edit(LESSON, (text) => `${text}\n## Nothing here {#nothing}\n<!-- locator: Ch 1 -->\n`);
     expect(problems()).toContain('section "nothing" is empty');
+    edit(LESSON, (text) => `${text}<!-- to do: write this -->\n`);
+    expect(problems()).toContain('section "nothing" is empty');
+  });
+
+  it("accepts a section that shows only its picture", () => {
+    const pictured = "math/worked-examples/01-halve-it.md";
+    edit(pictured, (text) => `${text}\n## Look {#look}\n<!-- locator: Ch 1 -->\n<!-- concept: halving -->\n<!-- short -->\n`);
+    expect(loadContent(tmp).lessons.find((lesson) => lesson.file === pictured)!.sections.at(-1)).toMatchObject({ key: "look", markdown: "", figures: [{}] });
+  });
+
+  it("rejects a lesson with only short sections, whose full version would crash", () => {
+    edit("math/series-basics/02-averages.md", (text) => text.replace(/<!-- concept: series -->[\s\S]*$/, "<!-- short -->\n\nShare the total out equally.\n"));
+    expect(problems()).toContain("every section is short");
   });
 
   it("checks a pathway source by slug, not filename", () => {

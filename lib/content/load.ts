@@ -30,7 +30,7 @@ export class ContentError extends Error {
 
 const UNSAVABLE = "has a character that can't be saved (an empty character or half of an emoji)";
 const canBeSaved = (value: unknown): boolean =>
-  typeof value === "string" ? value.isWellFormed() && !value.includes("\0") : value && typeof value === "object" ? Object.values(value).every(canBeSaved) : true;
+  typeof value === "string" ? value.isWellFormed() && !value.includes("\0") : value && typeof value === "object" ? Object.entries(value).flat().every(canBeSaved) : true;
 
 function loopIn(needs: Map<string, string[]>): string[] | null {
   const checked = new Set<string>();
@@ -51,11 +51,12 @@ function loopIn(needs: Map<string, string[]>): string[] | null {
   return null;
 }
 
-const HEADING = /^##\s+(.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
+const HEADING = /^##\s+(\S.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
 const LOCATOR = /<!--\s*locator:\s*(.+?)\s*-->/;
 const CONCEPT = /<!--\s*concept:\s*([a-z0-9-]+)\s*-->/;
 const SHORT = /<!--\s*short\s*-->/;
 const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m;
+const COMMENTS = /<!--[\s\S]*?-->/g;
 const NO_ALT_IMG = /!\[\s*\]\(/;
 export const TERM = /\]\(concept:([^)\s]*)\)/g;
 const PATHWAY_LINK = /\]\(\/pathways\/([^)\s]*)\)/g;
@@ -68,8 +69,8 @@ export function loadContent(root: string): ContentTree {
     fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [];
 
   function parse<S extends z.ZodType>(schema: S, data: unknown, file: string): z.output<S> | null {
-    if (!canBeSaved(data)) fail(file, UNSAVABLE);
     const r = schema.safeParse(data);
+    if (r.success && !canBeSaved(r.data)) fail(file, UNSAVABLE);
     if (r.success) return r.data;
     for (const i of r.error.issues) fail(file, `${i.path.join(".") || "(root)"}: ${i.message}`);
     return null;
@@ -179,7 +180,6 @@ export function loadContent(root: string): ContentTree {
         else if (levels[name] !== undefined) fail(file, `section "${cur.key}" has two "${name}" versions`, cur.line);
         else levels[name] = parts[i + 1].trim();
       }
-      if (!parts.length && !common.trim()) fail(file, `section "${cur.key}" is empty`, cur.line);
       const base = { key: cur.key, title: cur.title, locator: loc?.[1] ?? "" };
       if (!parts.length) sections.push({ ...base, markdown: common.trim(), ...(concept && { concept }), ...(SHORT.test(text) && { short: true as const }) });
       else {
@@ -258,7 +258,9 @@ export function loadContent(root: string): ContentTree {
     for (const s of doc.sections) {
       const f = s.concept && (s.levels || s.short) ? (figures.get(`${doc.pathway}/${s.concept}`) ?? [...figures].find(([key]) => key.endsWith(`/${s.concept}`))?.[1]) : undefined;
       if (f) { s.figures = f.figures; f.used = true; }
+      else if (!s.levels && !s.markdown.replace(COMMENTS, "").trim()) fail(file, `section "${s.key}" is empty`);
     }
+    if (doc.sections.length && doc.sections.every((s) => s.short)) fail(file, "every section is short, so the full lesson would be empty");
     tree.lessons.push(doc);
   }
   for (const f of figures.values()) if (!f.used) fail(f.file, "no lesson teaches this concept");

@@ -59,7 +59,7 @@ const exerciseBase = {
   reference_answer: filled,
   difficulty: z.number().int().min(1).max(5),
 };
-const words = z.array(z.string().min(1));
+const words = z.array(filled);
 const same = (x: string) => (x.trim() && Number.isFinite(Number(x)) ? String(Number(x)) : x.trim());
 const differ = (xs: string[]) => new Set(xs.map(same)).size === xs.length;
 const DOTS = /^\s*(\.|·)(\s|·|$)/m;
@@ -75,7 +75,7 @@ export const ExerciseSchema = z.preprocess(
       ...exerciseBase,
       format: z.literal("choice"),
       options: z
-        .array(z.object({ text: z.string().min(1), correct: z.boolean().default(false), note: z.string().optional() }))
+        .array(z.strictObject({ text: filled, correct: z.boolean().default(false), note: z.string().optional() }))
         .min(2)
         .max(6)
         .refine((o) => o.filter((x) => x.correct).length === 1, "exactly one option must be correct")
@@ -84,7 +84,7 @@ export const ExerciseSchema = z.preprocess(
     }),
     z.strictObject({ ...exerciseBase, format: z.literal("numeric"), answer: z.number().refine((n) => n === 0 || Math.abs(n) >= SMALLEST_ANSWER, `too small: 0 would count as right. Ask in a smaller unit, so the answer is at least ${SMALLEST_ANSWER}`), tolerance: z.number().min(0), unit: z.string().optional() }),
     z
-      .strictObject({ ...taskBase, format: z.literal("blanks"), text: z.string().min(1), decoys: words.default([]), typed: z.boolean().default(false), accept: z.array(words).default([]) })
+      .strictObject({ ...taskBase, format: z.literal("blanks"), text: filled, decoys: words.default([]), typed: z.boolean().default(false), accept: z.array(words).default([]) })
       .refine((e) => blanksIn(e.text).length > 0 && blanksIn(e.text).every((w) => w.trim()), "blanks needs at least one {{answer}}")
       .refine((e) => differ([...blanksIn(e.text), ...e.decoys]), "answers and decoys must differ (2 and 2.0 count as the same)")
       .refine((e) => indented(e, e.text), SPACES)
@@ -95,7 +95,7 @@ export const ExerciseSchema = z.preprocess(
       .refine((e) => e.replies.every((r) => !r.before && [...blanksIn(e.text), ...e.decoys].includes(r.piece) && (r.gap ?? 1) <= blanksIn(e.text).length), "a reply names a piece or gap that is not there")
       .refine((e) => !e.replies.some((r) => (r.gap ? blanksIn(e.text)[r.gap - 1] === r.piece : blanksIn(e.text).includes(r.piece))), "a reply to a right answer: give the gap where the piece is wrong"),
     z
-      .strictObject({ ...taskBase, format: z.literal("fix"), lines: words.min(2).max(8), wrong: z.number().int().min(0), fix: z.string().min(1), decoys: words.min(1) })
+      .strictObject({ ...taskBase, format: z.literal("fix"), lines: words.min(2).max(8), wrong: z.number().int().min(0), fix: filled, decoys: words.min(1) })
       .refine((e) => e.wrong < e.lines.length, "wrong must be the index of a line")
       .refine((e) => differ([e.fix, ...e.decoys]) && e.lines[e.wrong] !== e.fix, "the fix, the decoys and the wrong line must differ")
       .refine((e) => indented(e, ...e.lines, e.fix, ...e.decoys), SPACES)
