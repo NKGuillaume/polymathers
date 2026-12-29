@@ -534,4 +534,4 @@ In a round: "`run` is never set back when it rains. I add that. Now S, S, R, S g
 
 - [Debugging](https://en.wikipedia.org/wiki/Debugging), on Wikipedia: making a failure happen again, and halving the place to search.
 - [Regression testing](https://en.wikipedia.org/wiki/Regression_testing), on Wikipedia: why you run old tests again after a repair.
-- The lesson "When things break" in [The Pragmatic Programmer](/pathways/pragmatic-programmer) is about looking for faults with a computer. "The theory and your bugs" in [Human Problem Solving](/pathways/human-problem-solving) looks at a bug as a search.
+- The lesson "When things break" in [The Pragmatic Programmer](/pathways/pragmatic-programmer) is about looking for faults with a computer.
