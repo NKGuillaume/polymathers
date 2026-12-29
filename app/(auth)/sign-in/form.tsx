@@ -35,11 +35,14 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
           </label>
           <input id="identifier" name="identifier" autoComplete="username" autoCapitalize="none" spellCheck={false} required className={INPUT} />
         </div>
-        <div className="grid gap-2">
+        <div className="grid grid-cols-[1fr_auto] gap-2">
           <label htmlFor="password" className="text-small font-bold">
             Password
           </label>
-          <input id="password" name="password" type="password" autoComplete="current-password" required className={INPUT} />
+          <input id="password" name="password" type="password" autoComplete="current-password" required className={`${INPUT} col-span-2`} />
+          <Link href="/forgot-password" className="col-start-2 row-start-1 -my-3 inline-flex min-h-11 items-center text-small font-semibold underline">
+            Forgot your password?
+          </Link>
         </div>
         <Turnstile ref={human} onToken={setToken} />
         {error && (

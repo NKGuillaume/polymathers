@@ -12,6 +12,7 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
   if (error || !data.user) return bad();
+  if ("redirectType" in data && data.redirectType === "recovery") return withCookies(NextResponse.redirect(`${origin}/new-password`));
 
   const { data: p } = await adminClient().schema("learn").from("profiles").select("username").eq("user_id", data.user.id).maybeSingle();
   const to = p?.username ? (safeNext(searchParams.get("next"), origin) ?? `${origin}/pathways`) : `${origin}/welcome`;

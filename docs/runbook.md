@@ -56,11 +56,14 @@ It reads the online keys from `.env.local`. Only sources with an open licence ar
 - Keep "Confirm email" ON and "Secure email change" ON.
 - Add the preview and production URLs plus `/auth/callback` to the redirect URLs.
 - Google sign-in, if the owner wants it: add the same callback.
-- Custom SMTP before real users arrive.
+- Custom SMTP before real users arrive. Sign-up confirmations and password resets both need it: Supabase's own mailer is for testing and sends only a few messages an hour.
+- Password reset needs no address of its own. Its email comes back through `/auth/callback`, like a sign-up confirmation.
+- A learner has one account for every app in this project, so a reset here also changes their password in Awaken and study-scheduler.
 
 ## Owner hand check, after a release
 
 - [ ] Sign up and sign in, in a browser and on a phone
+- [ ] Reset a password from "Forgot your password?" and open the link in the same browser
 - [ ] Sign out from the You page
 - [ ] One lesson reads well, light and dark
 - [ ] One lesson and its checkpoint can be finished
