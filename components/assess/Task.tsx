@@ -16,7 +16,7 @@ export type Retry = { wrong: number[]; note: React.ReactNode; bank: boolean; sen
 type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; wrong?: number[]; retry?: Retry | null; onAnswer: (answer: string) => void };
 
 const TOKEN = "inline-flex min-h-11 max-w-full wrap-anywhere items-center rounded-ui border-[1.5px] px-3 py-2 text-left text-ui font-semibold";
-const LOOSE = `${TOKEN} touch-none cursor-grab border-field bg-surface select-none hover:bg-surface-2 active:cursor-grabbing`;
+const LOOSE = `${TOKEN} cursor-grab any-pointer-coarse:pl-1 border-field bg-surface select-none hover:bg-surface-2 active:cursor-grabbing`;
 const MONO = "font-[ui-monospace,Consolas,monospace]";
 const CODE = `${MONO} whitespace-pre-wrap wrap-anywhere`;
 const Had = ({ children }: { children: React.ReactNode }) => (
@@ -35,6 +35,20 @@ const Text = ({ code, children }: { code: boolean; children: React.ReactNode }) 
         </span>
       ))
     : children;
+
+const Grip = ({ className = "grid" }: { className?: string }) => (
+  <span data-grip aria-hidden="true" className={`${className} min-h-11 w-7 shrink-0 cursor-grab touch-none place-items-center self-stretch text-text-2`}>
+    <DotsSixVerticalIcon size={20} />
+  </span>
+);
+const Piece = ({ children }: { children: React.ReactNode }) => (
+  <>
+    <Grip className="-my-2 hidden any-pointer-coarse:grid" />
+    <span className="min-w-0">{children}</span>
+  </>
+);
+
+export const startsDrag = (pointerType: string, isOnGrip: boolean) => pointerType === "mouse" || isOnGrip;
 
 type Bit = { gap: number } | { text: React.ReactNode };
 export function rowsOf(parts: { lines: React.ReactNode[] }[]): Bit[][] {
@@ -66,6 +80,7 @@ function useDrag(onDrop: (key: string, target: string) => void, locked: boolean)
   const source = (key: string) => ({
     onPointerDown: (e: React.PointerEvent) => {
       if (locked || e.button !== 0) return;
+      if (!startsDrag(e.pointerType, !!(e.target as Element).closest("[data-grip]"))) return;
       const from = { x: e.clientX, y: e.clientY };
       moved.current = false;
       const move = (m: PointerEvent) => {
@@ -296,7 +311,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
                 }}
                 className={`${LOOSE} ${view.code ? CODE : ""} ${used ? "opacity-35" : ""}`}
               >
-                {t.label}
+                <Piece>{t.label}</Piece>
               </button>
             );
           })}
@@ -370,7 +385,7 @@ function Fix({ view, solution, skipped, onAnswer }: Props) {
               onClick={() => put([line, t.key])}
               className={`${LOOSE} ${view.code ? CODE : ""} ${fix === t.key ? "border-accent-edge bg-accent-soft" : ""}`}
             >
-              {t.label}
+              <Piece>{t.label}</Piece>
             </button>
           ),
         )}
@@ -427,16 +442,10 @@ function Order({ view, solution, skipped, onAnswer }: Props) {
     return {
       ...rest,
       onPointerDown: (e: React.PointerEvent) => {
-        const el = e.target as Element;
-        if (e.pointerType === "mouse" ? !el.closest("[data-move]") : el.closest("[data-grip]")) onPointerDown(e);
+        if (!(e.target as Element).closest("[data-move]")) onPointerDown(e);
       },
     };
   };
-  const grip = (
-    <span data-grip aria-hidden="true" className="grid min-h-11 w-7 shrink-0 cursor-grab touch-none place-items-center self-stretch text-text-2">
-      <DotsSixVerticalIcon size={20} />
-    </span>
-  );
   const words = `block min-w-0 flex-1 py-2 text-left wrap-anywhere ${view.code ? "text-label md:text-ui" : "text-ui"}`;
   const arrow = "grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2 aria-disabled:opacity-35";
   const PANEL = "mt-2 grid gap-1 rounded-ui bg-surface-2 p-1.5";
@@ -499,7 +508,7 @@ function Order({ view, solution, skipped, onAnswer }: Props) {
         <ol aria-labelledby={`${id}-in`} className="grid gap-1">
           {placed.map((k, i) => (
             <li key={k} data-drop={k} {...row(k)} className="flex min-h-11 items-center rounded-ui border-[1.5px] border-transparent bg-surface select-none hover:border-field">
-              {grip}
+              <Grip />
               {spare ? (
                 <button type="button" data-take={k} onClick={() => take(k)} className={`${words} min-h-11 rounded-ui`}>
                   <span className="sr-only">Take out: </span>
@@ -538,7 +547,7 @@ function Order({ view, solution, skipped, onAnswer }: Props) {
           <ul aria-labelledby={`${id}-out`} className="mt-2 grid gap-1">
             {loose.map((t) => (
               <li key={t.key} {...row(t.key)} className={`flex min-h-11 items-center rounded-ui border-[1.5px] border-field bg-surface select-none hover:bg-surface-2 ${full ? "border-line text-text-2" : ""}`}>
-                {grip}
+                <Grip />
                 <button type="button" data-add={t.key} aria-disabled={full} onClick={() => add(t.key)} className={`${words} min-h-11 rounded-ui`}>
                   <span className="sr-only">Add: </span>
                   <Text code={view.code}>{t.label}</Text>
@@ -563,7 +572,7 @@ function Sort({ view, solution, skipped, onAnswer }: Props) {
   const { source, dragging } = useDrag((key, target) => place(key, target === "bank" ? null : Number(target)), !!solution);
   const item = (t: Tok, onClick: () => void) => (
     <button key={t.key} type="button" {...source(t.key)} aria-pressed={picked === t.key} onClick={onClick} className={`${LOOSE} ${view.code ? CODE : ""} ${picked === t.key ? "border-accent-edge bg-accent-soft" : ""}`}>
-      {t.label}
+      <Piece>{t.label}</Piece>
     </button>
   );
   const loose = view.bank.filter((_, i) => slots[i] === null);

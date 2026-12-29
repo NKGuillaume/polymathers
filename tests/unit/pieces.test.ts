@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { arrange, rowsOf } from "@/components/assess/Task";
+import { arrange, rowsOf, startsDrag } from "@/components/assess/Task";
 
 it("cuts code with gaps into its lines", () => {
   const parts = (...texts: string[]) => texts.map((t) => ({ lines: t.split("\n") }));
@@ -17,4 +17,9 @@ it("adds, moves and takes out pieces, and never holds more than asked", () => {
   expect(arrange(["a", "b", "c"], "a", "end", 3)).toEqual(["b", "c", "a"]);
   expect(arrange(["a", "b"], "a", "a", 2)).toEqual(["a", "b"]);
   expect(arrange(["a", "b"], "a", "out", 2)).toEqual(["b"]);
+});
+it("drags from anywhere with a mouse, but only from the grip with a finger, so a swipe can scroll", () => {
+  expect(startsDrag("mouse", false)).toBe(true);
+  expect(startsDrag("touch", false)).toBe(false);
+  expect(startsDrag("touch", true)).toBe(true);
 });
