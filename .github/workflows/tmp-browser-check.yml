@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [main]
+        ref: [claude/fix-tab-names, claude/fix-silent-progress, claude/fix-result-headline, claude/fix-question-count, claude/fix-swipe-on-pieces, claude/fix-loading-screens]
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
