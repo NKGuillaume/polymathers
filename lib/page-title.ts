@@ -8,7 +8,7 @@ export const tabTitle = (name: string, screen?: string) => `${screen ? `${name},
 
 async function publishedLessonTitle(slug: string): Promise<string | null> {
   const learn = (await serverClient()).schema("learn");
-  const { data, error } = await learn.from("lessons").select("title").eq("slug", slug).eq("status", "published").maybeSingle();
+  const { data, error } = await learn.from("lessons").select("title, pathways!inner(id)").eq("slug", slug).eq("status", "published").maybeSingle();
   if (error) console.error("lesson tab title:", error.message);
   return data?.title ?? null;
 }
