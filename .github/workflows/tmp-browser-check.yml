@@ -7,25 +7,34 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        ref: [claude/tmp-all-together]
-        part: ["password-reset swipe unsaved private concept-graph lesson.spec", "--grep-invert \"attack|shots\" --shard=2/2"]
+        include:
+          - { ref: claude/fix-tab-names, part: private-title }
+          - { ref: claude/fix-swipe-on-pieces, part: swipe }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
-      - if: ${{ matrix.ref == 'main' }}
-        run: git fetch -q --depth=1 origin claude/tmp-all-together && git checkout FETCH_HEAD -- e2e/zz-attack.spec.ts
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: npx supabase start || (npx supabase stop --no-backup; sleep 20; npx supabase start)
-      - run: npm run test:db
       - run: npm run publish:content -- --target local --content tests/fixtures/content --allow-draft
-      - if: ${{ !cancelled() }}
-        run: node .claude/skills/verify/local.mjs "npm run test:int"
-      - if: ${{ !cancelled() }}
-        run: npm run e2e -- --trace off --reporter=list ${{ matrix.part }}
+      - if: ${{ matrix.part == 'swipe' }}
+        run: |
+          python3 - <<'PY'
+          p='e2e/swipe.spec.ts';s=open(p).read()
+          a='      await page.getByRole("button", { name: "order", exact: true }).locator("span").last().tap();\n'
+          assert a in s
+          s=s.replace(a,'''      await page.evaluate(() => { for (const kind of ["pointerdown", "pointerup", "pointercancel", "touchstart", "touchend", "click", "scroll"]) document.addEventListener(kind, (e) => console.log("SEEN", kind, (e.target as HTMLElement).tagName, ((e.target as HTMLElement).textContent ?? "").slice(0, 30), (e as MouseEvent).clientX, (e as MouseEvent).clientY, scrollY), true); });
+                page.on("console", (m) => console.log(m.text()));
+                const names = async () => console.log("BUTTONS", JSON.stringify(await page.getByRole("button").evaluateAll((all) => all.map((b) => `${b.getAttribute("aria-label") ?? b.textContent} @${Math.round(b.getBoundingClientRect().top)}`))));
+                await names();
+          '''+a+'''      await page.waitForTimeout(500); await names();
+          ''')
+          open(p,'w').write(s)
+          PY
+      - run: npm run e2e -- --trace off --reporter=list ${{ matrix.part }}
