@@ -1,7 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { signInPath } from "@/lib/auth/sign-in-path";
 
 export const APP_ROUTES = /^\/(today|pathways|lesson|review|practice|assessments|concepts|library|you|welcome)(\/|$)/;
+const SERVER_ACTION_HEADER = "next-action";
 
 export async function proxy(req: NextRequest) {
   let res = NextResponse.next({ request: req });
@@ -17,8 +19,10 @@ export async function proxy(req: NextRequest) {
     },
   });
   const { data } = await supabase.auth.getUser();
-  if (!data.user && APP_ROUTES.test(req.nextUrl.pathname)) {
-    const redirect = NextResponse.redirect(new URL("/sign-in", req.url));
+  const { pathname, search } = req.nextUrl;
+  const isServerAction = req.method === "POST" && req.headers.has(SERVER_ACTION_HEADER);
+  if (!data.user && APP_ROUTES.test(pathname) && !isServerAction) {
+    const redirect = NextResponse.redirect(new URL(signInPath(pathname + search), req.url));
     res.cookies.getAll().forEach((c) => redirect.cookies.set(c));
     res.headers.forEach((v, k) => {
       if (/^(cache-control|expires|pragma)$/i.test(k)) redirect.headers.set(k, v);
