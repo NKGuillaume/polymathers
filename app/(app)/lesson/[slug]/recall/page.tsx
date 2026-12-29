@@ -12,10 +12,13 @@ import { resultRows } from "@/lib/assess/result";
 import { lastFinished, openAssessment, prereqMap, turn } from "@/lib/assess/session";
 import { canTestOut } from "@/lib/assess/test-out";
 import { visibleLesson } from "@/lib/lesson";
+import { lessonTabTitle } from "@/lib/page-title";
 import { practiceCard } from "@/lib/practice-card";
 import { serverClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Lesson recall · Polymathers" };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  return { title: await lessonTabTitle((await params).slug, "checkpoint") };
+}
 
 export default async function RecallPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ "test-out"?: string }> }) {
   const { slug } = await params;
