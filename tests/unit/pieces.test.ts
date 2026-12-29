@@ -18,8 +18,9 @@ it("adds, moves and takes out pieces, and never holds more than asked", () => {
   expect(arrange(["a", "b"], "a", "a", 2)).toEqual(["a", "b"]);
   expect(arrange(["a", "b"], "a", "out", 2)).toEqual(["b"]);
 });
-it("drags from anywhere with a mouse, but only from the grip with a finger, so a swipe can scroll", () => {
+it("drags from anywhere with a mouse or a pen, but only from the grip with a finger, so a swipe can scroll", () => {
   expect(startsDrag("mouse", false)).toBe(true);
+  expect(startsDrag("pen", false)).toBe(true);
   expect(startsDrag("touch", false)).toBe(false);
   expect(startsDrag("touch", true)).toBe(true);
 });

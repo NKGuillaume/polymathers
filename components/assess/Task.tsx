@@ -48,7 +48,7 @@ const Piece = ({ children }: { children: React.ReactNode }) => (
   </>
 );
 
-export const startsDrag = (pointerType: string, isOnGrip: boolean) => pointerType === "mouse" || isOnGrip;
+export const startsDrag = (pointerType: string, isOnGrip: boolean) => pointerType !== "touch" || isOnGrip;
 
 type Bit = { gap: number } | { text: React.ReactNode };
 export function rowsOf(parts: { lines: React.ReactNode[] }[]): Bit[][] {
@@ -80,9 +80,9 @@ function useDrag(onDrop: (key: string, target: string) => void, locked: boolean)
   const source = (key: string) => ({
     onPointerDown: (e: React.PointerEvent) => {
       if (locked || e.button !== 0) return;
+      moved.current = false;
       if (!startsDrag(e.pointerType, !!(e.target as Element).closest("[data-grip]"))) return;
       const from = { x: e.clientX, y: e.clientY };
-      moved.current = false;
       const move = (m: PointerEvent) => {
         const x = m.clientX - from.x;
         const y = m.clientY - from.y;

@@ -15,6 +15,7 @@ const enrol = async (uid: string) => {
 
 const SWIPE_PX = 90;
 const SWIPE_STEPS = 10;
+const SETTLE_CHECK_MS = 100;
 async function swipe(page: Page, from: { x: number; y: number }, to: { x: number; y: number }, beforeLifting = async () => {}) {
   const finger = await page.context().newCDPSession(page);
   const send = (type: "touchStart" | "touchMove" | "touchEnd", at?: { x: number; y: number }) => finger.send("Input.dispatchTouchEvent", { type, touchPoints: at ? [at] : [] });
@@ -49,6 +50,10 @@ test.describe("with a finger", () => {
         return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
       };
       const scrolled = () => page.evaluate(() => scrollY);
+      const settled = async () => {
+        let before = -1;
+        await expect.poll(async () => { const now = await scrolled(); const isStill = now === before; before = now; return isStill; }, { intervals: [SETTLE_CHECK_MS] }).toBe(true);
+      };
       const centrePiece = () => piece.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 
       await centrePiece();
@@ -58,10 +63,13 @@ test.describe("with a finger", () => {
       await expect.poll(scrolled).not.toBe(start);
       await expect(page.getByRole("button", { name: "Gap 1: empty" })).toHaveCount(1);
 
+      await settled();
       await centrePiece();
       const beforeDrag = await scrolled();
       await swipe(page, await middle(grip), await middle(page.getByRole("button", { name: /^Gap 1/ })), async () => expect(await scrolled()).toBe(beforeDrag));
       await expect(page.getByRole("button", { name: "Gap 1: list" })).toBeVisible();
+      await page.getByRole("button", { name: "order", exact: true }).locator("span").last().tap();
+      await expect(page.getByRole("button", { name: "Gap 2: order" })).toBeVisible();
     } finally {
       await cleanupLearner(dee);
     }
