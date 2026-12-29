@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { markSection } from "@/app/(app)/lesson/[slug]/actions";
 import { answerTask, startRecall } from "@/app/(app)/assess-actions";
@@ -13,6 +14,9 @@ import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
 import { PASS } from "@/lib/assess/engine";
 import { answered, begin, type Flow } from "@/lib/lesson-flow";
 import { ideaProgress } from "@/lib/lesson-progress";
+import { tryTwice } from "@/lib/retry";
+
+const SAVE_RETRY_DELAY_MS = 1500;
 
 export type Screen =
   | { kind: "card"; section: string; title: string; body?: React.ReactNode; figure?: React.ReactNode; opensIdea: boolean; setLarge: boolean }
@@ -41,9 +45,24 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
       body.current?.focus({ preventScroll: true });
     }
   }, [at]);
+  const [unsavedSection, setUnsavedSection] = useState<string | null>(null);
+  const newestSave = useRef(0);
+  const savePlace = useCallback((reached: string) => {
+    const thisSave = ++newestSave.current;
+    const report = (unsaved: string | null) => {
+      if (thisSave === newestSave.current) setUnsavedSection(unsaved);
+    };
+    tryTwice(() => markSection(slug, reached), SAVE_RETRY_DELAY_MS).then(
+      () => report(null),
+      (e) => {
+        console.error("progress not saved:", e);
+        report(reached);
+      },
+    );
+  }, [slug]);
   useEffect(() => {
-    if (section) markSection(slug, section).catch((e) => console.error("progress not saved:", e));
-  }, [slug, section]);
+    if (section) savePlace(section);
+  }, [savePlace, section]);
 
   const move = (by: 1 | -1) =>
     setPlace((p) => {
@@ -87,7 +106,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
             <h1 className="truncate text-title">{title}</h1>
             <p className="shrink-0 text-small text-text-2 tabular-nums">{screen ? `Idea ${here + 1} of ${sections.length}` : "Recap"}</p>
           </div>
-          <Link href={backHref} aria-label="Leave the lesson. Your place is saved." className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
+          <Link href={backHref} aria-label={unsavedSection ? "Leave the lesson. Your place isn't saved." : "Leave the lesson. Your place is saved."} className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
             <XIcon size={20} aria-hidden="true" />
           </Link>
         </div>
@@ -98,6 +117,15 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
             </span>
           ))}
         </div>
+        {unsavedSection && (
+          <div role="alert" className="mt-2 flex items-center gap-2 text-small">
+            <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
+            <p className="min-w-0 flex-1">Your place in this lesson wasn&apos;t saved.</p>
+            <button type="button" onClick={() => savePlace(unsavedSection)} className="min-h-11 shrink-0 rounded-ui px-2 font-semibold underline">
+              Save again
+            </button>
+          </div>
+        )}
       </header>
 
       <div ref={body} tabIndex={-1} data-screen={movedBy} className="flex flex-1 flex-col outline-none">
