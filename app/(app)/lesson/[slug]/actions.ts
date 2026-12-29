@@ -17,13 +17,15 @@ export async function markOpened(lessonSlug: string): Promise<void> {
   if (error) throw new Error(`markOpened: ${error.message}`);
 }
 
-export async function markSection(lessonSlug: string, key: string): Promise<void> {
+export type SaveResult = "saved" | "signed_out";
+
+export async function markSection(lessonSlug: string, key: string): Promise<SaveResult> {
   if (typeof lessonSlug !== "string" || typeof key !== "string" || lessonSlug.length > 200 || key.length > 200) throw new Error("markSection: bad input");
   const supabase = await serverClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("markSection: signed out");
+  if (!user) return "signed_out";
   const learn = supabase.schema("learn");
   const { data: profile, error: perr } = await learn.from("profiles").select("user_id").eq("user_id", user.id).maybeSingle();
   if (perr) throw new Error(`markSection: profile lookup failed: ${perr.message}`);
@@ -45,14 +47,15 @@ export async function markSection(lessonSlug: string, key: string): Promise<void
         .upsert({ ...ids, section_reached: key, opened_at: new Date().toISOString() }, { onConflict: "user_id,lesson_id", ignoreDuplicates: true })
         .select("user_id");
       if (error) throw new Error(`markSection: ${error.message}`);
-      if (data.length) return;
+      if (data.length) return "saved";
       continue;
     }
     const old: string | null = row.section_reached;
-    if (old !== null && keys.indexOf(old) >= idx) return;
+    if (old !== null && keys.indexOf(old) >= idx) return "saved";
     const update = progress.update({ section_reached: key, opened_at: new Date().toISOString() }).match(ids);
     const { data, error } = await (old === null ? update.is("section_reached", null) : update.eq("section_reached", old)).select("user_id");
     if (error) throw new Error(`markSection: ${error.message}`);
-    if (data.length) return;
+    if (data.length) return "saved";
   }
+  throw new Error("markSection: progress kept changing");
 }

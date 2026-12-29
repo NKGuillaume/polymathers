@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
@@ -12,6 +13,7 @@ import { IdeaMap, type Near } from "@/components/lesson/IdeaMap";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
 import { PASS } from "@/lib/assess/engine";
+import { signInPath } from "@/lib/auth/sign-in-path";
 import { answered, begin, type Flow } from "@/lib/lesson-flow";
 import { ideaProgress } from "@/lib/lesson-progress";
 import { tryTwice } from "@/lib/retry";
@@ -45,18 +47,19 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
       body.current?.focus({ preventScroll: true });
     }
   }, [at]);
-  const [unsavedSection, setUnsavedSection] = useState<string | null>(null);
+  const page = usePathname();
+  const [unsaved, setUnsaved] = useState<{ section: string; isSignedOut: boolean } | null>(null);
   const newestSave = useRef(0);
   const savePlace = useCallback((reached: string) => {
     const thisSave = ++newestSave.current;
-    const report = (unsaved: string | null) => {
-      if (thisSave === newestSave.current) setUnsavedSection(unsaved);
+    const report = (isSaved: boolean, isSignedOut = false) => {
+      if (thisSave === newestSave.current) setUnsaved(isSaved ? null : { section: reached, isSignedOut });
     };
     tryTwice(() => markSection(slug, reached), SAVE_RETRY_DELAY_MS).then(
-      () => report(null),
+      (result) => report(result === "saved", result === "signed_out"),
       (e) => {
         console.error("progress not saved:", e);
-        report(reached);
+        report(false);
       },
     );
   }, [slug]);
@@ -106,7 +109,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
             <h1 className="truncate text-title">{title}</h1>
             <p className="shrink-0 text-small text-text-2 tabular-nums">{screen ? `Idea ${here + 1} of ${sections.length}` : "Recap"}</p>
           </div>
-          <Link href={backHref} aria-label={unsavedSection ? "Leave the lesson. Your place isn't saved." : "Leave the lesson. Your place is saved."} className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
+          <Link href={backHref} aria-label={unsaved ? "Leave the lesson. Your place isn't saved." : "Leave the lesson. Your place is saved."} className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
             <XIcon size={20} aria-hidden="true" />
           </Link>
         </div>
@@ -117,13 +120,19 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
             </span>
           ))}
         </div>
-        {unsavedSection && (
+        {unsaved && (
           <div role="alert" className="mt-2 flex items-center gap-2 text-small">
             <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
-            <p className="min-w-0 flex-1">Your place in this lesson wasn&apos;t saved.</p>
-            <button type="button" onClick={() => savePlace(unsavedSection)} className="min-h-11 shrink-0 rounded-ui px-2 font-semibold underline">
-              Save again
-            </button>
+            <p className="min-w-0 flex-1">{unsaved.isSignedOut ? "You're signed out, so your place wasn't saved." : "Your place in this lesson wasn't saved."}</p>
+            {unsaved.isSignedOut ? (
+              <Link href={signInPath(page)} className="inline-flex min-h-11 shrink-0 items-center rounded-ui px-2 font-semibold underline">
+                Sign in
+              </Link>
+            ) : (
+              <button type="button" onClick={() => savePlace(unsaved.section)} className="min-h-11 shrink-0 rounded-ui px-2 font-semibold underline">
+                Save again
+              </button>
+            )}
           </div>
         )}
       </header>
