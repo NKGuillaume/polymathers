@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
@@ -15,7 +15,7 @@ import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
 import { PASS } from "@/lib/assess/engine";
 import { signInPath } from "@/lib/auth/sign-in-path";
 import { answered, begin, type Flow } from "@/lib/lesson-flow";
-import { ideaProgress } from "@/lib/lesson-progress";
+import { furthestSection, ideaProgress } from "@/lib/lesson-progress";
 import { tryTwice } from "@/lib/retry";
 
 const SAVE_RETRY_DELAY_MS = 1500;
@@ -39,6 +39,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
   const stop = stops[at];
   const screen = stop && screens[stop.screen];
   const section = screen?.section;
+  const sections = useMemo(() => [...new Set(screens.map((s) => s.section))], [screens]);
 
   useEffect(() => {
     if (first.current) first.current = false;
@@ -48,12 +49,15 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
     }
   }, [at]);
   const page = usePathname();
-  const [unsaved, setUnsaved] = useState<{ section: string; isSignedOut: boolean } | null>(null);
+  const [unsaved, setUnsaved] = useState<{ isSignedOut: boolean } | null>(null);
+  const furthest = useRef<string | null>(null);
   const newestSave = useRef(0);
-  const savePlace = useCallback((reached: string) => {
+  const savePlace = useCallback(() => {
+    const reached = furthest.current;
+    if (reached === null) return;
     const thisSave = ++newestSave.current;
     const report = (isSaved: boolean, isSignedOut = false) => {
-      if (thisSave === newestSave.current) setUnsaved(isSaved ? null : { section: reached, isSignedOut });
+      if (thisSave === newestSave.current) setUnsaved(isSaved ? null : { isSignedOut });
     };
     tryTwice(() => markSection(slug, reached), SAVE_RETRY_DELAY_MS).then(
       (result) => report(result === "saved", result === "signed_out"),
@@ -64,8 +68,10 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
     );
   }, [slug]);
   useEffect(() => {
-    if (section) savePlace(section);
-  }, [savePlace, section]);
+    if (!section) return;
+    furthest.current = furthestSection(sections, section, furthest.current);
+    savePlace();
+  }, [savePlace, section, sections]);
 
   const move = (by: 1 | -1) =>
     setPlace((p) => {
@@ -98,7 +104,6 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
   };
 
   const doneInEarlierVisit = new Set(stops.slice(0, stopReachedEarlier).map((s) => screens[s.screen].section));
-  const sections = [...new Set(screens.map((s) => s.section))];
   const here = section ? sections.indexOf(section) : -1;
 
   return (
@@ -129,7 +134,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
                 Sign in
               </Link>
             ) : (
-              <button type="button" onClick={() => savePlace(unsaved.section)} className="min-h-11 shrink-0 rounded-ui px-2 font-semibold underline">
+              <button type="button" onClick={savePlace} className="min-h-11 shrink-0 rounded-ui px-2 font-semibold underline">
                 Save again
               </button>
             )}

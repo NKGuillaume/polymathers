@@ -1,5 +1,6 @@
 "use server";
 
+import { isBriefFailure } from "@/lib/auth/brief-failure";
 import { visibleLesson } from "@/lib/lesson";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
@@ -24,7 +25,9 @@ export async function markSection(lessonSlug: string, key: string): Promise<Save
   const supabase = await serverClient();
   const {
     data: { user },
+    error: uerr,
   } = await supabase.auth.getUser();
+  if (isBriefFailure(uerr)) throw new Error(`markSection: sign-in check failed: ${uerr!.message}`);
   if (!user) return "signed_out";
   const learn = supabase.schema("learn");
   const { data: profile, error: perr } = await learn.from("profiles").select("user_id").eq("user_id", user.id).maybeSingle();
