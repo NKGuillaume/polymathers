@@ -1,6 +1,6 @@
 import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { loadContent, type ContentTree } from "@/lib/content/load";
 import { conceptData } from "@/lib/concepts";
 import { publish } from "@/lib/content/publish";
@@ -145,6 +145,65 @@ describe("publish", () => {
     await publish(tree, db);
     const { data } = await learn.from("exercises").select("slug").like("slug", `${lesson.slug}--a-question-with%`).throwOnError();
     expect(data).toEqual([]);
+  });
+
+  it("keeps every link between lessons and ideas when the connection drops, wherever that happens", async () => {
+    const tree = fixtures();
+    await publish(tree, db);
+    const links = async () => {
+      const lessons = (await learn.from("lessons").select("id").in("slug", tree.lessons.map((lesson) => lesson.slug)).throwOnError()).data!.map((lesson) => lesson.id);
+      const concepts = (await learn.from("concepts").select("id").in("slug", tree.concepts.map((concept) => concept.slug)).throwOnError()).data!.map((concept) => concept.id);
+      return { taught: await count("lesson_concepts", "lesson_id", lessons), needed: await count("concept_prereqs", "concept_id", concepts) };
+    };
+    const whole = await links();
+    expect(whole).toEqual({ taught: tree.lessons.flatMap((lesson) => lesson.concepts).length, needed: tree.concepts.flatMap((concept) => concept.prereqs).length });
+
+    const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+    const publishCutAt = async (lostWrite: number) => {
+      let writes = 0;
+      const dropping: typeof fetch = async (url, init) => {
+        const isWrite = !["GET", "HEAD"].includes(init?.method ?? "GET");
+        if (isWrite && ++writes === lostWrite) return new Response('{"message":"connection lost"}', { status: 400 });
+        return fetch(url, init);
+      };
+      const flaky = createClient(SUPABASE_URL!, SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false }, global: { fetch: dropping } });
+      return publish(tree, flaky).then(() => "finished", (error: Error) => error.message);
+    };
+    let lostWrite = 1;
+    while ((await publishCutAt(lostWrite)) !== "finished") {
+      expect({ lostWrite, ...(await links()) }).toEqual({ lostWrite, ...whole });
+      lostWrite++;
+    }
+    expect(lostWrite).toBeGreaterThan(1);
+  });
+
+  it("drops a link that the content no longer has", async () => {
+    await publish(fixtures(), db);
+    const next = fixtures();
+    const series = next.concepts.find((concept) => concept.slug === "series")!;
+    const [lesson] = next.lessons;
+    series.prereqs = [];
+    lesson.concepts = ["series"];
+    await publish(next, db);
+    const { data: needs } = await learn.from("concept_prereqs").select("concepts!concept_id!inner(slug)").eq("concepts.slug", "series").throwOnError();
+    const { data: teaches } = await learn.from("lesson_concepts").select("lessons!inner(slug), concepts!inner(slug)").eq("lessons.slug", lesson.slug).throwOnError();
+    expect(needs).toEqual([]);
+    expect(teaches).toEqual([{ lessons: { slug: lesson.slug }, concepts: { slug: "series" } }]);
+  });
+
+  it("refuses to delete a question that somebody answered in practice", async () => {
+    const tree = fixtures();
+    await publish(tree, db);
+    const { data: learner, error } = await db.auth.admin.createUser({ email: `practised-${Date.now()}@example.test`, email_confirm: true });
+    if (error) throw error;
+    users.push(learner.user.id);
+    const slug = `${tree.lessons[0].slug}--c1`;
+    const question = (await learn.from("exercises").select("id").eq("slug", slug).single().throwOnError()).data!;
+    await learn.from("practice_answers").insert({ user_id: learner.user.id, exercise_id: question.id, score: 1, helped: false }).throwOnError();
+    const next = fixtures();
+    next.lessons[0].exercises = next.lessons[0].exercises.filter((exercise) => exercise.key !== "c1");
+    await expect(publish(next, db)).rejects.toThrow(`orphan_slug: ${slug}`);
+    expect(await count("practice_answers", "exercise_id", [question.id])).toBe(1);
   });
 
   it("throws empty_content for a tree with no lessons", async () => {
