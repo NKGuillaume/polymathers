@@ -15,11 +15,12 @@ const enrol = async (uid: string) => {
 
 const SWIPE_PX = 90;
 const SWIPE_STEPS = 10;
-async function swipe(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
+async function swipe(page: Page, from: { x: number; y: number }, to: { x: number; y: number }, beforeLifting = async () => {}) {
   const finger = await page.context().newCDPSession(page);
   const send = (type: "touchStart" | "touchMove" | "touchEnd", at?: { x: number; y: number }) => finger.send("Input.dispatchTouchEvent", { type, touchPoints: at ? [at] : [] });
   await send("touchStart", from);
   for (let step = 1; step <= SWIPE_STEPS; step++) await send("touchMove", { x: from.x + ((to.x - from.x) * step) / SWIPE_STEPS, y: from.y + ((to.y - from.y) * step) / SWIPE_STEPS });
+  await beforeLifting();
   await send("touchEnd");
   await finger.detach();
 }
@@ -59,9 +60,8 @@ test.describe("with a finger", () => {
 
       await centrePiece();
       const beforeDrag = await scrolled();
-      await swipe(page, await middle(grip), await middle(page.getByRole("button", { name: /^Gap 1/ })));
+      await swipe(page, await middle(grip), await middle(page.getByRole("button", { name: /^Gap 1/ })), async () => expect(await scrolled()).toBe(beforeDrag));
       await expect(page.getByRole("button", { name: "Gap 1: list" })).toBeVisible();
-      expect(await scrolled()).toBe(beforeDrag);
     } finally {
       await cleanupLearner(dee);
     }
