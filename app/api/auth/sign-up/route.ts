@@ -4,7 +4,7 @@ import { routeClient } from "@/lib/supabase/route";
 import { serverEnv } from "@/lib/env";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { parseUsername } from "@/lib/auth/identify";
-import { fail, guardPost, HUMAN_FAILED, isRateLimited, RATE_LIMITED, readBody, SIGN_UP_FRESH_MS, str } from "@/lib/auth/http";
+import { fail, guardPost, HUMAN_FAILED, isOutage, isRateLimited, RATE_LIMITED, readBody, SIGN_UP_FRESH_MS, str, UNAVAILABLE } from "@/lib/auth/http";
 
 const CANT_CREATE = "Couldn't create that account. If you already have one, sign in.";
 
@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
   });
   if (error) {
     if (isRateLimited(error)) return withCookies(fail(RATE_LIMITED, 429));
+    if (isOutage(error)) return withCookies(fail(UNAVAILABLE, 503));
     return withCookies(fail(error.code === "weak_password" ? error.message : CANT_CREATE, 400));
   }
   if (!data.user || data.user.identities?.length === 0 || !(Date.parse(data.user.created_at) >= t0 - SIGN_UP_FRESH_MS)) return fail(CANT_CREATE, 400);

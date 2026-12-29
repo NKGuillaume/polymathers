@@ -1,5 +1,6 @@
 "use server";
 
+import { currentUser } from "@/lib/auth/current-user";
 import { visibleLesson } from "@/lib/lesson";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
@@ -7,9 +8,7 @@ import { serverClient } from "@/lib/supabase/server";
 export async function markOpened(lessonSlug: string): Promise<void> {
   if (typeof lessonSlug !== "string" || lessonSlug.length > 200) throw new Error("markOpened: bad input");
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) return;
   const found = await visibleLesson(supabase, user.id, lessonSlug);
   if (!found) return;
@@ -20,9 +19,7 @@ export async function markOpened(lessonSlug: string): Promise<void> {
 export async function markSection(lessonSlug: string, key: string): Promise<void> {
   if (typeof lessonSlug !== "string" || typeof key !== "string" || lessonSlug.length > 200 || key.length > 200) throw new Error("markSection: bad input");
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) throw new Error("markSection: signed out");
   const learn = supabase.schema("learn");
   const { data: profile, error: perr } = await learn.from("profiles").select("user_id").eq("user_id", user.id).maybeSingle();

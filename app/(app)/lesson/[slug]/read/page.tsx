@@ -8,6 +8,7 @@ import { Reading } from "@/components/lesson/Reading";
 import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
+import { currentUser } from "@/lib/auth/current-user";
 import type { Level } from "@/lib/content/schema";
 import { explanationLevel, type ConceptState } from "@/lib/pks/level";
 import { findIdeas, termCards, termsIn } from "@/lib/ideas";
@@ -19,9 +20,7 @@ export const metadata: Metadata = { title: "Full lesson · Polymathers" };
 export default async function ReadPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
 

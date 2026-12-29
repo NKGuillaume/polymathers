@@ -8,6 +8,7 @@ import { Plate } from "@/components/Plate";
 import { PlateArc } from "@/components/PlateWall";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { Wordmark } from "@/components/Wordmark";
+import { currentUser } from "@/lib/auth/current-user";
 import type { Figure as Fig } from "@/lib/content/figure";
 import { toTask } from "@/lib/content/task";
 import { serverClient } from "@/lib/supabase/server";
@@ -70,9 +71,7 @@ const SUBJECTS = [
 
 export default async function Home() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase).catch(() => null);
   if (user) redirect("/today");
   const { data, solution } = toTask({ ...TASK, concept: TASK.key, kind: "check", dimension: "application", reference_answer: WHY, difficulty: 1 }, TASK.key);
 

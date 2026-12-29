@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { currentUser } from "@/lib/auth/current-user";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
 
@@ -9,9 +10,7 @@ export async function enroll(pathwaySlug: string, lessonSlug: string | null): Pr
   if (typeof pathwaySlug !== "string" || pathwaySlug.length > 200) throw new Error("enroll: bad pathway slug");
   if (lessonSlug !== null && (typeof lessonSlug !== "string" || lessonSlug.length > 200)) throw new Error("enroll: bad lesson slug");
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
 

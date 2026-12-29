@@ -15,6 +15,7 @@ const m = vi.hoisted(() => ({
   profileRow: null as unknown,
   profileErr: null as unknown,
   exchange: vi.fn(),
+  emailLookup: { data: null, error: null } as { data: unknown; error: unknown },
 }));
 vi.mock("@supabase/ssr", () => ({
   createServerClient: (_u: string, _k: string, opts: any) => {
@@ -38,7 +39,7 @@ vi.mock("@/lib/env", () => ({ serverEnv: () => ({ SIGNUPS_OPEN: m.signupsOpen })
 vi.mock("@/lib/supabase/admin", () => ({
   adminClient: () => ({
     schema: () => ({
-      from: () => ({ insert: m.insert, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: m.profileRow, error: m.profileErr }) }) }) }), rpc: async () => ({ data: null }) }),
+      from: () => ({ insert: m.insert, select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: m.profileRow, error: m.profileErr }) }) }) }), rpc: async () => m.emailLookup }),
     auth: { admin: { deleteUser: m.del } },
   }),
 }));
@@ -62,6 +63,7 @@ beforeEach(() => {
   m.signupsOpen = true;
   m.profileRow = null;
   m.profileErr = null;
+  m.emailLookup = { data: null, error: null };
   m.exchange.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
   m.insert.mockResolvedValue({ error: null });
   m.del.mockResolvedValue({ error: null });
@@ -107,6 +109,39 @@ describe("CSRF guard (R1)", () => {
       expect((await routes[k](noOrigin)).status).toBe(403);
     });
   }
+});
+
+describe("when a service can't be reached", () => {
+  const UNREACHABLE = { message: "fetch failed", status: 0 };
+  const credentials = { identifier: "ada_1", password: "pw-123456" };
+
+  it("sign-in doesn't blame the password when the username can't be looked up", async () => {
+    m.emailLookup = { data: null, error: { message: "fetch failed" } };
+    const res = await password(req("/api/auth/password", credentials));
+    expect(res.status).toBe(503);
+    expect((await res.json()).error).not.toMatch(/wrong/i);
+    expect(m.signIn).not.toHaveBeenCalled();
+  });
+
+  it("sign-in doesn't blame the password when the sign-in service is down, and still does when it is wrong", async () => {
+    m.signIn.mockResolvedValue({ error: UNREACHABLE });
+    expect((await password(req("/api/auth/password", credentials))).status).toBe(503);
+    m.signIn.mockResolvedValue({ error: { message: "Invalid login credentials", status: 400, code: "invalid_credentials" } });
+    expect((await password(req("/api/auth/password", credentials))).status).toBe(401);
+  });
+
+  it("sign-up doesn't say the account may exist", async () => {
+    m.signUp.mockResolvedValue({ data: { user: null }, error: UNREACHABLE });
+    const res = await signUp(req("/api/auth/sign-up", { email: "a@example.test", username: "ada_1", password: "pw-123456" }));
+    expect(res.status).toBe(503);
+    expect((await res.json()).error).not.toMatch(/already/i);
+  });
+
+  it("a confirmed learner is not sent to pick a username again", async () => {
+    m.profileErr = { message: "fetch failed" };
+    const res = await callback(new NextRequest("http://localhost/auth/callback?code=c"));
+    expect(res.headers.get("location")).toBe("http://localhost/pathways");
+  });
 });
 
 describe("sign-up", () => {

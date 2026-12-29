@@ -1,13 +1,12 @@
 import { redirect } from "next/navigation";
 import { BottomTabs } from "@/components/nav/BottomTabs";
 import { Sidebar } from "@/components/nav/Sidebar";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const { data: profile, error } = await supabase.schema("learn").from("profiles").select("username").eq("user_id", user.id).maybeSingle();
   if (error) throw new Error(`profile lookup failed: ${error.message}`);

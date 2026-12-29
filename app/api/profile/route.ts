@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { routeClient } from "@/lib/supabase/route";
+import { currentUser } from "@/lib/auth/current-user";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { parseUsername } from "@/lib/auth/identify";
 import { fail, guardPost, HUMAN_FAILED, readBody, str } from "@/lib/auth/http";
@@ -9,8 +10,8 @@ export async function POST(req: NextRequest) {
   const rejected = guardPost(req);
   if (rejected) return rejected;
   const { supabase, withCookies } = routeClient(req);
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return withCookies(fail("Sign in first.", 401));
+  const user = await currentUser(supabase);
+  if (!user) return withCookies(fail("Sign in first.", 401));
 
   const b = await readBody(req);
   if (!(await verifyTurnstile(str(b.turnstileToken)))) return withCookies(fail(HUMAN_FAILED, 400));
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
   const { error } = await adminClient()
     .schema("learn")
     .from("profiles")
-    .upsert({ user_id: auth.user.id, timezone, verified_human: true, ...(username !== undefined && { username }) }, { onConflict: "user_id" });
+    .upsert({ user_id: user.id, timezone, verified_human: true, ...(username !== undefined && { username }) }, { onConflict: "user_id" });
 
   if (error) {
     if (error.message.includes("timezone_change_too_soon")) return withCookies(fail("You can change your time zone once a day.", 429));

@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { currentUser } from "@/lib/auth/current-user";
 import { signInPath } from "@/lib/auth/sign-in-path";
+import { fetchInTime } from "@/lib/supabase/fetch-in-time";
 
 export const APP_ROUTES = /^\/(today|pathways|lesson|review|practice|assessments|concepts|library|you|welcome)(\/|$)/;
 const SERVER_ACTION_HEADER = "next-action";
@@ -8,6 +10,7 @@ const SERVER_ACTION_HEADER = "next-action";
 export async function proxy(req: NextRequest) {
   let res = NextResponse.next({ request: req });
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    global: { fetch: fetchInTime },
     cookies: {
       getAll: () => req.cookies.getAll(),
       setAll: (list, headers) => {
@@ -18,10 +21,10 @@ export async function proxy(req: NextRequest) {
       },
     },
   });
-  const { data } = await supabase.auth.getUser();
+  const isSignedOut = await currentUser(supabase).then((user) => !user, () => false);
   const { pathname, search } = req.nextUrl;
   const isServerAction = req.method === "POST" && req.headers.has(SERVER_ACTION_HEADER);
-  if (!data.user && APP_ROUTES.test(pathname) && !isServerAction) {
+  if (isSignedOut && APP_ROUTES.test(pathname) && !isServerAction) {
     const redirect = NextResponse.redirect(new URL(signInPath(pathname + search), req.url));
     res.cookies.getAll().forEach((c) => redirect.cookies.set(c));
     res.headers.forEach((v, k) => {

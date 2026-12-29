@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { PASS } from "@/lib/assess/engine";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 
 export type Tally = { name: string; right: number; of: number };
@@ -14,7 +15,7 @@ export async function conceptHistory(id: string): Promise<History | null> {
   const concept = z.uuid().safeParse(id);
   if (!concept.success) return null;
   const supabase = await serverClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) return null;
   const { data, error } = await supabase.schema("learn").from("attempts")
     .select("score, helped, created_at, exercises!inner(concept_id, kind, stage, setting)")

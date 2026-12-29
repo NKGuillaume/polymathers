@@ -7,6 +7,7 @@ import { Player, type Screen } from "@/components/lesson/Player";
 import { Prose } from "@/components/lesson/Prose";
 import type { Question } from "@/lib/assess/session";
 import { canTestOut } from "@/lib/assess/test-out";
+import { currentUser } from "@/lib/auth/current-user";
 import { isShortPlainText, lessonSteps } from "@/lib/content/steps";
 import { around, findIdeas, termCards, termsIn, type Idea } from "@/lib/ideas";
 import { visibleLesson } from "@/lib/lesson";
@@ -21,9 +22,7 @@ type Linked = Concept & { id: string; needs: { prereq_id: string }[]; leads: { c
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
   const found = await visibleLesson(supabase, user.id, slug);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Assessment } from "@/lib/assess/session";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn } from "@/lib/time";
 
@@ -12,9 +13,7 @@ type Row = Pick<Assessment, "id" | "lesson_id" | "started_at" | "finished_at" | 
 
 export default async function AssessmentsPage() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
   const [sessions, profile] = await Promise.all([
