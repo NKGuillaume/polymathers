@@ -21,6 +21,7 @@ export type CardRow = { question: QuestionView; idea: string; reason: CardReason
 export function PracticeCard({ rows: drawn }: { rows: CardRow[] }) {
   const [rows] = useState(drawn);
   const [open, setOpen] = useState<number | null>(null);
+  const [started, setStarted] = useState<number[]>([]);
   const [results, setResults] = useState<Record<number, "right" | "missed">>({});
   const [closed, setClosed] = useState<number[]>([]);
   const list = useRef<HTMLOListElement>(null);
@@ -35,12 +36,16 @@ export function PracticeCard({ rows: drawn }: { rows: CardRow[] }) {
     row?.scrollIntoView({ block: "nearest" });
   }, [open]);
 
+  const show = (row: number | null) => {
+    setOpen(row);
+    if (row !== null) setStarted((rowsStarted) => (rowsStarted.includes(row) ? rowsStarted : [...rowsStarted, row]));
+  };
   const next = (from: number) => {
     const done = [...closed, from];
     const left = rows.findIndex((_, i) => !done.includes(i));
     moved.current = true;
     setClosed(done);
-    setOpen(left === -1 ? null : left);
+    show(left === -1 ? null : left);
   };
   const answered = Object.keys(results).length;
 
@@ -70,13 +75,13 @@ export function PracticeCard({ rows: drawn }: { rows: CardRow[] }) {
               {closed.includes(i) ? (
                 <div className="flex min-h-14 items-center gap-3 py-3">{label}</div>
               ) : (
-                <button type="button" data-row={i} aria-expanded={isOpen} aria-controls={`practice-${i}`} onClick={() => setOpen(isOpen ? null : i)} className="flex min-h-14 w-full items-center gap-3 rounded-ui py-3 text-left hover:bg-surface-2">
+                <button type="button" data-row={i} aria-expanded={isOpen} aria-controls={`practice-${i}`} onClick={() => show(isOpen ? null : i)} className="flex min-h-14 w-full items-center gap-3 rounded-ui py-3 text-left hover:bg-surface-2">
                   {label}
                   <CaretDownIcon size={20} aria-hidden="true" className={`shrink-0 ${isOpen ? "rotate-180" : ""}`} />
                 </button>
               )}
               <div id={`practice-${i}`} hidden={!isOpen} className="px-4 md:px-6 [&_[data-bar]]:bg-surface [&_form]:pt-2!">
-                {(isOpen || results[i]) && !closed.includes(i) && (
+                {started.includes(i) && !closed.includes(i) && (
                   <QuestionForm
                     question={question}
                     submit={async (answer, tries, record) => {

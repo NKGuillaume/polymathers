@@ -10,3 +10,8 @@ it.each(["save_attempt", "save_practice_answer"])("lint stops a call to %s that 
   expect(await problems(`learn.rpc("${name}", { p_user: "u" })`)).toEqual(["no-restricted-syntax"]);
   expect(await problems(`learn.rpc("${name}", { p_user: "u", p_answer_id: "a" })`)).toEqual([]);
 });
+
+it("lint stops crypto.randomUUID in browser code", async () => {
+  const [{ messages }] = await eslint.lintText("export const id = () => crypto.randomUUID();\n", { filePath: "components/example.ts" });
+  expect(messages.map((m) => m.ruleId)).toEqual(["no-restricted-properties"]);
+});

@@ -17,5 +17,11 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: ["components/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-properties": ["error", { object: "crypto", property: "randomUUID", message: "Browsers only have it on https and since 2021. Use newAnswerId() from lib/assess/answer-record.ts." }],
+    },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
 ]);

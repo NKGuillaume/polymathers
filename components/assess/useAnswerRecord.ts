@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { AnswerRecord } from "@/lib/assess/answer-record";
+import { newAnswerId, type AnswerRecord } from "@/lib/assess/answer-record";
 
 const SHARE_IN_VIEW = 0.1;
 
@@ -9,6 +9,7 @@ export function useAnswerRecord() {
   const lastSent = useRef<{ answer: string; record: AnswerRecord } | null>(null);
 
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.intersectionRatio >= SHARE_IN_VIEW)) return;
@@ -26,11 +27,14 @@ export function useAnswerRecord() {
       lastSent.current = {
         answer,
         record: {
-          answerId: "randomUUID" in crypto ? crypto.randomUUID() : null,
+          answerId: newAnswerId(),
           milliseconds: firstSeenAt.current === null ? null : Math.round(performance.now() - firstSeenAt.current),
         },
       };
     return lastSent.current.record;
   };
-  return { form, recordFor };
+  const notSaved = () => {
+    lastSent.current = null;
+  };
+  return { form, recordFor, notSaved };
 }
