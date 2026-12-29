@@ -18,7 +18,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
       - if: ${{ matrix.ref == 'main' }}
-        run: git fetch -q --depth=1 origin claude/fix-swipe-on-pieces && git checkout FETCH_HEAD -- e2e/swipe.spec.ts && sed -i 's/piece.locator("\[data-grip\]")/piece/; s/      const label = await middle.*/      const label = { x: 20, y: 60 };/; s/await expect.poll(scrolled).not.toBe(start);//; s/, async () => expect(await scrolled()).toBe(beforeDrag)//; s/.locator("span").last().tap/.tap/' e2e/swipe.spec.ts
+        run: |
+          git fetch -q --depth=1 origin claude/fix-swipe-on-pieces && git checkout FETCH_HEAD -- e2e/swipe.spec.ts && sed -i 's/piece.locator("\[data-grip\]")/piece/; s/      const label = await middle.*/      const label = { x: 20, y: 60 };/; s/await expect.poll(scrolled).not.toBe(start);//; s/, async () => expect(await scrolled()).toBe(beforeDrag)//; s/.locator("span").last().tap/.tap/' e2e/swipe.spec.ts
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
