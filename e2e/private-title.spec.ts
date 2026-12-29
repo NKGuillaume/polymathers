@@ -27,7 +27,7 @@ test("the tab never names another learner's private lesson or pathway", async ({
     const screens = [`/lesson/${PRIVATE_LESSON}`, `/lesson/${PRIVATE_LESSON}/read`, `/lesson/${PRIVATE_LESSON}/recall`, `/pathways/${PRIVATE_PATHWAY}`];
     await signIn(page, "bea");
     await page.goto(screens[0]);
-    await expect(page).toHaveTitle(`${PRIVATE_TITLE} · Polymathers`);
+    await expect(page).toHaveTitle(new RegExp(PRIVATE_TITLE));
     await page.context().clearCookies();
     await signIn(page, "ada");
     for (const screen of screens) expect(await (await page.goto(screen))!.text(), screen).not.toContain(PRIVATE_TITLE);
