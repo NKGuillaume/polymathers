@@ -11,7 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [claude/password-reset, claude/fix-silent-progress, claude/tmp-all-together]
+        ref: [claude/tmp-all-together]
+        part: ["zz-attack", "--grep-invert attack --shard=1/2", "--grep-invert attack --shard=2/2"]
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
@@ -25,4 +26,4 @@ jobs:
       - if: ${{ !cancelled() }}
         run: node .claude/skills/verify/local.mjs "npm run test:int"
       - if: ${{ !cancelled() }}
-        run: npm run e2e -- --trace off --reporter=list
+        run: npm run e2e -- --trace off --reporter=list ${{ matrix.part }}
