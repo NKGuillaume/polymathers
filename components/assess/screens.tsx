@@ -49,7 +49,7 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
 }
 
 export const runnerQuestion = (a: Pick<Assessment, "id">, turn: Turn): RunnerQuestion | null =>
-  turn.next && { ...questionView(turn.next.question, a.id), reason: turn.next.reason, answered: turn.answered };
+  turn.next && { ...questionView(turn.next.question, a.id), reason: turn.next.reason, answered: turn.answered, expected: turn.expected };
 
 export function QuestionScreen({ a, turn, title, exitHref, doneHref }: { a: Assessment; turn: Turn; title: string; exitHref: string; doneHref: string }) {
   return (

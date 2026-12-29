@@ -173,7 +173,7 @@ test("the next question comes with the result: no second wait, no double tap, an
     await finishLesson(page);
     const before = (await attempts(cyd)).length;
     await page.getByRole("button", { name: "Start the checkpoint" }).click();
-    await expect(page.getByText("Question 1")).toBeVisible();
+    await expect(page.getByText(/Question 1 of about \d+/)).toBeVisible();
     const other = await context.newPage();
     await other.goto("/lesson/sums/recall");
     await expect(other.getByText("Question 1")).toBeVisible();
