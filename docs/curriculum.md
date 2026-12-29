@@ -1,5 +1,7 @@
 # Curriculum: books and concepts
 
+**On 2026-12-29 the owner replaced this list with a plan of 19 pathways, 63 units and 376 lessons, in a new lesson format:** [Polymathers pathways around five skills](https://claude.ai/artifact/UUWKfEChDnuzpRQ5mvjqWe). Old lessons stay in the app until a new lesson replaces them, and those with no place in the plan are removed. Coding and behavioral interview practice are parked: kept as they are, with nothing new built on them. The rest of this page describes the older list, and the plan wins where they differ.
+
 The owner's list (2026-12-22), one pathway per book and per concept. A pathway appears in the app only when its lessons are written, checked and published. There are no "coming soon" entries.
 
 Status: **built** (in `content/`), or blank (not written yet). For the number of lessons, count the files in `content/`.
@@ -70,7 +72,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | | Don't Believe Everything You Think (Nguyen) | |
 | | Emotional Alchemy (Ochsner) | |
 | | Full Catastrophe Living (Kabat-Zinn) | |
-| | Human Problem Solving (Newell, Simon) | **built**: `human-problem-solving` |
+| | Human Problem Solving (Newell, Simon) | removed on 2026-12-29: psychology is not in the plan. Four lessons are kept in `docs/shelved/psychology` for their questions |
 | | In Extremis Leadership (Kolditz) | |
 | | On Combat (Grossman, Christensen) | |
 | | Psycho-Cybernetics (Maltz) | |
@@ -100,11 +102,13 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Software engineering | distributed systems and data storage, in `data-intensive-applications`; `system-design` and `system-design-interview` (adapted from The System Design Primer, CC BY 4.0); software design, in `philosophy-of-software-design` | Design patterns, Architecture, Testing, Refactoring |
 | Mathematics | `understanding-the-derivative`; proof and logic, in `how-to-prove-it`; `algebra`; `probability-and-statistics`; `linear-algebra` | Integrals, Discrete mathematics, Mathematical logic, Computability |
 | Physics | `motion-and-forces` | Electromagnetism, Thermodynamics, Waves and optics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |
-| Psychology | `mind-and-behaviour` | Cognitive, Behavioural, Developmental and Social psychology, Neuroscience, Cognitive science |
+| Psychology | removed on 2026-12-29. Two lessons are kept in `docs/shelved/psychology` until Probability & Statistics and Critical Thinking use them | Cognitive, Behavioural, Developmental and Social psychology, Neuroscience, Cognitive science |
 | Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
 ## System Design consolidation for issue #37
+
+**Replaced on 2026-12-29** by the System Design pathway of the new plan (22 lessons). The finance service, the sales ranking and the web crawler in the table below (22, 24 and 31) were removed, because the plan keeps two worked designs: a URL shortener and a news feed.
 
 **Owner-approved plan:** combine System Design and System Design Interview Prep into the `system-design` pathway with 35 lessons and a final assessment. Preserve all 26 existing lesson and question short names. Write the nine new lessons first. Combining the pathways and migrating learner memberships is a separate change requiring the owner's approval before touching the live database.
 

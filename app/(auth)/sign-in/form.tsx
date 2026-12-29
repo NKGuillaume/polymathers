@@ -8,12 +8,13 @@ import { useHumanSubmit } from "@/components/useHumanSubmit";
 import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
 import { browserClient } from "@/lib/supabase/browser";
 
-export function SignInForm({ initialError = "" }: { initialError?: string }) {
-  const { token, setToken, busy, error, setError, human, submit } = useHumanSubmit(initialError);
+export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; initialError?: string }) {
+  const { token, setToken, busy, error, setError, human, router, submit } = useHumanSubmit(initialError);
   const onSubmit = submit(
     "/api/auth/password",
     (f) => ({ identifier: f.get("identifier"), password: f.get("password") }),
     "Couldn't sign in. Try again.",
+    () => router.push(returnTo),
   );
 
   async function google() {

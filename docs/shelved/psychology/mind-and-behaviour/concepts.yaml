@@ -1,0 +1,21 @@
+- slug: correlation
+  name: Correlation and causation
+  definition: A correlation is a tendency for two things to vary together. On its own it cannot show which causes
+    which, or whether something else causes both.
+  prereqs: []
+- slug: experiments
+  name: Experiments
+  definition: A study in which the researcher changes one thing, assigns people to conditions at random, and measures
+    the effect. Random assignment is what allows a claim about cause.
+  prereqs:
+  - correlation
+- slug: heuristics
+  name: Heuristics
+  definition: Quick mental shortcuts for judging and deciding. They usually serve well, but they fail in predictable
+    ways.
+  prereqs: []
+- slug: confirmation-bias
+  name: Confirmation bias
+  definition: The tendency to look for, notice and remember evidence that fits what you already believe.
+  prereqs:
+  - heuristics
