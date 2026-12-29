@@ -53,6 +53,8 @@ export async function plan(tree: ContentTree, db: SupabaseClient): Promise<Publi
     (b, f, t) => learn.from("exercises").select("id, slug, lesson_id").in("lesson_id", b).order("id").range(f, t), "read exercises");
   const attempted = new Set((await readIn<{ id: string; exercise_id: string }>(exercises.map((e) => e.id),
     (b, f, t) => learn.from("attempts").select("id, exercise_id").in("exercise_id", b).order("id").range(f, t), "read attempts")).map((a) => a.exercise_id));
+  const practised = new Set((await readIn<{ id: string; exercise_id: string }>(exercises.map((e) => e.id),
+    (b, f, t) => learn.from("practice_answers").select("id, exercise_id").in("exercise_id", b).order("id").range(f, t), "read practice answers")).map((a) => a.exercise_id));
   const finished = new Set((await readIn<{ lesson_id: string; user_id: string }>(lessons.map((l) => l.id),
     (b, f, t) => learn.from("lesson_progress").select("lesson_id, user_id").in("lesson_id", b).not("completed_at", "is", null).order("lesson_id").order("user_id").range(f, t), "read progress")).map((p) => p.lesson_id));
 
@@ -68,7 +70,7 @@ export async function plan(tree: ContentTree, db: SupabaseClient): Promise<Publi
   const byId = new Map(lessons.map((l) => [l.id, l.slug]));
   for (const e of exercises) {
     if (fileExercises.has(e.slug) || !fileLessons.has(byId.get(e.lesson_id)!)) continue;
-    if (attempted.has(e.id)) orphans.push(e.slug);
+    if (attempted.has(e.id) || practised.has(e.id)) orphans.push(e.slug);
     else toDelete.push(e.slug);
   }
   const counts = {
@@ -98,6 +100,14 @@ export async function publish(
     for (const b of batches(rows, IN_BATCH)) out.push(...(ok(await learn.from(table).upsert(b, { onConflict }).select(), `upsert ${table}`) as Row[]));
     return out;
   };
+  const replaceLinks = async (table: string, owner: string, other: string, ownerIds: string[], links: string[][]) => {
+    await upsert(table, links.map(([ownerId, otherId]) => ({ [owner]: ownerId, [other]: otherId })), `${owner},${other}`);
+    const wanted = new Set(links.map((link) => link.join(" ")));
+    const saved = await readIn<Record<string, string>>(ownerIds, (batch, first, last) =>
+      learn.from(table).select(`${owner}, ${other}`).in(owner, batch).order(owner).order(other).range(first, last).overrideTypes<Record<string, string>[], { merge: false }>(), `read ${table}`);
+    const stale = Map.groupBy(saved.filter((link) => !wanted.has(`${link[owner]} ${link[other]}`)), (link) => link[owner]);
+    for (const [ownerId, gone] of stale) ok(await learn.from(table).delete().eq(owner, ownerId).in(other, gone.map((link) => link[other])), `remove old ${table}`);
+  };
   const ids = (rows: Row[], key = "slug") => new Map(rows.map((r) => [r[key] as string, r.id as string]));
   const upserted: Record<string, number> = {};
 
@@ -115,12 +125,10 @@ export async function publish(
   })), "slug"));
   upserted.concepts = tree.concepts.length;
   const cids = [...concepts.values()];
-  for (const b of batches(cids, IN_BATCH)) ok(await learn.from("concept_prereqs").delete().in("concept_id", b), "reset prereqs");
-  const prereqs = tree.concepts.flatMap((c) => c.prereqs.map((q) => ({ concept_id: concepts.get(c.slug), prereq_id: concepts.get(q) })));
-  await upsert("concept_prereqs", prereqs, "concept_id,prereq_id");
-  for (const b of batches(cids, IN_BATCH)) ok(await learn.from("concept_links").delete().in("concept_id", b), "reset related concepts");
+  const prereqs = tree.concepts.flatMap((c) => c.prereqs.map((q) => [concepts.get(c.slug)!, concepts.get(q)!]));
+  await replaceLinks("concept_prereqs", "concept_id", "prereq_id", cids, prereqs);
   const related = tree.concepts.flatMap((c) => c.related.map((r) => [concepts.get(c.slug)!, concepts.get(r)!].sort()));
-  await upsert("concept_links", related.map(([concept_id, related_id]) => ({ concept_id, related_id })), "concept_id,related_id");
+  await replaceLinks("concept_links", "concept_id", "related_id", cids, related);
 
   const pathways = ids(await upsert("pathways", tree.pathways.map((w) => ({
     slug: w.slug, title: w.title, objectives: w.objectives, subject_id: subjects.get(w.subject),
@@ -134,9 +142,8 @@ export async function publish(
   })), "slug"));
   upserted.lessons = tree.lessons.length;
 
-  const lids = [...lessons.values()];
-  for (const b of batches(lids, IN_BATCH)) ok(await learn.from("lesson_concepts").delete().in("lesson_id", b), "reset lesson_concepts");
-  await upsert("lesson_concepts", tree.lessons.flatMap((l) => l.concepts.map((c) => ({ lesson_id: lessons.get(l.slug), concept_id: concepts.get(c) }))), "lesson_id,concept_id");
+  const taught = tree.lessons.flatMap((l) => l.concepts.map((c) => [lessons.get(l.slug)!, concepts.get(c)!]));
+  await replaceLinks("lesson_concepts", "lesson_id", "concept_id", [...lessons.values()], taught);
 
   const exRows = tree.lessons.flatMap((l) => l.exercises.map((e) => ({
     slug: exerciseSlug(l.slug, e.key), lesson_id: lessons.get(l.slug), concept_id: concepts.get(e.concept),
