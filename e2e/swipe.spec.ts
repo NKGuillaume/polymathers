@@ -68,7 +68,9 @@ test.describe("with a finger", () => {
       const beforeDrag = await scrolled();
       await swipe(page, await middle(grip), await middle(page.getByRole("button", { name: /^Gap 1/ })), async () => expect(await scrolled()).toBe(beforeDrag));
       await expect(page.getByRole("button", { name: "Gap 1: list" })).toBeVisible();
-      await page.getByRole("button", { name: "order", exact: true }).locator("span").last().tap();
+      const nextLabel = page.getByRole("button", { name: "order", exact: true }).locator("span").last();
+      await nextLabel.dispatchEvent("pointerdown", { pointerType: "touch", button: 0 });
+      await nextLabel.dispatchEvent("click");
       await expect(page.getByRole("button", { name: "Gap 2: order" })).toBeVisible();
     } finally {
       await cleanupLearner(dee);
