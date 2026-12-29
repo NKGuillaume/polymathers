@@ -11,14 +11,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [claude/fix-tab-names, claude/fix-silent-progress, claude/fix-result-headline, claude/fix-question-count, claude/fix-swipe-on-pieces, claude/fix-loading-screens]
+        ref: [claude/fix-silent-progress, claude/fix-result-headline, claude/fix-swipe-on-pieces, claude/fix-graph-download, claude/fix-menu, claude/password-reset, claude/tmp-all-together]
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: npx supabase start
       - run: npm run test:db
       - run: npm run publish:content -- --target local --content tests/fixtures/content --allow-draft
