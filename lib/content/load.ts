@@ -28,6 +28,29 @@ export class ContentError extends Error {
   }
 }
 
+const UNSAVABLE = "has a character that can't be saved (an empty character or half of an emoji)";
+const canBeSaved = (value: unknown): boolean =>
+  typeof value === "string" ? value.isWellFormed() && !value.includes("\0") : value && typeof value === "object" ? Object.values(value).every(canBeSaved) : true;
+
+function loopIn(needs: Map<string, string[]>): string[] | null {
+  const checked = new Set<string>();
+  const follow = (idea: string, path: string[]): string[] | null => {
+    if (path.includes(idea)) return [...path.slice(path.indexOf(idea)), idea];
+    if (checked.has(idea)) return null;
+    checked.add(idea);
+    for (const needed of needs.get(idea) ?? []) {
+      const loop = follow(needed, [...path, idea]);
+      if (loop) return loop;
+    }
+    return null;
+  };
+  for (const idea of needs.keys()) {
+    const loop = follow(idea, []);
+    if (loop) return loop;
+  }
+  return null;
+}
+
 const HEADING = /^##\s+(.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
 const LOCATOR = /<!--\s*locator:\s*(.+?)\s*-->/;
 const CONCEPT = /<!--\s*concept:\s*([a-z0-9-]+)\s*-->/;
@@ -45,6 +68,7 @@ export function loadContent(root: string): ContentTree {
     fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [];
 
   function parse<S extends z.ZodType>(schema: S, data: unknown, file: string): z.output<S> | null {
+    if (!canBeSaved(data)) fail(file, UNSAVABLE);
     const r = schema.safeParse(data);
     if (r.success) return r.data;
     for (const i of r.error.issues) fail(file, `${i.path.join(".") || "(root)"}: ${i.message}`);
@@ -125,6 +149,7 @@ export function loadContent(root: string): ContentTree {
 
   function readLesson(abs: string, file: string, subject: string, pathway: string, position: number): LessonDoc | null {
     const raw = fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
+    if (!canBeSaved(raw)) fail(file, UNSAVABLE);
     let fm: matter.GrayMatterFile<string>;
     try {
       fm = matter(raw, { engines: { js: refuse, javascript: refuse } });
@@ -154,6 +179,7 @@ export function loadContent(root: string): ContentTree {
         else if (levels[name] !== undefined) fail(file, `section "${cur.key}" has two "${name}" versions`, cur.line);
         else levels[name] = parts[i + 1].trim();
       }
+      if (!parts.length && !common.trim()) fail(file, `section "${cur.key}" is empty`, cur.line);
       const base = { key: cur.key, title: cur.title, locator: loc?.[1] ?? "" };
       if (!parts.length) sections.push({ ...base, markdown: common.trim(), ...(concept && { concept }), ...(SHORT.test(text) && { short: true as const }) });
       else {
@@ -201,6 +227,8 @@ export function loadContent(root: string): ContentTree {
   const pathwaySlugs = slugs(tree.pathways);
   for (const c of tree.concepts)
     for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(c.file, `concept "${c.slug}" has unknown prereq "${p}"`);
+  const loop = loopIn(new Map(tree.concepts.map((c) => [c.slug, c.prereqs])));
+  if (loop) fail(tree.concepts.find((c) => c.slug === loop[0])!.file, `ideas need each other in a loop: ${loop.join(" > ")}`);
   const joined = new Set(tree.concepts.flatMap((c) => c.prereqs.map((p) => [c.slug, p].sort().join(" "))));
   for (const c of tree.concepts)
     for (const r of c.related) {
