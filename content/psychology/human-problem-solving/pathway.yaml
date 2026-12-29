@@ -1,9 +1,0 @@
-slug: human-problem-solving
-title: Human Problem Solving
-objectives:
-- Describe a problem as states, operators and a goal, and see why trying everything fails
-- Use means-ends analysis, subgoals and constraints to search less
-- Read a think-aloud record and explain it with simple if-then rules
-- Change the way a problem is represented when you are stuck
-- Say what this theory explains, where it falls short, and how to use it on your own bugs
-source: polymathers-human-problem-solving

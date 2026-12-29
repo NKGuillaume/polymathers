@@ -510,4 +510,3 @@ This helps with a hard question about a failure too. Nerves make long sentences.
 - [The STAR method](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method), UK National Careers Service (Open Government Licence 3.0): speak as in a conversation, so that you do not sound too rehearsed.
 - [Job interviews](https://pressbooks.library.torontomu.ca/cmn279/chapter/10-3-job-interviews-and-follow-up-messages/), in Communication at Work by Jordan Smith (CC BY 4.0): the other view, that you should learn a short talk about yourself by heart.
 - [Do others judge us as harshly as we think?](https://pubmed.ncbi.nlm.nih.gov/11474724/), Savitsky and others, 2001: four studies on what we fear after a public failure (summary).
-- [Mind and Behaviour](/pathways/mind-and-behaviour), lesson 3: why recalling something beats reading it again.
