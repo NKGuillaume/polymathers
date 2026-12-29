@@ -7,22 +7,40 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        ref: [claude/fix-silent-progress, claude/fix-swipe-on-pieces]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "${{ matrix.ref }}" }
+        with: { ref: "claude/password-reset" }
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
       - run: npx supabase start
-      - run: npm run test:db
       - run: npm run publish:content -- --target local --content tests/fixtures/content --allow-draft
-      - if: ${{ !cancelled() }}
-        run: node .claude/skills/verify/local.mjs "npm run test:int"
-      - if: ${{ !cancelled() }}
-        run: npm run e2e -- --trace off --reporter=list
+      - run: |
+          cat > e2e/zz-debug.spec.ts <<'SPEC'
+          import { test } from "@playwright/test";
+          for (const height of [640, 720, 800, 900]) {
+            test(`debug ${height}`, async ({ page }) => {
+              await page.setViewportSize({ width: 1280, height });
+              page.on("console", (m) => console.log(height, "console", m.text()));
+              page.on("request", (r) => r.url().includes("/api/auth") && console.log(height, "request", r.url()));
+              page.on("response", async (r) => r.url().includes("/api/auth") && console.log(height, "response", r.status(), await r.text().catch(() => "")));
+              await page.addInitScript(() => {
+                const spot = () => { const b = document.querySelector("button[type=submit]")?.getBoundingClientRect(); return b ? `${Math.round(b.top)}-${Math.round(b.bottom)}` : "none"; };
+                for (const kind of ["pointerdown", "mousedown", "focusin", "mouseup", "click", "submit", "scroll"]) document.addEventListener(kind, (e) => {
+                  const at = e.target as HTMLElement;
+                  console.log(kind, at.tagName, (at.textContent ?? "").slice(0, 20), "y", (e as MouseEvent).clientY, "button", spot(), "scroll", scrollY, "height", document.documentElement.scrollHeight);
+                }, true);
+              });
+              await page.goto("/sign-in");
+              await page.getByLabel("Email or username").fill("eve");
+              await page.getByLabel("Password", { exact: true }).fill(process.env.E2E_PASSWORD!);
+              await page.getByRole("button", { name: "Sign in", exact: true }).click();
+              await page.waitForTimeout(5000);
+              console.log(height, "ended at", page.url(), await page.getByRole("alert").allInnerTexts());
+              console.log(`SHOT debug-${height} ${(await page.screenshot({ type: "jpeg", quality: 55 })).toString("base64")}`);
+            });
+          }
+          SPEC
+      - run: npm run e2e -- --trace off --reporter=list --workers=1 zz-debug
