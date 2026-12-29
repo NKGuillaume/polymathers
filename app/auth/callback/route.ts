@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { exchangeCode } from "@/lib/auth/exchange-code";
 import { adminClient } from "@/lib/supabase/admin";
 import { routeClient } from "@/lib/supabase/route";
 import { safeNext } from "@/lib/auth/http";
@@ -10,7 +11,7 @@ export async function GET(req: NextRequest) {
   const bad = () => NextResponse.redirect(new URL("/sign-in?error=callback", origin));
   if (!code) return bad();
 
-  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+  const { data, error } = await exchangeCode(supabase, code, req.cookies.getAll().map((cookie) => cookie.name));
   if (error || !data.user) return bad();
   if ("redirectType" in data && data.redirectType === "recovery") return withCookies(NextResponse.redirect(`${origin}/new-password`));
 

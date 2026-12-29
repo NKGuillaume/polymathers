@@ -1,5 +1,7 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { fakeWaits, hurry } from "./hurry";
+import { AuthSessionMissingError } from "@supabase/supabase-js";
 
 const auth = vi.hoisted(() => ({
   isHuman: true,
@@ -9,6 +11,7 @@ const auth = vi.hoisted(() => ({
   updateUser: vi.fn(),
   exchangeCodeForSession: vi.fn(),
 }));
+vi.mock("next/server", async (original) => ({ ...(await original<typeof import("next/server")>()), after: (task: () => unknown) => void task() }));
 vi.mock("@supabase/ssr", () => ({
   createServerClient: () => ({
     auth: {
@@ -35,13 +38,15 @@ import { GET as callback } from "@/app/auth/callback/route";
 
 const post = (path: string, body: object, origin = "http://localhost") =>
   new NextRequest(`http://localhost${path}`, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", origin } });
-const askFor = (identifier: string) => forgotPassword(post("/api/auth/forgot-password", { identifier, turnstileToken: "x" }));
+const askFor = (identifier: string) => hurry(forgotPassword(post("/api/auth/forgot-password", { identifier, turnstileToken: "x" })));
 const save = (password: string, origin?: string) => newPassword(post("/api/auth/new-password", { password }, origin));
 
 const MS_PER_SECOND = 1000;
 const secondsAgo = (seconds: number) => Math.floor(Date.now() / MS_PER_SECOND) - seconds;
 
+afterEach(() => void vi.useRealTimers());
 beforeEach(() => {
+  fakeWaits();
   vi.clearAllMocks();
   vi.spyOn(console, "error").mockImplementation(() => {});
   auth.isHuman = true;
@@ -117,7 +122,7 @@ describe("saving the new password", () => {
   it.each([
     [{ code: "same_password", message: "x" }, 400, "That's already your password. Choose a different one."],
     [{ code: "weak_password", message: "Password should be at least 8 characters." }, 400, "Password should be at least 8 characters."],
-    [{ code: "session_not_found", message: "x" }, 401, "That link has run out. Ask for a new one."],
+    [new AuthSessionMissingError(), 401, "That link has run out. Ask for a new one."],
     [{ code: "unexpected_failure", message: "database is down" }, 500, "Couldn't save your new password. Try again."],
   ])("says what to do about %j", async (error, status, message) => {
     auth.updateUser.mockResolvedValue({ error });

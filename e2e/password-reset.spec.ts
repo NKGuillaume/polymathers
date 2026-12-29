@@ -54,6 +54,12 @@ test("a learner who forgot their password sets a new one from the email, and onl
     await expect(page.getByText("If you have an account, a link is on its way to your email.")).toBeVisible();
 
     const link = await resetLink(email);
+    for (const again of [name, `${name}_mistyped`]) {
+      await page.goto("/forgot-password");
+      await page.getByLabel("Email or username").fill(again);
+      await page.getByRole("button", { name: "Email me a link" }).click();
+      await expect(page.getByText("If you have an account, a link is on its way to your email.")).toBeVisible();
+    }
     await page.goto(link);
     await expect(page).toHaveURL(/\/new-password$/);
     await expect(page.getByText(email)).toBeVisible();
