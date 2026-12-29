@@ -75,14 +75,21 @@ test("at 1280px: the sidebar is visible, with skip link and main landmark", asyn
   await signIn(page, "ada@example.test");
   await page.goto("/today");
   const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Practice", "Assessments", "Concept graph", "Library", "Profile"]);
-  await expect(page.getByRole("link", { name: "You" })).toBeHidden();
+  await expect(nav.getByRole("link")).toHaveText(["Today", "Pathways", "Review", "Concept graph", "You"]);
   await expect(page.getByRole("main")).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   for (const path of ["/today", "/pathways", "/review", "/practice", "/assessments", "/concepts", "/library"]) {
     await page.goto(path);
     expect(await seriousOrCritical(page), path).toEqual([]);
+  }
+  await nav.getByRole("link", { name: "You", exact: true }).click();
+  await expect(page).toHaveURL(/\/you$/);
+  for (const [name, path] of [["Practice", "/practice"], ["Assessments", "/assessments"], ["Library", "/library"]]) {
+    await page.goto("/you");
+    await page.getByRole("main").getByRole("link", { name }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(nav.getByRole("link", { name: "You", exact: true })).toHaveAttribute("aria-current", "true");
   }
 });
 
@@ -129,7 +136,7 @@ test("sign out from the You tab and the sidebar ends only this browser's session
   await page.setViewportSize({ width: 1280, height: 800 });
   await signIn(page, "ada");
   await page.goto("/pathways");
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Profile" }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "You", exact: true }).click();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
   await other.close();
 });
