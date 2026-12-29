@@ -12,11 +12,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ref: claude/fix-tab-names, part: private-title }
           - { ref: claude/fix-swipe-on-pieces, part: swipe }
+          - { ref: main, part: swipe }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
+      - if: ${{ matrix.ref == 'main' }}
+        run: git fetch -q --depth=1 origin claude/fix-swipe-on-pieces && git checkout FETCH_HEAD -- e2e/swipe.spec.ts && sed -i 's/piece.locator("\[data-grip\]")/piece/; s/      const label = await middle.*/      const label = { x: 20, y: 60 };/; s/await expect.poll(scrolled).not.toBe(start);//; s/, async () => expect(await scrolled()).toBe(beforeDrag)//; s/.locator("span").last().tap/.tap/' e2e/swipe.spec.ts
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
@@ -27,13 +29,15 @@ jobs:
         run: |
           python3 - <<'PY'
           p='e2e/swipe.spec.ts';s=open(p).read()
-          a='      await page.getByRole("button", { name: "order", exact: true }).locator("span").last().tap();\n'
+          import re
+          a=re.search(r'      await page.getByRole\("button", \{ name: "order", exact: true \}\).*tap\(\);\n', s).group(0)
           assert a in s
           s=s.replace(a,'''      await page.evaluate(() => { for (const kind of ["pointerdown", "pointerup", "pointercancel", "touchstart", "touchend", "click", "scroll"]) document.addEventListener(kind, (e) => console.log("SEEN", kind, (e.target as HTMLElement).tagName, ((e.target as HTMLElement).textContent ?? "").slice(0, 30), (e as MouseEvent).clientX, (e as MouseEvent).clientY, scrollY), true); });
                 page.on("console", (m) => console.log(m.text()));
                 const names = async () => console.log("BUTTONS", JSON.stringify(await page.getByRole("button").evaluateAll((all) => all.map((b) => `${b.getAttribute("aria-label") ?? b.textContent} @${Math.round(b.getBoundingClientRect().top)}`))));
                 await names();
-          '''+a+'''      await page.waitForTimeout(500); await names();
+          '''+a+'''      await page.waitForTimeout(700); await names();
+                console.log("SEEN second tap"); await page.getByRole("button", { name: "order", exact: true }).tap(); await page.waitForTimeout(700); await names();
           ''')
           open(p,'w').write(s)
           PY
