@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(74);
+select plan(93);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -164,6 +164,44 @@ select throws_ok($$select learn.save_attempt('00000000-0000-0000-0000-0000000000
 create temp table skips as select learn.save_attempt('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000d1', a) as id, a from unnest(array['I don''t know yet', 'a wrong answer']) a;
 select is((select skipped from learn.attempts where id = (select id from skips where a = 'I don''t know yet')), true, 'I don''t know yet is kept as its own result');
 select is((select skipped from learn.attempts where id = (select id from skips where a = 'a wrong answer')), false, 'a wrong answer is not');
+
+create temp table u as select '00000000-0000-0000-0000-00000000000a'::uuid as ada, '00000000-0000-0000-0000-00000000000b'::uuid as bob, '00000000-0000-0000-0000-0000000000d6'::uuid as q6, '00000000-0000-0000-0000-0000000000d7'::uuid as q7,
+  '00000000-0000-0000-0000-0000000000f1'::uuid as id1, '00000000-0000-0000-0000-0000000000f2'::uuid as id2, '00000000-0000-0000-0000-0000000000f3'::uuid as id3;
+insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values
+  ((select q6 from u), '00000000-0000-0000-0000-0000000000c1', 'pgtap-e6', null, 'check', 'recall', 'q'),
+  ((select q7 from u), '00000000-0000-0000-0000-0000000000c1', 'pgtap-e7', null, 'end_check', 'recall', 'q');
+create function pg_temp.round_after(p_user uuid, p_exercise uuid, p_answer text, p_answer_id uuid default null) returns int language plpgsql as $f$
+declare v_attempt uuid := learn.save_attempt(p_user, p_exercise, p_answer, null, p_answer_id, 10);
+begin return (select round from learn.attempts where id = v_attempt); end $f$;
+create temp table first_send as select learn.save_attempt(ada, q6, 'x', null, id1, 4200) as id from u;
+select is((select round || ' ' || milliseconds from learn.attempts where id = (select id from first_send)), '1 4200', 'an answer keeps its round and time');
+select is((select learn.save_attempt(ada, q6, 'x', null, id1, 9000) from u), (select id from first_send), 'the same answer sent twice returns the first one');
+select is((select count(*) from learn.attempts, u where user_id = ada and exercise_id = q6), 1::bigint, 'and is saved once');
+select is((select milliseconds from learn.attempts where id = (select id from first_send)), 4200, 'with its first time');
+select is((select pg_temp.round_after(ada, q6, 'y', id2) from u), 2, 'a second try in the same sitting is round 2');
+select is((select pg_temp.round_after(ada, q6, 'z') from u), 3, 'an answer without an id still gets a round');
+select learn.save_practice_answer(ada, q6, 1, false, id3, 800) from u;
+select is((select round from learn.practice_answers, u where user_id = ada and answer_id = id3), 4, 'practice counts tries made in the lesson');
+select learn.save_practice_answer(ada, q6, 0, true, id3, 900) from u;
+select is((select count(*) || ' ' || min(milliseconds) from learn.practice_answers, u where user_id = ada and answer_id = id3), '1 800', 'a practice answer sent twice is saved once');
+select is((select pg_temp.round_after(ada, q6, 'review', id3) from u), 4, 'a practice answer that is also a review has one round');
+update learn.attempts set created_at = now() - interval '13 hours' where user_id = (select ada from u) and exercise_id = (select q6 from u);
+update learn.practice_answers set created_at = now() - interval '13 hours' where user_id = (select ada from u) and exercise_id = (select q6 from u);
+select is((select pg_temp.round_after(ada, q6, 'later') from u), 1, 'a new sitting starts at round 1');
+select is((select pg_temp.round_after(ada, q7, 'other') from u), 1, 'another question has its own rounds');
+insert into learn.enrollments (user_id, pathway_id) values ((select bob from u), '00000000-0000-0000-0000-0000000000b1');
+select isnt((select learn.save_attempt(bob, q6, 'x', null, id1, 1) from u), (select id from first_send), 'another learner cannot reach an answer by its id');
+select is((select round from learn.attempts, u where user_id = bob and answer_id = id1), 1, 'and counts their own rounds');
+insert into learn.assessments (id, user_id, lesson_id, concepts) values
+  ('00000000-0000-0000-0000-000000000096', (select ada from u), '00000000-0000-0000-0000-0000000000c1', array['00000000-0000-0000-0000-0000000000e1']::uuid[]);
+create temp table in_checkpoint as select learn.save_attempt(ada, q7, 'x', '00000000-0000-0000-0000-000000000096', '00000000-0000-0000-0000-0000000000f4', 5) as id from u;
+select learn.finish_assessment((select ada from u), '00000000-0000-0000-0000-000000000096', '{"concepts":{}}');
+select is((select learn.save_attempt(ada, q7, 'x', '00000000-0000-0000-0000-000000000096', '00000000-0000-0000-0000-0000000000f4', 5) from u), (select id from in_checkpoint), 'an answer sent again after the checkpoint closed returns the saved one');
+select throws_ok($$select learn.save_attempt(ada, q7, 'x', '00000000-0000-0000-0000-000000000096', '00000000-0000-0000-0000-0000000000f5', 5) from u$$, 'P0001', 'assessment_closed', 'a new answer after it closed is still refused');
+select throws_ok($$select learn.save_attempt(ada, q7, 'x', null, id1, 5) from u$$, 'P0001', 'already_answered', 'one id cannot cover two questions');
+select throws_ok($$select learn.save_attempt(ada, q7, 'x', null, null, -1) from u$$, '23514', null, 'a time is never negative');
+select throws_ok($$select learn.save_practice_answer(null, q6, 1, false, null, null) from u$$, 'P0001', 'null_argument', 'save_practice_answer: null p_user');
+select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'learn' and p.proname = 'save_attempt'), 1::bigint, 'one save_attempt, so the app before this change still finds it');
 
 select * from finish();
 rollback;

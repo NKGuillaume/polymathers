@@ -10,6 +10,7 @@ import { QuestionForm, type QuestionView } from "@/components/assess/QuestionFor
 import { IdeaMap, type Near } from "@/components/lesson/IdeaMap";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
+import type { AnswerRecord } from "@/lib/assess/answer-record";
 import { PASS } from "@/lib/assess/engine";
 import { answered, begin, type Flow } from "@/lib/lesson-flow";
 import { ideaProgress } from "@/lib/lesson-progress";
@@ -65,8 +66,8 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
     return () => document.removeEventListener("keydown", key);
   });
 
-  const submit = async (answer: string) => {
-    const r = await answerTask((screen as Extract<Screen, { kind: "task" }>).question.slug, answer);
+  const submit = async (answer: string, _tries: number, record: AnswerRecord) => {
+    const r = await answerTask((screen as Extract<Screen, { kind: "task" }>).question.slug, answer, record);
     if (r.status !== "ok") return r;
     const { score } = r.feedback;
     const gradedLater = score === null;

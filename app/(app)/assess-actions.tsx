@@ -8,6 +8,7 @@ import type { RunnerQuestion } from "@/components/assess/Runner";
 import { questionView, runnerQuestion } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
+import { checkedRecord, UUID, type AnswerRecord } from "@/lib/assess/answer-record";
 import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
@@ -36,7 +37,6 @@ export type AnswerResult =
   | { status: "moved" };
 
 const SLUG_MAX_LENGTH = 200;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function session() {
   const supabase = await serverClient();
@@ -104,22 +104,25 @@ async function nextOrClose(userId: string, a: Assessment, material?: Material): 
   return null;
 }
 
-export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
+export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string, tries = 0, sent?: AnswerRecord): Promise<AnswerResult> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId) || typeof exerciseSlug !== "string") return { status: "moved" };
   const supabase = await serverClient();
   const [{ data: { user } }, { data: a, error }] = await Promise.all([
     supabase.auth.getUser(),
     supabase.schema("learn").from("assessments")
-      .select(`${COLS}, user_id` as const).eq("id", assessmentId).is("finished_at", null).maybeSingle(),
+      .select(`${COLS}, user_id` as const).eq("id", assessmentId).maybeSingle(),
   ]);
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
   if (typeof answer !== "string") return { status: "rejected", reason: answer.reason };
   if (error) throw new Error(`answerQuestion: ${error.message}`);
   if (!a || a.user_id !== user.id) return { status: "moved" };
+  const { answerId, milliseconds } = checkedRecord(sent);
+  const savedEarlier = () => replyAgain(user.id, a as Assessment, exerciseSlug, answerId);
+  if (a.finished_at) return savedEarlier();
   const { next: asked, material } = await turn(supabase, user.id, a as Assessment);
   const q = asked?.question;
-  if (!q || q.slug !== exerciseSlug) return { status: "moved" };
+  if (!q || q.slug !== exerciseSlug) return savedEarlier();
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
 
@@ -128,7 +131,7 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
 
   const admin = adminClient();
   const learn = admin.schema("learn");
-  const { data: attemptId, error: serr } = await learn.rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer, p_assessment: a.id });
+  const { data: attemptId, error: serr } = await learn.rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer, p_assessment: a.id, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (serr) {
     if (serr.message === "already_answered" || serr.message === "assessment_closed") return { status: "moved" };
     throw new Error(`answerQuestion: save failed: ${serr.message}`);
@@ -145,7 +148,19 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
   return { status: "ok", feedback: { ...feedback, last: !next }, next };
 }
 
-export async function answerTask(exerciseSlug: string, raw: string): Promise<AnswerResult> {
+async function replyAgain(userId: string, a: Assessment, exerciseSlug: string, answerId: string | null): Promise<AnswerResult> {
+  if (!answerId) return { status: "moved" };
+  const { data: saved, error } = await adminClient().schema("learn").from("attempts").select("id, answer, exercises!inner(id, format, options)")
+    .eq("user_id", userId).eq("assessment_id", a.id).eq("answer_id", answerId).eq("exercises.slug", exerciseSlug).maybeSingle();
+  if (error) throw new Error(`replyAgain: ${error.message}`);
+  if (!saved) return { status: "moved" };
+  const graded = await gradeAttempt(saved.id, grader(userId));
+  const next = a.finished_at ? null : await nextOrClose(userId, a);
+  const feedback = await feedbackFor(saved.exercises as unknown as Asked, saved.answer, graded, !next);
+  return { status: "ok", feedback, next };
+}
+
+export async function answerTask(exerciseSlug: string, raw: string, sent?: AnswerRecord): Promise<AnswerResult> {
   if (typeof exerciseSlug !== "string" || exerciseSlug.length > SLUG_MAX_LENGTH) return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
@@ -155,7 +170,8 @@ export async function answerTask(exerciseSlug: string, raw: string): Promise<Ans
   if (!q) return { status: "moved" };
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
-  const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer });
+  const { answerId, milliseconds } = checkedRecord(sent);
+  const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {
     console.error("answerTask:", e);
@@ -185,7 +201,7 @@ export async function morePractice(seen: string[]): Promise<PracticeBatch> {
   return { cards: draw.questions.map((q) => ({ question: questionView(q, seed), lesson: { slug: q.lessons.slug, title: q.lessons.title }, why: q.why })), seen: draw.seen.slice(-SEEN_MAX) };
 }
 
-export async function answerPractice(exerciseSlug: string, raw: string, tries = 0): Promise<AnswerResult> {
+export async function answerPractice(exerciseSlug: string, raw: string, tries = 0, sent?: AnswerRecord): Promise<AnswerResult> {
   if (typeof exerciseSlug !== "string" || exerciseSlug.length > SLUG_MAX_LENGTH) return { status: "moved" };
   const { supabase, user } = await session();
   if (!user) return { status: "rejected", reason: "signed_out" };
@@ -201,9 +217,10 @@ export async function answerPractice(exerciseSlug: string, raw: string, tries = 
   try {
     const [late, opened] = await Promise.all([overdue(supabase, user.id), openedToday(supabase, user.id, q.lessons.slug)]);
     const helped = tries > 0 || opened;
-    const { error } = await adminClient().schema("learn").from("practice_answers").insert({ user_id: user.id, exercise_id: q.id, score: graded.score, helped });
+    const record = checkedRecord(sent);
+    const { error } = await adminClient().schema("learn").rpc("save_practice_answer", { p_user: user.id, p_exercise: q.id, p_score: graded.score, p_helped: helped, p_answer_id: record.answerId, p_milliseconds: record.milliseconds });
     if (error) throw new Error(error.message);
-    if (q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped);
+    if (q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped, record);
   } catch (e) {
     console.error("answerPractice: answer not saved:", e);
   }
@@ -231,9 +248,9 @@ async function gradeUnsaved(question: Asked, answer: string) {
   return graded;
 }
 
-async function countAsReview(userId: string, q: PracticeQuestion, answer: string, helped: boolean): Promise<void> {
+async function countAsReview(userId: string, q: PracticeQuestion, answer: string, helped: boolean, { answerId, milliseconds }: AnswerRecord): Promise<void> {
   const learn = adminClient().schema("learn");
-  const { data: attemptId, error } = await learn.rpc("save_attempt", { p_user: userId, p_exercise: q.id, p_answer: answer });
+  const { data: attemptId, error } = await learn.rpc("save_attempt", { p_user: userId, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (error) throw new Error(`review not saved: ${error.message}`);
   if (helped) {
     const { error: herr } = await learn.from("attempts").update({ helped }).eq("id", attemptId);

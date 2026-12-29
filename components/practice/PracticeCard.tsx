@@ -79,8 +79,8 @@ export function PracticeCard({ rows: drawn }: { rows: CardRow[] }) {
                 {(isOpen || results[i]) && !closed.includes(i) && (
                   <QuestionForm
                     question={question}
-                    submit={async (answer, tries) => {
-                      const result = await answerPractice(question.slug, answer, tries);
+                    submit={async (answer, tries, record) => {
+                      const result = await answerPractice(question.slug, answer, tries, record);
                       if (result.status === "ok") setResults((old) => ({ ...old, [i]: (result.feedback.score ?? 0) >= PASS ? "right" : "missed" }));
                       return result;
                     }}
