@@ -87,3 +87,28 @@ test("a related concept is listed on both sides, opens on click, and its lines c
   await expect(links).not.toHaveText(all);
   await db.from("concept_links").delete().eq("concept_id", a.id).eq("related_id", b.id).throwOnError();
 });
+
+test("one pathway loads only its own ideas, and the rest arrives when asked for, even after a failure", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Email or username").fill("jon");
+  await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL((u) => u.pathname !== "/sign-in");
+
+  const { data } = await learn().from("concepts").select("slug, name").in("slug", ["series", "binary-search"]).throwOnError();
+  const [inside, outside] = ["series", "binary-search"].map((slug) => data!.find((c) => c.slug === slug)!);
+  const sent = await (await page.goto("/concepts?view=series-basics"))!.text();
+  expect(sent).toContain(inside.name);
+  expect(sent).not.toContain(outside.name);
+
+  await page.route("**/concepts?*", (r) => (r.request().method() === "POST" ? r.abort() : r.continue()));
+  await page.route("**/concepts", (r) => (r.request().method() === "POST" ? r.abort() : r.continue()));
+  await page.getByRole("button", { name: "All concepts" }).click();
+  await expect(page.getByText("The rest of the graph didn't load.")).toBeVisible();
+  await expect(page.getByRole("button", { name: `${inside.name} New` })).toBeVisible();
+  await page.unrouteAll();
+  await page.getByRole("button", { name: "Try again" }).click();
+  await page.getByRole("button", { name: `${outside.name} New` }).click();
+  await expect(page.getByRole("link", { name: "Learn it" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Taught in", exact: true })).toBeVisible();
+});

@@ -6,16 +6,16 @@ import { CornersOutIcon } from "@phosphor-icons/react/dist/ssr/CornersOut";
 import { MinusIcon } from "@phosphor-icons/react/dist/ssr/Minus";
 import { PlusIcon } from "@phosphor-icons/react/dist/ssr/Plus";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
-import { conceptHistory, type History } from "@/app/(app)/concepts/actions";
+import { conceptDetails, wholeGraph, type ConceptDetails } from "@/app/(app)/concepts/actions";
 import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
 import { searchConcepts, shownNodes, tiesOf, type EdgeKind, type Graph, type GraphNode, type Status } from "@/lib/concept-graph";
-import type { ConceptInfo, PathwayInfo } from "@/lib/concepts";
+import type { PathwayInfo } from "@/lib/concepts";
+import { isInPathways, unpack, type SentGraph } from "@/lib/graph-part";
 import { ARROWS, DASH, GraphView, NEW } from "./view";
 
 type Props = {
-  graph: Graph;
+  sent: SentGraph;
   pathways: PathwayInfo[];
-  info: Record<string, ConceptInfo>;
   enrolled: string[];
   status: Record<string, Status>;
   ready: string[];
@@ -43,9 +43,13 @@ export function Mark({ status, tone }: { status: Status; tone?: string }) {
   );
 }
 
-export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, weak, review, start }: Props) {
+export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, ready, weak, review, start }: Props) {
+  const [sent, setSent] = useState(firstSent);
+  const graph = useMemo(() => unpack(sent), [sent]);
   const nodes = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph]);
-  const [view, setView] = useState(start.view);
+  const [askedView, setAskedView] = useState(start.view);
+  const [loadedView] = useState(start.view);
+  const view = sent.isWhole ? askedView : loadedView;
   const [selected, setSelected] = useState(() => graph.nodes.find((n) => n.kind === "concept" && n.slug === start.at)?.id ?? null);
   const [off, setOff] = useState<string[]>([]);
   const [show, setShow] = useState("");
@@ -56,6 +60,20 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
   const inks = useRef<HTMLSpanElement>(null);
   const stage = useRef<GraphView | null>(null);
   const panel = useRef<HTMLDivElement>(null);
+
+  const selectedNode = selected ? nodes.get(selected) : undefined;
+  const isSelectedComplete = !selectedNode || selectedNode.kind === "subject" || isInPathways(selectedNode, loadedView === "mine" ? enrolled : [loadedView]);
+  const needsRest = !sent.isWhole && (askedView !== loadedView || !isSelectedComplete);
+  const [tries, setTries] = useState(0);
+  const [failedTry, setFailedTry] = useState<number | null>(null);
+  const didRestFail = failedTry === tries;
+  useEffect(() => {
+    if (!needsRest) return;
+    let isWanted = true;
+    const fail = () => { if (isWanted) setFailedTry(tries); };
+    wholeGraph().then((whole) => { if (!whole) fail(); else if (isWanted) setSent(whole); }, fail);
+    return () => { isWanted = false; };
+  }, [needsRest, tries]);
 
   const fits = useMemo(() => {
     const inView = view === "all" ? null : new Set(view === "mine" ? enrolled : [view]);
@@ -89,21 +107,21 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
   const node = selected ? nodes.get(selected)! : null;
   const at = node?.kind === "concept" ? node.slug : null;
   useEffect(() => {
-    const query = new URLSearchParams({ ...(view !== "all" && { view }), ...(at && { at }) }).toString();
+    const query = new URLSearchParams({ ...(askedView !== "all" && { view: askedView }), ...(at && { at }) }).toString();
     history.replaceState(null, "", `/concepts${query && `?${query}`}`);
-  }, [view, at]);
+  }, [askedView, at]);
 
   const choose = (id: string | null) => {
     setSelected(id);
     requestAnimationFrame(() => panel.current?.querySelector<HTMLElement>(id ? "h2" : "input")?.focus());
   };
-  const see = (next: string) => { setView(next); setOff([]); };
+  const see = (next: string) => { setAskedView(next); setOff([]); };
   const flip = (slug: string) => setOff((had) => (had.includes(slug) ? had.filter((s) => s !== slug) : [...had, slug]));
   const subjects = graph.nodes.filter((n) => n.kind === "subject").toSorted((a, b) => a.name.localeCompare(b.name));
   const inside = subjects.filter((s) => counts.has(s.slug));
   const hidden = inside.filter((s) => off.includes(s.slug)).length;
   const dots = scene.nodes.filter((n) => n.kind === "concept").length;
-  const one = view !== "all" && view !== "mine";
+  const one = askedView !== "all" && askedView !== "mine";
   const mine = pathways.filter((p) => enrolled.includes(p.slug));
   const others = pathways.filter((p) => !enrolled.includes(p.slug));
   const nothingStarted = view === "mine" && !enrolled.length;
@@ -114,11 +132,11 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
         <h1 className="text-display-sm">Concept graph</h1>
         <div role="group" aria-label="View" className="grid w-full grid-cols-2 items-center gap-2 sm:flex sm:w-auto">
           {[["all", "All concepts"], ["mine", "My pathways"]].map(([key, name]) => (
-            <button key={key} type="button" aria-pressed={view === key} onClick={() => see(key)} className={`${BUTTON} ${GHOST} aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-ground`}>
+            <button key={key} type="button" aria-pressed={askedView === key} onClick={() => see(key)} className={`${BUTTON} ${GHOST} aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-ground`}>
               {name}
             </button>
           ))}
-          <select aria-label="One pathway" value={one ? view : ""} onChange={(e) => see(e.target.value || "all")} className={`${SELECT} min-w-0 sm:w-56! ${one ? "border-text" : ""}`}>
+          <select aria-label="One pathway" value={one ? askedView : ""} onChange={(e) => see(e.target.value || "all")} className={`${SELECT} min-w-0 sm:w-56! ${one ? "border-text" : ""}`}>
             <option value="">One pathway</option>
             {[["Started", mine], ["Not started", others]].map(([name, group]) => (group as PathwayInfo[]).length > 0 && (
               <optgroup key={name as string} label={name as string}>
@@ -147,7 +165,15 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
             <button type="button" aria-label="Zoom out" onClick={() => stage.current?.zoom(1 / 1.5)} className={ICON}><MinusIcon size={18} aria-hidden="true" /></button>
             <button type="button" aria-label="Show the whole graph" onClick={() => stage.current?.fit()} className={ICON}><CornersOutIcon size={18} aria-hidden="true" /></button>
           </div>
-          {!scene.nodes.length && (
+          <div role="status" className="absolute top-3 left-3">
+            {needsRest && (
+              <p className="flex min-h-11 items-center gap-3 rounded-ui border-[1.5px] border-field bg-surface px-3 text-small">
+                {didRestFail ? "The rest of the graph didn't load." : "Loading the rest of the graph"}
+                {didRestFail && <button type="button" onClick={() => setTries(tries + 1)} className="min-h-11 rounded-ui font-semibold underline">Try again</button>}
+              </p>
+            )}
+          </div>
+          {!scene.nodes.length && !needsRest && (
             <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
               <p>{nothingStarted ? "Start a pathway and its concepts appear here." : "No concept fits these choices."}</p>
               {nothingStarted && <Link href="/pathways" className={`${BUTTON} ${PRIMARY}`}>See the pathways</Link>}
@@ -176,7 +202,7 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
 
         <div ref={panel} className="min-h-0 lg:row-span-2 lg:overflow-y-auto">
           {node ? (
-            <Details key={node.id} node={node} nodes={nodes} graph={graph} pathways={pathways} info={info[node.id]} status={status} review={review[node.id]} weak={weak.includes(node.id)} choose={choose} open={(slug) => { see(slug); choose(null); }} />
+            <Details key={node.id} node={node} nodes={nodes} graph={graph} pathways={pathways} status={status} review={review[node.id]} weak={weak.includes(node.id)} choose={choose} open={(slug) => { see(slug); choose(null); }} />
           ) : (
             <section aria-labelledby="list">
               <input type="search" aria-label="Find a concept" placeholder="Find a concept" value={find} onChange={(e) => setFind(e.target.value)} className={INPUT} />
@@ -229,18 +255,21 @@ export function ConceptGraph({ graph, pathways, info, enrolled, status, ready, w
 }
 
 type DetailsProps = {
-  node: GraphNode; nodes: Map<string, GraphNode>; graph: Graph; pathways: PathwayInfo[]; info?: ConceptInfo; status: Record<string, Status>;
+  node: GraphNode; nodes: Map<string, GraphNode>; graph: Graph; pathways: PathwayInfo[]; status: Record<string, Status>;
   review?: string; weak: boolean; choose: (id: string | null) => void; open: (pathway: string) => void;
 };
 
-function Details({ node, nodes, graph, pathways, info, status, review, weak, choose, open }: DetailsProps) {
-  const [past, setPast] = useState<History | null | "waiting">(node.kind === "concept" && (status[node.id] ?? "new") !== "new" ? "waiting" : null);
+function Details({ node, nodes, graph, pathways, status, review, weak, choose, open }: DetailsProps) {
+  const [details, setDetails] = useState<ConceptDetails | "waiting" | "failed">("waiting");
+  const isWaiting = node.kind === "concept" && details === "waiting";
   useEffect(() => {
-    if (past !== "waiting") return;
-    let here = true;
-    conceptHistory(node.id).then((h) => here && setPast(h), () => here && setPast(null));
-    return () => { here = false; };
-  }, [node.id, past]);
+    if (!isWaiting) return;
+    let isHere = true;
+    conceptDetails(node.id).then((found) => isHere && setDetails(found ?? "failed"), () => isHere && setDetails("failed"));
+    return () => { isHere = false; };
+  }, [node.id, isWaiting]);
+  const known = typeof details === "string" ? null : details;
+  const past = known?.history;
   const ties = tiesOf(node.id, graph.edges);
   const inside = pathways.filter((p) => node.pathways.includes(p.slug));
   const concept = node.kind === "concept";
@@ -251,7 +280,7 @@ function Details({ node, nodes, graph, pathways, info, status, review, weak, cho
     { title: "Related to", ids: ties.filter((t) => t.edge.kind === "related").map((t) => t.id) },
     { title: node.kind === "subject" ? "Pathways" : "Concepts", ids: concept ? [] : ties.filter((t) => t.edge.from === node.id).map((t) => t.id) },
   ].filter((g) => g.ids.length);
-  const weakest = past && past !== "waiting" ? [...past.settings, ...past.abilities].filter((t) => t.right / t.of < 0.7).toSorted((a, b) => a.right / a.of - b.right / b.of)[0] : undefined;
+  const weakest = past ? [...past.settings, ...past.abilities].filter((t) => t.right / t.of < 0.7).toSorted((a, b) => a.right / a.of - b.right / b.of)[0] : undefined;
 
   return (
     <section aria-labelledby="concept" className="pb-6">
@@ -266,11 +295,18 @@ function Details({ node, nodes, graph, pathways, info, status, review, weak, cho
           {review && mark !== "due" && <span className="text-text-2">Review {review}</span>}
         </p>
       )}
-      {info?.definition && <p className="mt-3">{info.definition}</p>}
-      {concept && info && (
+      {isWaiting && <p role="status" className="mt-3 text-text-2">Loading what it means</p>}
+      {details === "failed" && (
+        <p role="alert" className="mt-3">
+          This idea&apos;s details didn&apos;t load.{" "}
+          <button type="button" onClick={() => setDetails("waiting")} className="min-h-11 rounded-ui font-semibold underline">Try again</button>
+        </p>
+      )}
+      {known?.definition && <p className="mt-3">{known.definition}</p>}
+      {concept && (known || mark === "due") && (
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={`/lesson/${info.lessons[0].slug}`} className={`${BUTTON} ${mark === "due" ? GHOST : PRIMARY}`}>{mark === "new" ? "Learn it" : weak ? "Go over the lesson" : "Open the lesson"}</Link>
           {mark === "due" && <Link href="/review" className={`${BUTTON} ${PRIMARY}`}>Review now</Link>}
+          {known && known.lessons.length > 0 && <Link href={`/lesson/${known.lessons[0].slug}`} className={`${BUTTON} ${mark === "due" ? GHOST : PRIMARY}`}>{mark === "new" ? "Learn it" : weak ? "Go over the lesson" : "Open the lesson"}</Link>}
         </div>
       )}
       {node.kind === "pathway" && (
@@ -280,8 +316,7 @@ function Details({ node, nodes, graph, pathways, info, status, review, weak, cho
         </div>
       )}
 
-      {past === "waiting" && <p role="status" className="mt-6 text-small text-text-2">Loading your answers</p>}
-      {past && past !== "waiting" && past.last && (
+      {past?.last && (
         <div className="mt-6">
           <h3 className="text-title">Your answers</h3>
           {weakest && <p className="mt-1 text-small">Practise this next: <strong>{weakest.name}</strong></p>}
@@ -318,11 +353,11 @@ function Details({ node, nodes, graph, pathways, info, status, review, weak, cho
         </div>
       ))}
 
-      {concept && info && (
+      {known && (
         <div className="mt-6">
           <h3 className="text-title">{inside.length > 1 ? `Taught in ${inside.length} pathways` : "Taught in"}</h3>
           <ul className="mt-1 grid gap-1">
-            {info.lessons.map((l) => {
+            {known.lessons.map((l) => {
               const p = pathways.find((x) => x.slug === l.pathway)!;
               return (
                 <li key={l.slug}>
