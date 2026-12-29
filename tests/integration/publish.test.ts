@@ -3,7 +3,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadContent, type ContentTree } from "@/lib/content/load";
 import { conceptData } from "@/lib/concepts";
-import { publish } from "@/lib/content/publish";
+import { plan, publish } from "@/lib/content/publish";
 import { localDb } from "./db";
 
 const fixtures = () => loadContent(path.resolve(__dirname, "../fixtures/content"));
@@ -102,7 +102,7 @@ describe("publish", () => {
     expect(old.status).toBe("published");
   });
 
-  it("drafts a missing lesson and deletes a missing exercise when no learner data exists", async () => {
+  it("drafts a missing lesson and stops asking a missing question, and asks it again when it comes back", async () => {
     const tree = fixtures();
     await publish(tree, db);
     const next = fixtures();
@@ -110,7 +110,12 @@ describe("publish", () => {
     next.lessons[0].exercises = next.lessons[0].exercises.filter((e) => e.key !== "c1");
     await publish(next, db, { allowDraft: true });
     expect((await learn.from("lessons").select("status").eq("slug", gone.slug).single()).data!.status).toBe("draft");
-    expect(await count("exercises", "slug", [`${next.lessons[0].slug}--c1`])).toBe(0);
+    const kind = async () => (await learn.from("exercises").select("kind").eq("slug", `${next.lessons[0].slug}--c1`).single().throwOnError()).data!.kind;
+    expect(await kind()).toBe("exercise");
+    expect((await plan(next, db)).toRetire).toEqual([]);
+    await publish(tree, db);
+    expect(await kind()).toBe("check");
+    expect((await learn.from("lessons").select("status").eq("slug", gone.slug).single()).data!.status).toBe("published");
   });
 
   it("hides a removed lesson that was only opened and keeps the learner's place, but refuses once it is finished", async () => {
@@ -133,7 +138,7 @@ describe("publish", () => {
     expect(kept).toEqual([{ section_reached: place.section_reached }]);
   });
 
-  it("deletes hundreds of questions with long names in one publish", async () => {
+  it("retires hundreds of questions with long names in one publish", async () => {
     const tree = fixtures();
     const lesson = tree.lessons[0];
     const kept = lesson.exercises;
@@ -143,9 +148,103 @@ describe("publish", () => {
     await publish(tree, db);
     lesson.exercises = kept;
     await publish(tree, db);
-    const { data } = await learn.from("exercises").select("slug").like("slug", `${lesson.slug}--a-question-with%`).throwOnError();
-    expect(data).toEqual([]);
+    const { data } = await learn.from("exercises").select("kind").like("slug", `${lesson.slug}--a-question-with%`).throwOnError();
+    expect(data!.map((question) => question.kind)).toEqual(extra.map(() => "exercise"));
   });
+
+  it("can stop before any write: learners keep whole lessons, and running it again finishes the job", async () => {
+    const [before, after] = [fixtures(), fixtures()];
+    const added = before.lessons.pop()!;
+    const removed = after.lessons.shift()!;
+    const kept = after.lessons.filter((lesson) => lesson.slug !== added.slug);
+    const lessonSlugs = [...new Set([...before.lessons, ...after.lessons].map((lesson) => lesson.slug))];
+    const shown = async () => {
+      const { data } = await learn.from("lessons").select("slug, title, lesson_concepts(concept_id), exercises(kind)").eq("status", "published").in("slug", lessonSlugs).order("slug").throwOnError();
+      return data!.map((lesson) => ({ slug: lesson.slug, ideas: lesson.lesson_concepts.length, checkpoint: lesson.exercises.filter((exercise) => exercise.kind === "end_check").length }));
+    };
+    const links = async () => (await learn.from("concept_prereqs").select("concept_id, prereq_id, concepts!concept_prereqs_concept_id_fkey!inner(slug)").in("concepts.slug", after.concepts.map((concept) => concept.slug)).throwOnError()).data!.length;
+
+    await publish(before, db);
+    const linksBefore = await links();
+    await publish(after, db, { allowDraft: true });
+    const finished = await shown();
+    expect(finished.map((lesson) => lesson.slug)).not.toContain(removed.slug);
+
+    let stopped = true;
+    for (let stopAt = 1; stopped; stopAt++) {
+      await cleanup(fixtures());
+      await publish(before, db);
+      const dying = localDb((writeNumber) => {
+        if (writeNumber >= stopAt) throw new Error("the connection died");
+      });
+      stopped = await publish(after, dying, { allowDraft: true }).then(() => false, (error: Error) => {
+        expect(error.message).toContain("the connection died");
+        return true;
+      });
+      const seen = await shown();
+      expect(seen.map((lesson) => lesson.slug)).toEqual(expect.arrayContaining(kept.map((lesson) => lesson.slug)));
+      for (const lesson of seen) {
+        expect(lesson.ideas, `${lesson.slug} lost its ideas at write ${stopAt}`).toBeGreaterThan(0);
+        expect(lesson.checkpoint, `${lesson.slug} has no checkpoint at write ${stopAt}`).toBeGreaterThan(0);
+      }
+      expect(await links(), `links between ideas were lost at write ${stopAt}`).toBeGreaterThanOrEqual(linksBefore);
+      await publish(after, db, { allowDraft: true });
+      expect(await shown()).toEqual(finished);
+    }
+  }, 180_000);
+
+  it.each(["answers", "finishes"] as const)("keeps a removed lesson up when a learner %s it while the publish runs", async (act) => {
+    await publish(fixtures(), db);
+    const next = fixtures();
+    const removed = next.lessons.pop()!;
+    const { data: lesson } = await learn.from("lessons").select("id, exercises(id)").eq("slug", removed.slug).single().throwOnError();
+    let writes = 0;
+    await publish(next, localDb((writeNumber) => { writes = writeNumber; }), { allowDraft: true });
+    for (let actAt = 1; actAt <= writes; actAt++) {
+      await publish(fixtures(), db);
+      const { data: learner, error } = await db.auth.admin.createUser({ email: `racing-${actAt}-${Date.now()}@example.test`, email_confirm: true });
+      if (error) throw error;
+      const user_id = learner.user.id;
+      const busy = localDb(async (writeNumber) => {
+        if (writeNumber !== actAt) return;
+        if (act === "answers") await learn.from("attempts").insert({ user_id, exercise_id: lesson!.exercises[0].id, answer: "x" }).throwOnError();
+        else await learn.from("lesson_progress").insert({ user_id, lesson_id: lesson!.id, completed_at: new Date().toISOString() }).throwOnError();
+      });
+      await publish(next, busy, { allowDraft: true }).catch((e: Error) => expect(e.message).toContain(removed.slug));
+      const { data: now } = await learn.from("lessons").select("status").eq("id", lesson!.id).single().throwOnError();
+      expect(now!.status, `hidden after write ${actAt}`).toBe("published");
+      await db.auth.admin.deleteUser(user_id);
+    }
+  }, 180_000);
+
+  it("never loses an answer to a removed question, whether it was practised before or answered while the publish runs", async () => {
+    const next = fixtures();
+    const lesson = next.lessons[0];
+    lesson.exercises = lesson.exercises.filter((exercise) => exercise.key !== "c1");
+    let writes = 0;
+    await publish(fixtures(), db);
+    await publish(next, localDb((writeNumber) => { writes = writeNumber; }));
+    for (let actAt = 0; actAt <= writes; actAt++) {
+      await publish(fixtures(), db);
+      const { data: question } = await learn.from("exercises").select("id").eq("slug", `${lesson.slug}--c1`).single().throwOnError();
+      const { data: learner, error } = await db.auth.admin.createUser({ email: `asked-${actAt}-${Date.now()}@example.test`, email_confirm: true });
+      if (error) throw error;
+      const answered = { user_id: learner.user.id, exercise_id: question!.id };
+      const practise = () => learn.from("practice_answers").insert({ ...answered, score: 0, helped: false }).throwOnError();
+      if (actAt === 0) await practise();
+      const busy = localDb(async (writeNumber) => {
+        if (writeNumber !== actAt) return;
+        await practise();
+        await learn.from("attempts").insert({ ...answered, answer: "x" }).throwOnError();
+      });
+      await publish(next, busy);
+      for (const table of actAt ? ["practice_answers", "attempts"] : ["practice_answers"]) {
+        const { data: left } = await learn.from(table).select("id").eq("user_id", answered.user_id).throwOnError();
+        expect(left, `${table} lost at write ${actAt}`).toHaveLength(1);
+      }
+      await db.auth.admin.deleteUser(answered.user_id);
+    }
+  }, 180_000);
 
   it("throws empty_content for a tree with no lessons", async () => {
     const tree = fixtures();
@@ -169,7 +268,6 @@ describe("publish", () => {
   it("aborts with plan_changed when the plan differs from the confirmed one", async () => {
     const tree = fixtures();
     await publish(tree, db);
-    const { plan } = await import("@/lib/content/publish");
     const confirmed = await plan(tree, db);
     const partial = fixtures();
     partial.lessons.pop();
