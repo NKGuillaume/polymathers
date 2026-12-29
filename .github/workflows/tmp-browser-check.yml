@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [claude/fix-silent-progress, claude/fix-result-headline, claude/fix-swipe-on-pieces, claude/fix-graph-download, claude/fix-menu, claude/password-reset, claude/tmp-all-together]
+        ref: [claude/fix-silent-progress, claude/fix-swipe-on-pieces]
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
