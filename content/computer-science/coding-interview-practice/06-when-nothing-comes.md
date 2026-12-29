@@ -533,4 +533,4 @@ If the last step tells you nothing, try the first one, or the largest piece. You
 
 - [How to Solve It](https://en.wikipedia.org/wiki/How_to_Solve_It), on Wikipedia: a mathematician's advice for people who are stuck, with a simpler problem and working backwards among it.
 - [Decomposition](https://en.wikipedia.org/wiki/Decomposition_(computer_science)), on Wikipedia: splitting a problem into parts.
-- The lessons "Goals inside goals" and "See it another way" in [Human Problem Solving](/pathways/human-problem-solving), and "A note for every day" in [Code Patterns](/pathways/code-patterns).
+- The lesson "A note for every day" in [Code Patterns](/pathways/code-patterns).

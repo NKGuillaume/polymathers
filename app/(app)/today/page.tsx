@@ -48,7 +48,7 @@ export default async function TodayPage() {
     const p = e.pathways as unknown as { id: string; slug: string; title: string; subjects: Subject; lessons: Lesson[] };
     const lessons = p.lessons.filter((l) => l.status === "published").sort((a, b) => a.position - b.position);
     return { ...p, lessons, done: lessons.filter((l) => done.has(l.id)).length, next: lessons.find((l) => !done.has(l.id)) };
-  });
+  }).filter((p) => p.lessons.length > 0);
   const recent = sessions.data!.map((s) => ({ ...s, lesson: s.lessons as unknown as { slug: string; title: string; pathway_id: string } | null }));
 
   const open = recent.find((s) => !s.finished_at);
