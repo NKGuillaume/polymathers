@@ -291,47 +291,6 @@ data-expiry:
     at: [16.3, 4.3]
   - text: deleted
     at: [28.6, 2.2]
-spread-out-refreshes:
-  kind: plot
-  alt: Refreshes in progress over a day. Started within one hour, 10,000 are in progress for that hour and none afterwards. Spread over 24 hours, 417 are in progress at any time.
-  caption: 12 million refreshes of 3 seconds each. Both shapes have the same area, so the work is equal. The peak falls from 10,000 to 417.
-  x: [0, 24.8]
-  y: [0, 11000]
-  xlabel: hour of the day
-  ylabel: refreshes in progress
-  xticks: [0, 6, 12, 18, 24]
-  yticks:
-  - [0, '0']
-  - [5000, '5,000']
-  - [10000, '10,000']
-  marks:
-  - area:
-    - [0, 0]
-    - [24, 0]
-    - [24, 417]
-    - [0, 417]
-    mark: true
-  - area:
-    - [0, 0]
-    - [1, 0]
-    - [1, 10000]
-    - [0, 10000]
-  - text: 'all within one hour: 10,000'
-    at: [10.2, 9700]
-  - text: 'spread over the day: 417'
-    at: [14, 1300]
-running-totals:
-  kind: table
-  alt: A total for food in cents. It starts at 20,000. Payment p7 of 1,200 is inserted and the total becomes 21,200. Payment p7 arrives again, its id exists, the insert fails and the total stays 21,200. Payment p8 of 500 makes it 21,700.
-  caption: The total is changed only if the insert worked. So the repeat of p7 stops at its id, and the money is not counted twice.
-  head: [payment, insert, 'food, in cents']
-  rows:
-  - [before, '', '20,000']
-  - ['p7, 1,200', stored, '21,200']
-  - [p7 again, 'fails: id exists', '21,200']
-  - ['p8, 500', stored, '21,700']
-  marks:
-  - [2, 1]
 two-sided-search:
   kind: graph
   alt: 'A friend graph between Ana on the left and Kim on the right. Each side goes two steps: 50 friends, then 2,500 friends of friends. One person, marked, is reached from both sides and joins the two halves.'
@@ -646,49 +605,6 @@ consistent-hashing:
   - line:
     - [0, 0.94]
     - [0, 1.06]
-sliding-window-counts:
-  kind: cells
-  alt: Hourly sales of one product. The old window covers hours 1 to 168 and holds 900 sales. The new window covers hours 2 to 169. Hour 1 with 12 sales drops out, hour 169 with 20 comes in, so the total is 908.
-  caption: The hours in the middle are in both windows, so nobody has to read them again. The new total is 900 + 20 − 12 = 908.
-  rows:
-  - label: 'The past 168 hours: 900 sales'
-    cells: ['12', '5', …, '9', '20']
-    ghosts: [4]
-    index: [hour 1, '2', '', '168', '169']
-  - label: 'One hour later: 908 sales'
-    cells: ['12', '5', …, '9', '20']
-    ghosts: [0]
-    marks: [4]
-    index: [hour 1, '2', '', '168', '169']
-mergeable-top-lists:
-  kind: cells
-  alt: Server A counted lamp 10 and chair 9, server B desk 10 and chair 9. Each reports only its best product, so lamp and desk are compared. Counted by product, the chair has 18 and is first.
-  caption: The chair is second on both servers, so neither reports it (dashed). Only when all sales of a product are counted in one place does its 18 show up.
-  rows:
-  - label: Server A reports its top 1
-    cells: [lamp 10, chair 9]
-    ghosts: [1]
-  - label: Server B reports its top 1
-    cells: [desk 10, chair 9]
-    ghosts: [1]
-  - label: The same sales, counted by product
-    cells: [chair 18, lamp 10, desk 10]
-    marks: [0]
-crawl-frontier:
-  kind: cells
-  alt: Three sites, each with its own queue of pages, the most important first. The site shop may be asked again in 0.6 seconds, news is ready now, and wiki in 0.2 seconds. The first page of news is fetched next.
-  caption: The first page of a site that has rested is next, here `/today`. While shop and wiki rest, the crawler is busy elsewhere.
-  rows:
-  - label: 'shop: rests for another 0.6 s'
-    cells: [/, /sale, /hats]
-    ghosts: [0, 1, 2]
-  - label: 'news: may be asked now'
-    cells: [/today, /sport, /old]
-    marks: [0]
-  - label: 'wiki: rests for another 0.2 s'
-    cells: [/Moon, /Mars]
-    ghosts: [0, 1]
-near-duplicate-pages: {kind: sets, alt: 'Two overlapping sets of word runs. Page A has 10 runs of its own, page B has 10 of its own, and 90 are in both. Together there are 110 runs.', caption: 'In both: 90. In either: 10 + 90 + 10 = 110. So $J = 90/110 = 0.82$, above the limit of 0.8, and one page is dropped.', a: 'Page A: 100 runs', b: 'Page B: 100 runs', onlyA: '10', both: '90', onlyB: '10', mark: both}
 fan-out-on-write:
   kind: graph
   alt: One new post goes to a worker, which copies its id into the timeline list of each follower, 100 on average. Later each follower opens the app and reads only their own list.

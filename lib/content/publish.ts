@@ -53,8 +53,8 @@ export async function plan(tree: ContentTree, db: SupabaseClient): Promise<Publi
     (b, f, t) => learn.from("exercises").select("id, slug, lesson_id").in("lesson_id", b).order("id").range(f, t), "read exercises");
   const attempted = new Set((await readIn<{ id: string; exercise_id: string }>(exercises.map((e) => e.id),
     (b, f, t) => learn.from("attempts").select("id, exercise_id").in("exercise_id", b).order("id").range(f, t), "read attempts")).map((a) => a.exercise_id));
-  const progressed = new Set((await readIn<{ lesson_id: string; user_id: string }>(lessons.map((l) => l.id),
-    (b, f, t) => learn.from("lesson_progress").select("lesson_id, user_id").in("lesson_id", b).order("lesson_id").order("user_id").range(f, t), "read progress")).map((p) => p.lesson_id));
+  const finished = new Set((await readIn<{ lesson_id: string; user_id: string }>(lessons.map((l) => l.id),
+    (b, f, t) => learn.from("lesson_progress").select("lesson_id, user_id").in("lesson_id", b).not("completed_at", "is", null).order("lesson_id").order("user_id").range(f, t), "read progress")).map((p) => p.lesson_id));
 
   const orphans: string[] = [];
   const toDraft: string[] = [];
@@ -62,7 +62,7 @@ export async function plan(tree: ContentTree, db: SupabaseClient): Promise<Publi
   for (const l of lessons) {
     if (fileLessons.has(l.slug) || l.status !== "published") continue;
     const exIds = exercises.filter((e) => e.lesson_id === l.id).map((e) => e.id);
-    if (progressed.has(l.id) || exIds.some((id) => attempted.has(id))) orphans.push(l.slug);
+    if (finished.has(l.id) || exIds.some((id) => attempted.has(id))) orphans.push(l.slug);
     else toDraft.push(l.slug);
   }
   const byId = new Map(lessons.map((l) => [l.id, l.slug]));
