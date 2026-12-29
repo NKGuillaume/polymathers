@@ -7,8 +7,9 @@ const complaints = async (code: string) => {
   return result.messages.filter((message) => message.ruleId === RULE).length;
 };
 
-it("stops code that deletes rows, except where links are swapped after the new ones are saved", async () => {
+it("stops code that deletes rows, except for old links, which go after the new ones are saved", async () => {
   expect(await complaints('export const wipe = (db: Db) => db.from("exercises").delete().in("slug", ["a"]);')).toBe(1);
-  expect(await complaints('export const replaceLinks = (db: Db) => db.from("concept_links").delete().eq("concept_id", "a");')).toBe(0);
+  expect(await complaints('export const wipe = (db: Db) => db.from("exercises").delete({ count: "exact" }).in("slug", ["a"]);')).toBe(1);
+  expect(await complaints('export const saveLinks = (db: Db) => db.from("concept_links").delete().eq("concept_id", "a");')).toBe(0);
   expect(await complaints('export const forget = (seen: Map<string, number>) => seen.delete("a");')).toBe(0);
 });

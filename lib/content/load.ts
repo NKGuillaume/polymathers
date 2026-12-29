@@ -36,7 +36,6 @@ const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m;
 const NO_ALT_IMG = /!\[\s*\]\(/;
 export const TERM = /\]\(concept:([^)\s]*)\)/g;
 const PATHWAY_LINK = /\]\(\/pathways\/([^)\s]*)\)/g;
-const LESSON_LINK = /\]\(\/lesson\/([^)\s/#?]*)[^)\s]*\)/g;
 
 export function loadContent(root: string): ContentTree {
   const bad: string[] = [];
@@ -200,7 +199,6 @@ export function loadContent(root: string): ContentTree {
   const sourceSlugs = slugs(tree.sources);
   const conceptSlugs = slugs(tree.concepts);
   const pathwaySlugs = slugs(tree.pathways);
-  const lessonSlugs = slugs(raws.map(({ doc }) => doc));
   for (const c of tree.concepts)
     for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(c.file, `concept "${c.slug}" has unknown prereq "${p}"`);
   const joined = new Set(tree.concepts.flatMap((c) => c.prereqs.map((p) => [c.slug, p].sort().join(" "))));
@@ -222,8 +220,6 @@ export function loadContent(root: string): ContentTree {
       for (const [, c] of [s.markdown, ...Object.values(s.levels ?? {})].join("\n").matchAll(TERM)) if (!conceptSlugs.has(c)) fail(file, `section "${s.key}" links to unknown concept "${c}"`);
     for (const s of doc.sections)
       for (const [, linked] of [s.markdown, ...Object.values(s.levels ?? {})].join("\n").matchAll(PATHWAY_LINK)) if (!pathwaySlugs.has(linked)) fail(file, `section "${s.key}" links to unknown pathway "${linked}"`);
-    for (const s of doc.sections)
-      for (const [, linked] of [s.markdown, ...Object.values(s.levels ?? {})].join("\n").matchAll(LESSON_LINK)) if (!lessonSlugs.has(linked)) fail(file, `section "${s.key}" links to unknown lesson "${linked}"`);
     const keys = new Set<string>();
     for (const ex of doc.exercises) {
       if (!conceptSlugs.has(ex.concept)) fail(file, `exercise "${ex.key}" has unknown concept "${ex.concept}"`);

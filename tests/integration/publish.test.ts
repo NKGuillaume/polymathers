@@ -157,10 +157,14 @@ describe("publish", () => {
     const added = before.lessons.pop()!;
     const removed = after.lessons.shift()!;
     const kept = after.lessons.filter((lesson) => lesson.slug !== added.slug);
+    const retaught = kept[0];
+    const newIdea = after.concepts.find((concept) => !retaught.concepts.includes(concept.slug))!.slug;
+    retaught.concepts = [newIdea];
+    retaught.exercises = retaught.exercises.map((exercise) => ({ ...exercise, concept: newIdea }));
     const lessonSlugs = [...new Set([...before.lessons, ...after.lessons].map((lesson) => lesson.slug))];
     const shown = async () => {
-      const { data } = await learn.from("lessons").select("slug, title, lesson_concepts(concept_id), exercises(kind)").eq("status", "published").in("slug", lessonSlugs).order("slug").throwOnError();
-      return data!.map((lesson) => ({ slug: lesson.slug, ideas: lesson.lesson_concepts.length, checkpoint: lesson.exercises.filter((exercise) => exercise.kind === "end_check").length }));
+      const { data } = await learn.from("lessons").select("slug, title, lesson_concepts(concept_id), exercises(kind, concept_id)").eq("status", "published").in("slug", lessonSlugs).order("slug").throwOnError();
+      return data!.map((lesson) => ({ slug: lesson.slug, ideas: lesson.lesson_concepts.length, checkpoint: lesson.exercises.filter((exercise) => exercise.kind === "end_check" && lesson.lesson_concepts.some((idea) => idea.concept_id === exercise.concept_id)).length }));
     };
     const links = async () => (await learn.from("concept_prereqs").select("concept_id, prereq_id, concepts!concept_prereqs_concept_id_fkey!inner(slug)").in("concepts.slug", after.concepts.map((concept) => concept.slug)).throwOnError()).data!.length;
 
@@ -185,7 +189,7 @@ describe("publish", () => {
       expect(seen.map((lesson) => lesson.slug)).toEqual(expect.arrayContaining(kept.map((lesson) => lesson.slug)));
       for (const lesson of seen) {
         expect(lesson.ideas, `${lesson.slug} lost its ideas at write ${stopAt}`).toBeGreaterThan(0);
-        expect(lesson.checkpoint, `${lesson.slug} has no checkpoint at write ${stopAt}`).toBeGreaterThan(0);
+        expect(lesson.checkpoint, `${lesson.slug} has a checkpoint with nothing to ask at write ${stopAt}`).toBeGreaterThan(0);
       }
       expect(await links(), `links between ideas were lost at write ${stopAt}`).toBeGreaterThanOrEqual(linksBefore);
       await publish(after, db, { allowDraft: true });
@@ -216,6 +220,33 @@ describe("publish", () => {
       await db.auth.admin.deleteUser(user_id);
     }
   }, 180_000);
+
+  it("refuses to run over a lesson that a learner practised, or that a stopped run hid after it was answered", async () => {
+    await publish(fixtures(), db);
+    const next = fixtures();
+    const removed = next.lessons.pop()!;
+    const { data: lesson } = await learn.from("lessons").select("id, exercises(id)").eq("slug", removed.slug).single().throwOnError();
+    const { data: learner, error } = await db.auth.admin.createUser({ email: `practised-${Date.now()}@example.test`, email_confirm: true });
+    if (error) throw error;
+    users.push(learner.user.id);
+    await learn.from("practice_answers").insert({ user_id: learner.user.id, exercise_id: lesson!.exercises[0].id, score: 1, helped: false }).throwOnError();
+    await expect(publish(next, db, { allowDraft: true })).rejects.toThrow(`orphan_slug: ${removed.slug}`);
+    await learn.from("lessons").update({ status: "draft" }).eq("id", lesson!.id).throwOnError();
+    await expect(publish(next, db, { allowDraft: true })).rejects.toThrow(`orphan_slug: ${removed.slug}`);
+    await publish(fixtures(), db);
+    expect((await learn.from("lessons").select("status").eq("id", lesson!.id).single().throwOnError()).data!.status).toBe("published");
+  });
+
+  it("hides hundreds of lessons with long names in one publish", async () => {
+    const tree = fixtures();
+    const tooManyForOneRequest = 200;
+    const extra = Array.from({ length: tooManyForOneRequest }, (_, i) => ({ ...tree.lessons[0], slug: `a-lesson-with-a-name-longer-than-any-real-one-${i}`, exercises: [tree.lessons[0].exercises.find((exercise) => exercise.kind === "end_check")!] }));
+    tree.lessons.push(...extra);
+    await publish(tree, db);
+    await publish(fixtures(), db, { allowDraft: true });
+    const { data } = await learn.from("lessons").select("status").like("slug", "a-lesson-with-a-name%").throwOnError();
+    expect(data!.map((lesson) => lesson.status)).toEqual(extra.map(() => "draft"));
+  });
 
   it("never loses an answer to a removed question, whether it was practised before or answered while the publish runs", async () => {
     const next = fixtures();
