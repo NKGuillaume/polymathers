@@ -12,10 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         ref: [claude/tmp-all-together]
-        part: ["zz-attack", "--grep-invert attack --shard=1/2", "--grep-invert attack --shard=2/2"]
+        part: ["zz-attack", "zz-shots", "--grep-invert \"attack|shots\" --shard=1/2", "--grep-invert \"attack|shots\" --shard=2/2"]
+        include:
+          - { ref: main, part: "zz-attack -g \"sizes|strange\"" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref }}" }
+      - if: ${{ matrix.ref == 'main' }}
+        run: git fetch -q --depth=1 origin claude/tmp-all-together && git checkout FETCH_HEAD -- e2e/zz-attack.spec.ts
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
