@@ -34,3 +34,11 @@ export function safeNext(n: string | null, origin: string): string | null {
     return null;
   }
 }
+
+const AFTER_SIGN_IN = "/today";
+const ANY_ORIGIN = "http://localhost";
+
+export function pathAfterSignIn(asked: string | string[] | undefined): string {
+  const safeUrl = typeof asked === "string" ? safeNext(asked, ANY_ORIGIN) : null;
+  return safeUrl ? safeUrl.slice(ANY_ORIGIN.length) : AFTER_SIGN_IN;
+}

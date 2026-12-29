@@ -479,4 +479,3 @@ Did your new plan fail as well? Tell it in one sentence, and then what you did n
 - [The power of feedback revisited](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.03087/full), Wisniewski and others, 2020 (CC BY): 435 studies of feedback on learning, taken together.
 - [Teamwork](https://pressbooks.library.torontomu.ca/cmn279/chapter/11-1-teamwork/), in Communication at Work by Jordan Smith (CC BY 4.0): how to receive criticism without defending yourself.
 - [Career readiness competencies](https://www.naceweb.org/career-readiness/competencies/career-readiness-defined/), National Association of Colleges and Employers: where feedback and new tools appear on a list for employers.
-- [Mind and Behaviour](/pathways/mind-and-behaviour), lesson 5: why we notice what fits what we already believe.

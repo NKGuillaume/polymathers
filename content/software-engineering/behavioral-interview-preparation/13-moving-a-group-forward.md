@@ -442,5 +442,3 @@ In your story, do not say "I motivated Levi". Say what you asked, what you heard
 
 - [Teamwork](https://pressbooks.library.torontomu.ca/cmn279/chapter/11-1-teamwork/), in Communication at Work by Jordan Smith (CC BY 4.0): setting up a team, with clear goals, clear responsibilities and quick feedback.
 - [Consequences of team job demands](https://www.frontiersin.org/articles/10.3389/fpsyg.2017.02292/full), Mañas and others, 2018 (CC BY): the study of unclear roles in 11 teams.
-- [Human Problem Solving](/pathways/human-problem-solving), lesson 5: how one goal turns into smaller ones.
-- [Mind and Behaviour](/pathways/mind-and-behaviour), lesson 4: rewards, and how they can backfire.
