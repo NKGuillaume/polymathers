@@ -191,6 +191,71 @@ describe("publish", () => {
     expect(teaches).toEqual([{ lessons: { slug: lesson.slug }, concepts: { slug: "series" } }]);
   });
 
+  const connectionThat = (before: (method: string, address: string) => Promise<void> | void) => {
+    const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+    const watched: typeof fetch = async (address, init) => {
+      await before(init?.method ?? "GET", decodeURIComponent(String(address)));
+      return fetch(address, init);
+    };
+    return createClient(SUPABASE_URL!, SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false }, global: { fetch: watched } });
+  };
+
+  it("two different publishes at once never leave a lesson without ideas", async () => {
+    await publish(fixtures(), db);
+    const teaching = (concept: string) => {
+      const tree = fixtures();
+      tree.lessons[0].concepts = [concept];
+      return tree;
+    };
+    let arrived = 0;
+    let bothArrived = () => {};
+    const meeting = new Promise<void>((resolve) => { bothArrived = resolve; });
+    const waitForTheOther = async (method: string, address: string) => {
+      if (method !== "GET" || !address.includes("/lesson_concepts")) return;
+      if (++arrived === 2) bothArrived();
+      await meeting;
+    };
+    await Promise.all(["sequence", "series"].map((concept) => publish(teaching(concept), connectionThat(waitForTheOther))));
+    const { data: taught } = await learn.from("lesson_concepts").select("concept_id, lessons!inner(slug)").eq("lessons.slug", fixtures().lessons[0].slug).throwOnError();
+    expect(taught!.length).toBeGreaterThan(0);
+  });
+
+  it("keeps a question that somebody answers while the publish is running", async () => {
+    const tree = fixtures();
+    await publish(tree, db);
+    const { data: learner, error } = await db.auth.admin.createUser({ email: `meanwhile-${Date.now()}@example.test`, email_confirm: true });
+    if (error) throw error;
+    users.push(learner.user.id);
+    const slug = `${tree.lessons[0].slug}--c1`;
+    const question = (await learn.from("exercises").select("id").eq("slug", slug).single().throwOnError()).data!;
+    let isAnswered = false;
+    const answerAtFirstWrite = async (method: string) => {
+      if (method === "GET" || isAnswered) return;
+      isAnswered = true;
+      await learn.from("attempts").insert({ user_id: learner.user.id, exercise_id: question.id, answer: "x" }).throwOnError();
+    };
+    const next = fixtures();
+    next.lessons[0].exercises = next.lessons[0].exercises.filter((exercise) => exercise.key !== "c1");
+    await expect(publish(next, connectionThat(answerAtFirstWrite))).rejects.toThrow(`orphan_slug: ${slug}`);
+    expect(await count("attempts", "exercise_id", [question.id])).toBe(1);
+  });
+
+  it("removes hundreds of old links from one lesson", async () => {
+    const tooManyForOneRequest = 300;
+    const tree = fixtures();
+    const extra = Array.from({ length: tooManyForOneRequest }, (_, i) => ({ ...tree.concepts[0], slug: `many-ideas-${i}`, name: `Idea ${i}`, prereqs: [], related: [] }));
+    const wide = { ...tree, concepts: [...tree.concepts, ...extra] };
+    const [lesson] = wide.lessons;
+    const kept = lesson.concepts;
+    lesson.concepts = [...kept, ...extra.map((concept) => concept.slug)];
+    await publish(wide, db);
+    lesson.concepts = kept;
+    await publish(wide, db);
+    const lessonId = (await learn.from("lessons").select("id").eq("slug", lesson.slug).single().throwOnError()).data!.id;
+    expect(await count("lesson_concepts", "lesson_id", [lessonId])).toBe(kept.length);
+    await learn.from("concepts").delete().like("slug", "many-ideas-%").throwOnError();
+  });
+
   it("refuses to delete a question that somebody answered in practice", async () => {
     const tree = fixtures();
     await publish(tree, db);

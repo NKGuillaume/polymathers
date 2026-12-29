@@ -15,6 +15,7 @@ export type PublishPlan = {
 type Row = Record<string, unknown>;
 
 const SLUGS_PER_REQUEST = 50;
+const IDS_PER_DELETE = 100;
 const batches = <T>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 const ok = <T>(r: { data: T; error: { message: string } | null }, what: string): T => {
   if (r.error) throw new Error(`publish: ${what}: ${r.error.message}`);
@@ -40,6 +41,15 @@ function answerColumns(e: Exercise, slug: string): Row {
   };
 }
 
+async function answeredQuestions(db: SupabaseClient, questionIds: string[]): Promise<{ inLessons: Set<string>; inPractice: Set<string> }> {
+  const answeredIn = async (table: "attempts" | "practice_answers") => {
+    const answers = await readIn<{ id: string; exercise_id: string }>(questionIds,
+      (batch, first, last) => db.schema("learn").from(table).select("id, exercise_id").in("exercise_id", batch).order("id").range(first, last), `read ${table}`);
+    return new Set(answers.map((answer) => answer.exercise_id));
+  };
+  return { inLessons: await answeredIn("attempts"), inPractice: await answeredIn("practice_answers") };
+}
+
 export async function plan(tree: ContentTree, db: SupabaseClient): Promise<PublishPlan> {
   if (tree.lessons.length === 0) throw new Error("empty_content: the content tree has no lessons (wrong content root?)");
   const learn = db.schema("learn");
@@ -51,10 +61,7 @@ export async function plan(tree: ContentTree, db: SupabaseClient): Promise<Publi
     (b, f, t) => learn.from("lessons").select("id, slug, status").in("pathway_id", b).order("id").range(f, t), "read lessons");
   const exercises = await readIn<{ id: string; slug: string; lesson_id: string }>(lessons.map((l) => l.id),
     (b, f, t) => learn.from("exercises").select("id, slug, lesson_id").in("lesson_id", b).order("id").range(f, t), "read exercises");
-  const attempted = new Set((await readIn<{ id: string; exercise_id: string }>(exercises.map((e) => e.id),
-    (b, f, t) => learn.from("attempts").select("id, exercise_id").in("exercise_id", b).order("id").range(f, t), "read attempts")).map((a) => a.exercise_id));
-  const practised = new Set((await readIn<{ id: string; exercise_id: string }>(exercises.map((e) => e.id),
-    (b, f, t) => learn.from("practice_answers").select("id, exercise_id").in("exercise_id", b).order("id").range(f, t), "read practice answers")).map((a) => a.exercise_id));
+  const { inLessons: attempted, inPractice: practised } = await answeredQuestions(db, exercises.map((e) => e.id));
   const finished = new Set((await readIn<{ lesson_id: string; user_id: string }>(lessons.map((l) => l.id),
     (b, f, t) => learn.from("lesson_progress").select("lesson_id, user_id").in("lesson_id", b).not("completed_at", "is", null).order("lesson_id").order("user_id").range(f, t), "read progress")).map((p) => p.lesson_id));
 
@@ -101,12 +108,15 @@ export async function publish(
     return out;
   };
   const replaceLinks = async (table: string, owner: string, other: string, ownerIds: string[], links: string[][]) => {
-    await upsert(table, links.map(([ownerId, otherId]) => ({ [owner]: ownerId, [other]: otherId })), `${owner},${other}`);
+    const saveLinks = () => upsert(table, links.map(([ownerId, otherId]) => ({ [owner]: ownerId, [other]: otherId })), `${owner},${other}`);
+    await saveLinks();
     const wanted = new Set(links.map((link) => link.join(" ")));
     const saved = await readIn<Record<string, string>>(ownerIds, (batch, first, last) =>
       learn.from(table).select(`${owner}, ${other}`).in(owner, batch).order(owner).order(other).range(first, last).overrideTypes<Record<string, string>[], { merge: false }>(), `read ${table}`);
     const stale = Map.groupBy(saved.filter((link) => !wanted.has(`${link[owner]} ${link[other]}`)), (link) => link[owner]);
-    for (const [ownerId, gone] of stale) ok(await learn.from(table).delete().eq(owner, ownerId).in(other, gone.map((link) => link[other])), `remove old ${table}`);
+    for (const [ownerId, gone] of stale)
+      for (const batch of batches(gone, IDS_PER_DELETE)) ok(await learn.from(table).delete().eq(owner, ownerId).in(other, batch.map((link) => link[other])), `remove old ${table}`);
+    if (stale.size) await saveLinks();
   };
   const ids = (rows: Row[], key = "slug") => new Map(rows.map((r) => [r[key] as string, r.id as string]));
   const upserted: Record<string, number> = {};
@@ -153,7 +163,13 @@ export async function publish(
   await upsert("exercises", exRows, "slug");
   upserted.exercises = exRows.length;
 
-  for (const b of batches(p.toDelete, SLUGS_PER_REQUEST)) ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
+  for (const b of batches(p.toDelete, SLUGS_PER_REQUEST)) {
+    const dropped = ok(await learn.from("exercises").select("id, slug").in("slug", b), "read dropped exercises") as { id: string; slug: string }[];
+    const { inLessons, inPractice } = await answeredQuestions(db, dropped.map((e) => e.id));
+    const answeredSince = dropped.filter((e) => inLessons.has(e.id) || inPractice.has(e.id)).map((e) => e.slug);
+    if (answeredSince.length) throw new Error(`orphan_slug: ${answeredSince.join(", ")} was answered while publishing, so it was not deleted`);
+    ok(await learn.from("exercises").delete().in("slug", b), "delete exercises");
+  }
   for (const b of batches(p.toDraft, SLUGS_PER_REQUEST)) ok(await learn.from("lessons").update({ status: "draft" }).in("slug", b), "draft lessons");
   return { upserted };
 }
