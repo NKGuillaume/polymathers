@@ -113,3 +113,34 @@ test("a practice answer sent again after a lost reply is saved once", async ({ p
     await cleanupLearner(hal);
   }
 });
+
+test("in a lesson, a lost reply followed by another answer is a second try, and signing out loses nothing", async ({ page, context }) => {
+  const hal = await userId("hal");
+  await cleanupLearner(hal);
+  await enrol(hal);
+  try {
+    await signIn(page, "hal");
+    await page.goto("/lesson/sums");
+    const go = page.getByRole("button", { name: "Continue", exact: true });
+    while (!(await check(page).count())) {
+      await go.click();
+      await expect(go.or(check(page))).toBeVisible();
+    }
+    await solve(page);
+    const signedIn = await context.cookies();
+    await context.clearCookies();
+    await check(page).click();
+    await expect(page.getByText(/signed out/)).toBeVisible();
+    expect(await saved("attempts", hal)).toEqual([]);
+    await context.addCookies(signedIn);
+
+    await loseNextReply(page, "**/lesson/sums");
+    await check(page).click();
+    await expect(page.getByText(NOT_SENT)).toBeVisible();
+    await page.getByRole("button", { name: "I don't know yet" }).click();
+    await expect(page.getByRole("heading", { name: "Here is how it works" })).toBeVisible();
+    expect((await saved("attempts", hal)).map((a) => a.round)).toEqual([1, 2]);
+  } finally {
+    await cleanupLearner(hal);
+  }
+});
