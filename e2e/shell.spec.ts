@@ -18,9 +18,13 @@ const alertOn = (page: Page) => page.getByRole("alert").filter({ hasText: /\S/ }
 const seriousOrCritical = async (page: Page) =>
   (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === "serious" || v.impact === "critical");
 
-test("signed out, /pathways redirects to /sign-in", async ({ page }) => {
+test("signed out, /pathways redirects to /sign-in, and signing in goes back to /pathways", async ({ page }) => {
   await page.goto("/pathways");
-  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fpathways$/);
+  await page.getByLabel("Email or username").fill("ada");
+  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL(/\/pathways$/);
 });
 
 test("sign-in: one visible 'Email or username' label, password, human check and Google", async ({ page }) => {
@@ -121,7 +125,7 @@ test("sign out from the You tab and the sidebar ends only this browser's session
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
   await page.goto("/pathways");
-  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fpathways$/);
 
   await other.goto("/pathways");
   await expect(other).toHaveURL(/\/pathways$/);

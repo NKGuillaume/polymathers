@@ -113,6 +113,26 @@ describe("publish", () => {
     expect(await count("exercises", "slug", [`${next.lessons[0].slug}--c1`])).toBe(0);
   });
 
+  it("hides a removed lesson that was only opened and keeps the learner's place, but refuses once it is finished", async () => {
+    const tree = fixtures();
+    await publish(tree, db);
+    const next = fixtures();
+    const removed = next.lessons.pop()!;
+    const lessonId = (await learn.from("lessons").select("id").eq("slug", removed.slug).single().throwOnError()).data!.id;
+    const { data: learner, error } = await db.auth.admin.createUser({ email: `opened-${Date.now()}@example.test`, email_confirm: true });
+    if (error) throw error;
+    users.push(learner.user.id);
+    const place = { user_id: learner.user.id, lesson_id: lessonId, section_reached: removed.sections[0].key };
+    await learn.from("lesson_progress").insert({ ...place, completed_at: new Date().toISOString() }).throwOnError();
+    await expect(publish(next, db, { allowDraft: true })).rejects.toThrow(`orphan_slug: ${removed.slug}`);
+
+    await learn.from("lesson_progress").update({ completed_at: null }).eq("lesson_id", lessonId).eq("user_id", learner.user.id).throwOnError();
+    await publish(next, db, { allowDraft: true });
+    expect((await learn.from("lessons").select("status").eq("id", lessonId).single().throwOnError()).data!.status).toBe("draft");
+    const { data: kept } = await learn.from("lesson_progress").select("section_reached").eq("lesson_id", lessonId).throwOnError();
+    expect(kept).toEqual([{ section_reached: place.section_reached }]);
+  });
+
   it("deletes hundreds of questions with long names in one publish", async () => {
     const tree = fixtures();
     const lesson = tree.lessons[0];

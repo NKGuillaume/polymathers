@@ -68,8 +68,6 @@
     brain and body.
   prereqs:
   - arguments
-  related:
-  - neurons
 - slug: free-will
   name: Free will
   definition: The question of whether we control our actions in the way that responsibility needs, and whether that

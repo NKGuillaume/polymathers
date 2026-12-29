@@ -507,5 +507,4 @@ If pressure at work or in your studies makes you ill, that is no story to be pro
 <!-- locator: Sources -->
 
 - [The ideas of The Pragmatic Programmer](/pathways/pragmatic-programmer), lesson 4: finding a fault by evidence, one guess at a time.
-- [Mind and Behaviour](/pathways/mind-and-behaviour), lesson 7: what stress does, and which kind of coping fits when.
 - [Stress reappraisal interventions](https://pmc.ncbi.nlm.nih.gov/articles/PMC6392321/), Liu and others, 2019 (CC BY): 14 articles on seeing stress in another way, taken together.
