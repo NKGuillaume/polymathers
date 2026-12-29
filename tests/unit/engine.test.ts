@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blocking, evidence, nextItem, outcome, type Answer, type EngineInput, type Item } from "@/lib/assess/engine";
+import { blocking, evidence, nextItem, outcome, questionsLeft, type Answer, type EngineInput, type Item } from "@/lib/assess/engine";
 import { startRungs, type Past } from "@/lib/assess/level";
 
 const q = (id: string, conceptId: string, stage: Item["stage"], difficulty = 2, format: Item["format"] = "choice"): Item => ({ id, conceptId, stage, format, difficulty });
@@ -145,4 +145,33 @@ describe("blocking", () => {
 
 it("evidence: recall alone can't show mastery, and a miss is never softened", () => {
   expect([evidence(1, "recall"), evidence(1, "apply"), evidence(1, "connect"), evidence(0.2, "recall")]).toEqual([0.7, 0.9, 1, 0.2]);
+});
+
+describe("questionsLeft", () => {
+  const expectedTotals = (scores: number[], o: Partial<EngineInput> = {}) => {
+    const answers: Answer[] = [];
+    const expected = [questionsLeft(input({ ...o, answers }))];
+    for (const score of scores) {
+      answers.push({ itemId: nextItem(input({ ...o, answers }))!.item.id, score });
+      expected.push(answers.length + questionsLeft(input({ ...o, answers })));
+    }
+    return expected;
+  };
+  it("holds steady while the answers are right, and reaches the real end", () => {
+    expect(expectedTotals([1, 1, 1])).toEqual([3, 3, 3, 3]);
+  });
+  it("grows after a miss, because the app asks again", () => {
+    expect(expectedTotals([0, 1, 1, 1])).toEqual([3, 4, 4, 4, 4]);
+  });
+  it("shrinks when two misses end an idea early", () => {
+    expect(expectedTotals([0, 0], { prereqs: {} })).toEqual([3, 4, 2]);
+  });
+  it("counts one question for each idea in a review", () => {
+    expect(questionsLeft(input({ mode: "review", targets: ["a", "b", "p"] }))).toBe(3);
+  });
+  it("leaves the answers it was given untouched", () => {
+    const answers: Answer[] = [];
+    questionsLeft(input({ answers }));
+    expect(answers).toEqual([]);
+  });
 });
