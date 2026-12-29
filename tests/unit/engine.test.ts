@@ -174,4 +174,31 @@ describe("questionsLeft", () => {
     questionsLeft(input({ answers }));
     expect(answers).toEqual([]);
   });
+  it("survives 3000 random check-ups: it always ends, never repeats a question, and the total is never below the question on screen", () => {
+    const CHECKUPS = 3000;
+    const STAGES: Item["stage"][] = ["recall", "apply", "distinguish", "transfer", "connect"];
+    const FORMATS: Item["format"][] = ["choice", "numeric", "text"];
+    const MODES: EngineInput["mode"][] = ["recall", "review", "test_out"];
+    const CONCEPTS = ["a", "b", "c", "d", "e"];
+    const LARGEST_BANK = 60;
+    let seed = 1;
+    const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    const oneOf = <T,>(from: readonly T[]) => from[Math.floor(random() * from.length)];
+    const some = <T,>(from: readonly T[]) => from.filter(() => random() < 0.5);
+    for (let checkup = 0; checkup < CHECKUPS; checkup++) {
+      const bank = Array.from({ length: Math.floor(random() * LARGEST_BANK) }, (_, n) => q(`q${n}`, oneOf(CONCEPTS), oneOf(STAGES), 1 + Math.floor(random() * 3), oneOf(FORMATS)));
+      const settings = {
+        mode: oneOf(MODES), targets: some(CONCEPTS), bank,
+        start: Object.fromEntries(some(CONCEPTS).map((concept) => [concept, 1 + Math.floor(random() * STAGES.length)])),
+        prereqs: Object.fromEntries(CONCEPTS.map((concept) => [concept, some(CONCEPTS)])),
+      };
+      const answers: Answer[] = random() < 0.2 ? [{ itemId: "since-deleted", score: 1 }] : [];
+      for (let next = nextItem(input({ ...settings, answers })); next; next = nextItem(input({ ...settings, answers }))) {
+        expect(answers.map((answer) => answer.itemId)).not.toContain(next.item.id);
+        expect(questionsLeft(input({ ...settings, answers }))).toBeGreaterThan(0);
+        answers.push({ itemId: next.item.id, score: oneOf([0, 0.5, 0.7, 1, null]) });
+      }
+      expect(questionsLeft(input({ ...settings, answers }))).toBe(0);
+    }
+  });
 });
