@@ -437,4 +437,3 @@ If they ask about "somebody difficult", you need no villain. Say in one sentence
 
 - [Teamwork](https://pressbooks.library.torontomu.ca/cmn279/chapter/11-1-teamwork/), in Communication at Work by Jordan Smith (CC BY 4.0): the different roles that people take in a group.
 - [The STAR method](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method), UK National Careers Service (Open Government Licence 3.0): examples of what one person did inside a team.
-- [Mind and Behaviour](/pathways/mind-and-behaviour), lesson 6: why we blame the person and forget the situation.

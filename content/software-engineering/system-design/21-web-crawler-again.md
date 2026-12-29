@@ -478,7 +478,7 @@ You look into your letter box more often in a busy week. But you have one box. A
 
 **Is change all that counts?** No. A page that nobody searches for may wait longer, even if it changes daily.
 
-**And politeness?** The limit for each site still holds: see [the crawl frontier](concept:crawl-frontier).
+**And politeness?** The limit for each site still holds: a crawler never asks one site too often.
 
 **Where the picture breaks down:** in a letter box, old letters wait for you. A page keeps only its newest state, and what came between two visits is lost.
 
@@ -538,8 +538,6 @@ It is like asking a friend for the next issue of a magazine. But not every serve
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-The first design, with its waiting list and its check for copies, is "Design a web crawler" in [System Design Interview Prep](/pathways/system-design-interview).
-
-- [Design a web crawler](https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/web_crawler/README.md), in The System Design Primer by Donne Martin (CC BY 4.0): the first design, adapted, with one need changed.
+- [Design a web crawler](https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/web_crawler/README.md), in The System Design Primer by Donne Martin (CC BY 4.0): the first design, which this lesson adapts with one need changed.
 - [HTTP conditional requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests), on MDN: labels, dates and the 304 answer.
 - [Sitemaps XML format](https://www.sitemaps.org/protocol.html): how a site lists its pages and their last changes.
