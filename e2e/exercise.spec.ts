@@ -53,6 +53,7 @@ test("the lesson goes one screen at a time, tasks can be dragged, and the checkp
     await page.goto("/lesson/sums");
     const check = page.getByRole("button", { name: "Check", exact: true });
     await expect(page.getByRole("heading", { name: "What is a sequence", level: 2 })).toBeVisible();
+    await expect(page).toHaveTitle("Sums · Polymathers");
     await expect(check).toHaveCount(0);
     await axe(page);
     await toTask(page);
@@ -79,9 +80,11 @@ test("the lesson goes one screen at a time, tasks can be dragged, and the checkp
     await finishRecall(page, { choice: /1 \+ 2 \+ 3/, number: "12" });
     await expect(page.getByRole("heading", { name: "Lesson complete", level: 1 })).toBeVisible();
     await expect(page.getByRole("link", { name: "Next: Averages" })).toBeVisible();
+    await expect(page).toHaveTitle("Sums, checkpoint · Polymathers");
     await axe(page);
     await page.goto("/pathways/series-basics");
     await expect(page.getByText("1 of 2 lessons", { exact: true })).toBeVisible();
+    await expect(page).toHaveTitle("Series Basics · Polymathers");
   } finally {
     await cleanupLearner(cyd);
   }
