@@ -67,6 +67,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   const [tries, setTries] = useState(0);
   const [failedTry, setFailedTry] = useState<number | null>(null);
   const didRestFail = failedTry === tries;
+  const forgetFailure = () => { if (didRestFail) setTries(tries + 1); };
   useEffect(() => {
     if (!needsRest) return;
     let isWanted = true;
@@ -112,10 +113,11 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   }, [askedView, at]);
 
   const choose = (id: string | null) => {
+    forgetFailure();
     setSelected(id);
     requestAnimationFrame(() => panel.current?.querySelector<HTMLElement>(id ? "h2" : "input")?.focus());
   };
-  const see = (next: string) => { setAskedView(next); setOff([]); };
+  const see = (next: string) => { forgetFailure(); setAskedView(next); setOff([]); };
   const flip = (slug: string) => setOff((had) => (had.includes(slug) ? had.filter((s) => s !== slug) : [...had, slug]));
   const subjects = graph.nodes.filter((n) => n.kind === "subject").toSorted((a, b) => a.name.localeCompare(b.name));
   const inside = subjects.filter((s) => counts.has(s.slug));
@@ -130,7 +132,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
     <div className="flex flex-col px-4 py-6 md:px-8 lg:h-dvh lg:min-h-[640px]">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <h1 className="text-display-sm">Concept graph</h1>
-        <div role="group" aria-label="View" className="grid w-full grid-cols-2 items-center gap-2 sm:flex sm:w-auto">
+        <div role="group" aria-label="View" className="grid w-full grid-cols-2 items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
           {[["all", "All concepts"], ["mine", "My pathways"]].map(([key, name]) => (
             <button key={key} type="button" aria-pressed={askedView === key} onClick={() => see(key)} className={`${BUTTON} ${GHOST} aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-ground`}>
               {name}
@@ -169,7 +171,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
             {needsRest && (
               <p className="flex min-h-11 items-center gap-3 rounded-ui border-[1.5px] border-field bg-surface px-3 text-small">
                 {didRestFail ? "The rest of the graph didn't load." : "Loading the rest of the graph"}
-                {didRestFail && <button type="button" onClick={() => setTries(tries + 1)} className="min-h-11 rounded-ui font-semibold underline">Try again</button>}
+                {didRestFail && <button type="button" onClick={forgetFailure} className="min-h-11 rounded-ui font-semibold underline">Try again</button>}
               </p>
             )}
           </div>
@@ -358,12 +360,12 @@ function Details({ node, nodes, graph, pathways, status, review, weak, choose, o
           <h3 className="text-title">{inside.length > 1 ? `Taught in ${inside.length} pathways` : "Taught in"}</h3>
           <ul className="mt-1 grid gap-1">
             {known.lessons.map((l) => {
-              const p = pathways.find((x) => x.slug === l.pathway)!;
+              const p = pathways.find((x) => x.slug === l.pathway);
               return (
                 <li key={l.slug}>
                   <Link href={`/lesson/${l.slug}`} className="block rounded-ui px-2 py-2 text-small hover:bg-surface-2">
                     <span className="font-medium">{l.title}</span>
-                    <span className="block text-text-2">{p.name}{p.source && p.source !== p.name ? `, from ${p.source}` : ""}</span>
+                    {p && <span className="block text-text-2">{p.name}{p.source && p.source !== p.name ? `, from ${p.source}` : ""}</span>}
                   </Link>
                 </li>
               );

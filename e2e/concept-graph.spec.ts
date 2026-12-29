@@ -106,9 +106,49 @@ test("one pathway loads only its own ideas, and the rest arrives when asked for,
   await page.getByRole("button", { name: "All concepts" }).click();
   await expect(page.getByText("The rest of the graph didn't load.")).toBeVisible();
   await expect(page.getByRole("button", { name: `${inside.name} New` })).toBeVisible();
+  await page.getByRole("combobox", { name: "One pathway" }).selectOption("series-basics");
+  await expect(page.getByText("The rest of the graph didn't load.")).toBeHidden();
+  await page.getByRole("button", { name: "All concepts" }).click();
+  await expect(page.getByText("The rest of the graph didn't load.")).toBeVisible();
   await page.unrouteAll();
   await page.getByRole("button", { name: "Try again" }).click();
   await page.getByRole("button", { name: `${outside.name} New` }).click();
   await expect(page.getByRole("link", { name: "Learn it" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Taught in", exact: true })).toBeVisible();
+});
+
+test("an idea still opens when a pathway that teaches it was published after the page loaded", async ({ page }) => {
+  const NEW_PATHWAY = "e2e-just-published";
+  const db = learn();
+  await page.goto("/sign-in");
+  await page.getByLabel("Email or username").fill("jon");
+  await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL((u) => u.pathname !== "/sign-in");
+  await db.from("pathways").delete().eq("slug", NEW_PATHWAY).throwOnError();
+  await page.goto("/concepts");
+  const { data: series } = await db.from("concepts").select("id, name").eq("slug", "series").single().throwOnError();
+  const { data: subject } = await db.from("subjects").select("id").eq("slug", "math").single().throwOnError();
+  const { data: pathway } = await db.from("pathways").insert({ slug: NEW_PATHWAY, title: "Just published", subject_id: subject!.id, kind: "curated" }).select("id").single().throwOnError();
+  try {
+    const { data: lesson } = await db.from("lessons").insert({ slug: `${NEW_PATHWAY}-lesson`, pathway_id: pathway!.id, position: 9, title: "Brand new lesson", status: "published", sections: [] }).select("id").single().throwOnError();
+    await db.from("lesson_concepts").insert({ lesson_id: lesson!.id, concept_id: series!.id }).throwOnError();
+    await page.getByRole("button", { name: new RegExp(`^${series!.name} `) }).click();
+    await expect(page.getByRole("link", { name: "Brand new lesson" })).toBeVisible();
+  } finally {
+    await db.from("pathways").delete().eq("id", pathway!.id).throwOnError();
+  }
+});
+
+test("on a tablet the graph's buttons wrap instead of pushing the page sideways", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Email or username").fill("jon");
+  await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL((u) => u.pathname !== "/sign-in");
+  for (const width of [640, 768, 844, 1023]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/concepts");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}px`).toBeLessThanOrEqual(0);
+  }
 });
