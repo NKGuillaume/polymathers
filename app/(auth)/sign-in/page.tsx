@@ -10,7 +10,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
     <>
       <h1 className="mb-2 text-display-sm md:text-display">Sign in</h1>
       <p className="mb-6 text-text-2">Short, hands-on lessons in computer science, maths and more.</p>
-      <SignInForm returnTo={pathAfterSignIn(next)} initialError={error === "callback" ? "Couldn't finish signing you in. If you used an email link, try signing in below." : ""} />
+      <SignInForm returnTo={pathAfterSignIn(next)} initialError={error === "callback" ? "Couldn't finish signing you in. If you used an email link, try signing in below. For a new password, ask for a fresh link and open it in this browser." : ""} />
     </>
   );
 }

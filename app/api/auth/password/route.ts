@@ -1,11 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { adminClient } from "@/lib/supabase/admin";
 import { routeClient } from "@/lib/supabase/route";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
-import { parseIdentifier } from "@/lib/auth/identify";
+import { emailFor } from "@/lib/auth/email-for";
 import { fail, guardPost, HUMAN_FAILED, isRateLimited, MIN_FAIL_MS, RATE_LIMITED, readBody, str } from "@/lib/auth/http";
 
-const NO_SUCH_USER = "no-such-user@invalid.invalid";
 const CONFIRM_RESENT = "Confirm your email first. We just sent you a new link. Check your spam folder too.";
 const CONFIRM_FIRST = "Confirm your email first. Use the link we emailed you, or try again in a few minutes for a new one.";
 
@@ -16,17 +14,7 @@ export async function POST(req: NextRequest) {
   const b = await readBody(req);
   if (!(await verifyTurnstile(str(b.turnstileToken)))) return withCookies(fail(HUMAN_FAILED, 400));
 
-  let email = NO_SUCH_USER;
-  try {
-    const id = parseIdentifier(str(b.identifier));
-    if (id.kind === "email") email = id.email;
-    else {
-      const { data } = await adminClient().schema("learn").rpc("email_for_username", { p_username: id.username });
-      if (typeof data === "string" && data) email = data;
-    }
-  } catch {
-  }
-
+  const email = await emailFor(str(b.identifier));
   const t0 = Date.now();
   const { error } = await supabase.auth.signInWithPassword({ email, password: str(b.password) });
   if (error) {

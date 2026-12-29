@@ -37,7 +37,7 @@ test("sign-in: one visible 'Email or username' label, password, human check and 
 
 test("a failed Google sign-in (callback error) is announced on /sign-in", async ({ page }) => {
   await page.goto("/sign-in?error=callback");
-  await expect(alertOn(page)).toHaveText("Couldn't finish signing you in. If you used an email link, try signing in below.");
+  await expect(alertOn(page)).toHaveText("Couldn't finish signing you in. If you used an email link, try signing in below. For a new password, ask for a fresh link and open it in this browser.");
 });
 
 for (const colorScheme of ["dark", "light"] as const) {
