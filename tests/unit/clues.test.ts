@@ -87,6 +87,15 @@ describe("a clues picture", () => {
     expect(playAll(board, [{ do: "turn", dial: 7, by: 1 }]).lines).toEqual(startClues(board).lines);
   });
 
+  it("turns two numbers with one dial, as when the same amount comes off a diagonal", () => {
+    const diagonal = { clue: 0, part: "x", t: "diagonal", limits: [-2, 2], also: { clue: 1, part: "y" } };
+    const tasks = [{ t: "t", goal: { answers: "many" }, done: "d" }];
+    const board = parts({ clues: [{ t: "A", x: 2, y: 1, is: 0 }, { t: "B", x: 1, y: 2, is: 0 }], spot: undefined, dials: [diagonal], tasks });
+    const { lines, tasksDone } = playAll(board, [{ do: "turn", dial: 0, by: -1 }]);
+    expect([lines, tasksDone]).toEqual([[line(1, 1, 0), line(1, 1, 0)], 1]);
+    expect(cluesProblems(parts({ dials: [{ ...diagonal, also: { clue: 1, part: "is" } }] })).join()).toMatch(/starts with the same one/);
+  });
+
   it("takes one clue away from another and leaves the crossing where it was", () => {
     const board = parts({ moves: [{ key: "less", t: "A minus B", clue: 0, add: { clue: 1, times: -1 } }], tasks: [{ t: "t", goal: { line: { clue: 0, y: 0 } }, done: "d" }] });
     const { lines, tasksDone } = playAll(board, [{ do: "press", move: "less" }]);

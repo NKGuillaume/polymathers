@@ -32,7 +32,7 @@ export const cluesShape = {
   names: PlaneSchema.shape.names,
   clues: z.array(z.strictObject({ t: words, x: z.number(), y: z.number(), is: z.number(), from: place.optional() })).min(1).max(MOST_CLUES),
   spot: z.strictObject({ at: PointSchema, t: words }).optional(),
-  dials: z.array(z.strictObject({ clue: place, part: z.enum(LINE_PARTS), t: words, limits: PointSchema, from: place.optional() })).max(2).default([]),
+  dials: z.array(z.strictObject({ clue: place, part: z.enum(LINE_PARTS), t: words, limits: PointSchema, also: z.strictObject({ clue: place, part: z.enum(LINE_PARTS) }).optional(), from: place.optional() })).max(2).default([]),
   moves: z.array(MoveSchema).max(4).default([]),
   shows: z.array(z.enum(CLUES_SHOWS)).min(1).max(3),
   tasks: z.array(z.strictObject({ t: words, goal: GoalSchema, done: words })).min(1).max(3),
@@ -44,13 +44,14 @@ export type CluesBoard = z.infer<typeof CluesPartsSchema>;
 export function cluesProblems(board: CluesBoard): string[] {
   const problems: string[] = [];
   const { clues, spot, dials, moves, tasks } = board;
-  const named = [...dials.map((dial) => dial.clue), ...moves.flatMap((move) => [move.clue, move.add?.clue ?? move.clue]), ...tasks.flatMap(({ goal }) => (goal.line ? [goal.line.clue] : []))];
+  const named = [...dials.flatMap((dial) => [dial.clue, dial.also?.clue ?? dial.clue]), ...moves.flatMap((move) => [move.clue, move.add?.clue ?? move.clue]), ...tasks.flatMap(({ goal }) => (goal.line ? [goal.line.clue] : []))];
   if (!spot && !dials.length && !moves.length) problems.push("clues need a spot to drag, a dial to turn or a step to press");
   if (named.some((clue) => clue >= clues.length)) problems.push("a clue is named that is not there");
   if (clues.every((clue) => clue.from)) problems.push("one clue has to be there from the start");
   if (spot && !samePoint(spot.at, snapTo(board, spot.at))) problems.push("the spot lies outside the picture or between its lines");
   if (tasks.some(({ goal }) => goal.fits || goal.found) && !spot) problems.push("only a spot can fit the clues (spot)");
   if (dials.some(({ clue, part, limits: [low, high] }) => clue < clues.length && (clues[clue][part] < low || clues[clue][part] > high))) problems.push("a dial starts outside its limits");
+  if (dials.some(({ clue, part, also }) => also && also.clue < clues.length && clue < clues.length && clues[also.clue][also.part] !== clues[clue][part])) problems.push("a dial that turns two numbers starts with the same one in both");
   if (new Set(moves.map((move) => move.key)).size !== moves.length) problems.push("two steps share a key");
   return problems;
 }

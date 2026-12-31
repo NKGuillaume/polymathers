@@ -69,7 +69,9 @@ function acted(board: CluesBoard, state: CluesState, act: CluesAct): CluesState 
     if (!dial) return state;
     const line = state.lines[dial.clue];
     const next = line[dial.part] + act.by;
-    return next < dial.limits[0] || next > dial.limits[1] ? state : withLine(state, dial.clue, { ...line, [dial.part]: next });
+    if (next < dial.limits[0] || next > dial.limits[1]) return state;
+    const turned = withLine(state, dial.clue, { ...line, [dial.part]: next });
+    return dial.also ? withLine(turned, dial.also.clue, { ...turned.lines[dial.also.clue], [dial.also.part]: next }) : turned;
   }
   const move = act.do === "press" ? cluesMovesNow(board, state).find((one) => one.key === act.move) : undefined;
   if (!move) return state;
