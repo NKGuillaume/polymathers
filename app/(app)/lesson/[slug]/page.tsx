@@ -9,7 +9,7 @@ import type { Question } from "@/lib/assess/session";
 import { owedTasks, sparesFor, type LessonQuestion } from "@/lib/assess/spares";
 import { canTestOut } from "@/lib/assess/test-out";
 import { currentUser } from "@/lib/auth/current-user";
-import { taskOfCase } from "@/lib/content/schema";
+import { isCheckpoint, taskOfCase } from "@/lib/content/schema";
 import { isShortPlainText, lessonSteps, pageOf } from "@/lib/content/steps";
 import { around, findIdeas, termCards, termsIn, type Idea } from "@/lib/ideas";
 import { levelsOfVisit, readPlace } from "@/lib/last-place";
@@ -69,6 +69,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   }).toSorted((a, b) => a.at - b.at);
   const lastSeen = Object.fromEntries(answers.map((a) => [a.slug, a.at]));
   const views = new Map(questions.map((q) => [q.slug, questionView(q, user.id)]));
+  const lendable = isCheckpoint(lesson) ? questions.filter((q) => q.kind === "check") : questions;
   const progress = progressRes.data;
   const isFinished = !!progress?.completed_at;
   const lastPlace = isFinished ? null : readPlace(progress?.last_place);
@@ -77,7 +78,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (!steps.length) throw new Error("lesson has no steps");
   const screens = steps.map((s, i): Screen => {
     if (s.kind === "task") {
-      const spares = sparesFor(tasks.find((t) => t.slug === s.slug)!, questions, lastSeen);
+      const spares = sparesFor(tasks.find((t) => t.slug === s.slug)!, lendable, lastSeen);
       return { kind: "task", section: s.section, page: pageOf(s), question: views.get(s.slug)!, spares: spares.map((q) => views.get(q.slug)!) };
     }
     const words = s.kind === "figure" ? s.lead : s.markdown;

@@ -40,7 +40,7 @@ describe("executable front matter", () => {
 describe("loadContent", () => {
   it("loads the fixtures", () => {
     const t = loadContent(FIX);
-    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages", "halve-it", "follow-the-arrow"]);
+    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages", "halve-it", "follow-the-arrow", "move-the-grid"]);
     expect(t.lessons[0].sections.map((s) => s.key)).toEqual(["sequence", "adding"]);
     expect(t.lessons[0].sections[0].locator).toBe("Ch 1 §1.1");
     expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "check", "check", "check", "end_check", "end_check", "end_check", "end_check"]);
@@ -146,6 +146,35 @@ describe("loadContent", () => {
   it("rejects a lesson with no end_check", () => {
     edit("math/series-basics/02-averages.md", (s) => s.replace("kind: end_check", "kind: check"));
     expect(problems()).toMatch(/02-averages\.md.*end_check/);
+  });
+
+  const checkpointOn = (title: string, prompt: string) => {
+    edit(LESSON, (s) => s.replace("exercises:\n", `exercises:\n  - { key: money, concept: series, kind: end_check, dimension: application, format: numeric, prompt: "Ana saves 3 coins on Monday and 4 on Friday. How many coins has Ana saved?", answer: 7, tolerance: 0, reference_answer: "3 + 4 = 7.", difficulty: 1 }\n`));
+    edit("math/series-basics/02-averages.md", (s) => s.replace("title: Averages", `title: "${title}"`).replace("Find the mean of 2, 4 and 6.", prompt));
+  };
+
+  it("rejects a checkpoint that asks a lesson's question with new numbers", () => {
+    checkpointOn("Checkpoint: averages", "Ben saves 12 coins on Tuesday and 9 on Sunday. How many coins has Ben saved?");
+    expect(problems()).toMatch(/02-averages\.md.*"e1" is too close to "sums--money"/);
+  });
+
+  it("allows the same in an ordinary lesson, and a new problem in a checkpoint", () => {
+    checkpointOn("Averages", "Ben saves 12 coins on Tuesday and 9 on Sunday. How many coins has Ben saved?");
+    expect(() => loadContent(tmp)).not.toThrow();
+    edit("math/series-basics/02-averages.md", (s) => s.replace("title: \"Averages\"", "title: \"Checkpoint: averages\"").replace(/prompt: Ben saves.*/, "prompt: A lift carries 8 people, weighing 560 kilos in all. What does one of them weigh on average?"));
+    expect(() => loadContent(tmp)).not.toThrow();
+  });
+
+  it("rejects a checkpoint with no question of its own on one of its ideas", () => {
+    edit("math/series-basics/02-averages.md", (s) => s.replace("title: Averages", "title: \"Checkpoint: averages\"").replace("concepts: [series]", "concepts: [series, sequence]"));
+    expect(problems()).toMatch(/02-averages\.md.*none is about "sequence"/);
+  });
+
+  it("rejects a checkpoint on an idea that no earlier lesson asks about, and a title that hides that it is one", () => {
+    edit(LESSON, (s) => s.replace("title: Sums", 'title: "Checkpoint: sums"').replace(/^title: (?!"Checkpoint).*$/m, 'title: "Checkpoint: sums"'));
+    expect(problems()).toMatch(/01-sums\.md.*no earlier lesson asks about "s/);
+    edit(LESSON, (s) => s.replace('"Checkpoint: sums"', "Unit checkpoint"));
+    expect(problems()).toMatch(/01-sums\.md.*title starts with "Checkpoint:"/);
   });
 
   it("rejects duplicate section keys", () => {
@@ -267,7 +296,7 @@ describe("loadContent", () => {
     const d = path.join(tmp, "math/series-basics");
     fs.renameSync(path.join(d, "01-sums.md"), path.join(d, "10-sums.md"));
     fs.renameSync(path.join(d, "02-averages.md"), path.join(d, "2-averages.md"));
-    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it", "follow-the-arrow"]);
+    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it", "follow-the-arrow", "move-the-grid"]);
     fs.renameSync(path.join(d, "2-averages.md"), path.join(d, "010-averages.md"));
     expect(problems()).toMatch(/duplicate lesson number 10/);
   });

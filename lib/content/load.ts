@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import YAML from "yaml";
 import type { z } from "zod";
 import { guessProblems } from "./ask";
+import { checkpointProblems } from "./checkpoint";
 import { FIGURES_UNPLACED, FiguresSchema, type Figure } from "./figure";
 import { isPlaced, placedIn } from "./steps";
 import {
@@ -293,7 +294,7 @@ export function loadContent(root: string): ContentTree {
       if (f) { s.figures = f.figures; f.used = true; }
       else if (!s.levels && !isPlaced(s) && !s.markdown.replace(COMMENTS, "").trim()) fail(file, `section "${s.key}" is empty`);
     }
-    for (const problem of placeProblems(doc)) fail(file, problem);
+    for (const problem of [...placeProblems(doc), ...checkpointProblems(doc, raws.map((raw) => raw.doc))]) fail(file, problem);
     if (doc.sections.length && doc.sections.every((s) => s.short)) fail(file, "every section is short, so the full lesson would be empty");
     tree.lessons.push(doc);
   }

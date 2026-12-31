@@ -144,6 +144,8 @@ export type LessonDoc = z.infer<typeof LessonFrontMatterSchema> & {
   file: string;
   sections: Section[];
 };
+const CHECKPOINT_TITLE = "Checkpoint:";
+export const isCheckpoint = ({ title }: { title: string }) => title.startsWith(CHECKPOINT_TITLE);
 const JOINT = "--";
 export const exerciseSlug = (lesson: string, { key, case_of }: { key: string; case_of?: string }) => [lesson, case_of, key].filter(Boolean).join(JOINT);
 export const isRetired = (question: string, { slug: lesson, retired }: Pick<LessonDoc, "slug" | "retired">) => retired.some((key) => `${question}${JOINT}`.startsWith(lesson + JOINT + key + JOINT));

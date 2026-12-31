@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useId, useReducer, useState } from "react";
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { BUTTON, GHOST } from "@/components/ui/styles";
 import { angle, cosine, distance, dot, endOf, fits, isMix, mixSteps, movesNow, play, startBoard, type BoardAct, type BoardState } from "@/lib/board";
 import type { Board as BoardData } from "@/lib/content/board";
@@ -10,9 +9,9 @@ import type { Plane as PlaneData } from "@/lib/content/plane";
 import { HELP, HELP_START, useVisit } from "@/lib/help";
 import { listOf, type Point } from "@/lib/plane";
 import { Plane } from "./Plane";
+import { Fact, Tasks } from "./Tasks";
 
 const signed = (n: number, places = 0) => n.toFixed(places).replace(/^-(?=0(\.0*)?$)/, "").replace("-", "\u2212");
-const LAYER = "[grid-area:1/1]";
 const SIMILARITY_PLACES = 2;
 const DISTANCE_PLACES = 1;
 
@@ -29,13 +28,6 @@ function pictureOf(board: BoardData, state: BoardState): PlaneData {
   const legs = corners.slice(1).map((at, i): PlaneData["arrows"][number] => ({ from: corners[i], at, tone: i ? "plain" : "active" }));
   return { x, y, names, stars, trails, arrows: legs };
 }
-
-const Fact = ({ name, children }: { name: string; children: React.ReactNode }) => (
-  <p className="flex items-baseline justify-between gap-4 border-b border-line py-2 last:border-0">
-    <span className="text-small text-text-2">{name}</span>
-    <span className="text-right font-semibold tabular-nums">{children}</span>
-  </p>
-);
 
 function Products({ a, b, names }: { a: Point; b: Point; names: [string, string] }) {
   const products = [a[0] * b[0], a[1] * b[1]];
@@ -124,32 +116,16 @@ export function Board({ board, caption, alt }: { board: BoardData; caption: stri
     setTooFar(false);
     act(one);
   };
-  const says = (at: number) => (
-    <>
-      {at === 0 && <p className="mb-1 text-small text-text-2">{caption}</p>}
-      {at > 0 && (
-        <p className="flex items-start gap-2 text-small">
-          <CheckIcon size={20} weight="bold" aria-hidden="true" className="shrink-0 text-good" />
-          <span>{tasks[at - 1].done}</span>
-        </p>
-      )}
-      {at < tasks.length ? <p className={`font-semibold ${at ? "mt-2" : ""}`}>{tasks[at].t}</p> : <p className="mt-2 font-semibold">That’s all of it. Play on, or continue.</p>}
-    </>
-  );
-
   return (
     <div className="figure w-full max-w-[528px]">
-      <div className="mb-4 grid text-ui">
-        {[...tasks, null].map((_, i) => <div key={i} aria-hidden="true" className={`${LAYER} invisible`}>{says(i)}</div>)}
-        <div role="status" className={`${LAYER} self-end`}>{says(state.tasksDone)}</div>
-      </div>
+      <Tasks caption={caption} tasks={tasks} done={state.tasksDone} />
       <Plane
         plane={pictureOf(board, state)}
         help={Math.max(HELP_START, help)}
         alt={alt}
         paint={board.paint ? state.painted : undefined}
         between={board.shows.includes("distance") ? [end, state.tips[board.against ?? 0]] : undefined}
-        tip={isMix(board) ? undefined : { at: end, name: board.arrows[main].t ?? "The tip", onMove: (to) => change({ do: "drag", arrow: main, to }) }}
+        tips={isMix(board) ? [] : [{ at: end, name: board.arrows[main].t ?? "The tip", onMove: (to) => change({ do: "drag", arrow: main, to }) }]}
       />
       {!isMix(board) && <Readouts board={board} state={state} />}
       {isMix(board) && <Dials board={board} state={state} act={change} />}

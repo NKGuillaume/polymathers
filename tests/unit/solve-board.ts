@@ -1,8 +1,14 @@
 import { movesNow, play, startBoard, type BoardAct, type BoardState } from "@/lib/board";
 import type { Board } from "@/lib/content/board";
+import type { MachineBoard } from "@/lib/content/machine";
+import type { Sheet } from "@/lib/content/sheet";
+import { machineMovesNow, playMachine, startMachine, staysInPicture, type MachineAct, type MachineState } from "@/lib/machine";
 import { snapTo, type Point } from "@/lib/plane";
+import { NEW_SHEET, playSheet, type SheetAct, type SheetState } from "@/lib/sheet";
 
 const MOST_STATES = 60_000;
+type Counted = { tasksDone: number };
+type Puzzle<State extends Counted, Act> = { tasks: number; start: (tasksDone: number) => State; actsFrom: (state: State) => Act[]; play: (state: State, act: Act) => State; seenAs: (state: State) => string };
 const range = ([low, high]: Point) => Array.from({ length: high - low + 1 }, (_, i) => low + i);
 
 function actsFrom(board: Board, state: BoardState): BoardAct[] {
@@ -13,14 +19,14 @@ function actsFrom(board: Board, state: BoardState): BoardAct[] {
 }
 const seenAs = ({ tips, amounts, on, limits, painted, recipes, pressed }: BoardState) => JSON.stringify([tips, amounts, on, limits, painted.length, recipes.length, [...new Set(pressed)]]);
 
-function nextTask(board: Board, from: BoardState): BoardAct[] | null {
-  let layer = [{ state: from, acts: [] as BoardAct[] }];
+function nextTask<State extends Counted, Act>({ actsFrom, play, seenAs }: Puzzle<State, Act>, from: State): Act[] | null {
+  let layer = [{ state: from, acts: [] as Act[] }];
   const seen = new Set([seenAs(from)]);
   while (layer.length && seen.size < MOST_STATES) {
     const next: typeof layer = [];
     for (const { state, acts } of layer)
-      for (const act of actsFrom(board, state)) {
-        const after = play(board, state, act);
+      for (const act of actsFrom(state)) {
+        const after = play(state, act);
         if (after.tasksDone > from.tasksDone) return [...acts, act];
         if (seen.has(seenAs(after))) continue;
         seen.add(seenAs(after));
@@ -31,14 +37,41 @@ function nextTask(board: Board, from: BoardState): BoardAct[] | null {
   return null;
 }
 
-export function solveBoard(board: Board): BoardAct[][] | null {
-  const steps: BoardAct[][] = [];
-  let state = startBoard(board);
-  while (state.tasksDone < board.tasks.length) {
-    const acts = nextTask(board, state);
-    if (!acts) return null;
-    state = acts.reduce((before, act) => play(board, before, act), state);
+function solve<State extends Counted, Act>(puzzle: Puzzle<State, Act>): Act[][] | null {
+  const steps: Act[][] = [];
+  let state = puzzle.start(0);
+  while (state.tasksDone < puzzle.tasks) {
+    const acts = nextTask(puzzle, state);
+    if (!acts || !nextTask(puzzle, puzzle.start(state.tasksDone))) return null;
+    state = acts.reduce(puzzle.play, state);
     steps.push(acts);
   }
   return steps;
 }
+
+export const solveBoard = (board: Board) =>
+  solve<BoardState, BoardAct>({ tasks: board.tasks.length, start: (tasksDone) => ({ ...startBoard(board), tasksDone }), actsFrom: (state) => actsFrom(board, state), play: (state, act) => play(board, state, act), seenAs });
+
+const machineActs = (board: MachineBoard, state: MachineState): MachineAct[] => [
+  ...machineMovesNow(board, state).filter((move) => staysInPicture(board, state, move)).map((move): MachineAct => ({ do: "press", move: move.key })),
+  ...board.drag.flatMap((part) => range(board.x).flatMap((x) => range(board.y).map((y): MachineAct => ({ do: "drag", part, to: [x, y] })))),
+];
+const LONGEST_RUN = 4;
+const playWhole = (board: MachineBoard, state: MachineState, act: MachineAct) => (act.do === "drag" ? playMachine(board, playMachine(board, state, act), { do: "drop" }) : playMachine(board, state, act));
+export const solveMachine = (board: MachineBoard) =>
+  solve<MachineState, MachineAct>({
+    tasks: board.tasks.length,
+    start: (tasksDone) => ({ ...startMachine(board), tasksDone }),
+    actsFrom: (state) => [{ do: "again" }, ...(state.ran.length < LONGEST_RUN ? machineActs(board, state) : [])],
+    play: (state, act) => playWhole(board, state, act),
+    seenAs: (state) => JSON.stringify(state),
+  });
+
+export const solveSheet = (sheet: Sheet) =>
+  solve<SheetState, SheetAct>({
+    tasks: sheet.tasks.length,
+    start: (tasksDone) => ({ ...NEW_SHEET, tasksDone }),
+    actsFrom: ({ isFlipped }) => [{ do: "flip" }, ...(isFlipped ? sheet.columns : sheet.rows).flatMap((_, row) => (isFlipped ? sheet.rows : sheet.columns).map((_, column): SheetAct => ({ do: "tap", cell: isFlipped ? [column, row] : [row, column] })))],
+    play: (state, act) => playSheet(sheet, state, act),
+    seenAs: (state) => JSON.stringify(state),
+  });
