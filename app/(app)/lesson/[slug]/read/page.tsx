@@ -13,9 +13,12 @@ import type { Level } from "@/lib/content/schema";
 import { explanationLevel, type ConceptState } from "@/lib/pks/level";
 import { findIdeas, termCards, termsIn } from "@/lib/ideas";
 import { visibleLesson } from "@/lib/lesson";
+import { lessonTabTitle } from "@/lib/page-title";
 import { serverClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Full lesson · Polymathers" };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  return { title: await lessonTabTitle((await params).slug, "full version") };
+}
 
 export default async function ReadPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

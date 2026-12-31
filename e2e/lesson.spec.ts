@@ -104,7 +104,7 @@ test("in dark mode a book figure (transparent, black ink) sits on the light surf
   await cleanupLearner(await userId("bea"));
 });
 
-test("a draft lesson, another learner's pathway and an unknown slug are 404", async ({ page }) => {
+test("a draft lesson, another learner's pathway and an unknown slug are not shown", async ({ page }) => {
   const db = learn();
   const bea = await userId("bea");
   const subject = (await db.from("subjects").select("id").eq("slug", "math").single().throwOnError()).data!;
@@ -116,12 +116,15 @@ test("a draft lesson, another learner's pathway and an unknown slug are 404", as
       sections: [{ key: "a", title: "A", locator: "x", markdown: "secret" }],
     }).throwOnError();
     await signIn(page, "bea");
-    expect((await page.goto("/lesson/e2e-private-lesson"))?.status()).toBe(200);
+    await page.goto("/lesson/e2e-private-lesson");
+    await expect(page.getByText("secret")).toBeVisible();
     await page.context().clearCookies();
     await signIn(page, "ada");
-    expect((await page.goto("/lesson/e2e-private-lesson"))?.status()).toBe(404);
-    expect((await page.goto("/lesson/how-do-we-measure-velocity"))?.status()).toBe(404);
-    expect((await page.goto("/lesson/no-such-lesson"))?.status()).toBe(404);
+    for (const slug of ["e2e-private-lesson", "how-do-we-measure-velocity", "no-such-lesson"]) {
+      const sent = await (await page.goto(`/lesson/${slug}`))!.text();
+      expect(sent, slug).not.toMatch(/secret|Private lesson/);
+      await expect(page.getByRole("heading", { name: "Page not found", level: 1 }), slug).toBeVisible();
+    }
   } finally {
     await cleanupLearner(bea);
     await db.from("pathways").delete().eq("id", pw.id).throwOnError();

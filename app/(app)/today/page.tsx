@@ -7,6 +7,7 @@ import { Plate } from "@/components/Plate";
 import { Pending, RowLink } from "@/components/ui/Pending";
 import { dueConcepts } from "@/lib/assess/session";
 import { currentUser } from "@/lib/auth/current-user";
+import { unfinished } from "@/lib/assess/unfinished";
 import { fading, masteryLevel, type ConceptState, type MasteryLevel } from "@/lib/pks/level";
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
@@ -50,7 +51,7 @@ export default async function TodayPage() {
   }).filter((p) => p.lessons.length > 0);
   const recent = sessions.data!.map((s) => ({ ...s, lesson: s.lessons as unknown as { slug: string; title: string; pathway_id: string } | null }));
 
-  const open = recent.find((s) => !s.finished_at);
+  const open = unfinished(recent);
   const last = recent.find((s) => s.lesson)?.lesson?.pathway_id;
   const lead = pathways.find((p) => p.id === last && p.next) ?? pathways.find((p) => p.next && p.done) ?? pathways.find((p) => p.next);
   const ideas = new Map(states.data!.map((c) => [c.concept_id as string, (c.concepts as unknown as { name: string } | null)?.name]));

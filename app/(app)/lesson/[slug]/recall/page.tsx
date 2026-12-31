@@ -9,14 +9,18 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { blocking } from "@/lib/assess/engine";
 import { resultRows } from "@/lib/assess/result";
+import { resultTitle } from "@/lib/assess/result-title";
 import { lastFinished, openAssessment, prereqMap, turn } from "@/lib/assess/session";
 import { canTestOut } from "@/lib/assess/test-out";
 import { currentUser } from "@/lib/auth/current-user";
 import { visibleLesson } from "@/lib/lesson";
+import { lessonTabTitle } from "@/lib/page-title";
 import { practiceCard } from "@/lib/practice-card";
 import { serverClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Lesson recall · Polymathers" };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  return { title: await lessonTabTitle((await params).slug, "checkpoint") };
+}
 
 export default async function RecallPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ "test-out"?: string }> }) {
   const { slug } = await params;
@@ -118,7 +122,7 @@ export default async function RecallPage({ params, searchParams }: { params: Pro
       <SubmitButton primary={primary}>Try again with new questions</SubmitButton>
     </form>
   );
-  const title = held.length ? "Practise a little first" : finished === total ? "Pathway complete" : "Lesson complete";
+  const title = resultTitle({ ideasToPractise: gaps.length, nextLessonNeedsThem: held.length > 0, isPathwayFinished: finished === total });
   return (
     <div className="mx-auto max-w-[1080px] px-4 py-6 md:px-8 md:py-12">
       <BackLink href={back} />

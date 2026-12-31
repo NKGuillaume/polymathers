@@ -11,10 +11,27 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run check # the same command as on your own computer
+      - if: github.event_name == 'pull_request'
+        run: node scripts/check-removed-pictures.mjs "origin/$BASE_BRANCH"
+        env: { BASE_BRANCH: "${{ github.base_ref }}" }
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329 # so no other program on the runner takes a port Supabase needs
+      - run: npx supabase start
+      - run: npm run test:db
+      - run: npm run publish:content -- --target local --content tests/fixtures/content --allow-draft
+      - run: node .claude/skills/verify/local.mjs "npm run test:int"
   prove:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -3,10 +3,16 @@ import type { Figure } from "./figure";
 import { blanksIn, plainCode, smallNumber } from "./task";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a lowercase slug");
+const filled = z.string().regex(/\S/, "must not be blank");
+const slugsOnce = z.array(slug).superRefine((slugs, ctx) => {
+  const twice = new Set(slugs.filter((one, i) => slugs.indexOf(one) !== i));
+  for (const one of twice) ctx.addIssue({ code: "custom", message: `"${one}" is listed twice` });
+});
+const SMALLEST_ANSWER = 1e-6;
 
-export const SourceSchema = z.object({
+export const SourceSchema = z.strictObject({
   slug,
-  title: z.string().min(1),
+  title: filled,
   authors: z.array(z.string()).optional(),
   publisher: z.string().optional(),
   license: z.enum(["public-domain", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa"]),
@@ -16,21 +22,21 @@ export const SourceSchema = z.object({
 });
 export type Source = z.infer<typeof SourceSchema>;
 
-export const SubjectSchema = z.object({ slug, name: z.string().min(1) });
+export const SubjectSchema = z.strictObject({ slug, name: filled });
 export type Subject = z.infer<typeof SubjectSchema>;
 
-export const ConceptSchema = z.object({
+export const ConceptSchema = z.strictObject({
   slug,
-  name: z.string().min(1),
+  name: filled,
   definition: z.string().optional(),
-  prereqs: z.array(slug).default([]),
+  prereqs: slugsOnce.default([]),
   related: z.array(slug).default([]),
 });
 export type Concept = z.infer<typeof ConceptSchema>;
 
-export const PathwaySchema = z.object({
+export const PathwaySchema = z.strictObject({
   slug,
-  title: z.string().min(1),
+  title: filled,
   objectives: z.array(z.string()).default([]),
   source: slug,
 });
@@ -49,11 +55,11 @@ const exerciseBase = {
   stage: z.enum(["recall", "apply", "distinguish", "transfer", "connect"]).optional(),
   setting: z.enum(["design", "review", "incident"]).optional(),
   dimension: z.enum(["recall", "comprehension", "application", "analysis", "synthesis"]),
-  prompt: z.string().min(1),
-  reference_answer: z.string().min(1),
+  prompt: filled,
+  reference_answer: filled,
   difficulty: z.number().int().min(1).max(5),
 };
-const words = z.array(z.string().min(1));
+const words = z.array(filled);
 const same = (x: string) => (x.trim() && Number.isFinite(Number(x)) ? String(Number(x)) : x.trim());
 const differ = (xs: string[]) => new Set(xs.map(same)).size === xs.length;
 const DOTS = /^\s*(\.|·)(\s|·|$)/m;
@@ -64,21 +70,21 @@ const taskBase = { ...exerciseBase, code: z.boolean().default(false), replies: z
 export const ExerciseSchema = z.preprocess(
   (e) => (e && typeof e === "object" && !("format" in e) ? { ...e, format: "text" } : e),
   z.discriminatedUnion("format", [
-    z.object({ ...exerciseBase, format: z.literal("text"), rubric: RubricSchema }),
-    z.object({
+    z.strictObject({ ...exerciseBase, format: z.literal("text"), rubric: RubricSchema }),
+    z.strictObject({
       ...exerciseBase,
       format: z.literal("choice"),
       options: z
-        .array(z.object({ text: z.string().min(1), correct: z.boolean().default(false), note: z.string().optional() }))
+        .array(z.strictObject({ text: filled, correct: z.boolean().default(false), note: z.string().optional() }))
         .min(2)
         .max(6)
         .refine((o) => o.filter((x) => x.correct).length === 1, "exactly one option must be correct")
         .refine((o) => o.every((x) => x.correct || x.note), "every wrong option needs a note saying why")
         .refine((o) => new Set(o.map((x) => x.text)).size === o.length, "options must differ"),
     }),
-    z.object({ ...exerciseBase, format: z.literal("numeric"), answer: z.number(), tolerance: z.number().min(0), unit: z.string().optional() }),
+    z.strictObject({ ...exerciseBase, format: z.literal("numeric"), answer: z.number().refine((n) => n === 0 || Math.abs(n) >= SMALLEST_ANSWER, `too small: 0 would count as right. Ask in a smaller unit, so the answer is at least ${SMALLEST_ANSWER}`), tolerance: z.number().min(0), unit: z.string().optional() }),
     z
-      .object({ ...taskBase, format: z.literal("blanks"), text: z.string().min(1), decoys: words.default([]), typed: z.boolean().default(false), accept: z.array(words).default([]) })
+      .strictObject({ ...taskBase, format: z.literal("blanks"), text: filled, decoys: words.default([]), typed: z.boolean().default(false), accept: z.array(words).default([]) })
       .refine((e) => blanksIn(e.text).length > 0 && blanksIn(e.text).every((w) => w.trim()), "blanks needs at least one {{answer}}")
       .refine((e) => differ([...blanksIn(e.text), ...e.decoys]), "answers and decoys must differ (2 and 2.0 count as the same)")
       .refine((e) => indented(e, e.text), SPACES)
@@ -89,19 +95,19 @@ export const ExerciseSchema = z.preprocess(
       .refine((e) => e.replies.every((r) => !r.before && [...blanksIn(e.text), ...e.decoys].includes(r.piece) && (r.gap ?? 1) <= blanksIn(e.text).length), "a reply names a piece or gap that is not there")
       .refine((e) => !e.replies.some((r) => (r.gap ? blanksIn(e.text)[r.gap - 1] === r.piece : blanksIn(e.text).includes(r.piece))), "a reply to a right answer: give the gap where the piece is wrong"),
     z
-      .object({ ...taskBase, format: z.literal("fix"), lines: words.min(2).max(8), wrong: z.number().int().min(0), fix: z.string().min(1), decoys: words.min(1) })
+      .strictObject({ ...taskBase, format: z.literal("fix"), lines: words.min(2).max(8), wrong: z.number().int().min(0), fix: filled, decoys: words.min(1) })
       .refine((e) => e.wrong < e.lines.length, "wrong must be the index of a line")
       .refine((e) => differ([e.fix, ...e.decoys]) && e.lines[e.wrong] !== e.fix, "the fix, the decoys and the wrong line must differ")
       .refine((e) => indented(e, ...e.lines, e.fix, ...e.decoys), SPACES)
       .refine((e) => e.replies.every((r) => !r.gap && !r.before && e.decoys.includes(r.piece)), "a reply must name a decoy"),
     z
-      .object({ ...taskBase, format: z.literal("order"), items: words.min(3).max(7), decoys: words.max(3).default([]) })
+      .strictObject({ ...taskBase, format: z.literal("order"), items: words.min(3).max(7), decoys: words.max(3).default([]) })
       .refine((e) => differ([...e.items, ...e.decoys]), "items must differ")
       .refine((e) => indented(e, ...e.items, ...e.decoys), SPACES)
       .refine((e) => e.decoys.every((d) => e.replies.some((r) => r.piece === d)), "every wrong piece needs a reply saying why")
       .refine((e) => e.replies.every((r) => !r.gap && (r.before ? e.items.indexOf(r.before) >= 0 && e.items.indexOf(r.piece) > e.items.indexOf(r.before) : e.decoys.includes(r.piece))), "a reply names a wrong piece, or a piece placed before one that it must follow"),
     z
-      .object({ ...taskBase, format: z.literal("sort"), groups: z.record(z.string(), words.min(1)) })
+      .strictObject({ ...taskBase, format: z.literal("sort"), groups: z.record(z.string(), words.min(1)) })
       .refine((e) => Object.keys(e.groups).length >= 2 && Object.keys(e.groups).length <= 3, "sort needs 2 or 3 groups")
       .refine((e) => differ(Object.values(e.groups).flat()), "items must differ")
       .refine((e) => !Object.keys(e.groups).some((g) => g.trim().toLowerCase() === "check"), 'a group cannot be named "Check": it clashes with the Check button')
@@ -113,11 +119,11 @@ export type Stage = "recall" | "apply" | "distinguish" | "transfer" | "connect";
 export const stageOf = (e: Pick<Exercise, "stage" | "dimension" | "kind">): Stage =>
   e.kind === "check" ? "recall" : (e.stage ?? (e.dimension === "recall" || e.dimension === "comprehension" ? "recall" : "apply"));
 
-export const LessonFrontMatterSchema = z.object({
+export const LessonFrontMatterSchema = z.strictObject({
   slug,
-  title: z.string().min(1),
+  title: filled,
   objectives: z.array(z.string()).default([]),
-  concepts: z.array(slug).default([]),
+  concepts: slugsOnce.min(1, "a lesson teaches at least one idea"),
   exercises: z.array(ExerciseSchema).default([]),
 });
 

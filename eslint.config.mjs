@@ -34,6 +34,16 @@ const outages = {
     ),
   },
 };
+const deletesRows = 'CallExpression[callee.property.name="delete"]:matches([arguments.length=0], [arguments.0.type="ObjectExpression"])';
+const noRowDelete = {
+  create: (context) => ({
+    [`${deletesRows}:not(VariableDeclarator[id.name="saveLinks"] *)`]: (node) =>
+      context.report({
+        node,
+        message: "Deleting rows can take learners' answers with them, or leave a lesson empty if the run stops halfway. Use saveLinks for links, retire a question or hide a lesson.",
+      }),
+  }),
+};
 
 export default defineConfig([
   ...nextVitals,
@@ -41,10 +51,20 @@ export default defineConfig([
   { files: OUR_CODE, plugins: { outages }, rules: { "outages/check-read-error": "error", "outages/use-current-user": "error" } },
   { files: ["lib/auth/current-user.ts"], rules: { "outages/use-current-user": "off" } },
   {
-    files: ["app/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
+    files: ["app/**", "lib/**", "scripts/**"],
+    plugins: { polymathers: { rules: { "no-row-delete": noRowDelete } } },
+    rules: { "polymathers/no-row-delete": "error" },
+  },
+  {
+    files: ["app/**", "lib/**", "components/**"],
     rules: {
       "no-restricted-syntax": [
         "error",
+        {
+          selector:
+            'CallExpression[callee.property.name="eq"][arguments.0.value="slug"]:has(CallExpression[callee.property.name="from"][arguments.0.value="lessons"]):not(:has(Literal[value=/pathways!inner/]))',
+          message: "Looking a lesson up by its address must join pathways!inner, or it can show another learner's private lesson.",
+        },
         {
           selector: "CallExpression[callee.property.name='rpc'][arguments.0.value=/^save_(attempt|practice_answer)$/]:not(:has(Property[key.name='p_answer_id']))",
           message: "Send p_answer_id from checkedRecord(). Without it a resent answer is saved twice and its round is counted wrong.",
