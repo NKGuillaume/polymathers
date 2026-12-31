@@ -74,6 +74,7 @@ it("a page that was rewritten since the visit opens at the start of its idea, or
   expect(firstPage(page("b/old"), ["a3", "a6"])).toBe(7);
   expect(firstPage(page("a/old"), ["a3"])).toBe(4);
   expect(firstPage(page("gone/old"), ["a3"])).toBe(4);
+  expect(firstPage({ section: "b", page: "a/old" }, [])).toBe(0);
   expect(firstPage(page(""), [])).toBe(0);
 });
 it("a learner who left among the missed questions, or at the recap, comes back there", () => {

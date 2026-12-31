@@ -30,7 +30,7 @@ const miss = async (page: Page) => {
 };
 
 let lia: string;
-const lastPage = async () => (await learn().from("lesson_progress").select("last_page").eq("user_id", lia).maybeSingle().throwOnError()).data?.last_page ?? null;
+const lastPage = async () => (await learn().from("lesson_progress").select("last_place").eq("user_id", lia).maybeSingle().throwOnError()).data?.last_place?.page ?? null;
 const savedAfter = async (before: string | null, act: () => Promise<void>) => {
   await act();
   await expect.poll(lastPage, { timeout: SAVE_TIMEOUT_MS }).not.toBe(before);
@@ -134,4 +134,11 @@ test("a learner who left at a missed question or at the recap comes back there, 
   await learn().from("attempts").insert(tasks.filter(({ slug }) => !slug.endsWith("mend-a-sum")).map(({ id }) => ({ user_id: lia, exercise_id: id, answer: "right", status: "graded", score: 1 }))).throwOnError();
   await page.reload();
   await expect(recap(page).getByRole("listitem")).toHaveCount(1);
+});
+
+test("a finished lesson opens at its first page", async ({ page }) => {
+  const lesson = (await learn().from("lessons").select("id").eq("slug", "follow-the-arrow").single().throwOnError()).data!;
+  await learn().from("lesson_progress").insert({ user_id: lia, lesson_id: lesson.id, section_reached: "arrow", last_place: { page: "end", levels: {} }, completed_at: new Date().toISOString() }).throwOnError();
+  await page.goto(LESSON);
+  await expect(page.getByText("Page 1 of 5")).toBeVisible();
 });

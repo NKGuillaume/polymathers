@@ -91,6 +91,9 @@ function placedSteps(section: Section, tasks: { slug: string }[]): Step[] {
   return steps;
 }
 
+export const lessonLevels = (sections: Section[], today: Record<string, Level>, kept: Record<string, Level> = {}): Record<string, Level> =>
+  Object.fromEntries(sections.flatMap(({ concept }) => (concept ? [[concept, kept[concept] ?? today[concept] ?? "intermediate"]] : [])));
+
 export function lessonSteps(sections: Section[], levels: Record<string, Level>, tasks: { slug: string; concept: string }[]): Step[] {
   const stepped = sections.filter((s) => s.levels || s.short);
   const placed = new Set(stepped.filter(isPlaced).flatMap(placedIn).flatMap((one) => ("task" in one ? [one.task] : [])));

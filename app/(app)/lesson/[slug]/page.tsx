@@ -12,6 +12,7 @@ import { currentUser } from "@/lib/auth/current-user";
 import { taskOfCase } from "@/lib/content/schema";
 import { isShortPlainText, lessonSteps, pageOf } from "@/lib/content/steps";
 import { around, findIdeas, termCards, termsIn, type Idea } from "@/lib/ideas";
+import { levelsOfVisit, readPlace } from "@/lib/last-place";
 import { visibleLesson } from "@/lib/lesson";
 import { lessonTabTitle } from "@/lib/page-title";
 import { explanationLevel, type ConceptState } from "@/lib/pks/level";
@@ -38,7 +39,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   const [enrolRes, progressRes, questionRes, stateRes, conceptRes, attemptRes, spareRes, offersTestOut] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", pathway.id).maybeSingle(),
-    learn.from("lesson_progress").select("section_reached, last_page, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
+    learn.from("lesson_progress").select("section_reached, last_place, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
     learn.from("exercises").select("slug, kind, stage, difficulty, format, prompt, options, unit, concepts!inner(slug)").eq("lesson_id", lesson.id).in("kind", ["check", "end_check"]).order("slug"),
     learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id),
     learn.from("lesson_concepts").select("concepts!inner(id, slug, name, definition, needs:concept_prereqs!concept_id(prereq_id), leads:concept_prereqs!prereq_id(concept_id))").eq("lesson_id", lesson.id),
@@ -59,7 +60,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const near = around(own, ideas, pathway.id);
   const toNear = (i: Idea) => ({ name: i.name, href: `/lesson/${i.lesson!.slug}`, lesson: i.lesson!.title, pathway: i.lesson!.pathway === pathway.id ? undefined : i.lesson!.pathwayTitle });
 
-  const levels = Object.fromEntries(stateRes.data!.map((s) => [(s.concepts as unknown as Concept).slug, explanationLevel(s as unknown as ConceptState)]));
+  const levelsToday = Object.fromEntries(stateRes.data!.map((s) => [(s.concepts as unknown as Concept).slug, explanationLevel(s as unknown as ConceptState)]));
   const questions = questionRes.data!.map((q) => ({ ...q, concept: (q.concepts as unknown as Concept).slug })) as unknown as (LessonQuestion & Question)[];
   const tasks = questions.filter((q) => q.kind === "check" && !taskOfCase(q.slug));
   const answers = [...attemptRes.data!, ...spareRes.data!].map((a) => {
@@ -68,6 +69,10 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   }).toSorted((a, b) => a.at - b.at);
   const lastSeen = Object.fromEntries(answers.map((a) => [a.slug, a.at]));
   const views = new Map(questions.map((q) => [q.slug, questionView(q, user.id)]));
+  const progress = progressRes.data;
+  const isFinished = !!progress?.completed_at;
+  const lastPlace = isFinished ? null : readPlace(progress?.last_place);
+  const levels = levelsOfVisit(lesson.sections, levelsToday, tasks, lastPlace);
   const steps = lessonSteps(lesson.sections, levels, tasks);
   if (!steps.length) throw new Error("lesson has no steps");
   const screens = steps.map((s, i): Screen => {
@@ -80,8 +85,6 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     const opensIdea = steps.findIndex((x) => x.section === s.section) === i;
     return { kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" && <Figure figure={s.figure} captionBeside={!words} /> };
   });
-  const progress = progressRes.data;
-  const isFinished = !!progress?.completed_at;
   const place = (c: Concept) => lesson.sections.findIndex((s) => s.concept === c.slug);
   const concepts = conceptRes.data!.map((c) => c.concepts as unknown as Concept).sort((a, b) => place(a) - place(b));
 
@@ -95,7 +98,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         readHref={`/lesson/${lesson.slug}/read`}
         testOutHref={offersTestOut ? `/lesson/${lesson.slug}/recall?test-out` : undefined}
         screens={screens}
-        saved={isFinished ? undefined : { section: progress?.section_reached ?? null, page: progress?.last_page ?? null }}
+        saved={isFinished ? undefined : { section: progress?.section_reached ?? null, page: lastPlace?.page ?? null }}
+        levels={levels}
         owed={isFinished ? [] : owedTasks(tasks, answers)}
         askedEarlier={isFinished ? [] : answers.map((a) => a.slug)}
         map={{ needs: near.needs.map(toNear), leads: near.leads.map(toNear) }}

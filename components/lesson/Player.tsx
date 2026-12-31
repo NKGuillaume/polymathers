@@ -17,6 +17,7 @@ import { PASS } from "@/lib/assess/engine";
 import { signInPath } from "@/lib/auth/sign-in-path";
 import { answered, begin, type Flow, type SavedPlace, type Stop } from "@/lib/lesson-flow";
 import { ALL_PAGES_SEEN } from "@/lib/lesson-page";
+import type { Level } from "@/lib/content/schema";
 import { furthestSection, lessonProgress, progressInWords } from "@/lib/lesson-progress";
 import { tryTwice } from "@/lib/retry";
 
@@ -39,21 +40,24 @@ export type Idea = { section: string; name: string; definition: React.ReactNode 
 type OpenPage = { furthest: string; page: string };
 type Place = { flow: Flow; isAnswered: boolean; movedBy?: "next" | "back" };
 
-const placeWhenLeft = new WeakMap<Screen[], Place>();
+type Levels = Record<string, Level>;
+type Visit = { screens: Screen[]; levels: Levels; place: Place };
+const visitsLeft = new WeakMap<Screen[], Visit>();
 
 const moved = ({ flow }: Place, by: 1 | -1): Place => ({ flow: { ...flow, at: flow.at + by }, isAnswered: false, movedBy: by > 0 ? "next" : "back" });
 
-function comeBack(screens: Screen[]): Place | undefined {
-  const left = placeWhenLeft.get(screens);
-  return left && { ...(left.isAnswered ? moved(left, 1) : left), movedBy: undefined };
+function comeBack(screens: Screen[]): Visit | undefined {
+  const left = visitsLeft.get(screens);
+  return left && { ...left, place: { ...(left.place.isAnswered ? moved(left.place, 1) : left.place), movedBy: undefined } };
 }
 
-export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, saved, owed, askedEarlier, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; saved?: SavedPlace; owed: string[]; askedEarlier: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
-  const [screens] = useState(screensAtStart);
-  const [place, setPlace] = useState<Place>(() => comeBack(screens) ?? { flow: begin(screens, saved, owed, askedEarlier), isAnswered: false });
+export function Player({ slug, title, backHref, readHref, testOutHref, screens: newestScreens, levels: newestLevels, saved, owed, askedEarlier, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; levels: Levels; saved?: SavedPlace; owed: string[]; askedEarlier: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+  const [atStart] = useState<Visit>(() => comeBack(newestScreens) ?? { screens: newestScreens, levels: newestLevels, place: { flow: begin(newestScreens, saved, owed, askedEarlier), isAnswered: false } });
+  const { screens, levels } = atStart;
+  const [place, setPlace] = useState(atStart.place);
   useEffect(() => {
-    placeWhenLeft.set(screens, place);
-  }, [place, screens]);
+    visitsLeft.set(newestScreens, { screens, levels, place });
+  }, [newestScreens, screens, levels, place]);
   const { flow, movedBy } = place;
   const body = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -84,7 +88,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
       const send = () => {
         const now = newest.current!;
         sent = now;
-        return markSection(slug, now.furthest, now.page);
+        return markSection(slug, now.furthest, { page: now.page, levels });
       };
       try {
         const result = await tryTwice(send, SAVE_RETRY_DELAY_MS);
@@ -95,7 +99,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
       }
     }
     isSaving.current = false;
-  }, [slug]);
+  }, [slug, levels]);
   const page = screen && stop.why !== "again" ? screen.page : ALL_PAGES_SEEN;
   useEffect(() => {
     const furthest = section ? furthestSection(sections, section, newest.current?.furthest ?? null) : newest.current?.furthest;
