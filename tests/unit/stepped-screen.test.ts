@@ -31,4 +31,11 @@ describe("a grid", () => {
     const html = renderToStaticMarkup(createElement(Stepped, { question: { slug: "s", prompt: "p" }, view, submit: async () => ({ status: "moved" as const }), onNext: () => {}, nextLabel: () => "" }));
     expect(html).toContain("An arrow ends 2 across, 1 up");
   });
+
+  it("lets a learner say they don't know before they say how sure they are", () => {
+    const view: SteppedView = { confidence: true, solved: [], parts: [{ kind: "number", ask: "How many?" }] as unknown as SteppedView["parts"] };
+    const html = renderToStaticMarkup(createElement(Stepped, { question: { slug: "s", prompt: "p" }, view, submit: async () => ({ status: "moved" as const }), onNext: () => {}, nextLabel: () => "", asksConfidence: true }));
+    const isLocked = (label: string) => new RegExp(`<button(?:(?!<button)[\\s\\S])*aria-disabled="true"[^>]*>${label}<`).test(html);
+    expect([html.includes("How sure are you?"), isLocked("I don&#x27;t know yet"), isLocked("Check")]).toEqual([true, false, true]);
+  });
 });

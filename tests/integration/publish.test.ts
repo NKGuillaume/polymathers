@@ -118,6 +118,24 @@ describe("publish", () => {
     expect((await learn.from("lessons").select("status").eq("slug", gone.slug).single()).data!.status).toBe("published");
   });
 
+  it("stops asking an answered question that its lesson retires, keeps its answers, and refuses one that is only missing", async () => {
+    const tree = fixtures();
+    await publish(tree, db);
+    const { data: learner, error } = await db.auth.admin.createUser({ email: `retired-${Date.now()}@example.test`, email_confirm: true });
+    if (error) throw error;
+    users.push(learner.user.id);
+    const slug = `${tree.lessons[0].slug}--c1`;
+    const { data: question } = await learn.from("exercises").select("id").eq("slug", slug).single().throwOnError();
+    await learn.from("attempts").insert({ user_id: learner.user.id, exercise_id: question!.id, answer: "x" }).throwOnError();
+    const next = fixtures();
+    next.lessons[0].exercises = next.lessons[0].exercises.filter((e) => e.key !== "c1");
+    await expect(publish(next, db)).rejects.toThrow(`orphan_slug: ${slug}`);
+    next.lessons[0].retired = ["c1"];
+    await publish(next, db);
+    const { data: kept } = await learn.from("attempts").select("answer, exercises(kind)").eq("user_id", learner.user.id).throwOnError();
+    expect(kept).toEqual([{ answer: "x", exercises: { kind: "exercise" } }]);
+  });
+
   it("hides a removed lesson that was only opened and keeps the learner's place, but refuses once it is finished", async () => {
     const tree = fixtures();
     await publish(tree, db);

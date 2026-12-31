@@ -34,9 +34,3 @@
     prove you wrong.
   prereqs:
   - what-a-measure-misses
-- slug: the-right-question
-  name: The question before the numbers
-  definition: Before you compute anything, settle what the words mean, what could break it, and who has to own the
-    choice.
-  prereqs:
-  - claim-and-evidence

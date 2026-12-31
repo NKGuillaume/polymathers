@@ -3,10 +3,23 @@ slug: matching-songs-by-mood
 title: 'Checkpoint: matching songs by mood'
 objectives:
 - Use every idea of the unit in a new setting
-- Settle what a request means before you compute
-- Decide what to hand to an AI, and what to keep
+- Pick the right idea when nobody tells you which one it is
+- Find the mistake in a program or a claim
 concepts:
-- the-right-question
+- vector-arithmetic
+- vector-span
+- basis-and-dimension
+- cosine-similarity
+- distance-or-angle
+retired:
+- before-anyone-starts
+- ninety-eight-percent
+- hand-it-over
+- question-recall-1
+- question-apply-1
+- question-distinguish-1
+- question-transfer-1
+- question-connect-1
 exercises:
 - key: the-remix
   concept: vector-arithmetic
@@ -594,101 +607,633 @@ exercises:
   reference_answer: It’s 2.2 away. The other is 5.7.
   difficulty: 3
   case_of: pick-the-next-track
-- key: before-anyone-starts
-  concept: the-right-question
+- key: the-borrowed-list
+  concept: shared-order
   kind: check
   dimension: application
   solved:
-  - A vague word hides a decision.
-  - Find the words two people could read differently.
+  - What does each place stand for, in both lists?
+  - Put them in one order first, then add.
   parts:
   - kind: choice
-    ask: Pick **two** things to settle first.
+    ask: What’s the new total?
     right:
-    - What “similar” means
-    - Which features count
+    - '[3, 7]'
     wrong:
-    - t: What order to show them in
-      note: You can shuffle later without redoing the work.
-    - t: What to name the playlist
-      note: That can wait until it exists.
-    reply: Both change which songs win.
+    - t: '[7, 3]'
+      note: That adds their joy to our energy.
+    - t: '[2, 2, 1, 5]'
+      note: That glues the lists together. Adding goes place by place.
+    reply: In our order it’s [1, 5]. Then add.
   format: steps
-  prompt: “Make me a playlist of similar songs.”
-  reference_answer: Both change which songs win.
+  prompt: 'Our songs are [energy, joy]. A partner sends **[joy, energy]**: [5, 1]. Our total so far is [2, 2].'
+  reference_answer: In our order it’s [1, 5]. Then add.
   difficulty: 3
-- key: before-anyone-starts-2
-  concept: the-right-question
+- key: the-borrowed-list-2
+  concept: shared-order
   kind: check
   dimension: application
   solved:
-  - A vague word hides a decision.
-  - Find the words two people could read differently.
+  - What does each place stand for, in both lists?
+  - Put them in one order first, then add.
   parts:
   - kind: choice
-    ask: Pick **two** things to settle first.
+    ask: What’s the new total?
     right:
-    - What “calm” looks like in numbers
-    - Which people
+    - '[5, 1]'
     wrong:
-    - t: How many decimals to keep
-      note: That won’t change which songs count as calm.
-    - t: Which songs play first
-      note: You can’t order them before you’ve found them.
-    reply: Calm for a toddler isn’t calm for a runner.
+    - t: '[−1, 7]'
+      note: That adds their joy to our energy.
+    - t: '[1, 3, 4, −2]'
+      note: That glues the lists together. Adding goes place by place.
+    reply: In our order it’s [4, −2]. Then add.
   format: steps
-  prompt: “Find songs that calm people down.”
-  reference_answer: Calm for a toddler isn’t calm for a runner.
+  prompt: 'Our songs are [energy, joy]. A partner sends **[joy, energy]**: [−2, 4]. Our total so far is [1, 3].'
+  reference_answer: In our order it’s [4, −2]. Then add.
   difficulty: 3
-  case_of: before-anyone-starts
-- key: before-anyone-starts-3
-  concept: the-right-question
+  case_of: the-borrowed-list
+- key: the-borrowed-list-3
+  concept: shared-order
   kind: check
   dimension: application
   solved:
-  - A vague word hides a decision.
-  - Find the words two people could read differently.
+  - What does each place stand for, in both lists?
+  - Put them in one order first, then add.
   parts:
   - kind: choice
-    ask: Pick **two** things to settle first.
+    ask: What’s the new total?
     right:
-    - What makes a good match
-    - What the lists leave out
+    - '[4, 6]'
     wrong:
-    - t: How to round the scores
-      note: Rounding won’t fix a wrong question.
-    - t: How to word the invitation
-      note: That comes after you know who to invite.
-    reply: Two equal lists can hide a 40-year age gap.
+    - t: '[3, 7]'
+      note: That swaps a list that was already in our order.
+    - t: '[1, 4, 3, 2]'
+      note: That glues the lists together. Adding goes place by place.
+    reply: Both lists use the same order, so just add.
   format: steps
-  prompt: “Suggest listeners who should be friends.”
-  reference_answer: Two equal lists can hide a 40-year age gap.
+  prompt: 'Our songs are [energy, joy]. A partner sends **[energy, joy]**: [3, 2]. Our total so far is [1, 4].'
+  reference_answer: Both lists use the same order, so just add.
   difficulty: 3
-  case_of: before-anyone-starts
-- key: before-anyone-starts-4
-  concept: the-right-question
+  case_of: the-borrowed-list
+- key: the-borrowed-list-4
+  concept: shared-order
   kind: check
   dimension: application
   solved:
-  - A vague word hides a decision.
-  - Find the words two people could read differently.
+  - What does each place stand for, in both lists?
+  - Put them in one order first, then add.
   parts:
   - kind: choice
-    ask: Pick **two** things to settle first.
+    ask: What’s the new total?
     right:
-    - Different from what?
-    - How different is too different?
+    - '[10, 1]'
     wrong:
-    - t: Which songs to check first
-      note: The order won’t change the verdict.
-    - t: How fast it should run
-      note: Fast and wrong is still wrong.
-    reply: Without both, nobody can say which songs go.
+    - t: '[4, 7]'
+      note: That adds their energy to our joy.
+    - t: '[4, 1, 6, 0]'
+      note: That glues the lists together. Adding goes place by place.
+    reply: In our order it’s [6, 0]. Then add.
   format: steps
-  prompt: “Remove any song that’s too different.”
-  reference_answer: Without both, nobody can say which songs go.
+  prompt: Our songs are [energy, joy]. An old file says **[joy, energy]** and holds [0, 6]. Our total so far is
+    [4, 1].
+  reference_answer: In our order it’s [6, 0]. Then add.
   difficulty: 3
-  case_of: before-anyone-starts
+  case_of: the-borrowed-list
+- key: the-search-that-stopped
+  concept: search-limits
+  kind: check
+  dimension: application
+  code:
+  - a, b, goal = [1, 0], [1, 2], [-1, 4]
+  - amounts = range(0, 6)
+  - 'print(search(a, b, goal, amounts))  # False'
+  solved:
+  - Work out the amounts by hand first.
+  - Does the code ever try those amounts?
+  - '`range` stops one before its last number.'
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 2
+    miss: The presets and the goal are given. Which line decides what gets tried?
+    reply: It takes 2 of [1, 2] and −3 of [1, 0]. Line 2 never goes below zero.
+  - kind: fix
+    ask: Fix it.
+    text: amounts = range({{-3}}, 6)
+    tiles:
+    - t: '1'
+      note: That tries even fewer amounts.
+    - t: '-2'
+      note: Close. It takes −3 of [1, 0].
+    reply: Now −3 of [1, 0] gets tried.
+    typed:
+    - amounts = range(-3, 3)
+    - amounts = range(-3, 4)
+    - amounts = range(-3, 5)
+    - amounts = range(-3, 6)
+    - amounts = range(-3, 7)
+    - amounts = range(-3, 8)
+    - amounts = range(-3, 9)
+    - amounts = range(-3, 10)
+    - amounts = range(-3, 11)
+    - amounts = range(-3, 20)
+    - amounts = range(-3, 21)
+    - amounts = range(-3, 50)
+    - amounts = range(-3, 51)
+    - amounts = range(-3, 100)
+    - amounts = range(-3, 101)
+    - amounts = range(-4, 3)
+    - amounts = range(-4, 4)
+    - amounts = range(-4, 5)
+    - amounts = range(-4, 6)
+    - amounts = range(-4, 7)
+    - amounts = range(-4, 8)
+    - amounts = range(-4, 9)
+    - amounts = range(-4, 10)
+    - amounts = range(-4, 11)
+    - amounts = range(-4, 20)
+    - amounts = range(-4, 21)
+    - amounts = range(-4, 50)
+    - amounts = range(-4, 51)
+    - amounts = range(-4, 100)
+    - amounts = range(-4, 101)
+    - amounts = range(-5, 3)
+    - amounts = range(-5, 4)
+    - amounts = range(-5, 5)
+    - amounts = range(-5, 6)
+    - amounts = range(-5, 7)
+    - amounts = range(-5, 8)
+    - amounts = range(-5, 9)
+    - amounts = range(-5, 10)
+    - amounts = range(-5, 11)
+    - amounts = range(-5, 20)
+    - amounts = range(-5, 21)
+    - amounts = range(-5, 50)
+    - amounts = range(-5, 51)
+    - amounts = range(-5, 100)
+    - amounts = range(-5, 101)
+    - amounts = range(-6, 3)
+    - amounts = range(-6, 4)
+    - amounts = range(-6, 5)
+    - amounts = range(-6, 6)
+    - amounts = range(-6, 7)
+    - amounts = range(-6, 8)
+    - amounts = range(-6, 9)
+    - amounts = range(-6, 10)
+    - amounts = range(-6, 11)
+    - amounts = range(-6, 20)
+    - amounts = range(-6, 21)
+    - amounts = range(-6, 50)
+    - amounts = range(-6, 51)
+    - amounts = range(-6, 100)
+    - amounts = range(-6, 101)
+    - amounts = range(-8, 3)
+    - amounts = range(-8, 4)
+    - amounts = range(-8, 5)
+    - amounts = range(-8, 6)
+    - amounts = range(-8, 7)
+    - amounts = range(-8, 8)
+    - amounts = range(-8, 9)
+    - amounts = range(-8, 10)
+    - amounts = range(-8, 11)
+    - amounts = range(-8, 20)
+    - amounts = range(-8, 21)
+    - amounts = range(-8, 50)
+    - amounts = range(-8, 51)
+    - amounts = range(-8, 100)
+    - amounts = range(-8, 101)
+    - amounts = range(-9, 3)
+    - amounts = range(-9, 4)
+    - amounts = range(-9, 5)
+    - amounts = range(-9, 6)
+    - amounts = range(-9, 7)
+    - amounts = range(-9, 8)
+    - amounts = range(-9, 9)
+    - amounts = range(-9, 10)
+    - amounts = range(-9, 11)
+    - amounts = range(-9, 20)
+    - amounts = range(-9, 21)
+    - amounts = range(-9, 50)
+    - amounts = range(-9, 51)
+    - amounts = range(-9, 100)
+    - amounts = range(-9, 101)
+    - amounts = range(-10, 3)
+    - amounts = range(-10, 4)
+    - amounts = range(-10, 5)
+    - amounts = range(-10, 6)
+    - amounts = range(-10, 7)
+    - amounts = range(-10, 8)
+    - amounts = range(-10, 9)
+    - amounts = range(-10, 10)
+    - amounts = range(-10, 11)
+    - amounts = range(-10, 20)
+    - amounts = range(-10, 21)
+    - amounts = range(-10, 50)
+    - amounts = range(-10, 51)
+    - amounts = range(-10, 100)
+    - amounts = range(-10, 101)
+    - amounts = range(-20, 3)
+    - amounts = range(-20, 4)
+    - amounts = range(-20, 5)
+    - amounts = range(-20, 6)
+    - amounts = range(-20, 7)
+    - amounts = range(-20, 8)
+    - amounts = range(-20, 9)
+    - amounts = range(-20, 10)
+    - amounts = range(-20, 11)
+    - amounts = range(-20, 20)
+    - amounts = range(-20, 21)
+    - amounts = range(-20, 50)
+    - amounts = range(-20, 51)
+    - amounts = range(-20, 100)
+    - amounts = range(-20, 101)
+    - amounts = range(-50, 3)
+    - amounts = range(-50, 4)
+    - amounts = range(-50, 5)
+    - amounts = range(-50, 6)
+    - amounts = range(-50, 7)
+    - amounts = range(-50, 8)
+    - amounts = range(-50, 9)
+    - amounts = range(-50, 10)
+    - amounts = range(-50, 11)
+    - amounts = range(-50, 20)
+    - amounts = range(-50, 21)
+    - amounts = range(-50, 50)
+    - amounts = range(-50, 51)
+    - amounts = range(-50, 100)
+    - amounts = range(-50, 101)
+    - amounts = range(-100, 3)
+    - amounts = range(-100, 4)
+    - amounts = range(-100, 5)
+    - amounts = range(-100, 6)
+    - amounts = range(-100, 7)
+    - amounts = range(-100, 8)
+    - amounts = range(-100, 9)
+    - amounts = range(-100, 10)
+    - amounts = range(-100, 11)
+    - amounts = range(-100, 20)
+    - amounts = range(-100, 21)
+    - amounts = range(-100, 50)
+    - amounts = range(-100, 51)
+    - amounts = range(-100, 100)
+    - amounts = range(-100, 101)
+    slips:
+    - t: amounts = range(0, 100)
+      note: Bigger amounts, and still none below zero.
+  format: steps
+  prompt: The search says no mix of these presets makes [−1, 4].
+  reference_answer: It takes 2 of [1, 2] and −3 of [1, 0]. Line 2 never goes below zero.
+  difficulty: 4
+- key: the-search-that-stopped-2
+  concept: search-limits
+  kind: check
+  dimension: application
+  code:
+  - a, b, goal = [1, 1], [1, -1], [8, 6]
+  - amounts = range(0, 6)
+  - 'print(search(a, b, goal, amounts))  # False'
+  solved:
+  - Work out the amounts by hand first.
+  - Does the code ever try those amounts?
+  - '`range` stops one before its last number.'
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 2
+    miss: The presets and the goal are given. Which line decides what gets tried?
+    reply: It takes 7 of [1, 1] and 1 of [1, −1]. Line 2 stops at 5.
+  - kind: fix
+    ask: Fix it.
+    text: amounts = range(0, {{8}})
+    tiles:
+    - t: '7'
+      note: '`range` stops one before its last number, so 7 is never tried.'
+    - t: '5'
+      note: That tries even fewer amounts.
+    reply: Now 7 gets tried.
+    typed:
+    - amounts = range(0, 8)
+    - amounts = range(0, 9)
+    - amounts = range(0, 10)
+    - amounts = range(0, 11)
+    - amounts = range(0, 12)
+    - amounts = range(0, 15)
+    - amounts = range(0, 20)
+    - amounts = range(0, 21)
+    - amounts = range(0, 50)
+    - amounts = range(0, 51)
+    - amounts = range(0, 100)
+    - amounts = range(0, 101)
+    - amounts = range(1, 8)
+    - amounts = range(1, 9)
+    - amounts = range(1, 10)
+    - amounts = range(1, 11)
+    - amounts = range(1, 12)
+    - amounts = range(1, 15)
+    - amounts = range(1, 20)
+    - amounts = range(1, 21)
+    - amounts = range(1, 50)
+    - amounts = range(1, 51)
+    - amounts = range(1, 100)
+    - amounts = range(1, 101)
+    - amounts = range(-1, 8)
+    - amounts = range(-1, 9)
+    - amounts = range(-1, 10)
+    - amounts = range(-1, 11)
+    - amounts = range(-1, 12)
+    - amounts = range(-1, 15)
+    - amounts = range(-1, 20)
+    - amounts = range(-1, 21)
+    - amounts = range(-1, 50)
+    - amounts = range(-1, 51)
+    - amounts = range(-1, 100)
+    - amounts = range(-1, 101)
+    - amounts = range(-5, 8)
+    - amounts = range(-5, 9)
+    - amounts = range(-5, 10)
+    - amounts = range(-5, 11)
+    - amounts = range(-5, 12)
+    - amounts = range(-5, 15)
+    - amounts = range(-5, 20)
+    - amounts = range(-5, 21)
+    - amounts = range(-5, 50)
+    - amounts = range(-5, 51)
+    - amounts = range(-5, 100)
+    - amounts = range(-5, 101)
+    - amounts = range(-6, 8)
+    - amounts = range(-6, 9)
+    - amounts = range(-6, 10)
+    - amounts = range(-6, 11)
+    - amounts = range(-6, 12)
+    - amounts = range(-6, 15)
+    - amounts = range(-6, 20)
+    - amounts = range(-6, 21)
+    - amounts = range(-6, 50)
+    - amounts = range(-6, 51)
+    - amounts = range(-6, 100)
+    - amounts = range(-6, 101)
+    - amounts = range(-7, 8)
+    - amounts = range(-7, 9)
+    - amounts = range(-7, 10)
+    - amounts = range(-7, 11)
+    - amounts = range(-7, 12)
+    - amounts = range(-7, 15)
+    - amounts = range(-7, 20)
+    - amounts = range(-7, 21)
+    - amounts = range(-7, 50)
+    - amounts = range(-7, 51)
+    - amounts = range(-7, 100)
+    - amounts = range(-7, 101)
+    - amounts = range(-8, 8)
+    - amounts = range(-8, 9)
+    - amounts = range(-8, 10)
+    - amounts = range(-8, 11)
+    - amounts = range(-8, 12)
+    - amounts = range(-8, 15)
+    - amounts = range(-8, 20)
+    - amounts = range(-8, 21)
+    - amounts = range(-8, 50)
+    - amounts = range(-8, 51)
+    - amounts = range(-8, 100)
+    - amounts = range(-8, 101)
+    - amounts = range(-9, 8)
+    - amounts = range(-9, 9)
+    - amounts = range(-9, 10)
+    - amounts = range(-9, 11)
+    - amounts = range(-9, 12)
+    - amounts = range(-9, 15)
+    - amounts = range(-9, 20)
+    - amounts = range(-9, 21)
+    - amounts = range(-9, 50)
+    - amounts = range(-9, 51)
+    - amounts = range(-9, 100)
+    - amounts = range(-9, 101)
+    - amounts = range(-10, 8)
+    - amounts = range(-10, 9)
+    - amounts = range(-10, 10)
+    - amounts = range(-10, 11)
+    - amounts = range(-10, 12)
+    - amounts = range(-10, 15)
+    - amounts = range(-10, 20)
+    - amounts = range(-10, 21)
+    - amounts = range(-10, 50)
+    - amounts = range(-10, 51)
+    - amounts = range(-10, 100)
+    - amounts = range(-10, 101)
+    - amounts = range(-50, 8)
+    - amounts = range(-50, 9)
+    - amounts = range(-50, 10)
+    - amounts = range(-50, 11)
+    - amounts = range(-50, 12)
+    - amounts = range(-50, 15)
+    - amounts = range(-50, 20)
+    - amounts = range(-50, 21)
+    - amounts = range(-50, 50)
+    - amounts = range(-50, 51)
+    - amounts = range(-50, 100)
+    - amounts = range(-50, 101)
+    - amounts = range(-100, 8)
+    - amounts = range(-100, 9)
+    - amounts = range(-100, 10)
+    - amounts = range(-100, 11)
+    - amounts = range(-100, 12)
+    - amounts = range(-100, 15)
+    - amounts = range(-100, 20)
+    - amounts = range(-100, 21)
+    - amounts = range(-100, 50)
+    - amounts = range(-100, 51)
+    - amounts = range(-100, 100)
+    - amounts = range(-100, 101)
+    - amounts = range(8)
+    - amounts = range(10)
+    - amounts = range(100)
+    slips:
+    - t: amounts = range(0, 7)
+      note: '`range` stops one before its last number, so 7 is never tried.'
+    - t: amounts = range(-6, 6)
+      note: It needs a bigger amount, not a negative one.
+  format: steps
+  prompt: The search says no mix of these presets makes [8, 6].
+  reference_answer: It takes 7 of [1, 1] and 1 of [1, −1]. Line 2 stops at 5.
+  difficulty: 4
+  case_of: the-search-that-stopped
+- key: the-search-that-stopped-3
+  concept: search-limits
+  kind: check
+  dimension: application
+  code:
+  - a, b, goal = [1, 2], [2, 4], [3, 1]
+  - amounts = range(-9, 10)
+  - 'print(search(a, b, goal, amounts))  # False'
+  solved:
+  - Work out the amounts by hand first.
+  - Does the code ever try those amounts?
+  - '`range` stops one before its last number.'
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 0
+    miss: It’s all in order this time. Check each line against the goal.
+    reply: Nothing’s wrong here. The search is right.
+  - kind: choice
+    ask: Why is there no mix?
+    right:
+    - The presets share a line
+    wrong:
+    - t: The amounts stop too early
+      note: No amount would do it, however big.
+    - t: Halves were never tried
+      note: They stay on the same line too.
+    reply: '[2, 4] is [1, 2] doubled, and [3, 1] is off that line.'
+  format: steps
+  prompt: The search says no mix of these presets makes [3, 1].
+  reference_answer: Both presets lie on one line, and [3, 1] isn’t on it. This time the search is right.
+  difficulty: 4
+  case_of: the-search-that-stopped
+- key: the-search-that-stopped-4
+  concept: search-limits
+  kind: check
+  dimension: application
+  code:
+  - a, b, goal = [1, 0], [0, 1], [5, -5]
+  - amounts = range(-5, 5)
+  - 'print(search(a, b, goal, amounts))  # False'
+  solved:
+  - Work out the amounts by hand first.
+  - Does the code ever try those amounts?
+  - '`range` stops one before its last number.'
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 2
+    miss: The presets and the goal are given. Which line decides what gets tried?
+    reply: It takes 5 of [1, 0] and −5 of [0, 1]. Line 2 stops at 4.
+  - kind: fix
+    ask: Fix it.
+    text: amounts = range(-5, {{6}})
+    tiles:
+    - t: '5'
+      note: '`range` stops one before its last number, so 5 is never tried.'
+    - t: '4'
+      note: That tries even fewer amounts.
+    reply: Now 5 is the last amount tried.
+    typed:
+    - amounts = range(-5, 6)
+    - amounts = range(-5, 7)
+    - amounts = range(-5, 8)
+    - amounts = range(-5, 9)
+    - amounts = range(-5, 10)
+    - amounts = range(-5, 11)
+    - amounts = range(-5, 20)
+    - amounts = range(-5, 21)
+    - amounts = range(-5, 50)
+    - amounts = range(-5, 51)
+    - amounts = range(-5, 100)
+    - amounts = range(-5, 101)
+    - amounts = range(-6, 6)
+    - amounts = range(-6, 7)
+    - amounts = range(-6, 8)
+    - amounts = range(-6, 9)
+    - amounts = range(-6, 10)
+    - amounts = range(-6, 11)
+    - amounts = range(-6, 20)
+    - amounts = range(-6, 21)
+    - amounts = range(-6, 50)
+    - amounts = range(-6, 51)
+    - amounts = range(-6, 100)
+    - amounts = range(-6, 101)
+    - amounts = range(-7, 6)
+    - amounts = range(-7, 7)
+    - amounts = range(-7, 8)
+    - amounts = range(-7, 9)
+    - amounts = range(-7, 10)
+    - amounts = range(-7, 11)
+    - amounts = range(-7, 20)
+    - amounts = range(-7, 21)
+    - amounts = range(-7, 50)
+    - amounts = range(-7, 51)
+    - amounts = range(-7, 100)
+    - amounts = range(-7, 101)
+    - amounts = range(-8, 6)
+    - amounts = range(-8, 7)
+    - amounts = range(-8, 8)
+    - amounts = range(-8, 9)
+    - amounts = range(-8, 10)
+    - amounts = range(-8, 11)
+    - amounts = range(-8, 20)
+    - amounts = range(-8, 21)
+    - amounts = range(-8, 50)
+    - amounts = range(-8, 51)
+    - amounts = range(-8, 100)
+    - amounts = range(-8, 101)
+    - amounts = range(-9, 6)
+    - amounts = range(-9, 7)
+    - amounts = range(-9, 8)
+    - amounts = range(-9, 9)
+    - amounts = range(-9, 10)
+    - amounts = range(-9, 11)
+    - amounts = range(-9, 20)
+    - amounts = range(-9, 21)
+    - amounts = range(-9, 50)
+    - amounts = range(-9, 51)
+    - amounts = range(-9, 100)
+    - amounts = range(-9, 101)
+    - amounts = range(-10, 6)
+    - amounts = range(-10, 7)
+    - amounts = range(-10, 8)
+    - amounts = range(-10, 9)
+    - amounts = range(-10, 10)
+    - amounts = range(-10, 11)
+    - amounts = range(-10, 20)
+    - amounts = range(-10, 21)
+    - amounts = range(-10, 50)
+    - amounts = range(-10, 51)
+    - amounts = range(-10, 100)
+    - amounts = range(-10, 101)
+    - amounts = range(-20, 6)
+    - amounts = range(-20, 7)
+    - amounts = range(-20, 8)
+    - amounts = range(-20, 9)
+    - amounts = range(-20, 10)
+    - amounts = range(-20, 11)
+    - amounts = range(-20, 20)
+    - amounts = range(-20, 21)
+    - amounts = range(-20, 50)
+    - amounts = range(-20, 51)
+    - amounts = range(-20, 100)
+    - amounts = range(-20, 101)
+    - amounts = range(-50, 6)
+    - amounts = range(-50, 7)
+    - amounts = range(-50, 8)
+    - amounts = range(-50, 9)
+    - amounts = range(-50, 10)
+    - amounts = range(-50, 11)
+    - amounts = range(-50, 20)
+    - amounts = range(-50, 21)
+    - amounts = range(-50, 50)
+    - amounts = range(-50, 51)
+    - amounts = range(-50, 100)
+    - amounts = range(-50, 101)
+    - amounts = range(-100, 6)
+    - amounts = range(-100, 7)
+    - amounts = range(-100, 8)
+    - amounts = range(-100, 9)
+    - amounts = range(-100, 10)
+    - amounts = range(-100, 11)
+    - amounts = range(-100, 20)
+    - amounts = range(-100, 21)
+    - amounts = range(-100, 50)
+    - amounts = range(-100, 51)
+    - amounts = range(-100, 100)
+    - amounts = range(-100, 101)
+    slips:
+    - t: amounts = range(-6, 5)
+      note: The −5 was fine already. It’s the 5 that is never tried.
+  format: steps
+  prompt: The search says no mix of these presets makes [5, −5].
+  reference_answer: It takes 5 of [1, 0] and −5 of [0, 1]. Line 2 stops at 4.
+  difficulty: 4
+  case_of: the-search-that-stopped
 - key: order-then-break
   concept: cosine-similarity
   kind: check
@@ -767,7 +1312,7 @@ exercises:
     - Put it back and check
     reply: That’s the order.
   - kind: choice
-    ask: Now the presets share a line. Which step gets stuck?
+    ask: Now the presets are [1, 2] and [2, 4], on one line. Which step gets stuck?
     right:
     - Solve for the other
     wrong:
@@ -812,272 +1357,391 @@ exercises:
   reference_answer: There’s nothing to subtract from.
   difficulty: 4
   case_of: order-then-break
-- key: ninety-eight-percent
+- key: what-both-tools-miss
   concept: what-a-measure-misses
   kind: check
   dimension: application
   solved:
-  - A score says how well two lists match.
-  - It doesn’t say how much is behind them.
+  - What do the lists count, and in which units?
+  - Angle and distance read the same lists, so they miss the same things.
   parts:
   - kind: choice
-    ask: What would you ask before believing it?
+    ask: What could still be wrong with the other?
     right:
-    - How many plays is that based on?
+    - Its words
     wrong:
-    - t: How was the 98 rounded?
-      note: 97.6 or 98.4 would mean the same thing.
-    - t: How long is the song?
-      note: That isn’t part of the match.
-    reply: Two plays and two thousand can give the same 98.
+    - t: Its energy
+      note: That’s in the list, and it matched.
+    - t: Its joy
+      note: That’s in the list, and it matched.
+    reply: The lists hold energy and joy. Nobody wrote down the words.
   format: steps
-  prompt: “This song is a 98% match for you.”
-  reference_answer: Two plays and two thousand can give the same 98.
+  prompt: Two songs are both [3, 2]. Angle 0°, distance 0. One is perfect for a party of six-year-olds.
+  reference_answer: The lists hold energy and joy. Nobody wrote down the words.
   difficulty: 3
-- key: ninety-eight-percent-2
+- key: what-both-tools-miss-2
   concept: what-a-measure-misses
   kind: check
   dimension: application
   solved:
-  - A score says how well two lists match.
-  - It doesn’t say how much is behind them.
+  - What do the lists count, and in which units?
+  - Angle and distance read the same lists, so they miss the same things.
   parts:
   - kind: choice
-    ask: What would you ask before believing it?
+    ask: Why so far?
     right:
-    - How spread out are they?
+    - The units differ
     wrong:
-    - t: Can I see more decimals?
-      note: More decimals on an average don’t show who’s in it.
-    - t: Which one listens most?
-      note: One person can’t tell you about the group.
-    reply: Half at [5, 1] and half at [1, 5] also average [3, 3], and nobody’s there.
+    - t: The moods differ
+      note: Both have twice as much energy as joy.
+    - t: A ruler can’t compare songs
+      note: It can, once both use the same units.
+    reply: Out of 10, theirs is [4, 2] as well.
   format: steps
-  prompt: “Listeners like you average [3, 3].”
-  reference_answer: Half at [5, 1] and half at [1, 5] also average [3, 3], and nobody’s there.
+  prompt: Our song is [4, 2], scored out of 10. A partner’s is [40, 20], scored out of 100. The ruler says 40 apart.
+  reference_answer: Out of 10, theirs is [4, 2] as well.
   difficulty: 3
-  case_of: ninety-eight-percent
-- key: ninety-eight-percent-3
+  case_of: what-both-tools-miss
+- key: what-both-tools-miss-3
   concept: what-a-measure-misses
   kind: check
   dimension: application
   solved:
-  - A score says how well two lists match.
-  - It doesn’t say how much is behind them.
+  - What do the lists count, and in which units?
+  - Angle and distance read the same lists, so they miss the same things.
   parts:
   - kind: choice
-    ask: What would you ask before believing it?
+    ask: What would have caught that?
     right:
-    - Would five others show the same?
+    - A number for how steady the beat is
     wrong:
-    - t: Did it rise by 1.2 or 1.3?
-      note: That’s a detail of a number you can’t trust yet.
-    - t: Who built the update?
-      note: That doesn’t change the evidence.
-    reply: Five people can drift up by luck.
+    - t: Distance instead of angle
+      note: It reads the same two numbers.
+    - t: More decimals
+      note: They’d still be about energy and joy.
+    reply: Both tools read only energy and joy. Anything else has to be in the list first.
   format: steps
-  prompt: “Joy went up after the update.” It’s from five listeners.
-  reference_answer: Five people can drift up by luck.
+  prompt: A runner needs a steady beat. The best match by angle keeps changing speed.
+  reference_answer: Both tools read only energy and joy. Anything else has to be in the list first.
   difficulty: 3
-  case_of: ninety-eight-percent
-- key: ninety-eight-percent-4
+  case_of: what-both-tools-miss
+- key: what-both-tools-miss-4
   concept: what-a-measure-misses
   kind: check
   dimension: application
   solved:
-  - A score says how well two lists match.
-  - It doesn’t say how much is behind them.
+  - What do the lists count, and in which units?
+  - Angle and distance read the same lists, so they miss the same things.
   parts:
   - kind: choice
-    ask: What would you ask before believing it?
+    ask: Who plays more?
     right:
-    - Did past fans really like both?
+    - 'Neither: it’s the same'
     wrong:
-    - t: Is the angle exactly 0?
-      note: Say it is. The claim about fans is still untested.
-    - t: Which song came out first?
-      note: That doesn’t test the claim.
-    reply: The match is about the lists. The claim is about people.
+    - t: Dana
+      note: The numbers are bigger because minutes are smaller.
+    - t: Lee
+      note: Turn Dana’s minutes into hours first.
+    reply: 300 minutes is 5 hours, and 60 is 1.
   format: steps
-  prompt: “These two songs match perfectly, so fans of one will love the other.”
-  reference_answer: The match is about the lists. The claim is about people.
+  prompt: Dana plays [300, 60] **minutes** of loud and soft songs a week. Lee plays [5, 1] **hours**.
+  reference_answer: 300 minutes is 5 hours, and 60 is 1.
   difficulty: 3
-  case_of: ninety-eight-percent
-- key: hand-it-over
-  concept: the-right-question
+  case_of: what-both-tools-miss
+- key: the-playlist-complaint
+  concept: claim-and-evidence
   kind: check
   dimension: application
-  groups:
-    Hand to AI:
-    - Score 5,000 songs
-    - List songs missing a score
-    - Tidy the file names
-    Keep:
-    - Define “similar”
-    - Delete a listener’s history
-  replies:
-  - piece: Define “similar”
-    note: AI can suggest. Someone has to own the choice.
-  - piece: Tidy the file names
-    note: Easy to check, easy to undo.
-  format: sort
-  prompt: AI, or a person? Hand over what is easy to check and cheap to undo.
-  reference_answer: Scores can be spot-checked. A deleted history is gone.
-  difficulty: 3
-- key: hand-it-over-2
-  concept: the-right-question
+  code:
+  - import   30 songs, 0 errors
+  - kite     our list [1, 4], partner list [4, 1]
+  - 'dana     taste [5, 0], top pick: Paper Kite'
+  - server   answered in 40 ms
+  solved:
+  - Read the claim.
+  - Which line would be there only if the claim is true?
+  - The complaint itself is not evidence.
+  parts:
+  - kind: line
+    ask: Which line backs it up?
+    right: 2
+    miss: Line 3 is the complaint. Lines 1 and 4 would look the same either way.
+    reply: One song, two lists, places swapped.
+    isLog: true
+  - kind: choice
+    ask: What would prove it wrong?
+    right:
+    - Swapped back, Dana still gets it
+    wrong:
+    - t: Dana plays it twice
+      note: That says nothing about the order.
+    - t: The next import is faster
+      note: Speed says nothing about the order.
+    reply: Then something else put it there.
+  format: steps
+  prompt: |-
+    Dana loves high energy and got Paper Kite, a calm song.
+
+    **Claim:** the partner’s list came in with joy first. Ours are [energy, joy].
+  reference_answer: One song, two lists, places swapped.
+  difficulty: 4
+- key: the-playlist-complaint-2
+  concept: claim-and-evidence
   kind: check
   dimension: application
-  groups:
-    Hand to AI:
-    - Draft ten playlist titles
-    - Find duplicate songs
-    - Turn minutes into seconds
-    Keep:
-    - Approve songs for a funeral
-    - Choose what data to collect
-  replies:
-  - piece: Approve songs for a funeral
-    note: You can’t take it back afterward.
-  - piece: Find duplicate songs
-    note: You can check a pair in seconds.
-  format: sort
-  prompt: AI, or a person? Hand over what is easy to check and cheap to undo.
-  reference_answer: A bad title costs nothing. A wrong song at a funeral can’t be undone.
-  difficulty: 3
-  case_of: hand-it-over
-- key: hand-it-over-3
-  concept: the-right-question
+  code:
+  - job      same mood as [3, 6], any strength
+  - ranking  1. Blaze 1.4 away, 2. Dusk [1, 2] 4.5 away
+  - plays    900 last week
+  - server   answered in 40 ms
+  solved:
+  - Read the claim.
+  - Which line would be there only if the claim is true?
+  - The complaint itself is not evidence.
+  parts:
+  - kind: line
+    ask: Which line backs it up?
+    right: 2
+    miss: Line 1 is only the job. Which line shows how the app compares songs?
+    reply: It ranks by how far away songs are. Dusk is [3, 6] made smaller, and it came second.
+    isLog: true
+  - kind: choice
+    ask: What would prove it wrong?
+    right:
+    - Switched to angle, it still picks Blaze
+    wrong:
+    - t: Someone skips Dusk
+      note: One skip doesn’t test the measure.
+    - t: Blaze gets more plays
+      note: Plays don’t say which tool was used.
+    reply: Then the ruler wasn’t the cause.
+  format: steps
+  prompt: |-
+    Lee asked for the same mood as [3, 6], at any strength. The app picked Blaze, [4, 5].
+
+    **Claim:** the app measures distance, not angle.
+  reference_answer: It ranks by how far away songs are. Dusk is [3, 6] made smaller, and it came second.
+  difficulty: 4
+  case_of: the-playlist-complaint
+- key: the-playlist-complaint-3
+  concept: claim-and-evidence
   kind: check
   dimension: application
-  groups:
-    Hand to AI:
-    - Group songs by angle
-    - Check each list has two numbers
-    - Draft a first test
-    Keep:
-    - Tell an artist they’re dropped
-    - Allow using private plays
-  replies:
-  - piece: Allow using private plays
-    note: That’s a promise to people. A person has to answer for it.
-  - piece: Draft a first test
-    note: It’s a draft. You read it before it runs.
-  format: sort
-  prompt: AI, or a person? Hand over what is easy to check and cheap to undo.
-  reference_answer: The two you keep affect people who didn’t agree to it.
-  difficulty: 3
-  case_of: hand-it-over
-- key: hand-it-over-4
-  concept: the-right-question
+  code:
+  - 'scores   nia: none shown'
+  - songs    5,000 in the library
+  - nia      taste [0, 0], length 0
+  - server   answered in 40 ms
+  solved:
+  - Read the claim.
+  - Which line would be there only if the claim is true?
+  - The complaint itself is not evidence.
+  parts:
+  - kind: line
+    ask: Which line backs it up?
+    right: 3
+    miss: Line 1 is the complaint again. Which line says why?
+    reply: Her length is 0, and nobody can divide by 0.
+    isLog: true
+  - kind: choice
+    ask: What would prove it wrong?
+    right:
+    - Nia rates five songs, still blank
+    wrong:
+    - t: Nia changes her name
+      note: Her list stays [0, 0].
+    - t: More songs are added
+      note: That doesn’t change her list.
+    reply: Then the missing direction wasn’t the cause.
+  format: steps
+  prompt: |-
+    Nia is new. Every song shows a blank where her match should be.
+
+    **Claim:** Nia’s taste has no direction yet, so the app divides by 0.
+  reference_answer: Her length is 0, and nobody can divide by 0.
+  difficulty: 4
+  case_of: the-playlist-complaint
+- key: the-playlist-complaint-4
+  concept: claim-and-evidence
   kind: check
   dimension: application
-  groups:
-    Hand to AI:
-    - Chart last month’s plays
-    - Spot lists in the wrong order
-    - Suggest three measures
-    Keep:
-    - Pick the measure to launch
-    - Email every listener
-  replies:
-  - piece: Pick the measure to launch
-    note: Suggesting is safe to hand over. Choosing isn’t.
-  - piece: Suggest three measures
-    note: Suggestions are free to reject.
-  format: sort
-  prompt: AI, or a person? Hand over what is easy to check and cheap to undo.
-  reference_answer: You can ignore a suggestion. You can’t unsend an email.
-  difficulty: 3
-  case_of: hand-it-over
-- key: question-recall-1
-  concept: the-right-question
+  code:
+  - 'change   new column last night: tempo'
+  - pick     yesterday Low Tide, today Night Bus
+  - columns  energy 4 2 0 5, tempo 4 2 0 5
+  - server   answered in 40 ms
+  solved:
+  - Read the claim.
+  - Which line would be there only if the claim is true?
+  - The complaint itself is not evidence.
+  parts:
+  - kind: line
+    ask: Which line backs it up?
+    right: 3
+    miss: Line 1 says when it started, and line 2 is the complaint. Which line says why?
+    reply: Tempo copies energy, song by song. It’s a spare.
+    isLog: true
+  - kind: choice
+    ask: What would prove it wrong?
+    right:
+    - Without tempo, Night Bus still wins
+    wrong:
+    - t: Night Bus gets a new cover
+      note: That isn’t in the columns.
+    - t: The page loads faster
+      note: Nice, but it isn’t evidence.
+    reply: Then the copy wasn’t the cause.
+  format: steps
+  prompt: |-
+    Tess got calm songs for weeks. Since last night it’s all car-chase music, and Tess changed nothing.
+
+    **Claim:** energy counts twice since last night.
+  reference_answer: Tempo copies energy, song by song. It’s a spare.
+  difficulty: 4
+  case_of: the-playlist-complaint
+- key: song-adding-1
+  concept: vector-arithmetic
   kind: end_check
   stage: recall
   dimension: recall
-  text: Hand work over when checking it is {{easier}} than doing it, and a mistake is {{cheap}} to undo.
+  text: '[{{−1}}, {{3}}]'
   decoys:
-  - harder
-  - impossible
+  - '5'
+  - '1'
+  - −6
   format: blanks
-  prompt: Finish the sentence.
-  reference_answer: If either part fails, keep the work.
+  prompt: Start at [2, 1] and add [−3, 2]. Where do you land?
+  reference_answer: 2 − 3 = −1 and 1 + 2 = 3.
   difficulty: 1
-- key: question-apply-1
-  concept: the-right-question
+- key: song-adding-2
+  concept: vector-arithmetic
   kind: end_check
   stage: apply
   dimension: application
-  groups:
-    Settle first:
-    - Best by plays, or by ratings?
-    - Songs released this year, or played this year?
-    Can wait:
-    - What color is the page?
-    - How many decimals to show?
-  format: sort
-  prompt: “Show me the best songs of the year.” Sort the questions.
-  reference_answer: The first two change which songs win. The others change how the list looks.
+  answer: -5
+  tolerance: 0
+  format: numeric
+  prompt: 'A song is [energy, joy]: [2, −3]. It’s doubled, and then [1, 1] is added. What is its **joy**?'
+  reference_answer: −3 doubled is −6, and −6 + 1 = −5.
   difficulty: 2
-- key: question-distinguish-1
-  concept: the-right-question
+- key: preset-reach-1
+  concept: vector-span
   kind: end_check
-  stage: distinguish
-  dimension: analysis
+  stage: recall
+  dimension: recall
   groups:
-    Keep:
-    - Decide who gets a refund
-    - Send the news to every customer
-    Hand over:
-    - Count the refunds by month
-    - Suggest five subject lines
+    Every mood:
+    - '[1, 0] and [2, 1]'
+    - '[1, 1] and [1, −1]'
+    One line only:
+    - '[1, 3] and [2, 6]'
+    - '[−1, 1] and [2, −2]'
   replies:
-  - piece: Suggest five subject lines
-    note: You read them before anyone else does.
+  - piece: '[−1, 1] and [2, −2]'
+    note: The second is −2 of the first. Backward is still the same line.
   format: sort
-  prompt: Which of these would you keep instead of handing them to an AI?
-  reference_answer: Keep what affects people and can’t be taken back.
-  difficulty: 2
-- key: question-transfer-1
-  concept: the-right-question
+  prompt: You may use any amount, even below zero. Which pairs of presets reach every mood?
+  reference_answer: Two presets reach everything unless one is a stretch of the other.
+  difficulty: 1
+- key: preset-reach-2
+  concept: vector-span
   kind: end_check
-  stage: transfer
+  stage: apply
   dimension: application
-  options:
-  - text: A shop with no ratings yet
-    correct: true
-  - text: A shop with one bad rating
-    note: The average of one number is that number.
-  - text: A shop with thousands of ratings
-    note: Slower, and still an average.
-  format: choice
-  prompt: A script averages the ratings of a shop. Which input breaks it?
-  reference_answer: The average divides by the number of ratings, and that is 0.
-  difficulty: 3
-- key: question-connect-1
-  concept: the-right-question
+  answer: 3
+  tolerance: 0
+  format: numeric
+  prompt: a × [1, 2] + b × [1, 0] = [5, 4]. What is **b**?
+  reference_answer: Joy gives 2a = 4, so a = 2. Energy gives a + b = 5, so b = 3.
+  difficulty: 2
+- key: preset-basis-1
+  concept: basis-and-dimension
   kind: end_check
-  stage: connect
-  dimension: synthesis
-  items:
-  - Settle what “similar” means
-  - Choose angle or distance
-  - Try it on an empty list and a tiny one
-  - Let the AI score 5,000 songs
-  - Spot-check twenty of them yourself
-  format: order
-  prompt: Put the work in order.
-  reference_answer: Meaning first, then the tool, then the odd cases. Only then is it worth running at scale.
-  difficulty: 3
+  stage: recall
+  dimension: recall
+  text: A basis has no {{spare}}, and every spot is {{in reach}}.
+  decoys:
+  - zero
+  - in order
+  format: blanks
+  prompt: Finish the sentence.
+  reference_answer: 'No spare and full reach: that gives every spot exactly one recipe.'
+  difficulty: 1
+- key: preset-basis-2
+  concept: basis-and-dimension
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: The basis is [2, 0] and [1, 1]. How much of **[2, 0]** is in the recipe for [7, 3]?
+  reference_answer: Joy needs 3 of [1, 1]. That leaves 4 energy, which is 2 of [2, 0].
+  difficulty: 2
+- key: song-direction-1
+  concept: cosine-similarity
+  kind: end_check
+  stage: recall
+  dimension: recall
+  groups:
+    Same direction:
+    - '1'
+    Right angle:
+    - '0'
+    Opposite:
+    - −1
+  format: sort
+  prompt: What does each similarity say?
+  reference_answer: Only direction is left once both lengths are divided out.
+  difficulty: 1
+- key: song-direction-2
+  concept: cosine-similarity
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 0.6
+  tolerance: 0.001
+  format: numeric
+  prompt: '[0, 3] and [4, 3] have the dot product 9. Their lengths are 3 and 5. What is the similarity?'
+  reference_answer: 9 / (3 × 5) = 9 / 15 = 0.6.
+  difficulty: 2
+- key: song-tool-1
+  concept: distance-or-angle
+  kind: end_check
+  stage: recall
+  dimension: recall
+  groups:
+    Angle:
+    - Same mood, loud or soft
+    Distance:
+    - Same mood and same strength
+  replies:
+  - piece: Same mood, loud or soft
+    note: Strength doesn’t matter here, so only the mix counts.
+  format: sort
+  prompt: Pick a tool for each job.
+  reference_answer: Angle compares the mix. Distance compares the mix and the amount.
+  difficulty: 1
+- key: song-tool-2
+  concept: distance-or-angle
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 5
+  tolerance: 0.001
+  format: numeric
+  prompt: What is the distance between [6, 1] and [3, −3]?
+  reference_answer: 'The gaps are 3 and 4: √(9 + 16) = 5.'
+  difficulty: 2
 ---
-## Ten songs, no labels {#songs}
+## New songs, no labels {#songs}
 <!-- locator: Idea 1 -->
-<!-- concept: the-right-question -->
+<!-- concept: vector-arithmetic -->
 <!-- short -->
 
 Every song is a list: [energy, joy]. Sad songs go below zero on joy.
 
-Ten questions, mixed up. Miss one and it comes back as a new version. Try as often as you like.
+Eleven questions from the whole unit, mixed up. Miss one and it comes back as a new version. Try as often as you like.
 
 <!-- task: the-remix -->
 
@@ -1085,7 +1749,7 @@ Ten questions, mixed up. Miss one and it comes back as a new version. Try as oft
 
 <!-- task: two-presets -->
 
-<!-- task: before-anyone-starts -->
+<!-- task: the-borrowed-list -->
 
 <!-- task: score-the-song -->
 
@@ -1093,11 +1757,13 @@ Ten questions, mixed up. Miss one and it comes back as a new version. Try as oft
 
 <!-- task: pick-the-next-track -->
 
+<!-- task: the-search-that-stopped -->
+
 <!-- task: order-then-break -->
 
-<!-- task: ninety-eight-percent -->
+<!-- task: what-both-tools-miss -->
 
-<!-- task: hand-it-over -->
+<!-- task: the-playlist-complaint -->
 
 ### Unit done
 You can mix arrows, drop spares, compare two, and say what the comparison misses.
@@ -1112,16 +1778,9 @@ Next puzzle: you’ve moved one arrow at a time. What if a machine moved **every
 - **A spare** can be mixed from the others. No spares and everything in reach is a basis: one recipe for every spot.
 - **The dot product** multiplies matching places and adds. Divide by both lengths and only direction is left: 1 the same way, 0 a right angle, −1 opposite.
 - **Angle or distance?** Angle compares the mix, distance the mix and the amount. The job decides.
-- **What’s missing?** A score speaks about what’s in the lists, and says nothing about how much is behind them.
-
-## Before you hand it over {#full-question}
-<!-- locator: Full text -->
-
-Most trouble starts before the first number. “Make me a playlist of similar songs” hides two decisions: what similar means, and which features count. Find the words that two people could read differently, and settle those first. Names, colors and decimals can wait.
-
-Then try to break your own plan. Take the emptiest input you can think of: a song that is [0, 0], a shop with a single preset, a list with a number missing. See which step gives up.
-
-And decide who does what. Hand work to an AI when checking it is easier than doing it **and** a mistake is cheap to undo: scoring songs, finding duplicates, drafting titles. If either part fails, keep it. An AI can suggest what “similar” should mean. Someone has to own the choice.
+- **What’s missing?** A score speaks about what’s in the lists, in the units they use. Language, age and words count only if someone wrote them down.
+- **Not found isn’t impossible.** A search speaks for the amounts it tried. Work them out by hand before you believe a “no”.
+- **Claim, evidence, fix, test.** Point to the line that would be there only if you’re right, then say what would prove you wrong.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
