@@ -21,14 +21,13 @@ export function Links({ view, solution, skipped, onAnswer }: TaskProps) {
   const pairs = pairsOf(keys);
   const [links, setLinks] = useState(() => pairs.map(() => NOT_LINKED));
   const [picked, setPicked] = useState<string | null>(null);
-  const [said, setSaid] = useState("");
+  const [said, setSaid] = useState<React.ReactNode>(null);
   const [dots, setDots] = useState<Dot[]>([]);
   const [grabbed, setGrabbed] = useState<Dot>({ x: 0, y: 0 });
   const [height, setHeight] = useState(1);
   const area = useRef<HTMLDivElement>(null);
   const id = useId();
   const label = (key: string) => view.bank.find((piece) => piece.key === key)!.label;
-  const textOf = (key: string) => area.current?.querySelector(`[data-label="${key}"]`)?.textContent ?? "";
 
   useEffect(() => {
     const field = area.current!;
@@ -42,26 +41,24 @@ export function Links({ view, solution, skipped, onAnswer }: TaskProps) {
   }, []);
 
   const toggle = (one: string, other: string) => {
-    if (one === other) return;
     const at = pairs.findIndex(joins([one, other]));
     const next = links.map((link, i) => (i === at ? LINKED - link : link));
     setLinks(next);
     setPicked(null);
-    setSaid(`${next[at] === LINKED ? "Line drawn" : "Line taken away"}: ${textOf(one)} to ${textOf(other)}.`);
+    setSaid(<>{next[at] === LINKED ? "Line drawn" : "Line taken away"}: {label(one)} to {label(other)}.</>);
     onAnswer(next.includes(LINKED) ? JSON.stringify(next) : "");
   };
-  const { source, drag } = useDrag(toggle, !!solution);
   const tap = (key: string) => {
     if (picked && picked !== key) return toggle(picked, key);
     setPicked(picked ? null : key);
-    setSaid(picked ? "" : `${textOf(key)} picked. Now choose what to link it to.`);
+    setSaid(picked ? null : <>{label(key)} picked. Now choose what to link it to.</>);
   };
+  const { source, drag } = useDrag((key, target) => (key === target ? tap(key) : toggle(key, target)), !!solution, (e) => e.pointerType === "mouse" || !!(e.target as Element).closest("[data-dot]"));
   const grip = (key: string) => {
     const { onPointerDown, onClickCapture } = source(key);
     return {
       onClickCapture,
       onPointerDown: (e: React.PointerEvent) => {
-        if (e.pointerType !== "mouse" && !(e.target as Element).closest("[data-dot]")) return;
         const box = area.current!.getBoundingClientRect();
         setGrabbed({ x: e.clientX - box.left, y: e.clientY - box.top });
         onPointerDown(e);
@@ -83,17 +80,17 @@ export function Links({ view, solution, skipped, onAnswer }: TaskProps) {
   );
   const linkedTo = (key: string) => pairs.flatMap((pair, i) => (links[i] === LINKED && pair.includes(key) ? [pair.find((other) => other !== key)!] : []));
   const extra = shown.filter((line) => line.look === "extra");
-  const listed = solution ? shown.filter((line) => line.look !== "extra") : shown;
+  const listed = solution ? [...shown.filter((line) => line.look === "missed"), ...shown.filter((line) => line.look === "right")] : shown;
 
   return (
     <>
       {!solution && <p className={HINT}>Drag from one dot to another to draw a line. Or tap one, then tap the other. Do it again to take the line away.</p>}
       <div ref={area} className={`relative ${solution ? "mt-6" : "mt-4"}`}>
-        <ul className="grid grid-cols-[minmax(0,1fr)_clamp(3.5rem,22%,10rem)_minmax(0,1fr)] gap-y-3">
+        <ul className="grid grid-cols-[minmax(0,1fr)_clamp(56px,22%,160px)_minmax(0,1fr)] gap-y-3">
           {view.bank.map(({ key }, i) => {
             const isLeft = i % 2 === 0;
             const words = (
-              <span data-label={key} className={`min-w-0 flex-1 ${isLeft ? "pr-6 pl-3" : "pr-3 pl-6"}`}>
+              <span className={`min-w-0 flex-1 ${isLeft ? "pr-6 pl-3" : "pr-3 pl-6"}`}>
                 {label(key)}
               </span>
             );

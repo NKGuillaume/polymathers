@@ -24,22 +24,28 @@ export const Had = ({ children }: { children: React.ReactNode }) => (
   </span>
 );
 
-export function useDrag(onDrop: (key: string, target: string) => void, locked: boolean) {
+const WOBBLE = 6;
+const KEYBOARD_CLICK = 0;
+const anywhere = () => true;
+
+export function useDrag(onDrop: (key: string, target: string) => void, locked: boolean, startsHere: (e: React.PointerEvent) => boolean = anywhere) {
   const [drag, setDrag] = useState<{ key: string; x: number; y: number } | null>(null);
   const moved = useRef(false);
   const source = (key: string) => ({
     onPointerDown: (e: React.PointerEvent) => {
-      if (locked || e.button !== 0) return;
-      const from = { x: e.clientX, y: e.clientY };
       moved.current = false;
+      if (locked || e.button !== 0 || !startsHere(e)) return;
+      const from = { x: e.clientX, y: e.clientY };
       const move = (m: PointerEvent) => {
+        if (m.pointerId !== e.pointerId) return;
         const x = m.clientX - from.x;
         const y = m.clientY - from.y;
-        if (!moved.current && Math.hypot(x, y) < 6) return;
+        if (!moved.current && Math.hypot(x, y) < WOBBLE) return;
         moved.current = true;
         setDrag({ key, x, y });
       };
       const end = (u: PointerEvent) => {
+        if (u.pointerId !== e.pointerId) return;
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", end);
         window.removeEventListener("pointercancel", end);
@@ -56,8 +62,9 @@ export function useDrag(onDrop: (key: string, target: string) => void, locked: b
       window.addEventListener("pointercancel", end);
     },
     onClickCapture: (e: React.MouseEvent) => {
-      if (!moved.current) return;
+      const isEndOfDrag = moved.current && e.detail !== KEYBOARD_CLICK;
       moved.current = false;
+      if (!isEndOfDrag) return;
       e.preventDefault();
       e.stopPropagation();
     },

@@ -345,7 +345,10 @@ export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
     setSaid(next.includes(key) ? `Now ${thing} ${next.indexOf(key) + 1}.` : "Taken out.");
     onAnswer(next.length === use ? JSON.stringify(next) : "");
   };
-  const { source, dragging } = useDrag(put, !!solution);
+  const { source, dragging } = useDrag(put, !!solution, (e) => {
+    const pressed = e.target as Element;
+    return e.pointerType === "mouse" ? !pressed.closest("[data-move]") : !!pressed.closest("[data-grip]");
+  });
   const add = (key: string) => {
     if (full) return;
     const after = loose[loose.findIndex((t) => t.key === key) + 1] ?? loose[loose.length - 2];
@@ -362,16 +365,6 @@ export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
     if (!target) return;
     focus.current = [`[data-move="${key}${by}"]`];
     put(key, target);
-  };
-  const row = (key: string) => {
-    const { onPointerDown, ...rest } = source(key);
-    return {
-      ...rest,
-      onPointerDown: (e: React.PointerEvent) => {
-        const el = e.target as Element;
-        if (e.pointerType === "mouse" ? !el.closest("[data-move]") : el.closest("[data-grip]")) onPointerDown(e);
-      },
-    };
   };
   const grip = (
     <span data-grip aria-hidden="true" className="grid min-h-11 w-7 shrink-0 cursor-grab touch-none place-items-center self-stretch text-text-2">
@@ -440,7 +433,7 @@ export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
       <div className={`${PANEL} ${dragging ? "shadow-[inset_0_0_0_1.5px_var(--field)]" : ""}`} data-drop="end">
         <ol aria-labelledby={`${id}-in`} className="grid gap-1">
           {placed.map((k, i) => (
-            <li key={k} data-drop={k} {...row(k)} className="flex min-h-11 items-center rounded-ui border-[1.5px] border-transparent bg-surface select-none hover:border-field">
+            <li key={k} data-drop={k} {...source(k)} className="flex min-h-11 items-center rounded-ui border-[1.5px] border-transparent bg-surface select-none hover:border-field">
               {grip}
               {spare ? (
                 <button type="button" data-take={k} onClick={() => take(k)} className={`${words} min-h-11 rounded-ui`}>
@@ -479,7 +472,7 @@ export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
           </div>
           <ul aria-labelledby={`${id}-out`} className="mt-2 grid gap-1">
             {loose.map((t) => (
-              <li key={t.key} {...row(t.key)} className={`flex min-h-11 items-center rounded-ui border-[1.5px] border-field bg-surface select-none hover:bg-surface-2 ${full ? "border-line text-text-2" : ""}`}>
+              <li key={t.key} {...source(t.key)} className={`flex min-h-11 items-center rounded-ui border-[1.5px] border-field bg-surface select-none hover:bg-surface-2 ${full ? "border-line text-text-2" : ""}`}>
                 {grip}
                 <button type="button" data-add={t.key} aria-disabled={full} onClick={() => add(t.key)} className={`${words} min-h-11 rounded-ui`}>
                   <span className="sr-only">Add: </span>
