@@ -1,0 +1,15 @@
+- slug: first-wrong-step
+  name: The first wrong step
+  definition: Work out one tiny example by hand and compare it step by step. The first step that disagrees holds
+    the fault. The steps after it only pass it on.
+  prereqs:
+  - claim-and-evidence
+  - principal-components
+- slug: predict-and-prove
+  name: Predict, and prove it
+  definition: Predict a missing rating from the film’s own average plus person times film. Then test it by changing
+    something whose effect you know, group by group, and say what would prove it wrong.
+  prereqs:
+  - first-wrong-step
+  - low-rank-prediction
+  - held-out-testing
