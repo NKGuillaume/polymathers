@@ -43,6 +43,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["arrows-that-dont-turn", "Eigenvectors"],
     ["projection", "Least squares"],
     ["symmetric-matrices", "SVD and PCA"],
+    ["four-complaints", "Capstone: Fix the Recommender"],
   ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],
