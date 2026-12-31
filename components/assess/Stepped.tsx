@@ -258,7 +258,7 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
     const answer = answerOf(i);
     if (part.kind === "choice") return <Choices part={part} answer={answer} checked={checked} onAnswer={change} />;
     if (part.kind === "fix") return <FixLine part={part} answer={answer} checked={checked} isTyped={isTyped} line={code?.[fixedLine - 1] ?? ""} onAnswer={change} />;
-    if (part.kind === "order") return <div inert={busy}><Order view={{ format: "order", code: false, use: part.use, bank: part.bank }} labelledBy={`${id}-ask-${i}`} solution={checked ? (JSON.parse(checked.right) as string[]) : null} skipped={checked?.answer === SKIP} onAnswer={change} /></div>;
+    if (part.kind === "order") return <div inert={busy}><Order view={{ format: "order", code: false, isLoose: part.isLoose, use: part.use, bank: part.bank }} labelledBy={`${id}-ask-${i}`} solution={checked ? (JSON.parse(checked.right) as string[]) : null} skipped={checked?.answer === SKIP} onAnswer={change} /></div>;
     if (part.kind === "number")
       return (
         <div className="mt-3 flex items-center gap-3">

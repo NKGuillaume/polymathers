@@ -10,7 +10,7 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { TYPED, type Solution, type TaskFormat } from "@/lib/content/task";
 
 type Tok = { key: string; label: React.ReactNode };
-export type TaskView = { format: TaskFormat; code: boolean; typed?: true; digits?: boolean[]; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
+export type TaskView = { format: TaskFormat; code: boolean; typed?: true; isLoose?: true; digits?: boolean[]; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
 type Slot = string | number | null;
 export type Retry = { wrong: number[]; note: React.ReactNode; bank: boolean; sent: string };
 type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; wrong?: number[]; retry?: Retry | null; onAnswer: (answer: string) => void };
@@ -445,7 +445,7 @@ export function Order({ view, solution, skipped, onAnswer }: Props) {
     const extra = placed.filter((k) => !solution.includes(k));
     return (
       <>
-        <p id={`${id}-in`} className="mt-6 text-small font-bold">{`The right ${view.code ? "program" : "order"}`}</p>
+        <p id={`${id}-in`} className="mt-6 text-small font-bold">{`${view.isLoose ? "One right" : "The right"} ${view.code ? "program" : "order"}`}</p>
         <ol aria-labelledby={`${id}-in`} className={PANEL}>
           {(solution as string[]).map((k, i) => (
             <li key={k} className="flex min-h-11 flex-wrap items-center gap-x-3 rounded-ui bg-surface px-3 sm:flex-nowrap">
@@ -485,6 +485,7 @@ export function Order({ view, solution, skipped, onAnswer }: Props) {
     <div ref={root}>
       <p className={HINT}>
         {spare ? `Not every piece belongs. Tap one to add it, tap it again to take it out. Drag it or use the arrows to move it.` : "Drag these into order, or use the arrows. The first one goes at the top."}
+        {view.isLoose && " More than one order can be right."}
       </p>
       <div className="mt-4 flex items-baseline justify-between gap-4 text-small">
         <p id={`${id}-in`} className="font-bold">

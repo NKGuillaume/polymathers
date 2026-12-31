@@ -1,6 +1,6 @@
 import type { Point } from "@/lib/plane";
 import type { Plane } from "./plane";
-import { plainCode, repliesTo, TYPED, type Reply, type Token } from "./task";
+import { closestRightOrder, plainCode, repliesTo, TYPED, type Reply, type Rule, type Token } from "./task";
 
 export const NOTHING_WRONG = 0;
 const ROUNDING = 1e-9;
@@ -11,9 +11,9 @@ export type PartData =
   | { kind: "fix"; ask: string; text: string; bank: Token[] }
   | { kind: "number"; ask: string }
   | { kind: "place"; ask: string; start: Point; t: string }
-  | { kind: "order"; ask: string; use?: number; bank: Token[] };
+  | { kind: "order"; ask: string; isLoose?: true; use?: number; bank: Token[] };
 export type SteppedData = { plane?: Plane; code?: string[]; confidence: boolean; solved: string[]; parts: PartData[] };
-export type PartKey = { right: string; reply: string; notes?: Record<string, string>; miss?: string; accept?: string[]; value?: number; tolerance?: number; replies?: Reply[] };
+export type PartKey = { right: string; reply: string; notes?: Record<string, string>; miss?: string; accept?: string[]; value?: number; tolerance?: number; replies?: Reply[]; before?: Rule[] };
 
 export const encodePoint = (point: Point) => point.join(",");
 const SEPARATOR = ",";
@@ -30,6 +30,13 @@ const readOrder = (answer: string): string[] | null => {
   }
 };
 
+export function rightPartFor(key: PartKey, answer: string): string {
+  if (!key.before) return key.right;
+  const solution = JSON.parse(key.right) as string[];
+  const given = readOrder(answer);
+  return given?.length === solution.length ? JSON.stringify(closestRightOrder(given, solution, key.before)) : key.right;
+}
+
 export function checkPart(key: PartKey, answer: string, parseNumber: (raw: string) => number | null): PartCheck {
   const noteFor = (said: string) => (key.notes && Object.hasOwn(key.notes, said) ? key.notes[said] : (key.miss ?? ""));
   if (key.accept && answer.startsWith(TYPED)) {
@@ -43,7 +50,7 @@ export function checkPart(key: PartKey, answer: string, parseNumber: (raw: strin
     const isRight = number !== null && Math.abs(number - key.value) <= (key.tolerance ?? 0) + ROUNDING;
     return { isRight, note: isRight || number === null ? "" : noteFor(String(number)) };
   }
-  if (answer === key.right) return { isRight: true, note: "" };
+  if (answer === rightPartFor(key, answer)) return { isRight: true, note: "" };
   if (key.replies) return { isRight: false, note: repliesTo("order", readOrder(answer) ?? [], JSON.parse(key.right) as string[], key.replies).join(" ") };
   const notes = [...new Set(answer.split(SEPARATOR).map(noteFor).filter(Boolean))];
   return { isRight: false, note: noteFor(answer) || notes.join(" ") };

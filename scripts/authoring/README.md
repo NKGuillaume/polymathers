@@ -33,7 +33,7 @@ A block in the tasks draft starts with `c` (inside the lesson) or `e1` to `e5` (
 
 `choice` takes one `+ right answer` and lines `- wrong answer :: why it is wrong`. `number` takes `# answer | tolerance | unit` (the unit may be left out) and `% sum`, which must compute the answer.
 
-A line `~ piece :: note` is a reply that learners see when they put this piece in a wrong place. In `blanks`, `~ piece | 2 :: note` replies only in the second gap. In `order`, `- piece` adds a wrong piece, which must have a reply, and `~ piece | before | other piece :: note` replies when a piece stands before one that it must follow.
+A line `~ piece :: note` is a reply that learners see when they put this piece in a wrong place. In `blanks`, `~ piece | 2 :: note` replies only in the second gap. In `order`, `- piece` adds a wrong piece, which must have a reply, and `~ piece | before | other piece :: note` replies when a piece stands before one that it must follow. An `order` task accepts only the order as written. When others are right too, say what must come first with lines `^ first piece | later piece`: every order that keeps to them is right.
 
 ```
 c number
@@ -55,7 +55,7 @@ c order
 
 ## Questions in steps
 
-A question with `format: steps` is written straight into the lesson file. It has up to four `parts`, each a `choice`, `line`, `fix`, `number`, `place` or `order`, and may show a `plane` or `code` beside them. The fields are in `lib/content/stepped.ts`, and `tests/fixtures/content/math/working-arrows` has a small one. A `fix` also accepts a typed line: list other right ways to write it under `typed`, and likely wrong ones under `slips`. A line in neither list is not judged; the learner picks the piece instead, and the server logs the line so it can be added.
+A question with `format: steps` is written straight into the lesson file. It has up to four `parts`, each a `choice`, `line`, `fix`, `number`, `place` or `order`, and may show a `plane` or `code` beside them. The fields are in `lib/content/stepped.ts`, and `tests/fixtures/content/math/working-arrows` has a small one. An `order` part with more than one right order lists `before` pairs, first piece then later piece. A `fix` also accepts a typed line: list other right ways to write it under `typed`, and likely wrong ones under `slips`. A line in neither list is not judged; the learner picks the piece instead, and the server logs the line so it can be added.
 
 ## A second case
 

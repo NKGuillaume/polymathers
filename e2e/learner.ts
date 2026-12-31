@@ -55,7 +55,7 @@ export async function solve(page: Page | Locator) {
     await tap("Second: 4");
   }
   else if (/in order/.test(q)) {
-    const want = ["Start with 1", "Add 2 to get 3", "Add 3 to get 6"];
+    const want = ["Add 3 and 4 to get 7", "Add 1 and 2 to get 3", "Add both to get 10"];
     for (const [i, w] of want.entries())
       for (let k = 0; k < 3 && !(await task.getByRole("listitem").nth(i).innerText()).includes(w); k++) await tap(`Move up: ${w}`);
   } else

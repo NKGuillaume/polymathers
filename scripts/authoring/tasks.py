@@ -6,7 +6,7 @@ STAGES={'d':'distinguish','t':'transfer'}
 def new(h):
     m=re.match(r'^(c|[edt](\d)) (blanks|fix|order|sort|choice|number)( code)?$',h)
     if not m: return None
-    return {'kind':'check' if m[1]=='c' else 'end_check','st':STAGES.get(m[1][0]),'d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{},'options':[],'replies':[]}
+    return {'kind':'check' if m[1]=='c' else 'end_check','st':STAGES.get(m[1][0]),'d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{},'options':[],'replies':[],'before':[]}
 def number(s): v=float(s); return int(v) if v.is_integer() else v
 def reply(v,code):
     target,note=v.split(' :: ',1); piece,*where=[x if code else x.strip() for x in target.split(' | ')]
@@ -31,6 +31,7 @@ for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     elif k=='#': ex['answer'],ex['tolerance'],*ex['unit']=v.split(' | ')
     elif k=='%': ex['sum']=v
     elif k=='~': ex['replies'].append(reply(v,ex['code']))
+    elif k=='^' and ex['format']=='order': ex['before'].append([x if ex['code'] else x.strip() for x in v.split(' | ')])
     elif k=='-': ex['dec']+=[x if ex['code'] else x.strip() for x in v.split(' | ')]
     elif k=='>': a,b=v.split(': ',1); ex['g'][a]=[x.strip() for x in b.split(' | ')]
     elif k=='=': ex['ref']=v
@@ -68,7 +69,7 @@ def out(c,i,e):
     f=e['format']
     if f=='blanks': o|={'text':'\n'.join(e['L']),'decoys':[x.strip() for x in e['dec']]}
     if f=='fix': o|={'lines':e['L'],'wrong':e['wrong'],'fix':e['fix'],'decoys':e['dec']}
-    if f=='order': o|={'items':e['L']}|({'decoys':e['dec']} if e['dec'] else {})
+    if f=='order': o|={'items':e['L']}|({'decoys':e['dec']} if e['dec'] else {})|({'before':e['before']} if e['before'] else {})
     if f=='sort': o['groups']=e['g']
     if f=='choice': o['options']=e['options']
     if f=='number': o|={'answer':number(e['answer']),'tolerance':number(e['tolerance'])}|({'unit':e['unit'][0].strip()} if e['unit'] else {})
