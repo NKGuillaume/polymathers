@@ -162,12 +162,12 @@ function Table({ f }: { f: Of<"table"> }) {
   return (
     <table className="w-full border-collapse text-small">
       <thead>
-        <tr>{f.head.map((h, i) => <th key={i} scope="col" className="border-b-[1.5px] border-text px-2 py-2 text-left align-bottom font-bold"><Inline markdown={h} /></th>)}</tr>
+        <tr>{f.head.map((h, i) => <th key={i} scope="col" className="border-b-[1.5px] border-text px-2 py-2 max-[359px]:px-1 text-left align-bottom font-bold"><Inline markdown={h} /></th>)}</tr>
       </thead>
       <tbody>
         {f.rows.map((r, i) => (
           <tr key={i}>
-            {r.map((c, k) => <td key={k} className={`border-b border-line px-2 py-2 align-top ${on(i, k) ? "bg-accent font-semibold text-on-accent" : ""}`}><Inline markdown={c} /></td>)}
+            {r.map((c, k) => <td key={k} className={`border-b border-line px-2 py-2 max-[359px]:px-1 align-top ${on(i, k) ? "bg-accent font-semibold text-on-accent" : ""}`}><Inline markdown={c} /></td>)}
           </tr>
         ))}
       </tbody>
