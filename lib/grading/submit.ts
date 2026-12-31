@@ -20,8 +20,10 @@ export type SubmitResult =
   | { status: "rejected"; reason: Rejected };
 export type GradeDeps = { db: SupabaseClient; ai: AiProvider; now: () => Date; userId: string };
 
+const NOT_STORABLE = /[\0\p{Surrogate}]/gu;
+
 export function cleanAnswer(answer: string): string | { reason: "empty" | "too_long" } {
-  const a = typeof answer === "string" ? answer.trim() : "";
+  const a = typeof answer === "string" ? answer.replace(NOT_STORABLE, "").trim() : "";
   if (!a) return { reason: "empty" };
   return a.length > ANSWER_MAX ? { reason: "too_long" } : a;
 }

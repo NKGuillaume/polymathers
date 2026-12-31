@@ -1,3 +1,10 @@
+const BROWSER_CANT_TELL = "Etc/Unknown";
+
+export function browserTimeZone(): string {
+  const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
+  return !timeZone || timeZone === BROWSER_CANT_TELL ? "UTC" : timeZone;
+}
+
 export function dayIn(timezone: string | null | undefined, at: Date): string {
   try {
     return new Intl.DateTimeFormat("en-CA", { timeZone: timezone ?? "UTC" }).format(at);
