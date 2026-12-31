@@ -172,7 +172,7 @@ describe("loadContent", () => {
 
   it("rejects a checkpoint on an idea that no earlier lesson asks about, and a title that hides that it is one", () => {
     edit(LESSON, (s) => s.replace("title: Sums", 'title: "Checkpoint: sums"').replace(/^title: (?!"Checkpoint).*$/m, 'title: "Checkpoint: sums"'));
-    expect(problems()).toMatch(/01-sums\.md.*no earlier lesson asks about "s/);
+    expect(problems()).toMatch(/01-sums\.md.*no lesson of it asks about "s/);
     edit(LESSON, (s) => s.replace('"Checkpoint: sums"', "Unit checkpoint"));
     expect(problems()).toMatch(/01-sums\.md.*title starts with "Checkpoint:"/);
   });
@@ -288,7 +288,7 @@ describe("loadContent", () => {
     fs.mkdirSync(path.join(tmp, "math/images"));
     fs.mkdirSync(path.join(tmp, "stray"));
     const m = problems();
-    expect(m).toContain("math/images: not a pathway (no pathway.yaml)");
+    expect(m).toContain("math/images: not a pathway (no pathway.yaml) and not a unit of one (no unit.yaml)");
     expect(m).toContain("stray: not a subject (no subject.yaml)");
   });
 
@@ -299,5 +299,59 @@ describe("loadContent", () => {
     expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it", "follow-the-arrow", "move-the-grid"]);
     fs.renameSync(path.join(d, "2-averages.md"), path.join(d, "010-averages.md"));
     expect(problems()).toMatch(/duplicate lesson number 10/);
+  });
+
+  const makeUnit = (folder: string, unit: number, pathway = "series-basics") => {
+    fs.rmSync(path.join(tmp, "math", folder, "pathway.yaml"), { force: true });
+    fs.writeFileSync(path.join(tmp, "math", folder, "unit.yaml"), `pathway: ${pathway}\nunit: ${unit}\n`);
+  };
+
+  it("puts the lessons of a pathway's units after its own, in unit order, with their own figures", () => {
+    const figuresBefore = loadContent(tmp).lessons.map((l) => [l.slug, l.sections.map((s) => s.figures)]);
+    makeUnit("worked-examples", 3);
+    makeUnit("working-arrows", 2);
+    const { pathways, lessons } = loadContent(tmp);
+    expect(pathways.map((p) => p.slug)).toEqual(["series-basics"]);
+    const taught = lessons.map((l) => [l.pathway, l.position, l.slug]);
+    expect(taught).toEqual(["sums", "averages", "follow-the-arrow", "move-the-grid", "halve-it"].map((lesson, i) => ["series-basics", i + 1, lesson]));
+    expect(new Map(lessons.map((l) => [l.slug, l.sections.map((s) => s.figures)]))).toEqual(new Map(figuresBefore as [string, unknown[]][]));
+  });
+
+  it("lets a checkpoint ask only about its own unit, and about every lesson of it", () => {
+    const averages = "math/series-basics/02-averages.md";
+    const newProblem = (text: string) => text.replace("Find the mean of 2, 4 and 6.", "A lift carries 8 people, weighing 560 kilos in all. What does one of them weigh?");
+    edit(averages, (text) => newProblem(text).replace("title: Averages", 'title: "Checkpoint: averages"'));
+    makeUnit("working-arrows", 2);
+    expect(() => loadContent(tmp)).not.toThrow();
+    const late = fs.readFileSync(path.join(tmp, averages), "utf8").replace("slug: averages", "slug: late").replace("weighing 560 kilos in all", "and each one brings the same bag");
+    fs.writeFileSync(path.join(tmp, "math/working-arrows/03-late.md"), late);
+    expect(problems()).toMatch(/03-late\.md.*no lesson of it asks about "series"/);
+    expect(problems()).toMatch(/03-late\.md.*none of its questions is about "follow-the-arrow"/);
+    expect(problems()).not.toMatch(/none of its questions is about "sums"/);
+  });
+
+  it("names a unit that was put inside its pathway's folder", () => {
+    fs.mkdirSync(path.join(tmp, "math/series-basics/inside"));
+    fs.writeFileSync(path.join(tmp, "math/series-basics/inside/unit.yaml"), "pathway: series-basics\nunit: 2\n");
+    expect(problems()).toContain("math/series-basics/inside: a unit's folder stands beside its pathway's folder, not inside it");
+  });
+
+  it("names a unit without lessons", () => {
+    fs.mkdirSync(path.join(tmp, "math/empty"));
+    fs.writeFileSync(path.join(tmp, "math/empty/unit.yaml"), "pathway: series-basics\nunit: 2\n");
+    expect(problems()).toContain("math/empty/unit.yaml: a unit needs at least one lesson");
+  });
+
+  it("names a unit without its pathway, two units with one number, and a folder that is both", () => {
+    makeUnit("working-arrows", 2, "nowhere");
+    expect(problems()).toContain('math/working-arrows/unit.yaml: "nowhere" is not a pathway of this subject');
+    makeUnit("working-arrows", 2);
+    makeUnit("worked-examples", 2);
+    expect(problems()).toContain('"series-basics" has two units 2');
+    makeUnit("worked-examples", 1);
+    expect(problems()).toMatch(/worked-examples\/unit.yaml: unit: /);
+    makeUnit("worked-examples", 3);
+    fs.copyFileSync(path.join(tmp, "math/series-basics/pathway.yaml"), path.join(tmp, "math/worked-examples/pathway.yaml"));
+    expect(problems()).toContain("math/worked-examples/unit.yaml: a folder is a pathway or a unit of one, not both");
   });
 });
