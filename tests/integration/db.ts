@@ -2,8 +2,9 @@ import { execSync } from "node:child_process";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export type BeforeWrite = (writeNumber: number) => Promise<void> | void;
+export type BeforeRead = (address: string) => Promise<void> | void;
 
-export function localDb(beforeWrite?: BeforeWrite): SupabaseClient {
+export function localDb(beforeWrite?: BeforeWrite, beforeRead?: BeforeRead): SupabaseClient {
   let url = process.env.SUPABASE_URL;
   let key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
@@ -21,7 +22,8 @@ export function localDb(beforeWrite?: BeforeWrite): SupabaseClient {
   if (!/^https?:\/\/(127\.0\.0\.1|localhost)/.test(url)) throw new Error(`Refusing to run integration tests against non-local URL ${url}`);
   let writes = 0;
   const watchedFetch: typeof fetch = async (request, init) => {
-    if (beforeWrite && !["GET", "HEAD"].includes(init?.method ?? "GET")) await beforeWrite(++writes);
+    if (["GET", "HEAD"].includes(init?.method ?? "GET")) await beforeRead?.(String(request));
+    else await beforeWrite?.(++writes);
     return fetch(request, init);
   };
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: watchedFetch } });

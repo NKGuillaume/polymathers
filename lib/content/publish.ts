@@ -17,7 +17,7 @@ type Learn = ReturnType<SupabaseClient["schema"]>;
 
 const RETIRED_KIND: Exercise["kind"] = "exercise";
 
-const SLUGS_PER_REQUEST = 50;
+const NAMES_PER_REQUEST = 50;
 const batches = <T>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 const ok = <T>(r: { data: T; error: { message: string } | null }, what: string): T => {
   if (r.error) throw new Error(`publish: ${what}: ${r.error.message}`);
@@ -115,7 +115,9 @@ export async function publish(
     await upsert(table, rows.filter((row) => !has.has(pair(row))), `${owner},${linked}`);
     const old = Map.groupBy(stored.filter((row) => !wanted.has(pair(row))), (row) => row[owner] as string);
     return async function dropOld() {
-      for (const [id, links] of old) ok(await learn.from(table).delete().eq(owner, id).in(linked, links.map((row) => row[linked] as string)), `drop old ${table}`);
+      for (const [id, links] of old)
+        for (const b of batches(links, NAMES_PER_REQUEST)) ok(await learn.from(table).delete().eq(owner, id).in(linked, b.map((row) => row[linked] as string)), `drop old ${table}`);
+      if (old.size) await upsert(table, rows, `${owner},${linked}`);
     };
   };
   const ids = (rows: Row[], key = "slug") => new Map(rows.map((r) => [r[key] as string, r.id as string]));
@@ -165,10 +167,10 @@ export async function publish(
 
   const setStatus = async (slugs: string[], status: "published" | "draft") => {
     const changed: { id: string; slug: string }[] = [];
-    for (const b of batches(slugs, SLUGS_PER_REQUEST)) changed.push(...ok(await learn.from("lessons").update({ status }).in("slug", b).neq("status", status).select("id, slug"), `set lessons to ${status}`)!);
+    for (const b of batches(slugs, NAMES_PER_REQUEST)) changed.push(...ok(await learn.from("lessons").update({ status }).in("slug", b).neq("status", status).select("id, slug"), `set lessons to ${status}`)!);
     return changed;
   };
-  for (const b of batches(p.toRetire, SLUGS_PER_REQUEST)) ok(await learn.from("exercises").update({ kind: RETIRED_KIND }).in("slug", b), "retire exercises");
+  for (const b of batches(p.toRetire, NAMES_PER_REQUEST)) ok(await learn.from("exercises").update({ kind: RETIRED_KIND }).in("slug", b), "retire exercises");
   await setStatus(tree.lessons.map((l) => l.slug), "published");
   const hidden = await setStatus(p.toDraft, "draft");
   const { used } = await readUse(learn, hidden.map((l) => l.id));

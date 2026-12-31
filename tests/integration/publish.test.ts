@@ -248,6 +248,42 @@ describe("publish", () => {
     expect(data!.map((lesson) => lesson.status)).toEqual(extra.map(() => "draft"));
   });
 
+  it("two different publishes at once never leave a lesson without ideas", async () => {
+    await publish(fixtures(), db);
+    const teaching = (concept: string) => {
+      const tree = fixtures();
+      tree.lessons[0].concepts = [concept];
+      return tree;
+    };
+    let arrived = 0;
+    let bothArrived = () => {};
+    const meeting = new Promise<void>((resolve) => { bothArrived = resolve; });
+    const waitForTheOther = async (address: string) => {
+      if (!address.includes("/lesson_concepts")) return;
+      if (++arrived === 2) bothArrived();
+      await meeting;
+    };
+    await Promise.all(["sequence", "series"].map((concept) => publish(teaching(concept), localDb(undefined, waitForTheOther))));
+    const { data: taught } = await learn.from("lesson_concepts").select("concept_id, lessons!inner(slug)").eq("lessons.slug", fixtures().lessons[0].slug).throwOnError();
+    expect(taught!.length).toBeGreaterThan(0);
+  });
+
+  it("removes hundreds of old links from one lesson", async () => {
+    const tooManyForOneRequest = 300;
+    const tree = fixtures();
+    const extra = Array.from({ length: tooManyForOneRequest }, (_, i) => ({ ...tree.concepts[0], slug: `many-ideas-${i}`, name: `Idea ${i}`, prereqs: [], related: [] }));
+    const wide = { ...tree, concepts: [...tree.concepts, ...extra] };
+    const [lesson] = wide.lessons;
+    const kept = lesson.concepts;
+    lesson.concepts = [...kept, ...extra.map((concept) => concept.slug)];
+    await publish(wide, db);
+    lesson.concepts = kept;
+    await publish(wide, db);
+    const lessonId = (await learn.from("lessons").select("id").eq("slug", lesson.slug).single().throwOnError()).data!.id;
+    expect(await count("lesson_concepts", "lesson_id", [lessonId])).toBe(kept.length);
+    await learn.from("concepts").delete().like("slug", "many-ideas-%").throwOnError();
+  });
+
   it("never loses an answer to a removed question, whether it was practised before or answered while the publish runs", async () => {
     const next = fixtures();
     const lesson = next.lessons[0];
