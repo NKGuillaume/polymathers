@@ -4,14 +4,22 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Inline } from "@/components/lesson/Prose";
 import { sparesFor } from "@/lib/assess/spares";
-import { ExerciseSchema, exerciseSlug, stageOf, taskOfCase } from "@/lib/content/schema";
+import { ExerciseSchema, exerciseSlug, stageOf, taskOfCase, type LessonDoc } from "@/lib/content/schema";
 import { loadContent } from "@/lib/content/load";
 import { isTask } from "@/lib/content/task";
+import { answered, begin } from "@/lib/lesson-flow";
 
 const root = path.resolve(__dirname, "../..");
 const tree = loadContent(path.join(root, "content"));
 const IMPORTED = "understanding-the-derivative";
 const ours = tree.lessons.filter((l) => l.pathway !== IMPORTED);
+
+const PARKED_PATHWAYS = ["coding-interview-practice", "behavioral-interview-preparation"];
+
+function asked(lesson: LessonDoc) {
+  const questions = lesson.exercises.map((e) => ({ slug: exerciseSlug(lesson.slug, e), concept: e.concept, kind: e.kind, stage: stageOf(e), format: e.format, difficulty: e.difficulty, options: { typed: "typed" in e && e.typed } }));
+  return { questions, tasks: questions.filter((q) => q.kind === "check" && !taskOfCase(q.slug)) };
+}
 
 describe("the real lessons", () => {
   it("ask no essay questions (the owner's rule: hands-on tasks, choices and numbers only)", () => {
@@ -27,8 +35,21 @@ describe("the real lessons", () => {
 
   it("always have a different question on the idea for a learner who misses a task", () => {
     const repeats = tree.lessons.flatMap((lesson) => {
-      const questions = lesson.exercises.map((e) => ({ slug: exerciseSlug(lesson.slug, e), concept: e.concept, kind: e.kind, stage: stageOf(e), format: e.format, difficulty: e.difficulty, options: { typed: "typed" in e && e.typed } }));
-      return questions.filter((q) => q.kind === "check" && !taskOfCase(q.slug) && !sparesFor(q, questions, {}).length).map((q) => `${lesson.file}: ${q.slug}`);
+      const { tasks, questions } = asked(lesson);
+      return tasks.filter((q) => !sparesFor(q, questions, {}).length).map((q) => `${lesson.file}: ${q.slug}`);
+    });
+    expect(repeats).toEqual([]);
+  });
+
+  it("bring two different questions to a learner who misses two tasks on one idea", () => {
+    const repeats = tree.lessons.filter((lesson) => !PARKED_PATHWAYS.includes(lesson.pathway)).flatMap((lesson) => {
+      const { tasks, questions } = asked(lesson);
+      const pairs = tasks.flatMap((one, i) => tasks.slice(i + 1).filter((other) => other.concept === one.concept).map((other) => [one, other]));
+      return pairs.filter((pair) => {
+        const screens = pair.map((question) => ({ kind: "task" as const, section: "idea", question, spares: sparesFor(question, questions, {}) }));
+        const { stops } = pair.reduce((flow) => ({ ...answered(flow, screens, false), at: flow.at + 1 }), begin(screens));
+        return new Set(stops.map((stop) => stop.question)).size < stops.length;
+      }).map(([one, other]) => `${lesson.file}: ${one.slug} and ${other.slug}, write a case (case_of) for one of them`);
     });
     expect(repeats).toEqual([]);
   });

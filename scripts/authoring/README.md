@@ -59,7 +59,7 @@ A question with `format: steps` is written straight into the lesson file. It has
 
 ## A second case
 
-A learner who misses a task gets a different question on the same idea until one is right. Write one or more cases of the task for this: a check with its own key and `case_of: <key of the task>`. Without a case, the lesson lends easy checkpoint questions.
+A learner who misses a task gets a different question on the same idea until one is right. Write one or more cases of the task for this: a check with its own key and `case_of: <key of the task>`. When the cases run out, the lesson lends easy checkpoint questions. `tests/unit/lessons.test.ts` fails when two misses on one idea would repeat a question, and says where to write a case.
 
 ## Figures
 
