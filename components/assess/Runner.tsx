@@ -8,7 +8,7 @@ import { answerQuestion } from "@/app/(app)/assess-actions";
 import type { Reason } from "@/lib/assess/engine";
 import { QuestionForm, type QuestionView } from "./QuestionForm";
 
-export type RunnerQuestion = QuestionView & { reason: Reason; answered: number };
+export type RunnerQuestion = QuestionView & { reason: Reason; answered: number; expected: number };
 
 const WHY: Record<Reason, string> = {
   recall: "From memory",
@@ -63,15 +63,15 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-title">{title}</h1>
           <p className="text-small text-text-2">
-            Question <span className="tabular-nums">{shown.answered + 1}</span>
+            Question <span className="tabular-nums">{shown.answered + 1}</span> of about <span className="tabular-nums">{shown.expected}</span>
             <span aria-hidden="true"> · </span>
             <span className="sr-only">. </span>
             {WHY[shown.reason]}
           </p>
         </div>
         <div aria-hidden="true" className="hidden gap-1 sm:flex">
-          {Array.from({ length: shown.answered + 1 }, (_, i) => (
-            <span key={i} className={`size-3 rounded-full border-[1.5px] ${i < shown.answered || answered ? "border-text bg-text" : "border-accent-edge bg-accent"}`} />
+          {Array.from({ length: shown.expected }, (_, i) => (
+            <span key={i} className={`size-3 rounded-full border-[1.5px] ${i > shown.answered ? "border-field" : i < shown.answered || answered ? "border-text bg-text" : "border-accent-edge bg-accent"}`} />
           ))}
         </div>
         <Link href={exitHref} aria-label="Leave. Your answers are saved." className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
