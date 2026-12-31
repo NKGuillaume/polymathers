@@ -1,10 +1,13 @@
 import type { Figure as Fig, Still } from "@/lib/content/figure";
 import { Ask } from "./Ask";
 import { Board } from "./Board";
+import { Clues } from "./Clues";
 import { Explore } from "./Explore";
 import { Head, Label, SVG, W, wide } from "./ink";
+import { Fit } from "./Fit";
 import { Machine } from "./Machine";
 import { Inline } from "./Prose";
+import { Shadow } from "./Shadow";
 import { Sheet } from "./Sheet";
 
 type Of<K extends Fig["kind"]> = Extract<Fig, { kind: K }>;
@@ -31,6 +34,9 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
   if (f.kind === "board") return <Board board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "machine") return <Machine board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "sheet") return <Sheet sheet={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "clues") return <Clues board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "shadow") return <Shadow board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "fit") return <Fit board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "ask") return <AskFigure f={f} />;
   if (f.kind !== "explore")
     return (
@@ -158,12 +164,12 @@ function Table({ f }: { f: Of<"table"> }) {
   return (
     <table className="w-full border-collapse text-small">
       <thead>
-        <tr>{f.head.map((h, i) => <th key={i} scope="col" className="border-b-[1.5px] border-text px-2 py-2 text-left align-bottom font-bold"><Inline markdown={h} /></th>)}</tr>
+        <tr>{f.head.map((h, i) => <th key={i} scope="col" className="border-b-[1.5px] border-text px-2 py-2 max-[359px]:px-1 text-left align-bottom font-bold"><Inline markdown={h} /></th>)}</tr>
       </thead>
       <tbody>
         {f.rows.map((r, i) => (
           <tr key={i}>
-            {r.map((c, k) => <td key={k} className={`border-b border-line px-2 py-2 align-top ${on(i, k) ? "bg-accent font-semibold text-on-accent" : ""}`}><Inline markdown={c} /></td>)}
+            {r.map((c, k) => <td key={k} className={`border-b border-line px-2 py-2 max-[359px]:px-1 align-top ${on(i, k) ? "bg-accent font-semibold text-on-accent" : ""}`}><Inline markdown={c} /></td>)}
           </tr>
         ))}
       </tbody>

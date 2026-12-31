@@ -123,14 +123,14 @@ async function practisedCheckpointQuestions(db: SupabaseClient, userId: string, 
 
 export async function turn(db: SupabaseClient, userId: string, a: Assessment, known?: Material): Promise<Turn> {
   const { prereqs, wanted, loadBank } = known ? { ...known, loadBank: async () => known.bank } : await findMaterial(db, userId, a);
-  const [bank, practised, newestTries] = await Promise.all([loadBank(), a.lesson_id ? practisedCheckpointQuestions(db, userId, wanted) : [], db.schema("learn").from("attempts")
-    .select("exercise_id, assessment_id, status, score, helped, created_at, assessments(test_out), exercises!inner(concept_id, stage, setting, kind, lessons!inner(status))")
+  const [bank, practised, newestTries] = await Promise.all([loadBank(), practisedCheckpointQuestions(db, userId, wanted), db.schema("learn").from("attempts")
+    .select("exercise_id, assessment_id, status, score, helped, round, created_at, assessments(test_out), exercises!inner(concept_id, stage, setting, kind, lessons!inner(status))")
     .eq("user_id", userId).eq("exercises.kind", "end_check").in("exercises.concept_id", wanted).eq("exercises.lessons.status", "published")
     .order("created_at", { ascending: false }).order("id").limit(1000)]);
   const tries = ok(newestTries, "answer lookup").reverse();
   const past = tries.flatMap((t): Past[] => {
     const e = t.exercises as unknown as { concept_id: string; stage: Stage | null; setting: string | null };
-    return t.assessment_id === a.id || t.status !== "graded" ? [] : [{ conceptId: e.concept_id, stage: e.stage ?? "apply", score: Number(t.score), meeting: t.assessment_id, setting: e.setting, helped: t.helped, testOut: (t.assessments as unknown as { test_out: boolean } | null)?.test_out }];
+    return t.assessment_id === a.id || t.status !== "graded" || t.round > 1 ? [] : [{ conceptId: e.concept_id, stage: e.stage ?? "apply", score: Number(t.score), meeting: t.assessment_id, setting: e.setting, helped: t.helped, testOut: (t.assessments as unknown as { test_out: boolean } | null)?.test_out }];
   });
   const lastSeen: Record<string, number> = {};
   for (const t of [...tries.filter((t) => t.assessment_id !== a.id), ...practised]) lastSeen[t.exercise_id] = Math.max(lastSeen[t.exercise_id] ?? 0, Date.parse(t.created_at));

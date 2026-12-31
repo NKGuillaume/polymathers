@@ -9,7 +9,7 @@ export function ratingForScore(score: number): Rating {
 
 const GRADE: Record<Rating, Grade> = { again: R.Again, good: R.Good, easy: R.Easy };
 const scheduler = fsrs();
-const SITTING_MS = 12 * 60 * 60 * 1000;
+export const SITTING_MS = 12 * 60 * 60 * 1000;
 
 export function scheduleCard(prev: Card | null, rating: Rating, now: Date): Card {
   const card: Card = prev

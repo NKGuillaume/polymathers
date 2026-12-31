@@ -1,5 +1,5 @@
 import { machineFrom, type MachineBoard, type MachineDrag, type MachineGoal, type MachineMove } from "@/lib/content/machine";
-import { after, areaOf, cornersOf, DOES_NOTHING, send, SIZES, type Machine } from "@/lib/matrix";
+import { after, areaOf, cornersOf, DOES_NOTHING, exact, send, SIZES, type Machine } from "@/lib/matrix";
 import { samePoint, snapTo, type Point } from "@/lib/plane";
 
 export type MachineState = { machine: Machine; earlier: { machine: Machine; isFlat: boolean }[]; arrow: Point; ran: string[]; isStuck: boolean; tasksDone: number };
@@ -21,6 +21,7 @@ function goalMet(goal: MachineGoal, board: MachineBoard, state: MachineState): b
     (!goal.middle || samePoint(machine.shift, goal.middle)) &&
     (!goal.arrow || samePoint(arrow, goal.arrow)) &&
     (!goal.lands || (!isNowhere(arrow) && samePoint(send(whole, arrow), goal.lands))) &&
+    (goal.times === undefined || (!isNowhere(arrow) && samePoint(send(whole, arrow), [exact(goal.times * arrow[0]), exact(goal.times * arrow[1])]))) &&
     (goal.area === undefined || (areaOf(machine) === goal.area && !machine.columns.some(isNowhere))) &&
     (!goal.ran || ran.join() === goal.ran.join()) &&
     (!goal.isBack || sameMachine(whole, DOES_NOTHING)) &&

@@ -34,7 +34,7 @@ export async function conceptDetails(id: string): Promise<ConceptDetails | null>
       .overrideTypes<{ lessons: { slug: string; title: string; position: number; pathways: { slug: string } } }[], { merge: false }>(),
     learn.from("attempts")
       .select("score, helped, created_at, exercises!inner(concept_id, kind, stage, setting)")
-      .eq("user_id", user.id).eq("status", "graded").eq("exercises.kind", "end_check").eq("exercises.concept_id", concept.data)
+      .eq("user_id", user.id).eq("status", "graded").eq("exercises.kind", "end_check").eq("exercises.concept_id", concept.data).or("round.is.null,round.eq.1")
       .order("created_at", { ascending: false }).limit(200)
       .overrideTypes<{ score: number; helped: boolean; created_at: string; exercises: { stage: string | null; setting: string | null } }[], { merge: false }>(),
   ]);

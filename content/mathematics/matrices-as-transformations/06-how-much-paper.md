@@ -1178,6 +1178,7 @@ For the columns [a, b] and [c, d] it’s a × d − b × c.
 
 - **[2, 0] and [0, 3]:** 2 × 3 − 0 × 0 = 6. A poster needs 6 times the paper.
 - **[1, 0] and [1, 1]:** 1 × 1 − 0 × 1 = 1. Leaning is free, like pushing a stack of cards sideways.
+- **[2, 0] and [0, 0.5]:** 2 × 0.5 − 0 × 0 = 1. Twice as wide and half as tall needs just as much paper.
 - **[1, 2] and [2, 4]:** 1 × 4 − 2 × 2 = 0. Both edges lie on one line, and there’s no room between them. Different points land on the same spot.
 - **[−1, 0] and [0, 1]:** −1. The size stays, and you see the back of the paper.
 

@@ -1,7 +1,10 @@
 import { z } from "zod";
 import { askProblems, askShape } from "./ask";
 import { boardProblems, boardShape } from "./board";
+import { cluesProblems, cluesShape } from "./clues";
+import { fitProblems, fitShape } from "./fit";
 import { machineProblems, machineShape } from "./machine";
+import { shadowProblems, shadowShape } from "./shadow";
 import { sheetProblems, sheetShape } from "./sheet";
 
 const t = z.string().min(1);
@@ -14,6 +17,13 @@ const base = {
   alt: z.string().min(40, "alt must describe the figure for somebody who cannot see it"),
   caption: z.string().min(1).max(220),
 };
+
+const SMALLEST_FIGURE_WIDTH = 288;
+const TABLE_LETTER_WIDTH = 8.8;
+const TABLE_CELL_PADDING = 8;
+const longestWord = (cell: string) => Math.max(...cell.replace(/\$[^$]*\$|[`*]/g, "").split(/[\s-]+/).map((word) => word.length));
+const narrowestTable = (head: string[], rows: string[][]) =>
+  head.reduce((width, title, column) => width + TABLE_CELL_PADDING + TABLE_LETTER_WIDTH * Math.max(...[title, ...rows.map((row) => row[column] ?? "")].map(longestWord)), 0);
 
 const StillSchema = z
   .discriminatedUnion("kind", [
@@ -74,6 +84,7 @@ const StillSchema = z
     if (f.kind === "bars" && f.top && f.bars.some((b) => b.v > f.top!)) bad("a bar is longer than top");
     if (f.kind === "flow" && f.links && f.links.length !== f.steps.length - 1) bad("links needs one label for each gap (use an empty one)");
     if (f.kind === "table" && f.rows.some((r) => r.length !== f.head.length)) bad("each row needs as many cells as the head");
+    if (f.kind === "table" && narrowestTable(f.head, f.rows) > SMALLEST_FIGURE_WIDTH) bad("the table is too wide for a small phone: use fewer columns or shorter words");
     if (f.kind === "table" && f.marks?.some(([r, k]) => f.rows[r]?.[k] === undefined)) bad("a mark points outside the table");
     if (f.kind === "cells" && f.rows.some((r) => [...(r.marks ?? []), ...(r.ghosts ?? [])].some((i) => i < 0 || i >= r.cells.length))) bad("a mark points outside the row");
     if (f.kind === "cells" && f.rows.some((r) => Array.isArray(r.index) && r.index.length !== r.cells.length)) bad("index needs one label for each cell");
@@ -113,8 +124,11 @@ const checked = <T>(problemsOf: (figure: T) => string[]) => (figure: T, c: z.Ref
 const BoardSchema = z.strictObject({ ...base, kind: z.literal("board"), ...boardShape }).superRefine(checked(boardProblems));
 const MachineSchema = z.strictObject({ ...base, kind: z.literal("machine"), ...machineShape }).superRefine(checked(machineProblems));
 const SheetSchema = z.strictObject({ ...base, kind: z.literal("sheet"), ...sheetShape }).superRefine(checked(sheetProblems));
+const CluesSchema = z.strictObject({ ...base, kind: z.literal("clues"), ...cluesShape }).superRefine(checked(cluesProblems));
+const ShadowSchema = z.strictObject({ ...base, kind: z.literal("shadow"), ...shadowShape }).superRefine(checked(shadowProblems));
+const FitSchema = z.strictObject({ ...base, kind: z.literal("fit"), ...fitShape }).superRefine(checked(fitProblems));
 const AskSchema = z.strictObject({ ...base, kind: z.literal("ask"), ...askShape }).superRefine(checked(askProblems));
-export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema, BoardSchema, MachineSchema, SheetSchema, AskSchema]);
+export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema, BoardSchema, MachineSchema, SheetSchema, CluesSchema, ShadowSchema, FitSchema, AskSchema]);
 export type Figure = z.infer<typeof FigureSchema>;
 export const FIGURES_UNPLACED = 2;
 const FIGURES_MAX = 12;
