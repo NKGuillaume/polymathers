@@ -242,6 +242,56 @@ exercises:
     and 4 for the third. 4 x 4 x 4 = 64. Each new letter multiplies the number of words by the number of signs.'
   difficulty: 4
   tolerance: 0
+- key: weights-on-a-scale
+  concept: binary-place-value
+  kind: check
+  dimension: comprehension
+  format: choice
+  prompt: A box holds four weights of 8, 4, 2 and 1 grams. A note says which of them lie on the scale, in this order,
+    with 1 for "on the scale" and 0 for "in the box". Today it says 1110. How many grams lie on the scale?
+  options:
+  - text: '3'
+    note: Three weights are on the scale, but each of them adds its own grams.
+  - text: '14'
+    correct: true
+  - text: '1110'
+    note: Each sign only says whether its weight is there. Add up the weights that are.
+  reference_answer: 8 + 4 + 2 = 14. The weight of 1 gram is in the box and adds nothing.
+  difficulty: 1
+  case_of: binary-place-value-do-1
+- key: write-twenty-six
+  concept: binary-place-value
+  kind: check
+  dimension: application
+  format: blanks
+  prompt: Write 26 as a binary number. The places are 16, 8, 4, 2 and 1. Go from the largest place to the smallest.
+  text: '16 fits into 26, and {{10}} is left.
+
+
+    The next place that fits is {{8}}.
+
+
+    Now 2 is left. The place 4 is too much for that, and the place 2 takes all of it.
+
+
+    So 26 is written {{11010}}.'
+  decoys:
+  - '42'
+  - '4'
+  - '1101'
+  replies:
+  - piece: '42'
+    gap: 1
+    note: 42 is 26 + 16. A place that is used is taken away from the number.
+  - piece: '4'
+    gap: 2
+    note: 4 fits too, but going down from 16, another place comes first.
+  - piece: '1101'
+    gap: 3
+    note: The place 1 is missing at the end. 1101 is 8 + 4 + 1 = 13.
+  reference_answer: 26 = 16 + 8 + 2. The places 4 and 1 are not used and get a 0.
+  difficulty: 2
+  case_of: binary-place-value-do-2
 - key: binary-place-value-recall-1
   concept: binary-place-value
   kind: end_check

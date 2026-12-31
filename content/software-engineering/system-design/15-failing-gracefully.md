@@ -63,6 +63,30 @@ exercises:
     note: Then the traveller also loses the timetable, which still works.
   reference_answer: '"Unknown" and "none" are different answers. The page has to say which one it is.'
   difficulty: 1
+- key: library-app
+  concept: fallback-answers
+  kind: check
+  dimension: application
+  format: fix
+  prompt: Fallbacks of a library app. One of them misleads the readers. Find it and fix it.
+  lines:
+  - 'No covers: show the title'
+  - 'No map of the shelves: show the shelf number'
+  - 'Reserving does not work: show "Reserved"'
+  - 'No tips for other books: show nothing'
+  wrong: 2
+  fix: 'Reserving does not work: show "Not possible now"'
+  decoys:
+  - 'Reserving does not work: show nothing'
+  - 'Reserving does not work: close the app'
+  replies:
+  - piece: 'Reserving does not work: show nothing'
+    note: Then the reader cannot tell whether the book is waiting for them.
+  - piece: 'Reserving does not work: close the app'
+    note: Then the reader also loses the search, which still works.
+  reference_answer: An honest "not now" costs a moment. A false "Reserved" costs a trip to the library.
+  difficulty: 1
+  case_of: fallback-answers-do-2
 - key: circuit-breakers-do-1
   concept: circuit-breakers
   kind: check

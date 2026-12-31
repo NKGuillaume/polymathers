@@ -14,14 +14,19 @@ export const isLendable = (q: Lendable) =>
 export function sparesFor<T extends LessonQuestion>(task: T, questions: T[], lastSeen: Record<string, number>): T[] {
   const seenAt = (q: T) => lastSeen[q.slug] ?? 0;
   const cases = questions.filter((q) => taskOfCase(q.slug) === task.slug);
-  if (cases.length) return cases.toSorted((a, b) => seenAt(a) - seenAt(b));
-  const sameIdea = questions.filter((q) => q.concept === task.concept && q.slug !== task.slug);
-  const easiestFirst = sameIdea.filter(isLendable).toSorted((a, b) => a.difficulty - b.difficulty || (a.slug < b.slug ? -1 : 1));
+  const checkpoint = questions.filter((q) => q.concept === task.concept && q.kind === "end_check" && LENT_STAGES.includes(q.stage));
+  const easiestFirst = checkpoint.filter(isLendable).toSorted((a, b) => a.difficulty - b.difficulty || (a.slug < b.slug ? -1 : 1));
   const lent = LENT_STAGES.flatMap((stage) => {
-    const inCheckpoint = sameIdea.filter((q) => q.kind === "end_check" && q.stage === stage).length;
+    const inCheckpoint = checkpoint.filter((q) => q.stage === stage).length;
     return easiestFirst.filter((q) => q.stage === stage).slice(0, Math.max(0, inCheckpoint - KEPT_FOR_CHECKPOINT));
   });
-  return lent.length ? lent.toSorted((a, b) => seenAt(a) - seenAt(b)) : easiestFirst.slice(0, 1);
+  const kept = easiestFirst.filter((q) => !lent.includes(q));
+  const cannotBeLent = checkpoint.filter((q) => !isLendable(q));
+  const keptRecall = cannotBeLent.some((q) => q.stage === "recall") ? undefined : kept.find((q) => q.stage === "recall");
+  const neverLent = keptRecall ?? (cannotBeLent.length ? undefined : kept[0]);
+  const lastResort = kept.filter((q) => q !== neverLent);
+  const spares = [cases, lent, lastResort].flatMap((group) => group.toSorted((a, b) => seenAt(a) - seenAt(b)));
+  return spares.length ? spares : easiestFirst.slice(0, 1);
 }
 
 export type LessonAnswer = { slug: string; concept: string | null; score: number | null };

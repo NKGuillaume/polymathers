@@ -134,6 +134,40 @@ exercises:
     correct: true
   reference_answer: The opposite of "coach or lifeguard" is "no coach and no lifeguard". The *or* has become an *and*.
   difficulty: 3
+- key: cheap-ticket
+  concept: logical-connectives
+  kind: check
+  dimension: comprehension
+  format: choice
+  prompt: 'A cinema has this rule for a cheap ticket: (under 18 or a student) and on a weekday. Who pays less?'
+  options:
+  - text: A student of 25, on a Saturday
+    note: The student fits the brackets. But the second part must be true too, and Saturday is no weekday.
+  - text: A nurse of 40, on a Monday
+    note: The day fits, but neither of the two parts in the brackets is true.
+  - text: A student of 25, on a Thursday
+    correct: true
+  reference_answer: A student makes the brackets true, whatever the age. Thursday is a weekday, so both sides of "and"
+    are true.
+  difficulty: 1
+  case_of: logical-connectives-do-1
+- key: quiet-alarm
+  concept: logical-connectives
+  kind: check
+  dimension: application
+  format: choice
+  prompt: The alarm of a shop stays quiet while the door is locked or a guard is inside. When does it ring?
+  options:
+  - text: When the guard goes home
+    note: If the door is locked, "locked or a guard inside" is still true.
+  - text: When one of the two is missing
+    note: One of them is enough for "locked or a guard inside".
+  - text: When the door is unlocked and no guard is there
+    correct: true
+  reference_answer: The opposite of "locked or a guard inside" is "not locked and no guard inside". The *or* has become
+    an *and*.
+  difficulty: 3
+  case_of: logical-connectives-do-3
 - key: switch-logic-recall-1
   concept: switch-logic
   kind: end_check

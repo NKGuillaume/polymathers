@@ -81,7 +81,7 @@ A second version of a lesson's task, on the same idea with new facts (`case_of`)
 _Avoid_: Variant, duplicate
 
 **Spare question**:
-What a lesson uses after a miss when the task has no case. An easy checkpoint question a lesson lends to a learner who missed a task, on the same idea, until one is right. The answer is saved as helped practice, so it never changes mastery, reviews or where the checkpoint starts; a miss makes the idea come up more often in endless practice. One question for each stage stays back for the checkpoint when it can.
+What a lesson uses after a miss when the task has no case left. An easy checkpoint question a lesson lends to a learner who missed a task, on the same idea, until one is right. The answer is saved as helped practice, so it never changes mastery, reviews or where the checkpoint starts; a miss makes the idea come up more often in endless practice. The last one of each stage is lent only when nothing else on the idea is left to ask, and one easy question always stays back for the checkpoint when it can.
 _Avoid_: Retry, second chance
 
 **Stretch question**:
