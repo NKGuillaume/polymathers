@@ -1,0 +1,789 @@
+solution-sets:
+- kind: ask
+  alt: 'Two empty spots for the two numbers of a taste, and one rating: 2 of the first plus 1 of the second makes
+    5.'
+  caption: Take a guess. How many tastes give that film a 5?
+  guess: one-rating
+  views:
+  - t: one rating
+    says: 2 × action + 1 × romance = 5
+  options:
+  - t: One
+  - t: A few
+  - t: Endlessly many
+- kind: clues
+  alt: A grid of tastes, action across and romance up, with a dot to drag. A line marks every taste that gives the
+    first film a 5. Later a second line joins it.
+  caption: Under the picture you see what your taste would give.
+  x: [-1, 5]
+  y: [-1, 6]
+  names:
+  - action
+  - romance
+  clues:
+  - t: '[2, 1]'
+    x: 2
+    y: 1
+    is: 5
+  - t: '[1, 1]'
+    x: 1
+    y: 1
+    is: 3
+    from: 1
+  spot:
+    at: [4, 4]
+    t: taste
+  shows:
+  - checks
+  tasks:
+  - t: Find three different tastes that give the film [2, 1] a 5.
+    goal:
+      found: 3
+    done: All three sit on one line. So does every other taste that gives a 5.
+  - t: 'Now she rates a second film: [1, 1] gets a 3. Find the taste that fits both.'
+    goal:
+      fits: true
+    done: Her taste is [2, 1]. It’s the only spot on both lines.
+  hints:
+  - Try 0 action first. How much romance makes 5?
+  - Go to where the two lines cross.
+- kind: ask
+  alt: Two pictures. In the first, one line holds every taste that gives a 5. In the second, another line crosses
+    it at 2 action and 1 romance.
+  caption: Why did the second rating settle it?
+  after:
+    guess: one-rating
+    says:
+      One: You guessed one. One rating leaves a whole line of them.
+      A few: You guessed a few. It’s a whole line, and a line never ends.
+      Endlessly many: 'You guessed endlessly many, and that’s right: a whole line of them.'
+  views:
+  - t: One rating
+    says: Every spot on the line fits.
+    plane:
+      x: [-1, 5]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      lines:
+      - x: 2
+        y: 1
+        is: 5
+        t: '[2, 1]'
+        tone: active
+  - t: Two ratings
+    says: Only the crossing fits.
+    plane:
+      x: [-1, 5]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      stars:
+      - at: [2, 1]
+      lines:
+      - x: 2
+        y: 1
+        is: 5
+        t: '[2, 1]'
+        tone: active
+      - x: 1
+        y: 1
+        is: 3
+        t: '[1, 1]'
+  options:
+  - t: Two ratings always settle it
+    note: Not if the second film is the first one, doubled. You’ll try that in a moment.
+  - t: The two scores are different
+    note: Equal scores could settle it too. It’s the films that have to differ.
+  - t: Its line runs another way
+    right: true
+    note: Yes. Two lines that go different ways cross exactly once.
+  then: One rating is one equation, and it leaves a whole line of tastes. Several ratings together are a system.
+    Solving it means finding a spot that lies on every line.
+- kind: clues
+  alt: Two lines on a grid of tastes. A dial changes the second rating, and later another dial changes the second
+    film. A readout says how many tastes fit both.
+  caption: Turn the dial and watch the two lines.
+  x: [-1, 6]
+  y: [-1, 6]
+  names:
+  - action
+  - romance
+  clues:
+  - t: 1st film
+    x: 2
+    y: 1
+    is: 5
+  - t: 2nd film
+    x: 4
+    y: 2
+    is: 7
+  dials:
+  - clue: 1
+    part: is
+    t: Its rating
+    limits: [6, 12]
+  - clue: 1
+    part: y
+    t: Romance in the second film
+    limits: [1, 4]
+    from: 2
+  shows:
+  - answers
+  tasks:
+  - t: Turn the rating until endlessly many tastes fit.
+    goal:
+      answers: many
+    done: At 10 the two lines lie on top of each other. The second rating says nothing new.
+  - t: Now turn it to 8. Is there a taste that fits both?
+    goal:
+      line:
+        clue: 1
+        is: 8
+    done: None at all. Side by side, the lines never meet. Twice the film with another score than twice 5 can’t
+      be.
+  - t: 'A new dial: change the film itself, until exactly one taste fits.'
+    goal:
+      answers: one
+    done: One step is enough. The lines run different ways now, so they cross.
+  hints:
+  - Twice the film. What’s twice the score?
+  - Look at the lines at 8, then at the readout.
+  - Give the second film a little more or less romance.
+row-reduction:
+- kind: ask
+  alt: 'Two ratings: the film 2, 1 got a 5 and the film 1, 1 got a 3. The film 1, 0 has no rating yet.'
+  caption: Take a guess. What would she give the film [1, 0], pure action?
+  guess: one-less
+  views:
+  - t: ratings
+    code:
+    - '[2, 1] got 5'
+    - '[1, 1] got 3'
+    - '[1, 0] got ?'
+    lit: [2]
+  options:
+  - t: '2'
+  - t: '8'
+  - t: Nobody can tell yet
+- kind: clues
+  alt: Two lines on a grid of tastes that cross at 2 action and 1 romance, with the same two equations as a table.
+    Two buttons take one row away from the other.
+  caption: Press, and watch the lines and the crossing.
+  x: [-1, 5]
+  y: [-1, 5]
+  names:
+  - action
+  - romance
+  clues:
+  - t: 1st
+    x: 2
+    y: 1
+    is: 5
+  - t: 2nd
+    x: 1
+    y: 1
+    is: 3
+  moves:
+  - key: one
+    t: 1st − 2nd
+    clue: 0
+    add:
+      clue: 1
+      times: -1
+  - key: two
+    t: 2nd − 1st
+    from: 1
+    clue: 1
+    add:
+      clue: 0
+      times: -1
+  shows:
+  - table
+  tasks:
+  - t: Take the 2nd row away from the 1st.
+    goal:
+      line:
+        clue: 0
+        x: 1
+        y: 0
+    done: 'The 1st line stands upright now: her action is 2. The crossing didn’t move.'
+  - t: Now take the 1st row away from the 2nd.
+    goal:
+      line:
+        clue: 1
+        x: 0
+        y: 1
+    done: 'The 2nd line lies flat: her romance is 1. You can read the answer off the table.'
+  hints:
+  - Press “1st − 2nd”, once.
+  - Press “2nd − 1st”, once. Went too far? Start again.
+- kind: ask
+  alt: Two pictures of the same crossing at 2 action and 1 romance. First two slanted lines, then one upright line
+    and one flat line.
+  caption: The lines turned. Why did the crossing stay where it was?
+  after:
+    guess: one-less
+    says:
+      '2': 'You guessed 2, and that’s right: 5 − 3.'
+      '8': 'You guessed 8. The film is the difference, so the score is too: 5 − 3 = 2.'
+      Nobody can tell yet: 'You guessed that nobody can tell. The two ratings are enough: 5 − 3 = 2.'
+  views:
+  - t: Before
+    says: Both lines slant.
+    plane:
+      x: [-1, 5]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      stars:
+      - at: [2, 1]
+        t: '[2, 1]'
+      lines:
+      - x: 2
+        y: 1
+        is: 5
+        tone: active
+      - x: 1
+        y: 1
+        is: 3
+  - t: After
+    says: The star is still on [2, 1].
+    plane:
+      x: [-1, 5]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      stars:
+      - at: [2, 1]
+      lines:
+      - x: 1
+        y: 0
+        is: 2
+        tone: active
+      - x: 0
+        y: 1
+        is: 1
+  options:
+  - t: Smaller numbers are easier to fit
+    note: The size of the numbers doesn’t matter. They could have got bigger.
+  - t: What fits both lines fits their difference
+    right: true
+    note: Yes. Her taste gives 5 and 3, so it gives 5 − 3 to the difference of the films.
+  - t: The lines only got shorter
+    note: 'They turned. Look at the 1st one: it stands upright now.'
+  then: 'Three steps are always safe: swap two rows, multiply a row by anything but 0, and take a multiple of one
+    row away from another. Use them to clear one unknown at a time. That’s called elimination.'
+- kind: clues
+  alt: Two lines on a grid that cross at 2 action and 3 romance, with the same two equations as a table and buttons
+    for row steps.
+  caption: Clear the 2nd row first, then use it to clear the 1st.
+  x: [-1, 6]
+  y: [-1, 6]
+  names:
+  - action
+  - romance
+  clues:
+  - t: 1st
+    x: 1
+    y: 2
+    is: 8
+  - t: 2nd
+    x: 2
+    y: 1
+    is: 7
+  moves:
+  - key: clear
+    t: 2nd − 2 × 1st
+    clue: 1
+    add:
+      clue: 0
+      times: -2
+  - key: divide
+    t: 2nd ÷ −3
+    from: 1
+    clue: 1
+    by: -0.3333333333
+  - key: back
+    t: 1st − 2 × 2nd
+    from: 2
+    clue: 0
+    add:
+      clue: 1
+      times: -2
+  shows:
+  - table
+  tasks:
+  - t: Get a 0 under action in the 2nd row.
+    goal:
+      line:
+        clue: 1
+        x: 0
+    done: 'No action left in the 2nd row: −3 romance make −9.'
+  - t: Divide the 2nd row, so that it says what one romance is.
+    goal:
+      line:
+        clue: 1
+        x: 0
+        y: 1
+    done: Romance is 3. One unknown is done.
+  - t: Now clear romance from the 1st row.
+    goal:
+      line:
+        clue: 0
+        x: 1
+        y: 0
+    done: 'Action is 2, romance is 3: two safe steps down, and one back up.'
+  hints:
+  - 2 − 2 × 1 = 0.
+  - −3 romance make −9. Divide both by −3.
+  - The 1st row has 2 romance. Take the 2nd row away twice.
+matrix-rank:
+- kind: ask
+  alt: Four arrows for four films. Three of them lie on one line, and the fourth runs flat along the action axis.
+  caption: Take a guess. How many of the four ratings really tell you something new?
+  guess: four-ratings
+  views:
+  - t: four films
+    plane:
+      x: [-1, 5]
+      y: [-1, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 3]
+        t: '[3, 3]'
+      - at: [2, 2]
+        t: '[2, 2]'
+      - at: [1, 1]
+        t: '[1, 1]'
+      - at: [1, 0]
+        t: '[1, 0]'
+        tone: active
+  options:
+  - t: All four
+  - t: Two
+  - t: Only one
+- kind: clues
+  alt: 'Three lines on a grid of tastes: one upright, one flat and one slanted. A dial changes the rating of the
+    third film. Later two buttons take the first and the second row away from the third.'
+  caption: The dial moves the slanted line. The readout says how many tastes fit all three.
+  x: [-1, 7]
+  y: [-1, 7]
+  names:
+  - action
+  - romance
+  clues:
+  - t: '[1, 0]'
+    x: 1
+    y: 0
+    is: 2
+  - t: '[0, 1]'
+    x: 0
+    y: 1
+    is: 3
+  - t: '[1, 1]'
+    x: 1
+    y: 1
+    is: 7
+  dials:
+  - clue: 2
+    part: is
+    t: Rating of [1, 1]
+    limits: [3, 8]
+  moves:
+  - key: one
+    t: 3rd − 1st
+    from: 1
+    clue: 2
+    add:
+      clue: 0
+      times: -1
+  - key: two
+    t: 3rd − 2nd
+    from: 1
+    clue: 2
+    add:
+      clue: 1
+      times: -1
+  shows:
+  - table
+  - answers
+  tasks:
+  - t: Turn the third rating until a taste fits all three.
+    goal:
+      answers: one
+    done: 'At 5, the third line runs through the crossing. You could have worked that out: 2 + 3.'
+  - t: Now take the first two rows away from the third.
+    goal:
+      line:
+        clue: 2
+        x: 0
+        y: 0
+        is: 0
+    done: '0 = 0. The third row went empty: it said nothing that the first two hadn’t said.'
+  hints:
+  - '[1, 1] is both films at once. What do 2 and 3 make together?'
+  - Press each button once. Too often? Start again, and set the rating to 5 first.
+- kind: ask
+  alt: Four arrows for four films. Three of them lie on one line, and the fourth runs flat along the action axis.
+  caption: Back to the table with [1, 0], [0, 1] and [1, 1]. Why did its third row go empty?
+  after:
+    guess: four-ratings
+    says:
+      All four: You guessed all four. [2, 2] and [3, 3] only repeat [1, 1], so two ratings are news.
+      Two: 'You guessed two, and that’s right: [1, 1] and [1, 0]. The others are stretched copies.'
+      Only one: You guessed one. Three of them do say the same thing, and [1, 0] goes another way. So it’s two.
+  views:
+  - t: The four films from the start
+    says: '[2, 2] and [3, 3] are mixes of [1, 1]. [1, 0] is new. So two of the four are news.'
+    plane:
+      x: [-1, 5]
+      y: [-1, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 3]
+        t: '[3, 3]'
+      - at: [2, 2]
+        t: '[2, 2]'
+      - at: [1, 1]
+        t: '[1, 1]'
+      - at: [1, 0]
+        t: '[1, 0]'
+        tone: active
+  options:
+  - t: The third row always goes empty
+    note: Only if it’s a mix of the others. With [1, 0, 0], [0, 1, 0] and [0, 0, 1], no row does.
+  - t: It got the largest rating
+    note: The rating doesn’t matter for that. With a 7, the left side goes empty as well.
+  - t: It’s a mix of the first two rows
+    right: true
+    note: Yes. [1, 1] is [1, 0] + [0, 1], so taking both away leaves nothing.
+  then: The rank of a table is the number of rows that bring something new. To find it, do the safe steps and count
+    the rows whose left side isn’t empty. You know a taste for sure when the rank is as big as the number of unknown
+    numbers in it.
+- kind: ask
+  alt: Two small tables. The first one ends with the row 0 = 0, the second one with 0 = 3.
+  caption: One of these can never be true. Which one, and what does it mean?
+  views:
+  - t: One ending
+    code:
+    - x + 2y = 5
+    - 0 = 0
+    lit: [1]
+  - t: Another
+    code:
+    - x + 2y = 5
+    - 0 = 3
+    lit: [1]
+  options:
+  - t: '0 = 3: the ratings disagree'
+    right: true
+    note: Yes. Nothing you put in for x and y makes 0 equal to 3.
+  - t: '0 = 3: y has to be 3'
+    note: There’s no y left in that row.
+  - t: '0 = 0: a rating is missing'
+    note: 0 = 0 is always true. It only means that a rating said nothing new.
+  then: The last row decides. 0 = 0 repeats what you knew. 0 = 3 means no answer at all. The rows that are left
+    say something new, so their number is the rank.
+rank-and-null-space:
+- kind: ask
+  alt: 'A grid with two arrows: Maya at 4 action and 1 romance, Leo at 1 action and 4 romance.'
+  caption: Take a guess. What do their scores look like?
+  guess: same-scores
+  views:
+  - t: two viewers
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [4, 1]
+        t: Maya
+        tone: active
+      - at: [1, 4]
+        t: Leo
+  options:
+  - t: Exactly the same
+  - t: Swapped
+  - t: Completely different
+- kind: machine
+  alt: A grid of tastes. The arrow for a taste can be dragged, and a second arrow shows the two scores it gets.
+    All scores lie on one slanted line.
+  caption: Below the picture you see the two scores.
+  x: [-5, 6]
+  y: [-5, 6]
+  names:
+  - action
+  - romance
+  start:
+    columns: [[1, 1], [1, 1]]
+  arrow:
+    at: [3, -1]
+    t: taste
+  drag:
+  - arrow
+  shows:
+  - lands
+  tasks:
+  - t: Find a taste that gets the scores [5, 5].
+    goal:
+      lands: [5, 5]
+    done: Maya’s taste does it, and so does Leo’s. So does everything on the line through them.
+  - t: Now find a taste, not [0, 0], that gets [0, 0].
+    goal:
+      lands: [0, 0]
+    done: As much action as it lacks in romance. The two cancel, and nothing comes out.
+  hints:
+  - Which two numbers add up to 5?
+  - One of the two numbers has to be below 0.
+- kind: ask
+  alt: Two pictures. First, Maya and Leo with the change between them. Second, the change alone, which lands on
+    the middle.
+  caption: Maya gets one more action and one less romance. Why don’t her scores change?
+  after:
+    guess: same-scores
+    says:
+      Exactly the same: 'You guessed the same scores, and that’s right: 5 and 5 for both.'
+      Swapped: You guessed swapped. Both scores add up the two numbers, so both viewers get 5 and 5.
+      Completely different: You guessed different. 4 + 1 and 1 + 4 are both 5, so they look exactly the same.
+  views:
+  - t: Between them
+    says: 'From Leo to Maya: 3 × [1, −1]'
+    plane:
+      x: [-1, 6]
+      y: [-2, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [4, 1]
+        t: Maya
+      - at: [1, 4]
+        t: Leo
+      - at: [4, 1]
+        from: [1, 4]
+        tone: active
+  - t: The change alone
+    says: It lands on [0, 0].
+    plane:
+      x: [-5, 6]
+      y: [-5, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, -3]
+        t: '[3, −3]'
+        tone: active
+      machine:
+        columns: [[1, 1], [1, 1]]
+  options:
+  - t: Her taste is still mostly action
+    note: It works for Leo too, and for anyone else.
+  - t: The change alone lands on [0, 0]
+    right: true
+    note: Yes. [1, −1] adds nothing to either score, wherever you start.
+  - t: The change is too small
+    note: '[100, −100] doesn’t show either.'
+  then: 'The arrows that a matrix sends to [0, 0] are its null space: its blind spot. Add one of them to any input,
+    and the output stays the same.'
+- kind: machine
+  alt: A grid of tastes on which everything lands on one steep line. The taste arrow can be dragged.
+  caption: Another machine, another blind spot.
+  x: [-4, 4]
+  y: [-4, 4]
+  names:
+  - action
+  - romance
+  start:
+    columns: [[1, 2], [2, 4]]
+  arrow:
+    at: [1, 0]
+    t: change
+  drag:
+  - arrow
+  shows:
+  - lands
+  tasks:
+  - t: Find a change that this machine never notices.
+    goal:
+      lands: [0, 0]
+    done: Two of the first column cancel one of the second. Every stretch of that arrow stays unseen too.
+  hints:
+  - The second column is the first one, doubled. How many firsts does it take to cancel one second?
+change-of-basis:
+- kind: ask
+  alt: A grid with a star at 3 action and 1 romance, and two short arrows, one for appeal and one for lean.
+  caption: Take a guess. Who’s right?
+  guess: who-is-right
+  views:
+  - t: the film
+    plane:
+      x: [-1, 5]
+      y: [-2, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [1, 1]
+        t: appeal
+        tone: active
+      - at: [1, -1]
+        t: lean
+      stars:
+      - at: [3, 1]
+        t: film
+  options:
+  - t: CineMatch
+  - t: Marketing
+  - t: Both
+- kind: board
+  alt: A grid with two stars for two films. Two dials set how many appeal arrows and how many lean arrows are put
+    tip to tail.
+  caption: The dials show the new numbers. The grid shows the old ones.
+  x: [-2, 6]
+  y: [-3, 5]
+  names:
+  - action
+  - romance
+  arrows:
+  - at: [1, 1]
+    t: appeal
+  - at: [1, -1]
+    t: lean
+  stars:
+  - at: [3, 1]
+    t: film 1
+  - at: [1, 3]
+    t: film 2
+  amounts:
+    limits: [-3, 3]
+    start: [1, 0]
+  shows:
+  - mix
+  tasks:
+  - t: Reach film 1.
+    goal:
+      at: [3, 1]
+    done: 2 appeal and 1 lean. So on the new axes it’s [2, 1], and marketing is right too.
+  - t: Now reach film 2.
+    goal:
+      at: [1, 3]
+    done: '2 appeal and −1 lean: it tips toward romance.'
+  hints:
+  - Both films need the same amount of appeal.
+  - It tips the other way, so lean goes below 0.
+- kind: machine
+  alt: A slanted grid made by the two new axes. The arrow for the new numbers can be dragged, and a second arrow
+    shows where it lands.
+  caption: New numbers go in. What comes out?
+  x: [-3, 6]
+  y: [-3, 5]
+  start:
+    columns: [[1, 1], [1, -1]]
+  arrow:
+    at: [1, 0]
+    t: new
+  drag:
+  - arrow
+  shows:
+  - lands
+  tasks:
+  - t: Which new numbers land on the film [4, 2]?
+    goal:
+      lands: [4, 2]
+    done: '3 appeal and 1 lean go in, and [4, 2] comes out: the old numbers.'
+  - t: And which ones land on [0, 2], pure romance?
+    goal:
+      lands: [0, 2]
+    done: 1 appeal and −1 lean. The action cancels.
+  hints:
+  - How much appeal, and how much lean, make 4 action and 2 romance?
+  - Lean has to go below 0.
+- kind: ask
+  alt: 'The same film twice: once on the usual grid as 3 action and 1 romance, once on the slanted grid as 2 appeal
+    and 1 lean.'
+  caption: Why does P turn new numbers into old ones, and not the other way around?
+  after:
+    guess: who-is-right
+    says:
+      CineMatch: 'You guessed CineMatch. Marketing is right as well: 2 × [1, 1] + 1 × [1, −1] is [3, 1].'
+      Marketing: 'You guessed marketing. CineMatch is right as well: it’s the same film on other axes.'
+      Both: 'You guessed both, and that’s right: one film, two descriptions.'
+  views:
+  - t: Old numbers
+    says: 3 action, 1 romance
+    plane:
+      x: [-1, 5]
+      y: [-2, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 0]
+        tone: active
+      - at: [3, 1]
+        from: [3, 0]
+      stars:
+      - at: [3, 1]
+  - t: New numbers
+    says: 2 appeal, 1 lean
+    plane:
+      x: [-1, 5]
+      y: [-2, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [2, 2]
+        tone: active
+      - at: [3, 1]
+        from: [2, 2]
+      stars:
+      - at: [3, 1]
+  options:
+  - t: Its columns are the new axes, in old numbers
+    right: true
+    note: Yes. So many of each column, added up, is an arrow in old numbers.
+  - t: Matrices always go from new to old
+    note: 'The one that goes back is a matrix too: the inverse of P.'
+  - t: The new numbers are smaller
+    note: Their size has nothing to do with it.
+  then: 'This is a change of basis. P @ new = old. To get from old to new, run it backward: solve P @ new = old,
+    or use the inverse of P.'
+axes-for-the-job:
+- kind: machine
+  alt: A slanted grid made by the axes appeal and lean. The arrow holds 3 appeal and 2 lean and can be dragged.
+    A second arrow shows the film in old numbers.
+  caption: Across is appeal, up is lean. “Lands” is the film in old numbers.
+  x: [-1, 6]
+  y: [-2, 5]
+  names:
+  - appeal
+  - lean
+  start:
+    columns: [[1, 1], [1, -1]]
+  arrow:
+    at: [3, 2]
+    t: new
+  drag:
+  - arrow
+  shows:
+  - lands
+  tasks:
+  - t: Take the lean out, and keep the appeal.
+    goal:
+      arrow: [3, 0]
+    done: '[5, 1] became [3, 3]. You changed one new number, and both old ones followed.'
+  hints:
+  - Move the arrow straight down to 0 lean.

@@ -1,0 +1,765 @@
+eigenvectors-and-eigenvalues:
+- kind: ask
+  alt: A slanted grid with an arrow at 1, 0 and the spot 2, 1 where it lands.
+  caption: Take a guess. Does this machine turn every arrow?
+  guess: all-turn
+  views:
+  - t: one week
+    plane:
+      x: [-3, 4]
+      y: [-3, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [1, 0]
+        t: before
+        tone: active
+      - at: [2, 1]
+        t: after
+      machine:
+        columns: [[2, 1], [1, 2]]
+  options:
+  - t: Yes, every one
+  - t: All but one direction
+  - t: All but two directions
+- kind: machine
+  alt: A slanted grid. The arrow for a taste can be dragged, and a second arrow shows where the machine sends it.
+  caption: The machine adds 2 of each number and 1 of the other.
+  x: [-4, 6]
+  y: [-4, 6]
+  names:
+  - action
+  - romance
+  start:
+    columns: [[2, 1], [1, 2]]
+  arrow:
+    at: [1, 0]
+    t: taste
+  drag:
+  - arrow
+  shows:
+  - lands
+  tasks:
+  - t: Find a taste that comes out 3 times as large, pointing the same way.
+    goal:
+      times: 3
+    done: 'Equal action and romance: [1, 1] lands on [3, 3]. So does every stretch of it, 3 times itself.'
+  - t: Now find one that comes out exactly as it went in.
+    goal:
+      times: 1
+    done: '[1, −1] lands on [1, −1]. The gain and the loss cancel.'
+  hints:
+  - Try equal amounts of both.
+  - Try as much of one as you lack of the other.
+- kind: ask
+  alt: Two pictures. In the first, the arrow 1, 0 lands on 2, 1 and has turned. In the second, the arrow 1, 1 lands
+    on 3, 3, on the same line.
+  caption: '[1, 0] lands on [2, 1], and [1, 1] lands on [3, 3]. Both got longer. What’s special about [1, 1]?'
+  after:
+    guess: all-turn
+    says:
+      Yes, every one: 'You guessed that every arrow turns. Two directions don’t: [1, 1] and [1, −1].'
+      All but one direction: 'You guessed one direction. There are two: [1, 1] and [1, −1].'
+      All but two directions: 'You guessed two directions, and that’s right: [1, 1] and [1, −1].'
+  views:
+  - t: Turned
+    plane:
+      x: [-3, 4]
+      y: [-3, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [2, 1]
+        t: '[2, 1]'
+      - at: [1, 0]
+        t: '[1, 0]'
+        tone: active
+      machine:
+        columns: [[2, 1], [1, 2]]
+  - t: Only stretched
+    plane:
+      x: [-3, 4]
+      y: [-3, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 3]
+        t: '[3, 3]'
+      - at: [1, 1]
+        t: '[1, 1]'
+        tone: active
+      machine:
+        columns: [[2, 1], [1, 2]]
+  options:
+  - t: It has equal numbers
+    note: That’s this machine. Other machines have other special arrows.
+  - t: It grew more
+    note: Growing isn’t the point. [1, −1] doesn’t grow at all, and it’s special too.
+  - t: It stayed on its own line
+    right: true
+    note: Yes. [3, 3] is 3 × [1, 1]. [2, 1] isn’t any number times [1, 0].
+  then: 'An arrow that a matrix only stretches is an eigenvector. The stretch is its eigenvalue. In short: A @ v
+    = k v, for any arrow v except [0, 0]. A minus counts too: then it points right back along its line.'
+- kind: machine
+  alt: A leaning grid. The arrow can be dragged, and a second arrow shows where it lands.
+  caption: Look for an arrow that this machine leaves alone.
+  x: [-4, 5]
+  y: [-3, 4]
+  names:
+  - across
+  - up
+  start:
+    columns: [[1, 0], [1, 1]]
+  arrow:
+    at: [1, 2]
+    t: arrow
+  drag:
+  - arrow
+  shows:
+  - lands
+  tasks:
+  - t: Find an arrow that comes out as it went in.
+    goal:
+      times: 1
+    done: Only flat arrows stay. Everything with some height gets pushed over.
+  hints:
+  - What lies on the bottom edge doesn’t move.
+finding-eigenvalues:
+- kind: ask
+  alt: A small table with 2 and 1 in the first row, and 1 and 2 in the second.
+  caption: Take a guess. How many different eigenvalues can a 2 by 2 matrix have?
+  guess: how-many-factors
+  views:
+  - t: A
+    code:
+    - 2  1
+    - 1  2
+  options:
+  - t: Two at most
+  - t: Up to four
+  - t: As many as you like
+- kind: clues
+  alt: Two lines through the middle of a grid. A dial lowers the two numbers on the diagonal, and the lines turn.
+    A readout says how many arrows land on zero.
+  caption: Each line holds the arrows that make one row 0. You want arrows that make both rows 0.
+  x: [-4, 4]
+  y: [-4, 4]
+  names:
+  - action
+  - romance
+  clues:
+  - t: top row
+    x: 2
+    y: 1
+    is: 0
+  - t: bottom row
+    x: 1
+    y: 2
+    is: 0
+  dials:
+  - clue: 0
+    part: x
+    t: On the diagonal
+    limits: [-2, 3]
+    also:
+      clue: 1
+      part: y
+  shows:
+  - table
+  - answers
+  tasks:
+  - t: Lower the diagonal from 2 until the two lines meet all the way.
+    goal:
+      answers: many
+      line:
+        clue: 0
+        x: 1
+    done: 1 is left, so you took off k = 1. The line holds [1, −1], and A leaves that arrow alone.
+  - t: Go on until it happens again.
+    goal:
+      answers: many
+      line:
+        clue: 0
+        x: -1
+    done: −1 is left, so you took off k = 3. The line holds [1, 1], and A makes that arrow 3 times as long.
+  hints:
+  - Press minus once.
+  - Keep pressing minus. One line has to swing all the way over.
+- kind: ask
+  alt: Two pictures. For k equal to 1, the arrow 2, −2 lies on the line. For k equal to 3, the arrow 2, 2 does.
+  caption: For k = 1 and k = 3, the two lines fell together. Why does that make k an eigenvalue?
+  after:
+    guess: how-many-factors
+    says:
+      Two at most: You guessed two at most, and that’s right.
+      Up to four: 'You guessed up to four, one for each number. It’s two at most: one for each axis.'
+      As many as you like: 'You guessed any number. It’s two at most: one for each axis.'
+  views:
+  - t: k = 1
+    says: '[[1, 1], [1, 1]] is left. It sends [2, −2] to zero.'
+    plane:
+      x: [-4, 4]
+      y: [-4, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [2, -2]
+        t: '[2, −2]'
+        tone: active
+      lines:
+      - x: 1
+        y: 1
+        is: 0
+  - t: k = 3
+    says: '[[−1, 1], [1, −1]] is left. It sends [2, 2] to zero.'
+    plane:
+      x: [-4, 4]
+      y: [-4, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [2, 2]
+        t: '[2, 2]'
+        tone: active
+      lines:
+      - x: 1
+        y: -1
+        is: 0
+  options:
+  - t: A whole line of arrows lands on zero
+    right: true
+    note: Yes. What’s left sends them to zero, so A sends them to k times themselves.
+  - t: The two rows have the same numbers
+    note: For k = 3 they’re [−1, 1] and [1, −1]. The line is the same, the numbers aren’t.
+  - t: Every arrow lands on zero then
+    note: Only the ones on that line do.
+  then: 'That’s the test: take k off the diagonal, and look whether the determinant is 0. For a 2 by 2 matrix, k
+    comes in twice, so it can’t happen more than twice.'
+repeated-matrix-steps:
+- kind: ask
+  alt: 'Three spots, one for each week: 2, 0, then 3, 1, then 5, 3.'
+  caption: Take a guess. Where is this taste in week 10?
+  guess: week-ten
+  views:
+  - t: the first weeks
+    plane:
+      x: [-1, 7]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      stars:
+      - at: [2, 0]
+        t: week 0
+      - at: [3, 1]
+        t: week 1
+      - at: [5, 3]
+        t: week 2
+  options:
+  - t: '[12, 10]'
+  - t: '[59, 57]'
+  - t: '[1025, 1023]'
+- kind: machine
+  alt: A grid that stretches along its diagonal each time a button is pressed. An arrow starts at 2, 0, and a second
+    arrow shows where it is now.
+  caption: “Lands” is the taste after all the weeks so far.
+  x: [-1, 10]
+  y: [-1, 8]
+  names:
+  - action
+  - romance
+  arrow:
+    at: [2, 0]
+    t: start
+  shows:
+  - lands
+  moves:
+  - key: week
+    t: One week
+    columns: [[1.5, 0.5], [0.5, 1.5]]
+  tasks:
+  - t: Run one week.
+    goal:
+      ran:
+      - week
+    done: '[3, 1]. The gap between the two numbers is still 2.'
+  - t: Run two more.
+    goal:
+      ran:
+      - week
+      - week
+      - week
+    done: '[9, 7]. The sum doubled every week: 2, 4, 8, 16. The gap is still 2.'
+  hints:
+  - Press “One week”.
+  - Press it twice more. Too many? Start again.
+- kind: explore
+  alt: Two bars for the two parts of the taste. The part along [1, 1] doubles with every week. The part along [1,
+    −1] stays at 1.
+  caption: 'Split the taste into two eigenvector parts. Move the slider: what does a week do to each part?'
+  control: Weeks
+  frames:
+  - t: Week 0
+    figure:
+      kind: bars
+      alt: 'Week 0: the part along [1, 1] is 1, and the part along [1, −1] is 1.'
+      caption: 1 × [1, 1] + 1 × [1, −1] = [2, 0]
+      bars:
+      - t: part along [1, 1]
+        v: 1
+        mark: true
+      - t: part along [1, −1]
+        v: 1
+      top: 64
+  - t: Week 1
+    figure:
+      kind: bars
+      alt: 'Week 1: the part along [1, 1] is 2, and the part along [1, −1] is 1.'
+      caption: 2 × [1, 1] + 1 × [1, −1] = [3, 1]
+      bars:
+      - t: part along [1, 1]
+        v: 2
+        mark: true
+      - t: part along [1, −1]
+        v: 1
+      top: 64
+  - t: Week 2
+    figure:
+      kind: bars
+      alt: 'Week 2: the part along [1, 1] is 4, and the part along [1, −1] is 1.'
+      caption: 4 × [1, 1] + 1 × [1, −1] = [5, 3]
+      bars:
+      - t: part along [1, 1]
+        v: 4
+        mark: true
+      - t: part along [1, −1]
+        v: 1
+      top: 64
+  - t: Week 3
+    figure:
+      kind: bars
+      alt: 'Week 3: the part along [1, 1] is 8, and the part along [1, −1] is 1.'
+      caption: 8 × [1, 1] + 1 × [1, −1] = [9, 7]
+      bars:
+      - t: part along [1, 1]
+        v: 8
+        mark: true
+      - t: part along [1, −1]
+        v: 1
+      top: 64
+  - t: Week 4
+    figure:
+      kind: bars
+      alt: 'Week 4: the part along [1, 1] is 16, and the part along [1, −1] is 1.'
+      caption: 16 × [1, 1] + 1 × [1, −1] = [17, 15]
+      bars:
+      - t: part along [1, 1]
+        v: 16
+        mark: true
+      - t: part along [1, −1]
+        v: 1
+      top: 64
+  - t: Week 5
+    figure:
+      kind: bars
+      alt: 'Week 5: the part along [1, 1] is 32, and the part along [1, −1] is 1.'
+      caption: 32 × [1, 1] + 1 × [1, −1] = [33, 31]
+      bars:
+      - t: part along [1, 1]
+        v: 32
+        mark: true
+      - t: part along [1, −1]
+        v: 1
+      top: 64
+  - t: Week 6
+    figure:
+      kind: bars
+      alt: 'Week 6: the part along [1, 1] is 64, and the part along [1, −1] is 1.'
+      caption: 64 × [1, 1] + 1 × [1, −1] = [65, 63]
+      bars:
+      - t: part along [1, 1]
+        v: 64
+        mark: true
+      - t: part along [1, −1]
+        v: 1
+      top: 64
+- kind: ask
+  alt: 'Two pictures of the two parts put tip to tail: in week 0 one of each, and in week 2 four of the first and
+    one of the second.'
+  caption: How do you get to week 10 without running ten weeks?
+  after:
+    guess: week-ten
+    says:
+      '[12, 10]': You guessed [12, 10]. That adds the same amount each week. It doubles instead, and ends at [1025,
+        1023].
+      '[59, 57]': 'You guessed [59, 57]. Doubling is faster than it feels: it ends at [1025, 1023].'
+      '[1025, 1023]': You guessed [1025, 1023], and that’s right.
+  views:
+  - t: Week 0
+    says: 1 × [1, 1] + 1 × [1, −1]
+    plane:
+      x: [-1, 7]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [1, 1]
+        t: '1'
+        tone: active
+      - at: [2, 0]
+        from: [1, 1]
+  - t: Week 2
+    says: 4 × [1, 1] + 1 × [1, −1]
+    plane:
+      x: [-1, 7]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [4, 4]
+        t: '4'
+        tone: active
+      - at: [5, 3]
+        from: [4, 4]
+  options:
+  - t: Raise each number of the matrix to the 10th
+    note: The numbers of a matrix work together. One by one, they give something else.
+  - t: Double one part 10 times, leave the other
+    right: true
+    note: Yes. 2 to the 10th is 1024, and 1 stays 1. So it’s 1024 × [1, 1] + [1, −1].
+  - t: Multiply [3, 1] by 10
+    note: A week doesn’t add the same amount each time. It stretches what’s there.
+  then: Split the start into eigenvector parts. Each step multiplies each part by its own eigenvalue, so after n
+    steps it’s the eigenvalue to the nth. Then add the parts up again.
+diagonalization:
+- kind: ask
+  alt: 'Three moves in a row: onto the new axes, stretch, and back.'
+  caption: Take a guess. What do the three do together?
+  guess: three-in-a-row
+  views:
+  - t: three moves
+    code:
+    - onto the new axes
+    - 'stretch: 2 along one, 1 along the other'
+    - back to the old axes
+  options:
+  - t: Exactly what the weekly machine does
+  - t: Just a stretch
+  - t: Nothing at all
+- kind: machine
+  alt: 'A grid with an arrow at 2, 0 and three buttons: onto the new axes, stretch, and back. A second arrow shows
+    where the arrow is after each move.'
+  caption: Three moves, one week.
+  x: [-3, 5]
+  y: [-3, 5]
+  arrow:
+    at: [2, 0]
+    t: start
+  shows:
+  - lands
+  - matrix
+  moves:
+  - key: to
+    t: Onto new axes
+    columns: [[0.5, 0.5], [0.5, -0.5]]
+  - key: stretch
+    t: Stretch
+    columns: [[2, 0], [0, 1]]
+  - key: back
+    t: Back
+    columns: [[1, 1], [1, -1]]
+  tasks:
+  - t: Change to the new axes.
+    goal:
+      ran:
+      - to
+    done: '[2, 0] is now [1, 1]: one part along each eigenvector.'
+  - t: Stretch each axis by its own factor.
+    goal:
+      ran:
+      - to
+      - stretch
+    done: '[2, 1]. The first part doubled, and the second stayed.'
+  - t: Change back.
+    goal:
+      ran:
+      - to
+      - stretch
+      - back
+    done: '[3, 1], just as after one week. And look at the matrix: it’s the weekly machine.'
+  hints:
+  - Press “Onto new axes”.
+  - Press “Stretch”.
+  - Press “Back”. Out of order? Start again.
+- kind: ask
+  alt: 'Two short lists. One run: there, stretch, back. Ten runs: there, stretch ten times, back.'
+  caption: Now run it ten times. How often do you have to change axes?
+  after:
+    guess: three-in-a-row
+    says:
+      Exactly what the weekly machine does: 'You guessed the weekly machine, and that’s right: same matrix, three
+        easier moves.'
+      Just a stretch: You guessed a stretch. It’s one on the new axes. Seen from the old ones, it’s the weekly machine.
+      Nothing at all: You guessed nothing. Without the stretch in the middle, that would be right.
+  views:
+  - t: One run
+    code:
+    - 'there: P⁻¹'
+    - 'stretch: D'
+    - 'back: P'
+    lit: [1]
+  - t: Ten runs
+    code:
+    - 'there: P⁻¹'
+    - 'stretch: D, ten times'
+    - 'back: P'
+    lit: [1]
+  options:
+  - t: Never, just stretch
+    note: Then you’d stretch along the old axes. Those arrows turn.
+  - t: Ten times there and ten times back
+    note: You could. But “back” and then “there” gets you nowhere, so skip them.
+  - t: Once there and once back
+    right: true
+    note: Yes. Going back and there again in between cancels out, so ten stretches are left.
+  then: 'Put the eigenvectors into the columns of P, and the eigenvalues on the diagonal of D. Then A = P D P⁻¹,
+    read from the right: there, stretch, back. That’s diagonalization. For ten runs, only D changes: 2 becomes 2
+    to the 10th.'
+steady-state:
+- kind: ask
+  alt: Two shelves, action and romance. Half of the first group and a quarter of the second switch each month.
+  caption: Take a guess. What does it look like after a year?
+  guess: a-year-on
+  views:
+  - t: each month
+    code:
+    - 'action:  half stay, half switch'
+    - 'romance: 3/4 stay, 1/4 switch'
+  options:
+  - t: Everyone is a romance fan
+  - t: It swings back and forth
+  - t: It has settled in between
+- kind: machine
+  alt: A grid with action fans across and romance fans up. An arrow marks the start, and a second one marks where
+    the split is now. A button runs one month.
+  caption: “Lands” is the split after all the months so far.
+  x: [0, 13]
+  y: [0, 13]
+  names:
+  - action fans
+  - romance fans
+  arrow:
+    at: [12, 0]
+    t: start
+  drag:
+  - arrow
+  shows:
+  - lands
+  moves:
+  - key: month
+    t: One month
+    columns: [[0.5, 0.5], [0.25, 0.75]]
+  tasks:
+  - t: Run one month.
+    goal:
+      ran:
+      - month
+    done: 'Half of them left: [6, 6].'
+  - t: Run three more, and watch how far it moves each time.
+    goal:
+      ran:
+      - month
+      - month
+      - month
+      - month
+    done: The steps get smaller and smaller. It’s heading for [4, 8].
+  - t: 'Now start with romance fans only: drag the start to [0, 12].'
+    goal:
+      arrow: [0, 12]
+      ran:
+      - month
+      - month
+      - month
+      - month
+    done: Another start, and the same end. After four months nobody can tell how it began.
+  hints:
+  - Press “One month”.
+  - Press it three more times. Too many? Start again.
+  - Drag the tip of “start” up along the edge. Started again? Then run four months first.
+- kind: machine
+  alt: A grid with action fans across and romance fans up. The start can be dragged, and a second arrow shows the
+    split one month later.
+  caption: Drag the start. “Lands” is one month later.
+  x: [0, 13]
+  y: [0, 13]
+  names:
+  - action fans
+  - romance fans
+  before:
+    columns: [[0.5, 0.5], [0.25, 0.75]]
+  arrow:
+    at: [12, 0]
+    t: start
+  drag:
+  - arrow
+  shows:
+  - lands
+  tasks:
+  - t: Find a split that one month doesn’t change.
+    goal:
+      times: 1
+    done: Twice as many romance fans as action fans. Whatever leaves comes back, month after month.
+  hints:
+  - Half of one group has to be a quarter of the other. How much larger does the second one have to be?
+- kind: ask
+  alt: A row of splits, month by month, that heads for 4 action and 8 romance.
+  caption: At [4, 8], people still switch every month. Why doesn’t the split change?
+  after:
+    guess: a-year-on
+    says:
+      Everyone is a romance fan: You guessed that all end up with romance. A quarter of them come back each month,
+        so it stops at 400 and 800.
+      It swings back and forth: You guessed that it swings. The steps get smaller, and it comes to rest at 400 and
+        800.
+      It has settled in between: 'You guessed that it settles, and that’s right: 400 and 800.'
+  views:
+  - t: Month by month
+    plane:
+      x: [0, 13]
+      y: [0, 13]
+      names:
+      - action fans
+      - romance fans
+      stars:
+      - at: [12, 0]
+        t: '0'
+      - at: [6, 6]
+        t: '1'
+      - at: [4.5, 7.5]
+        t: '2'
+      - at: [4, 8]
+  options:
+  - t: The viewers got tired of switching
+    note: Half and a quarter still switch, every single month.
+  - t: 200 leave each side, and 200 come
+    right: true
+    note: Yes. Half of 400 is 200, and a quarter of 800 is 200.
+  - t: 400 and 800 are round numbers
+    note: '[1, 2] and [5, 10] stay just as well.'
+  then: A split that one more step leaves alone is a steady state. It’s an eigenvector with the eigenvalue 1. Here,
+    every other part of the start dies out, so it doesn’t matter where you began.
+strongest-direction:
+- kind: ask
+  alt: A grid with an arrow at 4, −2, and two short arrows for the two directions that don’t turn.
+  caption: Take a guess. Which way does the arrow point after many runs?
+  guess: after-many-runs
+  views:
+  - t: the start
+    plane:
+      x: [-1, 5]
+      y: [-3, 3]
+      arrows:
+      - at: [4, -2]
+        t: start
+        tone: active
+      - at: [1, 1]
+        t: × 1.5
+      - at: [1, -1]
+        t: × 0.5
+  options:
+  - t: Along [1, 1]
+  - t: Along [1, −1]
+  - t: Somewhere in between
+- kind: machine
+  alt: A grid with an arrow that starts at 4, −2 and can be dragged. A button runs the machine, and a second arrow
+    shows where the arrow is now. It swings toward the diagonal.
+  caption: “Lands” is the arrow after all the runs so far.
+  x: [-1, 6]
+  y: [-4, 6]
+  arrow:
+    at: [4, -2]
+    t: start
+  drag:
+  - arrow
+  shows:
+  - lands
+  moves:
+  - key: go
+    t: Run
+    columns: [[1, 0.5], [0.5, 1]]
+  tasks:
+  - t: Run it once.
+    goal:
+      ran:
+      - go
+    done: '[3, 0]. The part along [1, −1] has already lost half its size.'
+  - t: Run it three more times.
+    goal:
+      ran:
+      - go
+      - go
+      - go
+      - go
+    done: Almost on the diagonal. The part along [1, 1] grew, and the other one is nearly gone.
+  - t: Now drag the start to [3, −3], and look where it lands.
+    goal:
+      arrow: [3, -3]
+      ran:
+      - go
+      - go
+      - go
+      - go
+    done: It stays on its own line and shrinks. There’s nothing of [1, 1] in it, so nothing can take over.
+  hints:
+  - Press “Run”.
+  - Press “Run” three more times. Too many? Start again.
+  - Drag the tip of “start” to 3 across and 3 below. Started again? Then run it four times first.
+- kind: ask
+  alt: 'Two bars for each run: the part along [1, 1] grows from 1 to about 5, and the part along [1, −1] shrinks
+    from 3 to about 0.2.'
+  caption: '[1, −1] started three times as strong. Why does [1, 1] win?'
+  after:
+    guess: after-many-runs
+    says:
+      Along [1, 1]: You guessed [1, 1], and that’s right, although it started out weaker.
+      Along [1, −1]: You guessed [1, −1], the stronger one at the start. It halves with every run, so it soon loses.
+      Somewhere in between: You guessed in between. It is at first, and then it comes closer to [1, 1] with every
+        run.
+  views:
+  - t: The start
+    says: 1 × [1, 1] and 3 × [1, −1]
+    plane:
+      x: [-1, 6]
+      y: [-3, 6]
+      arrows:
+      - at: [1, 1]
+        tone: active
+      - at: [4, -2]
+        from: [1, 1]
+  - t: After 4 runs
+    says: About 5 × [1, 1] and 0.2 × [1, −1]
+    plane:
+      x: [-1, 6]
+      y: [-3, 6]
+      arrows:
+      - at: [5, 5]
+        tone: active
+      - at: [5.2, 4.8]
+        from: [5, 5]
+  options:
+  - t: Its factor is larger, in every single run
+    right: true
+    note: Yes. A head start is one factor. The gap between 1.5 and 0.5 multiplies every time.
+  - t: It points upward
+    note: Direction doesn’t help. With the factors swapped, [1, −1] would win.
+  - t: It takes its strength from the other part
+    note: The parts never mix. Each one is only multiplied by its own factor.
+  then: The eigenvector with the largest eigenvalue, minus signs ignored, is the dominant eigenvector. After many
+    steps, almost every start points along it. The next largest eigenvalue tells you how fast.
