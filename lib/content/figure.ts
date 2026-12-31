@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { askProblems, askShape } from "./ask";
 import { boardProblems, boardShape } from "./board";
+import { cluesProblems, cluesShape } from "./clues";
 import { machineProblems, machineShape } from "./machine";
 import { sheetProblems, sheetShape } from "./sheet";
 
@@ -113,8 +114,9 @@ const checked = <T>(problemsOf: (figure: T) => string[]) => (figure: T, c: z.Ref
 const BoardSchema = z.strictObject({ ...base, kind: z.literal("board"), ...boardShape }).superRefine(checked(boardProblems));
 const MachineSchema = z.strictObject({ ...base, kind: z.literal("machine"), ...machineShape }).superRefine(checked(machineProblems));
 const SheetSchema = z.strictObject({ ...base, kind: z.literal("sheet"), ...sheetShape }).superRefine(checked(sheetProblems));
+const CluesSchema = z.strictObject({ ...base, kind: z.literal("clues"), ...cluesShape }).superRefine(checked(cluesProblems));
 const AskSchema = z.strictObject({ ...base, kind: z.literal("ask"), ...askShape }).superRefine(checked(askProblems));
-export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema, BoardSchema, MachineSchema, SheetSchema, AskSchema]);
+export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema, BoardSchema, MachineSchema, SheetSchema, CluesSchema, AskSchema]);
 export type Figure = z.infer<typeof FigureSchema>;
 export const FIGURES_UNPLACED = 2;
 const FIGURES_MAX = 12;

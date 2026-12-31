@@ -239,13 +239,14 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
     const choice = now?.kind === "choice" && now.take === 1 && isAsking && now.bank.every((piece) => piece.text.length === 1 && plane!.arrows.some((arrow) => arrow.t === piece.text)) ? now : null;
     const arrows = plane!.arrows.map((arrow) => `${arrow.t ?? "An arrow"} ends ${arrow.at[0]} across, ${arrow.at[1]} up`);
     const stars = plane!.stars.map((star) => `${star.t ?? "A star"} is at ${star.at[0]} across, ${star.at[1]} up`);
+    const lines = (plane!.lines ?? []).map((line) => `${line.t ?? "A line"} holds every spot where ${line.x} × across + ${line.y} × up = ${line.is}`);
     const { machine } = plane!;
     const bent = !machine ? [] : machine.shape === "none" ? [saysMachine(machine)] : [saysCorners(machine.shape, { columns: machine.columns, shift: machine.shift ?? [0, 0] })];
     return (
       <Plane
         plane={{ ...plane!, arrows: [...plane!.arrows, ...moving] }}
         help={place ? Math.max(HELP.grid, helpHere) : helpHere}
-        alt={`A grid from the middle. ${[...arrows, ...stars, ...bent].join(". ")}.`}
+        alt={`A grid from the middle. ${[...arrows, ...stars, ...lines, ...bent].join(". ")}.`}
         tips={place && tip && !check && isAsking ? [{ at: tip, name: place.t, onMove: (to) => change(encodePoint(to)) }] : []}
         choose={choice ? { names: choice.bank.map((piece) => piece.text), chosen: choice.bank.find((piece) => piece.key === draft)?.text ?? "", onChoose: (name) => change(choice.bank.find((piece) => piece.text === name)!.key) } : undefined}
       />

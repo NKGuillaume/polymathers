@@ -5,7 +5,7 @@ import type { Plane as PlaneData, Tone } from "@/lib/content/plane";
 import { HELP } from "@/lib/help";
 import { carry, grab, isHeldBy, type Hold } from "@/lib/hold";
 import { cornersOf, DOES_NOTHING, send, SIZES } from "@/lib/matrix";
-import { samePoint, snapTo, steppedBy, whereIs, type Point } from "@/lib/plane";
+import { acrossPicture, samePoint, snapTo, steppedBy, whereIs, type Point } from "@/lib/plane";
 import { Head, Label, SVG, W, wide } from "./ink";
 
 export type Tip = { at: Point; name: string; onMove: (to: Point) => void; onDrop?: () => void };
@@ -35,6 +35,7 @@ const NAME_ROOM = 18;
 const ROOM_FOR_NUMBER = 24;
 const NUMBER_STEPS = [1, 2, 5, 10, 20, 50];
 const LABEL_GAP = 13;
+const LINE_NAME_IN = 22;
 const LABEL_GAP_AT_TIP = 21;
 const MOST_PUSH = 1;
 const TOUCH_RADIUS = 23;
@@ -113,6 +114,16 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
     const isPushedBack = Math.abs(inside - x) > MOST_PUSH;
     return <Label key={key} x={inside} y={isPushedBack ? Math.max(gap, at(point)[1] - gap) : y} s={name} anchor={anchor} bold />;
   };
+  const nameOfLine = (end: Point, other: Point, name: string, place: number) => {
+    const [[x, y], [toX, toY]] = [at(end), at(other)];
+    const long = Math.hypot(toX - x, toY - y);
+    const [alongX, alongY] = [(toX - x) / long, (toY - y) / long];
+    const isUpright = Math.abs(alongX) < Math.abs(alongY) / 3;
+    const beside = isUpright ? LABEL_GAP : 0;
+    const above = isUpright ? 0 : -LABEL_GAP * (alongY * alongX > 0 ? -1 : 1) * (Math.abs(alongY) > Math.abs(alongX) ? 0 : 1);
+    const anchor = isUpright ? "start" : alongX > 0 ? "start" : "end";
+    return <Label key={`line ${place}`} x={inPicture(x + alongX * LINE_NAME_IN + beside, name, anchor)} y={Math.min(top + height - LABEL_GAP, Math.max(top + LABEL_GAP, y + alongY * LINE_NAME_IN + above))} s={name} anchor={anchor} bold />;
+  };
 
   return (
     <svg
@@ -151,6 +162,16 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
         <g clipPath={`url(#${clip})`}>
           {paint.map((point) => <circle key={point.join()} cx={at(point)[0]} cy={at(point)[1]} r={PAINT_RADIUS} fill="var(--accent)" stroke="var(--accent-edge)" strokeWidth="1" />)}
         </g>
+        {plane.lines?.map((line, i) => {
+          const ends = acrossPicture(plane, line);
+          const tone = INK[line.tone ?? "plain"];
+          return ends && (
+            <g key={i}>
+              <path d={path(ends)} stroke={tone.color} strokeWidth={tone.width} strokeDasharray={tone.dash} />
+              {line.tone === "active" && <path d={path(ends)} stroke="var(--accent)" strokeWidth="2.5" />}
+            </g>
+          );
+        })}
         {plane.trails.map((trail, i) => <path key={i} d={path(trail)} stroke="var(--field)" strokeWidth="1.5" strokeDasharray="3 5" fill="none" />)}
         {help >= HELP.lines && plane.arrows.map((arrow, i) => !arrow.from && arrow.tone !== "quiet" && <path key={i} d={path([[0, 0], [arrow.at[0], 0], arrow.at])} stroke="var(--text-2)" strokeWidth="1.5" strokeDasharray="2 4" fill="none" />)}
         {between && <path d={path(between)} stroke="var(--text-2)" strokeWidth="2" strokeDasharray="4 3" />}
@@ -172,6 +193,10 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
             );
           })}
         </g>
+        {plane.lines?.map((line, i) => {
+          const ends = acrossPicture(plane, line);
+          return line.t && ends && nameOfLine(i % 2 ? ends[0] : ends[1], i % 2 ? ends[1] : ends[0], line.t, i);
+        })}
         {plane.stars.map((star, i) => star.t && nameOf(star.at, [star.at[0] - 1, star.at[1]], star.t, i))}
         {plane.arrows.map((arrow, i) => arrow.t && !choose?.names.includes(arrow.t) && isFirstHere(i) && nameOf(arrow.at, arrow.from ?? [0, 0], sharing(arrow.at), i))}
       </g>
