@@ -18,7 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # Polymathers: rules, and what enforces them
 
-Run `npm run check` before you say that something works (types, lint, unit tests; CI runs the same). Browser tests: `npx playwright test`; afterwards restore the lessons with `npm run publish:content -- --target local --allow-draft`. Before you open a pull request, run the project's `/verify` skill (`.claude/skills/verify`) and report what it found, including what you skipped. Run it again only if the code changed since. The skill says which tests each kind of change needs.
+Run `npm run check` before you say that something works (types, lint, unit tests; CI runs the same). Browser tests: `npx playwright test`; afterwards restore the lessons with `npm run publish:content -- --target local --allow-draft`. Before you open a pull request, run the project's `/verify` skill (`.claude/skills/verify`) and report what it found, including what you skipped. Run it again only if the code changed since. The skill says which tests each kind of change needs. Its step 5, breaking the change on a private copy, is required before every merge, publish or live change.
 
 ## Needs the owner's yes, every time
 
@@ -50,6 +50,17 @@ Run `npm run check` before you say that something works (types, lint, unit tests
 | Book pathways use the book's ideas in our own words; pasted book text serves only as a table of contents | judgment |
 | Research a pathway before writing it. Teach with examples and analogies | judgment |
 | Lessons speak to students who want to understand technology. A sitting takes 10 to 15 minutes | judgment |
+
+## How we work: pstack
+
+Work on this project follows pstack, a set of engineering skills by Lauren Tan (MIT license): `github.com/cursor/plugins`, folder `pstack`, commit `21a2ea88a5d73022a8f8079f6a710399e343113b`. Nothing of it is copied or installed here. Read the file you need at that commit. The rules in this document win where the two differ.
+
+| When | Read, under `skills/` |
+|---|---|
+| Starting any change | `poteto-mode/SKILL.md`, then the playbook that fits |
+| Attacking a change | `interrogate/SKILL.md` |
+| Something broke | `principle-fix-root-causes/SKILL.md`, then `principle-encode-lessons-in-structure/SKILL.md` |
+| Changing the `/verify` skill | `maintain-verification-skill/SKILL.md` |
 
 ## Working on the code
 

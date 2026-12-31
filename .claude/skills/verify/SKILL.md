@@ -74,16 +74,42 @@ For a change to how the app looks, load the `design-taste-frontend` skill and us
 
 Saving and enrolling should respond at once and undo themselves with a message if the server refuses. Grading must wait for the server's answer, so a learner never sees "Correct" taken back.
 
-## 5. Try to break it
+## 5. Break it
 
-Pick three that fit the change: refresh in the middle of a lesson, submit twice, submit empty, press Back, open a page signed out, use only the keyboard.
+Required before every merge, publish or live change. Attack a private copy: the local app on the local database, never the live site or its database. A change that no attack was tried on has not passed.
+
+Do every row that the change can reach, not only the part you wrote. The tests named here already make most of these attacks, so run them first, then try by hand what they don't cover.
+
+| Attack | What must be true at the end | Tests that already do it |
+|---|---|---|
+| Stop a publish after each write, run it again, run two at once, publish while a learner answers | every lesson can start its checkpoint, and no answer is lost | `tests/integration/publish.test.ts` |
+| Damage a lesson file: a double, a loop, a blank, a misspelled field, a character the database can't store | the check names the file and nothing is published | `tests/unit/content.test.ts` |
+| Send an answer twice, tap five times, answer from two tabs, lose the reply and send again | saved once, counted once, same verdict | `e2e/answer-record.spec.ts`, `e2e/exercise.spec.ts` |
+| Send empty, huge, wrongly typed and unstorable input to each action and route you changed | a sentence the learner can act on, never a crash or a half-saved row | `tests/unit/submit.test.ts`, `tests/unit/auth-routes.test.ts` |
+| Use another learner's session, checkpoint, private pathway or row, and use none | nothing of theirs is shown or changed | `npm run test:db`, `e2e/private-title.spec.ts` |
+| Sign out, or let the session run out, in the middle of a lesson | sent to sign in and back again, with nothing lost | `e2e/answer-record.spec.ts`, `tests/unit/proxy.test.ts` |
+| Take the sign-in service and the database away, one at a time and both: down, hanging, limiting requests | the learner stays signed in, is told it is our side, and waits about 10 seconds at most | `tests/unit/outages.test.ts`, `tests/integration/outage.test.ts` |
+| Reload, press Back, go offline and come back, use only the keyboard | the learner's place and answers are still there | `e2e/unsaved-progress.spec.ts`, `e2e/exercise.spec.ts` |
+
+To take a service away by hand, pause its container (`docker pause supabase_auth_polymathers`, or `supabase_db_polymathers`), look at the pages, then `docker unpause` it.
+
+For a change to sign-in, saving, grading or publishing, have one to three fresh reviewers attack it too, each on a copy of its own. Tell them what must be true. A break counts only when they show the command and its output.
+
+For each break:
+
+1. Find the cause, and look for the same mistake elsewhere.
+2. Write a test that fails because of it, and see it fail. Then fix it and see it pass.
+3. If the mistake could be made again, add a check that stops it: a lint rule in `eslint.config.mjs`, a rule in `lib/content/schema.ts`, or a test that GitHub runs. See the check fail on the old code. Give a new lint rule a name of its own, because a second `no-restricted-syntax` block silently replaces the first.
+4. Attack the fix again. A first fix often leaves a second hole.
+
+Never weaken or skip a check to get a pass. A test that fails only sometimes has a cause too: find it before you call it chance. What you could not attack counts as not passed, so report it to the owner instead of merging.
 
 ## 6. Clean up and report
 
 Stop the server you started and delete the `verify-` account from the local database.
 
-If asked only to check, report the problems and ask before fixing. When fixing, first write a test that fails because of the bug.
+If asked only to check, report the problems and ask before fixing.
 
 Run this skill before opening a pull request. Once it is open, run it again only if the code changed since the last run, a merge from `main` that touches the same files included. GitHub repeats the types, lint, unit tests and proofs by itself.
 
-Report the verdict (works, broken or could not verify), what you ran and saw, what you tried to break, and what you did not check.
+Report the verdict (works, broken or could not verify), what you ran and saw, what you attacked, each break and the check that now stops it, and what you could not check.
