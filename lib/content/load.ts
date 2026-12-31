@@ -28,11 +28,35 @@ export class ContentError extends Error {
   }
 }
 
-const HEADING = /^##\s+(.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
+const UNSAVABLE = "has a character that can't be saved (an empty character or half of an emoji)";
+const canBeSaved = (value: unknown): boolean =>
+  typeof value === "string" ? value.isWellFormed() && !value.includes("\0") : value && typeof value === "object" ? Object.entries(value).flat().every(canBeSaved) : true;
+
+function loopIn(needs: Map<string, string[]>): string[] | null {
+  const checked = new Set<string>();
+  const follow = (idea: string, path: string[]): string[] | null => {
+    if (path.includes(idea)) return [...path.slice(path.indexOf(idea)), idea];
+    if (checked.has(idea)) return null;
+    checked.add(idea);
+    for (const needed of needs.get(idea) ?? []) {
+      const loop = follow(needed, [...path, idea]);
+      if (loop) return loop;
+    }
+    return null;
+  };
+  for (const idea of needs.keys()) {
+    const loop = follow(idea, []);
+    if (loop) return loop;
+  }
+  return null;
+}
+
+const HEADING = /^##\s+(\S.*?)\s*\{#([a-z0-9][a-z0-9-]*)\}\s*$/;
 const LOCATOR = /<!--\s*locator:\s*(.+?)\s*-->/;
 const CONCEPT = /<!--\s*concept:\s*([a-z0-9-]+)\s*-->/;
 const SHORT = /<!--\s*short\s*-->/;
 const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m;
+const COMMENTS = /<!--[\s\S]*?-->/g;
 const NO_ALT_IMG = /!\[\s*\]\(/;
 export const TERM = /\]\(concept:([^)\s]*)\)/g;
 const PATHWAY_LINK = /\]\(\/pathways\/([^)\s]*)\)/g;
@@ -46,6 +70,7 @@ export function loadContent(root: string): ContentTree {
 
   function parse<S extends z.ZodType>(schema: S, data: unknown, file: string): z.output<S> | null {
     const r = schema.safeParse(data);
+    if (r.success && !canBeSaved(r.data)) fail(file, UNSAVABLE);
     if (r.success) return r.data;
     for (const i of r.error.issues) fail(file, `${i.path.join(".") || "(root)"}: ${i.message}`);
     return null;
@@ -125,6 +150,7 @@ export function loadContent(root: string): ContentTree {
 
   function readLesson(abs: string, file: string, subject: string, pathway: string, position: number): LessonDoc | null {
     const raw = fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
+    if (!canBeSaved(raw)) fail(file, UNSAVABLE);
     let fm: matter.GrayMatterFile<string>;
     try {
       fm = matter(raw, { engines: { js: refuse, javascript: refuse } });
@@ -201,6 +227,8 @@ export function loadContent(root: string): ContentTree {
   const pathwaySlugs = slugs(tree.pathways);
   for (const c of tree.concepts)
     for (const p of c.prereqs) if (!conceptSlugs.has(p)) fail(c.file, `concept "${c.slug}" has unknown prereq "${p}"`);
+  const loop = loopIn(new Map(tree.concepts.map((c) => [c.slug, c.prereqs])));
+  if (loop) fail(tree.concepts.find((c) => c.slug === loop[0])!.file, `ideas need each other in a loop: ${loop.join(" > ")}`);
   const joined = new Set(tree.concepts.flatMap((c) => c.prereqs.map((p) => [c.slug, p].sort().join(" "))));
   for (const c of tree.concepts)
     for (const r of c.related) {
@@ -230,7 +258,9 @@ export function loadContent(root: string): ContentTree {
     for (const s of doc.sections) {
       const f = s.concept && (s.levels || s.short) ? (figures.get(`${doc.pathway}/${s.concept}`) ?? [...figures].find(([key]) => key.endsWith(`/${s.concept}`))?.[1]) : undefined;
       if (f) { s.figures = f.figures; f.used = true; }
+      else if (!s.levels && !s.markdown.replace(COMMENTS, "").trim()) fail(file, `section "${s.key}" is empty`);
     }
+    if (doc.sections.length && doc.sections.every((s) => s.short)) fail(file, "every section is short, so the full lesson would be empty");
     tree.lessons.push(doc);
   }
   for (const f of figures.values()) if (!f.used) fail(f.file, "no lesson teaches this concept");

@@ -24,6 +24,17 @@ describe("the real lessons", () => {
     expect(short).toEqual([]);
   });
 
+  it("have a checkpoint question for every idea, or its result would say it is waiting to be graded for ever", () => {
+    const asked = new Map<string, Set<string>>();
+    const unasked = tree.lessons.flatMap((lesson) => {
+      const soFar = asked.get(lesson.pathway) ?? new Set<string>();
+      asked.set(lesson.pathway, soFar);
+      for (const exercise of lesson.exercises) if (exercise.kind === "end_check") soFar.add(exercise.concept);
+      return lesson.concepts.filter((concept) => !soFar.has(concept)).map((concept) => `${lesson.file}: ${concept}`);
+    });
+    expect(unasked).toEqual([]);
+  });
+
   it("store a question named transfer as transfer or connect, so reviews can find it", () => {
     const wrong = tree.lessons.flatMap((l) => l.exercises.filter((e) => e.key.endsWith("-transfer") && !["transfer", "connect"].includes(e.stage ?? "")).map((e) => `${l.file}: ${e.key}`));
     expect(wrong).toEqual([]);
