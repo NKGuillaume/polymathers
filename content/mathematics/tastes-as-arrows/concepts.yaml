@@ -1,0 +1,42 @@
+- slug: shared-order
+  name: One shared order
+  definition: A list only means something once everyone agrees what each place stands for. Matching places must
+    hold the same kind of amount before two lists are added.
+  prereqs:
+  - vector-arithmetic
+- slug: search-limits
+  name: Not found isn’t impossible
+  definition: A search only covers the amounts it tries. That it found nothing says something about its limits,
+    and nothing yet about the problem.
+  prereqs:
+  - vector-span
+- slug: cosine-similarity
+  name: Cosine similarity
+  definition: 'The dot product divided by both lengths. Only the direction is left: 1 is the same way, 0 is nothing
+    shared or cancelled out, −1 is opposite.'
+  prereqs:
+  - dot-product
+- slug: distance-or-angle
+  name: Distance or angle
+  definition: Angle compares the mix of two lists. Distance compares the mix and the amount. The job decides which
+    one to use.
+  prereqs:
+  - cosine-similarity
+- slug: what-a-measure-misses
+  name: What a measure misses
+  definition: A measure only sees what is in the lists, in the units they use. A fact that was never written down
+    can’t change the result.
+  prereqs:
+  - distance-or-angle
+- slug: claim-and-evidence
+  name: Claim, evidence, test
+  definition: Say what went wrong, point to the line that shows it, fix the cause, and name the result that would
+    prove you wrong.
+  prereqs:
+  - what-a-measure-misses
+- slug: the-right-question
+  name: The question before the numbers
+  definition: Before you compute anything, settle what the words mean, what could break it, and who has to own the
+    choice.
+  prereqs:
+  - claim-and-evidence
