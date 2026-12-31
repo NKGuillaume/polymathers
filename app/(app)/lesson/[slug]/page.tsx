@@ -10,10 +10,13 @@ import { canTestOut } from "@/lib/assess/test-out";
 import { isShortPlainText, lessonSteps } from "@/lib/content/steps";
 import { around, findIdeas, termCards, termsIn, type Idea } from "@/lib/ideas";
 import { visibleLesson } from "@/lib/lesson";
+import { lessonTabTitle } from "@/lib/page-title";
 import { explanationLevel, type ConceptState } from "@/lib/pks/level";
 import { serverClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Lesson · Polymathers" };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  return { title: await lessonTabTitle((await params).slug) };
+}
 
 type Concept = { slug: string; name: string; definition: string | null };
 type Linked = Concept & { id: string; needs: { prereq_id: string }[]; leads: { concept_id: string }[] };
