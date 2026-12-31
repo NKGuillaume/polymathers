@@ -1,0 +1,25 @@
+name: tmp-browser-machines
+on:
+  push:
+    branches: ["claude/tmp-browser-machines"]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        walk: ["390-0", "390-1", "1280-0", "1280-1"]
+    env:
+      WALK: ${{ matrix.walk }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium || npx playwright install --with-deps chromium
+      - run: npx supabase start || (npx supabase stop --no-backup; sleep 30; npx supabase start)
+      - run: npm run publish:content -- --target local --content tests/fixtures/content --allow-draft
+      - run: npm run e2e -- --trace off --reporter=list unit
