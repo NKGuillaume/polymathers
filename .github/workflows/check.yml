@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329 # so no other program on the runner takes a port Supabase needs
       - run: npx supabase start
       - run: npm run test:db
       - run: npm run publish:content -- --target local --content tests/fixtures/content --allow-draft
