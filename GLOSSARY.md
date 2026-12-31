@@ -61,7 +61,7 @@ A feed of rule-graded exercises from lessons the learner has started, with recal
 _Avoid_: Quiz, drill, review
 
 **Spare question**:
-An easy checkpoint question a lesson lends to a learner who missed a task, on the same idea, until one is right. The answer is saved as helped practice, so it never changes mastery, reviews or where the checkpoint starts. One question for each stage stays back for the checkpoint when it can.
+An easy checkpoint question a lesson lends to a learner who missed a task, on the same idea, until one is right. The answer is saved as helped practice, so it never changes mastery, reviews or where the checkpoint starts; a miss makes the idea come up more often in endless practice. One question for each stage stays back for the checkpoint when it can.
 _Avoid_: Retry, second chance
 
 **Stretch question**:
