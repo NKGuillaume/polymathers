@@ -26,7 +26,6 @@
     like them.
   prereqs:
   - rules-or-learning
-  - correlation
 - slug: re-identification
   name: Finding the person in anonymous data
   definition: Data without names can still point to one person, once a few ordinary details are combined.
@@ -57,7 +56,6 @@
     of quality.
   prereqs:
   - predictive-feedback-loops
-  - conformity
 - slug: human-machine-teams
   name: People and machines as a team
   definition: Dividing the work so that each side covers errors of the other, and checking that the team really beats

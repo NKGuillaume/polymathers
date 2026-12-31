@@ -20,30 +20,6 @@
     itself.'
   prereqs:
   - http-requests
-- slug: html-structure
-  name: HTML
-  definition: The language for the content and structure of a page. Elements say what each part is, and can lie inside
-    each other.
-  prereqs: []
-- slug: css-rules
-  name: CSS
-  definition: The language for the look of a page. A rule picks elements with a selector and sets properties. If rules
-    conflict, the more specific one wins.
-  prereqs:
-  - html-structure
-- slug: dom-manipulation
-  name: The DOM
-  definition: The page as a tree of objects in the browser's memory. JavaScript reads and changes it, and the screen
-    follows.
-  prereqs:
-  - html-structure
-  - functions
-- slug: event-listeners
-  name: Events
-  definition: Telling the browser to run a function when something happens, such as a click. The function is not run
-    before that.
-  prereqs:
-  - dom-manipulation
 - slug: web-apis-and-json
   name: Web APIs and JSON
   definition: 'A web API answers programs with data rather than pages, mostly as JSON: text made of objects, lists,
@@ -57,7 +33,7 @@
     the answer is a success.
   prereqs:
   - web-apis-and-json
-  - event-listeners
+  - functions
 - slug: cookies-and-sessions
   name: Cookies and sessions
   definition: HTTP forgets each request. A cookie is a small value that the browser sends back every time, so that
@@ -69,5 +45,5 @@
   definition: An attack in which text from a user is run as code in other people's browsers. The cure is to treat
     such text as text.
   prereqs:
-  - dom-manipulation
+  - functions
   - cookies-and-sessions

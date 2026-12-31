@@ -437,4 +437,3 @@ A quick test for a new angle: tell both versions to a friend who knows the story
 
 - [Interview tips](https://nationalcareers.service.gov.uk/careers-advice/interview-advice), UK National Careers Service (Open Government Licence 3.0): prepare examples from your past, and choose the best one when you hear the question.
 - [The STAR method](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method), from the same service: how not to sound too rehearsed.
-- [Mind and Behaviour](/pathways/mind-and-behaviour), lesson 3: why recalling something beats reading it again.
