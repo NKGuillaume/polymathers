@@ -48,10 +48,10 @@ test("Start lesson 1 enrols and opens it; the pathway then says Start, and Conti
   }
 });
 
-test("an unknown pathway is a 404", async ({ page }) => {
+test("an unknown pathway says so", async ({ page }) => {
   await signIn(page, "bea");
-  const res = await page.goto("/pathways/no-such-pathway");
-  expect(res?.status()).toBe(404);
+  await page.goto("/pathways/no-such-pathway");
+  await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
 });
 
 test("a new learner's Today starts the first lesson in one press, and the lesson can be read by keyboard", async ({ page }) => {
@@ -130,4 +130,19 @@ test("a finished pathway names the one that builds on it", async ({ page }) => {
   } finally {
     await cleanupLearner(hal);
   }
+});
+
+test("a tapped link shows a loading screen at once, before the slow page arrives", async ({ page }) => {
+  const SLOW_ANSWER_MS = 4_000;
+  await signIn(page, "bea");
+  await page.goto("/today");
+  await page.waitForLoadState("networkidle");
+  await page.route("**/pathways?*", async (route) => {
+    if (!route.request().headers()["next-router-prefetch"]) await new Promise((answer) => setTimeout(answer, SLOW_ANSWER_MS));
+    await route.continue();
+  });
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Pathways", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Loading" })).toBeVisible({ timeout: SLOW_ANSWER_MS / 2 });
+  await expect(page.getByRole("heading", { name: "Pathways", level: 1 })).toBeVisible({ timeout: SLOW_ANSWER_MS * 2 });
+  await expect(page.getByRole("status").filter({ hasText: "Loading" })).toHaveCount(0);
 });
