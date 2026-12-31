@@ -1,3 +1,5 @@
+import { shownLocator } from "@/lib/content/locator";
+
 export type SectionMeta = { key: string; title: string; locator: string };
 
 export function SectionNav({
@@ -36,7 +38,7 @@ export function SectionNav({
                   className={`mt-1 size-3.5 rounded-full border-[1.5px] ${here ? "border-accent-edge bg-accent" : done ? "border-text bg-text" : "border-field"}`}
                 />
                 <span>
-                  <span className="block text-label font-normal text-text-2">{s.locator}</span>
+                  {shownLocator(s.locator) && <span className="block text-label font-normal text-text-2">{shownLocator(s.locator)}</span>}
                   {s.title}
                   <span className="sr-only">{here ? ", you are here" : done ? ", read" : ""}</span>
                 </span>
