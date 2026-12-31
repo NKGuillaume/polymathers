@@ -1,6 +1,6 @@
 import type { Exercise } from "./schema";
 
-export const TASK_FORMATS = ["blanks", "fix", "order", "sort"] as const;
+export const TASK_FORMATS = ["blanks", "fix", "order", "sort", "link"] as const;
 export const RULE_GRADED_FORMATS = ["choice", "numeric", "steps", ...TASK_FORMATS] as const;
 export type TaskFormat = (typeof TASK_FORMATS)[number];
 export const isTask = (format: string): format is TaskFormat => (TASK_FORMATS as readonly string[]).includes(format);
@@ -58,11 +58,17 @@ export function closestRightOrder(answer: Solution, solution: Solution, rules?: 
   return rightOrders(asTheLearnerHadThem, rules).reduce((best, order) => (inPlace(order, answer) > inPlace(best, answer) ? order : best));
 }
 
+export const LINKED = 1;
+export const NOT_LINKED = 0;
+type Pair = [string, string];
+export const pairsOf = (pieces: string[]): Pair[] => pieces.flatMap((one, i) => pieces.slice(i + 1).map((other): Pair => [one, other]));
+export const joins = ([one, other]: Pair) => ([first, second]: Pair) => (first === one && second === other) || (first === other && second === one);
+
 type Dealt = { data: TaskData; solution: Solution };
 export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): Dealt & { replies?: Reply[]; typed?: Typed; before?: Rule[] } {
   const dealt = dealTask(e, seed);
   const key = (text: string) => dealt.data.bank.find((t) => t.text === text)!.key;
-  const replies = e.replies.map((r): Reply => ({ piece: key(r.piece), ...(r.gap && { at: r.gap - 1 }), ...(r.before && { before: key(r.before) }), note: r.note }));
+  const replies = e.format === "link" ? e.replies.map(({ piece, to, note }): Reply => ({ piece: key(piece), at: pairsOf(dealt.data.bank.map((token) => token.text)).findIndex(joins([piece, to])), note })) : e.replies.map((r): Reply => ({ piece: key(r.piece), ...(r.gap && { at: r.gap - 1 }), ...(r.before && { before: key(r.before) }), note: r.note }));
   const typed = e.format === "blanks" && e.typed && {
     accept: blanksIn(e.text).map((w, i) => [w, ...(e.accept[i] ?? [])].map(plainCode)),
     bank: Object.fromEntries(dealt.data.bank.map((t) => [plainCode(t.text), t.key])),
@@ -94,6 +100,10 @@ function dealTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): D
     const bank = texts.map((text, i) => ({ key: `t${i}`, text }));
     return { data: { code: e.code, ...(e.before && { isLoose: true as const }), ...(e.decoys.length && { use: e.items.length }), bank }, solution: e.items.map((x) => bank.find((t) => t.text === x)!.key) };
   }
+  if (e.format === "link") {
+    const { bank } = deal(e.items);
+    return { data: { code: false, bank }, solution: pairsOf(bank.map((token) => token.text)).map((pair) => (e.links.some(joins(pair)) ? LINKED : NOT_LINKED)) };
+  }
   const bins = Object.keys(e.groups);
   const { bank } = deal(Object.values(e.groups).flat());
   return { data: { code: e.code, bins, bank }, solution: bank.map((t) => bins.findIndex((b) => e.groups[b].includes(t.text))) };
@@ -108,11 +118,19 @@ export function readAnswer(answer: string, length: number): Solution | null {
   }
 }
 
+const BEST_PARTIAL_SCORE = 0.6;
+export function scoreLinks(answer: Solution, solution: Solution): number {
+  const isRight = answer.every((link, i) => link === solution[i]);
+  const drawnOrDue = solution.filter((link, i) => link === LINKED || answer[i] !== NOT_LINKED).length;
+  const drawnAndDue = solution.filter((link, i) => link === LINKED && answer[i] === LINKED).length;
+  return isRight ? 1 : Math.min(drawnAndDue / drawnOrDue, BEST_PARTIAL_SCORE);
+}
+
 export function scoreTask(answer: string, solution: Solution): number {
   const a = readAnswer(answer, solution.length);
   if (!a) return 0;
   const right = a.filter((x, i) => x === solution[i]).length / solution.length;
-  return right === 1 ? 1 : Math.min(right, 0.6);
+  return right === 1 ? 1 : Math.min(right, BEST_PARTIAL_SCORE);
 }
 
 export const TYPED = "=";
@@ -142,6 +160,7 @@ export function repliesTo(format: TaskFormat, answer: Solution, solution: Soluti
       const i = bank.findIndex((t) => t.key === piece);
       return i >= 0 && answer[i] !== solution[i];
     }
+    if (format === "link") return answer[at!] !== solution[at!];
     if (before) return answer.includes(piece) && answer.includes(before) && answer.indexOf(piece) < answer.indexOf(before);
     return at === undefined ? answer.some((x, i) => x === piece && x !== solution[i]) : answer[at] === piece && answer[at] !== solution[at];
   };

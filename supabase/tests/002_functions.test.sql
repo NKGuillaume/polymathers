@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(98);
+select plan(102);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -212,6 +212,14 @@ select learn.save_practice_answer(ada, '00000000-0000-0000-0000-0000000000da', 1
 select is((select pg_temp.round_after(ada, '00000000-0000-0000-0000-0000000000da', 'review', '00000000-0000-0000-0000-0000000000fa') from u), 1, 'the review of a practice answer keeps its round, even after a later answer');
 select is((select pg_temp.round_after(ada, '00000000-0000-0000-0000-0000000000da', 'review', '00000000-0000-0000-0000-0000000000fb') from u), 2, 'and so does the later one');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'learn' and p.proname = 'save_attempt'), 1::bigint, 'one save_attempt, so the app before this change still finds it');
+
+select lives_ok($$update learn.exercises set format = 'link' where slug = 'pgtap-e1'$$, 'a question can be a link question');
+select throws_ok($$update learn.exercises set format = 'dance' where slug = 'pgtap-e1'$$, '23514', null, 'a format that the app does not know is refused');
+set local role service_role;
+select ok('link' = any (learn.exercise_formats()), 'the publisher can ask which formats this database takes');
+set local role authenticated;
+select throws_ok($$select learn.exercise_formats()$$, '42501', null, 'a learner cannot');
+reset role;
 
 select * from finish();
 rollback;

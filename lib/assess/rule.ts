@@ -1,6 +1,6 @@
 import type { GradeView } from "@/lib/ai/provider";
 import { scoreParts, type PartKey } from "@/lib/content/step-parts";
-import { closestRightOrder, HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreTask, smallNumber, type Reply, type Rule, type Solution, type Typed } from "@/lib/content/task";
+import { closestRightOrder, HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreLinks, scoreTask, smallNumber, type Reply, type Rule, type Solution, type Typed } from "@/lib/content/task";
 
 export const SKIP = "I don't know yet";
 
@@ -30,7 +30,7 @@ export function gradeByRule(format: string, answer: string, key: AnswerKey | nul
     const { solution, typed, replies = [] } = key;
     const read = typed && readTyped(answer, solution, typed);
     const given = typed ? (read?.answer ?? null) : readAnswer(answer, solution.length);
-    const score = given ? scoreTask(JSON.stringify(given), closestRightOrder(given, solution, key.before)) : 0;
+    const score = !given ? 0 : format === "link" ? scoreLinks(given, solution) : scoreTask(JSON.stringify(given), closestRightOrder(given, solution, key.before));
     if (score === 1) return read?.hinted ? result(false, WITH_BANK, HINTED_SCORE) : result(true);
     const slots = solution.map((_, i) => ({ key: `t${i}` }));
     return result(false, given ? repliesTo(format, given, solution, replies, slots).join("\n\n") : "", score);

@@ -9,7 +9,8 @@ import { BAR, BUTTON, GHOST, INPUT, ONWARD, PRIMARY } from "@/components/ui/styl
 import type { AnswerRecord } from "@/lib/assess/answer-record";
 import { SKIP } from "@/lib/assess/rule";
 import { Stepped, type SteppedView } from "./Stepped";
-import { Task, type Retry, type TaskView } from "./Task";
+import type { Retry, TaskView } from "./pieces";
+import { Task } from "./Task";
 import { useAnswerRecord } from "./useAnswerRecord";
 import { LESSON_CHANGED, NOT_SENT, Problem, REJECTED, Verdict } from "./Verdict";
 

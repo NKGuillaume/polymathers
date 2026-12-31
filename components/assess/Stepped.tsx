@@ -16,7 +16,8 @@ import { TYPED } from "@/lib/content/task";
 import { HELP, HELP_SAYS, noteAnswer, useVisit } from "@/lib/help";
 import { saysCorners, saysMachine } from "@/lib/matrix";
 import type { Point } from "@/lib/plane";
-import { Mark, Order, TOKEN } from "./Task";
+import { Mark, TOKEN } from "./pieces";
+import { Order } from "./Task";
 import { useAnswerRecord } from "./useAnswerRecord";
 import { LESSON_CHANGED, NOT_SENT, Problem, REJECTED, Verdict } from "./Verdict";
 

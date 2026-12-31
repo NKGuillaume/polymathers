@@ -3,30 +3,15 @@
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr/ArrowDown";
 import { ArrowUpIcon } from "@phosphor-icons/react/dist/ssr/ArrowUp";
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { DotsSixVerticalIcon } from "@phosphor-icons/react/dist/ssr/DotsSixVertical";
 import { PlusIcon } from "@phosphor-icons/react/dist/ssr/Plus";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
-import { TYPED, type Solution, type TaskFormat } from "@/lib/content/task";
+import { TYPED } from "@/lib/content/task";
+import { Links } from "./Links";
+import { Had, HINT, LOOSE, Mark, TOKEN, useDrag, type Slot, type TaskProps, type Tok } from "./pieces";
 
-type Tok = { key: string; label: React.ReactNode };
-export type TaskView = { format: TaskFormat; code: boolean; typed?: true; isLoose?: true; digits?: boolean[]; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
-type Slot = string | number | null;
-export type Retry = { wrong: number[]; note: React.ReactNode; bank: boolean; sent: string };
-type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; wrong?: number[]; retry?: Retry | null; onAnswer: (answer: string) => void };
-
-export const TOKEN = "inline-flex min-h-11 max-w-full wrap-anywhere items-center rounded-ui border-[1.5px] px-3 py-2 text-left text-ui font-semibold";
-const LOOSE = `${TOKEN} touch-none cursor-grab border-field bg-surface select-none hover:bg-surface-2 active:cursor-grabbing`;
 const MONO = "font-[ui-monospace,Consolas,monospace]";
 const CODE = `${MONO} whitespace-pre-wrap wrap-anywhere`;
-const Had = ({ children }: { children: React.ReactNode }) => (
-  <span className="flex min-w-0 items-center gap-2 text-label font-normal text-text-2">
-    <span>{children}</span>
-    <Mark right={false} />
-  </span>
-);
-const HINT = "mt-6 text-small text-text-2";
-
 const Text = ({ code, children }: { code: boolean; children: React.ReactNode }) =>
   code && typeof children === "string"
     ? children.split("\n").map((line, i) => (
@@ -60,52 +45,8 @@ export function arrange(placed: string[], key: string, target: string, use: numb
   return [...rest.slice(0, at), key, ...rest.slice(at)];
 }
 
-function useDrag(onDrop: (key: string, target: string) => void, locked: boolean) {
-  const [drag, setDrag] = useState<{ key: string; x: number; y: number } | null>(null);
-  const moved = useRef(false);
-  const source = (key: string) => ({
-    onPointerDown: (e: React.PointerEvent) => {
-      if (locked || e.button !== 0) return;
-      const from = { x: e.clientX, y: e.clientY };
-      moved.current = false;
-      const move = (m: PointerEvent) => {
-        const x = m.clientX - from.x;
-        const y = m.clientY - from.y;
-        if (!moved.current && Math.hypot(x, y) < 6) return;
-        moved.current = true;
-        setDrag({ key, x, y });
-      };
-      const end = (u: PointerEvent) => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", end);
-        window.removeEventListener("pointercancel", end);
-        setDrag(null);
-        if (u.type === "pointercancel" || !moved.current) return;
-        const target = document
-          .elementsFromPoint(u.clientX, u.clientY)
-          .map((el) => el.closest<HTMLElement>("[data-drop]"))
-          .find(Boolean);
-        if (target) onDrop(key, target.dataset.drop!);
-      };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", end);
-      window.addEventListener("pointercancel", end);
-    },
-    onClickCapture: (e: React.MouseEvent) => {
-      if (!moved.current) return;
-      moved.current = false;
-      e.preventDefault();
-      e.stopPropagation();
-    },
-    style: drag?.key === key ? ({ transform: `translate(${drag.x}px, ${drag.y}px)`, position: "relative", zIndex: 10, pointerEvents: "none" } as const) : undefined,
-  });
-  return { source, dragging: drag !== null };
-}
-
-export const Mark = ({ right }: { right: boolean }) => (right ? <CheckIcon size={16} weight="bold" aria-label="Right" className="shrink-0 text-good" /> : <XIcon size={16} weight="bold" aria-label="Not right" className="shrink-0 text-wrong" />);
-
-export function Task(p: Props) {
-  const Body = { blanks: Blanks, fix: Fix, order: Order, sort: Sort }[p.view.format];
+export function Task(p: TaskProps) {
+  const Body = { blanks: Blanks, fix: Fix, order: Order, sort: Sort, link: Links }[p.view.format];
   return (
     <div role="group" aria-labelledby={p.labelledBy}>
       <Body {...p} />
@@ -113,7 +54,7 @@ export function Task(p: Props) {
   );
 }
 
-function useSlots(size: number, onAnswer: Props["onAnswer"]) {
+function useSlots(size: number, onAnswer: TaskProps["onAnswer"]) {
   const [slots, setSlots] = useState<Slot[]>(() => Array(size).fill(null));
   const put = (next: Slot[]) => {
     setSlots(next);
@@ -124,7 +65,7 @@ function useSlots(size: number, onAnswer: Props["onAnswer"]) {
 
 const typedIn = (slot: Slot) => typeof slot === "string" && slot.startsWith(TYPED);
 
-function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
+function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: TaskProps) {
   const parts = view.parts!;
   const count = parts.length - 1;
   const rows = rowsOf(parts);
@@ -306,7 +247,7 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: Props) {
   );
 }
 
-function Fix({ view, solution, skipped, onAnswer }: Props) {
+function Fix({ view, solution, skipped, onAnswer }: TaskProps) {
   const [[line, fix], put] = useSlots(2, onAnswer);
   const { source, dragging } = useDrag((key, target) => put([Number(target), key]), !!solution);
   const label = (key: Slot) => view.bank.find((t) => t.key === key)?.label;
@@ -379,7 +320,7 @@ function Fix({ view, solution, skipped, onAnswer }: Props) {
   );
 }
 
-export function Order({ view, solution, skipped, onAnswer }: Props) {
+export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
   const use = view.use ?? view.bank.length;
   const spare = view.use !== undefined;
   const thing = view.code ? "line" : "step";
@@ -554,7 +495,7 @@ export function Order({ view, solution, skipped, onAnswer }: Props) {
   );
 }
 
-function Sort({ view, solution, skipped, onAnswer }: Props) {
+function Sort({ view, solution, skipped, onAnswer }: TaskProps) {
   const [slots, put] = useSlots(view.bank.length, onAnswer);
   const [picked, setPicked] = useState<string | null>(null);
   const place = (key: string, bin: number | null) => {
