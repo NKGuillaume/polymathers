@@ -28,11 +28,15 @@ function sharedWords(one: Set<string>, other: Set<string>): number {
 export function checkpointProblems(lesson: LessonDoc, lessons: LessonDoc[]): string[] {
   if (!isCheckpoint(lesson)) return /checkpoint/i.test(lesson.title) ? ['a checkpoint\'s title starts with "Checkpoint:", or the app treats it as an ordinary lesson'] : [];
   const earlier = lessons.filter((other) => other.pathway === lesson.pathway && other.position < lesson.position);
-  const taught = new Set(earlier.filter((other) => !isCheckpoint(other)).flatMap((other) => other.exercises.filter((exercise) => exercise.kind === "end_check").map((exercise) => exercise.concept)));
+  const lastCheckpoint = Math.max(0, ...earlier.filter(isCheckpoint).map((other) => other.position));
+  const unit = earlier.filter((other) => other.position > lastCheckpoint);
+  const taught = new Set(unit.flatMap((other) => other.exercises.filter((exercise) => exercise.kind === "end_check").map((exercise) => exercise.concept)));
   const asked = new Set(lesson.exercises.filter((exercise) => exercise.kind === "end_check").map((exercise) => exercise.concept));
+  const practiced = new Set(lesson.exercises.map((exercise) => exercise.concept));
   const questions = earlier.flatMap((other) => other.exercises.map((exercise) => ({ slug: exerciseSlug(other.slug, exercise), prompt: exercise.prompt, words: wordsOf(exercise) })));
   return [
-    ...lesson.concepts.filter((idea) => !taught.has(idea)).map((idea) => `a checkpoint asks about what its unit taught, and no earlier lesson asks about "${idea}"`),
+    ...lesson.concepts.filter((idea) => !taught.has(idea)).map((idea) => `a checkpoint asks about what its unit taught, and no lesson of it asks about "${idea}"`),
+    ...unit.filter((other) => !other.concepts.some((idea) => practiced.has(idea))).map((other) => `a checkpoint covers every lesson of its unit, and none of its questions is about "${other.slug}"`),
     ...lesson.concepts.filter((idea) => !asked.has(idea)).map((idea) => `a checkpoint asks its own questions, and none is about "${idea}"`),
     ...lesson.exercises.flatMap((exercise) => {
       const words = wordsOf(exercise);
