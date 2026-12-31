@@ -62,21 +62,6 @@
   prereqs:
   - short-key-generation
   - cache-invalidation
-- slug: spread-out-refreshes
-  name: Spreading scheduled work
-  definition: Giving each account its own time slot, so that a daily job is an even flow and not a peak at midnight.
-  prereqs:
-  - message-queues
-  - monthly-to-per-second
-  - back-pressure
-- slug: running-totals
-  name: Running totals
-  definition: Keeping a sum up to date as each record arrives, so that a page reads a few rows and not every record.
-  prereqs:
-  - aggregate-functions
-  - idempotent-operations
-  - atomic-transactions
-  - federation-and-denormalisation
 - slug: two-sided-search
   name: Searching from both ends
   definition: Looking for a shortest path from the start and from the goal at the same time. Two shallow searches
@@ -103,36 +88,6 @@
   prereqs:
   - partitioning
   - hash-tables
-- slug: sliding-window-counts
-  name: Sliding windows from buckets
-  definition: Counting for "the past week" by keeping one count per hour. Each hour you add the newest bucket and
-    subtract the one that drops out.
-  prereqs:
-  - running-totals
-  - batch-processing
-- slug: mergeable-top-lists
-  name: Merging top lists
-  definition: Building an overall top list from the top lists of several servers. It is exact only if each item is
-    counted on one server.
-  prereqs:
-  - heaps
-  - partitioning
-  - sliding-window-counts
-- slug: crawl-frontier
-  name: The crawl frontier
-  definition: The waiting list of a crawler. It holds the pages still to fetch, the most important first, and never
-    asks one site too often.
-  prereqs:
-  - heaps
-  - message-queues
-  - monthly-to-per-second
-- slug: near-duplicate-pages
-  name: Near-duplicate pages
-  definition: Recognising addresses and pages that were seen before, by normalised addresses, hashes, and the share
-    of phrases that two pages have in common.
-  prereqs:
-  - hash-tables
-  - crawl-frontier
 - slug: fan-out-on-write
   name: Fan-out on write
   definition: Copying a new post into the ready-made list of each follower when it is posted, so that opening the

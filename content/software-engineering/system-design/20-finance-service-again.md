@@ -552,7 +552,5 @@ A shop bell rings when you walk in, not while you are inside. But if you go out 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-The first design, with its daily refresh and its totals, is "Design a personal finance service" in [System Design Interview Prep](/pathways/system-design-interview).
-
-- [Design Mint.com](https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/mint/README.md), in The System Design Primer by Donne Martin (CC BY 4.0): the first design, adapted, with one need changed.
+- [Design Mint.com](https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/mint/README.md), in The System Design Primer by Donne Martin (CC BY 4.0): the first design, which this lesson adapts with one need changed.
 - [Receive events in your webhook endpoint](https://docs.stripe.com/webhooks), in the Stripe documentation: signatures, quick answers and repeated events.

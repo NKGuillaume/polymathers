@@ -1,0 +1,72 @@
+correlation:
+  kind: graph
+  alt: Diagram of a third variable. An arrow runs from less worry to more sleep and another from less worry to better grades. Sleep and grades are joined only by a dashed line, a correlation.
+  caption: Less worry can cause both. Then sleep and grades rise together, although neither changes the other.
+  height: 58
+  nodes:
+  - {id: w, x: 50, y: 8, t: Less worry, mark: true}
+  - {id: s, x: 18, y: 48, t: More sleep}
+  - {id: g, x: 80, y: 48, t: Better grades}
+  edges:
+  - {a: w, b: s, t: causes}
+  - {a: w, b: g, t: causes}
+  - {a: s, b: g, t: r > 0, dashed: true, plain: true}
+experiments:
+  kind: graph
+  alt: Diagram of an experiment. Volunteers go to a coin flip, which sends each person to a music group or a silence group. Both groups take the same test and the scores are compared.
+  caption: The coin decides, so tired or keen people land in both groups by chance. The groups differ in one planned way.
+  height: 98
+  nodes:
+  - {id: v, x: 50, y: 7, t: Volunteers}
+  - {id: c, x: 50, y: 33, t: Coin flip, mark: true}
+  - {id: m, x: 22, y: 62, t: Music}
+  - {id: s, x: 78, y: 62, t: Silence}
+  - {id: t, x: 50, y: 90, t: Same test}
+  edges:
+  - {a: v, b: c}
+  - {a: c, b: m, t: heads}
+  - {a: c, b: s, t: tails}
+  - {a: m, b: t}
+  - {a: s, b: t}
+heuristics:
+  kind: plot
+  alt: Forty-eight dots, one for each tidy person in a made-up town. Eight highlighted dots are librarians and the other forty are salespeople, so most tidy people are in sales.
+  caption: Each dot is a tidy person. Suppose 8 of 10 librarians and 40 of 200 salespeople are tidy. Then a tidy stranger is five times as likely to be in sales.
+  x: [-0.6, 11.4]
+  y: [-5.6, 0.6]
+  marks:
+  - dots: [[0.0, 0.0], [1.0, 0.0], [2.0, 0.0], [3.0, 0.0], [4.0, 0.0], [5.0, 0.0], [6.0, 0.0], [7.0, 0.0]]
+    mark: true
+  - dots: [[0.0, -1.0], [1.0, -1.0], [2.0, -1.0], [3.0, -1.0], [4.0, -1.0], [5.0, -1.0], [6.0, -1.0], [7.0, -1.0]]
+  - dots: [[0.0, -2.0], [1.0, -2.0], [2.0, -2.0], [3.0, -2.0], [4.0, -2.0], [5.0, -2.0], [6.0, -2.0], [7.0, -2.0]]
+  - dots: [[0.0, -3.0], [1.0, -3.0], [2.0, -3.0], [3.0, -3.0], [4.0, -3.0], [5.0, -3.0], [6.0, -3.0], [7.0, -3.0]]
+  - dots: [[0.0, -4.0], [1.0, -4.0], [2.0, -4.0], [3.0, -4.0], [4.0, -4.0], [5.0, -4.0], [6.0, -4.0], [7.0, -4.0]]
+  - dots: [[0.0, -5.0], [1.0, -5.0], [2.0, -5.0], [3.0, -5.0], [4.0, -5.0], [5.0, -5.0], [6.0, -5.0], [7.0, -5.0]]
+  - text: 8 are|librarians
+    at: [9.7, -0.3]
+  - text: 40 are in|sales
+    at: [9.7, -3]
+  axes: false
+confirmation-bias:
+  kind: plot
+  alt: A small circle, your rule of even numbers going up by two, lies inside a large circle, the real rule of any increasing numbers. The tests 8 10 12 and 20 22 24 are in both. The test 1 2 3 is only in the large one.
+  caption: Every guess inside the small circle gets a yes, under your rule and under the real one. Only a test outside it can expose you.
+  x: [0, 100]
+  y: [0, 84]
+  marks:
+  - area: [[89.0, 40.0], [88.786, 44.077], [88.148, 48.109], [87.091, 52.052], [85.628, 55.863], [83.775, 59.5], [81.552, 62.924], [78.983, 66.096], [76.096, 68.983], [72.924, 71.552], [69.5, 73.775], [65.863, 75.628], [62.052, 77.091], [58.109, 78.148], [54.077, 78.786], [50.0, 79.0], [45.923, 78.786], [41.891, 78.148], [37.948, 77.091], [34.137, 75.628], [30.5, 73.775], [27.076, 71.552], [23.904, 68.983], [21.017, 66.096], [18.448, 62.924], [16.225, 59.5], [14.372, 55.863], [12.909, 52.052], [11.852, 48.109], [11.214, 44.077], [11.0, 40.0], [11.214, 35.923], [11.852, 31.891], [12.909, 27.948], [14.372, 24.137], [16.225, 20.5], [18.448, 17.076], [21.017, 13.904], [23.904, 11.017], [27.076, 8.448], [30.5, 6.225], [34.137, 4.372], [37.948, 2.909], [41.891, 1.852], [45.923, 1.214], [50.0, 1.0], [54.077, 1.214], [58.109, 1.852], [62.052, 2.909], [65.863, 4.372], [69.5, 6.225], [72.924, 8.448], [76.096, 11.017], [78.983, 13.904], [81.552, 17.076], [83.775, 20.5], [85.628, 24.137], [87.091, 27.948], [88.148, 31.891], [88.786, 35.923], [89.0, 40.0]]
+  - area: [[55.5, 34.0], [55.325, 36.676], [54.801, 39.306], [53.94, 41.845], [52.754, 44.25], [51.264, 46.48], [49.496, 48.496], [47.48, 50.264], [45.25, 51.754], [42.845, 52.94], [40.306, 53.801], [37.676, 54.325], [35.0, 54.5], [32.324, 54.325], [29.694, 53.801], [27.155, 52.94], [24.75, 51.754], [22.52, 50.264], [20.504, 48.496], [18.736, 46.48], [17.246, 44.25], [16.06, 41.845], [15.199, 39.306], [14.675, 36.676], [14.5, 34.0], [14.675, 31.324], [15.199, 28.694], [16.06, 26.155], [17.246, 23.75], [18.736, 21.52], [20.504, 19.504], [22.52, 17.736], [24.75, 16.246], [27.155, 15.06], [29.694, 14.199], [32.324, 13.675], [35.0, 13.5], [37.676, 13.675], [40.306, 14.199], [42.845, 15.06], [45.25, 16.246], [47.48, 17.736], [49.496, 19.504], [51.264, 21.52], [52.754, 23.75], [53.94, 26.155], [54.801, 28.694], [55.325, 31.324], [55.5, 34.0]]
+  - text: 8, 10, 12
+    at: [35, 35]
+  - text: 20, 22, 24
+    at: [35, 26]
+  - text: your rule:|up by two
+    at: [35, 47]
+  - text: real rule:|any increasing numbers
+    at: [50, 67]
+  - dots: [[72.0, 38.0]]
+    mark: true
+    t: 1, 2, 3
+    at: [72, 31]
+  axes: false
+  equal: true

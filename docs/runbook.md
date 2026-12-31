@@ -38,6 +38,8 @@ npm run publish:content -- --target remote   # prints the plan; type yes to appl
 
 It reads the online keys from `.env.local`. Only sources with an open licence are published.
 
+To take a lesson off the site, delete its file and publish with `--allow-draft`. The lesson is hidden, not deleted: its questions and every learner's rows stay in the database, and putting the file back and publishing shows it again. Publishing refuses to hide a lesson that somebody has finished or answered a question in. A lesson that was only opened can be hidden, and the learner's place in it is kept.
+
 ## Vercel environment
 
 | Variable | Value |

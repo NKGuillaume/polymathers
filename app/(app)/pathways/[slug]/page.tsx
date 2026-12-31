@@ -8,13 +8,16 @@ import { Pending } from "@/components/ui/Pending";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { nextPathway } from "@/lib/next-pathway";
+import { pathwayTabTitle } from "@/lib/page-title";
 import { partsOf } from "@/lib/parts";
 import { weakestLevel, type ConceptState } from "@/lib/pks/level";
 import { allRows } from "@/lib/supabase/all";
 import { serverClient } from "@/lib/supabase/server";
 import { enroll } from "./actions";
 
-export const metadata: Metadata = { title: "Pathway · Polymathers" };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  return { title: await pathwayTabTitle((await params).slug) };
+}
 
 export default async function PathwayPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

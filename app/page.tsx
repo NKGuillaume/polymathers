@@ -66,7 +66,6 @@ const SUBJECTS = [
   ["artificial-intelligence", "Artificial intelligence", "how-ai-works", "How AI Works, AI Engineering"],
   ["physics", "Physics", "motion-and-forces", "Motion, Forces and Energy"],
   ["philosophy", "Philosophy", "thinking-clearly", "Thinking Clearly About Big Questions"],
-  ["psychology", "Psychology", "mind-and-behaviour", "Mind and Behaviour, Human Problem Solving"],
 ];
 
 export default async function Home() {
@@ -99,7 +98,7 @@ export default async function Home() {
                 by doing it
               </h1>
               <p className="mt-6 max-w-[30rem] text-read text-text-2 md:text-card">
-                Short lessons that explain one idea at a time and let you try it at once. Computer science, maths, physics, philosophy, psychology, AI and software engineering.
+                Short lessons that explain one idea at a time and let you try it at once. Computer science, maths, physics, philosophy, AI and software engineering.
               </p>
               <Link href="/sign-up" className={`${BUTTON} ${PRIMARY} mt-8 min-h-13 px-7 text-ui`}>
                 Create an account

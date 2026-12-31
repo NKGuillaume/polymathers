@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { ClockIcon } from "@phosphor-icons/react/dist/ssr/Clock";
@@ -8,6 +10,7 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import type { AnswerResult, Feedback } from "@/app/(app)/assess-actions";
 import { BAR, BUTTON, GHOST, INPUT, ONWARD, PRIMARY } from "@/components/ui/styles";
 import { SKIP } from "@/lib/assess/rule";
+import { signInPath } from "@/lib/auth/sign-in-path";
 import { Task, type Retry, type TaskView } from "./Task";
 
 export type QuestionView = {
@@ -23,7 +26,7 @@ const REJECTED: Record<Extract<AnswerResult, { status: "rejected" }>["reason"], 
   empty: "Answer first, or choose “I don't know yet”.",
   too_long: "Answers can be up to 4000 characters.",
   not_a_number: "Enter a number, like -3.5 or 1/2.",
-  signed_out: "You're signed out. Sign in again to carry on from here.",
+  signed_out: "You're signed out, so this answer wasn't sent.",
 };
 
 export function QuestionForm({
@@ -42,6 +45,7 @@ export function QuestionForm({
   onMoved?: () => void;
 }) {
   const id = useId();
+  const page = usePathname();
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -174,7 +178,17 @@ export function QuestionForm({
       {error && (
         <p id={`${id}-err`} role="alert" className="mt-3 flex items-start gap-2 text-small">
           <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
-          {error}
+          <span>
+            {error}
+            {error === REJECTED.signed_out && (
+              <>
+                {" "}
+                <Link href={signInPath(page)} className="font-semibold underline">
+                  Sign in to carry on
+                </Link>
+              </>
+            )}
+          </span>
         </p>
       )}
 
