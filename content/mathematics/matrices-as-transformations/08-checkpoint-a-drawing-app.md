@@ -1480,6 +1480,184 @@ exercises:
   prompt: Why does a determinant of 0 mean that there’s no undo?
   reference_answer: Nobody can tell which of the points a spot came from.
   difficulty: 3
+- key: above-two
+  concept: matrix-transformations
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: A tool’s columns are [1, 3] and [2, −1]. How many of the dots [1, 0], [0, 1], [1, 1] and [2, 2] land **more
+    than 2 up**?
+  reference_answer: They land 3, −1, 2 and 4 up. Only the first and the last are above 2.
+  difficulty: 2
+- key: highest-corner
+  concept: matrix-transformations
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 3
+  tolerance: 0
+  format: numeric
+  prompt: A square stamp has its corners on [0, 0], [1, 0], [1, 1] and [0, 1]. The tool’s columns are [3, 1] and
+    [−1, 2]. How far **up** is the highest corner of the new shape?
+  reference_answer: The corners land on [0, 0], [3, 1], [2, 3] and [−1, 2].
+  difficulty: 2
+- key: same-tool-again
+  concept: matrix-transformations
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 6
+  tolerance: 0
+  format: numeric
+  prompt: '`np.array([[0, 2], [1, 0]])` runs over the pen at [3, 5], and then once more. How far **across** is the
+    pen in the end?'
+  reference_answer: First it lands on [10, 3], and then on [6, 10].
+  difficulty: 2
+- key: add-them-up
+  concept: matrix-multiplication
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 8
+  tolerance: 0
+  format: numeric
+  prompt: Work out `np.array([[2, 0], [0, 3]]) @ np.array([[1, 0], [1, 1]])` on paper. What do its four numbers
+    add up to?
+  reference_answer: The product is [[2, 0], [3, 3]]. The other order would add up to 7.
+  difficulty: 2
+- key: three-in-a-chain
+  concept: matrix-multiplication
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 1.5
+  tolerance: 0
+  format: numeric
+  prompt: '`half` makes everything half as big, and `tall` makes it 6 times as high. A line is 1 high. How high
+    is it after `tall @ half @ half`?'
+  reference_answer: Half of a half is 0.25, and 6 × 0.25 = 1.5.
+  difficulty: 2
+- key: times-itself
+  concept: matrix-multiplication
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 7
+  tolerance: 0
+  format: numeric
+  prompt: What is the **top left** number of `np.array([[1, 2], [3, 1]]) @ np.array([[1, 2], [3, 1]])`?
+  reference_answer: 1 × 1 + 2 × 3 = 7.
+  difficulty: 2
+- key: five-runs
+  concept: the-extra-one
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 23
+  tolerance: 0
+  format: numeric
+  prompt: '`np.array([[1, 0, 4], [0, 1, -2], [0, 0, 1]])` runs 5 times over the corner [3, 3]. How far **across**
+    does it end up?'
+  reference_answer: 'Each run adds 4: 3 + 20 = 23.'
+  difficulty: 2
+- key: corner-to-the-start
+  concept: the-extra-one
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 6
+  tolerance: 0
+  format: numeric
+  prompt: One matrix turns a page half around, and then moves it so that its corner [6, 4] ends on [0, 0]. What
+    is the matrix’s **top right** number?
+  reference_answer: Half around sends [6, 4] to [−6, −4]. The move has to add [6, 4].
+  difficulty: 2
+- key: stays-put
+  concept: the-extra-one
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: '`np.array([[3, 0, -4], [0, 3, 0], [0, 0, 1]])` stretches a drawing. One spot on the floor, at 0 up, stays
+    where it is. How far **across** is it?'
+  reference_answer: 3 × 2 − 4 = 2. Every other spot on the floor moves.
+  difficulty: 2
+- key: find-the-width
+  concept: matrix-determinant
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: A tool has the columns [k, 0] and [5, 4], and k is above 0. A label of 3 squares covers 24 afterward.
+    What is k?
+  reference_answer: Areas grew 8 times, and the determinant is k × 4. So k = 2.
+  difficulty: 2
+- key: photo-on-a-slant
+  concept: matrix-determinant
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 48
+  tolerance: 0
+  format: numeric
+  prompt: A photo is 4 wide and 6 high. A tool with the columns [1, 1] and [−1, 1] runs over it. How many squares
+    does it cover then?
+  reference_answer: The determinant is 1 × 1 − 1 × −1 = 2, and the photo had 24 squares.
+  difficulty: 2
+- key: out-and-in-again
+  concept: matrix-determinant
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 90
+  tolerance: 0
+  format: numeric
+  prompt: Tool A has the determinant 3, tool B has −2. A sticker of 5 squares goes through A, then B, then A. How
+    many squares does it cover?
+  reference_answer: 5 × 3 × 2 × 3 = 90. The minus only turns it over.
+  difficulty: 2
+- key: from-the-undo
+  concept: inverse-matrices
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: 'Someone lost a tool, but kept its undo: columns [1, 0] and [−2, 1]. What is the **top right** number
+    of the tool?'
+  reference_answer: The undo pushes 2 to the left for each step up, so the tool pushed 2 to the right.
+  difficulty: 2
+- key: back-through-a-swap
+  concept: inverse-matrices
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 3
+  tolerance: 0
+  format: numeric
+  prompt: A tool’s columns are [0, 1] and [4, 0]. Its undo gets the dot [8, 3]. How far **across** does the undo
+    put it?
+  reference_answer: The tool sends [x, y] to [4y, x]. For [8, 3], x was 3 and y was 2.
+  difficulty: 2
+- key: how-many-come-back
+  concept: inverse-matrices
+  kind: end_check
+  stage: apply
+  dimension: application
+  answer: 3
+  tolerance: 0
+  format: numeric
+  prompt: Four tools have the determinants 5, 0, −0.1 and 1. How many of them have an undo?
+  reference_answer: Only 0 is flat. −0.1 makes things small and flipped, and both can be taken back.
+  difficulty: 2
 ---
 ## Checkpoint {#checkpoint}
 <!-- locator: Idea 1 -->

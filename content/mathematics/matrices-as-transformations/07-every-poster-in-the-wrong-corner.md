@@ -1,6 +1,6 @@
 ---
 slug: every-poster-in-the-wrong-corner
-title: Every poster in the wrong corner
+title: Posters in the wrong corner
 objectives:
 - Say in one sentence what went wrong on the wall
 - Point to the one line of a log that backs you up
