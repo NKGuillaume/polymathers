@@ -15,12 +15,15 @@ import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
 import type { AnswerRecord } from "@/lib/assess/answer-record";
 import { PASS } from "@/lib/assess/engine";
 import { signInPath } from "@/lib/auth/sign-in-path";
-import { answered, begin, type Flow, type Stop } from "@/lib/lesson-flow";
-import { furthestSection, ideaProgress } from "@/lib/lesson-progress";
+import { answered, begin, type Flow, type SavedPlace, type Stop } from "@/lib/lesson-flow";
+import { ALL_PAGES_SEEN } from "@/lib/lesson-page";
+import type { Level } from "@/lib/content/schema";
+import { furthestSection, lessonProgress, progressInWords } from "@/lib/lesson-progress";
 import { tryTwice } from "@/lib/retry";
 
 const SAVE_RETRY_DELAY_MS = 1500;
 const MISSES_BEFORE_A_BREAK = 3;
+const SMALLEST_FILL = 0.03;
 
 function againIntro(earlier: Stop[], stop: Stop): string {
   const what = earlier.some((s) => s.question === stop.question) ? "Once more. You have seen this one before." : "Another question on an idea you missed.";
@@ -28,20 +31,34 @@ function againIntro(earlier: Stop[], stop: Stop): string {
   return misses < MISSES_BEFORE_A_BREAK ? what : `${what} You can also leave and come back to it later.`;
 }
 
-export type Screen =
-  | { kind: "card"; section: string; title: string; body?: React.ReactNode; figure?: React.ReactNode; opensIdea: boolean; setLarge: boolean }
-  | { kind: "task"; section: string; question: QuestionView; spares: QuestionView[] };
+export type Screen = { section: string; page: string } & (
+  | { kind: "card"; title: string; body?: React.ReactNode; figure?: React.ReactNode; opensIdea: boolean; setLarge: boolean }
+  | { kind: "task"; question: QuestionView; spares: QuestionView[] }
+);
 export type Idea = { section: string; name: string; definition: React.ReactNode };
 
-type Place = { flow: Flow; shares: number[]; movedBy?: "next" | "back" };
+type OpenPage = { furthest: string; page: string };
+type Place = { flow: Flow; isAnswered: boolean; movedBy?: "next" | "back" };
 
-export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, reached, owed, askedEarlier, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; owed: string[]; askedEarlier: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
-  const [screens] = useState(screensAtStart);
-  const [{ flow, shares, movedBy }, setPlace] = useState<Place>(() => {
-    const flow = begin(screens, reached, owed, askedEarlier);
-    return { flow, shares: ideaProgress(flow, screens) };
-  });
-  const [stopReachedEarlier] = useState(flow.at);
+type Levels = Record<string, Level>;
+type Visit = { screens: Screen[]; levels: Levels; place: Place };
+const visitsLeft = new WeakMap<Screen[], Visit>();
+
+const moved = ({ flow }: Place, by: 1 | -1): Place => ({ flow: { ...flow, at: flow.at + by }, isAnswered: false, movedBy: by > 0 ? "next" : "back" });
+
+function comeBack(screens: Screen[]): Visit | undefined {
+  const left = visitsLeft.get(screens);
+  return left && { ...left, place: { ...(left.place.isAnswered ? moved(left.place, 1) : left.place), movedBy: undefined } };
+}
+
+export function Player({ slug, title, backHref, readHref, testOutHref, screens: newestScreens, levels: newestLevels, saved, owed, askedEarlier, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; levels: Levels; saved?: SavedPlace; owed: string[]; askedEarlier: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+  const [atStart] = useState<Visit>(() => comeBack(newestScreens) ?? { screens: newestScreens, levels: newestLevels, place: { flow: begin(newestScreens, saved, owed, askedEarlier), isAnswered: false } });
+  const { screens, levels } = atStart;
+  const [place, setPlace] = useState(atStart.place);
+  useEffect(() => {
+    visitsLeft.set(newestScreens, { screens, levels, place });
+  }, [newestScreens, screens, levels, place]);
+  const { flow, movedBy } = place;
   const body = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const { at, stops } = flow;
@@ -58,36 +75,41 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
       body.current?.focus({ preventScroll: true });
     }
   }, [at]);
-  const page = usePathname();
+  const address = usePathname();
   const [unsaved, setUnsaved] = useState<{ isSignedOut: boolean } | null>(null);
-  const furthest = useRef<string | null>(null);
-  const newestSave = useRef(0);
-  const savePlace = useCallback(() => {
-    const reached = furthest.current;
-    if (reached === null) return;
-    const thisSave = ++newestSave.current;
-    const report = (isSaved: boolean, isSignedOut = false) => {
-      if (thisSave === newestSave.current) setUnsaved(isSaved ? null : { isSignedOut });
-    };
-    tryTwice(() => markSection(slug, reached), SAVE_RETRY_DELAY_MS).then(
-      (result) => report(result === "saved", result === "signed_out"),
-      (e) => {
+  const [pageAlreadySaved] = useState(saved?.page);
+  const newest = useRef<OpenPage | null>(null);
+  const isSaving = useRef(false);
+  const savePlace = useCallback(async () => {
+    if (isSaving.current) return;
+    isSaving.current = true;
+    let sent: OpenPage | null = null;
+    while (newest.current && newest.current !== sent) {
+      const send = () => {
+        const now = newest.current!;
+        sent = now;
+        return markSection(slug, now.furthest, { page: now.page, levels });
+      };
+      try {
+        const result = await tryTwice(send, SAVE_RETRY_DELAY_MS);
+        setUnsaved(result === "saved" ? null : { isSignedOut: true });
+      } catch (e) {
         console.error("progress not saved:", e);
-        report(false);
-      },
-    );
-  }, [slug]);
+        setUnsaved({ isSignedOut: false });
+      }
+    }
+    isSaving.current = false;
+  }, [slug, levels]);
+  const page = screen && stop.why !== "again" ? screen.page : ALL_PAGES_SEEN;
   useEffect(() => {
-    if (!section) return;
-    furthest.current = furthestSection(sections, section, furthest.current);
+    const furthest = section ? furthestSection(sections, section, newest.current?.furthest ?? null) : newest.current?.furthest;
+    const isJustOpened = !newest.current;
+    if (!furthest || (isJustOpened && page === pageAlreadySaved)) return;
+    newest.current = { furthest, page };
     savePlace();
-  }, [savePlace, section, sections]);
+  }, [savePlace, section, sections, page, pageAlreadySaved]);
 
-  const move = (by: 1 | -1) =>
-    setPlace((p) => {
-      const flow = { ...p.flow, at: p.flow.at + by };
-      return { ...p, flow, shares: ideaProgress(flow, screens, p.shares), movedBy: by > 0 ? "next" : "back" };
-    });
+  const move = (by: 1 | -1) => setPlace((p) => moved(p, by));
   const next = () => move(1);
   const canGoBack = stops[at - 1]?.why === "read";
   const onCard = screen?.kind === "card";
@@ -109,14 +131,15 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
     const { score } = r.feedback;
     const gradedLater = score === null;
     const right = gradedLater || score >= PASS;
-    setPlace((p) => ({ ...p, flow: answered(p.flow, screens, right) }));
+    setPlace((p) => ({ ...p, flow: answered(p.flow, screens, right), isAnswered: true }));
     return r;
   };
 
   const sectionsIn = (some: Stop[]) => some.map((s) => screens[s.screen].section);
-  const stillOpen = sectionsIn(stops.slice(stopReachedEarlier));
-  const doneInEarlierVisit = new Set(sectionsIn(stops.slice(0, stopReachedEarlier)).filter((s) => !stillOpen.includes(s)));
-  const here = section ? sections.indexOf(section) : -1;
+  const stillOpen = sectionsIn(stops.slice(flow.start));
+  const doneInEarlierVisit = new Set(sectionsIn(stops.slice(0, flow.start)).filter((s) => !stillOpen.includes(s)));
+  const learnedToday = ideas.filter((i) => !doneInEarlierVisit.has(i.section));
+  const progress = lessonProgress(flow, screens.length);
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[1040px] flex-col px-4 md:min-h-[min(100dvh,820px)] md:px-6">
@@ -124,25 +147,21 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
         <div className="flex items-center gap-4">
           <div className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-4">
             <h1 className="truncate text-title">{title}</h1>
-            <p className="shrink-0 text-small text-text-2 tabular-nums">{screen ? `Idea ${here + 1} of ${sections.length}` : "Recap"}</p>
+            <p className="shrink-0 text-small text-text-2 tabular-nums">{progressInWords(progress)}</p>
           </div>
           <Link href={backHref} aria-label={unsaved ? "Leave the lesson. Your place isn't saved." : "Leave the lesson. Your place is saved."} className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
             <XIcon size={20} aria-hidden="true" />
           </Link>
         </div>
-        <div aria-hidden="true" className="mt-1 flex gap-2">
-          {sections.map((s, i) => (
-            <span key={s} className={`h-2.5 flex-1 overflow-hidden rounded-full bg-line ${i === here ? "shadow-[inset_0_0_0_1.5px_var(--accent-edge)]" : ""}`}>
-              <span className={`block size-full origin-left rounded-full transition-transform duration-300 ease-out ${i === here ? "bg-accent shadow-[inset_0_0_0_1.5px_var(--accent-edge)]" : "bg-text"}`} style={{ transform: `translateX(${100 * (i === here ? Math.max(0.06, shares[i]) : shares[i]) - 100}%)` }} />
-            </span>
-          ))}
+        <div aria-hidden="true" className="mt-1 h-2.5 overflow-hidden rounded-full bg-line">
+          <span className="block size-full rounded-full bg-accent shadow-[inset_0_0_0_1.5px_var(--accent-edge)] transition-transform duration-300 ease-out" style={{ transform: `translateX(${100 * Math.max(SMALLEST_FILL, progress.finished / progress.pages) - 100}%)` }} />
         </div>
         {unsaved && (
           <div role="alert" className="mt-2 flex items-center gap-2 text-small">
             <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
             <p className="min-w-0 flex-1">{unsaved.isSignedOut ? "You're signed out, so your place wasn't saved." : "Your place in this lesson wasn't saved."}</p>
             {unsaved.isSignedOut ? (
-              <Link href={signInPath(page)} className="inline-flex min-h-11 shrink-0 items-center rounded-ui px-2 font-semibold underline">
+              <Link href={signInPath(address)} className="inline-flex min-h-11 shrink-0 items-center rounded-ui px-2 font-semibold underline">
                 Sign in
               </Link>
             ) : (
@@ -156,7 +175,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
 
       <div ref={body} tabIndex={-1} data-screen={movedBy} className="flex flex-1 flex-col outline-none">
         {!screen ? (
-          <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={ideas.filter((i) => !doneInEarlierVisit.has(i.section))} />
+          <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={learnedToday.length ? learnedToday : ideas} />
         ) : screen.kind === "task" ? (
           <QuestionForm
             key={at}

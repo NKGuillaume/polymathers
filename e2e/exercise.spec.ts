@@ -171,7 +171,7 @@ test("a missed task still comes back after the learner leaves the lesson and ret
     await miss(page);
     await toTask(page);
     await answerRight(page);
-    await expect(page.getByText("Idea 2 of 2")).toBeVisible();
+    await expect(page.getByText("Page 4 of 6")).toBeVisible();
     await expect.poll(async () => (await learn().from("lesson_progress").select("section_reached").eq("user_id", cyd).single().throwOnError()).data!.section_reached).toBe("adding");
     await page.goto("/pathways");
     await page.goto("/lesson/sums");
@@ -179,7 +179,7 @@ test("a missed task still comes back after the learner leaves the lesson and ret
       await toTask(page);
       await answerRight(page);
     }
-    await expect(page.getByText("Idea 1 of 2")).toBeVisible();
+    await expect(page.getByText("1 missed question left")).toBeVisible();
     await expect(page.getByText("Once more. You have seen this one before.")).toBeVisible();
     await answerRight(page);
     await expect(page.getByRole("heading", { name: "Today you learned" })).toBeVisible();
@@ -241,7 +241,7 @@ test("a resumed lesson goes on at its idea and sums up only this visit", async (
     await expect(page.getByRole("heading", { name: "Adding terms", level: 2 })).toBeVisible();
     await expect.poll(async () => (await learn().from("lesson_progress").select("section_reached").eq("user_id", cyd).single().throwOnError()).data!.section_reached).toBe("adding");
     await page.reload();
-    await expect(page.getByText("Idea 2 of 2")).toBeVisible();
+    await expect(page.getByText("Page 4 of 6")).toBeVisible();
     await finishLesson(page);
     await expect(page.getByRole("region", { name: "Today you learned" }).getByRole("listitem")).toHaveCount(1);
   } finally {
