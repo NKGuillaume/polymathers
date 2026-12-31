@@ -37,6 +37,9 @@ const NUMBER_STEPS = [1, 2, 5, 10, 20, 50];
 const LABEL_GAP = 13;
 const LINE_NAME_IN = 22;
 const LINE_NAME_BESIDE = 7;
+const NEXT_LINE_NAME_IN = 34;
+const HALF_NAME = 8;
+const PAINTED_WIDTH = 2.5;
 const LABEL_GAP_AT_TIP = 21;
 const MOST_PUSH = 1;
 const TOUCH_RADIUS = 23;
@@ -125,7 +128,9 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
     const [besideX, besideY] = isSteep ? [Math.abs(alongY), -Math.sign(alongY || 1) * alongX] : [Math.sign(alongX) * alongY, -Math.abs(alongX)];
     const anchor = isSteep ? "start" : "middle";
     const gap = isSteep ? LINE_NAME_BESIDE : LABEL_GAP;
-    return <Label key={`line ${place}`} x={inPicture(x + alongX * LINE_NAME_IN + besideX * gap, name, anchor)} y={y + alongY * LINE_NAME_IN + besideY * gap} s={name} anchor={anchor} bold />;
+    const along = LINE_NAME_IN + Math.floor(place / 2) * NEXT_LINE_NAME_IN;
+    const beside = Math.min(top + height - HALF_NAME, Math.max(HALF_NAME, y + alongY * along + besideY * gap));
+    return <Label key={`line ${place}`} x={inPicture(x + alongX * along + besideX * gap, name, anchor)} y={beside} s={name} anchor={anchor} bold />;
   };
 
   return (
@@ -171,7 +176,7 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
           return ends && (
             <g key={i}>
               <path d={path(ends)} stroke={tone.color} strokeWidth={tone.width} strokeDasharray={tone.dash} />
-              {line.tone === "active" && <path d={path(ends)} stroke="var(--accent)" strokeWidth="2.5" />}
+              {line.tone === "active" && <path d={path(ends)} stroke="var(--accent)" strokeWidth={PAINTED_WIDTH} />}
             </g>
           );
         })}

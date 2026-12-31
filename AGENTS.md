@@ -37,7 +37,7 @@ Run `npm run check` before you say that something works (types, lint, unit tests
 | Every answer is written in advance, final assessments included. The one exception: AI grades the written answers in behavioral interview practice, against a rubric written in advance | judgment; no question in `content/` has the `text` format yet |
 | A final assessment asks learners to find the problem and pick the right fix, and to put code in order | judgment |
 | A steps question can be answered: its line, gap and place exist, its options differ, and no accepted line is also a known slip | `lib/content/stepped.ts`, `tests/unit/stepped.test.ts` |
-| Every board, machine and table can be finished, and no goal is met before the learner starts | `lib/content/board.ts`, `lib/content/machine.ts`, `lib/content/sheet.ts`, `tests/unit/boards.test.ts`, `tests/unit/machines.test.ts` |
+| Every board, machine, table and clues picture can be finished, and no goal is met before the learner starts | `lib/content/board.ts`, `lib/content/machine.ts`, `lib/content/sheet.ts`, `lib/content/clues.ts`, `tests/unit/boards.test.ts`, `tests/unit/machines.test.ts`, `tests/unit/clues.test.ts` |
 | A lesson that places its own figures and tasks shows each of them once, and answers a guess only after asking it | `placeProblems` in `lib/content/load.ts` |
 | Every idea has at least two hands-on tasks. Edit the draft, then run `build.py` and `tasks.py`, in this order | `tests/unit/lessons.test.ts` |
 | Inserting a lesson renumbers the rest and leaves no old copy | `build.py` removes it; a duplicate slug fails `loadContent` |

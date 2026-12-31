@@ -5,7 +5,7 @@ export const DOES_NOTHING: Machine = { columns: [[1, 0], [0, 1]], shift: [0, 0] 
 export const SIZES: Record<"poster" | "square", Point> = { poster: [2, 3], square: [1, 1] };
 
 const FINEST = 1e9;
-const exact = (n: number) => Math.round(n * FINEST) / FINEST + 0;
+export const exact = (n: number) => Math.round(n * FINEST) / FINEST + 0;
 
 export const send = ({ columns: [first, second], shift }: Machine, [across, up]: Point): Point => [
   exact(across * first[0] + up * second[0] + shift[0]),

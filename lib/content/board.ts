@@ -35,6 +35,7 @@ const MoveSchema = z
 export const boardShape = {
   ...PlaneSchema.shape,
   machine: z.undefined().optional(),
+  lines: z.undefined().optional(),
   drag: z.number().int().min(0).optional(),
   against: z.number().int().min(0).optional(),
   amounts: z.strictObject({ limits: PointSchema, start: z.array(z.number()).min(1).max(3) }).optional(),

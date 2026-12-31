@@ -26,6 +26,14 @@ describe("a grid", () => {
     expect(wordsIn(drawn({ plane: PlaneSchema.parse({ x: [-4, 4], y: [-4, 4] }) })).filter((word) => word === "\u22124")).toHaveLength(1);
   });
 
+  it("draws a line and says which spots it holds", () => {
+    const lines = [{ x: 2, y: 1, is: 5, t: "film" }];
+    const view: SteppedView = { plane: plane({ lines }), confidence: false, solved: [], parts: [{ kind: "place", ask: "Where?", start: [0, 0], t: "you" }] as unknown as SteppedView["parts"] };
+    const html = renderToStaticMarkup(createElement(Stepped, { question: { slug: "s", prompt: "p" }, view, submit: async () => ({ status: "moved" as const }), onNext: () => {}, nextLabel: () => "" }));
+    expect(html).toContain("film holds every spot where 2 × across + 1 × up = 5");
+    expect(wordsIn(html)).toContain("film");
+  });
+
   it("describes an arrow without a name in words", () => {
     const view: SteppedView = { plane: plane({ arrows: [{ at: [2, 1], tone: "quiet" }] }), confidence: false, solved: [], parts: [{ kind: "place", ask: "Where?", start: [0, 0], t: "you" }] as unknown as SteppedView["parts"] };
     const html = renderToStaticMarkup(createElement(Stepped, { question: { slug: "s", prompt: "p" }, view, submit: async () => ({ status: "moved" as const }), onNext: () => {}, nextLabel: () => "" }));

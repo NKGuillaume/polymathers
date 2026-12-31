@@ -1,15 +1,17 @@
-import type { ClueGoal, CluesBoard } from "@/lib/content/clues";
-import { samePoint, snapTo, tidy, type Point } from "@/lib/plane";
+import type { ClueDial, ClueGoal, ClueMove, CluesBoard } from "@/lib/content/clues";
+import { exact } from "@/lib/matrix";
+import { acrossPicture, samePoint, snapTo, tidy, type Point } from "@/lib/plane";
 
 export type Line = { x: number; y: number; is: number };
 export const LINE_PARTS = ["x", "y", "is"] as const;
 export type LinePart = (typeof LINE_PARTS)[number];
 export type Answers = "none" | "one" | "many";
 
-const NEAR = 1e-9;
+const NEAR = 1e-6;
+const MOST_SHOWN = 99;
 const isZero = (n: number) => Math.abs(n) < NEAR;
 const cross = (a: Line, b: Line) => a.x * b.y - a.y * b.x;
-const isEmpty = ({ x, y }: Line) => isZero(x) && isZero(y);
+export const isEmpty = ({ x, y }: Line) => isZero(x) && isZero(y);
 
 export const givenBy = (line: Line, [across, up]: Point) => tidy(line.x * across + line.y * up);
 export const isOn = (line: Line, point: Point) => isZero(line.x * point[0] + line.y * point[1] - line.is);
@@ -63,23 +65,33 @@ function dropped(board: CluesBoard, state: CluesState): CluesState {
 }
 const withLine = (state: CluesState, clue: number, line: Line): CluesState => ({ ...state, found: [], lines: state.lines.map((one, i) => (i === clue ? line : one)) });
 
+function stepped({ lines }: CluesState, move: ClueMove): Line {
+  const [changed, other] = [lines[move.clue], lines[move.add?.clue ?? move.clue]];
+  const next = (part: LinePart) => exact((move.by ?? 1) * changed[part] + (move.add ? move.add.times * other[part] : 0));
+  return { x: next("x"), y: next("y"), is: next("is") };
+}
+export function staysReadable(board: CluesBoard, state: CluesState, move: ClueMove): boolean {
+  const line = stepped(state, move);
+  return LINE_PARTS.every((part) => Math.abs(line[part]) <= MOST_SHOWN) && (isEmpty(line) || acrossPicture(board, line) !== null);
+}
+export function canTurn({ lines }: CluesState, { clue, part, limits: [low, high] }: ClueDial, by: 1 | -1): boolean {
+  const next = lines[clue][part] + by;
+  return by > 0 ? next <= high : next >= low;
+}
+
 function acted(board: CluesBoard, state: CluesState, act: CluesAct): CluesState {
   if (act.do === "drag") return board.spot ? { ...state, spot: snapTo(board, act.to) } : state;
   if (act.do === "drop") return board.spot ? dropped(board, state) : state;
   if (act.do === "turn") {
     const dial = dialsNow(board, state).find((one) => one.place === act.dial);
-    if (!dial) return state;
+    if (!dial || !canTurn(state, dial, act.by)) return state;
     const line = state.lines[dial.clue];
     const next = line[dial.part] + act.by;
-    if (next < dial.limits[0] || next > dial.limits[1]) return state;
     const turned = withLine(state, dial.clue, { ...line, [dial.part]: next });
     return dial.also ? withLine(turned, dial.also.clue, { ...turned.lines[dial.also.clue], [dial.also.part]: next }) : turned;
   }
   const move = act.do === "press" ? cluesMovesNow(board, state).find((one) => one.key === act.move) : undefined;
-  if (!move) return state;
-  const [changed, other] = [state.lines[move.clue], state.lines[move.add?.clue ?? move.clue]];
-  const next = (part: LinePart) => tidy((move.by ?? 1) * changed[part] + (move.add ? move.add.times * other[part] : 0));
-  return withLine(state, move.clue, { x: next("x"), y: next("y"), is: next("is") });
+  return move && staysReadable(board, state, move) ? withLine(state, move.clue, stepped(state, move)) : state;
 }
 
 export function withTasksDone(board: CluesBoard, state: CluesState): CluesState {
