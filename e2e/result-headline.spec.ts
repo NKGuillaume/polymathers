@@ -17,11 +17,11 @@ const seriousOrCritical = async (page: Page) =>
   (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === "serious" || v.impact === "critical");
 
 test("a result with a missed idea counts it in the headline and never says complete", async ({ page }) => {
-  const cyd = await userId("cyd");
-  await cleanupLearner(cyd);
-  await enrol(cyd);
+  const pam = await userId("pam");
+  await cleanupLearner(pam);
+  await enrol(pam);
   try {
-    await signIn(page, "cyd");
+    await signIn(page, "pam");
     await page.goto("/lesson/averages/recall");
     await page.getByRole("button", { name: "Start", exact: true }).click();
     const seeResult = page.getByRole("button", { name: "See your result" });
@@ -36,6 +36,6 @@ test("a result with a missed idea counts it in the headline and never says compl
     await expect(page.getByText("Needs practice").first()).toBeVisible();
     expect(await seriousOrCritical(page)).toEqual([]);
   } finally {
-    await cleanupLearner(cyd);
+    await cleanupLearner(pam);
   }
 });
