@@ -15,7 +15,8 @@ import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
 import type { AnswerRecord } from "@/lib/assess/answer-record";
 import { PASS } from "@/lib/assess/engine";
 import { signInPath } from "@/lib/auth/sign-in-path";
-import { answered, begin, type Flow, type Stop } from "@/lib/lesson-flow";
+import { answered, begin, type Flow, type SavedPlace, type Stop } from "@/lib/lesson-flow";
+import { ALL_PAGES_SEEN } from "@/lib/lesson-page";
 import { furthestSection, ideaProgress } from "@/lib/lesson-progress";
 import { tryTwice } from "@/lib/retry";
 
@@ -28,20 +29,39 @@ function againIntro(earlier: Stop[], stop: Stop): string {
   return misses < MISSES_BEFORE_A_BREAK ? what : `${what} You can also leave and come back to it later.`;
 }
 
-export type Screen =
-  | { kind: "card"; section: string; title: string; body?: React.ReactNode; figure?: React.ReactNode; opensIdea: boolean; setLarge: boolean }
-  | { kind: "task"; section: string; question: QuestionView; spares: QuestionView[] };
+export type Screen = { section: string; page: string } & (
+  | { kind: "card"; title: string; body?: React.ReactNode; figure?: React.ReactNode; opensIdea: boolean; setLarge: boolean }
+  | { kind: "task"; question: QuestionView; spares: QuestionView[] }
+);
 export type Idea = { section: string; name: string; definition: React.ReactNode };
 
-type Place = { flow: Flow; shares: number[]; movedBy?: "next" | "back" };
+type OpenPage = { furthest: string; page: string };
+type Place = { flow: Flow; shares: number[]; isAnswered: boolean; movedBy?: "next" | "back" };
 
-export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, reached, owed, askedEarlier, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; owed: string[]; askedEarlier: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+const placeWhenLeft = new WeakMap<Screen[], Place>();
+
+function moved(place: Place, by: 1 | -1, screens: Screen[]): Place {
+  const flow = { ...place.flow, at: place.flow.at + by };
+  return { flow, shares: ideaProgress(flow, screens, place.shares), isAnswered: false, movedBy: by > 0 ? "next" : "back" };
+}
+
+function comeBack(screens: Screen[]): Place | undefined {
+  const left = placeWhenLeft.get(screens);
+  return left && { ...(left.isAnswered ? moved(left, 1, screens) : left), movedBy: undefined };
+}
+
+export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, saved, owed, askedEarlier, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; saved?: SavedPlace; owed: string[]; askedEarlier: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
   const [screens] = useState(screensAtStart);
-  const [{ flow, shares, movedBy }, setPlace] = useState<Place>(() => {
-    const flow = begin(screens, reached, owed, askedEarlier);
-    return { flow, shares: ideaProgress(flow, screens) };
+  const [place, setPlace] = useState<Place>(() => {
+    const left = comeBack(screens);
+    if (left) return left;
+    const flow = begin(screens, saved, owed, askedEarlier);
+    return { flow, shares: ideaProgress(flow, screens), isAnswered: false };
   });
-  const [stopReachedEarlier] = useState(flow.at);
+  useEffect(() => {
+    placeWhenLeft.set(screens, place);
+  }, [place, screens]);
+  const { flow, shares, movedBy } = place;
   const body = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const { at, stops } = flow;
@@ -58,36 +78,39 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
       body.current?.focus({ preventScroll: true });
     }
   }, [at]);
-  const page = usePathname();
+  const address = usePathname();
   const [unsaved, setUnsaved] = useState<{ isSignedOut: boolean } | null>(null);
-  const furthest = useRef<string | null>(null);
-  const newestSave = useRef(0);
-  const savePlace = useCallback(() => {
-    const reached = furthest.current;
-    if (reached === null) return;
-    const thisSave = ++newestSave.current;
-    const report = (isSaved: boolean, isSignedOut = false) => {
-      if (thisSave === newestSave.current) setUnsaved(isSaved ? null : { isSignedOut });
-    };
-    tryTwice(() => markSection(slug, reached), SAVE_RETRY_DELAY_MS).then(
-      (result) => report(result === "saved", result === "signed_out"),
-      (e) => {
+  const newest = useRef<OpenPage | null>(null);
+  const isSaving = useRef(false);
+  const savePlace = useCallback(async () => {
+    if (isSaving.current) return;
+    isSaving.current = true;
+    let sent: OpenPage | null = null;
+    while (newest.current && newest.current !== sent) {
+      const send = () => {
+        const now = newest.current!;
+        sent = now;
+        return markSection(slug, now.furthest, now.page);
+      };
+      try {
+        const result = await tryTwice(send, SAVE_RETRY_DELAY_MS);
+        setUnsaved(result === "saved" ? null : { isSignedOut: true });
+      } catch (e) {
         console.error("progress not saved:", e);
-        report(false);
-      },
-    );
+        setUnsaved({ isSignedOut: false });
+      }
+    }
+    isSaving.current = false;
   }, [slug]);
+  const page = screen && stop.why !== "again" ? screen.page : ALL_PAGES_SEEN;
   useEffect(() => {
-    if (!section) return;
-    furthest.current = furthestSection(sections, section, furthest.current);
+    const furthest = section ? furthestSection(sections, section, newest.current?.furthest ?? null) : newest.current?.furthest;
+    if (!furthest) return;
+    newest.current = { furthest, page };
     savePlace();
-  }, [savePlace, section, sections]);
+  }, [savePlace, section, sections, page]);
 
-  const move = (by: 1 | -1) =>
-    setPlace((p) => {
-      const flow = { ...p.flow, at: p.flow.at + by };
-      return { ...p, flow, shares: ideaProgress(flow, screens, p.shares), movedBy: by > 0 ? "next" : "back" };
-    });
+  const move = (by: 1 | -1) => setPlace((p) => moved(p, by, screens));
   const next = () => move(1);
   const canGoBack = stops[at - 1]?.why === "read";
   const onCard = screen?.kind === "card";
@@ -109,13 +132,14 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
     const { score } = r.feedback;
     const gradedLater = score === null;
     const right = gradedLater || score >= PASS;
-    setPlace((p) => ({ ...p, flow: answered(p.flow, screens, right) }));
+    setPlace((p) => ({ ...p, flow: answered(p.flow, screens, right), isAnswered: true }));
     return r;
   };
 
   const sectionsIn = (some: Stop[]) => some.map((s) => screens[s.screen].section);
-  const stillOpen = sectionsIn(stops.slice(stopReachedEarlier));
-  const doneInEarlierVisit = new Set(sectionsIn(stops.slice(0, stopReachedEarlier)).filter((s) => !stillOpen.includes(s)));
+  const stillOpen = sectionsIn(stops.slice(flow.start));
+  const doneInEarlierVisit = new Set(sectionsIn(stops.slice(0, flow.start)).filter((s) => !stillOpen.includes(s)));
+  const learnedToday = ideas.filter((i) => !doneInEarlierVisit.has(i.section));
   const here = section ? sections.indexOf(section) : -1;
 
   return (
@@ -142,7 +166,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
             <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
             <p className="min-w-0 flex-1">{unsaved.isSignedOut ? "You're signed out, so your place wasn't saved." : "Your place in this lesson wasn't saved."}</p>
             {unsaved.isSignedOut ? (
-              <Link href={signInPath(page)} className="inline-flex min-h-11 shrink-0 items-center rounded-ui px-2 font-semibold underline">
+              <Link href={signInPath(address)} className="inline-flex min-h-11 shrink-0 items-center rounded-ui px-2 font-semibold underline">
                 Sign in
               </Link>
             ) : (
@@ -156,7 +180,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
 
       <div ref={body} tabIndex={-1} data-screen={movedBy} className="flex flex-1 flex-col outline-none">
         {!screen ? (
-          <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={ideas.filter((i) => !doneInEarlierVisit.has(i.section))} />
+          <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={learnedToday.length ? learnedToday : ideas} />
         ) : screen.kind === "task" ? (
           <QuestionForm
             key={at}

@@ -10,7 +10,7 @@ import { owedTasks, sparesFor, type LessonQuestion } from "@/lib/assess/spares";
 import { canTestOut } from "@/lib/assess/test-out";
 import { currentUser } from "@/lib/auth/current-user";
 import { taskOfCase } from "@/lib/content/schema";
-import { isShortPlainText, lessonSteps } from "@/lib/content/steps";
+import { isShortPlainText, lessonSteps, pageOf } from "@/lib/content/steps";
 import { around, findIdeas, termCards, termsIn, type Idea } from "@/lib/ideas";
 import { visibleLesson } from "@/lib/lesson";
 import { lessonTabTitle } from "@/lib/page-title";
@@ -38,7 +38,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   const [enrolRes, progressRes, questionRes, stateRes, conceptRes, attemptRes, spareRes, offersTestOut] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", pathway.id).maybeSingle(),
-    learn.from("lesson_progress").select("section_reached, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
+    learn.from("lesson_progress").select("section_reached, last_page, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
     learn.from("exercises").select("slug, kind, stage, difficulty, format, prompt, options, unit, concepts!inner(slug)").eq("lesson_id", lesson.id).in("kind", ["check", "end_check"]).order("slug"),
     learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id),
     learn.from("lesson_concepts").select("concepts!inner(id, slug, name, definition, needs:concept_prereqs!concept_id(prereq_id), leads:concept_prereqs!prereq_id(concept_id))").eq("lesson_id", lesson.id),
@@ -73,16 +73,15 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const screens = steps.map((s, i): Screen => {
     if (s.kind === "task") {
       const spares = sparesFor(tasks.find((t) => t.slug === s.slug)!, questions, lastSeen);
-      return { kind: "task", section: s.section, question: views.get(s.slug)!, spares: spares.map((q) => views.get(q.slug)!) };
+      return { kind: "task", section: s.section, page: pageOf(s), question: views.get(s.slug)!, spares: spares.map((q) => views.get(q.slug)!) };
     }
     const words = s.kind === "figure" ? s.lead : s.markdown;
     const markdown = words ?? (s.kind === "figure" && s.figure.kind === "explore" ? s.figure.caption : undefined);
     const opensIdea = steps.findIndex((x) => x.section === s.section) === i;
-    return { kind: "card", section: s.section, title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" && <Figure figure={s.figure} captionBeside={!words} /> };
+    return { kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" && <Figure figure={s.figure} captionBeside={!words} /> };
   });
-  const tried = new Set(answers.map((a) => a.slug));
-  const firstUntried = steps.find((s) => s.kind === "task" && !tried.has(s.slug))?.section;
-  const reached = steps.find((s) => s.section === progressRes.data?.section_reached || s.section === firstUntried)?.section;
+  const progress = progressRes.data;
+  const isFinished = !!progress?.completed_at;
   const place = (c: Concept) => lesson.sections.findIndex((s) => s.concept === c.slug);
   const concepts = conceptRes.data!.map((c) => c.concepts as unknown as Concept).sort((a, b) => place(a) - place(b));
 
@@ -96,9 +95,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         readHref={`/lesson/${lesson.slug}/read`}
         testOutHref={offersTestOut ? `/lesson/${lesson.slug}/recall?test-out` : undefined}
         screens={screens}
-        reached={progressRes.data?.completed_at ? undefined : reached}
-        owed={progressRes.data?.completed_at ? [] : owedTasks(tasks, answers)}
-        askedEarlier={progressRes.data?.completed_at ? [] : answers.map((a) => a.slug)}
+        saved={isFinished ? undefined : { section: progress?.section_reached ?? null, page: progress?.last_page ?? null }}
+        owed={isFinished ? [] : owedTasks(tasks, answers)}
+        askedEarlier={isFinished ? [] : answers.map((a) => a.slug)}
         map={{ needs: near.needs.map(toNear), leads: near.leads.map(toNear) }}
         ideas={concepts.map((c) => ({ section: lesson.sections[place(c)]?.key ?? "", name: c.name, definition: c.definition && <Prose markdown={c.definition} className="mt-1 text-ui text-text-2 [&>:last-child]:mb-0" /> }))}
       />

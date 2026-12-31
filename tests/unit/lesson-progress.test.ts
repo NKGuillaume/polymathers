@@ -29,5 +29,5 @@ it("an idea is not full while one of its tasks still has to come back", () => {
   expect(b).toBe(0);
 });
 it("a lesson picked up at its second idea shows the first one as done", () => {
-  expect(ideaProgress(begin(screens, "b"), screens)).toEqual([1, 0]);
+  expect(ideaProgress(begin(screens, { section: "b", page: null }, [], ["a2", "a3"]), screens)).toEqual([1, 0]);
 });
