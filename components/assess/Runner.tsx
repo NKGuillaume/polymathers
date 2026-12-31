@@ -83,8 +83,8 @@ export function Runner({ assessmentId, title, exitHref, doneHref, question }: { 
         <QuestionForm
           key={shown.slug}
           question={shown}
-          submit={async (answer, tries) => {
-            const r = await answerQuestion(assessmentId, shown.slug, answer, tries);
+          submit={async (answer, tries, record) => {
+            const r = await answerQuestion(assessmentId, shown.slug, answer, tries, record);
             if (r.status === "ok") {
               setAnswered(true);
               setUpcoming(r.next ?? null);
