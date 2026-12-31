@@ -51,6 +51,14 @@ afterAll(async () => {
   await learn.from("subjects").delete().eq("id", subject).throwOnError();
 });
 
+it("a stretch question never comes from a checkpoint", async () => {
+  await learn.from("lesson_progress").update({ completed_at: "2026-12-01T00:00:00Z" }).eq("user_id", user).throwOnError();
+  await learn.from("lessons").update({ title: "Checkpoint: next" }).eq("id", lessons.next).throwOnError();
+  expect(await stretchCards()).toEqual([]);
+  await learn.from("lessons").update({ title: "next" }).eq("id", lessons.next).throwOnError();
+  await learn.from("lesson_progress").update({ completed_at: null }).eq("user_id", user).throwOnError();
+});
+
 it("a stretch question appears once the checkpoint before it is done, from a joined pathway only, and stops when its lesson starts", async () => {
   expect(await stretchCards()).toEqual([]);
 

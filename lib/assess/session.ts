@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { TaskData } from "@/lib/content/task";
-import type { Stage } from "@/lib/content/schema";
+import { isCheckpoint, type Stage } from "@/lib/content/schema";
 import { allRows } from "@/lib/supabase/all";
 import { nextItem, outcome, PASS, questionsLeft, type EngineInput, type Item, type Outcome, type Reason } from "./engine";
 import { startRungs, weakSettings, type Past } from "./level";
@@ -80,7 +80,7 @@ async function findMaterial(db: SupabaseClient, userId: string, a: Assessment) {
   const joined = ok(enrolled, "enrolment lookup").map((e) => e.pathway_id);
   const questions = learn
     .from("exercises")
-    .select(`${QUESTION_COLS}, lessons!inner(pathway_id, position)`)
+    .select(`${QUESTION_COLS}, lesson_id, lessons!inner(pathway_id, position, title)`)
     .eq("kind", "end_check")
     .eq("lessons.status", "published")
     .in("concept_id", wanted)
@@ -100,7 +100,14 @@ async function findMaterial(db: SupabaseClient, userId: string, a: Assessment) {
   };
   const loadBank = async (): Promise<Question[]> => {
     const [here, elsewhere] = await Promise.all([at ? questions.eq("lessons.pathway_id", at.pathway_id).lte("lessons.position", at.position) : questions, earlierElsewhere()]);
-    return [...ok(here, "question lookup"), ...elsewhere].map((r) => ({
+    const inPathways = ok(here, "question lookup");
+    const fromCheckpoint = (row: { lessons: unknown }) => isCheckpoint(row.lessons as { title: string });
+    const checkpointsOwn = inPathways.filter((row) => row.lesson_id === a.lesson_id && fromCheckpoint(row));
+    const coversEveryIdea = a.concepts.every((concept) => checkpointsOwn.some((row) => row.concept_id === concept));
+    const askedInLessons = new Set(inPathways.filter((row) => !fromCheckpoint(row)).map((row) => row.concept_id));
+    const withoutCheckpoints = inPathways.filter((row) => checkpointsOwn.includes(row) || !fromCheckpoint(row) || !askedInLessons.has(row.concept_id));
+    const rows = checkpointsOwn.length && coversEveryIdea ? checkpointsOwn : [...withoutCheckpoints, ...elsewhere];
+    return rows.map((r) => ({
       id: r.id, slug: r.slug, conceptId: r.concept_id, stage: (r.stage ?? "apply") as Stage, setting: r.setting, format: r.format, difficulty: r.difficulty ?? 2,
       prompt: r.prompt, options: r.options, unit: r.unit,
     }));
