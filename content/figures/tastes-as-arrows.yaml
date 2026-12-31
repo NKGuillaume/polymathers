@@ -1,0 +1,862 @@
+vector-arithmetic:
+- kind: ask
+  alt: 'A grid with a dotted walk from the middle: three across, then one up, to a café.'
+  caption: Take a guess. Do both lists give the same arrow?
+  guess: same-arrow
+  views:
+  - t: café
+    plane:
+      x: [-1, 5]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      stars:
+      - at: [3, 1]
+        t: café
+      trails:
+      - [[0, 0], [3, 0]]
+      - [[3, 0], [3, 1]]
+  options:
+  - t: Same
+  - t: Different
+- kind: board
+  alt: A grid with one arrow from the middle. Its tip can be dragged, and its list shows below the picture.
+  caption: Drag the pink tip. You can also tap a spot, or use the arrow keys.
+  x: [-2, 9]
+  y: [-2, 9]
+  names:
+  - action
+  - romance
+  arrows:
+  - at: [3, 1]
+    t: film
+  drag: 0
+  shows:
+  - list
+  moves:
+  - key: crash
+    t: Add [3, 1]
+    from: 1
+    add: [3, 1]
+  - key: double
+    t: ×2
+    from: 2
+    times: 2
+  tasks:
+  - t: Drag the tip until the list says [1, 3].
+    goal:
+      at: [1, 3]
+    done: 1 across, 3 up. The same two numbers, a different way.
+  - t: Now put Crash Street, [3, 1], on the end of it. Read the new list.
+    goal:
+      pressed: crash
+    done: 'Each place added up on its own: across with across, up with up.'
+  - t: Press ×2. What happens to each number?
+    goal:
+      pressed: double
+    done: Both numbers doubled, and the arrow still points the same way.
+  hints:
+  - Go 1 step across from the middle, then 3 up.
+  - The dashed arrow is where you were. The next one starts at its tip.
+  - If ×2 leaves the picture, drag the tip closer to the middle first.
+- kind: ask
+  alt: Two arrows from the middle, one to 3 across and 1 up, the other to 1 across and 3 up. A dotted diagonal runs
+    between them.
+  caption: Why do they differ, when both hold a 3 and a 1?
+  after:
+    guess: same-arrow
+    says:
+      Same: You guessed the same. The arrows point different ways.
+      Different: You guessed different, and they are.
+  views:
+  - t: both
+    plane:
+      x: [-1, 5]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 1]
+        t: '[3, 1]'
+      - at: [1, 3]
+        t: '[1, 3]'
+      trails:
+      - [[0, 0], [5, 5]]
+  options:
+  - t: Bigger numbers go first
+    note: Size doesn’t decide the order. The agreement does.
+  - t: Each place is its own direction
+    right: true
+    note: Yes. First is across, second is up.
+  - t: The arrows have different lengths
+    note: They’re equally long. Only the direction changed.
+  then: A vector is an ordered list you can draw as an arrow. Every place has one job, so add and stretch it place
+    by place.
+- kind: plot
+  alt: Two short arrows on a big empty map, [3, 1] and [1, 3], and one dot far away from both.
+  caption: Crash Street, Letters to June, and one far-off spot.
+  x: [-1, 11]
+  y: [-1, 8]
+  equal: true
+  axes: false
+  marks:
+  - arrow: [[0, 0], [3, 1]]
+    t: '[3, 1]'
+    at: [3.9, 0.7]
+  - arrow: [[0, 0], [1, 3]]
+    t: '[1, 3]'
+    at: [1, 3.6]
+  - dots: [[10, 7]]
+    mark: true
+    t: here?
+    at: [10, 6.2]
+shared-order:
+- kind: ask
+  alt: A grid with an arrow for Letters to June. The mistake lands on Crash Street at [3, 1]. The fix points to
+    [1, 3].
+  caption: Why did one swap matter so much?
+  views:
+  - t: Mistake
+    says: Typed as [3, 1], it looks just like Crash Street.
+    plane:
+      x: [-1, 5]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 1]
+        t: June, as typed
+        tone: wrong
+  - t: Fix
+    says: Action goes first, so June is [1, 3].
+    plane:
+      x: [-1, 5]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [1, 3]
+        t: June, as meant
+        tone: good
+  options:
+  - t: The app only sees places
+    right: true
+    note: Yes. It can’t see what the person typing meant.
+  - t: Love stories need a longer arrow
+    note: Both arrows are the same length.
+  - t: The numbers were too small
+    note: They’re the right numbers in the wrong places.
+  then: The first place always means action, whatever the person typing had in mind.
+- kind: ask
+  alt: Two lines of code. In the first, the list for June is typed romance first. In the second, it is fixed.
+  caption: What is the comment on line 1 for?
+  views:
+  - t: As typed
+    code:
+    - '# order: [action, romance]'
+    - june = np.array([3, 1])
+    lit: [1]
+  - t: Fixed
+    code:
+    - '# order: [action, romance]'
+    - june = np.array([1, 3])
+    lit: [1]
+  options:
+  - t: It gives the film its name
+    note: The name is `june`. The comment says what each place means.
+  - t: 'It’s the agreement: action first, for everyone'
+    right: true
+    note: Yes. Every list that follows has to keep it.
+  - t: Python reads it to sort the numbers
+    note: Python skips comments. Only people read them.
+  then: The computer can’t check what a place means. People have to agree on it, and write it down.
+vector-span:
+- kind: ask
+  alt: Two short arrows from the middle, [1, 0] and [1, 1], and a star straight up at [0, 5].
+  caption: Take a guess. Can you land on [0, 5]?
+  guess: reach-the-star
+  views:
+  - t: map
+    plane:
+      x: [-3, 7]
+      y: [-2, 6]
+      arrows:
+      - at: [1, 0]
+        t: '[1, 0]'
+      - at: [1, 1]
+        t: '[1, 1]'
+      stars:
+      - at: [0, 5]
+        t: '[0, 5]'
+  options:
+  - t: 'Yes'
+  - t: 'No'
+- kind: board
+  alt: A map with a star at [0, 5]. Two dials stretch the arrows [1, 0] and [1, 1], and each spot the mix reaches
+    is painted.
+  caption: Move the dials. The second arrow starts where the first one ends.
+  x: [-9, 9]
+  y: [-6, 6]
+  arrows:
+  - at: [1, 0]
+    t: First arrow
+  - at: [1, 1]
+    t: Second arrow
+  stars:
+  - at: [0, 5]
+  amounts:
+    limits: [-5, 5]
+    start: [1, 1]
+  paint: true
+  shows:
+  - mix
+  moves:
+  - key: line-up
+    t: Line them up
+    from: 1
+    swap:
+      arrow: 1
+      to: [2, 0]
+  tasks:
+  - t: Move both dials until you land on the star.
+    goal:
+      at: [0, 5]
+    done: 5 of the second, −5 of the first. Backward counts too.
+  - t: Press “Line them up”. Then sweep both dials. Where does the paint go?
+    goal:
+      pressed: line-up
+      painted: 7
+    done: Along one line, and never off it.
+  hints:
+  - Get the height first. Only the second arrow climbs.
+  - Try every amount on one dial, then change the other a little.
+- kind: ask
+  alt: Two small maps. In the first the arrows point different ways. In the second both lie on one flat line.
+  caption: So why did lining them up leave one line?
+  after:
+    guess: reach-the-star
+    says:
+      'Yes': 'You guessed yes. Right: 5 × [1, 1] − 5 × [1, 0].'
+      'No': You guessed no, but 5 × [1, 1] − 5 × [1, 0] lands there.
+  views:
+  - t: Before
+    plane:
+      x: [-3, 7]
+      y: [-2, 6]
+      arrows:
+      - at: [1, 0]
+        t: '[1, 0]'
+      - at: [1, 1]
+        t: '[1, 1]'
+      stars:
+      - at: [0, 5]
+  - t: After
+    plane:
+      x: [-3, 7]
+      y: [-2, 6]
+      arrows:
+      - at: [1, 0]
+        t: '[1, 0]'
+      - at: [2, 0]
+        t: '[2, 0]'
+      stars:
+      - at: [0, 5]
+      trails:
+      - [[-3, 0], [7, 0]]
+  options:
+  - t: Both arrows now go one way
+    right: true
+    note: Yes. Two copies, one direction.
+  - t: The arrows got too short
+    note: Longer arrows would paint the same line.
+  - t: Two arrows can’t fill a map
+    note: The first two just did.
+  then: 'Stretch two arrows and add them: that’s a mix. Every spot mixes can reach is their span: the whole map,
+    unless both lie on one line.'
+- kind: ask
+  alt: Two templates on one line, with Letters to June off to the side. After the fix, two arrows meet tip to tail
+    at June.
+  caption: Why did the old pair miss it?
+  views:
+  - t: Mistake
+    says: Letters to June, [1, 3], never fits.
+    plane:
+      x: [-3, 7]
+      y: [-2, 6]
+      arrows:
+      - at: [4, 2]
+        t: '[4, 2]'
+        tone: wrong
+      - at: [2, 1]
+        t: '[2, 1]'
+      stars:
+      - at: [1, 3]
+        t: June
+      trails:
+      - [[-2, -1], [7, 3.5]]
+  - t: Fix
+    says: Swap [4, 2] for [−1, 2]. One of each lands on June.
+    plane:
+      x: [-3, 7]
+      y: [-2, 6]
+      arrows:
+      - at: [2, 1]
+        t: '[2, 1]'
+      - at: [1, 3]
+        from: [2, 1]
+        tone: good
+      stars:
+      - at: [1, 3]
+        t: June
+  options:
+  - t: The templates were too long
+    note: You can shrink any arrow. Length wasn’t the limit.
+  - t: '[4, 2] is just [2, 1] doubled'
+    right: true
+    note: Yes. Every mix keeps romance at half of action.
+  - t: June needs a negative number
+    note: June is [1, 3]. The line simply misses it.
+  then: Both templates sat on one line, so every mix did too.
+- kind: ask
+  alt: Python lines that cross-multiply two arrows. The first pair gives True, the second pair gives False.
+  caption: What does `True` tell you here?
+  views:
+  - t: '[2, 1] and [4, 2]'
+    code:
+    - v, w = [2, 1], [4, 2]
+    - v[0]*w[1] == v[1]*w[0]
+    - '# 2*2 == 1*4, True'
+    lit: [1]
+  - t: '[2, 1] and [−1, 2]'
+    code:
+    - v, w = [2, 1], [-1, 2]
+    - v[0]*w[1] == v[1]*w[0]
+    - '# 2*2 == 1*-1, False'
+    lit: [1]
+  options:
+  - t: The two arrows are equally long
+    note: '[4, 2] is twice as long as [2, 1].'
+  - t: The pair covers the whole map
+    note: 'The other way around: `True` means they share one line.'
+  - t: One arrow is a stretch of the other
+    right: true
+    note: Yes. 2/1 and 4/2 are the same fraction.
+  then: Matching products mean one line. Different products mean two lines, and the whole map.
+search-limits:
+- kind: board
+  alt: A map with a star at [−2, 3]. Two dials stretch the arrows [1, 0] and [1, 1], at first only from 0 to 5.
+  caption: Look for the star. Watch where the paint can’t go.
+  x: [-6, 11]
+  y: [-6, 6]
+  arrows:
+  - at: [1, 0]
+    t: First arrow
+  - at: [1, 1]
+    t: Second arrow
+  stars:
+  - at: [-2, 3]
+  amounts:
+    limits: [0, 5]
+    start: [1, 1]
+  paint: true
+  shows:
+  - mix
+  moves:
+  - key: backward
+    t: Let the dials run backward
+    from: 1
+    limits: [-5, 5]
+  tasks:
+  - t: Look for the star. Paint at least 8 spots.
+    goal:
+      painted: 8
+    done: Not there. Is it impossible, or did the dials stop too soon?
+  - t: Press “Let the dials run backward” and look again.
+    goal:
+      pressed: backward
+      at: [-2, 3]
+    done: 3 of the second, −5 of the first. It was there all along.
+  hints:
+  - Any spots will do. Notice that they all lie to the right.
+  - You need a height of 3, and then 5 steps back.
+linear-independence:
+- kind: ask
+  alt: 'Three short arrows from the middle: action [1, 0], romance [0, 1] and date night [1, 1].'
+  caption: Take a guess. How many of the three does it need?
+  guess: how-many
+  views:
+  - t: map
+    plane:
+      x: [-1, 4]
+      y: [-1, 3]
+      arrows:
+      - at: [1, 0]
+        t: action
+      - at: [0, 1]
+        t: romance
+      - at: [1, 1]
+        t: date night
+  options:
+  - t: One
+  - t: Two
+  - t: Three
+- kind: board
+  alt: A map with Nia’s taste as a star at [3, 2]. Three dials add action, romance and date night.
+  caption: Every way of landing on the star goes on the list.
+  x: [-4, 8]
+  y: [-4, 6]
+  names:
+  - action
+  - romance
+  arrows:
+  - at: [1, 0]
+    t: action
+  - at: [0, 1]
+    t: romance
+  - at: [1, 1]
+    t: date night
+  stars:
+  - at: [3, 2]
+    t: Nia
+  amounts:
+    limits: [-3, 4]
+    start: [0, 0, 0]
+  switches: 1
+  shows:
+  - mix
+  - recipes
+  tasks:
+  - t: Land on Nia’s taste, [3, 2]. Then land on it again with different amounts.
+    goal:
+      recipes: 2
+    done: Two recipes, one taste. There are more.
+  - t: Switch one arrow off. Can you still land on it? In how many ways?
+    goal:
+      'off': 1
+      recipes: 1
+    done: Still reachable, and now in exactly one way.
+  hints:
+  - Try 3 action and 2 romance. Then let date night do some of the work.
+  - Without date night it’s 3 and 2. Without action, count what’s left.
+- kind: ask
+  alt: 'Two routes from the middle to the same star: one along action and romance, one that uses date night.'
+  caption: Why did three give endless recipes?
+  after:
+    guess: how-many
+    says:
+      One: You guessed one. A single arrow only paints a line, so it takes two.
+      Two: You guessed two, and two is enough.
+      Three: You guessed three, but any two of them reached Nia.
+  views:
+  - t: One recipe
+    plane:
+      x: [-1, 5]
+      y: [-1, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 0]
+        t: 3 action
+      - at: [3, 2]
+        from: [3, 0]
+      stars:
+      - at: [3, 2]
+        t: Nia
+  - t: Another
+    plane:
+      x: [-1, 5]
+      y: [-1, 4]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [1, 0]
+        t: 1 action
+      - at: [3, 2]
+        from: [1, 0]
+      stars:
+      - at: [3, 2]
+        t: Nia
+  options:
+  - t: One was a mix of the others
+    right: true
+    note: Yes. You can always trade it for the other two.
+  - t: Three arrows reach further
+    note: Two already reached everything.
+  - t: Nia’s taste has two answers
+    note: Her taste is one spot. The recipes multiplied.
+  then: 'An arrow you can mix from the others is a spare. No spares, and everything in reach? That’s a basis: one
+    recipe for every spot.'
+basis-and-dimension:
+- kind: ask
+  alt: Two recipe cards for the same star. After the fix, only action and romance are left.
+  caption: Why did the recipe keep changing?
+  views:
+  - t: Mistake
+    says: Two nights, two recipes, one taste.
+    code:
+    - 'Monday:  3 action, 2 romance'
+    - 'Tuesday: 1 action, 2 date night'
+  - t: Fix
+    says: Drop date night. One recipe is left.
+    code:
+    - 'Monday:  3 action, 2 romance'
+    - 'Tuesday: 3 action, 2 romance'
+  options:
+  - t: Both recipes land on [3, 2]
+    right: true
+    note: Yes. The app had no reason to prefer one.
+  - t: Nia changed her mind
+    note: Both recipes make the same taste, [3, 2].
+  - t: The app needed more data
+    note: More data can’t choose between two perfect answers.
+  then: A spare arrow means many recipes for one taste. Drop it, and there’s one.
+- kind: ask
+  alt: A few lines of Python with three features. Date night is built from the other two and gets deleted.
+  caption: After date night is gone, can the rest still lose one?
+  views:
+  - t: Ask
+    code:
+    - action, romance = [1, 0], [0, 1]
+    - date_night = [1, 1]
+    - '# 1*action + 1*romance == date_night'
+    lit: [1]
+  - t: Drop
+    code:
+    - action, romance = [1, 0], [0, 1]
+    - '# date_night is gone'
+    - '# action can’t make romance'
+    lit: [0]
+  options:
+  - t: 'No: action can’t make romance, nor the other way'
+    right: true
+    note: Yes. Both answer no, so both stay.
+  - t: 'Yes: drop the shorter one'
+    note: Length never decides it.
+  - t: 'Yes: one is always enough'
+    note: One arrow only covers a line.
+  then: Keep asking until every arrow answers no. What’s left is independent.
+dot-product:
+- kind: ask
+  alt: Maya’s arrow leans far right at [5, 1]. Slow Dance points straight up at [0, 4].
+  caption: Take a guess. What should Slow Dance score for her?
+  guess: slow-dance
+  views:
+  - t: map
+    plane:
+      x: [-1, 6]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 1]
+        t: Maya
+      - at: [0, 4]
+        t: Slow Dance
+  options:
+  - t: Below zero
+  - t: Zero
+  - t: A bit above zero
+- kind: board
+  alt: Maya’s arrow stays at [5, 1]. The film’s tip can be dragged. Two bars show what action and romance give,
+    and the angle is shown.
+  caption: Maya stays put. Drag the film.
+  x: [-6, 6]
+  y: [-6, 6]
+  names:
+  - action
+  - romance
+  arrows:
+  - at: [5, 1]
+    t: Maya
+  - at: [0, 4]
+    t: film
+  drag: 1
+  against: 0
+  shows:
+  - products
+  - angle
+  tasks:
+  - t: Drag the film until the total is exactly 0. Leaving it at [0, 0] doesn’t count.
+    goal:
+      dot: zero
+    done: 'A right angle: 90°. What one place gives, the other takes back.'
+  - t: Now push it below zero. What’s the angle doing?
+    goal:
+      dot: below
+    done: It’s past 90°. The arrows pull apart.
+  hints:
+  - Action counts 5 times. How much romance makes up for 1 step of action?
+  - Turn the film further away from Maya.
+- kind: ask
+  alt: Maya’s arrow at [5, 1] and Slow Dance at [0, 4], a little less than a right angle apart.
+  caption: Why isn’t it zero?
+  after:
+    guess: slow-dance
+    says:
+      A bit above zero: You guessed a bit above zero. It’s 4.
+      Zero: You guessed zero. It’s 4.
+      Below zero: You guessed below zero. It’s 4.
+  views:
+  - t: map
+    plane:
+      x: [-1, 6]
+      y: [-1, 5]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 1]
+        t: Maya
+      - at: [0, 4]
+        t: Slow Dance
+  options:
+  - t: The film is 4 long
+    note: An action fan who avoids romance would still score it low. Her taste matters too.
+  - t: Scores are never zero
+    note: You just found one that is.
+  - t: She likes romance a little
+    right: true
+    note: Yes. 1 × 4 still counts for something.
+  then: 'The dot product multiplies matching places, then adds. Above zero: they lean the same way. Zero: nothing
+    shared, or it cancels out. Below zero: they pull apart.'
+cosine-similarity:
+- kind: ask
+  alt: Night Chase is a short arrow at [5, 1], exactly on Maya’s. Mega Mix is a huge arrow at [20, 20], off to one
+    side.
+  caption: What was Mega Mix winning on?
+  views:
+  - t: Mistake
+    says: Night Chase scores 26. Mega Mix scores 120 and gets recommended.
+    plane:
+      x: [-2, 21]
+      y: [-2, 21]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [20, 20]
+        t: Mega Mix
+        tone: wrong
+      - at: [5, 1]
+        t: Night Chase
+  - t: Fix
+    says: Divide by both lengths. Now it’s 1.0 against 0.83.
+    plane:
+      x: [-2, 21]
+      y: [-2, 21]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [20, 20]
+        t: Mega Mix
+      - at: [5, 1]
+        t: Night Chase
+        tone: good
+  options:
+  - t: It fits her taste better
+    note: Night Chase is her taste, exactly.
+  - t: It’s just a longer arrow
+    right: true
+    note: Yes. Long arrows pile up points in any direction.
+  - t: It has less romance
+    note: It has far more of both. That’s the trick.
+  then: 'Dividing out length leaves only direction: 1 is the same way, 0 a right angle, −1 opposite. It’s called
+    cosine similarity.'
+- kind: board
+  alt: Maya’s arrow stays at [5, 1]. A film starts at [2, 2] and can be dragged. The total and the similarity are
+    shown.
+  caption: One number grows with length. The other doesn’t.
+  x: [-2, 9]
+  y: [-2, 9]
+  names:
+  - action
+  - romance
+  arrows:
+  - at: [5, 1]
+    t: Maya
+  - at: [2, 2]
+    t: film
+  drag: 1
+  against: 0
+  shows:
+  - products
+  - cosine
+  tasks:
+  - t: Slide the film along its own line, to [6, 6].
+    goal:
+      at: [6, 6]
+    done: 'The total tripled. The similarity didn’t move: 0.83.'
+  - t: Now find a film with a similarity of exactly 1.
+    goal:
+      at: [5, 1]
+    done: Right on top of Maya. Nothing beats her own direction.
+  hints:
+  - 'Stay on the diagonal: as far up as across.'
+  - Which direction does Maya herself point in?
+distance-or-angle:
+- kind: ask
+  alt: Two arrows on one diagonal line, Ana’s short at [1, 1] and Ben’s long at [5, 5].
+  caption: Take a guess. Do they have the same taste?
+  guess: same-taste
+  views:
+  - t: map
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 5]
+        t: Ben
+      - at: [1, 1]
+        t: Ana
+  options:
+  - t: 'Yes'
+  - t: 'No'
+- kind: board
+  alt: Ana’s arrow stays at [1, 1]. Ben’s tip can be dragged. A dashed ruler runs between the tips, and the angle
+    and the distance are shown.
+  caption: Ana stays put. Drag Ben.
+  x: [-2, 7]
+  y: [-2, 7]
+  names:
+  - action
+  - romance
+  arrows:
+  - at: [1, 1]
+    t: Ana
+  - at: [5, 5]
+    t: Ben
+  - at: [1, 3]
+    t: Cam
+    tone: quiet
+  drag: 1
+  against: 0
+  shows:
+  - angle
+  - distance
+  tasks:
+  - t: Slide Ben along his own line. Which number moves, and which one doesn’t?
+    goal:
+      along: [5, 5]
+    done: The distance moved. The angle stayed at 0°.
+  - t: Meet Cam, [1, 3]. Put Ben back at [5, 5]. Who’s closer to Ana?
+    goal:
+      at: [5, 5]
+    done: 'Ben: 0° and 5.7 away. Cam: 27° and 2.0 away. The two tools disagree.'
+  hints:
+  - Keep Ben’s two numbers equal.
+  - 5 across, 5 up.
+- kind: ask
+  alt: Ana at [1, 1], Cam close by at [1, 3], and Ben far out at [5, 5] on Ana’s own line.
+  caption: How can both be right?
+  after:
+    guess: same-taste
+    says:
+      'Yes': 'You guessed yes. The angle agrees: 0° apart. The ruler says 5.7.'
+      'No': 'You guessed no. The ruler agrees: 5.7 apart. The angle says 0°.'
+  views:
+  - t: map
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 5]
+        t: Ben
+      - at: [1, 3]
+        t: Cam
+      - at: [1, 1]
+        t: Ana
+  options:
+  - t: They answer different questions
+    right: true
+    note: Yes. One asks what they watch, the other also asks how much.
+  - t: One of them is rounded
+    note: Neither is off. They measure different things.
+  - t: Ben’s arrow is too long
+    note: Any length is fine. It just means more hours.
+  then: Angle compares the mix. Distance compares the mix and the amount. Decide which one the job needs before
+    you measure.
+- kind: ask
+  alt: Ana’s invitation first goes to Cam at [1, 3], the nearest tip. After the fix it goes to Ben at [5, 5], on
+    her line.
+  caption: Why was the ruler the wrong tool?
+  views:
+  - t: Mistake
+    says: By distance she got Cam, who wanted romance all night.
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 5]
+        t: Ben
+      - at: [1, 3]
+        t: Cam
+        tone: wrong
+      - at: [1, 1]
+        t: Ana
+  - t: Fix
+    says: By angle she gets Ben.
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 5]
+        t: Ben
+        tone: good
+      - at: [1, 3]
+        t: Cam
+      - at: [1, 1]
+        t: Ana
+  options:
+  - t: Sharing a film is about mix
+    right: true
+    note: Yes. Ben’s extra hours don’t matter for one evening.
+  - t: Ben was too far to measure
+    note: 'It measured Ben fine: 5.7.'
+  - t: Rulers only work for maps
+    note: They work on any list. The question was wrong.
+  then: The ruler counted hours. The job only cared what they like to watch.
+what-a-measure-misses:
+- kind: ask
+  alt: Two lines of Python, one for distance and one for cosine similarity.
+  caption: Which of these could either line notice?
+  views:
+  - t: Distance
+    code:
+    - distance = length(ana - ben)
+    - '# 5.7'
+    lit: [0]
+  - t: Angle
+    code:
+    - cosine = ana @ ben
+    - cosine /= length(ana) * length(ben)
+    - '# 1.0'
+    lit: [0, 1]
+  options:
+  - t: Ben doubles his hours
+    right: true
+    note: Yes. Hours are what the lists count, so the distance moves.
+  - t: Ben is 7 years old
+    note: Age isn’t in the list. Nothing here can see it.
+  - t: Ben only watches in French
+    note: Language isn’t in the list. Nothing here can see it.
+  then: A measure only sees what’s in the lists. Ask what the job needs, then what nobody wrote down.
