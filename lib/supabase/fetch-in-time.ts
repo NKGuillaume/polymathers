@@ -16,7 +16,27 @@ export function fetchWithin(longestWaitMs: number): typeof fetch {
   };
 }
 
-export const fetchInTime = fetchWithin(LONGEST_WAIT_MS);
+const FAULT = 500;
+const SERVICE_UNAVAILABLE = 503;
+const WORTH_ANOTHER_TRY = [SERVICE_UNAVAILABLE, 520];
+const QUICK_FAULT_MS = 2_000;
+const RETRY_HEADER = "x-retry-count";
+
+const withStatus = (reply: Response, status: number) => new Response(reply.body, { status });
+
+export function fetchRetriedOnce(longestWaitMs = LONGEST_WAIT_MS, quickFaultMs = QUICK_FAULT_MS): typeof fetch {
+  const fetchOnce = fetchWithin(longestWaitMs);
+  return async (input, init) => {
+    const startedAt = Date.now();
+    const reply = await fetchOnce(input, init);
+    if (!WORTH_ANOTHER_TRY.includes(reply.status)) return reply;
+    const isRetry = new Headers(init?.headers).has(RETRY_HEADER);
+    const isSlow = Date.now() - startedAt > quickFaultMs;
+    return withStatus(reply, isRetry || isSlow ? FAULT : reply.status);
+  };
+}
+
+export const fetchInTime = fetchRetriedOnce();
 
 export async function settleWithin<T>(work: Promise<T>, longestWaitMs: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -26,34 +46,30 @@ export async function settleWithin<T>(work: Promise<T>, longestWaitMs: number): 
   return Promise.race([work, tooLate]).finally(() => clearTimeout(timer));
 }
 
-const REQUEST_TIMEOUT = 408;
-const TOO_MANY_REQUESTS = 429;
-const FIRST_SERVER_ERROR = 500;
-const SERVICE_UNAVAILABLE = 503;
 const RENEW_SESSION = "/auth/v1/token?grant_type=refresh_token";
 const CHECK_SESSION = "/auth/v1/user";
+const REFUSALS = [400, 401, 403];
 
-const isClearAnswer = (reply: Response) =>
-  reply.ok ||
-  (reply.status < FIRST_SERVER_ERROR &&
-    reply.status !== REQUEST_TIMEOUT &&
-    reply.status !== TOO_MANY_REQUESTS &&
-    (reply.headers.get("content-type") ?? "").includes("json"));
+async function isRefusal(reply: Response): Promise<boolean> {
+  if (!REFUSALS.includes(reply.status)) return false;
+  const reason = await reply.clone().json().catch(() => null);
+  return [reason?.error_code, reason?.code].some((code) => typeof code === "string");
+}
 
 export function fetchForLearner(longestCheckMs = LONGEST_SIGN_IN_CHECK_MS): typeof fetch {
   let failingSince: number | undefined;
   return async (input, init) => {
     const address = input instanceof Request ? input.url : String(input);
-    const isRenewal = address.includes(RENEW_SESSION);
-    if (!isRenewal && !(address.endsWith(CHECK_SESSION) && (init?.method ?? "GET") === "GET")) return fetchInTime(input, init);
+    const isCheck = address.includes(RENEW_SESSION) || (address.endsWith(CHECK_SESSION) && (init?.method ?? "GET") === "GET");
+    if (!isCheck) return fetchInTime(input, init);
 
     const startedAt = failingSince ?? Date.now();
     failingSince = startedAt;
     const timeLeftMs = startedAt + longestCheckMs - Date.now();
     if (timeLeftMs <= 0) throw tooLateError(longestCheckMs);
     const reply = await fetchWithin(timeLeftMs)(input, init);
-    if (isClearAnswer(reply)) failingSince = undefined;
-    else if (isRenewal) return new Response(reply.body, { status: SERVICE_UNAVAILABLE });
+    if (!reply.ok && !(await isRefusal(reply))) return withStatus(reply, SERVICE_UNAVAILABLE);
+    failingSince = undefined;
     return reply;
   };
 }

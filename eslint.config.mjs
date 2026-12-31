@@ -8,15 +8,18 @@ const IGNORED_ERROR = "Take `error` too and handle it. When the database can't b
 const nameOf = (property) => (property.type === "Property" && !property.computed ? property.key.name : undefined);
 const readsOf = (variable) => variable.references.filter((reference) => !reference.init).map(({ identifier: { parent }, identifier }) =>
   parent.type === "MemberExpression" && parent.object === identifier && !parent.computed ? parent.property.name : "whole result");
+const SPEAKS_FOR_ITSELF = /\.(json|throwOnError|safeParseAsync)\(|^await import\(/;
+const isPlainRead = (context, declaration) => declaration?.init?.type === "AwaitExpression" && !SPEAKS_FOR_ITSELF.test(context.sourceCode.getText(declaration.init));
 const checkReadError = {
   create: (context) => ({
     ObjectPattern: (node) => {
+      if (node.parent.type === "Property" || node.properties.some((property) => property.type === "RestElement")) return;
       const names = node.properties.map(nameOf);
       const declaration = context.sourceCode.getAncestors(node).findLast((parent) => parent.type === "VariableDeclarator");
-      if (declaration?.init?.type === "AwaitExpression" && names.includes("data") && !names.includes("error")) context.report({ node, message: IGNORED_ERROR });
+      if (isPlainRead(context, declaration) && names.includes("data") && !names.includes("error")) context.report({ node, message: IGNORED_ERROR });
     },
     VariableDeclarator: (node) => {
-      if (node.init?.type !== "AwaitExpression") return;
+      if (!isPlainRead(context, node)) return;
       for (const variable of context.sourceCode.getDeclaredVariables(node)) {
         const reads = readsOf(variable);
         if (reads.includes("data") && !reads.includes("error") && !reads.includes("whole result")) context.report({ node: variable.identifiers[0], message: IGNORED_ERROR });

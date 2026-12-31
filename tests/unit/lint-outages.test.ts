@@ -20,6 +20,13 @@ it("lint stops a result whose data is used while its error is never looked at", 
   expect(await problems(`const profile = await db.from("profiles").select("timezone"); for (const read of [profile]) if (read.error) throw read.error; return profile.data;`)).toBe(0);
 });
 
+it("lint leaves alone results that have no error to look at, or that throw by themselves", async () => {
+  expect(await problems(`const { data } = await supabase.json(); return data;`)).toBe(0);
+  expect(await problems(`const { data } = await db.from("lessons").select("id").throwOnError(); return data;`)).toBe(0);
+  expect(await problems(`const { data, ...rest } = await db.from("lessons").select("id"); return rest.error ?? data;`)).toBe(0);
+  expect(await problems(`const { data: { data }, error } = await db.from("lessons").select("id"); return error ?? data;`)).toBe(0);
+});
+
 it("lint stops a sign-in check that takes an outage for signed out", async () => {
   expect(await problems(`const { data, error } = await supabase.auth.getUser(); return error ?? data;`)).toBe(1);
 });
