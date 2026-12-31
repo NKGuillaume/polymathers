@@ -6,3 +6,7 @@
   name: Grid machine
   definition: Two landing spots that say where every point goes.
   prereqs: [arrow]
+- slug: lines-that-cross
+  name: Lines that cross
+  definition: Two equations drawn as lines, and the spot that fits both.
+  prereqs: [arrow]

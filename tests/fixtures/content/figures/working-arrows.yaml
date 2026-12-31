@@ -69,3 +69,39 @@ grid-machine:
       - { t: "Tap Leo's number for Crash.", goal: { cell: [1, 0], isFlipped: false }, done: Row 1 and column 0. }
       - { t: "Flip the table, then tap the same number.", goal: { cell: [1, 0], isFlipped: true }, done: "Same number, other way round." }
     hints: [Leo is row 1., Press the button.]
+lines-that-cross:
+  - kind: clues
+    alt: "A grid with a line on it and a spot to drag. A second line joins it later."
+    caption: Move the spot onto the line.
+    x: [-1, 5]
+    y: [-1, 6]
+    names: [action, romance]
+    clues: [{ t: 1st film, x: 2, y: 1, is: 5 }, { t: 2nd film, x: 1, y: 1, is: 3, from: 1 }]
+    spot: { at: [4, 4], t: taste }
+    shows: [checks]
+    tasks:
+      - { t: "Find two spots on the line.", goal: { found: 2 }, done: A line holds many. }
+      - { t: "Now find the one that fits both.", goal: { fits: true }, done: Only the crossing fits. }
+    hints: [Try 0 across., Go where the lines cross.]
+  - kind: clues
+    alt: "Two lines side by side. A dial moves the second one."
+    caption: Turn the rating.
+    x: [-1, 6]
+    y: [-1, 6]
+    clues: [{ t: 1st film, x: 2, y: 1, is: 5 }, { t: 2nd film, x: 4, y: 2, is: 9 }]
+    dials: [{ clue: 1, part: is, t: Its rating, limits: [6, 12] }]
+    shows: [answers]
+    tasks:
+      - { t: "Make the two lines one.", goal: { answers: many }, done: The second says nothing new. }
+    hints: [Twice the film.]
+  - kind: clues
+    alt: "Two lines that cross, with their equations as a table and a button for a row step."
+    caption: Take one row from the other.
+    x: [-1, 5]
+    y: [-1, 5]
+    clues: [{ t: 1st, x: 1, y: 1, is: 3 }, { t: 2nd, x: 2, y: 1, is: 5 }]
+    moves: [{ key: less, t: 2nd − 1st, clue: 1, add: { clue: 0, times: -1 } }]
+    shows: [table, rank]
+    tasks:
+      - { t: "Get rid of up in the second row.", goal: { line: { clue: 1, y: 0 } }, done: The crossing stayed. }
+    hints: [Press once.]
