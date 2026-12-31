@@ -165,6 +165,8 @@ describe("cleanAnswer", () => {
     expect(cleanAnswer("x".repeat(4000))).toBe("x".repeat(4000));
     expect(cleanAnswer(` ${"x".repeat(4000)} `)).toBe("x".repeat(4000));
     expect(cleanAnswer("x".repeat(4001))).toEqual({ reason: "too_long" });
+    expect(cleanAnswer("a\0b \ud83d c \u{1f600}")).toBe("ab  c \u{1f600}");
+    expect(cleanAnswer("\0\udc00")).toEqual({ reason: "empty" });
     expect(cleanAnswer(42 as unknown as string)).toEqual({ reason: "empty" });
   });
 });

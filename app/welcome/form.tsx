@@ -5,12 +5,13 @@ import { SignOutButton } from "@/components/nav/SignOutButton";
 import { Turnstile } from "@/components/Turnstile";
 import { useHumanSubmit } from "@/components/useHumanSubmit";
 import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
+import { browserTimeZone } from "@/lib/time";
 
 export function WelcomeForm({ needUsername }: { needUsername: boolean }) {
   const { token, setToken, busy, error, taken, human, submit } = useHumanSubmit();
   const onSubmit = submit(
     "/api/profile",
-    (f) => ({ username: needUsername ? f.get("username") : undefined, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+    (f) => ({ username: needUsername ? f.get("username") : undefined, timezone: browserTimeZone() }),
     "Something went wrong. Try again.",
   );
 
