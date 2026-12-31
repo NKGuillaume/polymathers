@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { markSection } from "@/app/(app)/lesson/[slug]/actions";
 import { answerTask, startRecall } from "@/app/(app)/assess-actions";
@@ -12,8 +14,12 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
 import type { AnswerRecord } from "@/lib/assess/answer-record";
 import { PASS } from "@/lib/assess/engine";
+import { signInPath } from "@/lib/auth/sign-in-path";
 import { answered, begin, type Flow } from "@/lib/lesson-flow";
-import { ideaProgress } from "@/lib/lesson-progress";
+import { furthestSection, ideaProgress } from "@/lib/lesson-progress";
+import { tryTwice } from "@/lib/retry";
+
+const SAVE_RETRY_DELAY_MS = 1500;
 
 export type Screen =
   | { kind: "card"; section: string; title: string; body?: React.ReactNode; figure?: React.ReactNode; opensIdea: boolean; setLarge: boolean }
@@ -34,6 +40,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
   const stop = stops[at];
   const screen = stop && screens[stop.screen];
   const section = screen?.section;
+  const sections = useMemo(() => [...new Set(screens.map((s) => s.section))], [screens]);
 
   useEffect(() => {
     if (first.current) first.current = false;
@@ -42,9 +49,30 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
       body.current?.focus({ preventScroll: true });
     }
   }, [at]);
+  const page = usePathname();
+  const [unsaved, setUnsaved] = useState<{ isSignedOut: boolean } | null>(null);
+  const furthest = useRef<string | null>(null);
+  const newestSave = useRef(0);
+  const savePlace = useCallback(() => {
+    const reached = furthest.current;
+    if (reached === null) return;
+    const thisSave = ++newestSave.current;
+    const report = (isSaved: boolean, isSignedOut = false) => {
+      if (thisSave === newestSave.current) setUnsaved(isSaved ? null : { isSignedOut });
+    };
+    tryTwice(() => markSection(slug, reached), SAVE_RETRY_DELAY_MS).then(
+      (result) => report(result === "saved", result === "signed_out"),
+      (e) => {
+        console.error("progress not saved:", e);
+        report(false);
+      },
+    );
+  }, [slug]);
   useEffect(() => {
-    if (section) markSection(slug, section).catch((e) => console.error("progress not saved:", e));
-  }, [slug, section]);
+    if (!section) return;
+    furthest.current = furthestSection(sections, section, furthest.current);
+    savePlace();
+  }, [savePlace, section, sections]);
 
   const move = (by: 1 | -1) =>
     setPlace((p) => {
@@ -77,7 +105,6 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
   };
 
   const doneInEarlierVisit = new Set(stops.slice(0, stopReachedEarlier).map((s) => screens[s.screen].section));
-  const sections = [...new Set(screens.map((s) => s.section))];
   const here = section ? sections.indexOf(section) : -1;
 
   return (
@@ -88,7 +115,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
             <h1 className="truncate text-title">{title}</h1>
             <p className="shrink-0 text-small text-text-2 tabular-nums">{screen ? `Idea ${here + 1} of ${sections.length}` : "Recap"}</p>
           </div>
-          <Link href={backHref} aria-label="Leave the lesson. Your place is saved." className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
+          <Link href={backHref} aria-label={unsaved ? "Leave the lesson. Your place isn't saved." : "Leave the lesson. Your place is saved."} className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
             <XIcon size={20} aria-hidden="true" />
           </Link>
         </div>
@@ -99,6 +126,21 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
             </span>
           ))}
         </div>
+        {unsaved && (
+          <div role="alert" className="mt-2 flex items-center gap-2 text-small">
+            <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
+            <p className="min-w-0 flex-1">{unsaved.isSignedOut ? "You're signed out, so your place wasn't saved." : "Your place in this lesson wasn't saved."}</p>
+            {unsaved.isSignedOut ? (
+              <Link href={signInPath(page)} className="inline-flex min-h-11 shrink-0 items-center rounded-ui px-2 font-semibold underline">
+                Sign in
+              </Link>
+            ) : (
+              <button type="button" onClick={savePlace} className="min-h-11 shrink-0 rounded-ui px-2 font-semibold underline">
+                Save again
+              </button>
+            )}
+          </div>
+        )}
       </header>
 
       <div ref={body} tabIndex={-1} data-screen={movedBy} className="flex flex-1 flex-col outline-none">
