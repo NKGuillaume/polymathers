@@ -1,0 +1,21 @@
+name: play units 5 and 6
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+      - run: npx supabase start
+      - run: npx playwright test -c playwright.units.config.ts --trace off --reporter=list
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: played, path: test-results/pictures, if-no-files-found: ignore, retention-days: 7 }
