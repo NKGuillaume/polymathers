@@ -146,12 +146,18 @@
   --ease-out: var(--ease);
   --animate-cell: cell 280ms var(--ease) both;
   --animate-verdict: verdict 200ms var(--ease);
+  --animate-loading: loading var(--duration) var(--duration) var(--ease) backwards;
   --animate-ink: ink 700ms 250ms var(--ease) backwards;
 
   @keyframes cell {
     from {
       opacity: 0;
       transform: scale(0.3);
+    }
+  }
+  @keyframes loading {
+    from {
+      opacity: 0;
     }
   }
   @keyframes verdict {
