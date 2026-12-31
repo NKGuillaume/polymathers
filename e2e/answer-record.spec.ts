@@ -218,6 +218,7 @@ test("a typed answer that gets a free try is timed up to the try that is saved",
     await signIn(page, "hal");
     await page.goto("/practice");
     const cards = page.getByRole("feed").getByRole("article");
+    await expect(cards.locator("input[data-gap]").first()).toBeVisible();
     const card = cards.nth(await cards.evaluateAll((all) => all.findIndex((c) => c.querySelector("input[data-gap]"))));
     await card.scrollIntoViewIfNeeded();
     for (const gap of await card.getByRole("textbox").all()) await gap.fill("x");
