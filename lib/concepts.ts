@@ -5,11 +5,10 @@ import { buildGraph, type Graph, type GraphInput } from "@/lib/concept-graph";
 import { allRows } from "@/lib/supabase/all";
 
 export type PathwayInfo = { slug: string; name: string; subject: string; source: string | null };
-export type ConceptInfo = { definition: string | null; lessons: { slug: string; title: string; pathway: string }[] };
-export type ConceptData = { graph: Graph; pathways: PathwayInfo[]; info: Record<string, ConceptInfo>; prereqs: Record<string, string[]> };
+export type ConceptData = { graph: Graph; pathways: PathwayInfo[]; prereqs: Record<string, string[]> };
 
-type ConceptRow = { id: string; slug: string; name: string; definition: string | null; subjects: { slug: string } };
-type TaughtRow = { concept_id: string; lessons: { slug: string; title: string; position: number; pathways: { slug: string } } };
+type ConceptRow = { id: string; slug: string; name: string; subjects: { slug: string } };
+type TaughtRow = { concept_id: string; lessons: { slug: string; position: number; pathways: { slug: string } } };
 type PathwayRow = { slug: string; title: string; subjects: { slug: string; name: string }; sources: { title: string } | null };
 
 let last: { key: string; graph: Graph } | null = null;
@@ -23,9 +22,9 @@ function graphOf(input: GraphInput): Graph {
 export async function conceptData(db: SupabaseClient): Promise<ConceptData> {
   const learn = db.schema("learn");
   const [concepts, taught, rows, prereqs, related] = await Promise.all([
-    allRows<ConceptRow>("concept lookup", (from, to) => learn.from("concepts").select("id, slug, name, definition, subjects!inner(slug)").order("id").range(from, to).overrideTypes<ConceptRow[], { merge: false }>()),
+    allRows<ConceptRow>("concept lookup", (from, to) => learn.from("concepts").select("id, slug, name, subjects!inner(slug)").order("id").range(from, to).overrideTypes<ConceptRow[], { merge: false }>()),
     allRows<TaughtRow>("lesson lookup", (from, to) =>
-      learn.from("lesson_concepts").select("concept_id, lessons!inner(slug, title, position, pathways!inner(slug))").eq("lessons.status", "published").order("lesson_id").order("concept_id").range(from, to).overrideTypes<TaughtRow[], { merge: false }>()),
+      learn.from("lesson_concepts").select("concept_id, lessons!inner(slug, position, pathways!inner(slug))").eq("lessons.status", "published").order("lesson_id").order("concept_id").range(from, to).overrideTypes<TaughtRow[], { merge: false }>()),
     allRows<PathwayRow>("pathway lookup", (from, to) => learn.from("pathways").select("slug, title, subjects!inner(slug, name), sources(title)").order("slug").range(from, to).overrideTypes<PathwayRow[], { merge: false }>()),
     prereqMap(db),
     allRows<{ concept_id: string; related_id: string }>("related concept lookup", (from, to) => learn.from("concept_links").select("concept_id, related_id").order("concept_id").order("related_id").range(from, to)),
@@ -44,7 +43,6 @@ export async function conceptData(db: SupabaseClient): Promise<ConceptData> {
       related: related.map((r): [string, string] => [r.concept_id, r.related_id]),
     }),
     pathways,
-    info: Object.fromEntries(live.map((c) => [c.id, { definition: c.definition, lessons: lessons.get(c.id)!.map((t) => ({ slug: t.lessons.slug, title: t.lessons.title, pathway: t.lessons.pathways.slug })) }])),
     prereqs,
   };
 }
