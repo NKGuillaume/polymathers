@@ -24,6 +24,8 @@ it("lends the easiest first, the same ones on every visit, and the ones seen bef
 it("keeps no question back when the checkpoint has an easy one that cannot be lent", () => {
   const typed = question("typed", { format: "blanks", options: { typed: true } });
   expect(slugs([typed, question("a1", { stage: "apply" }), question("a2", { stage: "apply" })])).toEqual(["a1", "a2"]);
+  const typedApply = { ...typed, stage: "apply" as const };
+  expect(slugs([typedApply, question("a1", { stage: "apply" }), question("r1")])).toEqual(["a1"]);
 });
 it("lends a kept question rather than nothing: a different question matters more than a fresh checkpoint", () => {
   expect(slugs([question("a1", { stage: "apply" }), question("r1", { difficulty: 2 }), question("task2", { kind: "check" })])).toEqual(["a1"]);

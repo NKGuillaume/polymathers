@@ -21,7 +21,9 @@ export function sparesFor<T extends LessonQuestion>(task: T, questions: T[], las
     return easiestFirst.filter((q) => q.stage === stage).slice(0, Math.max(0, inCheckpoint - KEPT_FOR_CHECKPOINT));
   });
   const kept = easiestFirst.filter((q) => !lent.includes(q));
-  const neverLent = checkpoint.length > easiestFirst.length ? undefined : (kept.find((q) => q.stage === "recall") ?? kept[0]);
+  const cannotBeLent = checkpoint.filter((q) => !isLendable(q));
+  const keptRecall = cannotBeLent.some((q) => q.stage === "recall") ? undefined : kept.find((q) => q.stage === "recall");
+  const neverLent = keptRecall ?? (cannotBeLent.length ? undefined : kept[0]);
   const lastResort = kept.filter((q) => q !== neverLent);
   const spares = [cases, lent, lastResort].flatMap((group) => group.toSorted((a, b) => seenAt(a) - seenAt(b)));
   return spares.length ? spares : easiestFirst.slice(0, 1);
