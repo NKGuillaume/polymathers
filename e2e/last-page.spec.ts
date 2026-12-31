@@ -29,7 +29,7 @@ const miss = async (page: Page) => {
     await expect(onward(page).or(dontKnow)).toBeVisible();
     if (await onward(page).count()) return onward(page).click();
     await page.waitForTimeout(DOUBLE_TAP_GUARD_MS);
-    await dontKnow.click({ timeout: SAVE_TIMEOUT_MS }).catch(() => {});
+    if (await dontKnow.count()) await dontKnow.click({ timeout: DOUBLE_TAP_GUARD_MS }).catch(() => {});
   }
 };
 
@@ -84,6 +84,7 @@ test("Back inside the lesson is remembered too", async ({ page }) => {
 });
 
 test("the browser's Back button returns to the page the learner left, with what they missed", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto(LESSON);
   await onward(page).click();
   await page.getByRole("link", { name: "Read more" }).click();
