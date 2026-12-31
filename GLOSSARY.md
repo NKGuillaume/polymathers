@@ -73,11 +73,11 @@ An adaptive session on ideas whose memory is fading, across every subject.
 _Avoid_: Revision, flashcards
 
 **Endless practice**:
-A feed of rule-graded exercises from lessons the learner has started, with recall exercises only from lessons they have finished. Ideas they missed and reviews that are due come up more often. An answer to a due review counts as that review; other answers never change mastery or reviews.
+A feed of rule-graded exercises from lessons the learner has started, with recall exercises only from lessons they have finished. Ideas they missed and reviews that are due come up more often. A first try at a due review counts as that review; other answers never change mastery or reviews.
 _Avoid_: Quiz, drill, review
 
 **Case**:
-A second version of a lesson's task, on the same idea with new facts (`case_of`). It comes only after a miss, and its answer counts like the task's.
+A second version of a lesson's task, on the same idea with new facts (`case_of`). It comes only after a miss, so its answer is saved but is never a first try.
 _Avoid_: Variant, duplicate
 
 **Spare question**:
@@ -98,8 +98,12 @@ _Avoid_: Profile, knowledge graph
 The map of concepts and the links between them, coloured by what the learner knows. The links are content; the colours come from the PKS.
 _Avoid_: Knowledge graph, skill tree
 
+**First try**:
+The first answer to a question in twelve hours, given before the app has said anything about it. Only first tries change mastery, reviews and where a checkpoint starts. A repeat, a case, a spare question and a typed answer that was right only after a reply are saved, but they are not first tries.
+_Avoid_: Attempt, round
+
 **Mastery level**:
-How well a learner understands one concept: New, Learning, Solid or Mastered.
+How well a learner understands one concept: New, Learning, Solid or Mastered. Only first tries change it.
 _Avoid_: Score, percent, proficiency, subject mastery
 
 **Completion**:

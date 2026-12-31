@@ -9,6 +9,7 @@ import { questionView, runnerQuestion } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
 import { checkedRecord, UUID, type AnswerRecord } from "@/lib/assess/answer-record";
+import { PASS } from "@/lib/assess/engine";
 import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
 import { currentUser } from "@/lib/auth/current-user";
 import { readParts, type SteppedData } from "@/lib/content/step-parts";
@@ -236,7 +237,8 @@ export async function answerPractice(exerciseSlug: string, raw: string, tries = 
     const helped = tries > 0 || opened;
     const record = checkedRecord(sent);
     await savePractice(user.id, q.id, graded.score, helped, record);
-    if (q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped, record);
+    const isFirstTry = tries === 0 || graded.score < PASS;
+    if (isFirstTry && q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped, record);
   } catch (e) {
     console.error("answerPractice: answer not saved:", e);
   }

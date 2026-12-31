@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Card } from "ts-fsrs";
-import type { Rubric, Stage } from "@/lib/content/schema";
+import { taskOfCase, type Rubric, type Stage } from "@/lib/content/schema";
 import { scoreFromCriteria } from "@/lib/ai/grader";
 import { evidence as stageEvidence, PASS } from "@/lib/assess/engine";
 import { gradeByRule, type AnswerKey } from "@/lib/assess/rule";
@@ -28,14 +28,24 @@ export function cleanAnswer(answer: string): string | { reason: "empty" | "too_l
   return a.length > ANSWER_MAX ? { reason: "too_long" } : a;
 }
 
+type Tried = Pick<AttemptRow, "round" | "helped" | "assessments"> & { exercises: { slug: string } };
+
+export function isLaterTry({ round, helped, assessments, exercises }: Tried, score: number): boolean {
+  const cameAfterAMiss = taskOfCase(exercises.slug) !== null;
+  const isRightOnlyAfterReplies = helped && assessments !== null && score >= PASS;
+  return (round ?? 1) > 1 || cameAfterAMiss || isRightOnlyAfterReplies;
+}
+
 type AttemptRow = {
   user_id: string;
   status: string;
   answer: string;
   score: number | string | null;
   grade: GradeView | null;
+  round: number | null;
+  helped: boolean;
   assessments: { test_out: boolean } | null;
-  exercises: { format: string; stage: Stage | null; answer_key: AnswerKey | null; prompt: string; rubric: Rubric; reference_answer: string; concept_id: string | null; lessons: { slug: string; pathways: { sources: { ai_allowed: boolean } | null } | null } };
+  exercises: { slug: string; format: string; stage: Stage | null; answer_key: AnswerKey | null; prompt: string; rubric: Rubric; reference_answer: string; concept_id: string | null; lessons: { slug: string; pathways: { sources: { ai_allowed: boolean } | null } | null } };
 };
 
 export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<SubmitResult> {
@@ -44,7 +54,7 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
   const read = () =>
     learn
       .from("attempts")
-      .select("user_id, status, answer, score, grade, assessments(test_out), exercises(format, stage, answer_key, prompt, rubric, reference_answer, concept_id, lessons(slug, pathways(sources(ai_allowed))))")
+      .select("user_id, status, answer, score, grade, round, helped, assessments(test_out), exercises(slug, format, stage, answer_key, prompt, rubric, reference_answer, concept_id, lessons(slug, pathways(sources(ai_allowed))))")
       .eq("id", attemptId)
       .maybeSingle<AttemptRow>();
   const { data: row, error } = await read();
@@ -85,7 +95,17 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
     };
     score = scoreFromCriteria(ex.rubric, grade.criteria);
   }
+  const savedMeanwhile = async () => {
+    const { data: again, error } = await read();
+    if (error || !again) throw new Error("re-read after already_graded failed");
+    return stored(again);
+  };
   try {
+    if (isLaterTry(row, score)) {
+      const { data: saved, error: uerr } = await learn.from("attempts").update({ status: "graded", score, grade, model, graded_at: now().toISOString() }).eq("id", attemptId).eq("status", "pending").select("id");
+      if (uerr) throw new Error(`later try not graded: ${uerr.message}`);
+      return saved.length ? { status: "graded", score, grade } : await savedMeanwhile();
+    }
     const rating = ratingForScore(score);
     const shown = ex.stage ? stageEvidence(score, ex.stage) : score;
     for (let i = 0; i < 2; i++) {
@@ -120,11 +140,7 @@ export async function gradeAttempt(attemptId: string, deps: GradeDeps): Promise<
       });
       if (rerr) throw new Error(`record_result failed: ${rerr.message}`);
       if (res === "ok") return { status: "graded", score, grade };
-      if (res === "already_graded") {
-        const { data: again, error: aerr } = await read();
-        if (aerr || !again) throw new Error("re-read after already_graded failed");
-        return stored(again);
-      }
+      if (res === "already_graded") return await savedMeanwhile();
       if (res !== "stale") throw new Error(`record_result returned ${String(res)}`);
     }
     throw new Error("record_result stale twice");

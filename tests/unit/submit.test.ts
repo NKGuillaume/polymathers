@@ -6,7 +6,7 @@ vi.mock("@/lib/lesson", () => ({ visibleLesson }));
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { FakeProvider } from "@/lib/ai/fake";
 import { scoreFromCriteria } from "@/lib/ai/grader";
-import { cleanAnswer, gradeAttempt } from "@/lib/grading/submit";
+import { cleanAnswer, gradeAttempt, isLaterTry } from "@/lib/grading/submit";
 
 const U = "00000000-0000-0000-0000-000000000001";
 const A = "00000000-0000-0000-0000-0000000000a1";
@@ -16,8 +16,8 @@ const rubric = [
 ];
 const REF = "An ordered list of numbers, the secret key.";
 const attemptRow = (over: Record<string, unknown> = {}) => ({
-  id: A, user_id: U, status: "pending", answer: "a list in order", score: null, grade: null,
-  exercises: { prompt: "What is a sequence?", rubric, reference_answer: REF, concept_id: "c-1", lessons: { slug: "sums", pathways: { sources: { ai_allowed: true } } } },
+  id: A, user_id: U, status: "pending", answer: "a list in order", score: null, grade: null, round: 1, helped: false, assessments: null,
+  exercises: { slug: "sums--e1", prompt: "What is a sequence?", rubric, reference_answer: REF, concept_id: "c-1", lessons: { slug: "sums", pathways: { sources: { ai_allowed: true } } } },
   ...over,
 });
 
@@ -47,6 +47,22 @@ beforeEach(() => {
   takeAiCall.mockReset().mockResolvedValue("ok");
   recordSpend.mockReset().mockResolvedValue(undefined);
   visibleLesson.mockReset().mockResolvedValue({ lesson: { id: "l" }, pathway: { id: "p" } });
+});
+
+describe("isLaterTry", () => {
+  const tried = (over: Record<string, unknown> = {}, slug = "sums--c1") => ({ round: 1, helped: false, assessments: null, exercises: { slug }, ...over });
+  const checkpoint = { assessments: { test_out: false } };
+  it.each([
+    ["the first answer", tried(), 1, false],
+    ["an answer from before tries were numbered", tried({ round: null }), 1, false],
+    ["the same question again", tried({ round: 2 }), 1, true],
+    ["a second miss on the same question", tried({ round: 2 }), 0, true],
+    ["a right case, which comes after a miss", tried({ helped: true }, "sums--c1--other"), 1, true],
+    ["a missed case", tried({ helped: true }, "sums--c1--other"), 0, true],
+    ["a typed checkpoint answer, right after a reply", tried({ ...checkpoint, helped: true }), 1, true],
+    ["a typed checkpoint answer, still wrong after the replies", tried({ ...checkpoint, helped: true }), 0.5, false],
+    ["a due review in practice, after opening the lesson", tried({ helped: true }), 1, false],
+  ])("%s", (_, row, score, later) => expect(isLaterTry(row, score)).toBe(later));
 });
 
 describe("gradeAttempt", () => {
