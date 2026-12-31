@@ -22,7 +22,9 @@ export const NOT_SENT = "Not sent. Check your connection and try again. Your ans
 
 export function Problem({ id, reason, page }: { id: string; reason: string; page: string }) {
   const message = useRef<HTMLParagraphElement>(null);
-  useEffect(() => message.current?.scrollIntoView({ block: "nearest" }), [reason]);
+  useEffect(() => {
+    message.current?.scrollIntoView({ block: "nearest" });
+  }, [reason]);
   return (
     <p ref={message} id={id} role="alert" className="mt-3 flex scroll-mb-[92px] items-start gap-2 text-small">
       <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
