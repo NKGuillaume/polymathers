@@ -37,3 +37,12 @@ it("an unfinished lesson still asks what was missed before the idea it had reach
   expect(show(begin(lesson, "b", ["b1", "removed"]))).toBe("read:4 task:b1");
   expect(show(begin(lesson, undefined, ["a1"]))).toBe(show(begin(lesson)));
 });
+it("an unfinished idea goes on after its last answered task, and the rest of the lesson stays", () => {
+  expect(show(begin(lesson, "a", [], ["a1"]))).toBe("read:2 task:a3 read:4 task:b1");
+  expect(show(begin(lesson, "b", [], ["a1", "a3", "b1"]))).toBe("");
+});
+it("a second visit starts with the question seen longest ago", () => {
+  const one = flowScreens("t", "a", ["other"]);
+  expect(show(begin(one, "a", ["a0"], ["a0", "other"]))).toBe("again:a0");
+  expect(show(begin(one, "a", ["a0"], ["other", "a0"]))).toBe("again:other");
+});

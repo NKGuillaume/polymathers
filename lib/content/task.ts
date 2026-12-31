@@ -1,7 +1,7 @@
 import type { Exercise } from "./schema";
 
 export const TASK_FORMATS = ["blanks", "fix", "order", "sort"] as const;
-export const RULE_GRADED_FORMATS = ["choice", "numeric", ...TASK_FORMATS] as const;
+export const RULE_GRADED_FORMATS = ["choice", "numeric", "steps", ...TASK_FORMATS] as const;
 export type TaskFormat = (typeof TASK_FORMATS)[number];
 export const isTask = (format: string): format is TaskFormat => (TASK_FORMATS as readonly string[]).includes(format);
 
@@ -25,7 +25,7 @@ export function smallNumber(s: string): number | null {
 export const BLANK = /\{\{(.*?)\}\}/g;
 export const blanksIn = (text: string) => [...text.matchAll(BLANK)].map((m) => m[1]);
 
-function shuffle(xs: string[], seed: string): string[] {
+export function shuffle(xs: string[], seed: string): string[] {
   const rank = (s: string) => {
     let h = 2166136261;
     for (const c of seed + "\u0000" + s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);

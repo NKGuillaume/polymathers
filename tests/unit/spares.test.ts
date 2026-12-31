@@ -25,6 +25,18 @@ it("lends a kept question rather than nothing: a different question matters more
   expect(slugs([question("a1", { stage: "apply" }), question("r1", { difficulty: 2 }), question("task2", { kind: "check" })])).toEqual(["a1"]);
 });
 
+it("brings the task's own cases, least recently seen first, before any checkpoint question", () => {
+  const bank = [question("r1"), question("r2"), question("lesson--task--one", { kind: "check" }), question("lesson--task--two", { kind: "check" }), question("lesson--task2--one", { kind: "check" })];
+  const own = (lastSeen = {}) => sparesFor({ ...task, slug: "lesson--task" }, bank, lastSeen).map((q) => q.slug);
+  expect(own()).toEqual(["lesson--task--one", "lesson--task--two"]);
+  expect(own({ "lesson--task--one": 5 })).toEqual(["lesson--task--two", "lesson--task--one"]);
+});
+it("a right answer to a case settles its own task, not another one on the idea", () => {
+  const two = [{ slug: "l--t1", concept: "sums" }, { slug: "l--t2", concept: "sums" }];
+  const wrong = two.map((t) => ({ ...t, score: 0 }));
+  expect(owedTasks(two, [...wrong, { slug: "l--t2--two", concept: "sums", score: 1 }])).toEqual(["l--t1"]);
+});
+
 const tasks = [{ slug: "t1", concept: "sums" }, { slug: "t2", concept: "sums" }, { slug: "t3", concept: "lists" }];
 const answers = (list: string) => list.split(" ").filter(Boolean).map((a) => {
   const [slug, mark] = a.split("=");

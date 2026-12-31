@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { IN_BATCH, readAll, readIn } from "./paginate";
 import type { ContentTree } from "./load";
+import { toStepped } from "./stepped";
 import { toTask } from "./task";
 import { exerciseSlug, stageOf, type Exercise } from "./schema";
 
@@ -29,6 +30,10 @@ function answerColumns(e: Exercise, slug: string): Row {
   const none = { format: e.format, rubric: null, options: null, unit: null, answer_key: null };
   if (e.format === "text") return { ...none, rubric: e.rubric };
   if (e.format === "numeric") return { ...none, unit: e.unit ?? null, answer_key: { value: e.answer, tolerance: e.tolerance } };
+  if (e.format === "steps") {
+    const { data, parts } = toStepped(e, slug);
+    return { ...none, options: data, answer_key: { parts } };
+  }
   if (e.format !== "choice") {
     const { data, ...key } = toTask(e, slug);
     return { ...none, options: data, answer_key: key };
@@ -57,10 +62,11 @@ async function readUse(learn: Learn, lessonIds: string[]) {
 }
 
 export async function plan(tree: ContentTree, db: SupabaseClient): Promise<PublishPlan> {
+  if (tree.lessons.some((l) => l.exercises.some((e) => e.format === "steps"))) ok(await db.schema("learn").from("attempts").select("confidence").limit(1), "steps questions need the newest migration on this database first");
   if (tree.lessons.length === 0) throw new Error("empty_content: the content tree has no lessons (wrong content root?)");
   const learn = db.schema("learn");
   const fileLessons = new Set(tree.lessons.map((l) => l.slug));
-  const fileExercises = new Set(tree.lessons.flatMap((l) => l.exercises.map((e) => exerciseSlug(l.slug, e.key))));
+  const fileExercises = new Set(tree.lessons.flatMap((l) => l.exercises.map((e) => exerciseSlug(l.slug, e))));
 
   const pws = await readAll<{ id: string }>((f, t) => learn.from("pathways").select("id").is("owner_id", null).order("id").range(f, t), "read pathways");
   const lessons = await readIn<{ id: string; slug: string; status: string }>(pws.map((p) => p.id),
@@ -157,9 +163,9 @@ export async function publish(
   const dropOldIdeas = await saveLinks("lesson_concepts", "lesson_id", "concept_id", [...lessons.values()], tree.lessons.flatMap((l) => l.concepts.map((c) => ({ lesson_id: lessons.get(l.slug), concept_id: concepts.get(c) }))));
 
   const exRows = tree.lessons.flatMap((l) => l.exercises.map((e) => ({
-    slug: exerciseSlug(l.slug, e.key), lesson_id: lessons.get(l.slug), concept_id: concepts.get(e.concept),
+    slug: exerciseSlug(l.slug, e), lesson_id: lessons.get(l.slug), concept_id: concepts.get(e.concept),
     kind: e.kind, stage: stageOf(e), setting: e.setting ?? null, dimension: e.dimension, prompt: e.prompt, reference_answer: e.reference_answer, difficulty: e.difficulty,
-    ...answerColumns(e, exerciseSlug(l.slug, e.key)),
+    ...answerColumns(e, exerciseSlug(l.slug, e)),
   })));
   await upsert("exercises", exRows.toSorted((a, b) => Number(b.kind === "end_check") - Number(a.kind === "end_check")), "slug");
   await dropOldIdeas();

@@ -4,9 +4,11 @@ import { Inline, Prose } from "@/components/lesson/Prose";
 import type { Status } from "@/lib/assess/engine";
 import type { Assessment, Question, Turn } from "@/lib/assess/session";
 import { isShortPlainText } from "@/lib/content/steps";
+import type { SteppedData } from "@/lib/content/step-parts";
 import { isTask, type TaskData } from "@/lib/content/task";
 import type { QuestionView } from "./QuestionForm";
 import { Runner, type RunnerQuestion } from "./Runner";
+import type { SteppedView } from "./Stepped";
 
 function order(seed: string): number {
   let h = 2166136261;
@@ -18,8 +20,17 @@ const full = (text: string) => text.replace(/^\$([^$]+)\$$/, "$\\displaystyle $1
 
 const Label = ({ text }: { text: string }) => <Inline markdown={text} />;
 
+function steppedView(data: SteppedData): SteppedView {
+  const { solved, parts, ...shown } = data;
+  return {
+    ...shown,
+    solved: solved.map((line) => <Label key={line} text={line} />),
+    parts: parts.map((part) => ({ ...part, ask: <Label text={part.ask} />, bank: "bank" in part ? part.bank.map((token) => ({ ...token, label: part.kind === "fix" ? token.text : <Label text={token.text} /> })) : [] })),
+  };
+}
+
 export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "options" | "unit">, seed: string): QuestionView {
-  const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} className={isShortPlainText(q.prompt, 26) ? "text-lesson-title-sm font-bold md:text-lesson-title" : ""} />, options: [], task: null };
+  const base = { slug: q.slug, unit: q.unit, prompt: <Prose markdown={q.prompt} className={isShortPlainText(q.prompt, 26) ? "text-lesson-title-sm font-bold md:text-lesson-title" : ""} />, options: [], task: null, stepped: null };
   if (isTask(q.format)) {
     const d = q.options as TaskData;
     const label = (text: string, i?: number) => (d.code ? text : <Label key={i} text={text} />);
@@ -42,6 +53,7 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
       },
     };
   }
+  if (q.format === "steps") return { ...base, format: "steps", stepped: steppedView(q.options as unknown as SteppedData) };
   const options = ((q.options as { key: string; text: string }[] | null) ?? [])
     .toSorted((x, y) => order(seed + q.slug + x.key) - order(seed + q.slug + y.key))
     .map((o) => ({ key: o.key, label: <Prose markdown={full(o.text)} images={false} /> }));

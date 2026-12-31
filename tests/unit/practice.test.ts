@@ -35,6 +35,8 @@ describe("practice picker", () => {
     expect(unspoiled(q("check", null))).toBe(true);
     expect(unspoiled(q("end_check", null))).toBe(false);
     expect(unspoiled(q("end_check", "2026-12-01T00:00:00Z"))).toBe(true);
+    const aCase = { ...q("check", null), slug: "lesson--task--case" };
+    expect(unspoiled(aCase)).toBe(false);
   });
   const many = ["w", "x", "a", "b", "c", "d", "e", "f"].flatMap((c) => Array.from({ length: 8 }, (_, i) => item(`${c}${i}`, c)));
   const of = (concepts: string) => new Set(many.filter((q) => concepts.includes(q.concept_id)).map((q) => q.id));

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { askProblems, askShape } from "./ask";
+import { boardProblems, boardShape } from "./board";
 
 const t = z.string().min(1);
 const mark = z.boolean().optional();
@@ -100,6 +102,16 @@ const ExploreSchema = z
     const tops = f.frames.map((x) => (x.figure.kind === "bars" ? x.figure.top : 0));
     if (new Set(tops).size > 1 || tops.includes(undefined)) bad("bars in frames need the same top, or the scale would jump");
   });
-export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema]);
+const DASHES = /[\u2013\u2014]/;
+const checked = <T>(problemsOf: (figure: T) => string[]) => (figure: T, c: z.RefinementCtx) => {
+  const problems = problemsOf(figure);
+  if (DASHES.test(JSON.stringify(figure))) problems.push("no en or em dashes: use a comma, a full stop or \"to\"");
+  for (const message of problems) c.addIssue({ code: "custom", message });
+};
+const BoardSchema = z.strictObject({ ...base, kind: z.literal("board"), ...boardShape }).superRefine(checked(boardProblems));
+const AskSchema = z.strictObject({ ...base, kind: z.literal("ask"), ...askShape }).superRefine(checked(askProblems));
+export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema, BoardSchema, AskSchema]);
 export type Figure = z.infer<typeof FigureSchema>;
-export const FiguresSchema = z.array(FigureSchema).min(1).max(2);
+export const FIGURES_UNPLACED = 2;
+const FIGURES_MAX = 12;
+export const FiguresSchema = z.array(FigureSchema).min(1).max(FIGURES_MAX);

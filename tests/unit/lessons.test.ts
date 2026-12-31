@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Inline } from "@/components/lesson/Prose";
 import { sparesFor } from "@/lib/assess/spares";
-import { ExerciseSchema, stageOf } from "@/lib/content/schema";
+import { ExerciseSchema, exerciseSlug, stageOf, taskOfCase } from "@/lib/content/schema";
 import { loadContent } from "@/lib/content/load";
 import { isTask } from "@/lib/content/task";
 
@@ -27,8 +27,8 @@ describe("the real lessons", () => {
 
   it("always have a different question on the idea for a learner who misses a task", () => {
     const repeats = tree.lessons.flatMap((lesson) => {
-      const questions = lesson.exercises.map((e) => ({ slug: e.key, concept: e.concept, kind: e.kind, stage: stageOf(e), format: e.format, difficulty: e.difficulty, options: { typed: "typed" in e && e.typed } }));
-      return questions.filter((q) => q.kind === "check" && !sparesFor(q, questions, {}).length).map((q) => `${lesson.file}: ${q.slug}`);
+      const questions = lesson.exercises.map((e) => ({ slug: exerciseSlug(lesson.slug, e), concept: e.concept, kind: e.kind, stage: stageOf(e), format: e.format, difficulty: e.difficulty, options: { typed: "typed" in e && e.typed } }));
+      return questions.filter((q) => q.kind === "check" && !taskOfCase(q.slug) && !sparesFor(q, questions, {}).length).map((q) => `${lesson.file}: ${q.slug}`);
     });
     expect(repeats).toEqual([]);
   });

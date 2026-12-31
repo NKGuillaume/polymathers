@@ -1,0 +1,4 @@
+- slug: arrow
+  name: Arrow
+  definition: A list of two numbers, drawn from the middle of a grid.
+  prereqs: [sequence]

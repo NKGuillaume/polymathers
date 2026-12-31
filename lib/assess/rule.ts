@@ -1,9 +1,10 @@
 import type { GradeView } from "@/lib/ai/provider";
+import { scoreParts, type PartKey } from "@/lib/content/step-parts";
 import { HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreTask, smallNumber, type Reply, type Solution, type Typed } from "@/lib/content/task";
 
 export const SKIP = "I don't know yet";
 
-export type AnswerKey = { correct?: string; notes?: Record<string, string>; value?: number; tolerance?: number; solution?: Solution; replies?: Reply[]; typed?: Typed };
+export type AnswerKey = { correct?: string; notes?: Record<string, string>; value?: number; tolerance?: number; solution?: Solution; replies?: Reply[]; typed?: Typed; parts?: PartKey[] };
 
 const WITH_BANK = "Right, with the word bank. It will come back, so you can type it yourself.";
 
@@ -33,6 +34,10 @@ export function gradeByRule(format: string, answer: string, key: AnswerKey | nul
     if (score === 1) return read?.hinted ? result(false, WITH_BANK, HINTED_SCORE) : result(true);
     const slots = solution.map((_, i) => ({ key: `t${i}` }));
     return result(false, given ? repliesTo(format, given, solution, replies, slots).join("\n\n") : "", score);
+  }
+  if (format === "steps" && key?.parts) {
+    const score = scoreParts(answer, key.parts, parseNumber);
+    return result(score === 1, "", score);
   }
   if (format === "numeric" && key?.value !== undefined) {
     const n = parseNumber(answer);

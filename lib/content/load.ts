@@ -3,7 +3,9 @@ import path from "node:path";
 import matter from "gray-matter";
 import YAML from "yaml";
 import type { z } from "zod";
-import { FiguresSchema, type Figure } from "./figure";
+import { guessProblems } from "./ask";
+import { FIGURES_UNPLACED, FiguresSchema, type Figure } from "./figure";
+import { isPlaced, placedIn } from "./steps";
 import {
   ConceptSchema, LessonFrontMatterSchema, PathwaySchema, SourceSchema, SubjectSchema,
   LEVELS, type Concept, type LessonDoc, type Level, type Pathway, type Section, type Source, type Subject,
@@ -57,9 +59,38 @@ const CONCEPT = /<!--\s*concept:\s*([a-z0-9-]+)\s*-->/;
 const SHORT = /<!--\s*short\s*-->/;
 const LEVEL = /^<!--\s*level:\s*(\S+)\s*-->\s*$/m;
 const COMMENTS = /<!--[\s\S]*?-->/g;
+const MARKER = /<!--\s*(figure|task)\b/gi;
 const NO_ALT_IMG = /!\[\s*\]\(/;
 export const TERM = /\]\(concept:([^)\s]*)\)/g;
 const PATHWAY_LINK = /\]\(\/pathways\/([^)\s]*)\)/g;
+
+function placeProblems(doc: LessonDoc): string[] {
+  const problems: string[] = [];
+  const own = new Set(doc.exercises.filter((e) => e.kind === "check" && !e.case_of).map((e) => e.key));
+  for (const { key, kind, concept, case_of } of doc.exercises) if (case_of && (kind !== "check" || !doc.exercises.some((e) => e.key === case_of && own.has(e.key) && e.concept === concept))) problems.push(`"${key}" is a case of "${case_of}", which must be a check of this lesson on the same idea`);
+  const placed: string[] = [];
+  const shown: Figure[] = [];
+  for (const section of doc.sections) {
+    if ([...section.markdown.matchAll(MARKER)].length !== placedIn(section).filter((one) => !("text" in one)).length) problems.push(`section "${section.key}" has a marker that is not read. Write it on a line of its own, like <!-- figure: 1 --> or <!-- task: key -->`);
+    if (!isPlaced(section)) {
+      shown.push(...(section.figures ?? []));
+      if ((section.figures?.length ?? 0) > FIGURES_UNPLACED) problems.push(`section "${section.key}" has more than ${FIGURES_UNPLACED} figures, so say where each one goes with <!-- figure: 1 -->`);
+      continue;
+    }
+    if (!section.short) problems.push(`section "${section.key}" places figures or tasks, so it must be <!-- short -->`);
+    for (const one of placedIn(section)) {
+      if ("figure" in one && !section.figures?.[one.figure]) problems.push(`section "${section.key}" places figure ${one.figure + 1}, which is not there`);
+      else if ("figure" in one) shown.push(section.figures![one.figure]);
+      if ("task" in one && !own.has(one.task)) problems.push(`section "${section.key}" places "${one.task}", which is not a check of this lesson`);
+      if ("task" in one) placed.push(one.task);
+    }
+  }
+  for (const key of new Set(placed.filter((one, i) => placed.indexOf(one) !== i))) problems.push(`"${key}" is placed twice`);
+  problems.push(...guessProblems(shown.filter((figure) => figure.kind === "ask")));
+  const used = new Set(shown);
+  for (const figure of new Set(doc.sections.filter(isPlaced).flatMap((section) => section.figures ?? []))) if (!used.has(figure)) problems.push(`a figure is never shown: "${figure.caption}"`);
+  return problems;
+}
 
 export function loadContent(root: string): ContentTree {
   const bad: string[] = [];
@@ -256,10 +287,12 @@ export function loadContent(root: string): ContentTree {
     }
     if (!doc.exercises.some((e) => e.kind === "end_check")) fail(file, "lesson needs at least one end_check exercise");
     for (const s of doc.sections) {
-      const f = s.concept && (s.levels || s.short) ? (figures.get(`${doc.pathway}/${s.concept}`) ?? [...figures].find(([key]) => key.endsWith(`/${s.concept}`))?.[1]) : undefined;
+      const showsFigures = !isPlaced(s) || placedIn(s).some((one) => "figure" in one);
+      const f = s.concept && showsFigures && (s.levels || s.short) ? (figures.get(`${doc.pathway}/${s.concept}`) ?? [...figures].find(([key]) => key.endsWith(`/${s.concept}`))?.[1]) : undefined;
       if (f) { s.figures = f.figures; f.used = true; }
-      else if (!s.levels && !s.markdown.replace(COMMENTS, "").trim()) fail(file, `section "${s.key}" is empty`);
+      else if (!s.levels && !isPlaced(s) && !s.markdown.replace(COMMENTS, "").trim()) fail(file, `section "${s.key}" is empty`);
     }
+    for (const problem of placeProblems(doc)) fail(file, problem);
     if (doc.sections.length && doc.sections.every((s) => s.short)) fail(file, "every section is short, so the full lesson would be empty");
     tree.lessons.push(doc);
   }

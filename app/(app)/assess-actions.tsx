@@ -11,6 +11,8 @@ import { aiProvider, type GradeView } from "@/lib/ai/provider";
 import { checkedRecord, UUID, type AnswerRecord } from "@/lib/assess/answer-record";
 import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
 import { currentUser } from "@/lib/auth/current-user";
+import { readParts, type SteppedData } from "@/lib/content/step-parts";
+import { taskOfCase } from "@/lib/content/schema";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { isLendable, type Lendable } from "@/lib/assess/spares";
@@ -184,6 +186,10 @@ export async function answerTask(exerciseSlug: string, raw: string, sent?: Answe
   const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (serr?.message === "already_answered") return { status: "moved" };
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
+  if (taskOfCase(exerciseSlug)) {
+    const { error: helpError } = await adminClient().schema("learn").from("attempts").update({ helped: true }).eq("id", attemptId);
+    if (helpError) console.error("answerTask: help not noted:", helpError.message);
+  }
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {
     console.error("answerTask:", e);
     return null;
@@ -289,6 +295,7 @@ function unusable(q: Asked, answer: string): "not_a_number" | "empty" | null {
   if (answer === SKIP) return null;
   if (q.format === "numeric") return parseNumber(answer) === null ? "not_a_number" : null;
   if (q.format === "choice") return (q.options as { key: string }[] | null)?.some((o) => o.key === answer) ? null : "empty";
+  if (q.format === "steps") return readParts(answer, (q.options as unknown as SteppedData).parts.length) ? null : "empty";
   if (!isTask(q.format)) return null;
   const d = q.options as TaskData;
   const length = q.format === "blanks" ? d.text!.split("{{}}").length - 1 : q.format === "fix" ? 2 : (d.use ?? d.bank.length);

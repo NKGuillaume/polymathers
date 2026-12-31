@@ -40,7 +40,7 @@ describe("executable front matter", () => {
 describe("loadContent", () => {
   it("loads the fixtures", () => {
     const t = loadContent(FIX);
-    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages", "halve-it"]);
+    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages", "halve-it", "follow-the-arrow"]);
     expect(t.lessons[0].sections.map((s) => s.key)).toEqual(["sequence", "adding"]);
     expect(t.lessons[0].sections[0].locator).toBe("Ch 1 §1.1");
     expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "check", "check", "check", "end_check", "end_check", "end_check", "end_check"]);
@@ -51,6 +51,33 @@ describe("loadContent", () => {
     });
     expect(t.sources[0]).toMatchObject({ license: "cc-by-sa", ai_allowed: true });
     expect(t.pathways[0].source).toBe("openstax-placeholder");
+  });
+
+  it("names a case that belongs to no task of its lesson, or to a task on another idea", () => {
+    edit(LESSON, (s) => s.replace("  - key: c2\n    concept: sequence\n", "  - key: c2\n    case_of: c3\n    concept: sequence\n"));
+    expect(problems()).toMatch(/"c2" is a case of "c3", which must be a check of this lesson on the same idea/);
+    edit(LESSON, (s) => s.replace("case_of: c3", "case_of: c1"));
+    expect(() => loadContent(tmp)).not.toThrow();
+  });
+
+  it("names a figure or question that a lesson places wrongly", () => {
+    const placed = "math/working-arrows/01-follow-the-arrow.md";
+    const wrongs: [string, string, RegExp][] = [
+      ["<!-- figure: 3 -->", "<!-- figure: 9 -->", /places figure 9, which is not there/],
+      ["<!-- figure: 3 -->\n", "", /a figure is never shown: "Why does the order matter\?"/],
+      ["<!-- task: mend -->", "<!-- task: land -->", /"land" is placed twice/],
+      ["<!-- task: mend -->", "<!-- task: a1 -->", /places "a1", which is not a check of this lesson/],
+      ["<!-- figure: 1 -->", "<!-- figure: 1 -->\n\n<!-- figure: 1 -->", /two guesses are called "first-guess"/],
+      ["<!-- task: land -->", "<!-- task: Land -->", /has a marker that is not read/],
+      ["<!-- figure: 2 -->", "<!-- figure: 2 --> ", /has a marker that is not read/],
+      ["<!-- figure: 3 -->", "<!-- figure: 2 -->", /the guess "first-guess" is never answered/],
+      ["<!-- short -->\n", "", /must be <!-- short -->/],
+    ];
+    for (const [from, to, why] of wrongs) {
+      const whole = fs.readFileSync(path.join(FIX, placed), "utf8");
+      fs.writeFileSync(path.join(tmp, placed), whole.replace(from, to));
+      expect(problems(), to).toMatch(why);
+    }
   });
 
   it("a concept taught in two pathways shows each pathway's own figure, or the other one's if it has none", () => {
@@ -233,7 +260,7 @@ describe("loadContent", () => {
     const d = path.join(tmp, "math/series-basics");
     fs.renameSync(path.join(d, "01-sums.md"), path.join(d, "10-sums.md"));
     fs.renameSync(path.join(d, "02-averages.md"), path.join(d, "2-averages.md"));
-    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it"]);
+    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it", "follow-the-arrow"]);
     fs.renameSync(path.join(d, "2-averages.md"), path.join(d, "010-averages.md"));
     expect(problems()).toMatch(/duplicate lesson number 10/);
   });

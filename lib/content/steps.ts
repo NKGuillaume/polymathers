@@ -43,10 +43,53 @@ export type Step =
   | { kind: "figure"; section: string; title: string; locator: string; figure: Figure; lead?: string }
   | { kind: "task"; section: string; slug: string };
 
+const PLACED = /^<!--\s*(figure|task):\s*([a-z0-9-]+)\s*-->$/m;
+const OWN_TITLE = /^###\s+(\S.*)(?:\n|$)/;
+
+export type Placed = { text: string } | { figure: number } | { task: string };
+export const isPlaced = (section: Section) => PLACED.test(section.markdown);
+export function placedIn(section: Section): Placed[] {
+  const [first, ...rest] = section.markdown.split(PLACED);
+  const placed: Placed[] = [{ text: first.trim() }];
+  for (let i = 0; i < rest.length; i += 3) placed.push(rest[i] === "figure" ? { figure: Number(rest[i + 1]) - 1 } : { task: rest[i + 1] }, { text: rest[i + 2].trim() });
+  return placed.filter((one) => !("text" in one) || one.text);
+}
+
+const isTaskCalled = (key: string) => ({ slug }: { slug: string }) => slug.endsWith(`--${key}`);
+
+function placedSteps(section: Section, tasks: { slug: string }[]): Step[] {
+  const { key, title, locator } = section;
+  const steps: Step[] = [];
+  let lead: { text: string; title: string } | null = null;
+  const tell = () => {
+    if (lead) steps.push({ kind: "card", section: key, locator, title: lead.title, markdown: lead.text });
+    lead = null;
+  };
+  for (const one of placedIn(section)) {
+    if ("text" in one) {
+      lead = { title: OWN_TITLE.exec(one.text)?.[1] ?? title, text: one.text.replace(OWN_TITLE, "").trim() };
+      continue;
+    }
+    if ("figure" in one) {
+      const words = lead as { text: string; title: string } | null;
+      steps.push({ kind: "figure", section: key, locator, title: words?.title ?? title, lead: words?.text || undefined, figure: section.figures![one.figure] });
+      lead = null;
+      continue;
+    }
+    tell();
+    const task = tasks.find(isTaskCalled(one.task));
+    if (task) steps.push({ kind: "task", section: key, slug: task.slug });
+  }
+  tell();
+  return steps;
+}
+
 export function lessonSteps(sections: Section[], levels: Record<string, Level>, tasks: { slug: string; concept: string }[]): Step[] {
   const stepped = sections.filter((s) => s.levels || s.short);
-  const left = [...tasks];
+  const placed = new Set(stepped.filter(isPlaced).flatMap(placedIn).flatMap((one) => ("task" in one ? [one.task] : [])));
+  const left = tasks.filter((task) => ![...placed].some((key) => isTaskCalled(key)(task)));
   const steps = (stepped.length ? stepped : sections).flatMap((s): Step[] => {
+    if (isPlaced(s)) return placedSteps(s, tasks);
     const level = levels[s.concept ?? ""] ?? "intermediate";
     const text = level === "intermediate" ? s.markdown : (s.levels?.[level] ?? s.markdown);
     const opening = level === "intermediate" && s.levels?.beginner ? joinShortEnd(splitCards(s.levels.beginner)) : [];

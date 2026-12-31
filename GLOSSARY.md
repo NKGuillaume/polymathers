@@ -32,6 +32,22 @@ _Avoid_: Question, problem, quiz item
 A hands-on exercise: fill in the gaps, find and fix the mistake, put in order, or sort. Tasks inside a lesson are practice and count as recall at most.
 _Avoid_: Game, widget, activity
 
+**Steps question**:
+An exercise answered in up to four parts, one after the other, such as find the wrong line, fix it, say why. Each part is checked before the next one shows. All parts right counts as right; anything less counts as a miss.
+_Avoid_: Multi-part question, wizard
+
+**Board**:
+A picture inside a lesson that the learner moves, with one to three small goals. It is never graded.
+_Avoid_: Widget, simulation, game
+
+**Guess**:
+An answer a learner gives before the idea is taught. It is never graded, and a later picture answers it.
+_Avoid_: Pre-test, prediction quiz
+
+**Confidence**:
+How sure a learner says they are, before some questions: low, medium or high. It is saved with the answer and never changes a score.
+_Avoid_: Self-assessment
+
 **Companion pathway**:
 A pathway of original lessons on the ideas a named book teaches. It is independent of the book's author and does not replace the book.
 _Avoid_: Summary, book notes
@@ -60,8 +76,12 @@ _Avoid_: Revision, flashcards
 A feed of rule-graded exercises from lessons the learner has started, with recall exercises only from lessons they have finished. Ideas they missed and reviews that are due come up more often. An answer to a due review counts as that review; other answers never change mastery or reviews.
 _Avoid_: Quiz, drill, review
 
+**Case**:
+A second version of a lesson's task, on the same idea with new facts (`case_of`). It comes only after a miss, and its answer counts like the task's.
+_Avoid_: Variant, duplicate
+
 **Spare question**:
-An easy checkpoint question a lesson lends to a learner who missed a task, on the same idea, until one is right. The answer is saved as helped practice, so it never changes mastery, reviews or where the checkpoint starts; a miss makes the idea come up more often in endless practice. One question for each stage stays back for the checkpoint when it can.
+What a lesson uses after a miss when the task has no case. An easy checkpoint question a lesson lends to a learner who missed a task, on the same idea, until one is right. The answer is saved as helped practice, so it never changes mastery, reviews or where the checkpoint starts; a miss makes the idea come up more often in endless practice. One question for each stage stays back for the checkpoint when it can.
 _Avoid_: Retry, second chance
 
 **Stretch question**:

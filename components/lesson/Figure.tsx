@@ -1,5 +1,8 @@
 import type { Figure as Fig, Still } from "@/lib/content/figure";
+import { Ask } from "./Ask";
+import { Board } from "./Board";
 import { Explore } from "./Explore";
+import { Head, Label, SVG, W, wide } from "./ink";
 import { Inline } from "./Prose";
 
 type Of<K extends Fig["kind"]> = Extract<Fig, { kind: K }>;
@@ -23,6 +26,8 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
     </figcaption>
   );
   const frame = `w-full ${captionBeside ? "max-w-[480px] md:grid md:max-w-none md:grid-cols-2 md:items-center md:gap-8 lg:grid-cols-[minmax(0,528px)_minmax(0,1fr)] lg:gap-12" : "max-w-[528px]"}`;
+  if (f.kind === "board") return <Board board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "ask") return <AskFigure f={f} />;
   if (f.kind !== "explore")
     return (
       <figure className={frame}>
@@ -40,6 +45,20 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
     </figure>
   );
 }
+
+const text = (markdown: string | undefined) => markdown && <Inline markdown={markdown} />;
+
+const AskFigure = ({ f }: { f: Of<"ask"> }) => (
+  <Ask
+    guess={f.guess}
+    after={f.after && { guess: f.after.guess, says: Object.fromEntries(Object.entries(f.after.says).map(([option, reply]) => [option, text(reply)])) }}
+    alt={f.alt}
+    question={text(f.caption)}
+    views={f.views.map((view) => ({ ...view, says: text(view.says) }))}
+    options={f.options.map((option) => ({ t: option.t, label: text(option.t), isRight: !!option.right, note: text(option.note) }))}
+    then={text(f.then)}
+  />
+);
 
 const Drawing = ({ f }: { f: Still }) => (
   <div role="img" aria-label={f.alt}>
@@ -188,25 +207,6 @@ function Bars({ f }: { f: Of<"bars"> }) {
       ))}
     </div>
   );
-}
-
-const W = 320;
-const SVG = "block h-auto w-full overflow-visible text-text";
-const wide = (s: string, per = 7.3) => Math.max(...s.split("|").map((l) => l.length)) * per;
-
-function Label({ x, y, s, anchor = "middle", bold, quiet, on, halo = true }: { x: number; y: number; s: string; anchor?: "start" | "middle" | "end"; bold?: boolean; quiet?: boolean; on?: boolean; halo?: boolean }) {
-  const lines = s.split("|");
-  return (
-    <text x={x} textAnchor={anchor} fontSize="14" fontWeight={bold ? 600 : 400} fill={on ? "var(--on-accent)" : quiet ? "var(--text-2)" : "var(--text)"} {...(halo && { stroke: "var(--ground)", strokeWidth: 5, strokeLinejoin: "round", paintOrder: "stroke" })}>
-      {lines.map((l, i) => <tspan key={i} x={x} y={y + 5 + (i - (lines.length - 1) / 2) * 17}>{l}</tspan>)}
-    </text>
-  );
-}
-
-function Head({ from, to, color = "var(--text)" }: { from: P; to: P; color?: string }) {
-  const a = Math.atan2(to[1] - from[1], to[0] - from[0]);
-  const wing = (d: number): string => `${to[0] - 8 * Math.cos(a + d)} ${to[1] - 8 * Math.sin(a + d)}`;
-  return <path d={`M${wing(0.5)}L${to[0]} ${to[1]}L${wing(-0.5)}`} fill="none" stroke={color} strokeWidth="1.5" />;
 }
 
 function Graph({ f }: { f: Of<"graph"> }) {

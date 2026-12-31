@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Figure } from "./figure";
+import { steppedProblems, steppedShape } from "./stepped";
 import { blanksIn, plainCode, smallNumber } from "./task";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a lowercase slug");
@@ -52,6 +53,7 @@ const exerciseBase = {
   key: slug,
   concept: slug,
   kind: z.enum(["check", "exercise", "end_check"]),
+  case_of: slug.optional(),
   stage: z.enum(["recall", "apply", "distinguish", "transfer", "connect"]).optional(),
   setting: z.enum(["design", "review", "incident"]).optional(),
   dimension: z.enum(["recall", "comprehension", "application", "analysis", "synthesis"]),
@@ -112,6 +114,10 @@ export const ExerciseSchema = z.preprocess(
       .refine((e) => differ(Object.values(e.groups).flat()), "items must differ")
       .refine((e) => !Object.keys(e.groups).some((g) => g.trim().toLowerCase() === "check"), 'a group cannot be named "Check": it clashes with the Check button')
       .refine((e) => e.replies.every((r) => !r.gap && !r.before && Object.values(e.groups).flat().includes(r.piece)), "a reply must name an item"),
+    z.strictObject({ ...exerciseBase, ...steppedShape }).superRefine((e, ctx) => {
+      if (e.kind === "end_check") ctx.addIssue({ code: "custom", message: "a steps question shows an answer after each part, so it belongs inside a lesson (check)" });
+      for (const message of steppedProblems(e)) ctx.addIssue({ code: "custom", message });
+    }),
   ]),
 );
 export type Exercise = z.infer<typeof ExerciseSchema>;
@@ -137,4 +143,9 @@ export type LessonDoc = z.infer<typeof LessonFrontMatterSchema> & {
   file: string;
   sections: Section[];
 };
-export const exerciseSlug = (lesson: string, key: string) => `${lesson}--${key}`;
+const JOINT = "--";
+export const exerciseSlug = (lesson: string, { key, case_of }: { key: string; case_of?: string }) => [lesson, case_of, key].filter(Boolean).join(JOINT);
+export const taskOfCase = (question: string) => {
+  const [lesson, task, key] = question.split(JOINT);
+  return key ? lesson + JOINT + task : null;
+};
