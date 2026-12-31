@@ -162,6 +162,7 @@ export function loadContent(root: string): ContentTree {
       if (unit) units.push({ ...unit, folder: `${sub}/${pdir}`, subject: subSlug, file: unitFile });
       const pw = isUnit ? null : parse(PathwaySchema, yaml(path.join(pd, "pathway.yaml")), pf);
       if (pw) tree.pathways.push({ ...pw, subject: subSlug, file: pf });
+      for (const inside of dirs(pd)) if (fs.existsSync(path.join(pd, inside, "unit.yaml"))) fail(`${sub}/${pdir}/${inside}`, "a unit's folder stands beside its pathway's folder, not inside it");
       const conceptsFile = `${sub}/${pdir}/concepts.yaml`;
       if (fs.existsSync(path.join(pd, "concepts.yaml"))) {
         const list = yaml(path.join(pd, "concepts.yaml"));

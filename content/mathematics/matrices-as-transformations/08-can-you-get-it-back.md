@@ -124,7 +124,7 @@ exercises:
       note: It came out a tiny bit above 0.
     reply: It allows for the rounding.
   format: steps
-  prompt: A determinant is worked out from decimals and should be 0. Python says 0.00000000000000005.
+  prompt: A determinant is worked out from decimals and should be 0. Python says 5.55e-17.
   reference_answer: Rounding left a tiny number. Ask whether it’s close to 0.
   difficulty: 2
 - key: back-to-close-enough-2

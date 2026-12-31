@@ -418,24 +418,18 @@ the-extra-one:
   hasExtraOne: true
   shows:
   - matrix
-  moves:
-  - key: turn
-    t: Turn
-    from: 1
-    columns: [[0, 1], [-1, 0]]
   tasks:
   - t: Drag the middle to [3, 1]. Watch the third column.
     goal:
       middle: [3, 1]
     done: The poster came along. The first two columns didn’t change at all.
-  - t: Now press Turn. Does the corner stay on its spot?
+  - t: Now put the middle on [−2, 3].
     goal:
-      ran:
-      - turn
-    done: It swung away. A turn still goes around the middle of the grid.
+      middle: [-2, 3]
+    done: −2 and 3 stand in the third column. It always says where [0, 0] lands.
   hints:
   - 3 across, 1 up.
-  - Press Turn once. Look at where the corner goes.
+  - 2 to the left, 3 up.
 - kind: ask
   alt: Two versions of a short program. With an extra 1 the point moves to 5 across and 6 up. With an extra 0 it
     stays at 2 across and 5 up.
@@ -468,6 +462,29 @@ the-extra-one:
   then: Write a point as [across, up, 1], and a third column gets added to every point. Now one matrix can stretch,
     turn and move.
 turn-in-place:
+- kind: ask
+  alt: A poster on a grid. Its bottom left corner is at 3 across and 1 up.
+  caption: Take a guess. You run the turn machine on it. Where does the corner go?
+  guess: where-does-the-corner-go
+  views:
+  - t: before
+    plane:
+      x: [-4, 6]
+      y: [-3, 6]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [3, 1]
+        t: nail
+      machine:
+        columns: [[1, 0], [0, 1]]
+        shift: [3, 1]
+        shape: poster
+  options:
+  - t: It stays on [3, 1]
+  - t: To [−1, 3]
+  - t: To [0, 0]
 - kind: machine
   alt: 'A poster with its corner at 3 across and 1 up, and three buttons: To the middle, Turn, and Back. Each press
     runs one machine on the poster.'
@@ -509,6 +526,51 @@ turn-in-place:
   hints:
   - Press Turn once.
   - Bring the corner to the middle first. A turn leaves the middle alone.
+- kind: ask
+  alt: Two pictures of a poster turned a quarter to the left. After the turn alone its corner sits at 1 to the left
+    and 3 up. After going there and back its corner sits at 3 across and 1 up, where it was.
+  caption: Why bring the corner to the middle first?
+  after:
+    guess: where-does-the-corner-go
+    says:
+      To [−1, 3]: You guessed [−1, 3], and that’s where it swung.
+      It stays on [3, 1]: You guessed that it stays. That’s what we want, and it takes three steps.
+      To [0, 0]: You guessed [0, 0]. The middle stays, but the corner wasn’t there yet.
+  views:
+  - t: Turn alone
+    says: The corner swung away to [−1, 3].
+    plane:
+      x: [-4, 6]
+      y: [-3, 6]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[0, 1], [-1, 0]]
+        shift: [-1, 3]
+        shape: poster
+  - t: There and back
+    says: The corner is on [3, 1] again.
+    plane:
+      x: [-4, 6]
+      y: [-3, 6]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[0, 1], [-1, 0]]
+        shift: [3, 1]
+        shape: poster
+  options:
+  - t: A turn only works near the middle
+    note: It works anywhere. It just swings things that are far away.
+  - t: A turn leaves only the middle alone
+    right: true
+    note: Yes. Whatever you put there stays put while everything else turns.
+  - t: The poster has to get smaller first
+    note: Moving never changes the size.
+  then: 'To turn around any spot: move it to the middle, turn, move it back. The first step stands on the right,
+    so in code it’s `back @ turn @ to_middle`.'
 matrix-determinant:
 - kind: ask
   alt: A poster on a grid that leans to the right. A dotted outline shows it standing upright before.
@@ -618,15 +680,58 @@ matrix-determinant:
     d − b × c. Zero is flat, and below zero is flipped over.
 nearly-zero:
 - kind: ask
+  alt: One line of code that asks whether 0.1 plus 0.2 equals 0.3.
+  caption: Take a guess. What does Python print?
+  guess: what-does-it-print
+  views:
+  - t: code
+    code:
+    - print(0.1 + 0.2 == 0.3)
+  options:
+  - t: 'True'
+  - t: 'False'
+  - t: An error
+- kind: ask
+  alt: Two tries at building 0.1 from ever smaller pieces. Two pieces reach 0.09375, and four pieces reach 0.099609375.
+  caption: What happens if you keep adding smaller pieces?
+  after:
+    guess: what-does-it-print
+    says:
+      'False': You guessed False, and that’s what it prints.
+      'True': You guessed True. On paper it is, and Python still prints False.
+      An error: You guessed an error. It runs fine, and prints False.
+  views:
+  - t: 2 pieces
+    code:
+    - '  0.0625 + 0.03125'
+    - = 0.09375
+  - t: 4 pieces
+    says: Closer, and still not 0.1.
+    code:
+    - '  0.0625 + 0.03125 + 0.00390625'
+    - + 0.001953125
+    - = 0.099609375
+  options:
+  - t: You end up far past 0.1
+    note: Skip the pieces that are too big, and you stay close.
+  - t: You get closer and never arrive
+    right: true
+    note: Yes. There’s always a tiny bit missing.
+  - t: You arrive after ten pieces
+    note: 'Ten pieces, a hundred pieces: there’s always a tiny bit missing.'
+  then: At some point the computer stops and keeps the nearest number it has. So 0.1 is stored a tiny bit off, and
+    `0.1 + 0.2` comes out at 0.30000000000000004.
+- kind: ask
   alt: Two short programs. The first compares the determinant with zero exactly and says False. The second asks
     whether it is close to zero and says True.
   caption: Why did the first test miss it?
   views:
   - t: Mistake
+    says: 5.55e-17 is how Python writes 0.0000000000000000555.
     code:
     - det = 0.1 * 3 - 0.3 * 1
     - 'print(det == 0)           # False'
-    - 'print(det)     # 5.55e-17, almost 0'
+    - 'print(det)                # 5.55e-17'
     lit: [1]
   - t: Fix
     code:
@@ -636,11 +741,11 @@ nearly-zero:
   options:
   - t: The machine isn’t quite flat
     note: On paper it is. [0.3, 3] is three times [0.1, 1].
-  - t: A tenth is rounded inside a computer
-    right: true
-    note: Yes. It works with ones and zeros, and a tenth never fits exactly.
   - t: '`==` only works on whole numbers'
     note: It works on any number, and compares every last digit. That’s the trouble.
+  - t: It asked for every last digit
+    right: true
+    note: Yes. The tenths were rounded, so a tiny number was left over.
   then: 'Numbers with decimals are rounded. Don’t ask whether they equal 0. Ask whether they’re close to it: `np.isclose(det,
     0)`.'
 inverse-matrices:

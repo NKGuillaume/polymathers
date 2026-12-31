@@ -172,7 +172,7 @@ describe("loadContent", () => {
 
   it("rejects a checkpoint on an idea that no earlier lesson asks about, and a title that hides that it is one", () => {
     edit(LESSON, (s) => s.replace("title: Sums", 'title: "Checkpoint: sums"').replace(/^title: (?!"Checkpoint).*$/m, 'title: "Checkpoint: sums"'));
-    expect(problems()).toMatch(/01-sums\.md.*no earlier lesson asks about "s/);
+    expect(problems()).toMatch(/01-sums\.md.*no lesson of it asks about "s/);
     edit(LESSON, (s) => s.replace('"Checkpoint: sums"', "Unit checkpoint"));
     expect(problems()).toMatch(/01-sums\.md.*title starts with "Checkpoint:"/);
   });
@@ -315,6 +315,25 @@ describe("loadContent", () => {
     const taught = lessons.map((l) => [l.pathway, l.position, l.slug]);
     expect(taught).toEqual(["sums", "averages", "follow-the-arrow", "move-the-grid", "halve-it"].map((lesson, i) => ["series-basics", i + 1, lesson]));
     expect(new Map(lessons.map((l) => [l.slug, l.sections.map((s) => s.figures)]))).toEqual(new Map(figuresBefore as [string, unknown[]][]));
+  });
+
+  it("lets a checkpoint ask only about its own unit, and about every lesson of it", () => {
+    const averages = "math/series-basics/02-averages.md";
+    const newProblem = (text: string) => text.replace("Find the mean of 2, 4 and 6.", "A lift carries 8 people, weighing 560 kilos in all. What does one of them weigh?");
+    edit(averages, (text) => newProblem(text).replace("title: Averages", 'title: "Checkpoint: averages"'));
+    makeUnit("working-arrows", 2);
+    expect(() => loadContent(tmp)).not.toThrow();
+    const late = fs.readFileSync(path.join(tmp, averages), "utf8").replace("slug: averages", "slug: late").replace("weighing 560 kilos in all", "and each one brings the same bag");
+    fs.writeFileSync(path.join(tmp, "math/working-arrows/03-late.md"), late);
+    expect(problems()).toMatch(/03-late\.md.*no lesson of it asks about "series"/);
+    expect(problems()).toMatch(/03-late\.md.*none of its questions is about "follow-the-arrow"/);
+    expect(problems()).not.toMatch(/none of its questions is about "sums"/);
+  });
+
+  it("names a unit that was put inside its pathway's folder", () => {
+    fs.mkdirSync(path.join(tmp, "math/series-basics/inside"));
+    fs.writeFileSync(path.join(tmp, "math/series-basics/inside/unit.yaml"), "pathway: series-basics\nunit: 2\n");
+    expect(problems()).toContain("math/series-basics/inside: a unit's folder stands beside its pathway's folder, not inside it");
   });
 
   it("names a unit without lessons", () => {

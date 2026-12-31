@@ -104,14 +104,14 @@ exercises:
   kind: check
   dimension: application
   solved:
-  - Write down where [0, 0], [1, 0] and [0, 1] went.
-  - Work out where the last dot would have to go.
+  - Build the last dot from the dots you know.
+  - Work out where it would have to go.
   - Compare with where it did go.
   parts:
   - kind: number
     ask: If it is a matrix, how far up does [2, 2] land?
     right: 8
-    reply: 2 × 1 + 2 × 3 = 8.
+    reply: '[2, 2] is [1, 1] doubled, so 2 × 4 = 8.'
     slips:
     - t: 4
       note: That’s where [1, 1] lands. This dot is [2, 2].
@@ -122,12 +122,11 @@ exercises:
     wrong:
     - t: Yes, [0, 0] stayed put
       note: That’s needed, and it isn’t enough.
-    - t: Nobody can tell from four dots
+    - t: Nobody can tell from three dots
       note: One dot in the wrong place is enough to say no.
     reply: It should be [4, 8], and it went to [4, 9].
   format: steps
-  prompt: A secret tool sent [0, 0] to [0, 0], [1, 0] to [2, 1], [0, 1] to [0, 3], and [2, 2] to [4, 9]. Is it one
-    matrix?
+  prompt: A secret tool sent [0, 0] to [0, 0], [1, 1] to [2, 4], and [2, 2] to [4, 9]. Is it one matrix?
   reference_answer: A matrix would send [2, 2] to [4, 8]. It went to [4, 9], so this isn’t one matrix.
   difficulty: 4
 - key: the-secret-tool-2
@@ -167,24 +166,26 @@ exercises:
   kind: check
   dimension: application
   solved:
-  - Write down where [0, 0], [1, 0] and [0, 1] went.
-  - Work out where the last dot would have to go.
+  - Build the last dot from the dots you know.
+  - Work out where it would have to go.
   - Compare with where it did go.
   parts:
   - kind: number
     ask: If it is a matrix, how far across does [3, 1] land?
     right: 2
-    reply: 3 × 1 + 1 × −1 = 2.
+    reply: '[3, 1] is two of [1, 0] and one of [1, 1]: 2 × 1 + 0 = 2.'
     slips:
-    - t: 4
-      note: The second column is −1 across, so take it away.
+    - t: 3
+      note: That takes three of [1, 0]. [1, 1] already brings one along.
   - kind: number
     ask: And how far up?
     right: 7
-    reply: 3 × 2 + 1 × 1 = 7.
+    reply: 2 × 2 + 3 = 7.
     slips:
-    - t: 3
-      note: That’s one of each. You need three of the first.
+    - t: 9
+      note: That takes three of [1, 0]. [1, 1] already brings one along.
+    - t: 5
+      note: That’s one of each. [3, 1] needs two of [1, 0].
   - kind: choice
     ask: Does it fit?
     right:
@@ -196,9 +197,9 @@ exercises:
       note: Every matrix leaves it alone.
     reply: It should land on [2, 7], and it did.
   format: steps
-  prompt: A secret tool sent [0, 0] to [0, 0], [1, 0] to [1, 2], [0, 1] to [−1, 1], and [3, 1] to [2, 7]. Does this
+  prompt: A secret tool sent [0, 0] to [0, 0], [1, 0] to [1, 2], [1, 1] to [0, 3], and [3, 1] to [2, 7]. Does this
     fit one matrix?
-  reference_answer: 3 × [1, 2] + 1 × [−1, 1] = [2, 7], just as it landed.
+  reference_answer: 2 × [1, 2] + [0, 3] = [2, 7], just as it landed.
   difficulty: 4
   case_of: the-secret-tool
 - key: two-tools-one-button
@@ -1599,17 +1600,17 @@ exercises:
     What is k?
   reference_answer: Areas grew 8 times, and the determinant is k × 4. So k = 2.
   difficulty: 2
-- key: photo-on-a-slant
+- key: ink-to-spare
   concept: matrix-determinant
   kind: end_check
   stage: apply
   dimension: application
-  answer: 48
+  answer: 3
   tolerance: 0
   format: numeric
-  prompt: A photo is 4 wide and 6 high. A tool with the columns [1, 1] and [−1, 1] runs over it. How many squares
-    does it cover then?
-  reference_answer: The determinant is 1 × 1 − 1 × −1 = 2, and the photo had 24 squares.
+  prompt: A tool with the columns [2, 1] and [−1, 2] runs over a square stamp. After that it covers 45 squares.
+    How long was one **side** of the stamp?
+  reference_answer: 'The determinant is 2 × 2 − 1 × −1 = 5, so the stamp covered 9 squares: 3 by 3.'
   difficulty: 2
 - key: out-and-in-again
   concept: matrix-determinant

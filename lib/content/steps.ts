@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { pageName } from "@/lib/lesson-page";
 import type { Figure } from "./figure";
 import type { Level, Section } from "./schema";
 
@@ -43,6 +45,11 @@ export type Step =
   | { kind: "figure"; section: string; title: string; locator: string; figure: Figure; lead?: string }
   | { kind: "task"; section: string; slug: string };
 
+const FINGERPRINT_LENGTH = 12;
+const fingerprint = (shown: unknown) => createHash("sha256").update(JSON.stringify(shown)).digest("base64url").slice(0, FINGERPRINT_LENGTH);
+export const pageOf = (step: Step): string =>
+  pageName(step.section, step.kind === "task" ? step.slug : fingerprint(step.kind === "card" ? [step.title, step.markdown] : [step.title, step.lead, step.figure]));
+
 const PLACED = /^<!--\s*(figure|task):\s*([a-z0-9-]+)\s*-->$/m;
 const OWN_TITLE = /^###\s+(\S.*)(?:\n|$)/;
 
@@ -83,6 +90,9 @@ function placedSteps(section: Section, tasks: { slug: string }[]): Step[] {
   tell();
   return steps;
 }
+
+export const lessonLevels = (sections: Section[], today: Record<string, Level>, kept: Record<string, Level> = {}): Record<string, Level> =>
+  Object.fromEntries(sections.flatMap(({ concept }) => (concept ? [[concept, kept[concept] ?? today[concept] ?? "intermediate"]] : [])));
 
 export function lessonSteps(sections: Section[], levels: Record<string, Level>, tasks: { slug: string; concept: string }[]): Step[] {
   const stepped = sections.filter((s) => s.levels || s.short);
