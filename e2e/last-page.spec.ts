@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { cleanupLearner, learn, userId } from "./learner";
 
@@ -5,6 +6,7 @@ const LESSON = "/lesson/follow-the-arrow";
 const PATHWAY = "working-arrows";
 const CARDS_BEFORE_THE_FIRST_TASK = 3;
 const SAVE_TIMEOUT_MS = 10_000;
+const DOUBLE_TAP_GUARD_MS = 800;
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const onward = (page: Page) => button(page, "Continue");
@@ -22,11 +24,13 @@ const firstTask = (page: Page) => page.getByText("Put the arrow where the list s
 const secondTask = (page: Page) => page.getByText("Which line is the mistake?");
 const recap = (page: Page) => page.getByRole("region", { name: "Today you learned" });
 const miss = async (page: Page) => {
-  while (!(await onward(page).count())) {
-    await button(page, "I don't know yet").click();
-    await expect(onward(page).or(button(page, "I don't know yet"))).toBeEnabled();
+  const dontKnow = button(page, "I don't know yet");
+  for (;;) {
+    await expect(onward(page).or(dontKnow)).toBeVisible();
+    if (await onward(page).count()) return onward(page).click();
+    await page.waitForTimeout(DOUBLE_TAP_GUARD_MS);
+    await dontKnow.click({ timeout: SAVE_TIMEOUT_MS }).catch(() => {});
   }
-  await onward(page).click();
 };
 
 let lia: string;
@@ -37,7 +41,6 @@ const savedAfter = async (before: string | null, act: () => Promise<void>) => {
   return lastPage();
 };
 
-test.describe.configure({ mode: "serial" });
 test.beforeEach(async ({ page }) => {
   lia = await userId("lia");
   await cleanupLearner(lia);
@@ -141,4 +144,33 @@ test("a finished lesson opens at its first page", async ({ page }) => {
   await learn().from("lesson_progress").insert({ user_id: lia, lesson_id: lesson.id, section_reached: "arrow", last_place: { page: "end", levels: {} }, completed_at: new Date().toISOString() }).throwOnError();
   await page.goto(LESSON);
   await expect(page.getByText("Page 1 of 5")).toBeVisible();
+});
+
+test("the bar and the page count fit a phone and a computer, light and dark", async ({ page }) => {
+  test.setTimeout(120_000);
+  const SCREENS = { phone: { width: 320, height: 640 }, computer: { width: 1280, height: 900 } };
+  const picture = async (moment: string) => {
+    for (const [name, size] of Object.entries(SCREENS))
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.setViewportSize(size);
+        await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${moment}, ${name}`).toBeLessThanOrEqual(0);
+        expect((await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+        await page.screenshot({ path: test.info().outputPath(`${moment}-${name}-${colorScheme}.png`) });
+      }
+  };
+  await page.goto(LESSON);
+  await expect(page.getByText("Page 1 of 5")).toBeVisible();
+  await picture("first-page");
+  for (let card = 0; card < CARDS_BEFORE_THE_FIRST_TASK; card++) await onward(page).click();
+  await expect(page.getByText("Page 4 of 5")).toBeVisible();
+  await picture("question");
+  await miss(page);
+  await miss(page);
+  await expect(page.getByText("2 missed questions left")).toBeVisible();
+  await picture("missed-questions");
+  await page.goto(`${LESSON}/read`);
+  await expect(page.getByRole("heading", { name: "Follow the arrow", level: 1 })).toBeVisible();
+  await expect(page.getByText(/^Idea \d+$/)).toHaveCount(0);
+  await picture("full-version");
 });
