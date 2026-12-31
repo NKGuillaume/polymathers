@@ -18,6 +18,13 @@ const base = {
   caption: z.string().min(1).max(220),
 };
 
+const SMALLEST_FIGURE_WIDTH = 288;
+const TABLE_LETTER_WIDTH = 8.8;
+const TABLE_CELL_PADDING = 8;
+const longestWord = (cell: string) => Math.max(...cell.replace(/\$[^$]*\$|[`*]/g, "").split(/[\s-]+/).map((word) => word.length));
+const narrowestTable = (head: string[], rows: string[][]) =>
+  head.reduce((width, title, column) => width + TABLE_CELL_PADDING + TABLE_LETTER_WIDTH * Math.max(...[title, ...rows.map((row) => row[column] ?? "")].map(longestWord)), 0);
+
 const StillSchema = z
   .discriminatedUnion("kind", [
     z.strictObject({ ...base, kind: z.literal("flow"), steps: z.array(part).min(2).max(6), links: z.array(z.string()).optional(), loop: t.optional() }),
@@ -77,6 +84,7 @@ const StillSchema = z
     if (f.kind === "bars" && f.top && f.bars.some((b) => b.v > f.top!)) bad("a bar is longer than top");
     if (f.kind === "flow" && f.links && f.links.length !== f.steps.length - 1) bad("links needs one label for each gap (use an empty one)");
     if (f.kind === "table" && f.rows.some((r) => r.length !== f.head.length)) bad("each row needs as many cells as the head");
+    if (f.kind === "table" && narrowestTable(f.head, f.rows) > SMALLEST_FIGURE_WIDTH) bad("the table is too wide for a small phone: use fewer columns or shorter words");
     if (f.kind === "table" && f.marks?.some(([r, k]) => f.rows[r]?.[k] === undefined)) bad("a mark points outside the table");
     if (f.kind === "cells" && f.rows.some((r) => [...(r.marks ?? []), ...(r.ghosts ?? [])].some((i) => i < 0 || i >= r.cells.length))) bad("a mark points outside the row");
     if (f.kind === "cells" && f.rows.some((r) => Array.isArray(r.index) && r.index.length !== r.cells.length)) bad("index needs one label for each cell");
