@@ -73,7 +73,7 @@ export function Clues({ board, caption, alt }: { board: CluesBoard; caption: str
   return (
     <div className="figure w-full max-w-[528px]">
       <Tasks caption={caption} tasks={board.tasks} done={tasksDone} />
-      <Plane plane={pictureOf(board, state)} help={Math.max(HELP_START, help)} alt={alt} tips={board.spot ? [{ at: spot, name: board.spot.t, onMove: (to) => act({ do: "drag", to }) }] : []} />
+      <Plane plane={pictureOf(board, state)} help={Math.max(HELP_START, help)} alt={alt} tips={board.spot ? [{ at: spot, name: board.spot.t, onMove: (to) => act({ do: "drag", to }), onDrop: () => act({ do: "drop" }) }] : []} />
       {dialsNow(board, state).map(({ place, clue, part, t, limits }) => {
         const now = lines[clue][part];
         return (

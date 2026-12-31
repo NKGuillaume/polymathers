@@ -7,13 +7,13 @@ import { MachinePartsSchema, machineProblems } from "@/lib/content/machine";
 import { PlaneSchema } from "@/lib/content/plane";
 import { playMachine, startMachine, type MachineAct } from "@/lib/machine";
 import { acrossPicture } from "@/lib/plane";
-import { solveClues } from "./solve-clues";
+import { playCluesWhole, solveClues } from "./solve-board";
 
 const root = path.resolve(__dirname, "../../content");
 const figures = loadContent(root).lessons.flatMap((lesson) => lesson.sections.flatMap((section) => (section.figures ?? []).flatMap((figure) => (figure.kind === "clues" ? [{ name: `${lesson.slug}: ${figure.caption}`, board: figure as CluesBoard }] : []))));
 const TWO = [{ t: "A", x: 2, y: 1, is: 5 }, { t: "B", x: 1, y: 1, is: 3 }];
 const parts = (extra: object = {}) => CluesPartsSchema.parse({ x: [0, 6], y: [0, 6], clues: TWO, spot: { at: [0, 0], t: "taste" }, shows: ["checks"], tasks: [{ t: "t", goal: { fits: true }, done: "d" }], hints: ["h"], ...extra });
-const playAll = (board: CluesBoard, acts: CluesAct[]) => acts.reduce((state, act) => playClues(board, state, act), startClues(board));
+const playAll = (board: CluesBoard, acts: CluesAct[]) => acts.reduce((state, act) => playCluesWhole(board, state, act), startClues(board));
 const line = (x: number, y: number, is: number): Line => ({ x, y, is });
 
 it("every clues picture in the real lessons can be finished, and no task is done at the start", () => {
@@ -55,6 +55,15 @@ describe("lines", () => {
 });
 
 describe("a clues picture", () => {
+  it("counts a spot once it is let go, never on the way past", () => {
+    const board = parts({ clues: [TWO[0]], tasks: [{ t: "t", goal: { found: 2 }, done: "d" }] });
+    const past = ([[0, 5], [1, 3], [2, 1]] as const).reduce((state, [x, y]) => playClues(board, state, { do: "drag", to: [x, y] }), startClues(board));
+    expect([past.tasksDone, past.found.length]).toEqual([0, 0]);
+    const landed = playClues(board, past, { do: "drop" });
+    expect(landed.found).toEqual([[2, 1]]);
+    expect(playClues(board, playClues(board, landed, { do: "drag", to: [0, 5] }), { do: "drop" }).tasksDone).toBe(1);
+  });
+
   it("is done once the spot fits every clue that shows", () => {
     expect(playAll(parts(), [{ do: "drag", to: [0, 5] }]).tasksDone).toBe(0);
     expect(playAll(parts(), [{ do: "drag", to: [2, 1] }]).tasksDone).toBe(1);
@@ -133,7 +142,7 @@ describe("an arrow that has to stay on its line", () => {
 
   it("counts only when it lands on that many times itself", () => {
     const board = spread();
-    const doneAt = (to: [number, number]) => playMachine(board, startMachine(board), dragTo(to)).tasksDone;
+    const doneAt = (to: [number, number]) => playMachine(board, playMachine(board, startMachine(board), dragTo(to)), { do: "drop" }).tasksDone;
     expect([doneAt([1, 1]), doneAt([-1, -1]), doneAt([1, -1]), doneAt([0, 1]), doneAt([0, 0])]).toEqual([1, 1, 0, 0, 0]);
   });
 

@@ -1,5 +1,7 @@
 import { movesNow, play, startBoard, type BoardAct, type BoardState } from "@/lib/board";
+import { cluesMovesNow, dialsNow, playClues, startClues, type CluesAct, type CluesState } from "@/lib/clues";
 import type { Board } from "@/lib/content/board";
+import type { CluesBoard } from "@/lib/content/clues";
 import type { MachineBoard } from "@/lib/content/machine";
 import type { Sheet } from "@/lib/content/sheet";
 import { machineMovesNow, playMachine, startMachine, staysInPicture, type MachineAct, type MachineState } from "@/lib/machine";
@@ -74,4 +76,20 @@ export const solveSheet = (sheet: Sheet) =>
     actsFrom: ({ isFlipped }) => [{ do: "flip" }, ...(isFlipped ? sheet.columns : sheet.rows).flatMap((_, row) => (isFlipped ? sheet.rows : sheet.columns).map((_, column): SheetAct => ({ do: "tap", cell: isFlipped ? [column, row] : [row, column] })))],
     play: (state, act) => playSheet(sheet, state, act),
     seenAs: (state) => JSON.stringify(state),
+  });
+
+const cluesActs = (board: CluesBoard, state: CluesState): CluesAct[] => [
+  { do: "again" },
+  ...cluesMovesNow(board, state).map((move): CluesAct => ({ do: "press", move: move.key })),
+  ...dialsNow(board, state).flatMap(({ place }) => ([1, -1] as const).map((by): CluesAct => ({ do: "turn", dial: place, by }))),
+  ...(board.spot ? range(board.x).flatMap((x) => range(board.y).map((y): CluesAct => ({ do: "drag", to: [x, y] }))) : []),
+];
+export const playCluesWhole = (board: CluesBoard, state: CluesState, act: CluesAct) => (act.do === "drag" ? playClues(board, playClues(board, state, act), { do: "drop" }) : playClues(board, state, act));
+export const solveClues = (board: CluesBoard) =>
+  solve<CluesState, CluesAct>({
+    tasks: board.tasks.length,
+    start: (tasksDone) => ({ ...startClues(board), tasksDone }),
+    actsFrom: (state) => cluesActs(board, state),
+    play: (state, act) => playCluesWhole(board, state, act),
+    seenAs: ({ lines, spot, found }) => JSON.stringify([lines, spot, found]),
   });

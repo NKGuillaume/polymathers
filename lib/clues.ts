@@ -36,7 +36,7 @@ export function answersOf(lines: Line[]): Answers {
 }
 
 export type CluesState = { lines: Line[]; spot: Point; found: Point[]; tasksDone: number };
-export type CluesAct = { do: "drag"; to: Point } | { do: "turn"; dial: number; by: 1 | -1 } | { do: "press"; move: string } | { do: "again" };
+export type CluesAct = { do: "drag"; to: Point } | { do: "drop" } | { do: "turn"; dial: number; by: 1 | -1 } | { do: "press"; move: string } | { do: "again" };
 
 const NOWHERE: Point = [0, 0];
 export const startClues = (board: CluesBoard): CluesState => ({ lines: board.clues.map(({ x, y, is }) => ({ x, y, is })), spot: board.spot?.at ?? NOWHERE, found: [], tasksDone: 0 });
@@ -56,14 +56,16 @@ function goalMet(goal: ClueGoal, board: CluesBoard, state: CluesState): boolean 
   );
 }
 
-function withSpot(board: CluesBoard, state: CluesState, spot: Point): CluesState {
-  const isNew = cluesNow(board, state).every(({ line }) => isOn(line, spot)) && !state.found.some((earlier) => samePoint(earlier, spot));
-  return { ...state, spot, found: isNew ? [...state.found, spot] : state.found };
+function dropped(board: CluesBoard, state: CluesState): CluesState {
+  const { spot, found } = state;
+  const isNew = cluesNow(board, state).every(({ line }) => isOn(line, spot)) && !found.some((earlier) => samePoint(earlier, spot));
+  return isNew ? { ...state, found: [...found, spot] } : state;
 }
 const withLine = (state: CluesState, clue: number, line: Line): CluesState => ({ ...state, found: [], lines: state.lines.map((one, i) => (i === clue ? line : one)) });
 
 function acted(board: CluesBoard, state: CluesState, act: CluesAct): CluesState {
-  if (act.do === "drag") return board.spot ? withSpot(board, state, snapTo(board, act.to)) : state;
+  if (act.do === "drag") return board.spot ? { ...state, spot: snapTo(board, act.to) } : state;
+  if (act.do === "drop") return board.spot ? dropped(board, state) : state;
   if (act.do === "turn") {
     const dial = dialsNow(board, state).find((one) => one.place === act.dial);
     if (!dial) return state;
@@ -89,5 +91,6 @@ export function withTasksDone(board: CluesBoard, state: CluesState): CluesState 
 export function playClues(board: CluesBoard, before: CluesState, act: CluesAct): CluesState {
   if (act.do === "again") return { ...startClues(board), tasksDone: before.tasksDone };
   const state = acted(board, before, act);
-  return state === before ? state : withTasksDone(board, state);
+  const isStillMoving = act.do === "drag" || (state === before && act.do !== "drop");
+  return isStillMoving ? state : withTasksDone(board, state);
 }
