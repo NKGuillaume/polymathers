@@ -1,0 +1,813 @@
+matrix-transformations:
+- kind: ask
+  alt: A grid with a star at 3 across and 4 up, before the machine has run.
+  caption: Take a guess. Where does [3, 4] land?
+  guess: three-four
+  views:
+  - t: before
+    plane:
+      x: [-1, 7]
+      y: [-1, 5]
+      names:
+      - across
+      - up
+      stars:
+      - at: [3, 4]
+        t: '[3, 4]'
+  options:
+  - t: '[5, 4]'
+  - t: '[6, 4]'
+  - t: '[6, 8]'
+- kind: machine
+  alt: 'A poster on a grid, with two dots that can be dragged: where [1, 0] lands and where [0, 1] lands. The whole
+    grid and the poster follow them.'
+  caption: Drag either dot. You can also tap a spot, or use the arrow keys.
+  x: [-5, 7]
+  y: [-3, 6]
+  names:
+  - across
+  - up
+  shape: poster
+  drag:
+  - first
+  - second
+  shows:
+  - matrix
+  tasks:
+  - t: Drag the 1st dot to [2, 0].
+    goal:
+      first: [2, 0]
+      second: [0, 1]
+    done: Twice as wide, just as tall.
+  - t: 'Make the poster lean: put the 2nd dot on [1, 1].'
+    goal:
+      second: [1, 1]
+    done: The bottom edge stayed, and the top slid over. Every upright line leans now.
+  - t: Now turn it a quarter to the left. Right should go up, and up should go left.
+    goal:
+      first: [0, 1]
+      second: [-1, 0]
+    done: Two dots moved, and every corner followed.
+  hints:
+  - Pull it one step to the right.
+  - One across, one up.
+  - The 1st dot goes to [0, 1]. The 2nd dot goes to [−1, 0].
+- kind: ask
+  alt: Two grids. In the first, a star sits at 3 across and 4 up. In the second, everything is twice as wide and
+    the star sits at 6 across and 4 up.
+  caption: How can two landing spots settle all the others?
+  after:
+    guess: three-four
+    says:
+      '[6, 4]': You guessed [6, 4], and that’s where it is.
+      '[5, 4]': 'You guessed [5, 4]. It lands on [6, 4]: across doubles, it doesn’t just grow by 2.'
+      '[6, 8]': 'You guessed [6, 8]. It lands on [6, 4]: only across doubles.'
+  views:
+  - t: Before
+    plane:
+      x: [-1, 7]
+      y: [-1, 5]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [1, 0]
+        t: 1st
+      - at: [0, 1]
+        t: 2nd
+      stars:
+      - at: [3, 4]
+        t: '[3, 4]'
+  - t: After
+    says: 3 × [2, 0] + 4 × [0, 1] = [6, 4]
+    plane:
+      x: [-1, 7]
+      y: [-1, 5]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [2, 0]
+        t: 1st
+      - at: [0, 1]
+        t: 2nd
+      stars:
+      - at: [6, 4]
+        t: '[6, 4]'
+      machine:
+        columns: [[2, 0], [0, 1]]
+  options:
+  - t: The machine moves one spot at a time
+    note: Then two of them would tell you nothing about the rest.
+  - t: The poster is small enough
+    note: It works for the whole grid, however far out.
+  - t: Every spot is a mix of those two arrows
+    right: true
+    note: Yes. [3, 4] is 3 of the first and 4 of the second, before and after.
+  then: A matrix is a machine for arrows. Its columns are the spots where [1, 0] and [0, 1] land. Mix those two,
+    and you know where anything lands.
+fixed-middle:
+- kind: ask
+  alt: A poster on a grid. After the mistake it is two and a half times as wide with its corner still in the middle.
+    After the fix it has moved three to the right.
+  caption: Why can’t any matrix do this?
+  views:
+  - t: Mistake
+    says: The poster got wider. Its corner is still in the middle.
+    plane:
+      x: [-1, 7]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[2.5, 0], [0, 1]]
+        shape: poster
+  - t: Fix
+    says: Add [3, 0] to every corner.
+    plane:
+      x: [-1, 7]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [3, 0]
+        t: '[3, 0]'
+        tone: good
+      machine:
+        columns: [[1, 0], [0, 1]]
+        shift: [3, 0]
+        shape: poster
+  options:
+  - t: 0 of each column is always [0, 0]
+    right: true
+    note: Yes. The corner in the middle takes nothing from either column.
+  - t: A matrix only makes things bigger
+    note: It turns, leans and shrinks too.
+  - t: The numbers were too small
+    note: Bigger columns still leave [0, 0] at [0, 0].
+  then: A matrix keeps the middle in place and straight lines straight. To move everything over, add the same arrow
+    to every point.
+matrix-multiplication:
+- kind: ask
+  alt: A poster on a grid, standing upright with its corner in the middle.
+  caption: Take a guess. Does it matter which one runs first?
+  guess: same-poster
+  views:
+  - t: poster
+    plane:
+      x: [-3, 5]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[1, 0], [0, 1]]
+        shape: poster
+  options:
+  - t: Same poster
+  - t: Different posters
+- kind: machine
+  alt: A poster on a grid with two buttons, Turn and Wide. Each press runs one machine on the poster, and the matrix
+    of everything so far is shown.
+  caption: The matrix shows both machines rolled into one.
+  x: [-7, 5]
+  y: [-5, 5]
+  names:
+  - across
+  - up
+  shape: poster
+  shows:
+  - matrix
+  moves:
+  - key: turn
+    t: Turn
+    columns: [[0, 1], [-1, 0]]
+  - key: wide
+    t: Wide
+    columns: [[2, 0], [0, 1]]
+  tasks:
+  - t: Press Turn, then Wide.
+    goal:
+      ran:
+      - turn
+      - wide
+    done: 'It lies on its side, 6 across and 2 up. Read the two columns: [0, 1] and [−2, 0].'
+  - t: Press “Start again”. Now Wide first, then Turn.
+    goal:
+      ran:
+      - wide
+      - turn
+    done: 3 across and 4 up. Same two machines, another poster.
+  hints:
+  - Turn first. Start again if you pressed the other one.
+  - “Start again” puts the poster back. Then press Wide.
+- kind: ask
+  alt: Two posters lying on their sides. One is six across and two up. The other is three across and four up.
+  caption: Why did the order change the result?
+  after:
+    guess: same-poster
+    says:
+      Same poster: You guessed the same poster. They come out different.
+      Different posters: You guessed different posters, and they are.
+  views:
+  - t: Turn, then Wide
+    says: '`wide @ turn`'
+    plane:
+      x: [-7, 3]
+      y: [-1, 5]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[0, 1], [-2, 0]]
+        shape: poster
+  - t: Wide, then Turn
+    says: '`turn @ wide`'
+    plane:
+      x: [-7, 3]
+      y: [-1, 5]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[0, 2], [-1, 0]]
+        shape: poster
+  options:
+  - t: Turning makes the poster smaller
+    note: A turn keeps every length.
+  - t: The second machine gets a different poster
+    right: true
+    note: Yes. Wide stretches across, and after a turn something else lies across.
+  - t: One of the machines is stronger
+    note: Both did exactly the same job each time.
+  then: 'Two machines in a row are one machine. Its matrix is the product, and the one that runs first stands on
+    the right: `wide @ turn` turns first.'
+order-of-machines:
+- kind: ask
+  alt: Two grids with the same large poster, four across and six up, reached in two different orders.
+  caption: Why can these two swap, when Turn and Wide couldn’t?
+  views:
+  - t: Wide, then Tall
+    plane:
+      x: [-1, 7]
+      y: [-1, 7]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[2, 0], [0, 2]]
+        shape: poster
+  - t: Tall, then Wide
+    plane:
+      x: [-1, 7]
+      y: [-1, 7]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[2, 0], [0, 2]]
+        shape: poster
+  options:
+  - t: They both make things bigger
+    note: A lean and a stretch can’t always swap either. Growing isn’t the reason.
+  - t: Each one minds its own direction
+    right: true
+    note: Yes. Wide only touches across, and Tall only touches up.
+  - t: The poster is upright
+    note: They’d swap on a tilted poster too.
+  then: Machines can swap when neither one changes what the other works on. If you aren’t sure, follow [1, 0] and
+    [0, 1] both ways.
+transpose:
+- kind: ask
+  alt: Three lines of code that write the ratings of Maya, Leo and Tess as three rows of four numbers.
+  caption: Take a guess. Leo’s rating of Chase is in row 1, column 2. Where is it once every film has a row?
+  guess: after-the-flip
+  views:
+  - t: ratings
+    code:
+    - 'ratings = np.array([[5, 1, 4, 2],   # maya'
+    - '                    [1, 5, 2, 4],   # leo'
+    - '                    [3, 4, 0, 5]])  # tess'
+    lit: [1]
+  options:
+  - t: Row 1, column 2, as before
+  - t: Row 2, column 1
+  - t: It has to be typed in again
+- kind: sheet
+  alt: A table of ratings with a row for each person and a column for each film. Every number can be tapped.
+  caption: Rows and columns are counted from 0.
+  name: ratings
+  rows:
+  - Maya
+  - Leo
+  - Tess
+  columns:
+  - Crash
+  - June
+  - Chase
+  - Paris
+  cells:
+  - [5, 1, 4, 2]
+  - [1, 5, 2, 4]
+  - [3, 4, 0, 5]
+  tasks:
+  - t: Tap Leo’s rating of Chase.
+    goal:
+      cell: [1, 2]
+      isFlipped: false
+    done: Row 1, column 2. It’s a 2.
+  - t: Flip the table. Then find the same rating again.
+    goal:
+      cell: [1, 2]
+      isFlipped: true
+    done: Row 2, column 1. The same 2, and the two numbers in its address traded places.
+  - t: In the flipped table, what did Tess give Paris?
+    goal:
+      cell: [2, 3]
+      isFlipped: true
+    done: A 5, in row 3, column 2. Paris has a row of its own now.
+  hints:
+  - Go down to Leo, then across to Chase.
+  - Chase is a row now. Leo is a column.
+  - Go down to Paris, then across to Tess.
+- kind: ask
+  alt: 'Two shapes in code: three rows and four columns before the flip, four rows and three columns after it.'
+  caption: What did the flip do to each number?
+  after:
+    guess: after-the-flip
+    says:
+      Row 2, column 1: You guessed row 2, column 1, and there it is.
+      Row 1, column 2, as before: You guessed the same place. It moved to row 2, column 1.
+      It has to be typed in again: You guessed it needs typing. One `.T` does it, and nothing gets typed twice.
+  views:
+  - t: Before
+    code:
+    - 'ratings.shape    # (3, 4)'
+    - 'ratings[1][2]    # 2'
+  - t: After
+    code:
+    - 'ratings.T.shape  # (4, 3)'
+    - 'ratings.T[2][1]  # 2'
+  options:
+  - t: It swapped its row and column
+    right: true
+    note: Yes. Row 1, column 2 became row 2, column 1.
+  - t: It moved to the next row
+    note: Some did, and some moved further. The rule is about both numbers of the address.
+  - t: It turned the table a quarter
+    note: A turned table would list the films or the people backward. Look at who stands first.
+  then: 'The transpose trades rows and columns: whatever was at row r, column c is now at row c, column r. In Python
+    it’s `.T`.'
+shapes-that-fit:
+- kind: ask
+  alt: Two lines of code. In the first, the shapes (3, 2) and (4, 2) stand side by side. In the second, they are
+    (3, 2) and (2, 4).
+  caption: What do the two middle numbers count?
+  views:
+  - t: Mistake
+    says: The middle numbers are 2 and 4. It stops with an error.
+    code:
+    - '# (3, 2)   (4, 2)'
+    - tastes  @  films
+  - t: Fix
+    says: The middle numbers are 2 and 2. Out comes (3, 4).
+    code:
+    - '# (3, 2)   (2, 4)'
+    - tastes  @  films.T
+  options:
+  - t: How many scores come out
+    note: That’s 3 × 4, the two outside numbers.
+  - t: How many people there are
+    note: That’s the 3, on the outside.
+  - t: How long the two lists are that meet
+    right: true
+    note: Yes. A row of 2 numbers can only meet a column of 2 numbers.
+  then: (p, q) @ (q, r) runs, and gives (p, r). The middle numbers have to match, and they have to mean the same
+    thing.
+the-extra-one:
+- kind: ask
+  alt: 'Four lines of code: a matrix with three rows and three columns, and a point with an extra 1 at the end.'
+  caption: Take a guess. What does the extra 1 do?
+  guess: what-does-the-one-do
+  views:
+  - t: code
+    code:
+    - move = np.array([[1, 0, 3],
+    - '                 [0, 1, 1],'
+    - '                 [0, 0, 1]])'
+    - move @ [2, 5, 1]
+    lit: [3]
+  options:
+  - t: It makes everything 1 bigger
+  - t: It switches on a third column
+  - t: It counts the points
+- kind: machine
+  alt: A poster on a grid. The spot where the middle lands can be dragged, and the poster goes with it. A matrix
+    with three columns shows the spot in its third column.
+  caption: The bottom row stays 0, 0, 1. It hands the extra 1 on.
+  x: [-6, 6]
+  y: [-3, 6]
+  names:
+  - across
+  - up
+  shape: poster
+  drag:
+  - middle
+  hasExtraOne: true
+  shows:
+  - matrix
+  moves:
+  - key: turn
+    t: Turn
+    from: 1
+    columns: [[0, 1], [-1, 0]]
+  tasks:
+  - t: Drag the middle to [3, 1]. Watch the third column.
+    goal:
+      middle: [3, 1]
+    done: The poster came along. The first two columns didn’t change at all.
+  - t: Now press Turn. Does the corner stay on its spot?
+    goal:
+      ran:
+      - turn
+    done: It swung away. A turn still goes around the middle of the grid.
+  hints:
+  - 3 across, 1 up.
+  - Press Turn once. Look at where the corner goes.
+- kind: ask
+  alt: Two versions of a short program. With an extra 1 the point moves to 5 across and 6 up. With an extra 0 it
+    stays at 2 across and 5 up.
+  caption: So what does the extra 1 do?
+  after:
+    guess: what-does-the-one-do
+    says:
+      It switches on a third column: You guessed the switch, and that’s it.
+      It makes everything 1 bigger: You guessed 1 bigger. It adds the third column, and here that’s [3, 1].
+      It counts the points: You guessed it counts. It switches on the third column.
+  views:
+  - t: With a 1
+    says: A place moves along.
+    code:
+    - move @ [2, 5, 1]
+    - '# [5, 6, 1]'
+  - t: With a 0
+    says: A direction stays the same. “Up” is still up after a move.
+    code:
+    - move @ [2, 5, 0]
+    - '# [2, 5, 0]'
+  options:
+  - t: It makes room for a third direction
+    note: It could, in 3D. Here the picture stays flat.
+  - t: It makes the point one longer
+    note: The point stays where it was. The 1 is only for the machine.
+  - t: It adds the third column once
+    right: true
+    note: Yes. 1 of the third column, whatever the point is.
+  then: Write a point as [across, up, 1], and a third column gets added to every point. Now one matrix can stretch,
+    turn and move.
+turn-in-place:
+- kind: machine
+  alt: 'A poster with its corner at 3 across and 1 up, and three buttons: To the middle, Turn, and Back. Each press
+    runs one machine on the poster.'
+  caption: Each press works on the poster as it is now.
+  x: [-6, 6]
+  y: [-4, 6]
+  names:
+  - across
+  - up
+  shape: poster
+  start:
+    shift: [3, 1]
+  hasExtraOne: true
+  shows:
+  - matrix
+  moves:
+  - key: to-middle
+    t: To the middle
+    shift: [-3, -1]
+  - key: turn
+    t: Turn
+    columns: [[0, 1], [-1, 0]]
+  - key: back
+    t: Back
+    shift: [3, 1]
+  tasks:
+  - t: Press Turn on its own. Where does the corner go?
+    goal:
+      ran:
+      - turn
+    done: To [−1, 3]. The whole poster swung around the middle of the grid.
+  - t: Press “Start again”. Turn it so that its corner ends on [3, 1].
+    goal:
+      ran:
+      - to-middle
+      - turn
+      - back
+    done: To the middle, turn, back. The corner is home again.
+  hints:
+  - Press Turn once.
+  - Bring the corner to the middle first. A turn leaves the middle alone.
+matrix-determinant:
+- kind: ask
+  alt: A poster on a grid that leans to the right. A dotted outline shows it standing upright before.
+  caption: Take a guess. How much paper does the leaning poster need?
+  guess: lean-paper
+  views:
+  - t: leaning
+    plane:
+      x: [-1, 6]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      machine:
+        columns: [[1, 0], [1, 1]]
+        shape: poster
+  options:
+  - t: More
+  - t: Just as much
+  - t: Less
+- kind: machine
+  alt: A box on a grid, made from a unit square. Its two edges can be dragged, and its area is shown.
+  caption: The two dots are the landing spots, as before.
+  x: [-3, 6]
+  y: [-4, 5]
+  names:
+  - across
+  - up
+  shape: square
+  start:
+    columns: [[2, 0], [0, 3]]
+  drag:
+  - first
+  - second
+  shows:
+  - matrix
+  - area
+  tasks:
+  - t: 'Make it lean: drag the 2nd dot to [3, 3].'
+    goal:
+      first: [2, 0]
+      second: [3, 3]
+    done: Still 6. It leans, with the same bottom edge and the same height.
+  - t: 'Now squash it: get the area to 0, with both dots away from the middle.'
+    goal:
+      area: 0
+    done: Both edges lie on one line, so there’s no room left between them.
+  - t: 'Flip it over: get the area to −6.'
+    goal:
+      area: -6
+    done: Below zero. The size is 6, and you’re looking at the back of the paper.
+  hints:
+  - Keep the height at 3 and go three steps to the right.
+  - Put the 2nd dot on the line of the 1st one.
+  - 'Swap the two dots: 1st up at [0, 3], 2nd at [2, 0].'
+- kind: ask
+  alt: Two boxes with the same bottom edge and the same height. One stands upright, and the other leans to the right.
+  caption: What decides the area of the leaning box?
+  after:
+    guess: lean-paper
+    says:
+      Just as much: You guessed just as much, and that’s right.
+      More: You guessed more. The slanted side is longer, but the area is the same.
+      Less: You guessed less. It looks thinner, but the area is the same.
+  views:
+  - t: Upright
+    says: 2 × 3 − 0 × 0 = 6
+    plane:
+      x: [-1, 6]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [2, 0]
+        t: 1st
+      - at: [0, 3]
+        t: 2nd
+      machine:
+        columns: [[2, 0], [0, 3]]
+        shape: square
+  - t: Leaning
+    says: 2 × 3 − 0 × 3 = 6
+    plane:
+      x: [-1, 6]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [2, 0]
+        t: 1st
+      - at: [3, 3]
+        t: 2nd
+      machine:
+        columns: [[2, 0], [3, 3]]
+        shape: square
+  options:
+  - t: How far over it leans
+    note: Lean it as far as you like. It’s the same stack of cards.
+  - t: How long its sides are
+    note: The leaning side got longer, and the area stayed.
+  - t: The bottom edge and the height
+    right: true
+    note: Yes. Neither one changed when it leaned.
+  then: The determinant is the number every area gets multiplied by. For the columns [a, b] and [c, d] it’s a ×
+    d − b × c. Zero is flat, and below zero is flipped over.
+nearly-zero:
+- kind: ask
+  alt: Two short programs. The first compares the determinant with zero exactly and says False. The second asks
+    whether it is close to zero and says True.
+  caption: Why did the first test miss it?
+  views:
+  - t: Mistake
+    code:
+    - det = 0.1 * 3 - 0.3 * 1
+    - 'print(det == 0)           # False'
+    - 'print(det)     # 5.55e-17, almost 0'
+    lit: [1]
+  - t: Fix
+    code:
+    - det = 0.1 * 3 - 0.3 * 1
+    - 'print(np.isclose(det, 0)) # True'
+    lit: [1]
+  options:
+  - t: The machine isn’t quite flat
+    note: On paper it is. [0.3, 3] is three times [0.1, 1].
+  - t: A tenth is rounded inside a computer
+    right: true
+    note: Yes. It works with ones and zeros, and a tenth never fits exactly.
+  - t: '`==` only works on whole numbers'
+    note: It works on any number, and compares every last digit. That’s the trouble.
+  then: 'Numbers with decimals are rounded. Don’t ask whether they equal 0. Ask whether they’re close to it: `np.isclose(det,
+    0)`.'
+inverse-matrices:
+- kind: ask
+  alt: A slanted grid. The two landing spots are [2, 1] and [1, 1], and a corner of a poster sits on [5, 3].
+  caption: Take a guess. One corner landed on [5, 3]. Can you find out where it was?
+  guess: get-back
+  views:
+  - t: after the machine
+    plane:
+      x: [-1, 6]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [2, 1]
+        t: 1st
+      - at: [1, 1]
+        t: 2nd
+      - at: [5, 3]
+        t: corner
+      machine:
+        columns: [[2, 1], [1, 1]]
+  options:
+  - t: Yes, exactly
+  - t: Only roughly
+  - t: No, it’s gone
+- kind: machine
+  alt: A poster on a grid, with buttons for three machines and an undo button.
+  caption: Undo looks for a machine that brings every corner home.
+  x: [-4, 6]
+  y: [-3, 5]
+  names:
+  - across
+  - up
+  shape: poster
+  shows:
+  - matrix
+  - area
+  moves:
+  - key: lean
+    t: Lean right
+    columns: [[1, 0], [1, 1]]
+  - key: turn
+    t: Turn left
+    columns: [[0, 1], [-1, 0]]
+  - key: squash
+    t: Squash flat
+    from: 1
+    columns: [[1, 0], [0, 0]]
+  - key: undo
+    t: Undo
+    undo: true
+  tasks:
+  - t: Lean the poster, then undo it.
+    goal:
+      ran:
+      - lean
+      - undo
+    done: Back home. Leaning left takes back leaning right.
+  - t: Now squash it flat, then try to undo that.
+    goal:
+      isStuck: true
+    done: Stuck. The whole poster lies on one line, and no machine knows how tall it was.
+  hints:
+  - Press “Lean right”, then “Undo”.
+  - Press “Squash flat”, then “Undo”. Nothing can go back, and that’s the point.
+- kind: machine
+  alt: A leaning poster on a grid. Two dots set a second machine that runs after the lean.
+  caption: Your machine runs after the lean. The two dots say where it sends [1, 0] and [0, 1].
+  x: [-4, 6]
+  y: [-3, 5]
+  names:
+  - across
+  - up
+  shape: poster
+  before:
+    columns: [[1, 0], [1, 1]]
+  drag:
+  - first
+  - second
+  shows:
+  - matrix
+  tasks:
+  - t: Drag the two dots until the poster stands upright again.
+    goal:
+      isBack: true
+    done: 'You built the undo: [1, 0] stays, and [0, 1] goes to [−1, 1].'
+  hints:
+  - The bottom edge is fine already, so leave the 1st dot alone.
+  - The top moved to the right. Send the 2nd dot to the left, and keep its height.
+- kind: ask
+  alt: Two grids. In the first, only one mix of the two columns reaches the corner. In the second, both columns
+    lie on one line, and two different corners land on the same spot.
+  caption: The corner is on [5, 3]. Why can you find its old spot exactly?
+  after:
+    guess: get-back
+    says:
+      Yes, exactly: You guessed that you can, and that’s right.
+      Only roughly: 'You guessed only roughly. It’s better than that: the answer is exact.'
+      No, it’s gone: You guessed that it’s gone. That happens only when a machine is flat.
+  views:
+  - t: One way there
+    says: 2 of the 1st, 1 of the 2nd
+    plane:
+      x: [-1, 6]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [4, 2]
+        t: 2 × 1st
+      - at: [5, 3]
+        from: [4, 2]
+        t: corner
+      machine:
+        columns: [[2, 1], [1, 1]]
+  - t: Flat
+    says: '[2, 0] and [0, 1] land here'
+    plane:
+      x: [-1, 6]
+      y: [-1, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [2, 1]
+        t: both
+      machine:
+        columns: [[1, 0.5], [2, 1]]
+  options:
+  - t: Every machine can be undone
+    note: Not the flat ones. There, many corners land on one spot.
+  - t: The numbers are small
+    note: Large ones work the same way.
+  - t: Only one mix of the columns makes it
+    right: true
+    note: Yes. 2 of [2, 1] and 1 of [1, 1], and nothing else. So it was on [2, 1].
+  then: The machine that takes another one back is called its inverse. It exists whenever the determinant isn’t
+    0, and NumPy finds it with `np.linalg.inv`. We’ll call that `inv` for short.
+undo-in-reverse:
+- kind: machine
+  alt: A poster on a grid that was stretched and then turned. Two buttons take back one step each.
+  caption: Went wrong? Start again, and try the other one first.
+  x: [-7, 7]
+  y: [-7, 7]
+  names:
+  - across
+  - up
+  shape: poster
+  before:
+    columns: [[0, 2], [-1, 0]]
+  shows:
+  - matrix
+  moves:
+  - key: half
+    t: Halve the width
+    columns: [[0.5, 0], [0, 1]]
+  - key: right
+    t: Turn right
+    columns: [[0, -1], [1, 0]]
+  tasks:
+  - t: Bring the poster home with the two buttons.
+    goal:
+      isBack: true
+    done: The turn came last, so it’s taken back first.
+  hints:
+  - What happened last? Take that back first.

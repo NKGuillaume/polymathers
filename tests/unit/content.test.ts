@@ -288,7 +288,7 @@ describe("loadContent", () => {
     fs.mkdirSync(path.join(tmp, "math/images"));
     fs.mkdirSync(path.join(tmp, "stray"));
     const m = problems();
-    expect(m).toContain("math/images: not a pathway (no pathway.yaml)");
+    expect(m).toContain("math/images: not a pathway (no pathway.yaml) and not a unit of one (no unit.yaml)");
     expect(m).toContain("stray: not a subject (no subject.yaml)");
   });
 
@@ -299,5 +299,40 @@ describe("loadContent", () => {
     expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it", "follow-the-arrow", "move-the-grid"]);
     fs.renameSync(path.join(d, "2-averages.md"), path.join(d, "010-averages.md"));
     expect(problems()).toMatch(/duplicate lesson number 10/);
+  });
+
+  const makeUnit = (folder: string, unit: number, pathway = "series-basics") => {
+    fs.rmSync(path.join(tmp, "math", folder, "pathway.yaml"), { force: true });
+    fs.writeFileSync(path.join(tmp, "math", folder, "unit.yaml"), `pathway: ${pathway}\nunit: ${unit}\n`);
+  };
+
+  it("puts the lessons of a pathway's units after its own, in unit order, with their own figures", () => {
+    const figuresBefore = loadContent(tmp).lessons.map((l) => [l.slug, l.sections.map((s) => s.figures)]);
+    makeUnit("worked-examples", 3);
+    makeUnit("working-arrows", 2);
+    const { pathways, lessons } = loadContent(tmp);
+    expect(pathways.map((p) => p.slug)).toEqual(["series-basics"]);
+    const taught = lessons.map((l) => [l.pathway, l.position, l.slug]);
+    expect(taught).toEqual(["sums", "averages", "follow-the-arrow", "move-the-grid", "halve-it"].map((lesson, i) => ["series-basics", i + 1, lesson]));
+    expect(new Map(lessons.map((l) => [l.slug, l.sections.map((s) => s.figures)]))).toEqual(new Map(figuresBefore as [string, unknown[]][]));
+  });
+
+  it("names a unit without lessons", () => {
+    fs.mkdirSync(path.join(tmp, "math/empty"));
+    fs.writeFileSync(path.join(tmp, "math/empty/unit.yaml"), "pathway: series-basics\nunit: 2\n");
+    expect(problems()).toContain("math/empty/unit.yaml: a unit needs at least one lesson");
+  });
+
+  it("names a unit without its pathway, two units with one number, and a folder that is both", () => {
+    makeUnit("working-arrows", 2, "nowhere");
+    expect(problems()).toContain('math/working-arrows/unit.yaml: "nowhere" is not a pathway of this subject');
+    makeUnit("working-arrows", 2);
+    makeUnit("worked-examples", 2);
+    expect(problems()).toContain('"series-basics" has two units 2');
+    makeUnit("worked-examples", 1);
+    expect(problems()).toMatch(/worked-examples\/unit.yaml: unit: /);
+    makeUnit("worked-examples", 3);
+    fs.copyFileSync(path.join(tmp, "math/series-basics/pathway.yaml"), path.join(tmp, "math/worked-examples/pathway.yaml"));
+    expect(problems()).toContain("math/worked-examples/unit.yaml: a folder is a pathway or a unit of one, not both");
   });
 });

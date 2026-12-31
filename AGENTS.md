@@ -44,6 +44,7 @@ Run `npm run check` before you say that something works (types, lint, unit tests
 | Code in tasks is indented with real spaces | `ExerciseSchema` in `lib/content/schema.ts` |
 | No two gaps or options with the same value (2 and 2.0) | `ExerciseSchema` |
 | A lesson file has no idea listed twice, no ideas that need each other in a loop, no blank title, question or section, and no misspelled field | `loadContent` and `lib/content/schema.ts` |
+| A unit names a pathway of its subject, has lessons, and shares its number with no other unit | `loadContent` in `lib/content/load.ts` |
 | Every idea has a checkpoint question in its lesson or an earlier one | `tests/unit/lessons.test.ts` |
 | A label may start with "+", "18." or "#" and stays text | `Inline` in `components/lesson/Prose.tsx` cannot make lists or headings |
 | No en or em dashes in our lessons and figures | `tests/unit/lessons.test.ts`, `FigureSchema` |
