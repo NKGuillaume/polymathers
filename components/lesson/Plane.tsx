@@ -36,6 +36,7 @@ const ROOM_FOR_NUMBER = 24;
 const NUMBER_STEPS = [1, 2, 5, 10, 20, 50];
 const LABEL_GAP = 13;
 const LINE_NAME_IN = 22;
+const LINE_NAME_BESIDE = 7;
 const LABEL_GAP_AT_TIP = 21;
 const MOST_PUSH = 1;
 const TOUCH_RADIUS = 23;
@@ -114,15 +115,17 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
     const isPushedBack = Math.abs(inside - x) > MOST_PUSH;
     return <Label key={key} x={inside} y={isPushedBack ? Math.max(gap, at(point)[1] - gap) : y} s={name} anchor={anchor} bold />;
   };
-  const nameOfLine = (end: Point, other: Point, name: string, place: number) => {
-    const [[x, y], [toX, toY]] = [at(end), at(other)];
-    const long = Math.hypot(toX - x, toY - y);
-    const [alongX, alongY] = [(toX - x) / long, (toY - y) / long];
-    const isUpright = Math.abs(alongX) < Math.abs(alongY) / 3;
-    const beside = isUpright ? LABEL_GAP : 0;
-    const above = isUpright ? 0 : -LABEL_GAP * (alongY * alongX > 0 ? -1 : 1) * (Math.abs(alongY) > Math.abs(alongX) ? 0 : 1);
-    const anchor = isUpright ? "start" : alongX > 0 ? "start" : "end";
-    return <Label key={`line ${place}`} x={inPicture(x + alongX * LINE_NAME_IN + beside, name, anchor)} y={Math.min(top + height - LABEL_GAP, Math.max(top + LABEL_GAP, y + alongY * LINE_NAME_IN + above))} s={name} anchor={anchor} bold />;
+  const nameOfLine = ([start, end]: [Point, Point], name: string, place: number) => {
+    const isUpright = start[0] === end[0];
+    const [near, far] = isUpright || place % 2 === 0 ? [end, start] : [start, end];
+    const [[x, y], [farX, farY]] = [at(near), at(far)];
+    const long = Math.hypot(farX - x, farY - y);
+    const [alongX, alongY] = [(farX - x) / long, (farY - y) / long];
+    const isSteep = Math.abs(alongY) > Math.abs(alongX) / 2;
+    const [besideX, besideY] = isSteep ? [Math.abs(alongY), -Math.sign(alongY || 1) * alongX] : [Math.sign(alongX) * alongY, -Math.abs(alongX)];
+    const anchor = isSteep ? "start" : "middle";
+    const gap = isSteep ? LINE_NAME_BESIDE : LABEL_GAP;
+    return <Label key={`line ${place}`} x={inPicture(x + alongX * LINE_NAME_IN + besideX * gap, name, anchor)} y={y + alongY * LINE_NAME_IN + besideY * gap} s={name} anchor={anchor} bold />;
   };
 
   return (
@@ -195,7 +198,7 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
         </g>
         {plane.lines?.map((line, i) => {
           const ends = acrossPicture(plane, line);
-          return line.t && ends && nameOfLine(i % 2 ? ends[0] : ends[1], i % 2 ? ends[1] : ends[0], line.t, i);
+          return line.t && ends && nameOfLine(ends, line.t, i);
         })}
         {plane.stars.map((star, i) => star.t && nameOf(star.at, [star.at[0] - 1, star.at[1]], star.t, i))}
         {plane.arrows.map((arrow, i) => arrow.t && !choose?.names.includes(arrow.t) && isFirstHere(i) && nameOf(arrow.at, arrow.from ?? [0, 0], sharing(arrow.at), i))}
