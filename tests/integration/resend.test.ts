@@ -1,6 +1,9 @@
 import { randomUUID } from "node:crypto";
+import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
+import { loadContent } from "@/lib/content/load";
+import { publish } from "@/lib/content/publish";
 import { localDb } from "./db";
 
 const GRADING_MS = 600;
@@ -27,6 +30,7 @@ let learner: string;
 let checkpoint: string;
 
 beforeAll(async () => {
+  await publish(loadContent(path.resolve(__dirname, "../fixtures/content")), db);
   const email = `resend-${tag}@example.test`;
   const made = await db.auth.admin.createUser({ email, password: tag, email_confirm: true });
   if (made.error) throw made.error;
