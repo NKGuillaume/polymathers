@@ -118,7 +118,55 @@ test("on a phone nothing scrolls sideways, and a failed send keeps the answer", 
   }
 });
 
-test("a missed task comes back before the lesson ends, and the recap says what was learned", async ({ page }) => {
+const SPARE = "A new question on an idea you missed.";
+const saved = async (id: string) =>
+  (await learn().from("attempts").select("score, helped, exercises!inner(slug)").eq("user_id", id).is("assessment_id", null).order("created_at").throwOnError()).data!
+    .map((a) => ({ slug: (a.exercises as unknown as { slug: string }).slug, score: Number(a.score), helped: a.helped }));
+const answerRight = async (page: Page) => {
+  await solve(page);
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+};
+const miss = async (page: Page) => {
+  await page.getByRole("button", { name: "I don't know yet" }).click();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+};
+
+test("a missed task brings a different question on the idea before the lesson ends, and goes on until it is right", async ({ page }) => {
+  const cyd = await userId("cyd");
+  await cleanupLearner(cyd);
+  await enrol(cyd);
+  try {
+    await signIn(page, "cyd");
+    await page.goto("/lesson/sums");
+    for (const right of [true, true, false, true]) {
+      await toTask(page);
+      await (right ? answerRight(page) : miss(page));
+    }
+    await expect(page.getByText(SPARE)).toBeVisible();
+    await expect(page.getByText("Which of these is a series?")).toBeVisible();
+    await miss(page);
+    await expect(page.getByText(SPARE)).toBeVisible();
+    await expect(page.getByText("What is 2 + 4 + 6?")).toBeVisible();
+    await miss(page);
+    await expect(page.getByText("Once more. You have seen this one before. You can also leave and come back to it later.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Today you learned" })).toHaveCount(0);
+    await finishLesson(page);
+    await expect(page.getByRole("region", { name: "Today you learned" }).getByRole("listitem")).toHaveCount(2);
+    const answers = await saved(cyd);
+    expect(answers.slice(2, 6)).toEqual([
+      { slug: "sums--c3", score: 0, helped: false },
+      { slug: "sums--c4", score: 1, helped: false },
+      { slug: "sums--q1", score: 0, helped: true },
+      { slug: "sums--n1", score: 0, helped: true },
+    ]);
+    expect(answers.at(-1)!.score).toBe(1);
+  } finally {
+    await cleanupLearner(cyd);
+  }
+});
+
+test("a missed task still comes back after the learner leaves the lesson and returns", async ({ page }) => {
   const cyd = await userId("cyd");
   await cleanupLearner(cyd);
   await enrol(cyd);
@@ -126,14 +174,21 @@ test("a missed task comes back before the lesson ends, and the recap says what w
     await signIn(page, "cyd");
     await page.goto("/lesson/sums");
     await toTask(page);
-    await page.getByRole("button", { name: "I don't know yet" }).click();
-    await page.getByRole("button", { name: "Continue", exact: true }).click();
-    let back = 0;
-    await finishLesson(page, async () => {
-      back += await page.getByText("Once more. You missed this one earlier.").count();
-    });
-    expect(back).toBe(1);
-    await expect(page.getByRole("region", { name: "Today you learned" }).getByRole("listitem")).toHaveCount(2);
+    await miss(page);
+    await toTask(page);
+    await answerRight(page);
+    await expect(page.getByText("Idea 2 of 2")).toBeVisible();
+    await expect.poll(async () => (await learn().from("lesson_progress").select("section_reached").eq("user_id", cyd).single().throwOnError()).data!.section_reached).toBe("adding");
+    await page.goto("/pathways");
+    await page.goto("/lesson/sums");
+    for (let task = 0; task < 2; task++) {
+      await toTask(page);
+      await answerRight(page);
+    }
+    await expect(page.getByText("Idea 1 of 2")).toBeVisible();
+    await expect(page.getByText("Once more. You have seen this one before.")).toBeVisible();
+    await answerRight(page);
+    await expect(page.getByRole("heading", { name: "Today you learned" })).toBeVisible();
   } finally {
     await cleanupLearner(cyd);
   }

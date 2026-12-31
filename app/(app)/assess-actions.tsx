@@ -13,6 +13,7 @@ import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Qu
 import { currentUser } from "@/lib/auth/current-user";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
+import { isLendable, type Lendable } from "@/lib/assess/spares";
 import { canTestOut } from "@/lib/assess/test-out";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
 import { visibleLesson } from "@/lib/lesson";
@@ -170,7 +171,7 @@ export async function answerTask(exerciseSlug: string, raw: string, sent?: Answe
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
   if (typeof answer !== "string") return { status: "rejected", reason: answer.reason };
-  const q = await lessonTask(supabase, user.id, exerciseSlug);
+  const q = await lessonTask(supabase, user.id, exerciseSlug, (question) => question.kind === "check" || isLendable(question));
   if (!q) return { status: "moved" };
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
@@ -178,6 +179,7 @@ export async function answerTask(exerciseSlug: string, raw: string, sent?: Answe
   const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (serr?.message === "already_answered") return { status: "moved" };
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
+  if (q.kind === "end_check") await noteHelp(attemptId as string);
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {
     console.error("answerTask:", e);
     return null;
@@ -185,12 +187,12 @@ export async function answerTask(exerciseSlug: string, raw: string, sent?: Answe
   return { status: "ok", feedback: await feedbackFor(q, answer, graded, false) };
 }
 
-async function lessonTask(supabase: SupabaseClient, userId: string, exerciseSlug: string): Promise<Asked | null> {
-  const { data: task, error } = await supabase.schema("learn").from("exercises").select("id, format, options, lessons(slug)")
-    .eq("slug", exerciseSlug).eq("kind", "check").maybeSingle();
+async function lessonTask(supabase: SupabaseClient, userId: string, exerciseSlug: string, mayAsk: (question: Lendable) => boolean): Promise<LessonTask | null> {
+  const { data: task, error } = await supabase.schema("learn").from("exercises").select("id, kind, stage, format, options, lessons(slug)")
+    .eq("slug", exerciseSlug).maybeSingle();
   if (error) throw new Error(`task lookup failed: ${error.message}`);
   const lesson = task?.lessons as unknown as { slug: string } | null;
-  return task && lesson && (await visibleLesson(supabase, userId, lesson.slug)) ? (task as unknown as Asked) : null;
+  return task && lesson && mayAsk(task as Lendable) && (await visibleLesson(supabase, userId, lesson.slug)) ? (task as unknown as LessonTask) : null;
 }
 
 export type PracticeBatch = { cards: { question: QuestionView; lesson: { slug: string; title: string }; why: Why }[]; seen: string[] };
@@ -238,7 +240,7 @@ export async function answerStretch(exerciseSlug: string, raw: string): Promise<
   if (!user) return { status: "rejected", reason: "signed_out" };
   const answer = cleanAnswer(raw);
   if (typeof answer !== "string") return { status: "rejected", reason: answer.reason };
-  const task = await lessonTask(supabase, user.id, exerciseSlug);
+  const task = await lessonTask(supabase, user.id, exerciseSlug, (question) => question.kind === "check");
   if (!task) return { status: "moved" };
   const problem = unusable(task, answer);
   if (problem) return { status: "rejected", reason: problem };
@@ -257,14 +259,17 @@ async function countAsReview(userId: string, q: PracticeQuestion, answer: string
   const learn = adminClient().schema("learn");
   const { data: attemptId, error } = await learn.rpc("save_attempt", { p_user: userId, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (error) throw new Error(`review not saved: ${error.message}`);
-  if (helped) {
-    const { error: herr } = await learn.from("attempts").update({ helped }).eq("id", attemptId);
-    if (herr) console.error("countAsReview: help not noted:", herr.message);
-  }
+  if (helped) await noteHelp(attemptId as string);
   await gradeAttempt(attemptId as string, grader(userId));
 }
 
+async function noteHelp(attemptId: string): Promise<void> {
+  const { error } = await adminClient().schema("learn").from("attempts").update({ helped: true }).eq("id", attemptId);
+  if (error) console.error("help not noted:", error.message);
+}
+
 type Asked = Pick<Question, "id" | "format" | "options">;
+type LessonTask = Asked & Lendable;
 
 async function retry(q: Asked, answer: string, tries: number): Promise<Extract<AnswerResult, { status: "retry" }> | null> {
   if (q.format !== "blanks" || !(q.options as TaskData).typed) return null;

@@ -1,10 +1,8 @@
 import { randomUUID } from "node:crypto";
-import path from "node:path";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
-import { loadContent } from "@/lib/content/load";
-import { publish } from "@/lib/content/publish";
 import { localDb } from "./db";
+import { enrolledLearner } from "./new-learner";
 
 const GRADING_MS = 600;
 const signedIn: { client: SupabaseClient | null } = { client: null };
@@ -25,22 +23,13 @@ vi.mock("@/lib/ai/provider", () => ({
 
 const db = localDb();
 const learn = db.schema("learn");
-const tag = randomUUID().slice(0, 8);
 let learner: string;
 let checkpoint: string;
 
 beforeAll(async () => {
-  await publish(loadContent(path.resolve(__dirname, "../fixtures/content")), db);
-  const email = `resend-${tag}@example.test`;
-  const made = await db.auth.admin.createUser({ email, password: tag, email_confirm: true });
-  if (made.error) throw made.error;
-  learner = made.data.user.id;
-  signedIn.client = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
-  const { error } = await signedIn.client.auth.signInWithPassword({ email, password: tag });
-  if (error) throw error;
-  await learn.from("profiles").upsert({ user_id: learner, username: `resend${tag}`, verified_human: true }).throwOnError();
-  const lesson = (await learn.from("lessons").select("pathway_id").eq("slug", "sums").single().throwOnError()).data!;
-  await learn.from("enrollments").insert({ user_id: learner, pathway_id: lesson.pathway_id }).throwOnError();
+  const made = await enrolledLearner(db, "sums");
+  learner = made.id;
+  signedIn.client = made.client;
   const { startRecall } = await import("@/app/(app)/assess-actions");
   await startRecall("sums").catch(() => {});
   checkpoint = (await learn.from("assessments").select("id").eq("user_id", learner).single().throwOnError()).data!.id;
