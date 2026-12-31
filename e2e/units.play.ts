@@ -15,9 +15,11 @@ const PATHWAY = "tastes-as-arrows";
 const SMALLEST_TARGET = 44;
 const LESSON_TIMEOUT_MS = 240_000;
 
+const { played: LESSONS, questions: QUESTIONS } = playedLessons();
+
 test.describe.configure({ mode: "parallel" });
 for (const [i, run] of RUNS.entries())
-  for (const [j, lesson] of playedLessons().entries())
+  for (const [j, lesson] of LESSONS.entries())
     test(`${lesson.slug}: ${run.name}`, async ({ browser }) => {
       test.setTimeout(LESSON_TIMEOUT_MS);
       const username = `play${i}x${j}`;
@@ -43,11 +45,12 @@ for (const [i, run] of RUNS.entries())
       const look = async (what: string) => {
         shown++;
         const name = `${lesson.slug}-${String(shown).padStart(2, "0")}-${what}`;
-        const { sideways, small } = await page.evaluate((least) => ({
+        const { sideways, wide, small } = await page.evaluate((least) => ({
+          wide: [...document.querySelectorAll("main *")].filter((one) => one.getBoundingClientRect().right > innerWidth + 0.5).slice(0, 4).map((one) => `${one.tagName} ${one.textContent!.trim().slice(0, 40)}`),
           sideways: document.documentElement.scrollWidth - innerWidth,
           small: [...document.querySelectorAll<HTMLElement>("main button, [data-screen] button, form button")].filter((one) => one.offsetParent && one.getBoundingClientRect().height < least - 0.5).map((one) => one.textContent!.trim().slice(0, 40)),
         }), SMALLEST_TARGET);
-        if (sideways > 0) problems.push(`${name}: scrolls sideways by ${sideways}`);
+        if (sideways > 0) problems.push(`${name}: scrolls sideways by ${sideways}: ${wide.join(" | ")}`);
         if (small.length) problems.push(`${name}: buttons under ${SMALLEST_TARGET} pixels: ${small.join(" | ")}`);
         for (const found of (await new AxeBuilder({ page }).analyze()).violations) if (found.impact === "serious" || found.impact === "critical") problems.push(`${name}: ${found.id}: ${found.nodes.slice(0, 2).map((node) => node.html.slice(0, 160)).join(" ; ")}`);
         await page.screenshot({ path: `${folder}/${name}.jpg`, type: "jpeg", quality: 55, fullPage: true });
@@ -60,7 +63,7 @@ for (const [i, run] of RUNS.entries())
         await page.getByRole("button", { name: "Sign in", exact: true }).click();
         await page.waitForURL(({ pathname }) => pathname !== "/sign-in");
         await page.goto(`/lesson/${lesson.slug}`);
-        const robot = new Robot(page, lesson, new Map(lesson.questions.map((q) => [q.slug, q])), run.mode, run.drags, look);
+        const robot = new Robot(page, lesson, QUESTIONS, run.mode, run.drags, look);
         try {
           const played = await robot.play();
           console.log("PLAYED", run.name, JSON.stringify(played));

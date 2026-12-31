@@ -36,7 +36,12 @@ export function helpers() {
   const parts = () => all("form [role=group][aria-labelledby]").filter((group) => /-ask-/.test(group.getAttribute("aria-labelledby")!) && group.tabIndex === -1);
   const inPart = (i: number, css: string, name?: string) => all(css, parts()[i]).find((one) => name === undefined || plain(one.textContent) === plain(name)) ?? null;
   const tip = (name: string) => all("[data-tip]").find((one) => one.getAttribute("aria-label")!.startsWith(`${name}:`)) ?? null;
+  const isAlive = () => {
+    const shown = document.querySelector("form") ?? document.querySelector("h1");
+    return !!shown && Object.keys(shown).some((one) => one.startsWith("__reactFiber$"));
+  };
   const state = () => ({
+    isAlive: isAlive(),
     question: question(),
     parts: parts().length,
     verdict: document.querySelector("[data-verdict]")?.getAttribute("aria-label") ?? null,
@@ -52,7 +57,7 @@ export function helpers() {
   w.robot = { find, inPart, tip, state };
 }
 type InPage = { robot: { find: (f: Finder) => HTMLElement | null; inPart: (i: number, css: string, name?: string) => HTMLElement | null; tip: (name: string) => HTMLElement | null; state: () => State } };
-type State = { question: string | null; parts: number; verdict: string | null; alert: string | null; isBusy: boolean; isOver: boolean; intro: string; title: string; heading: string; captions: string[]; finished: boolean };
+type State = { isAlive: boolean; question: string | null; parts: number; verdict: string | null; alert: string | null; isBusy: boolean; isOver: boolean; intro: string; title: string; heading: string; captions: string[]; finished: boolean };
 
 const spotOf = (label: string): Spot => {
   const found = /: (−?[\d.]+)[^,]*, (−?[\d.]+)/.exec(label.replace(/-/g, "−"));
@@ -67,7 +72,7 @@ export class Robot {
   async until(test: (state: State) => boolean, what: string): Promise<State> {
     for (let i = 0; i < 400; i++) {
       const state = await this.state().catch(() => null);
-      if (state && test(state)) return state;
+      if (state?.isAlive && test(state)) return state;
       await this.page.waitForTimeout(25);
     }
     throw new Error(`waited for ${what}`);
