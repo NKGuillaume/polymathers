@@ -17,6 +17,7 @@ const GoalSchema = z
     arrow: PointSchema.optional(),
     lands: PointSchema.optional(),
     area: z.number().optional(),
+    times: z.number().optional(),
     ran: z.array(words).min(1).optional(),
     isBack: z.literal(true).optional(),
     isStuck: z.literal(true).optional(),
@@ -60,7 +61,7 @@ export function machineProblems(board: MachineBoard): string[] {
   if (new Set(drag).size !== drag.length) problems.push("a part is dragged once");
   if (keys.size !== moves.length) problems.push("two moves share a key");
   if (tasks.some((task) => task.goal.ran?.some((key) => !keys.has(key)))) problems.push("a goal waits for a move that is not there");
-  if ((drag.includes("arrow") || shows.includes("lands") || tasks.some((task) => task.goal.arrow ?? task.goal.lands)) && !arrow) problems.push("landing needs an arrow");
+  if ((drag.includes("arrow") || shows.includes("lands") || tasks.some(({ goal }) => goal.arrow ?? goal.lands ?? goal.times !== undefined)) && !arrow) problems.push("landing needs an arrow");
   if (arrow && !fits(arrow.at)) problems.push("the arrow lies outside the picture or between its lines");
   if ((drag.includes("first") || drag.includes("second")) && drag.includes("middle")) problems.push("drag the landing spots or the middle, not both");
   if ([...columns, shift].some((point) => !fits(point)) || shift.some((n) => n !== 0) && (drag.includes("first") || drag.includes("second"))) problems.push("the machine starts outside the picture or between its lines");
