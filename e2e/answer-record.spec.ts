@@ -144,3 +144,94 @@ test("in a lesson, a lost reply followed by another answer is a second try, and 
     await cleanupLearner(hal);
   }
 });
+
+for (const missing of ["IntersectionObserver", "randomUUID"])
+  test(`a browser without ${missing} can still answer, and a resent answer is saved once`, async ({ page }) => {
+    const hal = await userId("hal");
+    await cleanupLearner(hal);
+    await enrol(hal);
+    try {
+      await signIn(page, "hal");
+      await page.addInitScript((name) => {
+        delete (window as unknown as Record<string, unknown>)[name];
+        delete (Crypto.prototype as unknown as Record<string, unknown>)[name];
+      }, missing);
+      await page.goto("/lesson/sums");
+      const go = page.getByRole("button", { name: "Continue", exact: true });
+      while (!(await check(page).count())) {
+        await go.click();
+        await expect(go.or(check(page))).toBeVisible();
+      }
+      const skip = page.getByRole("button", { name: "I don't know yet" });
+      await loseNextReply(page, "**/lesson/sums");
+      await skip.click();
+      await expect(page.getByText(NOT_SENT)).toBeVisible();
+      await skip.click();
+      await expect(page.locator("[data-verdict]")).toBeVisible();
+      expect(await saved("attempts", hal)).toMatchObject([{ round: 1 }]);
+    } finally {
+      await cleanupLearner(hal);
+    }
+  });
+
+test("in the practice card, closing and opening a question keeps its time and its answer", async ({ page }) => {
+  const LOOKED_AT_MS = 1500;
+  const hal = await userId("hal");
+  await cleanupLearner(hal);
+  try {
+    const lesson = (await learn().from("lessons").select("id, lesson_concepts(concept_id)").eq("slug", "sums").single().throwOnError()).data!;
+    const concepts = lesson.lesson_concepts.map((c) => c.concept_id as string);
+    const now = new Date().toISOString();
+    await learn().from("lesson_progress").insert({ user_id: hal, lesson_id: lesson.id, completed_at: now }).throwOnError();
+    await learn().from("assessments").insert({ user_id: hal, lesson_id: lesson.id, concepts, prior: {}, finished_at: now, outcome: { concepts: Object.fromEntries(concepts.map((c) => [c, "secure"])), connected: null } }).throwOnError();
+    await signIn(page, "hal");
+    await page.goto("/lesson/sums/recall");
+    const row = page.getByRole("region", { name: "Practice", exact: true }).locator("ol > li").first();
+    const toggle = row.locator("[data-row]");
+    const skip = row.getByRole("button", { name: "I don't know yet" });
+    await toggle.click();
+    await expect(skip).toBeVisible();
+    await page.waitForTimeout(LOOKED_AT_MS);
+    await loseNextReply(page, "**/recall");
+    await skip.click();
+    await expect(row.getByText(NOT_SENT)).toBeVisible();
+    await toggle.click();
+    await expect(skip).toBeHidden();
+    await toggle.click();
+    await skip.click();
+    await expect(row.locator("[data-verdict]")).toBeVisible();
+    const answers = await saved("practice_answers", hal);
+    expect(answers).toMatchObject([{ round: 1 }]);
+    expect(answers[0].milliseconds).toBeGreaterThan(LOOKED_AT_MS);
+  } finally {
+    await cleanupLearner(hal);
+  }
+});
+
+test("a typed answer that gets a free try is timed up to the try that is saved", async ({ page }) => {
+  const THINKING_MS = 1000;
+  const hal = await userId("hal");
+  await cleanupLearner(hal);
+  try {
+    const lesson = (await learn().from("lessons").select("id").eq("slug", "halve-it").single().throwOnError()).data!;
+    await learn().from("lesson_progress").insert({ user_id: hal, lesson_id: lesson.id, completed_at: new Date().toISOString() }).throwOnError();
+    await signIn(page, "hal");
+    await page.goto("/practice");
+    const cards = page.getByRole("feed").getByRole("article");
+    const card = cards.nth(await cards.evaluateAll((all) => all.findIndex((c) => c.querySelector("input[data-gap]"))));
+    await card.scrollIntoViewIfNeeded();
+    for (const gap of await card.getByRole("textbox").all()) await gap.fill("x");
+    for (const reply of ["Nothing is saved yet.", "Your next answer counts."]) {
+      await card.getByRole("button", { name: "Check", exact: true }).click();
+      await expect(card.getByText(reply)).toBeVisible();
+      await page.waitForTimeout(THINKING_MS);
+    }
+    await card.getByRole("button", { name: "Check", exact: true }).click();
+    await expect(card.locator("[data-verdict]")).toBeVisible();
+    const answers = await saved("practice_answers", hal);
+    expect(answers).toHaveLength(1);
+    expect(answers[0].milliseconds).toBeGreaterThan(2 * THINKING_MS);
+  } finally {
+    await cleanupLearner(hal);
+  }
+});

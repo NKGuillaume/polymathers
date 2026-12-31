@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(93);
+select plan(98);
 
 insert into auth.users (id, instance_id, email) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'a@t.test'),
@@ -201,6 +201,16 @@ select throws_ok($$select learn.save_attempt(ada, q7, 'x', '00000000-0000-0000-0
 select throws_ok($$select learn.save_attempt(ada, q7, 'x', null, id1, 5) from u$$, 'P0001', 'already_answered', 'one id cannot cover two questions');
 select throws_ok($$select learn.save_attempt(ada, q7, 'x', null, null, -1) from u$$, '23514', null, 'a time is never negative');
 select throws_ok($$select learn.save_practice_answer(null, q6, 1, false, null, null) from u$$, 'P0001', 'null_argument', 'save_practice_answer: null p_user');
+insert into learn.exercises (id, lesson_id, slug, concept_id, kind, dimension, prompt) values
+  ('00000000-0000-0000-0000-0000000000d8', '00000000-0000-0000-0000-0000000000c1', 'pgtap-e8', null, 'check', 'recall', 'q'),
+  ('00000000-0000-0000-0000-0000000000da', '00000000-0000-0000-0000-0000000000c1', 'pgtap-e10', null, 'end_check', 'recall', 'q');
+select is((select pg_temp.round_after(ada, '00000000-0000-0000-0000-0000000000d8', 'one') from u), 1, 'without ids, the first try is round 1');
+select is((select pg_temp.round_after(ada, '00000000-0000-0000-0000-0000000000d8', 'two') from u), 2, 'the second is round 2');
+select is((select pg_temp.round_after(ada, '00000000-0000-0000-0000-0000000000d8', 'three') from u), 3, 'and the third is round 3');
+select learn.save_practice_answer(ada, '00000000-0000-0000-0000-0000000000da', 0, false, '00000000-0000-0000-0000-0000000000fa', 5) from u;
+select learn.save_practice_answer(ada, '00000000-0000-0000-0000-0000000000da', 1, false, '00000000-0000-0000-0000-0000000000fb', 5) from u;
+select is((select pg_temp.round_after(ada, '00000000-0000-0000-0000-0000000000da', 'review', '00000000-0000-0000-0000-0000000000fa') from u), 1, 'the review of a practice answer keeps its round, even after a later answer');
+select is((select pg_temp.round_after(ada, '00000000-0000-0000-0000-0000000000da', 'review', '00000000-0000-0000-0000-0000000000fb') from u), 2, 'and so does the later one');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'learn' and p.proname = 'save_attempt'), 1::bigint, 'one save_attempt, so the app before this change still finds it');
 
 select * from finish();

@@ -4,23 +4,59 @@ import nextTs from "eslint-config-next/typescript";
 
 const OUR_CODE = ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}", "proxy.ts"];
 
-const ANSWER_WITHOUT_ID = {
-  selector: "CallExpression[callee.property.name='rpc'][arguments.0.value=/^save_(attempt|practice_answer)$/]:not(:has(Property[key.name='p_answer_id']))",
-  message: "Send p_answer_id from checkedRecord(). Without it a resent answer is saved twice and its round is counted wrong.",
+const IGNORED_ERROR = "Take `error` too and handle it. When the database can't be reached, `data` is empty, and the outage would look like a real answer.";
+const nameOf = (property) => (property.type === "Property" && !property.computed ? property.key.name : undefined);
+const readsOf = (variable) => variable.references.filter((reference) => !reference.init).map(({ identifier: { parent }, identifier }) =>
+  parent.type === "MemberExpression" && parent.object === identifier && !parent.computed ? parent.property.name : "whole result");
+const checkReadError = {
+  create: (context) => ({
+    ObjectPattern: (node) => {
+      const names = node.properties.map(nameOf);
+      const declaration = context.sourceCode.getAncestors(node).findLast((parent) => parent.type === "VariableDeclarator");
+      if (declaration?.init?.type === "AwaitExpression" && names.includes("data") && !names.includes("error")) context.report({ node, message: IGNORED_ERROR });
+    },
+    VariableDeclarator: (node) => {
+      if (node.init?.type !== "AwaitExpression") return;
+      for (const variable of context.sourceCode.getDeclaredVariables(node)) {
+        const reads = readsOf(variable);
+        if (reads.includes("data") && !reads.includes("error") && !reads.includes("whole result")) context.report({ node: variable.identifiers[0], message: IGNORED_ERROR });
+      }
+    },
+  }),
 };
-const READ_WITHOUT_ERROR = {
-  selector: "VariableDeclarator:has(> AwaitExpression) ObjectPattern:has(> Property[key.name='data']):not(:has(> Property[key.name='error']))",
-  message: "Take `error` too and handle it. When the database can't be reached, `data` is empty, and the outage would look like a real answer.",
-};
-const DIRECT_SIGN_IN_CHECK = {
-  selector: "CallExpression[callee.property.name='getUser']",
-  message: "Use currentUser() from lib/auth/current-user.ts. It can tell a signed-out learner from a sign-in service that can't be reached.",
+const forbid = (selector, message) => ({ create: (context) => ({ [selector]: (node) => context.report({ node, message }) }) });
+const outages = {
+  rules: {
+    "check-read-error": checkReadError,
+    "use-current-user": forbid(
+      "CallExpression[callee.property.name='getUser']",
+      "Use currentUser() from lib/auth/current-user.ts. It can tell a signed-out learner from a sign-in service that can't be reached.",
+    ),
+  },
 };
 
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  { files: OUR_CODE, rules: { "no-restricted-syntax": ["error", ANSWER_WITHOUT_ID, READ_WITHOUT_ERROR, DIRECT_SIGN_IN_CHECK] } },
-  { files: ["lib/auth/current-user.ts"], rules: { "no-restricted-syntax": ["error", READ_WITHOUT_ERROR] } },
+  { files: OUR_CODE, plugins: { outages }, rules: { "outages/check-read-error": "error", "outages/use-current-user": "error" } },
+  { files: ["lib/auth/current-user.ts"], rules: { "outages/use-current-user": "off" } },
+  {
+    files: ["app/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "CallExpression[callee.property.name='rpc'][arguments.0.value=/^save_(attempt|practice_answer)$/]:not(:has(Property[key.name='p_answer_id']))",
+          message: "Send p_answer_id from checkedRecord(). Without it a resent answer is saved twice and its round is counted wrong.",
+        },
+      ],
+    },
+  },
+  {
+    files: ["components/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-properties": ["error", { object: "crypto", property: "randomUUID", message: "Browsers only have it on https and since 2021. Use newAnswerId() from lib/assess/answer-record.ts." }],
+    },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
 ]);

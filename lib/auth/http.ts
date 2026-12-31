@@ -10,7 +10,8 @@ export const SIGN_UP_FRESH_MS = 5000;
 export const isRateLimited = (e: { status?: number; code?: string }) => e.status === 429 || /^over_.*rate_limit$/.test(e.code ?? "");
 
 const FIRST_SERVER_ERROR = 500;
-export const isOutage = (e: { status?: number }) => !e.status || e.status >= FIRST_SERVER_ERROR;
+const REQUEST_TIMEOUT = 408;
+export const isOutage = (e: { status?: number }) => !e.status || e.status === REQUEST_TIMEOUT || e.status >= FIRST_SERVER_ERROR;
 
 export async function readBody(req: Request): Promise<Record<string, unknown>> {
   try {

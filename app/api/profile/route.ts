@@ -4,13 +4,14 @@ import { routeClient } from "@/lib/supabase/route";
 import { currentUser } from "@/lib/auth/current-user";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { parseUsername } from "@/lib/auth/identify";
-import { fail, guardPost, HUMAN_FAILED, readBody, str } from "@/lib/auth/http";
+import { fail, guardPost, HUMAN_FAILED, readBody, str, UNAVAILABLE } from "@/lib/auth/http";
 
 export async function POST(req: NextRequest) {
   const rejected = guardPost(req);
   if (rejected) return rejected;
   const { supabase, withCookies } = routeClient(req);
-  const user = await currentUser(supabase);
+  const user = await currentUser(supabase).catch(() => "unreachable" as const);
+  if (user === "unreachable") return withCookies(fail(UNAVAILABLE, 503));
   if (!user) return withCookies(fail("Sign in first.", 401));
 
   const b = await readBody(req);

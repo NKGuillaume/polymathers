@@ -1,13 +1,13 @@
 import "server-only";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import type { NextRequest, NextResponse } from "next/server";
-import { fetchInTime } from "./fetch-in-time";
+import { fetchForLearner } from "./fetch-in-time";
 
 export function routeClient(req: NextRequest) {
   const pending: { name: string; value: string; options: CookieOptions }[] = [];
   const headers: Record<string, string> = {};
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
-    global: { fetch: fetchInTime },
+    global: { fetch: fetchForLearner() },
     cookies: {
       getAll: () => req.cookies.getAll(),
       setAll: (list, h) => {

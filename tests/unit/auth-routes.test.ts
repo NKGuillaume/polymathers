@@ -5,6 +5,7 @@ import { NextRequest } from "next/server";
 const m = vi.hoisted(() => ({
   ssrOpts: null as any,
   user: { id: "u1" } as any,
+  userErr: null as unknown,
   ts: true,
   signUp: vi.fn(),
   signIn: vi.fn(),
@@ -24,7 +25,7 @@ vi.mock("@supabase/ssr", () => ({
       auth: {
         getUser: async () => {
           opts.cookies.setAll([{ name: "sb-refreshed", value: "v", options: {} }], { "Cache-Control": "private, no-store" });
-          return { data: { user: m.user } };
+          return { data: { user: m.userErr ? null : m.user }, error: m.userErr };
         },
         exchangeCodeForSession: m.exchange,
         signUp: m.signUp,
@@ -61,6 +62,7 @@ beforeEach(() => {
   m.ts = true;
   m.user = { id: "u1" };
   m.signupsOpen = true;
+  m.userErr = null;
   m.profileRow = null;
   m.profileErr = null;
   m.emailLookup = { data: null, error: null };
@@ -135,6 +137,22 @@ describe("when a service can't be reached", () => {
     const res = await signUp(req("/api/auth/sign-up", { email: "a@example.test", username: "ada_1", password: "pw-123456" }));
     expect(res.status).toBe(503);
     expect((await res.json()).error).not.toMatch(/already/i);
+  });
+
+  it.each([UNREACHABLE, { status: 429, message: "slow down" }])("an email link doesn't look broken (%j)", async (error) => {
+    m.exchange.mockResolvedValue({ data: { user: null }, error });
+    const res = await callback(new NextRequest("http://localhost/auth/callback?code=c"));
+    expect(res.headers.get("location")).toBe("http://localhost/sign-in?error=unreachable");
+    m.exchange.mockResolvedValue({ data: { user: null }, error: { status: 400, message: "code expired" } });
+    const refused = await callback(new NextRequest("http://localhost/auth/callback?code=c"));
+    expect(refused.headers.get("location")).toBe("http://localhost/sign-in?error=callback");
+  });
+
+  it("saving a profile gives the learner a sentence, not an empty error", async () => {
+    m.userErr = UNREACHABLE;
+    const res = await profile(req("/api/profile", { timezone: "UTC" }));
+    expect(res.status).toBe(503);
+    expect((await res.json()).error).toMatch(/can't reach our servers/);
   });
 
   it("a confirmed learner is not sent to pick a username again", async () => {

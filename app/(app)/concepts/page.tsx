@@ -27,6 +27,7 @@ export default async function ConceptsPage({ searchParams }: { searchParams: Pro
     searchParams,
   ]);
   if (enrolled.error) throw new Error(`enrolment lookup failed: ${enrolled.error.message}`);
+  if (profile.error) throw new Error(`time zone lookup failed: ${profile.error.message}`);
 
   const known = states.filter((s) => info[s.concept_id]);
   const status = Object.fromEntries(known.map((s) => [s.concept_id, statusOf(s, now)]));

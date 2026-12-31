@@ -21,6 +21,7 @@ export default async function AssessmentsPage() {
     learn.from("profiles").select("timezone").eq("user_id", user.id).maybeSingle(),
   ]);
   if (sessions.error) throw new Error(`assessments lookup failed: ${sessions.error.message}`);
+  if (profile.error) throw new Error(`time zone lookup failed: ${profile.error.message}`);
   const rows = sessions.data as unknown as Row[];
   const day = (at: string) =>
     new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(dayIn(profile.data?.timezone, new Date(at))));

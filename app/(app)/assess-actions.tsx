@@ -150,13 +150,17 @@ export async function answerQuestion(assessmentId: string, exerciseSlug: string,
 }
 
 async function replyAgain(userId: string, a: Assessment, exerciseSlug: string, answerId: string): Promise<AnswerResult> {
-  const { data: saved, error } = await adminClient().schema("learn").from("attempts").select("id, answer, exercises!inner(id, format, options)")
+  const { data: saved, error } = await adminClient().schema("learn").from("attempts").select("id, answer, status, exercises!inner(id, format, options)")
     .eq("user_id", userId).eq("assessment_id", a.id).eq("answer_id", answerId).eq("exercises.slug", exerciseSlug).maybeSingle();
   if (error) throw new Error(`replyAgain: ${error.message}`);
   if (!saved) return { status: "moved" };
+  const question = saved.exercises as unknown as Asked;
+  const stillWithTheAiGrader = saved.status === "pending" && question.format === "text";
+  if (stillWithTheAiGrader) return { status: "moved" };
   const graded = await gradeAttempt(saved.id, grader(userId));
+  if (graded.status !== "graded") return { status: "moved" };
   const next = a.finished_at ? null : await nextOrClose(userId, a);
-  const feedback = await feedbackFor(saved.exercises as unknown as Asked, saved.answer, graded, !next);
+  const feedback = await feedbackFor(question, saved.answer, graded, !next);
   return { status: "ok", feedback, next };
 }
 
@@ -172,6 +176,7 @@ export async function answerTask(exerciseSlug: string, raw: string, sent?: Answe
   if (bad) return { status: "rejected", reason: bad };
   const { answerId, milliseconds } = checkedRecord(sent);
   const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
+  if (serr?.message === "already_answered") return { status: "moved" };
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {
     console.error("answerTask:", e);
@@ -248,7 +253,7 @@ async function gradeUnsaved(question: Asked, answer: string) {
   return graded;
 }
 
-async function countAsReview(userId: string, q: PracticeQuestion, answer: string, helped: boolean, { answerId, milliseconds }: ReturnType<typeof checkedRecord>): Promise<void> {
+async function countAsReview(userId: string, q: PracticeQuestion, answer: string, helped: boolean, { answerId, milliseconds }: AnswerRecord): Promise<void> {
   const learn = adminClient().schema("learn");
   const { data: attemptId, error } = await learn.rpc("save_attempt", { p_user: userId, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (error) throw new Error(`review not saved: ${error.message}`);
