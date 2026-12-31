@@ -1,6 +1,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { answersOf, crossingOf, playClues, rankOf, startClues, type CluesAct, type Line } from "@/lib/clues";
+import { answersOf, crossingOf, playClues, rankOf, startClues, withTasksDone, type CluesAct, type Line } from "@/lib/clues";
 import { CluesPartsSchema, cluesProblems, type CluesBoard } from "@/lib/content/clues";
 import { loadContent } from "@/lib/content/load";
 import { MachinePartsSchema, machineProblems } from "@/lib/content/machine";
@@ -17,10 +17,7 @@ const playAll = (board: CluesBoard, acts: CluesAct[]) => acts.reduce((state, act
 const line = (x: number, y: number, is: number): Line => ({ x, y, is });
 
 it("every clues picture in the real lessons can be finished, and no task is done at the start", () => {
-  const stuck = figures.filter(({ board }) => {
-    const steps = solveClues(board);
-    return steps?.length !== board.tasks.length || steps.some((acts) => !acts.length);
-  });
+  const stuck = figures.filter(({ board }) => !solveClues(board) || withTasksDone(board, startClues(board)).tasksDone > 0);
   expect(stuck.map(({ name }) => name)).toEqual([]);
 });
 
@@ -74,6 +71,12 @@ describe("a clues picture", () => {
     const board = parts({ clues: [TWO[0], { ...TWO[1], from: 1 }], tasks });
     expect(playAll(board, [{ do: "drag", to: [0, 5] }]).tasksDone).toBe(1);
     expect(playAll(board, [{ do: "drag", to: [0, 5] }, { do: "drag", to: [1, 3] }]).tasksDone).toBe(1);
+    expect(playAll(board, [{ do: "drag", to: [0, 5] }, { do: "drag", to: [2, 1] }]).tasksDone).toBe(2);
+  });
+
+  it("counts a spot that already fits when the next clue arrives, so nobody has to leave it and come back", () => {
+    const tasks = [{ t: "t", goal: { found: 2 }, done: "d" }, { t: "t", goal: { fits: true }, done: "d" }];
+    const board = parts({ clues: [TWO[0], { ...TWO[1], from: 1 }], tasks });
     expect(playAll(board, [{ do: "drag", to: [0, 5] }, { do: "drag", to: [2, 1] }]).tasksDone).toBe(2);
   });
 

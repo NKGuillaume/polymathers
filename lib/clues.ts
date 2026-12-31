@@ -78,10 +78,14 @@ function acted(board: CluesBoard, state: CluesState, act: CluesAct): CluesState 
   return withLine(state, move.clue, { x: next("x"), y: next("y"), is: next("is") });
 }
 
+export function withTasksDone(board: CluesBoard, state: CluesState): CluesState {
+  const task = board.tasks[state.tasksDone];
+  if (!task || !goalMet(task.goal, board, state)) return state;
+  return withTasksDone(board, { ...state, found: [], tasksDone: state.tasksDone + 1 });
+}
+
 export function playClues(board: CluesBoard, before: CluesState, act: CluesAct): CluesState {
   if (act.do === "again") return { ...startClues(board), tasksDone: before.tasksDone };
   const state = acted(board, before, act);
-  const task = board.tasks[state.tasksDone];
-  if (state === before || !task || !goalMet(task.goal, board, state)) return state;
-  return { ...state, found: [], tasksDone: state.tasksDone + 1 };
+  return state === before ? state : withTasksDone(board, state);
 }
