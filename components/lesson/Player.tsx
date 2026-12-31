@@ -73,6 +73,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
   }, [at]);
   const address = usePathname();
   const [unsaved, setUnsaved] = useState<{ isSignedOut: boolean } | null>(null);
+  const [pageAlreadySaved] = useState(saved?.page);
   const newest = useRef<OpenPage | null>(null);
   const isSaving = useRef(false);
   const savePlace = useCallback(async () => {
@@ -98,10 +99,11 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
   const page = screen && stop.why !== "again" ? screen.page : ALL_PAGES_SEEN;
   useEffect(() => {
     const furthest = section ? furthestSection(sections, section, newest.current?.furthest ?? null) : newest.current?.furthest;
-    if (!furthest) return;
+    const isJustOpened = !newest.current;
+    if (!furthest || (isJustOpened && page === pageAlreadySaved)) return;
     newest.current = { furthest, page };
     savePlace();
-  }, [savePlace, section, sections, page]);
+  }, [savePlace, section, sections, page, pageAlreadySaved]);
 
   const move = (by: 1 | -1) => setPlace((p) => moved(p, by));
   const next = () => move(1);
