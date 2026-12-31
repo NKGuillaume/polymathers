@@ -123,9 +123,9 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
               </p>
               <QuestionForm
                 question={c.question}
-                submit={async (answer, tries) => {
+                submit={async (answer, tries, record) => {
                   if (c.why === "stretch") return answerStretch(c.question.slug, answer);
-                  const r = await answerPractice(c.question.slug, answer, tries);
+                  const r = await answerPractice(c.question.slug, answer, tries, record);
                   if (r.status === "ok") setCount((n) => ({ answered: n.answered + 1, right: n.right + ((r.feedback.score ?? 0) >= PASS ? 1 : 0) }));
                   return r;
                 }}

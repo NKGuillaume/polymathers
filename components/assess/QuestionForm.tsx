@@ -9,9 +9,11 @@ import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import type { AnswerResult, Feedback } from "@/app/(app)/assess-actions";
 import { BAR, BUTTON, GHOST, INPUT, ONWARD, PRIMARY } from "@/components/ui/styles";
+import type { AnswerRecord } from "@/lib/assess/answer-record";
 import { SKIP } from "@/lib/assess/rule";
 import { signInPath } from "@/lib/auth/sign-in-path";
 import { Task, type Retry, type TaskView } from "./Task";
+import { useAnswerRecord } from "./useAnswerRecord";
 
 export type QuestionView = {
   slug: string;
@@ -39,7 +41,7 @@ export function QuestionForm({
 }: {
   question: QuestionView;
   intro?: string;
-  submit: (answer: string, tries: number) => Promise<AnswerResult>;
+  submit: (answer: string, tries: number, record: AnswerRecord) => Promise<AnswerResult>;
   onNext: () => void;
   nextLabel: (f: Feedback) => string;
   onMoved?: () => void;
@@ -52,6 +54,7 @@ export function QuestionForm({
   const [retry, setRetry] = useState<Retry | null>(null);
   const [tries, setTries] = useState(0);
   const [busy, startTransition] = useTransition();
+  const { form, recordFor, notSaved } = useAnswerRecord();
   const result = useRef<HTMLDivElement>(null);
   const topOfVerdict = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -66,13 +69,13 @@ export function QuestionForm({
     setError(null);
     startTransition(async () => {
       try {
-        const r = await submit(value, tries);
+        const r = await submit(value, tries, recordFor(value));
         if (r.status === "ok") setFeedback(r.feedback);
         else if (r.status === "retry") {
+          notSaved();
           setRetry({ wrong: r.wrong, note: r.note, bank: r.bank, sent: value });
           setTries(tries + 1);
-        }
-        else if (r.status === "rejected") setError(REJECTED[r.reason]);
+        } else if (r.status === "rejected") setError(REJECTED[r.reason]);
         else if (onMoved) onMoved();
         else setError("This lesson has changed since you opened it. Reload the page to go on.");
       } catch {
@@ -89,6 +92,7 @@ export function QuestionForm({
 
   return (
     <form
+      ref={form}
       onSubmit={(e) => {
         e.preventDefault();
         send(answer);

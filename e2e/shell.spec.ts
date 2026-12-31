@@ -119,6 +119,27 @@ test.describe("welcome", () => {
   });
 });
 
+test("a browser that can't tell its time zone still gets past the welcome step", async ({ page }) => {
+  const db = localDb();
+  const { data, error } = await db.auth.admin.createUser({ email: `zone_${randomUUID().slice(0, 8)}@example.test`, password: PASSWORD, email_confirm: true });
+  if (error) throw error;
+  await page.addInitScript(() => {
+    const real = Intl.DateTimeFormat.prototype.resolvedOptions;
+    Intl.DateTimeFormat.prototype.resolvedOptions = function () {
+      return { ...real.call(this), timeZone: "Etc/Unknown" };
+    };
+  });
+  try {
+    await signIn(page, data.user.email!);
+    await page.goto("/welcome");
+    await page.getByLabel("Username").fill("zoneless_one");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(page).toHaveURL(/\/today$/);
+  } finally {
+    await db.auth.admin.deleteUser(data.user.id);
+  }
+});
+
 test("sign out from the You tab and the sidebar ends only this browser's session", async ({ page, browser }) => {
   const other = await browser.newPage();
   await signIn(other, "ada");
