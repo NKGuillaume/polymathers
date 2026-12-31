@@ -60,6 +60,10 @@ _Avoid_: Revision, flashcards
 A feed of rule-graded exercises from lessons the learner has started, with recall exercises only from lessons they have finished. Ideas they missed and reviews that are due come up more often. An answer to a due review counts as that review; other answers never change mastery or reviews.
 _Avoid_: Quiz, drill, review
 
+**Spare question**:
+An easy checkpoint question a lesson lends to a learner who missed a task, on the same idea, until one is right. The answer is saved as helped practice, so it never changes mastery, reviews or where the checkpoint starts; a miss makes the idea come up more often in endless practice. One question for each stage stays back for the checkpoint when it can.
+_Avoid_: Retry, second chance
+
 **Stretch question**:
 A task in endless practice on an idea the learner has not been taught, when they have learned every idea it builds on: finished its checkpoint and hold it at Solid or better. The app labels it "Challenge". The answer is graded but never saved.
 _Avoid_: Bonus question, pre-test

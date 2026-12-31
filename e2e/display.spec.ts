@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { cleanupLearner, learn, userId } from "./learner";
+import { cleanupLearner, finishLesson, learn, solveHalveIt, userId } from "./learner";
 
 const PASSWORD = process.env.E2E_PASSWORD!;
 test.use({ actionTimeout: 15_000 });
@@ -143,7 +143,8 @@ test("a lesson opens with its explanation, a figure can be operated, a term expl
     await expect(program.getByRole("listitem").nth(2)).toContainText("while low <= high:");
     await button(page, "Check").click();
     await expect(page.getByRole("group", { name: "Correct" })).toBeVisible();
-    await advance(page, button(page, "Start the checkpoint"));
+    await go.click();
+    await finishLesson(page, undefined, solveHalveIt);
 
     const map = page.getByRole("region", { name: "Where this fits" });
     await expect(map.getByRole("heading", { level: 3 })).toHaveText(["Builds on", "This lesson"]);
@@ -200,7 +201,7 @@ test("typed gaps: two free tries with a reply, then a word bank, and help is not
     const { data: lesson } = await learn().from("lessons").select("id").eq("slug", "halve-it").single().throwOnError();
     await learn().from("lesson_progress").insert({ user_id: jon, lesson_id: lesson!.id, section_reached: "search" }).throwOnError();
     await page.goto("/lesson/halve-it");
-    await advance(page, button(page, "Start the checkpoint"));
+    await finishLesson(page, undefined, solveHalveIt);
     await learn().from("attempts").delete().eq("user_id", jon).throwOnError();
     await button(page, "Start the checkpoint").click();
 

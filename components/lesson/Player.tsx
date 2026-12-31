@@ -15,23 +15,31 @@ import { BAR, BUTTON, GHOST, ONWARD, PRIMARY } from "@/components/ui/styles";
 import type { AnswerRecord } from "@/lib/assess/answer-record";
 import { PASS } from "@/lib/assess/engine";
 import { signInPath } from "@/lib/auth/sign-in-path";
-import { answered, begin, type Flow } from "@/lib/lesson-flow";
+import { answered, begin, type Flow, type Stop } from "@/lib/lesson-flow";
 import { furthestSection, ideaProgress } from "@/lib/lesson-progress";
 import { tryTwice } from "@/lib/retry";
 
 const SAVE_RETRY_DELAY_MS = 1500;
+const MISSES_BEFORE_A_BREAK = 3;
+
+function againIntro(earlier: Stop[], stop: Stop): string {
+  const what = earlier.some((s) => s.question === stop.question) ? "Once more. You have seen this one before." : "Another question on an idea you missed.";
+  const misses = earlier.filter((s) => s.screen === stop.screen).length;
+  return misses < MISSES_BEFORE_A_BREAK ? what : `${what} You can also leave and come back to it later.`;
+}
 
 export type Screen =
   | { kind: "card"; section: string; title: string; body?: React.ReactNode; figure?: React.ReactNode; opensIdea: boolean; setLarge: boolean }
-  | { kind: "task"; section: string; question: QuestionView };
+  | { kind: "task"; section: string; question: QuestionView; spares: QuestionView[] };
 export type Idea = { section: string; name: string; definition: React.ReactNode };
 
-type Place = { flow: Flow; shares: number[]; missedTasks: number[]; movedBy?: "next" | "back" };
+type Place = { flow: Flow; shares: number[]; movedBy?: "next" | "back" };
 
-export function Player({ slug, title, backHref, readHref, testOutHref, screens, reached, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
-  const [{ flow, shares, missedTasks, movedBy }, setPlace] = useState<Place>(() => {
-    const flow = begin(screens, reached);
-    return { flow, shares: ideaProgress(flow, screens), missedTasks: [] };
+export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, reached, owed, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; owed: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+  const [screens] = useState(screensAtStart);
+  const [{ flow, shares, movedBy }, setPlace] = useState<Place>(() => {
+    const flow = begin(screens, reached, owed);
+    return { flow, shares: ideaProgress(flow, screens) };
   });
   const [stopReachedEarlier] = useState(flow.at);
   const body = useRef<HTMLDivElement>(null);
@@ -40,6 +48,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
   const stop = stops[at];
   const screen = stop && screens[stop.screen];
   const section = screen?.section;
+  const question = screen?.kind === "task" ? [screen.question, ...screen.spares].find((q) => q.slug === stop.question)! : undefined;
   const sections = useMemo(() => [...new Set(screens.map((s) => s.section))], [screens]);
 
   useEffect(() => {
@@ -95,12 +104,12 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
   });
 
   const submit = async (answer: string, _tries: number, record: AnswerRecord) => {
-    const r = await answerTask((screen as Extract<Screen, { kind: "task" }>).question.slug, answer, record);
+    const r = await answerTask(question!.slug, answer, record);
     if (r.status !== "ok") return r;
     const { score } = r.feedback;
     const gradedLater = score === null;
     const right = gradedLater || score >= PASS;
-    setPlace((p) => ({ ...p, flow: answered(p.flow, right), missedTasks: [...p.missedTasks.filter((s) => s !== stop.screen), ...(right ? [] : [stop.screen])] }));
+    setPlace((p) => ({ ...p, flow: answered(p.flow, screens, right) }));
     return r;
   };
 
@@ -145,12 +154,12 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
 
       <div ref={body} tabIndex={-1} data-screen={movedBy} className="flex flex-1 flex-col outline-none">
         {!screen ? (
-          <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={ideas.filter((i) => !doneInEarlierVisit.has(i.section))} stillMissed={new Set(missedTasks.map((s) => screens[s].section))} />
+          <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={ideas.filter((i) => !doneInEarlierVisit.has(i.section))} />
         ) : screen.kind === "task" ? (
           <QuestionForm
             key={at}
-            question={screen.question}
-            intro={stop.why === "again" ? "Once more. You missed this one earlier." : undefined}
+            question={question!}
+            intro={stop.why === "again" ? againIntro(stops.slice(0, at), stop) : undefined}
             submit={submit}
             onNext={next}
             nextLabel={() => "Continue"}
@@ -191,32 +200,26 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens, 
   );
 }
 
-function Recap({ slug, readHref, ideas, map, names, stillMissed }: { map: { needs: Near[]; leads: Near[] }; names: string[]; slug: string; readHref: string; ideas: Idea[]; stillMissed: Set<string> }) {
-  const lists = [
-    { title: "Today you learned", of: ideas.filter((i) => !stillMissed.has(i.section)) },
-    { title: "Needs more practice", of: ideas.filter((i) => stillMissed.has(i.section)) },
-  ].filter((l) => l.of.length > 0);
+function Recap({ slug, readHref, ideas, map, names }: { map: { needs: Near[]; leads: Near[] }; names: string[]; slug: string; readHref: string; ideas: Idea[] }) {
   return (
     <div className="flex flex-1 flex-col">
       <div className="my-auto grid gap-12 py-8">
-        {lists.map((l, k) => (
-          <section key={l.title} aria-label={l.title}>
-            <h2 className={k ? "text-heading" : "text-display-sm md:text-display"}>{l.title}</h2>
-            <ul className="mt-6">
-              {l.of.map((c, i) => (
-                <li key={c.name} className="flex gap-4 border-t border-line py-4">
-                  <span aria-hidden="true" className={`mt-0.5 grid size-7 shrink-0 animate-cell place-items-center rounded-full border-[1.5px] ${stillMissed.has(c.section) ? "border-field" : "border-good bg-good text-ground"}`} style={{ animationDelay: `${150 + i * 90}ms` }}>
-                    {!stillMissed.has(c.section) && <CheckIcon size={20} weight="bold" />}
-                  </span>
-                  <div className="min-w-0 max-w-(--measure)">
-                    <p className="text-title">{c.name}</p>
-                    {c.definition}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <section aria-label="Today you learned">
+          <h2 className="text-display-sm md:text-display">Today you learned</h2>
+          <ul className="mt-6">
+            {ideas.map((c, i) => (
+              <li key={c.name} className="flex gap-4 border-t border-line py-4">
+                <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 animate-cell place-items-center rounded-full border-[1.5px] border-good bg-good text-ground" style={{ animationDelay: `${150 + i * 90}ms` }}>
+                  <CheckIcon size={20} weight="bold" />
+                </span>
+                <div className="min-w-0 max-w-(--measure)">
+                  <p className="text-title">{c.name}</p>
+                  {c.definition}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
         <IdeaMap needs={map.needs} here={names} leads={map.leads} />
         <p className="max-w-(--measure)">One thing left: a short checkpoint from memory. It adapts to your answers and finishes the lesson.</p>
       </div>

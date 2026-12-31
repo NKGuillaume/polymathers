@@ -1,22 +1,39 @@
 import { expect, it } from "vitest";
 import { answered, begin, type Flow } from "@/lib/lesson-flow";
+import { flowScreens } from "./flow-screens";
 
-const S = (kinds: string, section: string) => [...kinds].map((k) => ({ kind: k === "c" ? ("card" as const) : ("task" as const), section }));
-const screens = [...S("ctct", "a"), ...S("ct", "b")];
-const show = (f: Flow) => f.stops.slice(f.at).map((s) => `${s.why}${s.screen}`).join(" ");
-const go = (f: Flow, ...right: boolean[]) => right.reduce((g, r) => ({ ...answered(g, r), at: g.at + 1 }), f);
+const lesson = flowScreens("ctct", "a", ["easy", "medium"]).concat(flowScreens("ct", "b"));
+const show = (f: Flow) => f.stops.slice(f.at).map((s) => `${s.why}:${s.question ?? s.screen}`).join(" ");
+const go = (f: Flow, ...right: boolean[]) => right.reduce((g, r) => ({ ...answered(g, lesson, r), at: g.at + 1 }), f);
 
 it("keeps the order of the lesson, which opens with an explanation", () => {
-  expect(show(begin(screens))).toBe("read0 task1 read2 task3 read4 task5");
+  expect(show(begin(lesson))).toBe("read:0 task:a1 read:2 task:a3 read:4 task:b1");
 });
-it("a missed task returns at the end, three turns at most", () => {
-  let f = go(begin(screens), true, false);
-  expect(show(f)).toBe("read2 task3 read4 task5 again1");
-  f = go(f, true, true, true, true, false);
-  expect(show(f)).toBe("again1");
-  expect(show(go(f, false))).toBe("");
+it("a missed task returns at the end as a question that was not asked yet", () => {
+  expect(show(go(begin(lesson), true, false))).toBe("read:2 task:a3 read:4 task:b1 again:easy");
+});
+it("two misses on one idea never line up the same spare", () => {
+  expect(show(go(begin(lesson), true, false, true, false))).toBe("read:4 task:b1 again:easy again:medium");
+});
+it("goes on until it is right, and asks the question seen longest ago once the spares run out", () => {
+  let f = go(begin(lesson), true, false, true, true, true, true);
+  const asked: string[] = [];
+  for (let miss = 0; miss < 7; miss++) {
+    asked.push(f.stops[f.at].question!);
+    f = go(f, false);
+  }
+  expect(asked).toEqual(["easy", "medium", "a1", "easy", "medium", "a1", "easy"]);
+  expect(show(go(f, true))).toBe("");
+});
+it("a missed task without spares comes back itself", () => {
+  expect(show(go(begin(lesson, "b"), true, false))).toBe("again:b1");
 });
 it("an unfinished lesson goes on at the idea it had reached", () => {
-  expect(show(begin(screens, "b"))).toBe("read4 task5");
-  expect(begin(screens, "gone").at).toBe(0);
+  expect(show(begin(lesson, "b"))).toBe("read:4 task:b1");
+  expect(begin(lesson, "gone").at).toBe(0);
+});
+it("an unfinished lesson still asks what was missed before the idea it had reached", () => {
+  expect(show(begin(lesson, "b", ["a1", "a3"]))).toBe("read:4 task:b1 again:easy again:medium");
+  expect(show(begin(lesson, "b", ["b1", "removed"]))).toBe("read:4 task:b1");
+  expect(show(begin(lesson, undefined, ["a1"]))).toBe(show(begin(lesson)));
 });
