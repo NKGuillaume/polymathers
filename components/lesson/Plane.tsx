@@ -8,13 +8,15 @@ import { cornersOf, DOES_NOTHING, send, SIZES } from "@/lib/matrix";
 import { acrossPicture, samePoint, snapTo, steppedBy, whereIs, type Point } from "@/lib/plane";
 import { Head, Label, SVG, W, wide } from "./ink";
 
-export type Tip = { at: Point; name: string; onMove: (to: Point) => void; onDrop?: () => void };
+export type Tip = { at: Point; name: string; onMove: (to: Point) => void; onDrop?: () => void; onStep?: (toward: Point) => void };
+export type Placing = { at: (point: Point) => Point; unit: number };
 type Props = {
   plane: PlaneData;
   help: number;
   alt: string;
   paint?: Point[];
   between?: [Point, Point];
+  under?: (placing: Placing) => React.ReactNode;
   tips?: Tip[];
   choose?: { names: string[]; chosen: string; onChoose: (name: string) => void };
 };
@@ -56,7 +58,7 @@ const STAR = "M0 -9 2.6 -3.2 8.9 -2.8 4.1 1.3 5.6 7.4 0 4.1 -5.6 7.4 -4.1 1.3 -8
 const whole = ([low, high]: Point) => Array.from({ length: Math.floor(high) - Math.ceil(low) + 1 }, (_, i) => Math.ceil(low) + i + 0);
 const signed = (n: number) => String(n).replace("-", "\u2212");
 
-export function Plane({ plane, help, alt, paint = [], between, tips = [], choose }: Props) {
+export function Plane({ plane, help, alt, paint = [], between, under, tips = [], choose }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const clip = useId();
   const hold = useRef<Hold>(null);
@@ -180,6 +182,7 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
             </g>
           );
         })}
+        {under && <g clipPath={`url(#${clip})`}>{under({ at, unit })}</g>}
         {plane.trails.map((trail, i) => <path key={i} d={path(trail)} stroke="var(--field)" strokeWidth="1.5" strokeDasharray="3 5" fill="none" />)}
         {help >= HELP.lines && plane.arrows.map((arrow, i) => !arrow.from && arrow.tone !== "quiet" && <path key={i} d={path([[0, 0], [arrow.at[0], 0], arrow.at])} stroke="var(--text-2)" strokeWidth="1.5" strokeDasharray="2 4" fill="none" />)}
         {between && <path d={path(between)} stroke="var(--text-2)" strokeWidth="2" strokeDasharray="4 3" />}
@@ -246,7 +249,7 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
             if (!to || e.altKey || e.ctrlKey || e.metaKey) return;
             e.preventDefault();
             if (samePoint(to, tip.at)) return;
-            tip.onMove(to);
+            (tip.onStep ?? tip.onMove)(to);
             tip.onDrop?.();
           }}
         >

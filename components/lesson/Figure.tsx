@@ -4,8 +4,10 @@ import { Board } from "./Board";
 import { Clues } from "./Clues";
 import { Explore } from "./Explore";
 import { Head, Label, SVG, W, wide } from "./ink";
+import { Fit } from "./Fit";
 import { Machine } from "./Machine";
 import { Inline } from "./Prose";
+import { Shadow } from "./Shadow";
 import { Sheet } from "./Sheet";
 
 type Of<K extends Fig["kind"]> = Extract<Fig, { kind: K }>;
@@ -33,6 +35,8 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
   if (f.kind === "machine") return <Machine board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "sheet") return <Sheet sheet={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "clues") return <Clues board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "shadow") return <Shadow board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "fit") return <Fit board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "ask") return <AskFigure f={f} />;
   if (f.kind !== "explore")
     return (

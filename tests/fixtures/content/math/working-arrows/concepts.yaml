@@ -9,4 +9,7 @@
 - slug: lines-that-cross
   name: Lines that cross
   definition: Two equations drawn as lines, and the spot that fits both.
+- slug: arrow-shadow
+  name: Arrow shadow
+  definition: The spot on a line that is closest to an arrow's tip.
   prereqs: [arrow]
