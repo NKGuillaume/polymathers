@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { TaskData } from "@/lib/content/task";
 import type { Stage } from "@/lib/content/schema";
 import { allRows } from "@/lib/supabase/all";
-import { nextItem, outcome, PASS, type EngineInput, type Item, type Outcome, type Reason } from "./engine";
+import { nextItem, outcome, PASS, questionsLeft, type EngineInput, type Item, type Outcome, type Reason } from "./engine";
 import { startRungs, weakSettings, type Past } from "./level";
 
 export const REVIEW_MIN = 5;
@@ -13,7 +13,7 @@ export type Assessment = { id: string; lesson_id: string | null; concepts: strin
 export type Option = { key: string; text: string };
 export type Question = Item & { slug: string; prompt: string; options: Option[] | TaskData | null; unit: string | null };
 export type Material = { prereqs: Record<string, string[]>; wanted: string[]; bank: Question[] };
-export type Turn = { answered: number; next: { question: Question; reason: Reason } | null; outcome: Outcome; material: Material };
+export type Turn = { answered: number; expected: number; next: { question: Question; reason: Reason } | null; outcome: Outcome; material: Material };
 
 export const COLS = "id, lesson_id, concepts, prior, started_at, finished_at, outcome, test_out";
 const QUESTION_COLS = "id, slug, concept_id, stage, setting, format, difficulty, prompt, options, unit";
@@ -133,7 +133,8 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment, kn
     lastSeen,
   };
   const n = nextItem(input);
-  return { answered: input.answers.length, next: n && { question: n.item as Question, reason: n.reason }, outcome: outcome(input), material: { prereqs, wanted, bank } };
+  const answered = input.answers.length;
+  return { answered, expected: answered + questionsLeft(input), next: n && { question: n.item as Question, reason: n.reason }, outcome: outcome(input), material: { prereqs, wanted, bank } };
 }
 
 export type Due = { concepts: string[]; dueCount: number; nextDue: string | null };
