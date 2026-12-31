@@ -8,8 +8,8 @@ import { checkpointProblems } from "./checkpoint";
 import { FIGURES_UNPLACED, FiguresSchema, type Figure } from "./figure";
 import { isPlaced, placedIn } from "./steps";
 import {
-  ConceptSchema, LessonFrontMatterSchema, PathwaySchema, SourceSchema, SubjectSchema,
-  LEVELS, exerciseSlug, isRetired, type Concept, type LessonDoc, type Level, type Pathway, type Section, type Source, type Subject,
+  ConceptSchema, LessonFrontMatterSchema, PathwaySchema, SourceSchema, SubjectSchema, UnitSchema,
+  LEVELS, exerciseSlug, isRetired, type Concept, type LessonDoc, type Level, type Pathway, type Section, type Source, type Subject, type Unit,
 } from "./schema";
 
 export type ContentTree = {
@@ -139,8 +139,9 @@ export function loadContent(root: string): ContentTree {
     }
   }
 
-  type RawLesson = { doc: LessonDoc; file: string };
+  type RawLesson = { doc: LessonDoc; file: string; folder: string };
   const raws: RawLesson[] = [];
+  const units: (Unit & { folder: string; subject: string; file: string })[] = [];
   for (const sub of dirs(root).filter((d) => d !== "sources" && d !== "figures")) {
     const sd = path.join(root, sub);
     if (!fs.existsSync(path.join(sd, "subject.yaml"))) { fail(sub, "not a subject (no subject.yaml)"); continue; }
@@ -153,9 +154,15 @@ export function loadContent(root: string): ContentTree {
     for (const pdir of dirs(sd)) {
       const pd = path.join(sd, pdir);
       const pf = `${sub}/${pdir}/pathway.yaml`;
-      if (!fs.existsSync(path.join(pd, "pathway.yaml"))) { fail(`${sub}/${pdir}`, "not a pathway (no pathway.yaml)"); continue; }
-      const pw = parse(PathwaySchema, yaml(path.join(pd, "pathway.yaml")), pf);
+      const unitFile = `${sub}/${pdir}/unit.yaml`;
+      const isUnit = fs.existsSync(path.join(pd, "unit.yaml"));
+      if (!isUnit && !fs.existsSync(path.join(pd, "pathway.yaml"))) { fail(`${sub}/${pdir}`, "not a pathway (no pathway.yaml) and not a unit of one (no unit.yaml)"); continue; }
+      if (isUnit && fs.existsSync(path.join(pd, "pathway.yaml"))) fail(unitFile, "a folder is a pathway or a unit of one, not both");
+      const unit = isUnit ? parse(UnitSchema, yaml(path.join(pd, "unit.yaml")), unitFile) : null;
+      if (unit) units.push({ ...unit, folder: `${sub}/${pdir}`, subject: subSlug, file: unitFile });
+      const pw = isUnit ? null : parse(PathwaySchema, yaml(path.join(pd, "pathway.yaml")), pf);
       if (pw) tree.pathways.push({ ...pw, subject: subSlug, file: pf });
+      for (const inside of dirs(pd)) if (fs.existsSync(path.join(pd, inside, "unit.yaml"))) fail(`${sub}/${pdir}/${inside}`, "a unit's folder stands beside its pathway's folder, not inside it");
       const conceptsFile = `${sub}/${pdir}/concepts.yaml`;
       if (fs.existsSync(path.join(pd, "concepts.yaml"))) {
         const list = yaml(path.join(pd, "concepts.yaml"));
@@ -174,8 +181,8 @@ export function loadContent(root: string): ContentTree {
         const pos = Number(m[1]);
         if (byPos.has(pos)) fail(file, `duplicate lesson number ${m[1]} (also ${byPos.get(pos)})`);
         byPos.set(pos, f);
-        const doc = readLesson(path.join(pd, f), file, subSlug, pw?.slug ?? pdir, pos);
-        if (doc) raws.push({ doc, file });
+        const doc = readLesson(path.join(pd, f), file, subSlug, unit?.pathway ?? pw?.slug ?? pdir, pos);
+        if (doc) raws.push({ doc, file, folder: `${sub}/${pdir}` });
       }
     }
   }
@@ -252,6 +259,19 @@ export function loadContent(root: string): ContentTree {
   dup("subject", tree.subjects);
   dup("concept", tree.concepts);
   dup("pathway", tree.pathways);
+  for (const [i, one] of units.entries()) {
+    const home = tree.pathways.find((p) => p.slug === one.pathway);
+    if (home?.subject !== one.subject) fail(one.file, `"${one.pathway}" is not a pathway of this subject`);
+    if (!raws.some((raw) => raw.folder === one.folder)) fail(one.file, "a unit needs at least one lesson");
+    if (units.slice(0, i).some((other) => other.pathway === one.pathway && other.unit === one.unit)) fail(one.file, `"${one.pathway}" has two units ${one.unit}`);
+  }
+  const isInUnit = (raw: RawLesson) => units.some((one) => one.folder === raw.folder);
+  const lastLesson = (of: RawLesson[]) => Math.max(0, ...of.map(({ doc }) => doc.position));
+  for (const pathway of new Set(units.map((one) => one.pathway))) {
+    let last = lastLesson(raws.filter((raw) => raw.doc.pathway === pathway && !isInUnit(raw)));
+    for (const { folder } of units.filter((one) => one.pathway === pathway).toSorted((a, b) => a.unit - b.unit))
+      for (const { doc } of raws.filter((raw) => raw.folder === folder).toSorted((a, b) => a.doc.position - b.doc.position)) doc.position = ++last;
+  }
   dup("lesson", raws.map((r) => ({ slug: r.doc.slug, file: r.file })));
 
   const sourceSlugs = slugs(tree.sources);
@@ -273,7 +293,7 @@ export function loadContent(root: string): ContentTree {
   for (const p of tree.pathways)
     if (!sourceSlugs.has(p.source) && !invalidSources.has(p.source)) fail(p.file, `unknown source "${p.source}"`);
 
-  for (const { doc, file } of raws) {
+  for (const { doc, file, folder } of raws) {
     for (const c of doc.concepts) if (!conceptSlugs.has(c)) fail(file, `unknown concept "${c}"`);
     for (const s of doc.sections) if (s.concept && !conceptSlugs.has(s.concept)) fail(file, `section "${s.key}" has unknown concept "${s.concept}"`);
     for (const s of doc.sections)
@@ -290,7 +310,7 @@ export function loadContent(root: string): ContentTree {
     if (!doc.exercises.some((e) => e.kind === "end_check")) fail(file, "lesson needs at least one end_check exercise");
     for (const s of doc.sections) {
       const showsFigures = !isPlaced(s) || placedIn(s).some((one) => "figure" in one);
-      const f = s.concept && showsFigures && (s.levels || s.short) ? (figures.get(`${doc.pathway}/${s.concept}`) ?? [...figures].find(([key]) => key.endsWith(`/${s.concept}`))?.[1]) : undefined;
+      const f = s.concept && showsFigures && (s.levels || s.short) ? (figures.get(`${path.basename(folder)}/${s.concept}`) ?? [...figures].find(([key]) => key.endsWith(`/${s.concept}`))?.[1]) : undefined;
       if (f) { s.figures = f.figures; f.used = true; }
       else if (!s.levels && !isPlaced(s) && !s.markdown.replace(COMMENTS, "").trim()) fail(file, `section "${s.key}" is empty`);
     }

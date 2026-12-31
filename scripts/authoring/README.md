@@ -61,6 +61,10 @@ A question with `format: steps` is written straight into the lesson file. It has
 
 A learner who misses a task gets a different question on the same idea until one is right. Write one or more cases of the task for this: a check with its own key and `case_of: <key of the task>`. When the cases run out, the lesson lends easy checkpoint questions. `tests/unit/lessons.test.ts` fails when two misses on one idea would repeat a question, and says where to write a case.
 
+## A pathway in units
+
+A long pathway can be written one unit at a time. Each unit after the first has a folder of its own beside the pathway, with its lessons from 01, its `concepts.yaml` and its figures file. Instead of `pathway.yaml` it has a `unit.yaml` with the slug of the `pathway` and the number of the `unit`. The loader puts its lessons after those of the units before it. Name the unit in `lib/parts.ts`, by its first lesson.
+
 ## Figures
 
 `content/figures/<pathway>.yaml` maps a concept slug to a figure, or to a list: two at most, or up to twelve when the lesson places each one itself. Figures are data: the kinds and their fields are in `lib/content/figure.ts`, and `components/lesson/Figure.tsx` draws them in both themes. Each is shown on its own screen after the text of the idea, and on the reading page.
