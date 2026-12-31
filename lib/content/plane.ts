@@ -8,6 +8,8 @@ const range = z.tuple([z.number().int(), z.number().int()]).refine(([low, high])
 export const TONES = ["plain", "active", "wrong", "good", "quiet"] as const;
 export type Tone = (typeof TONES)[number];
 
+export const ColumnsSchema = z.tuple([PointSchema, PointSchema]);
+
 export const PlaneSchema = z
   .strictObject({
     x: range,
@@ -16,6 +18,7 @@ export const PlaneSchema = z
     arrows: z.array(z.strictObject({ at: PointSchema, from: PointSchema.optional(), t: words.optional(), tone: z.enum(TONES).optional() })).max(6).default([]),
     stars: z.array(z.strictObject({ at: PointSchema, t: words.optional() })).max(5).default([]),
     trails: z.array(z.tuple([PointSchema, PointSchema])).max(4).default([]),
+    machine: z.strictObject({ columns: ColumnsSchema, shift: PointSchema.optional(), shape: z.enum(["poster", "square", "none"]).default("none") }).optional(),
   })
   .superRefine((plane, ctx) => {
     const isOutside = ([x, y]: Point) => x < plane.x[0] || x > plane.x[1] || y < plane.y[0] || y > plane.y[1];

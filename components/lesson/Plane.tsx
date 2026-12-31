@@ -1,19 +1,20 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 import type { Plane as PlaneData, Tone } from "@/lib/content/plane";
 import { HELP } from "@/lib/help";
+import { cornersOf, DOES_NOTHING, send, SIZES } from "@/lib/matrix";
 import { samePoint, snapTo, steppedBy, whereIs, type Point } from "@/lib/plane";
 import { Head, Label, SVG, W, wide } from "./ink";
 
-export type Tip = { at: Point; name: string; onMove: (to: Point) => void };
+export type Tip = { at: Point; name: string; onMove: (to: Point) => void; onDrop?: () => void };
 type Props = {
   plane: PlaneData;
   help: number;
   alt: string;
   paint?: Point[];
   between?: [Point, Point];
-  tip?: Tip;
+  tips?: Tip[];
   choose?: { names: string[]; chosen: string; onChoose: (name: string) => void };
 };
 
@@ -34,19 +35,27 @@ const ROOM_FOR_NUMBER = 24;
 const NUMBER_STEPS = [1, 2, 5, 10, 20, 50];
 const LABEL_GAP = 13;
 const LABEL_GAP_AT_TIP = 21;
+const MOST_PUSH = 1;
 const TOUCH_RADIUS = 23;
 const DOT_RADIUS = 9;
 const RING_RADIUS = 15;
 const PAINT_RADIUS = 4;
+const POSTER_TITLE: Point[] = [[0, 2.5], [2, 2.5], [2, 3], [0, 3]];
+const POSTER_HILL: Point[] = [[0.7, 0.3], [1.8, 0.3], [1.5, 1.5]];
+const POSTER_SUN: Point[] = [[0.25, 1.75], [0.5, 1.5], [0.75, 1.75], [0.5, 2]];
+const BENT_LINES_EACH_WAY = 14;
+const BENT_LINE_STRENGTH = 0.55;
 const STAR = "M0 -9 2.6 -3.2 8.9 -2.8 4.1 1.3 5.6 7.4 0 4.1 -5.6 7.4 -4.1 1.3 -8.9 -2.8 -2.6 -3.2Z";
 
 const whole = ([low, high]: Point) => Array.from({ length: Math.floor(high) - Math.ceil(low) + 1 }, (_, i) => Math.ceil(low) + i + 0);
 const signed = (n: number) => String(n).replace("-", "\u2212");
 
-export function Plane({ plane, help, alt, paint = [], between, tip, choose }: Props) {
+export function Plane({ plane, help, alt, paint = [], between, tips = [], choose }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const clip = useId();
   const isDragging = useRef(false);
+  const [chosenTip, setChosenTip] = useState(0);
+  const active = Math.min(chosenTip, tips.length - 1);
   const unit = Math.min((W - SIDE - EDGE) / (plane.x[1] - plane.x[0]), TALLEST / (plane.y[1] - plane.y[0]));
   const width = unit * (plane.x[1] - plane.x[0]);
   const left = SIDE + (W - SIDE - EDGE - width) / 2;
@@ -56,6 +65,12 @@ export function Plane({ plane, help, alt, paint = [], between, tip, choose }: Pr
   const at = ([across, up]: Point): Point => [left + (across - plane.x[0]) * unit, top + (plane.y[1] - up) * unit];
   const [originX, originY] = at([0, 0]);
   const path = (points: Point[]) => points.map((point, i) => `${i ? "L" : "M"}${at(point).map((n) => n.toFixed(1)).join(" ")}`).join("");
+  const closed = (points: Point[]) => `${path(points)}Z`;
+  const machine = plane.machine && { columns: plane.machine.columns, shift: plane.machine.shift ?? DOES_NOTHING.shift };
+  const shapeSize = SIZES[plane.machine?.shape === "square" ? "square" : "poster"];
+  const bentLines = machine
+    ? whole([-BENT_LINES_EACH_WAY, BENT_LINES_EACH_WAY]).flatMap((n) => [[[n, -BENT_LINES_EACH_WAY], [n, BENT_LINES_EACH_WAY]], [[-BENT_LINES_EACH_WAY, n], [BENT_LINES_EACH_WAY, n]]] as Point[][]).map((ends) => path(ends.map((end) => send(machine, end)))).join("")
+    : "";
   const every = NUMBER_STEPS.find((step) => step * unit >= ROOM_FOR_NUMBER) ?? NUMBER_STEPS[NUMBER_STEPS.length - 1];
   const numbers = (range: Point) => whole(range).filter((n) => n !== 0 && n % every === 0);
   const hasCornerNumber = numbers(plane.x)[0] === plane.x[0];
@@ -65,10 +80,11 @@ export function Plane({ plane, help, alt, paint = [], between, tip, choose }: Pr
     const scale = W / box.width;
     return snapTo(plane, [((e.clientX - box.left) * scale - left) / unit + plane.x[0], plane.y[1] - ((e.clientY - box.top) * scale - top) / unit]);
   };
-  const follow = (e: React.PointerEvent) => {
-    if (isDragging.current) tip?.onMove(pointAt(e));
+  const follow = (e: React.PointerEvent, tip: Tip) => {
+    if (isDragging.current) tip.onMove(pointAt(e));
   };
-  const letGo = () => {
+  const letGo = (tip: Tip) => {
+    if (isDragging.current) tip.onDrop?.();
     isDragging.current = false;
   };
   const labelAt = ([across, up]: Point, from: Point, gap = LABEL_GAP): { x: number; y: number; anchor: "start" | "middle" | "end" } => {
@@ -86,8 +102,11 @@ export function Plane({ plane, help, alt, paint = [], between, tip, choose }: Pr
   const sharing = (at: Point) => plane.arrows.filter((arrow) => arrow.t && samePoint(arrow.at, at)).map((arrow) => arrow.t).join(", ");
   const isFirstHere = (i: number) => plane.arrows.findIndex((arrow) => arrow.t && samePoint(arrow.at, plane.arrows[i].at)) === i;
   const nameOf = (point: Point, from: Point, name: string, key: React.Key) => {
-    const { x, y, anchor } = labelAt(point, from, tip && samePoint(point, tip.at) ? LABEL_GAP_AT_TIP : LABEL_GAP);
-    return <Label key={key} x={inPicture(x, name, anchor)} y={y} s={name} anchor={anchor} bold />;
+    const gap = tips.some((tip) => samePoint(point, tip.at)) ? LABEL_GAP_AT_TIP : LABEL_GAP;
+    const { x, y, anchor } = labelAt(point, from, gap);
+    const inside = inPicture(x, name, anchor);
+    const isPushedBack = Math.abs(inside - x) > MOST_PUSH;
+    return <Label key={key} x={inside} y={isPushedBack ? Math.max(gap, at(point)[1] - gap) : y} s={name} anchor={anchor} bold />;
   };
 
   return (
@@ -96,9 +115,9 @@ export function Plane({ plane, help, alt, paint = [], between, tip, choose }: Pr
       viewBox={`0 0 ${W} ${fullHeight.toFixed(1)}`}
       className={`${SVG} mx-auto select-none`}
       style={{ maxWidth: WIDEST_ON_SCREEN }}
-      role={tip || choose ? "group" : "img"}
+      role={tips.length || choose ? "group" : "img"}
       aria-label={alt}
-      onClick={tip && ((e) => { if ((e.target as Element).closest("[data-tip]")) return; tip.onMove(pointAt(e)); e.currentTarget.querySelector<SVGElement>("[data-tip]")?.focus({ preventScroll: true }); })}
+      onClick={tips.length ? (e) => { if ((e.target as Element).closest("[data-tip]")) return; tips[active].onMove(pointAt(e)); tips[active].onDrop?.(); e.currentTarget.querySelectorAll<SVGElement>("[data-tip]")[active]?.focus({ preventScroll: true }); } : undefined}
     >
       <clipPath id={clip}>
         <rect x={left - 1} y={top - 1} width={width + 2} height={height + 2} />
@@ -107,7 +126,19 @@ export function Plane({ plane, help, alt, paint = [], between, tip, choose }: Pr
         {help >= HELP.grid && (
           <path d={[...whole(plane.x).map((x) => path([[x, plane.y[0]], [x, plane.y[1]]])), ...whole(plane.y).map((y) => path([[plane.x[0], y], [plane.x[1], y]]))].join("")} stroke="var(--line)" strokeWidth="1" />
         )}
+        {machine && (
+          <g clipPath={`url(#${clip})`}>
+            <path d={bentLines} stroke="var(--accent-edge)" strokeWidth="1" opacity={BENT_LINE_STRENGTH} />
+          </g>
+        )}
         <path d={path([[plane.x[0], 0], [plane.x[1], 0]]) + path([[0, plane.y[0]], [0, plane.y[1]]])} stroke="var(--field)" strokeWidth="1.5" />
+        {machine && plane.machine!.shape !== "none" && (
+          <g clipPath={`url(#${clip})`}>
+            <path d={closed(cornersOf(DOES_NOTHING, ...shapeSize))} fill="none" stroke="var(--field)" strokeWidth="1.5" strokeDasharray="3 4" />
+            <path d={closed(cornersOf(machine, ...shapeSize))} fill="var(--accent-soft)" stroke="var(--accent-edge)" strokeWidth="2" strokeLinejoin="round" />
+            {plane.machine!.shape === "poster" && [POSTER_TITLE, POSTER_HILL, POSTER_SUN].map((part, i) => <path key={i} d={closed(part.map((corner) => send(machine, corner)))} fill="var(--accent-edge)" />)}
+          </g>
+        )}
         {help >= HELP.numbers && numbers(plane.x).map((n) => <Label key={n} x={at([n, 0])[0]} y={top + height + 12} s={signed(n)} quiet />)}
         {help >= HELP.numbers && numbers(plane.y).filter((n) => n !== plane.y[0] || !hasCornerNumber).map((n) => <Label key={n} x={left - 6} y={at([0, n])[1]} s={signed(n)} anchor="end" quiet />)}
         {plane.names && <Label x={left + width} y={fullHeight - 9} s={`${plane.names[0]} →`} anchor="end" quiet />}
@@ -152,34 +183,38 @@ export function Plane({ plane, help, alt, paint = [], between, tip, choose }: Pr
           </g>
         );
       })}
-      {tip && (
+      {tips.map((tip, i) => (
         <g
+          key={tip.name}
           data-tip
           role="button"
           tabIndex={0}
           aria-label={`${tip.name}: ${whereIs(tip.at, plane.names)}. Move it with the arrow keys.`}
           transform={`translate(${at(tip.at).join(" ")})`}
           className="group cursor-grab touch-none outline-none active:cursor-grabbing"
+          onFocus={() => setChosenTip(i)}
           onPointerDown={(e) => {
             if (e.button !== 0) return;
             isDragging.current = true;
+            setChosenTip(i);
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
-          onPointerMove={follow}
-          onPointerUp={letGo}
-          onPointerCancel={letGo}
+          onPointerMove={(e) => follow(e, tip)}
+          onPointerUp={() => letGo(tip)}
+          onPointerCancel={() => letGo(tip)}
           onKeyDown={(e) => {
             const to = steppedBy(plane, tip.at, e.key);
             if (!to || e.altKey || e.ctrlKey || e.metaKey) return;
             e.preventDefault();
             tip.onMove(to);
+            tip.onDrop?.();
           }}
         >
           <circle r={TOUCH_RADIUS} fill="transparent" />
           <circle r={RING_RADIUS} fill="none" stroke="var(--focus)" strokeWidth="2.5" className="opacity-0 group-focus-visible:opacity-100" />
-          <circle r={DOT_RADIUS} fill="var(--accent)" stroke="var(--accent-edge)" strokeWidth="1.5" />
+          <circle r={DOT_RADIUS} fill={i === active ? "var(--accent)" : "var(--surface)"} stroke="var(--accent-edge)" strokeWidth={i === active ? 1.5 : 3} />
         </g>
-      )}
+      ))}
     </svg>
   );
 }

@@ -31,3 +31,41 @@ arrow:
       - { t: Each place is its own direction, right: true, note: Yes. }
       - { t: Big numbers go first, note: Size does not decide it. }
     then: Every place has one job.
+grid-machine:
+  - kind: machine
+    alt: "A square on a grid, with two dots that say where its sides land."
+    caption: Drag either dot.
+    x: [-4, 5]
+    y: [-3, 5]
+    shape: square
+    drag: [first, second]
+    shows: [matrix, area]
+    tasks:
+      - { t: "Put the 1st dot on [2, 0].", goal: { first: [2, 0], second: [0, 1] }, done: Twice as wide. }
+      - { t: "Put the 2nd dot on [4, 0].", goal: { first: [2, 0], second: [4, 0] }, done: Squashed flat. }
+    hints: [Two steps across., Four steps across.]
+  - kind: machine
+    alt: "A square on a grid, with a button that doubles it, one that flattens it and one that goes back."
+    caption: Press a button.
+    x: [-2, 5]
+    y: [-2, 5]
+    shape: square
+    shows: [matrix]
+    moves:
+      - { key: double, t: Double, columns: [[2, 0], [0, 2]] }
+      - { key: flat, t: Flatten, columns: [[1, 0], [0, 0]] }
+      - { key: undo, t: Undo, undo: true }
+    tasks:
+      - { t: Double it., goal: { ran: [double] }, done: Twice as big. }
+    hints: [Press Double.]
+  - kind: sheet
+    alt: "A table with a row for each person and a column for each film."
+    caption: Count from 0.
+    name: seen
+    rows: [Maya, Leo]
+    columns: [Crash, June, Paris]
+    cells: [[5, 1, 4], [2, 3, 6]]
+    tasks:
+      - { t: "Tap Leo's number for Crash.", goal: { cell: [1, 0], isFlipped: false }, done: Row 1 and column 0. }
+      - { t: "Flip the table, then tap the same number.", goal: { cell: [1, 0], isFlipped: true }, done: "Same number, other way round." }
+    hints: [Leo is row 1., Press the button.]
