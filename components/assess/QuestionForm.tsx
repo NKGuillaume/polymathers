@@ -75,11 +75,7 @@ export function QuestionForm({
           notSaved();
           setRetry({ wrong: r.wrong, note: r.note, bank: r.bank, sent: value });
           setTries(tries + 1);
-        }
-        else if (r.status === "rejected") {
-          notSaved();
-          setError(REJECTED[r.reason]);
-        }
+        } else if (r.status === "rejected") setError(REJECTED[r.reason]);
         else if (onMoved) onMoved();
         else setError("This lesson has changed since you opened it. Reload the page to go on.");
       } catch {

@@ -235,3 +235,32 @@ test("a typed answer that gets a free try is timed up to the try that is saved",
     await cleanupLearner(hal);
   }
 });
+
+test("an answer whose reply is lost is saved once, even when the learner is signed out before sending it again", async ({ page, context }) => {
+  const hal = await userId("hal");
+  await cleanupLearner(hal);
+  await enrol(hal);
+  try {
+    await signIn(page, "hal");
+    await page.goto("/lesson/sums");
+    const go = page.getByRole("button", { name: "Continue", exact: true });
+    while (!(await check(page).count())) {
+      await go.click();
+      await expect(go.or(check(page))).toBeVisible();
+    }
+    const skip = page.getByRole("button", { name: "I don't know yet" });
+    await loseNextReply(page, "**/lesson/sums");
+    await skip.click();
+    await expect(page.getByText(NOT_SENT)).toBeVisible();
+    const signedIn = await context.cookies();
+    await context.clearCookies();
+    await skip.click();
+    await expect(page.getByText(/signed out/)).toBeVisible();
+    await context.addCookies(signedIn);
+    await skip.click();
+    await expect(page.locator("[data-verdict]")).toBeVisible();
+    expect(await saved("attempts", hal)).toMatchObject([{ round: 1 }]);
+  } finally {
+    await cleanupLearner(hal);
+  }
+});
