@@ -3,7 +3,7 @@ import { IN_BATCH, readAll, readIn } from "./paginate";
 import type { ContentTree } from "./load";
 import { toStepped } from "./stepped";
 import { toTask } from "./task";
-import { exerciseSlug, stageOf, type Exercise } from "./schema";
+import { exerciseSlug, isRetired, stageOf, type Exercise } from "./schema";
 
 export type PublishReport = { upserted: Record<string, number> };
 export type PublishPlan = {
@@ -65,7 +65,7 @@ export async function plan(tree: ContentTree, db: SupabaseClient): Promise<Publi
   if (tree.lessons.some((l) => l.exercises.some((e) => e.format === "steps"))) ok(await db.schema("learn").from("attempts").select("confidence").limit(1), "steps questions need the newest migration on this database first");
   if (tree.lessons.length === 0) throw new Error("empty_content: the content tree has no lessons (wrong content root?)");
   const learn = db.schema("learn");
-  const fileLessons = new Set(tree.lessons.map((l) => l.slug));
+  const docOf = new Map(tree.lessons.map((l) => [l.slug, l]));
   const fileExercises = new Set(tree.lessons.flatMap((l) => l.exercises.map((e) => exerciseSlug(l.slug, e))));
 
   const pws = await readAll<{ id: string }>((f, t) => learn.from("pathways").select("id").is("owner_id", null).order("id").range(f, t), "read pathways");
@@ -77,14 +77,15 @@ export async function plan(tree: ContentTree, db: SupabaseClient): Promise<Publi
   const toDraft: string[] = [];
   const toRetire: string[] = [];
   for (const l of lessons) {
-    if (fileLessons.has(l.slug)) continue;
+    if (docOf.has(l.slug)) continue;
     if (used.has(l.id)) orphans.push(l.slug);
     else if (l.status === "published") toDraft.push(l.slug);
   }
   const byId = new Map(lessons.map((l) => [l.id, l.slug]));
   for (const e of exercises) {
-    if (fileExercises.has(e.slug) || e.kind === RETIRED_KIND || !fileLessons.has(byId.get(e.lesson_id)!)) continue;
-    if (attempted.has(e.id)) orphans.push(e.slug);
+    if (fileExercises.has(e.slug) || e.kind === RETIRED_KIND || !docOf.has(byId.get(e.lesson_id)!)) continue;
+    const lesson = docOf.get(byId.get(e.lesson_id)!)!;
+    if (attempted.has(e.id) && !isRetired(e.slug, lesson)) orphans.push(e.slug);
     else toRetire.push(e.slug);
   }
   const counts = {

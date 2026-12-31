@@ -99,6 +99,13 @@ describe("loadContent", () => {
     expect(t.sources).toHaveLength(1);
   });
 
+  it("names a question that is retired and still in its lesson", () => {
+    edit(LESSON, (s) => s.replace("exercises:\n", "retired: [old-one]\nexercises:\n"));
+    expect(loadContent(tmp).lessons[0].retired).toEqual(["old-one"]);
+    edit(LESSON, (s) => s.replace("retired: [old-one]", "retired: [c1]"));
+    expect(problems()).toMatch(/"c1" is retired and still in the lesson/);
+  });
+
   it("rejects a disallowed license", () => {
     edit("sources/openstax-placeholder.yaml", (s) => s.replace("cc-by-sa", "cc-by-nd"));
     expect(problems()).toContain("sources/openstax-placeholder.yaml");

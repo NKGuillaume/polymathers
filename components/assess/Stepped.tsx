@@ -166,7 +166,7 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
   const at = checks.length;
   const now = parts[at] as PartView | undefined;
   const hasConfidence = asksConfidence && view.confidence;
-  const isAsking = !hasConfidence || sure !== null;
+  const isAsking = !hasConfidence || sure !== null || at > 0;
   const shownParts = parts.slice(0, at + 1);
   const linePart = parts.findIndex((part) => part.kind === "line");
   const fixedLine = code && linePart >= 0 && checks[linePart] ? Number(checks[linePart].right) : NOTHING_WRONG;
@@ -201,7 +201,7 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
     else setError(LESSON_CHANGED);
   };
   const send = (answer: string) => {
-    if (busy || feedback || !isAsking || (at > 0 && answer === SKIP && performance.now() - shownAt.current < DOUBLE_TAP_MS)) return;
+    if (busy || feedback || (!isAsking && answer !== SKIP) || (answer === SKIP && performance.now() - shownAt.current < DOUBLE_TAP_MS)) return;
     if (now && answer !== SKIP && !isDraftWhole) return setError(REJECTED.empty);
     setError(null);
     startTransition(async () => {
@@ -269,7 +269,7 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
   const howSure = (
     <div role="group" aria-labelledby={`${id}-sure`} className="mt-3">
       <p id={`${id}-sure`} className="text-small font-bold">
-        {sure ? "How sure you were" : "How sure are you? This never changes your score."}
+        {sure ? "How sure you were" : "Think of your answer first. How sure are you? This never changes your score."}
       </p>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {SURE.map(({ level, label }) => (
@@ -313,7 +313,7 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
                   {parts.length > 1 && isLineFound && <span className="mr-2 text-small font-normal text-text-2 tabular-nums">{`${i + 1} of ${parts.length}`}</span>}
                   {part.ask}
                 </p>
-                {i === 0 && hasConfidence && howSure}
+                {i === 0 && hasConfidence && (at === 0 || sure) && howSure}
                 {isAsking && body(part, i)}
                 {checked && (checked.note || parts.length > 1) && (
                   <div role="status" className="mt-3 animate-verdict text-ui">
@@ -350,7 +350,7 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
         ) : (
           <>
             {now && (
-              <button type="button" onClick={() => send(SKIP)} aria-disabled={busy || !isAsking} className={`${BUTTON} ${GHOST} min-h-12 whitespace-nowrap max-sm:px-3`}>
+              <button type="button" onClick={() => send(SKIP)} aria-disabled={busy} className={`${BUTTON} ${GHOST} min-h-12 whitespace-nowrap max-sm:px-3`}>
                 I don&apos;t know yet
               </button>
             )}

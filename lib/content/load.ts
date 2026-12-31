@@ -8,7 +8,7 @@ import { FIGURES_UNPLACED, FiguresSchema, type Figure } from "./figure";
 import { isPlaced, placedIn } from "./steps";
 import {
   ConceptSchema, LessonFrontMatterSchema, PathwaySchema, SourceSchema, SubjectSchema,
-  LEVELS, type Concept, type LessonDoc, type Level, type Pathway, type Section, type Source, type Subject,
+  LEVELS, exerciseSlug, isRetired, type Concept, type LessonDoc, type Level, type Pathway, type Section, type Source, type Subject,
 } from "./schema";
 
 export type ContentTree = {
@@ -285,6 +285,7 @@ export function loadContent(root: string): ContentTree {
       if (keys.has(ex.key)) fail(file, `duplicate exercise key "${ex.key}"`);
       keys.add(ex.key);
     }
+    for (const ex of doc.exercises) if (isRetired(exerciseSlug(doc.slug, ex), doc)) fail(file, `"${ex.key}" is retired and still in the lesson`);
     if (!doc.exercises.some((e) => e.kind === "end_check")) fail(file, "lesson needs at least one end_check exercise");
     for (const s of doc.sections) {
       const showsFigures = !isPlaced(s) || placedIn(s).some((one) => "figure" in one);

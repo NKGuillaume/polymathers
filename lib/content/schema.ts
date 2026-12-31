@@ -131,6 +131,7 @@ export const LessonFrontMatterSchema = z.strictObject({
   objectives: z.array(z.string()).default([]),
   concepts: slugsOnce.min(1, "a lesson teaches at least one idea"),
   exercises: z.array(ExerciseSchema).default([]),
+  retired: slugsOnce.default([]),
 });
 
 export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
@@ -145,6 +146,7 @@ export type LessonDoc = z.infer<typeof LessonFrontMatterSchema> & {
 };
 const JOINT = "--";
 export const exerciseSlug = (lesson: string, { key, case_of }: { key: string; case_of?: string }) => [lesson, case_of, key].filter(Boolean).join(JOINT);
+export const isRetired = (question: string, { slug: lesson, retired }: Pick<LessonDoc, "slug" | "retired">) => retired.some((key) => `${question}${JOINT}`.startsWith(lesson + JOINT + key + JOINT));
 export const taskOfCase = (question: string) => {
   const [lesson, task, key] = question.split(JOINT);
   return key ? lesson + JOINT + task : null;

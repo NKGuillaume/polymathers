@@ -101,3 +101,31 @@ test("a guess is answered later, a tip is dragged, tapped and stepped, and a que
     await cleanupLearner(sam);
   }
 });
+
+test("a learner who doesn't know can say so before saying how sure they are", async ({ page }) => {
+  const sam = await userId("sam");
+  await cleanupLearner(sam);
+  const pathway = (await learn().from("pathways").select("id").eq("slug", "working-arrows").single().throwOnError()).data!;
+  await learn().from("enrollments").insert({ user_id: sam, pathway_id: pathway.id }).throwOnError();
+  try {
+    await page.goto("/sign-in");
+    await page.getByLabel("Email or username").fill("sam");
+    await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
+    await button(page, "Sign in").click();
+    await page.waitForURL(({ pathname }) => pathname !== "/sign-in");
+    await page.goto("/lesson/follow-the-arrow");
+    for (let card = 0; card < 3; card++) await onward(page);
+    await expect(button(page, "Check")).toBeVisible();
+    await page.waitForTimeout(800);
+    await button(page, "I don't know yet").click();
+    await onward(page);
+    await expect(page.getByText("How sure are you?")).toBeVisible();
+    await page.waitForTimeout(800);
+    await button(page, "I don't know yet").click();
+    await expect(page.getByText("That line is fine.")).toHaveCount(0);
+    await expect(page.getByText("The answer:")).toBeVisible();
+    await expect(page.getByText("How sure are you?")).toHaveCount(0);
+  } finally {
+    await cleanupLearner(sam);
+  }
+});
