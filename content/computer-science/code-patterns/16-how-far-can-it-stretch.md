@@ -943,7 +943,7 @@ The house that gives the banner its height may stand anywhere between the limits
 
 <!-- level: intermediate -->
 
-The street of idea 1 has the heights 2, 5, 4, 6, 1. Now the banners are measured in the same pass that finds their limits. A banner is finished when a **lower** house comes:
+The street from the start of this lesson has the heights 2, 5, 4, 6, 1. Now the banners are measured in the same pass that finds their limits. A banner is finished when a **lower** house comes:
 
 ```python
 while rising and floors[rising[-1]] > height:

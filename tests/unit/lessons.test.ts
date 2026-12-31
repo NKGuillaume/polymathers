@@ -4,10 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Inline } from "@/components/lesson/Prose";
 import { sparesFor } from "@/lib/assess/spares";
-import { ExerciseSchema, exerciseSlug, stageOf, taskOfCase, type LessonDoc } from "@/lib/content/schema";
+import { ExerciseSchema, exerciseSlug, stageOf, taskOfCase, type Level, type LessonDoc } from "@/lib/content/schema";
 import { loadContent } from "@/lib/content/load";
+import { lessonSteps, pageOf } from "@/lib/content/steps";
 import { isTask } from "@/lib/content/task";
 import { answered, begin } from "@/lib/lesson-flow";
+import { PAGE_MAX_LENGTH } from "@/lib/lesson-page";
 
 const root = path.resolve(__dirname, "../..");
 const tree = loadContent(path.join(root, "content"));
@@ -46,12 +48,21 @@ describe("the real lessons", () => {
       const { tasks, questions } = asked(lesson);
       const pairs = tasks.flatMap((one, i) => tasks.slice(i + 1).filter((other) => other.concept === one.concept).map((other) => [one, other]));
       return pairs.filter((pair) => {
-        const screens = pair.map((question) => ({ kind: "task" as const, section: "idea", question, spares: sparesFor(question, questions, {}) }));
+        const screens = pair.map((question) => ({ kind: "task" as const, page: "", section: "idea", question, spares: sparesFor(question, questions, {}) }));
         const { stops } = pair.reduce((flow) => ({ ...answered(flow, screens, false), at: flow.at + 1 }), begin(screens));
         return new Set(stops.map((stop) => stop.question)).size < stops.length;
       }).map(([one, other]) => `${lesson.file}: ${one.slug} and ${other.slug}, write a case (case_of) for one of them`);
     });
     expect(repeats).toEqual([]);
+  });
+
+  it("name each page once and briefly, so a learner comes back to the right one", () => {
+    const levels: Level[] = ["beginner", "intermediate", "advanced"];
+    const wrong = levels.flatMap((level) => tree.lessons.flatMap((lesson) => {
+      const pages = lessonSteps(lesson.sections, Object.fromEntries(lesson.concepts.map((concept) => [concept, level])), asked(lesson).tasks).map(pageOf);
+      return pages.filter((page, i) => pages.indexOf(page) !== i || page.length > PAGE_MAX_LENGTH).map((page) => `${lesson.file}, ${level}: ${page}`);
+    }));
+    expect(wrong).toEqual([]);
   });
 
   it("have a checkpoint question for every idea, or its result would say it is waiting to be graded for ever", () => {

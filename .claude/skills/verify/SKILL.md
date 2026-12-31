@@ -110,6 +110,6 @@ Stop the server you started and delete the `verify-` account from the local data
 
 If asked only to check, report the problems and ask before fixing.
 
-Run this skill before opening a pull request. Once it is open, run it again only if the code changed since the last run, a merge from `main` that touches the same files included. GitHub repeats the types, lint, unit tests and proofs by itself.
+Run this skill before opening a pull request. Once it is open, run it again only if the code changed since the last run, a merge from `main` that touches the same files included. GitHub repeats the types, lint, unit, database, integration and browser tests and the proofs by itself, and keeps the browser pictures for a week.
 
 Report the verdict (works, broken or could not verify), what you ran and saw, what you attacked, each break and the check that now stops it, and what you could not check.

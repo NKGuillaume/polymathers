@@ -1,3 +1,4 @@
+import { shownLocator } from "@/lib/content/locator";
 import type { Level, Section } from "@/lib/content/schema";
 import { Figure } from "./Figure";
 import { LevelSwitch } from "./LevelSwitch";
@@ -8,7 +9,7 @@ export function Reading({ sections, levels = {}, terms }: { sections: Section[];
     <section key={s.key} id={`s-${s.key}`} data-section={s.key} aria-labelledby={`h-${s.key}`} className="mt-12 scroll-mt-20 first:mt-0 md:scroll-mt-4">
       <div className="mb-4 border-t-2 border-text pt-4">
         <h2 id={`h-${s.key}`} tabIndex={-1} className="text-heading">
-          <span className="mb-1 block text-small font-semibold tracking-normal text-text-2">{s.locator}</span>
+          {shownLocator(s.locator) && <span className="mb-1 block text-small font-semibold tracking-normal text-text-2">{shownLocator(s.locator)}</span>}
           {s.title}
         </h2>
       </div>

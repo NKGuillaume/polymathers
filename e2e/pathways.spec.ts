@@ -89,7 +89,7 @@ test("a lesson opened before its pathway was started can be begun at the top of 
     await expect(start).toBeInViewport({ ratio: 1 });
     await start.click();
     await expect(page).toHaveURL(/\/lesson\/averages$/);
-    await expect(page.getByText(/^Idea 1 of \d+$/)).toBeVisible();
+    await expect(page.getByText(/^Page 1 of \d+$/)).toBeVisible();
     await page.goto("/lesson/averages/read");
     await expect(page.getByRole("heading", { name: "Averages", level: 1 })).toBeVisible();
     await expect(start).toHaveCount(0);
@@ -108,7 +108,7 @@ test("a lesson opened before its pathway was started can be begun from its full 
     await expect(page.getByRole("link", { name: "Back to the pathway" }).first()).toHaveAttribute("href", "/pathways/series-basics");
     await page.getByRole("button", { name: "Do the lesson step by step" }).click();
     await expect(page).toHaveURL(/\/lesson\/averages$/);
-    await expect(page.getByText(/^Idea 1 of \d+$/)).toBeVisible();
+    await expect(page.getByText(/^Page 1 of \d+$/)).toBeVisible();
   } finally {
     await cleanupLearner(hal);
   }
