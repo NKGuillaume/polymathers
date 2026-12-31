@@ -27,11 +27,11 @@ const check = (page: Page) => page.getByRole("button", { name: "Check", exact: t
 const NOT_SENT = /Not sent\. Check your connection/;
 
 test("a missed lesson task is saved as round 1, and its repeat as round 2 with a time of its own", async ({ page }) => {
-  const hal = await userId("hal");
-  await cleanupLearner(hal);
-  await enrol(hal);
+  const rae = await userId("rae");
+  await cleanupLearner(rae);
+  await enrol(rae);
   try {
-    await signIn(page, "hal");
+    await signIn(page, "rae");
     await page.goto("/lesson/sums");
     const go = page.getByRole("button", { name: "Continue", exact: true });
     while (!(await check(page).count())) {
@@ -43,27 +43,27 @@ test("a missed lesson task is saved as round 1, and its repeat as round 2 with a
     await go.click();
     await finishLesson(page);
 
-    const answers = await saved("attempts", hal);
+    const answers = await saved("attempts", rae);
     const missed = answers.filter((a) => a.exercise_id === answers[0].exercise_id);
     expect(missed.map((a) => a.round)).toEqual([1, 2]);
     expect(answers.filter((a) => a.exercise_id !== answers[0].exercise_id).every((a) => a.round === 1)).toBe(true);
     expect(new Set(answers.map((a) => a.answer_id)).size).toBe(answers.length);
     for (const { milliseconds } of answers) expect(milliseconds).toBeGreaterThan(0);
   } finally {
-    await cleanupLearner(hal);
+    await cleanupLearner(rae);
   }
 });
 
 test("a checkpoint answer whose reply is lost can be sent again: same verdict, saved once, the last one too", async ({ page }) => {
   test.setTimeout(120_000);
-  const hal = await userId("hal");
-  await cleanupLearner(hal);
-  await enrol(hal);
+  const rae = await userId("rae");
+  await cleanupLearner(rae);
+  await enrol(rae);
   try {
-    await signIn(page, "hal");
+    await signIn(page, "rae");
     await page.goto("/lesson/sums");
     await finishLesson(page);
-    await learn().from("attempts").delete().eq("user_id", hal).throwOnError();
+    await learn().from("attempts").delete().eq("user_id", rae).throwOnError();
     await page.getByRole("button", { name: "Start the checkpoint" }).click();
 
     const onward = page.getByRole("button", { name: /^(Next question|See your result)$/ });
@@ -76,27 +76,27 @@ test("a checkpoint answer whose reply is lost can be sent again: same verdict, s
       await check(page).click();
       await expect(page.getByText(NOT_SENT)).toBeVisible();
       answered++;
-      expect(await saved("attempts", hal)).toHaveLength(answered);
+      expect(await saved("attempts", rae)).toHaveLength(answered);
       await check(page).click();
       await expect(onward).toBeVisible();
-      expect(await saved("attempts", hal)).toHaveLength(answered);
+      expect(await saved("attempts", rae)).toHaveLength(answered);
       last = (await onward.innerText()) === "See your result";
       await onward.click();
     }
     await expect(page.getByRole("heading", { name: "Lesson complete", level: 1 })).toBeVisible();
     expect(answered).toBeGreaterThan(1);
   } finally {
-    await cleanupLearner(hal);
+    await cleanupLearner(rae);
   }
 });
 
 test("a practice answer sent again after a lost reply is saved once", async ({ page }) => {
-  const hal = await userId("hal");
-  await cleanupLearner(hal);
+  const rae = await userId("rae");
+  await cleanupLearner(rae);
   try {
     const lesson = (await learn().from("lessons").select("id").eq("slug", "sums").single().throwOnError()).data!;
-    await learn().from("lesson_progress").insert({ user_id: hal, lesson_id: lesson.id, section_reached: "sequence" }).throwOnError();
-    await signIn(page, "hal");
+    await learn().from("lesson_progress").insert({ user_id: rae, lesson_id: lesson.id, section_reached: "sequence" }).throwOnError();
+    await signIn(page, "rae");
     await page.goto("/practice");
     const card = page.getByRole("feed").getByRole("article").first();
     await solve(card);
@@ -105,21 +105,21 @@ test("a practice answer sent again after a lost reply is saved once", async ({ p
     await expect(card.getByText(NOT_SENT)).toBeVisible();
     await card.getByRole("button", { name: "Check", exact: true }).click();
     await expect(page.getByText("1 answered, 1 right")).toBeVisible();
-    const answers = await saved("practice_answers", hal);
+    const answers = await saved("practice_answers", rae);
     expect(answers).toHaveLength(1);
     expect(answers[0]).toMatchObject({ round: 1, answer_id: expect.any(String) });
     expect(answers[0].milliseconds).toBeGreaterThan(0);
   } finally {
-    await cleanupLearner(hal);
+    await cleanupLearner(rae);
   }
 });
 
 test("in a lesson, a lost reply followed by another answer is a second try, and signing out loses nothing", async ({ page, context }) => {
-  const hal = await userId("hal");
-  await cleanupLearner(hal);
-  await enrol(hal);
+  const rae = await userId("rae");
+  await cleanupLearner(rae);
+  await enrol(rae);
   try {
-    await signIn(page, "hal");
+    await signIn(page, "rae");
     await page.goto("/lesson/sums");
     const go = page.getByRole("button", { name: "Continue", exact: true });
     while (!(await check(page).count())) {
@@ -131,7 +131,7 @@ test("in a lesson, a lost reply followed by another answer is a second try, and 
     await context.clearCookies();
     await check(page).click();
     await expect(page.getByText(/signed out/)).toBeVisible();
-    expect(await saved("attempts", hal)).toEqual([]);
+    expect(await saved("attempts", rae)).toEqual([]);
     await context.addCookies(signedIn);
 
     await loseNextReply(page, "**/lesson/sums");
@@ -139,19 +139,19 @@ test("in a lesson, a lost reply followed by another answer is a second try, and 
     await expect(page.getByText(NOT_SENT)).toBeVisible();
     await page.getByRole("button", { name: "I don't know yet" }).click();
     await expect(page.getByRole("heading", { name: "Here is how it works" })).toBeVisible();
-    expect((await saved("attempts", hal)).map((a) => a.round)).toEqual([1, 2]);
+    expect((await saved("attempts", rae)).map((a) => a.round)).toEqual([1, 2]);
   } finally {
-    await cleanupLearner(hal);
+    await cleanupLearner(rae);
   }
 });
 
 for (const missing of ["IntersectionObserver", "randomUUID"])
   test(`a browser without ${missing} can still answer, and a resent answer is saved once`, async ({ page }) => {
-    const hal = await userId("hal");
-    await cleanupLearner(hal);
-    await enrol(hal);
+    const rae = await userId("rae");
+    await cleanupLearner(rae);
+    await enrol(rae);
     try {
-      await signIn(page, "hal");
+      await signIn(page, "rae");
       await page.addInitScript((name) => {
         delete (window as unknown as Record<string, unknown>)[name];
         delete (Crypto.prototype as unknown as Record<string, unknown>)[name];
@@ -168,23 +168,23 @@ for (const missing of ["IntersectionObserver", "randomUUID"])
       await expect(page.getByText(NOT_SENT)).toBeVisible();
       await skip.click();
       await expect(page.locator("[data-verdict]")).toBeVisible();
-      expect(await saved("attempts", hal)).toMatchObject([{ round: 1 }]);
+      expect(await saved("attempts", rae)).toMatchObject([{ round: 1 }]);
     } finally {
-      await cleanupLearner(hal);
+      await cleanupLearner(rae);
     }
   });
 
 test("in the practice card, closing and opening a question keeps its time and its answer", async ({ page }) => {
   const LOOKED_AT_MS = 1500;
-  const hal = await userId("hal");
-  await cleanupLearner(hal);
+  const rae = await userId("rae");
+  await cleanupLearner(rae);
   try {
     const lesson = (await learn().from("lessons").select("id, lesson_concepts(concept_id)").eq("slug", "sums").single().throwOnError()).data!;
     const concepts = lesson.lesson_concepts.map((c) => c.concept_id as string);
     const now = new Date().toISOString();
-    await learn().from("lesson_progress").insert({ user_id: hal, lesson_id: lesson.id, completed_at: now }).throwOnError();
-    await learn().from("assessments").insert({ user_id: hal, lesson_id: lesson.id, concepts, prior: {}, finished_at: now, outcome: { concepts: Object.fromEntries(concepts.map((c) => [c, "secure"])), connected: null } }).throwOnError();
-    await signIn(page, "hal");
+    await learn().from("lesson_progress").insert({ user_id: rae, lesson_id: lesson.id, completed_at: now }).throwOnError();
+    await learn().from("assessments").insert({ user_id: rae, lesson_id: lesson.id, concepts, prior: {}, finished_at: now, outcome: { concepts: Object.fromEntries(concepts.map((c) => [c, "secure"])), connected: null } }).throwOnError();
+    await signIn(page, "rae");
     await page.goto("/lesson/sums/recall");
     const row = page.getByRole("region", { name: "Practice", exact: true }).locator("ol > li").first();
     const toggle = row.locator("[data-row]");
@@ -200,22 +200,22 @@ test("in the practice card, closing and opening a question keeps its time and it
     await toggle.click();
     await skip.click();
     await expect(row.locator("[data-verdict]")).toBeVisible();
-    const answers = await saved("practice_answers", hal);
+    const answers = await saved("practice_answers", rae);
     expect(answers).toMatchObject([{ round: 1 }]);
     expect(answers[0].milliseconds).toBeGreaterThan(LOOKED_AT_MS);
   } finally {
-    await cleanupLearner(hal);
+    await cleanupLearner(rae);
   }
 });
 
 test("a typed answer that gets a free try is timed up to the try that is saved", async ({ page }) => {
   const THINKING_MS = 1000;
-  const hal = await userId("hal");
-  await cleanupLearner(hal);
+  const rae = await userId("rae");
+  await cleanupLearner(rae);
   try {
     const lesson = (await learn().from("lessons").select("id").eq("slug", "halve-it").single().throwOnError()).data!;
-    await learn().from("lesson_progress").insert({ user_id: hal, lesson_id: lesson.id, completed_at: new Date().toISOString() }).throwOnError();
-    await signIn(page, "hal");
+    await learn().from("lesson_progress").insert({ user_id: rae, lesson_id: lesson.id, completed_at: new Date().toISOString() }).throwOnError();
+    await signIn(page, "rae");
     await page.goto("/practice");
     const cards = page.getByRole("feed").getByRole("article");
     await expect(cards.locator("input[data-gap]").first()).toBeVisible();
@@ -229,20 +229,20 @@ test("a typed answer that gets a free try is timed up to the try that is saved",
     }
     await card.getByRole("button", { name: "Check", exact: true }).click();
     await expect(card.locator("[data-verdict]")).toBeVisible();
-    const answers = await saved("practice_answers", hal);
+    const answers = await saved("practice_answers", rae);
     expect(answers).toHaveLength(1);
     expect(answers[0].milliseconds).toBeGreaterThan(2 * THINKING_MS);
   } finally {
-    await cleanupLearner(hal);
+    await cleanupLearner(rae);
   }
 });
 
 test("an answer whose reply is lost is saved once, even when the learner is signed out before sending it again", async ({ page, context }) => {
-  const hal = await userId("hal");
-  await cleanupLearner(hal);
-  await enrol(hal);
+  const rae = await userId("rae");
+  await cleanupLearner(rae);
+  await enrol(rae);
   try {
-    await signIn(page, "hal");
+    await signIn(page, "rae");
     await page.goto("/lesson/sums");
     const go = page.getByRole("button", { name: "Continue", exact: true });
     while (!(await check(page).count())) {
@@ -260,8 +260,8 @@ test("an answer whose reply is lost is saved once, even when the learner is sign
     await context.addCookies(signedIn);
     await skip.click();
     await expect(page.locator("[data-verdict]")).toBeVisible();
-    expect(await saved("attempts", hal)).toMatchObject([{ round: 1 }]);
+    expect(await saved("attempts", rae)).toMatchObject([{ round: 1 }]);
   } finally {
-    await cleanupLearner(hal);
+    await cleanupLearner(rae);
   }
 });

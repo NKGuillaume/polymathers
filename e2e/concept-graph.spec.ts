@@ -5,7 +5,7 @@ import { cleanupLearner, learn, userId } from "./learner";
 test.use({ actionTimeout: 15_000 });
 
 test("concept graph: pick from the list or the drawing, keep it while the view changes, and filter", async ({ page }) => {
-  const uid = await userId("ada");
+  const uid = await userId("quy");
   await cleanupLearner(uid);
   const db = learn();
   const taught = (await db.from("lesson_concepts").select("concept_id, concepts!inner(slug, name), lessons!inner(status, pathways!inner(id, slug))").eq("lessons.status", "published").throwOnError()).data! as unknown as
@@ -14,7 +14,7 @@ test("concept graph: pick from the list or the drawing, keep it while the view c
   await db.from("enrollments").insert({ user_id: uid, pathway_id: one.lessons.pathways.id }).throwOnError();
   await db.from("concept_state").insert({ user_id: uid, concept_id: one.concept_id, mastery: 0.4, evidence_count: 2, due: new Date(Date.now() - 86_400_000).toISOString() }).throwOnError();
   await page.goto("/sign-in");
-  await page.getByLabel("Email or username").fill("ada");
+  await page.getByLabel("Email or username").fill("quy");
   await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL((u) => u.pathname !== "/sign-in");
