@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Question } from "@/lib/assess/session";
+import { taskOfCase } from "@/lib/content/schema";
 import { RULE_GRADED_FORMATS } from "@/lib/content/task";
 import { stretchItems } from "@/lib/stretch";
 import { allRows } from "@/lib/supabase/all";
@@ -18,7 +19,7 @@ export type DrawnQuestion = Omit<PracticeItem, "lessons"> & Shown & { lessons: P
 
 const ITEM = "id, slug, kind, concept_id, lessons!inner(slug, title, pathways!inner(id), lesson_progress!inner(completed_at))";
 
-export const unspoiled = (q: PracticeItem) => q.kind === "check" || q.lessons.lesson_progress.some((p) => p.completed_at);
+export const unspoiled = (q: PracticeItem) => (q.kind === "check" && !taskOfCase(q.slug)) || q.lessons.lesson_progress.some((p) => p.completed_at);
 
 async function allowed<T extends PracticeItem>(db: SupabaseClient, userId: string, cols: string, slugs?: string[]): Promise<T[]> {
   const rows = await allRows<T>("practice lookup", (from, to) => {

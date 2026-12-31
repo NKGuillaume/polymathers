@@ -15,7 +15,7 @@ type Slot = string | number | null;
 export type Retry = { wrong: number[]; note: React.ReactNode; bank: boolean; sent: string };
 type Props = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; wrong?: number[]; retry?: Retry | null; onAnswer: (answer: string) => void };
 
-const TOKEN = "inline-flex min-h-11 max-w-full wrap-anywhere items-center rounded-ui border-[1.5px] px-3 py-2 text-left text-ui font-semibold";
+export const TOKEN = "inline-flex min-h-11 max-w-full wrap-anywhere items-center rounded-ui border-[1.5px] px-3 py-2 text-left text-ui font-semibold";
 const LOOSE = `${TOKEN} touch-none cursor-grab border-field bg-surface select-none hover:bg-surface-2 active:cursor-grabbing`;
 const MONO = "font-[ui-monospace,Consolas,monospace]";
 const CODE = `${MONO} whitespace-pre-wrap wrap-anywhere`;
@@ -102,7 +102,7 @@ function useDrag(onDrop: (key: string, target: string) => void, locked: boolean)
   return { source, dragging: drag !== null };
 }
 
-const Mark = ({ right }: { right: boolean }) => (right ? <CheckIcon size={16} weight="bold" aria-label="Right" className="shrink-0 text-good" /> : <XIcon size={16} weight="bold" aria-label="Not right" className="shrink-0 text-wrong" />);
+export const Mark = ({ right }: { right: boolean }) => (right ? <CheckIcon size={16} weight="bold" aria-label="Right" className="shrink-0 text-good" /> : <XIcon size={16} weight="bold" aria-label="Not right" className="shrink-0 text-wrong" />);
 
 export function Task(p: Props) {
   const Body = { blanks: Blanks, fix: Fix, order: Order, sort: Sort }[p.view.format];
@@ -379,7 +379,7 @@ function Fix({ view, solution, skipped, onAnswer }: Props) {
   );
 }
 
-function Order({ view, solution, skipped, onAnswer }: Props) {
+export function Order({ view, solution, skipped, onAnswer }: Props) {
   const use = view.use ?? view.bank.length;
   const spare = view.use !== undefined;
   const thing = view.code ? "line" : "step";

@@ -2,7 +2,7 @@ import { execSync } from "node:child_process";
 import { localDb } from "../tests/integration/db";
 import { cleanupLearner, userId } from "./learner";
 
-const USERS = ["ada", "bea", "cyd", "dee", "eve", "fay", "gus", "hal", "ivy", "jon", "kay", "ned", "oli", "pam", "quy", "rae"];
+const USERS = ["ada", "bea", "cyd", "dee", "eve", "fay", "gus", "hal", "ivy", "jon", "kay", "ned", "oli", "pam", "quy", "rae", "sam"];
 
 export default async function globalSetup() {
   execSync("npm run publish:content -- --target local --content tests/fixtures/content --allow-draft", { stdio: "inherit" });

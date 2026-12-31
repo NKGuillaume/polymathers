@@ -313,6 +313,9 @@
   background: linear-gradient(var(--field), var(--field)) center / 100% 2px no-repeat;
   cursor: pointer;
 }
+.dial:focus-visible {
+  outline-offset: -4px;
+}
 .dial::-webkit-slider-thumb {
   appearance: none;
   width: 24px;

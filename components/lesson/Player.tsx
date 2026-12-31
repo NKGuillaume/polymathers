@@ -35,10 +35,10 @@ export type Idea = { section: string; name: string; definition: React.ReactNode 
 
 type Place = { flow: Flow; shares: number[]; movedBy?: "next" | "back" };
 
-export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, reached, owed, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; owed: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, reached, owed, askedEarlier, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; owed: string[]; askedEarlier: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
   const [screens] = useState(screensAtStart);
   const [{ flow, shares, movedBy }, setPlace] = useState<Place>(() => {
-    const flow = begin(screens, reached, owed);
+    const flow = begin(screens, reached, owed, askedEarlier);
     return { flow, shares: ideaProgress(flow, screens) };
   });
   const [stopReachedEarlier] = useState(flow.at);
@@ -113,7 +113,9 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
     return r;
   };
 
-  const doneInEarlierVisit = new Set(stops.slice(0, stopReachedEarlier).map((s) => screens[s.screen].section));
+  const sectionsIn = (some: Stop[]) => some.map((s) => screens[s.screen].section);
+  const stillOpen = sectionsIn(stops.slice(stopReachedEarlier));
+  const doneInEarlierVisit = new Set(sectionsIn(stops.slice(0, stopReachedEarlier)).filter((s) => !stillOpen.includes(s)));
   const here = section ? sections.indexOf(section) : -1;
 
   return (
@@ -161,6 +163,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
             question={question!}
             intro={stop.why === "again" ? againIntro(stops.slice(0, at), stop) : undefined}
             submit={submit}
+            asksConfidence
             onNext={next}
             nextLabel={() => "Continue"}
           />

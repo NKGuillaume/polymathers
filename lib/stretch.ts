@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { prereqMap } from "@/lib/assess/session";
+import { taskOfCase } from "@/lib/content/schema";
 import { RULE_GRADED_FORMATS } from "@/lib/content/task";
 import { masteryLevel, type ConceptState } from "@/lib/pks/level";
 import { allRows } from "@/lib/supabase/all";
@@ -31,5 +32,5 @@ export async function stretchItems(db: SupabaseClient, userId: string, openQuest
   const lessonTasks = await allRows<StretchItem>("stretch question lookup", (from, to) =>
     learn.from("exercises").select("id, slug, concept_id, lessons!inner(pathway_id)").eq("kind", "check").in("format", RULE_GRADED_FORMATS)
       .in("lessons.pathway_id", enrollments.map((enrollment) => enrollment.pathway_id)).order("id").range(from, to).overrideTypes<StretchItem[], { merge: false }>());
-  return lessonTasks.filter((task) => frontier.has(task.concept_id));
+  return lessonTasks.filter((task) => frontier.has(task.concept_id) && !taskOfCase(task.slug));
 }
