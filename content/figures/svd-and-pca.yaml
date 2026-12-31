@@ -1,0 +1,733 @@
+symmetric-matrices:
+- kind: ask
+  alt: A grid with an arrow to 1, 1 and the longer arrow to 3, 3 that it becomes.
+  caption: 'This machine keeps [1, 1] on its own line. Take a guess: which other arrow stays on its line?'
+  guess: second-line
+  views:
+  - t: one line
+    says: '[1, 1] lands on [3, 3].'
+    plane:
+      x: [-4, 4]
+      y: [-4, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [3, 3]
+        t: lands
+        tone: plain
+      - at: [1, 1]
+        t: '[1, 1]'
+        tone: active
+  options:
+  - t: '[1, 0]'
+  - t: '[1, 2]'
+  - t: '[1, −1]'
+- kind: machine
+  alt: A grid with an arrow that can be dragged, and the arrow where a symmetric machine sends it.
+  caption: Drag the arrow, and watch where it lands.
+  x: [-6, 6]
+  y: [-6, 6]
+  names:
+  - across
+  - up
+  start:
+    columns: [[2, 1], [1, 2]]
+  arrow:
+    at: [0, 2]
+    t: arrow
+  drag:
+  - arrow
+  shows:
+  - matrix
+  - lands
+  tasks:
+  - t: Put the arrow on [1, 1].
+    goal:
+      arrow: [1, 1]
+      lands: [3, 3]
+    done: It lands on [3, 3]. Same line, three times as long.
+  - t: Put it on [2, 0].
+    goal:
+      arrow: [2, 0]
+      lands: [4, 2]
+    done: It lands on [4, 2]. It turned toward [1, 1].
+  - t: Now find the arrow that lands on [1, −1].
+    goal:
+      lands: [1, -1]
+    done: '[1, −1] itself! It doesn’t move at all, and it crosses [1, 1] at a right angle.'
+  hints:
+  - One across, one up.
+  - Two across, none up.
+  - One across, one down.
+- kind: ask
+  alt: Two grids. In the first, a symmetric matrix keeps two arrows on their lines, and they cross at a right angle.
+    In the second, a leaning matrix keeps two arrows on their lines, and they are slanted to each other.
+  caption: What do the two quiet directions have in common?
+  after:
+    guess: second-line
+    says:
+      '[1, −1]': You guessed [1, −1], and that’s the one.
+      '[1, 0]': You guessed [1, 0]. It lands on [2, 1], so it turns. [1, −1] stays.
+      '[1, 2]': You guessed [1, 2]. It lands on [4, 5], so it turns. [1, −1] stays.
+  views:
+  - t: '[[2, 1], [1, 2]]'
+    says: 'Symmetric: the two lines cross at a right angle.'
+    plane:
+      x: [-3, 4]
+      y: [-3, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [3, 3]
+        t: 3 ×
+      - at: [1, 1]
+        tone: active
+      - at: [1, -1]
+        t: 1 ×
+        tone: good
+  - t: '[[2, 1], [0, 1]]'
+    says: 'Not symmetric: the two lines are slanted.'
+    plane:
+      x: [-3, 4]
+      y: [-3, 4]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [2, 0]
+        t: 2 ×
+      - at: [1, 0]
+        tone: active
+      - at: [1, -1]
+        t: 1 ×
+        tone: wrong
+  options:
+  - t: They get stretched by the same number
+    note: One gets 3 times as long, the other stays.
+  - t: They cross at a right angle
+    right: true
+    note: Yes. [1, 1] · [1, −1] = 1 − 1 = 0.
+  - t: They have the same first number
+    note: 'Any stretched copy works as well: [1, 1] and [−5, 5].'
+  then: A symmetric matrix is the same after a flip. It only stretches, along directions that cross at right angles.
+    Arrows in between still turn, because one part of them grows more than the other.
+- kind: ask
+  alt: Two grids. In the first, the arrow 4, 2 is split into 3, 3 and 1, minus 1. In the second, the first part
+    is three times as long, and the whole ends at 10, 8.
+  caption: Why may each part be stretched on its own?
+  views:
+  - t: Split
+    says: '[4, 2] = [3, 3] + [1, −1]'
+    plane:
+      x: [-1, 11]
+      y: [-2, 10]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [4, 2]
+        t: '[4, 2]'
+      - at: [3, 3]
+        tone: active
+      - at: [4, 2]
+        from: [3, 3]
+        tone: good
+  - t: Stretch
+    says: 3 × [3, 3] + 1 × [1, −1] = [10, 8]
+    plane:
+      x: [-1, 11]
+      y: [-2, 10]
+      names:
+      - across
+      - up
+      arrows:
+      - at: [9, 9]
+        tone: active
+      - at: [10, 8]
+        from: [9, 9]
+        t: '[10, 8]'
+        tone: good
+      - at: [10, 8]
+  options:
+  - t: The parts are shorter than the arrow
+    note: Length has nothing to do with it.
+  - t: Each part stays on its own line
+    right: true
+    note: Yes. 3 × [3, 3] and 1 × [1, −1] never get in each other’s way.
+  - t: The matrix has only small numbers
+    note: It works with any numbers, as long as the matrix is symmetric.
+  then: 'Run a symmetric matrix by hand: project onto each crossed direction, stretch each part, add them up.'
+singular-value-decomposition:
+- kind: ask
+  alt: 'A table of ratings. Maya: 5, 4, 2, 1. Ben: 4, 5, 1, 2. Leo: 2, 1, 5, 4. Tess: 1, 2, 4, 5.'
+  caption: Take a guess. How many such pieces does it take to rebuild all 16 ratings exactly?
+  guess: how-many-pieces
+  views:
+  - t: The ratings
+    code:
+    - '        Crash Chase June Paris'
+    - Maya      5     4    2     1
+    - Ben       4     5    1     2
+    - Leo       2     1    5     4
+    - Tess      1     2    4     5
+  options:
+  - t: '1'
+  - t: '3'
+  - t: '16'
+- kind: explore
+  alt: A table of four people and four films. A slider rebuilds the ratings from one, two or three pieces.
+  caption: With one piece, everyone gives 3 stars. The second brings in the two camps, the third the last half star.
+  control: Pieces
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: table
+      alt: The table of ratings, rebuilt from the 1 largest pieces.
+      caption: 'Sizes: 12. All squared misses together: 40.'
+      head:
+      - ''
+      - Crash
+      - Chase
+      - June
+      - Paris
+      rows:
+      - - Maya
+        - '3'
+        - '3'
+        - '3'
+        - '3'
+      - - Ben
+        - '3'
+        - '3'
+        - '3'
+        - '3'
+      - - Leo
+        - '3'
+        - '3'
+        - '3'
+        - '3'
+      - - Tess
+        - '3'
+        - '3'
+        - '3'
+        - '3'
+  - t: '2'
+    figure:
+      kind: table
+      alt: The table of ratings, rebuilt from the 2 largest pieces.
+      caption: 'Sizes: 12, 6. All squared misses together: 4.'
+      head:
+      - ''
+      - Crash
+      - Chase
+      - June
+      - Paris
+      rows:
+      - - Maya
+        - '4.5'
+        - '4.5'
+        - '1.5'
+        - '1.5'
+      - - Ben
+        - '4.5'
+        - '4.5'
+        - '1.5'
+        - '1.5'
+      - - Leo
+        - '1.5'
+        - '1.5'
+        - '4.5'
+        - '4.5'
+      - - Tess
+        - '1.5'
+        - '1.5'
+        - '4.5'
+        - '4.5'
+  - t: '3'
+    figure:
+      kind: table
+      alt: The table of ratings, rebuilt from the 3 largest pieces.
+      caption: 'Sizes: 12, 6, 2. All squared misses together: 0.'
+      head:
+      - ''
+      - Crash
+      - Chase
+      - June
+      - Paris
+      rows:
+      - - Maya
+        - '5'
+        - '4'
+        - '2'
+        - '1'
+      - - Ben
+        - '4'
+        - '5'
+        - '1'
+        - '2'
+      - - Leo
+        - '2'
+        - '1'
+        - '5'
+        - '4'
+      - - Tess
+        - '1'
+        - '2'
+        - '4'
+        - '5'
+- kind: ask
+  alt: The three pieces of the table with their sizes 12, 6 and 2, and what each one adds to a rating.
+  caption: Which piece would you throw away first?
+  after:
+    guess: how-many-pieces
+    says:
+      '3': You guessed 3, and three pieces rebuild all of it.
+      '1': You guessed 1. One piece gives everybody 3 stars. It takes three.
+      '16': You guessed 16. There’s so much pattern in it that three are enough.
+  views:
+  - t: Maya and June
+    code:
+    - '12 *  .5 *  .5  #  3'
+    - ' 6 *  .5 * -.5  # -1.5'
+    - ' 2 *  .5 *  .5  #  0.5'
+    - 'added up        #  2'
+  options:
+  - t: The third one, with size 2
+    right: true
+    note: Yes. It only moves ratings by half a star.
+  - t: The first one, since it’s the same for all
+    note: Without it, every rating drops by 3 stars.
+  - t: The second one, with its minus signs
+    note: 'It holds the two camps: 1.5 stars up or down.'
+  then: 'This split is the **SVD**, the singular value decomposition: A = U · S · Vt. The largest pieces make the
+    best short copy.'
+principal-components:
+- kind: ask
+  alt: A grid with four stars around the middle. They lie roughly along a slanted line.
+  caption: Take a guess. Which single number tells the most about these four people?
+  guess: which-number-to-keep
+  views:
+  - t: Four people
+    plane:
+      x: [-5, 5]
+      y: [-5, 5]
+      names:
+      - action
+      - romance
+      stars:
+      - at: [4, 2]
+      - at: [0, 2]
+      - at: [-2, 0]
+      - at: [-2, -4]
+  options:
+  - t: Their action
+  - t: Their romance
+  - t: Something in between
+- kind: shadow
+  alt: Four dots around the middle of a grid and a line through the middle that can be turned. A dashed step joins
+    each dot to its shadow on the line.
+  caption: Drag the end of the line to turn it.
+  x: [-5, 5]
+  y: [-5, 5]
+  names:
+  - action
+  - romance
+  dots:
+  - at: [4, 2]
+  - at: [0, 2]
+  - at: [-2, 0]
+  - at: [-2, -4]
+  line: [4, 0]
+  drag:
+  - line
+  shows:
+  - split
+  tasks:
+  - t: Turn the line until it loses as little as it can. You can get down to 8.
+    goal:
+      lostAtMost: 8
+    done: Along [1, 1], it keeps 40 of 48. That’s the main direction.
+  - t: Now find the line that keeps the least.
+    goal:
+      keptAtMost: 8
+    done: '[1, −1]: it crosses the main direction at a right angle.'
+  hints:
+  - Turn it toward the dots at the top right.
+  - Turn it by a right angle.
+- kind: ask
+  alt: Two grids with the same three dots. In the first, the arrow points from the corner to the middle of the dots.
+    In the second, the dots are moved around the corner, and the arrow follows them.
+  caption: Why take the average away first?
+  after:
+    guess: which-number-to-keep
+    says:
+      Something in between: You guessed something in between. Along [1, 1], one number keeps 40 of 48.
+      Their action: You guessed action. It keeps 24 of 48. Along [1, 1], one number keeps 40.
+      Their romance: You guessed romance. It keeps 24 of 48. Along [1, 1], one number keeps 40.
+  views:
+  - t: Raw stars
+    says: The arrow points at the crowd.
+    plane:
+      x: [-3, 6]
+      y: [-3, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [3, 3]
+        tone: wrong
+      stars:
+      - at: [5, 4]
+      - at: [3, 3]
+      - at: [1, 2]
+  - t: Average taken away
+    says: The arrow points along the crowd.
+    plane:
+      x: [-3, 6]
+      y: [-3, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [2, 1]
+        tone: good
+      stars:
+      - at: [2, 1]
+      - at: [0, 0]
+      - at: [-2, -1]
+  options:
+  - t: You want to see how people differ
+    right: true
+    note: Yes. What all of them share would drown everything else.
+  - t: SVD can’t handle large numbers
+    note: It can. It just answers another question.
+  - t: The numbers get smaller
+    note: They do. That’s not what it’s for.
+  then: '**PCA**, or principal component analysis: take away the average of each column, then use the SVD. The rows
+    of Vt are the principal components, the directions with the most spread.'
+- kind: ask
+  alt: Two versions of the main direction for action, romance and minutes. With raw units it is all minutes. On
+    one scale, all three count.
+  caption: What will the main direction be now?
+  views:
+  - t: Raw units
+    code:
+    - action  romance  minutes
+    - ' 0.02     0.01     1.00'
+  - t: On one scale
+    code:
+    - action  romance  minutes
+    - ' 0.60     0.55     0.58'
+  options:
+  - t: Whatever people care about most
+    note: PCA doesn’t know what people care about. It sees numbers.
+  - t: The same as before
+    note: The new column has far more spread than the others.
+  - t: Almost only minutes
+    right: true
+    note: Yes. They spread the most, and that’s only because of the unit.
+  then: PCA finds the largest spread, and the unit decides how large it looks. Divide each centered column by its
+    typical size first.
+low-rank-prediction:
+- kind: ask
+  alt: 'A small table. Crash: number 2, Ana gave 5. June: number minus 1, Ana gave 2. Chase: number 1, no rating.'
+  caption: Take a guess. How many stars will Ana give Chase?
+  guess: ana-and-chase
+  views:
+  - t: What we know
+    code:
+    - film    number   Ana
+    - Crash      2      5
+    - June      -1      2
+    - Chase      1      ?
+  options:
+  - t: 3, like the average
+  - t: '4'
+  - t: '5'
+- kind: explore
+  alt: A table with three films. A slider changes Ana’s number, and with it what the model says for each film and
+    how far it’s off.
+  caption: Slide to the number with the smallest squared misses. Then look at Chase.
+  control: Ana’s number
+  start: 0
+  frames:
+  - t: '0'
+    figure:
+      kind: table
+      alt: Three films with their numbers, what the model says if Ana’s number is 0, what Ana said, and the squared
+        misses.
+      caption: If Ana’s number is 0, the squared misses add up to 5.
+      head:
+      - Film
+      - Number
+      - Model
+      - Ana
+      - Miss²
+      rows:
+      - - Crash
+        - '2'
+        - '3'
+        - '5'
+        - '4'
+      - - June
+        - −1
+        - '3'
+        - '2'
+        - '1'
+      - - Chase
+        - '1'
+        - '3'
+        - '?'
+        - ''
+      marks: [[2, 2]]
+  - t: '0.5'
+    figure:
+      kind: table
+      alt: Three films with their numbers, what the model says if Ana’s number is 0.5, what Ana said, and the squared
+        misses.
+      caption: If Ana’s number is 0.5, the squared misses add up to 1.25.
+      head:
+      - Film
+      - Number
+      - Model
+      - Ana
+      - Miss²
+      rows:
+      - - Crash
+        - '2'
+        - '4'
+        - '5'
+        - '1'
+      - - June
+        - −1
+        - '2.5'
+        - '2'
+        - '0.25'
+      - - Chase
+        - '1'
+        - '3.5'
+        - '?'
+        - ''
+      marks: [[2, 2]]
+  - t: '1'
+    figure:
+      kind: table
+      alt: Three films with their numbers, what the model says if Ana’s number is 1, what Ana said, and the squared
+        misses.
+      caption: If Ana’s number is 1, the squared misses add up to 0.
+      head:
+      - Film
+      - Number
+      - Model
+      - Ana
+      - Miss²
+      rows:
+      - - Crash
+        - '2'
+        - '5'
+        - '5'
+        - '0'
+      - - June
+        - −1
+        - '2'
+        - '2'
+        - '0'
+      - - Chase
+        - '1'
+        - '4'
+        - '?'
+        - ''
+      marks: [[2, 2]]
+  - t: '1.5'
+    figure:
+      kind: table
+      alt: Three films with their numbers, what the model says if Ana’s number is 1.5, what Ana said, and the squared
+        misses.
+      caption: If Ana’s number is 1.5, the squared misses add up to 1.25.
+      head:
+      - Film
+      - Number
+      - Model
+      - Ana
+      - Miss²
+      rows:
+      - - Crash
+        - '2'
+        - '6'
+        - '5'
+        - '1'
+      - - June
+        - −1
+        - '1.5'
+        - '2'
+        - '0.25'
+      - - Chase
+        - '1'
+        - '4.5'
+        - '?'
+        - ''
+      marks: [[2, 2]]
+  - t: '2'
+    figure:
+      kind: table
+      alt: Three films with their numbers, what the model says if Ana’s number is 2, what Ana said, and the squared
+        misses.
+      caption: If Ana’s number is 2, the squared misses add up to 5.
+      head:
+      - Film
+      - Number
+      - Model
+      - Ana
+      - Miss²
+      rows:
+      - - Crash
+        - '2'
+        - '7'
+        - '5'
+        - '4'
+      - - June
+        - −1
+        - '1'
+        - '2'
+        - '1'
+      - - Chase
+        - '1'
+        - '5'
+        - '?'
+        - ''
+      marks: [[2, 2]]
+- kind: ask
+  alt: 'Three lines of code: Ana’s ratings measured from the average, her hidden number, and the prediction for
+    Chase.'
+  caption: Where did Ana’s number come from?
+  after:
+    guess: ana-and-chase
+    says:
+      '4': You guessed 4, and that’s what the model says.
+      3, like the average: You guessed 3. Ana leans to action, and Chase does too, so the model says 4.
+      '5': You guessed 5. Ana leans to action, but Chase isn’t as strong as Crash. The model says 4.
+  views:
+  - t: By hand
+    code:
+    - 'mine = [5 - 3, 2 - 3]        # [2, -1]'
+    - 'k = (2*2 + -1*-1) / (2*2 + -1*-1)   # 1'
+    - '3 + k * 1                    # 4'
+  options:
+  - t: The largest rating she gave
+    note: One rating alone would throw the other one away.
+  - t: The average of her stars
+    note: That’s 3.5. It says how generous she is, not which camp she’s in.
+  - t: A least squares fit on her known ratings
+    right: true
+    note: Yes. Measured from 3, her ratings are 2 and −1, and (4 + 1) / (4 + 1) = 1.
+  then: 'This is **low-rank prediction**: a few hidden numbers explain the whole table. Fit a person’s numbers to
+    the ratings you have, and use them for the ones you don’t. A gap is unknown, not 0.'
+held-out-testing:
+- kind: ask
+  alt: Four versions of a model, with one, two, three and four directions.
+  caption: 'The model may use one direction of taste, or two, three, four. Take a guess: with which will it do best
+    on ratings it has never seen?'
+  guess: more-directions
+  views:
+  - t: Four models
+    code:
+    - directions    1    2    3    4
+    - never seen    ?    ?    ?    ?
+  options:
+  - t: As few as possible
+  - t: As many as possible
+  - t: Somewhere in between
+- kind: explore
+  alt: Two bars, the typical miss on known ratings and on hidden ratings. A slider changes how many directions the
+    model may use, from one to four.
+  caption: Add directions, and watch both bars.
+  control: Directions
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: 'With 1 directions: typical miss 0.94 on the known ratings and 1.03 on the hidden ones.'
+      caption: '1 direction: off by 0.94 on the known ratings, and by 1.03 on the hidden ones.'
+      bars:
+      - t: Known
+        v: 0.94
+        s: '0.94'
+      - t: Hidden
+        v: 1.03
+        s: '1.03'
+        mark: true
+      top: 1.8
+  - t: '2'
+    figure:
+      kind: bars
+      alt: 'With 2 directions: typical miss 0.5 on the known ratings and 0.66 on the hidden ones.'
+      caption: '2 directions: off by 0.5 on the known ratings, and by 0.66 on the hidden ones.'
+      bars:
+      - t: Known
+        v: 0.5
+        s: '0.5'
+      - t: Hidden
+        v: 0.66
+        s: '0.66'
+        mark: true
+      top: 1.8
+  - t: '3'
+    figure:
+      kind: bars
+      alt: 'With 3 directions: typical miss 0.39 on the known ratings and 0.92 on the hidden ones.'
+      caption: '3 directions: off by 0.39 on the known ratings, and by 0.92 on the hidden ones.'
+      bars:
+      - t: Known
+        v: 0.39
+        s: '0.39'
+      - t: Hidden
+        v: 0.92
+        s: '0.92'
+        mark: true
+      top: 1.8
+  - t: '4'
+    figure:
+      kind: bars
+      alt: 'With 4 directions: typical miss 0.35 on the known ratings and 1.71 on the hidden ones.'
+      caption: '4 directions: off by 0.35 on the known ratings, and by 1.71 on the hidden ones.'
+      bars:
+      - t: Known
+        v: 0.35
+        s: '0.35'
+      - t: Hidden
+        v: 1.71
+        s: '1.71'
+        mark: true
+      top: 1.8
+- kind: ask
+  alt: 'Typical misses with one to four directions. Known: 0.94, 0.5, 0.39, 0.35. Hidden: 1.03, 0.66, 0.92, 1.71.'
+  caption: The known bar keeps shrinking. Why does the hidden one grow again?
+  after:
+    guess: more-directions
+    says:
+      Somewhere in between: You guessed somewhere in between. Here it’s two.
+      As few as possible: You guessed as few as possible. One direction can’t tell enough people apart. Two did
+        best.
+      As many as possible: You guessed as many as possible. Four fit the known ratings best, and the hidden ones
+        worst. Two did best.
+  views:
+  - t: Typical miss, in stars
+    code:
+    - directions   1     2     3     4
+    - known      0.94  0.50  0.39  0.35
+    - hidden     1.03  0.66  0.92  1.71
+    lit: [2]
+  options:
+  - t: It gets less data each time
+    note: The data stays the same. Only the number of directions changes.
+  - t: The model starts to copy accidents
+    right: true
+    note: Yes. From the third direction on, it learns moods and noise, and those don’t repeat.
+  - t: The hidden ratings are harder
+    note: They were drawn at random, so they’re like the others.
+  then: 'The hidden ratings are **held out**: fit on some, judge on others. Only the hidden ones tell you how good
+    a model is, and how many directions to keep.'
