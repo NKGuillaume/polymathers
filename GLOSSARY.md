@@ -99,7 +99,7 @@ The map of concepts and the links between them, coloured by what the learner kno
 _Avoid_: Knowledge graph, skill tree
 
 **First try**:
-The first answer to a question in twelve hours, given before the app has said anything about it. Only first tries change mastery, reviews and where a checkpoint starts. A repeat, a case, a spare question and a typed answer that was right only after a reply are saved, but they are not first tries.
+The first answer to a question in twelve hours, given before the app has said anything about it. Only first tries change mastery, reviews and where a checkpoint starts. A repeat, a case, a spare question and a typed answer that was right only after a reply are saved, but they are not first tries. A checkpoint question that is right on a later try puts the review of its idea off for twelve hours, when a first try can count again.
 _Avoid_: Attempt, round
 
 **Mastery level**:

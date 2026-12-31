@@ -81,7 +81,7 @@ it("a typed checkpoint answer that needed a reply counts only when it is still w
   const before = await state("halving");
   expect(await answerQuestion(checkpoint.id, await asked(), JSON.stringify(["1", "//", "cards"].map((typed) => TYPED + typed)), 1, record())).toMatchObject({ status: "ok", feedback: { score: 1 } });
   expect(await newestAttempt()).toMatchObject({ status: "graded", score: 1, helped: true });
-  expect(await state("halving")).toEqual(before);
+  expect(await state("halving")).toMatchObject({ mastery: before!.mastery, evidence_count: before!.evidence_count, card: before!.card });
 
   expect(await asked()).toBe(`${LESSON}--r2`);
   await answerQuestion(checkpoint.id, await asked(), DONT_KNOW, 1, record());
@@ -96,4 +96,30 @@ it("the concept page and the next checkpoint leave out questions asked again in 
   const { start, turn } = await import("@/lib/assess/session");
   const review = await start(db, learner, null, [searching.id]);
   expect((await turn(db, learner, review)).next).toMatchObject({ question: { stage: "apply" } });
+});
+
+it("a due review that is right only on a later try is put off until a first try can count again, and raises nothing", async () => {
+  const { answerQuestion } = await actions();
+  const { start, turn, dueConcepts } = await import("@/lib/assess/session");
+  const [searching, { id: exercise_id }] = [(await learn.from("concepts").select("id").eq("slug", "binary-search").single().throwOnError()).data!, await row(`${LESSON}--r2`)];
+  const anHourAgo = new Date(Date.now() - 3_600_000).toISOString();
+  await learn.from("concept_state").update({ due: anHourAgo }).eq("user_id", learner).eq("concept_id", searching.id).throwOnError();
+  const before = await state("binary-search");
+  const review = await start(db, learner, null, [searching.id]);
+  const typed = JSON.stringify(["mid + 1", "mid - 1"].map((line) => TYPED + line));
+  expect((await turn(db, learner, review)).next!.question.id).toBe(exercise_id);
+  expect(await answerQuestion(review.id, `${LESSON}--r2`, typed, 0, record())).toMatchObject({ status: "ok", feedback: { score: 1 } });
+  expect((await newestAttempt()).round).toBeGreaterThan(1);
+  const after = await state("binary-search");
+  expect(after).toMatchObject({ mastery: before!.mastery, evidence_count: before!.evidence_count, card: before!.card });
+  expect(Date.parse(after!.due)).toBeGreaterThan(Date.now() + (SITTING_HOURS - 1) * 3_600_000);
+  const { concepts, dueCount } = await dueConcepts(db, learner);
+  expect(concepts.slice(0, dueCount)).not.toContain(searching.id);
+
+  const farOff = new Date(Date.now() + 30 * 86_400_000).toISOString();
+  await learn.from("concept_state").update({ due: farOff }).eq("user_id", learner).eq("concept_id", searching.id).throwOnError();
+  await learn.from("assessments").update({ finished_at: new Date().toISOString() }).eq("id", review.id).throwOnError();
+  const again = await start(db, learner, null, [searching.id]);
+  await answerQuestion(again.id, `${LESSON}--r2`, typed, 0, record());
+  expect(Date.parse((await state("binary-search"))!.due)).toBe(Date.parse(farOff));
 });
