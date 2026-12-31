@@ -41,6 +41,8 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["where-does-everything-land", "Matrices as transformations"],
     ["how-many-answers", "Rank and change of basis"],
     ["arrows-that-dont-turn", "Eigenvectors"],
+    ["projection", "Least squares"],
+    ["symmetric-matrices", "SVD and PCA"],
   ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],

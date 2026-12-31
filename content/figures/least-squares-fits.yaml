@@ -1,0 +1,759 @@
+orthogonal-projection:
+- kind: ask
+  alt: A grid with an arrow to 5 action and 1 romance, and a dashed line through [1, 1], [2, 2] and [3, 3].
+  caption: Take a guess. Which crowd-pleaser is closest to Maya?
+  guess: closest-to-maya
+  views:
+  - t: Maya
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 1]
+        t: Maya
+      trails:
+      - [[0, 0], [6, 6]]
+  options:
+  - t: '[1, 1]'
+  - t: '[3, 3]'
+  - t: '[5, 5]'
+- kind: shadow
+  alt: A grid with Maya’s arrow to 5 action and 1 romance, and a slanted line through [0, 0] and [1, 1]. One spot
+    on the line can be moved, and a dashed step joins it to Maya.
+  caption: Drag the spot along the line, or use the arrow keys.
+  x: [-1, 6]
+  y: [-1, 6]
+  names:
+  - action
+  - romance
+  dots:
+  - at: [5, 1]
+    t: Maya
+  line: [1, 1]
+  drag:
+  - foot
+  shows:
+  - foot
+  - left
+  - square
+  - check
+  tasks:
+  - t: Put the spot on [5, 5], with just as much action as Maya.
+    goal:
+      foot: [5, 5]
+    done: Straight above her, and 4 away. Squared, that’s 16.
+  - t: Now find the spot with the least left over.
+    goal:
+      lostAtMost: 8
+    done: '[3, 3], with 8. And look at the last line: the dot product just became 0.'
+  hints:
+  - Go up the line until the first number is 5.
+  - Try the spots one by one, and watch the length.
+- kind: ask
+  alt: Two grids with Maya’s arrow. In the first, the step from [3, 3] to Maya crosses the line at a right angle.
+    In the second, the step from [5, 5] hangs straight down.
+  caption: Why can’t another spot be closer?
+  after:
+    guess: closest-to-maya
+    says:
+      '[3, 3]': You guessed [3, 3], and that’s the one.
+      '[5, 5]': You guessed [5, 5]. It has Maya’s action and far too much romance. [3, 3] is closer.
+      '[1, 1]': You guessed [1, 1]. It has Maya’s romance and far too little action. [3, 3] is closer.
+  views:
+  - t: From [3, 3]
+    says: '[2, −2] · [1, 1] = 0'
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 1]
+        t: Maya
+      - at: [5, 1]
+        from: [3, 3]
+        tone: good
+      trails:
+      - [[0, 0], [6, 6]]
+  - t: From [5, 5]
+    says: '[0, −4] · [1, 1] = −4'
+    plane:
+      x: [-1, 6]
+      y: [-1, 6]
+      names:
+      - action
+      - romance
+      arrows:
+      - at: [5, 1]
+        t: Maya
+      - at: [5, 1]
+        from: [5, 5]
+        tone: wrong
+      trails:
+      - [[0, 0], [6, 6]]
+  options:
+  - t: '[3, 3] is in the middle of the line'
+    note: A line has no middle. It goes on both ways.
+  - t: A slanted step is longer than the straight one
+    right: true
+    note: Yes. Moving away from the corner adds distance along the line.
+  - t: '[3, 3] is as long as Maya’s arrow'
+    note: 'It’s shorter: 18 against 26, squared.'
+  then: The closest spot is the **projection**, or shadow. What’s left over crosses the line at a right angle, so
+    its dot product with the line’s arrow is 0.
+- kind: ask
+  alt: Two versions of one line of code. The first multiplies a dot b by a. The second also divides by a dot a.
+  caption: What does dividing by a @ a do?
+  views:
+  - t: Mistake
+    says: '[6, 6] is longer than Maya herself.'
+    code:
+    - (a @ b) * a
+    - '# 6 * [1, 1] = [6, 6]'
+  - t: Fix
+    says: '[3, 3] is the spot you found.'
+    code:
+    - (a @ b) / (a @ a) * a
+    - '# 6 / 2 * [1, 1] = [3, 3]'
+  options:
+  - t: It turns the arrow onto the line
+    note: Multiplying by `a` puts it on the line. The division only sets how far.
+  - t: It takes the length of a out
+    right: true
+    note: 'Yes. Draw the line with [1, 1] or with [2, 2]: the shadow stays the same.'
+  - t: It takes the length of b out
+    note: Maya’s length should count. A longer arrow has a longer shadow.
+  then: 'Shadow of b on the line of a: (a · b) / (a · a) × a. For Maya: 6 / 2 = 3, and 3 × [1, 1] = [3, 3].'
+- kind: shadow
+  alt: A grid with Leo’s arrow, which can be dragged anywhere, and its shadow on the slanted line through [1, 1].
+  caption: Now drag the tip of Leo’s arrow. The shadow follows by itself.
+  x: [-3, 6]
+  y: [-3, 6]
+  names:
+  - action
+  - romance
+  dots:
+  - at: [4, 0]
+    t: Leo
+  line: [1, 1]
+  drag:
+  - dot
+  shows:
+  - foot
+  - left
+  - square
+  tasks:
+  - t: Move Leo until his shadow falls on [3, 3].
+    goal:
+      foot: [3, 3]
+    done: 'It works from many places: [5, 1], [4, 2], [0, 6]. The shadow forgets how far away he was.'
+  - t: Now give Leo a shadow of [0, 0], but don’t put him there.
+    goal:
+      foot: [0, 0]
+    done: He stands at a right angle to the line. There’s nothing of [1, 1] in his taste.
+  hints:
+  - His two numbers have to add up to 6.
+  - Try [1, −1], or anything else that adds up to 0.
+orthogonal-bases:
+- kind: ask
+  alt: A grid with Maya’s arrow to 4 and 2, and her projection 3, 3 on the slanted line.
+  caption: 'The first line is [1, 1], for crowd-pleasers. Take a guess: with which second line does the sum give
+    Maya back?'
+  guess: which-pair-works
+  views:
+  - t: Maya
+    plane:
+      x: [-1, 6]
+      y: [-2, 5]
+      arrows:
+      - at: [4, 2]
+        t: Maya
+      - at: [3, 3]
+        t: '[3, 3]'
+        tone: active
+      trails:
+      - [[0, 0], [5, 5]]
+  options:
+  - t: '[1, 0]'
+  - t: '[1, −1]'
+  - t: Both of them
+- kind: board
+  alt: A map with a star for Maya at 4, 2. Two dials stretch the arrows [1, 1] and [1, −1], one after the other.
+  caption: Move the dials. The second arrow starts where the first one ends.
+  x: [-3, 7]
+  y: [-4, 7]
+  arrows:
+  - at: [1, 1]
+    t: First arrow
+  - at: [1, -1]
+    t: Second arrow
+  stars:
+  - at: [4, 2]
+    t: Maya
+  - at: [1, 5]
+    t: Leo
+  amounts:
+    limits: [-4, 5]
+    start: [0, 0]
+  shows:
+  - mix
+  tasks:
+  - t: Land on Maya, at [4, 2].
+    goal:
+      at: [4, 2]
+    done: '3 of the first and 1 of the second: [3, 3] and [1, −1]. Those are exactly her two projections.'
+  - t: Now land on Leo, at [1, 5].
+    goal:
+      at: [1, 5]
+    done: 3 and −2, so [3, 3] and [−2, 2]. Work out his projections, and you get the same.
+  hints:
+  - Three steps of the first arrow get you close.
+  - Turn the second dial below 0.
+- kind: ask
+  alt: Two grids with Maya’s arrow to 4 and 2. In the first, the shadows 4, 0 and 3, 3 overshoot. In the second,
+    the shadows 3, 3 and 1, minus 1 end exactly on Maya.
+  caption: Why does only the second pair give Maya back?
+  after:
+    guess: which-pair-works
+    says:
+      '[1, −1]': You guessed [1, −1], and that’s the one.
+      '[1, 0]': You guessed [1, 0]. With it, the sum is [7, 3]. [1, −1] gives Maya back.
+      Both of them: You guessed both. Only [1, −1] works. With [1, 0], the sum is [7, 3].
+  views:
+  - t: On [1, 0] and [1, 1]
+    says: '[4, 0] + [3, 3] = [7, 3]. Too far.'
+    plane:
+      x: [-1, 8]
+      y: [-2, 5]
+      arrows:
+      - at: [4, 2]
+        t: Maya
+      - at: [4, 0]
+        t: '[4, 0]'
+        tone: wrong
+      - at: [7, 3]
+        from: [4, 0]
+        tone: wrong
+  - t: On [1, 1] and [1, −1]
+    says: '[3, 3] + [1, −1] = [4, 2]. That’s Maya.'
+    plane:
+      x: [-1, 8]
+      y: [-2, 5]
+      arrows:
+      - at: [4, 2]
+        t: Maya
+      - at: [3, 3]
+        t: '[3, 3]'
+        tone: good
+      - at: [4, 2]
+        from: [3, 3]
+        tone: good
+  options:
+  - t: Its lines are both slanted
+    note: '[1, 0] and [0, 1] aren’t slanted, and they work too.'
+  - t: Its lines share nothing
+    right: true
+    note: Yes. [1, 1] · [1, −1] = 0, so nothing counts twice.
+  - t: Its shadows are shorter
+    note: Shorter isn’t the point. [1, 0] is shorter than [1, 1], and that pair fails.
+  then: Two directions that cross at a right angle are an **orthogonal basis**. On those, the projections add up
+    to the arrow. Slanted lines count what they share twice.
+least-squares-fit:
+- kind: ask
+  alt: A grid with four stars at action 0, 2, 4 and 6, with 2, 1, 2 and 5 stars.
+  caption: Take a guess. How many stars does the best line give a film with no action?
+  guess: where-it-starts
+  views:
+  - t: Maya
+    plane:
+      x: [0, 7]
+      y: [0, 6]
+      names:
+      - action
+      - stars
+      stars:
+      - at: [0, 2]
+      - at: [2, 1]
+      - at: [4, 2]
+      - at: [6, 5]
+  options:
+  - t: 0 stars
+  - t: 1 star
+  - t: 2 stars
+- kind: fit
+  alt: Four dots on a grid and a line with two ends that can be dragged up and down. A square hangs on every miss.
+  caption: Drag the ends of the line up or down.
+  x: [0, 7]
+  y: [-1, 6]
+  names:
+  - action
+  - stars
+  dots:
+  - at: [0, 2]
+  - at: [2, 1]
+  - at: [4, 2]
+  - at: [6, 5]
+  line:
+    from: [0, 0]
+    to: [6, 0]
+  drag:
+  - from
+  - to
+  shows:
+  - line
+  - misses
+  - total
+  tasks:
+  - t: Put the line through the first dot and the last one.
+    goal:
+      from: 2
+      to: 5
+    done: Two hits, and two misses of 2 stars. The squares make 8.
+  - t: Now make the squares as small as you can. You can get down to 4.
+    goal:
+      totalAtMost: 4
+    done: It misses all four films by 1 star, and no line does better.
+  hints:
+  - Left end on 2, right end on 5.
+  - Lower both ends by one.
+- kind: ask
+  alt: 'Two columns of numbers for the flat line and for the best line: the misses added up, and the squares added
+    up.'
+  caption: What’s wrong with adding up the plain misses?
+  after:
+    guess: where-it-starts
+    says:
+      1 star: You guessed 1 star, and that’s where it starts.
+      0 stars: 'You guessed 0. It starts at 1: that’s 1 below Maya’s first rating, to make up for the others.'
+      2 stars: You guessed 2, right through her first rating. The best line starts at 1 and misses that dot, so
+        that it can miss the others by less.
+  views:
+  - t: Flat, at 2.5
+    code:
+    - misses   -0.5  -1.5  -0.5   2.5
+    - added     0
+    - squares   9
+  - t: 0.5 × action + 1
+    code:
+    - misses    1    -1    -1     1
+    - added     0
+    - squares   4
+  options:
+  - t: Pluses and minuses cancel out
+    right: true
+    note: Yes. The flat line misses by −0.5, −1.5, −0.5 and 2.5, and that adds up to 0.
+  - t: Stars can’t be negative
+    note: 'A miss can: the line said more than she gave.'
+  - t: Plain misses are too small
+    note: Their size isn’t the trouble. Their signs are.
+  then: Least squares picks the line whose squared misses add up to the least. A square is never below 0, so nothing
+    cancels out.
+- kind: ask
+  alt: Four lines of code. The misses of the best line are dotted with the action list and with a list of ones,
+    and both give 0.
+  caption: How do you know that it’s the closest?
+  views:
+  - t: The two sums
+    code:
+    - misses = np.array([1, -1, -1, 1])
+    - 'misses @ [0, 2, 4, 6]   # 0'
+    - 'misses @ [1, 1, 1, 1]   # 0'
+  options:
+  - t: The misses are all the same size
+    note: Here they are. That’s a coincidence.
+  - t: The line goes up
+    note: It could just as well go down.
+  - t: The misses are at a right angle to what the line can use
+    right: true
+    note: 'Yes. Dot the misses with the action list, and with the list of ones: both give 0.'
+  then: Fitting is projecting. For a model with one number, k = (a · b) / (a · a), just like a shadow. For a line
+    there are two sums that have to be 0.
+residuals:
+- kind: ask
+  alt: A grid with four dots and the best line through the middle of them.
+  caption: Take a guess. What should CineMatch print for the new film?
+  guess: what-to-print
+  views:
+  - t: Maya
+    plane:
+      x: [0, 7]
+      y: [0, 6]
+      names:
+      - action
+      - stars
+      arrows:
+      - at: [7, 4.5]
+        from: [0, 1]
+        tone: active
+      stars:
+      - at: [0, 2]
+      - at: [2, 1]
+      - at: [4, 2]
+      - at: [6, 5]
+  options:
+  - t: 3.5 stars
+  - t: 3.5 stars, give or take 1
+  - t: Nothing, the line is wrong
+- kind: ask
+  alt: A grid with four dots, the best line, and a dashed step from each dot to the line. Each step is one star
+    long.
+  caption: What’s missing from “Maya will give it 3.5 stars”?
+  after:
+    guess: what-to-print
+    says:
+      3.5 stars, give or take 1: You guessed 3.5, give or take 1. That’s the honest one.
+      3.5 stars: You guessed 3.5. It sounds like a promise, and the line has been off by 1 every time.
+      Nothing, the line is wrong: 'You guessed nothing. The line misses, and it’s still useful: 2.5 to 4.5 is better
+        than no idea.'
+  views:
+  - t: The four misses
+    says: Each one is 1 star.
+    plane:
+      x: [0, 7]
+      y: [0, 6]
+      names:
+      - action
+      - stars
+      arrows:
+      - at: [7, 4.5]
+        from: [0, 1]
+        tone: active
+      stars:
+      - at: [0, 2]
+      - at: [2, 1]
+      - at: [4, 2]
+      - at: [6, 5]
+      trails:
+      - [[0, 2], [0, 1]]
+      - [[2, 1], [2, 2]]
+      - [[4, 2], [4, 3]]
+      - [[6, 5], [6, 4]]
+  options:
+  - t: The length of the film
+    note: The line doesn’t use it, so it can’t help.
+  - t: More decimals
+    note: 3.5000 sounds surer. It isn’t.
+  - t: How far off it may be
+    right: true
+    note: Yes. The line missed all four known films by 1 star, so it’s more like 2.5 to 4.5.
+  then: 'Say the prediction with its typical miss: 3.5, give or take 1. And only where you have seen films like
+    it.'
+- kind: explore
+  alt: Six dots and a line. A slider shows three fits, one after the other, with the same typical miss.
+  caption: Which one would you trust? Which one would you change?
+  control: Fit
+  start: 0
+  frames:
+  - t: First
+    figure:
+      kind: plot
+      alt: Six dots and a line. The dots change sides at random.
+      caption: 'Typical miss: 1 star. The dots change sides at random.'
+      x: [0, 7]
+      y: [0, 8]
+      xlabel: action
+      ylabel: stars
+      xticks: [1, 2, 3, 4, 5, 6]
+      yticks: [0, 2, 4, 6, 8]
+      marks:
+      - line: [[0, 4], [7, 4]]
+        mark: true
+      - dots:
+        - [1, 4.91]
+        - [2, 2.75]
+        - [3, 3.21]
+        - [4, 4.79]
+        - [5, 5.25]
+        - [6, 3.09]
+  - t: Second
+    figure:
+      kind: plot
+      alt: Six dots and a line. The dots go below, above and below again.
+      caption: 'Typical miss: 1 star. The dots go below, above and below again.'
+      x: [0, 7]
+      y: [0, 8]
+      xlabel: action
+      ylabel: stars
+      xticks: [1, 2, 3, 4, 5, 6]
+      yticks: [0, 2, 4, 6, 8]
+      marks:
+      - line: [[0, 4], [7, 4]]
+        mark: true
+      - dots:
+        - [1, 2.65]
+        - [2, 4.3]
+        - [3, 5.05]
+        - [4, 5.05]
+        - [5, 4.3]
+        - [6, 2.65]
+  - t: Third
+    figure:
+      kind: plot
+      alt: Six dots and a line. Five dots lie close to the line, and one is far off.
+      caption: 'Typical miss: 1 star. Five dots lie close to the line, and one is far off.'
+      x: [0, 7]
+      y: [0, 8]
+      xlabel: action
+      ylabel: stars
+      xticks: [1, 2, 3, 4, 5, 6]
+      yticks: [0, 2, 4, 6, 8]
+      marks:
+      - line: [[0, 4], [7, 4]]
+        mark: true
+      - dots:
+        - [1, 3.55]
+        - [2, 3.55]
+        - [3, 3.55]
+        - [4, 6.24]
+        - [5, 3.55]
+        - [6, 3.56]
+- kind: ask
+  alt: The misses of the three fits as numbers, from left to right.
+  caption: Which of the three needs another shape than a line?
+  views:
+  - t: Left to right
+    code:
+    - first    0.9 -1.3 -0.8  0.8  1.3 -0.9
+    - second  -1.4  0.3  1.1  1.1  0.3 -1.4
+    - third   -0.4 -0.4 -0.4  2.2 -0.4 -0.4
+  options:
+  - t: The second, where the misses make a sweep
+    right: true
+    note: 'Yes. Below, above, below: the dots follow a curve.'
+  - t: The third, with the one far-off dot
+    note: The other five fit well. Look at that one rating first.
+  - t: The first, where every dot is missed
+    note: The misses change sides at random. There’s no pattern left that another shape could use.
+  then: 'Read the residuals from left to right. Random sides: fine. A sweep: wrong shape. One huge one: look at
+    that rating. Maya’s own misses go 1, −1, −1, 1. That’s a sweep too, but with four dots it may be chance.'
+unstable-fits:
+- kind: ask
+  alt: A grid with two stars next to each other, at action 4 and action 5, both with 4 stars.
+  caption: Take a guess. What does CineMatch say for action 8 now?
+  guess: how-far-does-it-jump
+  views:
+  - t: Before
+    plane:
+      x: [0, 9]
+      y: [0, 9]
+      names:
+      - action
+      - stars
+      stars:
+      - at: [4, 4]
+      - at: [5, 4]
+      trails:
+      - [[0, 4], [9, 4]]
+  options:
+  - t: Still 4 stars
+  - t: 5 stars
+  - t: 8 stars
+- kind: fit
+  alt: Two dots at action 4 and 5 with a line through them. The second dot can be dragged up and down, and a ring
+    shows what the line says at action 8.
+  caption: Drag the second dot up or down.
+  x: [0, 9]
+  y: [-1, 9]
+  names:
+  - action
+  - stars
+  dots:
+  - at: [4, 4]
+  - at: [5, 4]
+  drag:
+  - dot
+  dot: 1
+  readAt: 8
+  shows:
+  - line
+  - reads
+  tasks:
+  - t: Give the second film one star more.
+    goal:
+      height: 5
+    done: One star up, and the line went from 4 to 8. CineMatch only has five stars.
+  - t: 'Now give it one star less than before: 3.'
+    goal:
+      height: 3
+    done: The line says 0. One star each way, and the prediction runs from 0 to 8.
+  hints:
+  - Put it on 5 stars.
+  - Put it on 3 stars.
+- kind: ask
+  alt: Two grids. In the first, two dots stand next to each other, and one star more turns the line steeply. In
+    the second, two dots stand far apart, and one star more hardly tilts the line.
+  caption: Why does the second line stay calm?
+  after:
+    guess: how-far-does-it-jump
+    says:
+      8 stars: You guessed 8, and that’s what it says. There are only five stars.
+      5 stars: 'You guessed 5. The dot moved by one, but the line turned: it says 8.'
+      Still 4 stars: 'You guessed 4. The line follows the dots, and it turned: it says 8.'
+  views:
+  - t: Side by side
+    says: 'One star more: from 4 to 8.'
+    plane:
+      x: [0, 9]
+      y: [0, 9]
+      names:
+      - action
+      - stars
+      arrows:
+      - at: [8, 4]
+        from: [0, 4]
+        tone: quiet
+      - at: [8, 8]
+        from: [0, 0]
+        tone: wrong
+      stars:
+      - at: [4, 4]
+      - at: [5, 5]
+  - t: Far apart
+    says: 'One star more: from 4 to about 5.'
+    plane:
+      x: [0, 9]
+      y: [0, 9]
+      names:
+      - action
+      - stars
+      arrows:
+      - at: [8, 4]
+        from: [0, 4]
+        tone: quiet
+      - at: [8, 5.17]
+        from: [0, 3.83]
+        tone: good
+      stars:
+      - at: [1, 4]
+      - at: [7, 5]
+  options:
+  - t: Its dots stand far apart
+    right: true
+    note: Yes. The same nudge tilts the line much less.
+  - t: It has more dots
+    note: Both lines have two.
+  - t: Its stars are lower
+    note: Height doesn’t matter. The distance between the dots does.
+  then: A fit is unstable when its examples are bunched together. A tiny change in the data then swings the answer,
+    most of all far away from them.
+ridge-regression:
+- kind: ask
+  alt: 'The two fractions. Ana: 2 over 4. Maya: 68 over 136. Both are one half.'
+  caption: 'Both get the same pull. Take a guess: whose number shrinks more?'
+  guess: who-moves-more
+  views:
+  - t: Before the pull
+    code:
+    - 'Ana    2 / 4      # 0.5'
+    - 'Maya  68 / 136    # 0.5'
+  options:
+  - t: Ana’s, with one film
+  - t: Maya’s, with five films
+  - t: Both by the same amount
+- kind: explore
+  alt: Two lines from the corner, one for Ana with one rating and one for Maya with five. A slider adds a pull,
+    and Ana’s line sinks much faster than Maya’s.
+  caption: The dashed line is Ana, with one film. The solid line is Maya, with five.
+  control: Pull
+  start: 0
+  frames:
+  - t: '0'
+    figure:
+      kind: plot
+      alt: Two lines from the corner. The dashed one belongs to Ana, who rated one film. The solid one belongs to
+        Maya, who rated five.
+      caption: 'Ana: 0.5 points for each action. Maya: 0.5.'
+      x: [0, 10]
+      y: [0, 5]
+      xlabel: action
+      ylabel: points above average
+      xticks: [0, 2, 4, 6, 8, 10]
+      yticks: [0, 1, 2, 3, 4, 5]
+      marks:
+      - line: [[0, 0], [10, 5.0]]
+        mark: true
+      - line: [[0, 0], [10, 5.0]]
+        dashed: true
+  - t: '4'
+    figure:
+      kind: plot
+      alt: Two lines from the corner. The dashed one belongs to Ana, who rated one film. The solid one belongs to
+        Maya, who rated five.
+      caption: 'Ana: 0.25 points for each action. Maya: 0.49.'
+      x: [0, 10]
+      y: [0, 5]
+      xlabel: action
+      ylabel: points above average
+      xticks: [0, 2, 4, 6, 8, 10]
+      yticks: [0, 1, 2, 3, 4, 5]
+      marks:
+      - line: [[0, 0], [10, 4.857]]
+        mark: true
+      - line: [[0, 0], [10, 2.5]]
+        dashed: true
+  - t: '12'
+    figure:
+      kind: plot
+      alt: Two lines from the corner. The dashed one belongs to Ana, who rated one film. The solid one belongs to
+        Maya, who rated five.
+      caption: 'Ana: 0.12 points for each action. Maya: 0.46.'
+      x: [0, 10]
+      y: [0, 5]
+      xlabel: action
+      ylabel: points above average
+      xticks: [0, 2, 4, 6, 8, 10]
+      yticks: [0, 1, 2, 3, 4, 5]
+      marks:
+      - line: [[0, 0], [10, 4.595]]
+        mark: true
+      - line: [[0, 0], [10, 1.25]]
+        dashed: true
+  - t: '28'
+    figure:
+      kind: plot
+      alt: Two lines from the corner. The dashed one belongs to Ana, who rated one film. The solid one belongs to
+        Maya, who rated five.
+      caption: 'Ana: 0.06 points for each action. Maya: 0.41.'
+      x: [0, 10]
+      y: [0, 5]
+      xlabel: action
+      ylabel: points above average
+      xticks: [0, 2, 4, 6, 8, 10]
+      yticks: [0, 1, 2, 3, 4, 5]
+      marks:
+      - line: [[0, 0], [10, 4.146]]
+        mark: true
+      - line: [[0, 0], [10, 0.625]]
+        dashed: true
+- kind: ask
+  alt: The same fraction for Ana and for Maya. A pull of 4 halves Ana’s number and hardly changes Maya’s.
+  caption: Why does Ana’s line sink so much faster?
+  after:
+    guess: who-moves-more
+    says:
+      Ana’s, with one film: You guessed Ana, and she’s the one.
+      Maya’s, with five films: You guessed Maya. Her many ratings hold her number up. Ana’s drops to half.
+      Both by the same amount: You guessed both. Ana’s drops to half, and Maya’s hardly moves.
+  views:
+  - t: Ana
+    code:
+    - '2 / 4         # 0.5'
+    - '2 / (4 + 4)   # 0.25'
+  - t: Maya
+    code:
+    - '68 / 136         # 0.5'
+    - '68 / (136 + 4)   # 0.49'
+  options:
+  - t: Her one film doesn’t weigh much
+    right: true
+    note: Yes. Her bottom is 4, so a pull of 4 doubles it. Maya’s is 136.
+  - t: Her rating is wrong
+    note: It may be right. There’s just not much of it.
+  - t: She likes action less
+    note: Without the pull, both like it the same.
+  then: 'With a pull: k = (a · b) / (a · a + pull). Little data is pulled hard, much data hardly at all. That’s
+    ridge regression.'
