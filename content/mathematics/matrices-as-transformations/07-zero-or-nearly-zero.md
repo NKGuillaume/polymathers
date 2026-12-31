@@ -736,7 +736,8 @@ exercises:
       note: It works on any number, and looks at every last digit.
     reply: 1.10 doesn’t fit exactly, and three of them come out a tiny bit too high.
   format: steps
-  prompt: Three stickers cost 1.10 dollars each. Someone pays with 3.30, and the machine asks for more.
+  prompt: Three stickers cost 1.10 dollars each. Someone pays with 3.30, and the machine asks for more. (`round(x,
+    2)` keeps two digits after the point.)
   reference_answer: Round money to whole cents before you compare it.
   difficulty: 2
 - key: short-by-a-hair-2
@@ -788,7 +789,8 @@ exercises:
       note: '`int(3.0)` is 3. It only drops what comes after the point.'
     reply: Tenths are rounded, so the division gives 2.9999999999999996. Cutting that off leaves 2.
   format: steps
-  prompt: A ruler is 0.3 meters long and has a mark every 0.1 meters. That makes 3 gaps. The program says 2.
+  prompt: A ruler is 0.3 meters long and has a mark every 0.1 meters. That makes 3 gaps. The program says 2. (`int`
+    drops everything after the point.)
   reference_answer: '`int` cuts off, and `round` goes to the nearest. After a division of decimals, a whole number
     can sit a hair too low.'
   difficulty: 2

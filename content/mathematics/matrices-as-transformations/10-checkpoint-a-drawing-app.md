@@ -104,30 +104,32 @@ exercises:
   kind: check
   dimension: application
   solved:
-  - Build the last dot from the dots you know.
-  - Work out where it would have to go.
+  - Even steps stay even in a matrix.
+  - Work out where the last dot would have to go.
   - Compare with where it did go.
   parts:
   - kind: number
-    ask: If it is a matrix, how far up does [2, 2] land?
-    right: 8
-    reply: '[2, 2] is [1, 1] doubled, so 2 × 4 = 8.'
+    ask: If it is a matrix, how far up does [3, 2] land?
+    right: 7
+    reply: From 1 to 4 is 3 up, so the next step goes 3 up again.
     slips:
-    - t: 4
-      note: That’s where [1, 1] lands. This dot is [2, 2].
+    - t: 5
+      note: That adds the first two landing spots. But [1, 0] + [2, 1] is [3, 1], not [3, 2].
   - kind: choice
     ask: So, is it one matrix?
     right:
     - 'No'
     wrong:
-    - t: Yes, [0, 0] stayed put
-      note: That’s needed, and it isn’t enough.
+    - t: Yes, all three moved up
+      note: They did, and the steps are 3 and 4. They should be the same.
     - t: Nobody can tell from three dots
       note: One dot in the wrong place is enough to say no.
-    reply: It should be [4, 8], and it went to [4, 9].
+    reply: It should be [4, 7], and it went to [4, 8].
   format: steps
-  prompt: A secret tool sent [0, 0] to [0, 0], [1, 1] to [2, 4], and [2, 2] to [4, 9]. Is it one matrix?
-  reference_answer: A matrix would send [2, 2] to [4, 8]. It went to [4, 9], so this isn’t one matrix.
+  prompt: 'Three dots stood in a row, with even steps: [1, 0], [2, 1], [3, 2]. A secret tool sent them to [2, 1],
+    [3, 4] and [4, 8]. Is it one matrix?'
+  reference_answer: 'Even steps stay even: [2, 1], [3, 4], and then [4, 7]. It went to [4, 8], so this isn’t one
+    matrix.'
   difficulty: 4
 - key: the-secret-tool-2
   concept: fixed-middle
@@ -191,8 +193,8 @@ exercises:
     right:
     - Yes, all four dots fit
     wrong:
-    - t: No, one dot landed on a minus
-      note: A minus is fine. Mirrors and turns have them.
+    - t: No, [0, 3] is higher than [1, 2]
+      note: That’s allowed. A matrix may send dots up, down or anywhere else.
     - t: No, [0, 0] should have moved
       note: Every matrix leaves it alone.
     reply: It should land on [2, 7], and it did.
@@ -290,45 +292,34 @@ exercises:
   kind: check
   dimension: application
   code:
-  - first = np.array([[0, -1], [1, 0]])
-  - second = np.array([[1, 2], [3, 1]])
-  - button = second @ first
+  - first  = np.array([[1, 3], [2, k]])
+  - second = np.array([[2, 0], [1, 1]])
+  - button = np.array([[2, 6], [3, 7]])
   solved:
-  - The tool on the right runs first.
-  - Send its first column through the other tool. That’s the first column of the answer.
-  - Then its second column.
+  - A row of `second` meets a column of `first`.
+  - Which number of `button` needs k?
   parts:
   - kind: number
-    ask: Top left?
-    right: 2
-    reply: 1 × 0 + 2 × 1 = 2.
+    ask: What is k?
+    right: 4
+    reply: The bottom right of `button` is 1 × 3 + 1 × k = 7, so k = 4.
     slips:
-    - t: -3
-      note: That runs the tools in the other order.
+    - t: 7
+      note: That’s the number in `button`. 3 of it comes from the 3 above k.
+    - t: 10
+      note: The 3 is part of the 7. Take it away.
   - kind: number
-    ask: Top right?
-    right: -1
-    reply: 1 × −1 + 2 × 0 = −1.
+    ask: One press of `button` runs over the pen at [1, 1]. How far up does it land?
+    right: 10
+    reply: 3 + 7 = 10.
     slips:
-    - t: -2
-      note: Don’t multiply the two numbers in the same place. A row meets a column.
-  - kind: number
-    ask: Bottom left?
-    right: 1
-    reply: 3 × 0 + 1 × 1 = 1.
-    slips:
-    - t: 3
-      note: Don’t multiply the two numbers in the same place. A row meets a column.
-  - kind: number
-    ask: Bottom right?
-    right: -3
-    reply: 3 × −1 + 1 × 0 = −3.
-    slips:
-    - t: 2
-      note: That runs the tools in the other order.
+    - t: 8
+      note: 'That’s how far across: 2 + 6.'
+    - t: 6
+      note: 'That’s after `first` alone: 2 + 4.'
   format: steps
-  prompt: 'The app rolls two tools into one button: `button = second @ first`. Work out the four numbers of `button`.'
-  reference_answer: '`button` is [[2, −1], [1, −3]].'
+  prompt: '`button = second @ first`, and one number of `first` got smudged.'
+  reference_answer: 1 × 3 + 1 × k = 7 gives k = 4. `button` sends [1, 1] to [8, 10].
   difficulty: 4
   case_of: two-tools-one-button
 - key: which-came-first
@@ -1128,16 +1119,18 @@ exercises:
   kind: check
   dimension: application
   solved:
-  - Take one corner away from the other. Where does that step land?
-  - What does that say about the area?
+  - '[2, 3] and which step make [5, 1]?'
+  - What does the tool do to that step?
   parts:
   - kind: number
-    ask: What is its determinant?
+    ask: How far across does it send [3, −2]?
     right: 0
-    reply: The step from one corner to the other lands on [0, 0]. A whole direction is gone.
+    reply: '[2, 3] + [3, −2] is [5, 1]. The step changed nothing, so it landed on [0, 0].'
     slips:
-    - t: 1
-      note: Then two different spots could never land on one.
+    - t: 4
+      note: That’s where the two dots landed. [3, −2] is the step between them.
+    - t: 3
+      note: That’s where it starts. Compare the two dots.
   - kind: choice
     ask: The drawing has a dot on [4, 4] now. Where was it before?
     right:
@@ -1150,7 +1143,8 @@ exercises:
     reply: On [2, 3], on [5, 1], or anywhere on the line through them.
   format: steps
   prompt: Nobody knows the numbers of a tool. It sent [2, 3] to [4, 4], and [5, 1] to [4, 4] as well.
-  reference_answer: Two spots landed on one, so the determinant is 0 and there’s no undo.
+  reference_answer: The step [3, −2] lands on [0, 0], so adding it changes nothing. A whole line of dots lands on
+    [4, 4], and there’s no undo.
   difficulty: 4
   case_of: what-the-undo-knows
 - key: what-the-undo-knows-3
@@ -1624,40 +1618,42 @@ exercises:
     many squares does it cover?
   reference_answer: 5 × 3 × 2 × 3 = 90. The minus only turns it over.
   difficulty: 2
-- key: from-the-undo
+- key: its-own-undo
   concept: inverse-matrices
   kind: end_check
   stage: apply
   dimension: application
-  answer: 2
+  answer: 0.5
   tolerance: 0
   format: numeric
-  prompt: 'Someone lost a tool, but kept its undo: columns [1, 0] and [−2, 1]. What is the **top right** number
-    of the tool?'
-  reference_answer: The undo pushes 2 to the left for each step up, so the tool pushed 2 to the right.
+  prompt: Run a tool twice, and nothing has changed. Its first column is [0, 2]. What is its **top right** number?
+  reference_answer: '[1, 0] goes to [0, 2], and has to come back to [1, 0]. So [0, 2] lands on [1, 0], and [0, 1]
+    on [0.5, 0].'
   difficulty: 2
-- key: back-through-a-swap
+- key: from-two-dots-back
   concept: inverse-matrices
   kind: end_check
   stage: apply
   dimension: application
-  answer: 3
+  answer: 15
   tolerance: 0
   format: numeric
-  prompt: A tool’s columns are [0, 1] and [4, 0]. Its undo gets the dot [8, 3]. How far **across** does the undo
-    put it?
-  reference_answer: The tool sends [x, y] to [4y, x]. For [8, 3], x was 3 and y was 2.
+  prompt: The undo of a tool sends [6, 0] to [2, 0], and [0, 5] to [0, 1]. How many times as big does the **tool**
+    make every area?
+  reference_answer: 'The undo makes things a third as wide and a fifth as high. So the tool makes them 3 times as
+    wide and 5 times as high: 3 × 5 = 15.'
   difficulty: 2
-- key: how-many-come-back
+- key: more-undos-than-runs
   concept: inverse-matrices
   kind: end_check
   stage: apply
   dimension: application
-  answer: 3
+  answer: 4
   tolerance: 0
   format: numeric
-  prompt: Four tools have the determinants 5, 0, −0.1 and 1. How many of them have an undo?
-  reference_answer: Only 0 is flat. −0.1 makes things small and flipped, and both can be taken back.
+  prompt: A tool makes everything 3 times as wide. The pen is at [36, 2]. The tool runs twice, and then its undo
+    runs 4 times. How far **across** is the pen?
+  reference_answer: 'Two undos take back the two runs. The other two make it a third as far, twice: 36, 12, 4.'
   difficulty: 2
 ---
 ## Checkpoint {#checkpoint}
