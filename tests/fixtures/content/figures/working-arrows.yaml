@@ -69,3 +69,42 @@ grid-machine:
       - { t: "Tap Leo's number for Crash.", goal: { cell: [1, 0], isFlipped: false }, done: Row 1 and column 0. }
       - { t: "Flip the table, then tap the same number.", goal: { cell: [1, 0], isFlipped: true }, done: "Same number, other way round." }
     hints: [Leo is row 1., Press the button.]
+arrow-shadow:
+  - kind: shadow
+    alt: "A slanted line on a grid with a spot on it, and an arrow that points beside it."
+    caption: Move the spot along the line.
+    x: [-1, 7]
+    y: [-1, 6]
+    dots: [{ at: [5, 1], t: arrow }]
+    line: [1, 1]
+    drag: [foot]
+    shows: [foot, left, square, check]
+    tasks:
+      - { t: "Get as close to the arrow's tip as you can.", goal: { foot: [3, 3] }, done: Closest at a right angle. }
+    hints: [Watch the last number.]
+  - kind: shadow
+    alt: "A line that can be turned, with three dots beside it and their shadows on it."
+    caption: Turn the line.
+    x: [-5, 5]
+    y: [-5, 5]
+    dots: [{ at: [2, 2] }, { at: [-2, -2] }, { at: [4, 4] }]
+    line: [3, 0]
+    drag: [line]
+    shows: [split]
+    tasks:
+      - { t: "Lose nothing.", goal: { lostAtMost: 0 }, done: All dots lie on it. }
+    hints: [Every dot lies on one line.]
+  - kind: fit
+    alt: "Four dots, a line whose ends can be dragged, and a square on every miss."
+    caption: Drag the ends of the line.
+    x: [-1, 7]
+    y: [-1, 7]
+    names: [hours, cups]
+    dots: [{ at: [0, 2] }, { at: [2, 1] }, { at: [4, 2] }, { at: [6, 5] }]
+    line: { from: [0, 0], to: [6, 0] }
+    drag: [from, to]
+    readAt: 4
+    shows: [line, misses, total, reads]
+    tasks:
+      - { t: "Get all squares together down to 4.", goal: { totalAtMost: 4 }, done: No line does better. }
+    hints: [One up on the left and four up on the right.]
