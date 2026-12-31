@@ -33,12 +33,13 @@ export function Fit({ board, caption, alt }: { board: FitBoard; caption: string;
   const { dots, tasksDone } = state;
   const { line, misses, total, reads } = readFit(board, state);
   const spots: Record<FitDrag, Point> = { from: [board.line?.from[0] ?? 0, state.from], to: [board.line?.to[0] ?? 0, state.to], dot: dots[board.dot ?? 0] };
+  const largestMissFirst = dots.map((_, i) => i).toSorted((i, j) => Math.abs(misses[j]) - Math.abs(misses[i]));
   const drawn = ({ at, unit }: Placing) => (
     <>
-      {dots.map((point, i) => {
+      {largestMissFirst.map((i) => {
         const side = Math.abs(misses[i]) * unit;
-        const [left, dotY] = at(point);
-        return <rect key={i} x={point[0] + Math.abs(misses[i]) > x[1] ? left - side : left} y={misses[i] > 0 ? dotY : dotY - side} width={side} height={side} fill="var(--wrong-soft)" stroke="var(--wrong)" strokeWidth="1.5" />;
+        const [left, dotY] = at(dots[i]);
+        return <rect key={i} x={dots[i][0] + Math.abs(misses[i]) > x[1] ? left - side : left} y={misses[i] > 0 ? dotY : dotY - side} width={side} height={side} fill="var(--wrong-soft)" stroke="var(--wrong)" strokeWidth="1.5" />;
       })}
       <path d={`M${at([x[0], readLine(line, x[0])]).join(" ")}L${at([x[1], readLine(line, x[1])]).join(" ")}`} stroke="var(--accent-edge)" strokeWidth="3" />
       {readAt !== undefined && <path d={`M${at([readAt, 0]).join(" ")}L${at([readAt, reads]).join(" ")}`} stroke="var(--text-2)" strokeWidth="1.5" strokeDasharray="2 4" />}
