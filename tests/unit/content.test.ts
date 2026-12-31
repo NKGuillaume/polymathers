@@ -313,7 +313,7 @@ describe("loadContent", () => {
     const { pathways, lessons } = loadContent(tmp);
     expect(pathways.map((p) => p.slug)).toEqual(["series-basics"]);
     const taught = lessons.map((l) => [l.pathway, l.position, l.slug]);
-    expect(taught).toEqual(["sums", "averages", "follow-the-arrow", "move-the-grid", "halve-it"].map((lesson, i) => ["series-basics", i + 1, lesson]));
+    expect(taught).toEqual(["sums", "averages", "follow-the-arrow", "move-the-grid", "shadows-and-lines", "halve-it"].map((lesson, i) => ["series-basics", i + 1, lesson]));
     expect(new Map(lessons.map((l) => [l.slug, l.sections.map((s) => s.figures)]))).toEqual(new Map(figuresBefore as [string, unknown[]][]));
   });
 
