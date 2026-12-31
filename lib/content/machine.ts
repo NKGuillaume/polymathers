@@ -66,10 +66,13 @@ export function machineProblems(board: MachineBoard): string[] {
   if ([...columns, shift].some((point) => !fits(point)) || shift.some((n) => n !== 0) && (drag.includes("first") || drag.includes("second"))) problems.push("the machine starts outside the picture or between its lines");
   if (tasks.some(({ goal }) => [goal.first, goal.second, goal.middle, goal.arrow].some((point) => point && !fits(point)))) problems.push("a goal lies outside the picture or between its lines");
   if (tasks.some(({ goal }) => MACHINE_DRAGS.some((part) => goal[part] && !drag.includes(part)) && !moves.length)) problems.push("a goal waits for a part that cannot be dragged");
+  const comesLater = (move: MachineMove | undefined, task: number) => (move?.from ?? 0) > task;
+  const flatMoves = moves.filter((move) => move.columns && areaOf(machineFrom(move)) === 0);
+  if (tasks.some(({ goal }, i) => goal.ran?.some((key) => comesLater(moves.find((move) => move.key === key), i)) || goal.isStuck && [flatMoves, moves.filter((move) => move.undo)].some((needed) => needed.length && needed.every((move) => comesLater(move, i))))) problems.push("a goal waits for a move that comes later");
   if (moves.some((move) => (move.from ?? 0) >= tasks.length)) problems.push("a move comes after the last task");
   if (stars.some((star) => !fits(star.at))) problems.push("a star lies outside the picture or between its lines");
   if (before && areaOf(machineFrom(before)) === 0) problems.push("nothing can bring back what a flat machine did before");
   if (tasks.some((task) => task.goal.isBack) && !before) problems.push("only a machine that ran before can be undone by hand (before)");
-  if (tasks.some((task) => task.goal.isStuck) && !(moves.some((move) => move.undo) && moves.some((move) => move.columns && areaOf(machineFrom(move)) === 0))) problems.push("getting stuck needs an undo and a flat machine");
+  if (tasks.some((task) => task.goal.isStuck) && !(moves.some((move) => move.undo) && flatMoves.length)) problems.push("getting stuck needs an undo and a flat machine");
   return problems;
 }

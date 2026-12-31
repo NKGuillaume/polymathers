@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import type { Plane as PlaneData, Tone } from "@/lib/content/plane";
 import { HELP } from "@/lib/help";
+import { carry, grab, isHeldBy, type Hold } from "@/lib/hold";
 import { cornersOf, DOES_NOTHING, send, SIZES } from "@/lib/matrix";
 import { samePoint, snapTo, steppedBy, whereIs, type Point } from "@/lib/plane";
 import { Head, Label, SVG, W, wide } from "./ink";
@@ -53,7 +54,7 @@ const signed = (n: number) => String(n).replace("-", "\u2212");
 export function Plane({ plane, help, alt, paint = [], between, tips = [], choose }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const clip = useId();
-  const isDragging = useRef(false);
+  const hold = useRef<Hold>(null);
   const [chosenTip, setChosenTip] = useState(0);
   const active = Math.min(chosenTip, tips.length - 1);
   const unit = Math.min((W - SIDE - EDGE) / (plane.x[1] - plane.x[0]), TALLEST / (plane.y[1] - plane.y[0]));
@@ -81,11 +82,15 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
     return snapTo(plane, [((e.clientX - box.left) * scale - left) / unit + plane.x[0], plane.y[1] - ((e.clientY - box.top) * scale - top) / unit]);
   };
   const follow = (e: React.PointerEvent, tip: Tip) => {
-    if (isDragging.current) tip.onMove(pointAt(e));
+    if (!isHeldBy(hold.current, e.pointerId)) return;
+    const to = pointAt(e);
+    hold.current = carry(hold.current, tip.at, to);
+    tip.onMove(to);
   };
-  const letGo = (tip: Tip) => {
-    if (isDragging.current) tip.onDrop?.();
-    isDragging.current = false;
+  const letGo = (e: React.PointerEvent, tip: Tip) => {
+    if (!isHeldBy(hold.current, e.pointerId)) return;
+    if (hold.current?.hasMoved) tip.onDrop?.();
+    hold.current = null;
   };
   const labelAt = ([across, up]: Point, from: Point, gap = LABEL_GAP): { x: number; y: number; anchor: "start" | "middle" | "end" } => {
     const [x, y] = at([across, up]);
@@ -195,17 +200,19 @@ export function Plane({ plane, help, alt, paint = [], between, tips = [], choose
           onFocus={() => setChosenTip(i)}
           onPointerDown={(e) => {
             if (e.button !== 0) return;
-            isDragging.current = true;
+            hold.current = grab(hold.current, e.pointerId, e.isPrimary);
+            if (!isHeldBy(hold.current, e.pointerId)) return;
             setChosenTip(i);
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
           onPointerMove={(e) => follow(e, tip)}
-          onPointerUp={() => letGo(tip)}
-          onPointerCancel={() => letGo(tip)}
+          onPointerUp={(e) => letGo(e, tip)}
+          onPointerCancel={(e) => letGo(e, tip)}
           onKeyDown={(e) => {
             const to = steppedBy(plane, tip.at, e.key);
             if (!to || e.altKey || e.ctrlKey || e.metaKey) return;
             e.preventDefault();
+            if (samePoint(to, tip.at)) return;
             tip.onMove(to);
             tip.onDrop?.();
           }}

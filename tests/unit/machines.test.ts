@@ -4,6 +4,7 @@ import { loadContent } from "@/lib/content/load";
 import type { Figure } from "@/lib/content/figure";
 import { MachinePartsSchema, machineProblems, type MachineBoard } from "@/lib/content/machine";
 import { SheetPartsSchema, sheetProblems, type Sheet } from "@/lib/content/sheet";
+import { carry, grab, isHeldBy } from "@/lib/hold";
 import { landing, playMachine, startMachine, staysInPicture, wholeMachine, type MachineAct } from "@/lib/machine";
 import { after, areaOf, DOES_NOTHING, saysCorners, saysMachine, send, type Machine } from "@/lib/matrix";
 import type { Point } from "@/lib/plane";
@@ -163,6 +164,8 @@ describe("a machine", () => {
     [{ stars: [{ at: [40, 40] }] }, /star lies outside/],
     [{ start: { shift: [2, 0] } }, /outside the picture/],
     [{ moves: [{ key: "a", t: "a", columns: TURN }, { key: "a", t: "b", columns: WIDE }] }, /share a key/],
+    [{ moves: [{ key: "wide", t: "Wide", columns: WIDE, from: 1 }, { key: "undo", t: "Undo", undo: true }], tasks: [{ t: "a", goal: { ran: ["wide"] }, done: "a" }, { t: "b", goal: { area: 1 }, done: "b" }] }, /comes later/],
+    [{ moves: [{ key: "flat", t: "Flat", columns: [[1, 0], [0, 0]], from: 1 }, { key: "undo", t: "Undo", undo: true }], tasks: [{ t: "a", goal: { isStuck: true }, done: "a" }, { t: "b", goal: { area: 1 }, done: "b" }] }, /comes later/],
   ])("is refused when a learner could not finish it: %j", (extra, why) => {
     expect(machineProblems(machine(extra)).join()).toMatch(why);
   });
@@ -182,5 +185,21 @@ describe("a table", () => {
     [{ tasks: [{ t: "t", goal: { cell: [2, 0], isFlipped: false }, done: "d" }] }, /not there/],
   ])("is refused when it does not add up: %j", (extra, why) => {
     expect(sheetProblems(sheet(extra)).join()).toMatch(why);
+  });
+});
+
+describe("a finger on a dot", () => {
+  const [one, two] = [11, 12];
+  it("counts as a drag only once the dot has moved", () => {
+    const held = grab(null, one, true);
+    expect(carry(held, [1, 0], [1, 0])?.hasMoved).toBe(false);
+    expect(carry(carry(held, [1, 0], [2, 0]), [2, 0], [2, 0])?.hasMoved).toBe(true);
+    expect(carry(null, [1, 0], [2, 0])).toBeNull();
+  });
+
+  it("keeps the dot when a second finger comes down, and starts afresh when the first one was lost", () => {
+    const held = grab(grab(null, one, true), two, false);
+    expect([isHeldBy(held, one), isHeldBy(held, two), isHeldBy(null, one)]).toEqual([true, false, false]);
+    expect(isHeldBy(grab(held, two, true), two)).toBe(true);
   });
 });
