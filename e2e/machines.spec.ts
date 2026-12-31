@@ -48,9 +48,9 @@ for (const [size, viewport] of Object.entries({ phone: PHONE, computer: COMPUTER
       await page.mouse.down();
       await page.mouse.move(from.x + 3 * oneUp, from.y, { steps: 6 });
       await expect(first).toHaveAccessibleName(/^1st landing spot: 4 across, 0 up/);
-      await expect(page.getByText("Twice as wide.")).toHaveCount(0);
+      await expect(page.getByRole("status").filter({ hasText: "Twice as wide." })).toHaveCount(0);
       await page.mouse.move(from.x + oneUp, from.y, { steps: 4 });
-      await expect(page.getByText("Put the 1st dot on [2, 0].").last()).toBeVisible();
+      await expect(page.getByRole("status").filter({ hasText: "Put the 1st dot on [2, 0]." })).toBeVisible();
       await page.mouse.up();
       await expect(first).toHaveAccessibleName(/^1st landing spot: 2 across, 0 up/);
       await expect(page.getByRole("status").filter({ hasText: "Twice as wide." })).toBeVisible();
