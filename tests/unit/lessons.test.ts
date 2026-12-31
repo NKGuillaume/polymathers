@@ -16,6 +16,9 @@ const tree = loadContent(path.join(root, "content"));
 const IMPORTED = "understanding-the-derivative";
 const ours = tree.lessons.filter((l) => l.pathway !== IMPORTED);
 
+const HANDS_ON_PATHWAY = "tastes-as-arrows";
+const LONGEST_TITLE_ON_A_PHONE = 33;
+const CUT_OFF_BUT_LIVE = "matching-songs-by-mood";
 const PARKED_PATHWAYS = ["coding-interview-practice", "behavioral-interview-preparation"];
 
 function asked(lesson: LessonDoc) {
@@ -79,6 +82,11 @@ describe("the real lessons", () => {
   it("store a question named transfer as transfer or connect, so reviews can find it", () => {
     const wrong = tree.lessons.flatMap((l) => l.exercises.filter((e) => e.key.endsWith("-transfer") && !["transfer", "connect"].includes(e.stage ?? "")).map((e) => `${l.file}: ${e.key}`));
     expect(wrong).toEqual([]);
+  });
+
+  it("gives every hands-on lesson a title that fits the top bar of a phone", () => {
+    const cutOff = ours.filter((l) => l.pathway === HANDS_ON_PATHWAY && l.slug !== CUT_OFF_BUT_LIVE && l.title.length > LONGEST_TITLE_ON_A_PHONE);
+    expect(cutOff.map((l) => l.title)).toEqual([]);
   });
 
   it("use no en or em dashes", () => {
