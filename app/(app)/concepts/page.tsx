@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ConceptGraph } from "@/components/graph/ConceptGraph";
 import { needsPractice, readyToLearn, statusOf } from "@/lib/concept-graph";
 import { conceptData } from "@/lib/concepts";
+import { isInPathways, pack, partOf } from "@/lib/graph-part";
 import type { ConceptState } from "@/lib/pks/level";
 import { allRows } from "@/lib/supabase/all";
 import { serverClient } from "@/lib/supabase/server";
@@ -20,7 +21,7 @@ export default async function ConceptsPage({ searchParams }: { searchParams: Pro
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
   const now = new Date();
-  const [{ graph, pathways, info, prereqs }, states, enrolled, profile, asked] = await Promise.all([
+  const [{ graph, pathways, prereqs }, states, enrolled, profile, asked] = await Promise.all([
     conceptData(supabase),
     allRows<ConceptState & { concept_id: string }>("progress lookup", (from, to) => learn.from("concept_state").select("concept_id, mastery, evidence_count, due").eq("user_id", user.id).order("concept_id").range(from, to)),
     learn.from("enrollments").select("pathways!inner(slug)").eq("user_id", user.id).overrideTypes<{ pathways: { slug: string } }[], { merge: false }>(),
@@ -29,21 +30,27 @@ export default async function ConceptsPage({ searchParams }: { searchParams: Pro
   ]);
   if (enrolled.error) throw new Error(`enrolment lookup failed: ${enrolled.error.message}`);
 
-  const known = states.filter((s) => info[s.concept_id]);
+  const concepts = graph.nodes.filter((node) => node.kind === "concept");
+  const conceptIds = new Set(concepts.map((node) => node.id));
+  const known = states.filter((s) => conceptIds.has(s.concept_id));
   const status = Object.fromEntries(known.map((s) => [s.concept_id, statusOf(s, now)]));
   const slugs = new Set(pathways.map((p) => p.slug));
   const view = typeof asked.view === "string" && (asked.view === "mine" || slugs.has(asked.view)) ? asked.view : "all";
+  const at = typeof asked.at === "string" ? asked.at : null;
+  const joined = enrolled.data.map((e) => e.pathways.slug).filter((slug) => slugs.has(slug));
+  const inView = view === "mine" ? joined : [view];
+  const askedConcept = concepts.find((node) => node.slug === at);
+  const isPartEnough = view !== "all" && (!askedConcept || isInPathways(askedConcept, inView));
   return (
     <ConceptGraph
-      graph={graph}
+      sent={isPartEnough ? pack(partOf(graph, inView), false) : pack(graph, true)}
       pathways={pathways}
-      info={info}
-      enrolled={enrolled.data.map((e) => e.pathways.slug).filter((s) => slugs.has(s))}
+      enrolled={joined}
       status={status}
-      ready={[...readyToLearn(Object.keys(info), prereqs, status)]}
+      ready={[...readyToLearn([...conceptIds], prereqs, status)]}
       weak={known.filter((s) => needsPractice(s, now)).map((s) => s.concept_id)}
       review={Object.fromEntries(known.flatMap((s) => (s.due ? [[s.concept_id, dueLabel(profile.data?.timezone, new Date(s.due), now)]] : [])))}
-      start={{ view, at: typeof asked.at === "string" ? asked.at : null }}
+      start={{ view, at }}
     />
   );
 }

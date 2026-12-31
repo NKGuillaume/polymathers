@@ -141,6 +141,15 @@ export function nextItem(i: EngineInput): Next | null {
   return null;
 }
 
+export function questionsLeft(i: EngineInput): number {
+  const answers = [...i.answers];
+  for (let left = 0; ; left++) {
+    const next = nextItem({ ...i, answers });
+    if (!next) return left;
+    answers.push({ itemId: next.item.id, score: 1 });
+  }
+}
+
 export function outcome(i: EngineInput): Outcome {
   const seen = history(i);
   const concepts: Record<string, Status> = {};
