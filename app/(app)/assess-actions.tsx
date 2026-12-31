@@ -72,7 +72,7 @@ async function startCheckpoint(lessonSlug: string, testOut: boolean): Promise<vo
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
   const found = await visibleLesson(supabase, user.id, lessonSlug);
-  if (!found) throw new Error("startCheckpoint: lesson not found");
+  if (!found) redirect(`/lesson/${encodeURIComponent(lessonSlug)}`);
   const learn = supabase.schema("learn");
   const [{ data: enrolled }, { data: rows, error }] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", found.pathway.id).maybeSingle(),
