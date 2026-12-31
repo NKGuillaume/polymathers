@@ -1,0 +1,49 @@
+- slug: search-explosion
+  name: Why trying everything fails
+  definition: Each further step multiplies the number of paths, so most problems are far too large to search completely.
+  prereqs:
+  - problem-space
+- slug: selective-search
+  name: Selective search
+  definition: Using rules of thumb to look at a small, promising part of the space and to ignore the rest.
+  prereqs:
+  - search-explosion
+  - heuristics
+- slug: hill-climbing
+  name: Hill climbing
+  definition: Always taking the step that seems to bring you closer. It is simple, but can stop at a point that
+    is only the best nearby.
+  prereqs:
+  - selective-search
+- slug: means-ends-analysis
+  name: Means-ends analysis
+  definition: Finding the main difference between where you are and the goal, and choosing an operator that reduces
+    this difference.
+  prereqs:
+  - hill-climbing
+- slug: problem-representation
+  name: Changing the representation
+  definition: Describing the same task in another way, which can make a long search short or unnecessary.
+  prereqs:
+  - problem-space
+- slug: ill-defined-problems
+  name: Well and ill defined problems
+  definition: A well-defined problem says where you start, what you may do and how to recognise success. An ill-defined
+    one leaves some of this open.
+  prereqs:
+  - problem-representation
+- slug: theory-scope
+  name: What the theory explains today
+  definition: Selective search in a problem space is still a central idea, but the theory says little about where
+    the space comes from, about insight and about years of learning.
+  prereqs:
+  - expert-chunks
+  - ill-defined-problems
+  - heuristic-search
+- slug: debugging-as-search
+  name: Debugging as problem solving
+  definition: 'Treating a bug as a search through what you know: choose tests that rule out much, note results,
+    and change your view when stuck.'
+  prereqs:
+  - theory-scope
+  - means-ends-analysis

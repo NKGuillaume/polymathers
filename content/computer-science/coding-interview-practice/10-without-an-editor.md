@@ -558,4 +558,4 @@ If you find one, say so: "I forgot the return." That is better than hoping that 
 
 - [Top-down and bottom-up design](https://en.wikipedia.org/wiki/Top-down_and_bottom-up_design), on Wikipedia: starting with the whole and filling in the parts.
 - [Off-by-one error](https://en.wikipedia.org/wiki/Off-by-one_error), on Wikipedia: loops that go one step too far, and a fence that needs one more post.
-- The lesson "Words that help" in [A Philosophy of Software Design](/pathways/philosophy-of-software-design) is about good names. "Memory that lasts" in [Mind and Behaviour](/pathways/mind-and-behaviour) explains why you can hold only a few things in mind at once.
+- The lesson "Words that help" in [A Philosophy of Software Design](/pathways/philosophy-of-software-design) is about good names.

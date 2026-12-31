@@ -466,4 +466,4 @@ This is not the thinking aloud that psychologists record. They ask people to say
 
 - [Coding interview](https://en.wikipedia.org/wiki/Coding_interview), on Wikipedia: where the format comes from, and what critics say.
 - [Think aloud protocol](https://en.wikipedia.org/wiki/Think_aloud_protocol), on Wikipedia: how researchers use talking while working.
-- The lesson "Watching people think" in [Human Problem Solving](/pathways/human-problem-solving), and "What they see, and how to practise" in [System Design Interview](/pathways/system-design-interview).
+- The lesson "What they see, and how to practise" in [System Design Interview](/pathways/system-design-interview).

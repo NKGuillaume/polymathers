@@ -294,7 +294,7 @@
   definition: If changes are rare but must be known soon, the source sends a notice for each change, and nobody
     has to ask again and again.
   prereqs:
-  - spread-out-refreshes
+  - monthly-to-per-second
   - message-queues
   related:
   - idempotent-operations
@@ -305,7 +305,7 @@
     the limit, and after it, it is.
   prereqs:
   - notices-not-polling
-  - running-totals
+  - aggregate-functions
   related:
   - lost-updates
   - deduplication-keys
@@ -314,9 +314,7 @@
   definition: Each page has its own time until the next visit. The wait gets shorter when the page has changed,
     and longer when it has not.
   prereqs:
-  - crawl-frontier
-  related:
-  - spread-out-refreshes
+  - monthly-to-per-second
 - slug: conditional-fetches
   name: Conditional fetches
   definition: The crawler sends along the label of its copy. If nothing has changed, the server answers with a few

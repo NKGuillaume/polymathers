@@ -19,9 +19,33 @@ describe("proxy", () => {
   it("signed-out (app) route redirects to /sign-in, keeping the refreshed cookie and no-store (I1)", async () => {
     m.user = null;
     const res = await proxy(new NextRequest("http://localhost/pathways/x"));
-    expect(res.headers.get("location")).toBe("http://localhost/sign-in");
+    expect(res.headers.get("location")).toBe("http://localhost/sign-in?next=%2Fpathways%2Fx");
     expect(res.headers.get("cache-control")).toContain("no-store");
     expect(res.cookies.get("sb-refreshed")).toBeDefined();
+  });
+  it("signed-out redirect remembers the whole address, query included", async () => {
+    m.user = null;
+    const res = await proxy(new NextRequest("http://localhost/concepts?view=mine&at=recursion"));
+    const signIn = new URL(res.headers.get("location")!);
+    expect(signIn.pathname).toBe("/sign-in");
+    expect(signIn.searchParams.get("next")).toBe("/concepts?view=mine&at=recursion");
+  });
+  it("lets a signed-out server action through, so the action can answer that the learner is signed out", async () => {
+    m.user = null;
+    const answerSent = new NextRequest("http://localhost/lesson/a", { method: "POST", headers: { "next-action": "action-id" } });
+    const res = await proxy(answerSent);
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.headers.get("cache-control")).toContain("no-store");
+  });
+  it("still redirects a signed-out page load that carries the server action header", async () => {
+    m.user = null;
+    const res = await proxy(new NextRequest("http://localhost/today", { headers: { "next-action": "action-id" } }));
+    expect(res.headers.get("location")).toBe("http://localhost/sign-in?next=%2Ftoday");
+  });
+  it("still redirects a signed-out form post that is not a server action", async () => {
+    m.user = null;
+    const res = await proxy(new NextRequest("http://localhost/lesson/a", { method: "POST" }));
+    expect(res.headers.get("location")).toBe("http://localhost/sign-in?next=%2Flesson%2Fa");
   });
   it("signed-in passes through with no-store", async () => {
     m.user = { id: "u" };
