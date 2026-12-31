@@ -1,6 +1,7 @@
 import type { Figure as Fig, Still } from "@/lib/content/figure";
 import { Ask } from "./Ask";
 import { Board } from "./Board";
+import { Clues } from "./Clues";
 import { Explore } from "./Explore";
 import { Head, Label, SVG, W, wide } from "./ink";
 import { Fit } from "./Fit";
@@ -33,6 +34,7 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
   if (f.kind === "board") return <Board board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "machine") return <Machine board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "sheet") return <Sheet sheet={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "clues") return <Clues board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "shadow") return <Shadow board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "fit") return <Fit board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "ask") return <AskFigure f={f} />;
