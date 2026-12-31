@@ -3,15 +3,14 @@ import { redirect } from "next/navigation";
 import { Plate } from "@/components/Plate";
 import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
 import { RowLink } from "@/components/ui/Pending";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Library · Polymathers" };
 
 export default async function LibraryPage() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const { data, error } = await supabase.schema("learn").from("sources").select("id, title, authors, license, url, attribution, pathways!inner(slug, title, subjects(slug), lessons!inner(id))").eq("pathways.lessons.status", "published").limit(1, { referencedTable: "pathways.lessons" }).order("title");
   if (error) throw new Error(`library lookup failed: ${error.message}`);

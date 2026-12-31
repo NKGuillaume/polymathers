@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { PASS } from "@/lib/assess/engine";
+import { currentUser } from "@/lib/auth/current-user";
 import { conceptData } from "@/lib/concepts";
 import { pack, type SentGraph } from "@/lib/graph-part";
 import { serverClient } from "@/lib/supabase/server";
@@ -15,7 +16,7 @@ const SETTINGS = { design: "Designing", review: "Reviewing work", incident: "Han
 
 export async function wholeGraph(): Promise<SentGraph | null> {
   const supabase = await serverClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) return null;
   return pack((await conceptData(supabase)).graph, true);
 }
@@ -24,7 +25,7 @@ export async function conceptDetails(id: string): Promise<ConceptDetails | null>
   const concept = z.uuid().safeParse(id);
   if (!concept.success) return null;
   const supabase = await serverClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) return null;
   const learn = supabase.schema("learn");
   const [about, taught, answers] = await Promise.all([

@@ -16,9 +16,10 @@ const enrol = async (learner: string) => {
 };
 const saved = async (table: "attempts" | "practice_answers", learner: string) =>
   (await learn().from(table).select("exercise_id, answer_id, round, milliseconds").eq("user_id", learner).order("created_at").throwOnError()).data!;
-const loseNextReply = (page: Page, path: string) =>
+const loseNextAnswerReply = (page: Page, path: string) =>
   page.route(path, async (route) => {
-    if (route.request().method() !== "POST") return route.fallback();
+    const isAnswer = route.request().method() === "POST" && route.request().postData()?.includes("answerId");
+    if (!isAnswer) return route.fallback();
     await route.fetch();
     await route.abort("connectionreset");
     await page.unroute(path);
@@ -72,7 +73,7 @@ test("a checkpoint answer whose reply is lost can be sent again: same verdict, s
       await expect(page.getByText(`Question ${answered + 1}`)).toBeVisible();
       if (await page.getByRole("radio").count()) await page.getByRole("radio", { name: /1 \+ 2 \+ 3/ }).check({ force: true });
       else await page.getByRole("textbox").fill((await page.getByRole("textbox").evaluate((e) => e.tagName)) === "TEXTAREA" ? "The sum of the terms" : "12");
-      await loseNextReply(page, "**/recall");
+      await loseNextAnswerReply(page, "**/recall");
       await check(page).click();
       await expect(page.getByText(NOT_SENT)).toBeVisible();
       answered++;
@@ -100,7 +101,7 @@ test("a practice answer sent again after a lost reply is saved once", async ({ p
     await page.goto("/practice");
     const card = page.getByRole("feed").getByRole("article").first();
     await solve(card);
-    await loseNextReply(page, "**/practice");
+    await loseNextAnswerReply(page, "**/practice");
     await card.getByRole("button", { name: "Check", exact: true }).click();
     await expect(card.getByText(NOT_SENT)).toBeVisible();
     await card.getByRole("button", { name: "Check", exact: true }).click();
@@ -134,7 +135,7 @@ test("in a lesson, a lost reply followed by another answer is a second try, and 
     expect(await saved("attempts", rae)).toEqual([]);
     await context.addCookies(signedIn);
 
-    await loseNextReply(page, "**/lesson/sums");
+    await loseNextAnswerReply(page, "**/lesson/sums");
     await check(page).click();
     await expect(page.getByText(NOT_SENT)).toBeVisible();
     await page.getByRole("button", { name: "I don't know yet" }).click();
@@ -163,7 +164,7 @@ for (const missing of ["IntersectionObserver", "randomUUID"])
         await expect(go.or(check(page))).toBeVisible();
       }
       const skip = page.getByRole("button", { name: "I don't know yet" });
-      await loseNextReply(page, "**/lesson/sums");
+      await loseNextAnswerReply(page, "**/lesson/sums");
       await skip.click();
       await expect(page.getByText(NOT_SENT)).toBeVisible();
       await skip.click();
@@ -192,7 +193,7 @@ test("in the practice card, closing and opening a question keeps its time and it
     await toggle.click();
     await expect(skip).toBeVisible();
     await page.waitForTimeout(LOOKED_AT_MS);
-    await loseNextReply(page, "**/recall");
+    await loseNextAnswerReply(page, "**/recall");
     await skip.click();
     await expect(row.getByText(NOT_SENT)).toBeVisible();
     await toggle.click();
@@ -250,7 +251,7 @@ test("an answer whose reply is lost is saved once, even when the learner is sign
       await expect(go.or(check(page))).toBeVisible();
     }
     const skip = page.getByRole("button", { name: "I don't know yet" });
-    await loseNextReply(page, "**/lesson/sums");
+    await loseNextAnswerReply(page, "**/lesson/sums");
     await skip.click();
     await expect(page.getByText(NOT_SENT)).toBeVisible();
     const signedIn = await context.cookies();

@@ -12,6 +12,7 @@ import { resultRows } from "@/lib/assess/result";
 import { resultTitle } from "@/lib/assess/result-title";
 import { lastFinished, openAssessment, prereqMap, turn } from "@/lib/assess/session";
 import { canTestOut } from "@/lib/assess/test-out";
+import { currentUser } from "@/lib/auth/current-user";
 import { visibleLesson } from "@/lib/lesson";
 import { lessonTabTitle } from "@/lib/page-title";
 import { practiceCard } from "@/lib/practice-card";
@@ -24,9 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function RecallPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ "test-out"?: string }> }) {
   const { slug } = await params;
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const found = await visibleLesson(supabase, user.id, slug);
   if (!found) notFound();

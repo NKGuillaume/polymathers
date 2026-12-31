@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Plate } from "@/components/Plate";
 import { RowLink } from "@/components/ui/Pending";
+import { currentUser } from "@/lib/auth/current-user";
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
 import { PathwayList } from "./PathwayList";
@@ -10,9 +11,7 @@ export const metadata: Metadata = { title: "Pathways · Polymathers" };
 
 export default async function PathwaysPage() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
 

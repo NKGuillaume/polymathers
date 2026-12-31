@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Assessment } from "@/lib/assess/session";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn } from "@/lib/time";
 
@@ -12,9 +13,7 @@ type Row = Pick<Assessment, "id" | "lesson_id" | "started_at" | "finished_at" | 
 
 export default async function AssessmentsPage() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
   const [sessions, profile] = await Promise.all([
@@ -22,6 +21,7 @@ export default async function AssessmentsPage() {
     learn.from("profiles").select("timezone").eq("user_id", user.id).maybeSingle(),
   ]);
   if (sessions.error) throw new Error(`assessments lookup failed: ${sessions.error.message}`);
+  if (profile.error) throw new Error(`time zone lookup failed: ${profile.error.message}`);
   const rows = sessions.data as unknown as Row[];
   const day = (at: string) =>
     new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(dayIn(profile.data?.timezone, new Date(at))));

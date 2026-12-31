@@ -6,6 +6,7 @@ import { enroll } from "@/app/(app)/pathways/[slug]/actions";
 import { Plate } from "@/components/Plate";
 import { Pending, RowLink } from "@/components/ui/Pending";
 import { dueConcepts } from "@/lib/assess/session";
+import { currentUser } from "@/lib/auth/current-user";
 import { unfinished } from "@/lib/assess/unfinished";
 import { fading, masteryLevel, type ConceptState, type MasteryLevel } from "@/lib/pks/level";
 import { STARTS, starts } from "@/lib/starts";
@@ -24,9 +25,7 @@ type Lesson = { id: string; slug: string; title: string; position: number; statu
 
 export default async function TodayPage() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
   const now = new Date();

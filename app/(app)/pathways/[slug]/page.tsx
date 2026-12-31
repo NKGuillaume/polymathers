@@ -7,6 +7,7 @@ import { SourceFooter, type Source } from "@/components/lesson/SourceFooter";
 import { Pending } from "@/components/ui/Pending";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
+import { currentUser } from "@/lib/auth/current-user";
 import { nextPathway } from "@/lib/next-pathway";
 import { pathwayTabTitle } from "@/lib/page-title";
 import { partsOf } from "@/lib/parts";
@@ -22,9 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function PathwayPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
 

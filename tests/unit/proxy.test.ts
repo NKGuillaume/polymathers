@@ -2,13 +2,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
-const m = vi.hoisted(() => ({ user: null as any }));
+const m = vi.hoisted(() => ({ user: null as any, error: null as any }));
 vi.mock("@supabase/ssr", () => ({
   createServerClient: (_u: string, _k: string, opts: any) => ({
     auth: {
       getUser: async () => {
         opts.cookies.setAll([{ name: "sb-refreshed", value: "v", options: {} }], { "Cache-Control": "private, no-store" });
-        return { data: { user: m.user } };
+        return { data: { user: m.user }, error: m.error };
       },
     },
   }),
@@ -22,6 +22,12 @@ describe("proxy", () => {
     expect(res.headers.get("location")).toBe("http://localhost/sign-in?next=%2Fpathways%2Fx");
     expect(res.headers.get("cache-control")).toContain("no-store");
     expect(res.cookies.get("sb-refreshed")).toBeDefined();
+  });
+  it("does not send a learner to sign in when the sign-in service can't be reached", async () => {
+    [m.user, m.error] = [null, { message: "fetch failed", status: 0 }];
+    const res = await proxy(new NextRequest("http://localhost/today"));
+    m.error = null;
+    expect(res.headers.get("location")).toBeNull();
   });
   it("signed-out redirect remembers the whole address, query included", async () => {
     m.user = null;
