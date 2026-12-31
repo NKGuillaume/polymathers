@@ -39,6 +39,8 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
     ["where-does-everything-land", "Matrices as transformations"],
+    ["projection", "Least squares"],
+    ["symmetric-matrices", "SVD and PCA"],
   ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],
