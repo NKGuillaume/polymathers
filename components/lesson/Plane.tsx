@@ -5,7 +5,7 @@ import type { Plane as PlaneData, Tone } from "@/lib/content/plane";
 import { HELP } from "@/lib/help";
 import { carry, grab, isHeldBy, type Hold } from "@/lib/hold";
 import { cornersOf, DOES_NOTHING, send, SIZES } from "@/lib/matrix";
-import { samePoint, snapTo, steppedBy, whereIs, type Point } from "@/lib/plane";
+import { acrossPicture, samePoint, snapTo, steppedBy, whereIs, type Point } from "@/lib/plane";
 import { Head, Label, SVG, W, wide } from "./ink";
 
 export type Tip = { at: Point; name: string; onMove: (to: Point) => void; onDrop?: () => void; onStep?: (toward: Point) => void };
@@ -37,6 +37,11 @@ const NAME_ROOM = 18;
 const ROOM_FOR_NUMBER = 24;
 const NUMBER_STEPS = [1, 2, 5, 10, 20, 50];
 const LABEL_GAP = 13;
+const LINE_NAME_IN = 22;
+const LINE_NAME_BESIDE = 7;
+const NEXT_LINE_NAME_IN = 34;
+const HALF_NAME = 8;
+const PAINTED_WIDTH = 2.5;
 const LABEL_GAP_AT_TIP = 21;
 const MOST_PUSH = 1;
 const TOUCH_RADIUS = 23;
@@ -115,6 +120,20 @@ export function Plane({ plane, help, alt, paint = [], between, under, tips = [],
     const isPushedBack = Math.abs(inside - x) > MOST_PUSH;
     return <Label key={key} x={inside} y={isPushedBack ? Math.max(gap, at(point)[1] - gap) : y} s={name} anchor={anchor} bold />;
   };
+  const nameOfLine = ([start, end]: [Point, Point], name: string, place: number) => {
+    const isUpright = start[0] === end[0];
+    const [near, far] = isUpright || place % 2 === 0 ? [end, start] : [start, end];
+    const [[x, y], [farX, farY]] = [at(near), at(far)];
+    const long = Math.hypot(farX - x, farY - y);
+    const [alongX, alongY] = [(farX - x) / long, (farY - y) / long];
+    const isSteep = Math.abs(alongY) > Math.abs(alongX) / 2;
+    const [besideX, besideY] = isSteep ? [Math.abs(alongY), -Math.sign(alongY || 1) * alongX] : [Math.sign(alongX) * alongY, -Math.abs(alongX)];
+    const anchor = isSteep ? "start" : "middle";
+    const gap = isSteep ? LINE_NAME_BESIDE : LABEL_GAP;
+    const along = LINE_NAME_IN + Math.floor(place / 2) * NEXT_LINE_NAME_IN;
+    const beside = Math.min(top + height - HALF_NAME, Math.max(HALF_NAME, y + alongY * along + besideY * gap));
+    return <Label key={`line ${place}`} x={inPicture(x + alongX * along + besideX * gap, name, anchor)} y={beside} s={name} anchor={anchor} bold />;
+  };
 
   return (
     <svg
@@ -153,6 +172,16 @@ export function Plane({ plane, help, alt, paint = [], between, under, tips = [],
         <g clipPath={`url(#${clip})`}>
           {paint.map((point) => <circle key={point.join()} cx={at(point)[0]} cy={at(point)[1]} r={PAINT_RADIUS} fill="var(--accent)" stroke="var(--accent-edge)" strokeWidth="1" />)}
         </g>
+        {plane.lines?.map((line, i) => {
+          const ends = acrossPicture(plane, line);
+          const tone = INK[line.tone ?? "plain"];
+          return ends && (
+            <g key={i}>
+              <path d={path(ends)} stroke={tone.color} strokeWidth={tone.width} strokeDasharray={tone.dash} />
+              {line.tone === "active" && <path d={path(ends)} stroke="var(--accent)" strokeWidth={PAINTED_WIDTH} />}
+            </g>
+          );
+        })}
         {under && <g clipPath={`url(#${clip})`}>{under({ at, unit })}</g>}
         {plane.trails.map((trail, i) => <path key={i} d={path(trail)} stroke="var(--field)" strokeWidth="1.5" strokeDasharray="3 5" fill="none" />)}
         {help >= HELP.lines && plane.arrows.map((arrow, i) => !arrow.from && arrow.tone !== "quiet" && <path key={i} d={path([[0, 0], [arrow.at[0], 0], arrow.at])} stroke="var(--text-2)" strokeWidth="1.5" strokeDasharray="2 4" fill="none" />)}
@@ -175,6 +204,10 @@ export function Plane({ plane, help, alt, paint = [], between, under, tips = [],
             );
           })}
         </g>
+        {plane.lines?.map((line, i) => {
+          const ends = acrossPicture(plane, line);
+          return line.t && ends && nameOfLine(ends, line.t, i);
+        })}
         {plane.stars.map((star, i) => star.t && nameOf(star.at, [star.at[0] - 1, star.at[1]], star.t, i))}
         {plane.arrows.map((arrow, i) => arrow.t && !choose?.names.includes(arrow.t) && isFirstHere(i) && nameOf(arrow.at, arrow.from ?? [0, 0], sharing(arrow.at), i))}
       </g>
