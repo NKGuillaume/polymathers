@@ -54,7 +54,7 @@ def prove(e,p):
     tried=0
     for w in ways:
         tried+=1
-        if w==right or f=='order' and w[0][:1]==' ': continue
+        if w==right or f=='order' and w[0][:1]==' ' and not follows(w): continue
         if f=='order' and follows(w):
             if not passes(source(w),name,tests+drawn): say(f'an order that before allows is wrong: {w}')
             continue

@@ -35,10 +35,12 @@ describe("an order task with more than one right order", () => {
     expect(right).toHaveLength(RIGHT_ORDERS);
   });
 
-  it("keeps the pieces that were right where the learner put them", () => {
-    const { key, at, text } = deal(race);
-    const shown = rightAnswerTo(JSON.stringify(["Ben reads 5", "Ana saves 6", "Ana reads 5", "Ben saves 6"].map(at)), key)!;
-    expect((JSON.parse(shown) as string[]).map(text)).toEqual(["Ben reads 5", "Ana reads 5", "Ana saves 6", "Ben saves 6"]);
+  it.each([
+    [["Ben reads 5", "Ana saves 6", "Ana reads 5", "Ben saves 6"], before, ["Ben reads 5", "Ana reads 5", "Ana saves 6", "Ben saves 6"]],
+    [[items[1], items[2], items[3], items[0]], [[items[0], items[1]]] as Rule[], [items[0], items[2], items[3], items[1]]],
+  ])("leaves as many pieces as possible where the learner put them", (sent, rules, closest) => {
+    const { key, at, text } = deal({ ...race, before: rules });
+    expect((JSON.parse(rightAnswerTo(JSON.stringify(sent.map(at)), key)!) as string[]).map(text)).toEqual(closest);
   });
 
   it("scores a repeated piece, junk and a skip below a pass, and still has a right order to show", () => {

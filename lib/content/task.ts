@@ -44,17 +44,18 @@ export function mustFollow(later: string, first: string, rules: Rule[]): boolean
   return first !== later && earlier.has(first);
 }
 
+function rightOrders(pieces: Solution, rules: Rule[]): Solution[] {
+  if (!pieces.length) return [[]];
+  const canComeFirst = pieces.filter((piece) => !rules.some(([first, later]) => later === piece && pieces.includes(first)));
+  return canComeFirst.flatMap((piece) => rightOrders(pieces.filter((other) => other !== piece), rules).map((rest) => [piece, ...rest]));
+}
+
+const inPlace = (order: Solution, answer: Solution) => order.filter((piece, i) => piece === answer[i]).length;
+
 export function closestRightOrder(answer: Solution, solution: Solution, rules?: Rule[]): Solution {
   if (!rules) return solution;
-  const missing = solution.filter((piece) => !answer.includes(piece));
-  const isStray = (piece: string | number, i: number) => !solution.includes(piece) || answer.indexOf(piece) !== i;
-  const waiting = answer.map((piece, i) => (isStray(piece, i) ? missing.shift()! : piece));
-  const order: Solution = [];
-  while (waiting.length) {
-    const next = waiting.findIndex((piece) => !rules.some(([first, later]) => later === piece && waiting.includes(first)));
-    order.push(...waiting.splice(next, 1));
-  }
-  return order;
+  const asTheLearnerHadThem = [...new Set(answer), ...solution].filter((piece, i, all) => solution.includes(piece) && all.indexOf(piece) === i);
+  return rightOrders(asTheLearnerHadThem, rules).reduce((best, order) => (inPlace(order, answer) > inPlace(best, answer) ? order : best));
 }
 
 type Dealt = { data: TaskData; solution: Solution };
