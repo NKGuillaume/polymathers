@@ -2,3 +2,7 @@
   name: Arrow
   definition: A list of two numbers, drawn from the middle of a grid.
   prereqs: [sequence]
+- slug: grid-machine
+  name: Grid machine
+  definition: Two landing spots that say where every point goes.
+  prereqs: [arrow]

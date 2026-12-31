@@ -65,7 +65,7 @@ A learner who misses a task gets a different question on the same idea until one
 
 `content/figures/<pathway>.yaml` maps a concept slug to a figure, or to a list: two at most, or up to twelve when the lesson places each one itself. Figures are data: the kinds and their fields are in `lib/content/figure.ts`, and `components/lesson/Figure.tsx` draws them in both themes. Each is shown on its own screen after the text of the idea, and on the reading page.
 
-Two kinds ask the learner to act. A `board` is a grid whose arrow is dragged, or whose arrows are stretched by dials, with one to three goals. An `ask` is a question that is never graded: with `guess` it is asked before the idea, and a later one can reply to it with `after`.
+Four kinds ask the learner to act. A `board` is a grid whose arrow is dragged, or whose arrows are stretched by dials, with one to three goals. A `machine` is a grid that a matrix bends: the learner drags where [1, 0] and [0, 1] land, or presses moves and undo. A `sheet` is a table whose cells are tapped and which can be flipped. An `ask` is a question that is never graded: with `guess` it is asked before the idea, and a later one can reply to it with `after`.
 
 To decide the order of the screens, mark the section `<!-- short -->` and put `<!-- figure: 2 -->` (the second figure of the section's idea) and `<!-- task: key -->` where each one goes. Text before a figure stands beside it, and `### Title` gives a screen its own title. A `<!-- short -->` section is left out of the reading page, so write the full text in a section of its own.
 

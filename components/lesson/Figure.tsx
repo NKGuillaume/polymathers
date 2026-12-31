@@ -3,7 +3,9 @@ import { Ask } from "./Ask";
 import { Board } from "./Board";
 import { Explore } from "./Explore";
 import { Head, Label, SVG, W, wide } from "./ink";
+import { Machine } from "./Machine";
 import { Inline } from "./Prose";
+import { Sheet } from "./Sheet";
 
 type Of<K extends Fig["kind"]> = Extract<Fig, { kind: K }>;
 type P = readonly [number, number];
@@ -27,6 +29,8 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
   );
   const frame = `w-full ${captionBeside ? "max-w-[480px] md:grid md:max-w-none md:grid-cols-2 md:items-center md:gap-8 lg:grid-cols-[minmax(0,528px)_minmax(0,1fr)] lg:gap-12" : "max-w-[528px]"}`;
   if (f.kind === "board") return <Board board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "machine") return <Machine board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "sheet") return <Sheet sheet={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "ask") return <AskFigure f={f} />;
   if (f.kind !== "explore")
     return (
