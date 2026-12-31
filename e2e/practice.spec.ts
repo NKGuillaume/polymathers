@@ -83,7 +83,8 @@ test("endless practice: answer, move on, swipe past, never run out, and change n
       const b = (await gaps.getByRole("button", { name }).boundingBox())!;
       return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
     };
-    await touch(page, await centre(/^order$/), await centre(/^Gap 2/));
+    const grip = (await gaps.getByRole("button", { name: /^order$/ }).locator("[data-grip]").boundingBox())!;
+    await touch(page, { x: grip.x + grip.width / 2, y: grip.y + grip.height / 2 }, await centre(/^Gap 2/));
     await expect(gaps.getByRole("button", { name: "Gap 2: order" })).toBeVisible();
     expect(await feed.evaluate((e) => e.scrollTop)).toBe(before);
 
