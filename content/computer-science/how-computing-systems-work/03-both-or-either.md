@@ -145,9 +145,9 @@ exercises:
     note: The student fits the brackets. But the second part must be true too, and Saturday is no weekday.
   - text: A nurse of 40, on a Monday
     note: The day fits, but neither of the two parts in the brackets is true.
-  - text: A student of 25, on a Tuesday
+  - text: A student of 25, on a Thursday
     correct: true
-  reference_answer: A student makes the brackets true, whatever the age. Tuesday is a weekday, so both sides of "and"
+  reference_answer: A student makes the brackets true, whatever the age. Thursday is a weekday, so both sides of "and"
     are true.
   difficulty: 1
   case_of: logical-connectives-do-1

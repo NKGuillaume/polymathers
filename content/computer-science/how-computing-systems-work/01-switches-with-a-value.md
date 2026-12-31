@@ -248,15 +248,15 @@ exercises:
   dimension: comprehension
   format: choice
   prompt: A box holds four weights of 8, 4, 2 and 1 grams. A note says which of them lie on the scale, in this order,
-    with 1 for "on the scale" and 0 for "in the box". Today it says 1101. How many grams lie on the scale?
+    with 1 for "on the scale" and 0 for "in the box". Today it says 1110. How many grams lie on the scale?
   options:
   - text: '3'
     note: Three weights are on the scale, but each of them adds its own grams.
-  - text: '13'
+  - text: '14'
     correct: true
-  - text: '1101'
+  - text: '1110'
     note: Each sign only says whether its weight is there. Add up the weights that are.
-  reference_answer: 8 + 4 + 1 = 13. The weight of 2 grams is in the box and adds nothing.
+  reference_answer: 8 + 4 + 2 = 14. The weight of 1 gram is in the box and adds nothing.
   difficulty: 1
   case_of: binary-place-value-do-1
 - key: write-twenty-six
