@@ -3,10 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 export const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 export const HUMAN_FAILED = "Human check failed. Try again.";
 export const RATE_LIMITED = "Too many attempts. Try again in a few minutes.";
+export const UNAVAILABLE = "We can't reach our servers right now. Try again in a few minutes.";
 export const MIN_FAIL_MS = 400;
 export const SIGN_UP_FRESH_MS = 5000;
 
 export const isRateLimited = (e: { status?: number; code?: string }) => e.status === 429 || /^over_.*rate_limit$/.test(e.code ?? "");
+
+const FIRST_SERVER_ERROR = 500;
+const REQUEST_TIMEOUT = 408;
+export const isOutage = (e: { status?: number }) => !e.status || e.status === REQUEST_TIMEOUT || e.status >= FIRST_SERVER_ERROR;
 
 export async function readBody(req: Request): Promise<Record<string, unknown>> {
   try {

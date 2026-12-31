@@ -10,6 +10,7 @@ import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
 import { checkedRecord, UUID, type AnswerRecord } from "@/lib/assess/answer-record";
 import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
+import { currentUser } from "@/lib/auth/current-user";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { canTestOut } from "@/lib/assess/test-out";
@@ -40,9 +41,7 @@ const SLUG_MAX_LENGTH = 200;
 
 async function session() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   return { supabase, user };
 }
 
@@ -51,8 +50,9 @@ const grader = (userId: string) => ({ db: adminClient(), ai: aiProvider(), now: 
 function gradeWaiting(userId: string) {
   after(async () => {
     try {
-      const { data } = await adminClient().schema("learn").from("attempts").select("id").eq("user_id", userId).eq("status", "pending").order("created_at").limit(3);
-      for (const t of data ?? []) await gradeAttempt(t.id, grader(userId));
+      const { data, error } = await adminClient().schema("learn").from("attempts").select("id").eq("user_id", userId).eq("status", "pending").order("created_at").limit(3);
+      if (error) throw new Error(`waiting answers lookup failed: ${error.message}`);
+      for (const t of data) await gradeAttempt(t.id, grader(userId));
     } catch (e) {
       console.error("gradeWaiting:", e);
     }
@@ -74,10 +74,11 @@ async function startCheckpoint(lessonSlug: string, testOut: boolean): Promise<vo
   const found = await visibleLesson(supabase, user.id, lessonSlug);
   if (!found) redirect(`/lesson/${encodeURIComponent(lessonSlug)}`);
   const learn = supabase.schema("learn");
-  const [{ data: enrolled }, { data: rows, error }] = await Promise.all([
+  const [{ data: enrolled, error: enrolledError }, { data: rows, error }] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", found.pathway.id).maybeSingle(),
     learn.from("lesson_concepts").select("concept_id").eq("lesson_id", found.lesson.id),
   ]);
+  if (enrolledError) throw new Error(`startCheckpoint: enrolment lookup failed: ${enrolledError.message}`);
   if (!enrolled) redirect(`/pathways/${found.pathway.slug}`);
   if (error || !rows.length) throw new Error(`startCheckpoint: no concepts for ${lessonSlug}: ${error?.message ?? "none"}`);
   if (testOut && !(await canTestOut(supabase, user.id, found.lesson.id))) redirect(`/lesson/${found.lesson.slug}/recall`);
@@ -107,8 +108,8 @@ async function nextOrClose(userId: string, a: Assessment, material?: Material): 
 export async function answerQuestion(assessmentId: string, exerciseSlug: string, raw: string, tries = 0, sent?: AnswerRecord): Promise<AnswerResult> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId) || typeof exerciseSlug !== "string") return { status: "moved" };
   const supabase = await serverClient();
-  const [{ data: { user } }, { data: a, error }] = await Promise.all([
-    supabase.auth.getUser(),
+  const [user, { data: a, error }] = await Promise.all([
+    currentUser(supabase),
     supabase.schema("learn").from("assessments")
       .select(`${COLS}, user_id` as const).eq("id", assessmentId).maybeSingle(),
   ]);
@@ -285,11 +286,12 @@ function unusable(q: Asked, answer: string): "not_a_number" | "empty" | null {
 
 async function feedbackFor(q: Asked, answer: string, graded: SubmitResult | null, last: boolean): Promise<Feedback> {
   const skipped = answer === SKIP;
-  const { data: key } = await adminClient().schema("learn").from("exercises").select("answer_key, reference_answer").eq("id", q.id).single<{ answer_key: AnswerKey | null; reference_answer: string }>();
+  const { data: key, error } = await adminClient().schema("learn").from("exercises").select("answer_key, reference_answer").eq("id", q.id).single<{ answer_key: AnswerKey | null; reference_answer: string }>();
+  if (error) throw new Error(`feedback lookup failed: ${error.message}`);
   const done = graded?.status === "graded" ? graded : null;
   const note = done?.grade.misconceptions.join(" ");
   const comment = q.format === "text" && !skipped ? done?.grade.feedback : null;
-  const k = key?.answer_key;
+  const k = key.answer_key;
   const typed = k?.typed && k.solution && readTyped(answer, k.solution, k.typed);
   return {
     score: done?.score ?? null,
@@ -297,7 +299,7 @@ async function feedbackFor(q: Asked, answer: string, graded: SubmitResult | null
     correct: isTask(q.format) ? (k?.solution ? JSON.stringify(k.solution) : null) : q.format === "choice" ? (k?.correct ?? null) : q.format === "numeric" ? String(k?.value ?? "") : null,
     note: note || comment ? <Prose markdown={[comment, note].filter(Boolean).join("\n\n")} images={false} /> : null,
     ...(typed && { wrong: typed.answer.flatMap((x, i) => (x === k!.solution![i] ? [] : [i])) }),
-    explanation: key ? <Prose markdown={key.reference_answer} /> : null,
+    explanation: <Prose markdown={key.reference_answer} />,
     criteria: done?.grade.criteria ?? [],
     last,
   };
@@ -307,8 +309,9 @@ export async function finishSession(assessmentId: string): Promise<void> {
   if (typeof assessmentId !== "string" || !UUID.test(assessmentId)) throw new Error("finishSession: bad id");
   const { supabase, user } = await session();
   if (!user) redirect("/sign-in");
-  const { data: a } = await supabase.schema("learn").from("assessments").select(`${COLS}, lessons(slug)` as const)
+  const { data: a, error } = await supabase.schema("learn").from("assessments").select(`${COLS}, lessons(slug)` as const)
     .eq("id", assessmentId).eq("user_id", user.id).maybeSingle();
+  if (error) throw new Error(`finishSession: ${error.message}`);
   if (!a) redirect("/today");
   if (!a.finished_at) await nextOrClose(user.id, a as unknown as Assessment);
   const lesson = a.lessons as unknown as { slug: string } | null;

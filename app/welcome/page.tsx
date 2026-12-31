@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthFrame } from "@/components/AuthFrame";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 import { WelcomeForm } from "./form";
 
@@ -8,9 +9,7 @@ export const metadata: Metadata = { title: "Welcome · Polymathers" };
 
 export default async function WelcomePage() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const { data: profile, error } = await supabase
     .schema("learn")

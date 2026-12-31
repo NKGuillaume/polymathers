@@ -8,6 +8,7 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, PRIMARY } from "@/components/ui/styles";
 import { resultRows } from "@/lib/assess/result";
 import { COLS, dueConcepts, openAssessment, turn, type Assessment } from "@/lib/assess/session";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 import { dueLabel } from "@/lib/time";
 
@@ -16,9 +17,7 @@ export const metadata: Metadata = { title: "Review · Polymathers" };
 export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ done?: string | string[] }> }) {
   const { done } = await searchParams;
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
   const now = new Date();
@@ -37,10 +36,12 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   }
 
   const [due, profile] = await Promise.all([dueConcepts(supabase, user.id, now), learn.from("profiles").select("timezone").eq("user_id", user.id).maybeSingle()]);
+  if (profile.error) throw new Error(`time zone lookup failed: ${profile.error.message}`);
   const when = due.nextDue && dueLabel(profile.data?.timezone, new Date(due.nextDue), now);
 
   if (typeof done === "string" && /^[0-9a-f-]{36}$/i.test(done)) {
-    const { data } = await learn.from("assessments").select(COLS).eq("id", done).eq("user_id", user.id).not("finished_at", "is", null).maybeSingle();
+    const { data, error } = await learn.from("assessments").select(COLS).eq("id", done).eq("user_id", user.id).not("finished_at", "is", null).maybeSingle();
+    if (error) throw new Error(`review result lookup failed: ${error.message}`);
     if (data) {
       const rows = await resultRows(supabase, data as Assessment);
       const kept = rows.filter((r) => r.status === "secure").length;

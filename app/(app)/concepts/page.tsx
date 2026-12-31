@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ConceptGraph } from "@/components/graph/ConceptGraph";
+import { currentUser } from "@/lib/auth/current-user";
 import { needsPractice, readyToLearn, statusOf } from "@/lib/concept-graph";
 import { conceptData } from "@/lib/concepts";
 import { isInPathways, pack, partOf } from "@/lib/graph-part";
@@ -15,9 +16,7 @@ type Asked = { view?: string | string[]; at?: string | string[] };
 
 export default async function ConceptsPage({ searchParams }: { searchParams: Promise<Asked> }) {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const learn = supabase.schema("learn");
   const now = new Date();
@@ -29,6 +28,7 @@ export default async function ConceptsPage({ searchParams }: { searchParams: Pro
     searchParams,
   ]);
   if (enrolled.error) throw new Error(`enrolment lookup failed: ${enrolled.error.message}`);
+  if (profile.error) throw new Error(`time zone lookup failed: ${profile.error.message}`);
 
   const concepts = graph.nodes.filter((node) => node.kind === "concept");
   const conceptIds = new Set(concepts.map((node) => node.id));

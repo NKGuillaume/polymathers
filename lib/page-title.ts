@@ -1,4 +1,5 @@
 import "server-only";
+import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 
 const SITE = "Polymathers";
@@ -6,15 +7,23 @@ const SLUG_MAX_LENGTH = 200;
 
 export const tabTitle = (name: string, screen?: string) => `${screen ? `${name}, ${screen}` : name} · ${SITE}`;
 
+async function signedInLearner() {
+  const supabase = await serverClient();
+  const user = await currentUser(supabase).catch(() => null);
+  return user && supabase.schema("learn");
+}
+
 async function publishedLessonTitle(slug: string): Promise<string | null> {
-  const learn = (await serverClient()).schema("learn");
+  const learn = await signedInLearner();
+  if (!learn) return null;
   const { data, error } = await learn.from("lessons").select("title, pathways!inner(id)").eq("slug", slug).eq("status", "published").maybeSingle();
   if (error) console.error("lesson tab title:", error.message);
   return data?.title ?? null;
 }
 
 async function pathwayTitle(slug: string): Promise<string | null> {
-  const learn = (await serverClient()).schema("learn");
+  const learn = await signedInLearner();
+  if (!learn) return null;
   const { data, error } = await learn.from("pathways").select("title").eq("slug", slug).maybeSingle();
   if (error) console.error("pathway tab title:", error.message);
   return data?.title ?? null;

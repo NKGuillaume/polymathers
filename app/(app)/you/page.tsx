@@ -7,6 +7,7 @@ import { SignOutButton } from "@/components/nav/SignOutButton";
 import { RowLink } from "@/components/ui/Pending";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST } from "@/components/ui/styles";
+import { currentUser } from "@/lib/auth/current-user";
 import { rank, type MindStatus } from "@/lib/mind";
 import { adminClient } from "@/lib/supabase/admin";
 import { serverClient } from "@/lib/supabase/server";
@@ -22,9 +23,7 @@ const LINKS = [
 
 export default async function YouPage() {
   const supabase = await serverClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
   if (!user) redirect("/sign-in");
   const { data: profile, error } = await supabase.schema("learn").from("profiles").select("username").eq("user_id", user.id).maybeSingle();
   if (error) throw new Error(`profile lookup failed: ${error.message}`);
