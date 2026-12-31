@@ -15,7 +15,7 @@ import { currentUser } from "@/lib/auth/current-user";
 import { readParts, type SteppedData } from "@/lib/content/step-parts";
 import { taskOfCase } from "@/lib/content/schema";
 import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
-import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
+import { gradeByRule, parseNumber, rightAnswerTo, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { isLendable, type Lendable } from "@/lib/assess/spares";
 import { canTestOut } from "@/lib/assess/test-out";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
@@ -316,7 +316,7 @@ async function feedbackFor(q: Asked, answer: string, graded: SubmitResult | null
   return {
     score: done?.score ?? null,
     skipped,
-    correct: isTask(q.format) ? (k?.solution ? JSON.stringify(k.solution) : null) : q.format === "choice" ? (k?.correct ?? null) : q.format === "numeric" ? String(k?.value ?? "") : null,
+    correct: isTask(q.format) ? k && rightAnswerTo(answer, k) : q.format === "choice" ? (k?.correct ?? null) : q.format === "numeric" ? String(k?.value ?? "") : null,
     note: note || comment ? <Prose markdown={[comment, note].filter(Boolean).join("\n\n")} images={false} /> : null,
     ...(typed && { wrong: typed.answer.flatMap((x, i) => (x === k!.solution![i] ? [] : [i])) }),
     explanation: <Prose markdown={key.reference_answer} />,

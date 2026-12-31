@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Figure } from "./figure";
 import { steppedProblems, steppedShape } from "./stepped";
-import { blanksIn, plainCode, smallNumber } from "./task";
+import { blanksIn, followsRules, mustFollow, plainCode, smallNumber } from "./task";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a lowercase slug");
 const filled = z.string().regex(/\S/, "must not be blank");
@@ -107,9 +107,12 @@ export const ExerciseSchema = z.preprocess(
       .refine((e) => indented(e, ...e.lines, e.fix, ...e.decoys), SPACES)
       .refine((e) => e.replies.every((r) => !r.gap && !r.before && e.decoys.includes(r.piece)), "a reply must name a decoy"),
     z
-      .strictObject({ ...taskBase, format: z.literal("order"), items: words.min(3).max(7), decoys: words.max(3).default([]) })
+      .strictObject({ ...taskBase, format: z.literal("order"), items: words.min(3).max(7), decoys: words.max(3).default([]), before: z.array(z.tuple([filled, filled])).min(1).optional() })
       .refine((e) => differ([...e.items, ...e.decoys]), "items must differ")
       .refine((e) => indented(e, ...e.items, ...e.decoys), SPACES)
+      .refine((e) => !e.before || (e.before.flat().every((piece) => e.items.includes(piece)) && followsRules(e.items, e.before)), "before names two items, and the items as listed keep to it")
+      .refine((e) => !e.before || e.items.some((item, i) => i > 0 && !mustFollow(item, e.items[i - 1], e.before!)), "before leaves only one right order: take it out")
+      .refine((e) => !e.before || e.replies.every((r) => !r.before || mustFollow(r.piece, r.before, e.before!)), "a reply says that a piece must follow another, but before does not")
       .refine((e) => e.decoys.every((d) => e.replies.some((r) => r.piece === d)), "every wrong piece needs a reply saying why")
       .refine((e) => e.replies.every((r) => !r.gap && (r.before ? e.items.indexOf(r.before) >= 0 && e.items.indexOf(r.piece) > e.items.indexOf(r.before) : e.decoys.includes(r.piece))), "a reply names a wrong piece, or a piece placed before one that it must follow"),
     z

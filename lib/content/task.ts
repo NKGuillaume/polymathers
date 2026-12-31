@@ -6,8 +6,9 @@ export type TaskFormat = (typeof TASK_FORMATS)[number];
 export const isTask = (format: string): format is TaskFormat => (TASK_FORMATS as readonly string[]).includes(format);
 
 export type Token = { key: string; text: string };
-export type TaskData = { code: boolean; typed?: true; use?: number; digits?: boolean[]; text?: string; lines?: string[]; bins?: string[]; bank: Token[] };
+export type TaskData = { code: boolean; typed?: true; isLoose?: true; use?: number; digits?: boolean[]; text?: string; lines?: string[]; bins?: string[]; bank: Token[] };
 export type Solution = (string | number)[];
+export type Rule = [first: string, later: string];
 export type Reply = { piece: string; at?: number; before?: string; note: string };
 export type Typed = { accept: string[][]; bank: Record<string, string>; numbers?: (number | null)[] };
 
@@ -35,8 +36,30 @@ export function shuffle(xs: string[], seed: string): string[] {
   return xs.toSorted((a, b) => rank(a) - rank(b));
 }
 
+export const followsRules = (order: Solution, rules: Rule[]) => rules.every(([first, later]) => order.indexOf(first) < order.indexOf(later));
+
+export function mustFollow(later: string, first: string, rules: Rule[]): boolean {
+  const earlier = new Set([later]);
+  for (const piece of earlier) for (const [before, after] of rules) if (after === piece) earlier.add(before);
+  return first !== later && earlier.has(first);
+}
+
+function rightOrders(pieces: Solution, rules: Rule[]): Solution[] {
+  if (!pieces.length) return [[]];
+  const canComeFirst = pieces.filter((piece) => !rules.some(([first, later]) => later === piece && pieces.includes(first)));
+  return canComeFirst.flatMap((piece) => rightOrders(pieces.filter((other) => other !== piece), rules).map((rest) => [piece, ...rest]));
+}
+
+const inPlace = (order: Solution, answer: Solution) => order.filter((piece, i) => piece === answer[i]).length;
+
+export function closestRightOrder(answer: Solution, solution: Solution, rules?: Rule[]): Solution {
+  if (!rules) return solution;
+  const asTheLearnerHadThem = [...new Set(answer), ...solution].filter((piece, i, all) => solution.includes(piece) && all.indexOf(piece) === i);
+  return rightOrders(asTheLearnerHadThem, rules).reduce((best, order) => (inPlace(order, answer) > inPlace(best, answer) ? order : best));
+}
+
 type Dealt = { data: TaskData; solution: Solution };
-export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): Dealt & { replies?: Reply[]; typed?: Typed } {
+export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): Dealt & { replies?: Reply[]; typed?: Typed; before?: Rule[] } {
   const dealt = dealTask(e, seed);
   const key = (text: string) => dealt.data.bank.find((t) => t.text === text)!.key;
   const replies = e.replies.map((r): Reply => ({ piece: key(r.piece), ...(r.gap && { at: r.gap - 1 }), ...(r.before && { before: key(r.before) }), note: r.note }));
@@ -45,7 +68,8 @@ export function toTask(e: Extract<Exercise, { format: TaskFormat }>, seed: strin
     bank: Object.fromEntries(dealt.data.bank.map((t) => [plainCode(t.text), t.key])),
     ...(!e.code && { numbers: blanksIn(e.text).map((w) => smallNumber(plainCode(w))) }),
   };
-  return { ...dealt, ...(replies.length && { replies }), ...(typed && { typed }) };
+  const before = e.format === "order" && e.before && e.before.map(([first, later]): Rule => [key(first), key(later)]);
+  return { ...dealt, ...(replies.length && { replies }), ...(typed && { typed }), ...(before && { before }) };
 }
 
 function dealTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): Dealt {
@@ -66,8 +90,9 @@ function dealTask(e: Extract<Exercise, { format: TaskFormat }>, seed: string): D
   if (e.format === "order") {
     let texts = shuffle([...e.items, ...e.decoys], seed);
     if (texts.filter((t) => e.items.includes(t)).every((t, i) => t === e.items[i])) texts = [...texts.filter((t) => t !== e.items[0]), e.items[0]];
+    if (e.before && followsRules(texts, e.before)) texts = texts.toReversed();
     const bank = texts.map((text, i) => ({ key: `t${i}`, text }));
-    return { data: { code: e.code, ...(e.decoys.length && { use: e.items.length }), bank }, solution: e.items.map((x) => bank.find((t) => t.text === x)!.key) };
+    return { data: { code: e.code, ...(e.before && { isLoose: true as const }), ...(e.decoys.length && { use: e.items.length }), bank }, solution: e.items.map((x) => bank.find((t) => t.text === x)!.key) };
   }
   const bins = Object.keys(e.groups);
   const { bank } = deal(Object.values(e.groups).flat());

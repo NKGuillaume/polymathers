@@ -32,6 +32,10 @@ _Avoid_: Question, problem, quiz item
 A hands-on exercise: fill in the gaps, find and fix the mistake, put in order, or sort. Tasks inside a lesson are practice and count as recall at most.
 _Avoid_: Game, widget, activity
 
+**Loose order**:
+A put-in-order task with more than one right order. It lists which piece must come before which, and every order that keeps to that is right.
+_Avoid_: Partial order, topological sort
+
 **Steps question**:
 An exercise answered in up to four parts, one after the other, such as find the wrong line, fix it, say why. Each part is checked before the next one shows. All parts right counts as right; anything less counts as a miss.
 _Avoid_: Multi-part question, wizard

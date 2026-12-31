@@ -32,8 +32,9 @@ exercises:
     kind: check
     dimension: application
     format: order
-    prompt: Put the steps of adding 1, 2 and 3 in order.
-    items: ["Start with 1", "Add 2 to get 3", "Add 3 to get 6"]
+    prompt: Add 1, 2, 3 and 4 in pairs. Put the steps in order.
+    items: ["Add 1 and 2 to get 3", "Add 3 and 4 to get 7", "Add both to get 10"]
+    before: [["Add 1 and 2 to get 3", "Add both to get 10"], ["Add 3 and 4 to get 7", "Add both to get 10"]]
     reference_answer: The running total grows one term at a time.
     difficulty: 1
   - key: c4

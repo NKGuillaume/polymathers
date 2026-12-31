@@ -50,10 +50,14 @@ def prove(e,p):
         source=lambda w:'\n'.join(w[1] if i==w[0] else l for i,l in enumerate(e['lines']))
         if passes('\n'.join(e['lines']),name,tests): say('the unrepaired code already passes')
     if not passes(source(right),name,tests+drawn): say('the answer is wrong')
+    rules=e.get('before',[]); follows=lambda w:bool(rules) and set(w)==set(right) and all(w.index(a)<w.index(b) for a,b in rules)
     tried=0
     for w in ways:
         tried+=1
-        if w==right or f=='order' and w[0][:1]==' ': continue
+        if w==right or f=='order' and w[0][:1]==' ' and not follows(w): continue
+        if f=='order' and follows(w):
+            if not passes(source(w),name,tests+drawn): say(f'an order that before allows is wrong: {w}')
+            continue
         if accept and all(x in a for x,a in zip(w,accept)): continue
         if passes(source(w),name,tests): say(f'a second answer is also right: {w}')
     forms=0
