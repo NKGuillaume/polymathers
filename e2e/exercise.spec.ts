@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { cleanupLearner, finishLesson, finishRecall, learn, solve, userId } from "./learner";
+import { cleanupLearner, finishLesson, finishRecall, learn, solve, solveHalveIt, userId } from "./learner";
 
 const PASSWORD = process.env.E2E_PASSWORD!;
 
@@ -118,10 +118,10 @@ test("on a phone nothing scrolls sideways, and a failed send keeps the answer", 
   }
 });
 
-const SPARE = "A new question on an idea you missed.";
-const saved = async (id: string) =>
-  (await learn().from("attempts").select("score, helped, exercises!inner(slug)").eq("user_id", id).is("assessment_id", null).order("created_at").throwOnError()).data!
-    .map((a) => ({ slug: (a.exercises as unknown as { slug: string }).slug, score: Number(a.score), helped: a.helped }));
+const SPARE = "Another question on an idea you missed.";
+const saved = async (id: string, table: "attempts" | "practice_answers") =>
+  (await learn().from(table).select("score, exercises!inner(slug)").eq("user_id", id).order("created_at").throwOnError()).data!
+    .map((a) => `${(a.exercises as unknown as { slug: string }).slug}=${Number(a.score)}`);
 const answerRight = async (page: Page) => {
   await solve(page);
   await page.getByRole("button", { name: "Check", exact: true }).click();
@@ -153,14 +153,8 @@ test("a missed task brings a different question on the idea before the lesson en
     await expect(page.getByRole("heading", { name: "Today you learned" })).toHaveCount(0);
     await finishLesson(page);
     await expect(page.getByRole("region", { name: "Today you learned" }).getByRole("listitem")).toHaveCount(2);
-    const answers = await saved(cyd);
-    expect(answers.slice(2, 6)).toEqual([
-      { slug: "sums--c3", score: 0, helped: false },
-      { slug: "sums--c4", score: 1, helped: false },
-      { slug: "sums--q1", score: 0, helped: true },
-      { slug: "sums--n1", score: 0, helped: true },
-    ]);
-    expect(answers.at(-1)!.score).toBe(1);
+    expect(await saved(cyd, "attempts")).toEqual(["sums--c1=1", "sums--c2=1", "sums--c3=0", "sums--c4=1", "sums--c3=1"]);
+    expect(await saved(cyd, "practice_answers")).toEqual(["sums--q1=0", "sums--n1=0"]);
   } finally {
     await cleanupLearner(cyd);
   }
@@ -189,6 +183,43 @@ test("a missed task still comes back after the learner leaves the lesson and ret
     await expect(page.getByText("Once more. You have seen this one before.")).toBeVisible();
     await answerRight(page);
     await expect(page.getByRole("heading", { name: "Today you learned" })).toBeVisible();
+  } finally {
+    await cleanupLearner(cyd);
+  }
+});
+
+async function expireSession(page: Page) {
+  const PART_LENGTH = 3000;
+  const context = page.context();
+  const parts = (await context.cookies()).filter((c) => c.name.includes("auth-token")).toSorted((a, b) => (a.name < b.name ? -1 : 1));
+  const session = JSON.parse(Buffer.from(parts.map((c) => c.value).join("").replace("base64-", ""), "base64url").toString());
+  const expired = `base64-${Buffer.from(JSON.stringify({ ...session, expires_at: 1 })).toString("base64url")}`;
+  await context.clearCookies({ name: /auth-token/ });
+  const name = parts[0].name.replace(/\.\d+$/, "");
+  const { domain, path } = parts[0];
+  await context.addCookies(Array.from({ length: Math.ceil(expired.length / PART_LENGTH) }, (_, i) => ({ name: `${name}.${i}`, value: expired.slice(i * PART_LENGTH, (i + 1) * PART_LENGTH), domain, path })));
+}
+
+test("a lesson keeps its screens when the session renews and the learner's level has changed", async ({ page }) => {
+  const cyd = await userId("cyd");
+  await cleanupLearner(cyd);
+  const worked = (await learn().from("pathways").select("id").eq("slug", "worked-examples").single().throwOnError()).data!;
+  await learn().from("enrollments").insert({ user_id: cyd, pathway_id: worked.id }).throwOnError();
+  try {
+    await signIn(page, "cyd");
+    await page.goto("/lesson/halve-it");
+    await toTask(page);
+    await miss(page);
+    await toTask(page);
+    await expect(page.getByText("Does the step halve what is left?")).toBeVisible();
+    await expireSession(page);
+    await page.getByRole("button", { name: "I don't know yet" }).click();
+    await expect(page.getByText("Only the middle cuts away half at once.")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByText("Does the step halve what is left?")).toBeVisible();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await finishLesson(page, undefined, solveHalveIt);
+    expect((await saved(cyd, "attempts")).filter((a) => a.endsWith("=1")).length).toBe(4);
   } finally {
     await cleanupLearner(cyd);
   }

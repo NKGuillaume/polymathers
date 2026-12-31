@@ -23,7 +23,7 @@ const SAVE_RETRY_DELAY_MS = 1500;
 const MISSES_BEFORE_A_BREAK = 3;
 
 function againIntro(earlier: Stop[], stop: Stop): string {
-  const what = earlier.some((s) => s.question === stop.question) ? "Once more. You have seen this one before." : "A new question on an idea you missed.";
+  const what = earlier.some((s) => s.question === stop.question) ? "Once more. You have seen this one before." : "Another question on an idea you missed.";
   const misses = earlier.filter((s) => s.screen === stop.screen).length;
   return misses < MISSES_BEFORE_A_BREAK ? what : `${what} You can also leave and come back to it later.`;
 }
@@ -35,7 +35,8 @@ export type Idea = { section: string; name: string; definition: React.ReactNode 
 
 type Place = { flow: Flow; shares: number[]; movedBy?: "next" | "back" };
 
-export function Player({ slug, title, backHref, readHref, testOutHref, screens, reached, owed, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; owed: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+export function Player({ slug, title, backHref, readHref, testOutHref, screens: screensAtStart, reached, owed, ideas, map }: { slug: string; title: string; backHref: string; readHref: string; testOutHref?: string; screens: Screen[]; reached?: string; owed: string[]; ideas: Idea[]; map: { needs: Near[]; leads: Near[] } }) {
+  const [screens] = useState(screensAtStart);
   const [{ flow, shares, movedBy }, setPlace] = useState<Place>(() => {
     const flow = begin(screens, reached, owed);
     return { flow, shares: ideaProgress(flow, screens) };

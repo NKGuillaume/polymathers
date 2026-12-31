@@ -176,10 +176,14 @@ export async function answerTask(exerciseSlug: string, raw: string, sent?: Answe
   const bad = unusable(q, answer);
   if (bad) return { status: "rejected", reason: bad };
   const { answerId, milliseconds } = checkedRecord(sent);
+  if (q.kind === "end_check") {
+    const graded = await gradeUnsaved(q, answer);
+    await savePractice(user.id, q.id, graded.score, true, { answerId, milliseconds });
+    return { status: "ok", feedback: await feedbackFor(q, answer, { status: "graded", ...graded }, false) };
+  }
   const { data: attemptId, error: serr } = await adminClient().schema("learn").rpc("save_attempt", { p_user: user.id, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (serr?.message === "already_answered") return { status: "moved" };
   if (serr) throw new Error(`answerTask: save failed: ${serr.message}`);
-  if (q.kind === "end_check") await noteHelp(attemptId as string);
   const graded = await gradeAttempt(attemptId as string, grader(user.id)).catch((e) => {
     console.error("answerTask:", e);
     return null;
@@ -225,8 +229,7 @@ export async function answerPractice(exerciseSlug: string, raw: string, tries = 
     const [late, opened] = await Promise.all([overdue(supabase, user.id), openedToday(supabase, user.id, q.lessons.slug)]);
     const helped = tries > 0 || opened;
     const record = checkedRecord(sent);
-    const { error } = await adminClient().schema("learn").rpc("save_practice_answer", { p_user: user.id, p_exercise: q.id, p_score: graded.score, p_helped: helped, p_answer_id: record.answerId, p_milliseconds: record.milliseconds });
-    if (error) throw new Error(error.message);
+    await savePractice(user.id, q.id, graded.score, helped, record);
     if (q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped, record);
   } catch (e) {
     console.error("answerPractice: answer not saved:", e);
@@ -259,13 +262,16 @@ async function countAsReview(userId: string, q: PracticeQuestion, answer: string
   const learn = adminClient().schema("learn");
   const { data: attemptId, error } = await learn.rpc("save_attempt", { p_user: userId, p_exercise: q.id, p_answer: answer, p_answer_id: answerId, p_milliseconds: milliseconds });
   if (error) throw new Error(`review not saved: ${error.message}`);
-  if (helped) await noteHelp(attemptId as string);
+  if (helped) {
+    const { error: herr } = await learn.from("attempts").update({ helped }).eq("id", attemptId);
+    if (herr) console.error("countAsReview: help not noted:", herr.message);
+  }
   await gradeAttempt(attemptId as string, grader(userId));
 }
 
-async function noteHelp(attemptId: string): Promise<void> {
-  const { error } = await adminClient().schema("learn").from("attempts").update({ helped: true }).eq("id", attemptId);
-  if (error) console.error("help not noted:", error.message);
+async function savePractice(userId: string, exerciseId: string, score: number, helped: boolean, { answerId, milliseconds }: AnswerRecord): Promise<void> {
+  const { error } = await adminClient().schema("learn").rpc("save_practice_answer", { p_user: userId, p_exercise: exerciseId, p_score: score, p_helped: helped, p_answer_id: answerId, p_milliseconds: milliseconds });
+  if (error) throw new Error(`practice answer not saved: ${error.message}`);
 }
 
 type Asked = Pick<Question, "id" | "format" | "options">;

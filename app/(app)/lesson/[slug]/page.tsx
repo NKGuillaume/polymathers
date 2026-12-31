@@ -35,16 +35,17 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (!found) notFound();
   const { lesson, pathway } = found;
 
-  const [enrolRes, progressRes, questionRes, stateRes, conceptRes, attemptRes, offersTestOut] = await Promise.all([
+  const [enrolRes, progressRes, questionRes, stateRes, conceptRes, attemptRes, spareRes, offersTestOut] = await Promise.all([
     learn.from("enrollments").select("pathway_id").eq("user_id", user.id).eq("pathway_id", pathway.id).maybeSingle(),
     learn.from("lesson_progress").select("section_reached, completed_at").eq("user_id", user.id).eq("lesson_id", lesson.id).maybeSingle(),
     learn.from("exercises").select("slug, kind, stage, difficulty, format, prompt, options, unit, concepts!inner(slug)").eq("lesson_id", lesson.id).in("kind", ["check", "end_check"]).order("slug"),
     learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id),
     learn.from("lesson_concepts").select("concepts!inner(id, slug, name, definition, needs:concept_prereqs!concept_id(prereq_id), leads:concept_prereqs!prereq_id(concept_id))").eq("lesson_id", lesson.id),
-    learn.from("attempts").select("score, created_at, assessment_id, exercises!inner(slug, concepts(slug))").eq("user_id", user.id).eq("exercises.lesson_id", lesson.id).order("created_at", { ascending: false }).order("id").limit(NEWEST_ANSWERS),
+    learn.from("attempts").select("score, created_at, exercises!inner(slug, concepts(slug))").eq("user_id", user.id).eq("exercises.lesson_id", lesson.id).eq("exercises.kind", "check").is("assessment_id", null).order("created_at", { ascending: false }).order("id").limit(NEWEST_ANSWERS),
+    learn.from("practice_answers").select("score, created_at, exercises!inner(slug, concepts(slug))").eq("user_id", user.id).eq("exercises.lesson_id", lesson.id).eq("exercises.kind", "end_check").order("created_at", { ascending: false }).order("id").limit(NEWEST_ANSWERS),
     canTestOut(supabase, user.id, lesson.id),
   ]);
-  for (const [what, r] of Object.entries({ enrolment: enrolRes, progress: progressRes, question: questionRes, mastery: stateRes, concept: conceptRes, attempt: attemptRes }))
+  for (const [what, r] of Object.entries({ enrolment: enrolRes, progress: progressRes, question: questionRes, mastery: stateRes, concept: conceptRes, attempt: attemptRes, "spare answer": spareRes }))
     if (r.error) throw new Error(`${what} lookup failed: ${r.error.message}`);
   if (!enrolRes.data) redirect(`/lesson/${slug}/read`);
 
@@ -60,10 +61,10 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const levels = Object.fromEntries(stateRes.data!.map((s) => [(s.concepts as unknown as Concept).slug, explanationLevel(s as unknown as ConceptState)]));
   const questions = questionRes.data!.map((q) => ({ ...q, concept: (q.concepts as unknown as Concept).slug })) as unknown as (LessonQuestion & Question)[];
   const tasks = questions.filter((q) => q.kind === "check");
-  const answers = attemptRes.data!.toReversed().map((a) => {
+  const answers = [...attemptRes.data!, ...spareRes.data!].map((a) => {
     const { slug, concepts } = a.exercises as unknown as { slug: string; concepts: { slug: string } | null };
-    return { slug, concept: concepts?.slug ?? null, score: a.score === null ? null : Number(a.score), at: Date.parse(a.created_at), inLesson: a.assessment_id === null };
-  });
+    return { slug, concept: concepts?.slug ?? null, score: a.score === null ? null : Number(a.score), at: Date.parse(a.created_at) };
+  }).toSorted((a, b) => a.at - b.at);
   const lastSeen = Object.fromEntries(answers.map((a) => [a.slug, a.at]));
   const views = new Map(questions.map((q) => [q.slug, questionView(q, user.id)]));
   const steps = lessonSteps(lesson.sections, levels, tasks);
@@ -95,7 +96,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         testOutHref={offersTestOut ? `/lesson/${lesson.slug}/recall?test-out` : undefined}
         screens={screens}
         reached={progressRes.data?.completed_at ? undefined : reached}
-        owed={progressRes.data?.completed_at ? [] : owedTasks(tasks, answers.filter((a) => a.inLesson))}
+        owed={progressRes.data?.completed_at ? [] : owedTasks(tasks, answers)}
         map={{ needs: near.needs.map(toNear), leads: near.leads.map(toNear) }}
         ideas={concepts.map((c) => ({ section: lesson.sections[place(c)]?.key ?? "", name: c.name, definition: c.definition && <Prose markdown={c.definition} className="mt-1 text-ui text-text-2 [&>:last-child]:mb-0" /> }))}
       />
