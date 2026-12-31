@@ -27,14 +27,16 @@ export type LessonAnswer = { slug: string; concept: string | null; score: number
 
 export function owedTasks(tasks: { slug: string; concept: string }[], answers: LessonAnswer[]): string[] {
   const conceptOf = new Map(tasks.map((t) => [t.slug, t.concept]));
+  const answered = new Set<string>();
   let owed: string[] = [];
   for (const { slug, concept, score } of answers) {
     const right = score === null || score >= PASS;
-    const isTask = conceptOf.has(slug);
-    if (right) {
-      const settled = isTask ? slug : owed.find((o) => conceptOf.get(o) === concept);
-      owed = owed.filter((o) => o !== settled);
-    } else if (isTask && !owed.includes(slug)) owed = [...owed, slug];
+    const oldestOnIdea = owed.find((o) => conceptOf.get(o) === concept);
+    const standsInFor = !conceptOf.has(slug) || (answered.has(slug) && !owed.includes(slug)) ? oldestOnIdea : undefined;
+    const settles = standsInFor ?? slug;
+    if (right) owed = owed.filter((o) => o !== settles);
+    else if (conceptOf.has(settles) && !owed.includes(settles)) owed = [...owed, settles];
+    answered.add(slug);
   }
   return owed;
 }

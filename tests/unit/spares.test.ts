@@ -45,6 +45,10 @@ it.each([
   ["t1=wrong t2=wrong spare=right", ["t2"]],
   ["t3=wrong spare=right", ["t3"]],
   ["t1=waiting", []],
+  ["t1=wrong t2=right", ["t1"]],
+  ["t2=right t1=wrong t2=right", []],
+  ["t2=right t1=wrong t2=wrong", ["t1"]],
+  ["t2=right t2=wrong", ["t2"]],
 ])("after %s the lesson still asks %j", (list, owed) => {
   expect(owedTasks(tasks, answers(list))).toEqual(owed);
 });
