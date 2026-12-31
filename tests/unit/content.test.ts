@@ -40,7 +40,7 @@ describe("executable front matter", () => {
 describe("loadContent", () => {
   it("loads the fixtures", () => {
     const t = loadContent(FIX);
-    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages", "halve-it", "follow-the-arrow", "move-the-grid"]);
+    expect(t.lessons.map((l) => l.slug)).toEqual(["sums", "averages", "halve-it", "follow-the-arrow", "move-the-grid", "shadows-and-lines"]);
     expect(t.lessons[0].sections.map((s) => s.key)).toEqual(["sequence", "adding"]);
     expect(t.lessons[0].sections[0].locator).toBe("Ch 1 §1.1");
     expect(t.lessons[0].exercises.map((e) => e.kind)).toEqual(["check", "check", "check", "check", "end_check", "end_check", "end_check", "end_check"]);
@@ -296,7 +296,7 @@ describe("loadContent", () => {
     const d = path.join(tmp, "math/series-basics");
     fs.renameSync(path.join(d, "01-sums.md"), path.join(d, "10-sums.md"));
     fs.renameSync(path.join(d, "02-averages.md"), path.join(d, "2-averages.md"));
-    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it", "follow-the-arrow", "move-the-grid"]);
+    expect(loadContent(tmp).lessons.map((l) => l.slug)).toEqual(["averages", "sums", "halve-it", "follow-the-arrow", "move-the-grid", "shadows-and-lines"]);
     fs.renameSync(path.join(d, "2-averages.md"), path.join(d, "010-averages.md"));
     expect(problems()).toMatch(/duplicate lesson number 10/);
   });
