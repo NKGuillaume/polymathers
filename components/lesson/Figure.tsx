@@ -6,6 +6,7 @@ import { Explore } from "./Explore";
 import { Head, Label, SVG, W, wide } from "./ink";
 import { Fit } from "./Fit";
 import { Machine } from "./Machine";
+import { Motion } from "./Motion";
 import { Inline } from "./Prose";
 import { Shadow } from "./Shadow";
 import { Sheet } from "./Sheet";
@@ -33,6 +34,7 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
   const frame = `w-full ${captionBeside ? "max-w-[480px] md:grid md:max-w-none md:grid-cols-2 md:items-center md:gap-8 lg:grid-cols-[minmax(0,528px)_minmax(0,1fr)] lg:gap-12" : "max-w-[528px]"}`;
   if (f.kind === "board") return <Board board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "machine") return <Machine board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "motion") return <Motion motion={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "sheet") return <Sheet sheet={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "clues") return <Clues board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "shadow") return <Shadow board={f} caption={f.caption} alt={f.alt} />;

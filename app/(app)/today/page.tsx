@@ -12,6 +12,7 @@ import { fading, masteryLevel, type ConceptState } from "@/lib/pks/level";
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn, dueLabel } from "@/lib/time";
+import { lessonCount } from "@/lib/lesson-count";
 
 export const metadata: Metadata = { title: "Today · Polymathers" };
 
@@ -150,7 +151,7 @@ export default async function TodayPage() {
           {heroPathway && !mine.length && (
             <section className="rounded-[20px] border border-line bg-surface p-5">
               <h2 className="text-title">{heroPathway.title}</h2>
-              <p className="mt-2 text-text-2">{heroPathway.done} of {heroPathway.lessons.length} lessons complete</p>
+              <p className="mt-2 text-text-2">{heroPathway.done} of {lessonCount(heroPathway.lessons.length)} complete</p>
               <div aria-hidden="true" className="my-3 h-2 overflow-hidden rounded-full bg-surface-2">
                 <div className="h-full bg-text" style={{ width: `${100 * heroPathway.done / heroPathway.lessons.length}%` }} />
               </div>
@@ -171,7 +172,7 @@ export default async function TodayPage() {
                         <span className="block text-title">{p.title}</span>
                         <span className="mt-1 block text-small text-text-2">{p.next ? `Next: ${p.next.title}` : "Finished. Reviews keep it fresh."}</span>
                         <span className="block text-small text-text-2 tabular-nums">
-                          {p.done} of {p.lessons.length} lessons
+                          {p.done} of {lessonCount(p.lessons.length)}
                           <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-surface-2">
                             <span className="block h-full rounded-full bg-text" style={{ width: `${100 * p.done / p.lessons.length}%` }} />
                           </span>

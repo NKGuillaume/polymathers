@@ -14,6 +14,7 @@ import { partsOf } from "@/lib/parts";
 import { weakestLevel, type ConceptState } from "@/lib/pks/level";
 import { allRows } from "@/lib/supabase/all";
 import { serverClient } from "@/lib/supabase/server";
+import { lessonCount } from "@/lib/lesson-count";
 import { enroll } from "./actions";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -58,7 +59,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   const next = lessons.find((l) => !done.has(l.id));
   const subject = pathway.subjects as unknown as { slug: string; name: string } | null;
   const suggested = enrolled && !next ? await nextPathway(supabase, user.id, slug) : null;
-  const count = `${done.size} of ${lessons.length} lessons`;
+  const count = `${done.size} of ${lessonCount(lessons.length)}`;
 
   return (
     <div className="grid max-w-[1160px] items-start gap-x-12 px-4 py-6 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_336px]">
@@ -68,7 +69,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
           <h1 className="text-lesson-title text-balance wrap-break-word">{pathway.title}</h1>
           <p className="mt-2 text-text-2">
             {subject && <span>{subject.name}, </span>}
-            <span className="tabular-nums">{enrolled ? count : `${lessons.length} lessons`}</span>
+            <span className="tabular-nums">{enrolled ? count : lessonCount(lessons.length)}</span>
           </p>
           <div className="mt-5 [&_a]:min-h-12 [&_a]:w-full [&_button]:min-h-12 [&_button]:w-full">
             {!enrolled ? (

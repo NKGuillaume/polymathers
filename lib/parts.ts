@@ -36,6 +36,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["your-project-in-one-minute", "Technical stories"],
     ["the-second-question", "In the room, and practice"],
   ],
+  "mechanics-and-energy": [["position-and-velocity", "Describing motion"]],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
     ["where-does-everything-land", "Matrices as transformations"],

@@ -31,7 +31,7 @@ async function main() {
       const { data } = r;
       const drawn = data.kind === "explore" ? data.frames.map((x, start) => [`${slug} at ${x.t}`, { ...data, start }] as const) : [[slug, data] as const];
       for (const [name, figure] of drawn) {
-        const f = renderToStaticMarkup(h(Figure, { figure }));
+        const f = renderToStaticMarkup(h(Figure, { figure }), { identifierPrefix: `sheet${html.length}` });
         html.push(`<div data-slug="${name.replace(/[&"<]/g, " ")}" style="width:326px"><p style="font-size:12px">${name.replace(/[&"<]/g, " ")}</p>${image(f).replaceAll('loading="lazy"', "")}</div>`);
       }
     }

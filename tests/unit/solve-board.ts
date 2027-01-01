@@ -3,8 +3,10 @@ import { cluesMovesNow, dialsNow, playClues, startClues, type CluesAct, type Clu
 import type { Board } from "@/lib/content/board";
 import type { CluesBoard } from "@/lib/content/clues";
 import type { MachineBoard } from "@/lib/content/machine";
+import type { Motion } from "@/lib/content/motion";
 import type { Sheet } from "@/lib/content/sheet";
 import { machineMovesNow, playMachine, startMachine, staysInPicture, type MachineAct, type MachineState } from "@/lib/machine";
+import { playMotion, startMotion, type MotionAct, type MotionState } from "@/lib/motion";
 import { snapTo, type Point } from "@/lib/plane";
 import { NEW_SHEET, playSheet, type SheetAct, type SheetState } from "@/lib/sheet";
 
@@ -66,6 +68,15 @@ export const solveMachine = (board: MachineBoard) =>
     start: (tasksDone) => ({ ...startMachine(board), tasksDone }),
     actsFrom: (state) => [{ do: "again" }, ...(state.ran.length < LONGEST_RUN ? machineActs(board, state) : [])],
     play: (state, act) => playWhole(board, state, act),
+    seenAs: (state) => JSON.stringify(state),
+  });
+
+export const solveMotion = (motion: Motion) =>
+  solve<MotionState, MotionAct>({
+    tasks: motion.tasks.length,
+    start: (tasksDone) => ({ ...startMotion(motion), tasksDone }),
+    actsFrom: ({ points }) => [{ do: "play" }, ...points.flatMap((_, second) => range(motion.y).map((to): MotionAct => ({ do: "set", second, to })))],
+    play: (state, act) => playMotion(motion, state, act),
     seenAs: (state) => JSON.stringify(state),
   });
 

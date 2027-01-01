@@ -1,0 +1,676 @@
+velocity-and-speed:
+- kind: ask
+  alt: 'Two short run logs. Ada ran 8 meters right in 4 seconds. Bo ran 6 meters right and 2 meters left in 4 seconds.'
+  caption: Take a guess. Did they have the same average velocity?
+  guess: same-velocity
+  views:
+  - t: Ada
+    code:
+    - 8 m right
+    - 4 s in all
+  - t: Bo
+    code:
+    - 6 m right, then 2 m left
+    - 4 s in all
+  options:
+  - t: Same
+  - t: Different
+- kind: motion
+  alt: A graph of where the runner is at each second, from 0 to 4. Each point can be dragged up and down.
+  caption: Drag a point up or down. You can also tap the graph, or use the arrow keys.
+  y: [-4, 8]
+  points: [0, 2, 4, 6, 8]
+  tasks:
+  - t: Drag only the last point down to 4 m, then press Play.
+    goal:
+      at: [[3, 6], [4, 4]]
+      isPlayed: true
+    done: The line goes down, and the runner turns back. Same speed, half the average velocity.
+  - t: Send the runner home, so the run ends at 0 m. What does the average velocity say?
+    goal:
+      at: [[4, 0]]
+      averageSlope: 0
+    done: 0 m/s. It only compares the end with the start.
+  - t: Now make the runner stand still for one whole second.
+    goal:
+      slope: 0
+    done: Two points at the same height. The position didn’t change, so the velocity is 0.
+  hints:
+  - Leave the point at 3 s where it is, at 6 m.
+  - Drag the point at 4 s down to the line marked 0.
+  - Put two neighboring points at the same height.
+- kind: ask
+  alt: Two graphs of position against time. Ada’s line climbs straight to 8 meters. Bo’s climbs to 6 meters, then
+    drops to 4.
+  caption: Why do they differ, after the same 8 m?
+  after:
+    guess: same-velocity
+    says:
+      Same: 'You guessed the same. Ada had 2 m/s, Bo only 1 m/s.'
+      Different: 'You guessed different. Right: Ada had 2 m/s, Bo 1 m/s.'
+  views:
+  - t: Ada
+    plane:
+      x: [0, 5]
+      y: [0, 8]
+      names:
+      - seconds
+      - meters
+      arrows:
+      - at: [4, 8]
+  - t: Bo
+    plane:
+      x: [0, 5]
+      y: [0, 8]
+      names:
+      - seconds
+      - meters
+      arrows:
+      - at: [3, 6]
+      - from: [3, 6]
+        at: [4, 4]
+  options:
+  - t: Bo ended up closer to the start
+    right: true
+    note: Yes. 4 m in 4 s is 1 m/s. Ada got 8 m away, which is 2 m/s.
+  - t: Bo ran slower
+    note: Bo did 2 m in every second, just like Ada.
+  - t: Bo ran for longer
+    note: Both ran for 4 s.
+  then: 'Velocity is how far the position changed, divided by the time. Plus means right, minus means left. Speed
+    divides every meter run instead, and has no direction.'
+position-and-displacement:
+- kind: ask
+  alt: The marker first says 8 meters after a run of 5 meters right and 3 meters left. After the fix it says 2 meters.
+  caption: What did the first marker add up?
+  views:
+  - t: Mistake
+    code:
+    - 5 m right, then 3 m left
+    - 'marker: 8 m from the flag'
+    lit: [1]
+  - t: Fix
+    code:
+    - 5 m right, then 3 m left
+    - 'marker: 2 m from the flag'
+    lit: [1]
+  options:
+  - t: Every meter, whichever way it went
+    right: true
+    note: 'Yes. 5 + 3 = 8 is the distance, not the place.'
+  - t: The steps in the wrong order
+    note: Left first and right after also ends at 2 m.
+  - t: The time as well
+    note: There’s no time in it anywhere.
+  then: 'Displacement is the new position minus the old one: here 2 m. Distance counts every meter of the way: here
+    8 m.'
+- kind: ask
+  alt: The same level drawn twice. Counted from the left edge, the runner is at 8 and the door at 12. Counted from
+    the flag, they are at 3 and 7.
+  caption: The flag stands 5 m from the left edge. What stayed the same?
+  views:
+  - t: From the edge
+    plane:
+      x: [0, 14]
+      y: [-2, 2]
+      stars:
+      - at: [8, 0]
+        t: runner
+      - at: [12, 0]
+        t: door
+  - t: From the flag
+    plane:
+      x: [-5, 9]
+      y: [-2, 2]
+      stars:
+      - at: [3, 0]
+        t: runner
+      - at: [7, 0]
+        t: door
+  options:
+  - t: The way from runner to door
+    right: true
+    note: 'Yes. 12 − 8 = 4, and 7 − 3 = 4.'
+  - t: The runner’s position
+    note: It went from 8 to 3, and the runner never moved.
+  - t: The door’s position
+    note: It went from 12 to 7, and doors don’t walk.
+  then: A position means nothing until you say where zero is. A displacement doesn’t care, because both ends shift
+    together.
+acceleration:
+- kind: ask
+  alt: 'Two short logs. Car A drives 30 meters per second all the time. Car B goes from 0 to 6 meters per second in 3
+    seconds.'
+  caption: Take a guess. Which car has the bigger acceleration?
+  guess: bigger-acceleration
+  views:
+  - t: Car A
+    code:
+    - 30 m/s, all the time
+  - t: Car B
+    code:
+    - 0 m/s at the start
+    - 6 m/s after 3 s
+  options:
+  - t: Car A
+  - t: Car B
+- kind: motion
+  of: velocity
+  alt: A graph of the runner’s velocity at each second, from 0 to 4. Each point can be dragged up and down.
+  caption: Drag a point up or down. You can also tap the graph, or use the arrow keys.
+  y: [-4, 8]
+  points: [0, 2, 4, 6, 8]
+  tasks:
+  - t: Keep the runner at a steady 4 m/s from 2 s on. Then press Play.
+    goal:
+      at: [[2, 4], [3, 4], [4, 4]]
+      isPlayed: true
+    done: The line is flat, and the runner still runs. Velocity 4, acceleration 0.
+  - t: Now bring the runner to a stop in the last second.
+    goal:
+      at: [[3, 4], [4, 0]]
+    done: 4 m/s lost in one second. The acceleration is −4 m/s², and the runner still goes right.
+  - t: Drag the last point below zero and press Play. Watch what happens at the end.
+    goal:
+      at: [[3, 4], [4, -4]]
+      isPlayed: true
+    done: Where the line crosses zero, the runner turns around.
+  hints:
+  - Drag the points at 3 s and 4 s down to 4.
+  - Leave the point at 3 s at 4, and drag the last one to 0.
+  - Drag the last point all the way down, to −4.
+- kind: ask
+  alt: Two graphs of velocity against time. Car A’s line is high and flat. Car B’s line starts at zero and climbs.
+  caption: Why does car B have the bigger acceleration?
+  after:
+    guess: bigger-acceleration
+    says:
+      Car A: 'You guessed car A. It’s faster, but its acceleration is 0.'
+      Car B: 'You guessed car B. Right: 2 m/s², and car A has 0.'
+  views:
+  - t: Car A
+    plane:
+      x: [0, 4]
+      y: [0, 32]
+      names:
+      - seconds
+      - m/s
+      arrows:
+      - from: [0, 30]
+        at: [3, 30]
+  - t: Car B
+    plane:
+      x: [0, 4]
+      y: [0, 8]
+      names:
+      - seconds
+      - m/s
+      arrows:
+      - at: [3, 6]
+  options:
+  - t: Its velocity is the one that changes
+    right: true
+    note: 'Yes. 6 m/s gained in 3 s is 2 m/s each second.'
+  - t: It gets further in 3 s
+    note: Car A gets 90 m, and car B far less.
+  - t: It starts at zero
+    note: A parked car starts at zero too, and nothing happens.
+  then: 'Acceleration is how much the velocity changes, divided by the time. Its unit is m/s for each second, written
+    m/s².'
+speeding-up-or-slowing-down:
+- kind: ask
+  alt: The game first says that the ghost is braking because its acceleration is negative. After the fix it says that
+    the ghost speeds up.
+  caption: What did the first message forget to look at?
+  views:
+  - t: Mistake
+    code:
+    - v = −2 m/s, a = −3 m/s²
+    - a is below 0, so it brakes
+    lit: [1]
+  - t: Fix
+    code:
+    - v = −2 m/s, a = −3 m/s²
+    - both point left, so it speeds up
+    lit: [1]
+  options:
+  - t: Which way the ghost flies
+    right: true
+    note: 'Yes. A second later it’s at −5 m/s: still left, and faster.'
+  - t: How long it has been flying
+    note: Right now is all you need.
+  - t: Where the ghost is
+    note: Speeding up looks the same everywhere on the map.
+  then: 'The same sign: speeding up. Different signs: slowing down. Minus alone only says “to the left”.'
+- kind: ask
+  alt: Two graphs of velocity against time. The first climbs steadily to 6. The second jumps to 6 in the first second
+    and then stays flat.
+  caption: Both average 2 m/s². What does that number hide?
+  views:
+  - t: Kart 1
+    plane:
+      x: [0, 4]
+      y: [0, 8]
+      names:
+      - seconds
+      - m/s
+      arrows:
+      - at: [3, 6]
+  - t: Kart 2
+    plane:
+      x: [0, 4]
+      y: [0, 8]
+      names:
+      - seconds
+      - m/s
+      arrows:
+      - at: [1, 6]
+      - from: [1, 6]
+        at: [3, 6]
+  options:
+  - t: How hard the push is at each moment
+    right: true
+    note: Yes. Kart 2 gets 6 m/s² for one second, then nothing.
+  - t: How fast each kart ends up
+    note: Both end at 6 m/s, and the average fits that.
+  - t: Which way they go
+    note: The plus sign already says it.
+  then: An average only compares the last velocity with the first. For one moment, take a very short piece of time.
+motion-graphs:
+- kind: ask
+  alt: A graph of position against time with two straight lines. Ada’s starts at 0 meters and is steep. Bo’s starts at 2
+    meters and is less steep. They cross at 2 seconds and 4 meters.
+  caption: Take a guess. Who is faster at 2 s, where the lines cross?
+  guess: at-the-crossing
+  views:
+  - t: Ada and Bo
+    plane:
+      x: [0, 5]
+      y: [0, 9]
+      names:
+      - seconds
+      - meters
+      arrows:
+      - at: [4, 8]
+        t: Ada
+      - from: [0, 2]
+        at: [4, 6]
+        t: Bo
+  options:
+  - t: Ada
+  - t: Bo
+  - t: Equally fast
+- kind: motion
+  alt: A graph of where the runner is at each second, from 0 to 4. Each point can be dragged up and down.
+  caption: Drag a point up or down. You can also tap the graph, or use the arrow keys.
+  y: [-4, 8]
+  points: [0, 3, 6, 3, 3]
+  tasks:
+  - t: 'Draw it: two seconds to the right, one second of rest at 6 m, then 4 m back in the last second. Press Play.'
+    goal:
+      at: [[2, 6], [3, 6], [4, 2]]
+      isPlayed: true
+    done: Up, flat, down. The last second is the steepest, so it’s the fastest.
+  - t: Make one second where the runner goes left at 6 m/s.
+    goal:
+      slope: -6
+    done: 6 m lower, one second later. Steeply down means quickly to the left.
+  hints:
+  - Put the point at 3 s on 6, and the last one on 2.
+  - Find two neighboring points, and put the second one 6 lower than the first.
+- kind: ask
+  alt: The same two lines. Ada’s climbs 2 meters each second, Bo’s climbs 1 meter each second.
+  caption: What shows you who is faster?
+  after:
+    guess: at-the-crossing
+    says:
+      Ada: 'You guessed Ada. Right: 2 m in every second, and Bo 1 m.'
+      Bo: 'You guessed Bo. Bo started ahead, but does 1 m each second, and Ada 2 m.'
+      Equally fast: 'You guessed equally fast. They’re at the same place, but Ada does 2 m each second and Bo 1 m.'
+  views:
+  - t: Ada and Bo
+    plane:
+      x: [0, 5]
+      y: [0, 9]
+      names:
+      - seconds
+      - meters
+      arrows:
+      - at: [4, 8]
+        t: Ada
+      - from: [0, 2]
+        at: [4, 6]
+        t: Bo
+  options:
+  - t: How steep the line is
+    right: true
+    note: Yes. Steeper means more meters in each second.
+  - t: How high the line is
+    note: Height only says where somebody is.
+  - t: Who started ahead
+    note: Bo did, and is slower all the same.
+  then: 'On a graph of position, height is the place and steepness is the velocity. On a graph of velocity, height is the
+    velocity and steepness is the acceleration.'
+area-under-velocity:
+- kind: motion
+  of: velocity
+  alt: A graph of the runner’s velocity at each second, from 0 to 4. Each point can be dragged up and down.
+  caption: Drag a point up or down. You can also tap the graph, or use the arrow keys.
+  y: [-4, 6]
+  points: [2, 2, 2, 2, 2]
+  tasks:
+  - t: Before you press Play, guess where the runner ends. Then press it.
+    goal:
+      isPlayed: true
+    done: At 8 m. Count the squares between the line and zero, and you get 8 as well.
+  - t: Make the runner end at 12 m.
+    goal:
+      moved: 12
+    done: 12 squares under the line, 12 m.
+  - t: Now end back at 0 m, without a flat line at zero. Press Play.
+    goal:
+      moved: 0
+      isPlayed: true
+    done: As much area below zero as above it. Below zero, the runner moves back.
+  hints:
+  - 2 m in each second, for 4 seconds.
+  - Raise a point in the middle. One step up adds one square.
+  - Drag the points on the right far below zero.
+- kind: ask
+  alt: A graph of velocity with a flat line at 2 meters per second from 0 to 4 seconds.
+  caption: Why does the area come out in meters?
+  views:
+  - t: Steady 2 m/s
+    plane:
+      x: [0, 5]
+      y: [0, 4]
+      names:
+      - seconds
+      - m/s
+      arrows:
+      - from: [0, 2]
+        at: [4, 2]
+  options:
+  - t: Seconds times meters per second leaves meters
+    right: true
+    note: 'Yes. 4 s × 2 m/s = 8 m: the seconds cancel.'
+  - t: The graph is drawn in meters
+    note: The axes say seconds and m/s. There are no meters on them.
+  - t: Every area is in meters
+    note: An area takes its unit from its two sides.
+  then: The area between a velocity line and zero is how much the position changed. Below zero it counts as negative.
+- kind: ask
+  alt: The game first says that the cart rolls back because the line goes down. After the fix it says that the cart
+    still goes right, but slower.
+  caption: What did the first message take the line for?
+  views:
+  - t: Mistake
+    code:
+    - 'velocity: 6, 4, 2 m/s'
+    - the line goes down, so it rolls back
+    lit: [1]
+  - t: Fix
+    code:
+    - 'velocity: 6, 4, 2 m/s'
+    - still above 0, so it goes right, slower
+    lit: [1]
+  options:
+  - t: A graph of position
+    right: true
+    note: Yes. There, going down does mean going back.
+  - t: A graph of acceleration
+    note: A falling acceleration wouldn’t mean rolling back either.
+  - t: A graph without units
+    note: The units are there. They were not read.
+  then: Read the name of the axis before you read the line. And remember that the area says how far something moved, not
+    where it started.
+rebuilding-a-move:
+- kind: ask
+  alt: 'Two keys: one moves the character right at 5 meters per second, the other moves it up at 5 meters per second.'
+  caption: Take a guess. How fast does the character move along the diagonal?
+  guess: both-keys
+  views:
+  - t: Both keys
+    code:
+    - 5 m/s to the right
+    - 5 m/s up
+  options:
+  - t: 5 m/s
+  - t: About 7 m/s
+  - t: 10 m/s
+- kind: board
+  alt: A grid with one arrow from the middle. Its tip can be dragged, and its two numbers show below the picture.
+  caption: Drag the pink tip. You can also tap a spot, or use the arrow keys.
+  x: [-6, 6]
+  y: [-2, 6]
+  names:
+  - sideways
+  - up
+  arrows:
+  - at: [5, 0]
+    t: move
+  drag: 0
+  shows:
+  - list
+  tasks:
+  - t: Turn the arrow so that it goes 3 sideways and 4 up.
+    goal:
+      at: [3, 4]
+    done: Still 5 long! 3 and 4 make 5, not 7.
+  - t: Same length, but flatter, and to the left. Put it at 4 to the left and 3 up.
+    goal:
+      at: [-4, 3]
+    done: Left is minus. The arrow is 5 long again.
+  - t: Now make it 5 long with nothing sideways.
+    goal:
+      at: [0, 5]
+    done: Straight up. The whole speed sits in one part.
+  hints:
+  - 3 across, then 4 up.
+  - 4 to the left of the middle, 3 up.
+  - Straight above the middle.
+- kind: ask
+  alt: An arrow goes 5 to the right, a second one goes 5 up from there. A slanted arrow joins the start and the end.
+  caption: Why isn’t it 10 m/s?
+  after:
+    guess: both-keys
+    says:
+      5 m/s: 'You guessed 5. It’s more, about 7.1: both keys push.'
+      About 7 m/s: 'You guessed about 7. Right: 7.1 m/s.'
+      10 m/s: 'You guessed 10. It’s less, about 7.1.'
+  views:
+  - t: One second
+    plane:
+      x: [0, 6]
+      y: [0, 6]
+      names:
+      - sideways
+      - up
+      arrows:
+      - at: [5, 0]
+      - from: [5, 0]
+        at: [5, 5]
+      - at: [5, 5]
+        t: path
+  options:
+  - t: The slanted way is shorter than around the corner
+    right: true
+    note: Yes. Same start, same end, and a straight line between them.
+  - t: The keys slow each other down
+    note: Each part keeps its full 5 m/s.
+  - t: Going up is harder than going right
+    note: In this game both have 5 m/s.
+  then: 'The two parts stand at a right angle. Square both, add them, take the root: √(25 + 25) ≈ 7.1.'
+motion-components:
+- kind: ask
+  alt: The game first multiplies the speed by the cosine for the up part and gets 8.7. After the fix it multiplies by
+    the sine and gets 5.
+  caption: What did the first line mix up?
+  views:
+  - t: Mistake
+    code:
+    - up = 10 × cos 30°
+    - up = 8.7 m/s
+    lit: [0]
+  - t: Fix
+    code:
+    - up = 10 × sin 30°
+    - up = 5 m/s
+    lit: [0]
+  options:
+  - t: The side next to the angle, and the one across
+    right: true
+    note: Yes. The angle sits at the ground, so the up part is across from it.
+  - t: The speed and the angle
+    note: Both are in the right place, 10 m/s and 30°.
+  - t: Left and right
+    note: The jump goes the right way, just too steeply.
+  then: 'Angle from the ground: sideways part = speed × cosine, up part = speed × sine. Quick check: at 0°, nothing may
+    go up.'
+- kind: ask
+  alt: The same arrow on two grids. Along the ground it goes 3 across and 4 up. On the tilted grid it goes 5 across and
+    0 up.
+  caption: What stays the same when you tilt the map?
+  views:
+  - t: Along the ground
+    plane:
+      x: [0, 6]
+      y: [-1, 5]
+      names:
+      - along the ground
+      - up
+      arrows:
+      - at: [3, 4]
+  - t: Along the ramp
+    plane:
+      x: [0, 6]
+      y: [-1, 5]
+      names:
+      - along the ramp
+      - away from it
+      arrows:
+      - at: [5, 0]
+  options:
+  - t: The length of the arrow
+    right: true
+    note: Yes. 5 long in both, because the move itself didn’t change.
+  - t: The two parts
+    note: 3 and 4 turned into 5 and 0.
+  - t: The angle
+    note: It’s measured from another line now, so it’s another number.
+  then: The parts belong to the directions you chose. Pick the ones that make the problem easy, and stick with them.
+unit-checking:
+- kind: ask
+  alt: 'A message with a formula: distance equals velocity times time times time.'
+  caption: Take a guess. Can you tell if it’s right, without running it?
+  guess: teammates-formula
+  views:
+  - t: The message
+    code:
+    - distance = velocity × time × time
+  options:
+  - t: It may be right
+  - t: It must be wrong
+  - t: You can’t tell without running it
+- kind: board
+  alt: A grid of units. Meters go across, seconds go up. An arrow points to m/s², one across and two down, and a star
+    marks meters, one across and none up.
+  caption: Press the buttons, and watch where the unit goes.
+  x: [-1, 3]
+  y: [-3, 2]
+  names:
+  - meters
+  - seconds
+  arrows:
+  - at: [1, -2]
+    t: unit
+  stars:
+  - at: [1, 0]
+    t: m
+  drag: 0
+  shows:
+  - list
+  moves:
+  - key: times-seconds
+    t: × s
+    add: [0, 1]
+  - key: per-second
+    t: ÷ s
+    from: 1
+    add: [0, -1]
+  - key: times-meters
+    t: × m
+    from: 2
+    add: [1, 0]
+  tasks:
+  - t: You start at m/s², an acceleration. Press × s until you reach the star.
+    goal:
+      at: [1, 0]
+      pressed: times-seconds
+    done: 'm/s², then m/s, then m. Each × s cancels one second below.'
+  - t: Now press ÷ s once. Where do you land?
+    goal:
+      at: [1, -1]
+      pressed: per-second
+    done: 'On m/s: a velocity.'
+  - t: Get to two meters on top and one second below. That’s what distance × velocity gives.
+    goal:
+      at: [2, -1]
+      pressed: times-meters
+    done: m²/s. That’s neither a time nor a distance, so a formula that lands here for one of them is wrong.
+  hints:
+  - Twice × s takes you from two steps below up to the line.
+  - One press of ÷ s goes one step down.
+  - One press of × m goes one step to the right.
+- kind: ask
+  alt: The formula distance equals velocity times time times time, and the same line with units, m/s times s times s.
+  caption: What comes out on the right side?
+  after:
+    guess: teammates-formula
+    says:
+      It may be right: 'You guessed that it may be right. Put the units in, and it can’t be.'
+      It must be wrong: 'You guessed that it must be wrong. Right, and the units prove it.'
+      You can’t tell without running it: 'You guessed that you can’t tell. This time you can: put the units in.'
+  views:
+  - t: Letters
+    code:
+    - distance = velocity × time × time
+  - t: Units
+    code:
+    - m = m/s × s × s
+  options:
+  - t: Meters times seconds
+    right: true
+    note: Yes. One s cancels, and one is left over. A distance has none.
+  - t: Meters
+    note: That takes only one s to cancel the one below. Here there are two.
+  - t: Meters per second
+    note: The first s cancels the one below, so none is left there.
+  then: Swap each letter for its unit and cancel. If the sides differ, the formula is wrong. And only things with the
+    same unit can be added.
+what-units-miss:
+- kind: ask
+  alt: Two formulas for a distance. One multiplies acceleration by time twice. The other does the same and then halves
+    it. Both come out in meters.
+  caption: Both pass the unit check, and only one is right. What can’t the units see?
+  views:
+  - t: First
+    code:
+    - distance = a × t × t
+    - m = m/s² × s × s
+    - 2 × 4 × 4 = 32 m
+  - t: Second
+    code:
+    - distance = a × t × t ÷ 2
+    - m = m/s² × s × s
+    - 2 × 4 × 4 ÷ 2 = 16 m
+  options:
+  - t: The plain number 2
+    right: true
+    note: Yes. It has no unit, so it leaves no trace.
+  - t: The second t
+    note: Leave one t out, and m/s comes out. Units do see that.
+  - t: The acceleration
+    note: Leave it out, and s² comes out. Units do see that.
+  then: 'Different units prove a mistake. Matching units prove nothing yet. Try an easy case: from 0 to 8 m/s the
+    average is 4 m/s, for 4 s, so 16 m.'

@@ -1,0 +1,54 @@
+- slug: position-and-displacement
+  name: Position and displacement
+  definition: 'Position is where something is, counted from a zero you choose. Displacement is how far, and which
+    way, the position changed: new minus old.'
+  prereqs: []
+  related:
+  - velocity-and-speed
+- slug: speeding-up-or-slowing-down
+  name: Speeding up or slowing down
+  definition: 'Compare the signs of velocity and acceleration. The same sign means speeding up, different signs mean
+    slowing down.'
+  prereqs:
+  - acceleration
+- slug: motion-graphs
+  name: Graphs of position and velocity
+  definition: On a graph of position, height is a place and steepness is the velocity. On a graph of velocity, height is
+    the velocity and steepness is the acceleration.
+  prereqs:
+  - velocity-and-speed
+  - acceleration
+- slug: area-under-velocity
+  name: The area under a velocity line
+  definition: The area between a velocity line and zero is the change in position. Area below zero counts as negative.
+  prereqs:
+  - motion-graphs
+  - position-and-displacement
+- slug: rebuilding-a-move
+  name: One speed from two parts
+  definition: The sideways part and the up part of a move stand at a right angle. Square both, add them and take the
+    square root to get the speed along the path.
+  prereqs:
+  - velocity-and-speed
+  related:
+  - distance-in-the-plane
+- slug: motion-components
+  name: The sideways part and the up part
+  definition: A slanted move splits into two parts that don’t disturb each other. With the angle from the ground, the
+    sideways part is the speed times the cosine, and the up part is the speed times the sine.
+  prereqs:
+  - velocity-and-speed
+  - right-triangle-ratios
+- slug: unit-checking
+  name: Checking a formula by its units
+  definition: Swap each letter for its unit and cancel. If the two sides come out in different units, the formula is
+    wrong. Only things with the same unit can be added.
+  prereqs:
+  - velocity-and-speed
+  - acceleration
+- slug: what-units-miss
+  name: What a unit check can’t see
+  definition: Matching units don’t prove a formula right. Plain numbers such as 1/2, signs, and two things that share a
+    unit slip through, so test one easy case.
+  prereqs:
+  - unit-checking
