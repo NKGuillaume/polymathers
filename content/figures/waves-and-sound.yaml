@@ -1553,13 +1553,13 @@ light-spectrum:
         - 3 m
       - - Each second
         - 100 million
-      - - You meet it in
+      - - Where
         - radio stations
-  - t: Microwaves
+  - t: Wi-Fi
     figure:
       kind: table
       alt: 'Microwaves: one wave is about 12 cm long, the frequency is about 2.5 billion. You meet it in Wi-Fi, ovens.'
-      caption: Your phone talks with these.
+      caption: Microwaves. Your phone talks with these.
       head:
       - What
       - About
@@ -1568,7 +1568,7 @@ light-spectrum:
         - 12 cm
       - - Each second
         - 2.5 billion
-      - - You meet it in
+      - - Where
         - Wi-Fi, ovens
   - t: Infrared
     figure:
@@ -1583,7 +1583,7 @@ light-spectrum:
         - 0.01 mm
       - - Each second
         - 30 trillion
-      - - You meet it in
+      - - Where
         - remotes, warm skin
   - t: Visible
     figure:
@@ -1598,13 +1598,13 @@ light-spectrum:
         - 0.0005 mm
       - - Each second
         - 600 trillion
-      - - You meet it in
+      - - Where
         - your eyes
-  - t: Ultraviolet
+  - t: UV
     figure:
       kind: table
       alt: 'Ultraviolet: one wave is about 0.0003 mm long, the frequency is about 1000 trillion. You meet it in sunburn.'
-      caption: Just beyond violet.
+      caption: 'Ultraviolet: just beyond violet.'
       head:
       - What
       - About
@@ -1613,22 +1613,22 @@ light-spectrum:
         - 0.0003 mm
       - - Each second
         - 1000 trillion
-      - - You meet it in
+      - - Where
         - sunburn
   - t: X-rays
     figure:
       kind: table
-      alt: 'X-rays: one wave is about 0.0000001 mm long, the frequency is about 3 million trillion. You meet it in the dentist.'
-      caption: About as long as an atom is wide.
+      alt: 'X-rays: one wave is about 1 atom wide long, the frequency is about 3 million trillion. You meet it in the dentist.'
+      caption: About 0.0000001 mm. Atoms are that small.
       head:
       - What
       - About
       rows:
       - - One wave
-        - 0.0000001 mm
+        - 1 atom wide
       - - Each second
         - 3 million trillion
-      - - You meet it in
+      - - Where
         - the dentist
 - kind: ask
   alt: The camera of a phone sees the remote blink, and the eye doesn’t.
