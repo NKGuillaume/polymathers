@@ -70,11 +70,11 @@ velocity-and-speed:
       - from: [3, 6]
         at: [4, 4]
   options:
+  - t: Bo ran slower
+    note: Bo did 2 m in every second, just like Ada.
   - t: Bo ended up closer to the start
     right: true
     note: Yes. 4 m in 4 s is 1 m/s. Ada got 8 m away, which is 2 m/s.
-  - t: Bo ran slower
-    note: Bo did 2 m in every second, just like Ada.
   - t: Bo ran for longer
     note: Both ran for 4 s.
   then: 'Velocity is how far the position changed, divided by the time. Plus means right, minus means left. Speed
@@ -95,13 +95,13 @@ position-and-displacement:
     - 'marker: 2 m from the flag'
     lit: [1]
   options:
-  - t: Every meter, whichever way it went
-    right: true
-    note: 'Yes. 5 + 3 = 8 is the distance, not the place.'
   - t: The steps in the wrong order
     note: Left first and right after also ends at 2 m.
   - t: The time as well
     note: There’s no time in it anywhere.
+  - t: Every meter, whichever way it went
+    right: true
+    note: 'Yes. 5 + 3 = 8 is the distance, not the place.'
   then: 'Displacement is the new position minus the old one: here 2 m. Distance counts every meter of the way: here
     8 m.'
 - kind: ask
@@ -208,13 +208,13 @@ acceleration:
       arrows:
       - at: [3, 6]
   options:
-  - t: Its velocity is the one that changes
-    right: true
-    note: 'Yes. 6 m/s gained in 3 s is 2 m/s each second.'
   - t: It gets further in 3 s
     note: Car A gets 90 m, and car B far less.
   - t: It starts at zero
     note: A parked car starts at zero too, and nothing happens.
+  - t: Its velocity is the one that changes
+    right: true
+    note: 'Yes. 6 m/s gained in 3 s is 2 m/s each second.'
   then: 'Acceleration is how much the velocity changes, divided by the time. Its unit is m/s for each second, written
     m/s².'
 speeding-up-or-slowing-down:
@@ -234,11 +234,11 @@ speeding-up-or-slowing-down:
     - both point left, so it speeds up
     lit: [1]
   options:
+  - t: How long it has been flying
+    note: Right now is all you need.
   - t: Which way the ghost flies
     right: true
     note: 'Yes. A second later it’s at −5 m/s: still left, and faster.'
-  - t: How long it has been flying
-    note: Right now is all you need.
   - t: Where the ghost is
     note: Speeding up looks the same everywhere on the map.
   then: 'The same sign: speeding up. Different signs: slowing down. Minus alone only says “to the left”.'
@@ -268,11 +268,11 @@ speeding-up-or-slowing-down:
       - from: [1, 6]
         at: [3, 6]
   options:
+  - t: How fast each kart ends up
+    note: Both end at 6 m/s, and the average fits that.
   - t: How hard the push is at each moment
     right: true
     note: Yes. Kart 2 gets 6 m/s² for one second, then nothing.
-  - t: How fast each kart ends up
-    note: Both end at 6 m/s, and the average fits that.
   - t: Which way they go
     note: The plus sign already says it.
   then: An average only compares the last velocity with the first. For one moment, take a very short piece of time.
@@ -342,13 +342,13 @@ motion-graphs:
         at: [4, 6]
         t: Bo
   options:
-  - t: How steep the line is
-    right: true
-    note: Yes. Steeper means more meters in each second.
   - t: How high the line is
     note: Height only says where somebody is.
   - t: Who started ahead
     note: Bo did, and is slower all the same.
+  - t: How steep the line is
+    right: true
+    note: Yes. Steeper means more meters in each second.
   then: 'On a graph of position, height is the place and steepness is the velocity. On a graph of velocity, height is the
     velocity and steepness is the acceleration.'
 area-under-velocity:
@@ -415,13 +415,13 @@ area-under-velocity:
     - still above 0, so it goes right, slower
     lit: [1]
   options:
-  - t: A graph of position
-    right: true
-    note: Yes. There, going down does mean going back.
   - t: A graph of acceleration
     note: A falling acceleration wouldn’t mean rolling back either.
   - t: A graph without units
     note: The units are there. They were not read.
+  - t: A graph of position
+    right: true
+    note: Yes. There, going down does mean going back.
   then: Read the name of the axis before you read the line. And remember that the area says how far something moved, not
     where it started.
 rebuilding-a-move:
@@ -493,11 +493,11 @@ rebuilding-a-move:
       - at: [5, 5]
         t: path
   options:
+  - t: The keys slow each other down
+    note: Each part keeps its full 5 m/s.
   - t: The slanted way is shorter than around the corner
     right: true
     note: Yes. Same start, same end, and a straight line between them.
-  - t: The keys slow each other down
-    note: Each part keeps its full 5 m/s.
   - t: Going up is harder than going right
     note: In this game both have 5 m/s.
   then: 'The two parts stand at a right angle. Square both, add them, take the root: √(25 + 25) ≈ 7.1.'
@@ -518,11 +518,11 @@ motion-components:
     - up = 5 m/s
     lit: [0]
   options:
+  - t: The speed and the angle
+    note: Both are in the right place, 10 m/s and 30°.
   - t: The side next to the angle, and the one across
     right: true
     note: Yes. The angle sits at the ground, so the up part is across from it.
-  - t: The speed and the angle
-    note: Both are in the right place, 10 m/s and 30°.
   - t: Left and right
     note: The jump goes the right way, just too steeply.
   then: 'Angle from the ground: sideways part = speed × cosine, up part = speed × sine. Quick check: at 0°, nothing may
@@ -551,13 +551,13 @@ motion-components:
       arrows:
       - at: [5, 0]
   options:
-  - t: The length of the arrow
-    right: true
-    note: Yes. 5 long in both, because the move itself didn’t change.
   - t: The two parts
     note: 3 and 4 turned into 5 and 0.
   - t: The angle
     note: It’s measured from another line now, so it’s another number.
+  - t: The length of the arrow
+    right: true
+    note: Yes. 5 long in both, because the move itself didn’t change.
   then: The parts belong to the directions you chose. Pick the ones that make the problem easy, and stick with them.
 unit-checking:
 - kind: ask
@@ -665,12 +665,12 @@ what-units-miss:
     - m = m/s² × s × s
     - 2 × 4 × 4 ÷ 2 = 16 m
   options:
-  - t: The plain number 2
-    right: true
-    note: Yes. It has no unit, so it leaves no trace.
   - t: The second t
     note: Leave one t out, and m/s comes out. Units do see that.
   - t: The acceleration
     note: Leave it out, and s² comes out. Units do see that.
+  - t: The plain number 2
+    right: true
+    note: Yes. It has no unit, so it leaves no trace.
   then: 'Different units prove a mistake. Matching units prove nothing yet. Try an easy case: from 0 to 8 m/s the
     average is 4 m/s, for 4 s, so 16 m.'

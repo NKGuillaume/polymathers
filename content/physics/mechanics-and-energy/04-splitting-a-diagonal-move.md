@@ -932,7 +932,7 @@ exercises:
   - sideways, up = 6, 8
   - speed = sideways + up
   - print(speed)
-  wrong: 2
+  wrong: 1
   fix: speed = (sideways**2 + up**2) ** 0.5
   decoys:
   - speed = (sideways + up) ** 0.5

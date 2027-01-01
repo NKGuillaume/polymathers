@@ -812,7 +812,7 @@ exercises:
   - 'g, r = 10, 90   # m/s², m'
   - v = (g / r) ** 0.5
   - print(v)
-  wrong: 2
+  wrong: 1
   fix: v = (g * r) ** 0.5
   decoys:
   - v = g * r

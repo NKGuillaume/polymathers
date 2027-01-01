@@ -977,7 +977,7 @@ exercises:
   - a = v * v / r
   - pull = a
   - print(pull)
-  wrong: 3
+  wrong: 2
   fix: pull = mass * a
   decoys:
   - pull = mass * v

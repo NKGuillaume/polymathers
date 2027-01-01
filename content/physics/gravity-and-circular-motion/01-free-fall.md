@@ -945,7 +945,7 @@ exercises:
   - 'for second in range(4):'
   - '    v = 10'
   - print(v)
-  wrong: 3
+  wrong: 2
   fix: '    v = v - 10'
   decoys:
   - '    v = v + 10'
