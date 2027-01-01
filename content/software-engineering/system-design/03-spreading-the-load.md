@@ -13,32 +13,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does a load balancer do?
-  options:
-  - text: It hands each request to one of several servers
-    correct: true
-  - text: It makes each server run faster than before
-    note: The servers stay as fast as they were. There are more of them.
-  - text: It keeps a copy of all data on each server
-    note: That would be replication.
-  reference_answer: Many servers behind one address.
+  format: blanks
+  prompt: A balancer rotates through servers 1, 2 and 3, starting with 1. Which server gets request 5?
+  typed: true
+  text: Server {{2}}
+  decoys:
+  - '1'
+  - '3'
+  reference_answer: The first five destinations are 1, 2, 3, 1 and 2.
   difficulty: 1
 - key: load-balancing-recall-2
   concept: load-balancing
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is a health check for?
-  options:
-  - text: To stop sending traffic to a broken server
-    correct: true
-  - text: To repair a server that has stopped
-    note: The check only notices it. Repair is another job.
-  - text: To count how many users are online
-    note: It asks the server, not the users.
-  reference_answer: A server that does not answer is left out until it recovers.
+  format: blanks
+  prompt: Two of five servers fail health checks. Spread 90 requests equally among the healthy servers. How many
+    does each get?
+  typed: true
+  text: '{{30}} requests'
+  decoys:
+  - '18'
+  - '45'
+  reference_answer: Three servers remain in rotation.
   difficulty: 1
 - key: load-balancing-apply-1
   concept: load-balancing
@@ -62,32 +59,32 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is a stateless server?
-  options:
-  - text: One that keeps no user data between requests
-    correct: true
-  - text: One that is not connected to any database
-    note: It may well use one. That is where the state goes.
-  - text: One that is not running at the moment
-    note: '"State" here means remembered data.'
-  reference_answer: Whatever has to be remembered is in a shared place.
+  format: blanks
+  prompt: A shopping cart exists only in the memory of server 1. How many cart items can server 2 see when the customer
+    switches servers without sharing state?
+  typed: true
+  text: '{{0}} items'
+  decoys:
+  - '1'
+  - '2'
+  reference_answer: Server 2 cannot read the other machine’s private memory.
   difficulty: 1
 - key: stateless-servers-recall-2
   concept: stateless-servers
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does "scaling out" mean?
-  options:
-  - text: Adding more machines of the same kind
-    correct: true
-  - text: Moving to one machine that is larger
-    note: That is scaling up.
-  - text: Moving machines to another country
-    note: The place does not matter for the word.
-  reference_answer: More tills, and not one faster till.
+  format: blanks
+  prompt: Any server can handle the next request because session data lives in a shared store. Are the application
+    servers stateful or stateless?
+  typed: true
+  text: '{{stateless}}'
+  decoys:
+  - stateful
+  - offline
+  accept:
+  - - Stateless
+  reference_answer: No request depends on a particular server remembering a previous visit.
   difficulty: 1
 - key: stateless-servers-apply-1
   concept: stateless-servers

@@ -13,32 +13,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What can a layer 7 balancer do that a layer 4 balancer cannot?
-  options:
-  - text: Send `/video` and `/pay` to different servers
-    correct: true
-  - text: Give each new connection to the next server in turn
-    note: Layer 4 can do this. It needs only the connection.
-  - text: Stop sending traffic to a server that is down
-    note: Both kinds can check the health of a server.
-  reference_answer: The path is inside the HTTP request, and only layer 7 reads that.
+  format: blanks
+  prompt: A proxy routes by HTTP path. Which layer understands the path, 4 or 7?
+  typed: true
+  text: Layer {{7}}
+  decoys:
+  - '4'
+  - '3'
+  reference_answer: The path belongs to the HTTP request at the application layer.
   difficulty: 1
 - key: reverse-proxy-layers-recall-2
   concept: reverse-proxy-layers
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why put a reverse proxy in front of a single server?
-  options:
-  - text: It can handle HTTPS and serve fixed files
-    correct: true
-  - text: It lets the server run without a processor
-    note: The server still does its own work.
-  - text: It keeps the site up when that server fails
-    note: With one server behind it, most of the site is down too.
-  reference_answer: The program behind it can then concentrate on its own job.
+  format: blanks
+  prompt: A balancer uses only the destination IP and TCP port. Which is the lowest sufficient layer, 4 or 7?
+  typed: true
+  text: Layer {{4}}
+  decoys:
+  - '7'
+  - '3'
+  reference_answer: Layer 4 can read the transport port without inspecting HTTP.
   difficulty: 1
 - key: reverse-proxy-layers-apply-1
   concept: reverse-proxy-layers
@@ -61,32 +57,32 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does a service registry hold?
-  options:
-  - text: The addresses of the live instances of each service
-    correct: true
-  - text: The source code of each service in all its versions
-    note: That is a code repository.
-  - text: The log-in names of all the people using a service
-    note: Users are not services. The registry is for programs.
-  reference_answer: A caller asks for a name and gets addresses that work now.
+  format: blanks
+  prompt: An instance starts on a new address. Which directory should it update so clients can find it? Complete
+    the term.
+  typed: true
+  text: Service {{registry}}
+  decoys:
+  - proxy
+  - queue
+  accept:
+  - - Registry
+  reference_answer: The registry maps a service name to the addresses of live instances.
   difficulty: 1
 - key: service-discovery-recall-2
   concept: service-discovery
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is a good reason to split a service off?
-  options:
-  - text: Two teams keep blocking each other's releases
-    correct: true
-  - text: The program has just got its first hundred users
-    note: One program can serve far more than that.
-  - text: The program has more than one file of code
-    note: Modules inside one program solve this at no cost.
-  reference_answer: Splitting costs a lot, so it should solve a problem that you have.
+  format: blanks
+  prompt: The registry drops an instance after three consecutive missed checks, each 10 seconds apart. The last
+    success was at second 0. At what second is it removed?
+  typed: true
+  text: Second {{30}}
+  decoys:
+  - '10'
+  - '20'
+  reference_answer: The misses occur at 10, 20 and 30 seconds.
   difficulty: 1
 - key: service-discovery-apply-1
   concept: service-discovery
