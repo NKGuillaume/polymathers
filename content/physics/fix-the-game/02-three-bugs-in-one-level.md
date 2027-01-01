@@ -19,10 +19,10 @@ exercises:
   - jet     pushes 25 N up, for 2 m
   - top     4.5 m up, 90 J
   - pads    none in this level
-  solved: &id001
-  - Which total changed, and by how much?
-  - Did somebody from outside change it?
-  - Do the numbers fit that?
+  solved:
+  - 'A smaller case: a cart has 10 J, and later 16 J. A hand pushed it with 3 N for 2 m.'
+  - 6 J more. The hand brought 3 × 2 = 6 J. It fits, so no bug.
+  - If the hand had brought only 4 J, you’d look for the other 2.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -34,12 +34,6 @@ exercises:
     - t: 'Bug: the height is counted twice'
       note: 2 × 10 × 4.5 = 90 J. The height counts once.
     reply: Burning fuel gives energy. The check only warns you to look for a giver.
-  - kind: line
-    ask: Which line decides it?
-    right: 2
-    miss: Lines 1 and 3 show that it grew. Which one says who did it?
-    reply: A push of 25 N, for 2 m.
-    isLog: true
   - kind: number
     ask: How much energy does the jet bring, in J?
     right: 50
@@ -63,24 +57,21 @@ exercises:
   - load    4 m up, 4 m/s, 96 J
   - jet     tank empty, 0 N
   - keys    none pressed
-  solved: *id001
+  solved:
+  - 'A smaller case: a cart has 10 J, and later 16 J. A hand pushed it with 3 N for 2 m.'
+  - 6 J more. The hand brought 3 × 2 = 6 J. It fits, so no bug.
+  - If the hand had brought only 4 J, you’d look for the other 2.
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
-    - 'Bug: loading puts Blob too high'
+    - 'Bug: loading lifts Blob up'
     wrong:
     - t: 'No bug: the jet adds it'
       note: Look at line 3. This time the jet does nothing.
     - t: 'Bug: loading makes Blob faster'
       note: 4 m/s before, 4 m/s after.
     reply: Nobody lifts Blob, and still it’s 1 m higher.
-  - kind: line
-    ask: Which line decides it?
-    right: 2
-    miss: Lines 3 and 4 only say who didn’t do it. Where does the new height show up?
-    reply: 4 m, not 3.
-    isLog: true
   - kind: number
     ask: How many joules come from nothing, each time you load?
     right: 20
@@ -105,7 +96,10 @@ exercises:
   - mud     holds back 10 N, for 2 m
   - after   4 m/s, 16 J
   - keys    none pressed
-  solved: *id001
+  solved:
+  - 'A smaller case: a cart has 10 J, and later 16 J. A hand pushed it with 3 N for 2 m.'
+  - 6 J more. The hand brought 3 × 2 = 6 J. It fits, so no bug.
+  - If the hand had brought only 4 J, you’d look for the other 2.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -117,12 +111,6 @@ exercises:
     - t: 'No bug: 16 J and 36 J are close enough'
       note: 20 J are missing. Somebody has to have taken them.
     reply: Rubbing always does that. You have to count the heat.
-  - kind: line
-    ask: Which line decides it?
-    right: 2
-    miss: Lines 1 and 3 show that it shrank. Which one says who did it?
-    reply: 10 N against the sliding, for 2 m.
-    isLog: true
   - kind: number
     ask: How much energy does the mud take, in J?
     right: 20
@@ -147,7 +135,10 @@ exercises:
   - after   Blob −4 m/s, crate 0 m/s
   - crate   bolted to the floor
   - ice     smooth, nothing rubs
-  solved: *id001
+  solved:
+  - 'A smaller case: a ball hits a wall and comes back. Its momentum goes from 2 to −2.'
+  - The wall is held by the ground, so it’s a push from outside. No bug.
+  - If the ball had hit a free ball, the other one would need the missing 4.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -165,17 +156,6 @@ exercises:
     miss: Lines 1 and 2 show what changed. Which one says why it may?
     reply: 'Bolted: the floor holds the crate from outside.'
     isLog: true
-  - kind: number
-    ask: How much momentum does Blob get from that side, in kg·m/s?
-    right: -24
-    reply: 'From 12 to −12: that’s −24.'
-    slips:
-    - t: 24
-      note: Right size. Which way does the push go?
-    - t: -12
-      note: That’s what Blob has afterward. What did it have before?
-    - t: 0
-      note: The speed is the same, but the velocity isn’t.
   prompt: 'A tester writes: “Bug! Blob (3 kg) hits a crate, and afterward the momentum has the wrong sign.” Right
     is plus.'
   reference_answer: A bolted crate is part of the floor. The total of Blob and crate may change, so the check says
@@ -191,12 +171,15 @@ exercises:
   - after   Blob −2 m/s, crate 2 m/s
   - crate   free, top speed 2 m/s
   - ice     smooth, nothing rubs
-  solved: *id001
+  solved:
+  - 'A smaller case: a ball hits a wall and comes back. Its momentum goes from 2 to −2.'
+  - The wall is held by the ground, so it’s a push from outside. No bug.
+  - If the ball had hit a free ball, the other one would need the missing 4.
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
-    - 'Bug: a speed limit cuts the crate’s motion'
+    - 'Bug: a limit slows the crate'
     wrong:
     - t: 'No bug: the floor pushes, too'
       note: The crate is free and the ice is smooth. Nothing pushes from outside.
@@ -209,15 +192,6 @@ exercises:
     miss: Lines 1 and 2 show that some is missing. Which one says who takes it?
     reply: Whatever it should get, it never goes above 2 m/s.
     isLog: true
-  - kind: number
-    ask: How fast should the crate be, in m/s?
-    right: 4
-    reply: '12 = −4 + 4 × v, so v = 4. The energy fits as well: 4 + 32 = 36 J.'
-    slips:
-    - t: 2
-      note: 'That’s the limit. Use the total: 12 = −4 + 4 × v.'
-    - t: 3
-      note: Then the total would be 8. Blob goes backward, so it has −4.
   prompt: 'A tester writes: “Blob (2 kg) hits a heavy crate (4 kg) on smooth ice. It’s a fully bouncy crash, but
     the crate creeps away.” Right is plus.'
   reference_answer: 'Smooth ice and a free crate: the total must stay at 12. So the crate needs 4 m/s, and the limit
@@ -234,12 +208,15 @@ exercises:
   - later   total 16, after 2 s
   - belt    runs, pushes with 3 N
   - crates  2 kg and 3 kg, stuck
-  solved: *id001
+  solved:
+  - 'A smaller case: a ball hits a wall and comes back. Its momentum goes from 2 to −2.'
+  - The wall is held by the ground, so it’s a push from outside. No bug.
+  - If the ball had hit a free ball, the other one would need the missing 4.
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
-    - 'No bug: the belt pushes them along'
+    - 'No bug: the belt pushes, too'
     wrong:
     - t: 'Bug: the crash makes momentum'
       note: 10 before and 10 after. The crash is fine.
@@ -252,15 +229,6 @@ exercises:
     miss: Line 2 is what looks odd. Which one says who did it?
     reply: 3 N, all the time.
     isLog: true
-  - kind: number
-    ask: How much momentum does the belt bring in 2 s, in kg·m/s?
-    right: 6
-    reply: 3 N × 2 s = 6, and 10 + 6 = 16.
-    slips:
-    - t: 16
-      note: That’s the whole total. By how much did it grow?
-    - t: 1.5
-      note: Push × time, not divided.
   prompt: 'A tester writes: “Bug! Two crates crash and stick, and then their momentum keeps growing.”'
   reference_answer: Push × time = 3 × 2 = 6 kg·m/s. Just what was added, so nothing is wrong.
   difficulty: 4
@@ -274,10 +242,10 @@ exercises:
   - before  a 5 m/s, b 2 m/s
   - totals  14 kg·m/s, 29 J
   - after   a 0 m/s, b 7 m/s
-  solved: &id002
-  - Add up mass × velocity, with the signs.
-  - Add up the energy, without signs.
-  - Compare each total with before.
+  solved:
+  - 'A smaller one: 1 kg at 3 m/s hits 1 kg at rest. Then a has −1 and b has 4 m/s.'
+  - 'Momentum: 3 before, −1 + 4 = 3 after. It fits.'
+  - 'Energy: 4.5 J before, 0.5 + 8 = 8.5 J after. Only the energy sees it.'
   parts:
   - kind: number
     ask: Total momentum after the crash, in kg·m/s?
@@ -305,7 +273,7 @@ exercises:
     - t: None of the three
       note: 29 J before, 49 J after, and nobody pushed.
     reply: 20 J from nothing. The momentum says nothing about it.
-    inOrder: &id003
+    inOrder:
     - Only the energy
     - Only the momentum
     - None of the three
@@ -323,7 +291,10 @@ exercises:
   - before  Blob 6 m/s, crate 0 m/s
   - totals  12 kg·m/s, 36 J
   - after   Blob −6 m/s, crate 0 m/s
-  solved: *id002
+  solved:
+  - 'A smaller one: 1 kg at 3 m/s hits 1 kg at rest. Then a has −1 and b has 4 m/s.'
+  - 'Momentum: 3 before, −1 + 4 = 3 after. It fits.'
+  - 'Energy: 4.5 J before, 0.5 + 8 = 8.5 J after. Only the energy sees it.'
   parts:
   - kind: number
     ask: Total momentum after the crash, in kg·m/s?
@@ -351,7 +322,10 @@ exercises:
     - t: None of the three
       note: 12 before, −12 after, and nothing pushed from outside.
     reply: The game treats a light, free crate like a wall.
-    inOrder: *id003
+    inOrder:
+    - Only the energy
+    - Only the momentum
+    - None of the three
   prompt: Blob (2 kg) hits a crate (1 kg) that stands free on smooth ice. Right is plus. Work out both totals after
     the crash.
   reference_answer: 36 and 36 J, but 12 and −12 kg·m/s. The crate is free, so it has to fly off and take momentum
@@ -368,9 +342,9 @@ exercises:
   - g       10 m/s²
   - top     2 m up
   solved:
-  - Height energy is mass × g × height.
-  - Which g does the log use, and which one the plan?
-  - Compare the totals, then compare with the plan.
+  - 'A smaller one: 1 kg at 3 m/s hits 1 kg at rest. Then a has −1 and b has 4 m/s.'
+  - 'Momentum: 3 before, −1 + 4 = 3 after. It fits.'
+  - 'Energy: 4.5 J before, 0.5 + 8 = 8.5 J after. Only the energy sees it.'
   parts:
   - kind: number
     ask: Energy at the top with the g of the log, in J?
@@ -398,7 +372,10 @@ exercises:
     - t: Only the momentum
       note: The Earth or the moon pulls from outside, so it changes in a good game as well.
     reply: Everything fits together, in the wrong world. Only the plan shows it.
-    inOrder: *id003
+    inOrder:
+    - Only the energy
+    - Only the momentum
+    - None of the three
   prompt: This level is on a small moon, and the plan says g = 5 m/s². A pad shoots Blob (2 kg) straight up. Work
     with the numbers in the log first.
   reference_answer: A wrong g that’s used everywhere fools all three checks. Compare one number with the plan.
@@ -479,25 +456,11 @@ exercises:
   - 'for frame in range(3):  # they touch'
   - '    store = store + fall'
   - 'print(store)            # 75'
-  solved: &id004
-  - Ask what should stay the same here.
-  - Work out by hand what should come out.
-  - Follow the lines until one parts from your number.
+  solved:
+  - 'A smaller one: a jar gets 5 coins once, but the code adds them in every frame.'
+  - 'By hand: 5. After 3 frames the code says 15.'
+  - Look for a line in a loop that should happen only once. Or for a number that isn’t the one from now.
   parts:
-  - kind: choice
-    ask: Which check settles it?
-    right:
-    - Add up the energy
-    wrong:
-    - t: Check the units of each line
-      note: Joules plus joules. The units fit in every line.
-    - t: Add up the momentum
-      note: The ground holds the pad. That’s a push from outside, so the momentum may change.
-    reply: 25 J go in, and far more comes out.
-    inOrder: &id005
-    - Check the units of each line
-    - Add up the energy
-    - Add up the momentum
   - kind: number
     ask: 'By hand: how much should the pad hold, in J?'
     right: 25
@@ -537,19 +500,11 @@ exercises:
   - 'deepest = max(deepest, now)  # m'
   - 'store = k * deepest**2 / 2   # J'
   - 'print(store)                 # 100.0'
-  solved: *id004
+  solved:
+  - 'A smaller one: a jar gets 5 coins once, but the code adds them in every frame.'
+  - 'By hand: 5. After 3 frames the code says 15.'
+  - Look for a line in a loop that should happen only once. Or for a number that isn’t the one from now.
   parts:
-  - kind: choice
-    ask: Which check settles it?
-    right:
-    - Add up the energy
-    wrong:
-    - t: Check the units of each line
-      note: Both squeezes are in meters. The units can’t tell them apart.
-    - t: Add up the momentum
-      note: The ground holds the pad. That’s a push from outside, so the momentum may change.
-    reply: A small hop goes in, a giant leap comes out.
-    inOrder: *id005
   - kind: number
     ask: 'By hand: how much does the spring store this time, in J?'
     right: 36
@@ -594,19 +549,11 @@ exercises:
   - 'height = 2 * 10 * 1    # J'
   - store = motion + height
   - 'print(store + height)  # 56'
-  solved: *id004
+  solved:
+  - 'A smaller one: a jar gets 5 coins once, but the code adds them in every frame.'
+  - 'By hand: 5. After 3 frames the code says 15.'
+  - Look for a line in a loop that should happen only once. Or for a number that isn’t the one from now.
   parts:
-  - kind: choice
-    ask: Which check settles it?
-    right:
-    - Add up the energy
-    wrong:
-    - t: Check the units of each line
-      note: Joules plus joules. The units fit in every line.
-    - t: Add up the momentum
-      note: The ground holds the pad. That’s a push from outside, so the momentum may change.
-    reply: The total just before the landing and just after the pad has to be the same.
-    inOrder: *id005
   - kind: number
     ask: 'By hand: all of Blob’s energy as it reaches the pad, in J?'
     right: 36
@@ -650,7 +597,10 @@ exercises:
   - 'g = 500          # px/s²'
   - t = 2 * up / g
   - 'print(t)         # 0.02'
-  solved: *id004
+  solved:
+  - 'A smaller one: 6 m divided by 2 m/s is 3 s. m ÷ m/s leaves s, so it fits.'
+  - 6 m divided by 100 cm/s leaves m and cm behind. That’s no time.
+  - Write the unit next to each name, and look for the line where they don’t cancel.
   parts:
   - kind: choice
     ask: Which check finds it without any numbers?
@@ -662,36 +612,15 @@ exercises:
     - t: Add up the momentum
       note: Gravity pulls from outside all the time, so the momentum changes anyway.
     reply: 'm/s ÷ px/s²: meters and pixels don’t cancel, so that’s no time.'
-    inOrder: *id005
-  - kind: number
-    ask: 'By hand: how long should Blob be in the air, in s? Take g = 10 m/s².'
-    right: 1
-    reply: '5 ÷ 10 = 0.5 s up, and as long down: 1 s.'
-    slips:
-    - t: 0.5
-      note: That’s only the way up.
-    - t: 0.02
-      note: That’s what the game says.
+    inOrder:
+    - Check the units of each line
+    - Add up the energy
+    - Add up the momentum
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Each number is right in its own unit. Where do the two units meet?
     reply: up counts in meters, g in pixels.
-  - kind: fix
-    ask: Fix it.
-    text: t = 2 * up / {{(g / 50)}}
-    tiles:
-    - t: (g * 50)
-      note: Now gravity is 2500 times too strong.
-    - t: '50'
-      note: 0.2 s. 50 is how many px one meter has, and g is missing.
-    reply: g / 50 is 10 m/s² again, and t is 1 s. Blob clears the pit and lands on the ledge.
-    typed:
-    - t = 2 * up / g * 50
-    - t = 2 * up * 50 / g
-    - t = 2 * 50 * up / g
-    - t = 100 * up / g
-    slips: []
   prompt: '**Second run.** The pad is fixed, and now another report comes in: “Blob hops once and falls into the
     pit!” It leaves the pad at 5 m/s up. This part of the game measures g in pixels, and 1 m is 50 px.'
   reference_answer: 'The pad’s bug came first, so nobody saw this one. Put both in meters: 2 × 5 ÷ 10 = 1 s.'
@@ -706,7 +635,10 @@ exercises:
   - 'frames = 72           # 60 a second'
   - 'way = side * frames   # m'
   - 'print(way)            # 576'
-  solved: *id004
+  solved:
+  - 'A smaller one: 6 m divided by 2 m/s is 3 s. m ÷ m/s leaves s, so it fits.'
+  - 6 m divided by 100 cm/s leaves m and cm behind. That’s no time.
+  - Write the unit next to each name, and look for the line where they don’t cancel.
   parts:
   - kind: choice
     ask: Which check finds it without any numbers?
@@ -718,34 +650,15 @@ exercises:
     - t: Add up the momentum
       note: Gravity pulls from outside all the time, so the momentum changes anyway.
     reply: m/s × frames doesn’t leave meters. The seconds don’t cancel.
-    inOrder: *id005
-  - kind: number
-    ask: 'By hand: how far does Blob get in 72 frames, in m?'
-    right: 9.6
-    reply: 72 ÷ 60 = 1.2 s, and 8 × 1.2 = 9.6 m.
-    slips:
-    - t: 1.2
-      note: That’s how many seconds it takes.
-    - t: 576
-      note: That’s what the game says.
+    inOrder:
+    - Check the units of each line
+    - Add up the energy
+    - Add up the momentum
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Lines 1 and 2 are right. Which line treats frames as if they were seconds?
     reply: 8 m/s are meters per second, not per frame.
-  - kind: fix
-    ask: Fix it.
-    text: way = side * {{frames / 60}}
-    tiles:
-    - t: frames * 60
-      note: Each frame is a small part of a second, not 60 of them.
-    - t: 60 / frames
-      note: Then a longer flight would be a shorter way.
-    reply: '9.6 m: Blob clears the pit and lands on the ledge.'
-    typed:
-    - way = side / 60 * frames
-    - way = frames / 60 * side
-    slips: []
   prompt: '**Another level, second run.** The pad is fixed, and now Blob flies far past the end of the map. It moves
     sideways at 8 m/s. The game counts time in frames, 60 in each second.'
   reference_answer: The pad’s bug came first, so nobody saw this one. 72 frames are 1.2 s.
@@ -760,7 +673,10 @@ exercises:
   - up, side, g = 4, 5, 10
   - t = 2 * up / side
   - 'print(t)     # 1.6'
-  solved: *id004
+  solved:
+  - 'A smaller one: 6 m divided by 2 m/s is 3 s. m ÷ m/s leaves s, so it fits.'
+  - 6 m divided by 100 cm/s leaves m and cm behind. That’s no time.
+  - Write the unit next to each name, and look for the line where they don’t cancel.
   parts:
   - kind: choice
     ask: Which check finds it without any numbers?
@@ -772,35 +688,15 @@ exercises:
     - t: Add up the momentum
       note: Gravity pulls from outside all the time, so the momentum changes anyway.
     reply: m/s ÷ m/s leaves a plain number. A time needs seconds.
-    inOrder: *id005
-  - kind: number
-    ask: 'By hand: how long should Blob be in the air, in s?'
-    right: 0.8
-    reply: '4 ÷ 10 = 0.4 s up, and as long down: 0.8 s.'
-    slips:
-    - t: 0.4
-      note: That’s only the way up.
-    - t: 1.6
-      note: That’s what the game says.
+    inOrder:
+    - Check the units of each line
+    - Add up the energy
+    - Add up the momentum
   - kind: line
     ask: Which line is the mistake?
     right: 2
     miss: Line 1 holds three right numbers. Which line picks the wrong one of them?
     reply: Running faster doesn’t keep you in the air for a shorter time.
-  - kind: fix
-    ask: Fix it.
-    text: t = 2 * up / {{g}}
-    tiles:
-    - t: (side * g)
-      note: The units still don’t give seconds, and it’s far too short.
-    - t: up
-      note: That’s always 2, for every jump.
-    reply: 0.8 s, and 5 × 0.8 = 4 m. Blob lands on the ledge.
-    typed:
-    - t = up * 2 / g
-    - t = 2 * up / 10
-    - t = up / g * 2
-    slips: []
   prompt: '**Another level, second run.** The pad is fixed, and now Blob flies right over the ledge. It leaves the
     pad at 4 m/s up and 5 m/s sideways, and the ledge is as high as the pad. Take g = 10 m/s².'
   reference_answer: The pad’s bug came first, so nobody saw this one. Only the up part and g set the time.
@@ -815,20 +711,11 @@ exercises:
   - 'blob = 0         # m/s, it stops'
   - 'crate = 10       # m/s, a big kick'
   - 'print(2 * blob + 2 * crate)  # 20'
-  solved: *id004
+  solved:
+  - 'A smaller one: 1 kg at 3 m/s stops dead and hits a free 1 kg ball.'
+  - 'Before: 3 kg·m/s. So the ball has to get 3.'
+  - Each line that gives a velocity must get it from somebody. A typed-in number doesn’t.
   parts:
-  - kind: choice
-    ask: In a crash like this, one total has to stay the same. Which check uses it?
-    right:
-    - Add up the momentum
-    wrong:
-    - t: Check the units of each line
-      note: Both lines hold velocities in m/s, so the units fit.
-    - t: Add up the energy
-      note: It grew as well, and that’s odd. But a crash may turn some into heat, so this total doesn’t have to
-        stay.
-    reply: 'Smooth ice, a free crate: nothing pushes from outside.'
-    inOrder: *id005
   - kind: number
     ask: 'By hand: the total momentum before the crash, in kg·m/s?'
     right: 8
@@ -843,18 +730,6 @@ exercises:
     right: 2
     miss: Blob stops dead, so line 1 is right. Which number did somebody just make up?
     reply: 10 m/s, whoever hits it and however fast.
-  - kind: fix
-    ask: Fix it.
-    text: crate = {{2 * 4 / 2}}
-    tiles:
-    - t: 2 * 4
-      note: That’s its momentum. Divide by its 2 kg.
-    - t: 4 / 2
-      note: Then half of the momentum gets lost.
-    reply: '4 m/s: the crate gets what Blob had.'
-    typed:
-    - crate = 4
-    slips: []
   prompt: '**Third run.** Blob clears the pit, lands and slides over smooth ice. Then a player writes: “I tap a
     crate, and it’s gone like a cannonball!” Both have 2 kg. Blob comes at 4 m/s and stops dead in the crash.'
   reference_answer: A kick that looks good isn’t physics. The crate can only get the 8 kg·m/s that Blob brings.
@@ -868,19 +743,11 @@ exercises:
   - 'side, down = 8, 6     # m/s'
   - crate = (side**2 + down**2)**0.5
   - 'print(2 * crate)      # 20.0'
-  solved: *id004
+  solved:
+  - 'A smaller one: 1 kg at 3 m/s stops dead and hits a free 1 kg ball.'
+  - 'Before: 3 kg·m/s. So the ball has to get 3.'
+  - Each line that gives a velocity must get it from somebody. A typed-in number doesn’t.
   parts:
-  - kind: choice
-    ask: In a crash like this, one total has to stay the same. Which check uses it?
-    right:
-    - Add up the momentum
-    wrong:
-    - t: Check the units of each line
-      note: The line gives a speed in m/s, so the units fit.
-    - t: Add up the energy
-      note: 100 J before, 100 J after. But landing turns some into heat, so this total shouldn’t stay.
-    reply: The ice pushes straight up, so nothing pushes sideways from outside. Compare the sideways totals.
-    inOrder: *id005
   - kind: number
     ask: 'By hand: Blob’s sideways momentum before the crash, in kg·m/s?'
     right: 16
@@ -895,18 +762,6 @@ exercises:
     right: 2
     miss: Line 1 is right. Which line mixes two directions?
     reply: It turns the fall into sideways speed.
-  - kind: fix
-    ask: Fix it.
-    text: crate = {{side}}
-    tiles:
-    - t: down
-      note: The ice stops that part. It never gets to the crate.
-    - t: side + down
-      note: Even more, and the two don’t point the same way.
-    reply: '8 m/s: the crate gets the sideways part and nothing else.'
-    typed:
-    - crate = 8
-    slips: []
   prompt: '**Another level, third run.** Blob comes down at a slant, 8 m/s sideways and 6 m/s down, right against
     a crate. Both have 2 kg. The ice stops the down part, and the crate takes over all of the sideways motion. “The
     crate is too fast!”'
@@ -924,20 +779,11 @@ exercises:
   - 'blob, a = 0, blob      # first hit'
   - 'b = a                  # second hit'
   - 'print(2 * (blob + a + b))  # 20'
-  solved: *id004
+  solved:
+  - 'A smaller one: 1 kg at 3 m/s stops dead and hits a free 1 kg ball.'
+  - 'Before: 3 kg·m/s. So the ball has to get 3.'
+  - Each line that gives a velocity must get it from somebody. A typed-in number doesn’t.
   parts:
-  - kind: choice
-    ask: In a crash like this, one total has to stay the same. Which check uses it?
-    right:
-    - Add up the momentum
-    wrong:
-    - t: Check the units of each line
-      note: Every line only passes velocities on, so the units fit.
-    - t: Add up the energy
-      note: It grew as well, and that’s odd. But a crash may turn some into heat, so this total doesn’t have to
-        stay.
-    reply: Nothing pushes from outside, so one push can’t become two.
-    inOrder: *id005
   - kind: number
     ask: 'By hand: the total momentum before the crashes, in kg·m/s?'
     right: 10
@@ -952,18 +798,6 @@ exercises:
     right: 3
     miss: 'Line 2 is right: Blob stops, and crate a goes on at 5 m/s. What should a do in the second hit?'
     reply: b gets the motion, and a keeps it as well.
-  - kind: fix
-    ask: Fix it.
-    text: a, b = {{0, a}}
-    tiles:
-    - t: a, a
-      note: 'That’s what the game does now: both fly.'
-    - t: 0, 0
-      note: Now all of the motion is gone.
-    reply: 'a stops, b goes on at 5 m/s: 10, as before.'
-    typed:
-    - a, b = b, a
-    slips: []
   prompt: '**Another level, third run.** On the ledge, smooth as ice, two crates stand in a row. Blob hits crate
     a, and crate a hits crate b. All three have 2 kg, and whatever hits something at rest stops dead. “One push,
     and everything flies!” Blob comes at 5 m/s.'
@@ -976,9 +810,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Energy: height, the up part and the sideways part.'
-  - On the ledge only the sideways part moves on.
-  - Less is allowed if something takes it. More needs a giver.
+  - 'A smaller run: 1 kg leaves the pad at 2 m/s up and 3 m/s sideways.'
+  - '½ × 1 × 2 × 2 = 2 J, and ½ × 1 × 3 × 3 = 4.5 J: in all 6.5 J.'
+  - A soft landing takes the 2 J of the up part. 4.5 J are left, and that’s fine.
   parts:
   - kind: number
     ask: All of Blob’s energy just after the pad, in J?
@@ -991,19 +825,10 @@ exercises:
       note: That’s the sideways part alone.
     - t: 9
       note: Square each speed before you add.
-  - kind: number
-    ask: How much momentum must the crash pass on, in kg·m/s?
-    right: 8
-    reply: 2 × 4 = 8, and that’s what the crates have afterward.
-    slips:
-    - t: 10
-      note: The up part is gone after landing. Which way does Blob slide?
-    - t: 16
-      note: That’s the energy. Momentum is mass × velocity.
   - kind: choice
     ask: After landing, only 16 J are left. Is that another bug?
     right:
-    - No, the landing turned 25 J into heat
+    - No, the landing made heat
     wrong:
     - t: Yes, it has to stay at 41 J
       note: Not if a soft landing takes some. Count the heat.
@@ -1032,9 +857,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Energy: height, the up part and the sideways part.'
-  - On the ledge only the sideways part moves on.
-  - Less is allowed if something takes it. More needs a giver.
+  - 'A smaller run: 1 kg leaves the pad at 2 m/s up and 3 m/s sideways.'
+  - '½ × 1 × 2 × 2 = 2 J, and ½ × 1 × 3 × 3 = 4.5 J: in all 6.5 J.'
+  - A soft landing takes the 2 J of the up part. 4.5 J are left, and that’s fine.
   parts:
   - kind: number
     ask: All of Blob’s energy just after the pad, in J?
@@ -1047,29 +872,20 @@ exercises:
       note: That’s the sideways part alone.
     - t: 14
       note: Square each speed before you add.
-  - kind: number
-    ask: How much momentum must the crash pass on, in kg·m/s?
-    right: 16
-    reply: 2 × 8 = 16, and that’s what the crates have afterward.
-    slips:
-    - t: 12
-      note: The up part is gone after landing. Which way does Blob slide?
-    - t: 64
-      note: That’s the energy. Momentum is mass × velocity.
   - kind: choice
     ask: After landing, only 64 J are left. Is that another bug?
     right:
-    - No, the landing turned 36 J into heat
+    - No, the landing made heat
     wrong:
     - t: Yes, 36 J can’t just disappear
       note: They don’t. Blob is soft, and squashing makes heat.
-    - t: No, Blob was lighter at the end
+    - t: No, Blob got lighter
       note: It has 2 kg all the time.
     reply: '6 m/s down are gone: ½ × 2 × 6 × 6 = 36 J. The crate has the other 64.'
   - kind: choice
     ask: What would prove that a bug is left?
     right:
-    - The crate slides off with 20 kg·m/s
+    - The crate gets 20 kg·m/s
     wrong:
     - t: Blob stands still after the crash
       note: It should. The crate has all of the motion.
@@ -1089,9 +905,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Energy: height, the up part and the sideways part.'
-  - On the ledge only the sideways part moves on.
-  - Less is allowed if something takes it. More needs a giver.
+  - 'A smaller run: 1 kg leaves the pad at 2 m/s up and 3 m/s sideways.'
+  - '½ × 1 × 2 × 2 = 2 J, and ½ × 1 × 3 × 3 = 4.5 J: in all 6.5 J.'
+  - A soft landing takes the 2 J of the up part. 4.5 J are left, and that’s fine.
   parts:
   - kind: number
     ask: All of Blob’s energy just after the pad, in J?
@@ -1106,15 +922,6 @@ exercises:
       note: 'Count the height, too: 2 × 10 × 1.'
     - t: 9
       note: Square each speed before you add.
-  - kind: number
-    ask: How much momentum must the crash pass on, in kg·m/s?
-    right: 10
-    reply: 2 × 5 = 10, and that’s what the crates have afterward.
-    slips:
-    - t: 8
-      note: The up part is gone after landing. Which way does Blob slide?
-    - t: 25
-      note: That’s the energy. Momentum is mass × velocity.
   - kind: choice
     ask: After landing, only 45 J are left. Is that another bug?
     right:
@@ -1142,6 +949,79 @@ exercises:
     before and after the crash.'
   difficulty: 4
   case_of: sign-it-off
+- key: share-the-work
+  concept: claim-and-evidence
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Hand it to the AI:
+    - Add up both totals in 200 logs
+    - Write a first draft of a unit check
+    Keep it yourself:
+    - Say how big g is on your moon
+    - Decide that the game goes out
+  replies:
+  - piece: Add up both totals in 200 logs
+    note: Work out two or three by hand. If they fit, you can trust the rest a lot more.
+  - piece: Say how big g is on your moon
+    note: No check sees a wrong plan. That’s for you to choose.
+  - piece: Decide that the game goes out
+    note: Somebody has to answer for it, and an AI can’t.
+  prompt: The game goes out tonight, and an AI can help you. Your name is on it. Which jobs do you hand over, and
+    which do you keep?
+  reference_answer: Hand over what you can check cheaply against a number you know. Keep what decides what the game
+    should be, and keep the last word. If it goes wrong, people will ask you, not the AI.
+  difficulty: 2
+- key: share-the-work-2
+  concept: claim-and-evidence
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Hand it to the AI:
+    - List each line that sets a velocity
+    - Suggest three fixes for one line
+    Keep it yourself:
+    - Say what a right crash looks like
+    - Say that the fix is good enough
+  replies:
+  - piece: List each line that sets a velocity
+    note: You can check that list with one search.
+  - piece: Say what a right crash looks like
+    note: Without that, nobody can tell a good fix from a bad one.
+  - piece: Say that the fix is good enough
+    note: That’s signing it off, and it’s your name.
+  prompt: An AI offers to fix the crash in the last level. You’re the one who answers to the players. Who does what?
+  reference_answer: Hand over what you can check cheaply against a number you know. Keep what decides what the game
+    should be, and keep the last word. If it goes wrong, people will ask you, not the AI.
+  difficulty: 2
+  case_of: share-the-work
+- key: share-the-work-3
+  concept: claim-and-evidence
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Hand it to the AI:
+    - Type in the 50 places from your map
+    - Run the level 100 times and keep logs
+    Keep it yourself:
+    - Choose which alarm may be ignored
+    - Play the whole level before players do
+  replies:
+  - piece: Type in the 50 places from your map
+    note: Each place can be compared with the map.
+  - piece: Choose which alarm may be ignored
+    note: A false alarm and a real one can look alike. If you’re wrong, players pay for it.
+  - piece: Play the whole level before players do
+    note: A level can pass every check and still not be the one you planned.
+  prompt: A new level has 50 pads, and time is short. An AI can take some jobs. You’re the one in charge. Which
+    ones do you keep?
+  reference_answer: Hand over what you can check cheaply against a number you know. Keep what decides what the game
+    should be, and keep the last word. If it goes wrong, people will ask you, not the AI.
+  difficulty: 2
+  case_of: share-the-work
 - key: hunt-recall-a
   concept: claim-and-evidence
   kind: end_check
@@ -1160,15 +1040,16 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The new bug was there {{before}}. The first one {{hid}} it, because the game never got {{that far}}.
-  decoys:
-  - caused
-  - never
-  prompt: You fix a bug, and at once a new one shows up. What often happened?
-  reference_answer: One bug can hide the next one. So run everything again after each fix.
+  dimension: application
+  prompt: A door in your game never opened. You fix it, and now the room behind it has no floor.
+  reference_answer: One bug can hide the next one.
   difficulty: 1
+  format: blanks
+  text: The floor was missing {{before}} your fix, too. Nobody saw it, because nobody got {{that far}}. So after
+    each fix, you {{test the whole run}}.
+  decoys:
+  - only since
+  - undo the fix
 - key: hunt-apply-a
   concept: claim-and-evidence
   kind: end_check
@@ -1246,15 +1127,18 @@ exercises:
   concept: what-units-miss
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Both masses are in {{kg}}, so the units {{fit}}. Units show what {{kind}} of thing it is, not whose it is.
-  decoys:
-  - differ
-  - m/s
-  prompt: A line uses the mass of the crate where Blob’s mass belongs. Why don’t the units show it?
-  reference_answer: The units are the same for both, so nothing looks odd.
+  dimension: application
+  prompt: Three broken lines. Line 1 adds seconds to meters. Line 2 has k = 800, where the plan says 80. Line 3
+    forgets the ½ in an energy.
+  reference_answer: Units show what kind of thing it is, not how much of it there should be.
   difficulty: 1
+  format: blanks
+  text: A look at the units catches {{only line 1}}. In the other two, the units {{fit}}, so you need {{a number
+    you know}}.
+  decoys:
+  - all three
+  - differ
+  - a second look
 - key: quiet-recall-b
   concept: what-units-miss
   kind: end_check
@@ -1365,6 +1249,11 @@ Here’s the last level of the game. Blob drops onto a pad, jumps over a pit, la
 
 <!-- task: sign-it-off -->
 
+### Who signs it off?
+Before a game goes out, somebody has to say: “I checked it, and I answer for it.” An AI can do a lot of the work. It can’t do that.
+
+<!-- task: share-the-work -->
+
 ### Your engine works
 You began with a dot that moves, and with one question: where is it, and how fast? Now your engine knows forces, gravity, friction, springs and crashes. And when it does something odd, you know what to ask.
 
@@ -1403,6 +1292,15 @@ In the last level, three things were wrong from the start, but only one could be
 After each fix, run everything again from the start. And do the sums for the whole run at the end. Blob leaves the pad with 41 J: 25 from the up part and 16 from the sideways part. The soft landing turns 25 J into heat. The other 16 J go to the crate.
 
 Take g = 10 m/s² in these sums. 9.8 is closer.
+
+## What to hand over, and what to keep {#full-share}
+<!-- locator: Full text -->
+
+Ask two questions about each job. Can you check the result cheaply? And what happens if it’s wrong and nobody notices?
+
+Adding up 200 logs is long, but easy to check: do two or three by hand. So hand it over. How big g should be on your moon is different. Each check you have would say “all fine”, whatever number the AI picks. Only you know the plan.
+
+Keep the last step, too. You run the whole level, compare one number with the plan, and then you sign. If something is wrong, the players will come to you.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

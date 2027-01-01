@@ -21,9 +21,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Two forces act on her.
-  - Centimeters into meters.
-  - What is left over, divided by the mass.
+  - 'A smaller one: a 10 kg dog, 10 cm deep, on a mat of 2000 N/m.'
+  - 'Up: 2000 × 0.1 = 200 N. Down: 100 N. So 100 N are left over.'
+  - 100 ÷ 10 = 10 m/s², upward.
   parts:
   - kind: number
     ask: How hard does the mat push her up, in N?
@@ -56,9 +56,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Two forces act on her.
-  - Centimeters into meters.
-  - What is left over, divided by the mass.
+  - 'A smaller one: a 10 kg dog, 10 cm deep, on a mat of 2000 N/m.'
+  - 'Up: 2000 × 0.1 = 200 N. Down: 100 N. So 100 N are left over.'
+  - 100 ÷ 10 = 10 m/s², upward.
   parts:
   - kind: number
     ask: How hard does the mat push her up, in N?
@@ -92,9 +92,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Two forces act on her.
-  - Centimeters into meters.
-  - What is left over, divided by the mass.
+  - 'A smaller one: a 10 kg dog, 10 cm deep, on a mat of 2000 N/m.'
+  - 'Up: 2000 × 0.1 = 200 N. Down: 100 N. So 100 N are left over.'
+  - 100 ÷ 10 = 10 m/s², upward.
   parts:
   - kind: number
     ask: How hard does the mat push her up, in N?
@@ -128,9 +128,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many newtons for each centimeter?
-  - 'Standing still: the mat carries the whole weight.'
-  - The child is still on it.
+  - 'A smaller one: 10 kg sink 2 cm. With a second child it’s 5 cm.'
+  - 100 N for 2 cm is 50 N for each cm. So 5 cm take 250 N.
+  - That’s 25 kg in all. The second child has 15 kg.
   parts:
   - kind: number
     ask: How hard does the mat push up on both together, in N?
@@ -161,9 +161,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many newtons for each centimeter?
-  - 'Standing still: the mat carries the whole weight.'
-  - The child is still on it.
+  - 'A smaller one: 10 kg sink 2 cm. With a second child it’s 5 cm.'
+  - 100 N for 2 cm is 50 N for each cm. So 5 cm take 250 N.
+  - That’s 25 kg in all. The second child has 15 kg.
   parts:
   - kind: number
     ask: How hard does the mat push up on both together, in N?
@@ -195,9 +195,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many newtons for each centimeter?
-  - 'Standing still: the mat carries the whole weight.'
-  - The child is still on it.
+  - 'A smaller one: 10 kg sink 2 cm. With a second child it’s 5 cm.'
+  - 100 N for 2 cm is 50 N for each cm. So 5 cm take 250 N.
+  - That’s 25 kg in all. The second child has 15 kg.
   parts:
   - kind: number
     ask: How hard does the mat push up on both together, in N?
@@ -229,19 +229,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What belongs to a full round?
-  - His father has 4 times the mass, on the same mat.
-  - 4 times the mass, twice the time.
+  - 'A smaller one: from the lowest to the highest point takes 0.1 s, so a round takes 0.2 s.'
+  - '9 times the mass takes √9 = 3 times as long: 0.6 s.'
+  - Half a round isn’t a round. Count up and down.
   parts:
-  - kind: number
-    ask: How long does Leo need for one full round, in s?
-    right: 0.4
-    reply: 'Up and down again: 2 × 0.2 = 0.4.'
-    slips:
-    - t: 0.2
-      note: That’s only the way up. A round brings him back to the lowest point.
-    - t: 0.8
-      note: From the lowest to the highest point is half a round already.
   - kind: number
     ask: And how long does a round take his father, in s?
     right: 0.8
@@ -264,19 +255,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What belongs to a full round?
-  - His father has 4 times the mass, on the same mat.
-  - 4 times the mass, twice the time.
+  - 'A smaller one: from the lowest to the highest point takes 0.1 s, so a round takes 0.2 s.'
+  - '9 times the mass takes √9 = 3 times as long: 0.6 s.'
+  - Half a round isn’t a round. Count up and down.
   parts:
-  - kind: number
-    ask: How long does Leo need for one full round, in s?
-    right: 0.6
-    reply: 'Up and down again: 2 × 0.3 = 0.6.'
-    slips:
-    - t: 0.3
-      note: That’s only the way up. A round brings him back to the lowest point.
-    - t: 1.2
-      note: From the lowest to the highest point is half a round already.
   - kind: number
     ask: And how long does a round take his father, in s?
     right: 1.2
@@ -300,19 +282,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What belongs to a full round?
-  - His father has 4 times the mass, on the same mat.
-  - 4 times the mass, twice the time.
+  - 'A smaller one: from the lowest to the highest point takes 0.1 s, so a round takes 0.2 s.'
+  - '9 times the mass takes √9 = 3 times as long: 0.6 s.'
+  - Half a round isn’t a round. Count up and down.
   parts:
-  - kind: number
-    ask: How long does Leo need for one full round, in s?
-    right: 0.5
-    reply: 'Up and down again: 2 × 0.25 = 0.5.'
-    slips:
-    - t: 0.25
-      note: That’s only the way up. A round brings him back to the lowest point.
-    - t: 1
-      note: From the lowest to the highest point is half a round already.
   - kind: number
     ask: And how long does a round take his father, in s?
     right: 1
@@ -335,9 +308,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does a spring hold?
-  - At the top, all of it is height.
-  - Count the height from the deepest point first.
+  - 'A smaller one: 10 kg, 20 cm deep, 1000 N/m.'
+  - ½ × 1000 × 0.2 × 0.2 = 20 J.
+  - 20 J lift 100 N by 0.2 m. That’s just up to the level of the empty mat.
   parts:
   - kind: number
     ask: How much energy does the mat hold, in J?
@@ -368,9 +341,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does a spring hold?
-  - At the top, all of it is height.
-  - Count the height from the deepest point first.
+  - 'A smaller one: 10 kg, 20 cm deep, 1000 N/m.'
+  - ½ × 1000 × 0.2 × 0.2 = 20 J.
+  - 20 J lift 100 N by 0.2 m. That’s just up to the level of the empty mat.
   parts:
   - kind: number
     ask: How much energy does the mat hold, in J?
@@ -402,9 +375,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does a spring hold?
-  - At the top, all of it is height.
-  - Count the height from the deepest point first.
+  - 'A smaller one: 10 kg, 20 cm deep, 1000 N/m.'
+  - ½ × 1000 × 0.2 × 0.2 = 20 J.
+  - 20 J lift 100 N by 0.2 m. That’s just up to the level of the empty mat.
   parts:
   - kind: number
     ask: How much energy does the mat hold, in J?
@@ -436,19 +409,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What gets out depends on what’s in there now.
-  - Work out the change anew in each step.
-  - Half of it is 500 liters.
+  - 'A smaller one: 100 liters, and each minute half of what’s left gets out.'
+  - '100, 50, 25: the amount that goes gets smaller each time.'
+  - Write one number per step, and stop at the first one that’s small enough.
   parts:
-  - kind: number
-    ask: How many liters are left after 2 steps?
-    right: 640
-    reply: 1000, then 800, then 640.
-    slips:
-    - t: 600
-      note: In the second minute there’s less air in it, so less gets out.
-    - t: 800
-      note: That’s after one step.
   - kind: number
     ask: After how many steps is less than half of it left?
     right: 4
@@ -468,19 +432,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What gets out depends on what’s in there now.
-  - Work out the change anew in each step.
-  - Half of it is 300 liters.
+  - 'A smaller one: 100 liters, and each minute half of what’s left gets out.'
+  - '100, 50, 25: the amount that goes gets smaller each time.'
+  - Write one number per step, and stop at the first one that’s small enough.
   parts:
-  - kind: number
-    ask: How many liters are left after 2 steps?
-    right: 486
-    reply: 600, then 540, then 486.
-    slips:
-    - t: 480
-      note: In the second minute there’s less air in it, so less gets out.
-    - t: 540
-      note: That’s after one step.
   - kind: number
     ask: After how many steps is less than half of it left?
     right: 7
@@ -502,19 +457,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What gets out depends on what’s in there now.
-  - Work out the change anew in each step.
-  - Half of it is 400 liters.
+  - 'A smaller one: 100 liters, and each minute half of what’s left gets out.'
+  - '100, 50, 25: the amount that goes gets smaller each time.'
+  - Write one number per step, and stop at the first one that’s small enough.
   parts:
-  - kind: number
-    ask: How many liters are left after 2 steps?
-    right: 450
-    reply: 800, then 600, then 450.
-    slips:
-    - t: 400
-      note: In the second minute there’s less air in it, so less gets out.
-    - t: 600
-      note: That’s after one step.
   - kind: number
     ask: After how many steps is less than half of it left?
     right: 3
@@ -533,19 +479,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How much did the first cut change?
-  - The next cut changes half as much.
-  - Each time, as much is left as was just taken off.
+  - 'A smaller one: 1.8 with a step of 0.2 s, and 1.4 with 0.1 s.'
+  - The cut took off 0.4. The next one takes off 0.2, then 0.1, and so on.
+  - 'All of that together is 0.4 again: 1.4 − 0.4 = 1.0.'
   parts:
-  - kind: number
-    ask: Cut in half, the step also halves the miss. About what does the program say with 0.01 s, in m?
-    right: 1.52
-    reply: It went down by 0.04 m. The next cut takes off half as much, 0.02 m.
-    slips:
-    - t: 1.5
-      note: It doesn’t get all the way there in one cut.
-    - t: 1.54
-      note: With a shorter step the number still moves a little.
   - kind: number
     ask: Which height do these numbers head for, in m?
     right: 1.5
@@ -565,19 +502,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How much did the first cut change?
-  - The next cut changes half as much.
-  - Each time, as much is left as was just taken off.
+  - 'A smaller one: 1.8 with a step of 0.2 s, and 1.4 with 0.1 s.'
+  - The cut took off 0.4. The next one takes off 0.2, then 0.1, and so on.
+  - 'All of that together is 0.4 again: 1.4 − 0.4 = 1.0.'
   parts:
-  - kind: number
-    ask: Cut in half, the step also halves the miss. About what does the program say with 0.01 s, in m?
-    right: 2.06
-    reply: It went down by 0.12 m. The next cut takes off half as much, 0.06 m.
-    slips:
-    - t: 2
-      note: It doesn’t get all the way there in one cut.
-    - t: 2.12
-      note: With a shorter step the number still moves a little.
   - kind: number
     ask: Which height do these numbers head for, in m?
     right: 2
@@ -598,19 +526,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How much did the first cut change?
-  - The next cut changes half as much.
-  - Each time, as much is left as was just taken off.
+  - 'A smaller one: 1.8 with a step of 0.2 s, and 1.4 with 0.1 s.'
+  - The cut took off 0.4. The next one takes off 0.2, then 0.1, and so on.
+  - 'All of that together is 0.4 again: 1.4 − 0.4 = 1.0.'
   parts:
-  - kind: number
-    ask: Cut in half, the step also halves the miss. About what does the program say with 0.01 s, in m?
-    right: 1.82
-    reply: It went down by 0.04 m. The next cut takes off half as much, 0.02 m.
-    slips:
-    - t: 1.8
-      note: It doesn’t get all the way there in one cut.
-    - t: 1.84
-      note: With a shorter step the number still moves a little.
   - kind: number
     ask: Which height do these numbers head for, in m?
     right: 1.8
@@ -631,9 +550,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - First the net force, then the acceleration.
-  - Which of the two do you update first?
-  - The place gets the velocity that you’ve just worked out.
+  - 'A smaller one: 10 kg at 0 m and −1 m/s, with a net force of 50 N up. Step 0.1 s.'
+  - '50 ÷ 10 = 5 m/s². New velocity: −1 + 0.5 = −0.5 m/s.'
+  - 'Then the place, with the new velocity: 0 + (−0.5) × 0.1 = −0.05 m.'
   parts:
   - kind: number
     ask: The new velocity, in m/s?
@@ -667,9 +586,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - First the net force, then the acceleration.
-  - Which of the two do you update first?
-  - The place gets the velocity that you’ve just worked out.
+  - 'A smaller one: 10 kg at 0 m and −1 m/s, with a net force of 50 N up. Step 0.1 s.'
+  - '50 ÷ 10 = 5 m/s². New velocity: −1 + 0.5 = −0.5 m/s.'
+  - 'Then the place, with the new velocity: 0 + (−0.5) × 0.1 = −0.05 m.'
   parts:
   - kind: number
     ask: The new velocity, in m/s?
@@ -704,9 +623,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - First the net force, then the acceleration.
-  - Which of the two do you update first?
-  - The place gets the velocity that you’ve just worked out.
+  - 'A smaller one: 10 kg at 0 m and −1 m/s, with a net force of 50 N up. Step 0.1 s.'
+  - '50 ÷ 10 = 5 m/s². New velocity: −1 + 0.5 = −0.5 m/s.'
+  - 'Then the place, with the new velocity: 0 + (−0.5) × 0.1 = −0.05 m.'
   parts:
   - kind: number
     ask: The new velocity, in m/s?
@@ -741,9 +660,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Double it, bounce by bounce.
-  - Count the bounces, not the numbers.
-  - How many doublings make up for an eighth?
+  - 'A smaller one: 1 mm, doubled by each bounce. When is it more than 10 mm?'
+  - '2, 4, 8, 16: after 4 bounces.'
+  - Start with half of that, and it takes one bounce more.
   parts:
   - kind: number
     ask: After how many bounces are they more than 100 mm apart for the first time?
@@ -774,9 +693,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Double it, bounce by bounce.
-  - Count the bounces, not the numbers.
-  - How many doublings make up for a quarter?
+  - 'A smaller one: 1 mm, doubled by each bounce. When is it more than 10 mm?'
+  - '2, 4, 8, 16: after 4 bounces.'
+  - Start with half of that, and it takes one bounce more.
   parts:
   - kind: number
     ask: After how many bounces are they more than 100 mm apart for the first time?
@@ -808,9 +727,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Double it, bounce by bounce.
-  - Count the bounces, not the numbers.
-  - How many doublings make up for half?
+  - 'A smaller one: 1 mm, doubled by each bounce. When is it more than 10 mm?'
+  - '2, 4, 8, 16: after 4 bounces.'
+  - Start with half of that, and it takes one bounce more.
   parts:
   - kind: number
     ask: After how many bounces are they more than 100 mm apart for the first time?
@@ -848,9 +767,9 @@ exercises:
   - place     uses v from last step
   - v         uses push / mass
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “The scale shows 300 kg for a cat.”'
+  - 'The log says: cat 3, rule: kg = 100 * cat. So somebody took meters and centimeters here.'
+  - Work it out with your claim. If the number in the report comes out, the claim fits.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -893,9 +812,9 @@ exercises:
   - stiff    5000 N per meter
   - push     stiff * sinks
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “The scale shows 300 kg for a cat.”'
+  - 'The log says: cat 3, rule: kg = 100 * cat. So somebody took meters and centimeters here.'
+  - Work it out with your claim. If the number in the report comes out, the claim fits.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -938,14 +857,14 @@ exercises:
   - saved    0.537 m
   - chance   none, no dice
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “The scale shows 300 kg for a cat.”'
+  - 'The log says: cat 3, rule: kg = 100 * cat. So somebody took meters and centimeters here.'
+  - Work it out with your claim. If the number in the report comes out, the claim fits.
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The saved start isn’t quite the real one
+    - The saved start is rounded
     wrong:
     - t: The ball moves by chance
       note: Line 4 says no. And then it wouldn’t be right at first.

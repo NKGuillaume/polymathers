@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Put the velocity you have now into the rule.
-  - Change per second × step.
-  - Add it to the velocity, then start over.
+  - 'A smaller one: the rule is 6 − 2 × velocity, from rest, with steps of 0.5 s.'
+  - 'At 0 the rule gives 6: 0 + 6 × 0.5 = 3 m/s.'
+  - 'At 3 it gives 0: 3 + 0 × 0.5 = 3 m/s. Put in the new velocity each time.'
   parts:
   - kind: number
     ask: How fast is it after one step, in m/s?
@@ -59,9 +59,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Put the velocity you have now into the rule.
-  - Change per second × step.
-  - Add it to the velocity, then start over.
+  - 'A smaller one: the rule is 6 − 2 × velocity, from rest, with steps of 0.5 s.'
+  - 'At 0 the rule gives 6: 0 + 6 × 0.5 = 3 m/s.'
+  - 'At 3 it gives 0: 3 + 0 × 0.5 = 3 m/s. Put in the new velocity each time.'
   parts:
   - kind: number
     ask: How fast is it after one step, in m/s?
@@ -101,9 +101,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Put the velocity you have now into the rule.
-  - Change per second × step.
-  - Add it to the velocity, then start over.
+  - 'A smaller one: the rule is 6 − 2 × velocity, from rest, with steps of 0.5 s.'
+  - 'At 0 the rule gives 6: 0 + 6 × 0.5 = 3 m/s.'
+  - 'At 3 it gives 0: 3 + 0 × 0.5 = 3 m/s. Put in the new velocity each time.'
   parts:
   - kind: number
     ask: How fast is it after one step, in m/s?
@@ -144,9 +144,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Velocity changes the place, acceleration changes the velocity.
-  - 'Each time: old number + change per second × step.'
-  - Watch the minus signs.
+  - 'A smaller one: height 5 m, velocity 2 m/s, acceleration −10 m/s², step 0.1 s.'
+  - 'Height: 5 + 2 × 0.1 = 5.2 m.'
+  - 'Velocity: 2 + (−10) × 0.1 = 1 m/s.'
   parts:
   - kind: number
     ask: The new height, in m?
@@ -180,9 +180,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Velocity changes the place, acceleration changes the velocity.
-  - 'Each time: old number + change per second × step.'
-  - Watch the minus signs.
+  - 'A smaller one: height 5 m, velocity 2 m/s, acceleration −10 m/s², step 0.1 s.'
+  - 'Height: 5 + 2 × 0.1 = 5.2 m.'
+  - 'Velocity: 2 + (−10) × 0.1 = 1 m/s.'
   parts:
   - kind: number
     ask: The new place, in m?
@@ -217,9 +217,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Velocity changes the place, acceleration changes the velocity.
-  - 'Each time: old number + change per second × step.'
-  - Watch the minus signs.
+  - 'A smaller one: height 5 m, velocity 2 m/s, acceleration −10 m/s², step 0.1 s.'
+  - 'Height: 5 + 2 × 0.1 = 5.2 m.'
+  - 'Velocity: 2 + (−10) × 0.1 = 1 m/s.'
   parts:
   - kind: number
     ask: The new height, in m?
@@ -254,9 +254,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What is the rule for the change?
-  - 84 − 20 = 64, and a quarter of that goes.
-  - Then the same again, with the new number.
+  - 'A smaller one: 100 liters, and each hour a tenth of what’s there runs out.'
+  - 'First hour: 10 go, so 90 are left.'
+  - 'Second hour: a tenth of 90 is 9, so 81. Not 10 again.'
   parts:
   - kind: number
     ask: How warm is it after 1 minute, in °C?
@@ -286,9 +286,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What is the rule for the change?
-  - A quarter of 800 comes on top.
-  - Then the same again, with the new number.
+  - 'A smaller one: 100 liters, and each hour a tenth of what’s there runs out.'
+  - 'First hour: 10 go, so 90 are left.'
+  - 'Second hour: a tenth of 90 is 9, so 81. Not 10 again.'
   parts:
   - kind: number
     ask: How many fish are there after 1 year?
@@ -318,9 +318,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What is the rule for the change?
-  - How many don’t know it yet? A tenth of those.
-  - Then the same again, with the new number.
+  - 'A smaller one: 100 liters, and each hour a tenth of what’s there runs out.'
+  - 'First hour: 10 go, so 90 are left.'
+  - 'Second hour: a tenth of 90 is 9, so 81. Not 10 again.'
   parts:
   - kind: number
     ask: How many know it after 1 day?
@@ -349,19 +349,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many times does the new step fit into 6 s?
-  - Half the step is twice the work.
-  - And what do you get for it?
+  - 'A smaller one: with steps of 0.2 s, a loop misses by 10 cm.'
+  - With 0.1 s it freezes each number only half as long.
+  - 'So the miss is about half as big: 5 cm.'
   parts:
-  - kind: number
-    ask: How many steps does the loop take now?
-    right: 120
-    reply: 6 s ÷ 0.05 s = 120.
-    slips:
-    - t: 60
-      note: That was before. The steps are shorter now.
-    - t: 30
-      note: Shorter steps, so you need more of them.
   - kind: number
     ask: About how big do you expect the miss to be, in m?
     right: 0.4
@@ -383,19 +374,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many times does the new step fit into 10 s?
-  - Half the step is twice the work.
-  - And what do you get for it?
+  - 'A smaller one: with steps of 0.2 s, a loop misses by 10 cm.'
+  - With 0.1 s it freezes each number only half as long.
+  - 'So the miss is about half as big: 5 cm.'
   parts:
-  - kind: number
-    ask: How many steps does the loop take now?
-    right: 40
-    reply: 10 s ÷ 0.25 s = 40.
-    slips:
-    - t: 20
-      note: That was before. The steps are shorter now.
-    - t: 10
-      note: Shorter steps, so you need more of them.
   - kind: number
     ask: About how big do you expect the miss to be, in m?
     right: 1.5
@@ -418,19 +400,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many times does the new step fit into 8 s?
-  - Half the step is twice the work.
-  - And what do you get for it?
+  - 'A smaller one: with steps of 0.2 s, a loop misses by 10 cm.'
+  - With 0.1 s it freezes each number only half as long.
+  - 'So the miss is about half as big: 5 cm.'
   parts:
-  - kind: number
-    ask: How many steps does the loop take now?
-    right: 80
-    reply: 8 s ÷ 0.1 s = 80.
-    slips:
-    - t: 40
-      note: That was before. The steps are shorter now.
-    - t: 20
-      note: Shorter steps, so you need more of them.
   - kind: number
     ask: About how big do you expect the miss to be, in m/s?
     right: 0.3
@@ -511,10 +484,46 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “with short steps, there is no miss.”'
+  - With 0.1 s it was 8 cm, with 0.05 s it was 4 cm, with 0.025 s it was 2 cm.
+  - It gets smaller each time, but it isn’t 0. Ask what stays frozen during a step.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: The step only hurts if something changes in it.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - The frozen number stays right
+    wrong:
+    - t: Long steps are more exact than short ones
+      note: Never more exact. Here they’re just as good.
+    - t: The velocity doesn’t change
+      note: It does change, by the same amount each second.
+    reply: 10 m/s² for 3 s is 30 m/s, in one step or in 300.
+  prompt: '**Claim:** if the acceleration never changes, even long steps give the right velocity.'
+  reference_answer: 'A loop misses because the change gets old. Here it can’t. (The place would still be off: the
+    velocity does change during a step.)'
+  difficulty: 2
+- key: true-for-steps-2
+  case_of: true-for-steps
+  concept: time-step
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “with short steps, there is no miss.”'
+  - With 0.1 s it was 8 cm, with 0.05 s it was 4 cm, with 0.025 s it was 2 cm.
+  - It gets smaller each time, but it isn’t 0. Ask what stays frozen during a step.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -524,7 +533,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It adds exactly what you tell it to add.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -540,43 +549,15 @@ exercises:
   prompt: '**Claim:** a computer adds without mistakes, so its simulation is exact.'
   reference_answer: The adding is fine. But each step uses a change that is already a bit old at its end.
   difficulty: 2
-- key: true-for-steps-2
-  concept: time-step
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: The step only hurts if something changes in it.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - A frozen number that never changes isn’t old
-    wrong:
-    - t: Long steps are more exact than short ones
-      note: Never more exact. Here they’re just as good.
-    - t: The velocity doesn’t change in that case
-      note: It does change, by the same amount each second.
-    reply: 10 m/s² for 3 s is 30 m/s, in one step or in 300.
-  prompt: '**Claim:** if the acceleration never changes, even long steps give the right velocity.'
-  reference_answer: 'A loop misses because the change gets old. Here it can’t. (The place would still be off: the
-    velocity does change during a step.)'
-  difficulty: 2
-  case_of: true-for-steps
 - key: true-for-steps-3
   concept: time-step
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “with short steps, there is no miss.”'
+  - With 0.1 s it was 8 cm, with 0.05 s it was 4 cm, with 0.025 s it was 2 cm.
+  - It gets smaller each time, but it isn’t 0. Ask what stays frozen during a step.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -586,7 +567,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: A game has to be ready 60 times a second.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What speaks against it?
     right:
@@ -611,43 +594,32 @@ exercises:
   - 'for i in range(2):'
   - '    a = 8 - v / 2'
   - '    v = v + a'
-  - 'print(v)   # 12.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(v)
+  solved:
+  - 'A smaller one: v = 0, a = 4, two steps of 0.5 s. By hand: 2, then 4 m/s.'
+  - If the code adds a without the step, it says 4, then 8.
+  - 'And count the turns: turns × step is the time that has gone by.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: How much does half a second add? Which line adds more?
-    reply: Line 4 adds a whole second’s worth.
-  - kind: fix
-    ask: Fix it.
-    text: '    v = v + {{a * dt}}'
-    tiles:
-    - t: a / dt
-      note: A short step should add less, not more.
-    - t: dt
-      note: Then the acceleration isn’t used at all.
-    reply: 0 + 8 × 0.5 = 4, then 4 + 6 × 0.5 = 7.
-    typed:
-    - '    v = v + dt * a'
-    - '    v = v + a * 0.5'
+  - kind: number
+    ask: What does it print?
+    right: 12
     slips:
-    - t: '    v = a * dt'
-      note: That forgets the velocity it had before.
+    - t: 7
+      note: That’s right for a boat. But does line 4 use dt?
+    - t: 16
+      note: The second time, a is 8 − 8 ÷ 2 = 4.
+    reply: 0 + 8 = 8, then 8 + 4 = 12. With dt it’s 4, and then 4 + 6 × 0.5 = 7 m/s.
   - kind: choice
     ask: What would this game do on a screen with more frames?
     right:
     - Speed up even faster
     wrong:
     - t: Speed up at the same pace
-      note: Each frame adds a whole second’s worth, so more frames add more.
+      note: For that, each step has to be multiplied by dt.
     - t: Speed up more slowly
-      note: More frames mean more times of adding.
-    reply: Without the step, each frame counts as a whole second.
-  prompt: The motorboat again, 2 steps of 0.5 s. It should be at 7 m/s. In the game it’s too fast.
+      note: Each frame adds a whole second.
+    reply: Without dt, each frame counts as a whole second.
+  prompt: The motorboat again, with 2 steps of 0.5 s. Read the code before you run it.
   reference_answer: Change per second × step. Here the step was left out.
   difficulty: 2
 - key: loop-code-2
@@ -659,39 +631,32 @@ exercises:
   - v, dt = 0, 0.5
   - 'for i in range(4):'
   - '    v = v + (8 - v / 2) * dt'
-  - 'print(round(v, 1))   # 10.9'
-  solved: *id003
+  - print(round(v, 1))
+  solved:
+  - 'A smaller one: v = 0, a = 4, two steps of 0.5 s. By hand: 2, then 4 m/s.'
+  - If the code adds a without the step, it says 4, then 8.
+  - 'And count the turns: turns × step is the time that has gone by.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: How many seconds does this loop work out?
     right: 2
-    miss: How many seconds does this loop cover?
-    reply: 4 steps of 0.5 s are only 2 s.
-  - kind: fix
-    ask: Fix it.
-    text: 'for i in range({{8}}):'
-    tiles:
-    - t: '2'
-      note: That would be only 1 s.
-    - t: '16'
-      note: That would be 8 s.
-    reply: 4 s ÷ 0.5 s = 8 steps.
-    typed:
-    - 'for i in range(int(4 / dt)):'
     slips:
-    - t: 'for i in range(5):'
-      note: 5 steps of half a second are 2.5 s.
+    - t: 4
+      note: That’s the number of turns. Each one is half a second.
+    - t: 8
+      note: That’s how many turns it would need for 4 s.
+    reply: 4 turns × 0.5 s = 2 s. So it stops halfway.
   - kind: choice
-    ask: Somebody makes dt half as long. What else has to change?
+    ask: You fix that. Then somebody makes dt half as long. What else has to change?
     right:
-    - The number of steps, it has to double
+    - The number of steps, doubled
     wrong:
     - t: Nothing, the loop takes care of it
-      note: With 8 steps of 0.25 s, only 2 s go by.
-    - t: The 8 from the motor, it has to be halved
-      note: The motor doesn’t know anything about steps.
-    reply: Steps × dt is the time that goes by.
-  prompt: The boat should run for 4 s, in steps of 0.5 s. It should get to about 14.4 m/s.
+      note: It just counts turns. It doesn’t know about seconds.
+    - t: The 8 from the motor, halved
+      note: The motor doesn’t care about your steps.
+    reply: Turns × dt has to stay 4 s.
+  prompt: The boat should run for 4 s, in steps of 0.5 s. Read the code before you run it.
   reference_answer: The number of steps is the time divided by the step.
   difficulty: 2
   case_of: loop-code
@@ -705,26 +670,32 @@ exercises:
   - 'for i in range(4):'
   - '    a = 8 - v / 2'
   - '    v = v + a * dt'
-  - 'print(v)   # 15.0'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: v = 0, a = 4, two steps of 0.5 s. By hand: 2, then 4 m/s.'
+  - If the code adds a without the step, it says 4, then 8.
+  - 'And count the turns: turns × step is the time that has gone by.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 15
+    slips:
+    - t: 13.8
+      note: That’s the truth. The loop does only four long steps.
+    - t: 32
+      note: a gets smaller with each turn.
+    reply: 8, 12, 14, 15.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “My formula gives 13.8 m/s, so your rule is wrong!” What do you answer?'
     right:
-    - With a step of 1 s, such a miss is normal
+    - With steps of 1 s, that’s normal
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The tester’s formula is for another boat
-      note: It’s the same boat. Both are as they should be.
-    reply: With half the step, it’s 14.4. It comes closer.
-  prompt: 'A tester worked it out with a formula: after 4 s, the boat has 13.8 m/s. “Your loop says 15, so your
-    rule is wrong!”'
+    - t: You’re right, the rule is wrong
+      note: A shorter step would get closer with the same rule.
+    - t: You’re wrong, a formula is never exact
+      note: Here the formula is exact. The loop isn’t.
+    reply: With steps of 0.1 s, the same rule gives about 13.9. So the miss comes from the step.
+  prompt: The boat runs for 4 s, in steps of 1 s. Read the code before you run it.
   reference_answer: Rule and loop are right. The step is long, so the loop misses by about 1.2 m/s.
   difficulty: 2
   case_of: loop-code
@@ -732,17 +703,17 @@ exercises:
   concept: euler-method
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: New value = old value + {{change}} per second × {{step}}. Then you work out the change {{again}}, with the
-    new numbers.
-  decoys:
-  - sum
-  - half
-  - only once
-  prompt: How does Euler’s method find the next number?
-  reference_answer: A rule for the change, a short step, and repeat.
+  dimension: application
+  prompt: A kart has 4 m/s. The rule for its acceleration is 10 − 2 × velocity, and the step is 0.5 s.
+  reference_answer: 10 − 2 × 4 = 2, and 2 × 0.5 = 1. Then it starts over with 5 m/s.
   difficulty: 1
+  format: blanks
+  text: Right now the rule gives {{2 m/s²}}, so one step adds {{1 m/s}}. For the next step, you put {{the new velocity}}
+    into the rule.
+  decoys:
+  - 6 m/s²
+  - 2 m/s
+  - the old velocity
 - key: loop-recall-b
   concept: euler-method
   kind: end_check
@@ -834,15 +805,17 @@ exercises:
   concept: time-step
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The miss is about {{half}} as big, but the computer needs {{twice}} as many steps.
-  decoys:
-  - four times
-  - a tenth
-  prompt: You make the time step half as long. What do you get, and what does it cost?
-  reference_answer: Closer to the truth, for more work.
+  dimension: application
+  prompt: With steps of 0.1 s, a loop takes 50 steps and misses by 8 cm. Now you take steps of 0.05 s.
+  reference_answer: 'Half the step: twice the work, and about half the miss.'
   difficulty: 1
+  format: blanks
+  text: It takes {{100}} steps and misses by about {{4 cm}}. For a miss of about 2 cm, you need steps of {{0.025
+    s}}.
+  decoys:
+  - '25'
+  - 16 cm
+  - 0.2 s
 - key: step-recall-b
   concept: time-step
   kind: end_check
@@ -957,7 +930,7 @@ A moving thing needs two of these lines. The velocity changes the place, and the
 
 <!-- task: short-enough -->
 
-## Find it, fix it, say why {#together}
+## Read it before you run it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: euler-method -->
 <!-- short -->

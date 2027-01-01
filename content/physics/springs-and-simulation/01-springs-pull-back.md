@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Centimeters into meters first.
-  - 'Size: stiffness × stretch. Direction: back toward rest.'
-  - Acceleration is net force divided by mass.
+  - 'A smaller one: 100 N/m, 3 cm to the right, 1 kg.'
+  - '3 cm is 0.03 m. Size: 100 × 0.03 = 3 N, and back toward rest means to the left: −3 N.'
+  - −3 ÷ 1 = −3 m/s².
   parts:
   - kind: number
     ask: What is the force of the spring on the cart, in N, with its sign?
@@ -52,9 +52,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Centimeters into meters first.
-  - 'Size: stiffness × stretch. Direction: back toward rest.'
-  - Acceleration is net force divided by mass.
+  - 'A smaller one: 100 N/m, 3 cm to the right, 1 kg.'
+  - '3 cm is 0.03 m. Size: 100 × 0.03 = 3 N, and back toward rest means to the left: −3 N.'
+  - −3 ÷ 1 = −3 m/s².
   parts:
   - kind: number
     ask: What is the force of the spring on the cart, in N, with its sign?
@@ -88,9 +88,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Centimeters into meters first.
-  - 'Size: stiffness × stretch. Direction: back toward rest.'
-  - Acceleration is net force divided by mass.
+  - 'A smaller one: 100 N/m, 3 cm to the right, 1 kg.'
+  - '3 cm is 0.03 m. Size: 100 × 0.03 = 3 N, and back toward rest means to the left: −3 N.'
+  - −3 ÷ 1 = −3 m/s².
   parts:
   - kind: number
     ask: What is the force of the spring on the cart, in N, with its sign?
@@ -124,9 +124,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Hanging still means that the forces cancel.
-  - Stiffness = force ÷ stretch.
-  - Twice the weight would give twice the stretch.
+  - 'A smaller one: 1 kg hangs still, and the spring is 2 cm longer.'
+  - '10 N for 0.02 m: 10 ÷ 0.02 = 500 N/m.'
+  - 'With 3 kg it’s 30 N: 30 ÷ 500 = 0.06 m.'
   parts:
   - kind: number
     ask: How stiff is the spring, in N/m?
@@ -159,9 +159,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Hanging still means that the forces cancel.
-  - Stiffness = force ÷ stretch.
-  - Twice the weight would give twice the stretch.
+  - 'A smaller one: 1 kg hangs still, and the spring is 2 cm longer.'
+  - '10 N for 0.02 m: 10 ÷ 0.02 = 500 N/m.'
+  - 'With 3 kg it’s 30 N: 30 ÷ 500 = 0.06 m.'
   parts:
   - kind: number
     ask: How stiff is the spring, in N/m?
@@ -195,9 +195,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Hanging still means that the forces cancel.
-  - Stiffness = force ÷ stretch.
-  - Twice the weight would give twice the stretch.
+  - 'A smaller one: 1 kg hangs still, and the spring is 2 cm longer.'
+  - '10 N for 0.02 m: 10 ÷ 0.02 = 500 N/m.'
+  - 'With 3 kg it’s 30 N: 30 ÷ 500 = 0.06 m.'
   parts:
   - kind: number
     ask: How stiff is the spring, in N/m?
@@ -296,9 +296,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How long is one round?
-  - Does a wider swing change that?
-  - One round is four times the way from the end to the middle.
+  - 'A smaller one: 4 rounds in 2 s, pulled out 1 cm.'
+  - One round takes 0.5 s, and it stays 0.5 s when you pull out 2 cm.
+  - 'But the way grows: 4 × 2 = 8 cm in each round.'
   parts:
   - kind: number
     ask: How many seconds do 5 rounds take now?
@@ -331,9 +331,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How long is one round?
-  - Does a wider swing change that?
-  - One round is four times the way from the end to the middle.
+  - 'A smaller one: 4 rounds in 2 s, pulled out 1 cm.'
+  - One round takes 0.5 s, and it stays 0.5 s when you pull out 2 cm.
+  - 'But the way grows: 4 × 2 = 8 cm in each round.'
   parts:
   - kind: number
     ask: How many seconds do 10 rounds take now?
@@ -367,9 +367,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How long is one round?
-  - Does a wider swing change that?
-  - One round is four times the way from the end to the middle.
+  - 'A smaller one: 4 rounds in 2 s, pulled out 1 cm.'
+  - One round takes 0.5 s, and it stays 0.5 s when you pull out 2 cm.
+  - 'But the way grows: 4 × 2 = 8 cm in each round.'
   parts:
   - kind: number
     ask: How many seconds do 8 rounds take now?
@@ -466,10 +466,45 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “in the middle, the cart stands still for a moment, because no force acts.”'
+  - No force means no change, so it keeps the speed it has. The claim breaks.
+  - 'Look at the ends and at the middle: what’s the force, and what’s the speed?'
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: As long as the spring isn’t pulled too far.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - Twice the way, at twice the speed
+    wrong:
+    - t: The weight feels lighter further down
+      note: The Earth pulls it with the same force everywhere.
+    - t: The spring pulls equally hard everywhere
+      note: It pulls harder the further you stretch it. That’s why it works.
+    reply: So each round takes as long as before.
+  prompt: '**Claim:** if you pull a weight on a spring twice as far down, it bobs at the same pace.'
+  reference_answer: Twice the stretch is twice the force, so everything happens twice as fast, over twice the way.
+  difficulty: 2
+- key: true-on-a-spring-2
+  case_of: true-on-a-spring
+  concept: oscillation
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “in the middle, the cart stands still for a moment, because no force acts.”'
+  - No force means no change, so it keeps the speed it has. The claim breaks.
+  - 'Look at the ends and at the middle: what’s the force, and what’s the speed?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -479,7 +514,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: The pull changes the speed. It isn’t the speed.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -496,42 +531,15 @@ exercises:
   reference_answer: Force goes with the change of velocity. At the far end the change is greatest, and the velocity
     is 0.
   difficulty: 2
-- key: true-on-a-spring-2
-  concept: oscillation
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: As long as the spring isn’t pulled too far.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - Twice the way, at twice the speed
-    wrong:
-    - t: The weight feels lighter further down
-      note: The Earth pulls it with the same force everywhere.
-    - t: The spring pulls equally hard everywhere
-      note: It pulls harder the further you stretch it. That’s why it works.
-    reply: So each round takes as long as before.
-  prompt: '**Claim:** if you pull a weight on a spring twice as far down, it bobs at the same pace.'
-  reference_answer: Twice the stretch is twice the force, so everything happens twice as fast, over twice the way.
-  difficulty: 2
-  case_of: true-on-a-spring
 - key: true-on-a-spring-3
   concept: oscillation
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “in the middle, the cart stands still for a moment, because no force acts.”'
+  - No force means no change, so it keeps the speed it has. The claim breaks.
+  - 'Look at the ends and at the middle: what’s the force, and what’s the speed?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -541,7 +549,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Rest is where the force is 0, not where the motion ends.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -565,43 +575,32 @@ exercises:
   - 'k = 40     # N/m'
   - place = 0.2
   - force = k * place
-  - 'print(force)   # 8.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(force)
+  solved:
+  - 'A smaller one: k = 10, and the cart is 0.1 m to the right. The force has to be −1 N.'
+  - If the code says +1, it pushes away from rest.
+  - And the stretch is the length now minus the length at rest, not the whole spring.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Which way should the force point, and which way does plus 8 point?
-    reply: Line 3 pushes the cart away from rest.
-  - kind: fix
-    ask: Fix it.
-    text: force = {{-k * place}}
-    tiles:
-    - t: k / place
-      note: More stretch has to give more force, not less.
-    - t: k - place
-      note: 'Newtons per meter minus meters: that has no meaning.'
-    reply: −40 × 0.2 = −8 N, to the left.
-    typed:
-    - force = -place * k
-    - force = -40 * place
+  - kind: number
+    ask: What does it print?
+    right: 8
     slips:
-    - t: force = abs(k * place)
-      note: That’s plus 8 again, away from rest.
+    - t: -8
+      note: That’s the real force. Is there a minus in line 3?
+    - t: 200
+      note: Line 3 multiplies.
+    reply: 40 × 0.2 = +8, so to the right. The real force is −8 N, back toward rest.
   - kind: choice
-    ask: Why can’t this cart ever come back?
+    ask: What will players see?
     right:
-    - The further out it is, the harder it’s pushed out
+    - The cart flies off to the right
     wrong:
-    - t: The spring has no force at all in this game
-      note: It has 8 N. They point the wrong way.
-    - t: The cart has too much mass for this spring
-      note: There’s no mass in this code.
-    reply: Each step out makes the next push bigger.
-  prompt: A cart is 0.2 m to the right of rest. Right is plus. In the game it flies off the screen.
+    - t: The cart swings around its rest
+      note: For that, the force has to point back.
+    - t: The cart stays where it is
+      note: There’s a force of 8 N on it.
+    reply: The further out it is, the harder it’s pushed out. So it never comes back.
+  prompt: A cart on a spring is 0.2 m to the right of rest. Right is plus. Read the code before you run it.
   reference_answer: A spring pulls back, so the force has the opposite sign of the place.
   difficulty: 2
 - key: spring-code-2
@@ -613,41 +612,32 @@ exercises:
   - k = 100
   - rest, now = 0.3, 0.35
   - force = k * now
-  - 'print(round(force, 2))   # 35.0'
-  solved: *id003
+  - print(round(force, 2))
+  solved:
+  - 'A smaller one: k = 10, and the cart is 0.1 m to the right. The force has to be −1 N.'
+  - If the code says +1, it pushes away from rest.
+  - And the stretch is the length now minus the length at rest, not the whole spring.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: How far is the spring stretched? Which line uses another number?
-    reply: Line 3 takes the whole length.
-  - kind: fix
-    ask: Fix it.
-    text: force = k * {{(now - rest)}}
-    tiles:
-    - t: rest
-      note: Then it would pull with 30 N all the time.
-    - t: (now + rest)
-      note: Stretch is how much longer it got.
-    reply: 0.35 − 0.3 = 0.05 m, and 100 × 0.05 = 5 N. This code gives the size only.
-    typed:
-    - force = 100 * (now - rest)
-    - force = k * (now - 0.3)
+  - kind: number
+    ask: What does it print?
+    right: 35
     slips:
-    - t: force = k * (rest - now)
-      note: Right size. But here longer should give a plus.
+    - t: 5
+      note: That’s the real pull. Which length does line 3 take?
+    - t: 30
+      note: That’s with the length at rest.
+    reply: '100 × 0.35 = 35. Only the stretch counts: 100 × 0.05 = 5 N.'
   - kind: choice
-    ask: What would this game show for a spring that nobody pulls?
+    ask: What does this code say for a spring that nobody pulls?
     right:
     - 30 N, out of nothing
     wrong:
     - t: 0 N, as it should be
-      note: It takes the whole length, and that’s 0.3 m.
-    - t: 5 N, as it should be now
-      note: For 5 N it has to be 5 cm longer.
-    reply: 100 × 0.3 = 30. Testing the easy case finds it at once.
-  prompt: A spring is 0.3 m long when nobody pulls. Now it’s 0.35 m long and should pull with 5 N. In the game it
-    pulls far too hard.
+      note: Put 0.3 into line 3.
+    - t: 5 N, just like now
+      note: Line 3 takes the length, and that’s 0.3 then.
+    reply: 100 × 0.3 = 30. A spring at rest has to give 0.
+  prompt: A spring is 0.3 m long when nobody pulls. Now it’s 0.35 m long. Read the code before you run it.
   reference_answer: Stretch is the length now minus the length at rest.
   difficulty: 2
   case_of: spring-code
@@ -661,26 +651,32 @@ exercises:
   - place, v = 0, 3
   - force = -k * place
   - v = v + force / mass * 0.1
-  - 'print(v)   # 3.0'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: k = 10, and the cart is 0.1 m to the right. The force has to be −1 N.'
+  - If the code says +1, it pushes away from rest.
+  - And the stretch is the length now minus the length at rest, not the whole spring.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 3
+    slips:
+    - t: 0
+      note: 0 is the force. What does line 4 do with v?
+    - t: 0.1
+      note: That’s only the step.
+    reply: The force is 0, so v stays 3.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “The force is 0, but the cart is still moving. The spring is broken!” What do you answer?'
     right:
     - No force, so the 3 m/s stay
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The cart will stop a moment later in the middle
-      note: It’s already on its way out to the other side.
-    reply: Without a force, the velocity doesn’t change.
-  prompt: 'A cart swings on a spring. A tester says: “In the middle the force is 0, but the cart is still moving.
-    The spring is broken!”'
+    - t: You’re right, v should be 0 there
+      note: In the middle the cart is at its fastest.
+    - t: You’re right, a force is missing
+      note: At rest the spring isn’t stretched, so it pulls with 0 N.
+    reply: A force changes the velocity. Without one, the cart just goes on.
+  prompt: A cart swings on a spring. Right now it goes through the middle. Read the code before you run it.
   reference_answer: At the place of rest the force is 0, so the cart keeps its speed and runs on.
   difficulty: 2
   case_of: spring-code
@@ -688,17 +684,16 @@ exercises:
   concept: spring-force
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The force is stiffness {{times}} stretch, and it points back toward {{rest}}. Twice the stretch gives {{twice}}
-    the force.
-  decoys:
-  - plus
-  - the far end
-  - four times
-  prompt: How hard does a spring pull, and which way?
-  reference_answer: Force = −stiffness × stretch.
+  dimension: application
+  prompt: A spring pulls with 6 N when the cart is 2 cm to the right of rest.
+  reference_answer: Force and stretch grow together, and the force always points back toward rest.
   difficulty: 1
+  format: blanks
+  text: At 4 cm it pulls with {{12 N}}, at 1 cm with {{3 N}}. When the cart is to the left of rest, the force points
+    to the {{right}}.
+  decoys:
+  - 8 N
+  - left
 - key: pulls-recall-b
   concept: spring-force
   kind: end_check
@@ -788,29 +783,31 @@ exercises:
   concept: oscillation
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
+  prompt: 'A cart swings on a spring, and you read two lines of its log. Line 1 says: speed 0. Line 2 says: force
+    0.'
+  reference_answer: At the ends the spring is stretched the most. In the middle it isn’t stretched at all.
+  difficulty: 1
   format: blanks
-  text: It’s fastest in the {{middle}}, where the force is {{zero}}. At the ends the speed is zero and the force
-    is {{greatest}}.
+  text: In line 1, the cart is {{at an end}}, and the force is {{greatest}}. In line 2, it’s {{in the middle}} and
+    at its {{top speed}}.
   decoys:
   - smallest
-  - corner
-  prompt: A cart swings on a spring. Where is it fast, and where is the force big?
-  reference_answer: Force and speed take turns.
-  difficulty: 1
+  - standing still
 - key: rounds-recall-b
   concept: oscillation
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A heavier thing takes {{longer}}, a stiffer spring makes it {{shorter}}. How far you {{pull}} makes no difference.
-  decoys:
-  - the same
-  - measure
-  prompt: What decides how long one round on a spring takes?
-  reference_answer: Mass and stiffness decide.
+  dimension: application
+  prompt: A cart on a spring needs 1 s for one round. You change one thing at a time.
+  reference_answer: More mass is slower to turn around, and a stiffer spring pulls harder. A wider swing is faster,
+    too, so the time stays.
   difficulty: 1
+  format: blanks
+  text: With a heavier cart, one round takes {{more than 1 s}}. With a stiffer spring, it takes {{less than 1 s}}.
+    Pulled out twice as far, it takes {{just 1 s}}.
+  decoys:
+  - no time at all
 - key: rounds-apply-a
   concept: oscillation
   kind: end_check

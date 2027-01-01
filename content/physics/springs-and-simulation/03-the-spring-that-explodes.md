@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy in a spring: ½ × stiffness × stretch × stretch.'
-  - Nothing rubs, so all of it turns into motion.
-  - ½ × mass × speed × speed.
+  - 'A smaller one: 100 N/m, pressed by 10 cm, pushes 1 kg.'
+  - '10 cm is 0.1 m: ½ × 100 × 0.1 × 0.1 = 0.5 J.'
+  - ½ × 1 × speed × speed = 0.5, so 1 m/s.
   parts:
   - kind: number
     ask: How much energy does the spring hold, in J?
@@ -52,9 +52,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy in a spring: ½ × stiffness × stretch × stretch.'
-  - Nothing rubs, so all of it turns into motion.
-  - ½ × mass × speed × speed.
+  - 'A smaller one: 100 N/m, pressed by 10 cm, pushes 1 kg.'
+  - '10 cm is 0.1 m: ½ × 100 × 0.1 × 0.1 = 0.5 J.'
+  - ½ × 1 × speed × speed = 0.5, so 1 m/s.
   parts:
   - kind: number
     ask: How much energy does the spring hold, in J?
@@ -91,9 +91,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy in a spring: ½ × stiffness × stretch × stretch.'
-  - Nothing rubs, so all of it turns into motion.
-  - ½ × mass × speed × speed.
+  - 'A smaller one: 100 N/m, pressed by 10 cm, pushes 1 kg.'
+  - '10 cm is 0.1 m: ½ × 100 × 0.1 × 0.1 = 0.5 J.'
+  - ½ × 1 × speed × speed = 0.5, so 1 m/s.
   parts:
   - kind: number
     ask: How much energy does the spring hold, in J?
@@ -129,21 +129,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Count both kinds of energy.
-  - What is the speed at the far end?
-  - ½ × stiffness × stretch × stretch = all of it.
+  - 'A smaller one: 2 kg on a spring of 100 N/m, 0.1 m from rest, at 1 m/s.'
+  - 'Spring: 0.5 J. Motion: 1 J. In all 1.5 J.'
+  - 'At the far end it’s all in the spring: 50 × stretch × stretch = 1.5, so about 0.17 m.'
   parts:
-  - kind: number
-    ask: How much energy is there in all, in J?
-    right: 12.5
-    reply: 4.5 + 8 = 12.5.
-    slips:
-    - t: 4.5
-      note: That’s in the spring. But the thing is moving, too.
-    - t: 8
-      note: That’s the motion. But the spring is stretched, too.
-    - t: 25
-      note: Both sums have a ½ in front.
   - kind: number
     ask: How far from rest does it get at most, in m?
     right: 0.5
@@ -164,21 +153,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Count both kinds of energy.
-  - What is the speed at the far end?
-  - ½ × stiffness × stretch × stretch = all of it.
+  - 'A smaller one: 2 kg on a spring of 100 N/m, 0.1 m from rest, at 1 m/s.'
+  - 'Spring: 0.5 J. Motion: 1 J. In all 1.5 J.'
+  - 'At the far end it’s all in the spring: 50 × stretch × stretch = 1.5, so about 0.17 m.'
   parts:
-  - kind: number
-    ask: How much energy is there in all, in J?
-    right: 200
-    reply: 72 + 128 = 200.
-    slips:
-    - t: 72
-      note: That’s in the spring. But the thing is moving, too.
-    - t: 128
-      note: That’s the motion. But the spring is stretched, too.
-    - t: 400
-      note: Both sums have a ½ in front.
   - kind: number
     ask: How far from rest does it get at most, in m?
     right: 1
@@ -198,21 +176,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Count both kinds of energy.
-  - What is the speed at the far end?
-  - ½ × stiffness × stretch × stretch = all of it.
+  - 'A smaller one: 2 kg on a spring of 100 N/m, 0.1 m from rest, at 1 m/s.'
+  - 'Spring: 0.5 J. Motion: 1 J. In all 1.5 J.'
+  - 'At the far end it’s all in the spring: 50 × stretch × stretch = 1.5, so about 0.17 m.'
   parts:
-  - kind: number
-    ask: How much energy is there in all, in J?
-    right: 6.25
-    reply: 4 + 2.25 = 6.25.
-    slips:
-    - t: 4
-      note: That’s in the spring. But the thing is moving, too.
-    - t: 2.25
-      note: That’s the motion. But the spring is stretched, too.
-    - t: 12.5
-      note: Both sums have a ½ in front.
   - kind: number
     ask: How far from rest does it get at most, in m?
     right: 0.5
@@ -234,9 +201,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Velocity: old + acceleration × step.'
-  - 'Place: old + velocity × step. Which velocity?'
-  - The second time, take the one you’ve just worked out.
+  - 'A smaller one: place 1 m, velocity 0, acceleration −2 m/s², step 0.5 s.'
+  - 'New velocity: 0 + (−2) × 0.5 = −1 m/s.'
+  - 'Moved with the old one: still 1 m. Moved with the new one: 1 + (−1) × 0.5 = 0.5 m.'
   parts:
   - kind: number
     ask: The new velocity, in m/s?
@@ -276,9 +243,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Velocity: old + acceleration × step.'
-  - 'Place: old + velocity × step. Which velocity?'
-  - The second time, take the one you’ve just worked out.
+  - 'A smaller one: place 1 m, velocity 0, acceleration −2 m/s², step 0.5 s.'
+  - 'New velocity: 0 + (−2) × 0.5 = −1 m/s.'
+  - 'Moved with the old one: still 1 m. Moved with the new one: 1 + (−1) × 0.5 = 0.5 m.'
   parts:
   - kind: number
     ask: The new velocity, in m/s?
@@ -319,9 +286,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Velocity: old + acceleration × step.'
-  - 'Place: old + velocity × step. Which velocity?'
-  - The second time, take the one you’ve just worked out.
+  - 'A smaller one: place 1 m, velocity 0, acceleration −2 m/s², step 0.5 s.'
+  - 'New velocity: 0 + (−2) × 0.5 = −1 m/s.'
+  - 'Moved with the old one: still 1 m. Moved with the new one: 1 + (−1) × 0.5 = 0.5 m.'
   parts:
   - kind: number
     ask: The new velocity, in m/s?
@@ -366,19 +333,10 @@ exercises:
   - step 1   energy 80 J
   - step 2   energy 100 J
   solved:
-  - Divide each number by the one before.
-  - Multiply the last one by that factor.
-  - 'Energy from nothing: which line of a spring loop does that?'
+  - 'A smaller one: 10 J, then 20 J, then 40 J.'
+  - Each number is twice the one before, so next comes 80 J.
+  - Nobody pushes, and still there’s more. Look at the order in the loop.
   parts:
-  - kind: number
-    ask: By which factor does the energy grow in each step?
-    right: 1.25
-    reply: 80 ÷ 64 = 1.25, and 100 ÷ 80 = 1.25.
-    slips:
-    - t: 16
-      note: That’s how much is added in the first step. In the next one it’s more.
-    - t: 0.25
-      note: That’s the part that is added. What do you multiply the whole by?
   - kind: number
     ask: What will step 3 show, in J?
     right: 125
@@ -412,19 +370,10 @@ exercises:
   - step 1   energy 60 J
   - step 2   energy 90 J
   solved:
-  - Divide each number by the one before.
-  - Multiply the last one by that factor.
-  - 'Energy from nothing: which line of a spring loop does that?'
+  - 'A smaller one: 10 J, then 20 J, then 40 J.'
+  - Each number is twice the one before, so next comes 80 J.
+  - Nobody pushes, and still there’s more. Look at the order in the loop.
   parts:
-  - kind: number
-    ask: By which factor does the energy grow in each step?
-    right: 1.5
-    reply: 60 ÷ 40 = 1.5, and 90 ÷ 60 = 1.5.
-    slips:
-    - t: 20
-      note: That’s how much is added in the first step. In the next one it’s more.
-    - t: 0.5
-      note: That’s the part that is added. What do you multiply the whole by?
   - kind: number
     ask: What will step 3 show, in J?
     right: 135
@@ -459,19 +408,10 @@ exercises:
   - step 1   energy 60 J
   - step 2   energy 72 J
   solved:
-  - Divide each number by the one before.
-  - Multiply the last one by that factor.
-  - 'Energy from nothing: which line of a spring loop does that?'
+  - 'A smaller one: 10 J, then 20 J, then 40 J.'
+  - Each number is twice the one before, so next comes 80 J.
+  - Nobody pushes, and still there’s more. Look at the order in the loop.
   parts:
-  - kind: number
-    ask: By which factor does the energy grow in each step?
-    right: 1.2
-    reply: 60 ÷ 50 = 1.2, and 72 ÷ 60 = 1.2.
-    slips:
-    - t: 10
-      note: That’s how much is added in the first step. In the next one it’s more.
-    - t: 0.2
-      note: That’s the part that is added. What do you multiply the whole by?
   - kind: number
     ask: What will step 3 show, in J?
     right: 86.4
@@ -501,10 +441,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “if the energy grows by only 1% in each step, nobody will notice.”'
+  - After 70 steps it has doubled. That’s about one second of a game.
+  - So ask what happens after many steps, not after one.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -514,17 +454,17 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: A shorter step adds less, but never nothing.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
     ask: What makes it true?
     right:
-    - The factor for each step is always above 1
+    - Each step’s factor is above 1
     wrong:
     - t: Short steps take the computer more time
       note: That’s true, but it says nothing about energy.
-    - t: Each step adds the same number of joules
+    - t: Each step adds as many joules
       note: It multiplies. The more energy there is, the more comes on top.
     reply: 1.0016 doesn’t look like much. After 500 steps it’s more than double.
   prompt: '**Claim:** on a swinging spring, a loop that takes all numbers from the start of the step adds energy
@@ -537,7 +477,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if the energy grows by only 1% in each step, nobody will notice.”'
+  - After 70 steps it has doubled. That’s about one second of a game.
+  - So ask what happens after many steps, not after one.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -547,7 +490,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Nearly. But not exactly.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What does it really do?
     right:
@@ -568,7 +513,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if the energy grows by only 1% in each step, nobody will notice.”'
+  - After 70 steps it has doubled. That’s about one second of a game.
+  - So ask what happens after many steps, not after one.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -578,7 +526,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Try one step by hand, both ways.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -604,43 +554,32 @@ exercises:
   - a = -4 * x
   - v_new = v + a * dt
   - x_new = x + v * dt
-  - 'print(x_new)   # 2.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(x_new)
+  solved:
+  - 'A smaller one: x = 1, v = 0, a = −2, step 0.5 s. So v_new = −1.'
+  - With the old v, x stays 1. With v_new, x becomes 0.5.
+  - 'For the energy: ½ × k × x × x. With k = 4 and x = 1, that’s 2 J, not 4.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: The velocity changes in line 3. Who doesn’t know that yet?
-    reply: Line 4 still moves with the old velocity.
-  - kind: fix
-    ask: Fix it.
-    text: x_new = x + {{v_new}} * dt
-    tiles:
-    - t: a
-      note: An acceleration changes the velocity, not the place.
-    - t: (v - v_new)
-      note: That moves the cart away from rest, to 4 m.
-    reply: 2 + (−4) × 0.5 = 0 m.
-    typed:
-    - x_new = x + dt * v_new
-    - x_new = v_new * dt + x
+  - kind: number
+    ask: What does it print?
+    right: 2
     slips:
-    - t: x_new = x + v_new
-      note: The step is missing.
+    - t: 0
+      note: That’s with v_new. Which velocity does line 4 take?
+    - t: 1
+      note: a is −8, and the step is 0.5. But look at line 4 first.
+    reply: Line 4 takes the old v, and that’s 0. So the cart doesn’t move in this step.
   - kind: choice
-    ask: How do you check your fix?
+    ask: The loop goes on like this. What will players see?
     right:
-    - Look at the energy after many rounds
+    - The swings grow in every round
     wrong:
-    - t: Look whether the cart moves at all
-      note: It moved before the fix as well.
-    - t: Look at the place after one single step
-      note: One step can’t show whether the swings keep growing.
-    reply: With the old line, it grows each round. Now it should only wobble.
-  prompt: 1 kg on a spring of 4 N/m, 2 m from rest. One step of 0.5 s. The swings grow in every round.
+    - t: The swings get smaller in every round
+      note: For that, something would have to take energy away.
+    - t: The swings stay the same
+      note: With the new velocity they would, more or less.
+    reply: With the old velocity, each step adds energy. Move with v_new, and it only wobbles.
+  prompt: 1 kg on a spring of 4 N/m starts 2 m from rest. Do one step of 0.5 s. Read the code before you run it.
   reference_answer: Use the new velocity for the place. Then the energy doesn’t run away.
   difficulty: 2
 - key: spring-loop-code-2
@@ -652,40 +591,32 @@ exercises:
   - m, k, x, v = 1, 4, 3, 0
   - moving = m * v * v / 2
   - spring = k * x * x
-  - 'print(moving + spring)   # 36.0'
-  solved: *id003
+  - print(moving + spring)
+  solved:
+  - 'A smaller one: x = 1, v = 0, a = −2, step 0.5 s. So v_new = −1.'
+  - With the old v, x stays 1. With v_new, x becomes 0.5.
+  - 'For the energy: ½ × k × x × x. With k = 4 and x = 1, that’s 2 J, not 4.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Work out both energies by hand. Which line is off?
-    reply: Line 3 forgets the half.
-  - kind: fix
-    ask: Fix it.
-    text: spring = k * {{x * x / 2}}
-    tiles:
-    - t: x / 2
-      note: Then twice the stretch would give only twice the energy.
-    - t: 2 * x * x
-      note: 'That’s even more: 72 J.'
-    reply: ½ × 4 × 3 × 3 = 18 J.
-    typed:
-    - spring = 0.5 * k * x * x
-    - spring = k * x**2 / 2
+  - kind: number
+    ask: What does it print?
+    right: 36
     slips:
-    - t: spring = k * x
-      note: That’s the force of the spring, not its energy.
+    - t: 18
+      note: That’s the real energy. What’s missing in line 3?
+    - t: 12
+      note: x is in line 3 twice.
+    reply: 0 + 4 × 3 × 3 = 36. The real energy is half of that, 18 J.
   - kind: choice
     ask: Why is there a ½ in the energy of a spring?
     right:
-    - The force grows from 0, so it’s half on average
+    - The force starts at 0 and grows
     wrong:
     - t: Half of the energy turns into heat
-      note: A good spring loses almost nothing.
-    - t: The cart moves only half of the time
-      note: This is about the spring, not about the cart.
-    reply: 'Average force × way: ½ × 12 N × 3 m.'
-  prompt: 1 kg on a spring of 4 N/m, 3 m from rest and not moving. The game’s energy meter shows twice too much.
+      note: Nothing rubs here.
+    - t: Half of it moves the cart
+      note: The cart stands still, and the ½ is there all the same.
+    reply: 'At first you pull with nothing, at the end with 12 N. On average that’s 6 N, over 3 m: 18 J.'
+  prompt: 1 kg on a spring of 4 N/m stands still, 3 m from rest. Read the code before you run it.
   reference_answer: Energy in a spring is ½ × stiffness × stretch × stretch.
   difficulty: 2
   case_of: spring-loop-code
@@ -699,26 +630,34 @@ exercises:
   - v = v - 4 * x * dt
   - x = x + v * dt
   - e = v * v / 2 + 4 * x * x / 2
-  - 'print(round(e, 2))   # 7.69'
-  solved: *id003
+  - print(round(e, 2))
+  solved:
+  - 'A smaller one: x = 1, v = 0, a = −2, step 0.5 s. So v_new = −1.'
+  - With the old v, x stays 1. With v_new, x becomes 0.5.
+  - 'For the energy: ½ × k × x × x. With k = 4 and x = 1, that’s 2 J, not 4.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: What does it print?
     right:
-    - It only wobbles, and it will be back
+    - A bit less than 8
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: 7.69 J is the true energy after 0.1 s
-      note: In nature it stays at 8 J. The loop is a little off for now.
-    reply: 'Watch it over many rounds: it never runs away.'
-  prompt: '1 kg on a spring of 4 N/m starts 2 m from rest, with 8 J. After one step a tester says: “7.69 J! Your
-    loop loses energy.”'
+    - t: Exactly 8
+      note: x gets smaller in line 3, and v is still small.
+    - t: A bit more than 8
+      note: 'That’s what the other order gives: 8.32.'
+    reply: v = −0.8 and x = 1.92. That makes 0.32 + 7.37 = 7.69 J.
+  - kind: choice
+    ask: 'A tester says: “So your loop loses energy!” What do you answer?'
+    right:
+    - It wobbles, and it will be back
+    wrong:
+    - t: You’re right, after a while it’s 0
+      note: It gets back to 8 J again and again.
+    - t: You’re wrong, 7.69 J is the true value
+      note: The true value is 8 J all the time.
+    reply: With the velocity first, the energy goes a little below and above 8 J. It never runs away.
+  prompt: 1 kg on a spring of 4 N/m starts 2 m from rest, with 8 J. The loop updates the velocity first. Read the
+    code before you run it.
   reference_answer: With the velocity first, the energy goes a little down and up again. That’s normal for this
     loop.
   difficulty: 2
@@ -727,16 +666,16 @@ exercises:
   concept: spring-energy
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It’s {{half}} of stiffness × stretch × {{stretch}}. So twice the stretch holds {{4 times}} the energy.
-  decoys:
-  - all
-  - mass
-  - twice
-  prompt: How much energy does a stretched spring hold?
-  reference_answer: ½ × stiffness × stretch × stretch, in joules.
+  dimension: application
+  prompt: A spring holds 3 J when you stretch it by 10 cm.
+  reference_answer: 'The stretch counts twice in the energy: 2 × 2 × 3 = 12, and 3 × 3 × 3 = 27.'
   difficulty: 1
+  format: blanks
+  text: At 20 cm it pulls {{twice}} as hard and holds {{12 J}}. At 30 cm it holds {{27 J}}.
+  decoys:
+  - 6 J
+  - 9 J
+  - 4 times
 - key: stored-recall-b
   concept: spring-energy
   kind: end_check
@@ -806,30 +745,31 @@ exercises:
   concept: speed-before-position
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Update the {{velocity}} first. Then move the cart with the {{new}} velocity, not with the {{old}} one.
-  decoys:
-  - mass
-  - place
-  prompt: A spring in your game swings wider and wider, though nobody pushes it. What do you change in the loop?
-  reference_answer: Speed before position.
+  dimension: application
+  prompt: A teammate’s loop first moves the cart with v, and then it changes v. On a spring, the swings get wider
+    and wider.
+  reference_answer: With the new velocity, the energy only wobbles.
   difficulty: 1
+  format: blanks
+  text: The cart moves with the {{old}} velocity. Change the {{velocity}} first. Then move the {{cart}}.
+  decoys:
+  - new
+  - mass
 - key: order-recall-b
   concept: speed-before-position
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: If the cart moves with the old velocity, the energy {{grows}} in every step. With the new one it only {{wobbles}},
-    as long as the step isn’t too {{long}}.
-  decoys:
-  - shrinks
-  - short
-  - stays exact
-  prompt: What does the energy of a spring do in each kind of loop?
-  reference_answer: One runs away, the other one doesn’t.
+  dimension: application
+  prompt: Two loops simulate the same spring, and nothing rubs. Loop A prints 100, 104, 108.2 J. Loop B prints 100,
+    98, 101 J.
+  reference_answer: 108.2 ÷ 104 is 1.04 again. That’s the old velocity at work.
   difficulty: 1
+  format: blanks
+  text: Loop {{A}} moves with the old velocity, and its energy {{grows by a factor}} in each step. In loop {{B}},
+    the energy only {{wobbles}}.
+  decoys:
+  - stays exact
+  - falls to 0
 - key: order-apply-a
   concept: speed-before-position
   kind: end_check

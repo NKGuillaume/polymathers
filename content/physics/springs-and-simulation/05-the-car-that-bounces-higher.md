@@ -19,15 +19,15 @@ exercises:
   - spring   -30000 * place
   - damper   300 * v
   - step     0.01 s, every computer
-  solved: &id001
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every car in the game.
+  solved:
+  - 'A smaller case: “My swing goes higher and higher, and nobody pushes.”'
+  - 'One line says: push = 5 * v. Forward it pushes forward, backward it pushes backward. That feeds it.'
+  - Put a minus there. If it still gets higher, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The damper pushes along with the motion
+    - The damper pushes the wrong way
     wrong:
     - t: The car moves with the old velocity
       note: Line 2 says that the velocity is updated first.
@@ -83,12 +83,15 @@ exercises:
   - wheel    0 m/s, on the road
   - rule     -300 * (wheel - car)
   - damper   -150 N, pushing down
-  solved: *id001
+  solved:
+  - 'A smaller case: “My swing goes higher and higher, and nobody pushes.”'
+  - 'One line says: push = 5 * v. Forward it pushes forward, backward it pushes backward. That feeds it.'
+  - Put a minus there. If it still gets higher, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The rule takes the difference the wrong way around
+    - The rule has car and wheel swapped
     wrong:
     - t: The wheel isn’t moving, and that’s the trouble
       note: On a flat road it shouldn’t move up or down.
@@ -143,12 +146,15 @@ exercises:
   - sports   damping -300, 5, 6.8, 9.4
   - rule     damper = -damping * v
   - order    first v, then place
-  solved: *id001
+  solved:
+  - 'A smaller case: “My swing goes higher and higher, and nobody pushes.”'
+  - 'One line says: push = 5 * v. Forward it pushes forward, backward it pushes backward. That feeds it.'
+  - Put a minus there. If it still gets higher, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The damping of this one car has the wrong sign
+    - This one car’s damping is minus
     wrong:
     - t: The rule for the damper has the wrong sign
       note: The truck uses the same rule, and it calms down.
@@ -202,7 +208,10 @@ exercises:
   - spring   -30000 * place
   - step     0.02 s
   - place    place + old_v * step
-  solved: *id001
+  solved:
+  - 'A smaller case: “My lamp on a spring bobs wider and wider.” There’s no damper in the log.'
+  - So the damper can’t be it. Look at the spring, the step and the order.
+  - Change one of them, and leave the others as they are.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -262,7 +271,10 @@ exercises:
   - spring   30000 * place
   - damper   -300 * v
   - order    first v, then place
-  solved: *id001
+  solved:
+  - 'A smaller case: “My lamp on a spring bobs wider and wider.” There’s no damper in the log.'
+  - So the damper can’t be it. Look at the spring, the step and the order.
+  - Change one of them, and leave the others as they are.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -322,7 +334,10 @@ exercises:
   - laptop   step 0.25 s
   - damper   -300 * v
   - order    first v, then place
-  solved: *id001
+  solved:
+  - 'A smaller case: “My lamp on a spring bobs wider and wider.” There’s no damper in the log.'
+  - So the damper can’t be it. Look at the spring, the step and the order.
+  - Change one of them, and leave the others as they are.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -383,9 +398,9 @@ exercises:
   - damper   pushes down, going down
   - screen   bounces get higher
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp bobs so long because its damper is off.”'
+  - 'The line “damper: 0” backs it up. The line “lamp: bobs” only repeats the trouble.'
+  - Switch it on. If the lamp bobs just as long, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -396,7 +411,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - Without the damper, the bounces still get higher
+    - Without the damper, they still get higher
     wrong:
     - t: Without the damper, the bounces stay equal
       note: That’s what you’d expect if you’re right.
@@ -417,9 +432,9 @@ exercises:
   - right    spring 15000 N/m
   - screen   leans to the right
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp bobs so long because its damper is off.”'
+  - 'The line “damper: 0” backs it up. The line “lamp: bobs” only repeats the trouble.'
+  - Switch it on. If the lamp bobs just as long, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -453,9 +468,9 @@ exercises:
   - run 2    step 0.01 s, calm
   - car      300 kg in both runs
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp bobs so long because its damper is off.”'
+  - 'The line “damper: 0” backs it up. The line “lamp: bobs” only repeats the trouble.'
+  - Switch it on. If the lamp bobs just as long, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -481,28 +496,31 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The spring pushes back toward {{rest}}. The damper pushes against the {{motion}}, so each bounce gets {{smaller}}.
-  decoys:
-  - the road
-  - higher
-  prompt: What do the spring and the damper of a car each look at?
-  reference_answer: The spring looks at the place, the damper at the motion.
+  dimension: application
+  prompt: Up is plus. A car is 3 cm above its place of rest, and right now it’s moving down.
+  reference_answer: The spring looks at the place, the damper at the velocity.
   difficulty: 1
+  format: blanks
+  text: The spring pushes it {{down}}, toward rest. The damper pushes it {{up}}, against the motion. When the car
+    stands still for an instant, the damper pushes with {{0 N}}.
+  decoys:
+  - sideways
+  - the greatest force
 - key: damper-recall-b
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Change {{one}} thing and keep the rest. If the trouble {{goes away}}, you’ve found its {{cause}}.
-  decoys:
-  - every
-  - screen
-  prompt: Two bugs look the same on the screen. How do you find out which one it is?
-  reference_answer: Change one thing at a time, and see if the trouble goes away.
+  dimension: application
+  prompt: A car bounces higher and higher. You change the damper and the loop at the same time, and the trouble
+    is gone.
+  reference_answer: Change one thing at a time. Then the result tells you something.
   difficulty: 1
+  format: blanks
+  text: Now you {{can’t}} tell which of the two it was. So put only {{one}} of them back. If the trouble {{returns}},
+    you’ve found a cause.
+  decoys:
+  - can
+  - both
 - key: damper-apply-a
   concept: claim-and-evidence
   kind: end_check
@@ -556,24 +574,16 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - 'v = -0.5      # going down'
-  - damper = 300 * v
-  - print(damper)
-  wrong: 1
-  fix: damper = -300 * v
-  decoys:
-  - damper = 300 - v
-  - damper = 300 / v
-  replies:
-  - piece: damper = 300 / v
-    note: The faster the car, the harder a damper pushes. So multiply.
-  prompt: A car is going down at 0.5 m/s. The damper should push it up with 150 N, but the game says −150. Fix the
-    wrong line.
-  reference_answer: −300 × (−0.5) = +150 N, against the motion.
+  prompt: A car in your game bounces higher and higher. Put your work in order.
+  reference_answer: First look, then claim, then change one thing, and then test it on the same bump. If it still
+    gets higher, your claim was wrong.
   difficulty: 3
+  format: order
+  items:
+  - Read the log of the wild ride
+  - Say which line you think is the cause
+  - Change only that line
+  - Drive over the same bump again
 ---
 
 ## One bump, and it never ends {#incident}

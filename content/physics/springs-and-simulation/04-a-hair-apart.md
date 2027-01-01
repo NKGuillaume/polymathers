@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many times 10 from the first gap to the last?
-  - Each of them takes 2 s.
-  - A smaller start needs a few more of these factors.
+  - 'A smaller one: 1 mm, and 10 times as big every 4 s.'
+  - '1 → 10 → 100 mm: after 8 s it’s 10 cm.'
+  - 'Start with 0.1 mm, and it takes one more factor of 10: 4 s longer.'
   parts:
   - kind: number
     ask: After how many seconds are they 1 m apart?
@@ -53,9 +53,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many times 10 from the first gap to the last?
-  - Each of them takes 3 s.
-  - A smaller start needs a few more of these factors.
+  - 'A smaller one: 1 mm, and 10 times as big every 4 s.'
+  - '1 → 10 → 100 mm: after 8 s it’s 10 cm.'
+  - 'Start with 0.1 mm, and it takes one more factor of 10: 4 s longer.'
   parts:
   - kind: number
     ask: After how many seconds are they 10 cm apart?
@@ -93,9 +93,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many times 10 from the first gap to the last?
-  - Each of them takes 5 s.
-  - A smaller start needs a few more of these factors.
+  - 'A smaller one: 1 mm, and 10 times as big every 4 s.'
+  - '1 → 10 → 100 mm: after 8 s it’s 10 cm.'
+  - 'Start with 0.1 mm, and it takes one more factor of 10: 4 s longer.'
   parts:
   - kind: number
     ask: After how many seconds are they 1 m apart?
@@ -137,9 +137,9 @@ exercises:
   - 6 s   gap 4 cm
   - 8 s   gap 2.6 m
   solved:
-  - Look at the gap, not at the speed.
-  - Is the last gap much bigger than the first?
-  - 'A gap that stays small means: no chaos here.'
+  - 'A smaller case: two carts on springs start 1 mm apart. Later the gap is 1, 2, 1, 2 mm.'
+  - It wobbles, but it doesn’t run away. So no chaos.
+  - With 1, 10, 90, 1100 mm it would be chaos.
   parts:
   - kind: choice
     ask: What is this motion?
@@ -177,9 +177,9 @@ exercises:
   - 45 s   gap 0.1 mm
   - 60 s   gap 0.1 mm
   solved:
-  - Look at the gap, not at the speed.
-  - Is the last gap much bigger than the first?
-  - 'A gap that stays small means: no chaos here.'
+  - 'A smaller case: two carts on springs start 1 mm apart. Later the gap is 1, 2, 1, 2 mm.'
+  - It wobbles, but it doesn’t run away. So no chaos.
+  - With 1, 10, 90, 1100 mm it would be chaos.
   parts:
   - kind: choice
     ask: What is this motion?
@@ -195,7 +195,7 @@ exercises:
   - kind: choice
     ask: What tells you?
     right:
-    - The gap stays as small as it was
+    - The gap is still 0.1 mm
     wrong:
     - t: The gap is never exactly 0
       note: It doesn’t have to be. It just doesn’t grow.
@@ -218,9 +218,9 @@ exercises:
   - 45 s   gap 0.07 mm
   - 60 s   gap 0.07 mm
   solved:
-  - Look at the gap, not at the speed.
-  - Is the last gap much bigger than the first?
-  - 'A gap that stays small means: no chaos here.'
+  - 'A smaller case: two carts on springs start 1 mm apart. Later the gap is 1, 2, 1, 2 mm.'
+  - It wobbles, but it doesn’t run away. So no chaos.
+  - With 1, 10, 90, 1100 mm it would be chaos.
   parts:
   - kind: choice
     ask: What is this motion?
@@ -236,7 +236,7 @@ exercises:
   - kind: choice
     ask: What tells you?
     right:
-    - The gap stays as small as it was
+    - The gap doesn’t really grow
     wrong:
     - t: The gap is never exactly 0
       note: It doesn’t have to be. It just doesn’t grow.
@@ -313,10 +313,45 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “if two runs end differently, the rules must be different.”'
+  - Two pendulums with the same rules, a hair apart, end up far from each other.
+  - 'So ask two things: was the start exactly the same, and does a small gap grow?'
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: With exactly the same numbers, on the same program.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - Nothing in the rules is left to chance
+    wrong:
+    - t: Chaos needs more time to show
+      note: It can run for a year. Equal stays equal.
+    - t: The computer remembers the first run and repeats it
+      note: It works everything out anew, and gets the same.
+    reply: No gap at the start, so there’s nothing that can grow.
+  prompt: '**Claim:** start a chaotic program twice with exactly the same numbers, and both runs are the same.'
+  reference_answer: Same start, same rules, same path. That’s why a game can replay a wild crash.
+  difficulty: 2
+- key: true-for-chaos-2
+  case_of: true-for-chaos
+  concept: sensitive-dependence
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “if two runs end differently, the rules must be different.”'
+  - Two pendulums with the same rules, a hair apart, end up far from each other.
+  - 'So ask two things: was the start exactly the same, and does a small gap grow?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -326,7 +361,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It depends on the push.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -343,42 +378,15 @@ exercises:
   reference_answer: The same thing can swing calmly or wildly. The energy decides, and even then harder isn’t always
     wilder.
   difficulty: 2
-- key: true-for-chaos-2
-  concept: sensitive-dependence
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: With exactly the same numbers, on the same program.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - Nothing in the rules is left to chance
-    wrong:
-    - t: Chaos needs more time to show
-      note: It can run for a year. Equal stays equal.
-    - t: The computer remembers the first run and repeats it
-      note: It works everything out anew, and gets the same.
-    reply: No gap at the start, so there’s nothing that can grow.
-  prompt: '**Claim:** start a chaotic program twice with exactly the same numbers, and both runs are the same.'
-  reference_answer: Same start, same rules, same path. That’s why a game can replay a wild crash.
-  difficulty: 2
-  case_of: true-for-chaos
 - key: true-for-chaos-3
   concept: sensitive-dependence
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if two runs end differently, the rules must be different.”'
+  - Two pendulums with the same rules, a hair apart, end up far from each other.
+  - 'So ask two things: was the start exactly the same, and does a small gap grow?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -388,7 +396,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: For a short time it works well.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -412,42 +422,32 @@ exercises:
   - start = 0.3127
   - saved = round(start, 2)
   - gap = abs(start - saved)
-  - 'print(round(gap, 4))   # 0.0027'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(round(gap, 4))
+  solved:
+  - 'A smaller one: start = 1.25, saved as 1.3. The gap is 0.05.'
+  - If it gets 10 times as big every second, it’s 5 after 2 s.
+  - So look for the line where the two starts stop being equal, or where the gap should be multiplied.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: What is different between the crash and the replay?
-    reply: Line 2 throws some of the digits away.
-  - kind: fix
-    ask: Fix it.
-    text: saved = {{start}}
-    tiles:
-    - t: round(start, 3)
-      note: Closer, but still a gap of 0.0003. In chaos, that grows.
-    - t: start + 0.01
-      note: Now it’s off on purpose.
-    reply: Save every digit, and the gap is 0.
-    typed:
-    - saved = 1 * start
+  - kind: number
+    ask: What does it print?
+    right: 0.0027
     slips:
-    - t: saved = round(start, 1)
-      note: That’s rounded even more.
+    - t: 0
+      note: That’s what a good replay needs. What does round do in line 2?
+    - t: 0.31
+      note: That’s what it saves. Line 3 takes the difference.
+    reply: 0.3127 − 0.31 = 0.0027.
   - kind: choice
-    ask: Why is a gap of 0.0027 so bad here?
+    ask: What will the replay look like?
     right:
-    - In a chaotic motion, it grows by factors
+    - Right at first, then it’s off
     wrong:
-    - t: The screen can’t show such a small number
-      note: It’s the end that looks wrong, not this number.
-    - t: The crash is a matter of chance anyway
-      note: Then no replay would ever work. With the exact start, it does.
-    reply: For a calm motion, nobody would notice.
-  prompt: A game saves the start of a wild crash and plays it again later. The replay ends differently.
+    - t: The same, as 0.0027 is nothing
+      note: In a chaotic motion, the gap grows by factors.
+    - t: Wrong from the start
+      note: At first the gap is far too small to be seen.
+    reply: Save every digit, and the replay is exact. For a calm motion, nobody would notice the gap.
+  prompt: A game saves the start of a wild crash, so that it can play it again. Read the code before you run it.
   reference_answer: The same start gives the same path, but only if it’s exactly the same.
   difficulty: 2
 - key: replay-code-2
@@ -459,40 +459,33 @@ exercises:
   - 'gap = 0.1   # mm'
   - 'for i in range(4):'
   - '    gap = gap + 10'
-  - 'print(round(gap))   # 40'
-  solved: *id003
+  - print(round(gap))
+  solved:
+  - 'A smaller one: start = 1.25, saved as 1.3. The gap is 0.05.'
+  - If it gets 10 times as big every second, it’s 5 after 2 s.
+  - So look for the line where the two starts stop being equal, or where the gap should be multiplied.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: 0.1, 1, 10, 100, 1000. Which line doesn’t do that?
-    reply: Line 3 adds 10 mm each time.
-  - kind: fix
-    ask: Fix it.
-    text: '    gap = gap {{* 10}}'
-    tiles:
-    - t: '* 4'
-      note: 4 is how often it grows, not by how much.
-    - t: + 1000
-      note: Then it would be 1000 mm bigger after the first 2 s.
-    reply: 0.1 × 10 × 10 × 10 × 10 = 1000.
-    typed:
-    - '    gap = 10 * gap'
+  - kind: number
+    ask: What does it print?
+    right: 40
     slips:
-    - t: '    gap = gap ** 10'
-      note: That multiplies the gap by itself, ten times over.
+    - t: 1000
+      note: That’s the real gap. What does line 3 do with the 10?
+    - t: 4
+      note: Each of the four turns adds 10.
+    reply: 0.1 + 4 × 10 is about 40. The real gap is 0.1 × 10 × 10 × 10 × 10 = 1000 mm.
   - kind: choice
-    ask: Why isn’t the trouble visible for such a long time?
+    ask: Why don’t you see the trouble for such a long time?
     right:
     - Ten times a tiny gap is still tiny
     wrong:
     - t: The gap starts to grow only after 6 s
-      note: It grows from the start, each time by 10.
-    - t: The pendulums wait for each other at first
-      note: Nothing holds them together. The gap is just too small to see.
-    reply: 0.1 mm, 1 mm, 1 cm. Then suddenly 10 cm and 1 m.
-  prompt: The gap between two pendulums is 0.1 mm and gets 10 times as big every 2 s. After 8 s it should be 1000
-    mm.
+      note: 'It grows all the time: 0.1, 1, 10, 100.'
+    - t: The pendulums wait for each other
+      note: Nothing in the rules does that.
+    reply: 0.1, 1, 10, 100, 1000 mm. Only the last steps are big enough to see.
+  prompt: The gap between two pendulums is 0.1 mm and gets 10 times as big every 2 s. This code should give the
+    gap after 8 s. Read it before you run it.
   reference_answer: “10 times as big” multiplies. In chaos, each gap feeds the next one.
   difficulty: 2
   case_of: replay-code
@@ -506,26 +499,32 @@ exercises:
   - 'for i in range(50):'
   - '    one = 4 * one * (1 - one)'
   - '    two = 4 * two * (1 - two)'
-  - 'print(one - two)   # 0.0'
-  solved: *id003
+  - print(one - two)
+  solved:
+  - 'A smaller one: start = 1.25, saved as 1.3. The gap is 0.05.'
+  - If it gets 10 times as big every second, it’s 5 after 2 s.
+  - So look for the line where the two starts stop being equal, or where the gap should be multiplied.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: What does it print?
     right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    slips:
+    - t: 0.3
+      note: Both numbers go through the same rule.
+    - t: 1
+      note: Both start at 0.3.
+    reply: Both do exactly the same 50 steps, so the difference is 0.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “They’re still equal. Your chaos is broken!” What do you answer?'
     right:
     - Both started exactly equal
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: 50 steps are too few for chaos
-      note: With a tiny gap at the start, 50 steps are plenty here.
-    reply: No gap at the start, so nothing can grow.
-  prompt: 'This rule is known to be chaotic. After 50 steps, a tester says: “Both numbers are still equal. Your
-    chaos is broken!”'
+    - t: You’re right, they should split
+      note: Only a gap can grow, and here there is none.
+    - t: 50 steps are too few
+      note: Even after a million steps it’s 0.
+    reply: Chaos isn’t chance. Start one of them at 0.3001, and they’ll split.
+  prompt: This rule is known to be chaotic. Read the code before you run it.
   reference_answer: Chaos isn’t chance. Exactly the same start gives exactly the same path.
   difficulty: 2
   case_of: replay-code
@@ -533,16 +532,15 @@ exercises:
   concept: sensitive-dependence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A {{tiny}} difference at the start {{grows}} into a big one. Still, the same start gives the {{same}} path.
-  decoys:
-  - huge
-  - shrinks
-  - random
-  prompt: What makes a motion chaotic?
-  reference_answer: Small gaps grow by factors, and nothing is left to chance.
+  dimension: application
+  prompt: You run the same chaotic program three times. Run A starts at 0.5, run B at 0.5001, and run C at 0.5 again.
+  reference_answer: A tiny gap grows by factors. Without any gap, nothing can grow.
   difficulty: 1
+  format: blanks
+  text: After a while, A and B are {{far apart}}, and A and C are {{still equal}}. So there’s no {{chance}} in it.
+  decoys:
+  - a hair apart
+  - rule
 - key: chaos-recall-b
   concept: sensitive-dependence
   kind: end_check

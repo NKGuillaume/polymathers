@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy: height and motion, for each of the two.'
-  - Motion is ½ × mass × speed × speed.
-  - 'Momentum: mass × velocity, and left is minus.'
+  - 'A smaller one: 1 kg, 2 m up, at 2 m/s to the left.'
+  - 'Energy: 20 J of height and 2 J of motion, so 22 J. The direction doesn’t matter.'
+  - 'Momentum: 1 × (−2) = −2 kg·m/s. Here it does.'
   parts:
   - kind: number
     ask: All the energy of the two together, in J?
@@ -53,9 +53,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy: height and motion, for each of the two.'
-  - Motion is ½ × mass × speed × speed.
-  - 'Momentum: mass × velocity, and left is minus.'
+  - 'A smaller one: 1 kg, 2 m up, at 2 m/s to the left.'
+  - 'Energy: 20 J of height and 2 J of motion, so 22 J. The direction doesn’t matter.'
+  - 'Momentum: 1 × (−2) = −2 kg·m/s. Here it does.'
   parts:
   - kind: number
     ask: All the energy of the two together, in J?
@@ -91,9 +91,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy: height and motion, for each of the two.'
-  - Motion is ½ × mass × speed × speed.
-  - 'Momentum: mass × velocity, and left is minus.'
+  - 'A smaller one: 1 kg, 2 m up, at 2 m/s to the left.'
+  - 'Energy: 20 J of height and 2 J of motion, so 22 J. The direction doesn’t matter.'
+  - 'Momentum: 1 × (−2) = −2 kg·m/s. Here it does.'
   parts:
   - kind: number
     ask: All the energy of the two together, in J?
@@ -132,10 +132,10 @@ exercises:
   - 'side, t = 4, 1     # m/s, s'
   - land = x + side * t
   - 'print(land)        # 204'
-  solved: &id001
-  - Ask what should stay the same here.
-  - Work out by hand what should come out.
-  - Follow the lines until one parts from your number.
+  solved:
+  - 'A smaller one: start at 100 px, and walk 2 m. 1 m is 50 px.'
+  - 100 + 2 is pixels plus meters, so 102 has no meaning.
+  - '2 m are 100 px: 100 + 100 = 200.'
   parts:
   - kind: choice
     ask: Which check finds it without any numbers?
@@ -147,21 +147,10 @@ exercises:
     - t: Add up the momentum
       note: Nothing crashes here. Look at what gets added to what.
     reply: 'Pixels plus meters: that sum has no meaning.'
-    inOrder: &id002
+    inOrder:
     - Check the units of each line
     - Add up the energy
     - Add up the momentum
-  - kind: number
-    ask: 'By hand: how many px should the jump cover?'
-    right: 200
-    reply: 4 m/s for 1 s are 4 m, and 4 × 50 = 200 px.
-    slips:
-    - t: 4
-      note: That’s in meters. How many px is one meter?
-    - t: 400
-      note: That’s where it should land. How far is that from the start?
-    - t: 204
-      note: That’s where the game puts Blob.
   - kind: line
     ask: Which line is the mistake?
     right: 3
@@ -197,7 +186,10 @@ exercises:
   - 'mass = 5             # kg'
   - 'up = push * t        # m/s?'
   - 'print(up)            # 30.0'
-  solved: *id001
+  solved:
+  - 'A smaller one: start at 100 px, and walk 2 m. 1 m is 50 px.'
+  - 100 + 2 is pixels plus meters, so 102 has no meaning.
+  - '2 m are 100 px: 100 + 100 = 200.'
   parts:
   - kind: choice
     ask: Which check finds it without any numbers?
@@ -209,16 +201,10 @@ exercises:
     - t: Add up the momentum
       note: The ground pushes from outside, so Blob’s momentum may change.
     reply: N × s is the same as kg·m/s. That’s a momentum, and `up` should be a velocity.
-    inOrder: *id002
-  - kind: number
-    ask: 'By hand: how fast should it leave the ground, in m/s?'
-    right: 6
-    reply: 300 × 0.1 = 30 kg·m/s, and 30 ÷ 5 = 6 m/s.
-    slips:
-    - t: 30
-      note: That’s its momentum, in kg·m/s. Share it out over 5 kg.
-    - t: 60
-      note: That’s the acceleration, in m/s². It lasts only 0.1 s.
+    inOrder:
+    - Check the units of each line
+    - Add up the energy
+    - Add up the momentum
   - kind: line
     ask: Which line is the mistake?
     right: 3
@@ -254,7 +240,10 @@ exercises:
   - 'g = 10            # m/s²'
   - 'top = up / g      # m?'
   - 'print(top)        # 0.8'
-  solved: *id001
+  solved:
+  - 'A smaller one: start at 100 px, and walk 2 m. 1 m is 50 px.'
+  - 100 + 2 is pixels plus meters, so 102 has no meaning.
+  - '2 m are 100 px: 100 + 100 = 200.'
   parts:
   - kind: choice
     ask: Which check finds it without any numbers?
@@ -266,16 +255,10 @@ exercises:
     - t: Add up the momentum
       note: The Earth pulls from outside all the time, so the momentum changes anyway.
     reply: m/s ÷ m/s² leaves seconds. A height is in meters.
-    inOrder: *id002
-  - kind: number
-    ask: 'By hand: how high does the jump get, in m?'
-    right: 3.2
-    reply: '0.8 s up, at 4 m/s on average: 3.2 m.'
-    slips:
-    - t: 0.8
-      note: That’s how many seconds it goes up.
-    - t: 6.4
-      note: 'It gets slower on the way: 4 m/s on average, not 8.'
+    inOrder:
+    - Check the units of each line
+    - Add up the energy
+    - Add up the momentum
   - kind: line
     ask: Which line is the mistake?
     right: 3
@@ -310,19 +293,11 @@ exercises:
   - '    return store, motion + store'
   - 'pad, blob = let_go(20, 0)   # J'
   - 'print(pad + blob)           # 40'
-  solved: *id001
+  solved:
+  - 'A smaller one: a pad holds 5 J and gives them all to a ball.'
+  - 'Before: 5 + 0. After: 0 + 5. Still 5 J.'
+  - If the code ends with more, some line hands out joules without taking them from anybody.
   parts:
-  - kind: choice
-    ask: Which check settles it?
-    right:
-    - Add up the energy
-    wrong:
-    - t: Check the units of each line
-      note: Joules plus joules is fine. The units fit in every line.
-    - t: Add up the momentum
-      note: The ground holds the pad. That’s a push from outside, so the momentum may change.
-    reply: Nobody is there to push, and still each bounce doubles what there is.
-    inOrder: *id002
   - kind: number
     ask: 'By hand: what should the two have together afterward, in J?'
     right: 20
@@ -365,19 +340,11 @@ exercises:
   - 'length, squeeze = 0.5, 0.25  # m'
   - 'store = k * length**2 / 2    # J'
   - 'print(store)                 # 100.0'
-  solved: *id001
+  solved:
+  - 'A smaller one: a pad holds 5 J and gives them all to a ball.'
+  - 'Before: 5 + 0. After: 0 + 5. Still 5 J.'
+  - If the code ends with more, some line hands out joules without taking them from anybody.
   parts:
-  - kind: choice
-    ask: Which check settles it?
-    right:
-    - Add up the energy
-    wrong:
-    - t: Check the units of each line
-      note: The length and the squeeze are both in meters. The units can’t tell them apart.
-    - t: Add up the momentum
-      note: The ground holds the pad. That’s a push from outside, so the momentum may change.
-    reply: A fall of 1.25 m can’t pay for a flight of 5 m.
-    inOrder: *id002
   - kind: number
     ask: 'By hand: how much energy does the fall bring, in J?'
     right: 25
@@ -421,19 +388,11 @@ exercises:
   - springs = [fall, fall]
   - 'up = sum(springs)     # J'
   - 'print(up)             # 40'
-  solved: *id001
+  solved:
+  - 'A smaller one: a pad holds 5 J and gives them all to a ball.'
+  - 'Before: 5 + 0. After: 0 + 5. Still 5 J.'
+  - If the code ends with more, some line hands out joules without taking them from anybody.
   parts:
-  - kind: choice
-    ask: Which check settles it?
-    right:
-    - Add up the energy
-    wrong:
-    - t: Check the units of each line
-      note: Everything here is in joules, so the units fit.
-    - t: Add up the momentum
-      note: The ground holds the pad. That’s a push from outside, so the momentum may change.
-    reply: Falling 1 m can’t pay for 2 m up.
-    inOrder: *id002
   - kind: number
     ask: 'By hand: how much energy does the fall bring, in J?'
     right: 20
@@ -475,19 +434,11 @@ exercises:
   - 'crate = 0 + push / 1   # m/s'
   - 'blob = 4 + push / 3    # m/s'
   - 'print(3 * blob + 1 * crate)  # 24.0'
-  solved: *id001
+  solved:
+  - 'A smaller one: 1 kg at 2 m/s hits 1 kg at rest. In all: 2 kg·m/s.'
+  - If the crate gets 2, the other one has to lose 2.
+  - So what one line adds, another one has to take away.
   parts:
-  - kind: choice
-    ask: In a crash like this, one total has to stay the same. Which check uses it?
-    right:
-    - Add up the momentum
-    wrong:
-    - t: Check the units of each line
-      note: 'The units fit in every line: a push divided by a mass is a velocity. A wrong direction doesn’t show.'
-    - t: Add up the energy
-      note: It grew, too. But a crash may turn some into heat, so energy doesn’t have to stay. Which total does?
-    reply: Nobody pushes from outside, so it has to be the same before and after.
-    inOrder: *id002
   - kind: number
     ask: 'By hand: the total momentum before the crash, in kg·m/s?'
     right: 12
@@ -502,21 +453,6 @@ exercises:
     right: 3
     miss: The crate gets pushed forward, and that’s right. What does it do to Blob?
     reply: The crate pushes Blob back. This line pushes it forward.
-  - kind: fix
-    ask: Fix it.
-    text: blob = {{4 - push / 3}}
-    tiles:
-    - t: '4'
-      note: Now Blob doesn’t feel the crash at all, and the total is 18.
-    - t: push / 3 - 4
-      note: That turns Blob’s own 4 m/s around as well.
-    reply: 'Blob slows down to 2 m/s: 3 × 2 + 1 × 6 = 12.'
-    typed:
-    - blob = 4 - 6 / 3
-    - blob = 4 + -push / 3
-    slips:
-    - t: blob = 4 - push
-      note: 'The mass is missing: that gives −2 m/s.'
   prompt: 'A player writes: “I bumped into a crate, and it made me **faster**!” On smooth ice, Blob (3 kg, 4 m/s)
     hit a crate (1 kg) that stood still. In line 1, `push` is the momentum that the crate gets.'
   reference_answer: What the crate gains, Blob has to lose. 6 + 6 = 12 kg·m/s, as before.
@@ -531,19 +467,11 @@ exercises:
   - a = (a + b) / 2
   - b = (a + b) / 2
   - 'print(2 * a + 2 * b)  # 10.0'
-  solved: *id001
+  solved:
+  - 'A smaller one: 1 kg at 2 m/s hits 1 kg at rest. In all: 2 kg·m/s.'
+  - If the crate gets 2, the other one has to lose 2.
+  - So what one line adds, another one has to take away.
   parts:
-  - kind: choice
-    ask: In a crash like this, one total has to stay the same. Which check uses it?
-    right:
-    - Add up the momentum
-    wrong:
-    - t: Check the units of each line
-      note: Every line adds and halves velocities, so the units fit.
-    - t: Add up the energy
-      note: It goes down, from 16 to 13 J. That’s allowed if they stick, so this total keeps quiet.
-    reply: Sticky or bouncy, this total stays the same.
-    inOrder: *id002
   - kind: number
     ask: 'By hand: the total momentum before the crash, in kg·m/s?'
     right: 8
@@ -558,18 +486,6 @@ exercises:
     right: 3
     miss: 'Line 2 is right: 2 m/s. What is `a` by the time it’s used again?'
     reply: Line 2 has changed `a`. Line 3 mixes the new a with the old b.
-  - kind: fix
-    ask: Fix it.
-    text: b = {{a}}
-    tiles:
-    - t: b
-      note: Then b goes on at 4 m/s, and they don’t stick.
-    - t: a / 2
-      note: Then b is slower than a. Stuck things move as one.
-    reply: 'Both have 2 m/s: 4 + 4 = 8.'
-    typed:
-    - b = (0 + 4) / 2
-    slips: []
   prompt: 'A tester writes: “Two magnets snap together on the ice, and then they slide on too fast.” Each one has
     2 kg. Magnet a stood still, magnet b came at 4 m/s. Stuck together, they should share one velocity.'
   reference_answer: Work the shared velocity out once, from the old numbers, and give it to both.
@@ -585,19 +501,11 @@ exercises:
   - '    return m + c, v'
   - m, v = pick_up(4, 5, 1)
   - 'print(m * v)          # 25'
-  solved: *id001
+  solved:
+  - 'A smaller one: 1 kg at 2 m/s hits 1 kg at rest. In all: 2 kg·m/s.'
+  - If the crate gets 2, the other one has to lose 2.
+  - So what one line adds, another one has to take away.
   parts:
-  - kind: choice
-    ask: In a crash like this, one total has to stay the same. Which check uses it?
-    right:
-    - Add up the momentum
-    wrong:
-    - t: Check the units of each line
-      note: Kilograms plus kilograms is fine, and a velocity stays a velocity.
-    - t: Add up the energy
-      note: It went up, from 50 to 62.5 J. But how far should it go down? One total simply has to stay.
-    reply: Picking something up is a sticky crash, even if nothing goes bang.
-    inOrder: *id002
   - kind: number
     ask: 'By hand: the total momentum before it picks up the bar, in kg·m/s?'
     right: 20
@@ -612,20 +520,6 @@ exercises:
     right: 2
     miss: Line 3 puts in what you know, and line 4 multiplies. What comes back from `pick_up`?
     reply: 'More mass and the same velocity: that’s momentum from nothing.'
-  - kind: fix
-    ask: Fix it.
-    text: '    return m + c, {{v * m / (m + c)}}'
-    tiles:
-    - t: v * (m + c) / m
-      note: That makes Blob faster with every bar.
-    - t: v * c / m
-      note: Only 1.25 m/s. Who brought the momentum, Blob or the bar?
-    reply: '5 kg at 4 m/s: still 20.'
-    typed:
-    - '    return m + c, m * v / (m + c)'
-    slips:
-    - t: '    return m + c, v / (m + c)'
-      note: '1 m/s: now the mass that brought the motion is missing.'
   prompt: 'A player writes: “I slide over the ice and pick up gold bars, and they don’t slow me down one bit!” Blob
     has 4 kg and slides at 5 m/s. The bar has 1 kg and lay still. In the code, m is Blob’s mass and c is the mass
     of the bar.'
@@ -706,9 +600,9 @@ exercises:
   - blob    0 J before, 20 J after
   - keys    none pressed
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp is bright because two switches are on.”'
+  - 'The line “switch 1: on, switch 2: on” backs it up. The line “lamp: bright” only repeats it.'
+  - Turn one off. If it’s just as bright, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -719,7 +613,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With the pad emptied each time, the bounces still get higher
+    - Emptied each time, the bounces still get higher
     wrong:
     - t: With the pad emptied each time, every bounce gets to 1 m
       note: That’s what you expect if you’re right.
@@ -740,9 +634,9 @@ exercises:
   - blob B  4 kg, leaves at 12 m/s
   - ground  flat and hard
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp is bright because two switches are on.”'
+  - 'The line “switch 1: on, switch 2: on” backs it up. The line “lamp: bright” only repeats it.'
+  - Turn one off. If it’s just as bright, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -775,9 +669,9 @@ exercises:
   - ice     smooth, nothing rubs
   - sound   a loud bang
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp is bright because two switches are on.”'
+  - 'The line “switch 1: on, switch 2: on” backs it up. The line “lamp: bright” only repeats it.'
+  - Turn one off. If it’s just as bright, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -788,7 +682,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With a minus in that line, Blob still gets faster
+    - With a minus, Blob still gets faster
     wrong:
     - t: With a minus in that line, Blob slows down
       note: That’s what you expect if you’re right.
@@ -803,16 +697,18 @@ exercises:
   concept: energy-conservation
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It may stay. It may {{fall}}, because rubbing makes {{heat}}. If it {{grows}}, look for a bug.
-  decoys:
-  - stays
-  - momentum
-  prompt: You let a level run for a minute. Nobody presses a key, and nothing drives anything. What may the total
-    energy do?
-  reference_answer: It can stay or fall, never grow.
+  dimension: application
+  prompt: Nobody presses a key, and nothing drives anything. After a minute, level A went from 50 to 46 J, and level
+    B from 50 to 53 J.
+  reference_answer: Without a giver, the total may fall, but it can’t grow.
   difficulty: 1
+  format: blanks
+  text: Level A can be right, because {{rubbing}} turns motion into heat. Level {{B}} has a bug, because nobody
+    {{gave}} it the 3 J.
+  decoys:
+  - the clock
+  - A
+  - took
 - key: totals-recall-b
   concept: energy-conservation
   kind: end_check
@@ -881,16 +777,16 @@ exercises:
   concept: momentum-conservation
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Compare the total {{momentum}}. Without a push from {{outside}}, it’s the same after every crash, bouncy
-    or {{sticky}}.
-  decoys:
-  - energy
-  - inside
-  prompt: A crash looks wrong. Which total do you compare, before and after?
-  reference_answer: The total momentum. It stays in every crash, as long as nothing pushes from outside.
+  dimension: application
+  prompt: 'Two crates stick together on smooth ice. Before: 12 kg·m/s and 24 J. After: 12 kg·m/s and 18 J.'
+  reference_answer: Without a push from outside, the momentum stays. Some of the motion turns into heat and bending.
   difficulty: 1
+  format: blanks
+  text: The momentum is {{the same}}, as it has to be. The energy is {{less}}, and for a sticky crash that’s {{fine}}.
+  decoys:
+  - more
+  - a bug
+  - twice as big
 - key: crash-recall-b
   concept: momentum-conservation
   kind: end_check
