@@ -39,6 +39,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
   "mechanics-and-energy": [
     ["position-and-velocity", "Describing motion"],
     ["newtons-first-law", "Forces"],
+    ["free-fall", "Gravity and circular motion"],
   ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
