@@ -1,3 +1,5 @@
+import { pastOpening } from "@/lib/last-place";
+import type { Section } from "@/lib/content/schema";
 import { unitRow, unitCheckpoint } from "@/lib/unit-route";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,20 +46,25 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   const [{ data: progress, error: perr }, states] = await Promise.all([
     learn
       .from("lesson_progress")
-      .select("lesson_id")
+      .select("lesson_id, completed_at, last_place, opened_at, section_reached")
       .eq("user_id", user.id)
       .in("lesson_id", lessons.map((l) => l.id))
-      .not("completed_at", "is", null),
+      .order("opened_at", { ascending: false, nullsFirst: false }),
     allRows<State>("mastery lookup", (from, to) =>
       learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id).order("concept_id").range(from, to).overrideTypes<State[], { merge: false }>()),
   ]);
   if (perr) throw new Error(`progress lookup failed: ${perr.message}`);
 
-  const done = new Set(progress.map((p) => p.lesson_id as string));
+  const done = new Set(progress.filter((row) => row.completed_at).map((p) => p.lesson_id as string));
   const stateOf = new Map(states.map((s) => [s.concepts.slug, s]));
   const levels = new Map(lessons.map((l) => [l.id, weakestLevel(l.lesson_concepts.flatMap((c) => (c.concepts ? [stateOf.get(c.concepts.slug)] : [])))]));
   const enrolled = !!enrolRes.data;
-  const next = lessons.find((l) => !done.has(l.id));
+  const saved = progress.find((row) => {
+    if (row.completed_at) return false;
+    const lesson = lessons.find((item) => item.id === row.lesson_id);
+    return lesson && pastOpening(lesson.sections as Section[], row.last_place, row.section_reached);
+  });
+  const next = lessons.find((lesson) => lesson.id === saved?.lesson_id) ?? lessons.find((l) => !done.has(l.id));
   const subject = pathway.subjects as unknown as { slug: string; name: string } | null;
   const suggested = enrolled && !next ? await nextPathway(supabase, user.id, slug) : null;
   const units = lessons.filter((lesson) => unitCheckpoint(lesson.slug)).length;
@@ -93,7 +100,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
             ) : next ? (
               <>
                 <Link href={`/lesson/${next.slug}`} className={`${BUTTON} ${PRIMARY}`}>
-                  {done.size ? "Continue" : "Start"}
+                  {saved ? "Continue lesson" : done.size ? "Continue" : "Start"}
                   <Pending />
                 </Link>
                 <p className="mt-3 text-small text-text-2">

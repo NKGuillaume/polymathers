@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { exerciseSlug, taskOfCase, type Level, type LessonDoc } from "@/lib/content/schema";
 import { loadContent } from "@/lib/content/load";
 import { lessonLevels, lessonSteps, pageOf } from "@/lib/content/steps";
-import { levelsOfVisit, readPlace, type LastPlace } from "@/lib/last-place";
+import { levelsOfVisit, pastOpening, readPlace, type LastPlace } from "@/lib/last-place";
 
 const LONGEST_SAVED_PLACE = 4000;
 const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
@@ -45,4 +45,17 @@ it("a saved place that can't be read counts as none", () => {
   const good: LastPlace = { page: "a/b", levels: { a: "beginner" } };
   expect(readPlace(good)).toEqual(good);
   for (const bad of [null, undefined, "a/b", {}, { page: "a/b" }, { page: 1, levels: {} }, { page: "a/b", levels: { a: "expert" } }]) expect(readPlace(bad)).toBeNull();
+});
+
+it("offers Continue after moving beyond the first page of either technical pathway", () => {
+  for (const slug of ["needs-and-numbers", "dsa-01-pin-down-the-problem"]) {
+    const lesson = lessons.find((item) => item.slug === slug)!;
+    const levels = allAt(lesson, "intermediate");
+    const [opening, rule, task] = pagesAt(lesson, levels);
+    expect(pastOpening(lesson.sections, null, null)).toBe(false);
+    expect(pastOpening(lesson.sections, { page: opening, levels }, "prediction")).toBe(false);
+    expect(pastOpening(lesson.sections, { page: rule, levels }, "principle")).toBe(true);
+    expect(pastOpening(lesson.sections, { page: task, levels }, "principle")).toBe(true);
+    expect(pastOpening(lesson.sections, { page: 123 }, "unknown")).toBe(false);
+  }
 });

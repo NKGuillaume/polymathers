@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
@@ -112,6 +112,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
   const move = (by: 1 | -1) => setPlace((p) => moved(p, by));
   const next = () => move(1);
   const canGoBack = stops[at - 1]?.why === "read";
+  const previous = canGoBack ? screens[stops[at - 1].screen] : undefined;
   const onCard = screen?.kind === "card";
   useEffect(() => {
     if (!onCard) return;
@@ -189,15 +190,17 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
         {!screen ? (
           <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={learnedToday.length ? learnedToday : ideas} />
         ) : screen.kind === "task" ? (
-          <QuestionForm
-            key={at}
-            question={question!}
-            intro={stop.why === "again" ? againIntro(stops.slice(0, at), stop) : undefined}
-            submit={submit}
-            asksConfidence
-            onNext={next}
-            nextLabel={() => "Continue"}
-          />
+          <Fragment key={at}>
+            {previous?.kind === "card" && <Revisit card={previous} />}
+            <QuestionForm
+              question={question!}
+              intro={stop.why === "again" ? againIntro(stops.slice(0, at), stop) : undefined}
+              submit={submit}
+              asksConfidence
+              onNext={next}
+              nextLabel={() => "Continue"}
+            />
+          </Fragment>
         ) : (
           <div key={at} className="flex flex-1 flex-col gap-5 pt-4">
             <div className={`my-auto rounded-[20px] border border-line bg-surface p-5 md:p-8 ${screen.figure && screen.body ? "grid items-center gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,528px)] lg:gap-x-12" : screen.figure ? "mx-auto grid w-full max-w-[808px] gap-y-3" : "mx-auto w-full max-w-[808px] [&>div]:max-w-[720px]"}`}>
@@ -234,6 +237,24 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function Revisit({ card }: { card: Extract<Screen, { kind: "card" }> }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-3">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-11 max-w-full items-center gap-2 text-left text-small font-semibold underline">
+        <CaretDownIcon aria-hidden="true" className={`size-4 shrink-0 ${open ? "rotate-180" : ""}`} />
+        {open ? "Hide previous page" : "Review previous page"}
+      </button>
+      {open && (
+        <div className={`mt-2 grid min-w-0 items-center gap-5 rounded-ui border border-line bg-surface p-4 md:p-6 ${card.body && card.figure ? "lg:grid-cols-2" : ""}`}>
+          {card.body && <div className="min-w-0 [&_.reading>:last-child]:mb-0">{card.body}</div>}
+          {card.figure && <div className="min-w-0">{card.figure}</div>}
+        </div>
+      )}
     </div>
   );
 }
