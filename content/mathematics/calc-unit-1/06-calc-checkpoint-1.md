@@ -73,6 +73,70 @@ exercises:
   tolerance: 0
   reference_answer: The limit of the averages is the derivative.
   difficulty: 2
+- key: field-06
+  concept: average-rate
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: Position goes from 0 to 100 meters in 20 seconds. Average speed?
+  answer: 5
+  tolerance: 0
+  reference_answer: 100 over 20 is 5.
+  difficulty: 2
+- key: field-07
+  concept: derivative
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: Average rates over smaller intervals head toward 8. What is the derivative?
+  options:
+  - text: 8
+    correct: true
+  - text: The average of the averages
+    note: The limit is the derivative.
+  reference_answer: The limit of the averages is the derivative.
+  difficulty: 2
+- key: field-08
+  concept: non-differentiable
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A graph has a sharp corner. Does the derivative exist there?
+  options:
+  - text: No
+    correct: true
+  - text: Yes, it is zero
+    note: A corner has two different slopes.
+  reference_answer: A corner has two different one-sided slopes.
+  difficulty: 2
+- key: field-09
+  concept: limits
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: As h approaches 0, (1 + h)^2 - 1 over h approaches what?
+  answer: 2
+  tolerance: 0
+  reference_answer: Expand and cancel; the limit is 2.
+  difficulty: 2
+- key: field-10
+  concept: average-rate
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: An AI says average speed was 60 but never states the time. What is missing?
+  options:
+  - text: The total distance or the time interval
+    correct: true
+  - text: The color of the car
+    note: Color does not affect the rate.
+  reference_answer: Average speed needs distance and time.
+  difficulty: 2
 ---
 
 ## A car’s speedometer {#brief}
@@ -82,7 +146,7 @@ exercises:
 
 **A car’s speedometer**
 
-Take decisions in this setting. Work out quantities on paper. No method is named for you.
+Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
 
 ## Before you start {#read}
 <!-- locator: Full text -->
