@@ -130,14 +130,11 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
+  format: blanks
+  typed: true
   prompt: "A deep module hides work behind a small interface."
   reference_answer: "True"
-  options:
-  - text: "True"
-    correct: true
-  - text: "False"
-    note: "Depth is work hidden, not number of methods."
+  text: "Answer {{True}}"
   difficulty: 1
 
 ---
