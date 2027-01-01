@@ -1,7 +1,7 @@
 dsa-graph-model:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A street lets riders travel only east.
-    Should the model automatically add a return edge?
+  alt: Make a prediction before exploring the example. A street lets riders travel only east. Should the
+    model automatically add a return edge?
   caption: A street lets riders travel only east. Should the model automatically add a return edge?
   options:
   - t: 'Yes'
@@ -11,56 +11,56 @@ dsa-graph-model:
     note: The reverse move would be illegal.
   then: A vertex represents a state you can occupy.
 - kind: explore
-  alt: Trace the decisions in order. Name stops A and B. Record a one-way ride from A to B. Reject a return
-    trip with no reverse edge
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A trip from A to B takes 4 minutes and C to
+    B takes 9. No other rides exist.
+  caption: A trip from A to B takes 4 minutes and C to B takes 9. No other rides exist.
+  control: Explore
   frames:
-  - t: Start
+  - t: A to B
     figure:
       kind: flow
-      alt: Progress through the example. Name stops A and B. Record a one-way ride from A to B. Reject a return
-        trip with no reverse edge
-      caption: Name stops A and B
+      alt: A trip from A to B takes 4 minutes and C to B takes 9. No other rides exist. A to B. Direct.
+        4 minutes.
+      caption: A to B → Direct → 4 minutes
       steps:
-      - t: Name stops A and B
+      - t: A to B
+        mark: false
+      - t: Direct
+        mark: false
+      - t: 4 minutes
         mark: true
-      - t: Record a one-way ride from A to B
-        mark: false
-      - t: Reject a return trip with no reverse edge
-        mark: false
-  - t: Change
+  - t: C to B
     figure:
       kind: flow
-      alt: Progress through the example. Name stops A and B. Record a one-way ride from A to B. Reject a return
-        trip with no reverse edge
-      caption: Record a one-way ride from A to B
+      alt: A trip from A to B takes 4 minutes and C to B takes 9. No other rides exist. C to B. Direct.
+        9 minutes.
+      caption: C to B → Direct → 9 minutes
       steps:
-      - t: Name stops A and B
+      - t: C to B
         mark: false
-      - t: Record a one-way ride from A to B
+      - t: Direct
+        mark: false
+      - t: 9 minutes
         mark: true
-      - t: Reject a return trip with no reverse edge
-        mark: false
-  - t: Result
+  - t: B to A
     figure:
       kind: flow
-      alt: Progress through the example. Name stops A and B. Record a one-way ride from A to B. Reject a return
-        trip with no reverse edge
-      caption: Reject a return trip with no reverse edge
+      alt: A trip from A to B takes 4 minutes and C to B takes 9. No other rides exist. B to A. No edge.
+        No route.
+      caption: B to A → No edge → No route
       steps:
-      - t: Name stops A and B
+      - t: B to A
         mark: false
-      - t: Record a one-way ride from A to B
+      - t: No edge
         mark: false
-      - t: Reject a return trip with no reverse edge
+      - t: No route
         mark: true
 dsa-graph-storage:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A map has a million stops and only two
-    exits per stop. Which avoids reserving space for every possible pair?
-  caption: A map has a million stops and only two exits per stop. Which avoids reserving space for every possible
-    pair?
+  alt: Make a prediction before exploring the example. A map has a million stops and only two exits per
+    stop. Which avoids reserving space for every possible pair?
+  caption: A map has a million stops and only two exits per stop. Which avoids reserving space for every
+    possible pair?
   options:
   - t: A full matrix
     note: Lists store actual neighbors.
@@ -69,54 +69,54 @@ dsa-graph-storage:
     note: Lists store actual neighbors.
   then: A dense matrix reserves V² cells and gives direct edge tests.
 - kind: explore
-  alt: Trace the decisions in order. Label three stops A, B, C. Record A to B and A to C. Read A’s row as
-    [0, 1, 1]
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Connect A and B on a two-way map with a third
+    isolated stop C. Inspect each neighbor list.
+  caption: Connect A and B on a two-way map with a third isolated stop C. Inspect each neighbor list.
+  control: Explore
   frames:
-  - t: Start
+  - t: Stop A
     figure:
       kind: flow
-      alt: Progress through the example. Label three stops A, B, C. Record A to B and A to C. Read A’s row
-        as [0, 1, 1]
-      caption: Label three stops A, B, C
+      alt: Connect A and B on a two-way map with a third isolated stop C. Inspect each neighbor list.
+        Stop A. List B. 1 neighbor.
+      caption: Stop A → List B → 1 neighbor
       steps:
-      - t: Label three stops A, B, C
+      - t: Stop A
+        mark: false
+      - t: List B
+        mark: false
+      - t: 1 neighbor
         mark: true
-      - t: Record A to B and A to C
-        mark: false
-      - t: Read A’s row as [0, 1, 1]
-        mark: false
-  - t: Change
+  - t: Stop B
     figure:
       kind: flow
-      alt: Progress through the example. Label three stops A, B, C. Record A to B and A to C. Read A’s row
-        as [0, 1, 1]
-      caption: Record A to B and A to C
+      alt: Connect A and B on a two-way map with a third isolated stop C. Inspect each neighbor list.
+        Stop B. List A. 1 neighbor.
+      caption: Stop B → List A → 1 neighbor
       steps:
-      - t: Label three stops A, B, C
+      - t: Stop B
         mark: false
-      - t: Record A to B and A to C
+      - t: List A
+        mark: false
+      - t: 1 neighbor
         mark: true
-      - t: Read A’s row as [0, 1, 1]
-        mark: false
-  - t: Result
+  - t: Stop C
     figure:
       kind: flow
-      alt: Progress through the example. Label three stops A, B, C. Record A to B and A to C. Read A’s row
-        as [0, 1, 1]
-      caption: Read A’s row as [0, 1, 1]
+      alt: Connect A and B on a two-way map with a third isolated stop C. Inspect each neighbor list.
+        Stop C. Empty list. 0 neighbors.
+      caption: Stop C → Empty list → 0 neighbors
       steps:
-      - t: Label three stops A, B, C
+      - t: Stop C
         mark: false
-      - t: Record A to B and A to C
+      - t: Empty list
         mark: false
-      - t: Read A’s row as [0, 1, 1]
+      - t: 0 neighbors
         mark: true
 breadth-first-search:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. All roads cost one hop. Which frontier
-    discipline reaches nearer stops first?
+  alt: Make a prediction before exploring the example. All roads cost one hop. Which frontier discipline
+    reaches nearer stops first?
   caption: All roads cost one hop. Which frontier discipline reaches nearer stops first?
   options:
   - t: Stack
@@ -126,56 +126,56 @@ breadth-first-search:
     note: A queue finishes older discoveries before newer ones.
   then: Breadth-first search expands in layers.
 - kind: explore
-  alt: Trace the decisions in order. Enqueue A at distance 0. Discover B and C at distance 1. Discover D through
-    B at distance 2
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A reaches B and C. Both reach D. Mark each
+    stop on discovery. How often does D enter the queue?
+  caption: A reaches B and C. Both reach D. Mark each stop on discovery. How often does D enter the queue?
+  control: Explore
   frames:
-  - t: Start
+  - t: Expand A
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue A at distance 0. Discover B and C at distance 1. Discover
-        D through B at distance 2
-      caption: Enqueue A at distance 0
+      alt: A reaches B and C. Both reach D. Mark each stop on discovery. How often does D enter the queue?
+        Expand A. Add B and C. Queue B, C.
+      caption: Expand A → Add B and C → Queue B, C
       steps:
-      - t: Enqueue A at distance 0
+      - t: Expand A
+        mark: false
+      - t: Add B and C
+        mark: false
+      - t: Queue B, C
         mark: true
-      - t: Discover B and C at distance 1
-        mark: false
-      - t: Discover D through B at distance 2
-        mark: false
-  - t: Change
+  - t: Expand B
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue A at distance 0. Discover B and C at distance 1. Discover
-        D through B at distance 2
-      caption: Discover B and C at distance 1
+      alt: A reaches B and C. Both reach D. Mark each stop on discovery. How often does D enter the queue?
+        Expand B. Add D. Queue C, D.
+      caption: Expand B → Add D → Queue C, D
       steps:
-      - t: Enqueue A at distance 0
+      - t: Expand B
         mark: false
-      - t: Discover B and C at distance 1
+      - t: Add D
+        mark: false
+      - t: Queue C, D
         mark: true
-      - t: Discover D through B at distance 2
-        mark: false
-  - t: Result
+  - t: Expand C
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue A at distance 0. Discover B and C at distance 1. Discover
-        D through B at distance 2
-      caption: Discover D through B at distance 2
+      alt: A reaches B and C. Both reach D. Mark each stop on discovery. How often does D enter the queue?
+        Expand C. D already seen. Queue D.
+      caption: Expand C → D already seen → Queue D
       steps:
-      - t: Enqueue A at distance 0
+      - t: Expand C
         mark: false
-      - t: Discover B and C at distance 1
+      - t: D already seen
         mark: false
-      - t: Discover D through B at distance 2
+      - t: Queue D
         mark: true
 - kind: graph
   height: 84
-  alt: A map of eight stations. The number on each is its distance from the start. Three stations are one
-    stop away, three are two stops away, and the goal is three stops away.
-  caption: The numbers count the stops from the start. All the 1s come before any 2, so the first way found
-    to the goal is a shortest one.
+  alt: A map of eight stations. The number on each is its distance from the start. Three stations are
+    one stop away, three are two stops away, and the goal is three stops away.
+  caption: The numbers count the stops from the start. All the 1s come before any 2, so the first way
+    found to the goal is a shortest one.
   nodes:
   - id: s
     x: 50
@@ -248,8 +248,8 @@ breadth-first-search:
     plain: true
 dsa-depth-walk:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. To explore one corridor to its end before
-    trying another, which pending choice should you resume first?
+  alt: Make a prediction before exploring the example. To explore one corridor to its end before trying
+    another, which pending choice should you resume first?
   caption: To explore one corridor to its end before trying another, which pending choice should you resume
     first?
   options:
@@ -260,53 +260,54 @@ dsa-depth-walk:
     note: You unwind from the deepest unfinished point.
   then: Depth-first search remembers unfinished paths on a stack or in recursive calls.
 - kind: explore
-  alt: Trace the decisions in order. Enter A then B. Visit B’s only child D. Backtrack to A and visit C
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Try B before C. A leads to B and C, B to D,
+    D to C. Stop on first reaching C.
+  caption: Try B before C. A leads to B and C, B to D, D to C. Stop on first reaching C.
+  control: Explore
   frames:
-  - t: Start
+  - t: Enter A
     figure:
       kind: flow
-      alt: Progress through the example. Enter A then B. Visit B’s only child D. Backtrack to A and visit
-        C
-      caption: Enter A then B
+      alt: Try B before C. A leads to B and C, B to D, D to C. Stop on first reaching C. Enter A. Pick
+        B. 1 edge.
+      caption: Enter A → Pick B → 1 edge
       steps:
-      - t: Enter A then B
+      - t: Enter A
+        mark: false
+      - t: Pick B
+        mark: false
+      - t: 1 edge
         mark: true
-      - t: Visit B’s only child D
-        mark: false
-      - t: Backtrack to A and visit C
-        mark: false
-  - t: Change
+  - t: Enter B
     figure:
       kind: flow
-      alt: Progress through the example. Enter A then B. Visit B’s only child D. Backtrack to A and visit
-        C
-      caption: Visit B’s only child D
+      alt: Try B before C. A leads to B and C, B to D, D to C. Stop on first reaching C. Enter B. Pick
+        D. 2 edges.
+      caption: Enter B → Pick D → 2 edges
       steps:
-      - t: Enter A then B
+      - t: Enter B
         mark: false
-      - t: Visit B’s only child D
+      - t: Pick D
+        mark: false
+      - t: 2 edges
         mark: true
-      - t: Backtrack to A and visit C
-        mark: false
-  - t: Result
+  - t: Enter D
     figure:
       kind: flow
-      alt: Progress through the example. Enter A then B. Visit B’s only child D. Backtrack to A and visit
-        C
-      caption: Backtrack to A and visit C
+      alt: Try B before C. A leads to B and C, B to D, D to C. Stop on first reaching C. Enter D. Reach
+        C. 3 edges.
+      caption: Enter D → Reach C → 3 edges
       steps:
-      - t: Enter A then B
+      - t: Enter D
         mark: false
-      - t: Visit B’s only child D
+      - t: Reach C
         mark: false
-      - t: Backtrack to A and visit C
+      - t: 3 edges
         mark: true
 dsa-dependency-order:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A receipt requires payment. Which task
-    can run first if it has no other dependencies?
+  alt: Make a prediction before exploring the example. A receipt requires payment. Which task can run
+    first if it has no other dependencies?
   caption: A receipt requires payment. Which task can run first if it has no other dependencies?
   options:
   - t: Payment
@@ -316,54 +317,54 @@ dsa-dependency-order:
     note: An incoming prerequisite blocks the receipt.
   then: Draw edges from prerequisite to dependent.
 - kind: explore
-  alt: Trace the decisions in order. Choose the only ready job A. Remove A’s edge to B. Release B when its
-    count reaches zero
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Build C needs A and B. Track unfinished prerequisites
+    as the jobs finish.
+  caption: Build C needs A and B. Track unfinished prerequisites as the jobs finish.
+  control: Explore
   frames:
   - t: Start
     figure:
       kind: flow
-      alt: Progress through the example. Choose the only ready job A. Remove A’s edge to B. Release B when
-        its count reaches zero
-      caption: Choose the only ready job A
+      alt: Build C needs A and B. Track unfinished prerequisites as the jobs finish. Start. Need A and
+        B. 2 left.
+      caption: Start → Need A and B → 2 left
       steps:
-      - t: Choose the only ready job A
+      - t: Start
+        mark: false
+      - t: Need A and B
+        mark: false
+      - t: 2 left
         mark: true
-      - t: Remove A’s edge to B
-        mark: false
-      - t: Release B when its count reaches zero
-        mark: false
-  - t: Change
+  - t: Finish B
     figure:
       kind: flow
-      alt: Progress through the example. Choose the only ready job A. Remove A’s edge to B. Release B when
-        its count reaches zero
-      caption: Remove A’s edge to B
+      alt: Build C needs A and B. Track unfinished prerequisites as the jobs finish. Finish B. Need A.
+        1 left.
+      caption: Finish B → Need A → 1 left
       steps:
-      - t: Choose the only ready job A
+      - t: Finish B
         mark: false
-      - t: Remove A’s edge to B
+      - t: Need A
+        mark: false
+      - t: 1 left
         mark: true
-      - t: Release B when its count reaches zero
-        mark: false
-  - t: Result
+  - t: Finish A
     figure:
       kind: flow
-      alt: Progress through the example. Choose the only ready job A. Remove A’s edge to B. Release B when
-        its count reaches zero
-      caption: Release B when its count reaches zero
+      alt: Build C needs A and B. Track unfinished prerequisites as the jobs finish. Finish A. All clear.
+        Release C.
+      caption: Finish A → All clear → Release C
       steps:
-      - t: Choose the only ready job A
+      - t: Finish A
         mark: false
-      - t: Remove A’s edge to B
+      - t: All clear
         mark: false
-      - t: Release B when its count reaches zero
+      - t: Release C
         mark: true
 dsa-weighted-paths:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Travel costs vary but are nonnegative.
-    Which unsettled stop comes next in Dijkstra’s search?
+  alt: Make a prediction before exploring the example. Travel costs vary but are nonnegative. Which unsettled
+    stop comes next in Dijkstra’s search?
   caption: Travel costs vary but are nonnegative. Which unsettled stop comes next in Dijkstra’s search?
   options:
   - t: Lowest tentative total
@@ -373,47 +374,47 @@ dsa-weighted-paths:
     note: Distances measure accumulated cost.
   then: Start at distance zero and give other stops infinity.
 - kind: explore
-  alt: Trace the decisions in order. Offer A to B for 8 and A to C for 2. Settle C and add the edge to B costing
-    3. Improve B from 8 to 5
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A direct trip costs 8. Going via C costs 2
+    plus a variable fare. Which trip wins?
+  caption: A direct trip costs 8. Going via C costs 2 plus a variable fare. Which trip wins?
+  control: Explore
   frames:
-  - t: Start
+  - t: Fare 3
     figure:
       kind: flow
-      alt: Progress through the example. Offer A to B for 8 and A to C for 2. Settle C and add the edge to
-        B costing 3. Improve B from 8 to 5
-      caption: Offer A to B for 8 and A to C for 2
+      alt: A direct trip costs 8. Going via C costs 2 plus a variable fare. Which trip wins? Fare 3. 2
+        + 3 = 5. Via C.
+      caption: Fare 3 → 2 + 3 = 5 → Via C
       steps:
-      - t: Offer A to B for 8 and A to C for 2
+      - t: Fare 3
+        mark: false
+      - t: 2 + 3 = 5
+        mark: false
+      - t: Via C
         mark: true
-      - t: Settle C and add the edge to B costing 3
-        mark: false
-      - t: Improve B from 8 to 5
-        mark: false
-  - t: Change
+  - t: Fare 6
     figure:
       kind: flow
-      alt: Progress through the example. Offer A to B for 8 and A to C for 2. Settle C and add the edge to
-        B costing 3. Improve B from 8 to 5
-      caption: Settle C and add the edge to B costing 3
+      alt: A direct trip costs 8. Going via C costs 2 plus a variable fare. Which trip wins? Fare 6. 2
+        + 6 = 8. Tie.
+      caption: Fare 6 → 2 + 6 = 8 → Tie
       steps:
-      - t: Offer A to B for 8 and A to C for 2
+      - t: Fare 6
         mark: false
-      - t: Settle C and add the edge to B costing 3
+      - t: 2 + 6 = 8
+        mark: false
+      - t: Tie
         mark: true
-      - t: Improve B from 8 to 5
-        mark: false
-  - t: Result
+  - t: Fare 9
     figure:
       kind: flow
-      alt: Progress through the example. Offer A to B for 8 and A to C for 2. Settle C and add the edge to
-        B costing 3. Improve B from 8 to 5
-      caption: Improve B from 8 to 5
+      alt: A direct trip costs 8. Going via C costs 2 plus a variable fare. Which trip wins? Fare 9. 2
+        + 9 = 11. Direct.
+      caption: Fare 9 → 2 + 9 = 11 → Direct
       steps:
-      - t: Offer A to B for 8 and A to C for 2
+      - t: Fare 9
         mark: false
-      - t: Settle C and add the edge to B costing 3
+      - t: 2 + 9 = 11
         mark: false
-      - t: Improve B from 8 to 5
+      - t: Direct
         mark: true

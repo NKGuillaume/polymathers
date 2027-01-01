@@ -93,11 +93,11 @@ exercises:
 
 What does each step let you rule out?
 
-Read the log, make a claim, identify evidence and test your fix.
+What shape would force a search to visit nearly every order? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 A height one below the node count leaves no branching. Rebalance and measure visited nodes. If paths shrink but latency stays high, profile the rest of the request.
 
 ## A line instead of branches {#read}

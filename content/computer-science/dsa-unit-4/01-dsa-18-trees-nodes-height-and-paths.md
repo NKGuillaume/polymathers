@@ -2,8 +2,8 @@
 slug: dsa-18-trees-nodes-height-and-paths
 title: 'Trees: nodes, height and paths'
 objectives:
-- A warehouse hierarchy has one root and each other node has one parent. Can two different simple paths join
-  the same two nodes?
+- A warehouse hierarchy has one root and each other node has one parent. Can two different simple paths
+  join the same two nodes?
 - Which node has no children?
 concepts:
 - dsa-tree-paths
@@ -13,14 +13,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Begin at depot depth 0.
   items:
   - Begin at depot depth 0
   - Follow one edge to aisle depth 1
   - Follow another to shelf depth 2
-  reference_answer: Begin at depot depth 0 → Follow one edge to aisle depth 1 → Follow another to shelf depth
-    2
+  reference_answer: Begin at depot depth 0 → Follow one edge to aisle depth 1 → Follow another to shelf
+    depth 2
   difficulty: 2
 - key: measure
   concept: dsa-tree-paths
@@ -36,7 +35,8 @@ exercises:
   concept: dsa-tree-paths
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Adding siblings can increase size without changing height.
   difficulty: 2
   format: fix
@@ -50,7 +50,8 @@ exercises:
   - Count every branch in the tree
   replies:
   - piece: Count every branch in the tree
-    note: Adding siblings can increase size without changing height.
+    note: Adding siblings can increase size without changing height. Add ten folders beside the first.
+      The deepest path still crosses two edges.
 - key: decision
   concept: dsa-tree-paths
   kind: check
@@ -102,19 +103,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-tree-paths
   kind: check
-  dimension: application
-  prompt: Which node has no children?
-  reference_answer: A root may have many children.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Every root
-    note: A root may have many children.
-  - text: A leaf
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-tree-paths
+  prompt: A root has six children and no grandchildren. What is the height in edges?
+  answer: 1
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each leaf is one step from the root.
 - key: another-decision
   concept: dsa-tree-paths
   kind: check
@@ -200,8 +198,8 @@ exercises:
   - Begin at depot depth 0
   - Follow one edge to aisle depth 1
   - Follow another to shelf depth 2
-  reference_answer: Begin at depot depth 0 → Follow one edge to aisle depth 1 → Follow another to shelf depth
-    2
+  reference_answer: Begin at depot depth 0 → Follow one edge to aisle depth 1 → Follow another to shelf
+    depth 2
   difficulty: 2
   stage: apply
 ---
@@ -213,8 +211,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-tree-paths -->
 <!-- short -->
 
@@ -222,19 +223,12 @@ A tree is a connected graph without cycles. Depth counts edges from the root. He
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-tree-paths -->
 <!-- short -->
-
-**A warehouse hierarchy has one root and each other node has one parent. Can two different simple paths join the same two nodes?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -245,10 +239,8 @@ Count edges along the deepest root path. Adding siblings can increase size witho
 
 <!-- task: new-case -->
 
-### Take it with you
-A root may have many children.
-
-**Check your result.** A directory tree has 19 folders including its root. How many parent links? 18. Every folder except the root has one parent.
+### Before you move on
+How do the node count and edge count differ along one path?
 
 ## Trees: nodes, height and paths {#read}
 <!-- locator: Full text -->
@@ -266,6 +258,17 @@ A tree is a connected graph without cycles. Depth counts edges from the root. He
 Count edges along the deepest root path. Adding siblings can increase size without changing height.
 
 **Which node has no children?** A root may have many children.
+
+### Compare the outcomes
+Count depth in edges down a filing tree. Does adding a sibling change the depth?
+
+1. Cabinet → Start here → Depth 0
+2. Drawer → One edge → Depth 1
+3. Folder → Two edges → Depth 2
+
+**Watch for this mistake.** Add ten folders beside the first. The deepest path still crosses two edges.
+
+**Think back.** How do the node count and edge count differ along one path?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

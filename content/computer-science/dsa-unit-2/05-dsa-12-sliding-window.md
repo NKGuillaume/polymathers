@@ -2,7 +2,8 @@
 slug: dsa-12-sliding-window
 title: Sliding window
 objectives:
-- The dashboard shows the last three minutes. What should happen to the oldest count when a new minute arrives?
+- The dashboard shows the last three minutes. What should happen to the oldest count when a new minute
+  arrives?
 - When the width is one, what is the running sum?
 concepts:
 - dsa-rolling-window
@@ -12,8 +13,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Start with 2 + 8 + 3 = 13.
   items:
   - Start with 2 + 8 + 3 = 13
   - Remove 2 to leave 11
@@ -34,7 +34,8 @@ exercises:
   concept: dsa-rolling-window
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Picking 8 and 7 skips two minutes.
   difficulty: 2
   format: fix
@@ -48,7 +49,8 @@ exercises:
   - Replace the smallest item even if it is inside the window
   replies:
   - piece: Replace the smallest item even if it is inside the window
-    note: Picking 8 and 7 skips two minutes.
+    note: Picking 8 and 7 skips two minutes. At the second slide 8 expires even though 3 is smaller. The
+      timestamps decide what leaves.
 - key: decision
   concept: dsa-rolling-window
   kind: check
@@ -77,8 +79,8 @@ exercises:
   concept: dsa-rolling-window
   kind: check
   dimension: application
-  prompt: The dashboard shows the last three minutes. What should happen to the oldest count when a new minute
-    arrives?
+  prompt: The dashboard shows the last three minutes. What should happen to the oldest count when a new
+    minute arrives?
   reference_answer: Only three minutes belong in the total.
   difficulty: 2
   format: choice
@@ -100,19 +102,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-rolling-window
   kind: check
-  dimension: application
-  prompt: When the width is one, what is the running sum?
-  reference_answer: Each previous reading leaves at once.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The current reading
-    correct: true
-  - text: The total so far
-    note: Each previous reading leaves at once.
   case_of: repair
+  format: numeric
+  concept: dsa-rolling-window
+  prompt: A four-minute total is 22. Seven departures expire and two enter. What is the next total?
+  answer: 17
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Subtract seven and add two.
 - key: another-decision
   concept: dsa-rolling-window
   kind: check
@@ -176,8 +175,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: The dashboard shows the last three minutes. What should happen to the oldest count when a new minute
-    arrives?
+  prompt: The dashboard shows the last three minutes. What should happen to the oldest count when a new
+    minute arrives?
   reference_answer: Only three minutes belong in the total.
   difficulty: 2
   format: choice
@@ -208,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-rolling-window -->
 <!-- short -->
 
@@ -217,19 +219,12 @@ A fixed window keeps a running aggregate over adjacent entries. Subtract the dep
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-rolling-window -->
 <!-- short -->
-
-**The dashboard shows the last three minutes. What should happen to the oldest count when a new minute arrives?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -240,10 +235,8 @@ Keep only adjacent readings. Picking 8 and 7 skips two minutes.
 
 <!-- task: new-case -->
 
-### Take it with you
-Each previous reading leaves at once.
-
-**Check your result.** How many complete four-day windows fit in a ten-day record if they advance daily? 7. They start on days one through seven.
+### Before you move on
+When can two adjacent windows have identical totals?
 
 ## Sliding window {#read}
 <!-- locator: Full text -->
@@ -261,6 +254,17 @@ A fixed window keeps a running aggregate over adjacent entries. Subtract the dep
 Keep only adjacent readings. Picking 8 and 7 skips two minutes.
 
 **When the width is one, what is the running sum?** Each previous reading leaves at once.
+
+### Compare the outcomes
+Slide a three-hour window along 2, 8, 3, 6, 1. Predict each change before moving.
+
+1. Hours 1 to 3 → 2 + 8 + 3 → 13 visits
+2. Hours 2 to 4 → 13 − 2 + 6 → 17 visits
+3. Hours 3 to 5 → 17 − 8 + 1 → 10 visits
+
+**Watch for this mistake.** At the second slide 8 expires even though 3 is smaller. The timestamps decide what leaves.
+
+**Think back.** When can two adjacent windows have identical totals?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

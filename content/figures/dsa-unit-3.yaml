@@ -1,7 +1,7 @@
 dsa-recursive-progress:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A delivery contains nested boxes. Which
-    call should stop immediately?
+  alt: Make a prediction before exploring the example. A delivery contains nested boxes. Which call should
+    stop immediately?
   caption: A delivery contains nested boxes. Which call should stop immediately?
   options:
   - t: A box with smaller boxes inside
@@ -11,111 +11,205 @@ dsa-recursive-progress:
     note: An empty box has no remaining work.
   then: Recursion solves a smaller instance and combines its answer with the current step.
 - kind: explore
-  alt: Trace the decisions in order. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to 1 then
-    3
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Sum the integers from one to two. Follow the
+    pending additions back out.
+  caption: Sum the integers from one to two. Follow the pending additions back out.
+  control: Explore
   frames:
-  - t: Start
+  - t: Call 2
     figure:
       kind: flow
-      alt: Progress through the example. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to
-        1 then 3
-      caption: Ask for sum through 2
+      alt: Sum the integers from one to two. Follow the pending additions back out. Call 2. Keep 2. Ask
+        for 1.
+      caption: Call 2 → Keep 2 → Ask for 1
       steps:
-      - t: Ask for sum through 2
+      - t: Call 2
+        mark: false
+      - t: Keep 2
+        mark: false
+      - t: Ask for 1
         mark: true
-      - t: Reduce through 1 to base sum 0
-        mark: false
-      - t: Unwind to 1 then 3
-        mark: false
-  - t: Change
+  - t: Call 1
     figure:
       kind: flow
-      alt: Progress through the example. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to
-        1 then 3
-      caption: Reduce through 1 to base sum 0
+      alt: Sum the integers from one to two. Follow the pending additions back out. Call 1. Keep 1. Ask
+        for 0.
+      caption: Call 1 → Keep 1 → Ask for 0
       steps:
-      - t: Ask for sum through 2
+      - t: Call 1
         mark: false
-      - t: Reduce through 1 to base sum 0
+      - t: Keep 1
+        mark: false
+      - t: Ask for 0
         mark: true
-      - t: Unwind to 1 then 3
-        mark: false
-  - t: Result
+  - t: Base 0
     figure:
       kind: flow
-      alt: Progress through the example. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to
-        1 then 3
-      caption: Unwind to 1 then 3
+      alt: Sum the integers from one to two. Follow the pending additions back out. Base 0. Return 0.
+        1 then 3.
+      caption: Base 0 → Return 0 → 1 then 3
       steps:
-      - t: Ask for sum through 2
+      - t: Base 0
         mark: false
-      - t: Reduce through 1 to base sum 0
+      - t: Return 0
         mark: false
-      - t: Unwind to 1 then 3
+      - t: 1 then 3
         mark: true
 dsa-halving-search:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Can a middle value rule out half an arbitrary
-    unsorted file?
-  caption: Can a middle value rule out half an arbitrary unsorted file?
+  alt: Make a prediction before exploring the example. A number from 1 to 1000 is hidden. Which first
+    guess leaves the fewest possibilities in the worst case after a higher or lower clue?
+  caption: A number from 1 to 1000 is hidden. Which first guess leaves the fewest possibilities in the
+    worst case after a higher or lower clue?
   options:
-  - t: 'Yes'
-    note: Only an ordering guarantee justifies the elimination.
-  - t: 'No'
+  - t: '1'
+    note: A higher clue leaves 999 candidates.
+  - t: '500'
     right: true
-    note: Only an ordering guarantee justifies the elimination.
-  then: On ascending data keep an inclusive interval of possible indices.
+    note: The sides contain 499 and 500 numbers.
+  - t: '999'
+    note: A lower clue can leave 998 possibilities.
+  then: Use the lower middle on every turn. Decide which numbers are still possible before advancing.
 - kind: explore
-  alt: Trace the decisions in order. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0 and
-    1. Read 8 at index 2
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Find the hidden number in 1 to 1000. Predict
+    the surviving interval after each clue.
+  caption: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue.
+  control: Explore
   frames:
-  - t: Start
+  - t: Guess 500
     figure:
       kind: flow
-      alt: Progress through the example. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0
-        and 1. Read 8 at index 2
-      caption: Search 8 in [2, 5, 8, 9]
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        500. Higher. 501 to 1000.
+      caption: Guess 500 → Higher → 501 to 1000
       steps:
-      - t: Search 8 in [2, 5, 8, 9]
+      - t: Guess 500
+        mark: false
+      - t: Higher
+        mark: false
+      - t: 501 to 1000
         mark: true
-      - t: Read 5 at index 1 and discard indices 0 and 1
-        mark: false
-      - t: Read 8 at index 2
-        mark: false
-  - t: Change
+  - t: Guess 750
     figure:
       kind: flow
-      alt: Progress through the example. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0
-        and 1. Read 8 at index 2
-      caption: Read 5 at index 1 and discard indices 0 and 1
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        750. Lower. 501 to 749.
+      caption: Guess 750 → Lower → 501 to 749
       steps:
-      - t: Search 8 in [2, 5, 8, 9]
+      - t: Guess 750
         mark: false
-      - t: Read 5 at index 1 and discard indices 0 and 1
+      - t: Lower
+        mark: false
+      - t: 501 to 749
         mark: true
-      - t: Read 8 at index 2
-        mark: false
-  - t: Result
+  - t: Guess 625
     figure:
       kind: flow
-      alt: Progress through the example. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0
-        and 1. Read 8 at index 2
-      caption: Read 8 at index 2
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        625. Higher. 626 to 749.
+      caption: Guess 625 → Higher → 626 to 749
       steps:
-      - t: Search 8 in [2, 5, 8, 9]
+      - t: Guess 625
         mark: false
-      - t: Read 5 at index 1 and discard indices 0 and 1
+      - t: Higher
         mark: false
-      - t: Read 8 at index 2
+      - t: 626 to 749
+        mark: true
+  - t: Guess 687
+    figure:
+      kind: flow
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        687. Higher. 688 to 749.
+      caption: Guess 687 → Higher → 688 to 749
+      steps:
+      - t: Guess 687
+        mark: false
+      - t: Higher
+        mark: false
+      - t: 688 to 749
+        mark: true
+  - t: Guess 718
+    figure:
+      kind: flow
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        718. Higher. 719 to 749.
+      caption: Guess 718 → Higher → 719 to 749
+      steps:
+      - t: Guess 718
+        mark: false
+      - t: Higher
+        mark: false
+      - t: 719 to 749
+        mark: true
+  - t: Guess 734
+    figure:
+      kind: flow
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        734. Lower. 719 to 733.
+      caption: Guess 734 → Lower → 719 to 733
+      steps:
+      - t: Guess 734
+        mark: false
+      - t: Lower
+        mark: false
+      - t: 719 to 733
+        mark: true
+  - t: Guess 726
+    figure:
+      kind: flow
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        726. Higher. 727 to 733.
+      caption: Guess 726 → Higher → 727 to 733
+      steps:
+      - t: Guess 726
+        mark: false
+      - t: Higher
+        mark: false
+      - t: 727 to 733
+        mark: true
+  - t: Guess 730
+    figure:
+      kind: flow
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        730. Higher. 731 to 733.
+      caption: Guess 730 → Higher → 731 to 733
+      steps:
+      - t: Guess 730
+        mark: false
+      - t: Higher
+        mark: false
+      - t: 731 to 733
+        mark: true
+  - t: Guess 732
+    figure:
+      kind: flow
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        732. Lower. 731 to 731.
+      caption: Guess 732 → Lower → 731 to 731
+      steps:
+      - t: Guess 732
+        mark: false
+      - t: Lower
+        mark: false
+      - t: 731 to 731
+        mark: true
+  - t: Guess 731
+    figure:
+      kind: flow
+      alt: Find the hidden number in 1 to 1000. Predict the surviving interval after each clue. Guess
+        731. Correct. Found in 10.
+      caption: Guess 731 → Correct → Found in 10
+      steps:
+      - t: Guess 731
+        mark: false
+      - t: Correct
+        mark: false
+      - t: Found in 10
         mark: true
 merge-sort:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Two sorted pickup lists start with 4
-    and 7. Which value belongs first in their merged list?
+  alt: Make a prediction before exploring the example. Two sorted pickup lists start with 4 and 7. Which
+    value belongs first in their merged list?
   caption: Two sorted pickup lists start with 4 and 7. Which value belongs first in their merged list?
   options:
   - t: '7'
@@ -125,55 +219,54 @@ merge-sort:
     note: Neither list can hide anything smaller than its own front.
   then: Split to lists of length one, then repeatedly merge sorted runs.
 - kind: explore
-  alt: Trace the decisions in order. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining 9
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Merge [2, 9] with [4, 6]. Which front stays
+    for another comparison?
+  caption: Merge [2, 9] with [4, 6]. Which front stays for another comparison?
+  control: Explore
   frames:
-  - t: Start
+  - t: 2 vs 4
     figure:
       kind: flow
-      alt: Progress through the example. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining
-        9
-      caption: Compare [2, 9] and [4, 6]
+      alt: Merge [2, 9] with [4, 6]. Which front stays for another comparison? 2 vs 4. Emit 2. Keep 4.
+      caption: 2 vs 4 → Emit 2 → Keep 4
       steps:
-      - t: Compare [2, 9] and [4, 6]
+      - t: 2 vs 4
+        mark: false
+      - t: Emit 2
+        mark: false
+      - t: Keep 4
         mark: true
-      - t: Take 2 then 4 then 6
-        mark: false
-      - t: Copy the remaining 9
-        mark: false
-  - t: Change
+  - t: 9 vs 4
     figure:
       kind: flow
-      alt: Progress through the example. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining
-        9
-      caption: Take 2 then 4 then 6
+      alt: Merge [2, 9] with [4, 6]. Which front stays for another comparison? 9 vs 4. Emit 4. Keep 9.
+      caption: 9 vs 4 → Emit 4 → Keep 9
       steps:
-      - t: Compare [2, 9] and [4, 6]
+      - t: 9 vs 4
         mark: false
-      - t: Take 2 then 4 then 6
+      - t: Emit 4
+        mark: false
+      - t: Keep 9
         mark: true
-      - t: Copy the remaining 9
-        mark: false
-  - t: Result
+  - t: 9 vs 6
     figure:
       kind: flow
-      alt: Progress through the example. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining
-        9
-      caption: Copy the remaining 9
+      alt: Merge [2, 9] with [4, 6]. Which front stays for another comparison? 9 vs 6. Emit 6. Append
+        9.
+      caption: 9 vs 6 → Emit 6 → Append 9
       steps:
-      - t: Compare [2, 9] and [4, 6]
+      - t: 9 vs 6
         mark: false
-      - t: Take 2 then 4 then 6
+      - t: Emit 6
         mark: false
-      - t: Copy the remaining 9
+      - t: Append 9
         mark: true
 - kind: graph
   height: 78
   alt: Four single items 5, 2, 9 and 1. They are merged to the pairs 2 5 and 1 9, and the pairs are merged
     to 1 2 5 9.
-  caption: A single item is always sorted. Four items need two rounds of merging, and eight would need only
-    three.
+  caption: A single item is always sorted. Four items need two rounds of merging, and eight would need
+    only three.
   nodes:
   - id: a
     x: 10
@@ -221,8 +314,8 @@ merge-sort:
     t: merge
 dsa-pivot-partition:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A pivot separates low and high prices.
-    Are the two sides necessarily sorted?
+  alt: Make a prediction before exploring the example. A pivot separates low and high prices. Are the
+    two sides necessarily sorted?
   caption: A pivot separates low and high prices. Are the two sides necessarily sorted?
   options:
   - t: 'No'
@@ -232,56 +325,56 @@ dsa-pivot-partition:
     note: Partitioning promises only how values compare to the pivot.
   then: Use three groups for less than, equal to and greater than a chosen pivot.
 - kind: explore
-  alt: Trace the decisions in order. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
-    to get [3, 5, 5, 8]
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Partition 3, 5, 3, 8 around different pivots.
+    Only the outer groups need sorting.
+  caption: Partition 3, 5, 3, 8 around different pivots. Only the outer groups need sorting.
+  control: Explore
   frames:
-  - t: Start
+  - t: Pivot 3
     figure:
       kind: flow
-      alt: Progress through the example. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
-        to get [3, 5, 5, 8]
-      caption: Pick 5 from [8, 5, 3, 5]
+      alt: Partition 3, 5, 3, 8 around different pivots. Only the outer groups need sorting. Pivot 3.
+        2 equal. 2 outside.
+      caption: Pivot 3 → 2 equal → 2 outside
       steps:
-      - t: Pick 5 from [8, 5, 3, 5]
+      - t: Pivot 3
+        mark: false
+      - t: 2 equal
+        mark: false
+      - t: 2 outside
         mark: true
-      - t: Group [3], [5, 5] and [8]
-        mark: false
-      - t: Join the groups to get [3, 5, 5, 8]
-        mark: false
-  - t: Change
+  - t: Pivot 5
     figure:
       kind: flow
-      alt: Progress through the example. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
-        to get [3, 5, 5, 8]
-      caption: Group [3], [5, 5] and [8]
+      alt: Partition 3, 5, 3, 8 around different pivots. Only the outer groups need sorting. Pivot 5.
+        1 equal. 3 outside.
+      caption: Pivot 5 → 1 equal → 3 outside
       steps:
-      - t: Pick 5 from [8, 5, 3, 5]
+      - t: Pivot 5
         mark: false
-      - t: Group [3], [5, 5] and [8]
+      - t: 1 equal
+        mark: false
+      - t: 3 outside
         mark: true
-      - t: Join the groups to get [3, 5, 5, 8]
-        mark: false
-  - t: Result
+  - t: Pivot 8
     figure:
       kind: flow
-      alt: Progress through the example. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
-        to get [3, 5, 5, 8]
-      caption: Join the groups to get [3, 5, 5, 8]
+      alt: Partition 3, 5, 3, 8 around different pivots. Only the outer groups need sorting. Pivot 8.
+        1 equal. 3 outside.
+      caption: Pivot 8 → 1 equal → 3 outside
       steps:
-      - t: Pick 5 from [8, 5, 3, 5]
+      - t: Pivot 8
         mark: false
-      - t: Group [3], [5, 5] and [8]
+      - t: 1 equal
         mark: false
-      - t: Join the groups to get [3, 5, 5, 8]
+      - t: 3 outside
         mark: true
 dsa-pivot-skew:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A sorter always picks the first key.
-    Which input of distinct keys guarantees repeated extreme pivots if partition preserves order?
-  caption: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots
-    if partition preserves order?
+  alt: Make a prediction before exploring the example. A sorter always picks the first key. Which input
+    of distinct keys guarantees repeated extreme pivots if partition preserves order?
+  caption: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme
+    pivots if partition preserves order?
   options:
   - t: Median first
     note: Every first key is then the smallest.
@@ -290,47 +383,44 @@ dsa-pivot-skew:
     note: Every first key is then the smallest.
   then: Quicksort pays for each partition.
 - kind: explore
-  alt: Trace the decisions in order. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 + 2 +
-    1 comparisons in total
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Choose a pivot in 1 to 7. How large is the
+    bigger remaining group?
+  caption: Choose a pivot in 1 to 7. How large is the bigger remaining group?
+  control: Explore
   frames:
-  - t: Start
+  - t: Pivot 1
     figure:
       kind: flow
-      alt: Progress through the example. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 +
-        2 + 1 comparisons in total
-      caption: Choose 1 from [1, 2, 3, 4]
+      alt: Choose a pivot in 1 to 7. How large is the bigger remaining group? Pivot 1. 0 and 6. 6 remain.
+      caption: Pivot 1 → 0 and 6 → 6 remain
       steps:
-      - t: Choose 1 from [1, 2, 3, 4]
+      - t: Pivot 1
+        mark: false
+      - t: 0 and 6
+        mark: false
+      - t: 6 remain
         mark: true
-      - t: Leave [2, 3, 4] on one side
-        mark: false
-      - t: Pay 3 + 2 + 1 comparisons in total
-        mark: false
-  - t: Change
+  - t: Pivot 4
     figure:
       kind: flow
-      alt: Progress through the example. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 +
-        2 + 1 comparisons in total
-      caption: Leave [2, 3, 4] on one side
+      alt: Choose a pivot in 1 to 7. How large is the bigger remaining group? Pivot 4. 3 and 3. 3 remain.
+      caption: Pivot 4 → 3 and 3 → 3 remain
       steps:
-      - t: Choose 1 from [1, 2, 3, 4]
+      - t: Pivot 4
         mark: false
-      - t: Leave [2, 3, 4] on one side
+      - t: 3 and 3
+        mark: false
+      - t: 3 remain
         mark: true
-      - t: Pay 3 + 2 + 1 comparisons in total
-        mark: false
-  - t: Result
+  - t: Pivot 6
     figure:
       kind: flow
-      alt: Progress through the example. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 +
-        2 + 1 comparisons in total
-      caption: Pay 3 + 2 + 1 comparisons in total
+      alt: Choose a pivot in 1 to 7. How large is the bigger remaining group? Pivot 6. 5 and 1. 5 remain.
+      caption: Pivot 6 → 5 and 1 → 5 remain
       steps:
-      - t: Choose 1 from [1, 2, 3, 4]
+      - t: Pivot 6
         mark: false
-      - t: Leave [2, 3, 4] on one side
+      - t: 5 and 1
         mark: false
-      - t: Pay 3 + 2 + 1 comparisons in total
+      - t: 5 remain
         mark: true

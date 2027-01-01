@@ -491,6 +491,8 @@ Spend 10 minutes on the pattern and growth bound, 25 drafting Python on paper an
 <!-- concept: dynamic-programming -->
 <!-- short -->
 
+Change one input to break your first attempt. Trace the revised result and identify which line protects the boundary.
+
 <!-- task: signoff -->
 
 ## Capstone: Three unseen problems {#read}

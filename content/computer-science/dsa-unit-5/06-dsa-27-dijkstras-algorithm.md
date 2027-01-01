@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Offer A to B for 8 and A to C for 2.
   items:
   - Offer A to B for 8 and A to C for 2
   - Settle C and add the edge to B costing 3
@@ -35,7 +34,8 @@ exercises:
   concept: dsa-weighted-paths
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Another incoming route may lower it first.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Settle the first neighbor regardless of distance
   replies:
   - piece: Settle the first neighbor regardless of distance
-    note: Another incoming route may lower it first.
+    note: Another incoming route may lower it first. The first route offered at 8 can still improve through
+      a stop costing 2. Wait for the cheapest unsettled distance.
 - key: decision
   concept: dsa-weighted-paths
   kind: check
@@ -101,19 +102,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-weighted-paths
   kind: check
-  dimension: application
-  prompt: Which change invalidates the standard guarantee?
-  reference_answer: An extension with negative cost can reduce a settled total.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A zero-cost edge
-    note: An extension with negative cost can reduce a settled total.
-  - text: A negative edge
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-weighted-paths
+  prompt: The best known cost to X is 12. Reach Y for 5 and follow an edge to X for 4. What cost should
+    X now hold?
+  answer: 9
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Keep the smaller of 12 and 5 plus 4.
 - key: another-decision
   concept: dsa-weighted-paths
   kind: check
@@ -129,8 +128,8 @@ exercises:
   concept: dsa-weighted-paths
   kind: check
   dimension: application
-  prompt: From a depot, a direct trip costs 13. A detour costs 3 to X, 4 from X to Y and 2 from Y to the destination.
-    By how much does relaxation lower 13?
+  prompt: From a depot, a direct trip costs 13. A detour costs 3 to X, 4 from X to Y and 2 from Y to the
+    destination. By how much does relaxation lower 13?
   reference_answer: The detour costs nine.
   difficulty: 3
   format: numeric
@@ -167,8 +166,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: From a depot, a direct trip costs 13. A detour costs 3 to X, 4 from X to Y and 2 from Y to the destination.
-    By how much does relaxation lower 13?
+  prompt: From a depot, a direct trip costs 13. A detour costs 3 to X, 4 from X to Y and 2 from Y to the
+    destination. By how much does relaxation lower 13?
   reference_answer: The detour costs nine.
   difficulty: 3
   format: numeric
@@ -211,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-weighted-paths -->
 <!-- short -->
 
@@ -220,19 +222,12 @@ Start at distance zero and give other stops infinity. Finalize the smallest tent
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-weighted-paths -->
 <!-- short -->
-
-**Travel costs vary but are nonnegative. Which unsettled stop comes next in Dijkstra’s search?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +238,8 @@ Wait until its tentative cost is the smallest unsettled total. Another incoming 
 
 <!-- task: new-case -->
 
-### Take it with you
-An extension with negative cost can reduce a settled total.
-
-**Check your result.** A cable route to X costs 6. Extending through X costs 7 more. Y already has cost 12. What value remains for Y? 12. Thirteen is worse than twelve.
+### Before you move on
+Which assumption about edge costs lets you settle a distance permanently?
 
 ## Dijkstra’s algorithm {#read}
 <!-- locator: Full text -->
@@ -264,6 +257,17 @@ Start at distance zero and give other stops infinity. Finalize the smallest tent
 Wait until its tentative cost is the smallest unsettled total. Another incoming route may lower it first.
 
 **Which change invalidates the standard guarantee?** An extension with negative cost can reduce a settled total.
+
+### Compare the outcomes
+A direct trip costs 8. Going via C costs 2 plus a variable fare. Which trip wins?
+
+1. Fare 3 → 2 + 3 = 5 → Via C
+2. Fare 6 → 2 + 6 = 8 → Tie
+3. Fare 9 → 2 + 9 = 11 → Direct
+
+**Watch for this mistake.** The first route offered at 8 can still improve through a stop costing 2. Wait for the cheapest unsettled distance.
+
+**Think back.** Which assumption about edge costs lets you settle a distance permanently?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

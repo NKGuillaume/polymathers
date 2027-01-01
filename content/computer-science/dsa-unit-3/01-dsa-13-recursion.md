@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Ask for sum through 2.
   items:
   - Ask for sum through 2
   - Reduce through 1 to base sum 0
@@ -25,7 +24,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: A function calls itself on n minus one until zero. Counting zero, how many calls start from 4?
+  prompt: A function calls itself on n minus one until zero. Counting zero, how many calls start from
+    4?
   answer: 5
   tolerance: 0
   reference_answer: The arguments are 4, 3, 2, 1 and 0.
@@ -34,7 +34,8 @@ exercises:
   concept: dsa-recursive-progress
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: A base case does nothing if you never approach it.
   difficulty: 2
   format: fix
@@ -48,7 +49,8 @@ exercises:
   - Make the base case depend on a value that never changes
   replies:
   - piece: Make the base case depend on a value that never changes
-    note: A base case does nothing if you never approach it.
+    note: A base case does nothing if you never approach it. A fixed flag that starts false can stay false
+      forever. Track a quantity that approaches the base case.
 - key: decision
   concept: dsa-recursive-progress
   kind: check
@@ -99,24 +101,23 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-recursive-progress
   kind: check
-  dimension: application
-  prompt: A recursive list sum returns what for no items?
-  reference_answer: Adding zero preserves the accumulated sum.
-  difficulty: 2
-  format: choice
-  options:
-  - text: '0'
-    correct: true
-  - text: '1'
-    note: Adding zero preserves the accumulated sum.
   case_of: repair
+  format: numeric
+  concept: dsa-recursive-progress
+  prompt: A function replaces 16 by half its value until reaching 1. Including the initial and base calls,
+    how many calls occur?
+  answer: 5
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Visit 16, 8, 4, 2 and 1.
 - key: another-decision
   concept: dsa-recursive-progress
   kind: check
   dimension: application
-  prompt: A function calls itself on n minus one until zero. Counting zero, how many calls start from 4?
+  prompt: A function calls itself on n minus one until zero. Counting zero, how many calls start from
+    4?
   reference_answer: The arguments are 4, 3, 2, 1 and 0.
   difficulty: 2
   format: numeric
@@ -208,8 +209,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-recursive-progress -->
 <!-- short -->
 
@@ -217,19 +221,12 @@ Recursion solves a smaller instance and combines its answer with the current ste
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-recursive-progress -->
 <!-- short -->
-
-**A delivery contains nested boxes. Which call should stop immediately?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -240,10 +237,8 @@ Pass the remaining input without its first item. A base case does nothing if you
 
 <!-- task: new-case -->
 
-### Take it with you
-Adding zero preserves the accumulated sum.
-
-**Check your result.** A countdown halves 16 using integer division until it reaches 1. How many reductions? 4. The path is 16, 8, 4, 2, 1.
+### Before you move on
+Would subtracting two always reach zero from a positive start?
 
 ## Recursion {#read}
 <!-- locator: Full text -->
@@ -261,6 +256,17 @@ Recursion solves a smaller instance and combines its answer with the current ste
 Pass the remaining input without its first item. A base case does nothing if you never approach it.
 
 **A recursive list sum returns what for no items?** Adding zero preserves the accumulated sum.
+
+### Compare the outcomes
+Sum the integers from one to two. Follow the pending additions back out.
+
+1. Call 2 → Keep 2 → Ask for 1
+2. Call 1 → Keep 1 → Ask for 0
+3. Base 0 → Return 0 → 1 then 3
+
+**Watch for this mistake.** A fixed flag that starts false can stay false forever. Track a quantity that approaches the base case.
+
+**Think back.** Would subtracting two always reach zero from a positive start?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Enqueue ticket 4.
   items:
   - Enqueue ticket 4
   - Enqueue ticket 9 behind it
@@ -34,7 +33,8 @@ exercises:
   concept: stacks
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: A steady stream of pushes can bury the oldest item forever.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Serve the newest arrival whenever the line grows
   replies:
   - piece: Serve the newest arrival whenever the line grows
-    note: A steady stream of pushes can bury the oldest item forever.
+    note: A steady stream of pushes can bury the oldest item forever. Serving the newest on every busy
+      arrival can leave ticket 4 waiting forever.
 - key: decision
   concept: stacks
   kind: check
@@ -99,19 +100,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: stacks
   kind: check
-  dimension: application
-  prompt: A queue holds A then B. After serving A and adding C, who is next?
-  reference_answer: B was already waiting.
-  difficulty: 2
-  format: choice
-  options:
-  - text: B
-    correct: true
-  - text: C
-    note: B was already waiting.
   case_of: repair
+  format: numeric
+  concept: stacks
+  prompt: Push 8, 3 and 5 onto an empty stack. Pop twice. Which value leaves second?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The 5 comes off first and exposes 3.
 - key: another-decision
   concept: stacks
   kind: check
@@ -127,8 +125,8 @@ exercises:
   concept: stacks
   kind: check
   dimension: application
-  prompt: A printer queues pages 2, 5 and 7. It prints one and moves the rest in service order onto an empty
-    stack. What page is on top?
+  prompt: A printer queues pages 2, 5 and 7. It prints one and moves the rest in service order onto an
+    empty stack. What page is on top?
   reference_answer: Five enters first and seven is placed above it.
   difficulty: 3
   format: numeric
@@ -165,8 +163,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A printer queues pages 2, 5 and 7. It prints one and moves the rest in service order onto an empty
-    stack. What page is on top?
+  prompt: A printer queues pages 2, 5 and 7. It prints one and moves the rest in service order onto an
+    empty stack. What page is on top?
   reference_answer: Five enters first and seven is placed above it.
   difficulty: 3
   format: numeric
@@ -208,8 +206,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: stacks -->
 <!-- short -->
 
@@ -223,19 +224,12 @@ A queue removes from the front and adds at the back. A stack adds and removes at
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: stacks -->
 <!-- short -->
-
-**A kitchen wants the oldest unserved ticket. Which rule fits?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -246,10 +240,8 @@ Take the front of a FIFO queue. A steady stream of pushes can bury the oldest it
 
 <!-- task: new-case -->
 
-### Take it with you
-B was already waiting.
-
-**Check your result.** Undo edits numbered 2, 5 and 8 in reverse time. Which edit is undone first? 8. The latest edit sits on top.
+### Before you move on
+Which policy would you use for undoing edits?
 
 ## Stacks and queues {#read}
 <!-- locator: Full text -->
@@ -267,6 +259,17 @@ A queue removes from the front and adds at the back. A stack adds and removes at
 Take the front of a FIFO queue. A steady stream of pushes can bury the oldest item forever.
 
 **A queue holds A then B. After serving A and adding C, who is next?** B was already waiting.
+
+### Compare the outcomes
+Tickets 4, 9 and 2 arrive in that order. Which ticket comes out next?
+
+1. Arrival → 4 then 9 then 2 → 3 waiting
+2. Queue → Remove oldest → 4 leaves
+3. Stack → Remove newest → 2 leaves
+
+**Watch for this mistake.** Serving the newest on every busy arrival can leave ticket 4 waiting forever.
+
+**Think back.** Which policy would you use for undoing edits?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
