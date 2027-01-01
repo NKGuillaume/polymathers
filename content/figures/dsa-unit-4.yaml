@@ -1,7 +1,7 @@
 dsa-tree-paths:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A warehouse hierarchy has one root and
-    each other node has one parent. Can two different simple paths join the same two nodes?
+  alt: Make a prediction before exploring the example. A warehouse hierarchy has one root and each other
+    node has one parent. Can two different simple paths join the same two nodes?
   caption: A warehouse hierarchy has one root and each other node has one parent. Can two different simple
     paths join the same two nodes?
   options:
@@ -12,54 +12,54 @@ dsa-tree-paths:
     note: Two routes would create a cycle.
   then: A tree is a connected graph without cycles.
 - kind: explore
-  alt: Trace the decisions in order. Begin at depot depth 0. Follow one edge to aisle depth 1. Follow another
-    to shelf depth 2
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Count depth in edges down a filing tree. Does
+    adding a sibling change the depth?
+  caption: Count depth in edges down a filing tree. Does adding a sibling change the depth?
+  control: Explore
   frames:
-  - t: Start
+  - t: Cabinet
     figure:
       kind: flow
-      alt: Progress through the example. Begin at depot depth 0. Follow one edge to aisle depth 1. Follow
-        another to shelf depth 2
-      caption: Begin at depot depth 0
+      alt: Count depth in edges down a filing tree. Does adding a sibling change the depth? Cabinet. Start
+        here. Depth 0.
+      caption: Cabinet → Start here → Depth 0
       steps:
-      - t: Begin at depot depth 0
+      - t: Cabinet
+        mark: false
+      - t: Start here
+        mark: false
+      - t: Depth 0
         mark: true
-      - t: Follow one edge to aisle depth 1
-        mark: false
-      - t: Follow another to shelf depth 2
-        mark: false
-  - t: Change
+  - t: Drawer
     figure:
       kind: flow
-      alt: Progress through the example. Begin at depot depth 0. Follow one edge to aisle depth 1. Follow
-        another to shelf depth 2
-      caption: Follow one edge to aisle depth 1
+      alt: Count depth in edges down a filing tree. Does adding a sibling change the depth? Drawer. One
+        edge. Depth 1.
+      caption: Drawer → One edge → Depth 1
       steps:
-      - t: Begin at depot depth 0
+      - t: Drawer
         mark: false
-      - t: Follow one edge to aisle depth 1
+      - t: One edge
+        mark: false
+      - t: Depth 1
         mark: true
-      - t: Follow another to shelf depth 2
-        mark: false
-  - t: Result
+  - t: Folder
     figure:
       kind: flow
-      alt: Progress through the example. Begin at depot depth 0. Follow one edge to aisle depth 1. Follow
-        another to shelf depth 2
-      caption: Follow another to shelf depth 2
+      alt: Count depth in edges down a filing tree. Does adding a sibling change the depth? Folder. Two
+        edges. Depth 2.
+      caption: Folder → Two edges → Depth 2
       steps:
-      - t: Begin at depot depth 0
+      - t: Folder
         mark: false
-      - t: Follow one edge to aisle depth 1
+      - t: Two edges
         mark: false
-      - t: Follow another to shelf depth 2
+      - t: Depth 2
         mark: true
 binary-search-trees:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. At key 20, where can key 13 still be
-    in a search tree with distinct keys?
+  alt: Make a prediction before exploring the example. At key 20, where can key 13 still be in a search
+    tree with distinct keys?
   caption: At key 20, where can key 13 still be in a search tree with distinct keys?
   options:
   - t: Right subtree
@@ -69,45 +69,49 @@ binary-search-trees:
     note: Everything on the right exceeds twenty.
   then: For each node all left descendants must be smaller and all right descendants larger.
 - kind: explore
-  alt: Trace the decisions in order. Compare 17 with root 20. Move left to 10. Move right to 17
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Root 20 has left child 10. Which distinct
+    keys fit immediately to the right of 10?
+  caption: Root 20 has left child 10. Which distinct keys fit immediately to the right of 10?
+  control: Explore
   frames:
-  - t: Start
+  - t: Key 8
     figure:
       kind: flow
-      alt: Progress through the example. Compare 17 with root 20. Move left to 10. Move right to 17
-      caption: Compare 17 with root 20
+      alt: Root 20 has left child 10. Which distinct keys fit immediately to the right of 10? Key 8. Below
+        10. Wrong side.
+      caption: Key 8 → Below 10 → Wrong side
       steps:
-      - t: Compare 17 with root 20
+      - t: Key 8
+        mark: false
+      - t: Below 10
+        mark: false
+      - t: Wrong side
         mark: true
-      - t: Move left to 10
-        mark: false
-      - t: Move right to 17
-        mark: false
-  - t: Change
+  - t: Key 15
     figure:
       kind: flow
-      alt: Progress through the example. Compare 17 with root 20. Move left to 10. Move right to 17
-      caption: Move left to 10
+      alt: Root 20 has left child 10. Which distinct keys fit immediately to the right of 10? Key 15.
+        Between 10 and 20. Fits.
+      caption: Key 15 → Between 10 and 20 → Fits
       steps:
-      - t: Compare 17 with root 20
+      - t: Key 15
         mark: false
-      - t: Move left to 10
+      - t: Between 10 and 20
+        mark: false
+      - t: Fits
         mark: true
-      - t: Move right to 17
-        mark: false
-  - t: Result
+  - t: Key 25
     figure:
       kind: flow
-      alt: Progress through the example. Compare 17 with root 20. Move left to 10. Move right to 17
-      caption: Move right to 17
+      alt: Root 20 has left child 10. Which distinct keys fit immediately to the right of 10? Key 25.
+        Above 20. Wrong subtree.
+      caption: Key 25 → Above 20 → Wrong subtree
       steps:
-      - t: Compare 17 with root 20
+      - t: Key 25
         mark: false
-      - t: Move left to 10
+      - t: Above 20
         mark: false
-      - t: Move right to 17
+      - t: Wrong subtree
         mark: true
 - kind: graph
   height: 74
@@ -180,8 +184,8 @@ binary-search-trees:
     plain: true
 dsa-tree-balance:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A search tree grows only to the right.
-    What happens to a lookup for the last key?
+  alt: Make a prediction before exploring the example. A search tree grows only to the right. What happens
+    to a lookup for the last key?
   caption: A search tree grows only to the right. What happens to a lookup for the last key?
   options:
   - t: It skips half at each step
@@ -191,54 +195,54 @@ dsa-tree-balance:
     note: There is no substantial opposite branch to discard.
   then: A balanced tree limits height.
 - kind: explore
-  alt: Trace the decisions in order. Insert 1, 2, 3 in order. Rotate left at 1. Read root 2 with children
-    1 and 3
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Insert 1, 2, 3 into a search tree. Watch the
+    path to 3 and the sorted order.
+  caption: Insert 1, 2, 3 into a search tree. Watch the path to 3 and the sorted order.
+  control: Explore
   frames:
-  - t: Start
+  - t: Before
     figure:
       kind: flow
-      alt: Progress through the example. Insert 1, 2, 3 in order. Rotate left at 1. Read root 2 with children
-        1 and 3
-      caption: Insert 1, 2, 3 in order
+      alt: Insert 1, 2, 3 into a search tree. Watch the path to 3 and the sorted order. Before. 1 then
+        2 then 3. 2 edges.
+      caption: Before → 1 then 2 then 3 → 2 edges
       steps:
-      - t: Insert 1, 2, 3 in order
+      - t: Before
+        mark: false
+      - t: 1 then 2 then 3
+        mark: false
+      - t: 2 edges
         mark: true
-      - t: Rotate left at 1
-        mark: false
-      - t: Read root 2 with children 1 and 3
-        mark: false
-  - t: Change
+  - t: Rotate left
     figure:
       kind: flow
-      alt: Progress through the example. Insert 1, 2, 3 in order. Rotate left at 1. Read root 2 with children
-        1 and 3
-      caption: Rotate left at 1
+      alt: Insert 1, 2, 3 into a search tree. Watch the path to 3 and the sorted order. Rotate left. 2
+        becomes root. 1 left, 3 right.
+      caption: Rotate left → 2 becomes root → 1 left, 3 right
       steps:
-      - t: Insert 1, 2, 3 in order
+      - t: Rotate left
         mark: false
-      - t: Rotate left at 1
+      - t: 2 becomes root
+        mark: false
+      - t: 1 left, 3 right
         mark: true
-      - t: Read root 2 with children 1 and 3
-        mark: false
-  - t: Result
+  - t: After
     figure:
       kind: flow
-      alt: Progress through the example. Insert 1, 2, 3 in order. Rotate left at 1. Read root 2 with children
-        1 and 3
-      caption: Read root 2 with children 1 and 3
+      alt: Insert 1, 2, 3 into a search tree. Watch the path to 3 and the sorted order. After. 2 then
+        3. 1 edge.
+      caption: After → 2 then 3 → 1 edge
       steps:
-      - t: Insert 1, 2, 3 in order
+      - t: After
         mark: false
-      - t: Rotate left at 1
+      - t: 2 then 3
         mark: false
-      - t: Read root 2 with children 1 and 3
+      - t: 1 edge
         mark: true
 heaps:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A dispatcher repeatedly takes the earliest
-    deadline. Which value belongs at a min-heap root?
+  alt: Make a prediction before exploring the example. A dispatcher repeatedly takes the earliest deadline.
+    Which value belongs at a min-heap root?
   caption: A dispatcher repeatedly takes the earliest deadline. Which value belongs at a min-heap root?
   options:
   - t: Smallest deadline
@@ -248,49 +252,49 @@ heaps:
     note: The root must beat every descendant.
   then: A binary heap fills levels from left to right.
 - kind: explore
-  alt: Trace the decisions in order. Remove 2 from [2, 4, 6, 9]. Move 9 to the root. Swap with 4 to obtain
-    [4, 9, 6]
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Remove the minimum from heap [2, 4, 6, 9].
+    Which child should replace 9?
+  caption: Remove the minimum from heap [2, 4, 6, 9]. Which child should replace 9?
+  control: Explore
   frames:
-  - t: Start
+  - t: Pop 2
     figure:
       kind: flow
-      alt: Progress through the example. Remove 2 from [2, 4, 6, 9]. Move 9 to the root. Swap with 4 to obtain
-        [4, 9, 6]
-      caption: Remove 2 from [2, 4, 6, 9]
+      alt: Remove the minimum from heap [2, 4, 6, 9]. Which child should replace 9? Pop 2. Move 9 up.
+        9, 4, 6.
+      caption: Pop 2 → Move 9 up → 9, 4, 6
       steps:
-      - t: Remove 2 from [2, 4, 6, 9]
+      - t: Pop 2
+        mark: false
+      - t: Move 9 up
+        mark: false
+      - t: 9, 4, 6
         mark: true
-      - t: Move 9 to the root
-        mark: false
-      - t: Swap with 4 to obtain [4, 9, 6]
-        mark: false
-  - t: Change
+  - t: Choose 6
     figure:
       kind: flow
-      alt: Progress through the example. Remove 2 from [2, 4, 6, 9]. Move 9 to the root. Swap with 4 to obtain
-        [4, 9, 6]
-      caption: Move 9 to the root
+      alt: Remove the minimum from heap [2, 4, 6, 9]. Which child should replace 9? Choose 6. 6, 4, 9.
+        4 below 6.
+      caption: Choose 6 → 6, 4, 9 → 4 below 6
       steps:
-      - t: Remove 2 from [2, 4, 6, 9]
+      - t: Choose 6
         mark: false
-      - t: Move 9 to the root
+      - t: 6, 4, 9
+        mark: false
+      - t: 4 below 6
         mark: true
-      - t: Swap with 4 to obtain [4, 9, 6]
-        mark: false
-  - t: Result
+  - t: Choose 4
     figure:
       kind: flow
-      alt: Progress through the example. Remove 2 from [2, 4, 6, 9]. Move 9 to the root. Swap with 4 to obtain
-        [4, 9, 6]
-      caption: Swap with 4 to obtain [4, 9, 6]
+      alt: Remove the minimum from heap [2, 4, 6, 9]. Which child should replace 9? Choose 4. 4, 9, 6.
+        Heap restored.
+      caption: Choose 4 → 4, 9, 6 → Heap restored
       steps:
-      - t: Remove 2 from [2, 4, 6, 9]
+      - t: Choose 4
         mark: false
-      - t: Move 9 to the root
+      - t: 4, 9, 6
         mark: false
-      - t: Swap with 4 to obtain [4, 9, 6]
+      - t: Heap restored
         mark: true
 - kind: graph
   height: 78

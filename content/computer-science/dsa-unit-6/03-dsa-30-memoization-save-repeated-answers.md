@@ -12,13 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Request cost for state 5.
   items:
   - Request cost for state 5
   - Compute and store 12
   - Return 12 on the next request for 5
-  reference_answer: Request cost for state 5 → Compute and store 12 → Return 12 on the next request for 5
+  reference_answer: Request cost for state 5 → Compute and store 12 → Return 12 on the next request for
+    5
   difficulty: 2
 - key: measure
   concept: dsa-saved-results
@@ -34,7 +34,8 @@ exercises:
   concept: dsa-saved-results
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Zero may be a correct answer for an impossible route count.
   difficulty: 2
   format: fix
@@ -48,7 +49,8 @@ exercises:
   - Store positive answers only
   replies:
   - piece: Store positive answers only
-    note: Zero may be a correct answer for an impossible route count.
+    note: Zero may be a correct answer for an impossible route count. The second request for 5 should
+      read the stored value. A different state still needs work.
 - key: decision
   concept: dsa-saved-results
   kind: check
@@ -67,7 +69,8 @@ exercises:
   concept: dsa-saved-results
   kind: check
   dimension: application
-  prompt: A game evaluates 40 calls over 9 distinct states, each evaluated once. How many calls reuse an answer?
+  prompt: A game evaluates 40 calls over 9 distinct states, each evaluated once. How many calls reuse
+    an answer?
   reference_answer: Subtract nine computations from forty calls.
   difficulty: 2
   format: numeric
@@ -99,19 +102,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-saved-results
   kind: check
-  dimension: application
-  prompt: If every state is visited once, what does memoization save?
-  reference_answer: There are no overlapping calls.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Every computation
-    note: There are no overlapping calls.
-  - text: No repeated computation
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-saved-results
+  prompt: An empty cache records every result including zero. For requests A, A, B, A, how many computations
+    run without eviction?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Only the first request for each key misses.
 - key: another-decision
   concept: dsa-saved-results
   kind: check
@@ -127,7 +128,8 @@ exercises:
   concept: dsa-saved-results
   kind: check
   dimension: application
-  prompt: Starting empty, an unlimited cache receives states A, B, A, C, B, A. How many computations are avoided?
+  prompt: Starting empty, an unlimited cache receives states A, B, A, C, B, A. How many computations are
+    avoided?
   reference_answer: Only first visits compute, including a legitimate zero result.
   difficulty: 3
   format: numeric
@@ -164,7 +166,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Starting empty, an unlimited cache receives states A, B, A, C, B, A. How many computations are avoided?
+  prompt: Starting empty, an unlimited cache receives states A, B, A, C, B, A. How many computations are
+    avoided?
   reference_answer: Only first visits compute, including a legitimate zero result.
   difficulty: 3
   format: numeric
@@ -194,7 +197,8 @@ exercises:
   - Request cost for state 5
   - Compute and store 12
   - Return 12 on the next request for 5
-  reference_answer: Request cost for state 5 → Compute and store 12 → Return 12 on the next request for 5
+  reference_answer: Request cost for state 5 → Compute and store 12 → Return 12 on the next request for
+    5
   difficulty: 2
   stage: apply
 ---
@@ -206,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-saved-results -->
 <!-- short -->
 
@@ -215,19 +222,12 @@ Memoization stores a computed result under a key describing its inputs. Look up 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-saved-results -->
 <!-- short -->
-
-**Different routes reach exactly the same remaining problem. Can a deterministic answer be reused?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -238,10 +238,8 @@ Check whether the key exists. Zero may be a correct answer for an impossible rou
 
 <!-- task: new-case -->
 
-### Take it with you
-There are no overlapping calls.
-
-**Check your result.** A game evaluates 40 calls over 9 distinct states, each evaluated once. How many calls reuse an answer? 31. Subtract nine computations from forty calls.
+### Before you move on
+When could a cached result become unsafe to reuse?
 
 ## Memoization: save repeated answers {#read}
 <!-- locator: Full text -->
@@ -259,6 +257,17 @@ Memoization stores a computed result under a key describing its inputs. Look up 
 Check whether the key exists. Zero may be a correct answer for an impossible route count.
 
 **If every state is visited once, what does memoization save?** There are no overlapping calls.
+
+### Compare the outcomes
+A cache starts empty. Each missing state costs ten steps to compute. Ignore lookup cost.
+
+1. Ask for 5 → Compute 5 → 10 total
+2. Ask for 5 again → Reuse 5 → 10 total
+3. Ask for 6 → Compute 6 → 20 total
+
+**Watch for this mistake.** The second request for 5 should read the stored value. A different state still needs work.
+
+**Think back.** When could a cached result become unsafe to reuse?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

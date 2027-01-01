@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Fill four slots.
   items:
   - Fill four slots
   - Allocate eight and copy four
@@ -34,7 +33,8 @@ exercises:
   concept: dsa-array-doubling
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Amortized cost describes the whole sequence.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Reserve exactly one extra slot at every full append
   replies:
   - piece: Reserve exactly one extra slot at every full append
-    note: Amortized cost describes the whole sequence.
+    note: Amortized cost describes the whole sequence. Growing by one copies four old entries, then five,
+      then six. Doubling leaves room for several cheap writes.
 - key: decision
   concept: dsa-array-doubling
   kind: check
@@ -99,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-array-doubling
   kind: check
-  dimension: application
-  prompt: Which rule forces a copy on every append to a full array that cannot extend in place?
-  reference_answer: Adding a single slot leaves no room after the write.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Grow by just one
-    correct: true
-  - text: Double capacity above one
-    note: Adding a single slot leaves no room after the write.
   case_of: repair
+  format: numeric
+  concept: dsa-array-doubling
+  prompt: Capacity doubles from eight when full. How many old entries are copied on the append that brings
+    the size to 17?
+  answer: 16
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The earlier growth to 16 is already complete.
 - key: another-decision
   concept: dsa-array-doubling
   kind: check
@@ -127,8 +126,8 @@ exercises:
   concept: dsa-array-doubling
   kind: check
   dimension: application
-  prompt: A recording buffer doubles from capacity 1 and never shrinks. How many old frames are copied in
-    total while saving its first nine frames?
+  prompt: A recording buffer doubles from capacity 1 and never shrinks. How many old frames are copied
+    in total while saving its first nine frames?
   reference_answer: Copies occur at 1, 2, 4 and 8.
   difficulty: 3
   format: numeric
@@ -165,8 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A recording buffer doubles from capacity 1 and never shrinks. How many old frames are copied in
-    total while saving its first nine frames?
+  prompt: A recording buffer doubles from capacity 1 and never shrinks. How many old frames are copied
+    in total while saving its first nine frames?
   reference_answer: Copies occur at 1, 2, 4 and 8.
   difficulty: 3
   format: numeric
@@ -208,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-array-doubling -->
 <!-- short -->
 
@@ -217,19 +219,12 @@ When full, double the capacity, copy the old items and write the new one. A sing
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-array-doubling -->
 <!-- short -->
-
-**A list has four items in four slots. Can the next append always fit in place?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -240,10 +235,8 @@ Budget occasional bursts of copying. Amortized cost describes the whole sequence
 
 <!-- task: new-case -->
 
-### Take it with you
-Adding a single slot leaves no room after the write.
-
-**Check your result.** A log doubles from capacity 8 when full. How many unused slots just after entry 9? 7. Sixteen slots now hold nine entries.
+### Before you move on
+Would an average cost guarantee a deadline for item nine?
 
 ## Dynamic arrays: doubling {#read}
 <!-- locator: Full text -->
@@ -261,6 +254,17 @@ When full, double the capacity, copy the old items and write the new one. A sing
 Budget occasional bursts of copying. Amortized cost describes the whole sequence.
 
 **Which rule forces a copy on every append to a full array that cannot extend in place?** Adding a single slot leaves no room after the write.
+
+### Compare the outcomes
+A buffer starts full at four. Count old entries copied on each append.
+
+1. Item 5 → Grow to 8 → 4 copies
+2. Item 6 → Room for 2 → 0 copies
+3. Item 9 → Grow to 16 → 8 copies
+
+**Watch for this mistake.** Growing by one copies four old entries, then five, then six. Doubling leaves room for several cheap writes.
+
+**Think back.** Would an average cost guarantee a deadline for item nine?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

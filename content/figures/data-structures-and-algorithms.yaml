@@ -1,7 +1,7 @@
 dsa-problem-contract:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. An AI promises the fastest delivery route.
-    Which missing fact can change the set of legal trips?
+  alt: Make a prediction before exploring the example. An AI promises the fastest delivery route. Which
+    missing fact can change the set of legal trips?
   caption: An AI promises the fastest delivery route. Which missing fact can change the set of legal trips?
   options:
   - t: Orders allowed per driver
@@ -11,106 +11,111 @@ dsa-problem-contract:
     note: A driver who can carry two orders can combine stops.
   then: Before choosing a method, specify the input, the permitted moves and the output.
 - kind: explore
-  alt: Trace the decisions in order. List five orders. Apply a two-order limit. Round up to three trips
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Five orders share a van. Predict the minimum
+    trips as you change the load limit.
+  caption: Five orders share a van. Predict the minimum trips as you change the load limit.
+  control: Explore
   frames:
-  - t: Start
+  - t: 1 slot
     figure:
       kind: flow
-      alt: Progress through the example. List five orders. Apply a two-order limit. Round up to three trips
-      caption: List five orders
+      alt: Five orders share a van. Predict the minimum trips as you change the load limit. 1 slot. 5
+        singles. 5 trips.
+      caption: 1 slot → 5 singles → 5 trips
       steps:
-      - t: List five orders
+      - t: 1 slot
+        mark: false
+      - t: 5 singles
+        mark: false
+      - t: 5 trips
         mark: true
-      - t: Apply a two-order limit
-        mark: false
-      - t: Round up to three trips
-        mark: false
-  - t: Change
+  - t: 2 slots
     figure:
       kind: flow
-      alt: Progress through the example. List five orders. Apply a two-order limit. Round up to three trips
-      caption: Apply a two-order limit
+      alt: Five orders share a van. Predict the minimum trips as you change the load limit. 2 slots. 2
+        + 2 + 1. 3 trips.
+      caption: 2 slots → 2 + 2 + 1 → 3 trips
       steps:
-      - t: List five orders
+      - t: 2 slots
         mark: false
-      - t: Apply a two-order limit
+      - t: 2 + 2 + 1
+        mark: false
+      - t: 3 trips
         mark: true
-      - t: Round up to three trips
-        mark: false
-  - t: Result
+  - t: 3 slots
     figure:
       kind: flow
-      alt: Progress through the example. List five orders. Apply a two-order limit. Round up to three trips
-      caption: Round up to three trips
+      alt: Five orders share a van. Predict the minimum trips as you change the load limit. 3 slots. 3
+        + 2. 2 trips.
+      caption: 3 slots → 3 + 2 → 2 trips
       steps:
-      - t: List five orders
+      - t: 3 slots
         mark: false
-      - t: Apply a two-order limit
+      - t: 3 + 2
         mark: false
-      - t: Round up to three trips
+      - t: 2 trips
         mark: true
 dsa-counting-work:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Checking every order takes one scan.
-    Which quantity grows as orders arrive?
+  alt: Make a prediction before exploring the example. Checking every order takes one scan. Which quantity
+    grows as orders arrive?
   caption: Checking every order takes one scan. Which quantity grows as orders arrive?
   options:
-  - t: Checks per scan
+  - t: Total checks
     right: true
     note: Each extra order adds a check on the same machine.
   - t: Scanners installed
     note: Each extra order adds a check on the same machine.
   then: Count one operation whose cost stays roughly constant.
 - kind: explore
-  alt: Trace the decisions in order. Open the register once. Scan six orders once. Add 1 + 6 to get 7 steps
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Pay four setup steps once and two per photo.
+    Will doubling the album double the work?
+  caption: Pay four setup steps once and two per photo. Will doubling the album double the work?
+  control: Explore
   frames:
-  - t: Start
+  - t: 0 photos
     figure:
       kind: flow
-      alt: Progress through the example. Open the register once. Scan six orders once. Add 1 + 6 to get 7
-        steps
-      caption: Open the register once
+      alt: Pay four setup steps once and two per photo. Will doubling the album double the work? 0 photos.
+        4 + 0. 4 steps.
+      caption: 0 photos → 4 + 0 → 4 steps
       steps:
-      - t: Open the register once
+      - t: 0 photos
+        mark: false
+      - t: 4 + 0
+        mark: false
+      - t: 4 steps
         mark: true
-      - t: Scan six orders once
-        mark: false
-      - t: Add 1 + 6 to get 7 steps
-        mark: false
-  - t: Change
+  - t: 3 photos
     figure:
       kind: flow
-      alt: Progress through the example. Open the register once. Scan six orders once. Add 1 + 6 to get 7
-        steps
-      caption: Scan six orders once
+      alt: Pay four setup steps once and two per photo. Will doubling the album double the work? 3 photos.
+        4 + 6. 10 steps.
+      caption: 3 photos → 4 + 6 → 10 steps
       steps:
-      - t: Open the register once
+      - t: 3 photos
         mark: false
-      - t: Scan six orders once
+      - t: 4 + 6
+        mark: false
+      - t: 10 steps
         mark: true
-      - t: Add 1 + 6 to get 7 steps
-        mark: false
-  - t: Result
+  - t: 6 photos
     figure:
       kind: flow
-      alt: Progress through the example. Open the register once. Scan six orders once. Add 1 + 6 to get 7
-        steps
-      caption: Add 1 + 6 to get 7 steps
+      alt: Pay four setup steps once and two per photo. Will doubling the album double the work? 6 photos.
+        4 + 12. 16 steps.
+      caption: 6 photos → 4 + 12 → 16 steps
       steps:
-      - t: Open the register once
+      - t: 6 photos
         mark: false
-      - t: Scan six orders once
+      - t: 4 + 12
         mark: false
-      - t: Add 1 + 6 to get 7 steps
+      - t: 16 steps
         mark: true
 dsa-growth-rates:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. One worker checks every order. Another
-    checks every ordered pair including self. Which suffers more when demand doubles?
+  alt: Make a prediction before exploring the example. One worker checks every order. Another checks every
+    ordered pair including self. Which suffers more when demand doubles?
   caption: One worker checks every order. Another checks every ordered pair including self. Which suffers
     more when demand doubles?
   options:
@@ -121,54 +126,54 @@ dsa-growth-rates:
     note: Both dimensions of the pair grid grow.
   then: Big-O gives an upper bound on growth.
 - kind: explore
-  alt: Trace the decisions in order. Count n choices for the first order. Pair each with n choices. Multiply
-    to get n² comparisons
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Two scans or one scan inside another? Double
+    the input and track the gap.
+  caption: Two scans or one scan inside another? Double the input and track the gap.
+  control: Explore
   frames:
-  - t: Start
+  - t: 2 items
     figure:
       kind: flow
-      alt: Progress through the example. Count n choices for the first order. Pair each with n choices. Multiply
-        to get n² comparisons
-      caption: Count n choices for the first order
+      alt: Two scans or one scan inside another? Double the input and track the gap. 2 items. 2 + 2 =
+        4. 2 × 2 = 4.
+      caption: 2 items → 2 + 2 = 4 → 2 × 2 = 4
       steps:
-      - t: Count n choices for the first order
+      - t: 2 items
+        mark: false
+      - t: 2 + 2 = 4
+        mark: false
+      - t: 2 × 2 = 4
         mark: true
-      - t: Pair each with n choices
-        mark: false
-      - t: Multiply to get n² comparisons
-        mark: false
-  - t: Change
+  - t: 4 items
     figure:
       kind: flow
-      alt: Progress through the example. Count n choices for the first order. Pair each with n choices. Multiply
-        to get n² comparisons
-      caption: Pair each with n choices
+      alt: Two scans or one scan inside another? Double the input and track the gap. 4 items. 4 + 4 =
+        8. 4 × 4 = 16.
+      caption: 4 items → 4 + 4 = 8 → 4 × 4 = 16
       steps:
-      - t: Count n choices for the first order
+      - t: 4 items
         mark: false
-      - t: Pair each with n choices
+      - t: 4 + 4 = 8
+        mark: false
+      - t: 4 × 4 = 16
         mark: true
-      - t: Multiply to get n² comparisons
-        mark: false
-  - t: Result
+  - t: 8 items
     figure:
       kind: flow
-      alt: Progress through the example. Count n choices for the first order. Pair each with n choices. Multiply
-        to get n² comparisons
-      caption: Multiply to get n² comparisons
+      alt: Two scans or one scan inside another? Double the input and track the gap. 8 items. 8 + 8 =
+        16. 8 × 8 = 64.
+      caption: 8 items → 8 + 8 = 16 → 8 × 8 = 64
       steps:
-      - t: Count n choices for the first order
+      - t: 8 items
         mark: false
-      - t: Pair each with n choices
+      - t: 8 + 8 = 16
         mark: false
-      - t: Multiply to get n² comparisons
+      - t: 8 × 8 = 64
         mark: true
 contiguous-arrays:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A courier knows the pickup index. Must
-    the computer inspect earlier array slots?
+  alt: Make a prediction before exploring the example. A courier knows the pickup index. Must the computer
+    inspect earlier array slots?
   caption: A courier knows the pickup index. Must the computer inspect earlier array slots?
   options:
   - t: Yes, from slot zero
@@ -178,55 +183,55 @@ contiguous-arrays:
     note: Equal slot widths turn an index into an offset.
   then: A contiguous array stores equal-width slots side by side.
 - kind: explore
-  alt: Trace the decisions in order. Start at byte 100. Skip three slots of four bytes. Read byte address
-    112
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Insert X before B in A B C with one free slot.
+    Which move keeps C safe?
+  caption: Insert X before B in A B C with one free slot. Which move keeps C safe?
+  control: Explore
   frames:
   - t: Start
     figure:
       kind: flow
-      alt: Progress through the example. Start at byte 100. Skip three slots of four bytes. Read byte address
-        112
-      caption: Start at byte 100
+      alt: Insert X before B in A B C with one free slot. Which move keeps C safe? Start. A B C _. Save
+        C first.
+      caption: Start → A B C _ → Save C first
       steps:
-      - t: Start at byte 100
+      - t: Start
+        mark: false
+      - t: A B C _
+        mark: false
+      - t: Save C first
         mark: true
-      - t: Skip three slots of four bytes
-        mark: false
-      - t: Read byte address 112
-        mark: false
-  - t: Change
+  - t: Copy C
     figure:
       kind: flow
-      alt: Progress through the example. Start at byte 100. Skip three slots of four bytes. Read byte address
-        112
-      caption: Skip three slots of four bytes
+      alt: Insert X before B in A B C with one free slot. Which move keeps C safe? Copy C. A B C C. Slot
+        2 reusable.
+      caption: Copy C → A B C C → Slot 2 reusable
       steps:
-      - t: Start at byte 100
+      - t: Copy C
         mark: false
-      - t: Skip three slots of four bytes
+      - t: A B C C
+        mark: false
+      - t: Slot 2 reusable
         mark: true
-      - t: Read byte address 112
-        mark: false
-  - t: Result
+  - t: Copy B
     figure:
       kind: flow
-      alt: Progress through the example. Start at byte 100. Skip three slots of four bytes. Read byte address
-        112
-      caption: Read byte address 112
+      alt: Insert X before B in A B C with one free slot. Which move keeps C safe? Copy B. A B B C. Write
+        X at 1.
+      caption: Copy B → A B B C → Write X at 1
       steps:
-      - t: Start at byte 100
+      - t: Copy B
         mark: false
-      - t: Skip three slots of four bytes
+      - t: A B B C
         mark: false
-      - t: Read byte address 112
+      - t: Write X at 1
         mark: true
 - kind: cells
-  alt: An array with 10, 20 and 30 at the addresses 1000, 1008 and 1016. After inserting 5 at the front, all
-    three have moved one place to the right, and 5 stands at address 1000.
-  caption: No gaps are allowed, so one new item at the front moves all the others. At the end it would move
-    none.
+  alt: An array with 10, 20 and 30 at the addresses 1000, 1008 and 1016. After inserting 5 at the front,
+    all three have moved one place to the right, and 5 stands at address 1000.
+  caption: No gaps are allowed, so one new item at the front moves all the others. At the end it would
+    move none.
   rows:
   - label: '`a = [10, 20, 30]`'
     cells:
@@ -258,8 +263,8 @@ contiguous-arrays:
     note: 10, 20 and 30 have all moved
 dsa-array-doubling:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A list has four items in four slots.
-    Can the next append always fit in place?
+  alt: Make a prediction before exploring the example. A list has four items in four slots. Can the next
+    append always fit in place?
   caption: A list has four items in four slots. Can the next append always fit in place?
   options:
   - t: 'No'
@@ -269,54 +274,54 @@ dsa-array-doubling:
     note: A full backing array may need a new block.
   then: When full, double the capacity, copy the old items and write the new one.
 - kind: explore
-  alt: Trace the decisions in order. Fill four slots. Allocate eight and copy four. Write item five at index
-    four
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A buffer starts full at four. Count old entries
+    copied on each append.
+  caption: A buffer starts full at four. Count old entries copied on each append.
+  control: Explore
   frames:
-  - t: Start
+  - t: Item 5
     figure:
       kind: flow
-      alt: Progress through the example. Fill four slots. Allocate eight and copy four. Write item five at
-        index four
-      caption: Fill four slots
+      alt: A buffer starts full at four. Count old entries copied on each append. Item 5. Grow to 8. 4
+        copies.
+      caption: Item 5 → Grow to 8 → 4 copies
       steps:
-      - t: Fill four slots
+      - t: Item 5
+        mark: false
+      - t: Grow to 8
+        mark: false
+      - t: 4 copies
         mark: true
-      - t: Allocate eight and copy four
-        mark: false
-      - t: Write item five at index four
-        mark: false
-  - t: Change
+  - t: Item 6
     figure:
       kind: flow
-      alt: Progress through the example. Fill four slots. Allocate eight and copy four. Write item five at
-        index four
-      caption: Allocate eight and copy four
+      alt: A buffer starts full at four. Count old entries copied on each append. Item 6. Room for 2.
+        0 copies.
+      caption: Item 6 → Room for 2 → 0 copies
       steps:
-      - t: Fill four slots
+      - t: Item 6
         mark: false
-      - t: Allocate eight and copy four
+      - t: Room for 2
+        mark: false
+      - t: 0 copies
         mark: true
-      - t: Write item five at index four
-        mark: false
-  - t: Result
+  - t: Item 9
     figure:
       kind: flow
-      alt: Progress through the example. Fill four slots. Allocate eight and copy four. Write item five at
-        index four
-      caption: Write item five at index four
+      alt: A buffer starts full at four. Count old entries copied on each append. Item 9. Grow to 16.
+        8 copies.
+      caption: Item 9 → Grow to 16 → 8 copies
       steps:
-      - t: Fill four slots
+      - t: Item 9
         mark: false
-      - t: Allocate eight and copy four
+      - t: Grow to 16
         mark: false
-      - t: Write item five at index four
+      - t: 8 copies
         mark: true
 linked-lists:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A points to C. Before placing B between
-    them, which link must survive?
+  alt: Make a prediction before exploring the example. A points to C. Before placing B between them, which
+    link must survive?
   caption: A points to C. Before placing B between them, which link must survive?
   options:
   - t: The path to C
@@ -326,50 +331,54 @@ linked-lists:
     note: A singly linked node only knows its successor.
   then: Keep a head pointer.
 - kind: explore
-  alt: Trace the decisions in order. Read A.next as C. Set B.next to that C. Point A.next at B
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Splice B between A and C. Which reference
+    still reaches the tail?
+  caption: Splice B between A and C. Which reference still reaches the tail?
+  control: Explore
   frames:
-  - t: Start
+  - t: Before
     figure:
       kind: flow
-      alt: Progress through the example. Read A.next as C. Set B.next to that C. Point A.next at B
-      caption: Read A.next as C
+      alt: Splice B between A and C. Which reference still reaches the tail? Before. A points to C. B
+        is loose.
+      caption: Before → A points to C → B is loose
       steps:
-      - t: Read A.next as C
+      - t: Before
+        mark: false
+      - t: A points to C
+        mark: false
+      - t: B is loose
         mark: true
-      - t: Set B.next to that C
-        mark: false
-      - t: Point A.next at B
-        mark: false
-  - t: Change
+  - t: Link B
     figure:
       kind: flow
-      alt: Progress through the example. Read A.next as C. Set B.next to that C. Point A.next at B
-      caption: Set B.next to that C
+      alt: Splice B between A and C. Which reference still reaches the tail? Link B. B points to C. A
+        still sees C.
+      caption: Link B → B points to C → A still sees C
       steps:
-      - t: Read A.next as C
+      - t: Link B
         mark: false
-      - t: Set B.next to that C
+      - t: B points to C
+        mark: false
+      - t: A still sees C
         mark: true
-      - t: Point A.next at B
-        mark: false
-  - t: Result
+  - t: Link A
     figure:
       kind: flow
-      alt: Progress through the example. Read A.next as C. Set B.next to that C. Point A.next at B
-      caption: Point A.next at B
+      alt: Splice B between A and C. Which reference still reaches the tail? Link A. A points to B. B
+        reaches C.
+      caption: Link A → A points to B → B reaches C
       steps:
-      - t: Read A.next as C
+      - t: Link A
         mark: false
-      - t: Set B.next to that C
+      - t: A points to B
         mark: false
-      - t: Point A.next at B
+      - t: B reaches C
         mark: true
 - kind: graph
   height: 58
-  alt: A chain in which a pointed straight to c, shown as a dashed line. The new node b hangs below. Now a
-    points to b and b points to c. The nodes a and c have not moved.
+  alt: A chain in which a pointed straight to c, shown as a dashed line. The new node b hangs below. Now
+    a points to b and b points to c. The nodes a and c have not moved.
   caption: Only two arrows are set. No node moves, however long the chain is.
   nodes:
   - id: h
@@ -405,8 +414,8 @@ linked-lists:
     t: next
 stacks:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A kitchen wants the oldest unserved ticket.
-    Which rule fits?
+  alt: Make a prediction before exploring the example. A kitchen wants the oldest unserved ticket. Which
+    rule fits?
   caption: A kitchen wants the oldest unserved ticket. Which rule fits?
   options:
   - t: Last in, first out
@@ -416,49 +425,53 @@ stacks:
     note: New tickets must wait behind older ones.
   then: A queue removes from the front and adds at the back.
 - kind: explore
-  alt: Trace the decisions in order. Enqueue ticket 4. Enqueue ticket 9 behind it. Serve 4 and leave 9
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Tickets 4, 9 and 2 arrive in that order. Which
+    ticket comes out next?
+  caption: Tickets 4, 9 and 2 arrive in that order. Which ticket comes out next?
+  control: Explore
   frames:
-  - t: Start
+  - t: Arrival
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue ticket 4. Enqueue ticket 9 behind it. Serve 4 and leave 9
-      caption: Enqueue ticket 4
+      alt: Tickets 4, 9 and 2 arrive in that order. Which ticket comes out next? Arrival. 4 then 9 then
+        2. 3 waiting.
+      caption: Arrival → 4 then 9 then 2 → 3 waiting
       steps:
-      - t: Enqueue ticket 4
+      - t: Arrival
+        mark: false
+      - t: 4 then 9 then 2
+        mark: false
+      - t: 3 waiting
         mark: true
-      - t: Enqueue ticket 9 behind it
-        mark: false
-      - t: Serve 4 and leave 9
-        mark: false
-  - t: Change
+  - t: Queue
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue ticket 4. Enqueue ticket 9 behind it. Serve 4 and leave 9
-      caption: Enqueue ticket 9 behind it
+      alt: Tickets 4, 9 and 2 arrive in that order. Which ticket comes out next? Queue. Remove oldest.
+        4 leaves.
+      caption: Queue → Remove oldest → 4 leaves
       steps:
-      - t: Enqueue ticket 4
+      - t: Queue
         mark: false
-      - t: Enqueue ticket 9 behind it
+      - t: Remove oldest
+        mark: false
+      - t: 4 leaves
         mark: true
-      - t: Serve 4 and leave 9
-        mark: false
-  - t: Result
+  - t: Stack
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue ticket 4. Enqueue ticket 9 behind it. Serve 4 and leave 9
-      caption: Serve 4 and leave 9
+      alt: Tickets 4, 9 and 2 arrive in that order. Which ticket comes out next? Stack. Remove newest.
+        2 leaves.
+      caption: Stack → Remove newest → 2 leaves
       steps:
-      - t: Enqueue ticket 4
+      - t: Stack
         mark: false
-      - t: Enqueue ticket 9 behind it
+      - t: Remove newest
         mark: false
-      - t: Serve 4 and leave 9
+      - t: 2 leaves
         mark: true
 - kind: cells
-  alt: Checking the brackets of round open, square open, round close, square close. Two opening brackets are
-    pushed. At the round closing bracket the top of the stack is a square one, so they do not fit.
+  alt: Checking the brackets of round open, square open, round close, square close. Two opening brackets
+    are pushed. At the round closing bracket the top of the stack is a square one, so they do not fit.
   caption: The last bracket opened must be the first one closed. A stack has exactly that one on top.
   rows:
   - label: The text to check
@@ -485,8 +498,8 @@ stacks:
     - 1
     note: '`[` does not fit `)`, so the text is wrong'
 - kind: cells
-  alt: A line of Ana, Ben, Cy and Dev. When a deque serves Ana, the other three stay in their places. When
-    a list does it with pop 0, all three move one place forward.
+  alt: A line of Ana, Ben, Cy and Dev. When a deque serves Ana, the other three stay in their places.
+    When a list does it with pop 0, all three move one place forward.
   caption: Ana came first and leaves first in both. The deque only moves its front, the list moves everybody.
   rows:
   - label: The line

@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Enter A then B.
   items:
   - Enter A then B
   - Visit B’s only child D
@@ -35,7 +34,8 @@ exercises:
   concept: dsa-depth-walk
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: A deep branch can reach the goal before a shortcut is tried.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Stop at the first hit even if a shorter path is required
   replies:
   - piece: Stop at the first hit even if a shorter path is required
-    note: A deep branch can reach the goal before a shortcut is tried.
+    note: A deep branch can reach the goal before a shortcut is tried. A direct edge from A to C takes
+      one hop. Going deep first can postpone that edge.
 - key: decision
   concept: dsa-depth-walk
   kind: check
@@ -68,7 +69,8 @@ exercises:
   concept: dsa-depth-walk
   kind: check
   dimension: application
-  prompt: A folder walk descends 6 edges from its root. How many calls are active there including the root?
+  prompt: A folder walk descends 6 edges from its root. How many calls are active there including the
+    root?
   reference_answer: Each edge adds a child call.
   difficulty: 2
   format: numeric
@@ -101,19 +103,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-depth-walk
   kind: check
-  dimension: application
-  prompt: What prevents an endless walk around a cycle?
-  reference_answer: Ordering does not remove repeated visits.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Alphabetical neighbors alone
-    note: Ordering does not remove repeated visits.
-  - text: A visited set
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-depth-walk
+  prompt: A depth-first walk visits the chain A, B, C before exploring A’s second child D. How many edges
+    does it backtrack from C to A?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Return through B before choosing D.
 - key: another-decision
   concept: dsa-depth-walk
   kind: check
@@ -130,8 +130,8 @@ exercises:
   concept: dsa-depth-walk
   kind: check
   dimension: application
-  prompt: A search visits the chain P, Q, R, S and finds no new exit. How many backtracking steps return it
-    to Q?
+  prompt: A search visits the chain P, Q, R, S and finds no new exit. How many backtracking steps return
+    it to Q?
   reference_answer: Pop S then R.
   difficulty: 3
   format: numeric
@@ -168,8 +168,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A search visits the chain P, Q, R, S and finds no new exit. How many backtracking steps return it
-    to Q?
+  prompt: A search visits the chain P, Q, R, S and finds no new exit. How many backtracking steps return
+    it to Q?
   reference_answer: Pop S then R.
   difficulty: 3
   format: numeric
@@ -212,8 +212,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-depth-walk -->
 <!-- short -->
 
@@ -221,19 +224,12 @@ Depth-first search remembers unfinished paths on a stack or in recursive calls. 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-depth-walk -->
 <!-- short -->
-
-**To explore one corridor to its end before trying another, which pending choice should you resume first?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -244,10 +240,8 @@ Use layers for a minimum-hop guarantee. A deep branch can reach the goal before 
 
 <!-- task: new-case -->
 
-### Take it with you
-Ordering does not remove repeated visits.
-
-**Check your result.** A folder walk descends 6 edges from its root. How many calls are active there including the root? 7. Each edge adds a child call.
+### Before you move on
+What would change if C appeared first in A’s list?
 
 ## Depth-first search {#read}
 <!-- locator: Full text -->
@@ -265,6 +259,17 @@ Depth-first search remembers unfinished paths on a stack or in recursive calls. 
 Use layers for a minimum-hop guarantee. A deep branch can reach the goal before a shortcut is tried.
 
 **What prevents an endless walk around a cycle?** Ordering does not remove repeated visits.
+
+### Compare the outcomes
+Try B before C. A leads to B and C, B to D, D to C. Stop on first reaching C.
+
+1. Enter A → Pick B → 1 edge
+2. Enter B → Pick D → 2 edges
+3. Enter D → Reach C → 3 edges
+
+**Watch for this mistake.** A direct edge from A to C takes one hop. Going deep first can postpone that edge.
+
+**Think back.** What would change if C appeared first in A’s list?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

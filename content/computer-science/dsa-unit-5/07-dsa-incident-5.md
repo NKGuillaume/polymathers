@@ -91,11 +91,11 @@ exercises:
 
 What are the dots, and what are the lines?
 
-Read the log, make a claim, identify evidence and test your fix.
+Can the current fare rule make a settled trip cheaper later? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 The route through C costs 5 minus 6. The nonnegative edge assumption failed. Allow repeated relaxation and check for negative cycles. If B still costs 2, inspect the credits.
 
 ## The refund shortcut {#read}

@@ -2,8 +2,8 @@
 slug: dsa-17-quicksorts-worst-case
 title: Quicksort’s worst case
 objectives:
-- A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots if
-  partition preserves order?
+- A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots
+  if partition preserves order?
 - Which trace signals a quadratic risk?
 concepts:
 - dsa-pivot-skew
@@ -13,22 +13,21 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Choose 1 from [1, 2, 3, 4].
   items:
   - Choose 1 from [1, 2, 3, 4]
   - Leave [2, 3, 4] on one side
   - Pay 3 + 2 + 1 comparisons in total
-  reference_answer: Choose 1 from [1, 2, 3, 4] → Leave [2, 3, 4] on one side → Pay 3 + 2 + 1 comparisons in
-    total
+  reference_answer: Choose 1 from [1, 2, 3, 4] → Leave [2, 3, 4] on one side → Pay 3 + 2 + 1 comparisons
+    in total
   difficulty: 2
 - key: measure
   concept: dsa-pivot-skew
   kind: check
   dimension: application
   format: numeric
-  prompt: For 6 distinct sorted keys and a first pivot, how many comparisons if each partition compares all
-    other keys once?
+  prompt: For 6 distinct sorted keys and a first pivot, how many comparisons if each partition compares
+    all other keys once?
   answer: 15
   tolerance: 0
   reference_answer: Add 5, 4, 3, 2 and 1.
@@ -37,7 +36,8 @@ exercises:
   concept: dsa-pivot-skew
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Random choices can still pick extremes repeatedly.
   difficulty: 2
   format: fix
@@ -51,7 +51,8 @@ exercises:
   - Assume a sorted file always has balanced first pivots
   replies:
   - piece: Assume a sorted file always has balanced first pivots
-    note: Random choices can still pick extremes repeatedly.
+    note: Random choices can still pick extremes repeatedly. A first pivot of 1 has no smaller neighbors.
+      Sorted input can give the most uneven split.
 - key: decision
   concept: dsa-pivot-skew
   kind: check
@@ -70,7 +71,8 @@ exercises:
   concept: dsa-pivot-skew
   kind: check
   dimension: application
-  prompt: A ranking of 9 entries splits around its exact median. How many entries in the larger outer group?
+  prompt: A ranking of 9 entries splits around its exact median. How many entries in the larger outer
+    group?
   reference_answer: The eight nonpivot entries split evenly.
   difficulty: 2
   format: numeric
@@ -80,8 +82,8 @@ exercises:
   concept: dsa-pivot-skew
   kind: check
   dimension: application
-  prompt: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots
-    if partition preserves order?
+  prompt: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme
+    pivots if partition preserves order?
   reference_answer: Every first key is then the smallest.
   difficulty: 2
   format: choice
@@ -103,25 +105,22 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-pivot-skew
   kind: check
-  dimension: application
-  prompt: Which trace signals a quadratic risk?
-  reference_answer: Losing only one item per level repeats almost all work.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Sizes 100, 50, 25
-    note: Losing only one item per level repeats almost all work.
-  - text: Sizes 100, 99, 98
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-pivot-skew
+  prompt: Eight distinct keys split around the smallest. How many go into the larger recursive call?
+  answer: 7
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Only the pivot leaves.
 - key: another-decision
   concept: dsa-pivot-skew
   kind: check
   dimension: application
-  prompt: For 6 distinct sorted keys and a first pivot, how many comparisons if each partition compares all
-    other keys once?
+  prompt: For 6 distinct sorted keys and a first pivot, how many comparisons if each partition compares
+    all other keys once?
   reference_answer: Add 5, 4, 3, 2 and 1.
   difficulty: 2
   format: numeric
@@ -132,8 +131,8 @@ exercises:
   concept: dsa-pivot-skew
   kind: check
   dimension: application
-  prompt: A partitioner scans all remaining smaller items for a descending list of six distinct dates with
-    the first date as pivot. Total comparisons with pivots?
+  prompt: A partitioner scans all remaining smaller items for a descending list of six distinct dates
+    with the first date as pivot. Total comparisons with pivots?
   reference_answer: The scans have lengths five through one.
   difficulty: 3
   format: numeric
@@ -170,8 +169,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A partitioner scans all remaining smaller items for a descending list of six distinct dates with
-    the first date as pivot. Total comparisons with pivots?
+  prompt: A partitioner scans all remaining smaller items for a descending list of six distinct dates
+    with the first date as pivot. Total comparisons with pivots?
   reference_answer: The scans have lengths five through one.
   difficulty: 3
   format: numeric
@@ -182,8 +181,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots
-    if partition preserves order?
+  prompt: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme
+    pivots if partition preserves order?
   reference_answer: Every first key is then the smallest.
   difficulty: 2
   format: choice
@@ -202,8 +201,8 @@ exercises:
   - Choose 1 from [1, 2, 3, 4]
   - Leave [2, 3, 4] on one side
   - Pay 3 + 2 + 1 comparisons in total
-  reference_answer: Choose 1 from [1, 2, 3, 4] → Leave [2, 3, 4] on one side → Pay 3 + 2 + 1 comparisons in
-    total
+  reference_answer: Choose 1 from [1, 2, 3, 4] → Leave [2, 3, 4] on one side → Pay 3 + 2 + 1 comparisons
+    in total
   difficulty: 2
   stage: apply
 ---
@@ -215,8 +214,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-pivot-skew -->
 <!-- short -->
 
@@ -224,19 +226,12 @@ Quicksort pays for each partition. Splitting off only one key leaves nearly the 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-pivot-skew -->
 <!-- short -->
-
-**A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots if partition preserves order?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -247,10 +242,8 @@ Describe the expected cost and keep a worst-case safeguard. Random choices can s
 
 <!-- task: new-case -->
 
-### Take it with you
-Losing only one item per level repeats almost all work.
-
-**Check your result.** A ranking of 9 entries splits around its exact median. How many entries in the larger outer group? 4. The eight nonpivot entries split evenly.
+### Before you move on
+Could a random choice still pick an endpoint three times in a row?
 
 ## Quicksort’s worst case {#read}
 <!-- locator: Full text -->
@@ -268,6 +261,17 @@ Quicksort pays for each partition. Splitting off only one key leaves nearly the 
 Describe the expected cost and keep a worst-case safeguard. Random choices can still pick extremes repeatedly.
 
 **Which trace signals a quadratic risk?** Losing only one item per level repeats almost all work.
+
+### Compare the outcomes
+Choose a pivot in 1 to 7. How large is the bigger remaining group?
+
+1. Pivot 1 → 0 and 6 → 6 remain
+2. Pivot 4 → 3 and 3 → 3 remain
+3. Pivot 6 → 5 and 1 → 5 remain
+
+**Watch for this mistake.** A first pivot of 1 has no smaller neighbors. Sorted input can give the most uneven split.
+
+**Think back.** Could a random choice still pick an endpoint three times in a row?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

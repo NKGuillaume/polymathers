@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. List five orders.
   items:
   - List five orders
   - Apply a two-order limit
@@ -34,7 +33,8 @@ exercises:
   concept: dsa-problem-contract
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: A short route can still be illegal.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Compute trips from the average load even if a driver exceeds capacity
   replies:
   - piece: Compute trips from the average load even if a driver exceeds capacity
-    note: A short route can still be illegal.
+    note: A short route can still be illegal. A plan for five orders in two trips with two slots has space
+      for only four. Where would the fifth ride?
 - key: decision
   concept: dsa-problem-contract
   kind: check
@@ -91,7 +92,8 @@ exercises:
   concept: dsa-problem-contract
   kind: check
   dimension: application
-  prompt: A van has six seats including the driver. How many passengers can it legally carry if nobody stands?
+  prompt: A van has six seats including the driver. How many passengers can it legally carry if nobody
+    stands?
   reference_answer: Remove the driver’s seat from the six available.
   difficulty: 2
   format: numeric
@@ -99,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-problem-contract
   kind: check
-  dimension: application
-  prompt: A customer wants the best route. What resolves a tie between cheap and fast?
-  reference_answer: Minimizing time and minimizing cost can yield different winners.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The map font
-    note: Minimizing time and minimizing cost can yield different winners.
-  - text: The objective
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-problem-contract
+  prompt: Eight parcels need delivery. Each trip carries at most three. What is the minimum number of
+    trips?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Two trips carry six. A third takes the last two.
 - key: another-decision
   concept: dsa-problem-contract
   kind: check
@@ -127,8 +127,8 @@ exercises:
   concept: dsa-problem-contract
   kind: check
   dimension: application
-  prompt: A trail group has 11 riders and two guides. Each shuttle holds 5 people including guides. How many
-    one-way shuttle loads for everyone?
+  prompt: A trail group has 11 riders and two guides. Each shuttle holds 5 people including guides. How
+    many one-way shuttle loads for everyone?
   reference_answer: Count all 13 passengers before rounding up.
   difficulty: 3
   format: numeric
@@ -140,7 +140,8 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  prompt: A van has six seats including the driver. How many passengers can it legally carry if nobody stands?
+  prompt: A van has six seats including the driver. How many passengers can it legally carry if nobody
+    stands?
   reference_answer: Remove the driver’s seat from the six available.
   difficulty: 2
   format: blanks
@@ -165,8 +166,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A trail group has 11 riders and two guides. Each shuttle holds 5 people including guides. How many
-    one-way shuttle loads for everyone?
+  prompt: A trail group has 11 riders and two guides. Each shuttle holds 5 people including guides. How
+    many one-way shuttle loads for everyone?
   reference_answer: Count all 13 passengers before rounding up.
   difficulty: 3
   format: numeric
@@ -239,8 +240,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-problem-contract -->
 <!-- short -->
 
@@ -248,19 +252,12 @@ Before choosing a method, specify the input, the permitted moves and the output.
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-problem-contract -->
 <!-- short -->
-
-**An AI promises the fastest delivery route. Which missing fact can change the set of legal trips?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -273,10 +270,8 @@ Reject routes over capacity first. A short route can still be illegal.
 
 <!-- task: new-case -->
 
-### Take it with you
-Minimizing time and minimizing cost can yield different winners.
-
-**Check your result.** A van carries four boxes. How many complete return trips deliver 17 boxes? 5. Four loads leave one box behind.
+### Before you move on
+What detail could change the fastest route without changing which trips are legal?
 
 ## Pin down the problem {#read}
 <!-- locator: Full text -->
@@ -296,6 +291,17 @@ Reject routes over capacity first. A short route can still be illegal.
 **A customer wants the best route. What resolves a tie between cheap and fast?** Minimizing time and minimizing cost can yield different winners.
 
 **Plan the fewest trips for a single van. Separate the data, the binding limits and the irrelevant details.** The orders describe the work, the limits rule out illegal loads and the colors cannot affect trip count.
+
+### Compare the outcomes
+Five orders share a van. Predict the minimum trips as you change the load limit.
+
+1. 1 slot → 5 singles → 5 trips
+2. 2 slots → 2 + 2 + 1 → 3 trips
+3. 3 slots → 3 + 2 → 2 trips
+
+**Watch for this mistake.** A plan for five orders in two trips with two slots has space for only four. Where would the fifth ride?
+
+**Think back.** What detail could change the fastest route without changing which trips are legal?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

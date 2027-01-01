@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Put 13 in slot 1 of 4.
   items:
   - Put 13 in slot 1 of 4
   - Double to eight buckets
@@ -25,7 +24,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: A table grows above 75 percent occupancy. How many entries first trigger growth at capacity 12?
+  prompt: A table grows above 75 percent occupancy. How many entries first trigger growth at capacity
+    12?
   answer: 10
   tolerance: 0
   reference_answer: Nine is exactly the threshold.
@@ -34,7 +34,8 @@ exercises:
   concept: dsa-hash-resize
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Searches use the new divisor immediately.
   difficulty: 2
   format: fix
@@ -48,7 +49,8 @@ exercises:
   - Change the lookup divisor but leave the records in place
   replies:
   - piece: Change the lookup divisor but leave the records in place
-    note: Searches use the new divisor immediately.
+    note: Searches use the new divisor immediately. Searching bucket 5 after a resize misses a record
+      left in bucket 1.
 - key: decision
   concept: dsa-hash-resize
   kind: check
@@ -99,24 +101,22 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-hash-resize
   kind: check
-  dimension: application
-  prompt: Can doubling alone fix a function that always returns zero?
-  reference_answer: Every key still starts at zero.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'Yes'
-    note: Every key still starts at zero.
-  - text: 'No'
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-hash-resize
+  prompt: A table uses remainders and grows from 5 to 10 slots. How many of keys 2, 7 and 12 change slot?
+  answer: 1
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: All start at 2. Only 7 moves.
 - key: another-decision
   concept: dsa-hash-resize
   kind: check
   dimension: application
-  prompt: A table grows above 75 percent occupancy. How many entries first trigger growth at capacity 12?
+  prompt: A table grows above 75 percent occupancy. How many entries first trigger growth at capacity
+    12?
   reference_answer: Nine is exactly the threshold.
   difficulty: 2
   format: numeric
@@ -208,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-hash-resize -->
 <!-- short -->
 
@@ -217,19 +220,12 @@ Load factor divides entries by buckets. Crossing a chosen threshold can trigger 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-hash-resize -->
 <!-- short -->
-
-**A table doubles its bucket count. Can every key safely keep its old slot?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -240,10 +236,8 @@ Reinsert each key using the new slot rule. Searches use the new divisor immediat
 
 <!-- task: new-case -->
 
-### Take it with you
-Every key still starts at zero.
-
-**Check your result.** A catalog holds 24 titles in 32 buckets. Double the buckets. What is the new load percentage? 37.5. Divide 24 by 64 and multiply by 100.
+### Before you move on
+Which old keys can stay put when four buckets become eight?
 
 ## Resizing a hash table {#read}
 <!-- locator: Full text -->
@@ -261,6 +255,17 @@ Load factor divides entries by buckets. Crossing a chosen threshold can trigger 
 Reinsert each key using the new slot rule. Searches use the new divisor immediately.
 
 **Can doubling alone fix a function that always returns zero?** Every key still starts at zero.
+
+### Compare the outcomes
+Keep key 13 fixed. Does its home change every time capacity doubles?
+
+1. 4 buckets → 13 mod 4 → Bucket 1
+2. 8 buckets → 13 mod 8 → Bucket 5
+3. 16 buckets → 13 mod 16 → Bucket 13
+
+**Watch for this mistake.** Searching bucket 5 after a resize misses a record left in bucket 1.
+
+**Think back.** Which old keys can stay put when four buckets become eight?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

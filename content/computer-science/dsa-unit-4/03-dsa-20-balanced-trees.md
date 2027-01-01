@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Insert 1, 2, 3 in order.
   items:
   - Insert 1, 2, 3 in order
   - Rotate left at 1
@@ -34,7 +33,8 @@ exercises:
   concept: dsa-tree-balance
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Lookup depends on preserved search order.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Sort the leaves while keeping every link fixed
   replies:
   - piece: Sort the leaves while keeping every link fixed
-    note: Lookup depends on preserved search order.
+    note: Lookup depends on preserved search order. Swap only the labels 1 and 2. The smaller key now
+      sits on the right, so search can miss it.
 - key: decision
   concept: dsa-tree-balance
   kind: check
@@ -99,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-tree-balance
   kind: check
-  dimension: application
-  prompt: Which check proves that rotations preserved the actual keys in order?
-  reference_answer: A short tree can still lose a key.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Compare only heights
-    note: A short tree can still lose a key.
-  - text: Compare both in-order sequences
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-tree-balance
+  prompt: A tree has six keys on a single right chain. How many nodes does a search from the root to the
+    maximum visit?
+  answer: 6
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Every right link must be followed.
 - key: another-decision
   concept: dsa-tree-balance
   kind: check
@@ -208,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-tree-balance -->
 <!-- short -->
 
@@ -217,19 +219,12 @@ A balanced tree limits height. An AVL tree keeps the two child heights within on
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-tree-balance -->
 <!-- short -->
-
-**A search tree grows only to the right. What happens to a lookup for the last key?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -240,10 +235,8 @@ Rotate links and verify the in-order traversal. Lookup depends on preserved sear
 
 <!-- task: new-case -->
 
-### Take it with you
-A short tree can still lose a key.
-
-**Check your result.** A perfect binary tree holds 15 files. How many edges on a longest root path? 3. Levels hold 1, 2, 4 and 8 nodes.
+### Before you move on
+What must remain unchanged after every rotation?
 
 ## Balanced trees {#read}
 <!-- locator: Full text -->
@@ -261,6 +254,17 @@ A balanced tree limits height. An AVL tree keeps the two child heights within on
 Rotate links and verify the in-order traversal. Lookup depends on preserved search order.
 
 **Which check proves that rotations preserved the actual keys in order?** A short tree can still lose a key.
+
+### Compare the outcomes
+Insert 1, 2, 3 into a search tree. Watch the path to 3 and the sorted order.
+
+1. Before → 1 then 2 then 3 → 2 edges
+2. Rotate left → 2 becomes root → 1 left, 3 right
+3. After → 2 then 3 → 1 edge
+
+**Watch for this mistake.** Swap only the labels 1 and 2. The smaller key now sits on the right, so search can miss it.
+
+**Think back.** What must remain unchanged after every rotation?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
