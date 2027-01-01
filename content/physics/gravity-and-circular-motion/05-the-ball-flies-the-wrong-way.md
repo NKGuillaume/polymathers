@@ -566,7 +566,7 @@ exercises:
   - 'if not has_string:'
   - '    v = [0, -8]'
   - print(v)
-  wrong: 4
+  wrong: 3
   fix: '    pull = 0'
   decoys:
   - '    v = [0, 0]'
