@@ -1,0 +1,371 @@
+caching:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A read spends 2 ms in the app and 90
+    ms fetching the same public destination. Which step offers the largest saving?
+  caption: A read spends 2 ms in the app and 90 ms fetching the same public destination. Which step offers
+    the largest saving?
+  options:
+  - t: Reuse the destination
+    right: true
+    note: Repeated storage reads dominate the delay.
+  - t: Remove one app calculation
+    note: Repeated storage reads dominate the delay.
+  then: A cache stores reusable results close to readers.
+- kind: explore
+  alt: Trace the decisions in order. Miss on code fox. Read the source and fill fox. Serve the next fox from
+    memory
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Miss on code fox. Read the source and fill fox. Serve the next fox
+        from memory
+      caption: Miss on code fox
+      steps:
+      - t: Miss on code fox
+        mark: true
+      - t: Read the source and fill fox
+        mark: false
+      - t: Serve the next fox from memory
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Miss on code fox. Read the source and fill fox. Serve the next fox
+        from memory
+      caption: Read the source and fill fox
+      steps:
+      - t: Miss on code fox
+        mark: false
+      - t: Read the source and fill fox
+        mark: true
+      - t: Serve the next fox from memory
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Miss on code fox. Read the source and fill fox. Serve the next fox
+        from memory
+      caption: Serve the next fox from memory
+      steps:
+      - t: Miss on code fox
+        mark: false
+      - t: Read the source and fill fox
+        mark: false
+      - t: Serve the next fox from memory
+        mark: true
+- kind: cells
+  alt: Ten requests. Without a cache each takes 50 ms, 500 ms in total. With a cache nine are hits of 1 ms
+    and one is a miss of 50 ms, 59 ms in total, or 5.9 ms on average.
+  caption: The average falls from 50 ms to 5.9 ms. Of the 59 ms that are left, the single miss takes 50.
+  rows:
+  - label: Ten requests without a cache, ms
+    cells:
+    - '50'
+    - '50'
+    - '50'
+    - '50'
+    - '50'
+    - '50'
+    - '50'
+    - '50'
+    - '50'
+    - '50'
+    note: 500 ms together
+  - label: The same ten with a cache, 90% hits
+    cells:
+    - '1'
+    - '1'
+    - '1'
+    - '1'
+    - '50'
+    - '1'
+    - '1'
+    - '1'
+    - '1'
+    - '1'
+    marks:
+    - 4
+    note: 59 ms together
+cache-invalidation:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A cached link lasts 60 seconds. It changes
+    one second after fill. How long could old data remain?
+  caption: A cached link lasts 60 seconds. It changes one second after fill. How long could old data remain?
+  options:
+  - t: 59 seconds
+    right: true
+    note: The expiry clock starts at fill.
+  - t: One second
+    note: The expiry clock starts at fill.
+  then: Time to live sets a deadline for reuse after a fill.
+- kind: explore
+  alt: Trace the decisions in order. Fill at second 10 with lifetime 30. Change the source at 15. Reload on
+    the first request at or after 40
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Fill at second 10 with lifetime 30. Change the source at 15. Reload
+        on the first request at or after 40
+      caption: Fill at second 10 with lifetime 30
+      steps:
+      - t: Fill at second 10 with lifetime 30
+        mark: true
+      - t: Change the source at 15
+        mark: false
+      - t: Reload on the first request at or after 40
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Fill at second 10 with lifetime 30. Change the source at 15. Reload
+        on the first request at or after 40
+      caption: Change the source at 15
+      steps:
+      - t: Fill at second 10 with lifetime 30
+        mark: false
+      - t: Change the source at 15
+        mark: true
+      - t: Reload on the first request at or after 40
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Fill at second 10 with lifetime 30. Change the source at 15. Reload
+        on the first request at or after 40
+      caption: Reload on the first request at or after 40
+      steps:
+      - t: Fill at second 10 with lifetime 30
+        mark: false
+      - t: Change the source at 15
+        mark: false
+      - t: Reload on the first request at or after 40
+        mark: true
+- kind: plot
+  alt: The price in the database rises from 30 to 35 at second 20. The cached copy, taken at second 0 with
+    a TTL of 60 seconds, stays at 30 until second 60. Between 20 and 60 it is stale.
+  caption: With a TTL of 60 seconds alone, readers can see the old price for 40 seconds here. Deleting the
+    copy at second 20 would close the gap.
+  x:
+  - 0
+  - 80
+  y:
+  - 28
+  - 37.5
+  xlabel: seconds
+  ylabel: price
+  xticks:
+  - 0
+  - 20
+  - 60
+  - 80
+  yticks:
+  - 30
+  - 35
+  marks:
+  - area:
+    - - 20
+      - 30
+    - - 60
+      - 30
+    - - 60
+      - 35
+    - - 20
+      - 35
+    mark: true
+    t: stale
+  - line:
+    - - 0
+      - 30
+    - - 20
+      - 30
+    - - 20
+      - 35
+    - - 80
+      - 35
+    t: database
+    at:
+    - 31
+    - 36.3
+  - line:
+    - - 0
+      - 30
+    - - 60
+      - 30
+    - - 60
+      - 35
+    dashed: true
+    t: cached copy
+    at:
+    - 40
+    - 29
+systems-eviction:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. Memory holds two entries. Both remain
+    valid. What forces a removal when a third arrives?
+  caption: Memory holds two entries. Both remain valid. What forces a removal when a third arrives?
+  options:
+  - t: Capacity
+    right: true
+    note: Even fresh values can compete for space.
+  - t: Expiry alone
+    note: Even fresh values can compete for space.
+  then: Eviction frees space when the cache is full.
+- kind: explore
+  alt: Trace the decisions in order. Fill A then B. Read A again. Insert C and evict B
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Fill A then B. Read A again. Insert C and evict B
+      caption: Fill A then B
+      steps:
+      - t: Fill A then B
+        mark: true
+      - t: Read A again
+        mark: false
+      - t: Insert C and evict B
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Fill A then B. Read A again. Insert C and evict B
+      caption: Read A again
+      steps:
+      - t: Fill A then B
+        mark: false
+      - t: Read A again
+        mark: true
+      - t: Insert C and evict B
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Fill A then B. Read A again. Insert C and evict B
+      caption: Insert C and evict B
+      steps:
+      - t: Fill A then B
+        mark: false
+      - t: Read A again
+        mark: false
+      - t: Insert C and evict B
+        mark: true
+cache-update-strategies:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A successful write lives only in volatile
+    cache memory. What does a sudden power loss risk?
+  caption: A successful write lives only in volatile cache memory. What does a sudden power loss risk?
+  options:
+  - t: Losing an acknowledged change
+    right: true
+    note: The backing store has no copy yet.
+  - t: Only slower future reads
+    note: The backing store has no copy yet.
+  then: Write-through waits for backing storage before confirming success.
+- kind: explore
+  alt: Trace the decisions in order. Update memory. Confirm before storage finishes. Flush the dirty entry
+    later
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Update memory. Confirm before storage finishes. Flush the dirty entry
+        later
+      caption: Update memory
+      steps:
+      - t: Update memory
+        mark: true
+      - t: Confirm before storage finishes
+        mark: false
+      - t: Flush the dirty entry later
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Update memory. Confirm before storage finishes. Flush the dirty entry
+        later
+      caption: Confirm before storage finishes
+      steps:
+      - t: Update memory
+        mark: false
+      - t: Confirm before storage finishes
+        mark: true
+      - t: Flush the dirty entry later
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Update memory. Confirm before storage finishes. Flush the dirty entry
+        later
+      caption: Flush the dirty entry later
+      steps:
+      - t: Update memory
+        mark: false
+      - t: Confirm before storage finishes
+        mark: false
+      - t: Flush the dirty entry later
+        mark: true
+- kind: plot
+  alt: Write-behind over 14 seconds. The count in the cache climbs steadily and is at 1,000 at second 10.
+    The count in the database stays at 0 and then jumps to 1,000 in one write.
+  caption: 'Write-behind: 1,000 views become one write to the database. Until then, a crash of the cache loses
+    the gap. The ten seconds are an example.'
+  x:
+  - 0
+  - 14.5
+  y:
+  - 0
+  - 1500
+  xlabel: seconds
+  ylabel: views counted
+  xticks:
+  - 0
+  - 7
+  - 10
+  yticks:
+  - 0
+  - 500
+  - 1000
+  marks:
+  - line:
+    - - 0
+      - 0
+    - - 14
+      - 1400
+    t: cache
+    at:
+    - 4.6
+    - 740
+  - line:
+    - - 0
+      - 0
+    - - 10
+      - 0
+    - - 10
+      - 1000
+    - - 14
+      - 1000
+    dashed: true
+    t: database
+    at:
+    - 12.2
+    - 500
+  - arrow:
+    - - 7
+      - 700
+    - - 7
+      - 20
+    mark: true
+    t: 700 lost|in a crash
+    at:
+    - 4.75
+    - 190

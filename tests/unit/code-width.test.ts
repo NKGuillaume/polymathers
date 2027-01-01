@@ -15,7 +15,6 @@ const WIDE_LINES_BEFORE_THIS_TEST: Record<string, number> = {
   "how-the-web-works": 7,
   "pragmatic-programmer": 4,
   "programming-foundations": 7,
-  "system-design": 29,
 };
 
 it("code in a lesson fits a phone screen, so split a long line, and lower the recorded number when an old one is split", () => {

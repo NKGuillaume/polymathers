@@ -7,7 +7,7 @@ import { nextItem, questionsLeft, type EngineInput } from "@/lib/assess/engine";
 import { unitRow, unitCheckpoint } from "@/lib/unit-route";
 
 const lessons = loadContent(path.resolve(__dirname, "../../content")).lessons;
-for (const [pathway, count, stars] of [["data-structures-and-algorithms", 32, 19]] as const) {
+for (const [pathway, count, stars] of [["data-structures-and-algorithms", 32, 19], ["system-design", 29, 12]] as const) {
   const rows = lessons.filter((lesson) => lesson.pathway === pathway);
   it(`${pathway} keeps the numbered route separate from investigations and the final project`, () => {
     const core = rows.filter((row) => /^\d+$/.test(unitRow(row.slug)?.label ?? ""));
