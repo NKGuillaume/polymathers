@@ -1,3 +1,4 @@
+import { unitRow } from "@/lib/unit-route";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { RowLink } from "@/components/ui/Pending";
 import type { MasteryLevel } from "@/lib/pks/level";
@@ -9,8 +10,10 @@ const taughtIdeas = (l: Lesson) => {
 };
 
 export function LessonList({ lessons, done, levels, next, groups }: { lessons: Lesson[]; done: Set<string>; levels: Map<string, MasteryLevel>; next?: Lesson; groups?: { title: string; lessons: Lesson[] }[] | null }) {
+  const planned = groups && lessons.some((lesson) => lesson.slug.endsWith("-checkpoint-1") && unitRow(lesson.slug));
   const open = next ?? lessons.find((l) => !done.has(l.id)) ?? lessons[0];
   const row = (l: Lesson, i: number, list: Lesson[]) => {
+    const route = planned && unitRow(l.slug);
     const isDone = done.has(l.id);
     const here = l === next;
     const level = levels.get(l.id);
@@ -24,12 +27,12 @@ export function LessonList({ lessons, done, levels, next, groups }: { lessons: L
               isDone ? "border-text bg-text text-ground" : here ? "border-accent-edge bg-accent text-on-accent" : "border-field bg-ground text-text-2"
             }`}
           >
-            {l.position}
+            {route ? route.label : l.position}
           </span>
           <span className="flex min-w-0 flex-1 flex-col pt-1 wrap-anywhere sm:flex-row sm:gap-4">
             <span className="min-w-0 flex-1">
-              <span className="block text-title">{l.title}</span>
-              <span className="mt-0.5 block text-small text-text-2">{taughtIdeas(l).map((c) => c.name).join(", ")}</span>
+              <span className="block text-title">{l.title}{route && route.starred && <span aria-label="Short route" className="ml-2 text-accent">★</span>}</span>
+              {!route && <span className="mt-0.5 block text-small text-text-2">{taughtIdeas(l).map((c) => c.name).join(", ")}</span>}
             </span>
             {(isDone || showsLevel) && (
               <span className="shrink-0 pt-1 text-label text-text-2">
@@ -56,15 +59,15 @@ export function LessonList({ lessons, done, levels, next, groups }: { lessons: L
         const finished = part.lessons.filter((l) => done.has(l.id)).length;
         const { length } = part.lessons;
         return (
-          <details key={part.title} open={part.lessons.includes(open)} className="group border-b border-line">
+          <details key={planned ? part.title.replace(/^Unit \d+\. /, "") : part.title} open={part.lessons.includes(open)} className="group border-b border-line">
             <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 rounded-ui px-3 py-3 select-none hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
               <span aria-hidden="true" className="w-6 shrink-0 text-center text-heading text-text-2 tabular-nums">
-                {i + 1}
+                {planned && length === 1 ? "⚑" : i + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-title">{part.title}</span>
+                <span className="block text-title">{planned ? part.title.replace(/^Unit \d+\. /, "") : part.title}</span>
                 <span className="mt-0.5 block text-small text-text-2">
-                  {length === 1 ? `Lesson ${part.lessons[0].position}` : `Lessons ${part.lessons[0].position} to ${part.lessons[length - 1].position}`}
+                  {planned ? (length === 1 ? "Final challenge" : `${length - 2} lessons, incident and checkpoint`) : length === 1 ? `Lesson ${part.lessons[0].position}` : `Lessons ${part.lessons[0].position} to ${part.lessons[length - 1].position}`}
                   {finished > 0 && `, ${finished === length ? "all" : finished} done`}
                 </span>
               </span>

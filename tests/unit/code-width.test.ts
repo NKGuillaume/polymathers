@@ -9,7 +9,6 @@ const WIDE_LINES_BEFORE_THIS_TEST: Record<string, number> = {
   "code-hidden-language": 1,
   "code-patterns": 156,
   "data-intensive-applications": 5,
-  "data-structures-and-algorithms": 21,
   "databases-and-sql": 17,
   "discrete-mathematics": 3,
   "how-computing-systems-work": 2,
