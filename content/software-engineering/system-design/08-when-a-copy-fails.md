@@ -13,32 +13,32 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is a heartbeat between servers?
-  options:
-  - text: A regular signal that says "I am alive"
-    correct: true
-  - text: A test of how many users are online
-    note: It is about the server, not about its users.
-  - text: A full copy of the data, sent each hour
-    note: That is a backup.
-  reference_answer: When several beats in a row are missing, the other side acts.
+  format: blanks
+  prompt: The primary regularly sends a short signal that it is alive. What is the usual one-word name for this
+    signal?
+  typed: true
+  text: A {{heartbeat}}
+  decoys:
+  - replica
+  - timeout
+  accept:
+  - - Heartbeat
+  reference_answer: A missed heartbeat can trigger a health check or a takeover.
   difficulty: 1
 - key: failover-patterns-recall-2
   concept: failover-patterns
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What makes a standby "hot"?
-  options:
-  - text: It is already running and ready to take over
-    correct: true
-  - text: It takes half of the users all the time
-    note: That is active-active.
-  - text: It must be switched on and loaded first
-    note: That is a cold standby.
-  reference_answer: A hot standby shortens the outage, but costs money while it waits.
+  format: blanks
+  prompt: Four active servers split 120 requests per second evenly. One fails. With equal redistribution, how many
+    requests per second must each survivor handle?
+  typed: true
+  text: '{{40}} requests per second'
+  decoys:
+  - '30'
+  - '60'
+  reference_answer: The same traffic now goes to three servers.
   difficulty: 1
 - key: failover-patterns-apply-1
   concept: failover-patterns
@@ -57,32 +57,30 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When does CAP force you to choose between an error and an old value?
-  options:
-  - text: When the network between the copies fails
-    correct: true
-  - text: When two users read the same value at once
-    note: Two reads never disturb each other.
-  - text: When the disk of a server is almost full
-    note: That is a problem of space, not of agreement.
-  reference_answer: While the copies can talk, they can agree, though it takes time.
+  format: blanks
+  prompt: The latest completed write is version 8. With no other writes, which version must a strongly consistent
+    read return?
+  typed: true
+  text: Version {{8}}
+  decoys:
+  - '6'
+  - '7'
+  reference_answer: The read begins after version 8 was committed.
   difficulty: 1
 - key: consistency-choices-recall-2
   concept: consistency-choices
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does eventual consistency promise?
-  options:
-  - text: The copies agree some time after the last write
-    correct: true
-  - text: The copies agree at every single moment
-    note: That is close to strong consistency.
-  - text: The copies never need to agree on anything
-    note: Then they would not be copies.
-  reference_answer: '"Eventually" has no fixed limit, but it is usually less than a second.'
+  format: blanks
+  prompt: An eventually consistent replica has version 6. The latest write is version 9. Once all updates arrive
+    and writes stop, which version should it show?
+  typed: true
+  text: Version {{9}}
+  decoys:
+  - '6'
+  - '7'
+  reference_answer: After propagation, replicas converge on the final value.
   difficulty: 1
 - key: consistency-choices-apply-1
   concept: consistency-choices

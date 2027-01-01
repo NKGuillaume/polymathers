@@ -13,32 +13,30 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why is it hard to remove a field from a public API?
-  options:
-  - text: Programs that you do not know may rely on it
-    correct: true
-  - text: The database does not allow a smaller answer
-    note: The API can leave out whatever it likes. The database does not mind.
-  - text: The answer would then become too short to send
-    note: There is no smallest size.
-  reference_answer: Adding is easy, and removing breaks others.
+  format: blanks
+  prompt: An API returns at most 20 results per page and fills each page before starting the next. How many pages
+    contain 43 results?
+  typed: true
+  text: '{{3}} pages'
+  decoys:
+  - '2'
+  - '4'
+  reference_answer: Two full pages hold 40 results. Three more need a third page.
   difficulty: 1
 - key: api-contracts-recall-2
   concept: api-contracts
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is paging in an API?
-  options:
-  - text: Giving a long list in small parts
-    correct: true
-  - text: Giving each caller a page of help
-    note: That is documentation.
-  - text: Giving the answer as a web page
-    note: An API sends data. Paging is about lists.
-  reference_answer: Nobody wants a million orders in one answer.
+  format: blanks
+  prompt: Page numbers start at 1. Each full page contains 25 items. Which item number starts page 3 if items also
+    start at 1?
+  typed: true
+  text: Item {{51}}
+  decoys:
+  - '50'
+  - '75'
+  reference_answer: The first two pages cover items 1 through 50.
   difficulty: 1
 - key: api-contracts-apply-1
   concept: api-contracts
@@ -62,32 +60,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does the size of a token bucket decide?
-  options:
-  - text: The largest burst that is allowed
-    correct: true
-  - text: The number of callers that are allowed
-    note: Each caller has a bucket. The size is not about how many callers there are.
-  - text: The average rate over a long time
-    note: That is the refill rate.
-  reference_answer: A full bucket can be used up all at once.
+  format: blanks
+  prompt: A client may make 60 calls per fixed minute. It has already made 47 this minute. How many more are allowed
+    now?
+  typed: true
+  text: '{{13}} calls'
+  decoys:
+  - '47'
+  - '60'
+  reference_answer: Subtract used calls from the quota.
   difficulty: 1
 - key: rate-limiting-recall-2
   concept: rate-limiting
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which status code tells a caller to slow down?
-  options:
-  - text: '`429`'
-    correct: true
-  - text: '`404`'
-    note: This means that the thing was not found.
-  - text: '`201`'
-    note: This means that something was created.
-  reference_answer: It means "Too Many Requests", and may come with a `Retry-After` header.
+  format: blanks
+  prompt: Which HTTP status code means Too Many Requests?
+  typed: true
+  text: '{{429}}'
+  decoys:
+  - '404'
+  - '503'
+  reference_answer: 429 tells the caller that it has exceeded a rate limit.
   difficulty: 1
 - key: rate-limiting-apply-1
   concept: rate-limiting

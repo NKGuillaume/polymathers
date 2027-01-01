@@ -13,32 +13,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is the base case of merge sort?
-  options:
-  - text: A list with at most one item
-    correct: true
-  - text: A list that is found to be sorted
-    note: The basic version does not check this. It splits until one item is left.
-  - text: A list with two equal halves
-    note: Equal halves still have to be sorted and merged.
-  reference_answer: One item is always in order, so nothing is left to do.
+  format: blanks
+  prompt: Merge the sorted runs [2, 8] and [3, 5]. Which value enters the output second?
+  typed: true
+  text: '{{3}}'
+  decoys:
+  - '5'
+  - '8'
+  reference_answer: After taking 2, compare 8 with 3.
   difficulty: 1
 - key: merge-sort-recall-2
   concept: merge-sort
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When you merge two sorted lists, what do you compare at each step?
-  options:
-  - text: The first remaining item of each list
-    correct: true
-  - text: Every item of one list with the other
-    note: That would be much more work, and is not needed since both are in order.
-  - text: The last item of each with the first
-    note: The smallest remaining item can only be at a front.
-  reference_answer: The smaller of the two fronts is the next item of the result.
+  format: blanks
+  prompt: Eight single-item runs merge in pairs each round. How many rounds produce one sorted run?
+  typed: true
+  text: '{{3}} rounds'
+  decoys:
+  - '4'
+  - '7'
+  reference_answer: The run count falls from 8 to 4 to 2 to 1.
   difficulty: 1
 - key: merge-sort-apply-1
   concept: merge-sort
@@ -57,32 +53,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which nodes does breadth-first search visit first?
-  options:
-  - text: Those with the fewest steps from the start
-    correct: true
-  - text: Those with the most links to other nodes
-    note: The number of links plays no part in the order.
-  - text: Those at the end of the first long path
-    note: That would be depth-first search.
-  reference_answer: 'It goes outwards ring by ring: one step, then two, then three.'
+  format: blanks
+  prompt: The only edges are A to B, A to C and B to D. Starting at A, how many edges away is D?
+  typed: true
+  text: '{{2}} edges'
+  decoys:
+  - '1'
+  - '3'
+  reference_answer: A to B reaches the first layer. B to D reaches the second.
   difficulty: 1
 - key: breadth-first-search-recall-2
   concept: breadth-first-search
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why does the search keep a record of the nodes it has seen?
-  options:
-  - text: To avoid going round in circles
-    correct: true
-  - text: To print the nodes in sorted order
-    note: The record is for checking, not for sorting.
-  - text: To make the graph smaller each time
-    note: The graph itself does not change.
-  reference_answer: Without the record, two linked nodes would keep adding each other.
+  format: blanks
+  prompt: A FIFO queue holds nodes 2 and 3, with 2 first. Process 2 and add its new neighbours 5 and 6. Which node
+    comes out next?
+  typed: true
+  text: Node {{3}}
+  decoys:
+  - '5'
+  - '6'
+  reference_answer: Nodes already waiting stay ahead of newly discovered neighbours.
   difficulty: 1
 - key: breadth-first-search-apply-1
   concept: breadth-first-search

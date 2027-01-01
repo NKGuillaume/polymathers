@@ -13,32 +13,32 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When does a pull CDN fetch a file from the origin?
-  options:
-  - text: When somebody first asks an edge for it
-    correct: true
-  - text: When you upload the file to the origin
-    note: Uploading in advance to the edge would be push.
-  - text: Each time that anybody asks for it
-    note: Then the copy at the edge would be of no use.
-  reference_answer: The first visitor waits a little. The next ones get the copy.
+  format: blanks
+  prompt: Three empty edge caches each receive 100 sequential requests for the same file. Each fetches the file
+    once and keeps it. How many requests reach the origin?
+  typed: true
+  text: '{{3}} requests'
+  decoys:
+  - '100'
+  - '300'
+  reference_answer: Each location has one cold miss.
   difficulty: 1
 - key: content-delivery-networks-recall-2
   concept: content-delivery-networks
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is the origin?
-  options:
-  - text: Your own server, which has the original
-    correct: true
-  - text: The edge server that is closest to a user
-    note: It holds only a copy.
-  - text: The country in which the first user lives
-    note: The word is about the data, not about people.
-  reference_answer: The edge asks the origin for whatever it does not have.
+  format: blanks
+  prompt: A CDN edge has no copy of an image. It requests it directly from the source server. Complete the CDN term
+    for that server.
+  typed: true
+  text: The {{origin}} server
+  decoys:
+  - edge
+  - proxy
+  accept:
+  - - Origin
+  reference_answer: The origin holds the source content that populates the edge caches.
   difficulty: 1
 - key: content-delivery-networks-apply-1
   concept: content-delivery-networks
@@ -61,32 +61,30 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which strategy confirms a write before the database has it?
-  options:
-  - text: Write-behind
-    correct: true
-  - text: Write-through
-    note: It waits for both the cache and the database.
-  - text: Cache-aside
-    note: Here the app writes to the database first.
-  reference_answer: That makes it quick, and also risky.
+  format: blanks
+  prompt: A write-through cache waits for the database before confirming each change. Of 10 changes, 7 are saved
+    and the others are pending. How many can be confirmed?
+  typed: true
+  text: '{{7}} changes'
+  decoys:
+  - '3'
+  - '10'
+  reference_answer: Only durable writes qualify under this rule.
   difficulty: 1
 - key: cache-update-strategies-recall-2
   concept: cache-update-strategies
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Who loads a missing value in cache-aside?
-  options:
-  - text: The application, after a miss
-    correct: true
-  - text: The database, after each write
-    note: The database does not know about the cache.
-  - text: The user, by loading the page twice
-    note: Users need not know that there is a cache.
-  reference_answer: The app looks in the cache, then asks the database, and keeps the answer.
+  format: blanks
+  prompt: A write-back cache confirms 12 distinct changes. It saves 9 to disk before failing. How many changes have
+    no disk copy?
+  typed: true
+  text: '{{3}} changes'
+  decoys:
+  - '9'
+  - '12'
+  reference_answer: The three pending writes are still at risk.
   difficulty: 1
 - key: cache-update-strategies-apply-1
   concept: cache-update-strategies
