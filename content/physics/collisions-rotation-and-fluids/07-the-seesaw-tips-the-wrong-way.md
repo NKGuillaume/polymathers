@@ -19,10 +19,10 @@ exercises:
   - screen  left side goes down
   - rule    down = side with more kg
   - post    under the middle
-  solved: &id001
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, not only this one case.
+  solved:
+  - 'A smaller case: “My cart is braked, but it gets faster.”'
+  - 'In one sentence: the brake pushes the wrong way. The line “v = v + brake” backs that up.'
+  - Change the plus to a minus. If it still gets faster, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -83,7 +83,10 @@ exercises:
   - right   Dan, 20 kg, place 5 m
   - rule    arm = place
   - turn    Cleo 30, Dan 100
-  solved: *id001
+  solved:
+  - 'A smaller case: “My cart is braked, but it gets faster.”'
+  - 'In one sentence: the brake pushes the wrong way. The line “v = v + brake” backs that up.'
+  - Change the plus to a minus. If it still gets faster, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -121,9 +124,9 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - With the fix, Dan’s side still goes down
+    - Fixed, Dan’s side still goes down
     wrong:
-    - t: With the fix, Cleo’s side goes down
+    - t: Fixed, Cleo’s side goes down
       note: That’s what you’d expect if you’re right.
     - t: Dan’s side goes down when Cleo gets off
       note: It should, in any game.
@@ -145,12 +148,15 @@ exercises:
   - turn    Ada 41, Bo 23
   - screen  left side goes down
   - rule    turn = mass + arm
-  solved: *id001
+  solved:
+  - 'A smaller case: “My cart is braked, but it gets faster.”'
+  - 'In one sentence: the brake pushes the wrong way. The line “v = v + brake” backs that up.'
+  - Change the plus to a minus. If it still gets faster, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - Mass and distance are added, not multiplied
+    - Mass and distance are added up
     wrong:
     - t: The rule leaves out the distance
       note: It’s in there. But 1 m more changes the turn by only 1.
@@ -207,7 +213,10 @@ exercises:
   - rule    turn = mass * 10 * arm
   - turn    Ada 400, dog 15000
   - post    under the middle
-  solved: *id001
+  solved:
+  - 'A smaller case: “My cat weighs as much as a truck.”'
+  - One line says mass = 4000, where the others say 40. That’s grams among kilograms.
+  - Divide that one by 1000. If the cat still wins, look somewhere else.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -266,7 +275,10 @@ exercises:
   - kids    nobody
   - rule    turn = kids only
   - turn    left 0, right 0
-  solved: *id001
+  solved:
+  - 'A smaller case: “My cat weighs as much as a truck.”'
+  - One line says mass = 4000, where the others say 40. That’s grams among kilograms.
+  - Divide that one by 1000. If the cat still wins, look somewhere else.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -328,7 +340,10 @@ exercises:
   - rule    turn = mass * 10 * arm
   - arm     read once, at the start
   - turn    Ada 400, Eli 250
-  solved: *id001
+  solved:
+  - 'A smaller case: “My cat weighs as much as a truck.”'
+  - One line says mass = 4000, where the others say 40. That’s grams among kilograms.
+  - Divide that one by 1000. If the cat still wins, look somewhere else.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -386,9 +401,9 @@ exercises:
   - hand    pulls with 90 N
   - pull    points to the right
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the door is slow because its hinges rub.”'
+  - 'The line “hinges: rusty” backs it up. The line “door: brown” would be there either way.'
+  - Oil them. If the door is still slow, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -421,9 +436,9 @@ exercises:
   - robot   touches it at 0.2 m
   - hinges  oiled yesterday
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the door is slow because its hinges rub.”'
+  - 'The line “hinges: rusty” backs it up. The line “door: brown” would be there either way.'
+  - Oil them. If the door is still slow, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -457,9 +472,9 @@ exercises:
   - post    painted green
   - screen  level for 10 s
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the door is slow because its hinges rub.”'
+  - 'The line “hinges: rusty” backs it up. The line “door: brown” would be there either way.'
+  - Oil them. If the door is still slow, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -485,31 +500,31 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It compares weight {{times}} distance, and the distance counts from the {{post}}. So a light kid can win
-    by sitting {{further out}}.
-  decoys:
-  - plus
-  - end of the plank
-  - closer in
-  prompt: What does a seesaw compare?
-  reference_answer: 'The torques of both sides: weight times distance from the post.'
+  dimension: application
+  prompt: A 30 kg kid sits 2 m from the post. On the other side, a 50 kg kid sits 1 m from it.
+  reference_answer: 30 × 2 = 60, and 50 × 1 = 50. Mass times distance decides.
   difficulty: 1
+  format: blanks
+  text: The side of the {{light}} kid goes down, because {{60}} is more than {{50}}. Both distances count from the
+    {{post}}.
+  decoys:
+  - heavy
+  - '32'
+  - end of the plank
 - key: seesaw-recall-b
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It’s evidence if it would look {{different}} when your claim is {{false}}. A line that’s {{the same}} either
-    way doesn’t help.
-  decoys:
-  - longer
-  - 'true'
-  prompt: You’ve found a line in a log. When is it evidence for your claim?
-  reference_answer: When it would look different if the claim were false.
+  dimension: application
+  prompt: 'You claim: “The game leaves out the distance.” The log has two lines. Line 1: “down = side with more
+    kg”. Line 2: “post painted green”.'
+  reference_answer: A line is evidence only if it would look different when your claim is false.
   difficulty: 1
+  format: blanks
+  text: If you were wrong, line 1 would look {{different}}. Line 2 would look {{the same}}, so it {{proves nothing}}.
+  decoys:
+  - backs you up
+  - longer
 - key: seesaw-apply-a
   concept: claim-and-evidence
   kind: end_check
@@ -564,25 +579,15 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - 'ada = 40 * 1   # kg, m'
-  - 'bo = 20 + 3    # kg, m'
-  - bo_goes_down = bo > ada
-  - print(bo_goes_down)
-  wrong: 1
-  fix: 'bo = 20 * 3    # kg, m'
-  decoys:
-  - 'bo = 20        # kg, m'
-  - 'bo = 20 / 3    # kg, m'
-  replies:
-  - piece: 'bo = 20        # kg, m'
-    note: That leaves out where Bo sits.
-  prompt: Ada has 40 kg and sits 1 m from the post. Bo has 20 kg and sits 3 m out, on the other side. Bo should
-    go down, but the game says False. Fix the wrong line.
-  reference_answer: 'Mass times distance for both: 40 against 60.'
+  prompt: 'Your fix counts all distances from the post. Now you test it: the plank is 4 m long, with the post at
+    the 2 m mark. A 30 kg kid sits at the 0.5 m mark. At which mark must a 45 kg kid sit, so that it stays level?'
+  reference_answer: 'The light kid is 1.5 m from the post: 30 × 1.5 = 45. So the heavy one needs 1 m on the other
+    side, and that’s the 3 m mark.'
   difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
+  unit: m
 ---
 
 ## The small kid should win {#incident}

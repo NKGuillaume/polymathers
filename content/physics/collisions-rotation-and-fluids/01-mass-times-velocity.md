@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Momentum = mass × velocity.
-  - Each second, the push takes away as much momentum as it has newtons.
-  - Count how many seconds until nothing is left.
+  - 'A smaller one: a 2 kg toy at 3 m/s has 6 kg·m/s.'
+  - A push of 2 N takes away 2 in each second.
+  - 6 ÷ 2 = 3 s until nothing is left.
   parts:
   - kind: number
     ask: How big is its momentum at the start, in kg·m/s?
@@ -53,9 +53,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Momentum = mass × velocity.
-  - Each second, the push takes away as much momentum as it has newtons.
-  - Count how many seconds until nothing is left.
+  - 'A smaller one: a 2 kg toy at 3 m/s has 6 kg·m/s.'
+  - A push of 2 N takes away 2 in each second.
+  - 6 ÷ 2 = 3 s until nothing is left.
   parts:
   - kind: number
     ask: How big is its momentum at the start, in kg·m/s?
@@ -89,9 +89,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Momentum = mass × velocity.
-  - Each second, the push takes away as much momentum as it has newtons.
-  - Count how many seconds until nothing is left.
+  - 'A smaller one: a 2 kg toy at 3 m/s has 6 kg·m/s.'
+  - A push of 2 N takes away 2 in each second.
+  - 6 ÷ 2 = 3 s until nothing is left.
   parts:
   - kind: number
     ask: How big is its momentum at the start, in kg·m/s?
@@ -188,105 +188,14 @@ exercises:
   dimension: application
   format: steps
   code:
-  - 'mass = 2              # kg'
-  - 'before, after = 5, -5 # m/s'
-  - change = mass * (before + after)
-  - 'print(change)         # 0'
-  solved: &id001
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: 'What does “change” mean: old plus new, or something else?'
-    reply: Line 3 adds the two, so they cancel.
-  - kind: fix
-    ask: Fix it.
-    text: change = mass * ({{after - before}})
-    tiles:
-    - t: before - after
-      note: Right size, wrong way. New minus old.
-    - t: after
-      note: That only counts the way back. It also had to be stopped.
-    reply: 2 × (−5 − 5) = −20 kg·m/s, to the left.
-    typed:
-    - change = 2 * (-5 - 5)
-    - change = mass * after - mass * before
-    slips:
-    - t: change = mass * before
-      note: That would only stop it.
-  - kind: choice
-    ask: Why is it 20 and not 10?
-    right:
-    - The wall stops it, then sends it back
-    wrong:
-    - t: The wall is so much heavier than the ball
-      note: The mass of the wall isn’t in the sum at all.
-    - t: The ball hits the wall two times
-      note: One hit, but the velocity goes from 5 through 0 to −5.
-    reply: 10 to stop it, and 10 more for the way back.
-  prompt: A 2 kg ball hits a wall at 5 m/s and comes back at 5 m/s. The game says that the wall did nothing.
-  reference_answer: The same speed isn’t the same velocity. From 5 to −5 m/s is a change of −10 m/s.
-  difficulty: 2
-- key: momentum-trouble-2
-  concept: impulse-and-momentum
-  kind: check
-  dimension: application
-  format: steps
-  code:
-  - 'p = 60       # kg·m/s'
-  - 'push = 15    # N'
-  - seconds = push / p
-  - 'print(seconds)   # 0.25'
-  solved: *id001
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: How much momentum do 15 N take away in one second?
-    reply: Line 3 has the two the wrong way around.
-  - kind: fix
-    ask: Fix it.
-    text: seconds = {{p / push}}
-    tiles:
-    - t: p * push
-      note: More push should need less time, not more.
-    - t: p - push
-      note: These two have different units, so you can’t subtract them.
-    reply: 15 each second, so 60 are gone after 4 s.
-    typed:
-    - seconds = 60 / 15
-    - seconds = 60 / push
-    slips:
-    - t: seconds = p
-      note: That’s how much momentum there is, not how long it takes.
-  - kind: choice
-    ask: With twice the push, how long would it take?
-    right:
-    - Half as long, 2 s
-    wrong:
-    - t: Twice as long, 8 s
-      note: A harder push gets the job done sooner.
-    - t: Just as long, because the momentum is the same
-      note: The same amount has to go, but it goes faster.
-    reply: 30 × 2 = 15 × 4 = 60.
-  prompt: A cart with a momentum of 60 kg·m/s is braked with 15 N. The game stops it after a quarter of a second.
-  reference_answer: Push × time = change in momentum. So time = momentum ÷ push.
-  difficulty: 2
-  case_of: momentum-trouble
-- key: momentum-trouble-3
-  concept: impulse-and-momentum
-  kind: check
-  dimension: application
-  format: steps
-  code:
   - 'mass = 3    # kg'
   - 'v = -4      # m/s'
   - p = mass * v
   - 'print(p)    # -12'
-  solved: *id001
+  solved:
+  - 'A smaller one: a 1 kg ball comes at 2 m/s and goes back at −2 m/s.'
+  - 'Change is after minus before: −2 − 2 = −4. A plus there would give 0.'
+  - 'To get a time, ask how often the push fits into the momentum: 6 ÷ 2 = 3 s.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -307,16 +216,83 @@ exercises:
     0.”'
   reference_answer: '3 × (−4) = −12 kg·m/s: an amount of 12, to the left.'
   difficulty: 2
+- key: momentum-trouble-2
+  concept: impulse-and-momentum
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - 'p = 60       # kg·m/s'
+  - 'push = 15    # N'
+  - seconds = push / p
+  - 'print(seconds)   # 0.25'
+  solved:
+  - 'A smaller one: a 1 kg ball comes at 2 m/s and goes back at −2 m/s.'
+  - 'Change is after minus before: −2 − 2 = −4. A plus there would give 0.'
+  - 'To get a time, ask how often the push fits into the momentum: 6 ÷ 2 = 3 s.'
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 3
+    miss: How much momentum do 15 N take away in one second?
+    reply: Line 3 has the two the wrong way around.
+  - kind: choice
+    ask: With twice the push, how long would it take?
+    right:
+    - Half as long, 2 s
+    wrong:
+    - t: Twice as long, 8 s
+      note: A harder push gets the job done sooner.
+    - t: Just as long, because the momentum is the same
+      note: The same amount has to go, but it goes faster.
+    reply: 30 × 2 = 15 × 4 = 60.
+  prompt: A cart with a momentum of 60 kg·m/s is braked with 15 N. The game stops it after a quarter of a second.
+  reference_answer: Push × time = change in momentum. So time = momentum ÷ push.
+  difficulty: 2
   case_of: momentum-trouble
+- key: momentum-trouble-3
+  case_of: momentum-trouble
+  concept: impulse-and-momentum
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - 'mass = 2              # kg'
+  - 'before, after = 5, -5 # m/s'
+  - change = mass * (before + after)
+  - 'print(change)         # 0'
+  solved:
+  - 'A smaller one: a 1 kg ball comes at 2 m/s and goes back at −2 m/s.'
+  - 'Change is after minus before: −2 − 2 = −4. A plus there would give 0.'
+  - 'To get a time, ask how often the push fits into the momentum: 6 ÷ 2 = 3 s.'
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 3
+    miss: 'What does “change” mean: old plus new, or something else?'
+    reply: Line 3 adds the two, so they cancel.
+  - kind: choice
+    ask: Why is it 20 and not 10?
+    right:
+    - The wall stops it, then sends it back
+    wrong:
+    - t: The wall is so much heavier than the ball
+      note: The mass of the wall isn’t in the sum at all.
+    - t: The ball hits the wall two times
+      note: One hit, but the velocity goes from 5 through 0 to −5.
+    reply: 10 to stop it, and 10 more for the way back.
+  prompt: A 2 kg ball hits a wall at 5 m/s and comes back at 5 m/s. The game says that the wall did nothing.
+  reference_answer: The same speed isn’t the same velocity. From 5 to −5 m/s is a change of −10 m/s.
+  difficulty: 2
 - key: one-hits-another
   concept: momentum-conservation
   kind: check
   dimension: application
   format: steps
   solved:
-  - Add up the momentum before the hit.
-  - After the hit, the total is the same.
-  - Take away what the first one has. The rest belongs to the second.
+  - 'A smaller one: 1 kg at 4 m/s hits 2 kg at rest and then stands still.'
+  - 4 before, so 4 after. The first one has 0 of it.
+  - 'The other has all 4: 4 ÷ 2 = 2 m/s.'
   parts:
   - kind: number
     ask: How much momentum do the two have together after the hit, in kg·m/s?
@@ -346,9 +322,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Add up the momentum before the hit.
-  - After the hit, the total is the same.
-  - Take away what the first one has. The rest belongs to the second.
+  - 'A smaller one: 1 kg at 4 m/s hits 2 kg at rest and then stands still.'
+  - 4 before, so 4 after. The first one has 0 of it.
+  - 'The other has all 4: 4 ÷ 2 = 2 m/s.'
   parts:
   - kind: number
     ask: How much momentum do the two have together after the hit, in kg·m/s?
@@ -383,9 +359,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Add up the momentum before the hit.
-  - After the hit, the total is the same.
-  - Take away what the first one has. The rest belongs to the second.
+  - 'A smaller one: 1 kg at 4 m/s hits 2 kg at rest and then stands still.'
+  - 4 before, so 4 after. The first one has 0 of it.
+  - 'The other has all 4: 4 ÷ 2 = 2 m/s.'
   parts:
   - kind: number
     ask: How much momentum do the two have together after the hit, in kg·m/s?
@@ -420,19 +396,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What was the total before the push?
-  - One has a minus, so the other has a plus of the same size.
-  - Momentum divided by mass is velocity.
+  - 'A smaller one: a 1 kg ball flies off a 4 kg cart at 8 m/s. At first, both stood still.'
+  - Together they had 0, so they still have 0.
+  - 'The ball has +8, so the cart has −8: −8 ÷ 4 = −2 m/s.'
   parts:
-  - kind: number
-    ask: What is the total momentum of the two now, in kg·m/s?
-    right: 0
-    reply: Nothing moved at the start, so the total was 0. It still is.
-    slips:
-    - t: -12
-      note: That’s the red cart alone. The blue cart moves the other way.
-    - t: 12
-      note: That’s the blue cart alone.
   - kind: number
     ask: And the velocity of the blue cart, 6 kg, in m/s?
     right: 2
@@ -455,19 +422,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What was the total before the push?
-  - One has a minus, so the other has a plus of the same size.
-  - Momentum divided by mass is velocity.
+  - 'A smaller one: a 1 kg ball flies off a 4 kg cart at 8 m/s. At first, both stood still.'
+  - Together they had 0, so they still have 0.
+  - 'The ball has +8, so the cart has −8: −8 ÷ 4 = −2 m/s.'
   parts:
-  - kind: number
-    ask: What is the total momentum of the two now, in kg·m/s?
-    right: 0
-    reply: Nothing moved at the start, so the total was 0. It still is.
-    slips:
-    - t: 200
-      note: That’s the dog alone. The raft moves the other way.
-    - t: -200
-      note: That’s the raft alone.
   - kind: number
     ask: And the velocity of the raft, 200 kg, in m/s?
     right: -1
@@ -490,19 +448,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What was the total before the push?
-  - One has a minus, so the other has a plus of the same size.
-  - Momentum divided by mass is velocity.
+  - 'A smaller one: a 1 kg ball flies off a 4 kg cart at 8 m/s. At first, both stood still.'
+  - Together they had 0, so they still have 0.
+  - 'The ball has +8, so the cart has −8: −8 ÷ 4 = −2 m/s.'
   parts:
-  - kind: number
-    ask: What is the total momentum of the two now, in kg·m/s?
-    right: 0
-    reply: Nothing moved at the start, so the total was 0. It still is.
-    slips:
-    - t: 18
-      note: That’s the net alone. The robot moves the other way.
-    - t: -18
-      note: That’s the robot alone.
   - kind: number
     ask: And the velocity of the robot, 12 kg, in m/s?
     right: -1.5
@@ -524,10 +473,45 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id002
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “if a thing stops, its momentum is gone for good.”'
+  - A puck stops, and the one it hit rolls off with all of it. So the claim breaks.
+  - Look at everything that takes part, and ask who pushes from outside.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: Whatever their masses are.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - Equal pushes in opposite directions, for the same time
+    wrong:
+    - t: The two pucks have the same mass
+      note: It holds for a light and a heavy one, too.
+    - t: The two pucks always have the same speed after they hit
+      note: They rarely do, and nothing in the rule asks for it.
+    reply: Push × time is the same for both, only the sign differs.
+  prompt: '**Claim:** when two pucks hit each other on smooth ice, one gains as much momentum as the other loses.'
+  reference_answer: 'That’s Newton’s third law at work: what goes out of one goes into the other.'
+  difficulty: 2
+- key: is-it-always-kept-2
+  case_of: is-it-always-kept
+  concept: momentum-conservation
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “if a thing stops, its momentum is gone for good.”'
+  - A puck stops, and the one it hit rolls off with all of it. So the claim breaks.
+  - Look at everything that takes part, and ask who pushes from outside.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -537,7 +521,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Plus and minus can cancel.
-    inOrder: &id003
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -553,42 +537,15 @@ exercises:
   prompt: '**Claim:** if the total momentum is 0, nothing moves.'
   reference_answer: A total of 0 only says that left and right are equal.
   difficulty: 2
-- key: is-it-always-kept-2
-  concept: momentum-conservation
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id002
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: Whatever their masses are.
-    inOrder: *id003
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - Equal pushes in opposite directions, for the same time
-    wrong:
-    - t: The two pucks have the same mass
-      note: It holds for a light and a heavy one, too.
-    - t: The two pucks always have the same speed after they hit
-      note: They rarely do, and nothing in the rule asks for it.
-    reply: Push × time is the same for both, only the sign differs.
-  prompt: '**Claim:** when two pucks hit each other on smooth ice, one gains as much momentum as the other loses.'
-  reference_answer: 'That’s Newton’s third law at work: what goes out of one goes into the other.'
-  difficulty: 2
-  case_of: is-it-always-kept
 - key: is-it-always-kept-3
   concept: momentum-conservation
   kind: check
   dimension: application
   format: steps
-  solved: *id002
+  solved:
+  - 'Take another claim: “if a thing stops, its momentum is gone for good.”'
+  - A puck stops, and the one it hit rolls off with all of it. So the claim breaks.
+  - Look at everything that takes part, and ask who pushes from outside.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -598,15 +555,17 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Gravity doesn’t need to touch.
-    inOrder: *id003
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which case breaks it?
     right:
-    - An apple on its way down from the tree
+    - An apple on its way down
     wrong:
     - t: A spaceship far away from everything
       note: There nothing pulls, so its momentum does stay.
-    - t: An apple that hangs on the tree
+    - t: An apple on the tree
       note: It doesn’t move, and its momentum stays 0.
     reply: The Earth pulls it from outside, and it gets faster and faster.
   prompt: '**Claim:** as long as nobody touches a thing, its momentum stays the same.'
@@ -622,41 +581,32 @@ exercises:
   - 'm = 2           # kg, each'
   - 'a, b = 3, -3    # m/s'
   - total = m * (a - b)
-  - 'print(total)    # 12'
-  solved: *id001
+  - print(total)
+  solved:
+  - 'A smaller one: 1 kg at 5 m/s and 1 kg at −2 m/s.'
+  - The sum is 5 + (−2) = 3. The minus is already in the velocity, so don’t take it away again.
+  - After a push from rest, both have equally much momentum, so the light one must be faster.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: One goes right, one goes left. What should the two add up to?
-    reply: Line 3 takes the minus away again.
-  - kind: fix
-    ask: Fix it.
-    text: total = m * ({{a + b}})
-    tiles:
-    - t: b - a
-      note: That’s −12. The two still don’t cancel.
-    - t: a
-      note: That’s one cart only.
-    reply: 6 − 6 = 0.
-    typed:
-    - total = m * a + m * b
-    - total = 2 * (3 - 3)
+  - kind: number
+    ask: What does it print?
+    right: 12
     slips:
-    - t: total = m * b
-      note: That’s one cart only.
+    - t: 0
+      note: That’s the real total. Look at the sign in line 3.
+    - t: 6
+      note: Each cart has 2 kg.
+    reply: 2 × (3 − (−3)) = 12. The real total is 6 − 6 = 0.
   - kind: choice
     ask: What does a total of 0 tell you here?
     right:
-    - As much goes left as goes right
+    - Left and right cancel out
     wrong:
     - t: Both carts stand still
-      note: They both roll, at 3 m/s.
-    - t: The carts have no momentum at all
-      note: 'Each of them has some: 6 and −6.'
+      note: Both move, at 3 m/s.
+    - t: Neither cart has any momentum
+      note: Each one has 6, in opposite directions.
     reply: So if they stick together, they’ll stand still.
-  prompt: Two carts of 2 kg roll toward each other, both with 3 m/s. The game says that their total momentum is
-    12.
+  prompt: Two carts of 2 kg roll toward each other, both with 3 m/s. Read the code before you run it.
   reference_answer: 'Add the two with their signs: 2 × 3 + 2 × (−3) = 0.'
   difficulty: 2
 - key: total-trouble-2
@@ -668,40 +618,32 @@ exercises:
   - 'heavy, light = 6, 2   # kg'
   - 'v_heavy = -1          # m/s'
   - v_light = -v_heavy
-  - 'print(v_light)        # 1'
-  solved: *id001
+  - print(v_light)
+  solved:
+  - 'A smaller one: 1 kg at 5 m/s and 1 kg at −2 m/s.'
+  - The sum is 5 + (−2) = 3. The minus is already in the velocity, so don’t take it away again.
+  - After a push from rest, both have equally much momentum, so the light one must be faster.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Work out mass × velocity for both carts. Which line doesn’t ask for the masses?
-    reply: Line 3 makes the speeds equal, not the momentum.
-  - kind: fix
-    ask: Fix it.
-    text: v_light = -v_heavy * {{heavy / light}}
-    tiles:
-    - t: light / heavy
-      note: Then the light cart gets even less speed.
-    - t: heavy
-      note: That’s its momentum. Share it out over its mass.
-    reply: 6 × 1 = 2 × 3.
-    typed:
-    - v_light = 6 * 1 / 2
-    - v_light = -heavy * v_heavy / light
+  - kind: number
+    ask: What does it print?
+    right: 1
     slips:
-    - t: v_light = heavy / light * v_heavy
-      note: Right size. Which way should it go?
+    - t: 3
+      note: That’s the real velocity. Are the masses used in line 3?
+    - t: -1
+      note: Line 3 turns the sign around.
+    reply: It just turns the sign around. The light cart really gets 6 ÷ 2 = 3 m/s.
   - kind: choice
     ask: What is equal for the two carts?
     right:
     - The size of their momentum
     wrong:
     - t: The size of their speed
-      note: The light one has to be 3 times as fast.
+      note: The light one is 3 times as fast.
     - t: The size of their kinetic energy
-      note: '3 J and 9 J: the light one gets more.'
-    reply: −6 and 6 add up to 0.
-  prompt: Two carts at rest push each other away. The 6 kg cart gets −1 m/s. The game makes the 2 kg cart too slow.
+      note: 'The light one has more: 9 J against 3 J.'
+    reply: At the start the total was 0, so −6 and +6.
+  prompt: Two carts at rest push each other away. The 6 kg cart gets −1 m/s. Read the code before you run it.
   reference_answer: The total was 0 and stays 0. Less mass needs more speed.
   difficulty: 2
   case_of: total-trouble
@@ -714,25 +656,32 @@ exercises:
   - 'mass, g = 2, 10   # kg, m/s²'
   - seconds = 1
   - p = mass * g * seconds
-  - 'print(p)          # 20'
-  solved: *id001
+  - print(p)
+  solved:
+  - 'A smaller one: 1 kg at 5 m/s and 1 kg at −2 m/s.'
+  - The sum is 5 + (−2) = 3. The minus is already in the velocity, so don’t take it away again.
+  - After a push from rest, both have equally much momentum, so the light one must be faster.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 20
+    slips:
+    - t: 10
+      note: That’s its velocity. Line 3 has the mass, too.
+    - t: 0
+      note: It has fallen for one second.
+    reply: 2 × 10 × 1 = 20.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “At first p was 0, now it’s 20. But momentum is always kept!” What do you answer?'
     right:
-    - The Earth pulls on it from outside
+    - The Earth pulls from outside
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The stone gets heavier on its way down
-      note: Its mass is 2 kg all the time.
-    reply: The rule needs “nothing from outside”. Gravity is outside.
-  prompt: 'A 2 kg stone falls. A tester says: “At first p was 0, now it’s 20. But momentum is always kept!”'
+    - t: You’re right, p should stay 0
+      note: Then nothing could ever fall.
+    - t: You’re wrong, the stone got heavier
+      note: It still has 2 kg.
+    reply: Momentum is kept if nothing pushes from outside. Here the Earth pulls with 20 N.
+  prompt: A 2 kg stone is dropped. Read the code before you run it.
   reference_answer: 20 N for 1 s bring 20 kg·m/s. If you count the Earth as well, the total stays 0.
   difficulty: 2
   case_of: total-trouble
@@ -740,16 +689,16 @@ exercises:
   concept: impulse-and-momentum
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Momentum is {{mass}} × {{velocity}}. So it has a {{direction}}, such as left or right.
-  decoys:
-  - weight
-  - acceleration
-  - temperature
-  prompt: What is momentum?
-  reference_answer: Mass times velocity. The direction of the velocity is its direction.
+  dimension: application
+  prompt: A 2 kg ball rolls to the left at 3 m/s. Right is plus. Next to it lies a 6 kg ball.
+  reference_answer: 'Momentum is mass × velocity, with its sign: 2 × −3 = −6, and 6 × −1 = −6.'
   difficulty: 1
+  format: blanks
+  text: The rolling ball has a momentum of {{−6}} kg·m/s. The 6 kg ball would have just the same at {{−1 m/s}}.
+    At {{1 m/s}} it would have the opposite.
+  decoys:
+  - '5'
+  - 3 m/s
 - key: has-recall-b
   concept: impulse-and-momentum
   kind: end_check
@@ -817,16 +766,16 @@ exercises:
   concept: momentum-conservation
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: If nothing from {{outside}} pushes or pulls, the {{total}} momentum stays {{the same}}.
-  decoys:
-  - inside
-  - smallest
-  - at 0
-  prompt: When does momentum stay the same?
-  reference_answer: When nothing from outside pushes or pulls. Then the total of all things together stays.
+  dimension: application
+  prompt: Two skaters stand still on smooth ice and push each other away. Later one of them hits the wall and stops.
+  reference_answer: Pushes between the two cancel. The wall isn’t one of the two.
   difficulty: 1
+  format: blanks
+  text: Right after the push, their total momentum is {{0}}. When the wall stops one of them, the total {{changes}},
+    because the wall pushes from {{outside}}.
+  decoys:
+  - stays the same
+  - inside
 - key: kept-recall-b
   concept: momentum-conservation
   kind: end_check

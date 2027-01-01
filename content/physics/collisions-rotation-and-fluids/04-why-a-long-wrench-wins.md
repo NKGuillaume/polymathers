@@ -16,21 +16,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Torque = force × distance from the turning point.
-  - The second time, the torque is known and the force isn’t.
-  - Divide the torque by the new distance.
+  - 'A smaller one: 10 N at 0.4 m is a torque of 4 N·m.'
+  - At 0.1 m, which push gives 4 again? 4 ÷ 0.1 = 40 N.
+  - 4 times as close, so 4 times as hard.
   parts:
-  - kind: number
-    ask: How big is the torque at first, in N·m?
-    right: 12
-    reply: 40 × 0.3 = 12.
-    slips:
-    - t: 133.3333
-      note: Further out means more torque, so multiply.
-    - t: 40
-      note: That’s the push. The distance counts as well.
-    - t: 40.3
-      note: Newtons and meters can’t be added.
   - kind: number
     ask: How hard must you push at 0.2 m for the same torque, in N?
     right: 60
@@ -53,21 +42,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Torque = force × distance from the turning point.
-  - The second time, the torque is known and the force isn’t.
-  - Divide the torque by the new distance.
+  - 'A smaller one: 10 N at 0.4 m is a torque of 4 N·m.'
+  - At 0.1 m, which push gives 4 again? 4 ÷ 0.1 = 40 N.
+  - 4 times as close, so 4 times as hard.
   parts:
-  - kind: number
-    ask: How big is the torque at first, in N·m?
-    right: 18
-    reply: 20 × 0.9 = 18.
-    slips:
-    - t: 22.2222
-      note: Further out means more torque, so multiply.
-    - t: 20
-      note: That’s the push. The distance counts as well.
-    - t: 20.9
-      note: Newtons and meters can’t be added.
   - kind: number
     ask: How hard must you push at 0.3 m for the same torque, in N?
     right: 60
@@ -91,21 +69,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Torque = force × distance from the turning point.
-  - The second time, the torque is known and the force isn’t.
-  - Divide the torque by the new distance.
+  - 'A smaller one: 10 N at 0.4 m is a torque of 4 N·m.'
+  - At 0.1 m, which push gives 4 again? 4 ÷ 0.1 = 40 N.
+  - 4 times as close, so 4 times as hard.
   parts:
-  - kind: number
-    ask: How big is the torque at first, in N·m?
-    right: 20
-    reply: 50 × 0.4 = 20.
-    slips:
-    - t: 125
-      note: Further out means more torque, so multiply.
-    - t: 50
-      note: That’s the push. The distance counts as well.
-    - t: 50.4
-      note: Newtons and meters can’t be added.
   - kind: number
     ask: How hard must you push at 0.1 m for the same torque, in N?
     right: 200
@@ -143,21 +110,23 @@ exercises:
       - 0
       t: turns here
     arrows:
-    - at: &id001
+    - at:
       - 4
       - 3
       t: bar
       tone: quiet
-    - from: *id001
+    - from:
+      - 4
+      - 3
       at:
       - 4
       - 1
       t: pull
       tone: active
   solved:
-  - Make the line of the pull longer, in your mind.
-  - Go from the star to that line, at a right angle.
-  - Force times that distance.
+  - 'A smaller one: a pull straight down, on a line that runs 2 m beside the star.'
+  - It doesn’t matter how long the bar is. The line is 2 m away, sideways.
+  - With 5 N that’s 5 × 2 = 10 N·m.
   parts:
   - kind: number
     ask: How far is it from the turning point to the line of the pull, at a right angle, in m?
@@ -203,21 +172,23 @@ exercises:
       - 0
       t: turns here
     arrows:
-    - at: &id002
+    - at:
       - 3
       - 4
       t: bar
       tone: quiet
-    - from: *id002
+    - from:
+      - 3
+      - 4
       at:
       - 5
       - 4
       t: pull
       tone: active
   solved:
-  - Make the line of the pull longer, in your mind.
-  - Go from the star to that line, at a right angle.
-  - Force times that distance.
+  - 'A smaller one: a pull straight down, on a line that runs 2 m beside the star.'
+  - It doesn’t matter how long the bar is. The line is 2 m away, sideways.
+  - With 5 N that’s 5 × 2 = 10 N·m.
   parts:
   - kind: number
     ask: How far is it from the turning point to the line of the pull, at a right angle, in m?
@@ -264,21 +235,23 @@ exercises:
       - 0
       t: turns here
     arrows:
-    - at: &id003
+    - at:
       - -4
       - 3
       t: bar
       tone: quiet
-    - from: *id003
+    - from:
+      - -4
+      - 3
       at:
       - -4
       - 1
       t: pull
       tone: active
   solved:
-  - Make the line of the pull longer, in your mind.
-  - Go from the star to that line, at a right angle.
-  - Force times that distance.
+  - 'A smaller one: a pull straight down, on a line that runs 2 m beside the star.'
+  - It doesn’t matter how long the bar is. The line is 2 m away, sideways.
+  - With 5 N that’s 5 × 2 = 10 N·m.
   parts:
   - kind: number
     ask: How far is it from the turning point to the line of the pull, at a right angle, in m?
@@ -309,10 +282,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id004
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “a big force always gives a big torque.”'
+  - 100 N at 0 m from the hinge is 0 N·m. So the claim breaks.
+  - Write down force and distance for both cases, and multiply.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -322,7 +295,7 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: As long as you push at a right angle.
-    inOrder: &id005
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -343,7 +316,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id004
+  solved:
+  - 'Take another claim: “a big force always gives a big torque.”'
+  - 100 N at 0 m from the hinge is 0 N·m. So the claim breaks.
+  - Write down force and distance for both cases, and multiply.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -353,7 +329,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Where and which way counts as much as how hard.
-    inOrder: *id005
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which push breaks it?
     right:
@@ -373,7 +351,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id004
+  solved:
+  - 'Take another claim: “a big force always gives a big torque.”'
+  - 100 N at 0 m from the hinge is 0 N·m. So the claim breaks.
+  - Write down force and distance for both cases, and multiply.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -383,7 +364,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: The torque grows, not the push.
-    inOrder: *id005
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which numbers show that it’s wrong?
     right:
@@ -408,32 +391,16 @@ exercises:
   - 'arm = 30      # cm'
   - torque = push * arm
   - 'print(torque)   # 600'
-  solved: &id006
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: 10 N on a 20 cm spoon. In meters: 10 × 0.2 = 2 N·m.'
+  - If the code says 200, the 20 are still centimeters.
+  - If it says 50, it has divided. Further out would then mean less torque.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Which units does the torque need? Which line mixes in another one?
     reply: Line 3 multiplies newtons by centimeters.
-  - kind: fix
-    ask: Fix it.
-    text: torque = push * {{arm / 100}}
-    tiles:
-    - t: arm * 100
-      note: 'Now it’s even more: 60000.'
-    - t: arm / 10
-      note: That turns cm into dm, not into meters.
-    reply: 20 N × 0.3 m = 6 N·m.
-    typed:
-    - torque = push * 0.3
-    - torque = 20 * 30 / 100
-    - torque = push / 100 * arm
-    slips:
-    - t: torque = push / arm
-      note: Further out means more torque, not less.
   - kind: choice
     ask: How could you have noticed it?
     right:
@@ -457,28 +424,16 @@ exercises:
   - 'arm = 0.5     # m'
   - torque = push / arm
   - 'print(torque)   # 60.0'
-  solved: *id006
+  solved:
+  - 'A smaller one: 10 N on a 20 cm spoon. In meters: 10 × 0.2 = 2 N·m.'
+  - If the code says 200, the 20 are still centimeters.
+  - If it says 50, it has divided. Further out would then mean less torque.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: What happens to each line if arm gets bigger?
     reply: Line 3 makes the torque smaller when the arm grows.
-  - kind: fix
-    ask: Fix it.
-    text: torque = push {{*}} arm
-    tiles:
-    - t: +
-      note: Newtons and meters can’t be added.
-    - t: '-'
-      note: Newtons and meters can’t be subtracted.
-    reply: 30 × 0.5 = 15 N·m.
-    typed:
-    - torque = arm * push
-    - torque = 30 * 0.5
-    slips:
-    - t: torque = push
-      note: Then it wouldn’t matter where you push.
   - kind: choice
     ask: What would a unit check say?
     right:
@@ -503,7 +458,10 @@ exercises:
   - 'arm = 0.5      # m'
   - push = needed / arm
   - 'print(push)    # 24.0'
-  solved: *id006
+  solved:
+  - 'A smaller one: 10 N on a 20 cm spoon. In meters: 10 × 0.2 = 2 N·m.'
+  - If the code says 200, the 20 are still centimeters.
+  - If it says 50, it has divided. Further out would then mean less torque.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -531,9 +489,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Weight is 10 N for each kilogram.
-  - Torque is weight × distance from the post.
-  - Both sides need the same torque.
+  - 'A smaller one: 1 kg sits 3 m from the post. That’s 10 N × 3 m = 30 N·m.'
+  - You have 3 kg for the other side, so 30 N.
+  - 30 ÷ 30 = 1 m from the post.
   parts:
   - kind: number
     ask: How big is the torque on the left, in N·m?
@@ -565,9 +523,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Weight is 10 N for each kilogram.
-  - Torque is weight × distance from the post.
-  - Both sides need the same torque.
+  - 'A smaller one: 1 kg sits 3 m from the post. That’s 10 N × 3 m = 30 N·m.'
+  - You have 3 kg for the other side, so 30 N.
+  - 30 ÷ 30 = 1 m from the post.
   parts:
   - kind: number
     ask: How big is the torque on the left, in N·m?
@@ -600,9 +558,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Weight is 10 N for each kilogram.
-  - Torque is weight × distance from the post.
-  - Both sides need the same torque.
+  - 'A smaller one: 1 kg sits 3 m from the post. That’s 10 N × 3 m = 30 N·m.'
+  - You have 3 kg for the other side, so 30 N.
+  - 30 ÷ 30 = 1 m from the post.
   parts:
   - kind: number
     ask: How big is the torque on the left, in N·m?
@@ -703,42 +661,33 @@ exercises:
   - 'right = 0          # N·m'
   - right = right + 20 * 1
   - right = 30 * 2
-  - 'print(right)       # 60'
-  solved: *id006
+  - print(right)
+  solved:
+  - 'A smaller one: 10 N at 1 m and 10 N at 3 m, on the same side.'
+  - 'By hand: 10 + 30 = 40 N·m. If the code says 30, the second line has wiped out the first.'
+  - On two sides, take one from the other. 0 means that it stays level.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Work out the torque of each crate. Which line forgets the first one?
-    reply: Line 3 throws away what line 2 worked out.
-  - kind: fix
-    ask: Fix it.
-    text: right = {{right + 30 * 2}}
-    tiles:
-    - t: right * 30 * 2
-      note: Torques on one side are added, not multiplied.
-    - t: right - 30 * 2
-      note: Both stand on the same side, so they turn it the same way.
-    reply: 20 + 60 = 80 N·m.
-    typed:
-    - right = 20 * 1 + 30 * 2
-    - right += 30 * 2
-    - right = 30 * 2 + right
+  - kind: number
+    ask: What does it print?
+    right: 60
     slips:
-    - t: right = 50 * 2
-      note: The two don’t stand in the same place.
+    - t: 80
+      note: That’s the real torque. Does line 3 keep what was there?
+    - t: 20
+      note: Line 3 comes after line 2.
+    reply: Line 3 throws the 20 away. The real torque is 20 + 60 = 80 N·m.
   - kind: choice
-    ask: Where could one crate of 40 N stand instead?
+    ask: Where could one crate of 40 N stand instead of the two?
     right:
     - At 2 m, for the same 80 N·m
     wrong:
     - t: At 1.5 m, in the middle of the two
       note: 40 × 1.5 is only 60.
     - t: Nowhere, one can’t replace two
-      note: Only the torque counts for the turning.
+      note: It can, if the torque is the same.
     reply: 40 × 2 = 80.
-  prompt: 'Two crates stand on the right half of a plank: 20 N at 1 m, and 30 N at 2 m. The game sees only one of
-    them.'
+  prompt: 'Two crates stand on the right half of a plank: 20 N at 1 m, and 30 N at 2 m. Read the code before you
+    run it.'
   reference_answer: Everything on one side turns the plank the same way, so add the torques.
   difficulty: 2
 - key: plank-trouble-2
@@ -750,41 +699,33 @@ exercises:
   - 'left = 30 * 2    # N·m'
   - 'right = 20 * 3   # N·m'
   - net = left + right
-  - 'print(net)       # 120'
-  solved: *id006
+  - print(net)
+  solved:
+  - 'A smaller one: 10 N at 1 m and 10 N at 3 m, on the same side.'
+  - 'By hand: 10 + 30 = 40 N·m. If the code says 30, the second line has wiped out the first.'
+  - On two sides, take one from the other. 0 means that it stays level.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Both push down. Do they turn the plank the same way?
-    reply: Line 3 adds them as if both stood on one side.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{left - right}}
-    tiles:
-    - t: left / right
-      note: That gives 1. What’s left over should be 0.
-    - t: left * right
-      note: That’s a huge number, not what’s left over.
-    reply: 60 − 60 = 0, so it stays level.
-    typed:
-    - net = right - left
-    - net = -left + right
-    - net = 60 - 60
+  - kind: number
+    ask: What does it print?
+    right: 120
     slips:
-    - t: net = left
-      note: That’s one side only.
+    - t: 0
+      note: That’s the real net torque. Look at the sign in line 3.
+    - t: 60
+      note: Line 3 takes both sides.
+    reply: 60 + 60 = 120. Left and right turn it opposite ways, so the real net torque is 0.
   - kind: choice
-    ask: What does net = 0 mean for the plank?
+    ask: What does a net torque of 0 mean for a plank at rest?
     right:
     - It doesn’t start to turn
     wrong:
     - t: Nothing pushes on it
-      note: Both sides push, and the post holds both of them.
+      note: Two weights do, and they cancel.
     - t: Both sides have the same weight
-      note: 30 N and 20 N. Only the torques are equal.
-    reply: Like a net force of 0, but for turning.
-  prompt: Left and right push down on a plank with the same torque. The game lets it turn all the same.
+      note: 30 N and 20 N, at different distances.
+    reply: The two torques cancel, so it stays level.
+  prompt: On the left of a plank, 30 N push down at 2 m. On the right, 20 N push down at 3 m. Read the code before
+    you run it.
   reference_answer: Left and right turn it in opposite directions, so subtract.
   difficulty: 2
   case_of: plank-trouble
@@ -796,26 +737,33 @@ exercises:
   code:
   - 'plank = 80 * 1   # left, N·m'
   - 'crate = 40 * 2   # right, N·m'
-  - 'print(plank - crate)   # 0'
-  solved: *id006
+  - print(plank - crate)
+  solved:
+  - 'A smaller one: 10 N at 1 m and 10 N at 3 m, on the same side.'
+  - 'By hand: 10 + 30 = 40 N·m. If the code says 30, the second line has wiped out the first.'
+  - On two sides, take one from the other. 0 means that it stays level.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: What does it print?
     right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    slips:
+    - t: 80
+      note: Take the crate away from it.
+    - t: 40
+      note: These are torques, not weights.
+    reply: 80 × 1 − 40 × 2 = 0. It stays level.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “You may not count the plank itself!” What do you answer?'
     right:
-    - The Earth pulls the plank down as well
+    - Its weight pulls at its middle, 1 m out
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The plank is much heavier than the crate
-      note: That isn’t why it counts. A light plank counts as well.
-    reply: Its weight acts at its middle, and the middle isn’t above the post.
-  prompt: 'An empty plank of 80 N lies on a post. Its middle is 1 m to the left of the post. A 40 N crate stands
-    2 m to the right. A tester says: “You may not count the plank itself!”'
+    - t: You’re right, only the crate counts
+      note: Then the plank would tip to the right.
+    - t: You’re wrong, the heavier one always counts
+      note: Everything with a weight counts.
+    reply: If the post isn’t under its middle, the plank has a torque of its own.
+  prompt: An empty plank of 80 N lies on a post. Its middle is 1 m to the left of the post. A 40 N crate stands
+    2 m to the right. Read the code before you run it.
   reference_answer: 'With the post under its middle, you may leave the plank out: its distance is 0. Here it’s 1
     m.'
   difficulty: 2
@@ -824,16 +772,16 @@ exercises:
   concept: torque
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Torque is {{force}} × {{distance}} from the turning point, measured at {{a right angle}} to the force.
-  decoys:
-  - mass
-  - time
-  - an angle of 45°
-  prompt: How do you work out a torque?
-  reference_answer: Force times distance, measured at a right angle to the force.
+  dimension: application
+  prompt: A gate is 2 m wide. You push with 30 N at its end, first at a right angle, then straight toward the hinges.
+  reference_answer: 30 × 2 = 60, and 60 × 1 = 60. Toward the hinges, the distance to the line of the push is 0.
   difficulty: 1
+  format: blanks
+  text: The first push gives {{60 N·m}}, the second one {{0 N·m}}. At half the distance, and at a right angle, you
+    need {{60 N}} to match the first push.
+  decoys:
+  - 15 N
+  - −60 N·m
 - key: turn-recall-b
   concept: torque
   kind: end_check
@@ -899,17 +847,17 @@ exercises:
   concept: balanced-torques
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It stays level if the {{torques}} on both sides are {{equal}}. Each one is the weight times its distance
-    from the {{post}}.
-  decoys:
-  - weights
-  - distances
-  - ground
-  prompt: When does a plank on a post stay level?
-  reference_answer: When the torques on both sides are equal.
+  dimension: application
+  prompt: A 40 kg child sits 1.5 m to the left of a seesaw’s post. A 30 kg child climbs on at the right.
+  reference_answer: 400 × 1.5 = 600, and 300 × 2 = 600.
   difficulty: 1
+  format: blanks
+  text: If that child sits at 1.5 m as well, the {{left}} side goes down. It gets level at {{2 m}}, because then
+    both sides have {{600 N·m}}.
+  decoys:
+  - right
+  - 1 m
+  - the same weight
 - key: level-recall-b
   concept: balanced-torques
   kind: end_check

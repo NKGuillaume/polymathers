@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Kinetic energy: half of mass × speed × speed.'
-  - Work it out for each one, then add.
-  - Fully bouncy means that nothing is missing.
+  - 'A smaller one: 2 kg at 2 m/s hits 2 kg at rest. Then they have 0 and 2 m/s.'
+  - 'Before: 2 × 2 × 2 ÷ 2 = 4 J. After: 0 + 4 = 4 J.'
+  - Nothing is missing, so it was fully bouncy.
   parts:
   - kind: number
     ask: How much kinetic energy is there before the hit, in J?
@@ -62,9 +62,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Kinetic energy: half of mass × speed × speed.'
-  - Work it out for each one, then add.
-  - Fully bouncy means that nothing is missing.
+  - 'A smaller one: 2 kg at 2 m/s hits 2 kg at rest. Then they have 0 and 2 m/s.'
+  - 'Before: 2 × 2 × 2 ÷ 2 = 4 J. After: 0 + 4 = 4 J.'
+  - Nothing is missing, so it was fully bouncy.
   parts:
   - kind: number
     ask: How much kinetic energy is there before the hit, in J?
@@ -110,9 +110,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Kinetic energy: half of mass × speed × speed.'
-  - Work it out for each one, then add.
-  - Fully bouncy means that nothing is missing.
+  - 'A smaller one: 2 kg at 2 m/s hits 2 kg at rest. Then they have 0 and 2 m/s.'
+  - 'Before: 2 × 2 × 2 ÷ 2 = 4 J. After: 0 + 4 = 4 J.'
+  - Nothing is missing, so it was fully bouncy.
   parts:
   - kind: number
     ask: How much kinetic energy is there before the hit, in J?
@@ -157,9 +157,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How fast did they come together?
-  - 'Fully bouncy: they part just as fast.'
-  - Start from the first one’s velocity and add the gap.
+  - 'A smaller one: they come together at 5 m/s, and the first one goes on at 1 m/s.'
+  - Fully bouncy, so the gap grows by 5 m in each second.
+  - 'The second one has to be 5 faster: 1 + 5 = 6 m/s.'
   parts:
   - kind: number
     ask: How fast does the gap between them grow afterward, in m/s?
@@ -190,9 +190,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How fast did they come together?
-  - 'Fully bouncy: they part just as fast.'
-  - Start from the first one’s velocity and add the gap.
+  - 'A smaller one: they come together at 5 m/s, and the first one goes on at 1 m/s.'
+  - Fully bouncy, so the gap grows by 5 m in each second.
+  - 'The second one has to be 5 faster: 1 + 5 = 6 m/s.'
   parts:
   - kind: number
     ask: How fast does the gap between them grow afterward, in m/s?
@@ -224,9 +224,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How fast did they come together?
-  - 'Fully bouncy: they part just as fast.'
-  - Start from the first one’s velocity and add the gap.
+  - 'A smaller one: they come together at 5 m/s, and the first one goes on at 1 m/s.'
+  - Fully bouncy, so the gap grows by 5 m in each second.
+  - 'The second one has to be 5 faster: 1 + 5 = 6 m/s.'
   parts:
   - kind: number
     ask: How fast does the gap between them grow afterward, in m/s?
@@ -327,41 +327,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Not always
-    wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: Momentum is kept in every crash. Kinetic energy isn’t.
-    inOrder: &id002
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: Which crash breaks it?
-    right:
-    - 1 kg at 4 m/s into 1 kg, then both at 2 m/s
-    wrong:
-    - t: 1 kg at 4 m/s into 1 kg, then 0 and 4 m/s
-      note: There both are kept, so it fits the claim.
-    - t: 1 kg at 4 m/s into 1 kg, then 0 and 3 m/s
-      note: There the momentum isn’t kept, so it can’t happen.
-    reply: 4 before, 4 after. But 8 J have become 4 J.
-  prompt: '**Claim:** if the momentum is kept in a crash, the kinetic energy is kept as well.'
-  reference_answer: Two different sums, two different rules.
-  difficulty: 2
-- key: bouncing-and-always-2
-  concept: bouncy-collisions
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if the energy is kept, both go on as before.”'
+  - '1 kg at 3 m/s into 1 kg at rest, then 0 and 3 m/s: the energy is the same, but not each puck’s own.'
+  - 'Work out both sums, before and after: momentum, and then energy.'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -371,7 +340,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: Whatever the masses are.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -385,13 +356,50 @@ exercises:
   prompt: '**Claim:** in a fully bouncy crash, they part as fast as they came together.'
   reference_answer: The gap shrinks at 4 m/s before, and grows at 4 m/s after.
   difficulty: 2
+- key: bouncing-and-always-2
   case_of: bouncing-and-always
+  concept: bouncy-collisions
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “if the energy is kept, both go on as before.”'
+  - '1 kg at 3 m/s into 1 kg at rest, then 0 and 3 m/s: the energy is the same, but not each puck’s own.'
+  - 'Work out both sums, before and after: momentum, and then energy.'
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Not always
+    wrong:
+    - t: Yes, always
+      note: Look for one case that breaks it.
+    reply: Momentum is kept in every crash. Kinetic energy isn’t.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: Which crash breaks it?
+    right:
+    - 1 kg at 4 m/s into 1 kg, then 2 and 2 m/s
+    wrong:
+    - t: 1 kg at 4 m/s into 1 kg, then 0 and 4 m/s
+      note: There both are kept, so it fits the claim.
+    - t: 1 kg at 4 m/s into 1 kg, then 0 and 3 m/s
+      note: There the momentum isn’t kept, so it can’t happen.
+    reply: 4 before, 4 after. But 8 J have become 4 J.
+  prompt: '**Claim:** if the momentum is kept in a crash, the kinetic energy is kept as well.'
+  reference_answer: Two different sums, two different rules.
+  difficulty: 2
 - key: bouncing-and-always-3
   concept: bouncy-collisions
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if the energy is kept, both go on as before.”'
+  - '1 kg at 3 m/s into 1 kg at rest, then 0 and 3 m/s: the energy is the same, but not each puck’s own.'
+  - 'Work out both sums, before and after: momentum, and then energy.'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -401,7 +409,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Only the sum is kept.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which crash breaks it?
     right:
@@ -425,27 +435,16 @@ exercises:
   - 'a, b = 5, -3   # m/s'
   - a, b = -a, -b
   - 'print(a, b)    # -5 3'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: equal balls at 2 and −1 m/s. Momentum per kilogram: 2 − 1 = 1.'
+  - An ending of −2 and 1 has the same energy, but its sum is −1. So it can’t be.
+  - An ending of −1 and 2 fits both sums. Check any code with both.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 2
     miss: Add up the two velocities before and after. They have equal masses.
     reply: Line 2 turns both around. The total goes from 2 to −2.
-  - kind: fix
-    ask: Fix it.
-    text: a, b = {{b, a}}
-    tiles:
-    - t: a, b
-      note: Then nothing happens, and they roll through each other.
-    - t: -b, -a
-      note: 'That gives 3 and −5: they’d roll through each other, too.'
-    reply: −3 + 5 = 2, as before, and they part at 8 m/s.
-    typed: []
-    slips: []
   - kind: choice
     ask: Why wasn’t it enough to check the energy?
     right:
@@ -470,33 +469,20 @@ exercises:
   - speed_squared = v * abs(v)
   - energy = m * speed_squared / 2
   - 'print(energy)  # -9.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: equal balls at 2 and −1 m/s. Momentum per kilogram: 2 − 1 = 1.'
+  - An ending of −2 and 1 has the same energy, but its sum is −1. So it can’t be.
+  - An ending of −1 and 2 fits both sums. Check any code with both.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 2
     miss: Can a moving ball have less energy than a resting one? Where does the minus come in?
     reply: Line 2 carries the minus along.
-  - kind: fix
-    ask: Fix it.
-    text: speed_squared = {{v * v}}
-    tiles:
-    - t: 2 * v
-      note: Twice the speed isn’t speed × speed.
-    - t: -v
-      note: That’s only the speed, and only if it moves to the left.
-    reply: (−3) × (−3) = 9, and half of 2 × 9 is 9 J.
-    typed:
-    - speed_squared = v**2
-    - speed_squared = abs(v) * abs(v)
-    - speed_squared = 9
-    slips:
-    - t: speed_squared = -v * v
-      note: That’s −9 once more.
   - kind: choice
     ask: What about the momentum of this ball?
     right:
-    - It’s −6 kg·m/s, and there the minus belongs
+    - It’s −6 kg·m/s, as it goes left
     wrong:
     - t: It’s 6 kg·m/s, never below 0
       note: Momentum has a direction. To the left is minus.
@@ -517,7 +503,10 @@ exercises:
   - 'light = 1 * -2       # afterward'
   - 'heavy = 3 * 2        # afterward'
   - 'print(light + heavy)   # 4'
-  solved: *id003
+  solved:
+  - 'A smaller one: equal balls at 2 and −1 m/s. Momentum per kilogram: 2 − 1 = 1.'
+  - An ending of −2 and 1 has the same energy, but its sum is −1. So it can’t be.
+  - An ending of −1 and 2 fits both sums. Check any code with both.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -527,7 +516,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - The light cart has −2, so the sum is still 4
+    - The sum is still 4, with the −2
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.
@@ -548,39 +537,33 @@ exercises:
   - 'gap = 4 - 0   # m/s, before'
   - 'v_a = -2      # afterward'
   - v_b = gap
-  - 'print(v_b)    # 4'
-  solved: *id003
+  - print(v_b)
+  solved:
+  - 'A smaller one: together at 3 m/s, and then the first one has −1 m/s.'
+  - 'The second one is 3 faster than that: −1 + 3 = 2 m/s.'
+  - 'For the energy, the speed has to stand there twice: 2 × 2, not 2.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: How fast would they part with these numbers? It should be 4 m/s.
-    reply: Line 3 forgets that the first cart moves as well.
-  - kind: fix
-    ask: Fix it.
-    text: v_b = {{v_a + gap}}
-    tiles:
-    - t: gap - v_a
-      note: That gives 6. Then they’d part at 8 m/s.
-    - t: -v_a - gap
-      note: Then both roll to the left at 2 m/s, and nothing parts them.
-    reply: From −2 to 2 m/s, the gap grows by 4 m each second.
-    typed:
-    - v_b = gap + v_a
-    - v_b = -2 + 4
-    slips: []
+  - kind: number
+    ask: What does it print?
+    right: 4
+    slips:
+    - t: 2
+      note: That’s the real velocity. Is v_a used in line 3?
+    - t: 6
+      note: Line 3 just takes the gap.
+    reply: It prints the gap, 4. But the first cart moves at −2, so the second one has −2 + 4 = 2 m/s.
   - kind: choice
     ask: How heavy is the second cart, if the first one has 1 kg?
     right:
     - 3 kg, because 4 = −2 + 3 × 2
     wrong:
     - t: 1 kg, just like the first one
-      note: Equal carts would swap, and the first one would stop.
-    - t: 2 kg, because it has 2 m/s
-      note: 1 × 4 = 1 × (−2) + mass × 2. What is the mass?
+      note: Then the first one would have stopped.
+    - t: 2 kg, because 4 is twice as much as 2
+      note: Count the −2 of the first cart, too.
     reply: The gap gives the speed, and the momentum gives the mass.
-  prompt: A cart rolls at 4 m/s into a heavier one at rest, fully bouncy. It comes back at −2 m/s. The game makes
-    the heavy one too fast.
+  prompt: A cart rolls at 4 m/s into a heavier one at rest, fully bouncy. It comes back at −2 m/s. Read the code
+    before you run it.
   reference_answer: “Part as fast as they met” is about the gap, not about one cart.
   difficulty: 2
 - key: gap-trouble-2
@@ -592,40 +575,33 @@ exercises:
   - 'light = 2 * 1 * 1 / 2   # at -1'
   - 'heavy = 4 * 2 / 2       # at 2'
   - after = light + heavy
-  - 'print(after)            # 5.0'
-  solved: *id003
+  - print(after)
+  solved:
+  - 'A smaller one: together at 3 m/s, and then the first one has −1 m/s.'
+  - 'The second one is 3 faster than that: −1 + 3 = 2 m/s.'
+  - 'For the energy, the speed has to stand there twice: 2 × 2, not 2.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Write down the sum for each ball. Which one takes the speed only once?
-    reply: Line 2 uses the speed once, not twice.
-  - kind: fix
-    ask: Fix it.
-    text: heavy = {{4 * 2 * 2 / 2}}
-    tiles:
-    - t: 4 * 2 * 2
-      note: Don’t forget the half. This gives 16 J for one ball.
-    - t: 2 * 2 / 2
-      note: Where did the 4 kg go?
-    reply: 4 × 2 × 2 ÷ 2 = 8 J, and 1 J from the light one.
-    typed:
-    - heavy = 4 * 2**2 / 2
+  - kind: number
+    ask: What does it print?
+    right: 5
     slips:
-    - t: heavy = 4 * 4 / 4
-      note: 'Half of mass × speed × speed: which numbers are those?'
+    - t: 9
+      note: That’s the real energy. How often does the 2 m/s count in line 2?
+    - t: 4
+      note: That’s the heavy one alone.
+    reply: 1 + 4 = 5. The real energy is 1 + 4 × 2 × 2 ÷ 2 = 9 J.
   - kind: choice
     ask: Was this crash fully bouncy?
     right:
     - Yes, 9 J before and 9 J after
     wrong:
-    - t: No, because the light ball got slower
-      note: It gave energy to the heavy one. The sum counts.
-    - t: No, because the heavy ball is slower than 3 m/s
-      note: It has more mass, so it needs less speed.
-    reply: And they part at 3 m/s, as they met.
-  prompt: A 2 kg ball at 3 m/s hits a 4 kg ball. They should have as much energy after as before, 9 J. The game
-    finds 5 J.
+    - t: No, the light ball got slower
+      note: It gave energy to the heavy one.
+    - t: No, the heavy ball is slower than 3 m/s
+      note: It’s the sum that counts, not each speed.
+    reply: 2 × 3 × 3 ÷ 2 = 9 J before, and 1 + 8 = 9 J after.
+  prompt: A 2 kg ball at 3 m/s hits a 4 kg ball. Afterward they have −1 and 2 m/s. Read the code before you run
+    it.
   reference_answer: Half of mass × speed × speed, for each ball, then add.
   difficulty: 2
   case_of: gap-trouble
@@ -637,26 +613,31 @@ exercises:
   code:
   - 'before = 1 * 5 * 5 / 2   # J'
   - after = 0 + 1 * 5 * 5 / 2
-  - 'print(after == before)   # True'
-  solved: *id003
+  - print(after == before)
+  solved:
+  - 'A smaller one: together at 3 m/s, and then the first one has −1 m/s.'
+  - 'The second one is 3 faster than that: −1 + 3 = 2 m/s.'
+  - 'For the energy, the speed has to stand there twice: 2 × 2, not 2.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: What does it print?
     right:
-    - The second ball has all the energy now
+    - 'True'
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: A ball that stops has lost its energy to heat
-      note: Then something would be missing, and nothing is.
-    reply: “Bouncy” is about the sum, not about the way back.
-  prompt: 'A ball hits an equal one at rest and stops dead. A tester says: “Fully bouncy? This one didn’t bounce
-    at all!”'
+    - t: 'False'
+      note: 'Work out both lines: 12.5 and 12.5.'
+    reply: 12.5 J before, and 0 + 12.5 J after.
+  - kind: choice
+    ask: 'A tester says: “Fully bouncy? This one didn’t bounce at all!” What do you answer?'
+    right:
+    - The second ball has it all now
+    wrong:
+    - t: You’re right, its energy is heat now
+      note: Line 2 finds it in the second ball.
+    - t: You’re right, it has to come back
+      note: Only a lighter ball comes back.
+    reply: Bouncy doesn’t mean “it comes back”. It means that no kinetic energy is missing.
+  prompt: A ball at 5 m/s hits an equal one at rest and stops dead. Read the code before you run it.
   reference_answer: Equal masses swap velocities. Nothing is lost, so it was fully bouncy.
   difficulty: 2
   case_of: gap-trouble
@@ -664,30 +645,31 @@ exercises:
   concept: bouncy-collisions
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: In every crash the total {{momentum}} is kept. In a fully bouncy one, the total {{kinetic energy}} is kept
-    {{as well}}.
-  decoys:
-  - speed
-  - velocity
-  - only once
-  prompt: What is special about a fully bouncy crash?
-  reference_answer: The total kinetic energy is kept, on top of the total momentum.
+  dimension: application
+  prompt: 'A puck at 5 m/s hits an equal one at rest. Log A says: then 0 and 5 m/s. Log B says: then 2.5 and 2.5
+    m/s.'
+  reference_answer: 5 × 5 = 25, but 2.5 × 2.5 twice is only 12.5.
   difficulty: 1
+  format: blanks
+  text: Both logs keep the total {{momentum}}. Only log {{A}} keeps the total {{kinetic energy}} as well, so only
+    that crash was fully bouncy.
+  decoys:
+  - B
+  - velocity of each puck
 - key: bounce-recall-b
   concept: bouncy-collisions
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Afterward they move {{apart}} as {{fast}} as they came {{together}} before.
-  decoys:
-  - slowly
-  - downward
-  prompt: Two balls meet in a fully bouncy crash. What can you say about the gap between them?
-  reference_answer: It grows as fast afterward as it shrank before.
+  dimension: application
+  prompt: A ball at 7 m/s catches up with one at 3 m/s and hits it, fully bouncy.
+  reference_answer: 7 − 3 = 4. Fully bouncy means they part as fast as they came together.
   difficulty: 1
+  format: blanks
+  text: Before the hit, the gap shrinks by {{4 m}} in each second. Afterward it {{grows}} by {{just as much}}.
+  decoys:
+  - 10 m
+  - half as much
+  - stays
 - key: bounce-recall-c
   concept: bouncy-collisions
   kind: end_check

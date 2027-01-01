@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many liters of water had to make room?
-  - Each of them weighs 10 N. That’s the push up.
-  - Water and rope together hold the weight.
+  - 'A smaller one: a 3 kg stone of 1 liter.'
+  - It pushes 1 liter of water aside. That water weighs 10 N, so 10 N up.
+  - The stone weighs 30 N. The rope holds the other 20 N.
   parts:
   - kind: number
     ask: How hard does the water push it up, in N?
@@ -54,9 +54,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many liters of water had to make room?
-  - Each of them weighs 10 N. That’s the push up.
-  - Water and rope together hold the weight.
+  - 'A smaller one: a 3 kg stone of 1 liter.'
+  - It pushes 1 liter of water aside. That water weighs 10 N, so 10 N up.
+  - The stone weighs 30 N. The rope holds the other 20 N.
   parts:
   - kind: number
     ask: How hard does the water push it up, in N?
@@ -93,9 +93,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many liters of water had to make room?
-  - Each of them weighs 10 N. That’s the push up.
-  - Water and rope together hold the weight.
+  - 'A smaller one: a 3 kg stone of 1 liter.'
+  - It pushes 1 liter of water aside. That water weighs 10 N, so 10 N up.
+  - The stone weighs 30 N. The rope holds the other 20 N.
   parts:
   - kind: number
     ask: How hard does the water push it up, in N?
@@ -130,41 +130,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Not always
-    wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: Once it’s all under, the push stays the same.
-    inOrder: &id002
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: Which numbers show that it’s wrong?
-    right:
-    - 'A 3 liter stone: 30 N at 2 m, and 30 N at 20 m'
-    wrong:
-    - t: 'A 3 liter stone: 30 N. A 6 liter stone: 60 N'
-      note: Those are two sizes. The claim is about the depth.
-    - t: The pressure is higher at 20 m than at 2 m
-      note: True, but it’s higher on top of the stone as well.
-    reply: It pushes 3 liters aside, at any depth.
-  prompt: '**Claim:** the deeper a stone sinks, the harder the water pushes it up.'
-  reference_answer: Both the top and the bottom get more pressure. The difference between them stays.
-  difficulty: 2
-- key: pushed-up-and-always-2
-  concept: buoyancy
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a heavier stone is pushed up harder.”'
+  - '1 liter of stone and 1 liter of gold push the same 1 liter of water aside: 10 N for both.'
+  - So ask only how much water has to make room.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -174,7 +143,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: For a leaf and for a ship.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -188,13 +159,50 @@ exercises:
   prompt: '**Claim:** a thing that floats and stands still pushes aside water as heavy as itself.'
   reference_answer: The push up is the weight of the water pushed aside, and here it equals the thing’s own weight.
   difficulty: 2
+- key: pushed-up-and-always-2
   case_of: pushed-up-and-always
+  concept: buoyancy
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “a heavier stone is pushed up harder.”'
+  - '1 liter of stone and 1 liter of gold push the same 1 liter of water aside: 10 N for both.'
+  - So ask only how much water has to make room.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Not always
+    wrong:
+    - t: Yes, always
+      note: Look for one case that breaks it.
+    reply: Once it’s all under, the push stays the same.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: Which numbers show that it’s wrong?
+    right:
+    - '3 liters: 30 N at 2 m, 30 N at 20 m'
+    wrong:
+    - t: 'A 3 liter stone: 30 N. A 6 liter stone: 60 N'
+      note: Those are two sizes. The claim is about the depth.
+    - t: The pressure is higher at 20 m
+      note: True, but it’s higher on top of the stone as well.
+    reply: It pushes 3 liters aside, at any depth.
+  prompt: '**Claim:** the deeper a stone sinks, the harder the water pushes it up.'
+  reference_answer: Both the top and the bottom get more pressure. The difference between them stays.
+  difficulty: 2
 - key: pushed-up-and-always-3
   concept: buoyancy
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a heavier stone is pushed up harder.”'
+  - '1 liter of stone and 1 liter of gold push the same 1 liter of water aside: 10 N for both.'
+  - So ask only how much water has to make room.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -204,15 +212,17 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Two forces share the work.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What shows that it’s wrong?
     right:
-    - The water pushes up, and the pull stays the same
+    - It’s the water that pushes it up
     wrong:
     - t: The stone gets smaller when it’s completely wet
       note: It keeps its size, and its mass.
-    - t: Stones have no weight under water
+    - t: Stones have no weight in water
       note: They still sink, so something pulls them down.
     reply: You hold less, because the water holds a part.
   prompt: '**Claim:** a stone feels lighter under water, because the Earth pulls it less there.'
@@ -229,31 +239,16 @@ exercises:
   - 'push = mass * 10   # N, water'
   - rope = mass * 10 - push
   - 'print(rope)        # 0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: a 5 kg stone of 2 liters. By hand: 20 N up, and the rope pulls 50 − 20 = 30 N.'
+  - If the code says 50 N up, it has taken the stone’s mass instead of the water’s.
+  - And only the part under water counts.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 2
     miss: What decides how hard the water pushes? Which line uses something else?
     reply: Line 2 takes the weight of the stone.
-  - kind: fix
-    ask: Fix it.
-    text: 'push = {{liters}} * 10   # N, water'
-    tiles:
-    - t: (mass + liters)
-      note: Kilograms of stone and liters of water are two things.
-    - t: (mass - liters)
-      note: That gives the rope’s part, not the water’s.
-    reply: 4 liters of water weigh 40 N, so the rope holds 50 N.
-    typed:
-    - push = 40
-    - push = 4 * 10
-    slips:
-    - t: push = liters
-      note: That’s the mass of the water. Each kilogram weighs 10 N.
   - kind: choice
     ask: When would the rope really pull with 0 N?
     right:
@@ -277,28 +272,16 @@ exercises:
   - 'under = 0.5     # half of it'
   - 'push = liters * 10   # N'
   - 'print(push)     # 200'
-  solved: *id003
+  solved:
+  - 'A smaller one: a 5 kg stone of 2 liters. By hand: 20 N up, and the rope pulls 50 − 20 = 30 N.'
+  - If the code says 50 N up, it has taken the stone’s mass instead of the water’s.
+  - And only the part under water counts.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: How much water makes room for this beam?
     reply: Line 3 counts the dry half as well.
-  - kind: fix
-    ask: Fix it.
-    text: 'push = liters * {{under}} * 10   # N'
-    tiles:
-    - t: '2'
-      note: Now it pushes aside more water than it has room for.
-    - t: (1 - under) * 2
-      note: That’s all of it again.
-    reply: 10 liters of water weigh 100 N.
-    typed:
-    - push = 20 * 0.5 * 10
-    - push = under * liters * 10
-    slips:
-    - t: push = liters * 5 * 10
-      note: Half is 0.5.
   - kind: choice
     ask: How heavy is the beam?
     right:
@@ -322,7 +305,10 @@ exercises:
   - 'steel = 2 * 10   # N, push up'
   - 'wood = 2 * 10    # N, push up'
   - 'print(steel == wood)   # True'
-  solved: *id003
+  solved:
+  - 'A smaller one: a 5 kg stone of 2 liters. By hand: 20 N up, and the rope pulls 50 − 20 = 30 N.'
+  - If the code says 50 N up, it has taken the stone’s mass instead of the water’s.
+  - And only the part under water counts.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -351,9 +337,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It stands still, so push and weight are equal.
-  - It pushes aside water as heavy as itself.
-  - What still sticks out can carry something more.
+  - 'A smaller one: a 1 kg toy boat of 4 liters.'
+  - 'It floats, so it pushes 1 kg of water aside: 1 liter is under water.'
+  - 3 liters still stick out, so 3 kg more fit on top.
   parts:
   - kind: number
     ask: How many liters of it are under water?
@@ -386,9 +372,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It stands still, so push and weight are equal.
-  - It pushes aside water as heavy as itself.
-  - What still sticks out can carry something more.
+  - 'A smaller one: a 1 kg toy boat of 4 liters.'
+  - 'It floats, so it pushes 1 kg of water aside: 1 liter is under water.'
+  - 3 liters still stick out, so 3 kg more fit on top.
   parts:
   - kind: number
     ask: How many liters of it are under water?
@@ -422,9 +408,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It stands still, so push and weight are equal.
-  - It pushes aside water as heavy as itself.
-  - What still sticks out can carry something more.
+  - 'A smaller one: a 1 kg toy boat of 4 liters.'
+  - 'It floats, so it pushes 1 kg of water aside: 1 liter is under water.'
+  - 3 liters still stick out, so 3 kg more fit on top.
   parts:
   - kind: number
     ask: How many liters of it are under water?
@@ -523,41 +509,31 @@ exercises:
   - mass, liters = 300, 500
   - 'water = liters * 1   # kg'
   - floats = mass < 100
-  - 'print(floats)        # False'
-  solved: *id003
+  - print(floats)
+  solved:
+  - 'A smaller one: a 1 kg ball of 2 liters. 2 liters of water have 2 kg.'
+  - 1 is less than 2, so it floats. The same mass in half a liter would sink.
+  - So a right rule needs both the mass and the size.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Does “heavier than 100 kg” decide whether something floats?
-    reply: Line 3 asks only how heavy it is.
-  - kind: fix
-    ask: Fix it.
-    text: floats = mass < {{water}}
-    tiles:
-    - t: '10'
-      note: A lower limit sinks even more things.
-    - t: mass
-      note: Nothing is ever less than itself.
-    reply: '300 kg against 500 kg of water: it floats.'
-    typed:
-    - floats = mass < liters
-    - floats = mass / liters < 1
-    - floats = water > mass
-    slips:
-    - t: floats = mass > water
-      note: Then stones would float.
   - kind: choice
-    ask: Which one sinks, although it’s lighter than the trunk?
+    ask: What does it print?
+    right:
+    - 'False'
+    wrong:
+    - t: 'True'
+      note: That’s what a real trunk does. But line 3 never asks for the liters.
+    reply: 300 isn’t less than 100. But 500 liters of water have 500 kg, so a real trunk floats.
+  - kind: choice
+    ask: Which one really sinks, although it’s lighter than the trunk?
     right:
     - A 2 kg stone of 1 liter
     wrong:
     - t: A 200 kg raft of 900 liters
-      note: 900 liters of water are far heavier, so it floats.
-    - t: A 1 kg toy duck of 3 liters
-      note: 3 liters of water have 3 kg, so it floats.
-    reply: 2 kg against 1 kg of water.
-  prompt: A 300 kg tree trunk of 500 liters goes down in the game like a stone.
+      note: 900 liters of water have 900 kg. It floats.
+    - t: A 1 kg duck of 3 liters
+      note: 3 liters of water have 3 kg. It floats.
+    reply: Compare the thing with its own size in water, never with a fixed number.
+  prompt: A tree trunk has 300 kg and 500 liters. Read the code before you run it.
   reference_answer: Not the mass decides, but the mass compared with the same amount of water.
   difficulty: 2
 - key: float-trouble-2
@@ -569,37 +545,31 @@ exercises:
   - 'mass, liters = 6, 2   # a stone'
   - density = liters / mass
   - 'sinks = density > 1   # water'
-  - 'print(sinks)          # False'
-  solved: *id003
+  - print(sinks)
+  solved:
+  - 'A smaller one: a 1 kg ball of 2 liters. 2 liters of water have 2 kg.'
+  - 1 is less than 2, so it floats. The same mass in half a liter would sink.
+  - So a right rule needs both the mass and the size.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Density is kilograms for each liter. Which line gives liters for each kilogram?
-    reply: Line 2 is upside down.
-  - kind: fix
-    ask: Fix it.
-    text: density = {{mass / liters}}
-    tiles:
-    - t: liters - mass
-      note: Liters and kilograms can’t be subtracted.
-    - t: 1 / mass
-      note: How much room it takes up has to count as well.
-    reply: 6 kg ÷ 2 liters = 3 kg for each liter.
-    typed:
-    - density = 6 / 2
-    slips: []
   - kind: choice
-    ask: What does a density of 3 tell you?
+    ask: What does it print?
     right:
-    - It has 3 times the mass of the same amount of water
+    - 'False'
     wrong:
-    - t: It sinks 3 times as fast as other things
-      note: Density doesn’t give a speed like that.
-    - t: It takes up 3 times as much room as the same mass of water
-      note: 'It’s the other way around: a lot of mass in little room.'
-    reply: Each liter of it has 3 kg, and water has 1.
-  prompt: The game should sink things that are denser than water. It lets a stone float and sinks a cork.
+    - t: 'True'
+      note: That’s what a real stone does. Which one is divided by which in line 2?
+    reply: 2 ÷ 6 is about 0.33, and that isn’t more than 1. The real density is 6 ÷ 2 = 3, so the stone sinks.
+  - kind: choice
+    ask: What does a real density of 3 tell you here?
+    right:
+    - 1 liter of it has 3 kg
+    wrong:
+    - t: 3 liters of it have 1 kg
+      note: That’s the fraction upside down.
+    - t: It sinks 3 times as fast
+      note: The density doesn’t tell you the speed.
+    reply: Density is mass for each liter. Water has 1.
+  prompt: A stone has 6 kg and 2 liters. Read the code before you run it.
   reference_answer: Density = mass ÷ room. Above 1 kg per liter it sinks in water.
   difficulty: 2
   case_of: float-trouble
@@ -612,26 +582,33 @@ exercises:
   - 'ship = 50000      # kg, steel'
   - 'hull = 200000     # liters, with air'
   - density = ship / hull
-  - 'print(density)    # 0.25'
-  solved: *id003
+  - print(density)
+  solved:
+  - 'A smaller one: a 1 kg ball of 2 liters. 2 liters of water have 2 kg.'
+  - 1 is less than 2, so it floats. The same mass in half a liter would sink.
+  - So a right rule needs both the mass and the size.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 0.25
+    slips:
+    - t: 4
+      note: Kilograms divided by liters.
+    - t: 8
+      note: That’s steel alone. Here the air in the hull counts, too.
+    reply: 50,000 ÷ 200,000 = 0.25 kg in each liter.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “Steel is 8 times as dense as water. It must sink!” What do you answer?'
     right:
-    - Most of the room inside the hull is air
+    - Most of the hull is air
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: Salt water is dense enough to carry steel
-      note: A steel nail sinks in salt water as well.
-    reply: Count everything inside the hull, not only the steel.
-  prompt: 'A ship of 50,000 kg steel floats in the game. A tester says: “Steel is 8 times as dense as water. It
-    must sink!”'
+    - t: You’re right, it should sink
+      note: Then no steel ship could float.
+    - t: You’re wrong, salt water can carry steel
+      note: A solid block of steel sinks in the sea as well.
+    reply: What counts is the whole ship, steel and air together. With a hole in it, the water takes the place of
+      the air.
+  prompt: A ship is built from 50,000 kg of steel. Read the code before you run it.
   reference_answer: '50,000 kg in 200,000 liters: each liter of ship has 0.25 kg. It floats with a quarter of the
     hull under water.'
   difficulty: 2
@@ -640,16 +617,16 @@ exercises:
   concept: buoyancy
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Water pushes a thing up as hard as the {{weight}} of the {{water}} that it pushes {{aside}}.
-  decoys:
-  - thing
-  - depth
-  - down
-  prompt: How hard does water push a thing up?
-  reference_answer: As hard as the water weighs that had to make room for it.
+  dimension: application
+  prompt: A 4 kg stone of 1 liter lies on the floor of a pool. Take g = 10 m/s².
+  reference_answer: 1 liter of water weighs 10 N. The stone weighs 40 N, and 40 − 10 = 30.
   difficulty: 1
+  format: blanks
+  text: It pushes {{1 liter}} of water aside, so the water pushes it up with {{10 N}}. The floor has to carry the
+    other {{30 N}}.
+  decoys:
+  - 4 liters
+  - 40 N
 - key: push-recall-b
   concept: buoyancy
   kind: end_check
@@ -717,16 +694,16 @@ exercises:
   concept: floating-or-sinking
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
+  prompt: A log (500 kg, 800 liters) and a stone (2 kg, 1 liter) fall into a lake.
+  reference_answer: 500 ÷ 800 is less than 1. 2 ÷ 1 is more than 1.
+  difficulty: 1
   format: blanks
-  text: It floats if its {{density}} is {{less}} than that of the {{liquid}}. Its mass alone doesn’t tell you.
+  text: The log {{floats}}, because it has {{less}} than 1 kg in each liter. The stone {{sinks}}, although it’s
+    far lighter.
   decoys:
   - more
-  - weight
-  - ground
-  prompt: How do you find out whether a thing floats?
-  reference_answer: Compare its density with that of the liquid.
-  difficulty: 1
+  - stays in the middle
 - key: float-recall-b
   concept: floating-or-sinking
   kind: end_check

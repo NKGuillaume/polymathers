@@ -24,9 +24,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Everything that moves has to be stopped.
-  - Mass × velocity.
-  - Push × time takes momentum away.
+  - 'A smaller one: a 50 kg canoe with a 50 kg paddler, at 1 m/s.'
+  - Both move, so 100 × 1 = 100 kg·m/s.
+  - 'A rope with 20 N takes 20 in each second: 5 s.'
   parts:
   - kind: number
     ask: How much momentum does the rope have to take away, in kg·m/s?
@@ -54,9 +54,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Everything that moves has to be stopped.
-  - Mass × velocity.
-  - Push × time takes momentum away.
+  - 'A smaller one: a 50 kg canoe with a 50 kg paddler, at 1 m/s.'
+  - Both move, so 100 × 1 = 100 kg·m/s.
+  - 'A rope with 20 N takes 20 in each second: 5 s.'
   parts:
   - kind: number
     ask: How much momentum does the rope have to take away, in kg·m/s?
@@ -87,9 +87,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Everything that moves has to be stopped.
-  - Mass × velocity.
-  - Push × time takes momentum away.
+  - 'A smaller one: a 50 kg canoe with a 50 kg paddler, at 1 m/s.'
+  - Both move, so 100 × 1 = 100 kg·m/s.
+  - 'A rope with 20 N takes 20 in each second: 5 s.'
   parts:
   - kind: number
     ask: How much momentum does the rope have to take away, in kg·m/s?
@@ -120,9 +120,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Before the leap, nothing moved.
-  - What one gets to the left, the other gets to the right.
-  - Then speed × time.
+  - 'A smaller one: a 10 kg dog leaps at 2 m/s off a raft of 40 kg.'
+  - 'The dog gets 20 kg·m/s, so the raft gets 20 the other way: 20 ÷ 40 = 0.5 m/s.'
+  - In 4 s the raft drifts 2 m.
   parts:
   - kind: number
     ask: How fast does the boat drift off, in m/s?
@@ -155,9 +155,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Before the leap, nothing moved.
-  - What one gets to the left, the other gets to the right.
-  - Then speed × time.
+  - 'A smaller one: a 10 kg dog leaps at 2 m/s off a raft of 40 kg.'
+  - 'The dog gets 20 kg·m/s, so the raft gets 20 the other way: 20 ÷ 40 = 0.5 m/s.'
+  - In 4 s the raft drifts 2 m.
   parts:
   - kind: number
     ask: How fast does the boat drift off, in m/s?
@@ -191,9 +191,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Before the leap, nothing moved.
-  - What one gets to the left, the other gets to the right.
-  - Then speed × time.
+  - 'A smaller one: a 10 kg dog leaps at 2 m/s off a raft of 40 kg.'
+  - 'The dog gets 20 kg·m/s, so the raft gets 20 the other way: 20 ÷ 40 = 0.5 m/s.'
+  - In 4 s the raft drifts 2 m.
   parts:
   - kind: number
     ask: How fast does the boat drift off, in m/s?
@@ -227,21 +227,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - If nothing turns into heat, the joules only change places.
-  - Kinetic energy is half of mass × speed × speed.
-  - Double the joules, divide by the mass, take the root.
+  - 'A smaller one: 50 J before, and our toy boat keeps 32 J. So the other one got 18 J.'
+  - 'It has 1 kg: ½ × 1 × speed × speed = 18.'
+  - speed × speed = 36, so 6 m/s.
   parts:
-  - kind: number
-    ask: How much kinetic energy did the empty boat get, in J?
-    right: 800
-    reply: 900 − 100 = 800.
-    slips:
-    - t: 900
-      note: Our boat kept a part.
-    - t: 1000
-      note: One gives, the other gets. What’s missing at ours?
-    - t: 100
-      note: That’s what our boat still has.
   - kind: number
     ask: How fast does it move off, in m/s?
     right: 4
@@ -262,21 +251,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - If nothing turns into heat, the joules only change places.
-  - Kinetic energy is half of mass × speed × speed.
-  - Double the joules, divide by the mass, take the root.
+  - 'A smaller one: 50 J before, and our toy boat keeps 32 J. So the other one got 18 J.'
+  - 'It has 1 kg: ½ × 1 × speed × speed = 18.'
+  - speed × speed = 36, so 6 m/s.
   parts:
-  - kind: number
-    ask: How much kinetic energy did the empty boat get, in J?
-    right: 450
-    reply: 600 − 150 = 450.
-    slips:
-    - t: 600
-      note: Our boat kept a part.
-    - t: 750
-      note: One gives, the other gets. What’s missing at ours?
-    - t: 150
-      note: That’s what our boat still has.
   - kind: number
     ask: How fast does it move off, in m/s?
     right: 3
@@ -298,21 +276,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - If nothing turns into heat, the joules only change places.
-  - Kinetic energy is half of mass × speed × speed.
-  - Double the joules, divide by the mass, take the root.
+  - 'A smaller one: 50 J before, and our toy boat keeps 32 J. So the other one got 18 J.'
+  - 'It has 1 kg: ½ × 1 × speed × speed = 18.'
+  - speed × speed = 36, so 6 m/s.
   parts:
-  - kind: number
-    ask: How much kinetic energy did the empty boat get, in J?
-    right: 900
-    reply: 1200 − 300 = 900.
-    slips:
-    - t: 1200
-      note: Our boat kept a part.
-    - t: 1500
-      note: One gives, the other gets. What’s missing at ours?
-    - t: 300
-      note: That’s what our boat still has.
   - kind: number
     ask: How fast does it move off, in m/s?
     right: 6
@@ -334,9 +301,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - One total is the same before and after.
-  - How many kilograms have that momentum at the new speed?
-  - For the joules, compare before with after.
+  - 'A smaller one: 2 kg at 3 m/s hooks a toy, and both go on at 2 m/s.'
+  - 'Momentum 6, at 2 m/s: that’s 3 kg in all. So the toy has 1 kg.'
+  - 'Motion: 9 J before, 6 J after. 3 J are lost.'
   parts:
   - kind: number
     ask: What is the mass of the raft, in kg?
@@ -371,9 +338,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - One total is the same before and after.
-  - How many kilograms have that momentum at the new speed?
-  - For the joules, compare before with after.
+  - 'A smaller one: 2 kg at 3 m/s hooks a toy, and both go on at 2 m/s.'
+  - 'Momentum 6, at 2 m/s: that’s 3 kg in all. So the toy has 1 kg.'
+  - 'Motion: 9 J before, 6 J after. 3 J are lost.'
   parts:
   - kind: number
     ask: What is the mass of the raft, in kg?
@@ -409,9 +376,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - One total is the same before and after.
-  - How many kilograms have that momentum at the new speed?
-  - For the joules, compare before with after.
+  - 'A smaller one: 2 kg at 3 m/s hooks a toy, and both go on at 2 m/s.'
+  - 'Momentum 6, at 2 m/s: that’s 3 kg in all. So the toy has 1 kg.'
+  - 'Motion: 9 J before, 6 J after. 3 J are lost.'
   parts:
   - kind: number
     ask: What is the mass of the raft, in kg?
@@ -447,19 +414,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Force × distance from the center.
-  - Both turn the same drum.
-  - At the crank the distance is longer, so the push is smaller.
+  - 'A smaller one: a bucket pulls with 50 N, 0.1 m from the center of a drum.'
+  - That’s 50 × 0.1 = 5 N·m.
+  - With a crank of 0.25 m, 5 ÷ 0.25 = 20 N hold it.
   parts:
-  - kind: number
-    ask: How hard does the chain try to turn the drum, in N·m?
-    right: 60
-    reply: 600 × 0.1 = 60.
-    slips:
-    - t: 300
-      note: The chain doesn’t pull at the crank. How far from the center does it pull?
-    - t: 600
-      note: That’s the pull. Where it pulls counts as well.
   - kind: number
     ask: What push at the crank holds the anchor, in N?
     right: 120
@@ -481,19 +439,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Force × distance from the center.
-  - Both turn the same drum.
-  - At the crank the distance is longer, so the push is smaller.
+  - 'A smaller one: a bucket pulls with 50 N, 0.1 m from the center of a drum.'
+  - That’s 50 × 0.1 = 5 N·m.
+  - With a crank of 0.25 m, 5 ÷ 0.25 = 20 N hold it.
   parts:
-  - kind: number
-    ask: How hard does the chain try to turn the drum, in N·m?
-    right: 120
-    reply: 800 × 0.15 = 120.
-    slips:
-    - t: 320
-      note: The chain doesn’t pull at the crank. How far from the center does it pull?
-    - t: 800
-      note: That’s the pull. Where it pulls counts as well.
   - kind: number
     ask: What push at the crank holds the anchor, in N?
     right: 300
@@ -517,19 +466,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Force × distance from the center.
-  - Both turn the same drum.
-  - At the crank the distance is longer, so the push is smaller.
+  - 'A smaller one: a bucket pulls with 50 N, 0.1 m from the center of a drum.'
+  - That’s 50 × 0.1 = 5 N·m.
+  - With a crank of 0.25 m, 5 ÷ 0.25 = 20 N hold it.
   parts:
-  - kind: number
-    ask: How hard does the chain try to turn the drum, in N·m?
-    right: 90
-    reply: 450 × 0.2 = 90.
-    slips:
-    - t: 270
-      note: The chain doesn’t pull at the crank. How far from the center does it pull?
-    - t: 450
-      note: That’s the pull. Where it pulls counts as well.
   - kind: number
     ask: What push at the crank holds the anchor, in N?
     right: 150
@@ -552,9 +492,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Each passenger: weight × distance from the middle line.'
-  - Two on the same side add up.
-  - You need the same number on the other side.
+  - 'A smaller one: on the left, 30 kg at 1 m and 20 kg at 0.5 m.'
+  - 300 × 1 + 200 × 0.5 = 400 N·m.
+  - 'With 40 kg on the right: 400 ÷ 400 = 1 m from the line.'
   parts:
   - kind: number
     ask: How strongly do the two lean it to the left, in N·m?
@@ -586,9 +526,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Each passenger: weight × distance from the middle line.'
-  - Two on the same side add up.
-  - You need the same number on the other side.
+  - 'A smaller one: on the left, 30 kg at 1 m and 20 kg at 0.5 m.'
+  - 300 × 1 + 200 × 0.5 = 400 N·m.
+  - 'With 40 kg on the right: 400 ÷ 400 = 1 m from the line.'
   parts:
   - kind: number
     ask: How strongly do the two lean it to the left, in N·m?
@@ -619,9 +559,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Each passenger: weight × distance from the middle line.'
-  - Two on the same side add up.
-  - You need the same number on the other side.
+  - 'A smaller one: on the left, 30 kg at 1 m and 20 kg at 0.5 m.'
+  - 300 × 1 + 200 × 0.5 = 400 N·m.
+  - 'With 40 kg on the right: 400 ÷ 400 = 1 m from the line.'
   parts:
   - kind: number
     ask: How strongly do the two lean it to the left, in N·m?
@@ -654,21 +594,12 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many newtons press down?
-  - Each square meter takes only so many.
-  - Area = length × width.
+  - 'A smaller one: a 100 N dog on mud that holds 1000 Pa.'
+  - 100 ÷ 1000 = 0.1 m² of board.
+  - If the board is 0.2 m wide, it has to be 0.1 ÷ 0.2 = 0.5 m long.
   parts:
   - kind: number
-    ask: How many square meters must the board have at least?
-    right: 0.2
-    reply: 800 ÷ 4000 = 0.2.
-    slips:
-    - t: 5
-      note: 'Upside down: weight divided by what each square meter holds.'
-    - t: 0.02
-      note: 'The mud feels newtons: 10 for each kilogram.'
-  - kind: number
-    ask: So how long must it be at least, in m?
+    ask: How long must the board be at least, in m?
     right: 0.8
     reply: 0.8 × 0.25 = 0.2 m².
     slips:
@@ -686,21 +617,12 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many newtons press down?
-  - Each square meter takes only so many.
-  - Area = length × width.
+  - 'A smaller one: a 100 N dog on mud that holds 1000 Pa.'
+  - 100 ÷ 1000 = 0.1 m² of board.
+  - If the board is 0.2 m wide, it has to be 0.1 ÷ 0.2 = 0.5 m long.
   parts:
   - kind: number
-    ask: How many square meters must the board have at least?
-    right: 0.2
-    reply: 600 ÷ 3000 = 0.2.
-    slips:
-    - t: 5
-      note: 'Upside down: weight divided by what each square meter holds.'
-    - t: 0.02
-      note: 'The mud feels newtons: 10 for each kilogram.'
-  - kind: number
-    ask: So how long must it be at least, in m?
+    ask: How long must the board be at least, in m?
     right: 1
     reply: 1 × 0.2 = 0.2 m².
     slips:
@@ -719,21 +641,12 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many newtons press down?
-  - Each square meter takes only so many.
-  - Area = length × width.
+  - 'A smaller one: a 100 N dog on mud that holds 1000 Pa.'
+  - 100 ÷ 1000 = 0.1 m² of board.
+  - If the board is 0.2 m wide, it has to be 0.1 ÷ 0.2 = 0.5 m long.
   parts:
   - kind: number
-    ask: How many square meters must the board have at least?
-    right: 0.45
-    reply: 900 ÷ 2000 = 0.45.
-    slips:
-    - t: 2.2222
-      note: 'Upside down: weight divided by what each square meter holds.'
-    - t: 0.045
-      note: 'The mud feels newtons: 10 for each kilogram.'
-  - kind: number
-    ask: So how long must it be at least, in m?
+    ask: How long must the board be at least, in m?
     right: 1.5
     reply: 1.5 × 0.3 = 0.45 m².
     slips:
@@ -752,19 +665,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How deep is the hole?
-  - Each meter of water gives 10,000 Pa.
-  - Pressure × area is a force.
+  - 'A smaller one: a hole of 0.001 m², 1 m deep.'
+  - 1 m of water presses with 10,000 Pa.
+  - On 0.001 m² that’s 10,000 × 0.001 = 10 N.
   parts:
-  - kind: number
-    ask: How big is the water pressure at the hole, in Pa?
-    right: 5000
-    reply: 0.5 × 1000 × 10 = 5000.
-    slips:
-    - t: 500
-      note: Those are kilograms on each square meter. Each one weighs 10 N.
-    - t: 10000
-      note: That’s at a depth of 1 m.
   - kind: number
     ask: How hard do you have to press to hold the plug, in N?
     right: 10
@@ -784,19 +688,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How deep is the hole?
-  - Each meter of water gives 10,000 Pa.
-  - Pressure × area is a force.
+  - 'A smaller one: a hole of 0.001 m², 1 m deep.'
+  - 1 m of water presses with 10,000 Pa.
+  - On 0.001 m² that’s 10,000 × 0.001 = 10 N.
   parts:
-  - kind: number
-    ask: How big is the water pressure at the hole, in Pa?
-    right: 8000
-    reply: 0.8 × 1000 × 10 = 8000.
-    slips:
-    - t: 800
-      note: Those are kilograms on each square meter. Each one weighs 10 N.
-    - t: 10000
-      note: That’s at a depth of 1 m.
   - kind: number
     ask: How hard do you have to press to hold the plug, in N?
     right: 40
@@ -817,19 +712,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How deep is the hole?
-  - Each meter of water gives 10,000 Pa.
-  - Pressure × area is a force.
+  - 'A smaller one: a hole of 0.001 m², 1 m deep.'
+  - 1 m of water presses with 10,000 Pa.
+  - On 0.001 m² that’s 10,000 × 0.001 = 10 N.
   parts:
-  - kind: number
-    ask: How big is the water pressure at the hole, in Pa?
-    right: 15000
-    reply: 1.5 × 1000 × 10 = 15000.
-    slips:
-    - t: 1500
-      note: Those are kilograms on each square meter. Each one weighs 10 N.
-    - t: 10000
-      note: That’s at a depth of 1 m.
   - kind: number
     ask: How hard do you have to press to hold the plug, in N?
     right: 60
@@ -850,21 +736,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does the water carry already?
-  - The bag has to do the rest.
-  - Each liter of air pushes 1 kg of water aside.
+  - 'A smaller one: a 5 kg box of 2 liters.'
+  - The water carries 2 kg of it already. 3 kg are left.
+  - 'Each liter of air pushes 1 kg of water aside: 3 liters.'
   parts:
-  - kind: number
-    ask: Without the bag, how hard would a rope have to pull, in N?
-    right: 400
-    reply: 600 − 200 = 400.
-    slips:
-    - t: 600
-      note: The water carries a part of it.
-    - t: 200
-      note: That’s the part the water carries.
-    - t: 800
-      note: The water pushes up, not down.
   - kind: number
     ask: How many liters of air does the bag need?
     right: 40
@@ -887,21 +762,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does the water carry already?
-  - The bag has to do the rest.
-  - Each liter of air pushes 1 kg of water aside.
+  - 'A smaller one: a 5 kg box of 2 liters.'
+  - The water carries 2 kg of it already. 3 kg are left.
+  - 'Each liter of air pushes 1 kg of water aside: 3 liters.'
   parts:
-  - kind: number
-    ask: Without the bag, how hard would a rope have to pull, in N?
-    right: 600
-    reply: 900 − 300 = 600.
-    slips:
-    - t: 900
-      note: The water carries a part of it.
-    - t: 300
-      note: That’s the part the water carries.
-    - t: 1200
-      note: The water pushes up, not down.
   - kind: number
     ask: How many liters of air does the bag need?
     right: 60
@@ -925,21 +789,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does the water carry already?
-  - The bag has to do the rest.
-  - Each liter of air pushes 1 kg of water aside.
+  - 'A smaller one: a 5 kg box of 2 liters.'
+  - The water carries 2 kg of it already. 3 kg are left.
+  - 'Each liter of air pushes 1 kg of water aside: 3 liters.'
   parts:
-  - kind: number
-    ask: Without the bag, how hard would a rope have to pull, in N?
-    right: 350
-    reply: 500 − 150 = 350.
-    slips:
-    - t: 500
-      note: The water carries a part of it.
-    - t: 150
-      note: That’s the part the water carries.
-    - t: 650
-      note: The water pushes up, not down.
   - kind: number
     ask: How many liters of air does the bag need?
     right: 35
@@ -963,9 +816,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It pushes aside as much water as everything weighs.
-  - 1 m³ is 1000 liters. Volume = bottom × depth.
-  - How much could it push aside if it were down to the edge?
+  - 'A smaller one: a flat raft, 50 kg, with a bottom of 1 m² and sides 10 cm high.'
+  - 50 kg push 50 liters aside. On 1 m² that’s 5 cm.
+  - Down to the edge it’s 100 liters, so 50 kg more fit.
   parts:
   - kind: number
     ask: How many centimeters deep does it sit in the water?
@@ -996,9 +849,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It pushes aside as much water as everything weighs.
-  - 1 m³ is 1000 liters. Volume = bottom × depth.
-  - How much could it push aside if it were down to the edge?
+  - 'A smaller one: a flat raft, 50 kg, with a bottom of 1 m² and sides 10 cm high.'
+  - 50 kg push 50 liters aside. On 1 m² that’s 5 cm.
+  - Down to the edge it’s 100 liters, so 50 kg more fit.
   parts:
   - kind: number
     ask: How many centimeters deep does it sit in the water?
@@ -1030,9 +883,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It pushes aside as much water as everything weighs.
-  - 1 m³ is 1000 liters. Volume = bottom × depth.
-  - How much could it push aside if it were down to the edge?
+  - 'A smaller one: a flat raft, 50 kg, with a bottom of 1 m² and sides 10 cm high.'
+  - 50 kg push 50 liters aside. On 1 m² that’s 5 cm.
+  - Down to the edge it’s 100 liters, so 50 kg more fit.
   parts:
   - kind: number
     ask: How many centimeters deep does it sit in the water?
@@ -1071,9 +924,9 @@ exercises:
   - total   boat + crew + crew
   - deep    total / 1000 / bottom
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “The scale says 12 kg for my 10 kg bag.”'
+  - Which line could add 2 kg? “total = bag + box” does, if the box is no longer there.
+  - Then work it out with your claim. If it gives 12, the claim fits.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1114,9 +967,9 @@ exercises:
   - new     set to 0 in open air
   - lake    fresh water, still
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “The scale says 12 kg for my 10 kg bag.”'
+  - Which line could add 2 kg? “total = bag + box” does, if the box is no longer there.
+  - Then work it out with your claim. If it gives 12, the claim fits.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1160,18 +1013,18 @@ exercises:
   - stuck   yes, moved on as one
   - rule    v = (6 + 0) / 2
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “The scale says 12 kg for my 10 kg bag.”'
+  - Which line could add 2 kg? “total = bag + box” does, if the box is no longer there.
+  - Then work it out with your claim. If it gives 12, the claim fits.
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The program takes the middle of the two speeds
+    - The program takes the middle speed
     wrong:
     - t: Some of the momentum was lost in the jerk
       note: 600 kg at 2 m/s have 1200, as much as our boat had before.
-    - t: The boats were not really stuck to each other
+    - t: The boats weren’t really stuck
       note: Line 3 says that they moved on as one.
     reply: The middle is right only for equal masses.
   - kind: line

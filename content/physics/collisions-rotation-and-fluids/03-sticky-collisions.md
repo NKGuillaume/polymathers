@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Add up the momentum, with signs.
-  - Divide it by both masses together.
-  - Kinetic energy before, minus kinetic energy after.
+  - 'A smaller one: 1 kg at 4 m/s sticks to 1 kg at rest.'
+  - '4 kg·m/s shared by 2 kg: 2 m/s.'
+  - 'Before: 8 J. After: 2 × 2 × 2 ÷ 2 = 4 J. So 4 J went into heat and bending.'
   parts:
   - kind: number
     ask: What is their velocity together, in m/s?
@@ -55,9 +55,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Add up the momentum, with signs.
-  - Divide it by both masses together.
-  - Kinetic energy before, minus kinetic energy after.
+  - 'A smaller one: 1 kg at 4 m/s sticks to 1 kg at rest.'
+  - '4 kg·m/s shared by 2 kg: 2 m/s.'
+  - 'Before: 8 J. After: 2 × 2 × 2 ÷ 2 = 4 J. So 4 J went into heat and bending.'
   parts:
   - kind: number
     ask: What is their velocity together, in m/s?
@@ -96,9 +96,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Add up the momentum, with signs.
-  - Divide it by both masses together.
-  - Kinetic energy before, minus kinetic energy after.
+  - 'A smaller one: 1 kg at 4 m/s sticks to 1 kg at rest.'
+  - '4 kg·m/s shared by 2 kg: 2 m/s.'
+  - 'Before: 8 J. After: 2 × 2 × 2 ÷ 2 = 4 J. So 4 J went into heat and bending.'
   parts:
   - kind: number
     ask: What is their velocity together, in m/s?
@@ -136,9 +136,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Work out the momentum of both together.
-  - Before the crash, the first one had all of it.
-  - For the energy, take both masses and their shared speed.
+  - 'A smaller one: 1 kg sticks to 3 kg at rest, and both go on at 2 m/s.'
+  - 'Together that’s 4 × 2 = 8 kg·m/s. The first one brought it all: 8 m/s.'
+  - 'Energy after: 4 × 2 × 2 ÷ 2 = 8 J.'
   parts:
   - kind: number
     ask: How fast was the first one before the crash, in m/s?
@@ -173,9 +173,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Work out the momentum of both together.
-  - Before the crash, the first one had all of it.
-  - For the energy, take both masses and their shared speed.
+  - 'A smaller one: 1 kg sticks to 3 kg at rest, and both go on at 2 m/s.'
+  - 'Together that’s 4 × 2 = 8 kg·m/s. The first one brought it all: 8 m/s.'
+  - 'Energy after: 4 × 2 × 2 ÷ 2 = 8 J.'
   parts:
   - kind: number
     ask: How fast was the first one before the crash, in m/s?
@@ -211,9 +211,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Work out the momentum of both together.
-  - Before the crash, the first one had all of it.
-  - For the energy, take both masses and their shared speed.
+  - 'A smaller one: 1 kg sticks to 3 kg at rest, and both go on at 2 m/s.'
+  - 'Together that’s 4 × 2 = 8 kg·m/s. The first one brought it all: 8 m/s.'
+  - 'Energy after: 4 × 2 × 2 ÷ 2 = 8 J.'
   parts:
   - kind: number
     ask: How fast was the first one before the crash, in m/s?
@@ -308,41 +308,44 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “after a sticky crash, they move at half the speed.”'
+  - 1 kg at 4 m/s into 3 kg at rest gives 1 m/s. That’s a quarter, so the claim breaks.
+  - Work it out with other masses before you say “always”.
   parts:
   - kind: choice
     ask: Does it always hold?
     right:
-    - Not always
+    - Yes, always
     wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: What gets less is the kinetic energy.
-    inOrder: &id002
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: Closer to the speed of the heavier one.
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
-    ask: Which numbers show that it’s wrong?
+    ask: What makes it true?
     right:
-    - 1 kg at 6 m/s becomes 3 kg at 2 m/s
+    - Both share the momentum, like mixing warm and cold water
     wrong:
-    - t: 1 kg at 6 m/s becomes 3 kg at 1 m/s
-      note: That would be a loss. But it doesn’t happen on smooth ice.
-    - t: 18 J become 6 J
-      note: True, but that’s energy. The claim is about momentum.
-    reply: 6 before, 6 after.
-  prompt: '**Claim:** in a sticky crash, some of the momentum is lost.'
-  reference_answer: They’re slower, but there’s more mass. Mass × velocity is the same.
+    - t: The heavier one decides alone, and the light one just follows
+      note: It counts more, but the light one counts, too.
+    - t: The speeds are always cut in half
+      note: Only if the other one stood still and is just as heavy.
+    reply: The fast one gives some, the slow one gets some, until both are equally fast.
+  prompt: '**Claim:** if a fast one hits a slow one and they stick, their speed lies in between.'
+  reference_answer: 'All momentum divided by all mass: that’s an average, and the heavier one counts more.'
   difficulty: 2
 - key: sticking-and-always-2
   concept: sticky-collisions
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “after a sticky crash, they move at half the speed.”'
+  - 1 kg at 4 m/s into 3 kg at rest gives 1 m/s. That’s a quarter, so the claim breaks.
+  - Work it out with other masses before you say “always”.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -352,7 +355,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: If the total momentum was 0, they stand still.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which crash breaks it?
     right:
@@ -368,35 +373,40 @@ exercises:
   difficulty: 2
   case_of: sticking-and-always
 - key: sticking-and-always-3
+  case_of: sticking-and-always
   concept: sticky-collisions
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “after a sticky crash, they move at half the speed.”'
+  - 1 kg at 4 m/s into 3 kg at rest gives 1 m/s. That’s a quarter, so the claim breaks.
+  - Work it out with other masses before you say “always”.
   parts:
   - kind: choice
     ask: Does it always hold?
     right:
+    - Not always
+    wrong:
+    - t: Yes, always
+      note: Look for one case that breaks it.
+    reply: What gets less is the kinetic energy.
+    inOrder:
     - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: Closer to the speed of the heavier one.
-    inOrder: *id002
+    - Not always
   - kind: choice
-    ask: What makes it true?
+    ask: Which numbers show that it’s wrong?
     right:
-    - Both share the momentum, like mixing warm and cold water
+    - 1 kg at 6 m/s becomes 3 kg at 2 m/s
     wrong:
-    - t: The heavier one decides alone, and the light one just follows
-      note: It counts more, but the light one counts, too.
-    - t: The speeds are always cut in half
-      note: Only if the other one stood still and is just as heavy.
-    reply: The fast one gives some, the slow one gets some, until both are equally fast.
-  prompt: '**Claim:** if a fast one hits a slow one and they stick, their speed lies in between.'
-  reference_answer: 'All momentum divided by all mass: that’s an average, and the heavier one counts more.'
+    - t: 1 kg at 6 m/s becomes 3 kg at 1 m/s
+      note: That would be a loss. But it doesn’t happen on smooth ice.
+    - t: 18 J become 6 J
+      note: True, but that’s energy. The claim is about momentum.
+    reply: 6 before, 6 after.
+  prompt: '**Claim:** in a sticky crash, some of the momentum is lost.'
+  reference_answer: They’re slower, but there’s more mass. Mass × velocity is the same.
   difficulty: 2
-  case_of: sticking-and-always
 - key: shared-trouble
   concept: sticky-collisions
   kind: check
@@ -407,36 +417,20 @@ exercises:
   - 'p = clay * 6         # kg·m/s'
   - v = p / block
   - 'print(v)             # 3.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: 1 kg at 6 m/s sticks to 2 kg. By hand: 6 ÷ 3 = 2 m/s.'
+  - If the code says 3, it has divided by the 2 kg alone.
+  - And if one comes from the other side, its momentum has a minus.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Which mass is moving after the crash? Which line uses less?
     reply: Line 3 leaves the clay out.
-  - kind: fix
-    ask: Fix it.
-    text: v = p / {{(clay + block)}}
-    tiles:
-    - t: clay
-      note: Then nothing would slow down at all.
-    - t: (block - clay)
-      note: Taking masses away from each other makes no sense here.
-    reply: 12 kg·m/s shared by 6 kg.
-    typed:
-    - v = 12 / 6
-    - v = p / 6
-    - v = p / (block + clay)
-    slips:
-    - t: v = p
-      note: That’s the momentum, not the velocity.
   - kind: choice
     ask: When would line 3 be right?
     right:
-    - If the clay dropped dead and the block went on
+    - If the clay just stopped dead
     wrong:
     - t: If the block were a lot lighter than the clay
       note: Both still move on together.
@@ -456,33 +450,20 @@ exercises:
   - mass = 3 + 1
   - v = p / mass
   - 'print(v)            # 4.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: 1 kg at 6 m/s sticks to 2 kg. By hand: 6 ÷ 3 = 2 m/s.'
+  - If the code says 3, it has divided by the 2 kg alone.
+  - And if one comes from the other side, its momentum has a minus.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 1
     miss: Did the crash slow anybody down? Which line doesn’t know that they come from two sides?
     reply: Line 1 lets both run the same way.
-  - kind: fix
-    ask: Fix it.
-    text: 'p = 3 * 4 {{- 1 * 4}}   # kg·m/s'
-    tiles:
-    - t: '* 1 * 4'
-      note: Momenta are added or subtracted, never multiplied.
-    - t: '- 3 * 4'
-      note: That’s the heavy one against itself.
-    reply: 12 − 4 = 8 kg·m/s, shared by 4 kg.
-    typed:
-    - p = 3 * 4 + 1 * -4
-    - p = 8
-    - p = 12 - 4
-    slips:
-    - t: p = 3 * 4
-      note: The light one brings something along as well.
   - kind: choice
     ask: What would line 1 be right for?
     right:
-    - Two robots side by side, both at 4 m/s
+    - Two robots rolling side by side
     wrong:
     - t: Two robots that bounce off each other
       note: The total momentum would still need the minus.
@@ -504,7 +485,10 @@ exercises:
   - p = mass * 9 + mass * -9
   - v = p / (2 * mass)
   - 'print(v)          # 0.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: 1 kg at 6 m/s sticks to 2 kg. By hand: 6 ÷ 3 = 2 m/s.'
+  - If the code says 3, it has divided by the 2 kg alone.
+  - And if one comes from the other side, its momentum has a minus.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -514,7 +498,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - There was none before the crash either
+    - There was none before, either
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.
@@ -534,39 +518,33 @@ exercises:
   code:
   - 'before = 1 * 6 * 6 / 2    # J'
   - v = (2 * before / 3) ** 0.5
-  - 'print(round(v, 2))        # 3.46'
-  solved: *id003
+  - print(round(v, 2))
+  solved:
+  - 'A smaller one: 1 kg at 2 m/s sticks to 1 kg. Momentum: 2 ÷ 2 = 1 m/s.'
+  - With the energy, 2 J for 2 kg would be 1.41 m/s. Too fast, because some of it is heat.
+  - So the speed comes from the momentum. The energy only tells you what was lost.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: 'Line 1 is right: there were 18 J before the crash. Which line acts as if all of them were still motion
-      afterward?'
-    reply: Line 2 takes the speed from energy that isn’t all motion any more.
-  - kind: fix
-    ask: Fix it.
-    text: v = {{1 * 6 / 3}}
-    tiles:
-    - t: before / 3
-      note: That gives 6. Joules shared by kilograms aren’t a speed, and the energy isn’t kept.
-    - t: 6 / 2
-      note: Only if both carts were equally heavy.
-    reply: 'The momentum is kept: 6 kg·m/s shared by 3 kg.'
-    typed:
-    - v = 6 / 3
-    - v = 1 * 6 / (1 + 2)
-    slips: []
   - kind: choice
-    ask: How much energy are the 18 J after the crash?
+    ask: What does it print?
+    right:
+    - '3.46'
+    wrong:
+    - t: '2.0'
+      note: 'That’s the real speed: 6 ÷ 3. Line 2 takes the energy instead.'
+    - t: '12.0'
+      note: There’s still the root in line 2.
+    reply: √(2 × 18 ÷ 3) = √12. The real speed is 6 ÷ 3 = 2 m/s.
+  - kind: choice
+    ask: How many of the 18 J are left as motion?
     right:
     - 6 J, the rest is heat and bending
     wrong:
     - t: 18 J, because energy is never lost
-      note: It’s never lost, but only part of it is still motion.
+      note: It isn’t lost, but it isn’t all motion any more.
     - t: 0 J, because the carts stuck
-      note: They still move, at 2 m/s.
-    reply: 3 × 2 × 2 ÷ 2 = 6.
-  prompt: A 1 kg cart at 6 m/s sticks to a 2 kg cart at rest. Together they should have 2 m/s. The game finds more.
+      note: They still roll on, together.
+    reply: 3 × 2 × 2 ÷ 2 = 6. Line 2 acts as if all 18 J were still motion.
+  prompt: A 1 kg cart at 6 m/s sticks to a 2 kg cart at rest. Read the code before you run it. “** 0.5” is the root.
   reference_answer: In a sticky crash, start from the momentum. The kinetic energy is less afterward.
   difficulty: 2
 - key: energy-trouble-2
@@ -578,41 +556,32 @@ exercises:
   - 'sled, bag = 9, 3   # kg'
   - 'fast, slow = 4, 0  # m/s'
   - v = (fast + slow) / 2
-  - 'print(v)           # 2.0'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: 1 kg at 2 m/s sticks to 1 kg. Momentum: 2 ÷ 2 = 1 m/s.'
+  - With the energy, 2 J for 2 kg would be 1.41 m/s. Too fast, because some of it is heat.
+  - So the speed comes from the momentum. The energy only tells you what was lost.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Is the middle of 4 and 0 fair, if one has 3 times the mass?
-    reply: Line 3 treats both as equally heavy.
-  - kind: fix
-    ask: Fix it.
-    text: v = ({{sled * fast}}) / (sled + bag)
-    tiles:
-    - t: sled + fast
-      note: Kilograms and m/s can’t be added.
-    - t: bag * fast
-      note: The bag stood still. The sled had the speed.
-    reply: 36 kg·m/s shared by 12 kg.
-    typed:
-    - v = 9 * 4 / 12
-    - v = 36 / 12
-    - v = sled * fast / 12
+  - kind: number
+    ask: What does it print?
+    right: 2
     slips:
-    - t: v = fast - slow
-      note: That’s how fast they came together.
+    - t: 3
+      note: 'That’s the real speed: 36 ÷ 12. Are the masses used in line 3?'
+    - t: 4
+      note: Line 3 divides by 2.
+    reply: (4 + 0) ÷ 2 = 2. The real speed is 9 × 4 ÷ 12 = 3 m/s.
   - kind: choice
     ask: When is the middle right?
     right:
     - If both have the same mass
     wrong:
     - t: If the second one stands still
-      note: It does here, and the middle is wrong all the same.
+      note: It does here, and the middle is wrong.
     - t: If they don’t stick
-      note: Then they’d have two different speeds.
-    reply: Then both count equally.
-  prompt: A 9 kg sled at 4 m/s picks up a 3 kg bag that stood still. The game gives them the wrong speed.
+      note: Then they don’t even share one speed.
+    reply: The heavier one counts for more.
+  prompt: A 9 kg sled at 4 m/s picks up a 3 kg bag that stood still. Read the code before you run it.
   reference_answer: 'The heavy sled counts 3 times as much: (9 × 4 + 3 × 0) ÷ 12 = 3 m/s.'
   difficulty: 2
   case_of: energy-trouble
@@ -625,26 +594,33 @@ exercises:
   - 'v = 1 * 8 / (1 + 3)   # m/s'
   - before = 1 * 8 * 8 / 2
   - after = 4 * v * v / 2
-  - 'print(before, after)  # 32.0 8.0'
-  solved: *id003
+  - print(before, after)
+  solved:
+  - 'A smaller one: 1 kg at 2 m/s sticks to 1 kg. Momentum: 2 ÷ 2 = 1 m/s.'
+  - With the energy, 2 J for 2 kg would be 1.41 m/s. Too fast, because some of it is heat.
+  - So the speed comes from the momentum. The energy only tells you what was lost.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: What does it print?
     right:
-    - 24 J are now heat and torn fibers
+    - 32.0 8.0
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The target had 24 J of its own before
+    - t: 32.0 32.0
+      note: After the hit, v is only 2 m/s.
+    - t: 32.0 128.0
+      note: v is 1 × 8 ÷ 4, not 8.
+    reply: 'Before: 1 × 8 × 8 ÷ 2 = 32. After: 4 × 2 × 2 ÷ 2 = 8.'
+  - kind: choice
+    ask: 'A tester says: “Energy can’t just vanish!” What do you answer?'
+    right:
+    - 24 J are heat and torn fibers now
+    wrong:
+    - t: You’re right, it should say 32.0 twice
+      note: Then the arrow couldn’t have got stuck.
+    - t: The target had 24 J before
       note: It stood still, so it had none.
-    reply: Nothing vanished. It’s no longer motion of the whole thing.
-  prompt: 'A 1 kg arrow at 8 m/s gets stuck in a 3 kg target on wheels. A tester says: “32 J before and 8 J after.
-    Energy can’t just vanish!”'
+    reply: 'Kinetic energy may get less in a sticky crash. The momentum may not: 8 before, 8 after.'
+  prompt: A 1 kg arrow at 8 m/s gets stuck in a 3 kg target on wheels. Read the code before you run it.
   reference_answer: 8 kg·m/s before and after. The energy is still there as well, in another form.
   difficulty: 2
   case_of: energy-trouble
@@ -652,16 +628,17 @@ exercises:
   concept: sticky-collisions
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The total {{momentum}} stays the same. The total {{kinetic energy}} gets {{less}}.
-  decoys:
-  - mass
-  - more
-  - weight
-  prompt: Two things crash and stick together. What stays, and what gets less?
-  reference_answer: The total momentum stays. The total kinetic energy gets less.
+  dimension: application
+  prompt: A 1 kg cart at 4 m/s hits a 1 kg cart at rest, and they stick.
+  reference_answer: 4 ÷ 2 kg = 2 m/s, and 2 × 2 × 2 ÷ 2 = 4 J.
   difficulty: 1
+  format: blanks
+  text: They roll on at {{2 m/s}}. The total momentum is {{still 4}} kg·m/s. Of the 8 J, only {{4 J}} are left as
+    motion.
+  decoys:
+  - 4 m/s
+  - now 2
+  - 8 J
 - key: stick-recall-b
   concept: sticky-collisions
   kind: end_check
@@ -678,15 +655,17 @@ exercises:
   concept: sticky-collisions
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It turns into {{heat}}, into {{bending}} and into sound. It isn’t {{destroyed}}.
-  decoys:
-  - momentum
-  - mass
-  prompt: Where does the missing kinetic energy go in a sticky crash?
-  reference_answer: Most of it ends up as heat. Some goes into bending and sound.
+  dimension: application
+  prompt: Two equal lumps of clay hit head-on, both at 5 m/s, and then lie still. Together they had 50 J.
+  reference_answer: Left and right cancel in the momentum, but not in the energy.
   difficulty: 1
+  format: blanks
+  text: Now they have {{0 J}} of kinetic energy. The 50 J went into {{heat and bending}}. Their total momentum was
+    {{0}} before the crash, too.
+  decoys:
+  - 50 J
+  - extra momentum
+  - twice as big
 - key: stick-apply-a
   concept: sticky-collisions
   kind: end_check

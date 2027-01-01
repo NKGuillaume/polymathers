@@ -15,9 +15,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'First the weight: mass × g.'
-  - Pressure = force ÷ area.
-  - The weight stays when you turn it over. The area doesn’t.
+  - 'A smaller one: a 2 kg brick, 20 N, on 0.02 m².'
+  - 20 ÷ 0.02 = 1000 Pa.
+  - 'On a side of 0.01 m² it’s still 20 N: 20 ÷ 0.01 = 2000 Pa.'
   parts:
   - kind: number
     ask: How big is the pressure on the floor, in Pa?
@@ -48,9 +48,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'First the weight: mass × g.'
-  - Pressure = force ÷ area.
-  - The weight stays when you turn it over. The area doesn’t.
+  - 'A smaller one: a 2 kg brick, 20 N, on 0.02 m².'
+  - 20 ÷ 0.02 = 1000 Pa.
+  - 'On a side of 0.01 m² it’s still 20 N: 20 ÷ 0.01 = 2000 Pa.'
   parts:
   - kind: number
     ask: How big is the pressure on the floor, in Pa?
@@ -82,9 +82,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'First the weight: mass × g.'
-  - Pressure = force ÷ area.
-  - The weight stays when you turn it over. The area doesn’t.
+  - 'A smaller one: a 2 kg brick, 20 N, on 0.02 m².'
+  - 20 ÷ 0.02 = 1000 Pa.
+  - 'On a side of 0.01 m² it’s still 20 N: 20 ÷ 0.01 = 2000 Pa.'
   parts:
   - kind: number
     ask: How big is the pressure on the floor, in Pa?
@@ -180,9 +180,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Each meter of water adds 1000 × 10 = 10,000 Pa.
-  - Multiply that by the depth.
-  - Then add the air, which presses on the surface.
+  - 'A smaller one: 1 m deep in a pool.'
+  - 'Above each square meter stand 1000 kg of water, so 10,000 N: 10,000 Pa.'
+  - The air presses on the pool, too. All in all, 110,000 Pa.
   parts:
   - kind: number
     ask: How much pressure comes from the water, in Pa?
@@ -217,9 +217,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Each meter of water adds 1000 × 10 = 10,000 Pa.
-  - Multiply that by the depth.
-  - Then add the air, which presses on the surface.
+  - 'A smaller one: 1 m deep in a pool.'
+  - 'Above each square meter stand 1000 kg of water, so 10,000 N: 10,000 Pa.'
+  - The air presses on the pool, too. All in all, 110,000 Pa.
   parts:
   - kind: number
     ask: How much pressure comes from the water, in Pa?
@@ -255,9 +255,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Each meter of water adds 1000 × 10 = 10,000 Pa.
-  - Multiply that by the depth.
-  - Then add the air, which presses on the surface.
+  - 'A smaller one: 1 m deep in a pool.'
+  - 'Above each square meter stand 1000 kg of water, so 10,000 N: 10,000 Pa.'
+  - The air presses on the pool, too. All in all, 110,000 Pa.
   parts:
   - kind: number
     ask: How much pressure comes from the water, in Pa?
@@ -292,9 +292,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Density × g is the pressure for each meter.
-  - Multiply by the depth.
-  - In water, each meter gives 10,000 Pa.
+  - 'A smaller one: 1 m of syrup, 1300 kg in each cubic meter.'
+  - Above each square meter stand 1300 kg, so 13,000 N.
+  - That’s 13,000 Pa for each meter. Then multiply by the depth.
   parts:
   - kind: number
     ask: How big is the pressure 5 m below its surface, in Pa?
@@ -307,15 +307,6 @@ exercises:
       note: Each kilogram weighs 10 N.
     - t: 8000
       note: That’s for 1 m.
-  - kind: number
-    ask: How deep would you have to go in water for the same pressure, in m?
-    right: 4
-    reply: 40,000 ÷ 10,000 = 4.
-    slips:
-    - t: 5
-      note: Water has another density, so the same depth gives another pressure.
-    - t: 6.25
-      note: Which one is denser? The denser one needs less depth.
   prompt: A tank holds oil, 800 kg in each cubic meter. Take g = 10 m/s², and leave out the air.
   reference_answer: 800 × 10 × 5 = 40,000 Pa. In water, each meter gives 10,000 Pa, so 4 m are enough for that.
   difficulty: 2
@@ -325,9 +316,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Density × g is the pressure for each meter.
-  - Multiply by the depth.
-  - In water, each meter gives 10,000 Pa.
+  - 'A smaller one: 1 m of syrup, 1300 kg in each cubic meter.'
+  - Above each square meter stand 1300 kg, so 13,000 N.
+  - That’s 13,000 Pa for each meter. Then multiply by the depth.
   parts:
   - kind: number
     ask: How big is the pressure 2 m below its surface, in Pa?
@@ -340,15 +331,6 @@ exercises:
       note: Each kilogram weighs 10 N.
     - t: 14000
       note: That’s for 1 m.
-  - kind: number
-    ask: How deep would you have to go in water for the same pressure, in m?
-    right: 2.8
-    reply: 28,000 ÷ 10,000 = 2.8.
-    slips:
-    - t: 2
-      note: Water has another density, so the same depth gives another pressure.
-    - t: 1.4286
-      note: Which one is denser? The denser one needs less depth.
   prompt: A tank holds honey, 1400 kg in each cubic meter. Take g = 10 m/s², and leave out the air.
   reference_answer: 1400 × 10 × 2 = 28,000 Pa. In water, each meter gives 10,000 Pa, so it takes 2.8 m.
   difficulty: 2
@@ -359,9 +341,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Density × g is the pressure for each meter.
-  - Multiply by the depth.
-  - In water, each meter gives 10,000 Pa.
+  - 'A smaller one: 1 m of syrup, 1300 kg in each cubic meter.'
+  - Above each square meter stand 1300 kg, so 13,000 N.
+  - That’s 13,000 Pa for each meter. Then multiply by the depth.
   parts:
   - kind: number
     ask: How big is the pressure 5 m below its surface, in Pa?
@@ -374,15 +356,6 @@ exercises:
       note: Each kilogram weighs 10 N.
     - t: 12000
       note: That’s for 1 m.
-  - kind: number
-    ask: How deep would you have to go in water for the same pressure, in m?
-    right: 6
-    reply: 60,000 ÷ 10,000 = 6.
-    slips:
-    - t: 5
-      note: Water has another density, so the same depth gives another pressure.
-    - t: 4.1667
-      note: Which one is denser? The denser one needs less depth.
   prompt: A tank holds very salty water, 1200 kg in each cubic meter. Take g = 10 m/s², and leave out the air.
   reference_answer: 1200 × 10 × 5 = 60,000 Pa. In water, each meter gives 10,000 Pa, so it takes 6 m.
   difficulty: 2
@@ -392,41 +365,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Not always
-    wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: Only depth, density and g count.
-    inOrder: &id002
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: Which numbers show that it’s wrong?
-    right:
-    - '3 m down: 30,000 Pa from the water in both'
-    wrong:
-    - t: 3 m down in one, 6 m down in the other
-      note: Then the depths differ. The claim is about the same depth.
-    - t: The lake holds a million times more water
-      note: True, but the far water presses on the far ground, not on you.
-    reply: 1000 × 10 × 3, and no width in it anywhere.
-  prompt: '**Claim:** at the same depth, a wide lake presses harder than a narrow well.'
-  reference_answer: What counts is how much water stands above each square meter. That’s the same in both.
-  difficulty: 2
-- key: deep-and-always-2
-  concept: pressure-and-depth
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “more water always means more pressure at the bottom.”'
+  - A thin pipe, 10 m high, holds little water. A pool, 2 m deep, holds a lot.
+  - 'Pipe: 100,000 Pa. Pool: 20,000 Pa. The claim breaks, so look for the depth in each case.'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -436,7 +378,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: Up, down and sideways.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -451,13 +395,50 @@ exercises:
     is turned.'
   reference_answer: At one depth in still water there’s one pressure, and it acts from every side.
   difficulty: 2
+- key: deep-and-always-2
   case_of: deep-and-always
+  concept: pressure-and-depth
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “more water always means more pressure at the bottom.”'
+  - A thin pipe, 10 m high, holds little water. A pool, 2 m deep, holds a lot.
+  - 'Pipe: 100,000 Pa. Pool: 20,000 Pa. The claim breaks, so look for the depth in each case.'
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Not always
+    wrong:
+    - t: Yes, always
+      note: Look for one case that breaks it.
+    reply: Only depth, density and g count.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: Which numbers show that it’s wrong?
+    right:
+    - 30,000 Pa in both, 3 m below the surface
+    wrong:
+    - t: 3 m down in one, 6 m down in the other
+      note: Then the depths differ. The claim is about the same depth.
+    - t: The lake holds a million times more water
+      note: True, but the far water presses on the far ground, not on you.
+    reply: 1000 × 10 × 3, and no width in it anywhere.
+  prompt: '**Claim:** at the same depth, a wide lake presses harder than a narrow well.'
+  reference_answer: What counts is how much water stands above each square meter. That’s the same in both.
+  difficulty: 2
 - key: deep-and-always-3
   concept: pressure-and-depth
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “more water always means more pressure at the bottom.”'
+  - A thin pipe, 10 m high, holds little water. A pool, 2 m deep, holds a lot.
+  - 'Pipe: 100,000 Pa. Pool: 20,000 Pa. The claim breaks, so look for the depth in each case.'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -467,7 +448,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: The part from the water doubles. The part from the air doesn’t.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which numbers break it?
     right:
@@ -492,30 +475,16 @@ exercises:
   - 'area = 0.5      # m²'
   - pressure = weight * area
   - 'print(pressure)   # 1000.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: 100 N on 0.5 m². By hand: 100 ÷ 0.5 = 200 Pa.'
+  - If the code says 50, it has multiplied. Then a bigger area would mean more pressure.
+  - 'Count the whole area, too: two feet are twice one foot.'
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: What happens in each line if area grows?
     reply: Line 3 makes the pressure grow with the area.
-  - kind: fix
-    ask: Fix it.
-    text: pressure = weight {{/}} area
-    tiles:
-    - t: '-'
-      note: Newtons and square meters can’t be subtracted.
-    - t: +
-      note: Newtons and square meters can’t be added.
-    reply: 2000 N on 0.5 m² are 4000 N on each m².
-    typed:
-    - pressure = 2000 / 0.5
-    slips:
-    - t: pressure = area / weight
-      note: 'Upside down: a heavier monster would press less.'
   - kind: choice
     ask: What would happen with feet twice as big?
     right:
@@ -539,35 +508,22 @@ exercises:
   - 'leg = 0.01    # m², one leg'
   - pressure = force / leg
   - 'print(pressure)   # 40000.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: 100 N on 0.5 m². By hand: 100 ÷ 0.5 = 200 Pa.'
+  - If the code says 50, it has multiplied. Then a bigger area would mean more pressure.
+  - 'Count the whole area, too: two feet are twice one foot.'
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: How many legs does the table stand on? Which line knows only one?
     reply: Line 3 puts the whole table on one leg.
-  - kind: fix
-    ask: Fix it.
-    text: pressure = force / {{(4 * leg)}}
-    tiles:
-    - t: (leg / 4)
-      note: That makes the area smaller still.
-    - t: (4 + leg)
-      note: 4 is a number of legs. You can’t add it to square meters.
-    reply: '0.04 m² in all: 400 ÷ 0.04 = 10,000 Pa.'
-    typed:
-    - pressure = 400 / 0.04
-    - pressure = force / leg / 4
-    - pressure = force / 4 / leg
-    slips:
-    - t: pressure = force * 4 / leg
-      note: Four legs share the weight. They don’t add to it.
   - kind: choice
     ask: What if you lift one leg off the floor?
     right:
-    - The pressure goes up, three legs carry it all
+    - It goes up, three legs carry it all
     wrong:
-    - t: The pressure goes down, one leg is gone
+    - t: It goes down, one leg is gone
       note: The weight is still there, on less area.
     - t: Nothing changes, the table weighs the same
       note: The weight stays, but the area shrinks.
@@ -587,7 +543,10 @@ exercises:
   - sneakers = weight / 0.025
   - heels = weight / 0.005
   - 'print(heels / sneakers)   # 5.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: 100 N on 0.5 m². By hand: 100 ÷ 0.5 = 200 Pa.'
+  - If the code says 50, it has multiplied. Then a bigger area would mean more pressure.
+  - 'Count the whole area, too: two feet are twice one foot.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -619,40 +578,32 @@ exercises:
   - 'deep, wide = 3, 50   # m'
   - each_meter = 1000 * 10
   - water = each_meter * wide
-  - 'print(water)         # 500000'
-  solved: *id003
+  - print(water)
+  solved:
+  - 'A smaller one: a tank 2 m deep and 5 m wide. By hand: 10,000 × 2 = 20,000 Pa.'
+  - If the code says 50,000, it has taken the width.
+  - If it says 2000, the 10 for g is missing.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: How much water stands above one square meter of the bottom?
-    reply: Line 3 uses the width of the tank.
-  - kind: fix
-    ask: Fix it.
-    text: water = each_meter * {{deep}}
-    tiles:
-    - t: deep * wide
-      note: The width still doesn’t count.
-    - t: (deep + wide)
-      note: Only what stands above you counts, not what lies beside you.
-    reply: 3 × 10,000 = 30,000 Pa.
-    typed:
-    - water = 1000 * 10 * 3
-    - water = deep * each_meter
+  - kind: number
+    ask: What does it print?
+    right: 500000
     slips:
-    - t: water = deep * 1000
-      note: Those are kilograms on each square meter. Each one weighs 10 N.
+    - t: 30000
+      note: That’s the real pressure. Which number does line 3 take?
+    - t: 1500000
+      note: Only one of the two numbers is in line 3.
+    reply: 10,000 × 50 = 500,000. The real pressure from the water is 10,000 × 3 = 30,000 Pa.
   - kind: choice
-    ask: What happens if you make the tank twice as wide?
+    ask: You make the tank twice as wide. What does this code say then?
     right:
-    - The pressure at the bottom stays the same
+    - Twice as much
     wrong:
-    - t: The pressure at the bottom doubles
-      note: There’s twice as much water, but on twice as much floor.
-    - t: The pressure at the bottom is cut in half
-      note: The water stands just as high as before.
-    reply: Above each square meter stand the same 3 m.
-  prompt: A tank is 3 m deep and 50 m wide. The pressure at the bottom bursts every wall in the game.
+    - t: Just as much
+      note: That would be right, but the code takes the width.
+    - t: Half as much
+      note: Line 3 multiplies.
+    reply: Above each square meter stand the same 3 m of water. So the width shouldn’t matter.
+  prompt: A tank of water is 3 m deep and 50 m wide. Read the code before you run it.
   reference_answer: Only the depth, the density and g count. 30,000 Pa.
   difficulty: 2
 - key: depth-trouble-2
@@ -664,29 +615,21 @@ exercises:
   - 'density = 1000   # kg per m³'
   - 'deep = 8         # m'
   - water = density * deep
-  - 'print(water)     # 8000'
-  solved: *id003
+  - print(water)
+  solved:
+  - 'A smaller one: a tank 2 m deep and 5 m wide. By hand: 10,000 × 2 = 20,000 Pa.'
+  - If the code says 50,000, it has taken the width.
+  - If it says 2000, the 10 for g is missing.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: What unit does line 3 give? Pa is newtons on each m².
-    reply: Line 3 gives kilograms on each square meter.
-  - kind: fix
-    ask: Fix it.
-    text: water = density * deep {{* 10}}
-    tiles:
-    - t: / 10
-      note: Now it’s even less.
-    - t: + 100000
-      note: That’s the air. The watch should show the water alone.
-    reply: 8000 kg on each m², and 10 N for each kg.
-    typed:
-    - water = 1000 * 10 * 8
-    - water = density * 10 * deep
+  - kind: number
+    ask: What does it print?
+    right: 8000
     slips:
-    - t: water = density * 10
-      note: That’s for 1 m only.
+    - t: 80000
+      note: That’s the real pressure from the water. Is g in line 3?
+    - t: 125
+      note: Line 3 multiplies.
+    reply: 1000 × 8 = 8000. With g it’s 80,000 Pa.
   - kind: choice
     ask: What is the whole pressure down there, with the air?
     right:
@@ -696,8 +639,8 @@ exercises:
       note: That’s the water alone.
     - t: 100,000 Pa
       note: That’s the air alone.
-    reply: 80,000 from the water, 100,000 from the air.
-  prompt: 'A diver’s watch in your game shows far too little: 8000 Pa of water pressure at 8 m.'
+    reply: 80,000 from the water and 100,000 from the air.
+  prompt: A diver is 8 m deep. Read the code before you run it.
   reference_answer: density × g × depth. Without g, you have a mass and not a weight.
   difficulty: 2
   case_of: depth-trouble
@@ -710,26 +653,32 @@ exercises:
   - 'air = 100000   # Pa'
   - 'deep = 0       # m'
   - total = air + 1000 * 10 * deep
-  - 'print(total)   # 100000'
-  solved: *id003
+  - print(total)
+  solved:
+  - 'A smaller one: a tank 2 m deep and 5 m wide. By hand: 10,000 × 2 = 20,000 Pa.'
+  - If the code says 50,000, it has taken the width.
+  - If it says 2000, the 10 for g is missing.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 100000
+    slips:
+    - t: 0
+      note: The air is in line 3.
+    - t: 110000
+      note: The depth is 0, not 1.
+    reply: 100,000 + 0 = 100,000.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “No water above it, so it must show 0.” What do you answer?'
     right:
-    - The air above it presses as well
+    - The air above it presses, too
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The gauge is still wet from the last dive
-      note: Wet or dry, the air presses on it.
-    reply: We live at the bottom of a sea of air.
-  prompt: 'At the surface, the game’s gauge shows 100,000 Pa. A tester says: “No water above it, so it must show
-    0.”'
+    - t: You’re right, it should show 0
+      note: Then there would be no air above the lake.
+    - t: You’re wrong, the gauge is still wet
+      note: A few drops press with almost nothing.
+    reply: Kilometers of air stand above the lake. They press with about 100,000 Pa.
+  prompt: A gauge floats at the surface of a lake. Read the code before you run it.
   reference_answer: 0 Pa comes from the water, and 100,000 Pa from all the air above. That’s what you feel every
     day.
   difficulty: 2
@@ -738,16 +687,16 @@ exercises:
   concept: pressure
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Pressure is {{force}} divided by {{area}}. 1 pascal is 1 newton on 1 {{square meter}}.
-  decoys:
-  - mass
-  - height
-  - kilogram
-  prompt: What is pressure?
-  reference_answer: Force divided by area. 1 Pa is 1 N on 1 m².
+  dimension: application
+  prompt: Ada and Bo both weigh 600 N and stand on snow. Ada’s boots cover 0.05 m² in all, Bo’s snowshoes 0.3 m².
+  reference_answer: 600 ÷ 0.05 = 12,000, and 600 ÷ 0.3 = 2000.
   difficulty: 1
+  format: blanks
+  text: Both push on the snow with {{the same force}}. Under Ada the pressure is {{12,000 Pa}}, under Bo {{2000
+    Pa}}. So {{Ada}} sinks in deeper.
+  decoys:
+  - 180 Pa
+  - Bo
 - key: press-recall-b
   concept: pressure
   kind: end_check
@@ -814,16 +763,17 @@ exercises:
   concept: pressure-and-depth
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The pressure from the water is {{density}} × g × {{depth}}. How {{wide}} the lake is doesn’t matter.
-  decoys:
-  - width
-  - deep
-  - mass of the diver
-  prompt: What decides how hard still water presses on a diver?
-  reference_answer: Depth, density and g. The width of the lake doesn’t matter.
+  dimension: application
+  prompt: One tank is filled with water, one with oil (800 kg in each cubic meter). Both are 5 m deep. Leave out
+    the air, and take g = 10 m/s².
+  reference_answer: 'density × g × depth: 1000 × 10 × 5 and 800 × 10 × 5. The width isn’t in it.'
   difficulty: 1
+  format: blanks
+  text: At the bottom, the water presses with {{50,000 Pa}} and the oil with {{40,000 Pa}}. To press as hard as
+    the water, the oil has to be {{deeper}}.
+  decoys:
+  - wider
+  - 5000 Pa
 - key: deep-recall-b
   concept: pressure-and-depth
   kind: end_check
