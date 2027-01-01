@@ -543,14 +543,15 @@ exercises:
   dimension: application
   format: choice
   options:
-  - text: Take the app off for a day and see if the battery lasts
+  - text: Move it away from the window and see if it still droops
     correct: true
-  - text: Use the app even more and see the battery run down
-    note: Everything you use costs battery. That fits either way.
-  - text: Ask how many people have the app
-    note: That says nothing about your battery.
-  prompt: “My phone’s battery is empty by noon because of the new app.” Which test could prove that wrong?
-  reference_answer: If it’s empty by noon without the app too, the app isn’t the cause.
+  - text: Open the window wider and see it droop more
+    note: Too much cold harms most plants. That fits either way.
+  - text: Ask how old the window is
+    note: That says nothing about your plant.
+  prompt: “The plant on my windowsill droops because of the cold air from the window.” Which test could prove that
+    wrong?
+  reference_answer: If it droops just as much away from the window, the cold air isn’t the cause.
   difficulty: 3
 - key: string-connect-a
   concept: claim-and-evidence

@@ -954,15 +954,16 @@ exercises:
   dimension: application
   format: choice
   options:
-  - text: The basket pushes the lettuce inward, and at the holes nothing pushes the water
+  - text: The road’s push now points partly toward the center
     correct: true
-  - text: An outward force pulls on water but not on lettuce
-    note: Nobody gives such a force, and it couldn’t tell water from lettuce.
-  - text: The water is lighter than the lettuce
-    note: Mass doesn’t decide it. A piece of lettuce at a big enough hole would leave as well.
-  prompt: Lettuce spins in a basket with holes, and the water flies out. Why does the water leave and the lettuce
-    stay?
-  reference_answer: The wall pushes the lettuce inward. At a hole, nothing pushes the water.
+  - text: The tilt makes the car lighter, so it needs less force
+    note: The Earth pulls it as hard as before, and its mass is the same.
+  - text: The tilt takes away the outward force
+    note: There was no outward force to take away. Nobody gives one.
+  prompt: 'Fast bends are often built at a tilt: the road leans toward the inside of the bend. Why can a car take
+    such a bend faster, even in the rain?'
+  reference_answer: A road pushes straight out of its surface. Tilted, that push also points a little toward the
+    center, so friction has less to do.
   difficulty: 3
 - key: pull-connect-a
   concept: centripetal-force
