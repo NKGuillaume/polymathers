@@ -32,7 +32,7 @@ Schibsted Grotesk sets everything except code in tasks, which uses a monospace f
 - **Buttons:** `PRIMARY` and `GHOST` in `components/ui/styles.ts`. At most one primary button on a screen.
 - **Bottom bar:** `BAR` in the same file. It keeps the way on in one place through a lesson.
 - **Plates:** `components/Plate.tsx`, one drawing for each pathway. Draw the idea, not an icon for the name. The plate fills as lessons are finished, and the count stands beside it in words.
-- **Figures:** data in `content/figures/`, drawn by `components/lesson/Figure.tsx`. A picture a learner moves (`board`, `machine`, `sheet`, `clues`, `shadow`, `fit`) works by dragging, tapping and the arrow keys, says in words what changed, and never blocks the way on. Pictures in questions show less help after a right answer and more after a miss (`lib/help.ts`).
+- **Figures:** data in `content/figures/`, drawn by `components/lesson/Figure.tsx`. A picture a learner moves (`board`, `machine`, `sheet`, `clues`, `shadow`, `fit`, `crowd`) works by dragging, tapping and the arrow keys, says in words what changed, and never blocks the way on. Pictures in questions show less help after a right answer and more after a miss (`lib/help.ts`).
 - **Icons:** Phosphor. Beside text they are `aria-hidden`.
 
 ## Motion

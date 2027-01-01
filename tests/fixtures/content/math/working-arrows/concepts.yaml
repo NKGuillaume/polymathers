@@ -16,3 +16,6 @@
 - slug: clash-map
   name: Clash map
   definition: Dots for things, and a line between two that cannot happen together.
+- slug: crowd-overlap
+  name: Crowd overlap
+  definition: The people in a crowd who are in both of two groups.
