@@ -180,23 +180,13 @@
   .arc-plate {
     animation: rise 700ms calc(var(--i, 0) * 60ms) var(--ease) backwards;
   }
+  .arc-plate:nth-child(1), .arc-plate:nth-child(6) { margin-top: min(4vw, 52px); rotate: -7deg; }
+  .arc-plate:nth-child(2), .arc-plate:nth-child(5) { margin-top: min(1.4vw, 18px); rotate: -4deg; }
   .arc-plate:nth-child(2) { --i: 1; }
-  .arc-plate:nth-child(3) { --i: 2; }
-  .arc-plate:nth-child(4) { --i: 3; }
-  .arc-plate:nth-child(5) { --i: 4; }
-  .arc-plate:nth-child(6) { --i: 5; }
-  .arc-plate:nth-child(7) { --i: 6; }
-  .arc-plate > .plate-ink {
-    animation-delay: calc(500ms + var(--i, 0) * 90ms);
-  }
-  @media (min-width: 768px) {
-    .arc-plate:nth-child(1), .arc-plate:nth-child(7) { margin-top: 72px; rotate: -7deg; }
-    .arc-plate:nth-child(2), .arc-plate:nth-child(6) { margin-top: 30px; rotate: -4deg; }
-    .arc-plate:nth-child(3), .arc-plate:nth-child(5) { margin-top: 7px; rotate: -2deg; }
-    .arc-plate:nth-child(5) { rotate: 2deg; }
-    .arc-plate:nth-child(6) { rotate: 4deg; }
-    .arc-plate:nth-child(7) { rotate: 7deg; }
-  }
+  .arc-plate:nth-child(3) { --i: 2; rotate: -1deg; }
+  .arc-plate:nth-child(4) { --i: 3; rotate: 1deg; }
+  .arc-plate:nth-child(5) { --i: 4; rotate: 4deg; }
+  .arc-plate:nth-child(6) { --i: 5; rotate: 7deg; }
   .shell {
     --ground: var(--rail);
     --surface-2: rgb(255 255 255 / 0.1);
