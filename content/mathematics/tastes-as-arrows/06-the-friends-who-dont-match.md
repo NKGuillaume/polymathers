@@ -19,7 +19,7 @@ exercises:
   - server   answered in 40 ms
   solved:
   - Say in one sentence what the app got wrong.
-  - Find the line that would be there only if you’re right.
+  - Find the line that best separates your claim from the others.
   - Fix the cause, for everyone.
   parts:
   - kind: choice
@@ -30,10 +30,10 @@ exercises:
     - t: Their tastes really differ
       note: Turn both into arrows first. Do they?
     - t: Priya’s two places are swapped
-      note: Then Priya would be a romance fan. Maya says that’s not so.
+      note: A swap of [5, 1] gives [1, 5]. Compare that with the log.
     - t: Priya hasn’t rated enough
-      note: 31 ratings is plenty to show a direction.
-    reply: Priya rates everything twice as high.
+      note: The count alone cannot settle that. Can you explain the ranking using just the scores on file?
+    reply: Both numbers in Priya’s profile are twice Maya’s.
   - kind: line
     ask: 'Your evidence: tap the line that backs you up.'
     right: 2
@@ -60,13 +60,13 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - Maya still sits closer to Leo
+    - Leo still ranks first on these same lists
     wrong:
     - t: Leo’s score changes too
       note: It should. Everyone is measured the new way.
     - t: Priya rates another film
       note: That tells you nothing about the fix.
-    reply: If that happened, the cause would be something else.
+    reply: Maya and Priya should have angle 0°. If Leo wins, check which lists and measure the ranking actually used.
   format: steps
   prompt: 'Maya writes: “Priya and I love the same films. You say we’re far apart, and that I’m closer to Leo.”'
   reference_answer: '[10, 2] is [5, 1] doubled. Angle sees one direction, distance sees a gap.'
@@ -77,12 +77,12 @@ exercises:
   dimension: application
   code:
   - import   40 films, 0 errors
-  - june     our list [1, 3], partner list [3, 1]
+  - fields   ours [A, R], partner [R, A]
   - 'leo      taste [1, 4], top pick: Blast Off'
   - server   answered in 40 ms
   solved:
   - Say in one sentence what the app got wrong.
-  - Find the line that would be there only if you’re right.
+  - Find the line that best separates your claim from the others.
   - Fix the cause, for everyone.
   parts:
   - kind: choice
@@ -93,7 +93,7 @@ exercises:
     - t: Leo’s taste has changed
       note: It still says [1, 4].
     - t: Long films are winning again
-      note: June is the same length in both lists.
+      note: The log gives no running times. Check what the two columns mean.
     - t: Forty films is too many
       note: The number of films doesn’t change their order.
     reply: Their first place means romance, and ours means action.
@@ -101,7 +101,7 @@ exercises:
     ask: 'Your evidence: tap the line that backs you up.'
     right: 2
     miss: Line 3 is the complaint again. Line 1 says nothing crashed, which isn’t the same as nothing’s wrong.
-    reply: One film, two lists, places swapped. Nothing else explains that.
+    reply: The headers settle the order. One reversed pair of scores alone could be a coincidence.
     isLog: true
   - kind: fix
     ask: 'Your fix: `sent` is the partner’s list, [romance, action]. Store it in our order.'
@@ -124,15 +124,15 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - June still lands with action films
+    - A partner row [3, 1] still loads as [3, 1]
     wrong:
     - t: Partner films load more slowly
       note: Speed says nothing about order.
     - t: Leo rates something new
       note: That changes Leo, not the import.
-    reply: June is a love story, so that would sink your claim.
+    reply: The imported row should read [1, 3]. Use unequal entries so a missed swap is visible.
   format: steps
-  prompt: 'Support writes: “We added 40 films from a partner. Now romance fans get car chases.”'
+  prompt: 'Support writes: “We copied 40 partner rows as sent. Now romance fans get car chases. A means action and R means romance.”'
   reference_answer: The partner’s first place means romance. Swap the two places when the films come in.
   difficulty: 4
   case_of: far-apart
@@ -147,7 +147,7 @@ exercises:
   - picks    yesterday Paris Rain, today Crash Kiss
   solved:
   - Say in one sentence what the app got wrong.
-  - Find the line that would be there only if you’re right.
+  - Find the line that best separates your claim from the others.
   - Fix the cause, for everyone.
   parts:
   - kind: choice
@@ -209,7 +209,7 @@ exercises:
   - server   answered in 40 ms
   solved:
   - Say in one sentence what the app got wrong.
-  - Find the line that would be there only if you’re right.
+  - Find the line that best separates your claim from the others.
   - Fix the cause, for everyone.
   parts:
   - kind: choice
@@ -446,10 +446,10 @@ Before you trust any score, ask what it counts and what it ignores.
 
 When an app gives a wrong answer, four short steps keep you honest.
 
-1. **Claim.** Say in one sentence what went wrong. “Priya rates everything twice as high as Maya, and the app measures distance.” One sentence, one cause.
-2. **Evidence.** Find the line that would be there only if you’re right. The complaint itself doesn’t count: “maya to priya 5.1” just repeats it in numbers. The two lists, [5, 1] and [10, 2], show the cause.
+1. **Claim.** Say in one sentence what went wrong. “The app measures distance, so doubling Maya’s profile makes a matching mix look far away.” One sentence, one cause.
+2. **Evidence.** Find the line that best separates your claim from the others. From Maya to Priya the gap is [5, 1], about 5.1 long. From Maya to Leo it’s [−4, 3], exactly 5 long. That predicts the ranking in the log.
 3. **Fix.** Repair the cause for everybody. Halving Priya’s numbers makes one ticket go away and leaves the next person who rates high with the same trouble.
-4. **Test.** Before you ship, say what would prove you wrong. “If Maya still sits closer to Leo by angle, the cause was something else.” If you can’t name such a result, you don’t have a claim yet.
+4. **Test.** Before you ship, say what would prove you wrong. Keep the profiles fixed. Priya should tie Maya at 0° and beat Leo. If Leo still wins, the change alone hasn’t fixed the ranking. If you can’t name such a result, you don’t have a claim yet.
 
 The log lines that sound busy are often noise. “Answered in 40 ms” and “0 errors” say that the program ran. They don’t say that it was right.
 

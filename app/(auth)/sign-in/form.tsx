@@ -1,12 +1,15 @@
 "use client";
 
+import { PasswordField } from "../PasswordField";
+import { GoogleButton } from "../GoogleButton";
+
 import Link from "next/link";
-import { GoogleLogoIcon } from "@phosphor-icons/react/dist/ssr/GoogleLogo";
+
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { Turnstile } from "@/components/Turnstile";
 import { useHumanSubmit } from "@/components/useHumanSubmit";
-import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
-import { browserClient } from "@/lib/supabase/browser";
+import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
+
 
 export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; initialError?: string }) {
   const { token, setToken, busy, error, setError, human, router, submit } = useHumanSubmit(initialError);
@@ -16,15 +19,6 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
     "Couldn't sign in. Try again.",
     () => router.push(returnTo),
   );
-
-  async function google() {
-    setError("");
-    const { error } = await browserClient().auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${location.origin}/auth/callback` },
-    });
-    if (error) setError("Couldn't start Google sign-in. Try again.");
-  }
 
   return (
     <>
@@ -39,7 +33,7 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
           <label htmlFor="password" className="text-small font-bold">
             Password
           </label>
-          <input id="password" name="password" type="password" autoComplete="current-password" required className={INPUT} />
+          <PasswordField autoComplete="current-password" />
         </div>
         <Turnstile ref={human} onToken={setToken} />
         {error && (
@@ -63,10 +57,7 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
         )}
       </form>
       <div className="my-6 h-px bg-line" />
-      <button type="button" onClick={google} className={`${BUTTON} ${GHOST} w-full`}>
-        <GoogleLogoIcon size={20} aria-hidden="true" />
-        Continue with Google
-      </button>
+      <GoogleButton setError={setError} />
       <p className="mt-8 text-small text-text-2">
         New here?{" "}
         <Link href="/sign-up" className="font-semibold text-text underline">

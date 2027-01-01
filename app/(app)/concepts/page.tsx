@@ -12,7 +12,7 @@ import { dueLabel } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Concept graph · Polymathers" };
 
-type Asked = { view?: string | string[]; at?: string | string[] };
+type Asked = { subject?: string | string[]; view?: string | string[]; at?: string | string[] };
 
 export default async function ConceptsPage({ searchParams }: { searchParams: Promise<Asked> }) {
   const supabase = await serverClient();
@@ -50,7 +50,7 @@ export default async function ConceptsPage({ searchParams }: { searchParams: Pro
       ready={[...readyToLearn([...conceptIds], prereqs, status)]}
       weak={known.filter((s) => needsPractice(s, now)).map((s) => s.concept_id)}
       review={Object.fromEntries(known.flatMap((s) => (s.due ? [[s.concept_id, dueLabel(profile.data?.timezone, new Date(s.due), now)]] : [])))}
-      start={{ view, at }}
+      start={{ view, at, subject: typeof asked.subject === "string" ? asked.subject : undefined }}
     />
   );
 }

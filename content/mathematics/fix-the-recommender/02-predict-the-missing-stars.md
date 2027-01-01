@@ -8,6 +8,69 @@ objectives:
 concepts:
 - predict-and-prove
 exercises:
+- key: who-signs-off
+  concept: predict-and-prove
+  kind: check
+  dimension: application
+  format: steps
+  prompt: A trial cuts the average miss from 0.8 to 0.6 stars. For new viewers it rises from 0.9 to 1.4. The release lead owns the launch decision. Only anonymous totals may go to an AI helper.
+  solved:
+  - Compare each group with its own starting point.
+  - Delegate a calculation you can check.
+  - Keep the release decision with its owner.
+  parts:
+  - kind: choice
+    ask: Which result should you flag before launch?
+    right:
+    - New viewers lose half a star in accuracy
+    wrong:
+    - t: Everyone gains 0.2 stars in accuracy
+      note: The overall average fell. Check the new viewers separately.
+    - t: New viewers lose 1.4 stars in accuracy
+      note: That is the final miss. Subtract their earlier miss.
+    reply: The miss rose by 1.4 − 0.9 = 0.5 stars for new viewers.
+  - kind: choice
+    ask: Which handoff fits the rules?
+    right:
+    - AI drafts the totals table. You check it and the release lead signs off.
+    wrong:
+    - t: AI reviews named viewing histories. The lead signs off.
+      note: Only anonymous totals may leave the team.
+    - t: AI approves launch if the overall miss falls.
+      note: The lead owns that decision and needs to see the subgroup result.
+    reply: Check both changes by hand. Show the lead the new viewer result beside the overall result.
+  reference_answer: The overall miss fell by 0.2 but the new viewer miss rose by 0.5. A draft table is easy to check. The release lead decides whether to ship.
+  difficulty: 3
+- key: who-signs-off-2
+  case_of: who-signs-off
+  concept: predict-and-prove
+  kind: check
+  dimension: application
+  format: steps
+  prompt: The average miss stays at 0.7 stars. For fans of older films it falls from 1.2 to 0.8. An assistant can summarize group totals. Only the release lead may approve the change.
+  solved:
+  - Subtract the new miss from the old one.
+  - Check which decision needs a person.
+  parts:
+  - kind: number
+    ask: How many stars did the miss fall for fans of older films?
+    right: 0.4
+    reply: For this group the miss fell by 1.2 − 0.8 = 0.4 stars.
+    slips:
+    - t: 0
+      note: The overall miss stayed flat. Read the figures for older films.
+  - kind: choice
+    ask: What should go to the release lead?
+    right:
+    - Both results, checked against the totals, for a decision
+    wrong:
+    - t: Only the improvement, with automatic approval
+      note: The overall result matters too. The assistant cannot sign off.
+    - t: Only the overall score, with no mention of older films
+      note: A flat average can hide a real change for one group.
+    reply: Show the unchanged overall miss alongside the smaller miss for older films. The lead decides.
+  reference_answer: The group improved by 0.4 stars while the overall miss stayed flat. Check both figures before asking the lead to decide.
+  difficulty: 3
 - key: back-to-the-first-difference
   concept: first-wrong-step
   kind: check
@@ -1120,6 +1183,8 @@ Before anyone else sees your numbers, you try to break them yourself.
 
 <!-- task: write-the-report -->
 
+<!-- task: who-signs-off -->
+
 ### Tell a friend
 Predict from the film’s own average, plus person times film. Then try to break it: change something and say what should happen, hide some ratings, look at each group by itself, and write down what would prove you wrong.
 
@@ -1143,7 +1208,7 @@ To find a new person’s number, take each film’s average away from their star
 
 If one of these fails, there’s a fault, whatever the right stars are. Programmers use this for search engines, maps and weather models too, wherever the right answer is unknown.
 
-**Hide some.** Take a part of the ratings out before you start. Predict them, and compare the misses with those of the films’ averages alone. If the model doesn’t beat the averages, the averages are the better model.
+**Hide some.** Take a part of the ratings out before you start. Predict them, and compare the misses with those of the films’ averages alone. If the errors tie, the extra work hasn’t earned an improvement on this test. Check each group before choosing what to ship.
 
 **Who does it fail?** One typical miss for everyone can hide a group. Look at new people, old films or rare tastes separately, and count how many ratings each number comes from.
 

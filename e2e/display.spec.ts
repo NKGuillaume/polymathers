@@ -267,3 +267,32 @@ test("the front page task works without an account", async ({ page }) => {
   await task.getByRole("button", { name: "Check" }).click();
   await expect(task.getByText("two comedies for every thriller")).toBeVisible();
 });
+
+test("visitors can retry, finish the demo and explore physics by keyboard", async ({ page }) => {
+  await page.goto("/");
+  const task = page.getByRole("region", { name: "Try the movie puzzle" });
+  for (const [first, second, next] of [
+    ["Leo", "Priya", "Try again"],
+    ["Priya", "Leo", "Next puzzle"],
+    ["Orbit", "Echo", "Next puzzle"],
+    ["B", "40%", "Finish demo"],
+  ]) {
+    for (const name of [first, second, "Check", next]) {
+      await task.getByRole("button", { name, exact: true }).press("Enter");
+    }
+  }
+  await expect(task.getByText("Demo complete")).toBeVisible();
+  await task.getByRole("link", { name: "Explore another subject" }).press("Enter");
+  await page.locator("summary").filter({ hasText: "Physics" }).press("Enter");
+  await expect(page.getByText(/Split the launch velocity/)).toBeVisible();
+});
+
+test("password visibility keeps the field label unique", async ({ page }) => {
+  await page.goto("/sign-in");
+  const field = page.getByLabel("Password");
+  await expect(field).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(field).toHaveAttribute("type", "text");
+  await page.getByRole("button", { name: "Hide password" }).click();
+  await expect(field).toHaveAttribute("type", "password");
+});
