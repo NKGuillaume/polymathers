@@ -794,7 +794,7 @@ euler-method:
     note: Yes. It adds the 8 from the start four times.
   then: Work out the change again in every step, with the numbers you have at that moment. That’s the whole point of the
     loop.
-step-size:
+time-step:
 - kind: explore
   alt: The speed of the boat over 4 seconds. A dashed curve is the truth, a highlighted line is the loop. A slider makes
     the step shorter, from 4 seconds to a quarter of a second.

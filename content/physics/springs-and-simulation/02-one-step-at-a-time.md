@@ -7,7 +7,7 @@ objectives:
 - Notice when a step is too long
 concepts:
 - euler-method
-- step-size
+- time-step
 exercises:
 - key: two-steps-by-hand
   concept: euler-method
@@ -344,7 +344,7 @@ exercises:
   difficulty: 2
   case_of: not-only-motion
 - key: half-the-step
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -378,7 +378,7 @@ exercises:
   reference_answer: '6 ÷ 0.05 = 120 steps, twice as many as before. The miss is about half as big: 0.4 m.'
   difficulty: 2
 - key: half-the-step-2
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -413,7 +413,7 @@ exercises:
   difficulty: 2
   case_of: half-the-step
 - key: half-the-step-3
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -448,7 +448,7 @@ exercises:
   difficulty: 2
   case_of: half-the-step
 - key: short-enough
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: sort
@@ -468,7 +468,7 @@ exercises:
   reference_answer: A step is short if little changes during it. An hour can be short, and a second can be long.
   difficulty: 2
 - key: short-enough-2
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: sort
@@ -488,7 +488,7 @@ exercises:
   difficulty: 2
   case_of: short-enough
 - key: short-enough-3
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: sort
@@ -507,7 +507,7 @@ exercises:
   difficulty: 2
   case_of: short-enough
 - key: true-for-steps
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -541,7 +541,7 @@ exercises:
   reference_answer: The adding is fine. But each step uses a change that is already a bit old at its end.
   difficulty: 2
 - key: true-for-steps-2
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -572,7 +572,7 @@ exercises:
   difficulty: 2
   case_of: true-for-steps
 - key: true-for-steps-3
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -831,7 +831,7 @@ exercises:
   reference_answer: 'Each step takes off 4 × 0.5 = 2 m/s: 10, 8, 6, 4.'
   difficulty: 3
 - key: step-recall-a
-  concept: step-size
+  concept: time-step
   kind: end_check
   stage: recall
   dimension: recall
@@ -844,7 +844,7 @@ exercises:
   reference_answer: Closer to the truth, for more work.
   difficulty: 1
 - key: step-recall-b
-  concept: step-size
+  concept: time-step
   kind: end_check
   stage: recall
   dimension: recall
@@ -856,7 +856,7 @@ exercises:
   reference_answer: 3 ÷ 0.02 = 150.
   difficulty: 1
 - key: step-apply-a
-  concept: step-size
+  concept: time-step
   kind: end_check
   stage: apply
   dimension: application
@@ -869,7 +869,7 @@ exercises:
   reference_answer: 0.1 is half of half of 0.4. So 2.4, then 1.2, then 0.6 m.
   difficulty: 2
 - key: step-distinguish-a
-  concept: step-size
+  concept: time-step
   kind: end_check
   stage: distinguish
   dimension: analysis
@@ -888,7 +888,7 @@ exercises:
   reference_answer: If the change stays the same during a step, nothing gets old.
   difficulty: 3
 - key: step-transfer-a
-  concept: step-size
+  concept: time-step
   kind: end_check
   stage: transfer
   dimension: analysis
@@ -938,7 +938,7 @@ A moving thing needs two of these lines. The velocity changes the place, and the
 
 ## How long is a step? {#step}
 <!-- locator: Idea 2 -->
-<!-- concept: step-size -->
+<!-- concept: time-step -->
 <!-- short -->
 
 <!-- figure: 1 -->
