@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "And is true only when both are."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: boolean-logic
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "And is true only when both are."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: boolean-logic
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "And"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: boolean-logic
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "And is true only when both are."
   difficulty: 2
+- key: count
+  concept: boolean-logic
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Key fails, alarm is off, rule is key or alarm-off. Open? Answer 1 for yes."
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{1}}"
+- key: sequence
+  concept: boolean-logic
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Name each part
+  - Combine with and or or
+  - Check the case you have
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Boolean logic {#prediction}
+<!-- locator: Boolean logic -->
 <!-- concept: boolean-logic -->
 <!-- short -->
 
 An AI says the form is open if the key works or the alarm is off. The alarm is off and the key fails. Is the form open?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says the form is open if the key works or the alarm is off. The alarm is off and the key fails. Is the form open?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: boolean-logic -->
 <!-- short -->
 
 And is true only when both parts are. Or is true when at least one is. A truth table lists every case so you can see which combination you actually have.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: boolean-logic -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: boolean-logic -->
-
+### Why the repair works
 And is true only when both parts are. Or is true when at least one is. A truth table lists every case so you can see which combination you actually have.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Boolean logic {#read}
+<!-- locator: Full text -->
+
+**An AI says the form is open if the key works or the alarm is off. The alarm is off and the key fails. Is the form open?** And is true only when both parts are. Or is true when at least one is. A truth table lists every case so you can see which combination you actually have.
+
+An AI treats or as both-must-be-true. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: boolean-logic -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

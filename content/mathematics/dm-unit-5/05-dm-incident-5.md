@@ -47,40 +47,64 @@ exercises:
     - t: A prettier chart of the same data
       note: A chart does not remove the cause.
     reply: Evidence that an unlock event exists and was not shown
-- key: end-case
+- key: second-look
+  concept: state-machines
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: case
+  prompt: "How many readings in the log point at the cause?"
+  answer: 1
+  tolerance: 0
+  reference_answer: One reading forces the diagnosis.
+  difficulty: 2
+- key: evidence
+  concept: state-machines
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: numeric
+  prompt: "How many readings force the diagnosis?"
+  answer: 1
+  tolerance: 0
+  reference_answer: One reading forces the diagnosis.
+  difficulty: 2
+- key: postmortem
   concept: state-machines
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "An account locks after three wrong tries, and nothing can unlock it. Which claim fits?"
+  prompt: "Which response tests the diagnosis?"
   options:
-  - text: "The locked state has no outgoing event, so nothing can unlock it"
+  - text: "A result that would overturn the preferred diagnosis"
     correct: true
-  - text: A rounding error
-    note: Rounding does not create this failure.
-  reference_answer: "The locked state has no outgoing event, so nothing can unlock it"
+  - text: "A prettier chart of the same data"
+    note: A chart does not remove the cause.
+  reference_answer: A result that would overturn the diagnosis.
   difficulty: 2
 ---
 
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Investigate {#report}
+<!-- locator: Investigate -->
 <!-- concept: state-machines -->
 <!-- short -->
 
 An account locks after three wrong tries, and nothing can unlock it.
 
-## The diagnosis {#principle}
-<!-- locator: The diagnosis -->
-<!-- concept: state-machines -->
-<!-- short -->
-
-The locked state has no outgoing event, so nothing can unlock it
+Choose a diagnosis, point to the evidence, and decide what would make you change your mind.
 
 <!-- task: case -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: state-machines -->
+### Check the diagnosis
+Name the reading that forces the claim, then name the result that would overturn it.
 
-The locked state has no outgoing event, so nothing can unlock it Evidence that an unlock event exists and was not shown
+## The account stays locked {#read}
+<!-- locator: Full text -->
+
+An account locks after three wrong tries, and nothing can unlock it.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+What measurement, taken later, would show the diagnosis was wrong?

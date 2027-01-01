@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "4 minus 1 is 3."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: tree-graphs
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "4 minus 1 is 3."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: tree-graphs
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Connected with n minus 1 lines"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: tree-graphs
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "4 minus 1 is 3."
   difficulty: 2
+- key: count
+  concept: tree-graphs
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "A tree on 6 dots has how many lines?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{5}}"
+- key: sequence
+  concept: tree-graphs
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Check it is connected
+  - Check it has no cycle
+  - Count the lines
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Trees {#prediction}
+<!-- locator: Trees -->
 <!-- concept: tree-graphs -->
 <!-- short -->
 
 An AI connects 5 folders with 5 links and calls it a tree. What is missing or extra?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI connects 5 folders with 5 links and calls it a tree. What is missing or extra?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: tree-graphs -->
 <!-- short -->
 
 A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines. One more line makes a cycle. One fewer splits it.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: tree-graphs -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: tree-graphs -->
-
+### Why the repair works
 A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines. One more line makes a cycle. One fewer splits it.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Trees {#read}
+<!-- locator: Full text -->
+
+**An AI connects 5 folders with 5 links and calls it a tree. What is missing or extra?** A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines. One more line makes a cycle. One fewer splits it.
+
+An AI adds a line and says it is still a tree. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: tree-graphs -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

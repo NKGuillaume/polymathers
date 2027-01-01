@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 2 plus 1 is 6."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: arithmetic-sums
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 2 plus 1 is 6."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: arithmetic-sums
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "The sum of the passes"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: arithmetic-sums
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 2 plus 1 is 6."
   difficulty: 2
+- key: count
+  concept: arithmetic-sums
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Passes cost 4, 3, 2, 1. What is the total?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{10}}"
+- key: sequence
+  concept: arithmetic-sums
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - List the cost of each pass
+  - Add them
+  - Compare to the last pass alone
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Adding up the work {#prediction}
+<!-- locator: Adding up the work -->
 <!-- concept: arithmetic-sums -->
 <!-- short -->
 
 An AI reports the cost of the last pass and calls it the total. What did it leave out?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI reports the cost of the last pass and calls it the total. What did it leave out?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: arithmetic-sums -->
 <!-- short -->
 
 A loop that does n, then n-1, then n-2, totals about n squared over 2. The total is the sum, not the last term.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: arithmetic-sums -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: arithmetic-sums -->
-
+### Why the repair works
 A loop that does n, then n-1, then n-2, totals about n squared over 2. The total is the sum, not the last term.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Adding up the work {#read}
+<!-- locator: Full text -->
+
+**An AI reports the cost of the last pass and calls it the total. What did it leave out?** A loop that does n, then n-1, then n-2, totals about n squared over 2. The total is the sum, not the last term.
+
+An AI reports only the last pass. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: arithmetic-sums -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

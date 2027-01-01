@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "7 times 3 is 21, remainder 4."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: modular-arithmetic
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "7 times 3 is 21, remainder 4."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: modular-arithmetic
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Same remainder"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: modular-arithmetic
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "7 times 3 is 21, remainder 4."
   difficulty: 2
+- key: count
+  concept: modular-arithmetic
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "What is 17 modulo 12?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{5}}"
+- key: sequence
+  concept: modular-arithmetic
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Divide by the modulus
+  - Keep the remainder
+  - Compare remainders
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Modular arithmetic {#prediction}
+<!-- locator: Modular arithmetic -->
 <!-- concept: modular-arithmetic -->
 <!-- short -->
 
 An AI says 17 and 5 are different, so they cannot be the same hour. What clock makes them the same?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says 17 and 5 are different, so they cannot be the same hour. What clock makes them the same?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: modular-arithmetic -->
 <!-- short -->
 
 Two numbers are the same modulo n when they leave the same remainder. On a 12-hour clock, 17 and 5 are the same hour.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: modular-arithmetic -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: modular-arithmetic -->
-
+### Why the repair works
 Two numbers are the same modulo n when they leave the same remainder. On a 12-hour clock, 17 and 5 are the same hour.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Modular arithmetic {#read}
+<!-- locator: Full text -->
+
+**An AI says 17 and 5 are different, so they cannot be the same hour. What clock makes them the same?** Two numbers are the same modulo n when they leave the same remainder. On a 12-hour clock, 17 and 5 are the same hour.
+
+An AI says equal remainders mean the numbers are equal. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: modular-arithmetic -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

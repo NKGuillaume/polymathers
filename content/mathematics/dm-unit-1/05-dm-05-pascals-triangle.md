@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 3 is 6."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: pascals-triangle
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 3 is 6."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: pascals-triangle
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Sum of the two above"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: pascals-triangle
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 3 is 6."
   difficulty: 2
+- key: count
+  concept: pascals-triangle
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Row 4 starts 1 4. What is the next entry if the next parent pair is 4 and 6?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{10}}"
+- key: sequence
+  concept: pascals-triangle
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Start from the row of ones
+  - Add the two parents
+  - Read the entry as a combination
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Pascal's triangle {#prediction}
+<!-- locator: Pascal's triangle -->
 <!-- concept: pascals-triangle -->
 <!-- short -->
 
 An AI says each entry is the product of the two above it. What is the real rule?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says each entry is the product of the two above it. What is the real rule?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: pascals-triangle -->
 <!-- short -->
 
 Each entry is the sum of the two above it. The entry in row n, position k, counts ways to choose k of n.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: pascals-triangle -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: pascals-triangle -->
-
+### Why the repair works
 Each entry is the sum of the two above it. The entry in row n, position k, counts ways to choose k of n.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Pascal's triangle {#read}
+<!-- locator: Full text -->
+
+**An AI says each entry is the product of the two above it. What is the real rule?** Each entry is the sum of the two above it. The entry in row n, position k, counts ways to choose k of n.
+
+An AI multiplies the two parents. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: pascals-triangle -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

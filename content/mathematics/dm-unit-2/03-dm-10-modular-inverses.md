@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 times 5 is 15, which is 1 modulo 7."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: modular-inverses
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 times 5 is 15, which is 1 modulo 7."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: modular-inverses
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "A number coprime to 10"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: modular-inverses
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "3 times 5 is 15, which is 1 modulo 7."
   difficulty: 2
+- key: count
+  concept: modular-inverses
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "What times 3 is 1 modulo 10?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{7}}"
+- key: sequence
+  concept: modular-inverses
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Check the number shares no divisor with n
+  - Find the inverse
+  - Multiply and confirm you get 1
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Modular inverses {#prediction}
+<!-- locator: Modular inverses -->
 <!-- concept: modular-inverses -->
 <!-- short -->
 
 An AI multiplies by 3 modulo 10 and says it cannot get back. What number undoes that?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI multiplies by 3 modulo 10 and says it cannot get back. What number undoes that?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: modular-inverses -->
 <!-- short -->
 
 A number has an inverse modulo n when it shares no divisor with n other than 1. Multiplying by the inverse returns 1.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: modular-inverses -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: modular-inverses -->
-
+### Why the repair works
 A number has an inverse modulo n when it shares no divisor with n other than 1. Multiplying by the inverse returns 1.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Modular inverses {#read}
+<!-- locator: Full text -->
+
+**An AI multiplies by 3 modulo 10 and says it cannot get back. What number undoes that?** A number has an inverse modulo n when it shares no divisor with n other than 1. Multiplying by the inverse returns 1.
+
+An AI says every number has an inverse. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: modular-inverses -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

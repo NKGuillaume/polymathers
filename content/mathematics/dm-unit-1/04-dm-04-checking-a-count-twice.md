@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "15 minus 12 is 3."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: overlapping-groups
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "15 minus 12 is 3."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: overlapping-groups
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Find the double count"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: overlapping-groups
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "15 minus 12 is 3."
   difficulty: 2
+- key: count
+  concept: overlapping-groups
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "First count is 8, second is 8. How far apart are they?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{0}}"
+- key: sequence
+  concept: overlapping-groups
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Count it one way
+  - Count it a second way
+  - Compare and repair the mismatch
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Checking a count twice {#prediction}
+<!-- locator: Checking a count twice -->
 <!-- concept: overlapping-groups -->
 <!-- short -->
 
 An AI gets 12 one way and 9 another. What should it do before shipping the number?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI gets 12 one way and 9 another. What should it do before shipping the number?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: overlapping-groups -->
 <!-- short -->
 
 Count the same set a second way. If the numbers disagree, one method double-counted or missed a case.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: overlapping-groups -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: overlapping-groups -->
-
+### Why the repair works
 Count the same set a second way. If the numbers disagree, one method double-counted or missed a case.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Checking a count twice {#read}
+<!-- locator: Full text -->
+
+**An AI gets 12 one way and 9 another. What should it do before shipping the number?** Count the same set a second way. If the numbers disagree, one method double-counted or missed a case.
+
+An AI ships the larger number because it is bigger. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: overlapping-groups -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

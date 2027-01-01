@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "5 holes, so 6 forces a share."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: pigeonhole-principle
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "5 holes, so 6 forces a share."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: pigeonhole-principle
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "More items than boxes"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: pigeonhole-principle
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "5 holes, so 6 forces a share."
   difficulty: 2
+- key: count
+  concept: pigeonhole-principle
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "How many people force two to share a birth month?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{13}}"
+- key: sequence
+  concept: pigeonhole-principle
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Count the items
+  - Count the boxes
+  - Compare and conclude a repeat
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## The pigeonhole principle {#prediction}
+<!-- locator: The pigeonhole principle -->
 <!-- concept: pigeonhole-principle -->
 <!-- short -->
 
 An AI says 13 people can all have different birth months. What forces a shared month?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says 13 people can all have different birth months. What forces a shared month?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: pigeonhole-principle -->
 <!-- short -->
 
 If you have more items than boxes, at least one box holds two. You do not need to find which pair.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: pigeonhole-principle -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: pigeonhole-principle -->
-
+### Why the repair works
 If you have more items than boxes, at least one box holds two. You do not need to find which pair.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## The pigeonhole principle {#read}
+<!-- locator: Full text -->
+
+**An AI says 13 people can all have different birth months. What forces a shared month?** If you have more items than boxes, at least one box holds two. You do not need to find which pair.
+
+An AI says you must name the pair. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: pigeonhole-principle -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

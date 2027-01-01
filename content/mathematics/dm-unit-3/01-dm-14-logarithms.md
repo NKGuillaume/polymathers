@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "8, 4, 2, 1 is three halvings."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: counting-halvings
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "8, 4, 2, 1 is three halvings."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: counting-halvings
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "The number of halvings"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: counting-halvings
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "8, 4, 2, 1 is three halvings."
   difficulty: 2
+- key: count
+  concept: counting-halvings
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "How many halvings turn 16 into 1?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{4}}"
+- key: sequence
+  concept: counting-halvings
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Start with the size
+  - Halve and count
+  - Stop at 1
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Logarithms: counting halvings {#prediction}
+<!-- locator: Logarithms: counting halvings -->
 <!-- concept: counting-halvings -->
 <!-- short -->
 
 An AI says searching 1000 sorted names takes 1000 steps. How many halvings does it really take?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says searching 1000 sorted names takes 1000 steps. How many halvings does it really take?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: counting-halvings -->
 <!-- short -->
 
 A logarithm counts halvings. 1024 halved ten times reaches 1. Doubling the input adds one halving, not a doubling of the work.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: counting-halvings -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: counting-halvings -->
-
+### Why the repair works
 A logarithm counts halvings. 1024 halved ten times reaches 1. Doubling the input adds one halving, not a doubling of the work.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Logarithms: counting halvings {#read}
+<!-- locator: Full text -->
+
+**An AI says searching 1000 sorted names takes 1000 steps. How many halvings does it really take?** A logarithm counts halvings. 1024 halved ten times reaches 1. Doubling the input adds one halving, not a doubling of the work.
+
+An AI counts every item. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: counting-halvings -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

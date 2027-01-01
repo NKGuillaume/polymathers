@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "Doubling doubles a linear cost."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: growth-rates
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "Doubling doubles a linear cost."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: growth-rates
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Nested grows faster than linear"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: growth-rates
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "Doubling doubles a linear cost."
   difficulty: 2
+- key: count
+  concept: growth-rates
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "A nested loop does 4 steps on 2 items. About how many on 4 items?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{16}}"
+- key: sequence
+  concept: growth-rates
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Name what doubling does to each cost
+  - Compare those changes
+  - Rank the fastest grower last
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Ranking growth rates {#prediction}
+<!-- locator: Ranking growth rates -->
 <!-- concept: growth-rates -->
 <!-- short -->
 
 An AI says a nested loop and a single loop grow the same way. What happens to each when the input doubles?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says a nested loop and a single loop grow the same way. What happens to each when the input doubles?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: growth-rates -->
 <!-- short -->
 
 When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples. Rank by what doubling does.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: growth-rates -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: growth-rates -->
-
+### Why the repair works
 When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples. Rank by what doubling does.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Ranking growth rates {#read}
+<!-- locator: Full text -->
+
+**An AI says a nested loop and a single loop grow the same way. What happens to each when the input doubles?** When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples. Rank by what doubling does.
+
+An AI ranks by the cost on one small input. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: growth-rates -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

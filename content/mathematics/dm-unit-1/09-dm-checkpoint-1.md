@@ -97,15 +97,21 @@ exercises:
   difficulty: 2
 ---
 
-## The setting {#prediction}
-<!-- locator: The setting -->
+## Pizza toppings and a raffle {#brief}
+<!-- locator: Pizza toppings and a raffle -->
 <!-- concept: arrangements -->
 <!-- short -->
 
-Checkpoint: Pizza toppings and a raffle
+**Pizza toppings and a raffle**
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: arrangements -->
+Use the unit without the lesson names. For each miss, name the assumption you would check first.
 
-Use the unit's rules on a new setting. The lesson names are not a hint.
+## Before you start {#read}
+<!-- locator: Full text -->
+
+Use only what you learned in this unit. Check a small case before committing.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+Which question would you hand to an AI, and which check would you keep?

@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 7 is 35."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: public-key-encryption
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 7 is 35."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: public-key-encryption
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "The product of the primes"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: public-key-encryption
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 7 is 35."
   difficulty: 2
+- key: count
+  concept: public-key-encryption
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Primes 3 and 5. What is the public product?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{15}}"
+- key: sequence
+  concept: public-key-encryption
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Pick two primes
+  - Publish the product and an exponent
+  - Keep the primes secret
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## RSA: making the two keys {#prediction}
+<!-- locator: RSA: making the two keys -->
 <!-- concept: public-key-encryption -->
 <!-- short -->
 
 An AI publishes both primes. What can anyone then compute?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI publishes both primes. What can anyone then compute?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: public-key-encryption -->
 <!-- short -->
 
 Pick two primes, publish their product and an exponent, keep the primes. The secret key is built from the primes. Publishing them lets anyone build the secret key.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: public-key-encryption -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: public-key-encryption -->
-
+### Why the repair works
 Pick two primes, publish their product and an exponent, keep the primes. The secret key is built from the primes. Publishing them lets anyone build the secret key.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## RSA: making the two keys {#read}
+<!-- locator: Full text -->
+
+**An AI publishes both primes. What can anyone then compute?** Pick two primes, publish their product and an exponent, keep the primes. The secret key is built from the primes. Publishing them lets anyone build the secret key.
+
+An AI publishes the primes with the product. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: public-key-encryption -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

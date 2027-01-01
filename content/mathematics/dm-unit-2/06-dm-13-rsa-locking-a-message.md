@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "8 modulo 10 is 8."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: public-key-encryption
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "8 modulo 10 is 8."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: public-key-encryption
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "The secret key"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: public-key-encryption
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "8 modulo 10 is 8."
   difficulty: 2
+- key: count
+  concept: public-key-encryption
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Public exponent 3, message 2, modulus 15. Locked value 2 cubed mod 15?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{8}}"
+- key: sequence
+  concept: public-key-encryption
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Take the message as a number
+  - Raise it to the public exponent modulo n
+  - Unlock with the secret exponent
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## RSA: locking a message {#prediction}
+<!-- locator: RSA: locking a message -->
 <!-- concept: public-key-encryption -->
 <!-- short -->
 
 An AI locks a message with the secret key and says only the owner can read it. Who can unlock that?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI locks a message with the secret key and says only the owner can read it. Who can unlock that?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: public-key-encryption -->
 <!-- short -->
 
 Lock with the public key. Only the secret key unlocks it. Locking with the secret key is a signature, not a lock: anyone with the public key can open it.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: public-key-encryption -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: public-key-encryption -->
-
+### Why the repair works
 Lock with the public key. Only the secret key unlocks it. Locking with the secret key is a signature, not a lock: anyone with the public key can open it.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## RSA: locking a message {#read}
+<!-- locator: Full text -->
+
+**An AI locks a message with the secret key and says only the owner can read it. Who can unlock that?** Lock with the public key. Only the secret key unlocks it. Locking with the secret key is a signature, not a lock: anyone with the public key can open it.
+
+An AI locks with the secret key. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: public-key-encryption -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

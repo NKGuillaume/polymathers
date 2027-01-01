@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "2 plus 2 is 4."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: shortest-paths
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "2 plus 2 is 4."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: shortest-paths
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "The smaller total cost"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: shortest-paths
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "2 plus 2 is 4."
   difficulty: 2
+- key: count
+  concept: shortest-paths
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Path costs 3 then 4. Other path costs 8. Which is cheaper?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{7}}"
+- key: sequence
+  concept: shortest-paths
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Add the cost of each line
+  - Compare totals
+  - Reject a path that contains a longer detour
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Shortest paths {#prediction}
+<!-- locator: Shortest paths -->
 <!-- concept: shortest-paths -->
 <!-- short -->
 
 An AI picks the path with the fewest lines. Each line has a cost. What did it ignore?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI picks the path with the fewest lines. Each line has a cost. What did it ignore?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: shortest-paths -->
 <!-- short -->
 
 The cheapest path is the one with the smallest total cost, not the fewest lines. A claimed shortest path cannot contain a detour that is itself longer than another route.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: shortest-paths -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: shortest-paths -->
-
+### Why the repair works
 The cheapest path is the one with the smallest total cost, not the fewest lines. A claimed shortest path cannot contain a detour that is itself longer than another route.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Shortest paths {#read}
+<!-- locator: Full text -->
+
+**An AI picks the path with the fewest lines. Each line has a cost. What did it ignore?** The cheapest path is the one with the smallest total cost, not the fewest lines. A claimed shortest path cannot contain a detour that is itself longer than another route.
+
+An AI counts lines, not cost. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: shortest-paths -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

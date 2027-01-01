@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "Verifying a proposal is a check."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: np-problems
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "Verifying a proposal is a check."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: np-problems
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Checking a proposal"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: np-problems
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "Verifying a proposal is a check."
   difficulty: 2
+- key: count
+  concept: np-problems
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Checking one timetable for clashes is quick. Answer 1 if the check is the part to keep."
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{1}}"
+- key: sequence
+  concept: np-problems
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Name the check
+  - Name the search
+  - Keep the check
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## NP: easy to check {#prediction}
+<!-- locator: NP: easy to check -->
 <!-- concept: np-problems -->
 <!-- short -->
 
 An AI hands you a timetable for 300 students. Which part is quick to check: no clashes, or no shorter timetable?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI hands you a timetable for 300 students. Which part is quick to check: no clashes, or no shorter timetable?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: np-problems -->
 <!-- short -->
 
 If an answer is easy to check but hard to find, hand over the finding and keep the checking. No student has two exams at once is a check. No shorter timetable exists is a search.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: np-problems -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: np-problems -->
-
+### Why the repair works
 If an answer is easy to check but hard to find, hand over the finding and keep the checking. No student has two exams at once is a check. No shorter timetable exists is a search.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## NP: easy to check {#read}
+<!-- locator: Full text -->
+
+**An AI hands you a timetable for 300 students. Which part is quick to check: no clashes, or no shorter timetable?** If an answer is easy to check but hard to find, hand over the finding and keep the checking. No student has two exams at once is a check. No shorter timetable exists is a search.
+
+An AI asks you to prove no shorter timetable exists. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: np-problems -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

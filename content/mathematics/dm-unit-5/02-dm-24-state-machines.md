@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "The second wrong try."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: state-machines
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "The second wrong try."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: state-machines
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "The lock with no unlock"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: state-machines
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "The second wrong try."
   difficulty: 2
+- key: count
+  concept: state-machines
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Three wrong tries lock the account. How many wrong tries is the lock state?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{3}}"
+- key: sequence
+  concept: state-machines
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - List every state
+  - List every event
+  - Find the event with no arrow
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## State machines {#prediction}
+<!-- locator: State machines -->
 <!-- concept: state-machines -->
 <!-- short -->
 
 An account locks after three wrong tries, and nothing can unlock it. Which state was missing?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An account locks after three wrong tries, and nothing can unlock it. Which state was missing?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: state-machines -->
 <!-- short -->
 
 List every state first, then every event. A missing arrow is a state nobody planned for. The lock with no unlock is that state.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: state-machines -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: state-machines -->
-
+### Why the repair works
 List every state first, then every event. A missing arrow is a state nobody planned for. The lock with no unlock is that state.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## State machines {#read}
+<!-- locator: Full text -->
+
+**An account locks after three wrong tries, and nothing can unlock it. Which state was missing?** List every state first, then every event. A missing arrow is a state nobody planned for. The lock with no unlock is that state.
+
+An AI draws only the happy path. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: state-machines -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "2 squared is 4, 4 squared is 16."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: fast-powers
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "2 squared is 4, 4 squared is 16."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: fast-powers
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "A chain of squares"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: fast-powers
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "2 squared is 4, 4 squared is 16."
   difficulty: 2
+- key: count
+  concept: fast-powers
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "How many squares turn 2 into 2 to the 8?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{3}}"
+- key: sequence
+  concept: fast-powers
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Write the exponent in halves
+  - Square to double the exponent
+  - Multiply the odd leftovers
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Fast powers by squaring {#prediction}
+<!-- locator: Fast powers by squaring -->
 <!-- concept: fast-powers -->
 <!-- short -->
 
 An AI multiplies by 2, one hundred times, to get 2 to the 100. What shorter path uses squaring?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI multiplies by 2, one hundred times, to get 2 to the 100. What shorter path uses squaring?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: fast-powers -->
 <!-- short -->
 
 Square to double the exponent. A power of 2 in the exponent becomes a chain of squares, not a chain of multiplies.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: fast-powers -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: fast-powers -->
-
+### Why the repair works
 Square to double the exponent. A power of 2 in the exponent becomes a chain of squares, not a chain of multiplies.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Fast powers by squaring {#read}
+<!-- locator: Full text -->
+
+**An AI multiplies by 2, one hundred times, to get 2 to the 100. What shorter path uses squaring?** Square to double the exponent. A power of 2 in the exponent becomes a chain of squares, not a chain of multiplies.
+
+An AI multiplies once per exponent. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: fast-powers -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

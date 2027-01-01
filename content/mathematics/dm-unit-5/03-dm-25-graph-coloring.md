@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "One line needs two colors."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: graph-colouring
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "One line needs two colors."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: graph-colouring
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Neighbors differ"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: graph-colouring
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "One line needs two colors."
   difficulty: 2
+- key: count
+  concept: graph-colouring
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "A triangle needs how many colors?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{3}}"
+- key: sequence
+  concept: graph-colouring
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Draw who cannot share a label
+  - Assign labels
+  - Check every line joins two colors
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Graph coloring {#prediction}
+<!-- locator: Graph coloring -->
 <!-- concept: graph-colouring -->
 <!-- short -->
 
 An AI seats two people who cannot sit together at the same table. What rule did it break?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI seats two people who cannot sit together at the same table. What rule did it break?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: graph-colouring -->
 <!-- short -->
 
 Neighbors need different labels. A coloring is an assignment where every line joins two different colors. It ignores everything that was not drawn as a line.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: graph-colouring -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: graph-colouring -->
-
+### Why the repair works
 Neighbors need different labels. A coloring is an assignment where every line joins two different colors. It ignores everything that was not drawn as a line.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Graph coloring {#read}
+<!-- locator: Full text -->
+
+**An AI seats two people who cannot sit together at the same table. What rule did it break?** Neighbors need different labels. A coloring is an assignment where every line joins two different colors. It ignores everything that was not drawn as a line.
+
+An AI gives neighbors the same color. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: graph-colouring -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

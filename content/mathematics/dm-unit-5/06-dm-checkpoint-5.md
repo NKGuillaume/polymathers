@@ -67,15 +67,21 @@ exercises:
   difficulty: 2
 ---
 
-## The setting {#prediction}
-<!-- locator: The setting -->
+## Seating at a wedding {#brief}
+<!-- locator: Seating at a wedding -->
 <!-- concept: boolean-logic -->
 <!-- short -->
 
-Checkpoint: Seating at a wedding
+**Seating at a wedding**
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: boolean-logic -->
+Use the unit without the lesson names. For each miss, name the assumption you would check first.
 
-Use the unit's rules on a new setting. The lesson names are not a hint.
+## Before you start {#read}
+<!-- locator: Full text -->
+
+Use only what you learned in this unit. Check a small case before committing.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+Which question would you hand to an AI, and which check would you keep?

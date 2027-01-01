@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "2 calls 1: one step."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: recurrences
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "2 calls 1: one step."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: recurrences
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "One that matches the recurrence"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: recurrences
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "2 calls 1: one step."
   difficulty: 2
+- key: count
+  concept: recurrences
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Cost is 1 plus the cost of n over 2. Cost of 1 is 0. Cost of 4?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{2}}"
+- key: sequence
+  concept: recurrences
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Write the cost of the smaller calls
+  - Add the work done now
+  - Check a proposed formula
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Recurrences {#prediction}
+<!-- locator: Recurrences -->
 <!-- concept: recurrences -->
 <!-- short -->
 
 An AI says a function that calls itself on half the input costs the same as one call. What is missing?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says a function that calls itself on half the input costs the same as one call. What is missing?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: recurrences -->
 <!-- short -->
 
 A recurrence writes the cost of n in terms of smaller costs, plus the work done now. Check a closed form by plugging it back in.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: recurrences -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: recurrences -->
-
+### Why the repair works
 A recurrence writes the cost of n in terms of smaller costs, plus the work done now. Check a closed form by plugging it back in.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Recurrences {#read}
+<!-- locator: Full text -->
+
+**An AI says a function that calls itself on half the input costs the same as one call. What is missing?** A recurrence writes the cost of n in terms of smaller costs, plus the work done now. Check a closed form by plugging it back in.
+
+An AI ignores the recursive calls. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: recurrences -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

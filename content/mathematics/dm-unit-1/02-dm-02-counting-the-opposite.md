@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "20 minus 4 is 16."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: counting-the-opposite
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "20 minus 4 is 16."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: counting-the-opposite
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Whole minus unwanted"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: counting-the-opposite
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "20 minus 4 is 16."
   difficulty: 2
+- key: count
+  concept: counting-the-opposite
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "10 codes, 3 too short. How many are long enough?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{7}}"
+- key: sequence
+  concept: counting-the-opposite
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Count the whole set
+  - Count the unwanted cases
+  - Subtract
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Counting the opposite {#prediction}
+<!-- locator: Counting the opposite -->
 <!-- concept: counting-the-opposite -->
 <!-- short -->
 
 An AI tries to list every bad password. What would be faster to count?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI tries to list every bad password. What would be faster to count?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: counting-the-opposite -->
 <!-- short -->
 
 Count the whole set, count the cases you do not want, and subtract. The opposite is sometimes the short list.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: counting-the-opposite -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: counting-the-opposite -->
-
+### Why the repair works
 Count the whole set, count the cases you do not want, and subtract. The opposite is sometimes the short list.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Counting the opposite {#read}
+<!-- locator: Full text -->
+
+**An AI tries to list every bad password. What would be faster to count?** Count the whole set, count the cases you do not want, and subtract. The opposite is sometimes the short list.
+
+An AI subtracts the wanted cases from the wanted cases. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: counting-the-opposite -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

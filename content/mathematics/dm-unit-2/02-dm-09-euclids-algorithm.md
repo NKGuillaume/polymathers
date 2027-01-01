@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "15 mod 10 is 5, 10 mod 5 is 0, so 5."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: euclids-algorithm
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "15 mod 10 is 5, 10 mod 5 is 0, so 5."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: euclids-algorithm
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Remainders until 0"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: euclids-algorithm
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "15 mod 10 is 5, 10 mod 5 is 0, so 5."
   difficulty: 2
+- key: count
+  concept: euclids-algorithm
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "gcd of 12 and 8?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{4}}"
+- key: sequence
+  concept: euclids-algorithm
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Divide the larger by the smaller
+  - Replace the larger with the remainder
+  - Stop when the remainder is 0
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Euclid's algorithm {#prediction}
+<!-- locator: Euclid's algorithm -->
 <!-- concept: euclids-algorithm -->
 <!-- short -->
 
 An AI lists every divisor of both numbers. What shorter loop finds the same answer?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI lists every divisor of both numbers. What shorter loop finds the same answer?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: euclids-algorithm -->
 <!-- short -->
 
 Replace the larger number by the remainder of the larger divided by the smaller. Repeat until the remainder is 0. The last nonzero remainder is the greatest common divisor.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: euclids-algorithm -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: euclids-algorithm -->
-
+### Why the repair works
 Replace the larger number by the remainder of the larger divided by the smaller. Repeat until the remainder is 0. The last nonzero remainder is the greatest common divisor.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Euclid's algorithm {#read}
+<!-- locator: Full text -->
+
+**An AI lists every divisor of both numbers. What shorter loop finds the same answer?** Replace the larger number by the remainder of the larger divided by the smaller. Repeat until the remainder is 0. The last nonzero remainder is the greatest common divisor.
+
+An AI stops at the first remainder. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: euclids-algorithm -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

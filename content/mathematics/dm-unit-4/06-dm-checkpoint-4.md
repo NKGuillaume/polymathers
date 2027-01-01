@@ -67,15 +67,21 @@ exercises:
   difficulty: 2
 ---
 
-## The setting {#prediction}
-<!-- locator: The setting -->
+## A kitchen prep list {#brief}
+<!-- locator: A kitchen prep list -->
 <!-- concept: graph-models -->
 <!-- short -->
 
-Checkpoint: A kitchen prep list
+**A kitchen prep list**
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: graph-models -->
+Use the unit without the lesson names. For each miss, name the assumption you would check first.
 
-Use the unit's rules on a new setting. The lesson names are not a hint.
+## Before you start {#read}
+<!-- locator: Full text -->
+
+Use only what you learned in this unit. Check a small case before committing.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+Which question would you hand to an AI, and which check would you keep?

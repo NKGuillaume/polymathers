@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "Three pairs, three lines."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: graph-models
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "Three pairs, three lines."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: graph-models
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "What becomes a line"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: graph-models
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "Three pairs, three lines."
   difficulty: 2
+- key: count
+  concept: graph-models
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "4 people, each pair shares a class. How many lines?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{6}}"
+- key: sequence
+  concept: graph-models
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Choose what a dot is
+  - Choose what a line is
+  - Name what was left out
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Graphs {#prediction}
+<!-- locator: Graphs -->
 <!-- concept: graph-models -->
 <!-- short -->
 
 An AI draws every person as a dot and every shared class as a line. What did the drawing leave out?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI draws every person as a dot and every shared class as a line. What did the drawing leave out?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: graph-models -->
 <!-- short -->
 
 A graph keeps the relationship you care about and drops the rest. A dot is a thing, a line is the link you chose. Anything you did not choose is invisible.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: graph-models -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: graph-models -->
-
+### Why the repair works
 A graph keeps the relationship you care about and drops the rest. A dot is a thing, a line is the link you chose. Anything you did not choose is invisible.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Graphs {#read}
+<!-- locator: Full text -->
+
+**An AI draws every person as a dot and every shared class as a line. What did the drawing leave out?** A graph keeps the relationship you care about and drops the rest. A dot is a thing, a line is the link you chose. Anything you did not choose is invisible.
+
+An AI says the drawing shows everything. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: graph-models -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

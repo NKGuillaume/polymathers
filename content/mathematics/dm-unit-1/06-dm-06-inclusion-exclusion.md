@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "10 plus 10 minus 4 is 16."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: overlapping-groups
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "10 plus 10 minus 4 is 16."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: overlapping-groups
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Add then subtract once"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: overlapping-groups
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "10 plus 10 minus 4 is 16."
   difficulty: 2
+- key: count
+  concept: overlapping-groups
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "20 in A, 15 in B, 8 in both. How many in A or B?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{27}}"
+- key: sequence
+  concept: overlapping-groups
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Add the two sizes
+  - Subtract the overlap once
+  - Check a small example
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Inclusion-exclusion {#prediction}
+<!-- locator: Inclusion-exclusion -->
 <!-- concept: overlapping-groups -->
 <!-- short -->
 
 An AI adds 20 red and 15 blue and says 35. 8 are both. What is the real total?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI adds 20 red and 15 blue and says 35. 8 are both. What is the real total?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: overlapping-groups -->
 <!-- short -->
 
 Add the sizes, then subtract the overlap once. Forgetting the overlap counts those items twice.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: overlapping-groups -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: overlapping-groups -->
-
+### Why the repair works
 Add the sizes, then subtract the overlap once. Forgetting the overlap counts those items twice.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Inclusion-exclusion {#read}
+<!-- locator: Full text -->
+
+**An AI adds 20 red and 15 blue and says 35. 8 are both. What is the real total?** Add the sizes, then subtract the overlap once. Forgetting the overlap counts those items twice.
+
+An AI adds the groups and stops. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: overlapping-groups -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

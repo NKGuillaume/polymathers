@@ -47,40 +47,64 @@ exercises:
     - t: A prettier chart of the same data
       note: A chart does not remove the cause.
     reply: A measurement showing the time only doubled when the input doubled
-- key: end-case
+- key: second-look
+  concept: growth-rates
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: case
+  prompt: "How many readings in the log point at the cause?"
+  answer: 1
+  tolerance: 0
+  reference_answer: One reading forces the diagnosis.
+  difficulty: 2
+- key: evidence
+  concept: growth-rates
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: numeric
+  prompt: "How many readings force the diagnosis?"
+  answer: 1
+  tolerance: 0
+  reference_answer: One reading forces the diagnosis.
+  difficulty: 2
+- key: postmortem
   concept: growth-rates
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "The timetable takes one second for 100 students and almost three hours for 10,000. Which claim fits?"
+  prompt: "Which response tests the diagnosis?"
   options:
-  - text: "Time grew like the square of the input, not in proportion to it"
+  - text: "A result that would overturn the preferred diagnosis"
     correct: true
-  - text: A rounding error
-    note: Rounding does not create this failure.
-  reference_answer: "Time grew like the square of the input, not in proportion to it"
+  - text: "A prettier chart of the same data"
+    note: A chart does not remove the cause.
+  reference_answer: A result that would overturn the diagnosis.
   difficulty: 2
 ---
 
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Investigate {#report}
+<!-- locator: Investigate -->
 <!-- concept: growth-rates -->
 <!-- short -->
 
 The timetable takes one second for 100 students and almost three hours for 10,000.
 
-## The diagnosis {#principle}
-<!-- locator: The diagnosis -->
-<!-- concept: growth-rates -->
-<!-- short -->
-
-Time grew like the square of the input, not in proportion to it
+Choose a diagnosis, point to the evidence, and decide what would make you change your mind.
 
 <!-- task: case -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: growth-rates -->
+### Check the diagnosis
+Name the reading that forces the claim, then name the result that would overturn it.
 
-Time grew like the square of the input, not in proportion to it A measurement showing the time only doubled when the input doubled
+## The timetable blows up {#read}
+<!-- locator: Full text -->
+
+The timetable takes one second for 100 students and almost three hours for 10,000.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+What measurement, taken later, would show the diagnosis was wrong?

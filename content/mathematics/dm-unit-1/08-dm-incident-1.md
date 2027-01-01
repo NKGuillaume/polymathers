@@ -47,40 +47,64 @@ exercises:
     - t: A prettier chart of the same data
       note: A chart does not remove the cause.
     reply: Evidence that more distinct codes were issued than students
-- key: end-case
+- key: second-look
+  concept: pigeonhole-principle
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: case
+  prompt: "How many readings in the log point at the cause?"
+  answer: 1
+  tolerance: 0
+  reference_answer: One reading forces the diagnosis.
+  difficulty: 2
+- key: evidence
+  concept: pigeonhole-principle
+  kind: end_check
+  stage: recall
+  dimension: recall
+  format: numeric
+  prompt: "How many readings force the diagnosis?"
+  answer: 1
+  tolerance: 0
+  reference_answer: One reading forces the diagnosis.
+  difficulty: 2
+- key: postmortem
   concept: pigeonhole-principle
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "Two students get the same unique 4-digit code. Which claim fits?"
+  prompt: "Which response tests the diagnosis?"
   options:
-  - text: "More students than distinct codes forces a shared code"
+  - text: "A result that would overturn the preferred diagnosis"
     correct: true
-  - text: A rounding error
-    note: Rounding does not create this failure.
-  reference_answer: "More students than distinct codes forces a shared code"
+  - text: "A prettier chart of the same data"
+    note: A chart does not remove the cause.
+  reference_answer: A result that would overturn the diagnosis.
   difficulty: 2
 ---
 
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Investigate {#report}
+<!-- locator: Investigate -->
 <!-- concept: pigeonhole-principle -->
 <!-- short -->
 
 Two students get the same unique 4-digit code.
 
-## The diagnosis {#principle}
-<!-- locator: The diagnosis -->
-<!-- concept: pigeonhole-principle -->
-<!-- short -->
-
-More students than distinct codes forces a shared code
+Choose a diagnosis, point to the evidence, and decide what would make you change your mind.
 
 <!-- task: case -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: pigeonhole-principle -->
+### Check the diagnosis
+Name the reading that forces the claim, then name the result that would overturn it.
 
-More students than distinct codes forces a shared code Evidence that more distinct codes were issued than students
+## Two students, one code {#read}
+<!-- locator: Full text -->
+
+Two students get the same unique 4-digit code.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+What measurement, taken later, would show the diagnosis was wrong?

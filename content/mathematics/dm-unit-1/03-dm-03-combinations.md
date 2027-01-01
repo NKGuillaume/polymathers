@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 4 over 2 is 10."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: selections
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 4 over 2 is 10."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: selections
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Divide arrangements by orders"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: selections
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 4 over 2 is 10."
   difficulty: 2
+- key: count
+  concept: selections
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "How many ways to choose 2 of 4 toppings?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{6}}"
+- key: sequence
+  concept: selections
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Count the arrangements
+  - Count the orders of one group
+  - Divide
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Combinations {#prediction}
+<!-- locator: Combinations -->
 <!-- concept: selections -->
 <!-- short -->
 
 An AI counts every order of a pizza topping set as a different pizza. What should it divide by?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI counts every order of a pizza topping set as a different pizza. What should it divide by?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: selections -->
 <!-- short -->
 
 If order does not matter, count the arrangements, then divide by the number of orders of each group.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: selections -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: selections -->
-
+### Why the repair works
 If order does not matter, count the arrangements, then divide by the number of orders of each group.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Combinations {#read}
+<!-- locator: Full text -->
+
+**An AI counts every order of a pizza topping set as a different pizza. What should it divide by?** If order does not matter, count the arrangements, then divide by the number of orders of each group.
+
+An AI forgets to divide. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: selections -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

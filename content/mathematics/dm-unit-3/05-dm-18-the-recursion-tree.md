@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "1 plus 2 is 3."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: recursion-tree
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "1 plus 2 is 3."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: recursion-tree
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Every level added"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: recursion-tree
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "1 plus 2 is 3."
   difficulty: 2
+- key: count
+  concept: recursion-tree
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "Two calls per level, 3 levels, 1 unit each. Total?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{7}}"
+- key: sequence
+  concept: recursion-tree
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Draw every call
+  - Add the work at one level
+  - Add the levels
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## The recursion tree {#prediction}
+<!-- locator: The recursion tree -->
 <!-- concept: recursion-tree -->
 <!-- short -->
 
 An AI draws one branch and calls it the whole cost. What did the other branches do?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI draws one branch and calls it the whole cost. What did the other branches do?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: recursion-tree -->
 <!-- short -->
 
 Each call splits into smaller calls. A level's cost is the sum of the work at that level. The total is the sum of the levels.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: recursion-tree -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: recursion-tree -->
-
+### Why the repair works
 Each call splits into smaller calls. A level's cost is the sum of the work at that level. The total is the sum of the levels.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## The recursion tree {#read}
+<!-- locator: Full text -->
+
+**An AI draws one branch and calls it the whole cost. What did the other branches do?** Each call splits into smaller calls. A level's cost is the sum of the work at that level. The total is the sum of the levels.
+
+An AI counts one branch. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: recursion-tree -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?

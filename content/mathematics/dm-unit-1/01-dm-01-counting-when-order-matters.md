@@ -142,7 +142,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 times 2 is 6."
   difficulty: 2
-- key: end-apply
+- key: first
   concept: arrangements
   kind: end_check
   stage: apply
@@ -153,7 +153,7 @@ exercises:
   tolerance: 0
   reference_answer: "3 times 2 is 6."
   difficulty: 2
-- key: end-distinguish
+- key: reason
   concept: arrangements
   kind: end_check
   stage: distinguish
@@ -167,7 +167,7 @@ exercises:
     note: That is the claim that fails.
   reference_answer: "Multiply a shrinking list"
   difficulty: 2
-- key: end-transfer
+- key: elsewhere
   concept: arrangements
   kind: end_check
   stage: transfer
@@ -178,30 +178,55 @@ exercises:
   tolerance: 0
   reference_answer: "3 times 2 is 6."
   difficulty: 2
+- key: count
+  concept: arrangements
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: "How many ways to seat 3 people in a row?"
+  reference_answer: See the rule.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{6}}"
+- key: sequence
+  concept: arrangements
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - List the steps in order
+  - Count the options at each step
+  - Multiply the shrinking list
+  reference_answer: Follow the steps in order.
+  difficulty: 2
+  stage: apply
 ---
-
-## The claim {#prediction}
-<!-- locator: The claim -->
+## Counting when order matters {#prediction}
+<!-- locator: Counting when order matters -->
 <!-- concept: arrangements -->
 <!-- short -->
 
 An AI says 3 shirts and 2 hats make 5 outfits. What did it forget?
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+An AI says 3 shirts and 2 hats make 5 outfits. What did it forget?
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: arrangements -->
 <!-- short -->
 
 If order matters and nothing repeats, multiply a shrinking list of options. Three choices then two is six, not five.
 
-### Follow the steps
+### A closer look
 <!-- task: trace -->
 
-### Check a number
 <!-- task: measure -->
 
-## Find the weak step {#review}
-<!-- locator: Find the weak step -->
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
 <!-- concept: arrangements -->
 <!-- short -->
 
@@ -213,14 +238,24 @@ What would change your mind: a single counterexample, or a number the claim left
 
 <!-- task: repair -->
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: arrangements -->
-
+### Why the repair works
 If order matters and nothing repeats, multiply a shrinking list of options. Three choices then two is six, not five.
 
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Before you move on
+When would this rule fail on a case the lesson did not show?
+
+## Counting when order matters {#read}
+<!-- locator: Full text -->
+
+**An AI says 3 shirts and 2 hats make 5 outfits. What did it forget?** If order matters and nothing repeats, multiply a shrinking list of options. Three choices then two is six, not five.
+
+An AI adds the options instead of multiplying. Which step fails?
+
 ## Go deeper {#go-deeper}
-<!-- locator: Go deeper -->
-<!-- concept: arrangements -->
+<!-- locator: Sources -->
 
 When would this rule fail on a case the lesson did not show?
