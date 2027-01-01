@@ -17,13 +17,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A raffle draws a first and second prize from 8 names, no repeat. Which count fits?"
+  prompt: "A stage calls two speakers from a list of 8, and the opening slot differs from the closing slot. Which arithmetic fits?"
   options:
   - text: "Multiply 8 by 7"
     correct: true
   - text: "Add 8 and 7"
-    note: That is the claim that fails.
-  reference_answer: "Multiply 8 by 7"
+    note: First and second are different seats.
+  reference_answer: "Order matters, so multiply a shrinking list."
   difficulty: 2
 - key: field-02
   concept: selections
@@ -31,13 +31,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Guests build a pizza by picking 3 toppings from 6. Order on the pizza does not matter. Which count fits?"
+  prompt: "A committee of 3 is drawn from 6 volunteers. Swapping two members does not make a new committee. Which arithmetic fits?"
   options:
   - text: "Count arrangements, then divide by how many ways one topping set can be ordered"
     correct: true
   - text: "Keep every order as a different pizza"
-    note: That is the claim that fails.
-  reference_answer: "Count arrangements, then divide by how many ways one topping set can be ordered"
+    note: Order on the pizza does not make a new pizza.
+  reference_answer: "A topping set is a combination."
   difficulty: 2
 - key: field-03
   concept: counting-the-opposite
@@ -45,13 +45,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Of 30 raffle tickets, 5 are spoiled. Which count is the usable set?"
+  prompt: "A box holds 30 badges and 5 are cracked. Which count is the set you can still hand out?"
   options:
   - text: "30 minus 5"
     correct: true
   - text: "5 minus 30"
-    note: That is the claim that fails.
-  reference_answer: "30 minus 5"
+    note: Subtract the unwanted from the whole.
+  reference_answer: "The opposite is the short list."
   difficulty: 2
 - key: field-04
   concept: overlapping-groups
@@ -59,41 +59,41 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "12 want pepperoni, 9 want mushroom, 4 want both. Which is the union?"
+  prompt: "A poll has 12 votes for soup and 9 for salad, and 4 people voted for both. How many people voted?"
   options:
   - text: "12 plus 9 minus 4"
     correct: true
   - text: "12 plus 9"
-    note: That is the claim that fails.
-  reference_answer: "12 plus 9 minus 4"
+    note: The 4 were counted twice.
+  reference_answer: "Subtract the overlap once."
   difficulty: 2
 - key: field-05
-  concept: pigeonhole-principle
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: choice
-  prompt: "7 toppings and 8 pizzas. Which claim is forced?"
-  options:
-  - text: "Two pizzas share a topping set if each pizza picks one topping"
-    correct: true
-  - text: "Every pizza can have a unique topping"
-    note: That is the claim that fails.
-  reference_answer: "Two pizzas share a topping set if each pizza picks one topping"
-  difficulty: 2
-- key: field-06
   concept: pascals-triangle
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "The raffle prints a triangle of prize counts. Each cell is built from the two cells sitting above it. Which operation fills the cell?"
+  prompt: "A league table fills each new cell from the pair sitting over it. Add, or multiply?"
   options:
   - text: "Add the two entries above"
     correct: true
   - text: "Multiply the two entries above"
     note: Pascal adds the parents.
   reference_answer: "Each entry is the sum of the two above it."
+  difficulty: 2
+- key: field-06
+  concept: pigeonhole-principle
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: "A cloakroom has seven hooks and eight coats. What has to happen?"
+  options:
+  - text: "Two coats hang on one hook"
+    correct: true
+  - text: "Every coat gets its own hook"
+    note: More coats than hooks forces a share.
+  reference_answer: "Eight coats and seven hooks force a share."
   difficulty: 2
 ---
 

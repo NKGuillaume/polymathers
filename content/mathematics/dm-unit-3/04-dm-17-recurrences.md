@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Write the cost of the smaller calls
   - Add the work done now
   - Check a proposed formula
-  reference_answer: Write the cost of the smaller calls then Add the work done now then Check a proposed formula
+  reference_answer: Write the cost of the smaller calls → Add the work done now → Check a proposed formula
   difficulty: 2
 - key: measure
   concept: recurrences
@@ -33,7 +33,7 @@ exercises:
   concept: recurrences
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Add the smaller costs and the work now"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Use only the base case"
   replies:
   - piece: "Use only the base case"
-    note: That is the claim that fails.
+    note: "An AI ignores the recursive calls. Which step fails?"
 - key: decision
   concept: recurrences
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "only the base"
   replies:
   - piece: "only the base"
-    note: That is the claim that fails.
+    note: "An AI ignores the recursive calls. Which step fails?"
 - key: new-case
   concept: recurrences
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: recurrences
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Write the cost of the smaller calls
-  - Add the work done now
-  - Check a proposed formula
-  reference_answer: Write the cost of the smaller calls then Add the work done now then Check a proposed formula
+  prompt: "Each pass costs one comparison plus whatever the half-size pass costs. Which formula is allowed?"
+  reference_answer: "One that matches the recurrence and the base"
   difficulty: 2
+  options:
+  - text: "One that matches the recurrence and the base"
+    correct: true
+  - text: "One that matches only the base"
+    note: "An AI ignores the recursive calls. Which step fails?"
 - key: another-measure
   concept: recurrences
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: recurrences
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Add the smaller costs and the work now"
+  prompt: "A repaired count. Same rule. Cost of 2?"
+  answer: 1
+  tolerance: 0
+  reference_answer: "2 calls 1: one step."
   difficulty: 2
-  lines:
-  - "Ignore the recursive calls"
-  - "Add the smaller costs and the work now"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Add the smaller costs and the work now"
-  decoys:
-  - "Use only the base case"
-  replies:
-  - piece: "Use only the base case"
-    note: That is the claim that fails.
 - key: another-decision
   concept: recurrences
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "What must a closed form match?"
-  reference_answer: "the recurrence and the base"
+  prompt: "Apply the decision. Same rule. Cost of 2?"
+  answer: 1
+  tolerance: 0
+  reference_answer: "2 calls 1: one step."
   difficulty: 2
-  text: "The answer is {{the recurrence and the base}}."
-  decoys:
-  - "only the base"
-  replies:
-  - piece: "only the base"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: recurrences
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "2 calls 1: one step."
   difficulty: 2
-- key: first
+- key: count
   concept: recurrences
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. Same rule. Cost of 2?"
-  answer: 1
-  tolerance: 0
-  reference_answer: "2 calls 1: one step."
+  stage: recall
+  dimension: recall
+  prompt: "Cost of 4 under the half-size rule?"
+  reference_answer: "4 calls 2 calls 1: two steps."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{2}}"
 - key: reason
   concept: recurrences
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which formula can be a solution?"
+  reference_answer: "Both the rule and the base must hold."
+  difficulty: 2
+  format: choice
   options:
   - text: "One that matches the recurrence"
     correct: true
   - text: "One that matches only n equals 1"
-    note: That is the claim that fails.
-  reference_answer: "One that matches the recurrence"
-  difficulty: 2
+    note: "Both the rule and the base must hold."
 - key: elsewhere
   concept: recurrences
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "2 calls 1: one step."
   difficulty: 2
-- key: count
+- key: first
   concept: recurrences
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "Cost is 1 plus the cost of n over 2. Cost of 1 is 0. Cost of 4?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "Cost is 1 plus half. Cost of 1 is 0. What is the cost of 8?"
+  reference_answer: "8, 4, 2, 1 is three steps."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{2}}"
+  format: choice
+  options:
+  - text: "3"
+    correct: true
+  - text: "1"
+    note: "8, 4, 2, 1 is three steps."
 - key: sequence
   concept: recurrences
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Write the cost of the smaller calls
   - Add the work done now
   - Check a proposed formula
-  reference_answer: Follow the steps in order.
+  reference_answer: Write the cost of the smaller calls → Add the work done now → Check a proposed formula
   difficulty: 2
   stage: apply
 ---
+
 ## Recurrences {#prediction}
 <!-- locator: Recurrences -->
 <!-- concept: recurrences -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-A recurrence writes the cost of n in terms of smaller costs, plus the work done now. Check a closed form by plugging it back in.
+Add the smaller costs and the work now. The base case alone is not the cost.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+What base case would make a proposed formula fail even if it fits n equals 4?
 
 ## Recurrences {#read}
 <!-- locator: Full text -->
 
 **An AI says a function that calls itself on half the input costs the same as one call. What is missing?** A recurrence writes the cost of n in terms of smaller costs, plus the work done now. Check a closed form by plugging it back in.
 
-An AI ignores the recursive calls. Which step fails?
+1. Write the cost of the smaller calls
+2. Add the work done now
+3. Check a proposed formula
+
+**Cost is 1 plus the cost of n over 2. Cost of 1 is 0. Cost of 4?** 4 calls 2 calls 1: two steps.
+
+Add the smaller costs and the work now. The base case alone is not the cost.
+
+**What must a closed form match?** the recurrence and the base
+
+### Compare the outcomes
+One call is not the cost. The calls it makes are part of the bill.
+
+**Watch for this mistake.** An AI ignores the recursive calls. Which step fails?
+
+**Think back.** What base case would make a proposed formula fail even if it fits n equals 4?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

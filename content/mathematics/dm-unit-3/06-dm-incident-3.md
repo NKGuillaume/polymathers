@@ -21,9 +21,9 @@ exercises:
   - The input grew by 100
   - The time grew by about 10,000
   solved:
-  - Time grew like the square of the input
-  - A linear rule would have taken about 100 seconds
-  - The nested cost is the diagnosis
+  - Time grew like the square of the input, not in proportion to it
+  - The reading forces it
+  - A measurement showing the time only doubled when the input doubled
   parts:
   - kind: choice
     ask: Which claim fits the failure?
@@ -53,7 +53,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: case
-  prompt: "How many readings in the log point at the cause?"
+  prompt: "How many readings force the diagnosis?"
   answer: 1
   tolerance: 0
   reference_answer: One reading forces the diagnosis.
@@ -77,11 +77,11 @@ exercises:
   format: choice
   prompt: "Which response tests the diagnosis?"
   options:
-  - text: "A result that would overturn the preferred diagnosis"
+  - text: "A measurement showing the time only doubled when the input doubled"
     correct: true
-  - text: "A prettier chart of the same data"
-    note: A chart does not remove the cause.
-  reference_answer: A result that would overturn the diagnosis.
+  - text: "Reprint the same log in a new font"
+    note: A font does not remove the cause.
+  reference_answer: "A measurement showing the time only doubled when the input doubled"
   difficulty: 2
 ---
 
@@ -102,7 +102,7 @@ Name the reading that forces the claim, then name the result that would overturn
 ## The timetable blows up {#read}
 <!-- locator: Full text -->
 
-The timetable takes one second for 100 students and almost three hours for 10,000.
+The timetable takes one second for 100 students and almost three hours for 10,000. Time grew like the square of the input, not in proportion to it
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

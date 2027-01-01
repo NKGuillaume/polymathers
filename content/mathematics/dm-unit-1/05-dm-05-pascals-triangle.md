@@ -12,19 +12,19 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Start from the row of ones
   - Add the two parents
   - Read the entry as a combination
-  reference_answer: Start from the row of ones then Add the two parents then Read the entry as a combination
+  reference_answer: Start from the row of ones → Add the two parents → Read the entry as a combination
   difficulty: 2
 - key: measure
   concept: pascals-triangle
   kind: check
   dimension: application
   format: numeric
-  prompt: "Row 4 starts 1 4. What is the next entry if the next parent pair is 4 and 6?"
+  prompt: "Parents are 4 and 6. What is the child?"
   answer: 10
   tolerance: 0
   reference_answer: "4 plus 6 is 10."
@@ -33,7 +33,7 @@ exercises:
   concept: pascals-triangle
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Add the two parents"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Subtract the two parents"
   replies:
   - piece: "Subtract the two parents"
-    note: That is the claim that fails.
+    note: "An AI multiplies the two parents. Which step fails?"
 - key: decision
   concept: pascals-triangle
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "ways to arrange only"
   replies:
   - piece: "ways to arrange only"
-    note: That is the claim that fails.
+    note: "An AI multiplies the two parents. Which step fails?"
 - key: new-case
   concept: pascals-triangle
   kind: check
@@ -76,22 +76,23 @@ exercises:
   concept: pascals-triangle
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Start from the row of ones
-  - Add the two parents
-  - Read the entry as a combination
-  reference_answer: Start from the row of ones then Add the two parents then Read the entry as a combination
+  prompt: "The raffle prints a triangle of prize counts. Each cell is built from the two above it. Which operation fills the cell?"
+  reference_answer: "Add the two entries above"
   difficulty: 2
+  options:
+  - text: "Add the two entries above"
+    correct: true
+  - text: "Multiply the two entries above"
+    note: "An AI multiplies the two parents. Which step fails?"
 - key: another-measure
   concept: pascals-triangle
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "Smaller case. Row 4 starts 1 4. What is the next entry if the next parent pair is 4 and 6?"
+  prompt: "Smaller case. Parents are 4 and 6. What is the child?"
   answer: 10
   tolerance: 0
   reference_answer: "4 plus 6 is 10."
@@ -100,37 +101,24 @@ exercises:
   concept: pascals-triangle
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Add the two parents"
+  prompt: "A repaired count. Parents are 3 and 3. What is the child?"
+  answer: 6
+  tolerance: 0
+  reference_answer: "3 plus 3 is 6."
   difficulty: 2
-  lines:
-  - "Multiply the two parents"
-  - "Add the two parents"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Add the two parents"
-  decoys:
-  - "Subtract the two parents"
-  replies:
-  - piece: "Subtract the two parents"
-    note: That is the claim that fails.
 - key: another-decision
   concept: pascals-triangle
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "What does the entry count?"
-  reference_answer: "ways to choose"
+  prompt: "Apply the decision. Parents are 3 and 3. What is the child?"
+  answer: 6
+  tolerance: 0
+  reference_answer: "3 plus 3 is 6."
   difficulty: 2
-  text: "The answer is {{ways to choose}}."
-  decoys:
-  - "ways to arrange only"
-  replies:
-  - piece: "ways to arrange only"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: pascals-triangle
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 3 is 6."
   difficulty: 2
-- key: first
+- key: count
   concept: pascals-triangle
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. Parents are 3 and 3. What is the child?"
-  answer: 6
-  tolerance: 0
-  reference_answer: "3 plus 3 is 6."
+  stage: recall
+  dimension: recall
+  prompt: "Parents are 4 and 6. What is the child?"
+  reference_answer: "4 plus 6 is 10."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{10}}"
 - key: reason
   concept: pascals-triangle
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which rule builds the next row?"
+  reference_answer: "Pascal adds the parents."
+  difficulty: 2
+  format: choice
   options:
   - text: "Sum of the two above"
     correct: true
   - text: "Product of the two above"
-    note: That is the claim that fails.
-  reference_answer: "Sum of the two above"
-  difficulty: 2
+    note: "Pascal adds the parents."
 - key: elsewhere
   concept: pascals-triangle
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "3 plus 3 is 6."
   difficulty: 2
-- key: count
+- key: first
   concept: pascals-triangle
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "Row 4 starts 1 4. What is the next entry if the next parent pair is 4 and 6?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "A menu row has parents 2 and 3. What number sits under them?"
+  reference_answer: "The child is the sum, and it counts a combination."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{10}}"
+  format: choice
+  options:
+  - text: "5"
+    correct: true
+  - text: "6"
+    note: "The child is the sum, and it counts a combination."
 - key: sequence
   concept: pascals-triangle
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Start from the row of ones
   - Add the two parents
   - Read the entry as a combination
-  reference_answer: Follow the steps in order.
+  reference_answer: Start from the row of ones → Add the two parents → Read the entry as a combination
   difficulty: 2
   stage: apply
 ---
+
 ## Pascal's triangle {#prediction}
 <!-- locator: Pascal's triangle -->
 <!-- concept: pascals-triangle -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-Each entry is the sum of the two above it. The entry in row n, position k, counts ways to choose k of n.
+Add the two parents. Multiplying them does not count combinations.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+Which row would break if you multiplied the parents instead of adding them?
 
 ## Pascal's triangle {#read}
 <!-- locator: Full text -->
 
 **An AI says each entry is the product of the two above it. What is the real rule?** Each entry is the sum of the two above it. The entry in row n, position k, counts ways to choose k of n.
 
-An AI multiplies the two parents. Which step fails?
+1. Start from the row of ones
+2. Add the two parents
+3. Read the entry as a combination
+
+**Parents are 4 and 6. What is the child?** 4 plus 6 is 10.
+
+Add the two parents. Multiplying them does not count combinations.
+
+**What does the entry count?** ways to choose
+
+### Compare the outcomes
+Row 1 2 1. The middle child of 1 and 2 is 3, not 2. The product is the mistake.
+
+**Watch for this mistake.** An AI multiplies the two parents. Which step fails?
+
+**Think back.** Which row would break if you multiplied the parents instead of adding them?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

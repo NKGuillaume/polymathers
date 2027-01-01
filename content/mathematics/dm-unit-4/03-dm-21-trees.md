@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Check it is connected
   - Check it has no cycle
   - Count the lines
-  reference_answer: Check it is connected then Check it has no cycle then Count the lines
+  reference_answer: Check it is connected → Check it has no cycle → Count the lines
   difficulty: 2
 - key: measure
   concept: tree-graphs
@@ -33,7 +33,7 @@ exercises:
   concept: tree-graphs
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "n dots need n minus 1 lines"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "A tree can have a cycle"
   replies:
   - piece: "A tree can have a cycle"
-    note: That is the claim that fails.
+    note: "An AI adds a line and says it is still a tree. Which step fails?"
 - key: decision
   concept: tree-graphs
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "n"
   replies:
   - piece: "n"
-    note: That is the claim that fails.
+    note: "An AI adds a line and says it is still a tree. Which step fails?"
 - key: new-case
   concept: tree-graphs
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: tree-graphs
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Check it is connected
-  - Check it has no cycle
-  - Count the lines
-  reference_answer: Check it is connected then Check it has no cycle then Count the lines
+  prompt: "Six prep tasks, connected, no loop. How many must-finish links?"
+  reference_answer: "Five"
   difficulty: 2
+  options:
+  - text: "Five"
+    correct: true
+  - text: "Six"
+    note: "An AI adds a line and says it is still a tree. Which step fails?"
 - key: another-measure
   concept: tree-graphs
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: tree-graphs
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "n dots need n minus 1 lines"
+  prompt: "A repaired count. Tree on 4 dots. Lines?"
+  answer: 3
+  tolerance: 0
+  reference_answer: "4 minus 1 is 3."
   difficulty: 2
-  lines:
-  - "Add a line and keep calling it a tree"
-  - "n dots need n minus 1 lines"
-  - The rule still needs a check
-  wrong: 0
-  fix: "n dots need n minus 1 lines"
-  decoys:
-  - "A tree can have a cycle"
-  replies:
-  - piece: "A tree can have a cycle"
-    note: That is the claim that fails.
 - key: another-decision
   concept: tree-graphs
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "How many lines in a tree on n dots?"
-  reference_answer: "n minus 1"
+  prompt: "Apply the decision. Tree on 4 dots. Lines?"
+  answer: 3
+  tolerance: 0
+  reference_answer: "4 minus 1 is 3."
   difficulty: 2
-  text: "The answer is {{n minus 1}}."
-  decoys:
-  - "n"
-  replies:
-  - piece: "n"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: tree-graphs
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "4 minus 1 is 3."
   difficulty: 2
-- key: first
+- key: count
   concept: tree-graphs
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. Tree on 4 dots. Lines?"
-  answer: 3
-  tolerance: 0
-  reference_answer: "4 minus 1 is 3."
+  stage: recall
+  dimension: recall
+  prompt: "A tree on 6 dots has how many lines?"
+  reference_answer: "n minus 1 is 5."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{5}}"
 - key: reason
   concept: tree-graphs
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which graph is a tree?"
+  reference_answer: "A tree has no loop."
+  difficulty: 2
+  format: choice
   options:
   - text: "Connected with n minus 1 lines"
     correct: true
   - text: "Connected with a cycle"
-    note: That is the claim that fails.
-  reference_answer: "Connected with n minus 1 lines"
-  difficulty: 2
+    note: "A tree has no loop."
 - key: elsewhere
   concept: tree-graphs
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "4 minus 1 is 3."
   difficulty: 2
-- key: count
+- key: first
   concept: tree-graphs
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "A tree on 6 dots has how many lines?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "Five folders, all reachable, no loop. How many links?"
+  reference_answer: "n minus 1."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{5}}"
+  format: choice
+  options:
+  - text: "4"
+    correct: true
+  - text: "5"
+    note: "n minus 1."
 - key: sequence
   concept: tree-graphs
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Check it is connected
   - Check it has no cycle
   - Count the lines
-  reference_answer: Follow the steps in order.
+  reference_answer: Check it is connected → Check it has no cycle → Count the lines
   difficulty: 2
   stage: apply
 ---
+
 ## Trees {#prediction}
 <!-- locator: Trees -->
 <!-- concept: tree-graphs -->
@@ -218,7 +210,7 @@ An AI connects 5 folders with 5 links and calls it a tree. What is missing or ex
 <!-- concept: tree-graphs -->
 <!-- short -->
 
-A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines. One more line makes a cycle. One fewer splits it.
+A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines.
 
 ### A closer look
 <!-- task: trace -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines. One more line makes a cycle. One fewer splits it.
+n dots need n minus 1 lines. One more line makes a cycle.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+What does one fewer line do to a tree?
 
 ## Trees {#read}
 <!-- locator: Full text -->
 
-**An AI connects 5 folders with 5 links and calls it a tree. What is missing or extra?** A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines. One more line makes a cycle. One fewer splits it.
+**An AI connects 5 folders with 5 links and calls it a tree. What is missing or extra?** A tree is connected and has no cycle. On n dots it has exactly n minus 1 lines.
 
-An AI adds a line and says it is still a tree. Which step fails?
+1. Check it is connected
+2. Check it has no cycle
+3. Count the lines
+
+**A tree on 6 dots has how many lines?** n minus 1 is 5.
+
+n dots need n minus 1 lines. One more line makes a cycle.
+
+**How many lines in a tree on n dots?** n minus 1
+
+### Compare the outcomes
+5 folders and 5 links means a loop. A tree on 5 has 4.
+
+**Watch for this mistake.** An AI adds a line and says it is still a tree. Which step fails?
+
+**Think back.** What does one fewer line do to a tree?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

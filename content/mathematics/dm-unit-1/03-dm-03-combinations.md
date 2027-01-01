@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Count the arrangements
   - Count the orders of one group
   - Divide
-  reference_answer: Count the arrangements then Count the orders of one group then Divide
+  reference_answer: Count the arrangements → Count the orders of one group → Divide
   difficulty: 2
 - key: measure
   concept: selections
@@ -33,7 +33,7 @@ exercises:
   concept: selections
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Divide by the orders of each group"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Multiply by the orders again"
   replies:
   - piece: "Multiply by the orders again"
-    note: That is the claim that fails.
+    note: "An AI forgets to divide. Which step fails?"
 - key: decision
   concept: selections
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "order matters"
   replies:
   - piece: "order matters"
-    note: That is the claim that fails.
+    note: "An AI forgets to divide. Which step fails?"
 - key: new-case
   concept: selections
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: selections
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Count the arrangements
-  - Count the orders of one group
-  - Divide
-  reference_answer: Count the arrangements then Count the orders of one group then Divide
+  prompt: "Guests pick 3 toppings from 6. Order on the pizza does not matter. Which count fits?"
+  reference_answer: "Divide the arrangements by the orders of a group"
   difficulty: 2
+  options:
+  - text: "Divide the arrangements by the orders of a group"
+    correct: true
+  - text: "Keep every order as a different pizza"
+    note: "An AI forgets to divide. Which step fails?"
 - key: another-measure
   concept: selections
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: selections
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Divide by the orders of each group"
+  prompt: "A repaired count. How many ways to choose 2 of 5?"
+  answer: 10
+  tolerance: 0
+  reference_answer: "5 times 4 over 2 is 10."
   difficulty: 2
-  lines:
-  - "Leave the arrangements as the answer"
-  - "Divide by the orders of each group"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Divide by the orders of each group"
-  decoys:
-  - "Multiply by the orders again"
-  replies:
-  - piece: "Multiply by the orders again"
-    note: That is the claim that fails.
 - key: another-decision
   concept: selections
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "Which count is a combination?"
-  reference_answer: "order does not matter"
+  prompt: "Apply the decision. How many ways to choose 2 of 5?"
+  answer: 10
+  tolerance: 0
+  reference_answer: "5 times 4 over 2 is 10."
   difficulty: 2
-  text: "The answer is {{order does not matter}}."
-  decoys:
-  - "order matters"
-  replies:
-  - piece: "order matters"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: selections
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 4 over 2 is 10."
   difficulty: 2
-- key: first
+- key: count
   concept: selections
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. How many ways to choose 2 of 5?"
-  answer: 10
-  tolerance: 0
-  reference_answer: "5 times 4 over 2 is 10."
+  stage: recall
+  dimension: recall
+  prompt: "How many ways to choose 2 of 4 toppings?"
+  reference_answer: "4 times 3 over 2 is 6."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{6}}"
 - key: reason
   concept: selections
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which rule fits choosing a committee?"
+  reference_answer: "A committee is the same in any order."
+  difficulty: 2
+  format: choice
   options:
   - text: "Divide arrangements by orders"
     correct: true
   - text: "Keep every order"
-    note: That is the claim that fails.
-  reference_answer: "Divide arrangements by orders"
-  difficulty: 2
+    note: "A committee is the same in any order."
 - key: elsewhere
   concept: selections
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 4 over 2 is 10."
   difficulty: 2
-- key: count
+- key: first
   concept: selections
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "How many ways to choose 2 of 4 toppings?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "A pizza chooses 2 of 4 toppings. How many different pizzas?"
+  reference_answer: "Order on the pizza does not make a new pizza."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{6}}"
+  format: choice
+  options:
+  - text: "6"
+    correct: true
+  - text: "12"
+    note: "Order on the pizza does not make a new pizza."
 - key: sequence
   concept: selections
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Count the arrangements
   - Count the orders of one group
   - Divide
-  reference_answer: Follow the steps in order.
+  reference_answer: Count the arrangements → Count the orders of one group → Divide
   difficulty: 2
   stage: apply
 ---
+
 ## Combinations {#prediction}
 <!-- locator: Combinations -->
 <!-- concept: selections -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-If order does not matter, count the arrangements, then divide by the number of orders of each group.
+Divide by the orders of one group. Leaving the arrangements counts seats, not toppings.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+What would you skip dividing by if the topping order on the pizza did matter?
 
 ## Combinations {#read}
 <!-- locator: Full text -->
 
 **An AI counts every order of a pizza topping set as a different pizza. What should it divide by?** If order does not matter, count the arrangements, then divide by the number of orders of each group.
 
-An AI forgets to divide. Which step fails?
+1. Count the arrangements
+2. Count the orders of one group
+3. Divide
+
+**How many ways to choose 2 of 4 toppings?** 4 times 3 over 2 is 6.
+
+Divide by the orders of one group. Leaving the arrangements counts seats, not toppings.
+
+**Which count is a combination?** order does not matter
+
+### Compare the outcomes
+ABCD as a committee is the same as DCBA. Counting both is the mistake the division removes.
+
+**Watch for this mistake.** An AI forgets to divide. Which step fails?
+
+**Think back.** What would you skip dividing by if the topping order on the pizza did matter?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

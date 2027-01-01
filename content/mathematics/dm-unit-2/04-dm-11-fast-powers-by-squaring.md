@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Write the exponent in halves
   - Square to double the exponent
   - Multiply the odd leftovers
-  reference_answer: Write the exponent in halves then Square to double the exponent then Multiply the odd leftovers
+  reference_answer: Write the exponent in halves → Square to double the exponent → Multiply the odd leftovers
   difficulty: 2
 - key: measure
   concept: fast-powers
@@ -33,7 +33,7 @@ exercises:
   concept: fast-powers
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Square to double the exponent"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Add the exponent each time"
   replies:
   - piece: "Add the exponent each time"
-    note: That is the claim that fails.
+    note: "An AI multiplies once per exponent. Which step fails?"
 - key: decision
   concept: fast-powers
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "adds one"
   replies:
   - piece: "adds one"
-    note: That is the claim that fails.
+    note: "An AI multiplies once per exponent. Which step fails?"
 - key: new-case
   concept: fast-powers
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: fast-powers
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Write the exponent in halves
-  - Square to double the exponent
-  - Multiply the odd leftovers
-  reference_answer: Write the exponent in halves then Square to double the exponent then Multiply the odd leftovers
+  prompt: "A display raises 2 to the 16 to estimate seats. Which path is shorter?"
+  reference_answer: "A chain of squares"
   difficulty: 2
+  options:
+  - text: "A chain of squares"
+    correct: true
+  - text: "Sixteen separate multiplies"
+    note: "An AI multiplies once per exponent. Which step fails?"
 - key: another-measure
   concept: fast-powers
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: fast-powers
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Square to double the exponent"
+  prompt: "A repaired count. How many squares from 2 to 2 to the 4?"
+  answer: 2
+  tolerance: 0
+  reference_answer: "2 squared is 4, 4 squared is 16."
   difficulty: 2
-  lines:
-  - "Multiply once per exponent"
-  - "Square to double the exponent"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Square to double the exponent"
-  decoys:
-  - "Add the exponent each time"
-  replies:
-  - piece: "Add the exponent each time"
-    note: That is the claim that fails.
 - key: another-decision
   concept: fast-powers
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "What does squaring do to the exponent?"
-  reference_answer: "doubles it"
+  prompt: "Apply the decision. How many squares from 2 to 2 to the 4?"
+  answer: 2
+  tolerance: 0
+  reference_answer: "2 squared is 4, 4 squared is 16."
   difficulty: 2
-  text: "The answer is {{doubles it}}."
-  decoys:
-  - "adds one"
-  replies:
-  - piece: "adds one"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: fast-powers
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "2 squared is 4, 4 squared is 16."
   difficulty: 2
-- key: first
+- key: count
   concept: fast-powers
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. How many squares from 2 to 2 to the 4?"
-  answer: 2
-  tolerance: 0
-  reference_answer: "2 squared is 4, 4 squared is 16."
+  stage: recall
+  dimension: recall
+  prompt: "How many squares turn 2 into 2 to the 8?"
+  reference_answer: "2 to 4 to 16 to 256 is three squares."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{3}}"
 - key: reason
   concept: fast-powers
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which path is faster for a large power?"
+  reference_answer: "Squaring doubles the exponent."
+  difficulty: 2
+  format: choice
   options:
   - text: "A chain of squares"
     correct: true
   - text: "One multiply per exponent"
-    note: That is the claim that fails.
-  reference_answer: "A chain of squares"
-  difficulty: 2
+    note: "Squaring doubles the exponent."
 - key: elsewhere
   concept: fast-powers
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "2 squared is 4, 4 squared is 16."
   difficulty: 2
-- key: count
+- key: first
   concept: fast-powers
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "How many squares turn 2 into 2 to the 8?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "You need 2 to the 16. How many squares from 2?"
+  reference_answer: "2, 4, 16, 256, 65536 is four squares."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{3}}"
+  format: choice
+  options:
+  - text: "4"
+    correct: true
+  - text: "16"
+    note: "2, 4, 16, 256, 65536 is four squares."
 - key: sequence
   concept: fast-powers
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Write the exponent in halves
   - Square to double the exponent
   - Multiply the odd leftovers
-  reference_answer: Follow the steps in order.
+  reference_answer: Write the exponent in halves → Square to double the exponent → Multiply the odd leftovers
   difficulty: 2
   stage: apply
 ---
+
 ## Fast powers by squaring {#prediction}
 <!-- locator: Fast powers by squaring -->
 <!-- concept: fast-powers -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-Square to double the exponent. A power of 2 in the exponent becomes a chain of squares, not a chain of multiplies.
+Square to double the exponent. One multiply per exponent is the long path.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+Which exponent is not a power of 2, so squaring alone is not enough?
 
 ## Fast powers by squaring {#read}
 <!-- locator: Full text -->
 
 **An AI multiplies by 2, one hundred times, to get 2 to the 100. What shorter path uses squaring?** Square to double the exponent. A power of 2 in the exponent becomes a chain of squares, not a chain of multiplies.
 
-An AI multiplies once per exponent. Which step fails?
+1. Write the exponent in halves
+2. Square to double the exponent
+3. Multiply the odd leftovers
+
+**How many squares turn 2 into 2 to the 8?** 2 to 4 to 16 to 256 is three squares.
+
+Square to double the exponent. One multiply per exponent is the long path.
+
+**What does squaring do to the exponent?** doubles it
+
+### Compare the outcomes
+2 to the 8 by multiplying is 7 multiplies. By squaring it is 3. The chain is the point.
+
+**Watch for this mistake.** An AI multiplies once per exponent. Which step fails?
+
+**Think back.** Which exponent is not a power of 2, so squaring alone is not enough?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

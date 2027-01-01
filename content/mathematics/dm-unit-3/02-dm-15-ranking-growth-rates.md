@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Name what doubling does to each cost
   - Compare those changes
   - Rank the fastest grower last
-  reference_answer: Name what doubling does to each cost then Compare those changes then Rank the fastest grower last
+  reference_answer: Name what doubling does to each cost → Compare those changes → Rank the fastest grower last
   difficulty: 2
 - key: measure
   concept: growth-rates
@@ -33,7 +33,7 @@ exercises:
   concept: growth-rates
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Rank by what doubling does"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Rank by the name of the loop"
   replies:
   - piece: "Rank by the name of the loop"
-    note: That is the claim that fails.
+    note: "An AI ranks by the cost on one small input. Which step fails?"
 - key: decision
   concept: growth-rates
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "the constant"
   replies:
   - piece: "the constant"
-    note: That is the claim that fails.
+    note: "An AI ranks by the cost on one small input. Which step fails?"
 - key: new-case
   concept: growth-rates
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: growth-rates
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Name what doubling does to each cost
-  - Compare those changes
-  - Rank the fastest grower last
-  reference_answer: Name what doubling does to each cost then Compare those changes then Rank the fastest grower last
+  prompt: "Doubling a photo library quadruples the finder time. Which cost is that?"
+  reference_answer: "A nested loop"
   difficulty: 2
+  options:
+  - text: "A nested loop"
+    correct: true
+  - text: "A single pass"
+    note: "An AI ranks by the cost on one small input. Which step fails?"
 - key: another-measure
   concept: growth-rates
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: growth-rates
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Rank by what doubling does"
+  prompt: "A repaired count. Linear cost is 5 on 5 items. About how many on 10?"
+  answer: 10
+  tolerance: 0
+  reference_answer: "Doubling doubles a linear cost."
   difficulty: 2
-  lines:
-  - "Rank by one small input"
-  - "Rank by what doubling does"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Rank by what doubling does"
-  decoys:
-  - "Rank by the name of the loop"
-  replies:
-  - piece: "Rank by the name of the loop"
-    note: That is the claim that fails.
 - key: another-decision
   concept: growth-rates
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "Which cost grows fastest?"
-  reference_answer: "the nested loop"
+  prompt: "Apply the decision. Linear cost is 5 on 5 items. About how many on 10?"
+  answer: 10
+  tolerance: 0
+  reference_answer: "Doubling doubles a linear cost."
   difficulty: 2
-  text: "The answer is {{the nested loop}}."
-  decoys:
-  - "the constant"
-  replies:
-  - piece: "the constant"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: growth-rates
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "Doubling doubles a linear cost."
   difficulty: 2
-- key: first
+- key: count
   concept: growth-rates
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. Linear cost is 5 on 5 items. About how many on 10?"
-  answer: 10
-  tolerance: 0
-  reference_answer: "Doubling doubles a linear cost."
+  stage: recall
+  dimension: recall
+  prompt: "A nested loop does 4 steps on 2 items. About how many on 4?"
+  reference_answer: "Doubling squares a nested loop, so about 16."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{16}}"
 - key: reason
   concept: growth-rates
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which ranking is right?"
+  reference_answer: "Doubling is the test."
+  difficulty: 2
+  format: choice
   options:
   - text: "Nested grows faster than linear"
     correct: true
   - text: "They grow the same"
-    note: That is the claim that fails.
-  reference_answer: "Nested grows faster than linear"
-  difficulty: 2
+    note: "Doubling is the test."
 - key: elsewhere
   concept: growth-rates
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "Doubling doubles a linear cost."
   difficulty: 2
-- key: count
+- key: first
   concept: growth-rates
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "A nested loop does 4 steps on 2 items. About how many on 4 items?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "A scan takes 20 steps on 20 items. About how many on 40?"
+  reference_answer: "A single pass doubles. A nested loop would square."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{16}}"
+  format: choice
+  options:
+  - text: "40"
+    correct: true
+  - text: "400"
+    note: "A single pass doubles. A nested loop would square."
 - key: sequence
   concept: growth-rates
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Name what doubling does to each cost
   - Compare those changes
   - Rank the fastest grower last
-  reference_answer: Follow the steps in order.
+  reference_answer: Name what doubling does to each cost → Compare those changes → Rank the fastest grower last
   difficulty: 2
   stage: apply
 ---
+
 ## Ranking growth rates {#prediction}
 <!-- locator: Ranking growth rates -->
 <!-- concept: growth-rates -->
@@ -218,7 +210,7 @@ An AI says a nested loop and a single loop grow the same way. What happens to ea
 <!-- concept: growth-rates -->
 <!-- short -->
 
-When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples. Rank by what doubling does.
+When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples.
 
 ### A closer look
 <!-- task: trace -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples. Rank by what doubling does.
+Rank by what doubling does. One small input cannot rank them.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+Which cost would not change at all when the input doubles?
 
 ## Ranking growth rates {#read}
 <!-- locator: Full text -->
 
-**An AI says a nested loop and a single loop grow the same way. What happens to each when the input doubles?** When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples. Rank by what doubling does.
+**An AI says a nested loop and a single loop grow the same way. What happens to each when the input doubles?** When the input doubles, a constant stays put, a linear cost doubles, and a nested loop roughly quadruples.
 
-An AI ranks by the cost on one small input. Which step fails?
+1. Name what doubling does to each cost
+2. Compare those changes
+3. Rank the fastest grower last
+
+**A nested loop does 4 steps on 2 items. About how many on 4 items?** Doubling squares a nested loop, so about 16.
+
+Rank by what doubling does. One small input cannot rank them.
+
+**Which cost grows fastest?** the nested loop
+
+### Compare the outcomes
+On 2 items both loops look small. Doubling separates them: one doubles, one quadruples.
+
+**Watch for this mistake.** An AI ranks by the cost on one small input. Which step fails?
+
+**Think back.** Which cost would not change at all when the input doubles?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

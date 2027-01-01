@@ -21,9 +21,9 @@ exercises:
   - The arrows form a cycle
   - No course can be first
   solved:
-  - The arrows loop
-  - Nothing can come first
-  - No schedule exists
+  - A cycle means nothing can come first, so no schedule exists
+  - The reading forces it
+  - Evidence that one of the two requirements was recorded in error
   parts:
   - kind: choice
     ask: Which claim fits the failure?
@@ -53,7 +53,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: case
-  prompt: "How many readings in the log point at the cause?"
+  prompt: "How many readings force the diagnosis?"
   answer: 1
   tolerance: 0
   reference_answer: One reading forces the diagnosis.
@@ -77,11 +77,11 @@ exercises:
   format: choice
   prompt: "Which response tests the diagnosis?"
   options:
-  - text: "A result that would overturn the preferred diagnosis"
+  - text: "Evidence that one of the two requirements was recorded in error"
     correct: true
-  - text: "A prettier chart of the same data"
-    note: A chart does not remove the cause.
-  reference_answer: A result that would overturn the diagnosis.
+  - text: "Reprint the same log in a new font"
+    note: A font does not remove the cause.
+  reference_answer: "Evidence that one of the two requirements was recorded in error"
   difficulty: 2
 ---
 
@@ -102,7 +102,7 @@ Name the reading that forces the claim, then name the result that would overturn
 ## Two courses block each other {#read}
 <!-- locator: Full text -->
 
-The planner cannot place two courses, because each one requires the other.
+The planner cannot place two courses, because each one requires the other. A cycle means nothing can come first, so no schedule exists
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

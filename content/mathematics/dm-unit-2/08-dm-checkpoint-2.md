@@ -16,13 +16,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Buses leave every 12 minutes. A clock reads 50 minutes. Which slot is that?"
+  prompt: "A tram loop is 12 minutes. You arrive at minute 50. Which face of the loop are you on?"
   options:
-  - text: "50 modulo 12"
+  - text: "The remainder of 50 divided by 12"
     correct: true
-  - text: "50 plus 12"
-    note: That is the claim that fails.
-  reference_answer: "50 modulo 12"
+  - text: "50 added to 12"
+    note: "The face is the remainder."
+  reference_answer: "The remainder of 50 divided by 12"
   difficulty: 2
 - key: field-02
   concept: euclids-algorithm
@@ -30,13 +30,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Two routes repeat every 18 and 12 minutes. Which loop finds the shared interval?"
+  prompt: "Two bells ring every 18 and every 12 minutes. Which procedure finds the longest stretch they share?"
   options:
-  - text: "Replace the larger by the remainder until 0"
+  - text: "Replace the larger gap by the remainder until nothing is left"
     correct: true
-  - text: "Add the two intervals"
-    note: That is the claim that fails.
-  reference_answer: "Replace the larger by the remainder until 0"
+  - text: "Add the two gaps"
+    note: "The last nonzero remainder is the shared gap."
+  reference_answer: "Replace the larger gap by the remainder until nothing is left"
   difficulty: 2
 - key: field-03
   concept: modular-inverses
@@ -44,13 +44,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A step of 5 minutes on a 12-minute clock. Which fact says the step can be undone?"
+  prompt: "A step of 5 on a 12-minute dial. Which fact says you can walk the step backward?"
   options:
-  - text: "5 shares no divisor with 12 other than 1"
+  - text: "5 and 12 share no divisor except 1"
     correct: true
-  - text: "5 is larger than 1"
-    note: That is the claim that fails.
-  reference_answer: "5 shares no divisor with 12 other than 1"
+  - text: "5 is bigger than 1"
+    note: "A shared factor blocks the undo."
+  reference_answer: "5 and 12 share no divisor except 1"
   difficulty: 2
 - key: field-04
   concept: fast-powers
@@ -58,13 +58,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A display raises 2 to the 16 to estimate seats. Which path is shorter?"
+  prompt: "A board needs 2 to the 16. Which path uses fewer multiplies?"
   options:
-  - text: "A chain of squares"
+  - text: "Four squarings from 2"
     correct: true
-  - text: "Sixteen separate multiplies"
-    note: That is the claim that fails.
-  reference_answer: "A chain of squares"
+  - text: "Sixteen separate multiplies by 2"
+    note: "Squaring doubles the exponent."
+  reference_answer: "Four squarings from 2"
   difficulty: 2
 - key: field-05
   concept: public-key-encryption
@@ -72,12 +72,12 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A depot must read the Sunday roster and nobody else should. Which key wraps the roster?"
+  prompt: "A sealed envelope should open for one office only. Which key closes the envelope?"
   options:
   - text: "The depot public key"
     correct: true
   - text: "The depot secret key"
-    note: That is the claim that fails.
+    note: "The public key locks. The secret key unlocks."
   reference_answer: "The depot public key"
   difficulty: 2
 ---

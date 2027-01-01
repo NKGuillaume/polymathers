@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Count the items
   - Count the boxes
   - Compare and conclude a repeat
-  reference_answer: Count the items then Count the boxes then Compare and conclude a repeat
+  reference_answer: Count the items → Count the boxes → Compare and conclude a repeat
   difficulty: 2
 - key: measure
   concept: pigeonhole-principle
@@ -33,7 +33,7 @@ exercises:
   concept: pigeonhole-principle
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "More items than boxes forces a share"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Equal counts force a share"
   replies:
   - piece: "Equal counts force a share"
-    note: That is the claim that fails.
+    note: "An AI says you must name the pair. Which step fails?"
 - key: decision
   concept: pigeonhole-principle
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "naming the pair"
   replies:
   - piece: "naming the pair"
-    note: That is the claim that fails.
+    note: "An AI says you must name the pair. Which step fails?"
 - key: new-case
   concept: pigeonhole-principle
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: pigeonhole-principle
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Count the items
-  - Count the boxes
-  - Compare and conclude a repeat
-  reference_answer: Count the items then Count the boxes then Compare and conclude a repeat
+  prompt: "7 toppings and 8 pizzas, each pizza picks one topping. Which claim is forced?"
+  reference_answer: "Two pizzas share a topping"
   difficulty: 2
+  options:
+  - text: "Two pizzas share a topping"
+    correct: true
+  - text: "Every pizza can have a unique topping"
+    note: "An AI says you must name the pair. Which step fails?"
 - key: another-measure
   concept: pigeonhole-principle
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: pigeonhole-principle
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "More items than boxes forces a share"
+  prompt: "A repaired count. 5 pigeonholes. How many pigeons force a share?"
+  answer: 6
+  tolerance: 0
+  reference_answer: "5 holes, so 6 forces a share."
   difficulty: 2
-  lines:
-  - "You must name the pair"
-  - "More items than boxes forces a share"
-  - The rule still needs a check
-  wrong: 0
-  fix: "More items than boxes forces a share"
-  decoys:
-  - "Equal counts force a share"
-  replies:
-  - piece: "Equal counts force a share"
-    note: That is the claim that fails.
 - key: another-decision
   concept: pigeonhole-principle
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "What forces the repeat?"
-  reference_answer: "more items than boxes"
+  prompt: "Apply the decision. 5 pigeonholes. How many pigeons force a share?"
+  answer: 6
+  tolerance: 0
+  reference_answer: "5 holes, so 6 forces a share."
   difficulty: 2
-  text: "The answer is {{more items than boxes}}."
-  decoys:
-  - "naming the pair"
-  replies:
-  - piece: "naming the pair"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: pigeonhole-principle
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "5 holes, so 6 forces a share."
   difficulty: 2
-- key: first
+- key: count
   concept: pigeonhole-principle
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. 5 pigeonholes. How many pigeons force a share?"
-  answer: 6
-  tolerance: 0
-  reference_answer: "5 holes, so 6 forces a share."
+  stage: recall
+  dimension: recall
+  prompt: "How many people force two to share a birth month?"
+  reference_answer: "12 months, so 13 forces a share."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{13}}"
 - key: reason
   concept: pigeonhole-principle
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which claim is the principle?"
+  reference_answer: "The proof does not need the pair."
+  difficulty: 2
+  format: choice
   options:
   - text: "More items than boxes"
     correct: true
   - text: "Name the pair first"
-    note: That is the claim that fails.
-  reference_answer: "More items than boxes"
-  difficulty: 2
+    note: "The proof does not need the pair."
 - key: elsewhere
   concept: pigeonhole-principle
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "5 holes, so 6 forces a share."
   difficulty: 2
-- key: count
+- key: first
   concept: pigeonhole-principle
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "How many people force two to share a birth month?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "Codes are 4 digits and 10001 students need one. What is forced?"
+  reference_answer: "There are only 10000 four-digit codes."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{13}}"
+  format: choice
+  options:
+  - text: "Two students share a code"
+    correct: true
+  - text: "Every student can have a unique code"
+    note: "There are only 10000 four-digit codes."
 - key: sequence
   concept: pigeonhole-principle
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Count the items
   - Count the boxes
   - Compare and conclude a repeat
-  reference_answer: Follow the steps in order.
+  reference_answer: Count the items → Count the boxes → Compare and conclude a repeat
   difficulty: 2
   stage: apply
 ---
+
 ## The pigeonhole principle {#prediction}
 <!-- locator: The pigeonhole principle -->
 <!-- concept: pigeonhole-principle -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-If you have more items than boxes, at least one box holds two. You do not need to find which pair.
+More items than boxes forces a share. Naming the pair is not required.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+How many extra people would you need before a 12-month calendar must repeat?
 
 ## The pigeonhole principle {#read}
 <!-- locator: Full text -->
 
 **An AI says 13 people can all have different birth months. What forces a shared month?** If you have more items than boxes, at least one box holds two. You do not need to find which pair.
 
-An AI says you must name the pair. Which step fails?
+1. Count the items
+2. Count the boxes
+3. Compare and conclude a repeat
+
+**How many people force two to share a birth month?** 12 months, so 13 forces a share.
+
+More items than boxes forces a share. Naming the pair is not required.
+
+**What forces the repeat?** more items than boxes
+
+### Compare the outcomes
+12 months, 13 people. You can prove a shared month without naming who shares it.
+
+**Watch for this mistake.** An AI says you must name the pair. Which step fails?
+
+**Think back.** How many extra people would you need before a 12-month calendar must repeat?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

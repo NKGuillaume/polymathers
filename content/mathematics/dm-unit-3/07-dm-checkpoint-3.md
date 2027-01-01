@@ -16,13 +16,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The finder halves the photo set each pass. 64 photos. How many passes to one?"
+  prompt: "A photo shelf of 128 is cut in half each pass. How many cuts reach a single photo?"
   options:
-  - text: "Six halvings"
+  - text: "Seven cuts"
     correct: true
-  - text: "Sixty-four comparisons"
-    note: That is the claim that fails.
-  reference_answer: "Six halvings"
+  - text: "One hundred twenty-eight comparisons"
+    note: "Each cut halves the shelf."
+  reference_answer: "Seven cuts"
   difficulty: 2
 - key: field-02
   concept: growth-rates
@@ -30,13 +30,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Doubling the library quadruples the finder time. Which cost is that?"
+  prompt: "Doubling the album makes the finder about four times slower. Which shape of work is that?"
   options:
-  - text: "A nested loop"
+  - text: "Work that squares when the input doubles"
     correct: true
-  - text: "A single pass"
-    note: That is the claim that fails.
-  reference_answer: "A nested loop"
+  - text: "Work that doubles when the input doubles"
+    note: "Four times is the nested shape."
+  reference_answer: "Work that squares when the input doubles"
   difficulty: 2
 - key: field-03
   concept: arithmetic-sums
@@ -44,13 +44,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The finder spends 5, then 4, then 3, then 2, then 1 comparisons. Which number is the whole job?"
+  prompt: "A shrinking scan bills 6, then 5, then 4, then 3, then 2, then 1. What do you report as the work?"
   options:
-  - text: "The sum, 15"
+  - text: "21, the sum"
     correct: true
-  - text: "The last pass, 1"
-    note: That is the claim that fails.
-  reference_answer: "The sum, 15"
+  - text: "1, the last pass"
+    note: "The job is the sum of the passes."
+  reference_answer: "21, the sum"
   difficulty: 2
 - key: field-04
   concept: recurrences
@@ -58,13 +58,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Each pass costs one comparison plus whatever the half-size pass costs. Which formula is allowed?"
+  prompt: "The bill for a shelf is 1 plus the bill for half a shelf, and an empty shelf bills 0. Which formula may stand?"
   options:
-  - text: "One that matches the recurrence and the base"
+  - text: "One that fits the bill and the empty shelf"
     correct: true
-  - text: "One that matches only the base"
-    note: That is the claim that fails.
-  reference_answer: "One that matches the recurrence and the base"
+  - text: "One that fits only the empty shelf"
+    note: "Both the rule and the base must hold."
+  reference_answer: "One that fits the bill and the empty shelf"
   difficulty: 2
 - key: field-05
   concept: recursion-tree
@@ -72,13 +72,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Each call splits in two and every call costs 1. Which total is right?"
+  prompt: "A call tree charges 1 at every node and forks in two. Where does the bill come from?"
   options:
-  - text: "The sum of every level"
+  - text: "The sum across every level of the tree"
     correct: true
-  - text: "The cost of one branch"
-    note: That is the claim that fails.
-  reference_answer: "The sum of every level"
+  - text: "The cost along a single branch"
+    note: "The tree is the sum of its levels."
+  reference_answer: "The sum across every level of the tree"
   difficulty: 2
 ---
 

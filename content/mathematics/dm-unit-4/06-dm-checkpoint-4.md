@@ -15,13 +15,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Tasks become dots. A task that must finish before another becomes a line. What was left out?"
+  prompt: "The cook draws a dot per task and a line only for a must-finish-before link. Which fact is now invisible?"
   options:
-  - text: "Anything that was not a must-finish-before link"
+  - text: "Any fact that was not a must-finish-before link"
     correct: true
-  - text: "The drawing shows every fact about the kitchen"
-    note: That is the claim that fails.
-  reference_answer: "Anything that was not a must-finish-before link"
+  - text: "Every fact about the kitchen"
+    note: "The line is a choice."
+  reference_answer: "Any fact that was not a must-finish-before link"
   difficulty: 2
 - key: field-02
   concept: acyclic-graphs
@@ -29,13 +29,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Chopping requires the washed vegetables, and washing requires the chopped ones. What is blocked?"
+  prompt: "Washing waits on chopping, and chopping waits on washing. What can the cook do first?"
   options:
-  - text: "Any starting order"
+  - text: "Nothing, until one wait is removed"
     correct: true
-  - text: "Only the last task"
-    note: That is the claim that fails.
-  reference_answer: "Any starting order"
+  - text: "Start with washing"
+    note: "A loop has no first task."
+  reference_answer: "Nothing, until one wait is removed"
   difficulty: 2
 - key: field-03
   concept: tree-graphs
@@ -43,13 +43,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Six prep tasks, connected, no loop. How many must-finish links?"
+  prompt: "Eight stations, every station reachable, and no loop in the links. How many links is that?"
   options:
-  - text: "Five"
+  - text: "Seven"
     correct: true
-  - text: "Six"
-    note: That is the claim that fails.
-  reference_answer: "Five"
+  - text: "Eight"
+    note: "A tree on n dots has n minus 1 lines."
+  reference_answer: "Seven"
   difficulty: 2
 - key: field-04
   concept: shortest-paths
@@ -57,13 +57,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "One route has two steps of cost 3. Another has one step of cost 8. Which is cheaper?"
+  prompt: "The walk-in fridge is two corridors of length 3, or one corridor of length 7. Which walk is shorter?"
   options:
-  - text: "The two steps, total 6"
+  - text: "The two corridors, total 6"
     correct: true
-  - text: "The single step"
-    note: That is the claim that fails.
-  reference_answer: "The two steps, total 6"
+  - text: "The single corridor of 7"
+    note: "Cost, not count, decides."
+  reference_answer: "The two steps, total 4"
   difficulty: 2
 ---
 

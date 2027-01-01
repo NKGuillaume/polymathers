@@ -31,13 +31,13 @@ exercises:
     - More students than distinct codes forces a shared code
     wrong:
     - t: A rounding error
-      note: Rounding does not create this failure.
-    reply: More students than distinct codes forces a shared code
+      note: Rounding does not create a shared code.
+    reply: More items than boxes forces a share.
   - kind: line
     isLog: true
     ask: Which reading shows the cause?
     right: 2
-    miss: Look for the reading that forces the diagnosis.
+    miss: Look for more students than codes.
     reply: More students than codes were issued
   - kind: choice
     ask: What would overturn the diagnosis?
@@ -46,14 +46,14 @@ exercises:
     wrong:
     - t: A prettier chart of the same data
       note: A chart does not remove the cause.
-    reply: Evidence that more distinct codes were issued than students
+    reply: More codes than students would remove the force.
 - key: second-look
   concept: pigeonhole-principle
   kind: check
   dimension: application
   format: numeric
   case_of: case
-  prompt: "How many readings in the log point at the cause?"
+  prompt: "How many readings force the diagnosis?"
   answer: 1
   tolerance: 0
   reference_answer: One reading forces the diagnosis.
@@ -77,11 +77,11 @@ exercises:
   format: choice
   prompt: "Which response tests the diagnosis?"
   options:
-  - text: "A result that would overturn the preferred diagnosis"
+  - text: "Count the codes actually issued"
     correct: true
-  - text: "A prettier chart of the same data"
-    note: A chart does not remove the cause.
-  reference_answer: A result that would overturn the diagnosis.
+  - text: "Reprint the codes in a new font"
+    note: A font does not change how many codes exist.
+  reference_answer: Count the codes. More students than codes forces a share.
   difficulty: 2
 ---
 
@@ -102,7 +102,7 @@ Name the reading that forces the claim, then name the result that would overturn
 ## Two students, one code {#read}
 <!-- locator: Full text -->
 
-Two students get the same unique 4-digit code.
+Two students get the same unique 4-digit code. More students than codes forces a share.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

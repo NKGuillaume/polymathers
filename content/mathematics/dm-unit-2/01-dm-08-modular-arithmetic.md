@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Divide by the modulus
   - Keep the remainder
   - Compare remainders
-  reference_answer: Divide by the modulus then Keep the remainder then Compare remainders
+  reference_answer: Divide by the modulus → Keep the remainder → Compare remainders
   difficulty: 2
 - key: measure
   concept: modular-arithmetic
@@ -33,7 +33,7 @@ exercises:
   concept: modular-arithmetic
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Equal remainders mean the same slot"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Remainders can exceed the modulus"
   replies:
   - piece: "Remainders can exceed the modulus"
-    note: That is the claim that fails.
+    note: "An AI says equal remainders mean the numbers are equal. Which step fails?"
 - key: decision
   concept: modular-arithmetic
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "same size"
   replies:
   - piece: "same size"
-    note: That is the claim that fails.
+    note: "An AI says equal remainders mean the numbers are equal. Which step fails?"
 - key: new-case
   concept: modular-arithmetic
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: modular-arithmetic
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Divide by the modulus
-  - Keep the remainder
-  - Compare remainders
-  reference_answer: Divide by the modulus then Keep the remainder then Compare remainders
+  prompt: "A clock reads 17. On a 12-hour face, which hour is that?"
+  reference_answer: "5"
   difficulty: 2
+  options:
+  - text: "5"
+    correct: true
+  - text: "17"
+    note: "An AI says equal remainders mean the numbers are equal. Which step fails?"
 - key: another-measure
   concept: modular-arithmetic
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: modular-arithmetic
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Equal remainders mean the same slot"
+  prompt: "A repaired count. What is 25 modulo 7?"
+  answer: 4
+  tolerance: 0
+  reference_answer: "7 times 3 is 21, remainder 4."
   difficulty: 2
-  lines:
-  - "Equal remainders mean equal numbers"
-  - "Equal remainders mean the same slot"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Equal remainders mean the same slot"
-  decoys:
-  - "Remainders can exceed the modulus"
-  replies:
-  - piece: "Remainders can exceed the modulus"
-    note: That is the claim that fails.
 - key: another-decision
   concept: modular-arithmetic
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "When are two times the same hour?"
-  reference_answer: "same remainder"
+  prompt: "Apply the decision. What is 25 modulo 7?"
+  answer: 4
+  tolerance: 0
+  reference_answer: "7 times 3 is 21, remainder 4."
   difficulty: 2
-  text: "The answer is {{same remainder}}."
-  decoys:
-  - "same size"
-  replies:
-  - piece: "same size"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: modular-arithmetic
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "7 times 3 is 21, remainder 4."
   difficulty: 2
-- key: first
+- key: count
   concept: modular-arithmetic
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. What is 25 modulo 7?"
-  answer: 4
-  tolerance: 0
-  reference_answer: "7 times 3 is 21, remainder 4."
+  stage: recall
+  dimension: recall
+  prompt: "What is 17 modulo 12?"
+  reference_answer: "12 goes into 17 once, remainder 5."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{5}}"
 - key: reason
   concept: modular-arithmetic
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which pair is the same modulo 12?"
+  reference_answer: "The slot is the remainder."
+  difficulty: 2
+  format: choice
   options:
   - text: "Same remainder"
     correct: true
   - text: "Different remainders"
-    note: That is the claim that fails.
-  reference_answer: "Same remainder"
-  difficulty: 2
+    note: "The slot is the remainder."
 - key: elsewhere
   concept: modular-arithmetic
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "7 times 3 is 21, remainder 4."
   difficulty: 2
-- key: count
+- key: first
   concept: modular-arithmetic
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "What is 17 modulo 12?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "Buses leave every 12 minutes. A clock reads 50 minutes past the hour. Which slot is that?"
+  reference_answer: "The slot is the remainder."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{5}}"
+  format: choice
+  options:
+  - text: "50 modulo 12"
+    correct: true
+  - text: "50 plus 12"
+    note: "The slot is the remainder."
 - key: sequence
   concept: modular-arithmetic
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Divide by the modulus
   - Keep the remainder
   - Compare remainders
-  reference_answer: Follow the steps in order.
+  reference_answer: Divide by the modulus → Keep the remainder → Compare remainders
   difficulty: 2
   stage: apply
 ---
+
 ## Modular arithmetic {#prediction}
 <!-- locator: Modular arithmetic -->
 <!-- concept: modular-arithmetic -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-Two numbers are the same modulo n when they leave the same remainder. On a 12-hour clock, 17 and 5 are the same hour.
+Equal remainders mean the same slot, not the same number.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+What modulus would make 17 and 5 different hours?
 
 ## Modular arithmetic {#read}
 <!-- locator: Full text -->
 
 **An AI says 17 and 5 are different, so they cannot be the same hour. What clock makes them the same?** Two numbers are the same modulo n when they leave the same remainder. On a 12-hour clock, 17 and 5 are the same hour.
 
-An AI says equal remainders mean the numbers are equal. Which step fails?
+1. Divide by the modulus
+2. Keep the remainder
+3. Compare remainders
+
+**What is 17 modulo 12?** 12 goes into 17 once, remainder 5.
+
+Equal remainders mean the same slot, not the same number.
+
+**When are two times the same hour?** same remainder
+
+### Compare the outcomes
+17 and 5 look different. On a 12-hour clock they are the same hour, because both leave remainder 5.
+
+**Watch for this mistake.** An AI says equal remainders mean the numbers are equal. Which step fails?
+
+**Think back.** What modulus would make 17 and 5 different hours?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

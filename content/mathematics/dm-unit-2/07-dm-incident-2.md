@@ -21,9 +21,9 @@ exercises:
   - Odd lockers are never visited
   - Half the lockers stay empty
   solved:
-  - A step of 2 stays on one parity
-  - The other parity is unreachable
-  - The modulus split the lockers
+  - A step of 2 never changes parity, so half the lockers are unreachable
+  - The reading forces it
+  - Evidence the step size shares no factor with the number of lockers
   parts:
   - kind: choice
     ask: Which claim fits the failure?
@@ -53,7 +53,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: case
-  prompt: "How many readings in the log point at the cause?"
+  prompt: "How many readings force the diagnosis?"
   answer: 1
   tolerance: 0
   reference_answer: One reading forces the diagnosis.
@@ -77,11 +77,11 @@ exercises:
   format: choice
   prompt: "Which response tests the diagnosis?"
   options:
-  - text: "A result that would overturn the preferred diagnosis"
+  - text: "Evidence the step size shares no factor with the number of lockers"
     correct: true
-  - text: "A prettier chart of the same data"
-    note: A chart does not remove the cause.
-  reference_answer: A result that would overturn the diagnosis.
+  - text: "Reprint the same log in a new font"
+    note: A font does not remove the cause.
+  reference_answer: "Evidence the step size shares no factor with the number of lockers"
   difficulty: 2
 ---
 
@@ -102,7 +102,7 @@ Name the reading that forces the claim, then name the result that would overturn
 ## Lockers skipped {#read}
 <!-- locator: Full text -->
 
-A program that jumps two lockers at a time never uses half of them.
+A program that jumps two lockers at a time never uses half of them. A step of 2 never changes parity, so half the lockers are unreachable
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

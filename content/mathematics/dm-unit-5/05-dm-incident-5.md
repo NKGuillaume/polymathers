@@ -21,9 +21,9 @@ exercises:
   - No event leaves the locked state
   - The user cannot get back in
   solved:
-  - A state was drawn with no way out
-  - The unlock event was never planned
-  - The machine is stuck
+  - The locked state has no outgoing event, so nothing can unlock it
+  - The reading forces it
+  - Evidence that an unlock event exists and was not shown
   parts:
   - kind: choice
     ask: Which claim fits the failure?
@@ -53,7 +53,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: case
-  prompt: "How many readings in the log point at the cause?"
+  prompt: "How many readings force the diagnosis?"
   answer: 1
   tolerance: 0
   reference_answer: One reading forces the diagnosis.
@@ -77,11 +77,11 @@ exercises:
   format: choice
   prompt: "Which response tests the diagnosis?"
   options:
-  - text: "A result that would overturn the preferred diagnosis"
+  - text: "Evidence that an unlock event exists and was not shown"
     correct: true
-  - text: "A prettier chart of the same data"
-    note: A chart does not remove the cause.
-  reference_answer: A result that would overturn the diagnosis.
+  - text: "Reprint the same log in a new font"
+    note: A font does not remove the cause.
+  reference_answer: "Evidence that an unlock event exists and was not shown"
   difficulty: 2
 ---
 
@@ -102,7 +102,7 @@ Name the reading that forces the claim, then name the result that would overturn
 ## The account stays locked {#read}
 <!-- locator: Full text -->
 
-An account locks after three wrong tries, and nothing can unlock it.
+An account locks after three wrong tries, and nothing can unlock it. The locked state has no outgoing event, so nothing can unlock it
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

@@ -15,12 +15,12 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A guest sits only if they replied and they are on the list. Reply is missing. Which value is the and?"
+  prompt: "A seat is given only when the reply arrived and the name is on the list. The reply never arrived. What is the and?"
   options:
   - text: "False"
     correct: true
   - text: "True"
-    note: That is the claim that fails.
+    note: "And needs both parts."
   reference_answer: "False"
   difficulty: 2
 - key: field-02
@@ -29,13 +29,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The seating plan locks after the final count, and no event reopens it. What was missing?"
+  prompt: "The plan freezes after the headcount, and no button reopens it. What is missing from the machine?"
   options:
-  - text: "An event that leaves the locked state"
+  - text: "A way out of the frozen state"
     correct: true
-  - text: "Another guest"
-    note: That is the claim that fails.
-  reference_answer: "An event that leaves the locked state"
+  - text: "Another guest name"
+    note: "A state with no arrow out is a trap."
+  reference_answer: "A way out of the frozen state"
   difficulty: 2
 - key: field-03
   concept: graph-colouring
@@ -43,13 +43,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Two guests who cannot share a table are linked. Which assignment works?"
+  prompt: "A line joins two people who must not sit together. Which table plan is legal?"
   options:
-  - text: "Linked guests get different tables"
+  - text: "Joined guests sit at different tables"
     correct: true
-  - text: "Linked guests share a table"
-    note: That is the claim that fails.
-  reference_answer: "Linked guests get different tables"
+  - text: "Joined guests share a table"
+    note: "A line must join two colors."
+  reference_answer: "Joined guests sit at different tables"
   difficulty: 2
 - key: field-04
   concept: np-problems
@@ -57,13 +57,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A proposed seating has no linked pair together. Which part is the check you keep?"
+  prompt: "Someone hands you a finished seating with no joined pair at one table. Which job stays yours?"
   options:
-  - text: "Confirming the proposal has no clash"
+  - text: "Confirm the proposal has no clash"
     correct: true
-  - text: "Proving no better seating exists"
-    note: That is the claim that fails.
-  reference_answer: "Confirming the proposal has no clash"
+  - text: "Prove no better seating exists"
+    note: "Hand over the search. Keep the check."
+  reference_answer: "Confirm the proposal has no clash"
   difficulty: 2
 ---
 

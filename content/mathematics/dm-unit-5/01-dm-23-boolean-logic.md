@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Name each part
   - Combine with and or or
   - Check the case you have
-  reference_answer: Name each part then Combine with and or or then Check the case you have
+  reference_answer: Name each part → Combine with and or or → Check the case you have
   difficulty: 2
 - key: measure
   concept: boolean-logic
@@ -33,7 +33,7 @@ exercises:
   concept: boolean-logic
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Or means at least one is true"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "And means either is enough"
   replies:
   - piece: "And means either is enough"
-    note: That is the claim that fails.
+    note: "An AI treats or as both-must-be-true. Which step fails?"
 - key: decision
   concept: boolean-logic
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "both parts"
   replies:
   - piece: "both parts"
-    note: That is the claim that fails.
+    note: "An AI treats or as both-must-be-true. Which step fails?"
 - key: new-case
   concept: boolean-logic
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: boolean-logic
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Name each part
-  - Combine with and or or
-  - Check the case you have
-  reference_answer: Name each part then Combine with and or or then Check the case you have
+  prompt: "A guest sits only if they replied and they are on the list. Reply is missing. Which value is the and?"
+  reference_answer: "False"
   difficulty: 2
+  options:
+  - text: "False"
+    correct: true
+  - text: "True"
+    note: "An AI treats or as both-must-be-true. Which step fails?"
 - key: another-measure
   concept: boolean-logic
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: boolean-logic
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Or means at least one is true"
+  prompt: "A repaired count. Both parts true. And? Answer 1 for true."
+  answer: 1
+  tolerance: 0
+  reference_answer: "And is true only when both are."
   difficulty: 2
-  lines:
-  - "Or means both must be true"
-  - "Or means at least one is true"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Or means at least one is true"
-  decoys:
-  - "And means either is enough"
-  replies:
-  - piece: "And means either is enough"
-    note: That is the claim that fails.
 - key: another-decision
   concept: boolean-logic
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "What makes an or true?"
-  reference_answer: "at least one part"
+  prompt: "Apply the decision. Both parts true. And? Answer 1 for true."
+  answer: 1
+  tolerance: 0
+  reference_answer: "And is true only when both are."
   difficulty: 2
-  text: "The answer is {{at least one part}}."
-  decoys:
-  - "both parts"
-  replies:
-  - piece: "both parts"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: boolean-logic
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "And is true only when both are."
   difficulty: 2
-- key: first
+- key: count
   concept: boolean-logic
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. Both parts true. And? Answer 1 for true."
-  answer: 1
-  tolerance: 0
-  reference_answer: "And is true only when both are."
+  stage: recall
+  dimension: recall
+  prompt: "Key fails, alarm off, rule is or. Open? 1 for yes."
+  reference_answer: "Or is true when one part is true."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{1}}"
 - key: reason
   concept: boolean-logic
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which word needs both parts?"
+  reference_answer: "And needs both. Or needs one."
+  difficulty: 2
+  format: choice
   options:
   - text: "And"
     correct: true
   - text: "Or"
-    note: That is the claim that fails.
-  reference_answer: "And"
-  difficulty: 2
+    note: "And needs both. Or needs one."
 - key: elsewhere
   concept: boolean-logic
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "And is true only when both are."
   difficulty: 2
-- key: count
+- key: first
   concept: boolean-logic
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "Key fails, alarm is off, rule is key or alarm-off. Open? Answer 1 for yes."
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "The door opens on key or alarm-off. Key fails, alarm is off. Does it open? 1 for yes."
+  reference_answer: "Or is true on one true part."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{1}}"
+  format: choice
+  options:
+  - text: "1"
+    correct: true
+  - text: "0"
+    note: "Or is true on one true part."
 - key: sequence
   concept: boolean-logic
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Name each part
   - Combine with and or or
   - Check the case you have
-  reference_answer: Follow the steps in order.
+  reference_answer: Name each part → Combine with and or or → Check the case you have
   difficulty: 2
   stage: apply
 ---
+
 ## Boolean logic {#prediction}
 <!-- locator: Boolean logic -->
 <!-- concept: boolean-logic -->
@@ -218,7 +210,7 @@ An AI says the form is open if the key works or the alarm is off. The alarm is o
 <!-- concept: boolean-logic -->
 <!-- short -->
 
-And is true only when both parts are. Or is true when at least one is. A truth table lists every case so you can see which combination you actually have.
+And is true only when both parts are. Or is true when at least one is. A truth table lists every case.
 
 ### A closer look
 <!-- task: trace -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-And is true only when both parts are. Or is true when at least one is. A truth table lists every case so you can see which combination you actually have.
+Or means at least one. Treating or as both-must-be-true is the failure.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+Which case makes and false while or is true?
 
 ## Boolean logic {#read}
 <!-- locator: Full text -->
 
-**An AI says the form is open if the key works or the alarm is off. The alarm is off and the key fails. Is the form open?** And is true only when both parts are. Or is true when at least one is. A truth table lists every case so you can see which combination you actually have.
+**An AI says the form is open if the key works or the alarm is off. The alarm is off and the key fails. Is the form open?** And is true only when both parts are. Or is true when at least one is. A truth table lists every case.
 
-An AI treats or as both-must-be-true. Which step fails?
+1. Name each part
+2. Combine with and or or
+3. Check the case you have
+
+**Key fails, alarm is off, rule is key or alarm-off. Open? Answer 1 for yes.** Or is true when one part is true.
+
+Or means at least one. Treating or as both-must-be-true is the failure.
+
+**What makes an or true?** at least one part
+
+### Compare the outcomes
+Alarm off, key fails, rule is or. The form is open. Treating or as and would close it.
+
+**Watch for this mistake.** An AI treats or as both-must-be-true. Which step fails?
+
+**Think back.** Which case makes and false while or is true?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

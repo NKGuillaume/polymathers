@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Add the two sizes
   - Subtract the overlap once
   - Check a small example
-  reference_answer: Add the two sizes then Subtract the overlap once then Check a small example
+  reference_answer: Add the two sizes → Subtract the overlap once → Check a small example
   difficulty: 2
 - key: measure
   concept: overlapping-groups
@@ -33,7 +33,7 @@ exercises:
   concept: overlapping-groups
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Subtract the overlap once"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Subtract the overlap twice"
   replies:
   - piece: "Subtract the overlap twice"
-    note: That is the claim that fails.
+    note: "An AI adds the groups and stops. Which step fails?"
 - key: decision
   concept: overlapping-groups
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "each group twice"
   replies:
   - piece: "each group twice"
-    note: That is the claim that fails.
+    note: "An AI adds the groups and stops. Which step fails?"
 - key: new-case
   concept: overlapping-groups
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: overlapping-groups
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Add the two sizes
-  - Subtract the overlap once
-  - Check a small example
-  reference_answer: Add the two sizes then Subtract the overlap once then Check a small example
+  prompt: "12 want pepperoni, 9 want mushroom, 4 want both. Which is the union?"
+  reference_answer: "12 plus 9 minus 4"
   difficulty: 2
+  options:
+  - text: "12 plus 9 minus 4"
+    correct: true
+  - text: "12 plus 9"
+    note: "An AI adds the groups and stops. Which step fails?"
 - key: another-measure
   concept: overlapping-groups
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: overlapping-groups
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Subtract the overlap once"
+  prompt: "A repaired count. 10 in A, 10 in B, 4 in both. Union?"
+  answer: 16
+  tolerance: 0
+  reference_answer: "10 plus 10 minus 4 is 16."
   difficulty: 2
-  lines:
-  - "Add and stop"
-  - "Subtract the overlap once"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Subtract the overlap once"
-  decoys:
-  - "Subtract the overlap twice"
-  replies:
-  - piece: "Subtract the overlap twice"
-    note: That is the claim that fails.
 - key: another-decision
   concept: overlapping-groups
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "What must you subtract?"
-  reference_answer: "the overlap once"
+  prompt: "Apply the decision. 10 in A, 10 in B, 4 in both. Union?"
+  answer: 16
+  tolerance: 0
+  reference_answer: "10 plus 10 minus 4 is 16."
   difficulty: 2
-  text: "The answer is {{the overlap once}}."
-  decoys:
-  - "each group twice"
-  replies:
-  - piece: "each group twice"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: overlapping-groups
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "10 plus 10 minus 4 is 16."
   difficulty: 2
-- key: first
+- key: count
   concept: overlapping-groups
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. 10 in A, 10 in B, 4 in both. Union?"
-  answer: 16
-  tolerance: 0
-  reference_answer: "10 plus 10 minus 4 is 16."
+  stage: recall
+  dimension: recall
+  prompt: "20 in A, 15 in B, 8 in both. How many in A or B?"
+  reference_answer: "20 plus 15 minus 8 is 27."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{27}}"
 - key: reason
   concept: overlapping-groups
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which formula fits an overlap?"
+  reference_answer: "The overlap was counted twice."
+  difficulty: 2
+  format: choice
   options:
   - text: "Add then subtract once"
     correct: true
   - text: "Add and stop"
-    note: That is the claim that fails.
-  reference_answer: "Add then subtract once"
-  difficulty: 2
+    note: "The overlap was counted twice."
 - key: elsewhere
   concept: overlapping-groups
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "10 plus 10 minus 4 is 16."
   difficulty: 2
-- key: count
+- key: first
   concept: overlapping-groups
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "20 in A, 15 in B, 8 in both. How many in A or B?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "A class has 10 in choir and 10 in band, 4 in both. How many students is that?"
+  reference_answer: "Forgetting the 4 counts those students twice."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{27}}"
+  format: choice
+  options:
+  - text: "16"
+    correct: true
+  - text: "20"
+    note: "Forgetting the 4 counts those students twice."
 - key: sequence
   concept: overlapping-groups
   kind: end_check
@@ -199,10 +190,11 @@ exercises:
   - Add the two sizes
   - Subtract the overlap once
   - Check a small example
-  reference_answer: Follow the steps in order.
+  reference_answer: Add the two sizes → Subtract the overlap once → Check a small example
   difficulty: 2
   stage: apply
 ---
+
 ## Inclusion-exclusion {#prediction}
 <!-- locator: Inclusion-exclusion -->
 <!-- concept: overlapping-groups -->
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-Add the sizes, then subtract the overlap once. Forgetting the overlap counts those items twice.
+Subtract the overlap once. Adding and stopping counts the both-group twice.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+What third set would make a single subtraction not enough?
 
 ## Inclusion-exclusion {#read}
 <!-- locator: Full text -->
 
 **An AI adds 20 red and 15 blue and says 35. 8 are both. What is the real total?** Add the sizes, then subtract the overlap once. Forgetting the overlap counts those items twice.
 
-An AI adds the groups and stops. Which step fails?
+1. Add the two sizes
+2. Subtract the overlap once
+3. Check a small example
+
+**20 in A, 15 in B, 8 in both. How many in A or B?** 20 plus 15 minus 8 is 27.
+
+Subtract the overlap once. Adding and stopping counts the both-group twice.
+
+**What must you subtract?** the overlap once
+
+### Compare the outcomes
+20 plus 15 is 35, but 8 people were in both piles. The real total is 27.
+
+**Watch for this mistake.** An AI adds the groups and stops. Which step fails?
+
+**Think back.** What third set would make a single subtraction not enough?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

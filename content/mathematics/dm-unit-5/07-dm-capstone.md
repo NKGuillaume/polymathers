@@ -68,15 +68,19 @@ exercises:
   difficulty: 3
 ---
 
-## The week {#prediction}
+## The week {#brief}
 <!-- locator: The week -->
 <!-- concept: np-problems -->
 <!-- short -->
 
 Plan sign-in and exam week. Which part do you check yourself?
 
-## Read {#read}
-<!-- locator: Read -->
-<!-- concept: np-problems -->
+## Before you start {#read}
+<!-- locator: Full text -->
 
 Hand over the search. Keep the check. A cycle or a code collision is yours to catch before you sign off.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+Which check would you keep, and who signs off?

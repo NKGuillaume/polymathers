@@ -1,6 +1,6 @@
 ---
 slug: dm-12-rsa-making-the-two-keys
-title: 'RSA: making the two keys'
+title: RSA making the two keys
 objectives:
 - What is public and what stays secret?
 - Why does the secret key need two primes?
@@ -12,12 +12,12 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the steps in order.
+  prompt: Build the example in order. Start with the given data, then make the change and find the result.
   items:
   - Pick two primes
   - Publish the product and an exponent
   - Keep the primes secret
-  reference_answer: Pick two primes then Publish the product and an exponent then Keep the primes secret
+  reference_answer: Pick two primes → Publish the product and an exponent → Keep the primes secret
   difficulty: 2
 - key: measure
   concept: public-key-encryption
@@ -33,7 +33,7 @@ exercises:
   concept: public-key-encryption
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it.
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
   reference_answer: "Keep the primes secret"
   difficulty: 2
   format: fix
@@ -47,7 +47,7 @@ exercises:
   - "Publish the secret key"
   replies:
   - piece: "Publish the secret key"
-    note: That is the claim that fails.
+    note: "An AI publishes the primes with the product. Which step fails?"
 - key: decision
   concept: public-key-encryption
   kind: check
@@ -61,7 +61,7 @@ exercises:
   - "the product"
   replies:
   - piece: "the product"
-    note: That is the claim that fails.
+    note: "An AI publishes the primes with the product. Which step fails?"
 - key: new-case
   concept: public-key-encryption
   kind: check
@@ -76,15 +76,16 @@ exercises:
   concept: public-key-encryption
   kind: check
   dimension: application
-  format: order
+  format: choice
   case_of: trace
-  prompt: Build the same steps on a smaller case.
-  items:
-  - Pick two primes
-  - Publish the product and an exponent
-  - Keep the primes secret
-  reference_answer: Pick two primes then Publish the product and an exponent then Keep the primes secret
+  prompt: "A depot publishes a product of two primes. Which piece is safe to publish?"
+  reference_answer: "The product of the primes"
   difficulty: 2
+  options:
+  - text: "The product of the primes"
+    correct: true
+  - text: "The primes themselves"
+    note: "An AI publishes the primes with the product. Which step fails?"
 - key: another-measure
   concept: public-key-encryption
   kind: check
@@ -100,37 +101,24 @@ exercises:
   concept: public-key-encryption
   kind: check
   dimension: application
-  format: fix
+  format: numeric
   case_of: repair
-  prompt: Repair the same claim on a smaller example.
-  reference_answer: "Keep the primes secret"
+  prompt: "A repaired count. Primes 5 and 7. Public product?"
+  answer: 35
+  tolerance: 0
+  reference_answer: "5 times 7 is 35."
   difficulty: 2
-  lines:
-  - "Publish the primes"
-  - "Keep the primes secret"
-  - The rule still needs a check
-  wrong: 0
-  fix: "Keep the primes secret"
-  decoys:
-  - "Publish the secret key"
-  replies:
-  - piece: "Publish the secret key"
-    note: That is the claim that fails.
 - key: another-decision
   concept: public-key-encryption
   kind: check
   dimension: application
-  format: blanks
+  format: numeric
   case_of: decision
-  prompt: "What must stay secret?"
-  reference_answer: "the two primes"
+  prompt: "Apply the decision. Primes 5 and 7. Public product?"
+  answer: 35
+  tolerance: 0
+  reference_answer: "5 times 7 is 35."
   difficulty: 2
-  text: "The answer is {{the two primes}}."
-  decoys:
-  - "the product"
-  replies:
-  - piece: "the product"
-    note: That is the claim that fails.
 - key: another-new-case
   concept: public-key-encryption
   kind: check
@@ -142,31 +130,31 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 7 is 35."
   difficulty: 2
-- key: first
+- key: count
   concept: public-key-encryption
   kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "End check. Primes 5 and 7. Public product?"
-  answer: 35
-  tolerance: 0
-  reference_answer: "5 times 7 is 35."
+  stage: recall
+  dimension: recall
+  prompt: "Primes 3 and 5. What is the public product?"
+  reference_answer: "3 times 5 is 15."
   difficulty: 2
+  format: blanks
+  typed: true
+  text: "Answer {{15}}"
 - key: reason
   concept: public-key-encryption
   kind: end_check
   stage: distinguish
   dimension: application
-  format: choice
   prompt: "Which piece is safe to publish?"
+  reference_answer: "The primes build the secret key."
+  difficulty: 2
+  format: choice
   options:
   - text: "The product of the primes"
     correct: true
   - text: "The primes themselves"
-    note: That is the claim that fails.
-  reference_answer: "The product of the primes"
-  difficulty: 2
+    note: "The primes build the secret key."
 - key: elsewhere
   concept: public-key-encryption
   kind: end_check
@@ -178,17 +166,20 @@ exercises:
   tolerance: 0
   reference_answer: "5 times 7 is 35."
   difficulty: 2
-- key: count
+- key: first
   concept: public-key-encryption
   kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: "Primes 3 and 5. What is the public product?"
-  reference_answer: See the rule.
+  stage: apply
+  dimension: application
+  prompt: "Primes are 11 and 13. What number can go on the public card?"
+  reference_answer: "The product is public. Either prime is not."
   difficulty: 2
-  format: blanks
-  typed: true
-  text: "Answer {{15}}"
+  format: choice
+  options:
+  - text: "143"
+    correct: true
+  - text: "11"
+    note: "The product is public. Either prime is not."
 - key: sequence
   concept: public-key-encryption
   kind: end_check
@@ -199,12 +190,13 @@ exercises:
   - Pick two primes
   - Publish the product and an exponent
   - Keep the primes secret
-  reference_answer: Follow the steps in order.
+  reference_answer: Pick two primes → Publish the product and an exponent → Keep the primes secret
   difficulty: 2
   stage: apply
 ---
-## RSA: making the two keys {#prediction}
-<!-- locator: RSA: making the two keys -->
+
+## RSA making the two keys {#prediction}
+<!-- locator: RSA making the two keys -->
 <!-- concept: public-key-encryption -->
 <!-- short -->
 
@@ -239,21 +231,36 @@ What would change your mind: a single counterexample, or a number the claim left
 <!-- task: repair -->
 
 ### Why the repair works
-Pick two primes, publish their product and an exponent, keep the primes. The secret key is built from the primes. Publishing them lets anyone build the secret key.
+Keep the primes secret. The product is safe to publish.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-When would this rule fail on a case the lesson did not show?
+What could you publish without letting a stranger build the secret key?
 
-## RSA: making the two keys {#read}
+## RSA making the two keys {#read}
 <!-- locator: Full text -->
 
 **An AI publishes both primes. What can anyone then compute?** Pick two primes, publish their product and an exponent, keep the primes. The secret key is built from the primes. Publishing them lets anyone build the secret key.
 
-An AI publishes the primes with the product. Which step fails?
+1. Pick two primes
+2. Publish the product and an exponent
+3. Keep the primes secret
+
+**Primes 3 and 5. What is the public product?** 3 times 5 is 15.
+
+Keep the primes secret. The product is safe to publish.
+
+**What must stay secret?** the two primes
+
+### Compare the outcomes
+Publishing 3 and 5 lets anyone build the secret key. Publishing 15 does not.
+
+**Watch for this mistake.** An AI publishes the primes with the product. Which step fails?
+
+**Think back.** What could you publish without letting a stranger build the secret key?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
