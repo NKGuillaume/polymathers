@@ -1,8 +1,9 @@
+import { unitCheckpoint, checkpointSize } from "@/lib/unit-route";
 import type { Exercise, Stage } from "@/lib/content/schema";
 import { isTask } from "@/lib/content/task";
 import { LADDER, rung } from "./level";
 
-export type Item = { id: string; conceptId: string; stage: Stage; format: Exercise["format"]; difficulty: number; setting?: string | null };
+export type Item = { slug?: string; id: string; conceptId: string; stage: Stage; format: Exercise["format"]; difficulty: number; setting?: string | null };
 export type Answer = { itemId: string; score: number | null };
 export type Mode = "recall" | "review" | "test_out";
 export type EngineInput = {
@@ -61,6 +62,16 @@ function want(i: EngineInput, concept: string, seen: Seen[]): { stage: Stage; re
 }
 
 export function nextItem(i: EngineInput): Next | null {
+  if (i.mode === "recall" && i.bank.length === checkpointSize) {
+    const lesson = i.bank[0].slug?.split("--")[0];
+    if (lesson && unitCheckpoint(lesson)) {
+      const ordered = [...i.bank].sort((a, b) => (a.slug ?? "").localeCompare(b.slug ?? ""));
+      if (ordered.every((item, index) => item.slug === `${lesson}--field-${String(index + 1).padStart(2, "0")}`)) {
+        const item = ordered.find((question) => !i.answers.some((answer) => answer.itemId === question.id));
+        return item ? { item, reason: "apply" } : null;
+      }
+    }
+  }
   const seen = history(i);
   if (seen.length >= Math.max(MAX, i.mode === "review" ? i.targets.length * 2 : 0)) return null;
   const used = new Set(seen.map((s) => s.item.id));
