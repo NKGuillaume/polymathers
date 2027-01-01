@@ -571,7 +571,7 @@ exercises:
   - 'bo = 20 + 3    # kg, m'
   - bo_goes_down = bo > ada
   - print(bo_goes_down)
-  wrong: 2
+  wrong: 1
   fix: 'bo = 20 * 3    # kg, m'
   decoys:
   - 'bo = 20        # kg, m'

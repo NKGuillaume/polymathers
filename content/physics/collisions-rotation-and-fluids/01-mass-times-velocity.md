@@ -904,7 +904,7 @@ exercises:
   - 'v_a = 2          # afterward'
   - v_b = before / b
   - print(v_b)
-  wrong: 4
+  wrong: 3
   fix: v_b = (before - a * v_a) / b
   decoys:
   - v_b = (before + a * v_a) / b

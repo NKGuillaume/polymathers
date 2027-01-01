@@ -897,7 +897,7 @@ exercises:
   - water = 1000 * 10 * deep
   - total = water - air
   - print(total)
-  wrong: 4
+  wrong: 3
   fix: total = water + air
   decoys:
   - total = water

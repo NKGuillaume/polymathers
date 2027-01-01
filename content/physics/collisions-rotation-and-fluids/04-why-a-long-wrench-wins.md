@@ -982,7 +982,7 @@ exercises:
   - right = 20 * 3
   - push = (left + right) / 4
   - print(push)
-  wrong: 3
+  wrong: 2
   fix: push = (left - right) / 4
   decoys:
   - push = (left - right) * 4

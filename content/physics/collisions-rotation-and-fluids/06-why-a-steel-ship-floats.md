@@ -801,7 +801,7 @@ exercises:
   - 'weight = mass * 10    # N'
   - 'push = mass * 10      # N'
   - print(push - weight)
-  wrong: 3
+  wrong: 2
   fix: push = liters * 10
   decoys:
   - push = liters

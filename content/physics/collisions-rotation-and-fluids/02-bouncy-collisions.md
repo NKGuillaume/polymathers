@@ -815,7 +815,7 @@ exercises:
   - 'v_a = 0        # it stops'
   - v_b = u_a / 2
   - print(v_b)
-  wrong: 4
+  wrong: 3
   fix: v_b = u_a
   decoys:
   - v_b = -u_a

@@ -797,7 +797,7 @@ exercises:
   - 'v = 1 * 6 / 3   # both, 3 kg'
   - after = 1 * v * v / 2
   - print(before - after)
-  wrong: 3
+  wrong: 2
   fix: after = 3 * v * v / 2
   decoys:
   - after = 2 * v * v / 2
