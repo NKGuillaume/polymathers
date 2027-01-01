@@ -818,15 +818,15 @@ exercises:
   solved: *id004
   parts:
   - kind: choice
-    ask: Which check settles it?
+    ask: In a crash like this, one total has to stay the same. Which check uses it?
     right:
     - Add up the momentum
     wrong:
     - t: Check the units of each line
       note: Both lines hold velocities in m/s, so the units fit.
     - t: Add up the energy
-      note: It grew as well. But some crashes lose energy, so that check can’t tell you how fast the crate should
-        be.
+      note: It grew as well, and that’s odd. But a crash may turn some into heat, so this total doesn’t have to
+        stay.
     reply: 'Smooth ice, a free crate: nothing pushes from outside.'
     inOrder: *id005
   - kind: number
@@ -841,7 +841,7 @@ exercises:
   - kind: line
     ask: Which line is the mistake?
     right: 2
-    miss: 'Equal masses, fully bouncy: Blob does stop. Which number did somebody just make up?'
+    miss: Blob stops dead, so line 1 is right. Which number did somebody just make up?
     reply: 10 m/s, whoever hits it and however fast.
   - kind: fix
     ask: Fix it.
@@ -856,7 +856,7 @@ exercises:
     - crate = 4
     slips: []
   prompt: '**Third run.** Blob clears the pit, lands and slides over smooth ice. Then a player writes: “I tap a
-    crate, and it’s gone like a cannonball!” Both have 2 kg. Blob comes at 4 m/s, and the crash is fully bouncy.'
+    crate, and it’s gone like a cannonball!” Both have 2 kg. Blob comes at 4 m/s and stops dead in the crash.'
   reference_answer: A kick that looks good isn’t physics. The crate can only get the 8 kg·m/s that Blob brings.
   difficulty: 3
 - key: night-three-2
@@ -871,14 +871,14 @@ exercises:
   solved: *id004
   parts:
   - kind: choice
-    ask: Which check settles it?
+    ask: In a crash like this, one total has to stay the same. Which check uses it?
     right:
     - Add up the momentum
     wrong:
     - t: Check the units of each line
       note: The line gives a speed in m/s, so the units fit.
     - t: Add up the energy
-      note: 100 J before, 100 J after. That check keeps quiet here.
+      note: 100 J before, 100 J after. But landing turns some into heat, so this total shouldn’t stay.
     reply: The ice pushes straight up, so nothing pushes sideways from outside. Compare the sideways totals.
     inOrder: *id005
   - kind: number
@@ -927,14 +927,15 @@ exercises:
   solved: *id004
   parts:
   - kind: choice
-    ask: Which check settles it?
+    ask: In a crash like this, one total has to stay the same. Which check uses it?
     right:
     - Add up the momentum
     wrong:
     - t: Check the units of each line
       note: Every line only passes velocities on, so the units fit.
     - t: Add up the energy
-      note: It grew as well. But some crashes lose energy, so that total doesn’t have to stay. Which one does?
+      note: It grew as well, and that’s odd. But a crash may turn some into heat, so this total doesn’t have to
+        stay.
     reply: Nothing pushes from outside, so one push can’t become two.
     inOrder: *id005
   - kind: number
@@ -964,9 +965,9 @@ exercises:
     - a, b = b, a
     slips: []
   prompt: '**Another level, third run.** On the ledge, smooth as ice, two crates stand in a row. Blob hits crate
-    a, and crate a hits crate b. All three have 2 kg, and both crashes are fully bouncy. “One push, and everything
-    flies!” Blob comes at 5 m/s.'
-  reference_answer: Equal masses swap velocities in a fully bouncy crash. So a has to stop when b sets off.
+    a, and crate a hits crate b. All three have 2 kg, and whatever hits something at rest stops dead. “One push,
+    and everything flies!” Blob comes at 5 m/s.'
+  reference_answer: Crate a can’t give its motion away and keep it. It has to stop when b sets off.
   difficulty: 3
   case_of: night-three
 - key: sign-it-off

@@ -478,7 +478,7 @@ exercises:
   solved: *id001
   parts:
   - kind: choice
-    ask: Which check settles it?
+    ask: In a crash like this, one total has to stay the same. Which check uses it?
     right:
     - Add up the momentum
     wrong:
@@ -534,7 +534,7 @@ exercises:
   solved: *id001
   parts:
   - kind: choice
-    ask: Which check settles it?
+    ask: In a crash like this, one total has to stay the same. Which check uses it?
     right:
     - Add up the momentum
     wrong:
@@ -588,7 +588,7 @@ exercises:
   solved: *id001
   parts:
   - kind: choice
-    ask: Which check settles it?
+    ask: In a crash like this, one total has to stay the same. Which check uses it?
     right:
     - Add up the momentum
     wrong:
