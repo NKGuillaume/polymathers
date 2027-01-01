@@ -532,23 +532,23 @@ exercises:
   dimension: application
   format: steps
   code:
-  - 'energy = 1 * 6 * 6 / 2   # J'
-  - v_squared = 2 * energy / 3
-  - v = v_squared ** 0.5
-  - 'print(round(v, 2))       # 3.46'
+  - 'before = 1 * 6 * 6 / 2    # J'
+  - v = (2 * before / 3) ** 0.5
+  - 'print(round(v, 2))        # 3.46'
   solved: *id003
   parts:
   - kind: line
     ask: Which line is the mistake?
-    right: 3
-    miss: Lines 1 and 2 are a correct sum about energy. Is it the right thing to keep? The speed is set in one line.
-    reply: Line 3 takes the speed from an energy that isn’t all there any more.
+    right: 2
+    miss: 'Line 1 is right: there were 18 J before the crash. Which line acts as if all of them were still motion
+      afterward?'
+    reply: Line 2 takes the speed from energy that isn’t all motion any more.
   - kind: fix
     ask: Fix it.
     text: v = {{1 * 6 / 3}}
     tiles:
-    - t: v_squared / 2
-      note: That gives 6. Halving isn’t a root, and the energy isn’t kept.
+    - t: before / 3
+      note: That gives 6. Joules shared by kilograms aren’t a speed, and the energy isn’t kept.
     - t: 6 / 2
       note: Only if both carts were equally heavy.
     reply: 'The momentum is kept: 6 kg·m/s shared by 3 kg.'
