@@ -4,6 +4,7 @@
     part as fast as they came together.
   prereqs:
   - momentum-conservation
+  - kinetic-energy
   - energy-conservation
   related:
   - sticky-collisions
@@ -13,6 +14,7 @@
     energy turns into heat and bending.'
   prereqs:
   - momentum-conservation
+  - kinetic-energy
   - energy-conservation
 - slug: torque
   name: Torque
