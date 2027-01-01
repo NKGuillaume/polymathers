@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Take ID 26.
   items:
   - Take ID 26
   - Divide by 8 and keep the remainder
@@ -34,7 +33,8 @@ exercises:
   concept: hash-tables
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Different keys can share a slot.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Compare only the starting bucket numbers
   replies:
   - piece: Compare only the starting bucket numbers
-    note: Different keys can share a slot.
+    note: Different keys can share a slot. 18 and 26 share a remainder. A bucket number cannot tell those
+      records apart.
 - key: decision
   concept: hash-tables
   kind: check
@@ -100,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: hash-tables
   kind: check
-  dimension: application
-  prompt: Which workload best suits a plain hash table?
-  reference_answer: Slot order need not match key order.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Exact ID lookup
-    correct: true
-  - text: Listing every key in sorted order
-    note: Slot order need not match key order.
   case_of: repair
+  format: numeric
+  concept: hash-tables
+  prompt: A locker index uses the remainder after division by seven. How many of 3, 10, 12 and 17 map
+    to slot three?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: 3, 10 and 17 differ by multiples of seven.
 - key: another-decision
   concept: hash-tables
   kind: check
@@ -128,8 +127,8 @@ exercises:
   concept: hash-tables
   kind: check
   dimension: application
-  prompt: A slot rule uses the remainder on division by 10. Of ticket IDs 5, 12, 25, 40 and 95, how many candidates
-    share the starting slot of 35?
+  prompt: A slot rule uses the remainder on division by 10. Of ticket IDs 5, 12, 25, 40 and 95, how many
+    candidates share the starting slot of 35?
   reference_answer: Five, 25 and 95 end in five.
   difficulty: 3
   format: numeric
@@ -166,8 +165,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A slot rule uses the remainder on division by 10. Of ticket IDs 5, 12, 25, 40 and 95, how many candidates
-    share the starting slot of 35?
+  prompt: A slot rule uses the remainder on division by 10. Of ticket IDs 5, 12, 25, 40 and 95, how many
+    candidates share the starting slot of 35?
   reference_answer: Five, 25 and 95 end in five.
   difficulty: 3
   format: numeric
@@ -209,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: hash-tables -->
 <!-- short -->
 
@@ -221,19 +223,12 @@ A hash table maps each key to a starting slot and compares actual keys there. Wi
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: hash-tables -->
 <!-- short -->
-
-**A dispatcher has an order ID. Which avoids scanning every receipt on a typical lookup?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -244,10 +239,8 @@ Check that its key matches the requested ID. Different keys can share a slot.
 
 <!-- task: new-case -->
 
-### Take it with you
-Slot order need not match key order.
-
-**Check your result.** A dictionary receives keys 9, 2, 9 and 5. Later writes replace earlier values. How many entries remain? 3. The second write to 9 replaces a value.
+### Before you move on
+What must a lookup compare after it reaches the bucket?
 
 ## Hash tables {#read}
 <!-- locator: Full text -->
@@ -265,6 +258,17 @@ A hash table maps each key to a starting slot and compares actual keys there. Wi
 Check that its key matches the requested ID. Different keys can share a slot.
 
 **Which workload best suits a plain hash table?** Slot order need not match key order.
+
+### Compare the outcomes
+Use eight slots. Does matching the slot prove you found ID 26?
+
+1. ID 18 → 18 mod 8 → Slot 2
+2. ID 26 → 26 mod 8 → Slot 2
+3. ID 27 → 27 mod 8 → Slot 3
+
+**Watch for this mistake.** 18 and 26 share a remainder. A bucket number cannot tell those records apart.
+
+**Think back.** What must a lookup compare after it reaches the bucket?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

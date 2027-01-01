@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Enqueue A at distance 0.
   items:
   - Enqueue A at distance 0
   - Discover B and C at distance 1
   - Discover D through B at distance 2
-  reference_answer: Enqueue A at distance 0 → Discover B and C at distance 1 → Discover D through B at distance
-    2
+  reference_answer: Enqueue A at distance 0 → Discover B and C at distance 1 → Discover D through B at
+    distance 2
   difficulty: 2
 - key: measure
   concept: breadth-first-search
@@ -35,7 +34,8 @@ exercises:
   concept: breadth-first-search
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: A cycle would otherwise keep feeding the queue.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Mark the start but allow all other vertices back into the queue
   replies:
   - piece: Mark the start but allow all other vertices back into the queue
-    note: A cycle would otherwise keep feeding the queue.
+    note: A cycle would otherwise keep feeding the queue. A return edge to A could start the traversal
+      over. Marking at discovery also prevents duplicate work on D.
 - key: decision
   concept: breadth-first-search
   kind: check
@@ -68,8 +69,8 @@ exercises:
   concept: breadth-first-search
   kind: check
   dimension: application
-  prompt: A message reaches all friends in one round and their friends in the next. A recipient first appears
-    in round 4. Minimum hops?
+  prompt: A message reaches all friends in one round and their friends in the next. A recipient first
+    appears in round 4. Minimum hops?
   reference_answer: Each round adds one edge.
   difficulty: 2
   format: numeric
@@ -93,8 +94,8 @@ exercises:
   concept: breadth-first-search
   kind: check
   dimension: application
-  prompt: A goal is a direct neighbor of the start. In which BFS layer does it first appear if the start is
-    layer zero?
+  prompt: A goal is a direct neighbor of the start. In which BFS layer does it first appear if the start
+    is layer zero?
   reference_answer: One edge advances one layer.
   difficulty: 2
   format: numeric
@@ -102,19 +103,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: breadth-first-search
   kind: check
-  dimension: application
-  prompt: One direct trip takes an hour and two short rides take ten minutes. What does BFS minimize?
-  reference_answer: The edges have unequal durations.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Number of rides
-    correct: true
-  - text: Travel time
-    note: The edges have unequal durations.
   case_of: repair
+  format: numeric
+  concept: breadth-first-search
+  prompt: A reaches B and D. B reaches C. D reaches E and E reaches C. What is the minimum hop count from
+    A to C?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The route through B is one hop shorter.
 - key: another-decision
   concept: breadth-first-search
   kind: check
@@ -143,8 +142,8 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  prompt: A goal is a direct neighbor of the start. In which BFS layer does it first appear if the start is
-    layer zero?
+  prompt: A goal is a direct neighbor of the start. In which BFS layer does it first appear if the start
+    is layer zero?
   reference_answer: One edge advances one layer.
   difficulty: 2
   format: blanks
@@ -200,8 +199,8 @@ exercises:
   - Enqueue A at distance 0
   - Discover B and C at distance 1
   - Discover D through B at distance 2
-  reference_answer: Enqueue A at distance 0 → Discover B and C at distance 1 → Discover D through B at distance
-    2
+  reference_answer: Enqueue A at distance 0 → Discover B and C at distance 1 → Discover D through B at
+    distance 2
   difficulty: 2
   stage: apply
 ---
@@ -213,8 +212,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: breadth-first-search -->
 <!-- short -->
 
@@ -225,19 +227,12 @@ Breadth-first search expands in layers. Mark vertices when enqueuing them so eac
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: breadth-first-search -->
 <!-- short -->
-
-**All roads cost one hop. Which frontier discipline reaches nearer stops first?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -248,10 +243,8 @@ Mark each neighbor on discovery and skip repeats. A cycle would otherwise keep f
 
 <!-- task: new-case -->
 
-### Take it with you
-The edges have unequal durations.
-
-**Check your result.** A message reaches all friends in one round and their friends in the next. A recipient first appears in round 4. Minimum hops? 4. Each round adds one edge.
+### Before you move on
+Why does the first distance to D already give its fewest hops?
 
 ## Breadth-first search {#read}
 <!-- locator: Full text -->
@@ -269,6 +262,17 @@ Breadth-first search expands in layers. Mark vertices when enqueuing them so eac
 Mark each neighbor on discovery and skip repeats. A cycle would otherwise keep feeding the queue.
 
 **One direct trip takes an hour and two short rides take ten minutes. What does BFS minimize?** The edges have unequal durations.
+
+### Compare the outcomes
+A reaches B and C. Both reach D. Mark each stop on discovery. How often does D enter the queue?
+
+1. Expand A → Add B and C → Queue B, C
+2. Expand B → Add D → Queue C, D
+3. Expand C → D already seen → Queue D
+
+**Watch for this mistake.** A return edge to A could start the traversal over. Marking at discovery also prevents duplicate work on D.
+
+**Think back.** Why does the first distance to D already give its fewest hops?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

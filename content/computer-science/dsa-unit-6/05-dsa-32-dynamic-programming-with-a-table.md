@@ -2,7 +2,8 @@
 slug: dsa-32-dynamic-programming-with-a-table
 title: Dynamic programming with a table
 objectives:
-- A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede the last move?
+- A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede the last
+  move?
 - How many previous counts must be kept to compute just the next one?
 concepts:
 - dynamic-programming
@@ -12,8 +13,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Set ways for 0 and 1 to 1.
   items:
   - Set ways for 0 and 1 to 1
   - Compute ways for 2 as 2
@@ -34,7 +34,8 @@ exercises:
   concept: dynamic-programming
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Each cell reads the preceding two answers.
   difficulty: 2
   format: fix
@@ -48,7 +49,8 @@ exercises:
   - Use zero for every unfinished predecessor
   replies:
   - piece: Use zero for every unfinished predecessor
-    note: Each cell reads the preceding two answers.
+    note: Each cell reads the preceding two answers. The two predecessor counts describe different final
+      jumps. Multiplying would pair two incompatible endings.
 - key: decision
   concept: dynamic-programming
   kind: check
@@ -78,8 +80,8 @@ exercises:
   concept: dynamic-programming
   kind: check
   dimension: application
-  prompt: A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede the
-    last move?
+  prompt: A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede
+    the last move?
   reference_answer: The final move partitions the routes into two disjoint groups.
   difficulty: 2
   format: choice
@@ -101,19 +103,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dynamic-programming
   kind: check
-  dimension: application
-  prompt: How many previous counts must be kept to compute just the next one?
-  reference_answer: The recurrence only reads two positions.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Two
-    correct: true
-  - text: Every earlier count
-    note: The recurrence only reads two positions.
   case_of: repair
+  format: numeric
+  concept: dynamic-programming
+  prompt: A staircase has eight ways to stair five and thirteen to stair six. Using steps of one or two,
+    how many ways reach stair seven?
+  answer: 21
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each route has a unique last jump. Add the two counts.
 - key: another-decision
   concept: dynamic-programming
   kind: check
@@ -129,8 +129,8 @@ exercises:
   concept: dynamic-programming
   kind: check
   dimension: application
-  prompt: A stair robot can take steps of one or three. With one way to stay at zero, how many sequences reach
-    step five?
+  prompt: A stair robot can take steps of one or three. With one way to stay at zero, how many sequences
+    reach step five?
   reference_answer: Starting at zero, the counts are 1, 1, 1, 2, 3 and 4.
   difficulty: 3
   format: numeric
@@ -167,8 +167,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A stair robot can take steps of one or three. With one way to stay at zero, how many sequences reach
-    step five?
+  prompt: A stair robot can take steps of one or three. With one way to stay at zero, how many sequences
+    reach step five?
   reference_answer: Starting at zero, the counts are 1, 1, 1, 2, 3 and 4.
   difficulty: 3
   format: numeric
@@ -179,8 +179,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede the
-    last move?
+  prompt: A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede
+    the last move?
   reference_answer: The final move partitions the routes into two disjoint groups.
   difficulty: 2
   format: choice
@@ -211,8 +211,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dynamic-programming -->
 <!-- short -->
 
@@ -223,19 +226,12 @@ Bottom-up dynamic programming writes base answers first. Fill a state only after
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dynamic-programming -->
 <!-- short -->
-
-**A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede the last move?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -246,10 +242,8 @@ Fill upward starting at the base cases. Each cell reads the preceding two answer
 
 <!-- task: new-case -->
 
-### Take it with you
-The recurrence only reads two positions.
-
-**Check your result.** A staircase has 8 ways to reach step 5 and 13 to reach step 6. With the same jump rule how many reach 7? 21. The last jump starts at either 5 or 6.
+### Before you move on
+Which two counts could you keep if you only needed the final number?
 
 ## Dynamic programming with a table {#read}
 <!-- locator: Full text -->
@@ -267,6 +261,17 @@ Bottom-up dynamic programming writes base answers first. Fill a state only after
 Fill upward starting at the base cases. Each cell reads the preceding two answers.
 
 **How many previous counts must be kept to compute just the next one?** The recurrence only reads two positions.
+
+### Compare the outcomes
+Climb one or two stairs at a time. Count ordered paths, including one way to stay at zero.
+
+1. Stair 2 → 1 + 1 → 2 ways
+2. Stair 3 → 2 + 1 → 3 ways
+3. Stair 4 → 3 + 2 → 5 ways
+
+**Watch for this mistake.** The two predecessor counts describe different final jumps. Multiplying would pair two incompatible endings.
+
+**Think back.** Which two counts could you keep if you only needed the final number?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

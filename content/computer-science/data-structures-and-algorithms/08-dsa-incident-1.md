@@ -98,11 +98,11 @@ exercises:
 
 What must you know about the orders first?
 
-Read the log, make a claim, identify evidence and test your fix.
+Which operation becomes expensive at the rush, and what would you count to prove it? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 The test count matches one comparison for each distinct pair. A healthy index should approach twice the work. Index IDs and replay twice the load. If lookups still quadruple, investigate collisions.
 
 ## Lunch rush {#read}

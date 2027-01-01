@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Remove 2 from [2, 4, 6, 9].
   items:
   - Remove 2 from [2, 4, 6, 9]
   - Move 9 to the root
@@ -34,7 +33,8 @@ exercises:
   concept: heaps
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: The heap rule relates a parent to children only.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Read the array in storage order to get a sorted sequence
   replies:
   - piece: Read the array in storage order to get a sorted sequence
-    note: The heap rule relates a parent to children only.
+    note: The heap rule relates a parent to children only. The valid result has 9 before 6. Siblings need
+      no ordering relative to each other.
 - key: decision
   concept: heaps
   kind: check
@@ -99,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: heaps
   kind: check
-  dimension: application
-  prompt: Which operation needs no rearrangement?
-  reference_answer: Looking leaves the heap unchanged.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Inspect minimum
-    correct: true
-  - text: Remove minimum in general
-    note: Looking leaves the heap unchanged.
   case_of: repair
+  format: numeric
+  concept: heaps
+  prompt: A min-heap root has just been replaced by 15. Its children are 11 and 8. Which value must move
+    to the root?
+  answer: 8
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Only 8 can sit above both remaining values.
 - key: another-decision
   concept: heaps
   kind: check
@@ -127,8 +126,8 @@ exercises:
   concept: heaps
   kind: check
   dimension: application
-  prompt: A min-heap contains priorities 4, 8, 10, 12. Remove the minimum, then insert 6. Which priority leaves
-    next?
+  prompt: A min-heap contains priorities 4, 8, 10, 12. Remove the minimum, then insert 6. Which priority
+    leaves next?
   reference_answer: After removing four, six is the smallest.
   difficulty: 3
   format: numeric
@@ -165,8 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A min-heap contains priorities 4, 8, 10, 12. Remove the minimum, then insert 6. Which priority leaves
-    next?
+  prompt: A min-heap contains priorities 4, 8, 10, 12. Remove the minimum, then insert 6. Which priority
+    leaves next?
   reference_answer: After removing four, six is the smallest.
   difficulty: 3
   format: numeric
@@ -208,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: heaps -->
 <!-- short -->
 
@@ -220,19 +222,12 @@ A binary heap fills levels from left to right. In a min-heap each parent is at m
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: heaps -->
 <!-- short -->
-
-**A dispatcher repeatedly takes the earliest deadline. Which value belongs at a min-heap root?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +238,8 @@ Compare both children before choosing a swap. The heap rule relates a parent to 
 
 <!-- task: new-case -->
 
-### Take it with you
-Looking leaves the heap unchanged.
-
-**Check your result.** A min-heap of jobs receives priorities 12, 4, 7 and 2. What is the second extracted priority? 4. Two is first, then four.
+### Before you move on
+Can you identify the largest leaf by position alone?
 
 ## Heaps and priority queues {#read}
 <!-- locator: Full text -->
@@ -264,6 +257,17 @@ A binary heap fills levels from left to right. In a min-heap each parent is at m
 Compare both children before choosing a swap. The heap rule relates a parent to children only.
 
 **Which operation needs no rearrangement?** Looking leaves the heap unchanged.
+
+### Compare the outcomes
+Remove the minimum from heap [2, 4, 6, 9]. Which child should replace 9?
+
+1. Pop 2 → Move 9 up → 9, 4, 6
+2. Choose 6 → 6, 4, 9 → 4 below 6
+3. Choose 4 → 4, 9, 6 → Heap restored
+
+**Watch for this mistake.** The valid result has 9 before 6. Siblings need no ordering relative to each other.
+
+**Think back.** Can you identify the largest leaf by position alone?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

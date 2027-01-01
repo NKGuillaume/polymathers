@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Name stops A and B.
   items:
   - Name stops A and B
   - Record a one-way ride from A to B
   - Reject a return trip with no reverse edge
-  reference_answer: Name stops A and B → Record a one-way ride from A to B → Reject a return trip with no
-    reverse edge
+  reference_answer: Name stops A and B → Record a one-way ride from A to B → Reject a return trip with
+    no reverse edge
   difficulty: 2
 - key: measure
   concept: dsa-graph-model
@@ -35,7 +34,8 @@ exercises:
   concept: dsa-graph-model
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Arriving at the same stop can take different times.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Use an undirected edge for every one-way street
   replies:
   - piece: Use an undirected edge for every one-way street
-    note: Arriving at the same stop can take different times.
+    note: Arriving at the same stop can take different times. Both rides end at B but have different costs.
+      A single time stored on B loses one of them.
 - key: decision
   concept: dsa-graph-model
   kind: check
@@ -100,19 +101,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-graph-model
   kind: check
-  dimension: application
-  prompt: If ticket ownership changes available rides, what distinguishes states?
-  reference_answer: Two travelers at one stop may have different legal moves.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Stop and ticket status
-    correct: true
-  - text: Stop alone
-    note: Two travelers at one stop may have different legal moves.
   case_of: repair
+  format: numeric
+  concept: dsa-graph-model
+  prompt: One-way arcs go from A to B, A to C and C to B. How many outgoing arcs does B have?
+  answer: 0
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Both arcs touching B enter it.
 - key: another-decision
   concept: dsa-graph-model
   kind: check
@@ -128,8 +126,8 @@ exercises:
   concept: dsa-graph-model
   kind: check
   dimension: application
-  prompt: Each of three rooms can be visited either holding a key or empty-handed. If the key changes legal
-    exits, how many distinct room and key states are possible?
+  prompt: Each of three rooms can be visited either holding a key or empty-handed. If the key changes
+    legal exits, how many distinct room and key states are possible?
   reference_answer: Each room needs two versions.
   difficulty: 3
   format: numeric
@@ -166,8 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Each of three rooms can be visited either holding a key or empty-handed. If the key changes legal
-    exits, how many distinct room and key states are possible?
+  prompt: Each of three rooms can be visited either holding a key or empty-handed. If the key changes
+    legal exits, how many distinct room and key states are possible?
   reference_answer: Each room needs two versions.
   difficulty: 3
   format: numeric
@@ -197,8 +195,8 @@ exercises:
   - Name stops A and B
   - Record a one-way ride from A to B
   - Reject a return trip with no reverse edge
-  reference_answer: Name stops A and B → Record a one-way ride from A to B → Reject a return trip with no
-    reverse edge
+  reference_answer: Name stops A and B → Record a one-way ride from A to B → Reject a return trip with
+    no reverse edge
   difficulty: 2
   stage: apply
 ---
@@ -210,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-graph-model -->
 <!-- short -->
 
@@ -219,19 +220,12 @@ A vertex represents a state you can occupy. An edge represents one legal move. C
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-graph-model -->
 <!-- short -->
-
-**A street lets riders travel only east. Should the model automatically add a return edge?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -242,10 +236,8 @@ Store each journey time on its edge. Arriving at the same stop can take differen
 
 <!-- task: new-case -->
 
-### Take it with you
-Two travelers at one stop may have different legal moves.
-
-**Check your result.** Each of 4 rooms can reach every other room directly. Count directed links without self-loops. 12. Each room has three destinations.
+### Before you move on
+How would you record a slower return service?
 
 ## Graphs: turn a problem into dots and lines {#read}
 <!-- locator: Full text -->
@@ -263,6 +255,17 @@ A vertex represents a state you can occupy. An edge represents one legal move. C
 Store each journey time on its edge. Arriving at the same stop can take different times.
 
 **If ticket ownership changes available rides, what distinguishes states?** Two travelers at one stop may have different legal moves.
+
+### Compare the outcomes
+A trip from A to B takes 4 minutes and C to B takes 9. No other rides exist.
+
+1. A to B → Direct → 4 minutes
+2. C to B → Direct → 9 minutes
+3. B to A → No edge → No route
+
+**Watch for this mistake.** Both rides end at B but have different costs. A single time stored on B loses one of them.
+
+**Think back.** How would you record a slower return service?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

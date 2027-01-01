@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Choose the only ready job A.
   items:
   - Choose the only ready job A
   - Remove A’s edge to B
@@ -35,7 +34,8 @@ exercises:
   concept: dsa-dependency-order
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Starting a blocked task violates its dependencies.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Remove a prerequisite without doing it
   replies:
   - piece: Remove a prerequisite without doing it
-    note: Starting a blocked task violates its dependencies.
+    note: Starting a blocked task violates its dependencies. Completing only B leaves A unfinished. Count
+      all incoming requirements before releasing C.
 - key: decision
   concept: dsa-dependency-order
   kind: check
@@ -92,7 +93,8 @@ exercises:
   concept: dsa-dependency-order
   kind: check
   dimension: application
-  prompt: A job has four distinct prerequisites. Three have been removed. What is its remaining incoming count?
+  prompt: A job has four distinct prerequisites. Three have been removed. What is its remaining incoming
+    count?
   reference_answer: One dependency still blocks it.
   difficulty: 2
   format: numeric
@@ -100,19 +102,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-dependency-order
   kind: check
-  dimension: application
-  prompt: Two jobs are simultaneously ready. Is the next position forced?
-  reference_answer: Either can go first without violating an incoming edge.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'Yes'
-    note: Either can go first without violating an incoming edge.
-  - text: 'No'
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-dependency-order
+  prompt: E requires A, B and C. Only B has completed. How many requirements are still pending?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: A and C remain.
 - key: another-decision
   concept: dsa-dependency-order
   kind: check
@@ -140,7 +139,8 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  prompt: A job has four distinct prerequisites. Three have been removed. What is its remaining incoming count?
+  prompt: A job has four distinct prerequisites. Three have been removed. What is its remaining incoming
+    count?
   reference_answer: One dependency still blocks it.
   difficulty: 2
   format: blanks
@@ -208,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-dependency-order -->
 <!-- short -->
 
@@ -217,19 +220,12 @@ Draw edges from prerequisite to dependent. Remove a node with zero incoming edge
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-dependency-order -->
 <!-- short -->
-
-**A receipt requires payment. Which task can run first if it has no other dependencies?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -240,10 +236,8 @@ Report a cycle if unfinished tasks remain. Starting a blocked task violates its 
 
 <!-- task: new-case -->
 
-### Take it with you
-Either can go first without violating an incoming edge.
-
-**Check your result.** Three independent drafts all precede one final review. How many valid orders? 6. The drafts have six permutations and review must be last.
+### Before you move on
+What does it mean if unfinished work remains and no job is ready or running?
 
 ## Topological sort {#read}
 <!-- locator: Full text -->
@@ -261,6 +255,17 @@ Draw edges from prerequisite to dependent. Remove a node with zero incoming edge
 Report a cycle if unfinished tasks remain. Starting a blocked task violates its dependencies.
 
 **Two jobs are simultaneously ready. Is the next position forced?** Either can go first without violating an incoming edge.
+
+### Compare the outcomes
+Build C needs A and B. Track unfinished prerequisites as the jobs finish.
+
+1. Start → Need A and B → 2 left
+2. Finish B → Need A → 1 left
+3. Finish A → All clear → Release C
+
+**Watch for this mistake.** Completing only B leaves A unfinished. Count all incoming requirements before releasing C.
+
+**Think back.** What does it mean if unfinished work remains and no job is ready or running?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

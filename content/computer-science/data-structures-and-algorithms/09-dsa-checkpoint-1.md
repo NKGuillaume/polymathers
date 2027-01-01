@@ -148,7 +148,9 @@ exercises:
 
 **A supermarket checkout**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Run a supermarket checkout through a sudden queue. Track one shopper, one scan and one change in line length separately.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

@@ -141,7 +141,9 @@ exercises:
 
 **A race’s finish times**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Organize finish times for a race. Before discarding a result, check what you can assume about the order of the remaining times.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

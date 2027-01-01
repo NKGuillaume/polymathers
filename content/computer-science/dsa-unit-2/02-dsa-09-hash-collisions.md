@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Try occupied slot 7 of 8.
   items:
   - Try occupied slot 7 of 8
   - Wrap to occupied slot 0
@@ -34,7 +33,8 @@ exercises:
   concept: hash-collisions
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Losing one record makes a legitimate lookup fail.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Drop the existing record and keep only the latest arrival
   replies:
   - piece: Drop the existing record and keep only the latest arrival
-    note: Losing one record makes a legitimate lookup fail.
+    note: Losing one record makes a legitimate lookup fail. Replacing a different key makes its next lookup
+      fail. Find an empty slot or a matching key.
 - key: decision
   concept: hash-collisions
   kind: check
@@ -67,8 +68,8 @@ exercises:
   concept: hash-collisions
   kind: check
   dimension: application
-  prompt: At a cloakroom with 10 slots, probe forward from occupied 8 past occupied 9 and 0. Which free slot
-    comes next?
+  prompt: At a cloakroom with 10 slots, probe forward from occupied 8 past occupied 9 and 0. Which free
+    slot comes next?
   reference_answer: After nine the search wraps through zero.
   difficulty: 2
   format: numeric
@@ -100,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: hash-collisions
   kind: check
-  dimension: application
-  prompt: Every ID ends in zero. What reduces clustering with ten buckets?
-  reference_answer: The last digit carries no distinction here.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Use the final digit alone
-    note: The last digit carries no distinction here.
-  - text: Mix information from other digits
-    correct: true
   case_of: repair
+  format: numeric
+  concept: hash-collisions
+  prompt: Probe slot 4 in a five-slot table. Slots 4 and 0 are full, then 1 is free. How many slots do
+    you inspect?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Count the free slot after wrapping.
 - key: another-decision
   concept: hash-collisions
   kind: check
@@ -128,8 +127,8 @@ exercises:
   concept: hash-collisions
   kind: check
   dimension: application
-  prompt: Eight slots are numbered from zero. Starting at 6, slots 6, 7 and 0 are occupied. Which slot does
-    linear probing use next?
+  prompt: Eight slots are numbered from zero. Starting at 6, slots 6, 7 and 0 are occupied. Which slot
+    does linear probing use next?
   reference_answer: After seven the scan wraps to zero, then one.
   difficulty: 3
   format: numeric
@@ -166,8 +165,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Eight slots are numbered from zero. Starting at 6, slots 6, 7 and 0 are occupied. Which slot does
-    linear probing use next?
+  prompt: Eight slots are numbered from zero. Starting at 6, slots 6, 7 and 0 are occupied. Which slot
+    does linear probing use next?
   reference_answer: After seven the scan wraps to zero, then one.
   difficulty: 3
   format: numeric
@@ -209,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: hash-collisions -->
 <!-- short -->
 
@@ -221,19 +223,12 @@ A collision means distinct keys share a starting position. Chaining keeps a coll
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: hash-collisions -->
 <!-- short -->
-
-**IDs 12 and 22 use the last digit as their slot. Has one order been duplicated?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -244,10 +239,8 @@ Keep both keys and compare them on lookup. Losing one record makes a legitimate 
 
 <!-- task: new-case -->
 
-### Take it with you
-The last digit carries no distinction here.
-
-**Check your result.** At a cloakroom with 10 slots, probe forward from occupied 8 past occupied 9 and 0. Which free slot comes next? 1. After nine the search wraps through zero.
+### Before you move on
+What stops a failed lookup if every slot is occupied?
 
 ## Hash collisions {#read}
 <!-- locator: Full text -->
@@ -265,6 +258,17 @@ A collision means distinct keys share a starting position. Chaining keeps a coll
 Keep both keys and compare them on lookup. Losing one record makes a legitimate lookup fail.
 
 **Every ID ends in zero. What reduces clustering with ten buckets?** The last digit carries no distinction here.
+
+### Compare the outcomes
+Probe from slot 7 in an eight-slot table. Only 7 and 0 are occupied.
+
+1. Probe 1 → 7 is full → Wrap to 0
+2. Probe 2 → 0 is full → Advance to 1
+3. Probe 3 → 1 is empty → Insert here
+
+**Watch for this mistake.** Replacing a different key makes its next lookup fail. Find an empty slot or a matching key.
+
+**Think back.** What stops a failed lookup if every slot is occupied?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
