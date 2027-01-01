@@ -433,10 +433,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “friction always slows you down.”'
+  - Your shoe pushes the path back, and friction pushes you forward. Without it you couldn’t start.
+  - One walk breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -446,13 +446,13 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: The greatest value is a limit, not a fixed size.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
     ask: What breaks it?
     right:
-    - A sofa that stays put under a gentle push
+    - A sofa that stays under a light push
     wrong:
     - t: A sofa at the moment just before it gives way
       note: There it really is at its greatest. That fits the claim.
@@ -467,7 +467,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “friction always slows you down.”'
+  - Your shoe pushes the path back, and friction pushes you forward. Without it you couldn’t start.
+  - One walk breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -477,7 +480,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: It works against slipping. That’s not the same.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -498,7 +503,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “friction always slows you down.”'
+  - Your shoe pushes the path back, and friction pushes you forward. Without it you couldn’t start.
+  - One walk breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -508,7 +516,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: If the surfaces are the same.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -529,45 +539,34 @@ exercises:
   dimension: application
   format: steps
   code:
-  - 'push = 30      # N'
-  - 'most = 50      # N'
-  - rub = most
-  - 'print(push - rub)   # -20'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - slows = []
+  - 'for mass in (5, 50):'
+  - '    rub = 0.4 * mass * 10'
+  - '    slows.append(rub / mass)'
+  - 'print(slows)   # [4.0, 4.0]'
+  solved:
+  - 'A smaller one: you push a chair with 5 N, and friction can hold up to 20 N.'
+  - It stays, so friction is 5 N. If a line gives 20, the chair would jump toward you.
+  - For a sliding thing, use number × the floor’s push, and count everything it carries.
   parts:
   - kind: line
     ask: Which line is the mistake?
-    right: 3
-    miss: The crate should stay. What does the total have to be? Which line gives something else?
-    reply: Line 3 always uses the greatest value.
-  - kind: fix
-    ask: Fix it.
-    text: rub = {{min(push, most)}}
-    tiles:
-    - t: max(push, most)
-      note: That’s 50 again.
-    - t: push + most
-      note: Now it moves toward you even faster.
-    reply: 'The smaller one of the two: 30 N.'
-    typed:
-    - rub = min(most, push)
-    slips: []
+    right: 0
+    miss: Work it out by hand and compare. Sometimes the code is right.
+    reply: Nothing’s wrong here.
   - kind: choice
-    ask: What does 50 N really mean?
+    ask: How do you know it’s fine?
     right:
-    - The most that friction can hold
+    - Ten times the rubbing, ten times the mass
     wrong:
-    - t: The friction at every moment
-      note: Then a crate you don’t push would run off.
-    - t: The push that you need to stop it
-      note: It isn’t moving, so there’s nothing to stop.
-    reply: Push harder, and friction goes up too, until 50 N.
-  prompt: You push a crate to the right with 30 N. Friction can hold up to 50 N. In your game the crate moves toward
-    you.
-  reference_answer: 'Sticking friction matches the push up to its limit: 30 N against 30 N, and nothing moves.'
+    - t: The code ran without an error
+      note: Broken code often runs without one too.
+    - t: The floor rubs both boxes exactly equally hard
+      note: It rubs with 20 N and with 200 N.
+    reply: Ten times the friction on ten times the mass.
+  prompt: 'A 5 kg box and a 50 kg box slide over the same floor. A tester says: “The heavy one is rubbed harder,
+    so it has to slow down faster.”'
+  reference_answer: 'The mass cancels: both lose 0.4 × 10 = 4 m/s every second.'
   difficulty: 2
 - key: rubbing-code-2
   concept: friction
@@ -579,7 +578,10 @@ exercises:
   - 'floor = sled * 10     # N'
   - rub = 0.3 * floor
   - 'print(rub)            # 60.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: you push a chair with 5 N, and friction can hold up to 20 N.'
+  - It stays, so friction is 5 N. If a line gives 20, the chair would jump toward you.
+  - For a sliding thing, use number × the floor’s push, and count everything it carries.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -616,53 +618,67 @@ exercises:
   difficulty: 2
   case_of: rubbing-code
 - key: rubbing-code-3
+  case_of: rubbing-code
   concept: friction
   kind: check
   dimension: application
   format: steps
   code:
-  - slows = []
-  - 'for mass in (5, 50):'
-  - '    rub = 0.4 * mass * 10'
-  - '    slows.append(rub / mass)'
-  - 'print(slows)   # [4.0, 4.0]'
-  solved: *id003
+  - 'push = 30      # N'
+  - 'most = 50      # N'
+  - rub = most
+  - 'print(push - rub)   # -20'
+  solved:
+  - 'A smaller one: you push a chair with 5 N, and friction can hold up to 20 N.'
+  - It stays, so friction is 5 N. If a line gives 20, the chair would jump toward you.
+  - For a sliding thing, use number × the floor’s push, and count everything it carries.
   parts:
   - kind: line
     ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    right: 3
+    miss: The crate should stay. What does the total have to be? Which line gives something else?
+    reply: Line 3 always uses the greatest value.
+  - kind: fix
+    ask: Fix it.
+    text: rub = {{min(push, most)}}
+    tiles:
+    - t: max(push, most)
+      note: That’s 50 again.
+    - t: push + most
+      note: Now it moves toward you even faster.
+    reply: 'The smaller one of the two: 30 N.'
+    typed:
+    - rub = min(most, push)
+    slips: []
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: What does 50 N really mean?
     right:
-    - More friction, and just as much more mass to slow down
+    - The most that friction can hold
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The floor rubs both equally hard
-      note: It rubs with 20 N and with 200 N.
-    reply: Ten times the friction on ten times the mass.
-  prompt: 'A 5 kg box and a 50 kg box slide over the same floor. A tester says: “The heavy one is rubbed harder,
-    so it has to slow down faster.”'
-  reference_answer: 'The mass cancels: both lose 0.4 × 10 = 4 m/s every second.'
+    - t: The friction at every moment
+      note: Then a crate you don’t push would run off.
+    - t: The push that you need to stop it
+      note: It isn’t moving, so there’s nothing to stop.
+    reply: Push harder, and friction goes up too, until 50 N.
+  prompt: You push a crate to the right with 30 N. Friction can hold up to 50 N. In your game the crate moves toward
+    you.
+  reference_answer: 'Sticking friction matches the push up to its limit: 30 N against 30 N, and nothing moves.'
   difficulty: 2
-  case_of: rubbing-code
 - key: rub-recall-1
   concept: friction
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: While a thing sticks, friction is as big as {{the push}}, up to a {{limit}}. Once it slides, friction is
-    usually {{smaller}} than that.
-  decoys:
-  - the weight
-  - bigger
-  - minimum
-  prompt: How big is friction while a thing sticks?
-  reference_answer: As big as the push, up to a limit.
+  dimension: application
+  prompt: A box stays put until you push with more than 80 N.
+  reference_answer: While it sticks, friction is as big as your push, up to its limit. Once it slides, friction
+    is usually smaller than that limit.
   difficulty: 1
+  format: blanks
+  text: 'You push with 30 N: friction is {{30 N}}. You push with 60 N: friction is {{60 N}}. You push with 90 N
+    and it slides: friction is {{a bit under 80 N}}.'
+  decoys:
+  - 80 N
+  - 90 N
 - key: rub-recall-2
   concept: friction
   kind: end_check
@@ -680,15 +696,18 @@ exercises:
   concept: friction
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The limit is a {{number}} for the two surfaces, times the {{support force}}.
-  decoys:
-  - speed
-  - size of the surface
-  prompt: Which two things decide how much friction can hold?
-  reference_answer: The pair of surfaces gives the number, and the support force says how hard they’re pressed together.
+  dimension: application
+  prompt: A 10 kg box needs 40 N to start sliding. You put 10 kg of books into it.
+  reference_answer: 'The limit is number × the floor’s push: 0.4 × 200 = 80 N. The load changes the push, not the
+    number.'
   difficulty: 1
+  format: blanks
+  text: Now the floor pushes up {{twice}} as hard, so it takes {{80 N}} to get it going. The friction number is
+    {{still 0.4}}.
+  decoys:
+  - half
+  - 40 N
+  - now 0.8
 - key: rub-apply-1
   concept: friction
   kind: end_check
@@ -786,26 +805,18 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - 'floor = 40 * 10    # N, up'
-  - 'most = 0.5 * floor  # N'
-  - push = 120
-  - rub = most
-  - print(rub)
-  wrong: 3
-  fix: rub = min(push, most)
-  decoys:
-  - rub = max(push, most)
-  - rub = push + most
-  replies:
-  - piece: rub = max(push, most)
-    note: 'That picks the bigger one: 200 N again.'
-  prompt: A 40 kg box stands on a floor that can hold it with up to 200 N. You push with 120 N, and it should stay.
-    The game pushes it back at you. Fix the wrong line.
-  reference_answer: 'Sticking friction only matches the push: 120 N.'
+  prompt: A game sets rub = most for every box, so a resting box jumps back at you. Your teammate tests only boxes
+    that slide, and finds nothing. Which test shows the bug?
+  reference_answer: While it sticks, friction has to match the push. So test a push below the limit.
   difficulty: 3
+  format: choice
+  options:
+  - text: A light push on a heavy box
+    correct: true
+  - text: A hard push on a light box
+    note: It slides, and while sliding, one fixed size is fine.
+  - text: No box at all, only the floor
+    note: Without a box there’s no friction to test.
 ---
 
 ## The crate that won’t move {#stick}

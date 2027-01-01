@@ -21,9 +21,10 @@ exercises:
   - rule    way = sign(push)
   - result  rub = 0 N
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: a fan blows only while you hold the key, but papers should fly on after that.'
+  - 'Claim: the wind follows the key. The line “wind = key” is there only if that’s true.'
+  - '“The papers stop” only repeats the complaint. Fix: wind follows the fan’s own speed.'
+  - If the papers stop while the key is held, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -85,9 +86,10 @@ exercises:
   - rule    rub = 0.3 * support
   - sound   scraping, plays as it should
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: a fan blows only while you hold the key, but papers should fly on after that.'
+  - 'Claim: the wind follows the key. The line “wind = key” is there only if that’s true.'
+  - '“The papers stop” only repeats the complaint. Fix: wind follows the fan’s own speed.'
+  - If the papers stop while the key is held, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -125,7 +127,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - The log shows a support of 200 N on the flat floor
+    - The log shows 200 N on the flat floor
     wrong:
     - t: A steep slope rubs less than a flat floor
       note: 'It should: it carries less of the weight.'
@@ -150,9 +152,10 @@ exercises:
   - after   support 0 N, rub 0 N
   - sound   a thud, as it should
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: a fan blows only while you hold the key, but papers should fly on after that.'
+  - 'Claim: the wind follows the key. The line “wind = key” is there only if that’s true.'
+  - '“The papers stop” only repeats the complaint. Fix: wind follows the fan’s own speed.'
+  - If the papers stop while the key is held, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -214,14 +217,15 @@ exercises:
   - rule    rub = number * support
   - crate   6 m/s at the start, on all
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: one of three doors opens too slowly.'
+  - 'One wrong, two right: so look for what only this door has, not for the rule they share.'
+  - Its line says 0.1 where the others have 1. That line is your evidence.
+  - If it’s still slow with 1, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - Somebody mistyped the number for the carpet
+    - The carpet’s number is off
     wrong:
     - t: The friction rule is broken
       note: Then stone and wood would be wrong, too.
@@ -273,9 +277,10 @@ exercises:
   - rule    rub = -10 * v
   - floor   flat, no wind
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: one of three doors opens too slowly.'
+  - 'One wrong, two right: so look for what only this door has, not for the rule they share.'
+  - Its line says 0.1 where the others have 1. That line is your evidence.
+  - If it’s still slow with 1, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -333,14 +338,15 @@ exercises:
   - floor   flat, sliding number 0.3
   - key     released, push = 0 N
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: one of three doors opens too slowly.'
+  - 'One wrong, two right: so look for what only this door has, not for the rule they share.'
+  - Its line says 0.1 where the others have 1. That line is your evidence.
+  - If it’s still slow with 1, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The friction goes on after the stop and turns it around
+    - The friction turns it around
     wrong:
     - t: The player keeps tapping the key
       note: Line 4 says that it’s released.
@@ -393,9 +399,9 @@ exercises:
   - 'stops   after 24 m, plan: 6 m'
   - snow    flat, same as last week
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the clock is late because its battery is weak.”'
+  - '“It’s 10 min late” fits either way. “Battery: 5%” is there only if you’re right.'
+  - 'Test: put in a new battery. If it still runs late, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -427,9 +433,9 @@ exercises:
   - rule    net = push - drag - drag
   - road    flat, no wind
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the clock is late because its battery is weak.”'
+  - '“It’s 10 min late” fits either way. “Battery: 5%” is there only if you’re right.'
+  - 'Test: put in a new battery. If it still runs late, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -440,9 +446,9 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With the drag taken off once, it still tops out at 14 m/s
+    - With one drag, the top is still 14 m/s
     wrong:
-    - t: The kart gains speed sooner now
+    - t: With one drag, the kart gains speed sooner
       note: That’s what you’d expect after the fix.
     - t: A bigger kart has more drag
       note: True, and it says nothing about this kart.
@@ -462,9 +468,9 @@ exercises:
   - numbers stick 0.5, slide 0.3
   - 'rule    if push > 0.3 * 100: move'
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the clock is late because its battery is weak.”'
+  - '“It’s 10 min late” fits either way. “Battery: 5%” is there only if you’re right.'
+  - 'Test: put in a new battery. If it still runs late, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -475,7 +481,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With 0.5 in the rule, it still moves at 35 N
+    - With 0.5 it still moves at 35 N
     wrong:
     - t: With 0.5 in the rule, it stays put at 35 N
       note: That’s what you’d expect if you’re right.
@@ -504,15 +510,19 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A good test could {{prove you wrong}}. A result that would come out the same either way tells you {{nothing}}.
-  decoys:
-  - please the player
-  - everything
-  prompt: What makes a good test of your claim?
-  reference_answer: One that could come out against you.
+  dimension: application
+  prompt: 'You claim: “the crate slides on because this floor’s number is 0.” Which tests could prove you wrong?'
+  reference_answer: If the number isn’t 0, or 0.5 changes nothing, your claim is out. Seeing the same slide again
+    fits every claim.
   difficulty: 1
+  format: sort
+  groups:
+    Could prove you wrong:
+    - Look up the floor’s number
+    - Type in 0.5 and push again
+    Can’t tell you:
+    - Watch the crate slide once more
+    - Ask a second player what they saw
 - key: crate-apply-1
   concept: claim-and-evidence
   kind: end_check
@@ -567,25 +577,18 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - v, push = 6, 0
-  - way = push
-  - rub = -60 * way
-  - print(rub)
-  wrong: 1
-  fix: way = v / abs(v)
-  decoys:
-  - way = -push
-  - way = 0
-  replies:
-  - piece: way = -push
-    note: The push is 0, and so is minus the push.
-  prompt: A crate slides at 6 m/s, nobody pushes, and the friction should be −60 N. The game says 0. Fix the wrong
-    line.
-  reference_answer: The friction goes against the sliding, so the way comes from v.
+  prompt: You changed way = push to way = v / abs(v), and crates slow down again. What should you try before you
+    release it?
+  reference_answer: At rest v is 0, and 0 / 0 crashes. A fix needs a test at its edges, too.
   difficulty: 3
+  format: choice
+  options:
+  - text: A crate that stands still
+    correct: true
+  - text: A crate that slides twice as fast
+    note: v / abs(v) is 1 at any speed to the right.
+  - text: The same crate once more
+    note: It will do the same thing again.
 ---
 
 ## The crate that never slows {#incident}

@@ -864,7 +864,7 @@ exercises:
     wrong:
     - t: v × t + a × t × t
       note: That gives 24. It’s in meters, and still too much.
-    - t: (v × t + a × t × t) ÷ 2
+    - t: v × t + a × t
       note: 'Meters plus m/s: you can cross that one out without numbers.'
     reply: 6 + 9 = 15.
   prompt: The drone climbs at 2 m/s and gains 2 m/s every second, for 3 s. Three formulas for the height it gains
@@ -900,7 +900,7 @@ exercises:
     wrong:
     - t: v × t + a × t × t
       note: That gives 18. It’s in meters, and still too much.
-    - t: (v × t + a × t × t) ÷ 2
+    - t: v × t + a × t
       note: 'Meters plus m/s: you can cross that one out without numbers.'
     reply: 2 + 8 = 10.
   prompt: The drone climbs at 1 m/s and gains 4 m/s every second, for 2 s. Three formulas for the height it gains
@@ -937,7 +937,7 @@ exercises:
     wrong:
     - t: v × t + a × t × t
       note: That gives 44. It’s in meters, and still too much.
-    - t: (v × t + a × t × t) ÷ 2
+    - t: v × t + a × t
       note: 'Meters plus m/s: you can cross that one out without numbers.'
     reply: 12 + 16 = 28.
   prompt: The drone climbs at 3 m/s and gains 2 m/s every second, for 4 s. Three formulas for the height it gains

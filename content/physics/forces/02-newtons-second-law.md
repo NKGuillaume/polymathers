@@ -40,7 +40,7 @@ exercises:
     - t: It keeps its speed
       note: Something is left over, so its velocity has to change.
     reply: What’s left over points against its motion.
-    inOrder: &id001
+    inOrder:
     - It speeds up
     - It slows down
     - It keeps its speed
@@ -77,7 +77,10 @@ exercises:
     - t: It slows down
       note: For that, what’s left over has to point against its motion.
     reply: Nothing is left over, so nothing changes.
-    inOrder: *id001
+    inOrder:
+    - It speeds up
+    - It slows down
+    - It keeps its speed
   prompt: 'A wagon rolls to the right at 3 m/s. Three forces act on it: 40 N to the right, 70 N to the left and
     30 N to the right. Right is plus.'
   reference_answer: 40 − 70 + 30 = 0 N. Nothing is left over, so nothing changes.
@@ -114,7 +117,10 @@ exercises:
     - t: It keeps its speed
       note: Something is left over, so its velocity has to change.
     reply: What’s left over points with its motion.
-    inOrder: *id001
+    inOrder:
+    - It speeds up
+    - It slows down
+    - It keeps its speed
   prompt: 'A trolley rolls to the left at 1 m/s. Three forces act on it: 25 N to the left, 60 N to the left and
     35 N to the right. Right is plus.'
   reference_answer: −25 − 60 + 35 = −50 N. What’s left over points with its motion.
@@ -125,10 +131,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id002
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “if the net force is 0, nobody is pulling.”'
+  - Two kids pull one scarf with 20 N each, in opposite directions.
+  - The net force is 0, and two are pulling. That breaks it.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -138,13 +144,13 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: 0 left over means no change. It doesn’t mean no motion.
-    inOrder: &id003
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
     ask: What breaks it?
     right:
-    - A train at a steady 30 m/s on a straight track
+    - A train at a steady 30 m/s
     wrong:
     - t: A heavy book that has been lying on a table all day
       note: Net force 0, and it does stand still. That fits.
@@ -159,7 +165,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id002
+  solved:
+  - 'Take another claim: “if the net force is 0, nobody is pulling.”'
+  - Two kids pull one scarf with 20 N each, in opposite directions.
+  - The net force is 0, and two are pulling. That breaks it.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -169,7 +178,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: The forces may be big. They only have to cancel.
-    inOrder: *id003
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -189,7 +200,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id002
+  solved:
+  - 'Take another claim: “if the net force is 0, nobody is pulling.”'
+  - Two kids pull one scarf with 20 N each, in opposite directions.
+  - The net force is 0, and two are pulling. That breaks it.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -199,7 +213,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: The direction has to fit as well.
-    inOrder: *id003
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -491,32 +507,16 @@ exercises:
   - 'bo = 30       # N, to the left'
   - net = ann + bo
   - 'print(net)    # 70'
-  solved: &id004
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: 5 N to the right, 2 N to the left. 3 N to the right should be left.'
+  - A line that adds the sizes gives 7.
+  - So check where the directions go into the code. For forces at a right angle, use the triangle.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Do the two push the same way? Which line thinks so?
     reply: Line 3 adds them up as if both pushed right.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{ann - bo}}
-    tiles:
-    - t: bo - ann
-      note: Right size, but now Bo wins.
-    - t: ann * bo
-      note: Forces are added and taken away, never multiplied.
-    reply: 40 to the right and 30 to the left leave 10 to the right.
-    typed:
-    - net = -bo + ann
-    - net = 40 - 30
-    - net = ann + -bo
-    slips:
-    - t: net = ann
-      note: That leaves Bo out.
   - kind: choice
     ask: What did line 3 lose?
     right:
@@ -541,26 +541,16 @@ exercises:
   - 'up = 8        # N'
   - net = right + up
   - 'print(net)    # 14'
-  solved: *id004
+  solved:
+  - 'A smaller one: 5 N to the right, 2 N to the left. 3 N to the right should be left.'
+  - A line that adds the sizes gives 7.
+  - So check where the directions go into the code. For forces at a right angle, use the triangle.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Draw 6 to the right, then 8 up. How long is the straight arrow?
     reply: Line 3 adds two forces that stand at a right angle.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{(right**2 + up**2) ** 0.5}}
-    tiles:
-    - t: right**2 + up**2
-      note: That’s 100. The square root is missing.
-    - t: up - right
-      note: They don’t pull against each other either.
-    reply: 36 + 64 = 100, and the root of 100 is 10.
-    typed:
-    - net = (6**2 + 8**2) ** 0.5
-    - net = (up**2 + right**2) ** 0.5
-    slips: []
   - kind: choice
     ask: When would 14 N be right?
     right:
@@ -586,7 +576,10 @@ exercises:
   - 'earth = 5000     # N, down'
   - net = cable - earth
   - 'print(net)       # 0'
-  solved: *id004
+  solved:
+  - 'A smaller one: 5 N to the right, 2 N to the left. 3 N to the right should be left.'
+  - A line that adds the sizes gives 7.
+  - So check where the directions go into the code. For forces at a right angle, use the triangle.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -596,7 +589,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - Its velocity stays the same, so nothing may be left over
+    - Steady means nothing is left over
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.
@@ -618,40 +611,32 @@ exercises:
   - 'v = 0                 # m/s'
   - 'for second in range(3):'
   - '    v = force / mass'
-  - 'print(v)              # 3.0'
-  solved: *id004
+  - print(v)
+  solved:
+  - 'A smaller one: 6 N on 3 kg is 2 m/s more in each second, so 4 m/s after two seconds.'
+  - Write down v after each turn of the loop.
+  - If it’s 2 and then 2 again, the gain isn’t being added.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: It should gain 3 m/s in every second. Which line starts over each time?
-    reply: Line 4 sets the velocity. It should change it.
-  - kind: fix
-    ask: Fix it.
-    text: '    v = {{v + force / mass}}'
-    tiles:
-    - t: v + force
-      note: 'That forgets the mass: 36 m/s.'
-    - t: v * force / mass
-      note: 0 times anything stays 0.
-    reply: 0 + 3 + 3 + 3 = 9 m/s.
-    typed:
-    - '    v = force / mass + v'
-    - '    v += force / mass'
+  - kind: number
+    ask: What does it print?
+    right: 3
     slips:
-    - t: '    v = force * mass'
-      note: More mass should make it slower, not faster.
+    - t: 9
+      note: That’s what it should be. What does line 4 do with the old v?
+    - t: 12
+      note: Line 4 divides by the mass.
+    reply: 12 ÷ 4 = 3, and line 4 writes that 3 again each time.
   - kind: choice
-    ask: What does a force decide?
+    ask: What will players see?
     right:
-    - How quickly the velocity changes
+    - The box never gets faster than 3 m/s
     wrong:
-    - t: How fast the thing is
-      note: A small force can make it very fast, if it lasts.
-    - t: How far the thing gets in the end
-      note: That depends on the time as well.
-    reply: As long as something is left over, the velocity goes on changing.
-  prompt: You push a 4 kg box with a net force of 12 N for 3 s. It jumps to 3 m/s and never gets faster.
+    - t: The box gets faster every second you push it
+      note: It should. The code forgets what it had.
+    - t: The box doesn’t move at all
+      note: It has 3 m/s from the first second on.
+    reply: 'The force decides the change, so add it: v = v + force / mass. After 3 s it has 9 m/s.'
+  prompt: You push a 4 kg box with a net force of 12 N for 3 s. Read the code before you run it.
   reference_answer: 12 N on 4 kg add 3 m/s every second. After 3 s that’s 9 m/s.
   difficulty: 2
 - key: the-push-and-the-speed-2
@@ -663,39 +648,32 @@ exercises:
   - 'force = 20    # N'
   - 'mass = 80     # kg'
   - a = mass / force
-  - 'print(a)      # 4.0'
-  solved: *id004
+  - print(a)
+  solved:
+  - 'A smaller one: 6 N on 3 kg is 2 m/s more in each second, so 4 m/s after two seconds.'
+  - Write down v after each turn of the loop.
+  - If it’s 2 and then 2 again, the gain isn’t being added.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: More mass should mean less acceleration. Which line does the opposite?
-    reply: Line 3 is upside down.
-  - kind: fix
-    ask: Fix it.
-    text: a = {{force / mass}}
-    tiles:
-    - t: force * mass
-      note: Then heavy things fly off even faster.
-    - t: mass - force
-      note: Kilograms minus newtons makes no sense.
-    reply: '20 N shared over 80 kg: 0.25 m/s².'
-    typed:
-    - a = 20 / 80
+  - kind: number
+    ask: What does it print?
+    right: 4
     slips:
-    - t: a = force
-      note: That forgets the mass.
+    - t: 0.25
+      note: That’s the right acceleration. Which one does line 3 divide by which?
+    - t: 1600
+      note: Line 3 divides.
+    reply: 80 ÷ 20 = 4. The right one is 20 ÷ 80 = 0.25 m/s².
   - kind: choice
-    ask: How could units have told you?
+    ask: How could units have warned you?
     right:
-    - N ÷ kg is m/s², kg ÷ N isn’t
+    - kg ÷ N isn’t m/s²
     wrong:
     - t: 80 kg is too much for a game
-      note: Any mass is allowed.
-    - t: 20 N can’t move 80 kg
-      note: On smooth ice it can, only slowly.
-    reply: 1 N is 1 kg × 1 m/s². The kilograms have to cancel.
-  prompt: In your game, a push of 20 N throws an 80 kg chest across the room. A light box hardly moves.
+      note: Any mass is fine, if the formula is.
+    - t: 20 N can never move 80 kg
+      note: It can, by 0.25 m/s each second.
+    reply: N ÷ kg is m/s². In this code heavy things fly and light ones hardly move.
+  prompt: A push of 20 N acts on an 80 kg chest. Read the code before you run it.
   reference_answer: 'Acceleration is the force for each kilogram: 20 ÷ 80.'
   difficulty: 2
   case_of: the-push-and-the-speed
@@ -708,40 +686,32 @@ exercises:
   - 'push, rub = 50, 20   # N'
   - 'mass = 10            # kg'
   - a = push / mass
-  - 'print(a)             # 5.0'
-  solved: *id004
+  - print(a)
+  solved:
+  - 'A smaller one: 6 N on 3 kg is 2 m/s more in each second, so 4 m/s after two seconds.'
+  - Write down v after each turn of the loop.
+  - If it’s 2 and then 2 again, the gain isn’t being added.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Two forces act on the box. Which line uses only one?
-    reply: Line 3 forgets the floor.
-  - kind: fix
-    ask: Fix it.
-    text: a = ({{push - rub}}) / mass
-    tiles:
-    - t: push + rub
-      note: The floor doesn’t help you.
-    - t: rub - push
-      note: That sends the box backward.
-    reply: '50 − 20 = 30 N, shared over 10 kg: 3 m/s².'
-    typed:
-    - a = (50 - 20) / 10
-    - a = (-rub + push) / mass
+  - kind: number
+    ask: What does it print?
+    right: 5
     slips:
-    - t: a = push - rub / mass
-      note: Only the rubbing gets divided. Use brackets.
+    - t: 3
+      note: That’s the right acceleration. Which name isn’t used in line 3?
+    - t: 7
+      note: The rubbing isn’t added either.
+    reply: 50 ÷ 10 = 5. The right one is (50 − 20) ÷ 10 = 3.
   - kind: choice
-    ask: Which force belongs into the law?
+    ask: On which floor would this code be right?
     right:
-    - What’s left over after adding them all
+    - On one that doesn’t rub
     wrong:
-    - t: The biggest one
-      note: The others pull as well.
-    - t: Only the one that comes from the player
-      note: The box doesn’t care who pushes.
-    reply: That’s the net force.
-  prompt: You push a 10 kg box with 50 N. The floor rubs back with 20 N. The box speeds up too quickly.
+    - t: On one that rubs twice as hard
+      note: Then it would be even further off.
+    - t: On any floor, with a light box
+      note: The rubbing still has to come off first.
+    reply: The law wants the net force, so everything that acts, added up.
+  prompt: You push a 10 kg box with 50 N. The floor rubs back with 20 N. Read the code before you run it.
   reference_answer: Add all forces first, then divide by the mass.
   difficulty: 2
   case_of: the-push-and-the-speed
@@ -749,17 +719,19 @@ exercises:
   concept: net-force
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Add up {{all}} the forces on one thing, with their {{directions}}. If nothing is left over, its {{velocity}}
-    stays the same.
-  decoys:
-  - mass
-  - names
-  - the biggest of
-  prompt: What is the net force?
-  reference_answer: All forces on one thing, added up with their directions.
+  dimension: application
+  prompt: Three friends pull a sled with 40 N, 30 N and 20 N. It glides at a steady 2 m/s. What do you know about
+    the snow?
+  reference_answer: 'Steady velocity, so nothing is left over: 40 + 30 + 20 = 90 N forward, 90 N back.'
   difficulty: 1
+  format: choice
+  options:
+  - text: It holds back with 90 N
+    correct: true
+  - text: It holds back with less than 90 N
+    note: Then the sled would get faster.
+  - text: It doesn’t hold back, since the sled moves
+    note: Then 90 N would be left over, and it would get faster.
 - key: total-recall-2
   concept: net-force
   kind: end_check
@@ -828,15 +800,18 @@ exercises:
   concept: newtons-second-law
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Acceleration = {{net force}} ÷ {{mass}}. One newton gives one kilogram an acceleration of {{1 m/s²}}.
-  decoys:
-  - velocity
-  - 10 m/s²
-  prompt: How do you get the acceleration from the forces?
-  reference_answer: Net force divided by mass. That is Newton’s second law.
+  dimension: application
+  prompt: Two toy cars get the same net force of 6 N. One has 2 kg, the other 3 kg. Sort the numbers.
+  reference_answer: 'Net force ÷ mass: 6 ÷ 2 = 3 m/s² and 6 ÷ 3 = 2 m/s².'
   difficulty: 1
+  format: sort
+  groups:
+    The 2 kg car:
+    - gains 3 m/s each second
+    - 6 m/s after 2 s, from rest
+    The 3 kg car:
+    - gains 2 m/s each second
+    - 4 m/s after 2 s, from rest
 - key: law-recall-2
   concept: newtons-second-law
   kind: end_check

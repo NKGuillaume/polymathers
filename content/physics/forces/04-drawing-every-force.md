@@ -5,6 +5,7 @@ objectives:
 - Draw every force on one thing, and no others
 - Find a force nobody told you about
 - Work out how hard the floor pushes
+- Choose what counts as one thing, and leave out what happens inside it
 concepts:
 - force-diagrams
 - support-force
@@ -190,7 +191,7 @@ exercises:
   - kind: choice
     ask: Who gives this force?
     right:
-    - The floor, which rubs back
+    - The floor below it
     wrong:
     - t: The crate’s motion, which goes on
       note: Motion isn’t a force, and it points the other way.
@@ -499,10 +500,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “a scale always shows my weight.”'
+  - Step on it while you lean on the sink. It shows less, and your weight is the same.
+  - Look for somebody else who pushes or pulls up or down.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -512,13 +513,13 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: It’s a common case, not a law.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
     ask: What breaks it?
     right:
-    - A crate while you pull up on its rope
+    - A crate you pull up on
     wrong:
     - t: A crate lying alone on a level floor
       note: There the two are equal. That fits the claim.
@@ -533,7 +534,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a scale always shows my weight.”'
+  - Step on it while you lean on the sink. It shows less, and your weight is the same.
+  - Look for somebody else who pushes or pulls up or down.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -543,7 +547,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: A very common case.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -564,7 +570,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a scale always shows my weight.”'
+  - Step on it while you lean on the sink. It shows less, and your weight is the same.
+  - Look for somebody else who pushes or pulls up or down.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -574,7 +583,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: A real pair is equal at every moment.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What shows that it’s wrong?
     right:
@@ -595,90 +606,67 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  code:
-  - 'earth = -3 * 10    # N, down'
-  - 'cord = 0           # N'
-  - net = earth + cord
-  - 'print(net)         # -30'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: you push two 1 kg books in a row with 4 N, on smooth ice.'
+  - 'Both as one thing: only your 4 N come from outside, so 4 ÷ 2 = 2 m/s².'
+  - 'The front book alone: 1 × 2 = 2 N. The back book has to give it that.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: The lamp hangs still. What does that say about the total? Which line doesn’t fit?
-    reply: Line 2 forgets that the cord holds the lamp.
-  - kind: fix
-    ask: Fix it.
-    text: cord = {{-earth}}
-    tiles:
-    - t: earth
-      note: Then the cord pulls it down as well.
-    - t: '3'
-      note: That’s the mass in kilograms, not a force.
-    reply: 30 N up, 30 N down, nothing left over.
-    typed:
-    - cord = 30
-    - cord = 3 * 10
-    slips:
-    - t: cord = -30
-      note: Right size. Which way does a cord pull a lamp?
   - kind: choice
-    ask: How do you find a force nobody gave you?
+    ask: You take both as one thing. Which force speeds them up?
     right:
-    - It hangs still, so the total must be 0
+    - Only your push
     wrong:
-    - t: Every cord pulls with 30 N
-      note: A cord pulls as hard as it has to.
-    - t: Look up how strong this kind of cord is
-      note: That tells you when it breaks, not how hard it pulls now.
-    reply: You know the motion. That tells you the missing force.
-  prompt: A 3 kg lamp hangs still from a cord. In your game it drops to the floor. Here g is 10.
-  reference_answer: 'The lamp’s velocity stays 0, so the cord has to cancel the Earth: 30 N up.'
+    - t: Your push and the push between them
+      note: That one acts inside the pair. The front crate pushes back just as hard, so for both together it cancels.
+    - t: Only the push between the two crates
+      note: It’s inside the pair, so it can’t speed the pair up.
+    reply: '60 N on 30 kg: both gain 2 m/s each second.'
+  - kind: number
+    ask: Now take the front crate alone. How hard is it pushed, in N?
+    right: 20
+    slips:
+    - t: 60
+      note: Then the back crate would keep nothing for itself.
+    - t: 30
+      note: They don’t share it in halves. How much does 10 kg need for 2 m/s²?
+    reply: 10 kg × 2 m/s² = 20 N. Now the push between them counts.
+  prompt: You push a 20 kg crate with 60 N. It pushes a 10 kg crate in front of it. The ice is perfectly smooth.
+  reference_answer: 'You choose what counts as the thing. For both crates, the push between them is inside and drops
+    out. For the front crate alone it comes from outside: 20 N.'
   difficulty: 2
 - key: count-the-forces-2
   concept: force-diagrams
   kind: check
   dimension: application
   format: steps
-  code:
-  - 'speed = 5      # m/s'
-  - 'stick = 0      # N, let go'
-  - net = stick + speed
-  - 'print(net)     # 5'
-  solved: *id003
+  solved:
+  - 'A smaller one: you push two 1 kg books in a row with 4 N, on smooth ice.'
+  - 'Both as one thing: only your 4 N come from outside, so 4 ÷ 2 = 2 m/s².'
+  - 'The front book alone: 1 × 2 = 2 N. The back book has to give it that.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Go through the forces sideways. Who gives each of them?
-    reply: Line 3 makes a force out of the speed.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{stick}}
-    tiles:
-    - t: speed
-      note: Motion isn’t a force.
-    - t: stick - speed
-      note: Now the made-up force brakes the puck.
-    reply: Nobody pushes, so the total is 0.
-    typed:
-    - net = 0
-    slips: []
   - kind: choice
-    ask: How could you have seen it?
+    ask: You take both as one thing. Which force speeds them up?
     right:
-    - Nobody gives this force
+    - Only the snowmobile’s pull
     wrong:
-    - t: 5 is too big for a puck
-      note: Any number would be wrong here.
-    - t: The ice is missing in the sum
-      note: The ice pushes up, not forward.
-    reply: 'And the units: newtons plus m/s makes no sense.'
-  prompt: A puck glides over smooth ice at 5 m/s. Nobody touches it, but in your game it gets faster and faster.
-  reference_answer: Every force needs a giver. “It’s moving” isn’t one.
+    - t: The snowmobile’s pull and the rope between them
+      note: The rope pulls one forward and the other back, equally hard. For both together that cancels.
+    - t: Only the rope between the two sleds
+      note: It’s inside the pair, so it can’t speed the pair up.
+    reply: '90 N on 45 kg: both gain 2 m/s each second.'
+  - kind: number
+    ask: Now take the second sled alone. How hard does the rope pull it, in N?
+    right: 70
+    slips:
+    - t: 90
+      note: Then the first sled would keep nothing for itself.
+    - t: 45
+      note: They don’t share it in halves. How much does 35 kg need for 2 m/s²?
+    reply: 35 kg × 2 m/s² = 70 N. Now the rope counts.
+  prompt: A snowmobile pulls a 10 kg sled with 90 N. A rope joins it to a second sled of 35 kg behind it. The ice
+    is perfectly smooth.
+  reference_answer: 'For both sleds together the rope is inside and drops out. For the second sled alone it comes
+    from outside: 70 N.'
   difficulty: 2
   case_of: count-the-forces
 - key: count-the-forces-3
@@ -686,32 +674,32 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  code:
-  - push, rub = 30, -30
-  - earth, floor = -100, 100
-  - across = push + rub
-  - upward = earth + floor
-  - 'print(across, upward)   # 0 0'
-  solved: *id003
+  solved:
+  - 'A smaller one: you push two 1 kg books in a row with 4 N, on smooth ice.'
+  - 'Both as one thing: only your 4 N come from outside, so 4 ÷ 2 = 2 m/s².'
+  - 'The front book alone: 1 × 2 = 2 N. The back book has to give it that.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: You take both as one thing. Which force may you leave out?
     right:
-    - A steady speed means a total of zero, both ways
+    - The child presses on the sled
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: Four forces always cancel
-      note: They cancel because of these numbers, not because there are four.
-    reply: Who pushes? You, the floor twice, and the Earth. Nobody is missing.
-  prompt: 'You push a crate over the floor at a steady speed. A tester says: “It moves, so there has to be a force
-    left over.”'
-  reference_answer: All four forces are there, and they cancel. That’s what a steady speed looks like.
+    - t: The Earth pulls the child down with 200 N
+      note: That one comes from outside, so it counts.
+    - t: The Earth pulls the sled down with 100 N
+      note: That one comes from outside, so it counts.
+    reply: It acts between the two, and the sled pushes back just as hard.
+  - kind: number
+    ask: How hard does the ground push up, in N?
+    right: 300
+    slips:
+    - t: 100
+      note: The ground carries the child as well.
+    - t: 500
+      note: 'You counted the child twice: once by weight and once by pressing.'
+    reply: 200 + 100 = 300 N.
+  prompt: A 20 kg child sits on a 10 kg sled. You want to know how hard the ground pushes up. Take g = 10 m/s².
+  reference_answer: 'Child and sled as one thing: 300 N down, so 300 N up. What they do to each other stays inside.'
   difficulty: 2
   case_of: count-the-forces
 - key: through-the-floor
@@ -724,29 +712,16 @@ exercises:
   - 'earth = mass * 10  # N, down'
   - 'floor = mass       # N, up'
   - 'print(floor - earth)   # -270'
-  solved: *id003
+  solved:
+  - 'A smaller one: a 2 kg cat sits on the floor. The Earth pulls with 20 N, so the floor has to push with 20 N.'
+  - If a line gives 2, it holds the kilograms and not the newtons.
+  - 'Then ask: does somebody else carry a part of it?'
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Look at the units behind the numbers. Which line puts kilograms where newtons belong?
     reply: Line 3 uses the mass as a force.
-  - kind: fix
-    ask: Fix it.
-    text: floor = {{mass * 10}}
-    tiles:
-    - t: mass + 10
-      note: 40 isn’t enough, and kg + m/s² makes no sense.
-    - t: mass / 10
-      note: Now it’s only 3 N.
-    reply: 300 N up, 300 N down.
-    typed:
-    - floor = earth
-    - floor = 300
-    - floor = 10 * mass
-    slips:
-    - t: floor = -earth
-      note: The minus is in line 4 already. Now both push down.
   - kind: choice
     ask: Why isn’t the mass enough?
     right:
@@ -770,33 +745,20 @@ exercises:
   - floor = earth
   - net = pull + floor - earth
   - 'print(net)              # 80'
-  solved: *id003
+  solved:
+  - 'A smaller one: a 2 kg cat sits on the floor. The Earth pulls with 20 N, so the floor has to push with 20 N.'
+  - If a line gives 2, it holds the kilograms and not the newtons.
+  - 'Then ask: does somebody else carry a part of it?'
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 2
     miss: The crate should stay down, so the total is 0. Which line gives too much?
     reply: Line 2 pushes as if you weren’t helping.
-  - kind: fix
-    ask: Fix it.
-    text: floor = {{earth - pull}}
-    tiles:
-    - t: earth + pull
-      note: Then the floor pushes even harder than before.
-    - t: pull
-      note: 80 + 80 doesn’t hold 200.
-    reply: You carry 80 N, the floor carries 120 N.
-    typed:
-    - floor = 200 - 80
-    - floor = 120
-    - floor = -pull + earth
-    slips:
-    - t: floor = 0
-      note: Then you’d have to hold all of it, and it would fall.
   - kind: choice
     ask: What does a floor do?
     right:
-    - It pushes only as hard as it has to
+    - It pushes as hard as it has to
     wrong:
     - t: It always pushes with the weight of the thing
       note: Only if nothing else pushes up or down.
@@ -818,26 +780,16 @@ exercises:
   - floor = earth - pull
   - net = pull + floor - earth
   - 'print(net)               # 0'
-  solved: *id003
+  solved:
+  - 'A smaller one: a 2 kg cat sits on the floor. The Earth pulls with 20 N, so the floor has to push with 20 N.'
+  - If a line gives 2, it holds the kilograms and not the newtons.
+  - 'Then ask: does somebody else carry a part of it?'
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 2
     miss: Work out line 2. What would that number mean for a floor?
     reply: 'Line 2 gives −100 N: a floor that pulls.'
-  - kind: fix
-    ask: Fix it.
-    text: floor = {{max(earth - pull, 0)}}
-    tiles:
-    - t: earth
-      note: Then it flies up with 300 N left over.
-    - t: abs(earth - pull)
-      note: Now the floor throws it up with 100 N on top.
-    reply: The crate has left the floor. 300 − 200 = 100 N upward.
-    typed:
-    - floor = 0
-    - floor = max(0, earth - pull)
-    slips: []
   - kind: choice
     ask: What can a floor never do?
     right:
@@ -857,30 +809,34 @@ exercises:
   concept: force-diagrams
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
+  prompt: A dog pulls a sled over rough snow with a rope. You draw the forces on the sled. Put your work in order.
+  reference_answer: First the border, then the weight, then everything that touches it. The snow pushes up and rubs
+    back.
+  difficulty: 1
   format: order
   items:
-  - Pick one thing
-  - Draw the pull of the Earth on it
-  - 'Go around it: what touches it?'
-  - Draw one push or pull for each touch
-  prompt: How do you draw the forces on a thing?
-  reference_answer: One thing, the pull of the Earth, then everything that touches it.
-  difficulty: 1
+  - Draw a border around the sled alone
+  - Draw the Earth’s pull on it
+  - 'Ask who touches it: rope and snow'
+  - Draw one pull for the rope, two pushes for the snow
 - key: drawing-recall-2
   concept: force-diagrams
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Every arrow needs somebody who {{gives}} it. “The force of its {{motion}}” has nobody, so it {{doesn’t exist}}.
-  decoys:
-  - measures
-  - weight
-  - is small
-  prompt: How do you check an arrow in your drawing?
-  reference_answer: Say who gives it. If nobody does, take it out.
+  dimension: application
+  prompt: A football is flying toward the goal. Which arrow in a drawing of its forces should you cross out?
+  reference_answer: The foot is far behind, so nobody gives that force any more. The ball keeps its velocity without
+    it.
   difficulty: 1
+  format: choice
+  options:
+  - text: The kick, 15 N forward
+    correct: true
+  - text: The air, 2 N backward
+    note: The air touches the ball all the way, so it can push it.
+  - text: The Earth, 4 N down
+    note: The Earth pulls it the whole time.
 - key: drawing-apply-1
   concept: force-diagrams
   kind: end_check
@@ -934,15 +890,20 @@ exercises:
   concept: support-force
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A floor pushes as hard as it {{has to}}. It can push, but never {{pull}}.
-  decoys:
-  - can
-  - give way
-  prompt: How hard does a floor push?
-  reference_answer: As hard as it has to, so that nothing sinks in.
+  dimension: application
+  prompt: A 100 N chest stands on the floor. You pull up on it, harder and harder. Sort what the log may say about
+    the floor’s push.
+  reference_answer: The floor pushes as hard as it has to, and it never pulls. At 120 N the chest lifts off, and
+    the floor gives 0.
   difficulty: 1
+  format: sort
+  groups:
+    Can happen:
+    - You pull 30 N, floor 70 N
+    - You pull 100 N, floor 0 N
+    Can’t happen:
+    - You pull 30 N, floor 100 N
+    - You pull 120 N, floor −20 N
 - key: support-recall-2
   concept: support-force
   kind: end_check
@@ -1081,12 +1042,15 @@ You stand in a lift with 50 kg. It starts to go up.
 <!-- concept: support-force -->
 <!-- short -->
 
-<!-- task: count-the-forces -->
-
 <!-- task: through-the-floor -->
 
+### Where does the thing end?
+You decide what counts as the thing: one crate, or two crates together. A force counts only if it comes from **outside** of what you picked.
+
+<!-- task: count-the-forces -->
+
 ### Tell a friend
-Pick one thing. Draw the pull of the Earth, then one force for each touch. No giver, no arrow. The floor pushes just as hard as it has to.
+Pick one thing, and say where it ends. Draw the pull of the Earth, then one force for each touch. No giver, no arrow. The floor pushes just as hard as it has to.
 
 Next puzzle: you push a heavy crate and it doesn’t move. How hard does the floor hold on to it?
 
@@ -1103,6 +1067,8 @@ A drawing of forces shows **one thing** and every force that acts **on it**. Mak
 Then use what you know about the motion. If the velocity stays the same, all arrows add up to zero. That’s how you find the one you forgot.
 
 Two arrows are often drawn by mistake. One is the “force of motion”: a gliding puck has a velocity, and nothing pushes it forward. The other is a force that the thing gives to something else. It belongs in the other drawing.
+
+You also choose how big the thing is. Two crates that move together can be one thing. Then your push counts, and what they do to each other doesn’t, because each push inside comes with an equal one back. Push 20 kg and 10 kg with 60 N, and both gain 2 m/s every second. If you want to know how hard one crate pushes the other, draw a smaller border around the 10 kg crate alone: it needs 10 × 2 = 20 N.
 
 ## The support force {#full-support}
 <!-- locator: Full text -->
