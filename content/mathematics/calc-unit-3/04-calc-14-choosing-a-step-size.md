@@ -203,7 +203,7 @@ exercises:
 <!-- concept: step-size -->
 <!-- short -->
 
-What happens if the step is too large or too small?
+An AI halves the step every time the loss rises. What would show the step is still too large?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ A step that is too large overshoots and can increase the loss. A step that is to
 **An AI says any step size is fine. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Reject a step that raises the loss. Too large overshoots.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

@@ -203,7 +203,7 @@ exercises:
 <!-- concept: linear-approximation -->
 <!-- short -->
 
-How do you approximate a function near a point?
+An AI says the tangent estimate is exact for all nearby values. What would show it is only an estimate?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ The linear approximation is the tangent line: f(a) + f'(a)(x - a). It is exact o
 **An AI says the tangent line estimate is exact for all nearby values. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ The approximation is exact only at the point itself. Error grows as you move awa
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

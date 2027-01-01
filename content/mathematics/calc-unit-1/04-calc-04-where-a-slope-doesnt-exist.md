@@ -221,7 +221,7 @@ exercises:
 <!-- concept: non-differentiable -->
 <!-- short -->
 
-Which single example shows there is no derivative at this point?
+An AI says every continuous function has a derivative. Which single counterexample sinks it?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -244,6 +244,8 @@ A function fails to be differentiable where the left and right slopes disagree, 
 **An AI claims every continuous function has a derivative. Which counterexample sinks it?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -278,5 +280,7 @@ A corner can be continuous but not differentiable. |x| is continuous everywhere 
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

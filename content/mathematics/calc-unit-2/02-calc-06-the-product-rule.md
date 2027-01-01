@@ -203,7 +203,7 @@ exercises:
 <!-- concept: product-rule -->
 <!-- short -->
 
-How do you differentiate a product of two functions?
+An AI says the derivative of x sin(x) is cos(x). What did it leave out?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ The product rule is (uv)' = u'v + uv'. Both terms are required.
 **An AI says the derivative of x sin(x) is cos(x). Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Derivative of a product is u'v + uv'. Both terms are required.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

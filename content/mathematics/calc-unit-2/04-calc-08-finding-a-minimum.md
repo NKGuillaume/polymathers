@@ -213,7 +213,7 @@ exercises:
 <!-- concept: critical-points -->
 <!-- short -->
 
-Is this flat spot really the bottom?
+An AI says a flat spot is the minimum. What nearby value would prove it wrong?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -236,6 +236,8 @@ Critical points are where the derivative is zero or undefined. A local minimum o
 **An AI says the critical point is the minimum because the derivative is zero. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -270,5 +272,7 @@ A critical point is not automatically a minimum. Check the sign change or second
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

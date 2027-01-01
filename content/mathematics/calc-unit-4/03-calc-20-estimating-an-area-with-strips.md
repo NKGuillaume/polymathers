@@ -203,7 +203,7 @@ exercises:
 <!-- concept: riemann-sums -->
 <!-- short -->
 
-How do you estimate an integral with rectangles?
+An AI uses one wide strip and says the estimate is exact. What would a second strip change?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ Split the interval into strips, pick a height on each, multiply by the width, an
 **An AI says any height on a strip gives the exact integral. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Different height choices give different estimates. Width multiplies the height.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

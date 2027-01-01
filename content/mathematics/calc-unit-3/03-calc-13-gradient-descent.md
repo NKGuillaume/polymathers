@@ -209,7 +209,7 @@ exercises:
 <!-- concept: gradient-descent -->
 <!-- short -->
 
-How do you move downhill using the gradient?
+An AI takes a step in the gradient direction and says the loss must fall. What step size would make that fail?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -232,6 +232,8 @@ Gradient descent updates the point by subtracting the step size times the gradie
 **An AI says to add the gradient to minimize. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -266,5 +268,7 @@ Gradient descent subtracts the scaled gradient. Adding goes uphill.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

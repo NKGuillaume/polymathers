@@ -203,7 +203,7 @@ exercises:
 <!-- concept: backpropagation -->
 <!-- short -->
 
-How does the error flow backward through a network?
+An AI multiplies the output error by every local derivative in the wrong order. Which product fails first?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ Backpropagation applies the chain rule backward: multiply the output error by ea
 **An AI says to add the local derivatives going backward. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Chain rule multiplies the factors going backward. Gradients need the backward pa
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

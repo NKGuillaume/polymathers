@@ -227,6 +227,8 @@ A local minimum is the lowest in a neighborhood. A global minimum is the lowest 
 
 Test the claim against the smallest example you can construct. Which step fails first?
 
+What would change your mind: a single counterexample, or a number the claim left out.
+
 <!-- task: repair -->
 
 ### Why the repair works
@@ -260,5 +262,7 @@ A local minimum need not be global. Different starts can find lower points.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.
