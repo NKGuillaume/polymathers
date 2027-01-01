@@ -45,7 +45,7 @@ export function Ask({ guess, after, alt, question, views, options, then }: Props
   const isSolved = options.some((option) => option.isRight && picked.includes(option.t));
 
   return (
-    <div className="figure w-full max-w-[528px]">
+    <div className={`figure w-full ${views.length ? "max-w-[528px]" : "max-w-[720px] md:px-0!"}`}>
       {earlier && <p className="mb-4 text-ui">{earlier}</p>}
       {views.length > 1 && (
         <div role="group" aria-label="Which one to show" className="mb-4 grid grid-cols-2 gap-1 rounded-ui bg-surface-2 p-1">
@@ -65,7 +65,7 @@ export function Ask({ guess, after, alt, question, views, options, then }: Props
           ))}
         </div>
       )}
-      <p id={id} className={`text-ui font-semibold ${views.length ? "mt-5" : ""}`}>
+      <p id={id} className={`font-semibold ${views.length ? "mt-5 text-ui" : "text-card"}`}>
         {question}
       </p>
       <div role="group" aria-labelledby={id} className="mt-3 grid gap-2">
@@ -88,7 +88,10 @@ export function Ask({ guess, after, alt, question, views, options, then }: Props
       </div>
       <div role="status" className="mt-4 text-ui empty:hidden">
         {guess && kept && <p className="text-text-2">Kept. The next screens show you.</p>}
-        {last?.note && <p key={last.t} className="animate-verdict">{last.note}</p>}
+        {last?.note && <p key={last.t} className={`animate-verdict rounded-ui p-4 ${last.isRight ? "bg-good-soft" : "bg-wrong-soft"}`}>
+          <strong className="mb-1 block">{last.isRight ? "That’s right" : "Not quite. Try another answer."}</strong>
+          {last.note}
+        </p>}
         {isSolved && then && <p className="mt-3 animate-verdict border-t border-line pt-3 font-semibold">{then}</p>}
       </div>
     </div>
