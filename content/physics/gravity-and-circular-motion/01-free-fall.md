@@ -15,19 +15,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Weight: kilograms times the pull on each one.'
-  - 'Acceleration: force divided by mass.'
-  - Double the mass in both steps. What changes?
+  - 'A smaller one: on a comet, gravity pulls with 0.5 N on each kilogram. A 2 kg bag falls.'
+  - Its weight is 2 × 0.5 = 1 N, and 1 N on 2 kg gives 0.5 m/s².
+  - 'Take 4 kg: 2 N on 4 kg gives 0.5 m/s² again. The mass goes in twice and cancels.'
   parts:
-  - kind: number
-    ask: How much does it weigh there, in N?
-    right: 8
-    reply: 5 × 1.6 = 8.
-    slips:
-    - t: 5
-      note: That’s its mass, in kg. How hard is it pulled?
-    - t: 3.125
-      note: Each kilogram is pulled, so multiply.
   - kind: number
     ask: Its acceleration, in m/s²?
     right: 1.6
@@ -57,19 +48,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Weight: kilograms times the pull on each one.'
-  - 'Acceleration: force divided by mass.'
-  - Double the mass in both steps. What changes?
+  - 'A smaller one: on a comet, gravity pulls with 0.5 N on each kilogram. A 2 kg bag falls.'
+  - Its weight is 2 × 0.5 = 1 N, and 1 N on 2 kg gives 0.5 m/s².
+  - 'Take 4 kg: 2 N on 4 kg gives 0.5 m/s² again. The mass goes in twice and cancels.'
   parts:
-  - kind: number
-    ask: How much does it weigh there, in N?
-    right: 37
-    reply: 10 × 3.7 = 37.
-    slips:
-    - t: 10
-      note: That’s its mass, in kg. How hard is it pulled?
-    - t: 2.7027
-      note: Each kilogram is pulled, so multiply.
   - kind: number
     ask: Its acceleration, in m/s²?
     right: 3.7
@@ -100,19 +82,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Weight: kilograms times the pull on each one.'
-  - 'Acceleration: force divided by mass.'
-  - Double the mass in both steps. What changes?
+  - 'A smaller one: on a comet, gravity pulls with 0.5 N on each kilogram. A 2 kg bag falls.'
+  - Its weight is 2 × 0.5 = 1 N, and 1 N on 2 kg gives 0.5 m/s².
+  - 'Take 4 kg: 2 N on 4 kg gives 0.5 m/s² again. The mass goes in twice and cancels.'
   parts:
-  - kind: number
-    ask: How much does it weigh there, in N?
-    right: 100
-    reply: 4 × 25 = 100.
-    slips:
-    - t: 4
-      note: That’s its mass, in kg. How hard is it pulled?
-    - t: 0.16
-      note: Each kilogram is pulled, so multiply.
   - kind: number
     ask: Its acceleration, in m/s²?
     right: 25
@@ -142,10 +115,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “a heavy door and a light door open equally fast if you push them equally hard.”'
+  - 'Same push, more mass: the heavy one gains less. The claim breaks.'
+  - 'For falling things, ask the same two questions: how big is the pull, and how much has to move?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -155,13 +128,13 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It never does.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
     ask: What does the claim forget?
     right:
-    - Twice the mass is also twice as hard to speed up
+    - It’s twice as hard to speed up
     wrong:
     - t: Gravity pulls equally hard on both
       note: 'It doesn’t: the heavy one is pulled twice as hard.'
@@ -176,7 +149,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a heavy door and a light door open equally fast if you push them equally hard.”'
+  - 'Same push, more mass: the heavy one gains less. The claim breaks.'
+  - 'For falling things, ask the same two questions: how big is the pull, and how much has to move?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -186,7 +162,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It holds only if gravity is equally strong for both.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which pair breaks it?
     right:
@@ -194,7 +172,7 @@ exercises:
     wrong:
     - t: 10 kg on Earth, 10 kg on Earth
       note: The same weight and the same mass. The claim fits.
-    - t: 10 kg on the Moon, 10 kg on Earth
+    - t: 10 kg up on the Moon, 10 kg on Earth
       note: These weigh 16 N and 100 N. The claim is about equal weights.
     reply: Both weigh 160 N.
   prompt: '**Claim:** if two things have the same weight, they have the same mass.'
@@ -206,7 +184,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a heavy door and a light door open equally fast if you push them equally hard.”'
+  - 'Same push, more mass: the heavy one gains less. The claim breaks.'
+  - 'For falling things, ask the same two questions: how big is the pull, and how much has to move?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -216,11 +197,13 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: The kilograms travel with the stone.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
-    - Mass is how much stuff there is, and none got lost
+    - No part of it got lost
     wrong:
     - t: The Moon pulls as hard as Earth
       note: It pulls about six times less.
@@ -424,9 +407,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It starts at 0 and gains 10 m/s each second.
-  - 'Average speed: half of the last one.'
-  - For the first second, do the same with 1 s.
+  - 'A smaller one: a stone falls for 1 s. It lands at 10 m/s.'
+  - It started at 0, so on average it had 5 m/s.
+  - '5 m/s for 1 s: 5 m.'
   parts:
   - kind: number
     ask: How fast is it when it lands, in m/s?
@@ -448,15 +431,6 @@ exercises:
       note: That’s its last speed. How fast was it on average?
     - t: 15
       note: That’s the average speed. It falls for 3 s.
-  - kind: number
-    ask: How far did it fall in the first second alone, in m?
-    right: 5
-    reply: From 0 to 10 m/s, on average 5 m/s, for 1 s.
-    slips:
-    - t: 10
-      note: 10 m/s is its speed at the end of that second.
-    - t: 15
-      note: It falls less in the first second than later on.
   prompt: You drop a stone into a deep well. It lands after 3 s. Take g = 10 m/s², no air.
   reference_answer: 'Last speed 30 m/s, average 15 m/s, for 3 s: 45 m. That’s the same as 5 × 3 × 3.'
   difficulty: 2
@@ -466,9 +440,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It starts at 0 and gains 10 m/s each second.
-  - 'Average speed: half of the last one.'
-  - For the first second, do the same with 1 s.
+  - 'A smaller one: a stone falls for 1 s. It lands at 10 m/s.'
+  - It started at 0, so on average it had 5 m/s.
+  - '5 m/s for 1 s: 5 m.'
   parts:
   - kind: number
     ask: How fast is it when it lands, in m/s?
@@ -490,15 +464,6 @@ exercises:
       note: That’s its last speed. How fast was it on average?
     - t: 20
       note: That’s the average speed. It falls for 4 s.
-  - kind: number
-    ask: How far did it fall in the first second alone, in m?
-    right: 5
-    reply: From 0 to 10 m/s, on average 5 m/s, for 1 s.
-    slips:
-    - t: 10
-      note: 10 m/s is its speed at the end of that second.
-    - t: 20
-      note: It falls less in the first second than later on.
   prompt: You drop a stone into a canyon. It lands after 4 s. Take g = 10 m/s², no air.
   reference_answer: 'Last speed 40 m/s, average 20 m/s, for 4 s: 80 m. That’s the same as 5 × 4 × 4.'
   difficulty: 2
@@ -509,9 +474,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - It starts at 0 and gains 10 m/s each second.
-  - 'Average speed: half of the last one.'
-  - For the first second, do the same with 1 s.
+  - 'A smaller one: a stone falls for 1 s. It lands at 10 m/s.'
+  - It started at 0, so on average it had 5 m/s.
+  - '5 m/s for 1 s: 5 m.'
   parts:
   - kind: number
     ask: How fast is it when it lands, in m/s?
@@ -529,13 +494,6 @@ exercises:
       note: It wasn’t that fast from the start. It began at 0.
     - t: 10
       note: That’s the average speed. It falls for 2 s.
-  - kind: number
-    ask: How far did it fall in the first second alone, in m?
-    right: 5
-    reply: From 0 to 10 m/s, on average 5 m/s, for 1 s.
-    slips:
-    - t: 10
-      note: It falls less in the first second than later on.
   prompt: You drop a stone into an old mine. It lands after 2 s. Take g = 10 m/s², no air.
   reference_answer: 'Last speed 20 m/s, average 10 m/s, for 2 s: 20 m. That’s the same as 5 × 2 × 2.'
   difficulty: 2
@@ -546,47 +504,32 @@ exercises:
   dimension: application
   format: steps
   code:
-  - 'mass = 5            # kg'
-  - 'weight = mass * 10  # N'
-  - 'a = weight          # m/s²'
-  - 'print(a)            # 50'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - 'g = 1.6    # N per kg, no air'
+  - hammer = round(1.5 * g / 1.5, 1)
+  - feather = round(0.03 * g / 0.03, 1)
+  - 'print(hammer, feather)   # 1.6 1.6'
+  solved:
+  - 'A smaller one: a 2 kg and a 3 kg bag. By hand, both fall with 10 m/s².'
+  - The pulls are 20 N and 30 N. What must the code do with them to get 10 both times?
+  - If the answer grows with the mass, a division is missing.
   parts:
   - kind: line
     ask: Which line is the mistake?
-    right: 3
-    miss: 'Check the units: a force in N, or an acceleration in m/s²? Which line mixes them up?'
-    reply: Line 3 takes the pull itself for the acceleration.
-  - kind: fix
-    ask: Fix it.
-    text: a = {{weight / mass}}
-    tiles:
-    - t: weight * mass
-      note: 'Now a heavy crate falls even faster: 250.'
-    - t: mass / weight
-      note: 'Upside down: force goes on top.'
-    reply: 50 N ÷ 5 kg = 10 m/s², like any other crate.
-    typed:
-    - a = mass * 10 / mass
-    - a = 50 / 5
-    slips:
-    - t: a = mass
-      note: Kilograms aren’t an acceleration.
+    right: 0
+    miss: Work it out by hand and compare. Sometimes the code is right.
+    reply: Nothing’s wrong here.
   - kind: choice
-    ask: Why did heavy crates fall faster?
+    ask: How do you know it’s fine?
     right:
-    - The pull grew with the mass, and nothing divided it out
+    - The mass cancels for both of them
     wrong:
-    - t: 10 N per kilogram is too much
-      note: It’s about right for Earth.
-    - t: Heavy crates really do fall faster
-      note: Not without air. Their mass holds them back just as much.
-    reply: More pull, and just as much more to move.
-  prompt: A light crate and a heavy one fall off a roof, without air. In the game the heavy one shoots down.
-  reference_answer: 'Acceleration is force divided by mass: 50 ÷ 5 = 10 m/s².'
+    - t: The code ran without an error
+      note: Broken code often runs without one too.
+    - t: On the Moon, nothing has any weight
+      note: 'Both have weight: g is 1.6 there, not 0.'
+    reply: An astronaut tried it on the Moon in 1971. They landed together.
+  prompt: 'On the Moon a hammer and a feather land together. A tester says: “The hammer must win, so this is a bug.”'
+  reference_answer: 'Without air, the mass cancels: both fall with 1.6 m/s².'
   difficulty: 2
 - key: crate-trouble-2
   concept: weight-and-mass
@@ -598,28 +541,16 @@ exercises:
   - 'weight = mass * 1.6   # N'
   - a = 60 / weight
   - 'print(a)              # 1.25'
-  solved: *id003
+  solved:
+  - 'A smaller one: a 2 kg and a 3 kg bag. By hand, both fall with 10 m/s².'
+  - The pulls are 20 N and 30 N. What must the code do with them to get 10 both times?
+  - If the answer grows with the mass, a division is missing.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: What makes a crate hard to speed up, its mass or its weight? Which line uses the other one?
     reply: Line 3 divides by newtons and not by kilograms.
-  - kind: fix
-    ask: Fix it.
-    text: a = 60 / {{mass}}
-    tiles:
-    - t: (weight * 10)
-      note: 'That makes it even slower: 0.125.'
-    - t: (mass / 10)
-      note: The Moon takes no mass away from the crate.
-    reply: 60 N ÷ 30 kg = 2 m/s², on the Moon as on Earth.
-    typed:
-    - a = 60 / 30
-    - a = 1 / mass * 60
-    slips:
-    - t: a = 60
-      note: That’s the push, in N.
   - kind: choice
     ask: What stays the same on the Moon?
     right:
@@ -636,36 +567,39 @@ exercises:
   difficulty: 2
   case_of: crate-trouble
 - key: crate-trouble-3
+  case_of: crate-trouble
   concept: weight-and-mass
   kind: check
   dimension: application
   format: steps
   code:
-  - 'g = 1.6    # N per kg, no air'
-  - hammer = round(1.5 * g / 1.5, 1)
-  - feather = round(0.03 * g / 0.03, 1)
-  - 'print(hammer, feather)   # 1.6 1.6'
-  solved: *id003
+  - 'mass = 5            # kg'
+  - 'weight = mass * 10  # N'
+  - 'a = weight          # m/s²'
+  - 'print(a)            # 50'
+  solved:
+  - 'A smaller one: a 2 kg and a 3 kg bag. By hand, both fall with 10 m/s².'
+  - The pulls are 20 N and 30 N. What must the code do with them to get 10 both times?
+  - If the answer grows with the mass, a division is missing.
   parts:
   - kind: line
     ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    right: 3
+    miss: 'Check the units: a force in N, or an acceleration in m/s²? Which line mixes them up?'
+    reply: Line 3 takes the pull itself for the acceleration.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: Why did heavy crates fall faster?
     right:
-    - More pull on the hammer, and more mass to move
+    - Nobody divided by the mass
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: On the Moon, nothing has any weight
-      note: 'Both have weight: g is 1.6 there, not 0.'
-    reply: An astronaut tried it on the Moon in 1971. They landed together.
-  prompt: 'On the Moon a hammer and a feather land together. A tester says: “The hammer must win, so this is a bug.”'
-  reference_answer: 'Without air, the mass cancels: both fall with 1.6 m/s².'
+    - t: 10 N per kilogram is too much
+      note: It’s about right for Earth.
+    - t: Heavy crates really do fall faster
+      note: Not without air. Their mass holds them back just as much.
+    reply: More pull, and just as much more to move.
+  prompt: A light crate and a heavy one fall off a roof, without air. In the game the heavy one shoots down.
+  reference_answer: 'Acceleration is force divided by mass: 50 ÷ 5 = 10 m/s².'
   difficulty: 2
-  case_of: crate-trouble
 - key: jump-trouble
   concept: free-fall
   kind: check
@@ -675,40 +609,32 @@ exercises:
   - 'v = 20    # m/s, up is plus'
   - 'for second in range(3):'
   - '    v = max(v - 10, 0)'
-  - 'print(v)  # 0'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: up at 10 m/s. After 1 s it has 0, after 2 s it has −10.'
+  - Write these three numbers beside what the code stores after each turn.
+  - The moment where they part shows you what the code believes about gravity.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: 20, then 10, then 0. What comes next? Which line doesn’t allow it?
-    reply: Line 3 stops at 0.
-  - kind: fix
-    ask: Fix it.
-    text: '    v = {{v - 10}}'
-    tiles:
-    - t: abs(v - 10)
-      note: Then it turns upward again after the top.
-    - t: min(v - 10, 0)
-      note: That throws away the climb in the first second.
-    reply: '20 − 3 × 10 = −10 m/s: on its way down.'
-    typed:
-    - '    v -= 10'
-    - '    v = -10 + v'
+  - kind: number
+    ask: What does it print?
+    right: 0
     slips:
-    - t: '    v = v + 10'
-      note: Gravity would push it up.
+    - t: -10
+      note: That’s the real velocity after 3 s. What does max do in line 3?
+    - t: 20
+      note: Gravity takes 10 away in each turn.
+    reply: 20, 10, 0, and then max keeps it at 0. It should be −10.
   - kind: choice
-    ask: What did line 3 get wrong about the top?
+    ask: What will players see?
     right:
-    - Gravity goes on, even when the velocity is 0
+    - It hangs in the air at the top
     wrong:
-    - t: The top comes too early
-      note: After 2 s the velocity is 0. That’s right.
-    - t: The character is too heavy
-      note: Mass doesn’t matter here.
-    reply: 0 is just one number on the way from plus to minus.
-  prompt: A character jumps up at 20 m/s. In the game it stays in the air and never comes down.
+    - t: It falls back to the ground, as it should do
+      note: For that, the velocity would have to go below 0.
+    - t: It climbs faster and faster, for ever
+      note: Each second takes 10 m/s away, at first.
+    reply: '0 is just one number on the way from plus to minus. Gravity goes on: v = v - 10.'
+  prompt: A character jumps up at 20 m/s. Read the code before you run it. Each turn of the loop is one second.
   reference_answer: Gravity takes 10 m/s in every second, also in the one after the top.
   difficulty: 2
 - key: jump-trouble-2
@@ -720,41 +646,32 @@ exercises:
   - 'v = 15    # m/s, up is plus'
   - 'g = 10    # m/s²'
   - 'v = v + g * 2   # 2 s later'
-  - 'print(v)  # 35'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: up at 10 m/s. After 1 s it has 0, after 2 s it has −10.'
+  - Write these three numbers beside what the code stores after each turn.
+  - The moment where they part shows you what the code believes about gravity.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Up is plus. Which way does gravity point, and which line ignores that?
-    reply: Line 3 lets gravity push upward.
-  - kind: fix
-    ask: Fix it.
-    text: 'v = {{v - g * 2}}   # 2 s later'
-    tiles:
-    - t: g * 2 - v
-      note: Right size, but now a falling ball counts as plus.
-    - t: v - g
-      note: That’s only one second of gravity.
-    reply: 15 − 20 = −5 m/s.
-    typed:
-    - v = v - 2 * g
-    - v -= g * 2
-    - v = 15 - 20
+  - kind: number
+    ask: What does it print?
+    right: 35
     slips:
-    - t: v = -g * 2
-      note: That forgets the 15 m/s it had.
+    - t: -5
+      note: That’s the real velocity after 2 s. Look at the sign in line 3.
+    - t: 25
+      note: It’s 2 s, so 10 × 2.
+    reply: 15 + 10 × 2 = 35. It should be 15 − 20 = −5.
   - kind: choice
-    ask: How could you notice it at once?
+    ask: How could you notice it without numbers?
     right:
-    - A thrown ball must get slower on its way up
+    - It has to get slower going up
     wrong:
-    - t: 35 is an odd number
-      note: Odd numbers are fine.
-    - t: The units don’t fit
-      note: They do. A sign has no unit.
-    reply: Units don’t see a wrong sign. Common sense does.
-  prompt: A ball goes up at 15 m/s. In the game it flies off faster and faster.
+    - t: The units in line 3 don’t fit
+      note: 'm/s + m/s² × s: they do fit.'
+    - t: 35 is a strange number for a ball
+      note: Nothing is wrong with the number itself.
+    reply: Up is plus, so gravity is minus.
+  prompt: A ball goes up at 15 m/s. Read the code before you run it.
   reference_answer: 'With up as plus, gravity counts as minus: 15 − 10 × 2 = −5 m/s.'
   difficulty: 2
   case_of: jump-trouble
@@ -767,25 +684,32 @@ exercises:
   - 'v = 10    # m/s, up is plus'
   - 't = 2     # s'
   - height = v * t - 5 * t * t
-  - 'print(height)   # 0'
-  solved: *id003
+  - print(height)
+  solved:
+  - 'A smaller one: up at 10 m/s. After 1 s it has 0, after 2 s it has −10.'
+  - Write these three numbers beside what the code stores after each turn.
+  - The moment where they part shows you what the code believes about gravity.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: What does it print?
     right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    slips:
+    - t: 20
+      note: That’s only v × t. Gravity takes some of it away.
+    - t: 10
+      note: 5 × 2 × 2 is 20.
+    reply: 10 × 2 − 5 × 2 × 2 = 0.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “So it never flew.” What do you answer?'
     right:
-    - 1 s up, 1 s down, and it’s back
+    - It was up for 1 s, and now it’s back
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: Its acceleration is 0 at the top
-      note: It’s 10 m/s² downward there too.
-    reply: After 1 s it was 5 m high.
-  prompt: 'A ball goes up at 10 m/s. After 2 s the game says its height is 0. A tester says: “So it never flew.”'
+    - t: You’re right, the height can’t be 0 after a throw
+      note: After 2 s it’s in the hand again.
+    - t: You’re right, its acceleration is 0 at the top
+      note: Gravity never stops pulling.
+    reply: At 1 s it was 5 m high. At 2 s it’s back where it began.
+  prompt: A ball goes up at 10 m/s. Read the code before you run it.
   reference_answer: '20 m without gravity, minus 20 m that gravity takes: it’s back in the hand.'
   difficulty: 2
   case_of: jump-trouble
@@ -793,16 +717,20 @@ exercises:
   concept: weight-and-mass
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Twice the mass means twice the {{pull}}, but it’s also twice as hard to {{speed up}}. So the {{acceleration}}
-    stays the same.
-  decoys:
-  - slow down
-  - weight
-  prompt: Why do a heavy and a light thing fall equally fast without air?
-  reference_answer: More mass means more pull, and it’s harder to speed up by just as much.
+  dimension: application
+  prompt: 'A full and an empty bottle fall side by side, without air. Your friend says: “The Earth pulls the full
+    one harder, so it has to win.” What’s missing?'
+  reference_answer: Your friend is right about the pull. But more mass also takes more force for the same gain,
+    and the two cancel.
   difficulty: 1
+  format: choice
+  options:
+  - text: It’s also harder to speed up
+    correct: true
+  - text: The Earth pulls both equally hard
+    note: It doesn’t. The full one weighs more.
+  - text: The full one is slowed down by more air
+    note: There’s no air here.
 - key: weight-recall-b
   concept: weight-and-mass
   kind: end_check
@@ -854,7 +782,7 @@ exercises:
   dimension: application
   format: choice
   options:
-  - text: The motor doesn’t push harder just because there’s more mass
+  - text: The motor’s push stays the same with more mass
     correct: true
   - text: The heavier truck has more gravity pulling it back
     note: Gravity pulls down, not back.
@@ -868,15 +796,19 @@ exercises:
   concept: free-fall
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: At the top its velocity is {{0}}, and its acceleration is {{10 m/s² downward}}.
-  decoys:
-  - 10 m/s² upward
-  - 5 m/s
-  prompt: A ball is thrown straight up. What is true at the very top, without air?
-  reference_answer: Velocity 0 for an instant, acceleration 10 m/s² downward as always.
+  dimension: application
+  prompt: A ball goes up and comes back, without air. Up is plus. Which of these can its log show?
+  reference_answer: The velocity changes all the time, through 0 at the top. The acceleration is 10 m/s² downward
+    the whole way.
   difficulty: 1
+  format: sort
+  groups:
+    Can be:
+    - v = 0, a = −10
+    - v = −5, a = −10
+    Can’t be:
+    - v = 0, a = 0
+    - v = 5, a = 10
 - key: fall-recall-b
   concept: free-fall
   kind: end_check

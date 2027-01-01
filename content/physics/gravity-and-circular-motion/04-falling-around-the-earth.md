@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - On this circle, gravity is the only inward force.
-  - So speed × speed ÷ radius = g.
-  - Multiply g by the radius, then take the root.
+  - 'A smaller one: a planet with a radius of 4 m and g = 1 m/s².'
+  - On the circle, speed × speed ÷ 4 has to be 1. So speed × speed = 4, and the speed is 2 m/s.
+  - The mass isn’t in there. And slower than 2 m/s means it falls to the ground.
   parts:
   - kind: number
     ask: Which speed does it need, in m/s?
@@ -62,9 +62,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - On this circle, gravity is the only inward force.
-  - So speed × speed ÷ radius = g.
-  - Multiply g by the radius, then take the root.
+  - 'A smaller one: a planet with a radius of 4 m and g = 1 m/s².'
+  - On the circle, speed × speed ÷ 4 has to be 1. So speed × speed = 4, and the speed is 2 m/s.
+  - The mass isn’t in there. And slower than 2 m/s means it falls to the ground.
   parts:
   - kind: number
     ask: Which speed does it need, in m/s?
@@ -109,9 +109,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - On this circle, gravity is the only inward force.
-  - So speed × speed ÷ radius = g.
-  - Multiply g by the radius, then take the root.
+  - 'A smaller one: a planet with a radius of 4 m and g = 1 m/s².'
+  - On the circle, speed × speed ÷ 4 has to be 1. So speed × speed = 4, and the speed is 2 m/s.
+  - The mass isn’t in there. And slower than 2 m/s means it falls to the ground.
   parts:
   - kind: number
     ask: Which speed does it need, in m/s?
@@ -318,10 +318,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “under water there’s no gravity, because you float.”'
+  - 'Drop a stone in: it sinks. So gravity is there, and something else holds you up.'
+  - 'Ask two questions: is there a pull? And does anything push back?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -331,7 +331,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Air and gravity are two different things.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -352,7 +352,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “under water there’s no gravity, because you float.”'
+  - 'Drop a stone in: it sinks. So gravity is there, and something else holds you up.'
+  - 'Ask two questions: is there a pull? And does anything push back?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -362,11 +365,13 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: All the time, and almost as hard as on the ground.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
-    - Without that pull, nothing would bend their path into a circle
+    - Something has to bend their path
     wrong:
     - t: The air in the station presses them down
       note: Air presses from all sides. It has nothing to do with the orbit.
@@ -382,7 +387,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “under water there’s no gravity, because you float.”'
+  - 'Drop a stone in: it sinks. So gravity is there, and something else holds you up.'
+  - 'Ask two questions: is there a pull? And does anything push back?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -392,15 +400,17 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: A scale doesn’t measure gravity. It measures how hard you press.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which case breaks it?
     right:
-    - You jump off a wall with the scale tied to your feet
+    - You jump with the scale on your feet
     wrong:
     - t: You float far away from every planet
       note: There it’s 0, and there’s hardly any pull. The claim fits.
-    - t: You stand on the scale in your bathroom
+    - t: You stand still on the scale in your bathroom
       note: There it doesn’t show 0.
     reply: In the air gravity pulls you down, and you don’t press on the scale.
   prompt: '**Claim:** if a scale under you shows 0, no gravity is pulling on you.'
@@ -416,10 +426,10 @@ exercises:
   - 'g, r = 10, 40   # m/s², m'
   - v = g * r
   - 'print(v)        # 400'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: g = 1 and r = 9. By hand: √9 = 3 m/s.'
+  - What does the code say for these numbers? 9 would mean that the root is missing.
+  - 'For directions, try a ship below the planet: the pull has to point up.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -444,7 +454,7 @@ exercises:
   - kind: choice
     ask: Why did the ship fly off at 400 m/s?
     right:
-    - Gravity is far too weak to bend such a fast path into the circle
+    - It’s too fast for gravity to bend
     wrong:
     - t: Gravity ends just above the ground
       note: It gets weaker only slowly, and it never just stops.
@@ -464,7 +474,10 @@ exercises:
   - 'y = -5      # planet is at 0'
   - 'pull = -10  # up is plus'
   - 'print(pull) # -10'
-  solved: *id003
+  solved:
+  - 'A smaller one: g = 1 and r = 9. By hand: √9 = 3 m/s.'
+  - What does the code say for these numbers? 9 would mean that the root is missing.
+  - 'For directions, try a ship below the planet: the pull has to point up.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -510,7 +523,10 @@ exercises:
   - '    return (g * r) ** 0.5'
   - v = circle_speed(900, 5, 20)
   - 'print(v)   # 10.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: g = 1 and r = 9. By hand: √9 = 3 m/s.'
+  - What does the code say for these numbers? 9 would mean that the root is missing.
+  - 'For directions, try a ship below the planet: the pull has to point up.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -520,7 +536,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - More mass, more pull, and just as much more to turn
+    - The mass cancels in an orbit
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.
@@ -539,42 +555,31 @@ exercises:
   format: steps
   code:
   - 'r, h = 6400, 400   # km'
-  - share = (r / h) ** 2
-  - 'print(share)       # 256.0'
-  solved: *id003
+  - share = (r / (r + h)) ** 2
+  - g = round(10 * share, 1)
+  - 'print(g)           # 8.9'
+  solved:
+  - 'A smaller one: a planet with r = 3 and a ship at h = 3. From the center it’s 6, twice as far.'
+  - 'Twice as far means a quarter: (3 ÷ 6)² = 0.25.'
+  - If a code gives more than 1, it says that gravity grows as you leave.
   parts:
   - kind: line
     ask: Which line is the mistake?
-    right: 2
-    miss: From where does gravity count the distance? Which line counts from somewhere else?
-    reply: Line 2 uses the height above the ground.
-  - kind: fix
-    ask: Fix it.
-    text: share = round((r / {{(r + h)}}) ** 2, 2)
-    tiles:
-    - t: (r - h)
-      note: That puts the station below the ground.
-    - t: (h + h)
-      note: That still counts from the ground.
-    reply: '6400 ÷ 6800, times itself: about 0.89.'
-    typed:
-    - share = round((6400 / 6800) ** 2, 2)
-    - share = round((r / (h + r)) ** 2, 2)
-    slips:
-    - t: share = 0
-      note: People float there, but gravity isn’t 0.
+    right: 0
+    miss: Work it out by hand and compare. Sometimes the code is right.
+    reply: Nothing’s wrong here.
   - kind: choice
-    ask: Why does 400 km change so little?
+    ask: How do you know it’s fine?
     right:
-    - The center of the Earth is already 6400 km away
+    - Everything there falls together
     wrong:
-    - t: Gravity is the same everywhere in space
-      note: It does get weaker, only slowly at first.
-    - t: Gravity needs air, and there’s a little left
-      note: Gravity doesn’t need air.
-    reply: 6800 instead of 6400 km isn’t much further.
-  prompt: In the game, gravity at the space station is 256 times as strong as on the ground.
-  reference_answer: Gravity counts from the center of the Earth. That makes it almost 90% as strong up there.
+    - t: The code ran without an error
+      note: Broken code often runs without one too.
+    - t: The station is far too low for anything to float
+      note: It flies high enough. Floating doesn’t depend on the height.
+    reply: With the exact 9.8 on the ground, it’s 8.7.
+  prompt: 'At the space station, the game uses g = 8.9. A tester says: “But people float there, so it must be 0.”'
+  reference_answer: Gravity is still strong up there. It keeps the station on its circle, with everybody in it.
   difficulty: 2
 - key: floating-trouble-2
   concept: weightlessness
@@ -586,30 +591,20 @@ exercises:
   - 'a = -10   # the lift, up is plus'
   - scale = mass * g
   - 'print(scale)   # 600'
-  solved: *id003
+  solved:
+  - 'A smaller one: a planet with r = 3 and a ship at h = 3. From the center it’s 6, twice as far.'
+  - 'Twice as far means a quarter: (3 ÷ 6)² = 0.25.'
+  - If a code gives more than 1, it says that gravity grows as you leave.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Who uses the acceleration of the lift? Which line should, and doesn’t?
     reply: Line 3 acts as if the lift stood still.
-  - kind: fix
-    ask: Fix it.
-    text: scale = mass * ({{g + a}})
-    tiles:
-    - t: g - a
-      note: 'That gives 1200: a lift that starts upward.'
-    - t: a
-      note: −600? A floor can’t pull you down.
-    reply: 60 × (10 − 10) = 0.
-    typed:
-    - scale = mass * (a + g)
-    - scale = mass * g + mass * a
-    slips: []
   - kind: choice
     ask: What does the scale show in a lift at a steady speed?
     right:
-    - 600 N, as if it stood still
+    - 600 N, as at rest
     wrong:
     - t: 0, because it moves
       note: Moving isn’t enough. Without acceleration, a is 0.
@@ -621,50 +616,52 @@ exercises:
   difficulty: 2
   case_of: floating-trouble
 - key: floating-trouble-3
+  case_of: floating-trouble
   concept: weightlessness
   kind: check
   dimension: application
   format: steps
   code:
   - 'r, h = 6400, 400   # km'
-  - share = (r / (r + h)) ** 2
-  - g = round(10 * share, 1)
-  - 'print(g)           # 8.9'
-  solved: *id003
+  - share = (r / h) ** 2
+  - 'print(share)       # 256.0'
+  solved:
+  - 'A smaller one: a planet with r = 3 and a ship at h = 3. From the center it’s 6, twice as far.'
+  - 'Twice as far means a quarter: (3 ÷ 6)² = 0.25.'
+  - If a code gives more than 1, it says that gravity grows as you leave.
   parts:
   - kind: line
     ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    right: 2
+    miss: From where does gravity count the distance? Which line counts from somewhere else?
+    reply: Line 2 uses the height above the ground.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: Why does 400 km change so little?
     right:
-    - They float because everything there falls together
+    - The center is 6400 km away already
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The station is too low to float
-      note: It flies high enough. Floating doesn’t depend on the height.
-    reply: With the exact 9.8 on the ground, it’s 8.7.
-  prompt: 'At the space station, the game uses g = 8.9. A tester says: “But people float there, so it must be 0.”'
-  reference_answer: Gravity is still strong up there. It keeps the station on its circle, with everybody in it.
+    - t: Gravity is the same everywhere in space
+      note: It does get weaker, only slowly at first.
+    - t: Gravity needs air, and there’s a little left
+      note: Gravity doesn’t need air.
+    reply: 6800 instead of 6400 km isn’t much further.
+  prompt: In the game, gravity at the space station is 256 times as strong as on the ground.
+  reference_answer: Gravity counts from the center of the Earth. That makes it almost 90% as strong up there.
   difficulty: 2
-  case_of: floating-trouble
 - key: orbit-recall-a
   concept: orbits
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It {{does fall}}, all the time. But it’s so fast sideways that the {{ground}} bends away just as quickly.
-    The only force on it is {{gravity}}.
-  decoys:
-  - doesn’t fall
-  - its engine
-  prompt: Why doesn’t a satellite fall to the ground?
-  reference_answer: It does fall, but it’s fast enough to keep missing the ground.
+  dimension: application
+  prompt: A planet without air needs 30 m/s for a circle just above the ground. You shoot three balls level.
+  reference_answer: Both balls fall. The faster one moves sideways so fast that the ground bends away just as quickly.
   difficulty: 1
+  format: blanks
+  text: At 20 m/s the ball {{lands}}. At 30 m/s it {{falls all the way around}}. What pulls on the second ball is
+    {{gravity alone}}.
+  decoys:
+  - flies straight on
+  - its own speed
 - key: orbit-recall-b
   concept: orbits
   kind: end_check
@@ -716,7 +713,7 @@ exercises:
   dimension: application
   format: choice
   options:
-  - text: It’s too slow for its circle now and falls closer to the Earth
+  - text: It falls closer to the Earth
     correct: true
   - text: It stays on its circle and only takes longer
     note: On the same circle, gravity is now more than it needs. Its path bends inward.
@@ -729,16 +726,18 @@ exercises:
   concept: weightlessness
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Gravity there is almost {{90%}} as strong as on the ground. They float because they and the station {{fall
-    together}}.
-  decoys:
-  - 10%
-  - are too light
-  prompt: Why do astronauts float in the space station?
-  reference_answer: Station and people fall together, so no floor presses on them.
+  dimension: application
+  prompt: A teammate sets g = 0 for the space station, “because people float there”.
+  reference_answer: Gravity up there is almost 90% as strong as on the ground. It bends the path of the station
+    and of everyone in it.
   difficulty: 1
+  format: blanks
+  text: Now the station {{leaves its circle}}. The real g up there is about {{9 m/s²}}. People float because they
+    {{fall together}} with the station.
+  decoys:
+  - stays on its circle
+  - 0.9 m/s²
+  - weigh less
 - key: float-recall-b
   concept: weightlessness
   kind: end_check
@@ -791,9 +790,9 @@ exercises:
   dimension: application
   format: choice
   options:
-  - text: It stops squirting out until the bottle lands
+  - text: It stops squirting out
     correct: true
-  - text: It squirts out harder
+  - text: It squirts out harder than before
     note: Falling together means less pressing, not more.
   - text: It rises and leaves through the top
     note: It falls exactly as fast as the bottle does.
@@ -806,24 +805,18 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - 'g, r = 10, 90   # m/s², m'
-  - v = (g / r) ** 0.5
-  - print(v)
-  wrong: 1
-  fix: v = (g * r) ** 0.5
-  decoys:
-  - v = g * r
-  - v = (r / g) ** 0.5
-  replies:
-  - piece: v = g * r
-    note: 'That’s the speed times itself: 900. The root is missing.'
-  prompt: On a planet with g = 10 m/s² and a radius of 90 m, a ship needs 30 m/s to circle near the ground. The
-    game says 0.33. Fix the wrong line.
-  reference_answer: speed × speed ÷ radius = g, so speed × speed = g × radius.
+  prompt: Your game now uses v = (g * r) ** 0.5 for a circle near the ground. You have one test left. Which one
+    checks the formula best?
+  reference_answer: g = 10 and r = 90 should give 30 m/s, because 30 × 30 ÷ 90 = 10.
   difficulty: 3
+  format: choice
+  options:
+  - text: A planet you worked out by hand
+    correct: true
+  - text: A planet with a prettier picture
+    note: The formula only uses g and the radius.
+  - text: A second ship with another mass
+    note: The mass isn’t in the formula, so nothing can change.
 ---
 
 ## Shoot it faster {#orbit}

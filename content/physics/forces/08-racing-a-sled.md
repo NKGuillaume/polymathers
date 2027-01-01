@@ -1271,7 +1271,7 @@ exercises:
   dimension: synthesis
   format: choice
   options:
-  - text: With the same pull and shape, both reach 14 m/s in the end
+  - text: Both reach 14 m/s in the end, with the same pull
     correct: true
   - text: The heavy sled was already behind the light one after 3 s
     note: It gains speed more slowly. That doesn’t test the top speed.
