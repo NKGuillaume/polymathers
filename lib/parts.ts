@@ -1,4 +1,12 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  calculus: [
+    ["calc-01-limits", "Unit 1. Limits and rates of change"],
+    ["calc-05-power-and-sum-rules", "Unit 2. Derivatives and optimization"],
+    ["calc-11-partial-derivatives", "Unit 3. Change in several dimensions"],
+    ["calc-18-integrals", "Unit 4. Accumulation and integrals"],
+    ["calc-22-exponential-growth-and-e", "Unit 5. Growth and its limits"],
+    ["calc-capstone", "Capstone"],
+  ],
   "data-structures-and-algorithms": [
     ["dsa-01-pin-down-the-problem", "Unit 1. Cost, arrays and lists"],
     ["dsa-08-hash-tables", "Unit 2. Hashing and single-pass scans"],

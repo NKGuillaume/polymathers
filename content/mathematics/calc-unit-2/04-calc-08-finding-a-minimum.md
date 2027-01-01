@@ -206,6 +206,33 @@ exercises:
   reference_answer: Take the derivative → Set it equal to zero → Solve for the critical points
   difficulty: 2
   stage: apply
+- key: critical-points-contrast
+  concept: critical-points
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: A smooth curve has zero slope at an interior point. Which extra evidence identifies a local
+    minimum?
+  reference_answer: A change from decreasing to increasing puts nearby values above the central value.
+  format: choice
+  options:
+  - text: Slope changes from negative to positive
+    correct: true
+  - text: Slope stays positive on both sides
+    note: A change from decreasing to increasing puts nearby values above the central value.
+- key: critical-points-field
+  concept: critical-points
+  kind: end_check
+  stage: transfer
+  dimension: application
+  difficulty: 3
+  prompt: A shop’s daily cost has derivative 2q − 14 for production q between 0 and 20. Which quantity
+    minimizes cost?
+  reference_answer: The derivative changes from negative to positive at seven.
+  format: numeric
+  answer: 7.0
+  tolerance: 0
 ---
 
 ## Finding a minimum {#prediction}

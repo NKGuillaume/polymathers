@@ -42,7 +42,7 @@ exercises:
   - "Power rule: bring power down and reduce by one"
   - Derivative of a sum is the product of the derivatives
   - Apply power rule to each term separately
-  wrong: 2
+  wrong: 1
   fix: Derivative of a sum is the sum of the derivatives
   decoys:
   - Add the powers first
@@ -235,6 +235,20 @@ exercises:
   reference_answer: Bring the power down → Subtract one from the power → Multiply the coefficient
   difficulty: 2
   stage: apply
+- key: power-rule-contrast
+  concept: power-rule
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: Which derivative rule applies directly to x cubed plus x squared?
+  reference_answer: A sum gives 3x² + 2x. Multiplying the derivatives would give 6x³.
+  format: choice
+  options:
+  - text: Multiply the two derivatives
+    note: A sum gives 3x² + 2x. Multiplying the derivatives would give 6x³.
+  - text: Differentiate each term and add
+    correct: true
 ---
 
 ## Power and sum rules {#prediction}
