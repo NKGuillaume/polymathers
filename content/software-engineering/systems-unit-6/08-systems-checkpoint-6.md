@@ -27,8 +27,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A baggage dependency opens its circuit after three failures. Nine requests arrive before any recovery
-    probe. How many are refused locally if all attempted calls fail?
+  prompt: The baggage desk stops sending requests after three consecutive failures. Nine calls arrive before
+    the next trial. How many are refused locally if every attempted call fails?
   reference_answer: Three are attempted and six blocked.
   difficulty: 2
   format: numeric

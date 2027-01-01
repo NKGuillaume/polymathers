@@ -54,7 +54,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Sorted book weights are 2, 4, 7, 11. To match 9, what must the first comparison discard?
+  prompt: Books weigh 2, 4, 7 and 11. The two outer books exceed a 9 kg target. Which weight can never be
+    part of an exact pair?
   reference_answer: Even two plus eleven is too heavy.
   difficulty: 2
   format: choice

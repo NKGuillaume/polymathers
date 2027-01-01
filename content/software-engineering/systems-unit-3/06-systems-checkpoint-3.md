@@ -36,8 +36,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Two slots hold Tigers then Lions. Tigers is read before Bears arrives. Under least recent use who
-    leaves?
+  prompt: Two slots hold Tigers then Lions. Tigers is read again before Bears arrives. If the score untouched
+    longest goes first, which team loses its slot?
   reference_answer: Tigers has the newest access.
   difficulty: 2
   format: choice
@@ -88,7 +88,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A three-entry results store begins empty and receives A B C A D B. How many hits under LRU?
+  prompt: Three display slots start empty. Reading a result makes it the newest, and a full display drops
+    the one untouched longest. For A B C A D B, how many reads find their result already present?
   reference_answer: A hits, then D displaces B.
   difficulty: 2
   format: numeric

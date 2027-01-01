@@ -15,7 +15,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A stopwatch sums lap times recursively. Which input stops immediately?
+  prompt: A timer adds the first lap to the total of the remaining laps, returning zero when none remain.
+    Which input stops immediately?
   reference_answer: No laps contribute zero seconds.
   difficulty: 2
   format: choice
@@ -29,7 +30,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Finish times ascend as 10, 12, 17, 25, 31. Which value is probed first in a middle search?
+  prompt: A timing official wants to rule out as many results as possible on either side with one comparison.
+    Which of 10, 12, 17, 25 and 31 should she inspect first?
   reference_answer: The middle index is two.
   difficulty: 2
   format: numeric

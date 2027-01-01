@@ -90,7 +90,7 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Ticket numbers 5, 9, 8 join a FIFO line. Which number leaves after 5?
+  prompt: Customers take tickets 5, 9 and 8 in that order and are served in arrival order. Who follows 5?
   reference_answer: Nine arrived before eight.
   difficulty: 2
   format: choice
@@ -118,7 +118,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A shelf has 11 compact labels. Remove the label at index 8 and close the gap. How many shift?
+  prompt: A shelf has 11 compact labels, numbered 0 through 10. Remove label 8 and close the gap. How many
+    shift?
   reference_answer: Only positions nine and ten follow it.
   difficulty: 2
   format: numeric
