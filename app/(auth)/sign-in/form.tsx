@@ -35,6 +35,7 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
           </label>
           <PasswordField autoComplete="current-password" />
         </div>
+        <Link className="inline-flex min-h-11 items-center justify-self-end text-small font-semibold underline" href="/forgot-password">Forgot password?</Link>
         <Turnstile ref={human} onToken={setToken} />
         {error && (
           <p role="alert" className="flex items-start gap-2 text-small">
