@@ -1,0 +1,2417 @@
+weight-and-mass:
+- kind: ask
+  alt: Two crates fall from the same roof at the same moment. One has a mass of 1 kilogram, the other one 6 kilograms.
+  caption: Take a guess. There’s no air. Which crate lands first?
+  guess: heavy-or-light
+  views:
+  - t: Two crates
+    code:
+    - 'light crate: 1 kg'
+    - 'heavy crate: 6 kg'
+    - same roof, same moment
+  options:
+  - t: The heavy one
+  - t: The light one
+  - t: Both together
+- kind: explore
+  alt: 'Three bars for a crate: its mass, the pull of gravity on it, and pull divided by mass. The mass can be changed.'
+  caption: Change the mass. Which bar never moves?
+  control: Mass of the crate
+  start: 0
+  frames:
+  - t: 1 kg
+    figure:
+      kind: bars
+      alt: A crate of 1 kilograms is pulled with 10 newtons and falls with 10 meters per second squared.
+      caption: 10 N ÷ 1 kg = 10 m/s²
+      top: 60
+      bars:
+      - t: Mass
+        v: 1
+        s: 1 kg
+      - t: Pull
+        v: 10
+        s: 10 N
+      - t: Pull ÷ mass
+        v: 10
+        s: 10 m/s²
+        mark: true
+  - t: 2 kg
+    figure:
+      kind: bars
+      alt: A crate of 2 kilograms is pulled with 20 newtons and falls with 10 meters per second squared.
+      caption: 20 N ÷ 2 kg = 10 m/s²
+      top: 60
+      bars:
+      - t: Mass
+        v: 2
+        s: 2 kg
+      - t: Pull
+        v: 20
+        s: 20 N
+      - t: Pull ÷ mass
+        v: 10
+        s: 10 m/s²
+        mark: true
+  - t: 4 kg
+    figure:
+      kind: bars
+      alt: A crate of 4 kilograms is pulled with 40 newtons and falls with 10 meters per second squared.
+      caption: 40 N ÷ 4 kg = 10 m/s²
+      top: 60
+      bars:
+      - t: Mass
+        v: 4
+        s: 4 kg
+      - t: Pull
+        v: 40
+        s: 40 N
+      - t: Pull ÷ mass
+        v: 10
+        s: 10 m/s²
+        mark: true
+  - t: 6 kg
+    figure:
+      kind: bars
+      alt: A crate of 6 kilograms is pulled with 60 newtons and falls with 10 meters per second squared.
+      caption: 60 N ÷ 6 kg = 10 m/s²
+      top: 60
+      bars:
+      - t: Mass
+        v: 6
+        s: 6 kg
+      - t: Pull
+        v: 60
+        s: 60 N
+      - t: Pull ÷ mass
+        v: 10
+        s: 10 m/s²
+        mark: true
+- kind: ask
+  alt: The sums for both crates. The light one is pulled with 10 newtons, the heavy one with 60 newtons. Both get 10 meters
+    per second squared.
+  caption: The heavy crate is pulled 6 times as hard. Why doesn’t it win?
+  after:
+    guess: heavy-or-light
+    says:
+      The heavy one: You guessed the heavy one. Many people do, but they land together.
+      The light one: You guessed the light one. They land together.
+      Both together: You guessed both together. Right!
+  views:
+  - t: Light crate
+    code:
+    - 'pull: 1 × 10 = 10 N'
+    - 10 N ÷ 1 kg = 10 m/s²
+    lit:
+    - 1
+  - t: Heavy crate
+    code:
+    - 'pull: 6 × 10 = 60 N'
+    - 60 N ÷ 6 kg = 10 m/s²
+    lit:
+    - 1
+  options:
+  - t: It’s also 6 times as hard to speed up
+    right: true
+    note: Yes. The mass goes in twice, and it cancels.
+  - t: Gravity really pulls equally on both
+    note: 60 N against 10 N. The pull isn’t equal.
+  - t: The roof is too low to see it win
+    note: From any height they land together, as long as there’s no air.
+  then: Weight = mass × g is the pull. Acceleration = pull ÷ mass. So everything falls with g, about 10 m/s² on Earth, if
+    there’s no air.
+free-fall:
+- kind: motion
+  of: velocity
+  alt: A graph of the ball’s velocity at each second, from 0 to 4. It falls from 4 to 0 in two seconds and then stays at
+    0. Each point can be dragged up and down.
+  caption: The game switched gravity off at the top. Drag the points to repair it.
+  y:
+  - -4
+  - 4
+  points:
+  - 4
+  - 2
+  - 0
+  - 0
+  - 0
+  tasks:
+  - t: Let gravity go on taking 2 m/s in every second after the top, too. Then press Play.
+    goal:
+      at:
+      - - 0
+        - 4
+      - - 1
+        - 2
+      - - 2
+        - 0
+      - - 3
+        - -2
+      - - 4
+        - -4
+      isPlayed: true
+    done: One straight line, right through 0. The ball is back where it started, at 4 m/s downward.
+  - t: Now somebody just drops the ball. Draw its first 2 seconds.
+    goal:
+      at:
+      - - 0
+        - 0
+      - - 1
+        - -2
+      - - 2
+        - -4
+    done: Another start, but the line is just as steep. Gravity doesn’t care how it began.
+  hints:
+  - Put the point at 3 s on −2. What comes one second later?
+  - Dropped means that it starts at 0. Then 2 less in each second.
+- kind: ask
+  alt: The game first lets a dropped ball fall 10 meters in the first second. After the fix it falls 5 meters.
+  caption: What did the first version forget?
+  views:
+  - t: Mistake
+    code:
+    - 'after 1 s: 10 m/s'
+    - so it fell 10 m
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 'after 1 s: 10 m/s'
+    - on average 5 m/s, so it fell 5 m
+    lit:
+    - 1
+  options:
+  - t: That the ball starts at 0
+    right: true
+    note: Yes. It reaches 10 m/s only at the end of that second.
+  - t: How heavy the ball is
+    note: Without air, the mass makes no difference.
+  - t: That gravity grows on the way
+    note: It stays the same all the way down.
+  then: 'From rest, the average speed is half of the last one. After t seconds it has fallen 5 × t × t meters: 5, 20, 45,
+    80.'
+- kind: ask
+  alt: A steel ball and a feather are dropped at the same moment, in air. The ball lands first. The feather sinks slowly
+    at a steady speed.
+  caption: In your room, the steel ball wins. What does our rule leave out?
+  views:
+  - t: Steel ball, in air
+    code:
+    - weight 5 N
+    - 'drag: hardly any'
+    - falls with almost g
+  - t: Feather, in air
+    code:
+    - weight 0.01 N
+    - 'drag: soon 0.01 N too'
+    - sinks at a steady speed
+  options:
+  - t: The air that pushes back
+    right: true
+    note: Yes. It soon balances the feather’s tiny weight, and hardly slows the ball.
+  - t: That gravity ignores light things
+    note: It pulls the feather as well, with 10 N for each kilogram.
+  - t: That steel is attracted to the ground
+    note: Gravity doesn’t ask what a thing is made of.
+  then: Free fall means that gravity is the only force that counts. For a steel ball over a few meters that’s close enough.
+    For a feather it isn’t.
+independent-motions:
+- kind: ask
+  alt: Two balls start at the same height and the same moment. One is dropped, the other one is thrown exactly sideways.
+  caption: Take a guess. No air, level ground. Which ball lands first?
+  guess: flat-or-dropped
+  views:
+  - t: Two balls
+    code:
+    - 'ball A: just dropped'
+    - 'ball B: thrown flat, 2 m/s'
+    - same height, same moment
+  options:
+  - t: The dropped one
+  - t: The thrown one
+  - t: Both together
+- kind: board
+  alt: A grid with the velocity of a ball as an arrow from the middle, 4 sideways and 4 up. A button adds one second of
+    gravity.
+  caption: The arrow is the velocity of a ball on your game’s moon, in m/s. Press the button and watch both numbers.
+  x:
+  - -2
+  - 8
+  y:
+  - -6
+  - 6
+  names:
+  - sideways
+  - up
+  arrows:
+  - at:
+    - 4
+    - 4
+    t: velocity
+  drag: 0
+  shows:
+  - list
+  moves:
+  - key: later
+    t: 1 second later
+    add:
+    - 0
+    - -2
+  tasks:
+  - t: The ball just left the hand with [4, 4]. Press until it’s at its highest point.
+    goal:
+      at:
+      - 4
+      - 0
+      pressed: later
+    done: Up is 0, sideways is still 4. At the top the ball moves flat. It doesn’t stand still.
+  - t: Press on, until it’s back at the height of the hand.
+    goal:
+      at:
+      - 4
+      - -4
+      pressed: later
+    done: As fast down as it went up, and still 4 sideways. 4 seconds in all.
+  - t: 'Throw it harder to the side: drag the tip to [6, 4]. Then press until the top again.'
+    goal:
+      at:
+      - 6
+      - 0
+      pressed: later
+    done: Two presses, the same as before. Sideways speed doesn’t change the time.
+  hints:
+  - 'Highest point: no longer up, not yet down.'
+  - It comes back with the same up number, but minus.
+  - Drag first, 6 sideways and 4 up. Then press twice.
+- kind: ask
+  alt: Two pictures with the place of each ball after 0, 1, 2 and 3 seconds. Both are at the same height at every moment.
+    The thrown one also moves 2 meters sideways each second.
+  caption: Why do they land at the same moment?
+  after:
+    guess: flat-or-dropped
+    says:
+      The dropped one: You guessed the dropped one. Its way is shorter, but they land together.
+      The thrown one: You guessed the thrown one. They land together.
+      Both together: You guessed both together. Right!
+  views:
+  - t: Dropped
+    plane:
+      x:
+      - -1
+      - 7
+      y:
+      - 0
+      - 10
+      names:
+      - sideways
+      - up
+      stars:
+      - at:
+        - 0
+        - 9.0
+        t: 0 s
+      - at:
+        - 0
+        - 8.0
+        t: 1 s
+      - at:
+        - 0
+        - 5.0
+        t: 2 s
+      - at:
+        - 0
+        - 0.0
+  - t: Thrown flat
+    plane:
+      x:
+      - -1
+      - 7
+      y:
+      - 0
+      - 10
+      names:
+      - sideways
+      - up
+      stars:
+      - at:
+        - 0
+        - 9.0
+        t: 0 s
+      - at:
+        - 2
+        - 8.0
+        t: 1 s
+      - at:
+        - 4
+        - 5.0
+        t: 2 s
+      - at:
+        - 6
+        - 0.0
+  options:
+  - t: Throwing it sideways doesn’t change how it falls
+    right: true
+    note: Yes. At every second both are equally high.
+  - t: The thrown one is faster, and that makes up for its longer way
+    note: It is faster along its path. But the fall would take as long at any sideways speed.
+  - t: They have the same mass
+    note: With different masses they’d land together as well.
+  then: Sideways, nothing pushes, so that velocity stays. Up and down, it’s free fall. The two share only the clock.
+landing-spot:
+- kind: ask
+  alt: The game first says that a jump covers 4 meters, because it counts 1 second. After the fix it counts 2 seconds and
+    says 8 meters.
+  caption: 'A jump on level ground: 10 m/s up, 4 m/s sideways. What did the first version leave out?'
+  views:
+  - t: Mistake
+    code:
+    - 10 m/s up, gone after 1 s
+    - 4 m/s × 1 s = 4 m
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 1 s up and 1 s down
+    - 4 m/s × 2 s = 8 m
+    lit:
+    - 1
+  options:
+  - t: The way back down
+    right: true
+    note: Yes. After 1 s it’s at the top, not on the ground.
+  - t: Gravity on the sideways part
+    note: Gravity pulls down only. The 4 m/s stay.
+  - t: The weight of the character
+    note: Without air, the mass makes no difference.
+  then: 'First ask the up and down part: how long is it in the air? Then give that time to the sideways part: sideways speed
+    × time.'
+- kind: ask
+  alt: A heavy ball and a shuttlecock leave at the same velocity. The ball follows the computed path. The shuttlecock slows
+    down and drops short.
+  caption: Both start alike. Why can’t you use the recipe for the shuttlecock?
+  views:
+  - t: Heavy ball
+    code:
+    - 'computed: 8 m'
+    - 'measured: 7.9 m'
+  - t: Shuttlecock
+    code:
+    - 'computed: 8 m'
+    - 'measured: 3 m'
+  options:
+  - t: Air slows its sideways part, too
+    right: true
+    note: Yes. Then the sideways velocity doesn’t stay the same.
+  - t: It’s too light for gravity to pull
+    note: It falls, so gravity does pull it.
+  - t: Its two parts are swapped
+    note: Both left the same way, with the same parts.
+  then: 'The recipe needs free fall: nothing but gravity. With strong drag you go in tiny steps instead, and work out both
+    parts anew in each one.'
+centripetal-acceleration:
+- kind: ask
+  alt: A car drives around a roundabout. Its speed shows 10 meters per second all the time.
+  caption: Take a guess. Is the car accelerating?
+  guess: steady-bend
+  views:
+  - t: In the roundabout
+    code:
+    - 'speed: 10 m/s, all the time'
+    - 'path: a circle'
+  options:
+  - t: 'Yes'
+  - t: 'No'
+- kind: board
+  alt: A grid with the velocity of a car as an arrow from the middle, 5 to the right. Its tip can be dragged.
+  caption: The car’s velocity, seen from above, in m/s. It drives at 5 m/s all the time, in a bend to the left. Drag the
+    tip.
+  x:
+  - -6
+  - 6
+  y:
+  - -2
+  - 6
+  names:
+  - across
+  - up the map
+  arrows:
+  - at:
+    - 5
+    - 0
+    t: velocity
+  drag: 0
+  shows:
+  - list
+  tasks:
+  - t: The bend begins. Turn the velocity to [4, 3]. Is it still 5 long?
+    goal:
+      at:
+      - 4
+      - 3
+    done: '16 + 9 = 25, so it’s still 5 m/s. But it’s another velocity: [−1, 3] was added.'
+  - t: A quarter of the circle is done. Now the car drives straight up the map, still at 5 m/s.
+    goal:
+      at:
+      - 0
+      - 5
+    done: From [5, 0] to [0, 5], [−5, 5] was added. That points into the bend.
+  - t: Go on around the bend, to 3 to the left and 4 up.
+    goal:
+      at:
+      - -3
+      - 4
+    done: 5 long again. The speed never changed, the velocity did all the time.
+  hints:
+  - 4 to the right, 3 up.
+  - Straight up from the middle, 5 long.
+  - 3 to the left of the middle, 4 up.
+- kind: ask
+  alt: A car on a circle around the center, seen from above. Its velocity points along the circle. A second arrow points
+    from the car to the center.
+  caption: The speed stays at 10 m/s. So what changes?
+  after:
+    guess: steady-bend
+    says:
+      'Yes': 'You guessed yes. Right: its velocity turns all the time.'
+      'No': You guessed no. The speed is steady, but the velocity turns all the time.
+  views:
+  - t: From above
+    plane:
+      x:
+      - -2
+      - 6
+      y:
+      - -2
+      - 5
+      stars:
+      - at:
+        - 0
+        - 0
+        t: center
+      arrows:
+      - from:
+        - 5
+        - 0
+        at:
+        - 5
+        - 4
+        t: velocity
+      - from:
+        - 5
+        - 0
+        at:
+        - 3
+        - 0
+        t: a
+        tone: active
+  options:
+  - t: The direction of the velocity
+    right: true
+    note: Yes. And a new direction means a new velocity.
+  - t: The speed, a little
+    note: It shows 10 m/s all the time.
+  - t: The distance to the center
+    note: On a circle, that stays the same too.
+  then: A change in direction is an acceleration. On a circle at a steady speed it points to the center, and its size is
+    speed × speed ÷ radius.
+centripetal-force:
+- kind: ask
+  alt: A list of forces on a car in a bend. The first list has friction inward and, on top, a force for the circle. The
+    fixed list has friction only.
+  caption: A car in a bend, seen from above. What did the first list count twice?
+  views:
+  - t: Mistake
+    code:
+    - 'friction: 5000 N inward'
+    - 'circle force: 5000 N inward'
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 'friction: 5000 N inward'
+    - that’s what keeps it turning
+    lit:
+    - 1
+  options:
+  - t: The one force that turns the car
+    right: true
+    note: Yes. “Circle force” is only a name for the job friction does here.
+  - t: The weight of the car
+    note: It points down and isn’t on either list.
+  - t: The speed of the car
+    note: A speed isn’t a force, and it isn’t on the list.
+  then: 'Ask who touches or pulls the thing: a string, the road, a wall, gravity. Together they must pull inward with mass
+    × speed × speed ÷ radius.'
+- kind: ask
+  alt: A car turns left. The passenger feels pressed against the right-hand door. The real force on the passenger comes
+    from the door and points left.
+  caption: The car turns left, and you’re pressed against the right-hand door. Which force pushes you outward?
+  views:
+  - t: What you feel
+    code:
+    - “I’m pushed to the right!”
+  - t: Seen from above
+    code:
+    - 'you: want to go straight on'
+    - 'door: turns left, into you'
+  options:
+  - t: None. The door pushes you inward
+    right: true
+    note: Yes. Without the door you’d go straight on, while the car turns away to the left.
+  - t: An outward force of every circle
+    note: Who should be pulling? Nobody out there touches you.
+  - t: Gravity
+    note: It points down, as always.
+  then: No outward force acts on you. Your body keeps its velocity, and the door has to push it into the circle.
+- kind: ask
+  alt: A car in a bend at a steady speed has only an inward force. A car that also brakes has an inward force and a force
+    backward along its path.
+  caption: The second car brakes in the bend. What does speed × speed ÷ radius no longer tell you?
+  views:
+  - t: Steady
+    code:
+    - 10 m/s all the way round
+    - 'force: inward only'
+  - t: Braking
+    code:
+    - 10 m/s, then 8, then 6
+    - 'force: inward, and backward'
+    lit:
+    - 1
+  options:
+  - t: The part of the force along the path
+    right: true
+    note: Yes. The inward part still follows the rule, with the speed of that moment.
+  - t: The inward part of the force
+    note: At each moment it still does, with the speed of that moment.
+  - t: The mass of the car
+    note: You need to know that before you start.
+  then: The rule gives the inward part. If the speed changes as well, there’s also a push along the path, and the whole
+    force no longer points to the center.
+orbits:
+- kind: ask
+  alt: A tower 400 kilometers high, far above the air. A ball is shot out sideways, each time faster than before.
+  caption: Take a guess. You shoot the ball faster each time. What happens in the end?
+  guess: faster-and-faster
+  views:
+  - t: Far above the air
+    code:
+    - 'tower: 400 km high'
+    - 'shot: exactly sideways'
+    - each time a bit faster
+  options:
+  - t: It always lands somewhere
+  - t: It falls and never lands
+  - t: It hangs still in space
+- kind: explore
+  alt: The Earth as a circle with a tower. A slider changes how fast a ball is shot sideways. Slow balls land. At 7.7 kilometers
+    per second the path goes all the way round.
+  caption: Change the speed of the shot. Once it’s moving, only gravity acts.
+  control: Speed of the shot
+  start: 0
+  frames:
+  - t: 3 km/s
+    figure:
+      kind: plot
+      alt: The Earth as a circle, and the path of a ball shot sideways from a tower 400 km high. It lands, not far from
+        the tower.
+      caption: It lands, not far from the tower.
+      equal: true
+      axes: false
+      x:
+      - -9
+      - 9
+      y:
+      - -9
+      - 9
+      marks:
+      - area:
+        - - 0.0
+          - 6.371
+        - - 0.333
+          - 6.362
+        - - 0.666
+          - 6.336
+        - - 0.997
+          - 6.293
+        - - 1.325
+          - 6.232
+        - - 1.649
+          - 6.154
+        - - 1.969
+          - 6.059
+        - - 2.283
+          - 5.948
+        - - 2.591
+          - 5.82
+        - - 2.892
+          - 5.677
+        - - 3.185
+          - 5.517
+        - - 3.47
+          - 5.343
+        - - 3.745
+          - 5.154
+        - - 4.009
+          - 4.951
+        - - 4.263
+          - 4.735
+        - - 4.505
+          - 4.505
+        - - 4.735
+          - 4.263
+        - - 4.951
+          - 4.009
+        - - 5.154
+          - 3.745
+        - - 5.343
+          - 3.47
+        - - 5.517
+          - 3.186
+        - - 5.677
+          - 2.892
+        - - 5.82
+          - 2.591
+        - - 5.948
+          - 2.283
+        - - 6.059
+          - 1.969
+        - - 6.154
+          - 1.649
+        - - 6.232
+          - 1.325
+        - - 6.293
+          - 0.997
+        - - 6.336
+          - 0.666
+        - - 6.362
+          - 0.333
+        - - 6.371
+          - 0.0
+        - - 6.362
+          - -0.333
+        - - 6.336
+          - -0.666
+        - - 6.293
+          - -0.997
+        - - 6.232
+          - -1.325
+        - - 6.154
+          - -1.649
+        - - 6.059
+          - -1.969
+        - - 5.948
+          - -2.283
+        - - 5.82
+          - -2.591
+        - - 5.677
+          - -2.892
+        - - 5.517
+          - -3.185
+        - - 5.343
+          - -3.47
+        - - 5.154
+          - -3.745
+        - - 4.951
+          - -4.009
+        - - 4.735
+          - -4.263
+        - - 4.505
+          - -4.505
+        - - 4.263
+          - -4.735
+        - - 4.009
+          - -4.951
+        - - 3.745
+          - -5.154
+        - - 3.47
+          - -5.343
+        - - 3.185
+          - -5.517
+        - - 2.892
+          - -5.677
+        - - 2.591
+          - -5.82
+        - - 2.283
+          - -5.948
+        - - 1.969
+          - -6.059
+        - - 1.649
+          - -6.154
+        - - 1.325
+          - -6.232
+        - - 0.997
+          - -6.293
+        - - 0.666
+          - -6.336
+        - - 0.333
+          - -6.362
+        - - 0.0
+          - -6.371
+        - - -0.333
+          - -6.362
+        - - -0.666
+          - -6.336
+        - - -0.997
+          - -6.293
+        - - -1.325
+          - -6.232
+        - - -1.649
+          - -6.154
+        - - -1.969
+          - -6.059
+        - - -2.283
+          - -5.948
+        - - -2.591
+          - -5.82
+        - - -2.892
+          - -5.677
+        - - -3.185
+          - -5.517
+        - - -3.47
+          - -5.343
+        - - -3.745
+          - -5.154
+        - - -4.009
+          - -4.951
+        - - -4.263
+          - -4.735
+        - - -4.505
+          - -4.505
+        - - -4.735
+          - -4.263
+        - - -4.951
+          - -4.009
+        - - -5.154
+          - -3.745
+        - - -5.343
+          - -3.47
+        - - -5.517
+          - -3.186
+        - - -5.677
+          - -2.892
+        - - -5.82
+          - -2.591
+        - - -5.948
+          - -2.283
+        - - -6.059
+          - -1.969
+        - - -6.154
+          - -1.649
+        - - -6.232
+          - -1.325
+        - - -6.293
+          - -0.997
+        - - -6.336
+          - -0.666
+        - - -6.362
+          - -0.333
+        - - -6.371
+          - -0.0
+        - - -6.362
+          - 0.333
+        - - -6.336
+          - 0.666
+        - - -6.293
+          - 0.997
+        - - -6.232
+          - 1.325
+        - - -6.154
+          - 1.649
+        - - -6.059
+          - 1.969
+        - - -5.948
+          - 2.283
+        - - -5.82
+          - 2.591
+        - - -5.677
+          - 2.892
+        - - -5.517
+          - 3.186
+        - - -5.343
+          - 3.47
+        - - -5.154
+          - 3.745
+        - - -4.951
+          - 4.009
+        - - -4.735
+          - 4.263
+        - - -4.505
+          - 4.505
+        - - -4.263
+          - 4.735
+        - - -4.009
+          - 4.951
+        - - -3.745
+          - 5.154
+        - - -3.47
+          - 5.343
+        - - -3.185
+          - 5.517
+        - - -2.892
+          - 5.677
+        - - -2.591
+          - 5.82
+        - - -2.283
+          - 5.948
+        - - -1.969
+          - 6.059
+        - - -1.649
+          - 6.154
+        - - -1.325
+          - 6.232
+        - - -0.997
+          - 6.293
+        - - -0.666
+          - 6.336
+        - - -0.333
+          - 6.362
+        - - -0.0
+          - 6.371
+      - text: Earth
+        at:
+        - 0
+        - 0
+      - line:
+        - - 0.0
+          - 6.771
+        - - 0.352
+          - 6.711
+        - - 0.687
+          - 6.536
+        mark: true
+      - dots:
+        - - 0
+          - 6.771
+        mark: true
+  - t: 5 km/s
+    figure:
+      kind: plot
+      alt: The Earth as a circle, and the path of a ball shot sideways from a tower 400 km high. It lands further away.
+      caption: It lands further away.
+      equal: true
+      axes: false
+      x:
+      - -9
+      - 9
+      y:
+      - -9
+      - 9
+      marks:
+      - area:
+        - - 0.0
+          - 6.371
+        - - 0.333
+          - 6.362
+        - - 0.666
+          - 6.336
+        - - 0.997
+          - 6.293
+        - - 1.325
+          - 6.232
+        - - 1.649
+          - 6.154
+        - - 1.969
+          - 6.059
+        - - 2.283
+          - 5.948
+        - - 2.591
+          - 5.82
+        - - 2.892
+          - 5.677
+        - - 3.185
+          - 5.517
+        - - 3.47
+          - 5.343
+        - - 3.745
+          - 5.154
+        - - 4.009
+          - 4.951
+        - - 4.263
+          - 4.735
+        - - 4.505
+          - 4.505
+        - - 4.735
+          - 4.263
+        - - 4.951
+          - 4.009
+        - - 5.154
+          - 3.745
+        - - 5.343
+          - 3.47
+        - - 5.517
+          - 3.186
+        - - 5.677
+          - 2.892
+        - - 5.82
+          - 2.591
+        - - 5.948
+          - 2.283
+        - - 6.059
+          - 1.969
+        - - 6.154
+          - 1.649
+        - - 6.232
+          - 1.325
+        - - 6.293
+          - 0.997
+        - - 6.336
+          - 0.666
+        - - 6.362
+          - 0.333
+        - - 6.371
+          - 0.0
+        - - 6.362
+          - -0.333
+        - - 6.336
+          - -0.666
+        - - 6.293
+          - -0.997
+        - - 6.232
+          - -1.325
+        - - 6.154
+          - -1.649
+        - - 6.059
+          - -1.969
+        - - 5.948
+          - -2.283
+        - - 5.82
+          - -2.591
+        - - 5.677
+          - -2.892
+        - - 5.517
+          - -3.185
+        - - 5.343
+          - -3.47
+        - - 5.154
+          - -3.745
+        - - 4.951
+          - -4.009
+        - - 4.735
+          - -4.263
+        - - 4.505
+          - -4.505
+        - - 4.263
+          - -4.735
+        - - 4.009
+          - -4.951
+        - - 3.745
+          - -5.154
+        - - 3.47
+          - -5.343
+        - - 3.185
+          - -5.517
+        - - 2.892
+          - -5.677
+        - - 2.591
+          - -5.82
+        - - 2.283
+          - -5.948
+        - - 1.969
+          - -6.059
+        - - 1.649
+          - -6.154
+        - - 1.325
+          - -6.232
+        - - 0.997
+          - -6.293
+        - - 0.666
+          - -6.336
+        - - 0.333
+          - -6.362
+        - - 0.0
+          - -6.371
+        - - -0.333
+          - -6.362
+        - - -0.666
+          - -6.336
+        - - -0.997
+          - -6.293
+        - - -1.325
+          - -6.232
+        - - -1.649
+          - -6.154
+        - - -1.969
+          - -6.059
+        - - -2.283
+          - -5.948
+        - - -2.591
+          - -5.82
+        - - -2.892
+          - -5.677
+        - - -3.185
+          - -5.517
+        - - -3.47
+          - -5.343
+        - - -3.745
+          - -5.154
+        - - -4.009
+          - -4.951
+        - - -4.263
+          - -4.735
+        - - -4.505
+          - -4.505
+        - - -4.735
+          - -4.263
+        - - -4.951
+          - -4.009
+        - - -5.154
+          - -3.745
+        - - -5.343
+          - -3.47
+        - - -5.517
+          - -3.186
+        - - -5.677
+          - -2.892
+        - - -5.82
+          - -2.591
+        - - -5.948
+          - -2.283
+        - - -6.059
+          - -1.969
+        - - -6.154
+          - -1.649
+        - - -6.232
+          - -1.325
+        - - -6.293
+          - -0.997
+        - - -6.336
+          - -0.666
+        - - -6.362
+          - -0.333
+        - - -6.371
+          - -0.0
+        - - -6.362
+          - 0.333
+        - - -6.336
+          - 0.666
+        - - -6.293
+          - 0.997
+        - - -6.232
+          - 1.325
+        - - -6.154
+          - 1.649
+        - - -6.059
+          - 1.969
+        - - -5.948
+          - 2.283
+        - - -5.82
+          - 2.591
+        - - -5.677
+          - 2.892
+        - - -5.517
+          - 3.186
+        - - -5.343
+          - 3.47
+        - - -5.154
+          - 3.745
+        - - -4.951
+          - 4.009
+        - - -4.735
+          - 4.263
+        - - -4.505
+          - 4.505
+        - - -4.263
+          - 4.735
+        - - -4.009
+          - 4.951
+        - - -3.745
+          - 5.154
+        - - -3.47
+          - 5.343
+        - - -3.185
+          - 5.517
+        - - -2.892
+          - 5.677
+        - - -2.591
+          - 5.82
+        - - -2.283
+          - 5.948
+        - - -1.969
+          - 6.059
+        - - -1.649
+          - 6.154
+        - - -1.325
+          - 6.232
+        - - -0.997
+          - 6.293
+        - - -0.666
+          - 6.336
+        - - -0.333
+          - 6.362
+        - - -0.0
+          - 6.371
+      - text: Earth
+        at:
+        - 0
+        - 0
+      - line:
+        - - 0.0
+          - 6.771
+        - - 0.354
+          - 6.749
+        - - 0.703
+          - 6.684
+        - - 1.042
+          - 6.578
+        - - 1.367
+          - 6.433
+        - - 1.675
+          - 6.252
+        mark: true
+      - dots:
+        - - 0
+          - 6.771
+        mark: true
+  - t: 7 km/s
+    figure:
+      kind: plot
+      alt: The Earth as a circle, and the path of a ball shot sideways from a tower 400 km high. It lands far around the
+        Earth.
+      caption: It lands far around the Earth.
+      equal: true
+      axes: false
+      x:
+      - -9
+      - 9
+      y:
+      - -9
+      - 9
+      marks:
+      - area:
+        - - 0.0
+          - 6.371
+        - - 0.333
+          - 6.362
+        - - 0.666
+          - 6.336
+        - - 0.997
+          - 6.293
+        - - 1.325
+          - 6.232
+        - - 1.649
+          - 6.154
+        - - 1.969
+          - 6.059
+        - - 2.283
+          - 5.948
+        - - 2.591
+          - 5.82
+        - - 2.892
+          - 5.677
+        - - 3.185
+          - 5.517
+        - - 3.47
+          - 5.343
+        - - 3.745
+          - 5.154
+        - - 4.009
+          - 4.951
+        - - 4.263
+          - 4.735
+        - - 4.505
+          - 4.505
+        - - 4.735
+          - 4.263
+        - - 4.951
+          - 4.009
+        - - 5.154
+          - 3.745
+        - - 5.343
+          - 3.47
+        - - 5.517
+          - 3.186
+        - - 5.677
+          - 2.892
+        - - 5.82
+          - 2.591
+        - - 5.948
+          - 2.283
+        - - 6.059
+          - 1.969
+        - - 6.154
+          - 1.649
+        - - 6.232
+          - 1.325
+        - - 6.293
+          - 0.997
+        - - 6.336
+          - 0.666
+        - - 6.362
+          - 0.333
+        - - 6.371
+          - 0.0
+        - - 6.362
+          - -0.333
+        - - 6.336
+          - -0.666
+        - - 6.293
+          - -0.997
+        - - 6.232
+          - -1.325
+        - - 6.154
+          - -1.649
+        - - 6.059
+          - -1.969
+        - - 5.948
+          - -2.283
+        - - 5.82
+          - -2.591
+        - - 5.677
+          - -2.892
+        - - 5.517
+          - -3.185
+        - - 5.343
+          - -3.47
+        - - 5.154
+          - -3.745
+        - - 4.951
+          - -4.009
+        - - 4.735
+          - -4.263
+        - - 4.505
+          - -4.505
+        - - 4.263
+          - -4.735
+        - - 4.009
+          - -4.951
+        - - 3.745
+          - -5.154
+        - - 3.47
+          - -5.343
+        - - 3.185
+          - -5.517
+        - - 2.892
+          - -5.677
+        - - 2.591
+          - -5.82
+        - - 2.283
+          - -5.948
+        - - 1.969
+          - -6.059
+        - - 1.649
+          - -6.154
+        - - 1.325
+          - -6.232
+        - - 0.997
+          - -6.293
+        - - 0.666
+          - -6.336
+        - - 0.333
+          - -6.362
+        - - 0.0
+          - -6.371
+        - - -0.333
+          - -6.362
+        - - -0.666
+          - -6.336
+        - - -0.997
+          - -6.293
+        - - -1.325
+          - -6.232
+        - - -1.649
+          - -6.154
+        - - -1.969
+          - -6.059
+        - - -2.283
+          - -5.948
+        - - -2.591
+          - -5.82
+        - - -2.892
+          - -5.677
+        - - -3.185
+          - -5.517
+        - - -3.47
+          - -5.343
+        - - -3.745
+          - -5.154
+        - - -4.009
+          - -4.951
+        - - -4.263
+          - -4.735
+        - - -4.505
+          - -4.505
+        - - -4.735
+          - -4.263
+        - - -4.951
+          - -4.009
+        - - -5.154
+          - -3.745
+        - - -5.343
+          - -3.47
+        - - -5.517
+          - -3.186
+        - - -5.677
+          - -2.892
+        - - -5.82
+          - -2.591
+        - - -5.948
+          - -2.283
+        - - -6.059
+          - -1.969
+        - - -6.154
+          - -1.649
+        - - -6.232
+          - -1.325
+        - - -6.293
+          - -0.997
+        - - -6.336
+          - -0.666
+        - - -6.362
+          - -0.333
+        - - -6.371
+          - -0.0
+        - - -6.362
+          - 0.333
+        - - -6.336
+          - 0.666
+        - - -6.293
+          - 0.997
+        - - -6.232
+          - 1.325
+        - - -6.154
+          - 1.649
+        - - -6.059
+          - 1.969
+        - - -5.948
+          - 2.283
+        - - -5.82
+          - 2.591
+        - - -5.677
+          - 2.892
+        - - -5.517
+          - 3.186
+        - - -5.343
+          - 3.47
+        - - -5.154
+          - 3.745
+        - - -4.951
+          - 4.009
+        - - -4.735
+          - 4.263
+        - - -4.505
+          - 4.505
+        - - -4.263
+          - 4.735
+        - - -4.009
+          - 4.951
+        - - -3.745
+          - 5.154
+        - - -3.47
+          - 5.343
+        - - -3.185
+          - 5.517
+        - - -2.892
+          - 5.677
+        - - -2.591
+          - 5.82
+        - - -2.283
+          - 5.948
+        - - -1.969
+          - 6.059
+        - - -1.649
+          - 6.154
+        - - -1.325
+          - 6.232
+        - - -0.997
+          - 6.293
+        - - -0.666
+          - 6.336
+        - - -0.333
+          - 6.362
+        - - -0.0
+          - 6.371
+      - text: Earth
+        at:
+        - 0
+        - 0
+      - line:
+        - - 0.0
+          - 6.771
+        - - 0.354
+          - 6.76
+        - - 0.707
+          - 6.726
+        - - 1.057
+          - 6.671
+        - - 1.402
+          - 6.594
+        - - 1.741
+          - 6.496
+        - - 2.072
+          - 6.377
+        - - 2.394
+          - 6.238
+        - - 2.707
+          - 6.08
+        - - 3.008
+          - 5.903
+        - - 3.297
+          - 5.71
+        - - 3.572
+          - 5.5
+        - - 3.832
+          - 5.275
+        - - 4.078
+          - 5.036
+        - - 4.308
+          - 4.784
+        - - 4.521
+          - 4.521
+        mark: true
+      - dots:
+        - - 0
+          - 6.771
+        mark: true
+  - t: 7.5 km/s
+    figure:
+      kind: plot
+      alt: The Earth as a circle, and the path of a ball shot sideways from a tower 400 km high. It lands almost on the
+        other side.
+      caption: It lands almost on the other side.
+      equal: true
+      axes: false
+      x:
+      - -9
+      - 9
+      y:
+      - -9
+      - 9
+      marks:
+      - area:
+        - - 0.0
+          - 6.371
+        - - 0.333
+          - 6.362
+        - - 0.666
+          - 6.336
+        - - 0.997
+          - 6.293
+        - - 1.325
+          - 6.232
+        - - 1.649
+          - 6.154
+        - - 1.969
+          - 6.059
+        - - 2.283
+          - 5.948
+        - - 2.591
+          - 5.82
+        - - 2.892
+          - 5.677
+        - - 3.185
+          - 5.517
+        - - 3.47
+          - 5.343
+        - - 3.745
+          - 5.154
+        - - 4.009
+          - 4.951
+        - - 4.263
+          - 4.735
+        - - 4.505
+          - 4.505
+        - - 4.735
+          - 4.263
+        - - 4.951
+          - 4.009
+        - - 5.154
+          - 3.745
+        - - 5.343
+          - 3.47
+        - - 5.517
+          - 3.186
+        - - 5.677
+          - 2.892
+        - - 5.82
+          - 2.591
+        - - 5.948
+          - 2.283
+        - - 6.059
+          - 1.969
+        - - 6.154
+          - 1.649
+        - - 6.232
+          - 1.325
+        - - 6.293
+          - 0.997
+        - - 6.336
+          - 0.666
+        - - 6.362
+          - 0.333
+        - - 6.371
+          - 0.0
+        - - 6.362
+          - -0.333
+        - - 6.336
+          - -0.666
+        - - 6.293
+          - -0.997
+        - - 6.232
+          - -1.325
+        - - 6.154
+          - -1.649
+        - - 6.059
+          - -1.969
+        - - 5.948
+          - -2.283
+        - - 5.82
+          - -2.591
+        - - 5.677
+          - -2.892
+        - - 5.517
+          - -3.185
+        - - 5.343
+          - -3.47
+        - - 5.154
+          - -3.745
+        - - 4.951
+          - -4.009
+        - - 4.735
+          - -4.263
+        - - 4.505
+          - -4.505
+        - - 4.263
+          - -4.735
+        - - 4.009
+          - -4.951
+        - - 3.745
+          - -5.154
+        - - 3.47
+          - -5.343
+        - - 3.185
+          - -5.517
+        - - 2.892
+          - -5.677
+        - - 2.591
+          - -5.82
+        - - 2.283
+          - -5.948
+        - - 1.969
+          - -6.059
+        - - 1.649
+          - -6.154
+        - - 1.325
+          - -6.232
+        - - 0.997
+          - -6.293
+        - - 0.666
+          - -6.336
+        - - 0.333
+          - -6.362
+        - - 0.0
+          - -6.371
+        - - -0.333
+          - -6.362
+        - - -0.666
+          - -6.336
+        - - -0.997
+          - -6.293
+        - - -1.325
+          - -6.232
+        - - -1.649
+          - -6.154
+        - - -1.969
+          - -6.059
+        - - -2.283
+          - -5.948
+        - - -2.591
+          - -5.82
+        - - -2.892
+          - -5.677
+        - - -3.185
+          - -5.517
+        - - -3.47
+          - -5.343
+        - - -3.745
+          - -5.154
+        - - -4.009
+          - -4.951
+        - - -4.263
+          - -4.735
+        - - -4.505
+          - -4.505
+        - - -4.735
+          - -4.263
+        - - -4.951
+          - -4.009
+        - - -5.154
+          - -3.745
+        - - -5.343
+          - -3.47
+        - - -5.517
+          - -3.186
+        - - -5.677
+          - -2.892
+        - - -5.82
+          - -2.591
+        - - -5.948
+          - -2.283
+        - - -6.059
+          - -1.969
+        - - -6.154
+          - -1.649
+        - - -6.232
+          - -1.325
+        - - -6.293
+          - -0.997
+        - - -6.336
+          - -0.666
+        - - -6.362
+          - -0.333
+        - - -6.371
+          - -0.0
+        - - -6.362
+          - 0.333
+        - - -6.336
+          - 0.666
+        - - -6.293
+          - 0.997
+        - - -6.232
+          - 1.325
+        - - -6.154
+          - 1.649
+        - - -6.059
+          - 1.969
+        - - -5.948
+          - 2.283
+        - - -5.82
+          - 2.591
+        - - -5.677
+          - 2.892
+        - - -5.517
+          - 3.186
+        - - -5.343
+          - 3.47
+        - - -5.154
+          - 3.745
+        - - -4.951
+          - 4.009
+        - - -4.735
+          - 4.263
+        - - -4.505
+          - 4.505
+        - - -4.263
+          - 4.735
+        - - -4.009
+          - 4.951
+        - - -3.745
+          - 5.154
+        - - -3.47
+          - 5.343
+        - - -3.185
+          - 5.517
+        - - -2.892
+          - 5.677
+        - - -2.591
+          - 5.82
+        - - -2.283
+          - 5.948
+        - - -1.969
+          - 6.059
+        - - -1.649
+          - 6.154
+        - - -1.325
+          - 6.232
+        - - -0.997
+          - 6.293
+        - - -0.666
+          - 6.336
+        - - -0.333
+          - 6.362
+        - - -0.0
+          - 6.371
+      - text: Earth
+        at:
+        - 0
+        - 0
+      - line:
+        - - 0.0
+          - 6.771
+        - - 0.354
+          - 6.761
+        - - 0.708
+          - 6.732
+        - - 1.059
+          - 6.684
+        - - 1.406
+          - 6.616
+        - - 1.75
+          - 6.53
+        - - 2.088
+          - 6.425
+        - - 2.419
+          - 6.302
+        - - 2.743
+          - 6.161
+        - - 3.058
+          - 6.003
+        - - 3.365
+          - 5.828
+        - - 3.66
+          - 5.636
+        - - 3.945
+          - 5.43
+        - - 4.217
+          - 5.208
+        - - 4.477
+          - 4.972
+        - - 4.723
+          - 4.723
+        - - 4.956
+          - 4.462
+        - - 5.173
+          - 4.189
+        - - 5.375
+          - 3.905
+        - - 5.561
+          - 3.611
+        - - 5.73
+          - 3.308
+        - - 5.883
+          - 2.998
+        - - 6.019
+          - 2.68
+        - - 6.138
+          - 2.356
+        - - 6.239
+          - 2.027
+        - - 6.322
+          - 1.694
+        - - 6.387
+          - 1.358
+        - - 6.435
+          - 1.019
+        - - 6.464
+          - 0.679
+        - - 6.476
+          - 0.339
+        - - 6.47
+          - 0.0
+        - - 6.446
+          - -0.338
+        - - 6.405
+          - -0.673
+        - - 6.346
+          - -1.005
+        - - 6.27
+          - -1.333
+        - - 6.178
+          - -1.655
+        - - 6.07
+          - -1.972
+        mark: true
+      - dots:
+        - - 0
+          - 6.771
+        mark: true
+  - t: 7.7 km/s
+    figure:
+      kind: plot
+      alt: The Earth as a circle, and the path of a ball shot sideways from a tower 400 km high. It keeps falling and never
+        lands.
+      caption: It keeps falling and never lands.
+      equal: true
+      axes: false
+      x:
+      - -9
+      - 9
+      y:
+      - -9
+      - 9
+      marks:
+      - area:
+        - - 0.0
+          - 6.371
+        - - 0.333
+          - 6.362
+        - - 0.666
+          - 6.336
+        - - 0.997
+          - 6.293
+        - - 1.325
+          - 6.232
+        - - 1.649
+          - 6.154
+        - - 1.969
+          - 6.059
+        - - 2.283
+          - 5.948
+        - - 2.591
+          - 5.82
+        - - 2.892
+          - 5.677
+        - - 3.185
+          - 5.517
+        - - 3.47
+          - 5.343
+        - - 3.745
+          - 5.154
+        - - 4.009
+          - 4.951
+        - - 4.263
+          - 4.735
+        - - 4.505
+          - 4.505
+        - - 4.735
+          - 4.263
+        - - 4.951
+          - 4.009
+        - - 5.154
+          - 3.745
+        - - 5.343
+          - 3.47
+        - - 5.517
+          - 3.186
+        - - 5.677
+          - 2.892
+        - - 5.82
+          - 2.591
+        - - 5.948
+          - 2.283
+        - - 6.059
+          - 1.969
+        - - 6.154
+          - 1.649
+        - - 6.232
+          - 1.325
+        - - 6.293
+          - 0.997
+        - - 6.336
+          - 0.666
+        - - 6.362
+          - 0.333
+        - - 6.371
+          - 0.0
+        - - 6.362
+          - -0.333
+        - - 6.336
+          - -0.666
+        - - 6.293
+          - -0.997
+        - - 6.232
+          - -1.325
+        - - 6.154
+          - -1.649
+        - - 6.059
+          - -1.969
+        - - 5.948
+          - -2.283
+        - - 5.82
+          - -2.591
+        - - 5.677
+          - -2.892
+        - - 5.517
+          - -3.185
+        - - 5.343
+          - -3.47
+        - - 5.154
+          - -3.745
+        - - 4.951
+          - -4.009
+        - - 4.735
+          - -4.263
+        - - 4.505
+          - -4.505
+        - - 4.263
+          - -4.735
+        - - 4.009
+          - -4.951
+        - - 3.745
+          - -5.154
+        - - 3.47
+          - -5.343
+        - - 3.185
+          - -5.517
+        - - 2.892
+          - -5.677
+        - - 2.591
+          - -5.82
+        - - 2.283
+          - -5.948
+        - - 1.969
+          - -6.059
+        - - 1.649
+          - -6.154
+        - - 1.325
+          - -6.232
+        - - 0.997
+          - -6.293
+        - - 0.666
+          - -6.336
+        - - 0.333
+          - -6.362
+        - - 0.0
+          - -6.371
+        - - -0.333
+          - -6.362
+        - - -0.666
+          - -6.336
+        - - -0.997
+          - -6.293
+        - - -1.325
+          - -6.232
+        - - -1.649
+          - -6.154
+        - - -1.969
+          - -6.059
+        - - -2.283
+          - -5.948
+        - - -2.591
+          - -5.82
+        - - -2.892
+          - -5.677
+        - - -3.185
+          - -5.517
+        - - -3.47
+          - -5.343
+        - - -3.745
+          - -5.154
+        - - -4.009
+          - -4.951
+        - - -4.263
+          - -4.735
+        - - -4.505
+          - -4.505
+        - - -4.735
+          - -4.263
+        - - -4.951
+          - -4.009
+        - - -5.154
+          - -3.745
+        - - -5.343
+          - -3.47
+        - - -5.517
+          - -3.186
+        - - -5.677
+          - -2.892
+        - - -5.82
+          - -2.591
+        - - -5.948
+          - -2.283
+        - - -6.059
+          - -1.969
+        - - -6.154
+          - -1.649
+        - - -6.232
+          - -1.325
+        - - -6.293
+          - -0.997
+        - - -6.336
+          - -0.666
+        - - -6.362
+          - -0.333
+        - - -6.371
+          - -0.0
+        - - -6.362
+          - 0.333
+        - - -6.336
+          - 0.666
+        - - -6.293
+          - 0.997
+        - - -6.232
+          - 1.325
+        - - -6.154
+          - 1.649
+        - - -6.059
+          - 1.969
+        - - -5.948
+          - 2.283
+        - - -5.82
+          - 2.591
+        - - -5.677
+          - 2.892
+        - - -5.517
+          - 3.186
+        - - -5.343
+          - 3.47
+        - - -5.154
+          - 3.745
+        - - -4.951
+          - 4.009
+        - - -4.735
+          - 4.263
+        - - -4.505
+          - 4.505
+        - - -4.263
+          - 4.735
+        - - -4.009
+          - 4.951
+        - - -3.745
+          - 5.154
+        - - -3.47
+          - 5.343
+        - - -3.185
+          - 5.517
+        - - -2.892
+          - 5.677
+        - - -2.591
+          - 5.82
+        - - -2.283
+          - 5.948
+        - - -1.969
+          - 6.059
+        - - -1.649
+          - 6.154
+        - - -1.325
+          - 6.232
+        - - -0.997
+          - 6.293
+        - - -0.666
+          - 6.336
+        - - -0.333
+          - 6.362
+        - - -0.0
+          - 6.371
+      - text: Earth
+        at:
+        - 0
+        - 0
+      - line:
+        - - 0.0
+          - 6.771
+        - - 0.354
+          - 6.762
+        - - 0.708
+          - 6.734
+        - - 1.059
+          - 6.688
+        - - 1.408
+          - 6.623
+        - - 1.752
+          - 6.54
+        - - 2.092
+          - 6.44
+        - - 2.427
+          - 6.321
+        - - 2.754
+          - 6.186
+        - - 3.074
+          - 6.033
+        - - 3.385
+          - 5.864
+        - - 3.688
+          - 5.679
+        - - 3.98
+          - 5.478
+        - - 4.261
+          - 5.262
+        - - 4.531
+          - 5.032
+        - - 4.788
+          - 4.788
+        - - 5.032
+          - 4.531
+        - - 5.262
+          - 4.261
+        - - 5.478
+          - 3.98
+        - - 5.679
+          - 3.688
+        - - 5.864
+          - 3.386
+        - - 6.033
+          - 3.074
+        - - 6.186
+          - 2.754
+        - - 6.321
+          - 2.427
+        - - 6.44
+          - 2.092
+        - - 6.54
+          - 1.752
+        - - 6.623
+          - 1.408
+        - - 6.688
+          - 1.059
+        - - 6.734
+          - 0.708
+        - - 6.762
+          - 0.354
+        - - 6.771
+          - 0.0
+        - - 6.762
+          - -0.354
+        - - 6.734
+          - -0.708
+        - - 6.688
+          - -1.059
+        - - 6.623
+          - -1.408
+        - - 6.54
+          - -1.752
+        - - 6.44
+          - -2.092
+        - - 6.321
+          - -2.427
+        - - 6.186
+          - -2.754
+        - - 6.033
+          - -3.074
+        - - 5.864
+          - -3.385
+        - - 5.679
+          - -3.688
+        - - 5.478
+          - -3.98
+        - - 5.262
+          - -4.261
+        - - 5.032
+          - -4.531
+        - - 4.788
+          - -4.788
+        - - 4.531
+          - -5.032
+        - - 4.261
+          - -5.262
+        - - 3.98
+          - -5.478
+        - - 3.688
+          - -5.679
+        - - 3.385
+          - -5.864
+        - - 3.074
+          - -6.033
+        - - 2.754
+          - -6.186
+        - - 2.427
+          - -6.321
+        - - 2.092
+          - -6.44
+        - - 1.752
+          - -6.54
+        - - 1.408
+          - -6.623
+        - - 1.059
+          - -6.688
+        - - 0.708
+          - -6.734
+        - - 0.354
+          - -6.762
+        - - 0.0
+          - -6.771
+        - - -0.354
+          - -6.762
+        - - -0.708
+          - -6.734
+        - - -1.059
+          - -6.688
+        - - -1.408
+          - -6.623
+        - - -1.752
+          - -6.54
+        - - -2.092
+          - -6.44
+        - - -2.427
+          - -6.321
+        - - -2.754
+          - -6.186
+        - - -3.074
+          - -6.033
+        - - -3.385
+          - -5.864
+        - - -3.688
+          - -5.679
+        - - -3.98
+          - -5.478
+        - - -4.261
+          - -5.262
+        - - -4.531
+          - -5.032
+        - - -4.788
+          - -4.788
+        - - -5.032
+          - -4.531
+        - - -5.262
+          - -4.261
+        - - -5.478
+          - -3.98
+        - - -5.679
+          - -3.688
+        - - -5.864
+          - -3.386
+        - - -6.033
+          - -3.074
+        - - -6.186
+          - -2.754
+        - - -6.321
+          - -2.427
+        - - -6.44
+          - -2.092
+        - - -6.54
+          - -1.752
+        - - -6.623
+          - -1.408
+        - - -6.688
+          - -1.059
+        - - -6.734
+          - -0.708
+        - - -6.762
+          - -0.354
+        - - -6.771
+          - -0.0
+        - - -6.762
+          - 0.354
+        - - -6.734
+          - 0.708
+        - - -6.688
+          - 1.059
+        - - -6.623
+          - 1.408
+        - - -6.54
+          - 1.752
+        - - -6.44
+          - 2.092
+        - - -6.321
+          - 2.427
+        - - -6.186
+          - 2.754
+        - - -6.033
+          - 3.074
+        - - -5.864
+          - 3.386
+        - - -5.679
+          - 3.688
+        - - -5.478
+          - 3.98
+        - - -5.262
+          - 4.261
+        - - -5.032
+          - 4.531
+        - - -4.788
+          - 4.788
+        - - -4.531
+          - 5.032
+        - - -4.261
+          - 5.262
+        - - -3.98
+          - 5.478
+        - - -3.688
+          - 5.679
+        - - -3.385
+          - 5.864
+        - - -3.074
+          - 6.033
+        - - -2.754
+          - 6.186
+        - - -2.427
+          - 6.321
+        - - -2.092
+          - 6.44
+        - - -1.752
+          - 6.54
+        - - -1.408
+          - 6.623
+        - - -1.059
+          - 6.688
+        - - -0.708
+          - 6.734
+        - - -0.354
+          - 6.762
+        - - -0.0
+          - 6.771
+        mark: true
+      - dots:
+        - - 0
+          - 6.771
+        mark: true
+- kind: ask
+  alt: Two sums for one second at 8 kilometers per second, close to the ground and without air. The ball falls 5 meters.
+    Over 8 kilometers, the Earth’s surface bends away by 5 meters too.
+  caption: At the right speed it falls all the time. Why does it never land?
+  after:
+    guess: faster-and-faster
+    says:
+      It always lands somewhere: You guessed that it always lands. Up to a point it does. At 7.7 km/s it no longer does.
+      It falls and never lands: You guessed that it never lands. Right!
+      It hangs still in space: You guessed that it hangs still. It never stops moving, or it would drop straight down.
+  views:
+  - t: The ball, in 1 s
+    code:
+    - 8 km sideways
+    - 5 m down
+    lit:
+    - 1
+  - t: The Earth, over 8 km
+    code:
+    - the ground bends away
+    - by 5 m
+    lit:
+    - 1
+  options:
+  - t: The ground bends away just as fast
+    right: true
+    note: Yes. It falls around the Earth and never onto it.
+  - t: Gravity is switched off up there
+    note: Then it would go straight on and leave the Earth.
+  - t: Its speed holds it up
+    note: Nothing holds it up. It does fall, 5 m in this first second.
+  then: An orbit is a fall that keeps missing the ground. Gravity is the inward force, so speed × speed ÷ radius = g. No
+    engine is needed.
+weightlessness:
+- kind: ask
+  alt: The International Space Station flies about 400 kilometers above the ground.
+  caption: Take a guess. How strong is gravity at the space station, compared with the ground?
+  guess: gravity-up-there
+  views:
+  - t: The space station
+    code:
+    - 400 km above the ground
+    - people float inside
+  options:
+  - t: '0'
+  - t: About half
+  - t: Almost 90%
+- kind: ask
+  alt: 'Gravity on the ground and at the space station: 9.8 and 8.7 newtons on each kilogram. The station, the astronaut
+    and a cup all fall with the same 8.7 meters per second squared.'
+  caption: Gravity up there is almost as strong as here. So why do astronauts float?
+  after:
+    guess: gravity-up-there
+    says:
+      '0': 'You guessed 0. It’s almost 90%: 8.7 of 9.8.'
+      About half: 'You guessed half. It’s even more, almost 90%: 8.7 of 9.8.'
+      Almost 90%: 'You guessed almost 90%. Right: 8.7 of 9.8.'
+  views:
+  - t: Gravity
+    code:
+    - 'ground: 9.8 N per kg'
+    - 'station: 8.7 N per kg'
+    lit:
+    - 1
+  - t: How each one falls
+    code:
+    - 'station: 8.7 m/s²'
+    - 'astronaut: 8.7 m/s²'
+    - 'cup: 8.7 m/s²'
+  options:
+  - t: They and the station fall together
+    right: true
+    note: Yes. The floor falls as fast as their feet, so nothing presses.
+  - t: There’s no air around the station
+    note: Inside there is air, and they float all the same.
+  - t: The pull is too weak to notice
+    note: For 80 kg it’s about 700 N. On Earth you notice that very well.
+  then: You feel your weight when a floor pushes back. In free fall no floor does, so you float, although gravity pulls.
+- kind: ask
+  alt: A log of the space station. Its height sinks slowly from 420 to 415 kilometers. Then a short push from an engine
+    lifts it back.
+  caption: An orbit needs no engine. So why does the station get a push from time to time?
+  views:
+  - t: Log of the station
+    code:
+    - 'March: 420 km'
+    - 'May: 415 km'
+    - 'push: back to 420 km'
+    lit:
+    - 2
+  options:
+  - t: A little air is left up there
+    right: true
+    note: Yes. It’s very thin, but it slows the station, and that lets it sink.
+  - t: Gravity gets stronger every month
+    note: Gravity at a given height stays the same.
+  - t: Falling uses up its speed
+    note: On a circle gravity points across the path. It turns the station and doesn’t slow it.
+  then: “Only gravity” is never quite true, close to the Earth. Far higher up there’s almost no air, and satellites stay
+    for thousands of years.
