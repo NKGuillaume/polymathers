@@ -707,6 +707,8 @@ The model says: stars = 3 + Ana’s number × film’s number. Try a few, and ke
 ### Two ratings, one number
 At 1, the model hits both ratings. So Chase gets 3 + 1 × 1 = 4 stars.
 
+Would you promise Ana four stars? Both ratings helped choose the number 1. Neither tests it on a new film. Keep one rating hidden next time and compare your prediction with what she gave.
+
 <!-- figure: 3 -->
 
 <!-- task: fill-the-gap -->
@@ -737,7 +739,7 @@ Next puzzle: the model predicts a rating that nobody ever gave. **How could you 
 ## What would Ana say? {#full-fill}
 <!-- locator: Full text -->
 
-Most of a ratings table is empty. The SVD showed that a few pieces can hold most of a full one. Tables like that are called **low-rank**. Turn that around: if a few numbers explain a table, you can find them from the spots you have, and use them for the ones you don’t.
+Most of a ratings table is empty. The SVD showed that a few pieces can hold most of a full one. A **low-rank** table can be built exactly from a few pieces. A ratings table might only come close. The ratings you see can suggest values for the gaps, but several different tables can fit the same clues.
 
 Say each film has one hidden number, for how much it leans to action, and each person has one too. The model is
 
@@ -750,6 +752,8 @@ But who knows the films’ numbers? The same trick, the other way around. Start 
 **More than one number.** Real models give each person and each film many hidden numbers, not just one. The prediction is the average plus the dot product of the two lists.
 
 **A gap isn’t a 0.** Store “not seen” as 0 stars, and the model believes that everybody hates everything they haven’t seen. Leave gaps out of both sums, top and bottom.
+
+**Check the denominator.** If every film Ana rated has a hidden number of 0, the formula divides by 0. Try Ana’s number as 1 and then 2. Both predict the average on those films, yet Chase would get 4 or 5. Use the average as a fallback until an informative rating arrives.
 
 **No ratings, no number.** For a person or a film without ratings, all you have is the average. This is called a cold start, and it’s why apps ask you for a few favorites first. With one or two ratings, a small pull keeps the number from going wild.
 
