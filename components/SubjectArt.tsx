@@ -98,3 +98,26 @@ export function SubjectArc({ subjects }: { subjects: SubjectSlug[] }) {
     </div>
   );
 }
+
+export const subjectSlugs = Object.keys(art) as SubjectSlug[];
+
+export function hasSubjectArt(subject?: string): subject is SubjectSlug {
+  return !!subject && Object.hasOwn(art, subject);
+}
+
+export function SubjectGlyph({ subject }: { subject: SubjectSlug }) {
+  return (
+    <svg aria-hidden="true" width="192" height="192" viewBox="64 -32 192 192" fill="none" stroke={paper} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="block size-full">
+      {art[subject]}
+    </svg>
+  );
+}
+
+export function SubjectBadge({ subject }: { subject?: string }) {
+  if (!hasSubjectArt(subject)) return null;
+  return (
+    <span aria-hidden="true" className="inline-block size-7 shrink-0 rounded-[7px]" style={{ backgroundColor: `var(--subject-${subject})`, colorScheme: "light" }}>
+      <SubjectGlyph subject={subject} />
+    </span>
+  );
+}

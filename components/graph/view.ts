@@ -5,6 +5,7 @@ type Camera = { x: number; y: number; k: number };
 type Box = [number, number, number, number];
 
 const [MIN, MAX] = [0.03, 3];
+const MIN_ICON_RADIUS = 12;
 const BEND = 0.12;
 export const NEW = 0.45;
 export const ARROWS: EdgeKind[] = ["needs", "applies"];
@@ -27,6 +28,7 @@ export class GraphView {
   private size: ResizeObserver;
   private ctx: CanvasRenderingContext2D;
   private sized = false;
+  private glyphs = new Map<string, HTMLImageElement>();
 
   constructor(private canvas: HTMLCanvasElement, private inks: HTMLElement, private pick: (id: string | null) => void) {
     this.ctx = canvas.getContext("2d")!;
@@ -68,6 +70,14 @@ export class GraphView {
   }
 
   show(scene: Scene) {
+    for (const svg of this.inks.querySelectorAll("svg")) {
+      const subject = svg.parentElement?.dataset.ink;
+      if (!subject || this.glyphs.has(subject)) continue;
+      const image = new Image();
+      this.glyphs.set(subject, image);
+      image.addEventListener("load", () => this.draw(), { once: true, signal: this.stop.signal });
+      image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    }
     const before = this.scene;
     this.scene = { ...scene, nodes: scene.nodes.map((n) => ({ ...n, ...this.moved.get(n.id) })) };
     this.at = new Map(this.scene.nodes.map((n) => [n.id, n]));
@@ -251,7 +261,14 @@ export class GraphView {
       ctx.globalAlpha = 1;
       if (lit(n.id)) dot(cx, cy, r, ink.surface);
       ctx.globalAlpha = shown * (state === "new" ? NEW : 1);
-      dot(cx, cy, r, tone);
+      const icon = n.kind === "subject" && r >= MIN_ICON_RADIUS ? this.glyphs.get(n.subject) : undefined;
+      if (icon?.naturalWidth) {
+        dot(cx, cy, r, ink.rail);
+        ring(r, 2, tone);
+        ctx.drawImage(icon, cx - r, cy - r, r * 2, r * 2);
+      } else {
+        dot(cx, cy, r, tone);
+      }
       ctx.globalAlpha = shown;
       const line = Math.min(2, Math.max(1, r / 5));
       if (state === "progress") ring(r + line * 1.5, line, ink.text, Math.PI / 2, Math.PI * 1.5);
