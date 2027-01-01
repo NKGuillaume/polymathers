@@ -49,6 +49,52 @@ exercises:
   replies:
   - piece: Add the powers first
     note: Each term keeps its own power.
+- key: expression-repair
+  concept: power-rule
+  kind: check
+  dimension: application
+  format: expression-fix
+  prompt: Someone differentiated 5x + 9x² and wrote 5x + 18x. Find the mistake and fix it.
+  expression: "5x + 18x"
+  tokens:
+  - index: 0
+    text: "5x"
+    correct: "5"
+  - index: 1
+    text: "+"
+    operator: true
+  - index: 2
+    text: "18x"
+    correct: "18x"
+  wrong_indices: [0]
+  reference_answer: The derivative of 5x is 5, not 5x. Correct result: 5 + 18x.
+  difficulty: 2
+  replies:
+  - piece: "5x"
+    note: Derivative of 5x is the constant 5.
+- key: expression-repair-2
+  concept: power-rule
+  kind: check
+  dimension: application
+  format: expression-fix
+  prompt: Someone differentiated 4x³ - 2x and wrote 12x³ - 2. Find the mistake and fix it.
+  expression: "12x³ - 2"
+  tokens:
+  - index: 0
+    text: "12x³"
+    correct: "12x²"
+  - index: 1
+    text: "-"
+    operator: true
+  - index: 2
+    text: "2"
+    correct: "2"
+  wrong_indices: [0]
+  reference_answer: Power rule on 4x³ gives 12x², not 12x³. Correct result: 12x² - 2.
+  difficulty: 2
+  replies:
+  - piece: "12x³"
+    note: Bring the power down and reduce it by one: 3 * 4x² = 12x².
 - key: decision
   concept: power-rule
   kind: check
