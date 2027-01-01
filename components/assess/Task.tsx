@@ -345,7 +345,11 @@ export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
     setSaid(next.includes(key) ? `Now ${thing} ${next.indexOf(key) + 1}.` : "Taken out.");
     onAnswer(next.length === use ? JSON.stringify(next) : "");
   };
-  const { source, dragging } = useDrag(put, !!solution, (e) => {
+  const drop = (key: string, target: string) => {
+    if (target !== "panel") put(key, target);
+    else if (!placed.includes(key)) put(key, "end");
+  };
+  const { source, dragging } = useDrag(drop, !!solution, (e) => {
     const pressed = e.target as Element;
     return e.pointerType === "mouse" ? !pressed.closest("[data-move]") : !!pressed.closest("[data-grip]");
   });
@@ -430,7 +434,7 @@ export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
           <span className="sr-only"> {said}</span>
         </p>
       </div>
-      <div className={`${PANEL} ${dragging ? "shadow-[inset_0_0_0_1.5px_var(--field)]" : ""}`} data-drop="end">
+      <div className={`${PANEL} ${dragging ? "shadow-[inset_0_0_0_1.5px_var(--field)]" : ""}`} data-drop="panel">
         <ol aria-labelledby={`${id}-in`} className="grid gap-1">
           {placed.map((k, i) => (
             <li key={k} data-drop={k} {...source(k)} className="flex min-h-11 items-center rounded-ui border-[1.5px] border-transparent bg-surface select-none hover:border-field">
@@ -457,7 +461,7 @@ export function Order({ view, solution, skipped, onAnswer }: TaskProps) {
           ))}
         </ol>
         {!full && (
-          <p className="flex min-h-11 items-center rounded-ui border-[1.5px] border-dashed border-field px-7 text-small text-text-2">
+          <p data-drop="end" className="flex min-h-11 items-center rounded-ui border-[1.5px] border-dashed border-field px-7 text-small text-text-2">
             {placed.length ? `The next ${thing} goes here` : `Tap the first ${thing} below, or drag it here`}
           </p>
         )}

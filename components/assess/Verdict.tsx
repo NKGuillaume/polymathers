@@ -26,7 +26,7 @@ export function Problem({ id, reason, page }: { id: string; reason: string; page
     message.current?.scrollIntoView({ block: "nearest" });
   }, [reason]);
   return (
-    <p ref={message} id={id} role="alert" className="mt-3 flex scroll-mb-[92px] items-start gap-2 text-small">
+    <p ref={message} id={id} role="alert" className="mt-3 flex scroll-mb-40 items-start gap-2 text-small">
       <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
       <span>
         {reason}

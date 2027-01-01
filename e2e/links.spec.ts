@@ -112,7 +112,7 @@ for (const [size, viewport] of Object.entries({ phone: PHONE, computer: COMPUTER
 
 test.describe("on a touch screen", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: PHONE });
-  test("a tap or a key right after a drag counts, a shaky tap on a dot picks it, and a second finger draws nothing", async ({ page }) => {
+  test("a tap or a key right after a drag counts, a shaky tap on a dot picks it, and a second finger changes nothing", async ({ page }) => {
     const wes = await userId("wes");
     await enrol(wes);
     try {
@@ -159,6 +159,14 @@ test.describe("on a touch screen", () => {
       await touch("touchEnd", { x: first.x + 12, y: first.y + 12 });
       await touch("touchEnd");
       await expect(mine(page)).toHaveCount(before);
+
+      const [from, over, to] = [await middle(dot(page, "Math")), await middle(card(page, "Music")), await middle(card(page, "Art"))];
+      await touch("touchStart", from);
+      await touch("touchMove", to);
+      await touch("touchStart", to, over);
+      await touch("touchEnd", to);
+      await touch("touchEnd");
+      await expect(mine(page)).toHaveCount(before - 1);
     } finally {
       await cleanupLearner(wes);
     }

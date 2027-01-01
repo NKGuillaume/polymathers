@@ -85,6 +85,9 @@ test("endless practice: answer, move on, swipe past, never run out, and change n
     };
     await touch(page, await centre(/^order$/), await centre(/^Gap 2/));
     await expect(gaps.getByRole("button", { name: "Gap 2: order" })).toBeVisible();
+    const shaky = await centre(/^list$/);
+    await touch(page, shaky, { x: shaky.x + 9, y: shaky.y + 3 });
+    await expect(gaps.getByRole("button", { name: "Gap 1: list" })).toBeVisible();
     expect(await feed.evaluate((e) => e.scrollTop)).toBe(before);
 
     await page.route("**/practice", (r) => (r.request().method() === "POST" ? r.abort() : r.continue()));
