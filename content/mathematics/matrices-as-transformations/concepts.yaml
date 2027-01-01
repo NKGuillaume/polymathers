@@ -1,3 +1,26 @@
+- slug: matrix-transformations
+  name: Matrices as movements
+  definition: A matrix is a function on vectors that keeps the grid straight and the origin fixed. Its columns say
+    where the basic arrows land.
+  prereqs:
+  - vector-span
+  - dot-product
+- slug: matrix-multiplication
+  name: Matrix multiplication
+  definition: The product $AB$ is one matrix that does $B$ first and then $A$.
+  prereqs:
+  - matrix-transformations
+- slug: matrix-determinant
+  name: The determinant
+  definition: The number by which a square matrix multiplies areas or volumes. A minus sign means that space is
+    flipped.
+  prereqs:
+  - matrix-multiplication
+- slug: inverse-matrices
+  name: Inverse matrices
+  definition: The inverse $A^{-1}$ undoes $A$. It exists exactly when $A$ is square and its determinant is not zero.
+  prereqs:
+  - matrix-determinant
 - slug: fixed-middle
   name: What a matrix can’t do
   definition: A matrix keeps the middle, [0, 0], in place and keeps straight lines straight. Moving everything over

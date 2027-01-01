@@ -1,3 +1,17 @@
+- slug: eigenvectors-and-eigenvalues
+  name: Eigenvectors and eigenvalues
+  definition: 'An eigenvector is only scaled by a matrix: $Av = \lambda v$ with $v \ne 0$. The factor $\lambda$
+    is its eigenvalue.'
+  prereqs:
+  - matrix-determinant
+  - rank-and-null-space
+- slug: repeated-matrix-steps
+  name: Repeating a matrix step
+  definition: Split the start into eigenvector parts. Repeating a step n times multiplies each part by its eigenvalue
+    n times.
+  prereqs:
+  - eigenvectors-and-eigenvalues
+  - basis-and-dimension
 - slug: finding-eigenvalues
   name: Finding eigenvalues
   definition: Take k off the main diagonal. If what is left squashes everything flat, k is an eigenvalue, and the

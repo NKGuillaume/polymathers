@@ -1,3 +1,32 @@
+- slug: vector-arithmetic
+  name: Adding and scaling vectors
+  definition: A vector is a list of numbers, often drawn as an arrow. Vectors are added place by place, and scaled
+    by multiplying every number.
+  prereqs: []
+- slug: vector-span
+  name: Linear combinations and span
+  definition: A linear combination scales some vectors and adds them. The span is everything that can be reached
+    in this way.
+  prereqs:
+  - vector-arithmetic
+  - simultaneous-equations
+- slug: dot-product
+  name: The dot product
+  definition: 'Multiply matching numbers and add: $v \cdot w = v_1 w_1 + v_2 w_2 + \dots$. It gives lengths and
+    angles.'
+  prereqs:
+  - vector-arithmetic
+- slug: linear-independence
+  name: Linear independence
+  definition: Vectors are independent if none of them can be built from the others.
+  prereqs:
+  - vector-span
+- slug: basis-and-dimension
+  name: Basis and dimension
+  definition: A basis is an independent set that reaches the whole space. The dimension is the number of vectors
+    in it.
+  prereqs:
+  - linear-independence
 - slug: shared-order
   name: One shared order
   definition: A list only means something once everyone agrees what each place stands for. Matching places must
