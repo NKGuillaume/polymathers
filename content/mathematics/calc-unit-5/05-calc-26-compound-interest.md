@@ -41,8 +41,8 @@ exercises:
   - Discrete compounding is P (1 + r/n)^(nt)
   - Continuous limit is P e^(rt)
   - More compounding always lowers the final amount
-  wrong: 3
-  fix: Continuous limit is P e^(rt)
+  wrong: 2
+  fix: More compounding approaches the continuous limit
   decoys:
   - Compounding decreases the total
   replies:
@@ -56,7 +56,7 @@ exercises:
   reference_answer: P e^(rt).
   difficulty: 2
   format: blanks
-  text: {{P e^(rt)}}.
+  text: "{{P e^(rt)}}."
   decoys:
   - P (1 + r)
   replies:
@@ -205,8 +205,6 @@ exercises:
 
 How does compounding change the growth?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: compound-interest -->
@@ -215,13 +213,9 @@ How does compounding change the growth?
 Discrete compounding is P (1 + r/n)^(nt). As n grows, this approaches the continuous limit P e^(rt).
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

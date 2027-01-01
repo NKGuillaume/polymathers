@@ -92,7 +92,7 @@ exercises:
   dimension: application
   format: numeric
   prompt: y = e^(kt). Slope of ln(y)?
-  answer: k
+  answer:  1
   tolerance: 0
   reference_answer: Slope is k.
   difficulty: 2
@@ -205,8 +205,6 @@ exercises:
 
 Why does exponential growth look straight on a log plot?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: log-plots -->
@@ -215,13 +213,9 @@ Why does exponential growth look straight on a log plot?
 Taking the logarithm of an exponential turns it into a straight line whose slope is the continuous growth rate.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

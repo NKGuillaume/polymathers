@@ -205,8 +205,6 @@ exercises:
 
 How are the derivative and the integral related?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: fundamental-theorem -->
@@ -215,13 +213,9 @@ How are the derivative and the integral related?
 The fundamental theorem says the integral of a rate equals the change in an antiderivative of that rate.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

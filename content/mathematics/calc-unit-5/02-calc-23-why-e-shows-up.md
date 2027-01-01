@@ -41,8 +41,8 @@ exercises:
   - Derivative of e^x is e^x
   - Derivative of 2^x is 2^x
   - Only base e has derivative equal to itself
-  wrong: 2
-  fix: Only base e has derivative equal to itself
+  wrong: 1
+  fix: Derivative of 2^x is 2^x ln(2)
   decoys:
   - Any base works
   replies:
@@ -58,9 +58,9 @@ exercises:
   format: blanks
   text: The base {{e}}.
   decoys:
-  - 10
+  - "10"
   replies:
-  - piece: 10
+  - piece: "10"
     note: Derivative of 10^x is not 10^x.
 - key: new-case
   concept: number-e
@@ -127,10 +127,10 @@ exercises:
   kind: check
   dimension: application
   prompt: Derivative of e^(kx) at x=0?
-  reference_answer: k.
+  reference_answer: "1."
   difficulty: 2
   format: numeric
-  answer: k
+  answer: 1
   tolerance: 0
   case_of: new-case
 - key: count
@@ -164,10 +164,10 @@ exercises:
   stage: transfer
   dimension: application
   prompt: Derivative of e^(kx) at x=0?
-  reference_answer: k.
+  reference_answer: "1."
   difficulty: 3
   format: numeric
-  answer: k
+  answer: 1
   tolerance: 0
 - key: first
   concept: number-e
@@ -205,8 +205,6 @@ exercises:
 
 Why does the number e appear in continuous growth?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: number-e -->
@@ -215,13 +213,9 @@ Why does the number e appear in continuous growth?
 The number e is the limit of continuous compounding (1 + 1/n)^n. It is the unique base whose derivative equals the function itself.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

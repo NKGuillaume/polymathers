@@ -205,8 +205,6 @@ exercises:
 
 How do you estimate an integral with rectangles?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: riemann-sums -->
@@ -215,13 +213,9 @@ How do you estimate an integral with rectangles?
 Split the interval into strips, pick a height on each, multiply by the width, and add. Different height choices (left, right, midpoint) give different estimates.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

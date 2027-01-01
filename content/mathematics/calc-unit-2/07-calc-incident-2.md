@@ -12,6 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: steps
+  reference_answer: See the solved steps for the correct diagnosis.
+  difficulty: 2
   prompt: The tuner stops at a flat spot that isn’t the best setting.
   code:
   - Derivative is zero at the found point

@@ -205,8 +205,6 @@ exercises:
 
 How do you approximate a function near a point?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: linear-approximation -->
@@ -215,13 +213,9 @@ How do you approximate a function near a point?
 The linear approximation is the tangent line: f(a) + f'(a)(x - a). It is exact only at the point itself; error grows as you move away.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

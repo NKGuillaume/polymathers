@@ -39,7 +39,7 @@ exercises:
   difficulty: 2
   format: fix
   lines:
-  - Power rule: bring power down and reduce by one
+  - "Power rule: bring power down and reduce by one"
   - Derivative of a sum is the product of the derivatives
   - Apply power rule to each term separately
   wrong: 2
@@ -53,48 +53,40 @@ exercises:
   concept: power-rule
   kind: check
   dimension: application
-  format: expression-fix
-  prompt: Someone differentiated 5x + 9x² and wrote 5x + 18x. Find the mistake and fix it.
-  expression: "5x + 18x"
-  tokens:
-  - index: 0
-    text: "5x"
-    correct: "5"
-  - index: 1
-    text: "+"
-    operator: true
-  - index: 2
-    text: "18x"
-    correct: "18x"
-  wrong_indices: [0]
-  reference_answer: The derivative of 5x is 5, not 5x. Correct result: 5 + 18x.
+  format: fix
+  prompt: "Someone differentiated 5x + 9x² and wrote 5x + 18x. Find the mistake and fix it."
+  reference_answer: "The derivative of 5x is 5, not 5x. Correct result: 5 + 18x."
   difficulty: 2
+  lines:
+  - "5x"
+  - "+"
+  - "18x"
+  wrong: 0
+  fix: "5"
+  decoys:
+  - "5x"
   replies:
   - piece: "5x"
-    note: Derivative of 5x is the constant 5.
+    note: "Derivative of 5x is the constant 5."
 - key: expression-repair-2
   concept: power-rule
   kind: check
   dimension: application
-  format: expression-fix
-  prompt: Someone differentiated 4x³ - 2x and wrote 12x³ - 2. Find the mistake and fix it.
-  expression: "12x³ - 2"
-  tokens:
-  - index: 0
-    text: "12x³"
-    correct: "12x²"
-  - index: 1
-    text: "-"
-    operator: true
-  - index: 2
-    text: "2"
-    correct: "2"
-  wrong_indices: [0]
-  reference_answer: Power rule on 4x³ gives 12x², not 12x³. Correct result: 12x² - 2.
+  format: fix
+  prompt: "Someone differentiated 4x³ - 2x and wrote 12x³ - 2. Find the mistake and fix it."
+  reference_answer: "Power rule on 4x³ gives 12x², not 12x³. Correct result: 12x² - 2."
   difficulty: 2
+  lines:
+  - "12x³"
+  - "-"
+  - "2"
+  wrong: 0
+  fix: "12x²"
+  decoys:
+  - "12x³"
   replies:
   - piece: "12x³"
-    note: Bring the power down and reduce it by one: 3 * 4x² = 12x².
+    note: "Bring the power down and reduce it by one: 3 * 4x² = 12x²."
 - key: decision
   concept: power-rule
   kind: check
@@ -252,8 +244,6 @@ exercises:
 
 What is the derivative of a power and of a sum?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: power-rule -->
@@ -262,13 +252,9 @@ What is the derivative of a power and of a sum?
 Power rule: bring the power down and reduce it by one. Sum rule: the derivative of a sum is the sum of the derivatives.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

@@ -1,6 +1,6 @@
 ---
 slug: calc-03-the-derivative
-title: The derivative: change at one moment
+title: "The derivative: change at one moment"
 objectives:
 - What does the average rate become as the interval shrinks to zero?
 - What units does the derivative have?
@@ -205,8 +205,6 @@ exercises:
 
 What does the average rate become as the interval shrinks to zero?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: derivative -->
@@ -215,13 +213,9 @@ What does the average rate become as the interval shrinks to zero?
 The derivative is the instantaneous rate of change: the limit of average rates as the interval length goes to zero. It is also the slope of the tangent line.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

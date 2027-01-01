@@ -41,8 +41,8 @@ exercises:
   - Too small a step moves slowly
   - Any step size is fine
   - Reject a step that raises the loss
-  wrong: 2
-  fix: Reject a step that raises the loss
+  wrong: 1
+  fix: Step size must be chosen carefully
   decoys:
   - Always take the largest step
   replies:
@@ -205,8 +205,6 @@ exercises:
 
 What happens if the step is too large or too small?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: step-size -->
@@ -215,13 +213,9 @@ What happens if the step is too large or too small?
 A step that is too large overshoots and can increase the loss. A step that is too small moves slowly. Accept a step only if the loss falls.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

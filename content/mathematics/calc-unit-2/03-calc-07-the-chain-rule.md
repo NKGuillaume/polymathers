@@ -205,8 +205,6 @@ exercises:
 
 How do you differentiate a composition of functions?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: chain-rule -->
@@ -215,13 +213,9 @@ How do you differentiate a composition of functions?
 The chain rule is the outer derivative (with the inner kept) times the inner derivative.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

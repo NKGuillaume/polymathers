@@ -41,7 +41,7 @@ exercises:
   - Derivative of e^x is e^x
   - Derivative of ln(x) is ln(x)
   - Derivative of ln(x) is 1/x
-  wrong: 2
+  wrong: 1
   fix: Derivative of ln(x) is 1/x
   decoys:
   - Derivative of ln is ln
@@ -56,7 +56,7 @@ exercises:
   reference_answer: 1/x.
   difficulty: 2
   format: blanks
-  text: {{1/x}}.
+  text: "{{1/x}}."
   decoys:
   - ln(x)
   replies:
@@ -67,7 +67,7 @@ exercises:
   kind: check
   dimension: application
   prompt: Derivative of e^(3x) at x=0?
-  reference_answer: 3.
+  reference_answer: "3."
   difficulty: 2
   format: numeric
   answer: 3
@@ -130,7 +130,7 @@ exercises:
   reference_answer: k.
   difficulty: 2
   format: numeric
-  answer: k
+  answer:  1
   tolerance: 0
   case_of: new-case
 - key: count
@@ -167,7 +167,7 @@ exercises:
   reference_answer: k.
   difficulty: 3
   format: numeric
-  answer: k
+  answer:  1
   tolerance: 0
 - key: first
   concept: exp-log-derivatives
@@ -205,8 +205,6 @@ exercises:
 
 What is the derivative of an exponential or a logarithm?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: exp-log-derivatives -->
@@ -215,13 +213,9 @@ What is the derivative of an exponential or a logarithm?
 The derivative of e^(kx) is k e^(kx). The derivative of ln(x) is 1/x. The chain rule supplies the extra factor.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

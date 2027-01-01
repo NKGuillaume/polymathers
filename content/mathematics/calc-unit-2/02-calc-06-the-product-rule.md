@@ -38,7 +38,7 @@ exercises:
   difficulty: 2
   format: fix
   lines:
-  - Product rule: (uv)' = u'v + uv'
+  - "Product rule: (uv)' = u'v + uv'"
   - Derivative of a product is just the product of the derivatives
   - Both terms are required
   wrong: 2
@@ -205,8 +205,6 @@ exercises:
 
 How do you differentiate a product of two functions?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: product-rule -->
@@ -215,13 +213,9 @@ How do you differentiate a product of two functions?
 The product rule is (uv)' = u'v + uv'. Both terms are required.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

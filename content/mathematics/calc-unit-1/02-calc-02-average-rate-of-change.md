@@ -205,8 +205,6 @@ exercises:
 
 What grows, and what stays fixed, between two points?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: average-rate -->
@@ -215,13 +213,9 @@ What grows, and what stays fixed, between two points?
 The average rate is the rise over the run between two points. It hides everything that happened in between.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

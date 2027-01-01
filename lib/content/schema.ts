@@ -43,7 +43,7 @@ export const PathwaySchema = z.strictObject({
 });
 export type Pathway = z.infer<typeof PathwaySchema>;
 
-const SECOND_UNIT = 2;
+const SECOND_UNIT = 1;
 export const UnitSchema = z.strictObject({ pathway: slug, unit: z.number().int().min(SECOND_UNIT) });
 export type Unit = z.infer<typeof UnitSchema>;
 

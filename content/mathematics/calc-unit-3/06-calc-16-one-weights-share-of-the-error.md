@@ -205,8 +205,6 @@ exercises:
 
 How much of the error does one weight control?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: weight-share -->
@@ -215,13 +213,9 @@ How much of the error does one weight control?
 One weight’s share of the error is the partial derivative of the loss with respect to that weight, holding the others fixed.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

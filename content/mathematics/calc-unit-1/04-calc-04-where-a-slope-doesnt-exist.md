@@ -50,7 +50,7 @@ exercises:
   - Continuity requires a derivative
   replies:
   - piece: Continuity requires a derivative
-    note: |x| is continuous everywhere but not differentiable at 0.
+    note: "|x| is continuous everywhere but not differentiable at 0."
 - key: decision
   concept: non-differentiable
   kind: check
@@ -118,7 +118,7 @@ exercises:
   - text: The left and right slopes disagree
     correct: true
   - text: The function is not continuous
-    note: |x| is continuous everywhere.
+    note: "|x| is continuous everywhere."
   case_of: repair
 - key: another-decision
   concept: non-differentiable
@@ -172,7 +172,7 @@ exercises:
   - text: The left and right slopes disagree
     correct: true
   - text: The function is not continuous
-    note: |x| is continuous everywhere.
+    note: "|x| is continuous everywhere."
 - key: elsewhere
   concept: non-differentiable
   kind: end_check
@@ -223,8 +223,6 @@ exercises:
 
 Which single example shows there is no derivative at this point?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: non-differentiable -->
@@ -233,13 +231,9 @@ Which single example shows there is no derivative at this point?
 A function fails to be differentiable where the left and right slopes disagree, where the graph has a vertical tangent, or where it is not continuous.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

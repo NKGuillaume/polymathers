@@ -205,8 +205,6 @@ exercises:
 
 You found a low point. What would show there is a lower one?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: local-global-minimums -->
@@ -215,13 +213,9 @@ You found a low point. What would show there is a lower one?
 A local minimum is the lowest in a neighborhood. A global minimum is the lowest anywhere. Different starts can land in different basins.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

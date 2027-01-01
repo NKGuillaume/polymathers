@@ -126,7 +126,7 @@ exercises:
   concept: integrals
   kind: check
   dimension: application
-  prompt: Two rectangles: height 2 width 1, height 4 width 1. Total integral?
+  prompt: "Two rectangles: height 2 width 1, height 4 width 1. Total integral?"
   reference_answer: 2 + 4 = 6.
   difficulty: 2
   format: numeric
@@ -163,7 +163,7 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Two rectangles: height 2 width 1, height 4 width 1. Total integral?
+  prompt: "Two rectangles: height 2 width 1, height 4 width 1. Total integral?"
   reference_answer: 2 + 4 = 6.
   difficulty: 3
   format: numeric
@@ -205,8 +205,6 @@ exercises:
 
 What does an integral accumulate?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: integrals -->
@@ -215,13 +213,9 @@ What does an integral accumulate?
 An integral accumulates the product of height and width over an interval. The area under a rate curve is the total change in the quantity.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

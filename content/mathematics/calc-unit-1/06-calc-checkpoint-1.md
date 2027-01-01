@@ -29,7 +29,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Speed goes from 30 to 42 km/h in 4 seconds. Average acceleration?
+  prompt: A car accelerates from 30 km/h to 42 km/h over 4 seconds. What is the mean rate of speed change?
   answer: 3
   tolerance: 0
   reference_answer: 12 km/h over 4 s is 3.
@@ -79,7 +79,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Position goes from 0 to 100 meters in 20 seconds. Average speed?
+  prompt: An object travels 100 meters in 20 seconds. Compute the mean velocity.
   answer: 5
   tolerance: 0
   reference_answer: 100 over 20 is 5.
@@ -90,9 +90,9 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Average rates over smaller intervals head toward 8. What is the derivative?
+  prompt: Successive average rates approach 8 as the interval shrinks. Identify the instantaneous rate.
   options:
-  - text: 8
+  - text: "8"
     correct: true
   - text: The average of the averages
     note: The limit is the derivative.
@@ -104,7 +104,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: A graph has a sharp corner. Does the derivative exist there?
+  prompt: At a point where the graph forms a sharp corner, is a single tangent slope defined?
   options:
   - text: No
     correct: true
@@ -129,7 +129,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: An AI says average speed was 60 but never states the time. What is missing?
+  prompt: A report claims average speed of 60 without specifying the duration. Which quantity is omitted?
   options:
   - text: The total distance or the time interval
     correct: true

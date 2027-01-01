@@ -211,8 +211,6 @@ exercises:
 
 How wrong could this total be?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: integral-error -->
@@ -221,13 +219,9 @@ How wrong could this total be?
 The error of a strip estimate is bounded by the strip width times the maximum variation of the function. Thinner strips shrink the error.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

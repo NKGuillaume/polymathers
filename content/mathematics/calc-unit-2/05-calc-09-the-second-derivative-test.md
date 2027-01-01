@@ -214,8 +214,6 @@ exercises:
 
 How does the second derivative tell you min or max?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: second-derivative-test -->
@@ -224,13 +222,9 @@ How does the second derivative tell you min or max?
 At a critical point, a positive second derivative means a local minimum; a negative one means a local maximum. Zero is inconclusive.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

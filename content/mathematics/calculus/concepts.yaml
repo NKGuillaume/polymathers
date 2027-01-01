@@ -1,0 +1,132 @@
+- slug: limits
+  name: Limits
+  definition: The value a function approaches as the input approaches a point. The function need not be defined at the point itself.
+  prereqs: []
+- slug: average-rate
+  name: Average rate of change
+  definition: The slope of the secant line between two points. Change in output divided by change in input.
+  prereqs:
+  - limits
+- slug: derivative
+  name: Derivative
+  definition: The instantaneous rate of change. The limit of average rates as the interval shrinks to zero. Also the slope of the tangent line.
+  prereqs:
+  - average-rate
+  - limits
+- slug: non-differentiable
+  name: Non-differentiable points
+  definition: Places where the derivative does not exist, such as corners, cusps, or discontinuities. Left and right slopes disagree.
+  prereqs:
+  - derivative
+- slug: power-rule
+  name: Power rule
+  definition: The derivative of x^n is n x^{n-1}. Bring the power down and reduce it by one.
+  prereqs:
+  - derivative
+- slug: calc-sum-rule
+  name: Sum rule
+  definition: The derivative of a sum is the sum of the derivatives. Differentiate each term separately.
+  prereqs:
+  - derivative
+- slug: calc-product-rule
+  name: Product rule
+  definition: The derivative of a product of two functions is the first times the derivative of the second plus the second times the derivative of the first.
+  prereqs:
+  - derivative
+- slug: chain-rule
+  name: Chain rule
+  definition: The derivative of a composition is the derivative of the outer function times the derivative of the inner function.
+  prereqs:
+  - derivative
+- slug: critical-points
+  name: Critical points
+  definition: Points where the derivative is zero or undefined. Candidates for local maxima and minima.
+  prereqs:
+  - derivative
+- slug: minimums
+  name: Minimums
+  definition: The lowest value a function reaches on an interval or in a neighborhood. Found among critical points and endpoints.
+  prereqs:
+  - critical-points
+- slug: second-derivative-test
+  name: Second derivative test
+  definition: If the second derivative is positive at a critical point, the function is concave up and the point is a local minimum. Negative means local maximum.
+  prereqs:
+  - critical-points
+- slug: local-global-minimums
+  name: Local and global minimums
+  definition: A local minimum is lower than nearby points. A global minimum is the lowest on the entire domain or interval.
+  prereqs:
+  - minimums
+- slug: linear-approximation
+  name: Linear approximation
+  definition: Near a point, a differentiable function looks like its tangent line. The approximation is f(a) + f'(a)(x - a).
+  prereqs:
+  - derivative
+- slug: riemann-sums
+  name: Riemann sums
+  definition: Approximating the area under a curve by slicing the interval into thin pieces and summing the areas of the rectangles.
+  prereqs:
+  - derivative
+- slug: integrals
+  name: Integrals
+  definition: The limit of Riemann sums. The antiderivative, or the signed area under a curve.
+  prereqs:
+  - riemann-sums
+- slug: fundamental-theorem
+  name: Fundamental theorem of calculus
+  definition: Differentiating an integral recovers the original function. Integrating a derivative recovers the net change.
+  prereqs:
+  - integrals
+  - derivative
+- slug: integral-error
+  name: Integral error
+  definition: The difference between a Riemann sum and the true integral. Controlled by the step size and the curvature of the function.
+  prereqs:
+  - integrals
+- slug: step-size
+  name: Step size
+  definition: The width of each slice in a numerical approximation. Smaller steps usually mean smaller error, at the cost of more work.
+  prereqs:
+  - integral-error
+- slug: number-e
+  name: The number e
+  definition: The base of the natural exponential. The unique number whose exponential function is its own derivative. Limit of (1 + 1/n)^n.
+  prereqs:
+  - derivative
+- slug: continuous-growth
+  name: Continuous growth
+  definition: Growth where the rate of change is proportional to the current amount. Modeled by exponential functions with base e.
+  prereqs:
+  - number-e
+- slug: exp-log-derivatives
+  name: Exponential and logarithmic derivatives
+  definition: The derivative of e^x is e^x. The derivative of ln(x) is 1/x. These follow from the definition of e.
+  prereqs:
+  - number-e
+  - derivative
+- slug: log-plots
+  name: Log plots
+  definition: Plotting the logarithm of a quantity turns exponential growth into a straight line. The slope of that line is the growth rate.
+  prereqs:
+  - exp-log-derivatives
+- slug: compound-interest
+  name: Compound interest
+  definition: Interest calculated on both the principal and the accumulated interest. Continuous compounding is the limit as the compounding frequency goes to infinity.
+  prereqs:
+  - continuous-growth
+- slug: partial-derivatives
+  name: Partial derivatives
+  definition: The derivative with respect to one variable while holding all others fixed. Used in functions of several variables.
+  prereqs:
+  - derivative
+- slug: gradients
+  name: Gradients
+  definition: The vector of all partial derivatives. Points in the direction of steepest ascent.
+  prereqs:
+  - partial-derivatives
+- slug: weight-share
+  name: Weight sharing
+  definition: Using the same weights in multiple places, so a single parameter appears in more than one partial derivative.
+  prereqs:
+  - backpropagation

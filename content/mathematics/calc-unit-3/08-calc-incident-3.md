@@ -12,6 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: steps
+  reference_answer: See the solved steps for the correct diagnosis.
+  difficulty: 2
   prompt: The same training code reaches a different answer every time it runs.
   code:
   - Same code and data

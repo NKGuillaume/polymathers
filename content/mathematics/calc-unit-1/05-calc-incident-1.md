@@ -11,6 +11,8 @@ exercises:
   kind: check
   dimension: application
   format: steps
+  reference_answer: See the solved steps for the correct diagnosis.
+  difficulty: 2
   prompt: The tuner asks for the slope at a sharp corner, and the setting jumps back and forth.
   code:
   - Function has a corner at the target

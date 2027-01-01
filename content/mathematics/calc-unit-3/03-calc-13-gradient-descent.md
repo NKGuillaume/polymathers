@@ -211,8 +211,6 @@ exercises:
 
 How do you move downhill using the gradient?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: gradient-descent -->
@@ -221,13 +219,9 @@ How do you move downhill using the gradient?
 Gradient descent updates the point by subtracting the step size times the gradient. This moves downhill.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

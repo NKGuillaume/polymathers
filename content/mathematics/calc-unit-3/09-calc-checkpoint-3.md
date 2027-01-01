@@ -18,7 +18,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: f(x,y) = x y. Partial with respect to x at (2,3)?
+  prompt: Compute ∂/∂x of the function xy, then evaluate at the point (2, 3).
   answer: 3
   tolerance: 0
   reference_answer: y at (2,3) is 3.
@@ -29,7 +29,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Which direction increases f fastest?
+  prompt: In which direction does the function increase most rapidly?
   options:
   - text: The direction of the gradient
     correct: true
@@ -43,7 +43,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Start at 4, gradient is 2, step size 0.5. New value?
+  prompt: Beginning at 4 with gradient 2 and step size 0.5, what is the updated value?
   answer: 3
   tolerance: 0
   reference_answer: 4 - 0.5*2 = 3.
@@ -54,7 +54,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Loss was 7, after step it is 8. Accept the step? (0 = no)
+  prompt: The loss increased from 7 to 8 after taking a step. Should this step be accepted? Answer 0 for no.
   answer: 0
   tolerance: 0
   reference_answer: Loss increased, so reject.
@@ -90,7 +90,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Error 5, local derivative 0.2. Gradient for the weight?
+  prompt: The network reports an error of 5 and the local slope is 0.2. How large is the signal that updates this parameter?
   answer: 1
   tolerance: 0
   reference_answer: 5 * 0.2 = 1.
@@ -101,7 +101,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: f(x,y) = x + 2y. Length of the gradient?
+  prompt: For the linear function x + 2y, compute the magnitude of its gradient vector.
   answer: 2.236
   tolerance: 0.01
   reference_answer: Gradient (1,2); length sqrt(5) ≈ 2.236.
@@ -112,7 +112,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Which update moves downhill?
+  prompt: Select the parameter change that reduces the loss.
   options:
   - text: Subtract step times gradient
     correct: true

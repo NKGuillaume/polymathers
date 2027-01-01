@@ -42,8 +42,8 @@ exercises:
   - Set the derivative to zero
   - Every critical point is a minimum
   - Check the sign change or second derivative
-  wrong: 2
-  fix: Check the sign change or second derivative
+  wrong: 1
+  fix: Not every critical point is a minimum
   decoys:
   - Ignore the endpoints
   replies:
@@ -215,8 +215,6 @@ exercises:
 
 Is this flat spot really the bottom?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: critical-points -->
@@ -225,13 +223,9 @@ Is this flat spot really the bottom?
 Critical points are where the derivative is zero or undefined. A local minimum occurs where the derivative changes from negative to positive.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

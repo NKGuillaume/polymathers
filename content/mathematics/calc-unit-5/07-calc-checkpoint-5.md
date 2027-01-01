@@ -16,7 +16,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Temperature difference is 40, k = -0.1. Instantaneous rate of cooling?
+  prompt: "For the exponential review, Temperature difference is 40, k = -0.1. Instantaneous rate of cooling?"
   answer: -4
   tolerance: 0
   reference_answer: -0.1 * 40 = -4.
@@ -27,8 +27,8 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Derivative of e^(kx) at x=0?
-  answer: k
+  prompt: "Evaluate the derivative of the exponential e to the power kx when the input is zero."
+  answer:  1
   tolerance: 0
   reference_answer: k.
   difficulty: 2
@@ -38,7 +38,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Derivative of ln(T) at T=5?
+  prompt: "For the exponential review, Derivative of ln(T) at T=5?"
   answer: 0.2
   tolerance: 0
   reference_answer: 1/T at 5 is 0.2.
@@ -49,7 +49,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Temperature excess is e^(-0.1 t). Slope of ln(excess) versus t?
+  prompt: "The excess temperature follows e to the -0.1 t. What is the slope when you plot the natural log of the excess against time?"
   answer: -0.1
   tolerance: 0
   reference_answer: Slope is -0.1.
@@ -60,7 +60,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Which formula is the continuous limit of compounding?
+  prompt: "As the number of compounding periods grows without bound, which expression does the accumulated amount approach?"
   options:
   - text: P e^(rt)
     correct: true
@@ -74,7 +74,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Does pure exponential cooling have a ceiling?
+  prompt: "For the exponential review, Does pure exponential cooling have a ceiling?"
   options:
   - text: Yes, the room temperature
     correct: true
@@ -102,11 +102,11 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Which base has derivative equal to itself?
+  prompt: "Identify the unique number base whose exponential function is unchanged by differentiation."
   options:
   - text: e
     correct: true
-  - text: 10
+  - text: "10"
     note: Only e has that property.
   reference_answer: Only e.
   difficulty: 2
@@ -116,7 +116,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Derivative of e^(-0.1 t) at t=0?
+  prompt: "For the exponential review, Derivative of e^(-0.1 t) at t=0?"
   answer: -0.1
   tolerance: 0
   reference_answer: -0.1.
@@ -127,7 +127,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Excess doubles the cooling rate if k stays the same. Rate was -2. New rate?
+  prompt: When the excess temperature doubles while the decay constant remains fixed, the cooling rate was -2. What is the new cooling rate?
   answer: -4
   tolerance: 0
   reference_answer: Rate doubles when excess doubles.

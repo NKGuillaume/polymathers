@@ -12,6 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: steps
+  reference_answer: See the solved steps for the correct diagnosis.
+  difficulty: 2
   prompt: The model says the metric will double next week. The metric is already near its ceiling.
   code:
   - Pure exponential fit

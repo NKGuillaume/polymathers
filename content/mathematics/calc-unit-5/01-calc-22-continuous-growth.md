@@ -211,8 +211,6 @@ exercises:
 
 What does continuous growth mean?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: continuous-growth -->
@@ -221,13 +219,9 @@ What does continuous growth mean?
 Continuous growth means the rate of change is proportional to the current amount: dy/dt = k y. The solution is exponential.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

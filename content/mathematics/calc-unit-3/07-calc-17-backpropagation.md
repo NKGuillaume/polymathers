@@ -205,8 +205,6 @@ exercises:
 
 How does the error flow backward through a network?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: backpropagation -->
@@ -215,13 +213,9 @@ How does the error flow backward through a network?
 Backpropagation applies the chain rule backward: multiply the output error by each layer’s local derivative to get the partial for every weight.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

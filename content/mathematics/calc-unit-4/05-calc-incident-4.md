@@ -12,6 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: steps
+  reference_answer: See the solved steps for the correct diagnosis.
+  difficulty: 2
   prompt: The dashboard adds up the training’s power use, and its total is twice the real electric bill.
   code:
   - Dashboard sums power every minute

@@ -205,8 +205,6 @@ exercises:
 
 How does a function change when only one input moves?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: partial-derivatives -->
@@ -215,13 +213,9 @@ How does a function change when only one input moves?
 A partial derivative holds every other variable fixed and differentiates with respect to one chosen variable.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

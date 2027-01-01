@@ -214,8 +214,6 @@ exercises:
 
 Which direction increases the function fastest?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: gradients -->
@@ -224,13 +222,9 @@ Which direction increases the function fastest?
 The gradient is the vector of all partial derivatives. It points in the direction of steepest increase.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

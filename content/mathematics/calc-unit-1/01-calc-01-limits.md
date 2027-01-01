@@ -205,8 +205,6 @@ exercises:
 
 What do you see as you zoom in?
 
-<!-- figure: 1 -->
-
 ## The rule {#principle}
 <!-- locator: The rule -->
 <!-- concept: limits -->
@@ -215,13 +213,9 @@ What do you see as you zoom in?
 A limit asks what value a process is heading toward, even if it never quite arrives. Zooming in shows whether behavior settles or a corner stays sharp.
 
 ### A closer look
-<!-- figure: 3 -->
-
 <!-- task: trace -->
 
 ### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}

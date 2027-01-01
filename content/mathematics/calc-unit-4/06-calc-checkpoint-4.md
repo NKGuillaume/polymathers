@@ -26,7 +26,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Rate is 2t. Antiderivative is t^2. Total from t=0 to t=3?
+  prompt: "In the integration checkpoint, Rate is 2t. Antiderivative is t^2. Total from t=0 to t=3?"
   answer: 9
   tolerance: 0
   reference_answer: 9 - 0 = 9.
@@ -37,7 +37,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Two strips of width 5, heights 1 and 3. Estimate of total?
+  prompt: Two rectangular regions each five units wide have heights one and three. Compute their combined area.
   answer: 20
   tolerance: 0
   reference_answer: 1*5 + 3*5 = 20.
@@ -48,7 +48,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Max slope 3, strip width 2. Rough error bound for one strip?
+  prompt: The largest slope is 3 and each slice is two units wide. Bound the possible discrepancy for a single slice.
   answer: 6
   tolerance: 0
   reference_answer: 3 * 2 = 6.
@@ -59,7 +59,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Which total does the area under the leak-rate curve give?
+  prompt: "The region under a leak-rate graph represents which accumulated quantity?"
   options:
   - text: Total water leaked
     correct: true
@@ -73,7 +73,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Which function do you evaluate at the ends to get the total?
+  prompt: To recover the net change, which antiderivative expression is computed at the interval boundaries?
   options:
   - text: An antiderivative of the rate
     correct: true
@@ -87,7 +87,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Which height choice often reduces the error?
+  prompt: "Selecting the height at the midpoint of each slice often improves accuracy. Why?"
   options:
   - text: Midpoint of each strip
     correct: true
@@ -101,7 +101,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: How wrong could the strip total be?
+  prompt: "What is a reasonable upper bound on the discrepancy between the strip sum and the true area?"
   options:
   - text: At most the error bound
     correct: true
@@ -115,7 +115,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Three strips of width 2, heights 4, 4, 4. Estimate?
+  prompt: "Three rectangular slices each two units wide all have height four. Compute their combined area."
   answer: 24
   tolerance: 0
   reference_answer: 4 * 2 * 3 = 24.
@@ -126,7 +126,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Peak is twice the average. How many times too large is a peak-height estimate?
+  prompt: If every peak height is double the average height, by what factor does a peak-based estimate exceed the true area?
   answer: 2
   tolerance: 0
   reference_answer: Using peak doubles the total.

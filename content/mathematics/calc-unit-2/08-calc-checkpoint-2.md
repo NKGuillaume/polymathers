@@ -17,7 +17,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Derivative of 2x^3 at x=1?
+  prompt: "For the review question, Evaluate the derivative of 2x³ at the point x = 1."
   answer: 6
   tolerance: 0
   reference_answer: 6x^2 at 1 is 6.
@@ -28,7 +28,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Derivative of x * cos(x)?
+  prompt: "A product of the identity function and the cosine function needs its rate of change. Which expression is correct?"
   options:
   - text: cos(x) - x sin(x)
     correct: true
@@ -42,7 +42,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Derivative of (3x)^2 at x=1?
+  prompt: A quantity is the square of three times the input. Find its rate of change and report the number when the input equals one.
   answer: 18
   tolerance: 0
   reference_answer: 2*(3x)*3 at 1 is 18.
@@ -53,7 +53,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: f(x) = x^2 - 6x. Critical point at x = ?
+  prompt: Solve for the x-value where the derivative of f(x) = x² - 6x equals zero.
   answer: 3
   tolerance: 0
   reference_answer: 2x - 6 = 0 at x = 3.
@@ -64,7 +64,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Second derivative at a critical point is positive. What is it?
+  prompt: When the second derivative test yields a positive value at a stationary point, what kind of extremum is present?
   options:
   - text: A local minimum
     correct: true
@@ -78,7 +78,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Approximate (1.05)^2 using the tangent at 1. Estimate?
+  prompt: "For the review question, Use the tangent line at 1 to approximate (1.05)²."
   answer: 1.1
   tolerance: 0
   reference_answer: 1 + 2*0.05 = 1.1.
@@ -89,7 +89,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Derivative of 5x^2 + 3 at x=2?
+  prompt: Compute the derivative of 5x² + 3 and evaluate it at x = 2.
   answer: 20
   tolerance: 0
   reference_answer: 10x at 2 is 20.
@@ -100,7 +100,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Critical point where nearby values are higher. Is it a minimum?
+  prompt: At a critical point all nearby function values are higher. Is this a local minimum?
   options:
   - text: Yes
     correct: true
@@ -114,7 +114,7 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: Derivative of sin(2x) at x=0?
+  prompt: Differentiate the composition sin(2x) using the chain rule and compute the value at the origin.
   answer: 2
   tolerance: 0
   reference_answer: 2 cos(2x) at 0 is 2.
@@ -125,7 +125,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: Second derivative is zero at the critical point. Is the test conclusive?
+  prompt: The second derivative vanishes at a critical point. Does the second derivative test decide the classification?
   options:
   - text: No
     correct: true
