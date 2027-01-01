@@ -12,6 +12,7 @@ import { fading, masteryLevel, type ConceptState, type MasteryLevel } from "@/li
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn, dueLabel } from "@/lib/time";
+import { lessonCount } from "@/lib/lesson-count";
 
 export const metadata: Metadata = { title: "Today · Polymathers" };
 
@@ -141,7 +142,7 @@ export default async function TodayPage() {
                         <span className="block text-title">{p.title}</span>
                         <span className="mt-1 block text-small text-text-2">{p.next ? `Next: ${p.next.title}` : "Finished. Reviews keep it fresh."}</span>
                         <span className="block text-small text-text-2 tabular-nums">
-                          {p.done} of {p.lessons.length} lessons
+                          {p.done} of {lessonCount(p.lessons.length)}
                         </span>
                       </span>
                     </RowLink>
