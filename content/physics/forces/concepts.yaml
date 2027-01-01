@@ -1,0 +1,32 @@
+- slug: force-diagrams
+  name: Drawing every force
+  definition: 'Pick one thing and draw every force that acts on it: the pull of the Earth, then one for each thing that
+    touches it. An arrow that nobody gives doesn’t belong there.'
+  prereqs:
+  - net-force
+  - action-reaction
+- slug: support-force
+  name: The support force
+  definition: A surface pushes back straight out of itself, as hard as it has to so that nothing sinks in. It equals the
+    weight only on level ground, with no other push up or down and no change of velocity that way.
+  prereqs:
+  - force-diagrams
+  - newtons-second-law
+  related:
+  - weight-and-mass
+- slug: drag
+  name: Drag
+  definition: Air or water pushes against whatever moves through it. For cars and balls this grows with speed × speed,
+    for tiny slow things such as dust with the speed itself.
+  prereqs:
+  - net-force
+  - velocity-and-speed
+  related:
+  - friction
+- slug: top-speed
+  name: Top speed
+  definition: With a steady push, a thing speeds up until the drag has grown as big as the push. Then nothing is left
+    over, and the velocity stays.
+  prereqs:
+  - drag
+  - newtons-second-law
