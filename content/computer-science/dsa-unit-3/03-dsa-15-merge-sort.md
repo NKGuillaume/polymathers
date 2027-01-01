@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Compare [2, 9] and [4, 6].
   items:
   - Compare [2, 9] and [4, 6]
   - Take 2 then 4 then 6
@@ -34,7 +33,8 @@ exercises:
   concept: merge-sort
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: The other front is still waiting.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Skip the larger front whenever the two fronts differ
   replies:
   - piece: Skip the larger front whenever the two fronts differ
-    note: The other front is still waiting.
+    note: The other front is still waiting. Discarding the larger front loses 4 on the first comparison.
+      Every input item must appear in the output.
 - key: decision
   concept: merge-sort
   kind: check
@@ -99,19 +100,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: merge-sort
   kind: check
-  dimension: application
-  prompt: Which equal item should win to preserve original order across adjacent runs?
-  reference_answer: The left run was earlier in the original list.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The one from the right run
-    note: The left run was earlier in the original list.
-  - text: The one from the left run
-    correct: true
   case_of: repair
+  format: numeric
+  concept: merge-sort
+  prompt: Merge [1, 6] with [3, 4]. How many items remain to copy after one side empties?
+  answer: 1
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: After 1, 3 and 4 only 6 remains.
 - key: another-decision
   concept: merge-sort
   kind: check
@@ -206,8 +204,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: merge-sort -->
 <!-- short -->
 
@@ -218,19 +219,12 @@ Split to lists of length one, then repeatedly merge sorted runs. Read the smalle
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: merge-sort -->
 <!-- short -->
-
-**Two sorted pickup lists start with 4 and 7. Which value belongs first in their merged list?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -241,10 +235,8 @@ Advance only the input that supplied the value. The other front is still waiting
 
 <!-- task: new-case -->
 
-### Take it with you
-The left run was earlier in the original list.
-
-**Check your result.** Sorted scores [1, 6, 8] and [3, 7] merge. Which number appears fourth? 7. The result starts 1, 3, 6, 7.
+### Before you move on
+If both fronts tie, which run should win to preserve arrival order?
 
 ## Merge sort {#read}
 <!-- locator: Full text -->
@@ -262,6 +254,17 @@ Split to lists of length one, then repeatedly merge sorted runs. Read the smalle
 Advance only the input that supplied the value. The other front is still waiting.
 
 **Which equal item should win to preserve original order across adjacent runs?** The left run was earlier in the original list.
+
+### Compare the outcomes
+Merge [2, 9] with [4, 6]. Which front stays for another comparison?
+
+1. 2 vs 4 → Emit 2 → Keep 4
+2. 9 vs 4 → Emit 4 → Keep 9
+3. 9 vs 6 → Emit 6 → Append 9
+
+**Watch for this mistake.** Discarding the larger front loses 4 on the first comparison. Every input item must appear in the output.
+
+**Think back.** If both fronts tie, which run should win to preserve arrival order?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

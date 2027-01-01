@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Group trips by current stop.
   items:
   - Group trips by current stop
   - Compare two arrivals with different fuel
   - Split the key into stop and fuel
-  reference_answer: Group trips by current stop → Compare two arrivals with different fuel → Split the key
-    into stop and fuel
+  reference_answer: Group trips by current stop → Compare two arrivals with different fuel → Split the
+    key into stop and fuel
   difficulty: 2
 - key: measure
   concept: dsa-state-choice
@@ -35,7 +34,8 @@ exercises:
   concept: dsa-state-choice
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: The next ride can have a different price.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Group states by stop regardless of the available discounts
   replies:
   - piece: Group states by stop regardless of the available discounts
-    note: The next ride can have a different price.
+    note: The next ride can have a different price. A stop-only key merges arrivals with two and three
+      units. They have different legal next moves.
 - key: decision
   concept: dsa-state-choice
   kind: check
@@ -68,8 +69,8 @@ exercises:
   concept: dsa-state-choice
   kind: check
   dimension: application
-  prompt: A packing table tracks 6 possible item indices and remaining capacity from 0 through 5. How many
-    cells?
+  prompt: A packing table tracks 6 possible item indices and remaining capacity from 0 through 5. How
+    many cells?
   reference_answer: Six indices times six capacities.
   difficulty: 2
   format: numeric
@@ -101,19 +102,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-state-choice
   kind: check
-  dimension: application
-  prompt: When can the driver’s name be omitted?
-  reference_answer: Relevance is determined by future decisions.
-  difficulty: 2
-  format: choice
-  options:
-  - text: When it never changes cost or legal moves
-    correct: true
-  - text: When names are long
-    note: Relevance is determined by future decisions.
   case_of: repair
+  format: numeric
+  concept: dsa-state-choice
+  prompt: A route state has three possible stops and a pass that is either unused or spent. If all combinations
+    occur, how many distinct states exist?
+  answer: 6
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each stop needs two versions.
 - key: another-decision
   concept: dsa-state-choice
   kind: check
@@ -198,8 +197,8 @@ exercises:
   - Group trips by current stop
   - Compare two arrivals with different fuel
   - Split the key into stop and fuel
-  reference_answer: Group trips by current stop → Compare two arrivals with different fuel → Split the key
-    into stop and fuel
+  reference_answer: Group trips by current stop → Compare two arrivals with different fuel → Split the
+    key into stop and fuel
   difficulty: 2
   stage: apply
 ---
@@ -211,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-state-choice -->
 <!-- short -->
 
@@ -220,19 +222,12 @@ A subproblem state must include everything that changes legal future choices or 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-state-choice -->
 <!-- short -->
-
-**Two drivers arrive at the same stop with different fuel. Can their possible next stops differ?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +238,8 @@ Include whether the coupon remains. The next ride can have a different price.
 
 <!-- task: new-case -->
 
-### Take it with you
-Relevance is determined by future decisions.
-
-**Check your result.** A packing table tracks 6 possible item indices and remaining capacity from 0 through 5. How many cells? 36. Six indices times six capacities.
+### Before you move on
+When could you safely omit fuel from the key?
 
 ## Choosing the subproblem {#read}
 <!-- locator: Full text -->
@@ -264,6 +257,17 @@ A subproblem state must include everything that changes legal future choices or 
 Include whether the coupon remains. The next ride can have a different price.
 
 **When can the driver’s name be omitted?** Relevance is determined by future decisions.
+
+### Compare the outcomes
+At stop X the next leg needs three fuel units and no refill exists. Compare arrivals.
+
+1. Fuel 2 → Short by 1 → Blocked
+2. Fuel 3 → Exact fuel → 0 left
+3. Fuel 5 → Enough fuel → 2 left
+
+**Watch for this mistake.** A stop-only key merges arrivals with two and three units. They have different legal next moves.
+
+**Think back.** When could you safely omit fuel from the key?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

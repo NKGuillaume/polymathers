@@ -12,21 +12,21 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Compare 1 + 9 with target 13.
   items:
   - Compare 1 + 9 with target 13
   - Discard 1 because 10 is too small
   - Pair 4 and 9 for 13
-  reference_answer: Compare 1 + 9 with target 13 → Discard 1 because 10 is too small → Pair 4 and 9 for 13
+  reference_answer: Compare 1 + 9 with target 13 → Discard 1 because 10 is too small → Pair 4 and 9 for
+    13
   difficulty: 2
 - key: measure
   concept: dsa-inward-pointers
   kind: check
   dimension: application
   format: numeric
-  prompt: Find 10 in [1, 3, 7, 12] by pairing the ends and moving one pointer at a time. How many pair sums
-    are tested?
+  prompt: Find 10 in [1, 3, 7, 12] by pairing the ends and moving one pointer at a time. How many pair
+    sums are tested?
   answer: 3
   tolerance: 0
   reference_answer: The sums are 13, 8 and 10.
@@ -35,7 +35,8 @@ exercises:
   concept: dsa-inward-pointers
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Without order, another partner could be larger than the apparent maximum.
   difficulty: 2
   format: fix
@@ -49,53 +50,61 @@ exercises:
   - Discard both ends after each miss
   replies:
   - piece: Discard both ends after each miss
-    note: Without order, another partner could be larger than the apparent maximum.
+    note: Without order, another partner could be larger than the apparent maximum. For target 13, dropping
+      both ends loses the 9 needed by 4. Only 1 is ruled out.
 - key: algorithm-repair
   concept: dsa-inward-pointers
   kind: check
   dimension: application
   format: fix
-  prompt: "This two-pointer code should find a pair that sums to 10. It returns nothing. Find the mistake and fix it."
-  reference_answer: "When the sum is too big, move the right pointer left, not right."
+  prompt: On sorted [1, 4, 9] with target 5, pair raises `IndexError`. It should return True for 1 + 4.
+    Repair the pointer move.
+  reference_answer: The first sum is 10. Decreasing j removes 9 and leaves the winning pair.
   difficulty: 2
   lines:
-  - "left = 0"
-  - "right = len(nums) - 1"
-  - "while left < right:"
-  - "s = nums[left] + nums[right]"
-  - "if s == target: return [left, right]"
-  - "elif s < target: left += 1"
-  - "else: right += 1"
+  - 'def pair(a, t):'
+  - '    i, j = 0, len(a) - 1'
+  - '    while i < j:'
+  - '        s = a[i] + a[j]'
+  - '        if s == t: return True'
+  - '        if s < t: i += 1'
+  - '        else: j += 1'
+  - '    return False'
   wrong: 6
-  fix: "else: right -= 1"
+  fix: '        else: j -= 1'
   decoys:
-  - "else: right += 1"
+  - '        else: i += 1'
   replies:
-  - piece: "else: right += 1"
-    note: "Too big means the right value is too large; decrease the right index."
+  - piece: '        else: i += 1'
+    note: Moving i drops 1, so [1, 4, 9] gives `False` for 5. Which price makes even the smallest pair
+      too large?
+  code: true
 - key: algorithm-repair-2
   concept: dsa-inward-pointers
   kind: check
   dimension: application
   format: fix
-  prompt: "This code should reject using the same element twice. It accepts [5]. Find the mistake and fix it."
-  reference_answer: "Use left < right so the same index is never used twice."
+  prompt: Two distinct positions must sum to the target. On sorted [5] with target 10, pair gives `True`
+    instead of False. Repair the loop.
+  reference_answer: Stop when i meets j. Equal prices can still be a pair at different indices.
   difficulty: 2
   lines:
-  - "left = 0"
-  - "right = len(nums) - 1"
-  - "while left <= right:"
-  - "s = nums[left] + nums[right]"
-  - "if s == target: return [left, right]"
-  - "elif s < target: left += 1"
-  - "else: right -= 1"
+  - 'def pair(a, t):'
+  - '    i, j = 0, len(a) - 1'
+  - '    while i <= j:'
+  - '        s = a[i] + a[j]'
+  - '        if s == t: return True'
+  - '        if s < t: i += 1'
+  - '        else: j -= 1'
+  - '    return False'
   wrong: 2
-  fix: "while left < right:"
+  fix: '    while i < j:'
   decoys:
-  - "while left <= right:"
+  - '    while i + 1 < j:'
   replies:
-  - piece: "while left <= right:"
-    note: "The <= allows the same index to be used twice."
+  - piece: '    while i + 1 < j:'
+    note: For [5, 5] and target 10 this returns `False`. Adjacent positions are still distinct.
+  code: true
 - key: decision
   concept: dsa-inward-pointers
   kind: check
@@ -148,25 +157,22 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-inward-pointers
   kind: check
-  dimension: application
-  prompt: Can a single 5 fill both positions for target 10?
-  reference_answer: The two indices must be different.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'Yes'
-    note: The two indices must be different.
-  - text: 'No'
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-inward-pointers
+  prompt: For sorted [2, 3, 7, 12] and target 9, what is the first value discarded by the outer pair test?
+  answer: 12
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Even 2 plus 12 is too large.
 - key: another-decision
   concept: dsa-inward-pointers
   kind: check
   dimension: application
-  prompt: Find 10 in [1, 3, 7, 12] by pairing the ends and moving one pointer at a time. How many pair sums
-    are tested?
+  prompt: Find 10 in [1, 3, 7, 12] by pairing the ends and moving one pointer at a time. How many pair
+    sums are tested?
   reference_answer: The sums are 13, 8 and 10.
   difficulty: 2
   format: numeric
@@ -247,7 +253,8 @@ exercises:
   - Compare 1 + 9 with target 13
   - Discard 1 because 10 is too small
   - Pair 4 and 9 for 13
-  reference_answer: Compare 1 + 9 with target 13 → Discard 1 because 10 is too small → Pair 4 and 9 for 13
+  reference_answer: Compare 1 + 9 with target 13 → Discard 1 because 10 is too small → Pair 4 and 9 for
+    13
   difficulty: 2
   stage: apply
 ---
@@ -259,17 +266,17 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-inward-pointers -->
 <!-- short -->
 
 For a sorted list, compare the outer pair with the target. Move the left index right if short, or the right index left if over. Stop before using one position twice.
 
 <!-- task: trace -->
-
-### Follow the changes
-<!-- figure: 2 -->
 
 <!-- task: measure -->
 
@@ -278,23 +285,23 @@ For a sorted list, compare the outer pair with the target. Move the left index r
 <!-- concept: dsa-inward-pointers -->
 <!-- short -->
 
-**Two sorted prices sum below the target at the outer ends. Which end can you discard?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
-
 <!-- task: repair -->
 
 ### Why the repair works
 Sort first or use a different lookup method. Without order, another partner could be larger than the apparent maximum.
 
+### Test the code
+
+<!-- task: algorithm-repair -->
+
+<!-- task: algorithm-repair-2 -->
+
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
-### Take it with you
-The two indices must be different.
-
-**Check your result.** A boat needs two distinct riders totaling 90 kg. From [35, 40, 50, 70] what is the lighter matching mass? 40. Forty pairs with fifty.
+### Before you move on
+Why stop as soon as the two pointers meet?
 
 ## Two pointers {#read}
 <!-- locator: Full text -->
@@ -312,6 +319,17 @@ For a sorted list, compare the outer pair with the target. Move the left index r
 Sort first or use a different lookup method. Without order, another partner could be larger than the apparent maximum.
 
 **Can a single 5 fill both positions for target 10?** The two indices must be different.
+
+### Compare the outcomes
+Use sorted prices 1, 4, 9. The outer sum is 10. Change the target and decide which price is safe to drop.
+
+1. Target 5 → 10 is high → Drop 9
+2. Target 10 → Exact pair → Keep both
+3. Target 13 → 10 is low → Drop 1
+
+**Watch for this mistake.** For target 13, dropping both ends loses the 9 needed by 4. Only 1 is ruled out.
+
+**Think back.** Why stop as soon as the two pointers meet?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

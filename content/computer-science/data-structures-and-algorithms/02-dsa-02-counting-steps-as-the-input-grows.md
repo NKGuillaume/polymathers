@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Open the register once.
   items:
   - Open the register once
   - Scan six orders once
@@ -34,7 +33,8 @@ exercises:
   concept: dsa-counting-work
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Opening the register still happens once.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Multiply setup by the number of records
   replies:
   - piece: Multiply setup by the number of records
-    note: Opening the register still happens once.
+    note: Opening the register still happens once. Even an empty album costs four steps. Charging setup
+      per photo would predict zero.
 - key: decision
   concept: dsa-counting-work
   kind: check
@@ -82,7 +83,7 @@ exercises:
   difficulty: 2
   format: choice
   options:
-  - text: Checks per scan
+  - text: Total checks
     correct: true
   - text: Scanners installed
     note: Each extra order adds a check on the same machine.
@@ -99,19 +100,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-counting-work
   kind: check
-  dimension: application
-  prompt: A scan always stops after 10 records even if a million remain. What bounds its checks?
-  reference_answer: It touches at most ten records.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The full file size alone
-    note: It touches at most ten records.
-  - text: The stopping rule
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-counting-work
+  prompt: A scanner spends six steps warming up, then four per parcel. How many steps for eight parcels?
+  answer: 38
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Count the warmup once and add 32.
 - key: another-decision
   concept: dsa-counting-work
   kind: check
@@ -127,8 +125,8 @@ exercises:
   concept: dsa-counting-work
   kind: check
   dimension: application
-  prompt: A lab pays 30 seconds of setup per batch plus 4 seconds per slide. A 10-slide batch becomes a 20-slide
-    batch. By how many seconds does total time rise?
+  prompt: A lab pays 30 seconds of setup per batch plus 4 seconds per slide. A 10-slide batch becomes
+    a 20-slide batch. By how many seconds does total time rise?
   reference_answer: Only ten new slides add time.
   difficulty: 3
   format: numeric
@@ -165,8 +163,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A lab pays 30 seconds of setup per batch plus 4 seconds per slide. A 10-slide batch becomes a 20-slide
-    batch. By how many seconds does total time rise?
+  prompt: A lab pays 30 seconds of setup per batch plus 4 seconds per slide. A 10-slide batch becomes
+    a 20-slide batch. By how many seconds does total time rise?
   reference_answer: Only ten new slides add time.
   difficulty: 3
   format: numeric
@@ -222,8 +220,8 @@ exercises:
   kind: check
   dimension: application
   difficulty: 3
-  prompt: A shift opens in 5 steps and serves 20 orders at two steps each. How many steps for twice that many
-    orders?
+  prompt: A shift opens in 5 steps and serves 20 orders at two steps each. How many steps for twice that
+    many orders?
   reference_answer: Double 20 before multiplying by two, then add the same five.
   format: numeric
   answer: 85
@@ -237,8 +235,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-counting-work -->
 <!-- short -->
 
@@ -246,19 +247,12 @@ Count one operation whose cost stays roughly constant. Separate setup from repet
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-counting-work -->
 <!-- short -->
-
-**Checking every order takes one scan. Which quantity grows as orders arrive?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -271,10 +265,8 @@ Keep setup fixed and double the repeated checks. Opening the register still happ
 
 <!-- task: new-case -->
 
-### Take it with you
-It touches at most ten records.
-
-**Check your result.** A photo filter reads 8 rows of 9 pixels once. How many reads? 72. Each of eight rows contributes nine reads.
+### Before you move on
+Which part of the bill would disappear if setup were already done?
 
 ## Counting steps as the input grows {#read}
 <!-- locator: Full text -->
@@ -294,6 +286,17 @@ Keep setup fixed and double the repeated checks. Opening the register still happ
 **A scan always stops after 10 records even if a million remain. What bounds its checks?** It touches at most ten records.
 
 **One scanner opens a shift once, then scans and labels each order. When the order count doubles, which totals change?** Each order adds one scan and one label. Shift setup happens once.
+
+### Compare the outcomes
+Pay four setup steps once and two per photo. Will doubling the album double the work?
+
+1. 0 photos → 4 + 0 → 4 steps
+2. 3 photos → 4 + 6 → 10 steps
+3. 6 photos → 4 + 12 → 16 steps
+
+**Watch for this mistake.** Even an empty album costs four steps. Charging setup per photo would predict zero.
+
+**Think back.** Which part of the bill would disappear if setup were already done?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
