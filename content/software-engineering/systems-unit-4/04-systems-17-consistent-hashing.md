@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Place nodes at 10 and 60.
   items:
   - Place nodes at 10 and 60
   - Place key 75 beyond both
@@ -34,7 +33,7 @@ exercises:
   concept: copies-along-the-ring
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Other keys still meet their original owner first.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Renumber the entire ring on every join
   replies:
   - piece: Renumber the entire ring on every join
-    note: Other keys still meet their original owner first.
+    note: Other keys still meet their original owner first. Renumbering all positions defeats the point
+      of a fixed ring. Only keys after 10 through 40 meet a new first owner.
 - key: decision
   concept: copies-along-the-ring
   kind: check
@@ -99,19 +99,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: copies-along-the-ring
   kind: check
-  dimension: application
-  prompt: A node represents one huge arc. What can improve balance?
-  reference_answer: Multiple positions divide large arcs among owners.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Give each machine several spread-out positions
-    correct: true
-  - text: Place all machines at one point
-    note: Multiple positions divide large arcs among owners.
   case_of: repair
+  format: numeric
+  concept: copies-along-the-ring
+  prompt: Ring owners are at 15, 45 and 80. A new owner joins at 30. Which owner position now receives
+    key 22 moving clockwise?
+  answer: 30
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The first owner at or after 22 is now 30.
 - key: another-decision
   concept: copies-along-the-ring
   kind: check
@@ -127,8 +125,8 @@ exercises:
   concept: copies-along-the-ring
   kind: check
   dimension: application
-  prompt: Ring positions 15, 35 and 75 own keys clockwise. If node 35 leaves, which position now owns key
-    30?
+  prompt: Ring positions 15, 35 and 75 own keys clockwise. If node 35 leaves, which position now owns
+    key 30?
   reference_answer: Continue clockwise to the next live owner.
   difficulty: 3
   format: numeric
@@ -165,8 +163,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Ring positions 15, 35 and 75 own keys clockwise. If node 35 leaves, which position now owns key
-    30?
+  prompt: Ring positions 15, 35 and 75 own keys clockwise. If node 35 leaves, which position now owns
+    key 30?
   reference_answer: Continue clockwise to the next live owner.
   difficulty: 3
   format: numeric
@@ -208,8 +206,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: copies-along-the-ring -->
 <!-- short -->
 
@@ -220,19 +221,12 @@ Consistent hashing puts keys and owners on a circle of positions. Walk clockwise
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: copies-along-the-ring -->
 <!-- short -->
-
-**A node joins between two owners on a ring. Which keys change under clockwise assignment?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +237,8 @@ Move just the interval the new node claims. Other keys still meet their original
 
 <!-- task: new-case -->
 
-### Take it with you
-Multiple positions divide large arcs among owners.
-
-**Check your result.** Owners at 20 and 90 gain a node at 50. Of keys 15, 25, 50, 51, 85 how many move? 2. Only 25 and 50 now reach 50 first.
+### Before you move on
+Who owns a key that lands exactly on 40?
 
 ## Consistent hashing {#read}
 <!-- locator: Full text -->
@@ -264,6 +256,17 @@ Consistent hashing puts keys and owners on a circle of positions. Walk clockwise
 Move just the interval the new node claims. Other keys still meet their original owner first.
 
 **A node represents one huge arc. What can improve balance?** Multiple positions divide large arcs among owners.
+
+### Compare the outcomes
+On a clockwise ring, owners sit at 10 and 60. Add owner 40. Which keys change hands?
+
+1. Key 25 → 60 becomes 40 → Moves
+2. Key 50 → 60 stays 60 → Stays
+3. Key 75 → 10 stays 10 → Wraps
+
+**Watch for this mistake.** Renumbering all positions defeats the point of a fixed ring. Only keys after 10 through 40 meet a new first owner.
+
+**Think back.** Who owns a key that lands exactly on 40?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

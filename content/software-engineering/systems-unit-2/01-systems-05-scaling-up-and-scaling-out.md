@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Measure one worker at 80 jobs per minute.
   items:
   - Measure one worker at 80 jobs per minute
   - Add a matching worker
   - Test whether the pair reaches 160
-  reference_answer: Measure one worker at 80 jobs per minute → Add a matching worker → Test whether the pair
-    reaches 160
+  reference_answer: Measure one worker at 80 jobs per minute → Add a matching worker → Test whether the
+    pair reaches 160
   difficulty: 2
 - key: measure
   concept: systems-scaling
@@ -36,7 +35,7 @@ exercises:
   concept: systems-scaling
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Every write still crosses that stage.
   difficulty: 2
   format: fix
@@ -50,7 +49,8 @@ exercises:
   - Extrapolate from CPU count alone
   replies:
   - piece: Extrapolate from CPU count alone
-    note: Every write still crosses that stage.
+    note: Every write still crosses that stage. CPU count describes one stage. Once the database is full,
+      adding idle capacity upstream cannot complete more writes.
 - key: decision
   concept: systems-scaling
   kind: check
@@ -93,7 +93,8 @@ exercises:
   concept: systems-scaling
   kind: check
   dimension: application
-  prompt: Five independent processors each deliver 25 jobs per minute. With no other limits, jobs per minute?
+  prompt: Five independent processors each deliver 25 jobs per minute. With no other limits, jobs per
+    minute?
   reference_answer: Multiply five by 25.
   difficulty: 2
   format: numeric
@@ -101,19 +102,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-scaling
   kind: check
-  dimension: application
-  prompt: App CPUs are idle but the disk is full. What needs attention?
-  reference_answer: The limiting resource is storage.
-  difficulty: 2
-  format: choice
-  options:
-  - text: More app replicas
-    note: The limiting resource is storage.
-  - text: Storage capacity
-    correct: true
   case_of: repair
+  format: numeric
+  concept: systems-scaling
+  prompt: A render needs 48 GB in one process. Each node has 32 GB and memory cannot be pooled. How many
+    extra GB must the chosen node gain to run it?
+  answer: 16
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Subtract 32 from 48. Adding more separate nodes leaves the single-process limit unchanged.
 - key: another-decision
   concept: systems-scaling
   kind: check
@@ -130,8 +129,8 @@ exercises:
   concept: systems-scaling
   kind: check
   dimension: application
-  prompt: Two upload nodes sustain 90 uploads each per minute. Shared storage accepts only 200. How much extra
-    throughput per minute can a third equivalent node add?
+  prompt: Two upload nodes sustain 90 uploads each per minute. Shared storage accepts only 200. How much
+    extra throughput per minute can a third equivalent node add?
   reference_answer: Only 20 remain before the shared bottleneck.
   difficulty: 3
   format: numeric
@@ -143,7 +142,8 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  prompt: Five independent processors each deliver 25 jobs per minute. With no other limits, jobs per minute?
+  prompt: Five independent processors each deliver 25 jobs per minute. With no other limits, jobs per
+    minute?
   reference_answer: Multiply five by 25.
   difficulty: 2
   format: blanks
@@ -168,8 +168,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Two upload nodes sustain 90 uploads each per minute. Shared storage accepts only 200. How much extra
-    throughput per minute can a third equivalent node add?
+  prompt: Two upload nodes sustain 90 uploads each per minute. Shared storage accepts only 200. How much
+    extra throughput per minute can a third equivalent node add?
   reference_answer: Only 20 remain before the shared bottleneck.
   difficulty: 3
   format: numeric
@@ -199,8 +199,8 @@ exercises:
   - Measure one worker at 80 jobs per minute
   - Add a matching worker
   - Test whether the pair reaches 160
-  reference_answer: Measure one worker at 80 jobs per minute → Add a matching worker → Test whether the pair
-    reaches 160
+  reference_answer: Measure one worker at 80 jobs per minute → Add a matching worker → Test whether the
+    pair reaches 160
   difficulty: 2
   stage: apply
 ---
@@ -212,8 +212,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-scaling -->
 <!-- short -->
 
@@ -221,19 +224,12 @@ Scaling up gives one machine more resources. Scaling out adds machines and distr
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-scaling -->
 <!-- short -->
-
-**A worker is at its memory limit and the job cannot be split. Which change helps directly?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -244,10 +240,8 @@ Measure the shared database ceiling. Every write still crosses that stage.
 
 <!-- task: new-case -->
 
-### Take it with you
-The limiting resource is storage.
-
-**Check your result.** A service needs 410 jobs per minute at 100 per worker. Minimum workers? 5. Four leave ten jobs unfinished.
+### Before you move on
+What would you measure to distinguish saturated workers from a saturated database?
 
 ## Scaling up and scaling out {#read}
 <!-- locator: Full text -->
@@ -265,6 +259,17 @@ Scaling up gives one machine more resources. Scaling out adds machines and distr
 Measure the shared database ceiling. Every write still crosses that stage.
 
 **App CPUs are idle but the disk is full. What needs attention?** The limiting resource is storage.
+
+### Compare the outcomes
+Each worker can handle 80 writes per second. All writes share a database capped at 150 per second. Predict maximum throughput.
+
+1. 1 worker → 80 offered → 80/s
+2. 2 workers → 160 offered → 150/s
+3. 4 workers → 320 offered → 150/s
+
+**Watch for this mistake.** CPU count describes one stage. Once the database is full, adding idle capacity upstream cannot complete more writes.
+
+**Think back.** What would you measure to distinguish saturated workers from a saturated database?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

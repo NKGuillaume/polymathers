@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Fill A then B.
   items:
   - Fill A then B
   - Read A again
@@ -34,7 +33,7 @@ exercises:
   concept: systems-eviction
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Reading an old entry refreshes its position.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Choose the entry with the fewest total hits
   replies:
   - piece: Choose the entry with the fewest total hits
-    note: Reading an old entry refreshes its position.
+    note: Reading an old entry refreshes its position. A may have a thousand old reads while B was read
+      one second ago. Total hits and last access answer different questions.
 - key: decision
   concept: systems-eviction
   kind: check
@@ -99,19 +99,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-eviction
   kind: check
-  dimension: application
-  prompt: Which sequence separates oldest insertion from oldest use with two slots?
-  reference_answer: Reading A again changes recency.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A B A C
-    correct: true
-  - text: A B C
-    note: Reading A again changes recency.
   case_of: repair
+  format: numeric
+  concept: systems-eviction
+  prompt: A two-slot LRU cache holds keys 1 then 2. Read key 1 five times and key 2 once after that. Inserting
+    key 3 evicts which key?
+  answer: 1
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The last read of 2 is more recent than every read of 1.
 - key: another-decision
   concept: systems-eviction
   kind: check
@@ -206,8 +204,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-eviction -->
 <!-- short -->
 
@@ -215,19 +216,12 @@ Eviction frees space when the cache is full. Least recently used removes the ent
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-eviction -->
 <!-- short -->
-
-**Memory holds two entries. Both remain valid. What forces a removal when a third arrives?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -238,10 +232,8 @@ Evict the one with the oldest last access. Reading an old entry refreshes its po
 
 <!-- task: new-case -->
 
-### Take it with you
-Reading A again changes recency.
-
-**Check your result.** A capacity-three cache sees five distinct keys once. Count removals. 2. The first three fill available space.
+### Before you move on
+Which event can change the eviction victim without changing any cached value?
 
 ## Cache eviction {#read}
 <!-- locator: Full text -->
@@ -259,6 +251,17 @@ Eviction frees space when the cache is full. Least recently used removes the ent
 Evict the one with the oldest last access. Reading an old entry refreshes its position.
 
 **Which sequence separates oldest insertion from oldest use with two slots?** Reading A again changes recency.
+
+### Compare the outcomes
+A two-entry cache holds A then B, oldest first. Touch one key before inserting C. Which entry leaves under least recently used eviction?
+
+1. No touch → A then B → Evict A
+2. Read A → B then A → Evict B
+3. Read B → A then B → Evict A
+
+**Watch for this mistake.** A may have a thousand old reads while B was read one second ago. Total hits and last access answer different questions.
+
+**Think back.** Which event can change the eviction victim without changing any cached value?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

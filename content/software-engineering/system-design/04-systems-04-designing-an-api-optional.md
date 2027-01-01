@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Submit alias red.
   items:
   - Submit alias red
   - Detect an existing owner
@@ -34,7 +33,7 @@ exercises:
   concept: api-contracts
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Existing clients must retain their original destination.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Reuse the taken name for both owners
   replies:
   - piece: Reuse the taken name for both owners
-    note: Existing clients must retain their original destination.
+    note: Existing clients must retain their original destination. A shared alias cannot select two destinations
+      unambiguously. Preserve the first mapping when creation conflicts.
 - key: decision
   concept: api-contracts
   kind: check
@@ -99,19 +99,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: api-contracts
   kind: check
-  dimension: application
-  prompt: A required destination is missing. What should happen first?
-  reference_answer: A missing required field violates the input contract.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Reject the invalid request
-    correct: true
-  - text: Create an empty redirect
-    note: A missing required field violates the input contract.
   case_of: repair
+  format: numeric
+  concept: api-contracts
+  prompt: Three users concurrently create the same free alias under a unique constraint. If one succeeds
+    and all others get conflict responses, how many conflicts occur?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Only one request can claim the name.
 - key: another-decision
   concept: api-contracts
   kind: check
@@ -127,8 +125,8 @@ exercises:
   concept: api-contracts
   kind: check
   dimension: application
-  prompt: A gallery requests up to 12 items per page. After four full pages of a 53-item list, how many items
-    appear on the final page?
+  prompt: A gallery requests up to 12 items per page. After four full pages of a 53-item list, how many
+    items appear on the final page?
   reference_answer: Subtract 48 from 53.
   difficulty: 3
   format: numeric
@@ -165,8 +163,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A gallery requests up to 12 items per page. After four full pages of a 53-item list, how many items
-    appear on the final page?
+  prompt: A gallery requests up to 12 items per page. After four full pages of a 53-item list, how many
+    items appear on the final page?
   reference_answer: Subtract 48 from 53.
   difficulty: 3
   format: numeric
@@ -208,8 +206,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: api-contracts -->
 <!-- short -->
 
@@ -220,19 +221,12 @@ Specify the method, resource, required fields, success response and errors. Vali
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: api-contracts -->
 <!-- short -->
-
-**Two customers request the same unique alias. What belongs in the API contract?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +237,8 @@ Reject the conflicting creation with 409. Existing clients must retain their ori
 
 <!-- task: new-case -->
 
-### Take it with you
-A missing required field violates the input contract.
-
-**Check your result.** A cursor follows item 20 of 26. With room for 10 how many items come next? 6. Only six remain.
+### Before you move on
+Which promise would silently replacing an alias break?
 
 ## Designing an API (optional) {#read}
 <!-- locator: Full text -->
@@ -264,6 +256,17 @@ Specify the method, resource, required fields, success response and errors. Vali
 Reject the conflicting creation with 409. Existing clients must retain their original destination.
 
 **A required destination is missing. What should happen first?** A missing required field violates the input contract.
+
+### Compare the outcomes
+Two users ask to own the same unique alias. Watch what a reader sees after each request.
+
+1. First creation → A claims red → 201 Created
+2. Second creation → B claims red → 409 Conflict
+3. Read red → Owner still A → Original URL
+
+**Watch for this mistake.** A shared alias cannot select two destinations unambiguously. Preserve the first mapping when creation conflicts.
+
+**Think back.** Which promise would silently replacing an alias break?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

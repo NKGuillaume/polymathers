@@ -94,11 +94,11 @@ exercises:
 
 What would change if you were off by ten times?
 
-Read the log, make a claim, identify evidence and test your fix.
+Which time window did the original capacity estimate overlook? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 The same count in a much shorter window creates a very different rate. Replay the peak with more serving capacity. If queues persist below the measured limit, inspect the downstream path.
 
 ## A month in an hour {#read}

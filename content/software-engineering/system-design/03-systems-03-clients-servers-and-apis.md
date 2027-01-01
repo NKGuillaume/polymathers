@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Send GET for code sun.
   items:
   - Send GET for code sun
   - Look up sun in storage
@@ -34,7 +33,7 @@ exercises:
   concept: rpc-and-rest
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: A missing link also produces a response.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Use the response size to infer success
   replies:
   - piece: Use the response size to infer success
-    note: A missing link also produces a response.
+    note: A missing link also produces a response. An error page and a valid page can have identical byte
+      counts. Check the status and the response contract.
 - key: decision
   concept: rpc-and-rest
   kind: check
@@ -99,19 +99,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: rpc-and-rest
   kind: check
-  dimension: application
-  prompt: An app must create a new alias. Which call states that intent?
-  reference_answer: Fetching a resource should not create an alias.
-  difficulty: 2
-  format: choice
-  options:
-  - text: GET a public redirect
-    note: Fetching a resource should not create an alias.
-  - text: POST to the links collection
-    correct: true
   case_of: repair
+  format: numeric
+  concept: rpc-and-rest
+  prompt: A client made 12 calls. Two timed out without a reply and three returned 404. All others returned
+    200. How many HTTP responses arrived?
+  answer: 10
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The three missing pages still generated responses.
 - key: another-decision
   concept: rpc-and-rest
   kind: check
@@ -127,8 +125,8 @@ exercises:
   concept: rpc-and-rest
   kind: check
   dimension: application
-  prompt: A dashboard makes one initial call and one lookup for each of 15 codes. Three lookups return 404.
-    How many HTTP responses arrive if every call receives a reply?
+  prompt: A dashboard makes one initial call and one lookup for each of 15 codes. Three lookups return
+    404. How many HTTP responses arrive if every call receives a reply?
   reference_answer: Errors are responses too.
   difficulty: 3
   format: numeric
@@ -165,8 +163,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A dashboard makes one initial call and one lookup for each of 15 codes. Three lookups return 404.
-    How many HTTP responses arrive if every call receives a reply?
+  prompt: A dashboard makes one initial call and one lookup for each of 15 codes. Three lookups return
+    404. How many HTTP responses arrive if every call receives a reply?
   reference_answer: Errors are responses too.
   difficulty: 3
   format: numeric
@@ -208,8 +206,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: rpc-and-rest -->
 <!-- short -->
 
@@ -220,19 +221,12 @@ The client sends a request and the server responds under an API contract. A GET 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: rpc-and-rest -->
 <!-- short -->
-
-**A browser receives a missing-link response. What succeeded?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +237,8 @@ Check the status before using the body. A missing link also produces a response.
 
 <!-- task: new-case -->
 
-### Take it with you
-Fetching a resource should not create an alias.
-
-**Check your result.** Four clients each send three independent lookups. Count server requests. 12. Multiply callers by calls per caller.
+### Before you move on
+Why might a timeout leave the fate of a write unknown?
 
 ## Clients, servers and APIs {#read}
 <!-- locator: Full text -->
@@ -264,6 +256,17 @@ The client sends a request and the server responds under an API contract. A GET 
 Check the status before using the body. A missing link also produces a response.
 
 **An app must create a new alias. Which call states that intent?** Fetching a resource should not create an alias.
+
+### Compare the outcomes
+A browser requests a short link. What can you conclude from the response alone?
+
+1. 200 → Page returned → Inspect content
+2. 404 → No such link → Show missing
+3. No response → Deadline passed → Outcome unknown
+
+**Watch for this mistake.** An error page and a valid page can have identical byte counts. Check the status and the response contract.
+
+**Think back.** Why might a timeout leave the fate of a write unknown?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

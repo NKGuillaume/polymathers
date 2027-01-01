@@ -94,11 +94,11 @@ exercises:
 
 Which graph tells the cause from the symptom?
 
-Read the log, make a claim, identify evidence and test your fix.
+Which successful check could give false confidence about the recovery? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 Availability and freshness are separate checks. The recovery point is two days old. Rehearse with a recent marker and check replication age. If the marker survives while older records vanish, inspect restoration filters.
 
 ## A stale promotion {#read}

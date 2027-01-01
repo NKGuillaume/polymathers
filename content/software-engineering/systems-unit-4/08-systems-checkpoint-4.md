@@ -145,7 +145,9 @@ exercises:
 
 **A hospital network**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Connect a hospital network. Track which version each site can see before accepting a read or confirming a change.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

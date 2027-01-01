@@ -1,7 +1,7 @@
 system-requirements:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. The team has ten minutes before sketching
-    a link service. What could change the architecture?
+  alt: Make a prediction before exploring the example. The team has ten minutes before sketching a link
+    service. What could change the architecture?
   caption: The team has ten minutes before sketching a link service. What could change the architecture?
   options:
   - t: Who can read links, peak traffic and expiry rules
@@ -11,53 +11,54 @@ system-requirements:
     note: Private links need authorization, peaks set capacity and expiry needs enforcement.
   then: Spend the first ten minutes identifying users, the essential action and measurable limits.
 - kind: explore
-  alt: Trace the decisions in order. Ask who may open a link. Restrict access to employees. Test a signed-out
-    visitor for denial
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. An employee-only link expires at noon. Which
+    visitors may open it? Change one condition at a time.
+  caption: An employee-only link expires at noon. Which visitors may open it? Change one condition at
+    a time.
+  control: Compare
   frames:
-  - t: Start
+  - t: 11:59 staff
     figure:
       kind: flow
-      alt: Progress through the example. Ask who may open a link. Restrict access to employees. Test a signed-out
-        visitor for denial
-      caption: Ask who may open a link
+      alt: An employee-only link expires at noon. Which visitors may open it? Change one condition at
+        a time. 11:59 staff. Employee. Allow.
+      caption: 11:59 staff → Employee → Allow
       steps:
-      - t: Ask who may open a link
+      - t: 11:59 staff
+        mark: false
+      - t: Employee
+        mark: false
+      - t: Allow
         mark: true
-      - t: Restrict access to employees
-        mark: false
-      - t: Test a signed-out visitor for denial
-        mark: false
-  - t: Change
+  - t: 11:59 guest
     figure:
       kind: flow
-      alt: Progress through the example. Ask who may open a link. Restrict access to employees. Test a signed-out
-        visitor for denial
-      caption: Restrict access to employees
+      alt: An employee-only link expires at noon. Which visitors may open it? Change one condition at
+        a time. 11:59 guest. Visitor. Deny access.
+      caption: 11:59 guest → Visitor → Deny access
       steps:
-      - t: Ask who may open a link
+      - t: 11:59 guest
         mark: false
-      - t: Restrict access to employees
+      - t: Visitor
+        mark: false
+      - t: Deny access
         mark: true
-      - t: Test a signed-out visitor for denial
-        mark: false
-  - t: Result
+  - t: '12:00'
     figure:
       kind: flow
-      alt: Progress through the example. Ask who may open a link. Restrict access to employees. Test a signed-out
-        visitor for denial
-      caption: Test a signed-out visitor for denial
+      alt: An employee-only link expires at noon. Which visitors may open it? Change one condition at
+        a time. 12:00. Employee. Expired.
+      caption: 12:00 → Employee → Expired
       steps:
-      - t: Ask who may open a link
+      - t: '12:00'
         mark: false
-      - t: Restrict access to employees
+      - t: Employee
         mark: false
-      - t: Test a signed-out visitor for denial
+      - t: Expired
         mark: true
 - kind: plot
-  alt: Two rising curves show the share of page views that are finished after a given time. Version A reaches
-    98% at 300 ms, above the required 95%. Version B reaches only 83%.
+  alt: Two rising curves show the share of page views that are finished after a given time. Version A
+    reaches 98% at 300 ms, above the required 95%. Version B reaches only 83%.
   caption: 'Both versions could be called fast. The requirement "95% in less than 300 ms" tells them apart:
     A has 98%, B only 83%. The curves are invented.'
   x:
@@ -279,61 +280,96 @@ system-requirements:
     - 72
 capacity-estimates:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Between 100 and 900 reads per second
-    are plausible. One server handles 400. Does one server cover both?
-  caption: Between 100 and 900 reads per second are plausible. One server handles 400. Does one server cover
-    both?
+  alt: Make a prediction before exploring the example. Campus reservations open at noon. One worker serves
+    25 requests per second. Can it keep up every second if 36,000 requests arrive in an hour?
+  caption: Campus reservations open at noon. One worker serves 25 requests per second. Can it keep up
+    every second if 36,000 requests arrive in an hour?
   options:
-  - t: Both estimates
-    note: The high estimate needs at least three such servers.
-  - t: Only the low estimate
+  - t: 'Yes'
+    note: Ten per second is only the average. A burst can exceed 25.
+  - t: 'No'
+    note: A steady ten per second would fit.
+  - t: It depends on the arrival pattern
     right: true
-    note: The high estimate needs at least three such servers.
-  then: Estimate a low and high rate by dividing requests by seconds.
+    note: The same total can be spread over an hour or concentrated in minutes.
+  then: Compare a steady hour with a rush in the first ten minutes followed by silence.
 - kind: explore
-  alt: Trace the decisions in order. Count 600 opens in a minute. Divide by 60 to get 10 per second. Compare
-    with a limit of 8 per second
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Compare 36,000 bookings in an hour. A worker
+    serves 25 per second. Predict the queue after 600 seconds, starting empty with even arrivals in each
+    interval.
+  caption: Compare 36,000 bookings in an hour. A worker serves 25 per second. Predict the queue after
+    600 seconds, starting empty with even arrivals in each interval.
+  control: Compare
   frames:
-  - t: Start
+  - t: Steady, 1 worker
     figure:
       kind: flow
-      alt: Progress through the example. Count 600 opens in a minute. Divide by 60 to get 10 per second. Compare
-        with a limit of 8 per second
-      caption: Count 600 opens in a minute
+      alt: Compare 36,000 bookings in an hour. A worker serves 25 per second. Predict the queue after
+        600 seconds, starting empty with even arrivals in each interval. Steady, 1 worker. 10/s vs 25/s.
+        0 waiting.
+      caption: Steady, 1 worker → 10/s vs 25/s → 0 waiting
       steps:
-      - t: Count 600 opens in a minute
+      - t: Steady, 1 worker
+        mark: false
+      - t: 10/s vs 25/s
+        mark: false
+      - t: 0 waiting
         mark: true
-      - t: Divide by 60 to get 10 per second
-        mark: false
-      - t: Compare with a limit of 8 per second
-        mark: false
-  - t: Change
+  - t: Burst, 1 worker
     figure:
       kind: flow
-      alt: Progress through the example. Count 600 opens in a minute. Divide by 60 to get 10 per second. Compare
-        with a limit of 8 per second
-      caption: Divide by 60 to get 10 per second
+      alt: Compare 36,000 bookings in an hour. A worker serves 25 per second. Predict the queue after
+        600 seconds, starting empty with even arrivals in each interval. Burst, 1 worker. 60/s vs 25/s.
+        21,000 waiting.
+      caption: Burst, 1 worker → 60/s vs 25/s → 21,000 waiting
       steps:
-      - t: Count 600 opens in a minute
+      - t: Burst, 1 worker
         mark: false
-      - t: Divide by 60 to get 10 per second
+      - t: 60/s vs 25/s
+        mark: false
+      - t: 21,000 waiting
         mark: true
-      - t: Compare with a limit of 8 per second
-        mark: false
-  - t: Result
+  - t: Burst, 2 workers
     figure:
       kind: flow
-      alt: Progress through the example. Count 600 opens in a minute. Divide by 60 to get 10 per second. Compare
-        with a limit of 8 per second
-      caption: Compare with a limit of 8 per second
+      alt: Compare 36,000 bookings in an hour. A worker serves 25 per second. Predict the queue after
+        600 seconds, starting empty with even arrivals in each interval. Burst, 2 workers. 60/s vs 50/s.
+        6,000 waiting.
+      caption: Burst, 2 workers → 60/s vs 50/s → 6,000 waiting
       steps:
-      - t: Count 600 opens in a minute
+      - t: Burst, 2 workers
         mark: false
-      - t: Divide by 60 to get 10 per second
+      - t: 60/s vs 50/s
         mark: false
-      - t: Compare with a limit of 8 per second
+      - t: 6,000 waiting
+        mark: true
+  - t: Burst, 3 workers
+    figure:
+      kind: flow
+      alt: Compare 36,000 bookings in an hour. A worker serves 25 per second. Predict the queue after
+        600 seconds, starting empty with even arrivals in each interval. Burst, 3 workers. 60/s vs 75/s.
+        0 waiting.
+      caption: Burst, 3 workers → 60/s vs 75/s → 0 waiting
+      steps:
+      - t: Burst, 3 workers
+        mark: false
+      - t: 60/s vs 75/s
+        mark: false
+      - t: 0 waiting
+        mark: true
+  - t: Burst, 4 workers
+    figure:
+      kind: flow
+      alt: Compare 36,000 bookings in an hour. A worker serves 25 per second. Predict the queue after
+        600 seconds, starting empty with even arrivals in each interval. Burst, 4 workers. 60/s vs 100/s.
+        0 waiting.
+      caption: Burst, 4 workers → 60/s vs 100/s → 0 waiting
+      steps:
+      - t: Burst, 4 workers
+        mark: false
+      - t: 60/s vs 100/s
+        mark: false
+      - t: 0 waiting
         mark: true
 - kind: plot
   alt: Page views per second over one day. The curve is low at night and climbs to 694 at 19:00. A dashed
@@ -526,8 +562,8 @@ capacity-estimates:
     - 694
 rpc-and-rest:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A browser receives a missing-link response.
-    What succeeded?
+  alt: Make a prediction before exploring the example. A browser receives a missing-link response. What
+    succeeded?
   caption: A browser receives a missing-link response. What succeeded?
   options:
   - t: The connection never reached a responder
@@ -537,51 +573,55 @@ rpc-and-rest:
     note: A response can report an application failure.
   then: The client sends a request and the server responds under an API contract.
 - kind: explore
-  alt: Trace the decisions in order. Send GET for code sun. Look up sun in storage. Return its destination
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A browser requests a short link. What can
+    you conclude from the response alone?
+  caption: A browser requests a short link. What can you conclude from the response alone?
+  control: Compare
   frames:
-  - t: Start
+  - t: '200'
     figure:
       kind: flow
-      alt: Progress through the example. Send GET for code sun. Look up sun in storage. Return its destination
-      caption: Send GET for code sun
+      alt: A browser requests a short link. What can you conclude from the response alone? 200. Page returned.
+        Inspect content.
+      caption: 200 → Page returned → Inspect content
       steps:
-      - t: Send GET for code sun
+      - t: '200'
+        mark: false
+      - t: Page returned
+        mark: false
+      - t: Inspect content
         mark: true
-      - t: Look up sun in storage
-        mark: false
-      - t: Return its destination
-        mark: false
-  - t: Change
+  - t: '404'
     figure:
       kind: flow
-      alt: Progress through the example. Send GET for code sun. Look up sun in storage. Return its destination
-      caption: Look up sun in storage
+      alt: A browser requests a short link. What can you conclude from the response alone? 404. No such
+        link. Show missing.
+      caption: 404 → No such link → Show missing
       steps:
-      - t: Send GET for code sun
+      - t: '404'
         mark: false
-      - t: Look up sun in storage
+      - t: No such link
+        mark: false
+      - t: Show missing
         mark: true
-      - t: Return its destination
-        mark: false
-  - t: Result
+  - t: No response
     figure:
       kind: flow
-      alt: Progress through the example. Send GET for code sun. Look up sun in storage. Return its destination
-      caption: Return its destination
+      alt: A browser requests a short link. What can you conclude from the response alone? No response.
+        Deadline passed. Outcome unknown.
+      caption: No response → Deadline passed → Outcome unknown
       steps:
-      - t: Send GET for code sun
+      - t: No response
         mark: false
-      - t: Look up sun in storage
+      - t: Deadline passed
         mark: false
-      - t: Return its destination
+      - t: Outcome unknown
         mark: true
 - kind: sequence
-  alt: An app calls the order service with POST /orders and waits 500 ms at most. The service uses 320 ms.
-    It then calls the stock service with ReserveItem and passes on the 180 ms that are left.
-  caption: The public call is REST, the call between your own services is RPC. Both cross the network, so
-    the rest of the deadline is passed on.
+  alt: An app calls the order service with POST /orders and waits 500 ms at most. The service uses 320
+    ms. It then calls the stock service with ReserveItem and passes on the 180 ms that are left.
+  caption: The public call is REST, the call between your own services is RPC. Both cross the network,
+    so the rest of the deadline is passed on.
   who:
   - App
   - Orders
@@ -606,8 +646,8 @@ rpc-and-rest:
     dashed: true
 api-contracts:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Two customers request the same unique
-    alias. What belongs in the API contract?
+  alt: Make a prediction before exploring the example. Two customers request the same unique alias. What
+    belongs in the API contract?
   caption: Two customers request the same unique alias. What belongs in the API contract?
   options:
   - t: The conflict response
@@ -617,55 +657,55 @@ api-contracts:
     note: Clients need a predictable outcome for duplicate names.
   then: Specify the method, resource, required fields, success response and errors.
 - kind: explore
-  alt: Trace the decisions in order. Submit alias red. Detect an existing owner. Return conflict without replacing
-    red
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Two users ask to own the same unique alias.
+    Watch what a reader sees after each request.
+  caption: Two users ask to own the same unique alias. Watch what a reader sees after each request.
+  control: Compare
   frames:
-  - t: Start
+  - t: First creation
     figure:
       kind: flow
-      alt: Progress through the example. Submit alias red. Detect an existing owner. Return conflict without
-        replacing red
-      caption: Submit alias red
+      alt: Two users ask to own the same unique alias. Watch what a reader sees after each request. First
+        creation. A claims red. 201 Created.
+      caption: First creation → A claims red → 201 Created
       steps:
-      - t: Submit alias red
+      - t: First creation
+        mark: false
+      - t: A claims red
+        mark: false
+      - t: 201 Created
         mark: true
-      - t: Detect an existing owner
-        mark: false
-      - t: Return conflict without replacing red
-        mark: false
-  - t: Change
+  - t: Second creation
     figure:
       kind: flow
-      alt: Progress through the example. Submit alias red. Detect an existing owner. Return conflict without
-        replacing red
-      caption: Detect an existing owner
+      alt: Two users ask to own the same unique alias. Watch what a reader sees after each request. Second
+        creation. B claims red. 409 Conflict.
+      caption: Second creation → B claims red → 409 Conflict
       steps:
-      - t: Submit alias red
+      - t: Second creation
         mark: false
-      - t: Detect an existing owner
+      - t: B claims red
+        mark: false
+      - t: 409 Conflict
         mark: true
-      - t: Return conflict without replacing red
-        mark: false
-  - t: Result
+  - t: Read red
     figure:
       kind: flow
-      alt: Progress through the example. Submit alias red. Detect an existing owner. Return conflict without
-        replacing red
-      caption: Return conflict without replacing red
+      alt: Two users ask to own the same unique alias. Watch what a reader sees after each request. Read
+        red. Owner still A. Original URL.
+      caption: Read red → Owner still A → Original URL
       steps:
-      - t: Submit alias red
+      - t: Read red
         mark: false
-      - t: Detect an existing owner
+      - t: Owner still A
         mark: false
-      - t: Return conflict without replacing red
+      - t: Original URL
         mark: true
 - kind: cells
-  alt: A list 9, 8, 7, 6, 5. Page 1 shows 9 and 8. Then 10 is inserted in front. Skipping 2 and taking 2 now
-    gives 8 and 7, so 8 appears a second time.
-  caption: The offset counts places, and the new 10 moved every row by one place. So the reader sees the 8
-    again.
+  alt: A list 9, 8, 7, 6, 5. Page 1 shows 9 and 8. Then 10 is inserted in front. Skipping 2 and taking
+    2 now gives 8 and 7, so 8 appears a second time.
+  caption: The offset counts places, and the new 10 moved every row by one place. So the reader sees the
+    8 again.
   rows:
   - label: 'Page 1: skip 0, take 2'
     cells:

@@ -1,7 +1,7 @@
 systems-scaling:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A worker is at its memory limit and the
-    job cannot be split. Which change helps directly?
+  alt: Make a prediction before exploring the example. A worker is at its memory limit and the job cannot
+    be split. Which change helps directly?
   caption: A worker is at its memory limit and the job cannot be split. Which change helps directly?
   options:
   - t: Add idle workers
@@ -11,54 +11,55 @@ systems-scaling:
     note: The job still has to fit on one machine.
   then: Scaling up gives one machine more resources.
 - kind: explore
-  alt: Trace the decisions in order. Measure one worker at 80 jobs per minute. Add a matching worker. Test
-    whether the pair reaches 160
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Each worker can handle 80 writes per second.
+    All writes share a database capped at 150 per second. Predict maximum throughput.
+  caption: Each worker can handle 80 writes per second. All writes share a database capped at 150 per
+    second. Predict maximum throughput.
+  control: Compare
   frames:
-  - t: Start
+  - t: 1 worker
     figure:
       kind: flow
-      alt: Progress through the example. Measure one worker at 80 jobs per minute. Add a matching worker.
-        Test whether the pair reaches 160
-      caption: Measure one worker at 80 jobs per minute
+      alt: Each worker can handle 80 writes per second. All writes share a database capped at 150 per
+        second. Predict maximum throughput. 1 worker. 80 offered. 80/s.
+      caption: 1 worker → 80 offered → 80/s
       steps:
-      - t: Measure one worker at 80 jobs per minute
+      - t: 1 worker
+        mark: false
+      - t: 80 offered
+        mark: false
+      - t: 80/s
         mark: true
-      - t: Add a matching worker
-        mark: false
-      - t: Test whether the pair reaches 160
-        mark: false
-  - t: Change
+  - t: 2 workers
     figure:
       kind: flow
-      alt: Progress through the example. Measure one worker at 80 jobs per minute. Add a matching worker.
-        Test whether the pair reaches 160
-      caption: Add a matching worker
+      alt: Each worker can handle 80 writes per second. All writes share a database capped at 150 per
+        second. Predict maximum throughput. 2 workers. 160 offered. 150/s.
+      caption: 2 workers → 160 offered → 150/s
       steps:
-      - t: Measure one worker at 80 jobs per minute
+      - t: 2 workers
         mark: false
-      - t: Add a matching worker
+      - t: 160 offered
+        mark: false
+      - t: 150/s
         mark: true
-      - t: Test whether the pair reaches 160
-        mark: false
-  - t: Result
+  - t: 4 workers
     figure:
       kind: flow
-      alt: Progress through the example. Measure one worker at 80 jobs per minute. Add a matching worker.
-        Test whether the pair reaches 160
-      caption: Test whether the pair reaches 160
+      alt: Each worker can handle 80 writes per second. All writes share a database capped at 150 per
+        second. Predict maximum throughput. 4 workers. 320 offered. 150/s.
+      caption: 4 workers → 320 offered → 150/s
       steps:
-      - t: Measure one worker at 80 jobs per minute
+      - t: 4 workers
         mark: false
-      - t: Add a matching worker
+      - t: 320 offered
         mark: false
-      - t: Test whether the pair reaches 160
+      - t: 150/s
         mark: true
 stateless-servers:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A login works only on the server that
-    handled it. Where is the likely dependency?
+  alt: Make a prediction before exploring the example. A login works only on the server that handled it.
+    Where is the likely dependency?
   caption: A login works only on the server that handled it. Where is the likely dependency?
   options:
   - t: The public site name
@@ -68,55 +69,55 @@ stateless-servers:
     note: The same request succeeds or fails by destination.
   then: A stateless handler needs no memory of a previous request on that machine.
 - kind: explore
-  alt: Trace the decisions in order. A stores the login in shared storage. Browser sends the session ID to
-    B. B reads the same login
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A user puts a book in the cart on A. Send
+    the next request to B. What state is visible?
+  caption: A user puts a book in the cart on A. Send the next request to B. What state is visible?
+  control: Compare
   frames:
-  - t: Start
+  - t: Local on A
     figure:
       kind: flow
-      alt: Progress through the example. A stores the login in shared storage. Browser sends the session ID
-        to B. B reads the same login
-      caption: A stores the login in shared storage
+      alt: A user puts a book in the cart on A. Send the next request to B. What state is visible? Local
+        on A. Read on A. 1 book.
+      caption: Local on A → Read on A → 1 book
       steps:
-      - t: A stores the login in shared storage
+      - t: Local on A
+        mark: false
+      - t: Read on A
+        mark: false
+      - t: 1 book
         mark: true
-      - t: Browser sends the session ID to B
-        mark: false
-      - t: B reads the same login
-        mark: false
-  - t: Change
+  - t: Local on A
     figure:
       kind: flow
-      alt: Progress through the example. A stores the login in shared storage. Browser sends the session ID
-        to B. B reads the same login
-      caption: Browser sends the session ID to B
+      alt: A user puts a book in the cart on A. Send the next request to B. What state is visible? Local
+        on A. Read on B. Empty cart.
+      caption: Local on A → Read on B → Empty cart
       steps:
-      - t: A stores the login in shared storage
+      - t: Local on A
         mark: false
-      - t: Browser sends the session ID to B
+      - t: Read on B
+        mark: false
+      - t: Empty cart
         mark: true
-      - t: B reads the same login
-        mark: false
-  - t: Result
+  - t: Shared store
     figure:
       kind: flow
-      alt: Progress through the example. A stores the login in shared storage. Browser sends the session ID
-        to B. B reads the same login
-      caption: B reads the same login
+      alt: A user puts a book in the cart on A. Send the next request to B. What state is visible? Shared
+        store. Read on B. 1 book.
+      caption: Shared store → Read on B → 1 book
       steps:
-      - t: A stores the login in shared storage
+      - t: Shared store
         mark: false
-      - t: Browser sends the session ID to B
+      - t: Read on B
         mark: false
-      - t: B reads the same login
+      - t: 1 book
         mark: true
 - kind: sequence
   alt: Ana logs in at server 1, which saves the session in a shared store. The next request reaches server
     2, which asks the store who this is, gets Ana, and shows the page.
-  caption: Server 2 has never seen Ana. It can answer all the same, because the session is in the store and
-    not in server 1.
+  caption: Server 2 has never seen Ana. It can answer all the same, because the session is in the store
+    and not in server 1.
   who:
   - Ana
   - Server 1
@@ -146,8 +147,8 @@ stateless-servers:
     dashed: true
 load-balancing:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A pool rotates requests evenly but one
-    worker gets long exports. What can still differ?
+  alt: Make a prediction before exploring the example. A pool rotates requests evenly but one worker gets
+    long exports. What can still differ?
   caption: A pool rotates requests evenly but one worker gets long exports. What can still differ?
   options:
   - t: Total assignments after complete rounds
@@ -157,51 +158,57 @@ load-balancing:
     note: Equal counts need not mean equal work.
   then: A load balancer selects a healthy backend for each request.
 - kind: explore
-  alt: Trace the decisions in order. Send request 1 to A. Send request 2 to B. Return request 3 to A
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Four requests cost 9, 1, 9 and 1 seconds on
+    two serial workers. Compare total work assigned before execution.
+  caption: Four requests cost 9, 1, 9 and 1 seconds on two serial workers. Compare total work assigned
+    before execution.
+  control: Compare
   frames:
-  - t: Start
+  - t: Alternate
     figure:
       kind: flow
-      alt: Progress through the example. Send request 1 to A. Send request 2 to B. Return request 3 to A
-      caption: Send request 1 to A
+      alt: Four requests cost 9, 1, 9 and 1 seconds on two serial workers. Compare total work assigned
+        before execution. Alternate. A gets 9 + 9. B gets 1 + 1.
+      caption: Alternate → A gets 9 + 9 → B gets 1 + 1
       steps:
-      - t: Send request 1 to A
+      - t: Alternate
+        mark: false
+      - t: A gets 9 + 9
+        mark: false
+      - t: B gets 1 + 1
         mark: true
-      - t: Send request 2 to B
-        mark: false
-      - t: Return request 3 to A
-        mark: false
-  - t: Change
+  - t: Swap last two
     figure:
       kind: flow
-      alt: Progress through the example. Send request 1 to A. Send request 2 to B. Return request 3 to A
-      caption: Send request 2 to B
+      alt: Four requests cost 9, 1, 9 and 1 seconds on two serial workers. Compare total work assigned
+        before execution. Swap last two. A gets 9 + 1. B gets 1 + 9.
+      caption: Swap last two → A gets 9 + 1 → B gets 1 + 9
       steps:
-      - t: Send request 1 to A
+      - t: Swap last two
         mark: false
-      - t: Send request 2 to B
+      - t: A gets 9 + 1
+        mark: false
+      - t: B gets 1 + 9
         mark: true
-      - t: Return request 3 to A
-        mark: false
-  - t: Result
+  - t: Compare
     figure:
       kind: flow
-      alt: Progress through the example. Send request 1 to A. Send request 2 to B. Return request 3 to A
-      caption: Return request 3 to A
+      alt: Four requests cost 9, 1, 9 and 1 seconds on two serial workers. Compare total work assigned
+        before execution. Compare. 18 vs 10 s. 8 s saved.
+      caption: Compare → 18 vs 10 s → 8 s saved
       steps:
-      - t: Send request 1 to A
+      - t: Compare
         mark: false
-      - t: Send request 2 to B
+      - t: 18 vs 10 s
         mark: false
-      - t: Return request 3 to A
+      - t: 8 s saved
         mark: true
 - kind: cells
-  alt: Nine requests in turn go to servers A, B, C, A, then C, A, C, A, C, because B missed its health check
-    after request 4. Of 900 requests a second, each server first gets 300. Without B, A and C get 450 each.
-  caption: After request 4, B misses its health check and is skipped. A and C now carry its share too, so
-    each needs room for 450 from the start.
+  alt: Nine requests in turn go to servers A, B, C, A, then C, A, C, A, C, because B missed its health
+    check after request 4. Of 900 requests a second, each server first gets 300. Without B, A and C get
+    450 each.
+  caption: After request 4, B misses its health check and is skipped. A and C now carry its share too,
+    so each needs room for 450 from the start.
   rows:
   - label: 'Round robin: the server of each request'
     cells:
@@ -249,8 +256,8 @@ load-balancing:
     - C
 systems-health-checks:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A server accepts network connections
-    but cannot load its routes. Should it receive traffic?
+  alt: Make a prediction before exploring the example. A server accepts network connections but cannot
+    load its routes. Should it receive traffic?
   caption: A server accepts network connections but cannot load its routes. Should it receive traffic?
   options:
   - t: Route immediately
@@ -260,54 +267,54 @@ systems-health-checks:
     note: An open port is weaker evidence than a working handler.
   then: A readiness probe tests whether an instance can serve traffic.
 - kind: explore
-  alt: Trace the decisions in order. Probe a loading instance. Exclude it while unready. Admit it after successful
-    checks
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A server starts, loads routes, then drains
+    before shutdown. Should it receive a new request?
+  caption: A server starts, loads routes, then drains before shutdown. Should it receive a new request?
+  control: Compare
   frames:
-  - t: Start
+  - t: Starting
     figure:
       kind: flow
-      alt: Progress through the example. Probe a loading instance. Exclude it while unready. Admit it after
-        successful checks
-      caption: Probe a loading instance
+      alt: A server starts, loads routes, then drains before shutdown. Should it receive a new request?
+        Starting. Process alive. Routes missing.
+      caption: Starting → Process alive → Routes missing
       steps:
-      - t: Probe a loading instance
+      - t: Starting
+        mark: false
+      - t: Process alive
+        mark: false
+      - t: Routes missing
         mark: true
-      - t: Exclude it while unready
-        mark: false
-      - t: Admit it after successful checks
-        mark: false
-  - t: Change
+  - t: Ready
     figure:
       kind: flow
-      alt: Progress through the example. Probe a loading instance. Exclude it while unready. Admit it after
-        successful checks
-      caption: Exclude it while unready
+      alt: A server starts, loads routes, then drains before shutdown. Should it receive a new request?
+        Ready. Probe succeeds. Admit traffic.
+      caption: Ready → Probe succeeds → Admit traffic
       steps:
-      - t: Probe a loading instance
+      - t: Ready
         mark: false
-      - t: Exclude it while unready
+      - t: Probe succeeds
+        mark: false
+      - t: Admit traffic
         mark: true
-      - t: Admit it after successful checks
-        mark: false
-  - t: Result
+  - t: Draining
     figure:
       kind: flow
-      alt: Progress through the example. Probe a loading instance. Exclude it while unready. Admit it after
-        successful checks
-      caption: Admit it after successful checks
+      alt: A server starts, loads routes, then drains before shutdown. Should it receive a new request?
+        Draining. Finish old work. No new calls.
+      caption: Draining → Finish old work → No new calls
       steps:
-      - t: Probe a loading instance
+      - t: Draining
         mark: false
-      - t: Exclude it while unready
+      - t: Finish old work
         mark: false
-      - t: Admit it after successful checks
+      - t: No new calls
         mark: true
 rate-limiting:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. One script uses the full public allowance.
-    Which key isolates customers?
+  alt: Make a prediction before exploring the example. One script uses the full public allowance. Which
+    key isolates customers?
   caption: One script uses the full public allowance. Which key isolates customers?
   options:
   - t: A verified customer ID
@@ -317,55 +324,57 @@ rate-limiting:
     note: A global limit cannot allocate each customer a share.
   then: A rate limit caps accepted requests per key over time.
 - kind: explore
-  alt: Trace the decisions in order. Begin with three tokens. Accept three calls. Reject a fourth before refill
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A customer has three tokens shared across
+    servers. Each accepted call costs one. No refill occurs during this run.
+  caption: A customer has three tokens shared across servers. Each accepted call costs one. No refill
+    occurs during this run.
+  control: Compare
   frames:
-  - t: Start
+  - t: Two calls to A
     figure:
       kind: flow
-      alt: Progress through the example. Begin with three tokens. Accept three calls. Reject a fourth before
-        refill
-      caption: Begin with three tokens
+      alt: A customer has three tokens shared across servers. Each accepted call costs one. No refill
+        occurs during this run. Two calls to A. Spend 2. 1 left.
+      caption: Two calls to A → Spend 2 → 1 left
       steps:
-      - t: Begin with three tokens
+      - t: Two calls to A
+        mark: false
+      - t: Spend 2
+        mark: false
+      - t: 1 left
         mark: true
-      - t: Accept three calls
-        mark: false
-      - t: Reject a fourth before refill
-        mark: false
-  - t: Change
+  - t: One call to B
     figure:
       kind: flow
-      alt: Progress through the example. Begin with three tokens. Accept three calls. Reject a fourth before
-        refill
-      caption: Accept three calls
+      alt: A customer has three tokens shared across servers. Each accepted call costs one. No refill
+        occurs during this run. One call to B. Spend 1. 0 left.
+      caption: One call to B → Spend 1 → 0 left
       steps:
-      - t: Begin with three tokens
+      - t: One call to B
         mark: false
-      - t: Accept three calls
+      - t: Spend 1
+        mark: false
+      - t: 0 left
         mark: true
-      - t: Reject a fourth before refill
-        mark: false
-  - t: Result
+  - t: Back to A
     figure:
       kind: flow
-      alt: Progress through the example. Begin with three tokens. Accept three calls. Reject a fourth before
-        refill
-      caption: Reject a fourth before refill
+      alt: A customer has three tokens shared across servers. Each accepted call costs one. No refill
+        occurs during this run. Back to A. Empty bucket. Reject.
+      caption: Back to A → Empty bucket → Reject
       steps:
-      - t: Begin with three tokens
+      - t: Back to A
         mark: false
-      - t: Accept three calls
+      - t: Empty bucket
         mark: false
-      - t: Reject a fourth before refill
+      - t: Reject
         mark: true
 - kind: plot
-  alt: Tokens in a bucket of size 2 with one new token a second. Two requests at second 0 empty it and a third
-    is refused. At second 1 a token is back and is used. Then the level climbs to 2 at second 3 and stays
-    there.
-  caption: The size, 2, is the largest burst. The slope, one token a second, is the long-term limit. A long
-    pause saves up no more than 2.
+  alt: Tokens in a bucket of size 2 with one new token a second. Two requests at second 0 empty it and
+    a third is refused. At second 1 a token is back and is used. Then the level climbs to 2 at second
+    3 and stays there.
+  caption: The size, 2, is the largest burst. The slope, one token a second, is the long-term limit. A
+    long pause saves up no more than 2.
   x:
   - -0.35
   - 5

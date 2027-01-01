@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Enqueue receipt 42.
   items:
   - Enqueue receipt 42
   - Worker sends receipt 42
@@ -35,7 +34,7 @@ exercises:
   concept: message-queues
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: A crash after an early acknowledgement can lose the job.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Remove the job at pickup and trust the worker to finish
   replies:
   - piece: Remove the job at pickup and trust the worker to finish
-    note: A crash after an early acknowledgement can lose the job.
+    note: A crash after an early acknowledgement can lose the job. Deleting a job at pickup leaves nothing
+      to retry after a crash. Delaying acknowledgement also means handling replays.
 - key: decision
   concept: message-queues
   kind: check
@@ -92,7 +92,8 @@ exercises:
   concept: message-queues
   kind: check
   dimension: application
-  prompt: A backlog of 36 receives no new work. At nine completions per second how many seconds until empty?
+  prompt: A backlog of 36 receives no new work. At nine completions per second how many seconds until
+    empty?
   reference_answer: Divide by the completion rate.
   difficulty: 2
   format: numeric
@@ -100,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: message-queues
   kind: check
-  dimension: application
-  prompt: A worker crashes after sending but before acknowledging. What is possible?
-  reference_answer: The queue may still consider the job unfinished.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The same job runs again
-    correct: true
-  - text: Delivery can never repeat
-    note: The queue may still consider the job unfinished.
   case_of: repair
+  format: numeric
+  concept: message-queues
+  prompt: A worker acknowledges six jobs on receipt and finishes only four before crashing. Without redelivery
+    or another copy, how many jobs are lost?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Two acknowledgements preceded unfinished work.
 - key: another-decision
   concept: message-queues
   kind: check
@@ -129,8 +128,8 @@ exercises:
   concept: message-queues
   kind: check
   dimension: application
-  prompt: A worker receives 90 jobs per minute for two minutes while processing 60 per minute. Arrivals then
-    stop. How many seconds until the backlog clears?
+  prompt: A worker receives 90 jobs per minute for two minutes while processing 60 per minute. Arrivals
+    then stop. How many seconds until the backlog clears?
   reference_answer: Sixty remaining jobs take one more minute.
   difficulty: 3
   format: numeric
@@ -142,7 +141,8 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  prompt: A backlog of 36 receives no new work. At nine completions per second how many seconds until empty?
+  prompt: A backlog of 36 receives no new work. At nine completions per second how many seconds until
+    empty?
   reference_answer: Divide by the completion rate.
   difficulty: 2
   format: blanks
@@ -167,8 +167,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A worker receives 90 jobs per minute for two minutes while processing 60 per minute. Arrivals then
-    stop. How many seconds until the backlog clears?
+  prompt: A worker receives 90 jobs per minute for two minutes while processing 60 per minute. Arrivals
+    then stop. How many seconds until the backlog clears?
   reference_answer: Sixty remaining jobs take one more minute.
   difficulty: 3
   format: numeric
@@ -210,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: message-queues -->
 <!-- short -->
 
@@ -222,19 +225,12 @@ A producer places a job in a queue. A worker processes it and acknowledges compl
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: message-queues -->
 <!-- short -->
-
-**A receipt email is slow. What could move off the purchase path?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -245,10 +241,8 @@ Acknowledge after successful processing. A crash after an early acknowledgement 
 
 <!-- task: new-case -->
 
-### Take it with you
-The queue may still consider the job unfinished.
-
-**Check your result.** A backlog of 80 drains at 12 per minute while 4 arrive each minute. Minutes to empty? 10. The net drain is eight per minute.
+### Before you move on
+What must be stored together so a replay cannot change the balance twice?
 
 ## Queues {#read}
 <!-- locator: Full text -->
@@ -266,6 +260,17 @@ A producer places a job in a queue. A worker processes it and acknowledges compl
 Acknowledge after successful processing. A crash after an early acknowledgement can lose the job.
 
 **A worker crashes after sending but before acknowledging. What is possible?** The queue may still consider the job unfinished.
+
+### Compare the outcomes
+One queued job changes a balance. Crash the worker at different points and assume unacknowledged jobs are redelivered.
+
+1. Ack first → Crash before work → Job lost
+2. Apply first → Crash before ack → Replay risk
+3. Deduplicate → Replay same ID → One effect
+
+**Watch for this mistake.** Deleting a job at pickup leaves nothing to retry after a crash. Delaying acknowledgement also means handling replays.
+
+**Think back.** What must be stored together so a replay cannot change the balance twice?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

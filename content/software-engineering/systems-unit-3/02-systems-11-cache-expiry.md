@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Fill at second 10 with lifetime 30.
   items:
   - Fill at second 10 with lifetime 30
   - Change the source at 15
   - Reload on the first request at or after 40
-  reference_answer: Fill at second 10 with lifetime 30 → Change the source at 15 → Reload on the first request
-    at or after 40
+  reference_answer: Fill at second 10 with lifetime 30 → Change the source at 15 → Reload on the first
+    request at or after 40
   difficulty: 2
 - key: measure
   concept: cache-invalidation
@@ -35,7 +34,7 @@ exercises:
   concept: cache-invalidation
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: A hot entry might otherwise never refresh.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Restart the lifetime after every cache read
   replies:
   - piece: Restart the lifetime after every cache read
-    note: A hot entry might otherwise never refresh.
+    note: A hot entry might otherwise never refresh. Repeated reads can keep a sliding expiry alive forever.
+      Track time since the last source validation.
 - key: decision
   concept: cache-invalidation
   kind: check
@@ -101,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: cache-invalidation
   kind: check
-  dimension: application
-  prompt: What limits a burst on one expired key?
-  reference_answer: One source request can supply every waiter.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Combine concurrent loads for that key
-    correct: true
-  - text: Give all readers identical retry delays
-    note: One source request can supply every waiter.
   case_of: repair
+  format: numeric
+  concept: cache-invalidation
+  prompt: An entry filled at second 8 expires after 25 seconds. A hit occurs at second 30. With fixed
+    expiry, at which second must the old entry stop being served?
+  answer: 33
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The hit does not restart the timer.
 - key: another-decision
   concept: cache-invalidation
   kind: check
@@ -129,8 +127,8 @@ exercises:
   concept: cache-invalidation
   kind: check
   dimension: application
-  prompt: A value is valid until second 90. Explicit invalidation arrives at second 61. How many seconds earlier
-    is reuse stopped?
+  prompt: A value is valid until second 90. Explicit invalidation arrives at second 61. How many seconds
+    earlier is reuse stopped?
   reference_answer: The deadline moves from 90 to 61.
   difficulty: 3
   format: numeric
@@ -167,8 +165,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A value is valid until second 90. Explicit invalidation arrives at second 61. How many seconds earlier
-    is reuse stopped?
+  prompt: A value is valid until second 90. Explicit invalidation arrives at second 61. How many seconds
+    earlier is reuse stopped?
   reference_answer: The deadline moves from 90 to 61.
   difficulty: 3
   format: numeric
@@ -198,8 +196,8 @@ exercises:
   - Fill at second 10 with lifetime 30
   - Change the source at 15
   - Reload on the first request at or after 40
-  reference_answer: Fill at second 10 with lifetime 30 → Change the source at 15 → Reload on the first request
-    at or after 40
+  reference_answer: Fill at second 10 with lifetime 30 → Change the source at 15 → Reload on the first
+    request at or after 40
   difficulty: 2
   stage: apply
 ---
@@ -211,8 +209,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: cache-invalidation -->
 <!-- short -->
 
@@ -223,19 +224,12 @@ Time to live sets a deadline for reuse after a fill. An explicit invalidation ev
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: cache-invalidation -->
 <!-- short -->
-
-**A cached link lasts 60 seconds. It changes one second after fill. How long could old data remain?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -246,10 +240,8 @@ Enforce a deadline measured from the last real refresh. A hot entry might otherw
 
 <!-- task: new-case -->
 
-### Take it with you
-One source request can supply every waiter.
-
-**Check your result.** Sixty simultaneous misses share one refill. How many source reads are saved compared with independent loads? 59. Only the leader reads.
+### Before you move on
+How long could this particular edit stay hidden?
 
 ## Cache expiry {#read}
 <!-- locator: Full text -->
@@ -267,6 +259,17 @@ Time to live sets a deadline for reuse after a fill. An explicit invalidation ev
 Enforce a deadline measured from the last real refresh. A hot entry might otherwise never refresh.
 
 **What limits a burst on one expired key?** One source request can supply every waiter.
+
+### Compare the outcomes
+A result is cached at second 10 with a fixed 30-second lifetime. The source changes at 15. Predict the first fresh read without invalidation.
+
+1. Second 14 → Age 4 → Still current
+2. Second 39 → Age 29 → Stale hit
+3. Second 40 → Age 30 → Reload
+
+**Watch for this mistake.** Repeated reads can keep a sliding expiry alive forever. Track time since the last source validation.
+
+**Think back.** How long could this particular edit stay hidden?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

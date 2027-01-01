@@ -142,7 +142,9 @@ exercises:
 
 **A payment service**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Trace a payment through a timeout. Count attempts separately from business effects and keep evidence that survives a worker failure.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

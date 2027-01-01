@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Start both calls together.
   items:
   - Start both calls together
   - First finishes at 30 ms
@@ -34,7 +33,7 @@ exercises:
   concept: request-tracing
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Nested spans would be counted twice.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Count parent and child time separately even when nested
   replies:
   - piece: Count parent and child time separately even when nested
-    note: Nested spans would be counted twice.
+    note: Nested spans would be counted twice. A parent span already includes its nested work. Draw intervals
+      on one clock before adding durations.
 - key: decision
   concept: request-tracing
   kind: check
@@ -77,7 +77,8 @@ exercises:
   concept: request-tracing
   kind: check
   dimension: application
-  prompt: Two parallel calls last 30 and 80 ms. How much time passes before both finish if they start together?
+  prompt: Two parallel calls last 30 and 80 ms. How much time passes before both finish if they start
+    together?
   reference_answer: Overlapping durations cannot simply be added.
   difficulty: 2
   format: choice
@@ -99,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: request-tracing
   kind: check
-  dimension: application
-  prompt: Which optimization shortens a parallel wait of 100 and 20 ms?
-  reference_answer: The slower required branch sets completion.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Cut the 20 ms branch to 5
-    note: The slower required branch sets completion.
-  - text: Cut the 100 ms branch to 70
-    correct: true
   case_of: repair
+  format: numeric
+  concept: request-tracing
+  prompt: A 12 ms check precedes two parallel reads of 25 and 50 ms. A final merge takes 8 ms. What is
+    the total in milliseconds?
+  answer: 70
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Add 12, the longer branch of 50, and 8.
 - key: another-decision
   concept: request-tracing
   kind: check
@@ -177,7 +176,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Two parallel calls last 30 and 80 ms. How much time passes before both finish if they start together?
+  prompt: Two parallel calls last 30 and 80 ms. How much time passes before both finish if they start
+    together?
   reference_answer: Overlapping durations cannot simply be added.
   difficulty: 2
   format: choice
@@ -208,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: request-tracing -->
 <!-- short -->
 
@@ -220,19 +223,12 @@ A trace links spans of work for one request. Follow the critical path through se
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: request-tracing -->
 <!-- short -->
-
-**Two parallel calls last 30 and 80 ms. How much time passes before both finish if they start together?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +239,8 @@ Measure elapsed time along the critical path. Nested spans would be counted twic
 
 <!-- task: new-case -->
 
-### Take it with you
-The slower required branch sets completion.
-
-**Check your result.** A parent lasts 95 ms including one 70 ms child. How many ms fall outside that child? 25. Subtract the nested duration.
+### Before you move on
+Which call would you shorten first if both began together?
 
 ## Traces {#read}
 <!-- locator: Full text -->
@@ -264,6 +258,17 @@ A trace links spans of work for one request. Follow the critical path through se
 Measure elapsed time along the critical path. Nested spans would be counted twice.
 
 **Which optimization shortens a parallel wait of 100 and 20 ms?** The slower required branch sets completion.
+
+### Compare the outcomes
+Calls A and B take 30 and 80 ms. Start A at zero and delay B. When have both finished?
+
+1. B starts at 0 → B ends at 80 → 80 ms
+2. B starts at 10 → B ends at 90 → 90 ms
+3. B starts at 30 → B ends at 110 → 110 ms
+
+**Watch for this mistake.** A parent span already includes its nested work. Draw intervals on one clock before adding durations.
+
+**Think back.** Which call would you shorten first if both began together?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

@@ -94,11 +94,11 @@ exercises:
 
 What happens if this runs twice?
 
-Read the log, make a claim, identify evidence and test your fix.
+Which part of the second wave came from customers and which from earlier attempts? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 Identical retry delays create correlated work before the original operations finish. Set a measured timeout and use jitter with a retry budget. If peaks persist without retries, inspect original demand.
 
 ## A second wave {#read}
