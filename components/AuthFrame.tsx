@@ -11,7 +11,7 @@ export const AuthFrame = ({ children }: { children: React.ReactNode }) => (
       <div className="py-2 sm:py-6 lg:my-auto">{children}</div>
     </main>
     <div className="hidden bg-rail p-4 sm:block lg:sticky lg:top-0 lg:flex lg:h-dvh lg:items-center lg:p-12">
-      <PlateWall className="w-full grid-cols-4 max-lg:[&>:nth-child(n+5)]:hidden lg:grid-cols-3" />
+      <PlateWall />
     </div>
   </div>
 );

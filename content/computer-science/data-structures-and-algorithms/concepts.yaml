@@ -1,14 +1,14 @@
 - slug: contiguous-arrays
   name: Arrays
-  definition: Items stored side by side in memory. Jumping to a position is instant, but inserting near the front
-    moves everything behind it.
+  definition: Items stored side by side in memory. Jumping to a position is instant, but inserting near the
+    front moves everything behind it.
   prereqs:
   - lists-and-aliasing
   - big-o
 - slug: linked-lists
   name: Linked lists
-  definition: A chain of nodes, each holding a value and a reference to the next. Joining a node is cheap once you
-    are there, but getting there means walking.
+  definition: A chain of nodes, each holding a value and a reference to the next. Joining a node is cheap
+    once you are there, but getting there means walking.
   prereqs:
   - contiguous-arrays
 - slug: stacks
@@ -19,34 +19,37 @@
   - call-stack
 - slug: queues
   name: Queues
-  definition: A structure where the first item in is the first one out. You add at one end and take from the other.
+  definition: A structure where the first item in is the first one out. You add at one end and take from the
+    other.
   prereqs:
   - stacks
   - linked-lists
 - slug: hash-tables
   name: Hash tables
-  definition: A table that computes from the key where to look, so that a lookup does not have to search all the entries.
+  definition: A table that computes from the key where to look, so that a lookup does not have to search all
+    the entries.
   prereqs:
   - dictionaries
   - contiguous-arrays
 - slug: hash-collisions
   name: Collisions and resizing
-  definition: Two keys can land in the same slot. A table handles this by keeping both and by growing before it gets
-    too full.
+  definition: Two keys can land in the same slot. A table handles this by keeping both and by growing before
+    it gets too full.
   prereqs:
   - hash-tables
   - linked-lists
 - slug: binary-search-trees
   name: Binary search trees
-  definition: A tree where smaller keys go left and larger keys go right, so each step down can rule out a whole branch.
+  definition: A tree where smaller keys go left and larger keys go right, so each step down can rule out a
+    whole branch.
   prereqs:
   - binary-search
   - linked-lists
   - base-case
 - slug: heaps
   name: Heaps and priority queues
-  definition: A tree kept in an array where no parent is larger than its children, so the smallest item is always
-    at the top.
+  definition: A tree kept in an array where no parent is larger than its children, so the smallest item is
+    always at the top.
   prereqs:
   - binary-search-trees
   - queues
@@ -58,21 +61,21 @@
   - big-o
 - slug: breadth-first-search
   name: Graphs and breadth-first search
-  definition: A graph is a set of points with links. Breadth-first search visits the points nearest the start first,
-    and never visits one twice.
+  definition: A graph is a set of points with links. Breadth-first search visits the points nearest the start
+    first, and never visits one twice.
   prereqs:
   - queues
   - hash-tables
 - slug: greedy-algorithms
   name: Greedy algorithms
-  definition: Taking the choice that looks best now and never going back. Fast, but only right for problems with a
-    suitable structure.
+  definition: Taking the choice that looks best now and never going back. Fast, but only right for problems
+    with a suitable structure.
   prereqs:
   - merge-sort
 - slug: dynamic-programming
   name: Dynamic programming
-  definition: Solving each smaller problem once, storing its answer, and building the full answer from the stored
-    ones.
+  definition: Solving each smaller problem once, storing its answer, and building the full answer from the
+    stored ones.
   prereqs:
   - greedy-algorithms
   - base-case
@@ -84,15 +87,135 @@
   - binary-place-value
 - slug: generating-permutations
   name: Generating all orders
-  definition: Stepping through every order of some items, each exactly once, by a rule that turns one order into the
-    next.
+  definition: Stepping through every order of some items, each exactly once, by a rule that turns one order
+    into the next.
   prereqs:
   - contiguous-arrays
   - big-o
 - slug: backtracking-search
   name: Backtracking
-  definition: Building a solution piece by piece, and stepping back as soon as the part you have cannot be completed.
+  definition: Building a solution piece by piece, and stepping back as soon as the part you have cannot be
+    completed.
   prereqs:
   - base-case
   - call-stack
   - generating-permutations
+- slug: dsa-problem-contract
+  name: Pin down the problem
+  definition: Before choosing a method, specify the input, the permitted moves and the output. A limit can
+    make a proposed answer impossible. Ignore details that cannot change feasibility or the score.
+  prereqs: []
+- slug: dsa-counting-work
+  name: Counting steps as the input grows
+  definition: Count one operation whose cost stays roughly constant. Separate setup from repetition. A second
+    full scan adds work, while a scan inside a scan multiplies it.
+  prereqs:
+  - dsa-problem-contract
+- slug: dsa-growth-rates
+  name: 'Big-O: comparing growth'
+  definition: Big-O gives an upper bound on growth. Compare tight bounds for the same input measure. Fixed
+    factors matter for a small run, but a squared term eventually dominates any fixed multiple of n.
+  prereqs:
+  - dsa-counting-work
+- slug: dsa-array-doubling
+  name: 'Dynamic arrays: doubling'
+  definition: When full, double the capacity, copy the old items and write the new one. A single append can
+    cost linear time. Over many appends, geometric growth makes the average cost constant.
+  prereqs:
+  - contiguous-arrays
+- slug: dsa-hash-resize
+  name: Resizing a hash table
+  definition: Load factor divides entries by buckets. Crossing a chosen threshold can trigger growth. Recompute
+    positions using the new capacity or searches may miss entries that still exist.
+  prereqs:
+  - hash-collisions
+- slug: dsa-inward-pointers
+  name: Two pointers
+  definition: For a sorted list, compare the outer pair with the target. Move the left index right if short,
+    or the right index left if over. Stop before using one position twice.
+  prereqs:
+  - dsa-hash-resize
+- slug: dsa-rolling-window
+  name: Sliding window
+  definition: A fixed window keeps a running aggregate over adjacent entries. Subtract the departing value,
+    add the arriving value and move both boundaries. Each slide then needs two arithmetic operations.
+  prereqs:
+  - dsa-inward-pointers
+- slug: dsa-recursive-progress
+  name: Recursion
+  definition: Recursion solves a smaller instance and combines its answer with the current step. Specify a
+    base case and a measure that decreases on every call. Each pending call needs space.
+  prereqs: []
+- slug: dsa-halving-search
+  name: Binary search
+  definition: On ascending data keep an inclusive interval of possible indices. Compare the lower middle with
+    the target. Exclude that index after a miss. A crossed interval proves absence.
+  prereqs:
+  - dsa-recursive-progress
+- slug: dsa-pivot-partition
+  name: 'Quicksort: partition around a pivot'
+  definition: Use three groups for less than, equal to and greater than a chosen pivot. Sort the outer groups
+    recursively. The equal group is already finished, even when many prices repeat.
+  prereqs:
+  - merge-sort
+- slug: dsa-pivot-skew
+  name: Quicksort’s worst case
+  definition: Quicksort pays for each partition. Splitting off only one key leaves nearly the same job, so
+    the scan lengths form a triangle. Random pivots reduce the chance of a long streak without eliminating
+    it.
+  prereqs:
+  - dsa-pivot-partition
+- slug: dsa-tree-paths
+  name: 'Trees: nodes, height and paths'
+  definition: A tree is a connected graph without cycles. Depth counts edges from the root. Height is the
+    largest such depth. A single root has height zero.
+  prereqs: []
+- slug: dsa-tree-balance
+  name: Balanced trees
+  definition: A balanced tree limits height. An AVL tree keeps the two child heights within one at every node.
+    Rotations change parent links while preserving the sorted sequence.
+  prereqs:
+  - binary-search-trees
+- slug: dsa-graph-model
+  name: 'Graphs: turn a problem into dots and lines'
+  definition: A vertex represents a state you can occupy. An edge represents one legal move. Choose direction
+    and weights to match the question. A vertex may need more than a location if future moves depend on past
+    choices.
+  prereqs: []
+- slug: dsa-graph-storage
+  name: 'Storing a graph: list or matrix'
+  definition: A dense matrix reserves V² cells and gives direct edge tests. Lists take O(V + E) space and
+    let you enumerate existing neighbors without scanning every vertex.
+  prereqs:
+  - dsa-graph-model
+- slug: dsa-depth-walk
+  name: Depth-first search
+  definition: Depth-first search remembers unfinished paths on a stack or in recursive calls. Mark a vertex
+    before descending. Backtrack when no unseen neighbor remains. The first path found can be long.
+  prereqs:
+  - breadth-first-search
+- slug: dsa-dependency-order
+  name: Topological sort
+  definition: Draw edges from prerequisite to dependent. Remove a node with zero incoming edges and decrement
+    its successors’ counts. If nodes remain and none is ready, the remaining graph contains a cycle.
+  prereqs:
+  - dsa-depth-walk
+- slug: dsa-weighted-paths
+  name: Dijkstra’s algorithm
+  definition: Start at distance zero and give other stops infinity. Finalize the smallest tentative total
+    and relax its outgoing edges by offering a cheaper route. Nonnegative edges ensure later extensions cannot
+    undercut a settled minimum.
+  prereqs:
+  - dsa-dependency-order
+- slug: dsa-saved-results
+  name: 'Memoization: save repeated answers'
+  definition: Memoization stores a computed result under a key describing its inputs. Look up the key before
+    recursing and save the completed answer. Distinguish an absent entry from a valid zero.
+  prereqs:
+  - backtracking-search
+- slug: dsa-state-choice
+  name: Choosing the subproblem
+  definition: A subproblem state must include everything that changes legal future choices or their value.
+    Test a proposed key by finding two histories it merges. If their best futures differ, the key is incomplete.
+  prereqs:
+  - dsa-saved-results

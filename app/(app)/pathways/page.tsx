@@ -5,7 +5,7 @@ import { RowLink } from "@/components/ui/Pending";
 import { currentUser } from "@/lib/auth/current-user";
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
-import { lessonCount } from "@/lib/lesson-count";
+import { pathwayCount } from "@/lib/lesson-count";
 import { PathwayList } from "./PathwayList";
 
 export const metadata: Metadata = { title: "Pathways · Polymathers" };
@@ -56,7 +56,7 @@ export default async function PathwaysPage() {
               <Plate slug={p.slug} subject={p.subjectSlug} done={p.done} total={p.lessons.length} className="aspect-[4/3] w-28 shrink-0 sm:w-full" />
               <span className="block min-w-0 sm:mt-3">
                 <span className="block text-title">{p.title}</span>
-                <span className="mt-1 block text-small text-text-2">{going.length ? `${p.subject}, ${p.done} of ${lessonCount(p.lessons.length)}` : (STARTS[p.slug] ?? p.subject)}</span>
+                <span className="mt-1 block text-small text-text-2">{going.length ? `${p.subject}, ${p.done} of ${pathwayCount(p.lessons.length, p.slug)}` : (STARTS[p.slug] ?? p.subject)}</span>
               </span>
             </RowLink>
           </li>

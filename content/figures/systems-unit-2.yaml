@@ -1,0 +1,432 @@
+systems-scaling:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A worker is at its memory limit and the
+    job cannot be split. Which change helps directly?
+  caption: A worker is at its memory limit and the job cannot be split. Which change helps directly?
+  options:
+  - t: Add idle workers
+    note: The job still has to fit on one machine.
+  - t: Give the worker more RAM
+    right: true
+    note: The job still has to fit on one machine.
+  then: Scaling up gives one machine more resources.
+- kind: explore
+  alt: Trace the decisions in order. Measure one worker at 80 jobs per minute. Add a matching worker. Test
+    whether the pair reaches 160
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Measure one worker at 80 jobs per minute. Add a matching worker.
+        Test whether the pair reaches 160
+      caption: Measure one worker at 80 jobs per minute
+      steps:
+      - t: Measure one worker at 80 jobs per minute
+        mark: true
+      - t: Add a matching worker
+        mark: false
+      - t: Test whether the pair reaches 160
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Measure one worker at 80 jobs per minute. Add a matching worker.
+        Test whether the pair reaches 160
+      caption: Add a matching worker
+      steps:
+      - t: Measure one worker at 80 jobs per minute
+        mark: false
+      - t: Add a matching worker
+        mark: true
+      - t: Test whether the pair reaches 160
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Measure one worker at 80 jobs per minute. Add a matching worker.
+        Test whether the pair reaches 160
+      caption: Test whether the pair reaches 160
+      steps:
+      - t: Measure one worker at 80 jobs per minute
+        mark: false
+      - t: Add a matching worker
+        mark: false
+      - t: Test whether the pair reaches 160
+        mark: true
+stateless-servers:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A login works only on the server that
+    handled it. Where is the likely dependency?
+  caption: A login works only on the server that handled it. Where is the likely dependency?
+  options:
+  - t: The public site name
+    note: The same request succeeds or fails by destination.
+  - t: Session state in local memory
+    right: true
+    note: The same request succeeds or fails by destination.
+  then: A stateless handler needs no memory of a previous request on that machine.
+- kind: explore
+  alt: Trace the decisions in order. A stores the login in shared storage. Browser sends the session ID to
+    B. B reads the same login
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. A stores the login in shared storage. Browser sends the session ID
+        to B. B reads the same login
+      caption: A stores the login in shared storage
+      steps:
+      - t: A stores the login in shared storage
+        mark: true
+      - t: Browser sends the session ID to B
+        mark: false
+      - t: B reads the same login
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. A stores the login in shared storage. Browser sends the session ID
+        to B. B reads the same login
+      caption: Browser sends the session ID to B
+      steps:
+      - t: A stores the login in shared storage
+        mark: false
+      - t: Browser sends the session ID to B
+        mark: true
+      - t: B reads the same login
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. A stores the login in shared storage. Browser sends the session ID
+        to B. B reads the same login
+      caption: B reads the same login
+      steps:
+      - t: A stores the login in shared storage
+        mark: false
+      - t: Browser sends the session ID to B
+        mark: false
+      - t: B reads the same login
+        mark: true
+- kind: sequence
+  alt: Ana logs in at server 1, which saves the session in a shared store. The next request reaches server
+    2, which asks the store who this is, gets Ana, and shows the page.
+  caption: Server 2 has never seen Ana. It can answer all the same, because the session is in the store and
+    not in server 1.
+  who:
+  - Ana
+  - Server 1
+  - Server 2
+  - Store
+  steps:
+  - a: 0
+    b: 1
+    t: log in
+  - a: 1
+    b: 3
+    t: 'save session 81: Ana'
+  - a: 0
+    b: 2
+    t: next page, session 81
+  - a: 2
+    b: 3
+    t: who is|81?
+  - a: 3
+    b: 2
+    t: Ana
+    dashed: true
+    mark: true
+  - a: 2
+    b: 0
+    t: the page
+    dashed: true
+load-balancing:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A pool rotates requests evenly but one
+    worker gets long exports. What can still differ?
+  caption: A pool rotates requests evenly but one worker gets long exports. What can still differ?
+  options:
+  - t: Total assignments after complete rounds
+    note: Equal counts need not mean equal work.
+  - t: Number of active requests
+    right: true
+    note: Equal counts need not mean equal work.
+  then: A load balancer selects a healthy backend for each request.
+- kind: explore
+  alt: Trace the decisions in order. Send request 1 to A. Send request 2 to B. Return request 3 to A
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Send request 1 to A. Send request 2 to B. Return request 3 to A
+      caption: Send request 1 to A
+      steps:
+      - t: Send request 1 to A
+        mark: true
+      - t: Send request 2 to B
+        mark: false
+      - t: Return request 3 to A
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Send request 1 to A. Send request 2 to B. Return request 3 to A
+      caption: Send request 2 to B
+      steps:
+      - t: Send request 1 to A
+        mark: false
+      - t: Send request 2 to B
+        mark: true
+      - t: Return request 3 to A
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Send request 1 to A. Send request 2 to B. Return request 3 to A
+      caption: Return request 3 to A
+      steps:
+      - t: Send request 1 to A
+        mark: false
+      - t: Send request 2 to B
+        mark: false
+      - t: Return request 3 to A
+        mark: true
+- kind: cells
+  alt: Nine requests in turn go to servers A, B, C, A, then C, A, C, A, C, because B missed its health check
+    after request 4. Of 900 requests a second, each server first gets 300. Without B, A and C get 450 each.
+  caption: After request 4, B misses its health check and is skipped. A and C now carry its share too, so
+    each needs room for 450 from the start.
+  rows:
+  - label: 'Round robin: the server of each request'
+    cells:
+    - A
+    - B
+    - C
+    - A
+    - C
+    - A
+    - C
+    - A
+    - C
+    index:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+  - label: 900 requests a second, all healthy
+    cells:
+    - '300'
+    - '300'
+    - '300'
+    index:
+    - A
+    - B
+    - C
+  - label: The same 900, B is out
+    cells:
+    - '450'
+    - '0'
+    - '450'
+    marks:
+    - 0
+    - 2
+    ghosts:
+    - 1
+    index:
+    - A
+    - B
+    - C
+systems-health-checks:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A server accepts network connections
+    but cannot load its routes. Should it receive traffic?
+  caption: A server accepts network connections but cannot load its routes. Should it receive traffic?
+  options:
+  - t: Route immediately
+    note: An open port is weaker evidence than a working handler.
+  - t: Wait until it is ready
+    right: true
+    note: An open port is weaker evidence than a working handler.
+  then: A readiness probe tests whether an instance can serve traffic.
+- kind: explore
+  alt: Trace the decisions in order. Probe a loading instance. Exclude it while unready. Admit it after successful
+    checks
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Probe a loading instance. Exclude it while unready. Admit it after
+        successful checks
+      caption: Probe a loading instance
+      steps:
+      - t: Probe a loading instance
+        mark: true
+      - t: Exclude it while unready
+        mark: false
+      - t: Admit it after successful checks
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Probe a loading instance. Exclude it while unready. Admit it after
+        successful checks
+      caption: Exclude it while unready
+      steps:
+      - t: Probe a loading instance
+        mark: false
+      - t: Exclude it while unready
+        mark: true
+      - t: Admit it after successful checks
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Probe a loading instance. Exclude it while unready. Admit it after
+        successful checks
+      caption: Admit it after successful checks
+      steps:
+      - t: Probe a loading instance
+        mark: false
+      - t: Exclude it while unready
+        mark: false
+      - t: Admit it after successful checks
+        mark: true
+rate-limiting:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. One script uses the full public allowance.
+    Which key isolates customers?
+  caption: One script uses the full public allowance. Which key isolates customers?
+  options:
+  - t: A verified customer ID
+    right: true
+    note: A global limit cannot allocate each customer a share.
+  - t: A single global counter
+    note: A global limit cannot allocate each customer a share.
+  then: A rate limit caps accepted requests per key over time.
+- kind: explore
+  alt: Trace the decisions in order. Begin with three tokens. Accept three calls. Reject a fourth before refill
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Begin with three tokens. Accept three calls. Reject a fourth before
+        refill
+      caption: Begin with three tokens
+      steps:
+      - t: Begin with three tokens
+        mark: true
+      - t: Accept three calls
+        mark: false
+      - t: Reject a fourth before refill
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Begin with three tokens. Accept three calls. Reject a fourth before
+        refill
+      caption: Accept three calls
+      steps:
+      - t: Begin with three tokens
+        mark: false
+      - t: Accept three calls
+        mark: true
+      - t: Reject a fourth before refill
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Begin with three tokens. Accept three calls. Reject a fourth before
+        refill
+      caption: Reject a fourth before refill
+      steps:
+      - t: Begin with three tokens
+        mark: false
+      - t: Accept three calls
+        mark: false
+      - t: Reject a fourth before refill
+        mark: true
+- kind: plot
+  alt: Tokens in a bucket of size 2 with one new token a second. Two requests at second 0 empty it and a third
+    is refused. At second 1 a token is back and is used. Then the level climbs to 2 at second 3 and stays
+    there.
+  caption: The size, 2, is the largest burst. The slope, one token a second, is the long-term limit. A long
+    pause saves up no more than 2.
+  x:
+  - -0.35
+  - 5
+  y:
+  - 0
+  - 2.6
+  xlabel: seconds
+  ylabel: tokens in the bucket
+  xticks:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  yticks:
+  - 0
+  - 1
+  - 2
+  marks:
+  - line:
+    - - 0
+      - 2
+    - - 0
+      - 2
+    - - 0
+      - 1
+    - - 0
+      - 1
+    - - 0
+      - 0
+    - - 0
+      - 0
+    - - 1
+      - 1
+    - - 1
+      - 0
+    - - 3
+      - 2
+    - - 5
+      - 2
+  - dots:
+    - - 0
+      - 2
+    - - 0
+      - 1
+    - - 1
+      - 1
+  - dots:
+    - - 0
+      - 0
+    mark: true
+    t: 'third request: refused'
+    at:
+    - 2.95
+    - 0.2
+  - text: full
+    at:
+    - 4
+    - 2.2
+  - text: one passes
+    at:
+    - 1.05
+    - 1.3

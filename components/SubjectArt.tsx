@@ -68,19 +68,56 @@ const art = {
 
 export type SubjectSlug = keyof typeof art;
 
-export function SubjectArt({ subject }: { subject: SubjectSlug }) {
+export function SubjectArt({ subject, compact = false }: { subject: SubjectSlug; compact?: boolean }) {
   return (
-    <span aria-hidden="true" className="relative block overflow-hidden rounded-[14px]" style={{ backgroundColor: `var(--subject-${subject})`, colorScheme: "light" }}>
-      <svg viewBox="0 0 320 128" fill="none" stroke={paper} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="block w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105">
+    <span aria-hidden="true" className={`relative block overflow-hidden ${compact ? "rounded-[clamp(6px,1.3vw,18px)] ring-1 ring-white/25 shadow-lg" : "rounded-[14px]"}`} style={{ backgroundColor: `var(--subject-${subject})`, colorScheme: "light" }}>
+      <svg viewBox={compact ? "64 -16 192 160" : "0 0 320 128"} fill="none" stroke={paper} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="block w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105">
         <g strokeWidth="1" opacity=".11">
-          {Array.from({ length: 19 }, (_, i) => <path key={i} d={`M${16 * (i + 1)} 0v128`} />)}
-          {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M0 ${16 * (i + 1)}h320`} />)}
+          {Array.from({ length: 19 }, (_, i) => <path key={i} d={`M${16 * (i + 1)} -16v160`} />)}
+          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M0 ${16 * i}h320`} />)}
         </g>
-        <path d="M42 34h12m-6-6v12M267 94h10m-5-5v10" strokeWidth="2" opacity=".75" />
-        <circle cx="68" cy="88" r="3" fill={gold} stroke="none" />
-        <circle cx="256" cy="30" r="3" fill={pink} stroke="none" />
+        <path d={compact ? "M82 10h10m-5-5v10M229 117h10m-5-5v10" : "M42 34h12m-6-6v12M267 94h10m-5-5v10"} strokeWidth="2" opacity=".75" />
+        <circle cx={compact ? 87 : 68} cy={compact ? 113 : 88} r="3" fill={gold} stroke="none" />
+        <circle cx={compact ? 235 : 256} cy={compact ? 11 : 30} r="3" fill={pink} stroke="none" />
         {art[subject]}
       </svg>
+    </span>
+  );
+}
+
+export function SubjectArc({ subjects }: { subjects: SubjectSlug[] }) {
+  return (
+    <div aria-hidden="true" className="overflow-hidden bg-linear-to-b from-rail from-60% to-ground to-60% px-3 pt-3 pb-5 md:px-8">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-6 items-start gap-[clamp(6px,1.5vw,20px)]">
+        {subjects.map((subject) => (
+          <div className="arc-plate" key={subject}>
+            <SubjectArt subject={subject} compact />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export const subjectSlugs = Object.keys(art) as SubjectSlug[];
+
+export function hasSubjectArt(subject?: string): subject is SubjectSlug {
+  return !!subject && Object.hasOwn(art, subject);
+}
+
+export function SubjectGlyph({ subject }: { subject: SubjectSlug }) {
+  return (
+    <svg aria-hidden="true" width="192" height="192" viewBox="64 -32 192 192" fill="none" stroke={paper} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="block size-full">
+      {art[subject]}
+    </svg>
+  );
+}
+
+export function SubjectBadge({ subject }: { subject?: string }) {
+  if (!hasSubjectArt(subject)) return null;
+  return (
+    <span aria-hidden="true" className="inline-block size-7 shrink-0 rounded-[7px]" style={{ backgroundColor: `var(--subject-${subject})`, colorScheme: "light" }}>
+      <SubjectGlyph subject={subject} />
     </span>
   );
 }
