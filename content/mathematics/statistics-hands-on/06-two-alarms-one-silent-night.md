@@ -19,10 +19,11 @@ exercises:
   - 02:01  alarm B has no power
   - plan   battery 7 runs A and B
   - plan   both fail 1 in 10,000
-  solved: &id001
+  solved:
   - Say in one sentence why both failed.
   - Find the line that names one thing behind both.
   - A fix takes that one thing away.
+  - 'Smaller case: two lamps go dark, and both hang on one fuse. The fuse is the line to look for.'
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -79,7 +80,11 @@ exercises:
   - plan   each lost 1 day in 100
   - plan   disk 3 holds both copies
   - 14:30  the user writes to you
-  solved: *id001
+  solved:
+  - Say in one sentence why both failed.
+  - Find the line that names one thing behind both.
+  - A fix takes that one thing away.
+  - 'Smaller case: two lamps go dark, and both hang on one fuse. The fuse is the line to look for.'
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -137,7 +142,11 @@ exercises:
   - '00:11  Bo’s phone: not reached'
   - plan   each missed 1 in 50
   - 'plan   network Blue: Ana and Bo'
-  solved: *id001
+  solved:
+  - Say in one sentence why both failed.
+  - Find the line that names one thing behind both.
+  - A fix takes that one thing away.
+  - 'Smaller case: two lamps go dark, and both hang on one fuse. The fuse is the line to look for.'
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -199,6 +208,8 @@ exercises:
   - Take one alarm’s share of nights.
   - Then that share of the other one’s silent nights.
   - 'Far more than that means: they’re linked.'
+  - 'Smaller case: in 100 nights, two things fail on 10 nights each. Separately, both would fail on 1 night. If
+    it’s 9, they’re linked.'
   parts:
   - kind: number
     ask: 'If they fail separately: on how many nights should both be silent?'
@@ -247,6 +258,8 @@ exercises:
   - Take one alarm’s share of nights.
   - Then that share of the other one’s silent nights.
   - 'Far more than that means: they’re linked.'
+  - 'Smaller case: in 100 nights, two things fail on 10 nights each. Separately, both would fail on 1 night. If
+    it’s 9, they’re linked.'
   parts:
   - kind: number
     ask: 'If they fail separately: on how many nights should both be silent?'
@@ -295,6 +308,8 @@ exercises:
   - Take one alarm’s share of nights.
   - Then that share of the other one’s silent nights.
   - 'Far more than that means: they’re linked.'
+  - 'Smaller case: in 100 nights, two things fail on 10 nights each. Separately, both would fail on 1 night. If
+    it’s 9, they’re linked.'
   parts:
   - kind: number
     ask: 'If they fail separately: on how many nights should both be silent?'
@@ -343,6 +358,7 @@ exercises:
   - The claim names a cause. Which line names it, too?
   - Lines that say “it failed” don’t say why.
   - A good test could come out against you.
+  - 'Smaller case: “The dog ate it.” The line you need names the dog, not the empty plate.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -378,6 +394,7 @@ exercises:
   - The claim names a cause. Which line names it, too?
   - Lines that say “it failed” don’t say why.
   - A good test could come out against you.
+  - 'Smaller case: “The dog ate it.” The line you need names the dog, not the empty plate.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -406,13 +423,15 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: Before you call it {{bad luck}}, look for {{one cause}} behind both. Multiplying only works for things that
-    fail {{separately}}.
+  text: 1 in 10,000 holds only if they fail {{separately}}. First check what they {{share}}, such as one {{power
+    cable}}.
   decoys:
-  - two causes
   - together
-  prompt: Two things failed on the same night. What do you ask first?
-  reference_answer: Whether one thing stands behind both.
+  - cost
+  - brand of ice
+  prompt: 'Two freezers failed in one night. The owner says: “Each fails once in 100 nights, so this was 1 in 10,000.
+    Bad luck!” Finish your answer.'
+  reference_answer: 1 in 10,000 holds only for freezers that fail separately.
   difficulty: 1
 - key: incident-recall-2
   concept: claim-and-evidence

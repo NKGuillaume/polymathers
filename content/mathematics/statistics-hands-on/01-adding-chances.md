@@ -19,6 +19,7 @@ exercises:
   - Add the two shares.
   - Who got counted twice? Take them off once.
   - Everybody together is 100%.
+  - 'Smaller case: of 10 people, 5 dance, 4 sing, 2 do both. 5 + 4 − 2 = 7 do something, and 3 do neither.'
   parts:
   - kind: number
     ask: What share does at least one of the two, in %?
@@ -53,6 +54,7 @@ exercises:
   - Add the two shares.
   - Who got counted twice? Take them off once.
   - Everybody together is 100%.
+  - 'Smaller case: of 10 people, 5 dance, 4 sing, 2 do both. 5 + 4 − 2 = 7 do something, and 3 do neither.'
   parts:
   - kind: number
     ask: What share does at least one of the two, in %?
@@ -88,6 +90,7 @@ exercises:
   - Add the two shares.
   - Who got counted twice? Take them off once.
   - Everybody together is 100%.
+  - 'Smaller case: of 10 people, 5 dance, 4 sing, 2 do both. 5 + 4 − 2 = 7 do something, and 3 do neither.'
   parts:
   - kind: number
     ask: What share does at least one of the two, in %?
@@ -184,6 +187,8 @@ exercises:
   - The sum is too big. By how much?
   - What’s too much was counted twice.
   - 'Exactly one: at least one, without those who do both.'
+  - 'Smaller case: of 10 people, 6 and 7 do one thing each, and all 10 do something. 6 + 7 = 13, so 3 were counted
+    twice.'
   parts:
   - kind: number
     ask: What share does both, in %?
@@ -218,6 +223,8 @@ exercises:
   - The sum is too big. By how much?
   - What’s too much was counted twice.
   - 'Exactly one: at least one, without those who do both.'
+  - 'Smaller case: of 10 people, 6 and 7 do one thing each, and all 10 do something. 6 + 7 = 13, so 3 were counted
+    twice.'
   parts:
   - kind: number
     ask: What share does both, in %?
@@ -253,6 +260,8 @@ exercises:
   - The sum is too big. By how much?
   - What’s too much was counted twice.
   - 'Exactly one: at least one, without those who do both.'
+  - 'Smaller case: of 10 people, 6 and 7 do one thing each, and all 10 do something. 6 + 7 = 13, so 3 were counted
+    twice.'
   parts:
   - kind: number
     ask: What share does both, in %?
@@ -288,6 +297,7 @@ exercises:
   - Work with messages, not with percentages.
   - Each share counts only those who got that far.
   - At the end, divide by everybody.
+  - 'Smaller case: half of 100 open, so 50. A tenth of those click, so 5. That’s 5% of the 100.'
   parts:
   - kind: number
     ask: How many get through the first two steps?
@@ -323,6 +333,7 @@ exercises:
   - Work with messages, not with percentages.
   - Each share counts only those who got that far.
   - At the end, divide by everybody.
+  - 'Smaller case: half of 100 open, so 50. A tenth of those click, so 5. That’s 5% of the 100.'
   parts:
   - kind: number
     ask: How many get through the first two steps?
@@ -359,6 +370,7 @@ exercises:
   - Work with messages, not with percentages.
   - Each share counts only those who got that far.
   - At the end, divide by everybody.
+  - 'Smaller case: half of 100 open, so 50. A tenth of those click, so 5. That’s 5% of the 100.'
   parts:
   - kind: number
     ask: How many get through the first two steps?
@@ -396,6 +408,7 @@ exercises:
   - Start with 100 visitors and split them.
   - Multiply inside each group.
   - Nobody is in both groups, so the two results can be added.
+  - 'Smaller case: 5 of 10 use a phone, 2 of them buy. 5 don’t, 1 of them buys. 2 + 1 = 3 of 10.'
   parts:
   - kind: number
     ask: Of 100 visitors, how many use a phone and sign up?
@@ -431,6 +444,7 @@ exercises:
   - Start with 100 visitors and split them.
   - Multiply inside each group.
   - Nobody is in both groups, so the two results can be added.
+  - 'Smaller case: 5 of 10 use a phone, 2 of them buy. 5 don’t, 1 of them buys. 2 + 1 = 3 of 10.'
   parts:
   - kind: number
     ask: Of 100 visitors, how many come from an ad and come back?
@@ -468,6 +482,7 @@ exercises:
   - Start with 100 visitors and split them.
   - Multiply inside each group.
   - Nobody is in both groups, so the two results can be added.
+  - 'Smaller case: 5 of 10 use a phone, 2 of them buy. 5 don’t, 1 of them buys. 2 + 1 = 3 of 10.'
   parts:
   - kind: number
     ask: Of 100 visitors, how many see the short page and buy?
@@ -502,10 +517,11 @@ exercises:
   - email, push, both = 40, 30, 12
   - reached = email + push
   - 'print(reached)   # 70'
-  solved: &id001
+  solved:
   - Work the right answer out by hand first.
   - Say what each name holds, and in which unit.
   - Follow the numbers line by line until they part.
+  - 'Smaller case: 5 opened one, 5 the other, and 5 both. Then it’s the same 5 people: 5 + 5 − 5.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -552,7 +568,11 @@ exercises:
   - either = scroll + click - both
   - neither = 100 - scroll - click
   - 'print(neither)   # 20'
-  solved: *id001
+  solved:
+  - Work the right answer out by hand first.
+  - Say what each name holds, and in which unit.
+  - Follow the numbers line by line until they part.
+  - 'Smaller case: 5 opened one, 5 the other, and 5 both. Then it’s the same 5 people: 5 + 5 − 5.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -597,7 +617,11 @@ exercises:
   - email, push, both = 45, 25, 20
   - reached = email + push - both
   - 'print(reached)   # 50'
-  solved: *id001
+  solved:
+  - Work the right answer out by hand first.
+  - Say what each name holds, and in which unit.
+  - Follow the numbers line by line until they part.
+  - 'Smaller case: 5 opened one, 5 the other, and 5 both. Then it’s the same 5 people: 5 + 5 − 5.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -625,12 +649,14 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: The chance of A or B is the chance of A {{plus}} the chance of B, {{minus}} the chance of {{both}}.
+  text: 70% is right only if {{nobody}} opened both. If 10% did, you reached {{60%}}, because they were counted
+    {{twice}}.
   decoys:
-  - times
-  - neither
-  prompt: How do you get the chance of A or B?
-  reference_answer: Chance of A plus chance of B, minus the chance of both.
+  - everybody
+  - 80%
+  - once
+  prompt: 'A colleague writes: “40% opened the email, 30% the push message, so we reached 70%.” Finish your answer.'
+  reference_answer: 70% is right only if nobody opened both. Everybody who did was counted twice.
   difficulty: 1
 - key: add-recall-2
   concept: adding-chances
@@ -697,13 +723,14 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: Multiply 30% by the share of {{those who clicked}} that {{signs up}}. The result is never {{larger}} than
-    30%.
+  text: That can’t be. Whoever does both has {{clicked}}, so it’s at most {{30%}}. To get the real number, ask what
+    share of {{those who clicked}} signed up.
   decoys:
+  - signed up
+  - 45%
   - all visitors
-  - smaller
-  prompt: 30% of visitors click. How do you get the chance that a visitor clicks and signs up?
-  reference_answer: Multiply by the share of those who clicked that signs up.
+  prompt: 30% of visitors click. A report says that 45% “click and sign up”. Finish your answer.
+  reference_answer: Whoever does both has clicked, so it can’t be more than 30%.
   difficulty: 1
 - key: multiply-recall-2
   concept: multiplying-chances

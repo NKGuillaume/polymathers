@@ -3,11 +3,13 @@ import { askProblems, askShape } from "./ask";
 import { boardProblems, boardShape } from "./board";
 import { cluesProblems, cluesShape } from "./clues";
 import { crowdProblems, crowdShape } from "./crowd";
+import { drawsProblems, drawsShape } from "./draws";
 import { fitProblems, fitShape } from "./fit";
 import { machineProblems, machineShape } from "./machine";
 import { motionProblems, motionShape } from "./motion";
 import { shadowProblems, shadowShape } from "./shadow";
 import { sheetProblems, sheetShape } from "./sheet";
+import { valuesProblems, valuesShape } from "./values";
 
 const t = z.string().min(1);
 const mark = z.boolean().optional();
@@ -131,8 +133,10 @@ const CluesSchema = z.strictObject({ ...base, kind: z.literal("clues"), ...clues
 const ShadowSchema = z.strictObject({ ...base, kind: z.literal("shadow"), ...shadowShape }).superRefine(checked(shadowProblems));
 const FitSchema = z.strictObject({ ...base, kind: z.literal("fit"), ...fitShape }).superRefine(checked(fitProblems));
 const CrowdSchema = z.strictObject({ ...base, kind: z.literal("crowd"), ...crowdShape }).superRefine(checked(crowdProblems));
+const ValuesSchema = z.strictObject({ ...base, kind: z.literal("values"), ...valuesShape }).superRefine(checked(valuesProblems));
+const DrawsSchema = z.strictObject({ ...base, kind: z.literal("draws"), ...drawsShape }).superRefine(checked(drawsProblems));
 const AskSchema = z.strictObject({ ...base, kind: z.literal("ask"), ...askShape }).superRefine(checked(askProblems));
-export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema, BoardSchema, MachineSchema, MotionSchema, SheetSchema, CluesSchema, ShadowSchema, FitSchema, CrowdSchema, AskSchema]);
+export const FigureSchema = z.discriminatedUnion("kind", [StillSchema, ExploreSchema, BoardSchema, MachineSchema, MotionSchema, SheetSchema, CluesSchema, ShadowSchema, FitSchema, CrowdSchema, ValuesSchema, DrawsSchema, AskSchema]);
 export type Figure = z.infer<typeof FigureSchema>;
 export const FIGURES_UNPLACED = 2;
 const FIGURES_MAX = 12;

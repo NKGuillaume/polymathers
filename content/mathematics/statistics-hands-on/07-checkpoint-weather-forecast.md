@@ -27,6 +27,7 @@ exercises:
   - How often is there any rain at all?
   - The sum is too large by the overlap.
   - 'Only Sunday: take the overlap off Sunday.'
+  - 'Smaller case: rain on 5 of 10 Saturdays and 4 Sundays, both on 2. Any rain: 5 + 4 − 2 = 7.'
   parts:
   - kind: number
     ask: Chance of rain on both days, in %?
@@ -60,6 +61,7 @@ exercises:
   - How often is there any rain at all?
   - The sum is too large by the overlap.
   - 'Only Sunday: take the overlap off Sunday.'
+  - 'Smaller case: rain on 5 of 10 Saturdays and 4 Sundays, both on 2. Any rain: 5 + 4 − 2 = 7.'
   parts:
   - kind: number
     ask: Chance of rain on both days, in %?
@@ -94,6 +96,7 @@ exercises:
   - How often is there any rain at all?
   - The sum is too large by the overlap.
   - 'Only Sunday: take the overlap off Sunday.'
+  - 'Smaller case: rain on 5 of 10 Saturdays and 4 Sundays, both on 2. Any rain: 5 + 4 − 2 = 7.'
   parts:
   - kind: number
     ask: Chance of rain on both days, in %?
@@ -128,6 +131,7 @@ exercises:
   - Count 100 days and split them.
   - Each rainy day began clear or cloudy.
   - Divide by the cloudy mornings.
+  - 'Smaller case: 6 of 10 mornings are cloudy, and 3 of these days get rain. 3 of 6 is 50%.'
   parts:
   - kind: number
     ask: Of 100 days, how many start clear and still get rain?
@@ -162,6 +166,7 @@ exercises:
   - Count 100 days and split them.
   - Each rainy day began clear or cloudy.
   - Divide by the cloudy mornings.
+  - 'Smaller case: 6 of 10 mornings are cloudy, and 3 of these days get rain. 3 of 6 is 50%.'
   parts:
   - kind: number
     ask: Of 100 days, how many start clear and still get rain?
@@ -197,6 +202,7 @@ exercises:
   - Count 100 days and split them.
   - Each rainy day began clear or cloudy.
   - Divide by the cloudy mornings.
+  - 'Smaller case: 6 of 10 mornings are cloudy, and 3 of these days get rain. 3 of 6 is 50%.'
   parts:
   - kind: number
     ask: Of 100 days, how many start clear and still get rain?
@@ -232,6 +238,8 @@ exercises:
   - First find out how many days were wet somewhere.
   - 'Then: what would a share of a share be?'
   - Equal means that one town tells you nothing about the other.
+  - 'Smaller case: of 10 days, 5 are wet in A, 4 in B, 7 in at least one. Both: 5 + 4 − 7 = 2, and half of 4 is
+    2 as well.'
   parts:
   - kind: number
     ask: On how many days was it wet in both?
@@ -274,6 +282,8 @@ exercises:
   - First find out how many days were wet somewhere.
   - 'Then: what would a share of a share be?'
   - Equal means that one town tells you nothing about the other.
+  - 'Smaller case: of 10 days, 5 are wet in A, 4 in B, 7 in at least one. Both: 5 + 4 − 7 = 2, and half of 4 is
+    2 as well.'
   parts:
   - kind: number
     ask: On how many days was it wet in both?
@@ -318,6 +328,8 @@ exercises:
   - First find out how many days were wet somewhere.
   - 'Then: what would a share of a share be?'
   - Equal means that one town tells you nothing about the other.
+  - 'Smaller case: of 10 days, 5 are wet in A, 4 in B, 7 in at least one. Both: 5 + 4 − 7 = 2, and half of 4 is
+    2 as well.'
   parts:
   - kind: number
     ask: On how many days was it wet in both?
@@ -361,6 +373,7 @@ exercises:
   - You’re in trouble only when both are wet.
   - How often is that, for each pair?
   - What could make both wet at once?
+  - 'Smaller case: two fields by one river flood together. Two fields by two rivers mostly don’t.'
   parts:
   - kind: choice
     ask: Which two do you rent?
@@ -407,6 +420,7 @@ exercises:
   - You’re in trouble only when both are wet.
   - How often is that, for each pair?
   - What could make both wet at once?
+  - 'Smaller case: two fields by one river flood together. Two fields by two rivers mostly don’t.'
   parts:
   - kind: choice
     ask: Which two do you rent?
@@ -454,6 +468,7 @@ exercises:
   - You’re in trouble only when both are wet.
   - How often is that, for each pair?
   - What could make both wet at once?
+  - 'Smaller case: two fields by one river flood together. Two fields by two rivers mostly don’t.'
   parts:
   - kind: choice
     ask: Which two do you rent?
@@ -501,6 +516,7 @@ exercises:
   - What do you know already? That’s the group.
   - “Of all rainy days” names another group.
   - 'Rainy days: with a warning and without.'
+  - 'Smaller case: 4 warnings, 3 followed by rain, so 75%. 6 rainy days, 3 with a warning: 50%.'
   parts:
   - kind: number
     ask: The forecast says “dry”. Chance that you get wet, in %?
@@ -535,6 +551,7 @@ exercises:
   - What do you know already? That’s the group.
   - “Of all rainy days” names another group.
   - 'Rainy days: with a warning and without.'
+  - 'Smaller case: 4 warnings, 3 followed by rain, so 75%. 6 rainy days, 3 with a warning: 50%.'
   parts:
   - kind: number
     ask: The forecast says “dry”. Chance that you get wet, in %?
@@ -568,6 +585,7 @@ exercises:
   - What do you know already? That’s the group.
   - “Of all rainy days” names another group.
   - 'Rainy days: with a warning and without.'
+  - 'Smaller case: 4 warnings, 3 followed by rain, so 75%. 6 rainy days, 3 with a warning: 50%.'
   parts:
   - kind: number
     ask: The forecast says “dry”. Chance that you get wet, in %?
@@ -603,6 +621,7 @@ exercises:
   - 90% of which days?
   - Count the days that have both.
   - Now divide by the days with the sign.
+  - 'Smaller case: on 9 of 10 rainy days birds flew low, and on 27 dry days, too. Rain came after 9 of 36.'
   parts:
   - kind: choice
     ask: What did they mix up?
@@ -638,6 +657,7 @@ exercises:
   - 80% of which days?
   - Count the days that have both.
   - Now divide by the days with the sign.
+  - 'Smaller case: on 9 of 10 rainy days birds flew low, and on 27 dry days, too. Rain came after 9 of 36.'
   parts:
   - kind: choice
     ask: What did they mix up?
@@ -674,6 +694,7 @@ exercises:
   - 70% of which days?
   - Count the days that have both.
   - Now divide by the days with the sign.
+  - 'Smaller case: on 9 of 10 rainy days birds flew low, and on 27 dry days, too. Rain came after 9 of 36.'
   parts:
   - kind: choice
     ask: What did they mix up?
@@ -710,6 +731,7 @@ exercises:
   - Split 100 days into wet and dry.
   - Count the sign in both groups.
   - Then count the days without it, in both groups.
+  - 'Smaller case: 2 wet days, both with the sign, and 8 dry ones, 2 with it. 2 of 4 is 50%.'
   parts:
   - kind: number
     ask: It hurts today. Chance of rain tomorrow, in %?
@@ -746,6 +768,7 @@ exercises:
   - Split 100 days into wet and dry.
   - Count the sign in both groups.
   - Then count the days without it, in both groups.
+  - 'Smaller case: 2 wet days, both with the sign, and 8 dry ones, 2 with it. 2 of 4 is 50%.'
   parts:
   - kind: number
     ask: They’re loud tonight. Chance of rain tomorrow, in %?
@@ -783,6 +806,7 @@ exercises:
   - Split 100 days into wet and dry.
   - Count the sign in both groups.
   - Then count the days without it, in both groups.
+  - 'Smaller case: 2 wet days, both with the sign, and 8 dry ones, 2 with it. 2 of 4 is 50%.'
   parts:
   - kind: number
     ask: It’s falling. Chance of rain tomorrow, in %?
@@ -816,6 +840,7 @@ exercises:
   - Count red skies before rainy and before dry days.
   - '50% means: the same number in both.'
   - Try 10, 20 and 30 rainy days.
+  - 'Smaller case: half of 2 wet days is 1 red sky. A quarter of 4 dry days is 1. One each means 50%.'
   parts:
   - kind: choice
     ask: In a desert it rains on 1 of 100 days. The sky is red. What now?
@@ -850,6 +875,7 @@ exercises:
   - Count red skies before rainy and before dry days.
   - '50% means: the same number in both.'
   - Try 10, 20 and 30 rainy days.
+  - 'Smaller case: half of 2 wet days is 1 red sky. A quarter of 4 dry days is 1. One each means 50%.'
   parts:
   - kind: choice
     ask: In a desert it rains on 1 of 100 days. The sky is red. What now?
@@ -883,6 +909,7 @@ exercises:
   - Count red skies before rainy and before dry days.
   - '50% means: the same number in both.'
   - Try 10, 20 and 30 rainy days.
+  - 'Smaller case: half of 2 wet days is 1 red sky. A quarter of 4 dry days is 1. One each means 50%.'
   parts:
   - kind: choice
     ask: In a desert it rains on 1 of 100 days. The sky is red. What now?
@@ -916,6 +943,7 @@ exercises:
   - Multiply the stormy side.
   - 50% means that both sides are equal.
   - '80% means 4 : 1.'
+  - 'Smaller case: 1 : 2, and a clue that counts 2 makes 2 : 2. That’s 50%.'
   parts:
   - kind: number
     ask: 'After both signs: how many stormy days for every 24 calm ones?'
@@ -962,6 +990,7 @@ exercises:
   - Multiply the stormy side.
   - 50% means that both sides are equal.
   - '80% means 4 : 1.'
+  - 'Smaller case: 1 : 2, and a clue that counts 2 makes 2 : 2. That’s 50%.'
   parts:
   - kind: number
     ask: 'After both signs: how many stormy days for every 40 calm ones?'
@@ -1007,6 +1036,7 @@ exercises:
   - Multiply the stormy side.
   - 50% means that both sides are equal.
   - '80% means 4 : 1.'
+  - 'Smaller case: 1 : 2, and a clue that counts 2 makes 2 : 2. That’s 50%.'
   parts:
   - kind: number
     ask: 'After both signs: how many stormy days for every 18 calm ones?'
@@ -1054,6 +1084,7 @@ exercises:
   - Who takes the data from whom?
   - Multiply once for each separate source.
   - Then take the share.
+  - 'Smaller case: three friends read one website. That’s one source, so multiply once.'
   parts:
   - kind: number
     ask: How many separate clues do you have?
@@ -1088,6 +1119,7 @@ exercises:
   - Who takes the data from whom?
   - Multiply once for each separate source.
   - Then take the share.
+  - 'Smaller case: three friends read one website. That’s one source, so multiply once.'
   parts:
   - kind: number
     ask: How many separate clues do you have?
@@ -1121,6 +1153,7 @@ exercises:
   - Who takes the data from whom?
   - Multiply once for each separate source.
   - Then take the share.
+  - 'Smaller case: three friends read one website. That’s one source, so multiply once.'
   parts:
   - kind: number
     ask: How many separate clues do you have?
@@ -1160,6 +1193,7 @@ exercises:
   - Say it in one sentence.
   - Which line names something they share?
   - Look for a result that doesn’t fit your claim.
+  - 'Smaller case: two clocks are wrong by the same hour. Look for who set both.'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1214,6 +1248,7 @@ exercises:
   - Say it in one sentence.
   - Which line names something they share?
   - Look for a result that doesn’t fit your claim.
+  - 'Smaller case: two clocks are wrong by the same hour. Look for who set both.'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1269,6 +1304,7 @@ exercises:
   - Say it in one sentence.
   - Which line names something they share?
   - Look for a result that doesn’t fit your claim.
+  - 'Smaller case: two clocks are wrong by the same hour. Look for who set both.'
   parts:
   - kind: choice
     ask: What’s your claim?

@@ -160,3 +160,30 @@ crowd-overlap:
       - { t: "Look only at the swimmers.", goal: { look: b }, done: Half of them run. }
       - { t: "Turn the runners down to 20.", goal: { size: 20 }, done: Now few swimmers run. }
     hints: [Press the last button., Use the first slider.]
+number-rows:
+  - kind: values
+    alt: "Three rows, each with a slider from 0 to 10, and a line at the mean."
+    caption: Three days at a shop.
+    range: [0, 10]
+    unit: cups
+    rows: [{ t: Monday, value: 2 }, { t: Tuesday, value: 4 }, { t: Sunday, value: 6, isFixed: true }]
+    lines: [mean, median, band]
+    shows: [{ value: mean, t: Mean }, { value: median, t: Median }]
+    tasks:
+      - { t: "Get the mean up to 5.", goal: { mean: [5, 5] }, way: [5, 4, 6], done: Three more cups on one day. }
+    hints: [Three cups are missing.]
+  - kind: draws
+    alt: "Columns that grow with every draw, above a line from 0 to 10."
+    caption: Ten coins at a time. How many land on heads?
+    from: { how: sample, pool: [[0, 1], [1, 1]], result: total, sizes: [10, 4] }
+    sizeName: Coins at a time
+    seed: 7
+    press: [{ times: 1, t: Throw once }, { times: 100, t: Throw 100 times }]
+    axis: [0, 10]
+    bin: 1
+    mark: { from: 8 }
+    line: { at: 5, t: half }
+    shows: [{ value: last, t: Last throw }, { value: draws, t: Throws }, { value: marked, t: 8 heads or more }]
+    tasks:
+      - { t: "Throw at least 200 times.", goal: { draws: [200, 5000] }, done: The columns have a shape now. }
+    hints: [Press the second button twice.]

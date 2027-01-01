@@ -19,6 +19,7 @@ exercises:
   - Look at one group at a time.
   - 'Independent means: the same share in both groups.'
   - 'Different shares: one tells you about the other.'
+  - 'Smaller case: 5 of 10 cat owners pay, and 10 of the 20 others. Half and half: independent.'
   parts:
   - kind: number
     ask: What share of those who use a phone signs up, in %?
@@ -63,6 +64,7 @@ exercises:
   - Look at one group at a time.
   - 'Independent means: the same share in both groups.'
   - 'Different shares: one tells you about the other.'
+  - 'Smaller case: 5 of 10 cat owners pay, and 10 of the 20 others. Half and half: independent.'
   parts:
   - kind: number
     ask: What share of those who come from an ad signs up, in %?
@@ -106,6 +108,7 @@ exercises:
   - Look at one group at a time.
   - 'Independent means: the same share in both groups.'
   - 'Different shares: one tells you about the other.'
+  - 'Smaller case: 5 of 10 cat owners pay, and 10 of the 20 others. Half and half: independent.'
   parts:
   - kind: number
     ask: What share of those who have a cat pays for the app, in %?
@@ -211,6 +214,7 @@ exercises:
   - 'Independent: multiply for “both”.'
   - One result doesn’t change the next.
   - 'At least one: add, and take “both” off once.'
+  - 'Smaller case: two coins. Both heads: half of 50%, so 25%. After one head, the next is still 50%.'
   parts:
   - kind: number
     ask: Chance that the next two both do, in %?
@@ -258,6 +262,7 @@ exercises:
   - 'Independent: multiply for “both”.'
   - One result doesn’t change the next.
   - 'At least one: add, and take “both” off once.'
+  - 'Smaller case: two coins. Both heads: half of 50%, so 25%. After one head, the next is still 50%.'
   parts:
   - kind: number
     ask: Chance that the next two both do, in %?
@@ -302,6 +307,7 @@ exercises:
   - 'Independent: multiply for “both”.'
   - One result doesn’t change the next.
   - 'At least one: add, and take “both” off once.'
+  - 'Smaller case: two coins. Both heads: half of 50%, so 25%. After one head, the next is still 50%.'
   parts:
   - kind: number
     ask: Chance that the next two both do, in %?
@@ -350,6 +356,8 @@ exercises:
   - Turn one of them into a share of all days.
   - Take that share of the other one’s days.
   - Look for one thing that hits both.
+  - 'Smaller case: in 100 days, two things happen on 10 days each. Separately, both would fall on 10 × 10 ÷ 100
+    = 1 day.'
   parts:
   - kind: number
     ask: If they had nothing to do with each other, on how many days would you expect both?
@@ -395,6 +403,8 @@ exercises:
   - Turn one of them into a share of all days.
   - Take that share of the other one’s days.
   - Look for one thing that hits both.
+  - 'Smaller case: in 100 days, two things happen on 10 days each. Separately, both would fall on 10 × 10 ÷ 100
+    = 1 day.'
   parts:
   - kind: number
     ask: If they had nothing to do with each other, on how many days would you expect both?
@@ -440,6 +450,8 @@ exercises:
   - Turn one of them into a share of all days.
   - Take that share of the other one’s days.
   - Look for one thing that hits both.
+  - 'Smaller case: in 100 days, two things happen on 10 days each. Separately, both would fall on 10 × 10 ÷ 100
+    = 1 day.'
   parts:
   - kind: number
     ask: If they had nothing to do with each other, on how many days would you expect both?
@@ -484,6 +496,7 @@ exercises:
   - For each pair, name one thing that stops both.
   - If you find one, they share a cause.
   - Pick the pair where you find none.
+  - 'Smaller case: two lamps on one plug share the plug. A lamp and a candle don’t.'
   parts:
   - kind: choice
     ask: Which pair do you take?
@@ -518,6 +531,7 @@ exercises:
   - For each pair, name one thing that stops both.
   - If you find one, they share a cause.
   - Pick the pair where you find none.
+  - 'Smaller case: two lamps on one plug share the plug. A lamp and a candle don’t.'
   parts:
   - kind: choice
     ask: Which pair do you take?
@@ -552,6 +566,7 @@ exercises:
   - For each pair, name one thing that stops both.
   - If you find one, they share a cause.
   - Pick the pair where you find none.
+  - 'Smaller case: two lamps on one plug share the plug. A lamp and a candle don’t.'
   parts:
   - kind: choice
     ask: Which pair do you take?
@@ -577,149 +592,160 @@ exercises:
   reference_answer: Two copies in one place share every accident that happens there.
   difficulty: 2
   case_of: two-that-dont-fail-together
-- key: both-in-the-code
+- key: the-weakest-line
   concept: independent-events
   kind: check
   dimension: application
   format: steps
   code:
-  - 'buys = 10    # percent'
-  - both = buys + buys
-  - 'print(both)   # 20'
-  solved: &id001
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - 1 in 5 July days here is stormy
+  - so Saturday is stormy with 20%
+  - and Sunday is stormy with 20%
+  - so both are stormy with 4%
+  solved:
+  - Which lines were counted, and which one was worked out?
+  - Multiplying needs two things that don’t move each other.
+  - 'Smaller case: “A coin shows heads 50%. So two coins both show heads 25%.” That holds only because one coin
+    doesn’t move the other.'
   parts:
   - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Can “both buy” be more likely than “one buys”? Which line makes it so?
-    reply: Line 2 adds where it should multiply.
-  - kind: fix
-    ask: Fix it.
-    text: both = {{buys * buys / 100}}
-    tiles:
-    - t: buys * buys
-      note: 100%? Percent times percent needs one division by 100.
-    - t: buys / 2
-      note: Half of the chance isn’t a share of a share.
-    reply: 10% of 10% is 1%.
-    typed:
-    - both = 10 * 10 / 100
-    - both = buys**2 / 100
-    - both = buys / 100 * buys
-    slips:
-    - t: both = buys
-      note: The second visitor has to buy as well.
+    ask: Tap the line with the least support.
+    right: 4
+    miss: The first lines are counts. Which one multiplies, and may it?
+    reply: It multiplies two days that share their weather.
+    isLog: true
   - kind: choice
-    ask: What gives the sum away at once?
+    ask: What would you ask for?
     right:
-    - “Both” can’t be likelier than one of them
+    - How often a stormy Saturday is followed by a stormy Sunday
     wrong:
-    - t: 20 is an even number
-      note: So is 2. That proves nothing.
-    - t: The sum leaves out the visitors who buy twice
-      note: These are two different visitors.
-    reply: “And” only makes a group smaller.
-  prompt: Each visitor buys with a chance of 10%, whatever the others do. The code says that two visitors both buy
-    with a chance of 20%.
-  reference_answer: 'They’re independent, so multiply: 10% of 10% is 1%.'
-  difficulty: 2
-- key: both-in-the-code-2
+    - t: How many July days were counted
+      note: Useful, but it doesn’t say whether the two days are linked.
+    - t: How stormy August is
+      note: The trip is in July.
+    reply: One storm often lasts for two days.
+  - kind: number
+    ask: 60% of stormy Saturdays are followed by a stormy Sunday. Share of weekends with two stormy days, in %?
+    right: 12
+    reply: '60% of 20% is 12%: three times what the plan said.'
+    slips:
+    - t: 4
+      note: That’s the plan’s number. Now you know the share after a stormy Saturday.
+    - t: 60
+      note: That’s only after a stormy Saturday. How often is there one?
+    - t: 80
+      note: Two steps that follow each other are multiplied.
+  prompt: An AI wrote this plan for a boat trip. Check it before anybody books.
+  reference_answer: Storms last, so the days are linked. 60% of 20% is 12%, not 4%.
+  difficulty: 3
+- key: the-weakest-line-2
   concept: independent-events
   kind: check
   dimension: application
   format: steps
   code:
-  - 'a, b = 50, 50   # percent'
-  - both = a * b / 100
-  - either = a + b
-  - 'print(either)   # 100'
-  solved: *id001
+  - 100 customers came on Friday
+  - 30 of them bought an umbrella
+  - 20 of them bought a coat
+  - so 6 of them bought both
+  solved:
+  - Which lines were counted, and which one was worked out?
+  - Multiplying needs two things that don’t move each other.
+  - 'Smaller case: “A coin shows heads 50%. So two coins both show heads 25%.” That holds only because one coin
+    doesn’t move the other.'
   parts:
   - kind: line
-    ask: Which line is the mistake?
+    ask: Tap the line with the least support.
+    right: 4
+    miss: Three lines could come from a till. Which one was worked out?
+    reply: 30% of 20 is 6, but only if coats and umbrellas have nothing to do with each other.
+    isLog: true
+  - kind: choice
+    ask: What would you ask for?
+    right:
+    - How many coat buyers bought an umbrella, too
+    wrong:
+    - t: How much an umbrella costs
+      note: The price doesn’t say who bought both.
+    - t: How many people came on Saturday
+      note: That’s another crowd.
+    reply: On a rainy Friday, people buy both.
+  - kind: number
+    ask: The till says that 75% of the 20 coat buyers bought an umbrella, too. How many people bought both?
+    right: 15
+    reply: 75% of 20 is 15, not 6.
+    slips:
+    - t: 6
+      note: That’s the guess from multiplying. Use the till.
+    - t: 75
+      note: That’s the share. Take it of 20.
+    - t: 50
+      note: That’s everybody who bought one or the other, and some twice.
+  prompt: An AI wrote this for a shop that wants to sell umbrellas with coats.
+  reference_answer: Rain sells both, so they’re linked. 75% of 20 coat buyers is 15.
+  difficulty: 3
+  case_of: the-weakest-line
+- key: the-weakest-line-3
+  concept: independent-events
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - 40% of users have a balcony
+  - 25% of users grow tomatoes
+  - so 10% have both
+  - each number is from this month
+  solved:
+  - Which lines were counted, and which one was worked out?
+  - Multiplying needs two things that don’t move each other.
+  - 'Smaller case: “A coin shows heads 50%. So two coins both show heads 25%.” That holds only because one coin
+    doesn’t move the other.'
+  parts:
+  - kind: line
+    ask: Tap the line with the least support.
     right: 3
-    miss: Both ads can fail. So can the answer be 100%?
-    reply: Line 3 counts “both” twice.
-  - kind: fix
-    ask: Fix it.
-    text: either = a + b {{- both}}
-    tiles:
-    - t: '- 2 * both'
-      note: 'That’s the chance of exactly one sale: 50%.'
-    - t: '- both / 2'
-      note: Take the overlap off whole. Half of it stays in twice.
-    reply: 50 + 50 − 25 = 75%.
-    typed:
-    - either = a + b - a * b / 100
-    - either = a + (b - both)
-    - either = b + a - both
+    miss: Two lines are counts, and one is a date. Which one multiplies?
+    reply: Who has a balcony can grow tomatoes more easily, so you can’t just multiply.
+    isLog: true
+  - kind: choice
+    ask: What would you ask for?
+    right:
+    - What share of balcony owners grows tomatoes
+    wrong:
+    - t: How many tomatoes each one gets
+      note: That’s about plants, not about people who have both.
+    - t: How many users the app has
+      note: Percentages work for any number of users.
+    reply: If it’s 25% there, too, the line is right after all.
+  - kind: number
+    ask: Of balcony owners, 50% grow tomatoes. What share of all users has both, in %?
+    right: 20
+    reply: 50% of 40% is 20%, twice as many.
     slips:
-    - t: either = both
-      note: That’s both, and you want at least one.
-  - kind: choice
-    ask: Why isn’t a sale certain?
-    right:
-    - Both ads can fail, in 25% of cases
-    wrong:
-    - t: Ads never work
-      note: Each works half of the time.
-    - t: The ads share a cause
-      note: The story says that they’re independent.
-    reply: '50% of 50%: one time in four, neither works.'
-  prompt: Two ads each bring a sale with a chance of 50%, independently. The code says that at least one sale is
-    certain.
-  reference_answer: 'At least one: add, and take “both” off once. 50 + 50 − 25 = 75%.'
-  difficulty: 2
-  case_of: both-in-the-code
-- key: both-in-the-code-3
-  concept: independent-events
-  kind: check
-  dimension: application
-  format: steps
-  code:
-  - 'signs_up = 20   # percent'
-  - streak = 4
-  - next_one = signs_up
-  - 'print(next_one)   # 20'
-  solved: *id001
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
-  - kind: choice
-    ask: How do you know it’s fine?
-    right:
-    - The next visitor doesn’t know about the streak
-    wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: After four, a fifth is more likely
-      note: That’s the same mistake the other way around.
-    reply: New visitor, same 20%.
-  prompt: 'Four visitors in a row signed up. A tester says: “The code ignores the streak! After four, the next one
-    is less likely.”'
-  reference_answer: Independent means that earlier visitors change nothing. Four in a row were rare beforehand.
-    Now they’ve happened.
-  difficulty: 2
-  case_of: both-in-the-code
+    - t: 10
+      note: That’s what multiplying the two shares of everybody says.
+    - t: 50
+      note: That’s the share of balcony owners. They’re 40% of all users.
+    - t: 90
+      note: “Both” is a share of a share, so don’t add.
+  prompt: An AI wrote this about your app’s users.
+  reference_answer: A balcony makes tomatoes likelier. 50% of 40% is 20%, not 10%.
+  difficulty: 3
+  case_of: the-weakest-line
 - key: independent-recall-1
   concept: independent-events
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
-  text: Two events are independent if {{knowing}} one doesn’t {{change}} the chance of the other. Only then may
-    you {{multiply}} their chances to get both.
+  text: 2% would be right if garden owners bought seeds {{as often as}} everybody else. They probably buy {{more}},
+    so more than 2% do both. {{Count}} them instead.
   decoys:
-  - counting
-  - add
-  prompt: When are two events independent?
-  reference_answer: When knowing one doesn’t change the chance of the other.
+  - less often than
+  - fewer
+  - Multiply
+  prompt: '20% of users have a garden, and 10% buy seeds. Somebody says: “So 2% do both.” Finish your answer.'
+  reference_answer: Multiplying needs independence, and garden owners probably buy more seeds.
   difficulty: 1
 - key: independent-recall-2
   concept: independent-events
@@ -789,14 +815,14 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: With a shared cause, two things happen together {{more often}} than {{multiplying}} says. So they aren’t
-    {{independent}}.
+  text: Separate lamps would both be dark on about {{1}} night. It was 9, so look for {{one cause}} behind both,
+    such as a {{shared fuse}}.
   decoys:
-  - less often
-  - adding
-  - linked
-  prompt: What does a shared cause do to two events?
-  reference_answer: It makes them happen together more often than multiplying says.
+  - '19'
+  - two causes
+  - weak bulb
+  prompt: Two lamps each fail on 10 of 100 nights. Both were dark on 9 nights. What do you tell the owner?
+  reference_answer: Separate lamps would both fail on about 1 night. 9 points to one cause behind both.
   difficulty: 1
 - key: cause-recall-2
   concept: shared-cause
@@ -931,7 +957,7 @@ Somebody has to open the office at 8.
 
 <!-- task: two-that-dont-fail-together -->
 
-## Find it, fix it, say why {#together}
+## May you multiply here? {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: independent-events -->
 <!-- short -->
@@ -941,7 +967,8 @@ Somebody has to open the office at 8.
 
 <!-- figure: 4 -->
 
-<!-- task: both-in-the-code -->
+### Check the plan
+<!-- task: the-weakest-line -->
 
 ### Tell a friend
 Independent means that knowing one tells you nothing about the other. Then you multiply. But first, look for one cause behind both.

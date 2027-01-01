@@ -19,6 +19,7 @@ exercises:
   - Keep the other side as it is.
   - Each separate clue multiplies.
   - 'At the end: one side, divided by both together.'
+  - 'Smaller case: 1 : 4. One clue, 4 times as likely with a bot, makes it 4 : 4. That’s 50%.'
   parts:
   - kind: number
     ask: 'After the first clue: how many bots for every 20 people?'
@@ -59,6 +60,7 @@ exercises:
   - Keep the other side as it is.
   - Each separate clue multiplies.
   - 'At the end: one side, divided by both together.'
+  - 'Smaller case: 1 : 4. One clue, 4 times as likely with a bot, makes it 4 : 4. That’s 50%.'
   parts:
   - kind: number
     ask: 'After the first clue: how many fakes for every 27 real ones?'
@@ -100,6 +102,7 @@ exercises:
   - Keep the other side as it is.
   - Each separate clue multiplies.
   - 'At the end: one side, divided by both together.'
+  - 'Smaller case: 1 : 4. One clue, 4 times as likely with a bot, makes it 4 : 4. That’s 50%.'
   parts:
   - kind: number
     ask: 'After the first clue: how many frauds for every 30 honest ones?'
@@ -144,6 +147,7 @@ exercises:
   - Whose clue is it?
   - Multiply the side that shows it more often.
   - Then take the share.
+  - 'Smaller case: 1 : 1, and the clue fits people 3 times as well. 1 : 3, so a bot is 1 of 4.'
   parts:
   - kind: choice
     ask: What does this clue do to the chance?
@@ -192,6 +196,7 @@ exercises:
   - Whose clue is it?
   - Multiply the side that shows it more often.
   - Then take the share.
+  - 'Smaller case: 1 : 1, and the clue fits people 3 times as well. 1 : 3, so a bot is 1 of 4.'
   parts:
   - kind: choice
     ask: What does this clue do to the chance?
@@ -239,6 +244,7 @@ exercises:
   - Whose clue is it?
   - Multiply the side that shows it more often.
   - Then take the share.
+  - 'Smaller case: 1 : 1, and the clue fits people 3 times as well. 1 : 3, so a bot is 1 of 4.'
   parts:
   - kind: choice
     ask: What does this clue do to the chance?
@@ -286,6 +292,7 @@ exercises:
   - Compare how often each side shows it.
   - Divide the two shares.
   - Multiply the bots’ side, then take the share.
+  - 'Smaller case: 80% of bots show it, and 20% of people. 80 ÷ 20 = 4, so the bots’ side times 4.'
   parts:
   - kind: number
     ask: How many times as likely is the clue for a bot?
@@ -316,6 +323,7 @@ exercises:
   - Compare how often each side shows it.
   - Divide the two shares.
   - Multiply the bots’ side, then take the share.
+  - 'Smaller case: 80% of bots show it, and 20% of people. 80 ÷ 20 = 4, so the bots’ side times 4.'
   parts:
   - kind: number
     ask: How many times as likely is the clue for a bot?
@@ -346,6 +354,7 @@ exercises:
   - Compare how often each side shows it.
   - Divide the two shares.
   - Multiply the bots’ side, then take the share.
+  - 'Smaller case: 80% of bots show it, and 20% of people. 80 ÷ 20 = 4, so the bots’ side times 4.'
   parts:
   - kind: number
     ask: How many times as likely is the clue for a bot?
@@ -378,6 +387,7 @@ exercises:
   - Compare how often each side shows it.
   - Divide the two shares.
   - Multiply the bots’ side, then take the share.
+  - 'Smaller case: 80% of bots show it, and 20% of people. 80 ÷ 20 = 4, so the bots’ side times 4.'
   parts:
   - kind: number
     ask: How many times as likely is the clue for a bot?
@@ -473,6 +483,7 @@ exercises:
   - 'First pretend: multiply twice.'
   - What does each alarm look at?
   - The same thing counts once.
+  - 'Smaller case: two newspapers copy one report. That’s one report, so multiply once.'
   parts:
   - kind: number
     ask: 'If the two were separate clues: the chance of a bot, in %?'
@@ -514,6 +525,7 @@ exercises:
   - 'First pretend: multiply twice.'
   - What does each alarm look at?
   - The same thing counts once.
+  - 'Smaller case: two newspapers copy one report. That’s one report, so multiply once.'
   parts:
   - kind: number
     ask: 'If the two were separate clues: the chance of a bot, in %?'
@@ -554,6 +566,7 @@ exercises:
   - 'First pretend: multiply twice.'
   - What does each alarm look at?
   - The same thing counts once.
+  - 'Smaller case: two newspapers copy one report. That’s one report, so multiply once.'
   parts:
   - kind: number
     ask: 'If the two were separate clues: the chance of a bot, in %?'
@@ -599,10 +612,11 @@ exercises:
   - bots = bots + 10 + 10
   - share = bots / (bots + people)
   - 'print(round(share * 100))   # 18'
-  solved: &id001
+  solved:
   - Work the right answer out by hand first.
   - Say what each name holds, and in which unit.
   - Follow the numbers line by line until they part.
+  - 'Smaller case: 1 : 1, then 3 : 1. That’s 3 of 4 in all, so 75%, not 300%.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -649,7 +663,11 @@ exercises:
   - bots = bots * 7
   - share = bots / people
   - 'print(round(share * 100))   # 300'
-  solved: *id001
+  solved:
+  - Work the right answer out by hand first.
+  - Say what each name holds, and in which unit.
+  - Follow the numbers line by line until they part.
+  - 'Smaller case: 1 : 1, then 3 : 1. That’s 3 of 4 in all, so 75%, not 300%.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -696,7 +714,11 @@ exercises:
   - bots = bots * 1
   - share = bots / (bots + people)
   - 'print(round(share * 100))   # 50'
-  solved: *id001
+  solved:
+  - Work the right answer out by hand first.
+  - Say what each name holds, and in which unit.
+  - Follow the numbers line by line until they part.
+  - 'Smaller case: 1 : 1, then 3 : 1. That’s 3 of 4 in all, so 75%, not 300%.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -725,13 +747,14 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: 'Write the hunch as two sides, bots : people. A clue {{multiplies}} the side that shows it more often, once
-    for each {{separate}} clue. The chance is one side, divided by {{both sides}}.'
+  text: You {{added}} the clues. Each separate clue {{multiplies}} the bots’ side, so it’s {{100}} to 10.
   decoys:
-  - the other side
-  - adds to
-  prompt: How do you update on a clue?
-  reference_answer: Multiply one side by how many times as likely the clue is there.
+  - forgot
+  - '20'
+  - halves
+  prompt: 'It’s 1 bot to 10 people. Two separate clues each fit bots 10 times as well. A colleague says: “20 to
+    10, so 67%.” Finish your answer.'
+  reference_answer: 'Each clue multiplies: 1, then 10, then 100. So 100 to 10.'
   difficulty: 1
 - key: clues-recall-2
   concept: updating-on-clues
@@ -793,12 +816,14 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: A second clue counts only if it looks at something {{new}}. If it repeats the first, count it {{once}}.
+  text: That’s {{one}} clue, because both apps repeat {{the station}}. If it’s wrong, {{both are}}.
   decoys:
-  - old
-  - twice
-  prompt: When does a second clue count?
-  reference_answer: When it could have turned out differently from the first.
+  - two
+  - each other
+  - one is
+  prompt: Two apps say “rain”. Both take their data from one weather station. A friend multiplies twice. Finish
+    your answer.
+  reference_answer: 'One station, one clue: if it’s wrong, both apps are.'
   difficulty: 1
 - key: copy-recall-2
   concept: linked-clues

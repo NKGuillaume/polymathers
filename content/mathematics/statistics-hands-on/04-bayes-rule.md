@@ -19,6 +19,7 @@ exercises:
   - Count people, not percentages.
   - Who shows the clue? Count both groups.
   - Then divide by everybody who shows it.
+  - 'Smaller case: 1 bot and 3 people are flagged. That’s 4 flags, and 1 of 4 is 25%.'
   parts:
   - kind: number
     ask: How many bots are flagged?
@@ -60,6 +61,7 @@ exercises:
   - Count people, not percentages.
   - Who shows the clue? Count both groups.
   - Then divide by everybody who shows it.
+  - 'Smaller case: 1 bot and 3 people are flagged. That’s 4 flags, and 1 of 4 is 25%.'
   parts:
   - kind: number
     ask: How many overwatered plants have yellow leaves?
@@ -105,6 +107,7 @@ exercises:
   - Count people, not percentages.
   - Who shows the clue? Count both groups.
   - Then divide by everybody who shows it.
+  - 'Smaller case: 1 bot and 3 people are flagged. That’s 4 flags, and 1 of 4 is 25%.'
   parts:
   - kind: number
     ask: How many old phones start slowly?
@@ -149,6 +152,7 @@ exercises:
   - No alarm is a clue, too.
   - Count everybody without an alarm, from both groups.
   - Divide by all of these together.
+  - 'Smaller case: 1 bot and 9 people stay quiet. That’s 10 in all, and 1 of 10 is 10%.'
   parts:
   - kind: number
     ask: How many bots does it miss?
@@ -183,6 +187,7 @@ exercises:
   - No alarm is a clue, too.
   - Count everybody without an alarm, from both groups.
   - Divide by all of these together.
+  - 'Smaller case: 1 bot and 9 people stay quiet. That’s 10 in all, and 1 of 10 is 10%.'
   parts:
   - kind: number
     ask: How many fake orders does it miss?
@@ -218,6 +223,7 @@ exercises:
   - No alarm is a clue, too.
   - Count everybody without an alarm, from both groups.
   - Divide by all of these together.
+  - 'Smaller case: 1 bot and 9 people stay quiet. That’s 10 in all, and 1 of 10 is 10%.'
   parts:
   - kind: number
     ask: How many blurry photos does it miss?
@@ -253,6 +259,7 @@ exercises:
   - Take 100 sign-ups in each place.
   - Count alarms from bots and from people.
   - Few bots to find means more alarms from people.
+  - 'Smaller case: 2 bots, both flagged, and 8 people, 2 of them flagged. 2 of 4 flags are bots: 50%.'
   parts:
   - kind: number
     ask: In your app, 50 of 100 are bots. Chance that an alarm means a bot, in %?
@@ -282,6 +289,7 @@ exercises:
   - Take 100 sign-ups in each place.
   - Count alarms from bots and from people.
   - Few bots to find means more alarms from people.
+  - 'Smaller case: 2 bots, both flagged, and 8 people, 2 of them flagged. 2 of 4 flags are bots: 50%.'
   parts:
   - kind: number
     ask: During an attack, 50 of 100 are bots. Chance that an alarm means a bot, in %?
@@ -312,6 +320,7 @@ exercises:
   - Take 100 sign-ups in each place.
   - Count alarms from bots and from people.
   - Few bots to find means more alarms from people.
+  - 'Smaller case: 2 bots, both flagged, and 8 people, 2 of them flagged. 2 of 4 flags are bots: 50%.'
   parts:
   - kind: number
     ask: On the free plan, 50 of 100 are bots. Chance that an alarm means a bot, in %?
@@ -342,6 +351,7 @@ exercises:
   - 'Draw the two groups: with the cause, and without.'
   - How large is each group?
   - How often does each one show the clue?
+  - 'Smaller case: “It rings for every thief.” If it also rings for everybody else, a ring tells you nothing.'
   parts:
   - kind: choice
     ask: Which two numbers do you still need?
@@ -367,6 +377,7 @@ exercises:
   - 'Draw the two groups: with the cause, and without.'
   - How large is each group?
   - How often does each one show the clue?
+  - 'Smaller case: “It rings for every thief.” If it also rings for everybody else, a ring tells you nothing.'
   parts:
   - kind: choice
     ask: Which two numbers do you still need?
@@ -393,6 +404,7 @@ exercises:
   - 'Draw the two groups: with the cause, and without.'
   - How large is each group?
   - How often does each one show the clue?
+  - 'Smaller case: “It rings for every thief.” If it also rings for everybody else, a ring tells you nothing.'
   parts:
   - kind: choice
     ask: Which two numbers do you still need?
@@ -409,150 +421,161 @@ exercises:
   reference_answer: You need the base rate, and how often honest cards are used at night.
   difficulty: 2
   case_of: what-is-still-missing
-- key: the-alarm-in-code
-  concept: bayes-rule
+- key: which-alarm-to-buy
+  concept: base-rates
   kind: check
   dimension: application
   format: steps
-  code:
-  - bots, people = 20, 80
-  - hits, wrong = 16, 24
-  - chance = hits / bots * 100
-  - 'print(chance)   # 80.0'
-  solved: &id001
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - Split the sign-ups into bots and people.
+  - Take each share of its own group.
+  - 'Smaller case: 5 bots, 4 flagged, and 95 people, 16 flagged. 4 of 20 flags are bots, so 16 people get an angry
+    email.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: You want a share of the flagged sign-ups. Which line divides by something else?
-    reply: Line 3 divides by all bots.
-  - kind: fix
-    ask: Fix it.
-    text: chance = hits / {{(hits + wrong)}} * 100
-    tiles:
-    - t: wrong
-      note: Bots per flagged person. That isn’t a share of the flagged ones.
-    - t: '100'
-      note: 'That’s the share of all sign-ups: 16%.'
-    reply: '16 of 40 flagged sign-ups are bots: 40%.'
-    typed:
-    - chance = 100 * hits / (hits + wrong)
-    - chance = hits / (wrong + hits) * 100
-    - chance = 16 / (16 + 24) * 100
-    - chance = 16 / 40 * 100
+  - kind: number
+    ask: How many people does “Loud” block in a week?
+    right: 98
+    reply: 10% of 980 is 98.
     slips:
-    - t: chance = hits / hits + wrong * 100
-      note: Without brackets, the division comes first.
-  - kind: choice
-    ask: Which number did line 3 never use?
-    right:
-    - The people who are flagged
-    wrong:
-    - t: The bots who are flagged correctly
-      note: They’re on top of the division.
-    - t: The number of bots
-      note: It’s used. It shouldn’t be.
-    reply: Without the false alarms, every alarm looks good.
-  prompt: 100 sign-ups, 20 are bots. The alarm flags 16 of the bots, and 24 people. The code says that a flag means
-    “bot” with 80%.
-  reference_answer: '80% of bots are flagged. But of 40 flagged sign-ups, only 16 are bots: 40%.'
-  difficulty: 2
-- key: the-alarm-in-code-2
-  concept: bayes-rule
-  kind: check
-  dimension: application
-  format: steps
-  code:
-  - 'missed = 30 - 20   # bots'
-  - 'calm = 70 - 30     # people'
-  - chance = missed / calm * 100
-  - 'print(chance)   # 25.0'
-  solved: *id001
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: How many sign-ups aren’t flagged, all together? Which line divides by fewer?
-    reply: Line 3 leaves the missed bots out below the line.
-  - kind: fix
-    ask: Fix it.
-    text: chance = missed / {{(missed + calm)}} * 100
-    tiles:
-    - t: '30'
-      note: 'That’s the share of bots that it misses: 33%.'
-    - t: '100'
-      note: 'That’s the share of all sign-ups: 10%.'
-    reply: '10 of 50 quiet sign-ups are bots: 20%.'
-    typed:
-    - chance = 100 * missed / (missed + calm)
-    - chance = missed / (calm + missed) * 100
-    - chance = 10 / 50 * 100
+    - t: 20
+      note: Those are the bots. How many people are there?
+    - t: 100
+      note: 10% of the people, not of all sign-ups.
+    - t: 980
+      note: That’s everybody who isn’t a bot. Only some are flagged.
+  - kind: number
+    ask: And “Calm”?
+    right: 49
+    reply: 5% of 980 is 49.
     slips:
-    - t: chance = calm / missed * 100
-      note: Upside down. That’s 400%.
+    - t: 16
+      note: Those are the bots. How many people are there?
+    - t: 50
+      note: 5% of the people, not of all sign-ups.
   - kind: choice
-    ask: What did 25% compare?
+    ask: What would make you pick “Loud” after all?
     right:
-    - Missed bots with quiet people
+    - If one missed bot did more harm than many lost people
     wrong:
-    - t: Missed bots with all bots
-      note: 'That’s 10 of 30: 33%.'
-    - t: Missed bots with all quiet sign-ups
-      note: 'That’s the right one: 10 of 50.'
-    reply: A share needs everybody below the line, the bots too.
-  prompt: 'The alarm missed 10 of 30 bots. 40 of 70 people weren’t flagged either. A sign-up isn’t flagged: is it
-    a bot? The code says 25%.'
-  reference_answer: 'Everybody who isn’t flagged: 10 bots and 40 people. 10 of 50 is 20%.'
-  difficulty: 2
-  case_of: the-alarm-in-code
-- key: the-alarm-in-code-3
-  concept: bayes-rule
+    - t: If it found a larger share of all the bots
+      note: It does already. That’s what you’re paying for with people.
+    - t: If bots became even rarer than they are now
+      note: Then even more of its flags would be people.
+    reply: It catches 4 more bots, and blocks 49 more people.
+  prompt: 1,000 sign-ups a week, 20 of them bots. Alarm “Loud” flags 100% of bots and 10% of people. Alarm “Calm”
+    flags 80% and 5%. Each flagged sign-up is blocked. A blocked person never comes back.
+  reference_answer: “Loud” blocks 20 bots and 98 people. “Calm” blocks 16 bots and 49 people. The 4 extra bots cost
+    49 people.
+  difficulty: 3
+- key: which-alarm-to-buy-2
+  concept: base-rates
   kind: check
   dimension: application
   format: steps
-  code:
-  - found, wrong = 9, 91
-  - flagged = found + wrong
-  - 'print(found / flagged * 100)   # 9.0'
-  solved: *id001
+  solved:
+  - Split the sign-ups into bots and people.
+  - Take each share of its own group.
+  - 'Smaller case: 5 bots, 4 flagged, and 95 people, 16 flagged. 4 of 20 flags are bots, so 16 people get an angry
+    email.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: How many people does “Quick” block in a week?
+    right: 95
+    reply: 10% of 950 is 95.
+    slips:
+    - t: 40
+      note: Those are the bots. How many people are there?
+    - t: 100
+      note: 10% of the people, not of all sign-ups.
+    - t: 950
+      note: That’s everybody who isn’t a bot. Only some are flagged.
+  - kind: number
+    ask: And “Slow”?
+    right: 19
+    reply: 2% of 950 is 19.
+    slips:
+    - t: 30
+      note: Those are the bots. How many people are there?
+    - t: 20
+      note: 2% of the people, not of all sign-ups.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: What would make you pick “Quick” after all?
     right:
-    - Most flags come from the many people
+    - If one missed bot did more harm than many lost people
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The alarm must be broken
-      note: It finds 9 of 10 bots. There are just few bots.
-    reply: 'Few bots, many people: 9 of 100 flags.'
-  prompt: '10 of 1,000 sign-ups are bots. The alarm flags 9 of them, and 91 people. A tester says: “It finds 90%
-    of bots, so 9% must be a mistake.”'
-  reference_answer: 90% looks at bots. 9% looks at flags. When bots are rare, most flags are false, even with a
-    good alarm.
-  difficulty: 2
-  case_of: the-alarm-in-code
+    - t: If it found a larger share of all the bots
+      note: It does already. That’s what you’re paying for with people.
+    - t: If bots became even rarer than they are now
+      note: Then even more of its flags would be people.
+    reply: It catches 10 more bots, and blocks 76 more people.
+  prompt: 1,000 sign-ups a week, 50 of them bots. Alarm “Quick” flags 80% of bots and 10% of people. Alarm “Slow”
+    flags 60% and 2%. Each flagged sign-up is blocked. A blocked person never comes back.
+  reference_answer: “Quick” blocks 40 bots and 95 people. “Slow” blocks 30 bots and 19 people. The 10 extra bots
+    cost 76 people.
+  difficulty: 3
+  case_of: which-alarm-to-buy
+- key: which-alarm-to-buy-3
+  concept: base-rates
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - Split the sign-ups into bots and people.
+  - Take each share of its own group.
+  - 'Smaller case: 5 bots, 4 flagged, and 95 people, 16 flagged. 4 of 20 flags are bots, so 16 people get an angry
+    email.'
+  parts:
+  - kind: number
+    ask: How many people does “Wide” block in a week?
+    right: 100
+    reply: 25% of 400 is 100.
+    slips:
+    - t: 90
+      note: Those are the bots. How many people are there?
+    - t: 125
+      note: 25% of the people, not of all sign-ups.
+    - t: 400
+      note: That’s everybody who isn’t a bot. Only some are flagged.
+  - kind: number
+    ask: And “Narrow”?
+    right: 20
+    reply: 5% of 400 is 20.
+    slips:
+    - t: 70
+      note: Those are the bots. How many people are there?
+    - t: 25
+      note: 5% of the people, not of all sign-ups.
+  - kind: choice
+    ask: What would make you pick “Wide” after all?
+    right:
+    - If one missed bot did more harm than many lost people
+    wrong:
+    - t: If it found a larger share of all the bots
+      note: It does already. That’s what you’re paying for with people.
+    - t: If bots became even rarer than they are now
+      note: Then even more of its flags would be people.
+    reply: It catches 20 more bots, and blocks 80 more people.
+  prompt: 500 sign-ups a week, 100 of them bots. Alarm “Wide” flags 90% of bots and 25% of people. Alarm “Narrow”
+    flags 70% and 5%. Each flagged sign-up is blocked. A blocked person never comes back.
+  reference_answer: “Wide” blocks 90 bots and 100 people. “Narrow” blocks 70 bots and 20 people. The 20 extra bots
+    cost 80 people.
+  difficulty: 3
+  case_of: which-alarm-to-buy
 - key: bayes-recall-1
   concept: bayes-rule
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
-  text: Count who shows the clue {{with}} the cause, and who shows it {{without}} the cause. Then divide the first
-    number by {{both together}}.
+  text: 90% is a share of {{broken phones}}. I also need to know how often it rings for phones that {{work}}. Then
+    I divide by {{all that rang}}.
   decoys:
-  - before
-  - everybody
-  prompt: How do you get from a clue to the chance of its cause?
-  reference_answer: Count those who show the clue in both groups, and divide.
+  - all that are broken
+  - phones sold
+  - are new
+  prompt: 'A test rings for 9 of 10 broken phones. A seller says: “It rang, so this phone is broken with 90%.” What
+    do you ask?'
+  reference_answer: How many phones that work make it ring, too?
   difficulty: 1
 - key: bayes-recall-2
   concept: bayes-rule
@@ -618,14 +641,15 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: The base rate says how {{common}} the cause is {{before}} you see any clue. If the cause is rare, most alarms
-    are {{false}}.
+  text: Here, most flags will be {{false}}. The alarm is {{the same}}, but bots are {{rarer}}, so most flags come
+    from people.
   decoys:
-  - after
-  - strong
   - right
-  prompt: What is a base rate?
-  reference_answer: How common the cause is before you see any clue.
+  - worse
+  - smarter
+  prompt: An alarm was right 9 times out of 10 in a city full of bots. You want to use it in a village that has
+    hardly any. Finish the warning.
+  reference_answer: With few bots, most flags come from people, although the alarm hasn’t changed.
   difficulty: 1
 - key: base-recall-2
   concept: base-rates
@@ -754,12 +778,13 @@ Normally 2% of your sign-ups are bots. Last night somebody attacked, and 60% wer
 
 <!-- figure: 2 -->
 
-## Find it, fix it, say why {#together}
+## Which mistake is worse? {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: bayes-rule -->
 <!-- short -->
 
-<!-- task: the-alarm-in-code -->
+### One of two alarms
+<!-- task: which-alarm-to-buy -->
 
 ### Tell a friend
 Count who shows the clue: those with the cause, and those without. The chance is the first group’s share. If the cause is rare, even a good alarm is mostly wrong.

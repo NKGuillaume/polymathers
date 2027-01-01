@@ -19,6 +19,7 @@ exercises:
   - “Given” tells you which group to look at.
   - Divide by the size of that group only.
   - More visitors bring more sign-ups, even to a worse page.
+  - 'Smaller case: 5 of 10 is half. 10 of 100 is a tenth. More people, but a lower share.'
   parts:
   - kind: number
     ask: Chance of a sign-up, given page A, in %?
@@ -61,6 +62,7 @@ exercises:
   - “Given” tells you which group to look at.
   - Divide by the size of that group only.
   - More visitors bring more sign-ups, even to a worse page.
+  - 'Smaller case: 5 of 10 is half. 10 of 100 is a tenth. More people, but a lower share.'
   parts:
   - kind: number
     ask: Chance of a sign-up, given page A, in %?
@@ -100,6 +102,7 @@ exercises:
   - “Given” tells you which group to look at.
   - Divide by the size of that group only.
   - More visitors bring more sign-ups, even to a worse page.
+  - 'Smaller case: 5 of 10 is half. 10 of 100 is a tenth. More people, but a lower share.'
   parts:
   - kind: number
     ask: Chance of a sign-up, given page A, in %?
@@ -136,6 +139,7 @@ exercises:
   - Write down all the numbers.
   - Cross out what can’t be true anymore.
   - Which of those left are even?
+  - 'Smaller case: a dice shows more than 4. Only 5 and 6 are left, and one of these two is even: 50%.'
   parts:
   - kind: number
     ask: How many users are still possible?
@@ -168,6 +172,7 @@ exercises:
   - Write down all the numbers.
   - Cross out what can’t be true anymore.
   - Which of those left are above 6?
+  - 'Smaller case: a dice shows more than 4. Only 5 and 6 are left, and one of these two is even: 50%.'
   parts:
   - kind: number
     ask: How many users are still possible?
@@ -198,6 +203,7 @@ exercises:
   - Write down all the numbers.
   - Cross out what can’t be true anymore.
   - Which of those left are odd?
+  - 'Smaller case: a dice shows more than 4. Only 5 and 6 are left, and one of these two is even: 50%.'
   parts:
   - kind: number
     ask: How many users are still possible?
@@ -233,6 +239,7 @@ exercises:
   - Find the group after “of”.
   - Count the people who are in both groups.
   - Now divide by the other group.
+  - 'Smaller case: 2 of 4 dogs are brown, and 2 of 10 brown animals are dogs. The same 2: 50% one way, 20% the other.'
   parts:
   - kind: choice
     ask: Which group do the 90% look at?
@@ -273,6 +280,7 @@ exercises:
   - Find the group after “of”.
   - Count the people who are in both groups.
   - Now divide by the other group.
+  - 'Smaller case: 2 of 4 dogs are brown, and 2 of 10 brown animals are dogs. The same 2: 50% one way, 20% the other.'
   parts:
   - kind: choice
     ask: Which group do the 80% look at?
@@ -317,6 +325,7 @@ exercises:
   - Find the group after “of”.
   - Count the people who are in both groups.
   - Now divide by the other group.
+  - 'Smaller case: 2 of 4 dogs are brown, and 2 of 10 brown animals are dogs. The same 2: 50% one way, 20% the other.'
   parts:
   - kind: choice
     ask: Which group do the 60% look at?
@@ -427,10 +436,11 @@ exercises:
   - both = 10
   - share = both / signed_up * 100
   - 'print(share)   # 50.0'
-  solved: &id001
+  solved:
   - Work the right answer out by hand first.
   - Say what each name holds, and in which unit.
   - Follow the numbers line by line until they part.
+  - 'Smaller case: of 4 cats, 1 is black. Of 2 black animals, 1 is a cat. “Of cats” divides by 4.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -478,7 +488,11 @@ exercises:
   - everyone = visitors_a + visitors_b
   - share = signups_b / everyone * 100
   - 'print(share)   # 5.0'
-  solved: *id001
+  solved:
+  - Work the right answer out by hand first.
+  - Say what each name holds, and in which unit.
+  - Follow the numbers line by line until they part.
+  - 'Smaller case: of 4 cats, 1 is black. Of 2 black animals, 1 is a cat. “Of cats” divides by 4.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -525,7 +539,11 @@ exercises:
   - opened, clicked = 80, 20
   - share = clicked / opened * 100
   - 'print(share)   # 25.0'
-  solved: *id001
+  solved:
+  - Work the right answer out by hand first.
+  - Say what each name holds, and in which unit.
+  - Follow the numbers line by line until they part.
+  - 'Smaller case: of 4 cats, 1 is black. Of 2 black animals, 1 is a cat. “Of cats” divides by 4.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -554,12 +572,14 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: '“Given” means: look only at {{that group}}. Count who fits in it, and divide by {{its size}}, not by {{everybody}}.'
+  text: You divided by all {{200}} visitors. Given the ad, only {{50}} are left, so it’s {{20%}}.
   decoys:
-  - the other group
-  - its name
-  prompt: What does “given” tell you to do?
-  reference_answer: Look only at the group it names, and divide by the size of that group.
+  - '10'
+  - '150'
+  - 5%
+  prompt: '200 visitors, 50 from an ad. 10 of those 50 sign up. A report says: “Given the ad, 5% sign up.” Finish
+    your answer.'
+  reference_answer: 'Given the ad, only its 50 visitors count: 10 of 50 is 20%.'
   difficulty: 1
 - key: given-recall-2
   concept: conditional-probability
@@ -625,13 +645,13 @@ exercises:
   stage: recall
   dimension: recall
   format: blanks
-  text: '“A, given B” and “B, given A” count the {{same}} people, and divide by {{different}} groups: first by the
-    size of {{B}}, then by the size of A.'
+  text: 90% is a share of {{top players}}. Your claim is about {{coffee drinkers}}. Of those, hardly anybody is
+    a {{top player}}.
   decoys:
-  - fewer
-  - A and B
-  prompt: Why are “A, given B” and “B, given A” different shares?
-  reference_answer: The same people do both, but you divide by two different groups.
+  - all people
+  - coffee shop
+  prompt: “90% of our top players drink coffee. So coffee makes you a top player!” Finish your answer.
+  reference_answer: 90% is a share of top players. The claim is about coffee drinkers.
   difficulty: 1
 - key: way-recall-2
   concept: reversed-conditional

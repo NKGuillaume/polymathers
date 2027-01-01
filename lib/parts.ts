@@ -61,6 +61,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
   ],
   "statistics-hands-on": [
     ["adding-chances", "Probability and Bayes"],
+    ["random-variables", "Averages and spread"],
   ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
