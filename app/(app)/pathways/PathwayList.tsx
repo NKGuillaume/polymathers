@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import { SubjectBadge } from "@/components/SubjectArt";
 import { Plate } from "@/components/Plate";
 import { RowLink } from "@/components/ui/Pending";
 import { INPUT } from "@/components/ui/styles";
@@ -54,6 +55,7 @@ export function PathwayList({ rows, children }: { rows: Row[]; children: React.R
           <nav aria-label="Subjects" className="-mx-4 mt-12 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0">
             {subjects.map(([subject, list]) => (
               <a key={subject} href={`#${anchor(subject)}`} className="flex min-h-11 max-w-[calc(100vw-2rem)] shrink-0 items-center gap-2 rounded-full border-[1.5px] border-field px-4 text-small font-semibold hover:bg-surface-2">
+                <SubjectBadge subject={list[0]?.subjectSlug} />
                 {subject}
                 <span className="font-normal text-text-2 tabular-nums">{list.length}</span>
               </a>

@@ -7,6 +7,7 @@ import { MinusIcon } from "@phosphor-icons/react/dist/ssr/Minus";
 import { PlusIcon } from "@phosphor-icons/react/dist/ssr/Plus";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { conceptDetails, wholeGraph, type ConceptDetails } from "@/app/(app)/concepts/actions";
+import { hasSubjectArt, SubjectBadge, SubjectGlyph } from "@/components/SubjectArt";
 import { BUTTON, GHOST, INPUT, PRIMARY } from "@/components/ui/styles";
 import { searchConcepts, shownNodes, tiesOf, type EdgeKind, type Graph, type GraphNode, type Status } from "@/lib/concept-graph";
 import type { PathwayInfo } from "@/lib/concepts";
@@ -26,7 +27,7 @@ type Props = {
 
 const STATUS: Record<Status, string> = { new: "New", progress: "In progress", mastered: "Mastered", due: "Due for review" };
 const EDGES: Record<EdgeKind, string> = { needs: "Builds on", applies: "Applies elsewhere", related: "Related", part: "Belongs to" };
-const INKS = ["text", "surface", "field", "focus", "accent"];
+const INKS = ["rail", "text", "surface", "field", "focus", "accent"];
 const FEW = 12;
 const ALL_KINDS = Object.keys(EDGES) as EdgeKind[];
 const SELECT = `${INPUT} min-h-11 cursor-pointer py-2 text-small`;
@@ -185,7 +186,9 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-x-0 top-0 h-[calc(100%-3.75rem)] w-full touch-none select-none" />
           <span ref={inks} hidden>
             {INKS.map((name) => <span key={name} data-ink={name} style={{ color: `var(--${name})` }} />)}
-            {subjects.map((s) => <span key={s.slug} data-ink={s.slug} style={{ color: `var(--subject-${s.slug}, var(--text))` }} />)}
+            {subjects.map((s) => <span key={s.slug} data-ink={s.slug} style={{ color: `var(--subject-${s.slug}, var(--text))` }}>
+              {hasSubjectArt(s.slug) && <SubjectGlyph subject={s.slug} />}
+            </span>)}
           </span>
           <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-1 border-t border-line px-2 py-2">
             <span className="mr-auto hidden pl-2 text-small text-text-2 lg:block">Drag to move</span>
@@ -248,11 +251,11 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
                     <input type="checkbox" checked={!hidden} ref={(box) => { if (box) box.indeterminate = hidden > 0 && hidden < inside.length; }} onChange={() => setOff(hidden ? [] : inside.map((s) => s.slug))} className="size-4 accent-text" />
                     Every subject
                   </label>
-                  <div className="grid grid-cols-2 gap-x-2">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-x-2">
                     {inside.map((s) => (
                       <label key={s.slug} className={`flex min-h-11 cursor-pointer items-center gap-2 text-small ${off.includes(s.slug) ? "text-text-2" : ""}`}>
                         <input type="checkbox" checked={!off.includes(s.slug)} onChange={() => flip(s.slug)} className="size-4 shrink-0 accent-text" />
-                        <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ background: `var(--subject-${s.slug}, var(--text))` }} />
+                        {hasSubjectArt(s.slug) ? <SubjectBadge subject={s.slug} /> : <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ background: `var(--subject-${s.slug}, var(--text))` }} />}
                         <span className="min-w-0 leading-tight wrap-anywhere">{s.name} <span className="text-text-2 tabular-nums">{counts.get(s.slug)!.length}</span></span>
                       </label>
                     ))}
@@ -323,7 +326,7 @@ function Details({ node, nodes, graph, pathways, status, review, weak, choose, o
   return (
     <section aria-labelledby="concept" className="pb-6">
       <div className="flex items-start justify-between gap-3">
-        <h2 id="concept" tabIndex={-1} className="pt-1.5 text-heading wrap-break-word outline-none">{node.name}</h2>
+        <h2 id="concept" tabIndex={-1} className="flex min-w-0 items-center gap-2 pt-1.5 text-heading wrap-anywhere outline-none">{!concept && <SubjectBadge subject={node.subject} />}{node.name}</h2>
         <button type="button" aria-label="Back to the list" onClick={() => choose(null)} className={`${ICON} shrink-0`}><XIcon size={18} aria-hidden="true" /></button>
       </div>
       {concept && (
@@ -378,7 +381,7 @@ function Details({ node, nodes, graph, pathways, status, review, weak, choose, o
               return (
                 <li key={id}>
                   <button type="button" onClick={() => choose(id)} className="flex min-h-11 w-full items-center gap-3 rounded-ui px-2 py-1.5 text-left text-small hover:bg-surface-2">
-                    {n.kind === "concept" ? <><Mark status={status[id] ?? "new"} tone={n.subject} /><span className="sr-only">{STATUS[status[id] ?? "new"]}: </span></> : null}
+                    {n.kind === "concept" ? <><Mark status={status[id] ?? "new"} tone={n.subject} /><span className="sr-only">{STATUS[status[id] ?? "new"]}: </span></> : <SubjectBadge subject={n.subject} />}
                     <span className="min-w-0">
                       <span className="font-medium">{n.name}</span>
                       {n.subject !== node.subject && <span className="block text-text-2">{nodes.get(`subject:${n.subject}`)?.name}</span>}
