@@ -44,6 +44,42 @@ exercises:
     - t: Use a smaller step size only
       note: Smaller steps still see the corner.
     reply: Check the one-sided limits before taking a derivative.
+- key: second-look
+  concept: non-differentiable
+  kind: check
+  dimension: application
+  format: numeric
+  prompt: Left slope is -1 and right slope is 1. How many distinct one-sided slopes are there?
+  answer: 2
+  tolerance: 0
+  reference_answer: Two different values mean no single derivative.
+  difficulty: 2
+  case_of: case
+- key: evidence
+  concept: non-differentiable
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: Left slope is -1 and right slope is 1. How many distinct one-sided slopes are there?
+  reference_answer: Two different values mean no single derivative.
+  difficulty: 2
+  format: numeric
+  answer: 2
+  tolerance: 0
+- key: postmortem
+  concept: non-differentiable
+  kind: end_check
+  stage: apply
+  dimension: application
+  prompt: Which response tests the diagnosis?
+  reference_answer: Check the one-sided limits before taking a derivative.
+  difficulty: 2
+  format: choice
+  options:
+  - text: Switch to a method that checks one-sided limits first
+    correct: true
+  - text: Use a smaller step size only
+    note: Smaller steps still see the corner.
 ---
 
 ## Investigate {#report}
@@ -64,6 +100,8 @@ Check the one-sided limits before taking a derivative. A corner has two differen
 <!-- locator: Full text -->
 
 The tuner asks for the slope at a sharp corner, and the setting jumps back and forth.
+
+Check the one-sided limits before taking a derivative. A corner has two different slopes.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
