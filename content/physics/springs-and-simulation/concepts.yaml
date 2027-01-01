@@ -1,0 +1,60 @@
+- slug: spring-force
+  name: The force of a spring
+  definition: A spring pulls or pushes back toward its place of rest. The force is stiffness times stretch, and the stiffness
+    says how many newtons each meter takes. Pulled too far, a spring stays bent and the rule ends.
+  prereqs:
+  - net-force
+  related:
+  - support-force
+- slug: oscillation
+  name: Back and forth on a spring
+  definition: A thing on a spring swings back and forth around its place of rest. It is fastest in the middle, and the force
+    is greatest at the ends. The time for one round doesn’t depend on how far you pull, as long as the spring keeps to its
+    rule.
+  prereqs:
+  - spring-force
+  - newtons-second-law
+  - inertia
+- slug: euler-method
+  name: Euler’s method
+  definition: 'Turning a rule about change into a loop: work out the change from the numbers you have now, multiply it by
+    a small time step, add it, and repeat.'
+  prereqs:
+  - velocity-and-speed
+  - acceleration
+  related:
+  - area-under-velocity
+- slug: step-size
+  name: The size of the time step
+  definition: 'A shorter step comes closer to the truth: half the step leaves about half the miss, and costs twice the work.
+    A step that is too long can make a simulation jump back and forth or explode.'
+  prereqs:
+  - euler-method
+- slug: spring-energy
+  name: Energy in a spring
+  definition: 'A stretched or pressed spring holds energy: half of the stiffness times stretch times stretch, in joules.
+    Twice the stretch is four times the energy.'
+  prereqs:
+  - spring-force
+  - work
+  related:
+  - kinetic-energy
+- slug: speed-before-position
+  name: Speed before position
+  definition: 'In a simulated spring, moving with the old speed adds energy in every step. Update the speed first and move
+    with the new one: then the energy only wobbles a little, as long as the step isn’t too long.'
+  prereqs:
+  - euler-method
+  - step-size
+  - spring-energy
+  - oscillation
+  related:
+  - energy-conservation
+- slug: sensitive-dependence
+  name: Chaos
+  definition: 'A motion is chaotic when tiny differences at the start grow into big ones. It isn’t random: exactly the same
+    start gives the same path. But since nobody knows a start exactly, it can’t be forecast for long.'
+  prereqs:
+  - euler-method
+  related:
+  - energy-conservation
