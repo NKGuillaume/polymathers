@@ -1324,7 +1324,7 @@ Four faults to look for in a program like this:
 - **Averages left in.** Popular films look like a taste. Take each film’s own average away, use what’s left in every later step, and put the average back when you predict.
 - **People and films mixed up.** Count what you need: one number for each film, or one for each person? In `np.linalg.svd`, each column of `U` has one number for each person, and each row of `Vt` has one number for each film.
 - **A total in place of an average.** The middle of two people lies between them. If it lies outside both, something didn’t get divided.
-- **Endless best answers.** Either one column can be worked out from the others, or there are too few films, or a column never changes. Print the rank before you trust the fit.
+- **Endless best answers.** Check whether the rank is smaller than the number of columns. A constant column of ones can be useful as a baseline. Two copies of it leave you free to add 1 to one weight and subtract 1 from the other without changing any prediction.
 
 Most of these never stop with an error. That’s why you need one small example whose answer you already know.
 

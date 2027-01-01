@@ -1289,6 +1289,7 @@ Every film has an address now. Maya’s taste is [5, 1]: mostly action, a little
 <!-- figure: 1 -->
 
 ### Hunt for zero
+Before you call a zero score a right angle, check both lengths. A blank profile [0, 0] scores zero against every film. Which way does it point? It has no direction yet.
 The score multiplies matching places and adds them up. Watch both bars while you drag the film.
 
 <!-- figure: 2 -->
@@ -1347,9 +1348,9 @@ Ana is [1, 1], Ben [5, 5]. Similarity says a perfect 1. A ruler says far apart. 
 ## One score for two lists {#full-dot}
 <!-- locator: Full text -->
 
-Maya is [5, 1] and Slow Dance is [0, 4]. To score the film for her, multiply matching places and add: 5 × 0 + 1 × 4 = 4. That’s the **dot product**. In Python it’s `maya @ film`.
+Maya is [5, 1] and Slow Dance is [0, 4]. To score the film for her, multiply matching places and add: 5 × 0 + 1 × 4 = 4. That’s the **dot product**. With NumPy arrays in Python, write `maya @ film`.
 
-Every place adds its own bit. A like meets a lot of something: plus. A dislike meets a lot of it: minus. So the total tells you how the two arrows lie:
+Every place adds its own bit. A like meets a lot of something: plus. A dislike meets a lot of it: minus. For two arrows with nonzero lengths, the sign tells you how they meet.
 
 - **Positive:** they lean the same way, less than a right angle apart.
 - **Zero:** a right angle. Either nothing overlaps, as with [0, 3] and [4, 0], or a like and a dislike cancel out, as with [2, −1] and [1, 2].

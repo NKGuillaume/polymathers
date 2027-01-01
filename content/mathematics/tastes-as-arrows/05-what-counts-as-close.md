@@ -227,8 +227,8 @@ exercises:
       t: Gus
   confidence: true
   solved:
-  - Read the job. Does the amount matter?
-  - If it does, use the ruler.
+  - What should count as a match?
+  - For hours in each genre, compare the tips.
   - If only the mix matters, use the angle.
   parts:
   - kind: choice
@@ -237,12 +237,12 @@ exercises:
     - Gus, [6, 3]
     wrong:
     - t: Ana, [1, 1]
-      note: Same mix, a fifth of the hours. The plan is about hours.
+      note: Same mix, a fifth of the hours. Compare the gap in each genre.
     - t: They tie
       note: 'Not by ruler: 2.2 against 5.7.'
     reply: Gus is 2.2 away. Ana is 5.7 away, and hours matter here.
   format: steps
-  prompt: CineMatch sells a plan for heavy watchers. Ben watches [5, 5] hours. Who’s most like him?
+  prompt: Ben watches [5, 5] hours. CineMatch needs a viewer whose hours in each genre are closest to Ben’s. Who fits?
   reference_answer: Gus is 2.2 away. Ana is 5.7 away, and hours matter here.
   difficulty: 2
 - key: the-heavy-watcher-plan-2
@@ -264,8 +264,8 @@ exercises:
       t: Gus
   confidence: true
   solved:
-  - Read the job. Does the amount matter?
-  - If it does, use the ruler.
+  - What should count as a match?
+  - For hours in each genre, compare the tips.
   - If only the mix matters, use the angle.
   parts:
   - kind: choice
@@ -302,8 +302,8 @@ exercises:
       t: Eli
   confidence: true
   solved:
-  - Read the job. Does the amount matter?
-  - If it does, use the ruler.
+  - What should count as a match?
+  - For hours in each genre, compare the tips.
   - If only the mix matters, use the angle.
   parts:
   - kind: choice
@@ -340,8 +340,8 @@ exercises:
       t: Eli
   confidence: true
   solved:
-  - Read the job. Does the amount matter?
-  - If it does, use the ruler.
+  - What should count as a match?
+  - For hours in each genre, compare the tips.
   - If only the mix matters, use the angle.
   parts:
   - kind: choice
@@ -355,7 +355,7 @@ exercises:
       note: Dee watches five hours and Finn watches ten.
     reply: Eli is 1.4 away, and watches the same ten hours.
   format: steps
-  prompt: CineMatch plans how much video to send each home. Finn watches [2, 8] hours. Whose home is most like his?
+  prompt: Finn watches [2, 8] hours. Which home needs the closest number of hours of video in each genre?
   reference_answer: Eli is 1.4 away, and watches the same ten hours.
   difficulty: 2
   case_of: the-heavy-watcher-plan
@@ -369,7 +369,7 @@ exercises:
     - Pick a film for two
     The amount:
     - Choose a plan size
-    - Guess the internet bill
+    - Estimate a bill charged per hour
   replies:
   - piece: Pick a film for two
     note: Doubling the hours doesn’t change what they’d enjoy.
@@ -624,7 +624,7 @@ exercises:
   kind: check
   dimension: application
   code:
-  - '# Job: notice when someone''s watching time jumps'
+  - '# Job: find the rise in total hours'
   - 'march, april = [2, 2], [10, 10]  # hours a week'
   - change = 1 - cosine(march, april)
   - 'print(round(change, 2))  # 0.0, so no warning'
@@ -640,18 +640,20 @@ exercises:
     reply: Line 3 only looks at the mix.
   - kind: fix
     ask: Fix it.
-    text: change = {{distance}}(march, april)
+    text: change = {{sum}}(april) - sum(march)
     tiles:
     - t: cosine
-      note: That says 1.0 for no change at all, too.
+      note: Cosine needs two lists. Which operation adds the hours in one list?
     - t: angle
-      note: The angle is 0. The mix didn’t change.
-    reply: Distance counts the hours, and they jumped.
+      note: An angle cannot tell you how many hours someone watched.
+    reply: April totals 20 hours and March totals 4. The rise is 16 hours.
     typed:
-    - change = distance(april, march)
-    - change = length(april) - length(march)
-    - change = sum(april) - sum(march)
+    - change = sum(april)-sum(march)
     slips:
+    - t: change = distance(march, april)
+      note: The gap between tips is about 11.3. Add each month’s hours first.
+    - t: change = length(april) - length(march)
+      note: The length of [2, 2] is about 2.8. How many hours did March actually have?
     - t: change = 1 + cosine(march, april)
       note: Now it’s 2 for everyone who keeps their mix.
   - kind: choice
@@ -670,7 +672,7 @@ exercises:
     reply: The mix stayed half and half, and angle only looks at the mix.
   format: steps
   prompt: One viewer went from 4 hours a week to 20. No warning came.
-  reference_answer: The job is about hours, so use the measure that counts them.
+  reference_answer: Add the hours for each month, then subtract. The mix stayed the same while the total rose by 16.
   difficulty: 2
   case_of: wrong-tool
 - key: never-measured
@@ -735,7 +737,7 @@ exercises:
   kind: check
   dimension: application
   code:
-  - '# Job: group people who watch about the same hours'
+  - '# Job: match hours by genre'
   - 'dana = [2, 1]        # hours'
   - 'raj  = [180, 60]     # minutes'
   - 'print(round(distance(dana, raj), 1))  # 187.5'
@@ -825,7 +827,7 @@ exercises:
   kind: check
   dimension: application
   code:
-  - '# Job: about as many km a week, [run, cycle]'
+  - '# Job: match km by sport, [run, cycle]'
   - lea, tom = [5, 10], [20, 40]
   - same = cosine(lea, tom) > 0.95
   - 'print(same)          # True'
@@ -885,8 +887,8 @@ exercises:
       note: You can compare arrows of any length.
     reply: Tom covers four times as much, and the angle between them is 0.
   format: steps
-  prompt: A club pairs people who cover about as many km a week. It paired Lea with Tom.
-  reference_answer: “As many km” is about the amount, so use the distance.
+  prompt: A club matches weekly distances in each sport. It paired Lea with Tom.
+  reference_answer: Lea runs 15 km less and cycles 30 km less. Angle misses both gaps.
   difficulty: 2
   case_of: big-pot-small-pot
 - key: big-pot-small-pot-3
@@ -894,7 +896,7 @@ exercises:
   kind: check
   dimension: application
   code:
-  - '# Job: same training load, minutes [run, swim]'
+  - '# Job: match minutes by sport'
   - zoe, sam = [60, 30], [55, 35]
   - close = distance(zoe, sam) < 10
   - 'print(close)         # True'
@@ -920,7 +922,7 @@ exercises:
     reply: They’re about 7 minutes apart, and minutes are the point.
   format: steps
   prompt: A gym wants people who train about as much, in both sports.
-  reference_answer: The job is about how much, so the ruler is the right tool.
+  reference_answer: The ruler combines the gaps in running and swimming minutes.
   difficulty: 2
   case_of: big-pot-small-pot
 - key: close-recall-1
@@ -934,7 +936,7 @@ exercises:
   - the names
   format: blanks
   prompt: What does each tool compare?
-  reference_answer: 'Stretch a list: its angle to others stays, its distance changes.'
+  reference_answer: 'Stretch a nonzero arrow by a positive factor. Its direction stays fixed, but its tip can move farther from a friend.'
   difficulty: 1
 - key: close-recall-2
   concept: distance-or-angle
@@ -948,8 +950,8 @@ exercises:
     - its length
     - its distance to another list
   format: sort
-  prompt: Both numbers of a list get doubled. What happens?
-  reference_answer: Doubling keeps the direction and changes the length.
+  prompt: Ana stays at [1, 1]. Ben doubles [2, 2] to [4, 4]. What happens to Ben’s arrow compared with Ana’s?
+  reference_answer: Ben stays on the same ray and doubles his length. The gap from Ana grows from [1, 1] to [3, 3].
   difficulty: 1
 - key: close-apply-1
   concept: distance-or-angle
@@ -972,14 +974,14 @@ exercises:
     - Two photos with the same color balance
     - Songs with the same mood, loud or soft
     Distance:
-    - Two homes that use about as much power
-    - Two parcels of nearly the same size
+    - Homes with similar day and night electricity use
+    - Parcels with similar width and height
   replies:
   - piece: Two photos with the same color balance
     note: A brighter photo can have the same balance.
   format: sort
   prompt: Which tool does each job need?
-  reference_answer: Double both numbers in your head. If the answer changes, the amount matters.
+  reference_answer: Angle preserves proportions. Distance checks how closely the individual measurements agree.
   difficulty: 3
 - key: close-transfer-1
   concept: distance-or-angle
@@ -1116,6 +1118,11 @@ CineMatch picks a movie partner for Ana, [1, 1].
 
 <!-- task: mix-or-amount -->
 
+### Would they pay the same?
+A cinema charges by the hour. Jo watches [5, 0] and Kit watches [0, 5]. Picture the gap between their tips. Who pays more?
+
+They tie at five hours each. For a bill, add the entries. For a match by genre hours, measure the gap between tips.
+
 ## What a measure misses {#misses}
 <!-- locator: Idea 3 -->
 <!-- concept: what-a-measure-misses -->
@@ -1154,9 +1161,10 @@ Ana watches [1, 1] hours a week, Ben [5, 5], Cam [1, 3]. Who is closest to Ana? 
 Both numbers are right. They answer different questions. So read the job first:
 
 - Pick a film for two, suggest a genre, find stories on one topic: the **mix** matters. Use the angle.
-- Choose a plan size, guess a bill: the **amount** matters. Use the distance.
+- Match hours in each genre. Use **distance** to include both gaps.
+- Compare bills at a fixed hourly rate. Use the **total**. [5, 0] and [0, 5] cost the same even though their tips are far apart.
 
-A quick test: double both numbers in your head. If the answer to the job would change, it’s about the amount.
+Try doubling both entries. If that matters, angle alone misses something. Now swap the entries. If only the total matters, the swap makes no difference.
 
 ## What nobody wrote down {#full-misses}
 <!-- locator: Full text -->
