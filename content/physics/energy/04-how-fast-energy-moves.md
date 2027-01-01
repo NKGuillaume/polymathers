@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy first: mass × 10 × height.'
-  - Divide by the seconds.
-  - Half the time, twice the watts.
+  - 'A smaller one: a 10 kg dog climbs 2 m in 4 s.'
+  - 'Energy: 100 N × 2 m = 200 J. Power: 200 ÷ 4 = 50 W.'
+  - In 2 s it’s the same 200 J, but 100 W.
   parts:
   - kind: number
     ask: How much potential energy is that, in J?
@@ -57,9 +57,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy first: mass × 10 × height.'
-  - Divide by the seconds.
-  - Half the time, twice the watts.
+  - 'A smaller one: a 10 kg dog climbs 2 m in 4 s.'
+  - 'Energy: 100 N × 2 m = 200 J. Power: 200 ÷ 4 = 50 W.'
+  - In 2 s it’s the same 200 J, but 100 W.
   parts:
   - kind: number
     ask: How much potential energy is that, in J?
@@ -100,9 +100,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Energy first: mass × 10 × height.'
-  - Divide by the seconds.
-  - Half the time, twice the watts.
+  - 'A smaller one: a 10 kg dog climbs 2 m in 4 s.'
+  - 'Energy: 100 N × 2 m = 200 J. Power: 200 ÷ 4 = 50 W.'
+  - In 2 s it’s the same 200 J, but 100 W.
   parts:
   - kind: number
     ask: How much potential energy is that, in J?
@@ -205,9 +205,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many joules in all?
-  - The watts say how many joules come in each second.
-  - Time = energy ÷ power.
+  - 'A smaller one: a 10 W toy crane lifts 2 kg by 3 m.'
+  - It needs 20 N × 3 m = 60 J.
+  - 10 J come in each second, so 60 ÷ 10 = 6 s.
   parts:
   - kind: number
     ask: How much energy does the lift take, in J?
@@ -236,9 +236,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many joules in all?
-  - The watts say how many joules come in each second.
-  - Time = energy ÷ power.
+  - 'A smaller one: a 10 W toy crane lifts 2 kg by 3 m.'
+  - It needs 20 N × 3 m = 60 J.
+  - 10 J come in each second, so 60 ÷ 10 = 6 s.
   parts:
   - kind: number
     ask: How much energy does the lift take, in J?
@@ -268,9 +268,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many joules in all?
-  - The watts say how many joules come in each second.
-  - Time = energy ÷ power.
+  - 'A smaller one: a 10 W toy crane lifts 2 kg by 3 m.'
+  - It needs 20 N × 3 m = 60 J.
+  - 10 J come in each second, so 60 ÷ 10 = 6 s.
   parts:
   - kind: number
     ask: How much energy does the lift take, in J?
@@ -301,9 +301,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many meters does it go in one second?
-  - Force × those meters gives the joules in each second.
-  - For the second one, take the new drag and the new speed.
+  - 'A smaller one: a toy boat moves at 2 m/s, and the water holds back with 3 N.'
+  - 'In one second it goes 2 m: 3 × 2 = 6 J, so 6 W.'
+  - 'At 4 m/s the drag is 12 N, over 4 m in each second: 48 W.'
   parts:
   - kind: number
     ask: How much work does the drive do in each second, in J?
@@ -333,9 +333,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many meters does it go in one second?
-  - Force × those meters gives the joules in each second.
-  - For the second one, take the new drag and the new speed.
+  - 'A smaller one: a toy boat moves at 2 m/s, and the water holds back with 3 N.'
+  - 'In one second it goes 2 m: 3 × 2 = 6 J, so 6 W.'
+  - 'At 4 m/s the drag is 12 N, over 4 m in each second: 48 W.'
   parts:
   - kind: number
     ask: How much work does the drive do in each second, in J?
@@ -366,9 +366,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many meters does it go in one second?
-  - Force × those meters gives the joules in each second.
-  - For the second one, take the new drag and the new speed.
+  - 'A smaller one: a toy boat moves at 2 m/s, and the water holds back with 3 N.'
+  - 'In one second it goes 2 m: 3 × 2 = 6 J, so 6 W.'
+  - 'At 4 m/s the drag is 12 N, over 4 m in each second: 48 W.'
   parts:
   - kind: number
     ask: How much work does the drive do in each second, in J?
@@ -398,10 +398,45 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “a 100 W lamp costs more than a 10 W lamp.”'
+  - 100 W for 1 hour is 100 Wh. 10 W for 20 hours is 200 Wh.
+  - The claim never said for how long. So look for the time.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: As long as nothing gets lost.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - The job needs the same energy
+    wrong:
+    - t: The load gets lighter
+      note: The load weighs the same.
+    - t: A strong motor needs only half of the energy
+      note: The job costs the same joules, whoever does it.
+    reply: The same joules, twice as many in each second.
+  prompt: '**Claim:** with twice the power, the same job takes half the time.'
+  reference_answer: Time = energy ÷ power. Twice the power, half the time.
+  difficulty: 2
+- key: true-for-power-2
+  case_of: true-for-power
+  concept: power
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “a 100 W lamp costs more than a 10 W lamp.”'
+  - 100 W for 1 hour is 100 Wh. 10 W for 20 hours is 200 Wh.
+  - The claim never said for how long. So look for the time.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -411,7 +446,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It depends on the time, too.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -427,42 +462,15 @@ exercises:
   prompt: '**Claim:** a machine with more power uses more energy.'
   reference_answer: Energy = power × time. A strong machine that runs for a short time can use less.
   difficulty: 2
-- key: true-for-power-2
-  concept: power
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: As long as nothing gets lost.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - The job needs the same energy
-    wrong:
-    - t: A strong motor makes the load lighter
-      note: The load weighs the same.
-    - t: A strong motor needs only half of the energy
-      note: The job costs the same joules, whoever does it.
-    reply: The same joules, twice as many in each second.
-  prompt: '**Claim:** with twice the power, the same job takes half the time.'
-  reference_answer: Time = energy ÷ power. Twice the power, half the time.
-  difficulty: 2
-  case_of: true-for-power
 - key: true-for-power-3
   concept: power
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a 100 W lamp costs more than a 10 W lamp.”'
+  - 100 W for 1 hour is 100 Wh. 10 W for 20 hours is 200 Wh.
+  - The claim never said for how long. So look for the time.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -472,7 +480,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Time isn’t in mass × g × height.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which pair breaks it?
     right:
@@ -496,40 +506,33 @@ exercises:
   - 'energy = 600   # J'
   - seconds = 20
   - power = energy * seconds
-  - 'print(power)   # 12000'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(power)
+  solved:
+  - 'A smaller one: 20 J in 4 s is 5 W.'
+  - Times says 80, divided by says 5. Which one gets smaller when it takes longer?
+  - 'For energy from power it’s the other way around: 5 W for 4 s is 20 J, with the time in seconds.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: A watt is a joule in each second. Which line doesn’t fit that?
-    reply: Line 3 multiplies, so a slow winch would look strong.
-  - kind: fix
-    ask: Fix it.
-    text: power = energy {{/}} seconds
-    tiles:
-    - t: '-'
-      note: 'Joules minus seconds makes no sense: 580.'
-    - t: +
-      note: 'Joules plus seconds makes no sense: 620.'
-    reply: 600 ÷ 20 = 30 W.
-    typed:
-    - power = 600 / 20
-    slips: []
+  - kind: number
+    ask: What does it print?
+    right: 12000
+    slips:
+    - t: 30
+      note: That’s the real power. What does line 3 do with the seconds?
+    - t: 620
+      note: Line 3 multiplies.
+    reply: 600 × 20 = 12000. The real power is 600 ÷ 20 = 30 W.
   - kind: choice
-    ask: How can you catch this without a unit check?
+    ask: The winch takes twice as long. What does this code say then?
     right:
-    - Twice the time has to give half the power
+    - Twice the power
     wrong:
-    - t: Twice the time has to give twice the power
-      note: That’s just what the broken line does.
-    - t: The power must never be above 1000 W
-      note: Many machines have more.
-    reply: Try another number and ask if the answer moves the right way.
-  prompt: A winch gives a load 600 J in 20 s. That should be 30 W.
+    - t: Half the power
+      note: That would be right, but the code multiplies.
+    - t: The same power
+      note: The seconds are in line 3.
+    reply: A slower winch can’t be stronger. Changing one number and asking “does it move the right way?” finds
+      bugs like this.
+  prompt: A winch gives a load 600 J in 20 s. Read the code before you run it.
   reference_answer: Power = energy ÷ time. The slower one has less power.
   difficulty: 2
 - key: power-code-2
@@ -541,38 +544,32 @@ exercises:
   - 'power = 2000   # W'
   - hours = 0.5
   - 'energy = power * hours   # J'
-  - 'print(energy)   # 1000.0'
-  solved: *id003
+  - print(energy)
+  solved:
+  - 'A smaller one: 20 J in 4 s is 5 W.'
+  - Times says 80, divided by says 5. Which one gets smaller when it takes longer?
+  - 'For energy from power it’s the other way around: 5 W for 4 s is 20 J, with the time in seconds.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: A watt is a joule in each what? Which line uses another time?
-    reply: Line 3 gives watt hours and calls them joules.
-  - kind: fix
-    ask: Fix it.
-    text: 'energy = power * {{(hours * 3600)}}   # J'
-    tiles:
-    - t: (hours * 60)
-      note: That’s in minutes. A watt is a joule in each second.
-    - t: (hours / 3600)
-      note: An hour has many seconds, so multiply.
-    reply: '2000 J in each of 1800 seconds: 3,600,000 J.'
-    typed:
-    - energy = power * 3600 * hours
-    - energy = 2000 * 0.5 * 3600
-    slips: []
+  - kind: number
+    ask: What does it print?
+    right: 1000
+    slips:
+    - t: 3600000
+      note: That’s the real energy in joules. Which unit does the time have here?
+    - t: 4000
+      note: Times 0.5, not divided by it.
+    reply: 2000 × 0.5 = 1000. In joules it’s 2000 × 1800 = 3,600,000.
   - kind: choice
-    ask: What was the 1000 in the first version?
+    ask: Line 3 says “J”. What is this 1000 really?
     right:
     - 1000 watt hours, so 1 kWh
     wrong:
     - t: 1000 W, the average power
       note: The power is 2000 W all the time.
     - t: 1000 J, the heat that got lost
-      note: Nothing gets lost here. All of it is heat.
-    reply: Right number, other unit. 1 kWh is 3,600,000 J.
-  prompt: A heater of 2000 W runs for half an hour. The game should show 3,600,000 J.
+      note: Nothing in the code is about losses.
+    reply: Watts times hours are watt hours. For joules, the time has to be in seconds.
+  prompt: A heater of 2000 W runs for half an hour. Read the code before you run it.
   reference_answer: 'Joules need seconds: 2000 × 1800 = 3,600,000.'
   difficulty: 2
   case_of: power-code
@@ -585,25 +582,32 @@ exercises:
   - 'energy = 400 * 10 * 1   # J'
   - 'power = 20              # W'
   - seconds = energy / power
-  - 'print(seconds)   # 200.0'
-  solved: *id003
+  - print(seconds)
+  solved:
+  - 'A smaller one: 20 J in 4 s is 5 W.'
+  - Times says 80, divided by says 5. Which one gets smaller when it takes longer?
+  - 'For energy from power it’s the other way around: 5 W for 4 s is 20 J, with the time in seconds.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 200
+    slips:
+    - t: 4000
+      note: That’s the energy. Line 3 goes on.
+    - t: 80000
+      note: Line 3 divides.
+    reply: 4000 J ÷ 20 W = 200 s.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “20 W is far too weak for that!” What do you answer?'
     right:
-    - A weak motor only needs more time
+    - With gears, it only takes longer
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: 400 kg are light enough for any motor
-      note: The weight is 4000 N. With the right gears, 20 W can do it slowly.
-    reply: 4000 J at 20 J in each second.
-  prompt: 'A tiny motor of 20 W lifts a stone of 400 kg by 1 m. A tester says: “20 W is far too weak for that!”'
+    - t: You’re right, it needs 4000 W
+      note: Only if it has to be done in one second.
+    - t: You’re wrong, 400 kg are light
+      note: The stone weighs 4000 N.
+    reply: The stone needs 4000 J. Any motor can bring them, if it has enough time.
+  prompt: A tiny motor of 20 W lifts a stone of 400 kg by 1 m. Read the code before you run it.
   reference_answer: Little power doesn’t mean too little energy. It takes 200 s, a bit more than 3 minutes.
   difficulty: 2
   case_of: power-code
@@ -611,16 +615,17 @@ exercises:
   concept: power
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Power is {{energy}} divided by {{time}}. One watt is one {{joule}} in each second.
-  decoys:
-  - force
-  - distance
-  - newton
-  prompt: What is power?
-  reference_answer: Power = energy ÷ time. 1 W = 1 J in each second.
+  dimension: application
+  prompt: Two friends carry the same kind of box up the same stairs. Each box gains 600 J. Ada takes 10 s, Bo takes
+    20 s.
+  reference_answer: 600 J ÷ 20 s = 30 W, and 600 J ÷ 10 s = 60 W.
   difficulty: 1
+  format: blanks
+  text: The boxes get {{the same energy}}. Bo works at {{30 W}}, and Ada has {{twice}} that power.
+  decoys:
+  - 60 W
+  - half
+  - more energy
 - key: rate-recall-2
   concept: power
   kind: end_check
@@ -637,15 +642,16 @@ exercises:
   concept: power
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A kW counts {{power}}, so how fast it goes. A kWh counts {{energy}}, so how much in all.
-  decoys:
-  - force
-  - time
-  prompt: kW and kWh look alike. What do they count?
-  reference_answer: kW is power. kWh is power times time, so energy.
+  dimension: application
+  prompt: The label on a heater says 2 kW. The bill for one evening says 12 kWh.
+  reference_answer: 12 kWh ÷ 2 kW = 6 h.
   difficulty: 1
+  format: blanks
+  text: How much energy it took stands on the {{bill}}. How fast it takes energy stands on the {{label}}. So it
+    ran for {{6 hours}}.
+  decoys:
+  - 24 hours
+  - 10 hours
 - key: rate-apply-1
   concept: power
   kind: end_check
@@ -701,7 +707,7 @@ exercises:
     correct: true
   - text: The 4000 MB of the whole film
     note: That’s the amount in all. It plays the part of the energy.
-  - text: The 200 seconds that it takes
+  - text: The 200 seconds it takes
     note: 'That’s the time: 4000 ÷ 20.'
   prompt: You download a film. Its size is 4000 MB, and your line gives 20 MB in each second. What plays the part
     of power here?
@@ -774,7 +780,7 @@ Back to the two crates on the stairs.
 
 <!-- figure: 5 -->
 
-## Find it, fix it, say why {#together}
+## Read it before you run it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: power -->
 <!-- short -->

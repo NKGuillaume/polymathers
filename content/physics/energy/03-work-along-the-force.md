@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Work = force × distance along it.
-  - That’s how much kinetic energy it gains.
-  - ½ × mass × speed × speed = work.
+  - 'A smaller one: 4 N on a 2 kg toy for 4 m.'
+  - 4 × 4 = 16 J of work, and all of it becomes motion.
+  - '½ × 2 × speed × speed = 16, so speed × speed = 16: 4 m/s.'
   parts:
   - kind: number
     ask: How much work do you do, in J?
@@ -51,9 +51,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Work = force × distance along it.
-  - That’s how much kinetic energy it gains.
-  - ½ × mass × speed × speed = work.
+  - 'A smaller one: 4 N on a 2 kg toy for 4 m.'
+  - 4 × 4 = 16 J of work, and all of it becomes motion.
+  - '½ × 2 × speed × speed = 16, so speed × speed = 16: 4 m/s.'
   parts:
   - kind: number
     ask: How much work do you do, in J?
@@ -88,9 +88,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Work = force × distance along it.
-  - That’s how much kinetic energy it gains.
-  - ½ × mass × speed × speed = work.
+  - 'A smaller one: 4 N on a 2 kg toy for 4 m.'
+  - 4 × 4 = 16 J of work, and all of it becomes motion.
+  - '½ × 2 × speed × speed = 16, so speed × speed = 16: 4 m/s.'
   parts:
   - kind: number
     ask: How much work do you do, in J?
@@ -191,9 +191,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Only the force along the way counts.
-  - 'Against the way: minus.'
-  - Add up what each force does.
+  - 'A smaller one: a leash pulls 5 N forward and 3 N up, for 2 m. Friction is 2 N.'
+  - 'The leash: 5 × 2 = 10 J. The 3 N up do nothing, because nothing moves up.'
+  - 'Friction: −2 × 2 = −4 J. So 6 J are gained.'
   parts:
   - kind: number
     ask: How much work does the rope do, in J?
@@ -235,9 +235,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Only the force along the way counts.
-  - 'Against the way: minus.'
-  - Add up what each force does.
+  - 'A smaller one: a leash pulls 5 N forward and 3 N up, for 2 m. Friction is 2 N.'
+  - 'The leash: 5 × 2 = 10 J. The 3 N up do nothing, because nothing moves up.'
+  - 'Friction: −2 × 2 = −4 J. So 6 J are gained.'
   parts:
   - kind: number
     ask: How much work does the rope do, in J?
@@ -280,9 +280,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Only the force along the way counts.
-  - 'Against the way: minus.'
-  - Add up what each force does.
+  - 'A smaller one: a leash pulls 5 N forward and 3 N up, for 2 m. Friction is 2 N.'
+  - 'The leash: 5 × 2 = 10 J. The 3 N up do nothing, because nothing moves up.'
+  - 'Friction: −2 × 2 = −4 J. So 6 J are gained.'
   parts:
   - kind: number
     ask: How much work does the rope do, in J?
@@ -325,9 +325,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - The energy it gains is mass × 10 × height.
-  - On the ramp, the same work is spread over more meters.
-  - Force = work ÷ distance.
+  - 'A smaller one: a 5 kg bag has to get 1 m higher.'
+  - 'Straight up: 50 N × 1 m = 50 J.'
+  - On a ramp of 5 m it’s still 50 J, so 50 ÷ 5 = 10 N.
   parts:
   - kind: number
     ask: How much work does it take to get it up there, in J?
@@ -358,9 +358,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - The energy it gains is mass × 10 × height.
-  - On the ramp, the same work is spread over more meters.
-  - Force = work ÷ distance.
+  - 'A smaller one: a 5 kg bag has to get 1 m higher.'
+  - 'Straight up: 50 N × 1 m = 50 J.'
+  - On a ramp of 5 m it’s still 50 J, so 50 ÷ 5 = 10 N.
   parts:
   - kind: number
     ask: How much work does it take to get it up there, in J?
@@ -392,9 +392,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - The energy it gains is mass × 10 × height.
-  - On the ramp, the same work is spread over more meters.
-  - Force = work ÷ distance.
+  - 'A smaller one: a 5 kg bag has to get 1 m higher.'
+  - 'Straight up: 50 N × 1 m = 50 J.'
+  - On a ramp of 5 m it’s still 50 J, so 50 ÷ 5 = 10 N.
   parts:
   - kind: number
     ask: How much work does it take to get it up there, in J?
@@ -425,10 +425,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “if you get tired, you have done work on the box.”'
+  - 'Hold a box still for an hour: you get tired, but it moves 0 m. So the work on it is 0 J.'
+  - 'Always ask both: how big is the force, and how many meters go along it?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -438,17 +438,17 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Without a meter, there’s no work.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
     ask: Which push breaks it?
     right:
-    - 500 N against a wall that stays put
+    - 500 N against a firm wall
     wrong:
     - t: 500 N on a car that rolls 10 m
       note: That’s 5000 J. Here the claim fits.
-    - t: 5 N on a toy car that rolls 1 m
+    - t: 5 N on a toy, for 1 m
       note: A small force, and little work. That doesn’t break it.
     reply: 500 × 0 = 0 J, however tired you get.
   prompt: '**Claim:** if you push with a big force, you do a lot of work.'
@@ -459,7 +459,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if you get tired, you have done work on the box.”'
+  - 'Hold a box still for an hour: you get tired, but it moves 0 m. So the work on it is 0 J.'
+  - 'Always ask both: how big is the force, and how many meters go along it?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -469,7 +472,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: It can only turn it.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -489,7 +494,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if you get tired, you have done work on the box.”'
+  - 'Hold a box still for an hour: you get tired, but it moves 0 m. So the work on it is 0 J.'
+  - 'Always ask both: how big is the force, and how many meters go along it?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -499,7 +507,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It saves force, not work.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which numbers break it?
     right:
@@ -523,44 +533,32 @@ exercises:
   - 'push, rub = 50, 20   # N'
   - 'way = 10             # m'
   - gain = push * way + rub * way
-  - 'print(gain)          # 700'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(gain)
+  solved:
+  - 'A smaller one: you push 5 N for 2 m, and the floor rubs with 1 N.'
+  - 'By hand: 10 J in, 2 J out, so 8 J are left.'
+  - If the code says 12, it has added what friction takes.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Which way does friction point? Which line lets it help?
-    reply: Line 3 lets friction give energy.
-  - kind: fix
-    ask: Fix it.
-    text: gain = push * way {{-}} rub * way
-    tiles:
-    - t: '*'
-      note: 'Joules times joules makes no sense: 100,000.'
-    - t: /
-      note: Friction takes joules away. It doesn’t divide yours.
-    reply: 500 − 200 = 300 J.
-    typed:
-    - gain = (push - rub) * way
-    - gain = way * (push - rub)
+  - kind: number
+    ask: What does it print?
+    right: 700
     slips:
-    - t: gain = push * way
-      note: 'That’s only your part: 500 J.'
+    - t: 300
+      note: That’s the real gain. Look at the sign in line 3.
+    - t: 500
+      note: That’s only the push. Line 3 has a second part.
+    reply: 500 + 200 = 700. The real gain is 500 − 200 = 300 J.
   - kind: choice
-    ask: Why is friction’s work minus here?
+    ask: What will players see?
     right:
-    - It points against the way
+    - On rough ground, crates get faster
     wrong:
-    - t: It’s smaller than the push
-      note: A bigger one would be minus as well.
-    - t: It makes things warm
-      note: It does. But the minus comes from its direction.
-    reply: 'Against the way: it takes kinetic energy and turns it into heat.'
-  prompt: You push a crate with 50 N for 10 m, and the floor rubs back with 20 N. In the game, rubbing makes the
-    crate even faster.
+    - t: On rough ground, crates stop too soon
+      note: That would need too much taken away. This code gives.
+    - t: On smooth ice, crates get too fast
+      note: Without friction, rub is 0, and the sum is right.
+    reply: Friction points against the way, so its work is minus.
+  prompt: You push a crate with 50 N for 10 m, and the floor rubs back with 20 N. Read the code before you run it.
   reference_answer: Your push gives 500 J, friction takes 200 J, and 300 J are left.
   difficulty: 2
 - key: work-code-2
@@ -573,38 +571,32 @@ exercises:
   - seconds = 60
   - 'up = 0        # m'
   - work = force * seconds
-  - 'print(work)   # 6000'
-  solved: *id003
+  - print(work)
+  solved:
+  - 'A smaller one: you push 5 N for 2 m, and the floor rubs with 1 N.'
+  - 'By hand: 10 J in, 2 J out, so 8 J are left.'
+  - If the code says 12, it has added what friction takes.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: Work is newtons times what? Which line takes something else?
-    reply: Line 4 multiplies by the time.
-  - kind: fix
-    ask: Fix it.
-    text: work = force * {{up}}
-    tiles:
-    - t: (seconds / 60)
-      note: Work asks for meters, not for minutes.
-    - t: '10'
-      note: The mass is in the 100 N already.
-    reply: 100 N × 0 m = 0 J.
-    typed:
-    - work = up * force
-    - work = 100 * 0
-    slips: []
+  - kind: number
+    ask: What does it print?
+    right: 6000
+    slips:
+    - t: 0
+      note: That’s the real work. Is “up” used in line 4?
+    - t: 600
+      note: '100 N for 60 s: multiply.'
+    reply: 100 × 60 = 6000. The real work is 100 N × 0 m = 0 J.
   - kind: choice
-    ask: When would the box gain energy?
+    ask: When does the box really gain energy?
     right:
     - When the robot lifts it higher
     wrong:
-    - t: When the robot holds it for longer
-      note: 'However long: 0 m stays 0 m.'
-    - t: When the robot holds it more firmly
-      note: Squeezing harder doesn’t move it either.
-    reply: 1 m higher would be 100 J.
-  prompt: A robot holds a 10 kg box still for 60 s. The game gives the box 6000 J.
+    - t: When the robot holds it longer
+      note: Without a meter there’s no work.
+    - t: When the robot grips it harder
+      note: More force, but still no meter.
+    reply: Work asks for meters, not for seconds.
+  prompt: A robot holds a 10 kg box still for 60 s. Read the code before you run it.
   reference_answer: The box doesn’t move, so the work on it is 0. The robot’s motors may get warm, but the box gains
     nothing.
   difficulty: 2
@@ -618,26 +610,30 @@ exercises:
   - 'pull = 9    # N, to the center'
   - 'along = 0   # m toward the center'
   - work = pull * along
-  - 'print(work)   # 0'
-  solved: *id003
+  - print(work)
+  solved:
+  - 'A smaller one: you push 5 N for 2 m, and the floor rubs with 1 N.'
+  - 'By hand: 10 J in, 2 J out, so 8 J are left.'
+  - If the code says 12, it has added what friction takes.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: What does it print?
     right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    slips:
+    - t: 9
+      note: 9 times 0.
+    reply: 9 × 0 = 0.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “The string pulls all the time, so the ball must get faster and faster.” What do you answer?'
     right:
-    - The ball never gets closer to the center
+    - It pulls across the way, not along it
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The string is too weak to speed it up
-      note: With 900 N it would be 0 J as well.
-    reply: The pull is at a right angle to the way, so it only turns the ball.
-  prompt: 'A ball circles on a string at a steady speed. A tester says: “The string pulls all the time, so the ball
-    must get faster and faster.”'
+    - t: You’re right, the work should be above 0
+      note: Then the ball would have to come closer to the center.
+    - t: You’re wrong, 9 N are too weak for that
+      note: Any force along the way would do it, even a small one.
+    reply: The string only turns the ball. Its energy stays, and so does its speed.
+  prompt: A ball circles on a string at a steady speed. Read the code before you run it.
   reference_answer: 'No meter along the pull: no work, no extra energy, the same speed.'
   difficulty: 2
   case_of: work-code
@@ -645,16 +641,16 @@ exercises:
   concept: work
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Work is {{force}} × the distance {{along}} that force. It’s {{energy}} on the move, in joules.
-  decoys:
-  - time
-  - across
-  - mass
-  prompt: What is work in physics?
-  reference_answer: Force times the distance along the force, in joules.
+  dimension: application
+  prompt: 'You carry a 10 N bag 20 m along a level hall. A friend says: “That’s 200 J of work on the bag!”'
+  reference_answer: Only the meters along the force count, and the bag gets no higher.
   difficulty: 1
+  format: blanks
+  text: Your hand holds the bag {{up}}, but the bag moves {{sideways}}. Along your force it goes {{0 m}}, so the
+    work on it is {{0 J}}.
+  decoys:
+  - 20 m
+  - 200 J
 - key: work-recall-b
   concept: work
   kind: end_check
@@ -671,16 +667,16 @@ exercises:
   concept: work
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A force along the way {{gives}} energy. A force against the way {{takes}} energy. A force at a right angle
-    does {{neither}}.
-  decoys:
-  - both
-  - stores
-  prompt: Which way does the energy go?
-  reference_answer: Look at the direction of the force and the direction of the way.
+  dimension: application
+  prompt: A cart rolls 10 m along level rails. Its motor pushes with 300 N, and the air holds back with 300 N.
+  reference_answer: What the motor gives, the air takes. The rails push at a right angle to the way.
   difficulty: 1
+  format: blanks
+  text: The motor does {{3000 J}} of work, the air does {{−3000 J}}, and the rails do {{0 J}}. So the cart {{keeps
+    its speed}}.
+  decoys:
+  - gets faster
+  - 600 J
 - key: work-apply-a
   concept: work
   kind: end_check
@@ -809,7 +805,7 @@ Back to the box that somebody holds.
 
 <!-- figure: 5 -->
 
-## Find it, fix it, say why {#together}
+## Read it before you run it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: work -->
 <!-- short -->

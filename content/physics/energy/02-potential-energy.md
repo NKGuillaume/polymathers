@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many meters higher or lower?
-  - Times the mass, times 10.
-  - Down counts as minus.
+  - 'A smaller one: a 2 kg book goes from 1 m to 4 m.'
+  - '3 m higher, and 20 N of weight: 20 × 3 = 60 J more.'
+  - 'Then down to 3 m: that’s 1 m lower, so −20 J. How long the way was doesn’t matter.'
   parts:
   - kind: number
     ask: How much potential energy does it gain, in J?
@@ -51,9 +51,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many meters higher or lower?
-  - Times the mass, times 10.
-  - Down counts as minus.
+  - 'A smaller one: a 2 kg book goes from 1 m to 4 m.'
+  - '3 m higher, and 20 N of weight: 20 × 3 = 60 J more.'
+  - 'Then down to 3 m: that’s 1 m lower, so −20 J. How long the way was doesn’t matter.'
   parts:
   - kind: number
     ask: How much potential energy does it gain, in J?
@@ -88,9 +88,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many meters higher or lower?
-  - Times the mass, times 10.
-  - Down counts as minus.
+  - 'A smaller one: a 2 kg book goes from 1 m to 4 m.'
+  - '3 m higher, and 20 N of weight: 20 × 3 = 60 J more.'
+  - 'Then down to 3 m: that’s 1 m lower, so −20 J. How long the way was doesn’t matter.'
   parts:
   - kind: number
     ask: How much potential energy does it gain, in J?
@@ -186,9 +186,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Above the street is plus, below it is minus.
-  - mass × 10 × height.
-  - With a new zero, measure the height again.
+  - 'A smaller one: a 1 kg cup, 2 m above the floor or 1 m below it.'
+  - 'From the floor: 10 × 2 = 20 J, and 10 × −1 = −10 J.'
+  - 'From the lower spot, the cup on top is 3 m up: 30 J.'
   parts:
   - kind: number
     ask: Its potential energy on the roof, in J?
@@ -228,9 +228,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Above the water is plus, below it is minus.
-  - mass × 10 × height.
-  - With a new zero, measure the height again.
+  - 'A smaller one: a 1 kg cup, 2 m above the floor or 1 m below it.'
+  - 'From the floor: 10 × 2 = 20 J, and 10 × −1 = −10 J.'
+  - 'From the lower spot, the cup on top is 3 m up: 30 J.'
   parts:
   - kind: number
     ask: Its potential energy on the deck of its ship, in J?
@@ -271,9 +271,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Above the water is plus, below it is minus.
-  - mass × 10 × height.
-  - With a new zero, measure the height again.
+  - 'A smaller one: a 1 kg cup, 2 m above the floor or 1 m below it.'
+  - 'From the floor: 10 × 2 = 20 J, and 10 × −1 = −10 J.'
+  - 'From the lower spot, the cup on top is 3 m up: 30 J.'
   parts:
   - kind: number
     ask: Its potential energy on the tower, in J?
@@ -313,41 +313,44 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “at sea level, a stone has no energy to give.”'
+  - Next to a well, it can still fall 10 m. So the claim breaks.
+  - Zero is a choice. What counts is how far something can move up or down.
   parts:
   - kind: choice
     ask: Does it always hold?
     right:
-    - Not always
+    - Yes, always
     wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: “0” is only where you chose to begin.
-    inOrder: &id002
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: Where you begin makes no difference.
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
-    ask: Which place breaks it?
+    ask: What makes it true?
     right:
-    - At the edge of a hole, 2 m deep
+    - The mass, g and the difference are the same
     wrong:
-    - t: In the middle of a wide, flat field
-      note: There’s nowhere lower to go, so the claim fits.
-    - t: On a level floor made of very hard stone
-      note: It can’t get any lower there, so the claim fits.
-    reply: It can still fall 2 m, and lose mass × 10 × 2.
-  prompt: '**Claim:** a box that lies on the ground can’t lose any more potential energy.'
-  reference_answer: Zero isn’t the end. Something lower gives a number below zero.
+    - t: The box is heavier on the 9th floor, but the lift is shorter
+      note: Its weight is practically the same, and 1 m is 1 m.
+    - t: Both floors are equally high
+      note: They don’t. But the difference is 1 m both times.
+    reply: mass × 10 × 1, here and there.
+  prompt: '**Claim:** lifting a box by 1 m stores the same energy on the ground floor and on the 9th floor.'
+  reference_answer: Only the difference counts, and it’s 1 m both times.
   difficulty: 2
 - key: true-for-height-2
   concept: potential-energy
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “at sea level, a stone has no energy to give.”'
+  - Next to a well, it can still fall 10 m. So the claim breaks.
+  - Zero is a choice. What counts is how far something can move up or down.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -357,7 +360,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: The way isn’t in the rule at all.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which pair breaks it?
     right:
@@ -373,35 +378,40 @@ exercises:
   difficulty: 2
   case_of: true-for-height
 - key: true-for-height-3
+  case_of: true-for-height
   concept: potential-energy
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “at sea level, a stone has no energy to give.”'
+  - Next to a well, it can still fall 10 m. So the claim breaks.
+  - Zero is a choice. What counts is how far something can move up or down.
   parts:
   - kind: choice
     ask: Does it always hold?
     right:
+    - Not always
+    wrong:
+    - t: Yes, always
+      note: Look for one case that breaks it.
+    reply: “0” is only where you chose to begin.
+    inOrder:
     - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: Where you begin makes no difference.
-    inOrder: *id002
+    - Not always
   - kind: choice
-    ask: What makes it true?
+    ask: Which place breaks it?
     right:
-    - The mass, g and the difference are the same
+    - At the edge of a hole, 2 m deep
     wrong:
-    - t: The box is heavier on the 9th floor, but the lift is shorter
-      note: Its weight is practically the same, and 1 m is 1 m.
-    - t: Both floors have the same height above the street
-      note: They don’t. But the difference is 1 m both times.
-    reply: mass × 10 × 1, here and there.
-  prompt: '**Claim:** lifting a box by 1 m stores the same energy on the ground floor and on the 9th floor.'
-  reference_answer: Only the difference counts, and it’s 1 m both times.
+    - t: In the middle of a wide, flat field
+      note: There’s nowhere lower to go, so the claim fits.
+    - t: On a level floor made of very hard stone
+      note: It can’t get any lower there, so the claim fits.
+    reply: It can still fall 2 m, and lose mass × 10 × 2.
+  prompt: '**Claim:** a box that lies on the ground can’t lose any more potential energy.'
+  reference_answer: Zero isn’t the end. Something lower gives a number below zero.
   difficulty: 2
-  case_of: true-for-height
 - key: height-code
   concept: potential-energy
   kind: check
@@ -412,44 +422,34 @@ exercises:
   - 'floor = 10  # m above the street'
   - 'shelf = 2   # m above the floor'
   - gain = m * g * (shelf - floor)
-  - 'print(gain)   # -320'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(gain)
+  solved:
+  - 'A smaller one: a 1 kg cup on a table, 1 m above the floor, and the floor is 5 m above the street.'
+  - From the floor the gain is 10 × 1 = 10 J. From the street it’s 10 × (6 − 5) = 10 J, too.
+  - 'Mix the two and you get 10 × (1 − 5) = −40. So ask for each height: counted from where?'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: Where is each height counted from? Which line puts the two together?
-    reply: Line 4 takes a height above the street from a height above the floor.
-  - kind: fix
-    ask: Fix it.
-    text: gain = m * g * {{shelf}}
-    tiles:
-    - t: (floor - shelf)
-      note: 'Now it’s plus, but still a mix of two zeros: 320.'
-    - t: (shelf + floor)
-      note: 'That’s the energy on the shelf, counted from the street: 480.'
-    reply: 4 × 10 × 2 = 80 J.
-    typed:
-    - gain = m * g * (shelf - 0)
-    - gain = 4 * 10 * 2
+  - kind: number
+    ask: What does it print?
+    right: -320
     slips:
-    - t: gain = m * g * floor
-      note: That’s the way from the street to the floor.
+    - t: 80
+      note: That’s the real gain. Where is each height counted from?
+    - t: 320
+      note: 'Shelf minus floor: 2 − 10.'
+    reply: 4 × 10 × (2 − 10) = −320. The real gain is 4 × 10 × 2 = 80 J.
   - kind: choice
-    ask: What rule did the first version break?
+    ask: Which rule does the code break?
     right:
     - Count all heights from one zero
     wrong:
     - t: Always count heights from the street
-      note: Any zero is fine, as long as you keep to it.
-    - t: Never use a minus sign for energy
-      note: A minus is fine for something below zero.
-    reply: You may choose the zero, but only once for each sum.
-  prompt: A 4 kg vase goes from the floor to a shelf, 2 m higher. The flat is 10 m above the street. The game says
-    that the vase loses energy.
+      note: The floor is just as good, if you use it for everything.
+    - t: Energy can never be minus
+      note: It can, below the zero you chose.
+    reply: One height counts from the street, the other from the floor. You may choose the zero, but only once for
+      each sum.
+  prompt: A 4 kg vase goes from the floor to a shelf, 2 m higher. The flat is 10 m above the street. Read the code
+    before you run it.
   reference_answer: The shelf is 2 m above the floor, so the gain is 4 × 10 × 2 = 80 J.
   difficulty: 2
 - key: height-code-2
@@ -461,40 +461,32 @@ exercises:
   - 'mass = 30   # kg'
   - 'height = 4  # m'
   - energy = mass * height
-  - 'print(energy)   # 120'
-  solved: *id003
+  - print(energy)
+  solved:
+  - 'A smaller one: a 1 kg cup on a table, 1 m above the floor, and the floor is 5 m above the street.'
+  - From the floor the gain is 10 × 1 = 10 J. From the street it’s 10 × (6 − 5) = 10 J, too.
+  - 'Mix the two and you get 10 × (1 − 5) = −40. So ask for each height: counted from where?'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Newtons times meters give joules. Which line has no newtons?
-    reply: Line 3 takes the mass for the weight.
-  - kind: fix
-    ask: Fix it.
-    text: energy = mass * {{10 * height}}
-    tiles:
-    - t: height * height
-      note: 'The height counts only once: 480.'
-    - t: height / 10
-      note: Now it’s 12. Which way does g go in?
-    reply: '30 × 10 = 300 N, times 4 m: 1200 J.'
-    typed:
-    - energy = mass * height * 10
-    - energy = 30 * 10 * 4
+  - kind: number
+    ask: What does it print?
+    right: 120
     slips:
-    - t: energy = 30 * 4 * 1.6
-      note: 'That’s g on the Moon: 192.'
+    - t: 1200
+      note: That’s the real energy. Which number is missing in line 3?
+    - t: 34
+      note: Line 3 multiplies.
+    reply: 30 × 4 = 120. The real energy is 30 × 10 × 4 = 1200 J.
   - kind: choice
-    ask: On the Moon, g is 1.6. What changes?
+    ask: What did the code leave out?
     right:
-    - The sack stores less for each meter up
+    - How hard the Earth pulls
     wrong:
-    - t: Nothing, since the mass stays the same
-      note: The mass does, but the pull on it doesn’t.
-    - t: The sack stores more, since it’s easier to lift
-      note: Easier to lift means that less gets stored.
-    reply: 300 N on Earth, 48 N on the Moon.
-  prompt: A 30 kg sack goes up 4 m. That should store 1200 J.
+    - t: How long the lift took
+      note: Energy stored in height doesn’t ask for the time.
+    - t: How long the way up was
+      note: Only the 4 m of height count.
+    reply: Without g it’s only kilograms times meters. That’s not a joule.
+  prompt: A 30 kg sack goes up 4 m. Read the code before you run it.
   reference_answer: Potential energy = mass × g × height.
   difficulty: 2
   case_of: height-code
@@ -507,25 +499,32 @@ exercises:
   - mass = 2
   - 'height = -15   # m, from the street'
   - energy = mass * 10 * height
-  - 'print(energy)   # -300'
-  solved: *id003
+  - print(energy)
+  solved:
+  - 'A smaller one: a 1 kg cup on a table, 1 m above the floor, and the floor is 5 m above the street.'
+  - From the floor the gain is 10 × 1 = 10 J. From the street it’s 10 × (6 − 5) = 10 J, too.
+  - 'Mix the two and you get 10 × (1 − 5) = −40. So ask for each height: counted from where?'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: -300
+    slips:
+    - t: 300
+      note: Look at the sign of the height in line 2.
+    - t: -30
+      note: Don’t forget the 10.
+    reply: 2 × 10 × −15 = −300.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “Energy can’t be minus!” What do you answer?'
     right:
     - It hangs below the chosen zero
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: Mines have no gravity
-      note: Gravity pulls there as it does up here.
-    reply: Kinetic energy is never below zero. Potential energy may be.
-  prompt: 'A lamp of 2 kg hangs in a mine, 15 m below the street. A tester says: “Energy can’t be minus!”'
+    - t: You’re right, it should be 300 J
+      note: That’s a lamp 15 m above the street.
+    - t: You’re right, it should be 0 J
+      note: That’s a lamp right at the street.
+    reply: Zero is at the street here. To bring the lamp up there, you’d have to give it 300 J.
+  prompt: A lamp of 2 kg hangs in a mine, 15 m below the street. Read the code before you run it.
   reference_answer: −300 J means 300 J less than at street level. Lift the lamp to the street, and it has 0 J.
   difficulty: 2
   case_of: height-code
@@ -533,15 +532,15 @@ exercises:
   concept: potential-energy
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Potential energy = mass × {{g}} × {{height}}. It’s counted in {{joules}}.
-  decoys:
-  - speed
-  - newtons
-  prompt: How much energy is stored in height?
-  reference_answer: mass × g × height, in joules.
+  dimension: application
+  prompt: 'A friend lifts a 5 kg box by 2 m and writes: 5 × 2 = 10 J.'
+  reference_answer: mass × g × height = 5 × 10 × 2 = 100 J.
   difficulty: 1
+  format: blanks
+  text: Kilograms aren’t a force. The Earth pulls the box with {{50 N}}, and that times {{2 m}} makes {{100 J}}.
+  decoys:
+  - 5 N
+  - 10 J
 - key: store-recall-2
   concept: potential-energy
   kind: end_check
@@ -558,16 +557,16 @@ exercises:
   concept: potential-energy
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Every height gets a new {{number}}. The {{difference}} between two heights stays, and only that counts.
-    Below zero, the potential energy is {{minus}}.
-  decoys:
-  - plus
-  - speed
-  prompt: You move the zero to another place. What happens?
-  reference_answer: You may choose the zero, because only differences count.
+  dimension: application
+  prompt: A 4 kg box lies on the street. On Monday your game counts heights from the street, on Tuesday from a cellar,
+    3 m lower. Take g = 10 m/s².
+  reference_answer: A new zero changes every height, but not the difference between two heights.
   difficulty: 1
+  format: blanks
+  text: On Monday the box has {{0 J}}, on Tuesday {{120 J}}. If you lift it by 1 m, it gains {{40 J}} on both days.
+  decoys:
+  - −120 J
+  - 160 J
 - key: store-apply-1
   concept: potential-energy
   kind: end_check
@@ -694,7 +693,7 @@ A pot of 2 kg stands on a shelf, 2 m above the floor of a flat. But height above
 
 <!-- figure: 5 -->
 
-## Find it, fix it, say why {#together}
+## Read it before you run it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: potential-energy -->
 <!-- short -->

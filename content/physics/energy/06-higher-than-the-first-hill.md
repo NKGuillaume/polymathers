@@ -18,10 +18,10 @@ exercises:
   - down    v*v = v*v + 20 * drop
   - up      v*v = v*v - 16 * climb
   - top 2   h = 24 m, v = 4 m/s
-  solved: &id001
-  - Say in one sentence what the game gets wrong.
-  - Ask where the extra energy comes from.
-  - Fix the cause, not only this one ride.
+  solved:
+  - 'A smaller case: a ball falls 1 m and gets 20 for it. Going up 1 m costs 18.'
+  - 'So after each trip 2 are left over. That’s the trouble in one sentence: up is cheaper than down.'
+  - The line with 18 backs that up. If the ball still gets too high with 20, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -61,7 +61,7 @@ exercises:
     right:
     - It still gets above 20 m
     wrong:
-    - t: It rolls back before the second top
+    - t: It can’t reach the top
       note: It should. 24 m is more than it can reach.
     - t: It still gets 20 m/s at the bottom
       note: 'It should: 20 × 20 = 2 × 10 × 20.'
@@ -82,7 +82,10 @@ exercises:
   - valley  v = v * 1.1
   - up      v*v = v*v - 20 * climb
   - top 2   h = 24 m, v = 2 m/s
-  solved: *id001
+  solved:
+  - 'A smaller case: a ball falls 1 m and gets 20 for it. Going up 1 m costs 18.'
+  - 'So after each trip 2 are left over. That’s the trouble in one sentence: up is cheaper than down.'
+  - The line with 18 backs that up. If the ball still gets too high with 20, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -124,7 +127,7 @@ exercises:
     wrong:
     - t: It has the same speed after the valley
       note: It should.
-    - t: It slows down on the way up
+    - t: It slows down going up
       note: It should. Motion turns into height.
     reply: Then the valley wasn’t the cause.
   prompt: 'A player writes: “Every valley makes my car stronger. It starts from rest, and the hills I can reach
@@ -144,7 +147,10 @@ exercises:
   - gets    (car + riders) * 10 * h
   - climb   costs car * 10 * h
   - full    up to 25 m
-  solved: *id001
+  solved:
+  - 'A smaller case: a ball falls 1 m and gets 20 for it. Going up 1 m costs 18.'
+  - 'So after each trip 2 are left over. That’s the trouble in one sentence: up is cheaper than down.'
+  - The line with 18 backs that up. If the ball still gets too high with 20, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -205,9 +211,9 @@ exercises:
   - up      v*v = v*v - 20 * climb
   - top 2   h = 24 m, no motor
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: a toy car rolls from 1 m and gets over 1.2 m.'
+  - 'It started at 2 m/s: 2 × 2 ÷ 20 = 0.2 m extra. 1 + 0.2 = 1.2, so it’s fine.'
+  - 'Look for what gave it more: speed at the start, a motor, or a second zero.'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -249,9 +255,9 @@ exercises:
   - map     station is 6 m over valley
   - up      costs 20 * climb
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: a toy car rolls from 1 m and gets over 1.2 m.'
+  - 'It started at 2 m/s: 2 × 2 ÷ 20 = 0.2 m extra. 1 + 0.2 = 1.2, so it’s fine.'
+  - 'Look for what gave it more: speed at the start, a motor, or a second zero.'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -295,9 +301,9 @@ exercises:
   - chain   1000 N, for 30 m uphill
   - up      v*v = v*v - 20 * climb
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: a toy car rolls from 1 m and gets over 1.2 m.'
+  - 'It started at 2 m/s: 2 × 2 ÷ 20 = 0.2 m extra. 1 + 0.2 = 1.2, so it’s fine.'
+  - 'Look for what gave it more: speed at the start, a motor, or a second zero.'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -340,9 +346,9 @@ exercises:
   - floor   v = -1.2 * v
   - bounce  up to 7.2 m
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp stays dark because the plug is out.”'
+  - 'The line “plug: out” backs it up. The line “room: dark” only repeats the trouble.'
+  - Put the plug in. If it still stays dark, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -374,9 +380,9 @@ exercises:
   - rub     work = + friction * way
   - mass    500 kg all the time
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp stays dark because the plug is out.”'
+  - 'The line “plug: out” backs it up. The line “room: dark” only repeats the trouble.'
+  - Put the plug in. If it still stays dark, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -409,9 +415,9 @@ exercises:
   - wheels  10000 J of heat
   - stop    h = 18 m
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'A smaller case: “the lamp stays dark because the plug is out.”'
+  - 'The line “plug: out” backs it up. The line “room: dark” only repeats the trouble.'
+  - Put the plug in. If it still stays dark, the claim was wrong.
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -437,29 +443,31 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Never {{higher}} than it began. With friction it gets a little {{lower}}, because some energy turns into
-    {{heat}}.
-  decoys:
-  - faster
-  - mass
-  prompt: A car starts from rest and rolls without a motor. How high can it get?
-  reference_answer: Energy can’t come from nothing.
+  dimension: application
+  prompt: A car starts from rest on a hill of 20 m and has no motor.
+  reference_answer: It can’t get more energy than it began with, and friction turns some of it into heat.
   difficulty: 1
+  format: blanks
+  text: Without friction, it can get up to {{20 m}} again. With friction it stops {{below}} that. A log that says
+    22 m points to {{a bug}}.
+  decoys:
+  - 40 m
+  - above
+  - heat
 - key: hill-recall-2
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Ask {{who}} gave it. A motor, a hand or a chain does {{work}}. If nobody does, it’s a {{bug}}.
-  decoys:
-  - when
-  - heat
-  prompt: Something in a game has more energy than before. What do you ask?
-  reference_answer: Extra energy always needs a giver.
+  dimension: application
+  prompt: After a climb, a car has 500 J more than before. You find a chain that pulled it with 50 N for 10 m.
+  reference_answer: 'Work brings energy in: 50 N × 10 m = 500 J.'
   difficulty: 1
+  format: blanks
+  text: The chain did {{500 J}} of work, so the log is {{fine}}. Without any chain, motor or hand, it would be {{a
+    bug}}.
+  decoys:
+  - 5 J
+  - friction
 - key: hill-apply-1
   concept: claim-and-evidence
   kind: end_check
@@ -514,25 +522,19 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - square = 0
-  - square = square + 20 * 20
-  - square = square - 16 * 15
-  - print(square ** 0.5)
-  wrong: 2
-  fix: square = square - 20 * 15
-  decoys:
-  - square = square - 10 * 15
-  - square = square + 20 * 15
-  replies:
-  - piece: square = square + 20 * 15
-    note: Going up takes speed away.
-  prompt: A car rolls from 20 m down to 0 and up a climb of 15 m. It should still have 10 m/s there. Fix the wrong
-    line.
-  reference_answer: 'Each meter costs 20 on the way up, as each one gave 20 on the way down: 400 − 300 = 100.'
+  prompt: 'You claim: “This car gets too high because climbing costs too little.” Your fix takes 20 for each meter
+    up. Which results speak for you, and which against?'
+  reference_answer: If the fix cures it, the climb was the cause. If a car gains energy on a level track, something
+    else gives it away.
   difficulty: 3
+  format: sort
+  groups:
+    For you:
+    - With the fix, it stops at the old height
+    - Before the fix, 10 m up took only 160
+    Against you:
+    - With the fix, it still gets too high
+    - Without any climb, it gets faster
 ---
 
 ## The second hill is too high {#incident}

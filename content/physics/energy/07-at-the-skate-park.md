@@ -19,9 +19,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Energy before, energy after.
-  - ½ × mass × speed × speed, each time.
-  - Then the difference.
+  - 'A smaller one: 2 kg go from 1 to 2 m/s.'
+  - '1 J before, 4 J after: the kick adds 3 J.'
+  - From 2 to 3 m/s it’s 9 − 4 = 5 J, for the same 1 m/s more.
   parts:
   - kind: number
     ask: How much kinetic energy does the first kick add, in J?
@@ -54,9 +54,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Energy before, energy after.
-  - ½ × mass × speed × speed, each time.
-  - Then the difference.
+  - 'A smaller one: 2 kg go from 1 to 2 m/s.'
+  - '1 J before, 4 J after: the kick adds 3 J.'
+  - From 2 to 3 m/s it’s 9 − 4 = 5 J, for the same 1 m/s more.
   parts:
   - kind: number
     ask: How much kinetic energy does the first kick add, in J?
@@ -90,9 +90,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Energy before, energy after.
-  - ½ × mass × speed × speed, each time.
-  - Then the difference.
+  - 'A smaller one: 2 kg go from 1 to 2 m/s.'
+  - '1 J before, 4 J after: the kick adds 3 J.'
+  - From 2 to 3 m/s it’s 9 − 4 = 5 J, for the same 1 m/s more.
   parts:
   - kind: number
     ask: How much kinetic energy does the first kick add, in J?
@@ -126,9 +126,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Work out each rider on their own.
-  - ½ × mass × speed × speed.
-  - Then compare.
+  - 'A smaller one: 1 kg at 4 m/s and 2 kg at 2 m/s.'
+  - ½ × 1 × 16 = 8 J, and ½ × 2 × 4 = 4 J.
+  - The lighter one has more, because speed counts twice.
   parts:
   - kind: choice
     ask: Whose motion do the mats have to take more energy from?
@@ -159,9 +159,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Work out each rider on their own.
-  - ½ × mass × speed × speed.
-  - Then compare.
+  - 'A smaller one: 1 kg at 4 m/s and 2 kg at 2 m/s.'
+  - ½ × 1 × 16 = 8 J, and ½ × 2 × 4 = 4 J.
+  - The lighter one has more, because speed counts twice.
   parts:
   - kind: choice
     ask: Whose motion do the mats have to take more energy from?
@@ -193,9 +193,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Work out each rider on their own.
-  - ½ × mass × speed × speed.
-  - Then compare.
+  - 'A smaller one: 1 kg at 4 m/s and 2 kg at 2 m/s.'
+  - ½ × 1 × 16 = 8 J, and ½ × 2 × 4 = 4 J.
+  - The lighter one has more, because speed counts twice.
   parts:
   - kind: choice
     ask: Whose motion do the mats have to take more energy from?
@@ -227,9 +227,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many meters does each one go up?
-  - The lowest one doesn’t move.
-  - mass × 10 × height, one by one.
+  - 'A smaller one: two books of 1 kg, each 0.1 m thick.'
+  - 'The lower one stays. The upper one goes up 0.1 m: 10 × 0.1 = 1 J.'
+  - 'A third one would go up 0.2 m: 2 J more.'
   parts:
   - kind: number
     ask: How much potential energy does the stack gain, in J?
@@ -262,9 +262,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many meters does each one go up?
-  - The lowest one doesn’t move.
-  - mass × 10 × height, one by one.
+  - 'A smaller one: two books of 1 kg, each 0.1 m thick.'
+  - 'The lower one stays. The upper one goes up 0.1 m: 10 × 0.1 = 1 J.'
+  - 'A third one would go up 0.2 m: 2 J more.'
   parts:
   - kind: number
     ask: How much potential energy does the stack gain, in J?
@@ -298,9 +298,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many meters does each one go up?
-  - The lowest one doesn’t move.
-  - mass × 10 × height, one by one.
+  - 'A smaller one: two books of 1 kg, each 0.1 m thick.'
+  - 'The lower one stays. The upper one goes up 0.1 m: 10 × 0.1 = 1 J.'
+  - 'A third one would go up 0.2 m: 2 J more.'
   parts:
   - kind: number
     ask: How much potential energy does the stack gain, in J?
@@ -334,9 +334,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Below zero means minus.
-  - 'From below zero to above it: count all the meters.'
-  - mass × 10 × meters up.
+  - 'A smaller one: 1 kg, in a hole of 2 m or on a box of 1 m.'
+  - 'In the hole: 10 × −2 = −20 J. On the box: 10 J.'
+  - From −20 up to 10, it takes 30 J.
   parts:
   - kind: number
     ask: Ada’s potential energy on the floor of the bowl, in J?
@@ -367,9 +367,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Below zero means minus.
-  - 'From below zero to above it: count all the meters.'
-  - mass × 10 × meters up.
+  - 'A smaller one: 1 kg, in a hole of 2 m or on a box of 1 m.'
+  - 'In the hole: 10 × −2 = −20 J. On the box: 10 J.'
+  - From −20 up to 10, it takes 30 J.
   parts:
   - kind: number
     ask: Bo’s potential energy on the floor of the bowl, in J?
@@ -401,9 +401,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Below zero means minus.
-  - 'From below zero to above it: count all the meters.'
-  - mass × 10 × meters up.
+  - 'A smaller one: 1 kg, in a hole of 2 m or on a box of 1 m.'
+  - 'In the hole: 10 × −2 = −20 J. On the box: 10 J.'
+  - From −20 up to 10, it takes 30 J.
   parts:
   - kind: number
     ask: Cleo’s potential energy on the floor of the bowl, in J?
@@ -435,9 +435,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What energy do they bring?
-  - The sand takes force × distance.
-  - Distance = energy ÷ force.
+  - 'A smaller one: 2 kg at 3 m/s has 9 J.'
+  - Sand that holds back with 3 N takes 3 J on each meter.
+  - 9 ÷ 3 = 3 m.
   parts:
   - kind: number
     ask: How many meters into the sand do they get?
@@ -450,13 +450,6 @@ exercises:
       note: The weight doesn’t stop them. What energy do they bring?
     - t: 6
       note: Don’t lose the half.
-  - kind: number
-    ask: How long must the pit be for 12 m/s, in m?
-    right: 12
-    reply: '4 times the energy, the same force: 12.'
-    slips:
-    - t: 6
-      note: Twice the speed is more than twice the energy.
   prompt: At the end of the track there’s a pit of sand. It holds back with 300 N, all the way. Ada and the board
     (50 kg together) come in at 6 m/s.
   reference_answer: 'The sand has to take ½ × 50 × 6 × 6 = 900 J. 900 ÷ 300 = 3 m. At twice the speed it’s 4 times
@@ -468,9 +461,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What energy do they bring?
-  - The sand takes force × distance.
-  - Distance = energy ÷ force.
+  - 'A smaller one: 2 kg at 3 m/s has 9 J.'
+  - Sand that holds back with 3 N takes 3 J on each meter.
+  - 9 ÷ 3 = 3 m.
   parts:
   - kind: number
     ask: How many meters into the sand do they get?
@@ -483,13 +476,6 @@ exercises:
       note: The weight doesn’t stop them. What energy do they bring?
     - t: 5
       note: Don’t lose the half.
-  - kind: number
-    ask: How long must the pit be for 10 m/s, in m?
-    right: 10
-    reply: '4 times the energy, the same force: 10.0.'
-    slips:
-    - t: 5
-      note: Twice the speed is more than twice the energy.
   prompt: At the end of the track there’s a pit of sand. It holds back with 400 N, all the way. Bo and the board
     (80 kg together) come in at 5 m/s.
   reference_answer: 'The sand has to take ½ × 80 × 5 × 5 = 1000 J. 1000 ÷ 400 = 2.5 m. At twice the speed it’s 4
@@ -502,9 +488,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What energy do they bring?
-  - The sand takes force × distance.
-  - Distance = energy ÷ force.
+  - 'A smaller one: 2 kg at 3 m/s has 9 J.'
+  - Sand that holds back with 3 N takes 3 J on each meter.
+  - 9 ÷ 3 = 3 m.
   parts:
   - kind: number
     ask: How many meters into the sand do they get?
@@ -517,13 +503,6 @@ exercises:
       note: The weight doesn’t stop them. What energy do they bring?
     - t: 4
       note: Don’t lose the half.
-  - kind: number
-    ask: How long must the pit be for 8 m/s, in m?
-    right: 8
-    reply: '4 times the energy, the same force: 8.'
-    slips:
-    - t: 4
-      note: Twice the speed is more than twice the energy.
   prompt: At the end of the track there’s a pit of sand. It holds back with 240 N, all the way. Cleo and the board
     (60 kg together) come in at 4 m/s.
   reference_answer: 'The sand has to take ½ × 60 × 4 × 4 = 480 J. 480 ÷ 240 = 2 m. At twice the speed it’s 4 times
@@ -536,9 +515,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does carrying take, in N and in J?
-  - The ramp needs the same joules over more meters.
-  - Compare the forces, then the joules.
+  - 'A smaller one: a 2 kg bag has to get 1 m up. Carrying takes 20 N for 1 m, so 20 J.'
+  - On a ramp of 4 m it’s 20 J again, so 5 N.
+  - The ramp saves 15 N, and no joules.
   parts:
   - kind: number
     ask: How many newtons does the ramp save them?
@@ -568,9 +547,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does carrying take, in N and in J?
-  - The ramp needs the same joules over more meters.
-  - Compare the forces, then the joules.
+  - 'A smaller one: a 2 kg bag has to get 1 m up. Carrying takes 20 N for 1 m, so 20 J.'
+  - On a ramp of 4 m it’s 20 J again, so 5 N.
+  - The ramp saves 15 N, and no joules.
   parts:
   - kind: number
     ask: How many newtons does the ramp save them?
@@ -601,9 +580,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - What does carrying take, in N and in J?
-  - The ramp needs the same joules over more meters.
-  - Compare the forces, then the joules.
+  - 'A smaller one: a 2 kg bag has to get 1 m up. Carrying takes 20 N for 1 m, so 20 J.'
+  - On a ramp of 4 m it’s 20 J again, so 5 N.
+  - The ramp saves 15 N, and no joules.
   parts:
   - kind: number
     ask: How many newtons does the ramp save them?
@@ -634,9 +613,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many joules does one rider take?
-  - How many joules come in 60 s?
-  - Time = energy ÷ power.
+  - 'A smaller one: a 100 W motor lifts bags that take 200 J each.'
+  - In one minute it gives 100 × 60 = 6000 J.
+  - 6000 ÷ 200 = 30 bags.
   parts:
   - kind: number
     ask: How many riders can it bring up in one minute?
@@ -649,13 +628,6 @@ exercises:
       note: That’s how many seconds one rider takes.
     - t: 100
       note: Don’t forget g, the 10.
-  - kind: number
-    ask: How many seconds of the motor does one rider take?
-    right: 6
-    reply: 3000 J ÷ 500 W = 6.
-    slips:
-    - t: 10
-      note: That’s the riders in a minute.
   prompt: A tow rope pulls riders back to the top, 6 m higher. Its motor gives 500 W. A rider with a board has 50
     kg. Take g = 10 m/s², no losses.
   reference_answer: 'Each rider takes 50 × 10 × 6 = 3000 J. The motor gives 500 × 60 = 30000 J in a minute: 10 riders.'
@@ -666,9 +638,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many joules does one rider take?
-  - How many joules come in 60 s?
-  - Time = energy ÷ power.
+  - 'A smaller one: a 100 W motor lifts bags that take 200 J each.'
+  - In one minute it gives 100 × 60 = 6000 J.
+  - 6000 ÷ 200 = 30 bags.
   parts:
   - kind: number
     ask: How many riders can it bring up in one minute?
@@ -681,13 +653,6 @@ exercises:
       note: That’s how many seconds one rider takes.
     - t: 80
       note: Don’t forget g, the 10.
-  - kind: number
-    ask: How many seconds of the motor does one rider take?
-    right: 7.5
-    reply: 3000 J ÷ 400 W = 7.5.
-    slips:
-    - t: 8
-      note: That’s the riders in a minute.
   prompt: A tow rope pulls riders back to the top, 5 m higher. Its motor gives 400 W. A rider with a board has 60
     kg. Take g = 10 m/s², no losses.
   reference_answer: 'Each rider takes 60 × 10 × 5 = 3000 J. The motor gives 400 × 60 = 24000 J in a minute: 8 riders.'
@@ -699,9 +664,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - How many joules does one rider take?
-  - How many joules come in 60 s?
-  - Time = energy ÷ power.
+  - 'A smaller one: a 100 W motor lifts bags that take 200 J each.'
+  - In one minute it gives 100 × 60 = 6000 J.
+  - 6000 ÷ 200 = 30 bags.
   parts:
   - kind: number
     ask: How many riders can it bring up in one minute?
@@ -714,13 +679,6 @@ exercises:
       note: That’s how many seconds one rider takes.
     - t: 150
       note: Don’t forget g, the 10.
-  - kind: number
-    ask: How many seconds of the motor does one rider take?
-    right: 4
-    reply: 2800 J ÷ 700 W = 4.
-    slips:
-    - t: 15
-      note: That’s the riders in a minute.
   prompt: A tow rope pulls riders back to the top, 4 m higher. Its motor gives 700 W. A rider with a board has 70
     kg. Take g = 10 m/s², no losses.
   reference_answer: 'Each rider takes 70 × 10 × 4 = 2800 J. The motor gives 700 × 60 = 42000 J in a minute: 15 riders.'
@@ -732,23 +690,12 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - All lamps together, in kW.
-  - kW × hours = kWh.
-  - Hours = kWh ÷ kW.
+  - 'A smaller one: 2 lamps of 100 W for 5 hours.'
+  - 0.2 kW × 5 h = 1 kWh.
+  - A 500 W fan runs 1 ÷ 0.5 = 2 hours on that.
   parts:
   - kind: number
-    ask: How much energy is that, in kWh?
-    right: 6
-    reply: 2 kW × 3 h = 6.
-    slips:
-    - t: 2
-      note: That’s the power in kW. For how many hours?
-    - t: 6000
-      note: That’s in Wh. A kWh has 1000 of them.
-    - t: 0.75
-      note: That’s a single lamp.
-  - kind: number
-    ask: A heater in the clubhouse takes 2000 W. How many hours could it run on that energy?
+    ask: A heater in the clubhouse takes 2000 W. How many hours could it run on the same energy?
     right: 3
     reply: 6 kWh ÷ 2 kW = 3.
     slips:
@@ -764,23 +711,12 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - All lamps together, in kW.
-  - kW × hours = kWh.
-  - Hours = kWh ÷ kW.
+  - 'A smaller one: 2 lamps of 100 W for 5 hours.'
+  - 0.2 kW × 5 h = 1 kWh.
+  - A 500 W fan runs 1 ÷ 0.5 = 2 hours on that.
   parts:
   - kind: number
-    ask: How much energy is that, in kWh?
-    right: 6
-    reply: 1.5 kW × 4 h = 6.
-    slips:
-    - t: 1.5
-      note: That’s the power in kW. For how many hours?
-    - t: 6000
-      note: That’s in Wh. A kWh has 1000 of them.
-    - t: 0.6
-      note: That’s a single lamp.
-  - kind: number
-    ask: A heater in the clubhouse takes 1500 W. How many hours could it run on that energy?
+    ask: A heater in the clubhouse takes 1500 W. How many hours could it run on the same energy?
     right: 4
     reply: 6 kWh ÷ 1.5 kW = 4.
     slips:
@@ -797,23 +733,12 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - All lamps together, in kW.
-  - kW × hours = kWh.
-  - Hours = kWh ÷ kW.
+  - 'A smaller one: 2 lamps of 100 W for 5 hours.'
+  - 0.2 kW × 5 h = 1 kWh.
+  - A 500 W fan runs 1 ÷ 0.5 = 2 hours on that.
   parts:
   - kind: number
-    ask: How much energy is that, in kWh?
-    right: 6
-    reply: 3 kW × 2 h = 6.
-    slips:
-    - t: 3
-      note: That’s the power in kW. For how many hours?
-    - t: 6000
-      note: That’s in Wh. A kWh has 1000 of them.
-    - t: 1
-      note: That’s a single lamp.
-  - kind: number
-    ask: A heater in the clubhouse takes 1200 W. How many hours could it run on that energy?
+    ask: A heater in the clubhouse takes 1200 W. How many hours could it run on the same energy?
     right: 5
     reply: 6 kWh ÷ 1.2 kW = 5.
     slips:
@@ -832,9 +757,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - All the motion turns into height.
-  - Height = speed × speed ÷ 20, from the bottom.
-  - At the edge, only a part has turned into height.
+  - 'A smaller one: 4 m/s at the bottom, and an edge 0.5 m up.'
+  - 4 × 4 ÷ 20 = 0.8 m, counted from the bottom.
+  - So 0.3 m above the edge.
   parts:
   - kind: number
     ask: How many meters above the edge does the flight go?
@@ -845,17 +770,6 @@ exercises:
       note: That’s counted from the bottom of the pipe.
     - t: 5
       note: ½ × speed × speed = g × height. Don’t lose the half.
-  - kind: number
-    ask: How fast is it at the edge, in m/s?
-    right: 6
-    reply: 64 − 20 × 1.4 = 36, and that’s 6 × 6.
-    slips:
-    - t: 36
-      note: That’s speed × speed.
-    - t: 0
-      note: That’s at the highest point, above the edge.
-    - t: 2.7085
-      note: Take the height’s share from speed × speed, not from the speed.
   prompt: Ada shoots through the bottom of a half pipe at 8 m/s. The pipe’s edge is 1.4 m up, and there the wall
     points straight up. Take g = 10 m/s², no friction.
   reference_answer: '8 × 8 ÷ 20 = 3.2 m, so 1.8 m above the edge. At the edge, 64 − 20 × 1.4 = 36 is left: 6 m/s.'
@@ -866,9 +780,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - All the motion turns into height.
-  - Height = speed × speed ÷ 20, from the bottom.
-  - At the edge, only a part has turned into height.
+  - 'A smaller one: 4 m/s at the bottom, and an edge 0.5 m up.'
+  - 4 × 4 ÷ 20 = 0.8 m, counted from the bottom.
+  - So 0.3 m above the edge.
   parts:
   - kind: number
     ask: How many meters above the edge does the flight go?
@@ -879,17 +793,6 @@ exercises:
       note: That’s counted from the bottom of the pipe.
     - t: 6.8
       note: ½ × speed × speed = g × height. Don’t lose the half.
-  - kind: number
-    ask: How fast is it at the edge, in m/s?
-    right: 6
-    reply: 100 − 20 × 3.2 = 36, and that’s 6 × 6.
-    slips:
-    - t: 36
-      note: That’s speed × speed.
-    - t: 0
-      note: That’s at the highest point, above the edge.
-    - t: 2
-      note: Take the height’s share from speed × speed, not from the speed.
   prompt: Bo shoots through the bottom of a half pipe at 10 m/s. The pipe’s edge is 3.2 m up, and there the wall
     points straight up. Take g = 10 m/s², no friction.
   reference_answer: '10 × 10 ÷ 20 = 5 m, so 1.8 m above the edge. At the edge, 100 − 20 × 3.2 = 36 is left: 6 m/s.'
@@ -901,9 +804,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - All the motion turns into height.
-  - Height = speed × speed ÷ 20, from the bottom.
-  - At the edge, only a part has turned into height.
+  - 'A smaller one: 4 m/s at the bottom, and an edge 0.5 m up.'
+  - 4 × 4 ÷ 20 = 0.8 m, counted from the bottom.
+  - So 0.3 m above the edge.
   parts:
   - kind: number
     ask: How many meters above the edge does the flight go?
@@ -914,17 +817,6 @@ exercises:
       note: That’s counted from the bottom of the pipe.
     - t: 5.3
       note: ½ × speed × speed = g × height. Don’t lose the half.
-  - kind: number
-    ask: How fast is it at the edge, in m/s?
-    right: 5
-    reply: 81 − 20 × 2.8 = 25, and that’s 5 × 5.
-    slips:
-    - t: 25
-      note: That’s speed × speed.
-    - t: 0
-      note: That’s at the highest point, above the edge.
-    - t: 1.5167
-      note: Take the height’s share from speed × speed, not from the speed.
   prompt: Cleo shoots through the bottom of a half pipe at 9 m/s. The pipe’s edge is 2.8 m up, and there the wall
     points straight up. Take g = 10 m/s², no friction.
   reference_answer: '9 × 9 ÷ 20 = 4.05 m, so 1.25 m above the edge. At the edge, 81 − 20 × 2.8 = 25 is left: 5 m/s.'
@@ -936,9 +828,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Compare the two heights.
-  - What’s missing in height turned into heat.
-  - Lifting takes mass × 10 × meters up.
+  - 'A smaller one: 2 kg start 1 m up and get to 0.7 m.'
+  - '0.3 m are missing: 20 N × 0.3 m = 6 J.'
+  - Nothing else could take them, so they are heat.
   parts:
   - kind: number
     ask: How many joules turned into heat on the way?
@@ -951,15 +843,6 @@ exercises:
       note: That’s what was stored at the start.
     - t: 0
       note: The second height is lower, so something is missing.
-  - kind: number
-    ask: A friend lifts Ada from there onto a ledge at 5 m. How much energy does that take, in J?
-    right: 900
-    reply: '1.5 m higher: 900.'
-    slips:
-    - t: 600
-      note: Begin at 3.5 m. That’s where Ada is now.
-    - t: 3000
-      note: Ada is already 3.5 m up.
   prompt: Ada (60 kg with the board) drops in from rest, 4 m up, and stops for an instant at 3.5 m on the other
     side. Take g = 10 m/s².
   reference_answer: '0.5 m lower: 600 × 0.5 = 300 J of heat. From 3.5 m to 5 m it takes 600 × 1.5 = 900 J.'
@@ -970,9 +853,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Compare the two heights.
-  - What’s missing in height turned into heat.
-  - Lifting takes mass × 10 × meters up.
+  - 'A smaller one: 2 kg start 1 m up and get to 0.7 m.'
+  - '0.3 m are missing: 20 N × 0.3 m = 6 J.'
+  - Nothing else could take them, so they are heat.
   parts:
   - kind: number
     ask: How many joules turned into heat on the way?
@@ -985,15 +868,6 @@ exercises:
       note: That’s what was stored at the start.
     - t: 0
       note: The second height is lower, so something is missing.
-  - kind: number
-    ask: A friend lifts Bo from there onto a ledge at 3.2 m. How much energy does that take, in J?
-    right: 300
-    reply: '0.6 m higher: 300.'
-    slips:
-    - t: 100
-      note: Begin at 2.6 m. That’s where Bo is now.
-    - t: 1600
-      note: Bo is already 2.6 m up.
   prompt: Bo (50 kg with the board) drops in from rest, 3 m up, and stops for an instant at 2.6 m on the other side.
     Take g = 10 m/s².
   reference_answer: '0.4 m lower: 500 × 0.4 = 200 J of heat. From 2.6 m to 3.2 m it takes 500 × 0.6 = 300 J.'
@@ -1005,9 +879,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Compare the two heights.
-  - What’s missing in height turned into heat.
-  - Lifting takes mass × 10 × meters up.
+  - 'A smaller one: 2 kg start 1 m up and get to 0.7 m.'
+  - '0.3 m are missing: 20 N × 0.3 m = 6 J.'
+  - Nothing else could take them, so they are heat.
   parts:
   - kind: number
     ask: How many joules turned into heat on the way?
@@ -1020,15 +894,6 @@ exercises:
       note: That’s what was stored at the start.
     - t: 0
       note: The second height is lower, so something is missing.
-  - kind: number
-    ask: A friend lifts Cleo from there onto a ledge at 6 m. How much energy does that take, in J?
-    right: 720
-    reply: '1.8 m higher: 720.'
-    slips:
-    - t: 400
-      note: Begin at 4.2 m. That’s where Cleo is now.
-    - t: 2400
-      note: Cleo is already 4.2 m up.
   prompt: Cleo (40 kg with the board) drops in from rest, 5 m up, and stops for an instant at 4.2 m on the other
     side. Take g = 10 m/s².
   reference_answer: '0.8 m lower: 400 × 0.8 = 320 J of heat. From 4.2 m to 6 m it takes 400 × 1.8 = 720 J.'
@@ -1045,9 +910,9 @@ exercises:
   - adult   80 kg, 14.1 m/s at bottom
   - rule    v*v = 20 * h * mass / 40
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “Big dogs roll faster than small dogs in my game.”'
+  - Nothing rubs, so the mass should cancel. A line with a mass in the speed rule is the one to look at.
+  - Then work out by hand what should come out, without that mass.
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1089,14 +954,14 @@ exercises:
   - Tuesday top speed set to 6 m/s
   - stop    1.8 m up
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “Big dogs roll faster than small dogs in my game.”'
+  - Nothing rubs, so the mass should cancel. A line with a mass in the speed rule is the one to look at.
+  - Then work out by hand what should come out, without that mass.
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The speed limit throws energy away
+    - The speed limit takes energy
     wrong:
     - t: The rim is higher since Tuesday
       note: Line 1 says that it’s as before.
@@ -1133,9 +998,9 @@ exercises:
   - rule    bar = bar - force * time
   - start   bar is full, 2000 J
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller case: “Big dogs roll faster than small dogs in my game.”'
+  - Nothing rubs, so the mass should cancel. A line with a mass in the speed rule is the one to look at.
+  - Then work out by hand what should come out, without that mass.
   parts:
   - kind: choice
     ask: What’s your claim?

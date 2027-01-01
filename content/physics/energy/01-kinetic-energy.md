@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Speed times itself.
-  - Times the mass, then half of it.
-  - Put the new speed in and start again.
+  - 'A smaller one: a cat of 4 kg at 2 m/s.'
+  - '2 × 2 = 4, times 4 kg is 16, and half of that: 8 J.'
+  - 'At 6 m/s it’s 3 times as fast, so 3 × 3 = 9 times as much: 72 J.'
   parts:
   - kind: number
     ask: How much kinetic energy is that, in J?
@@ -49,9 +49,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Speed times itself.
-  - Times the mass, then half of it.
-  - Put the new speed in and start again.
+  - 'A smaller one: a cat of 4 kg at 2 m/s.'
+  - '2 × 2 = 4, times 4 kg is 16, and half of that: 8 J.'
+  - 'At 6 m/s it’s 3 times as fast, so 3 × 3 = 9 times as much: 72 J.'
   parts:
   - kind: number
     ask: How much kinetic energy is that, in J?
@@ -84,9 +84,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Speed times itself.
-  - Times the mass, then half of it.
-  - Put the new speed in and start again.
+  - 'A smaller one: a cat of 4 kg at 2 m/s.'
+  - '2 × 2 = 4, times 4 kg is 16, and half of that: 8 J.'
+  - 'At 6 m/s it’s 3 times as fast, so 3 × 3 = 9 times as much: 72 J.'
   parts:
   - kind: number
     ask: How much kinetic energy is that, in J?
@@ -118,9 +118,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Double the energy, divide by the mass.
-  - That’s speed × speed.
-  - Which number times itself gives it?
+  - 'A smaller one: 6 kg with 12 J.'
+  - 'Undo the half: 24. Undo the mass: 24 ÷ 6 = 4.'
+  - 4 is speed × speed, so it moves at 2 m/s. With 4 times the energy, it’s only twice as fast.
   parts:
   - kind: number
     ask: How fast is it, in m/s?
@@ -152,9 +152,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Double the energy, divide by the mass.
-  - That’s speed × speed.
-  - Which number times itself gives it?
+  - 'A smaller one: 6 kg with 12 J.'
+  - 'Undo the half: 24. Undo the mass: 24 ÷ 6 = 4.'
+  - 4 is speed × speed, so it moves at 2 m/s. With 4 times the energy, it’s only twice as fast.
   parts:
   - kind: number
     ask: How fast is it, in m/s?
@@ -187,9 +187,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Double the energy, divide by the mass.
-  - That’s speed × speed.
-  - Which number times itself gives it?
+  - 'A smaller one: 6 kg with 12 J.'
+  - 'Undo the half: 24. Undo the mass: 24 ÷ 6 = 4.'
+  - 4 is speed × speed, so it moves at 2 m/s. With 4 times the energy, it’s only twice as fast.
   parts:
   - kind: number
     ask: How fast is it, in m/s?
@@ -291,10 +291,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “half the speed is half the kinetic energy.”'
+  - 2 kg at 4 m/s has 16 J. 2 kg at 2 m/s has 4 J.
+  - That’s a quarter, so the claim breaks. To test a claim about speed, change only the speed.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -304,7 +304,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It’s 4 times as much.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -325,7 +325,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “half the speed is half the kinetic energy.”'
+  - 2 kg at 4 m/s has 16 J. 2 kg at 2 m/s has 4 J.
+  - That’s a quarter, so the claim breaks. To test a claim about speed, change only the speed.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -335,11 +338,13 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It’s never below zero.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which cart breaks it?
     right:
-    - 2 kg at −3 m/s has 9 J
+    - '2 kg at −3 m/s: 9 J'
     wrong:
     - t: 2 kg at 3 m/s has 9 J
       note: This one rolls to the right. The claim is about the left.
@@ -355,7 +360,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “half the speed is half the kinetic energy.”'
+  - 2 kg at 4 m/s has 16 J. 2 kg at 2 m/s has 4 J.
+  - That’s a quarter, so the claim breaks. To test a claim about speed, change only the speed.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -365,7 +373,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: Whatever the speed is.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -389,44 +399,32 @@ exercises:
   - 'mass = 3    # kg'
   - 'v = 4       # m/s'
   - energy = 0.5 * mass * v
-  - 'print(energy)   # 6.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(energy)
+  solved:
+  - 'A smaller one: mass 2, speed 3. By hand: ½ × 2 × 3 × 3 = 9.'
+  - A line with 0.5 * mass * v says 0.5 × 2 × 3 = 3. One speed is missing.
+  - A line with 0.5 * (mass * v)**2 says 0.5 × 36 = 18. There, the mass counts twice as well.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Work out ½ × 3 × 4 × 4. Which line leaves something out?
-    reply: Line 3 uses the speed only once.
-  - kind: fix
-    ask: Fix it.
-    text: energy = 0.5 * mass * {{v * v}}
-    tiles:
-    - t: v * 2
-      note: 'Twice the speed isn’t the speed times itself: 12 J.'
-    - t: v / 2
-      note: 'Now it’s even less: 3 J.'
-    reply: 0.5 × 3 × 16 = 24 J.
-    typed:
-    - energy = 0.5 * mass * v**2
-    - energy = mass * v * v / 2
-    - energy = 0.5 * 3 * 4 * 4
+  - kind: number
+    ask: What does it print?
+    right: 6
     slips:
-    - t: energy = mass * v * v
-      note: That’s 48. The half is missing.
+    - t: 24
+      note: That’s the real energy. How often does v stand in line 3?
+    - t: 12
+      note: Don’t forget the 0.5.
+    reply: 0.5 × 3 × 4 = 6. The real energy is 0.5 × 3 × 4 × 4 = 24 J.
   - kind: choice
-    ask: How would a player notice?
+    ask: What will players see?
     right:
-    - Fast boards would stop too soon
+    - Fast boards stop too soon
     wrong:
-    - t: Fast boards would never stop at all
-      note: They’d have too little energy, so they’d stop too soon.
-    - t: Heavy boards would weigh nothing
-      note: The weight isn’t in this code.
-    reply: With line 3, twice the speed gives only twice the way to stop.
-  prompt: A skateboard of 3 kg rolls at 4 m/s. It should have 24 J.
+    - t: Slow boards never stop
+      note: At 1 m/s, the two sums even agree.
+    - t: Heavy boards stop later than they should
+      note: The mass is in there once, as it should be.
+    reply: The brakes have to take less energy than they should. The faster the board, the bigger the gap.
+  prompt: A skateboard of 3 kg rolls at 4 m/s. Read the code before you run it.
   reference_answer: Kinetic energy is half the mass times speed times speed.
   difficulty: 2
 - key: energy-code-2
@@ -438,40 +436,32 @@ exercises:
   - 'mass = 6    # kg'
   - 'v = 2       # m/s'
   - energy = 0.5 * (mass * v)**2
-  - 'print(energy)   # 72.0'
-  solved: *id003
+  - print(energy)
+  solved:
+  - 'A smaller one: mass 2, speed 3. By hand: ½ × 2 × 3 × 3 = 9.'
+  - A line with 0.5 * mass * v says 0.5 × 2 × 3 = 3. One speed is missing.
+  - A line with 0.5 * (mass * v)**2 says 0.5 × 36 = 18. There, the mass counts twice as well.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Which number may be multiplied by itself, and which one may not? Look at the brackets.
-    reply: In line 3 the brackets square the mass as well.
-  - kind: fix
-    ask: Fix it.
-    text: energy = 0.5 * {{mass * v**2}}
-    tiles:
-    - t: mass * v
-      note: 'Now the speed counts only once: 6 J.'
-    - t: mass**2 * v
-      note: It’s the speed that counts twice, not the mass.
-    reply: 0.5 × 6 × 4 = 12 J.
-    typed:
-    - energy = 0.5 * mass * v * v
-    - energy = mass * v**2 / 2
+  - kind: number
+    ask: What does it print?
+    right: 72
     slips:
-    - t: energy = mass * v**2
-      note: That’s 24. The half is missing.
+    - t: 12
+      note: That’s the real energy. What does the ** 2 act on in line 3?
+    - t: 144
+      note: Don’t forget the 0.5.
+    reply: 6 × 2 = 12, 12 × 12 = 144, and half is 72. The real energy is 12 J.
   - kind: choice
-    ask: What would the first version do with a cart twice as heavy?
+    ask: You double the cart’s mass. What does this code say then?
     right:
-    - Give it 4 times the energy
+    - 4 times as much
     wrong:
-    - t: Give it the same energy
-      note: The mass is in there, and squared.
-    - t: Give it twice the energy, as it should
-      note: That’s what the fixed one does.
-    reply: 'Mass counts once: twice the mass, twice the energy.'
-  prompt: A cart of 6 kg rolls at 2 m/s. It should have 12 J.
+    - t: 2 times as much
+      note: That would be right, but here the mass is squared, too.
+    - t: The same as before
+      note: The mass is in line 3.
+    reply: The brackets square the mass as well. Only the speed may count twice.
+  prompt: A cart of 6 kg rolls at 2 m/s. Read the code before you run it.
   reference_answer: 'Only the speed is squared: 0.5 × 6 × 2 × 2 = 12 J.'
   difficulty: 2
   case_of: energy-code
@@ -484,26 +474,32 @@ exercises:
   - 'mass = 10   # kg'
   - 'v = -6      # m/s'
   - energy = 0.5 * mass * v * v
-  - 'print(energy)   # 180.0'
-  solved: *id003
+  - print(energy)
+  solved:
+  - 'A smaller one: mass 2, speed 3. By hand: ½ × 2 × 3 × 3 = 9.'
+  - A line with 0.5 * mass * v says 0.5 × 2 × 3 = 3. One speed is missing.
+  - A line with 0.5 * (mass * v)**2 says 0.5 × 36 = 18. There, the mass counts twice as well.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 180
+    slips:
+    - t: -180
+      note: Two minus signs are multiplied in line 3.
+    - t: -30
+      note: v is in line 3 twice.
+    reply: −6 × −6 = 36, and 0.5 × 10 × 36 = 180.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “v is minus, so the energy must be minus, too.” What do you answer?'
     right:
-    - −6 × −6 is plus 36
+    - It hits just as hard to the left
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The sled is too heavy for a minus
-      note: With any mass it would be above zero.
-    reply: A sled to the left is as hard to stop as one to the right.
-  prompt: 'Right is plus, and a sled slides to the left. A tester says: “v is minus, so the energy must be minus,
-    too.”'
+    - t: You’re right, 180 should be −180
+      note: Then a crash to the left would give energy back.
+    - t: You’re right, and v should be 6, not −6
+      note: v tells you the direction. That’s fine.
+    reply: Kinetic energy has no direction. Only the velocity does.
+  prompt: Right is plus, and a sled slides to the left. Read the code before you run it.
   reference_answer: 0.5 × 10 × 36 = 180 J. Kinetic energy has no direction, so it’s never below zero.
   difficulty: 2
   case_of: energy-code
@@ -511,16 +507,16 @@ exercises:
   concept: kinetic-energy
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Kinetic energy is {{half}} of the mass times speed times {{speed}}. Its unit is the {{joule}}.
-  decoys:
-  - all
-  - time
-  - newton
-  prompt: What is kinetic energy made of?
-  reference_answer: ½ × mass × speed × speed, in joules.
+  dimension: application
+  prompt: 'A 2 kg toy car rolls at 3 m/s. A friend works out its kinetic energy: 2 × 3 = 6 J.'
+  reference_answer: 2 × 3 × 3 = 18, and half of that is 9 J.
   difficulty: 1
+  format: blanks
+  text: The speed has to count {{twice}}, and then you take {{half}} of it all. So the car has {{9 J}}.
+  decoys:
+  - once
+  - 18 J
+  - double
 - key: move-recall-2
   concept: kinetic-energy
   kind: end_check
@@ -537,16 +533,17 @@ exercises:
   concept: kinetic-energy
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Three times the mass means {{3}} times the kinetic energy. Three times the speed means {{9}} times the kinetic
-    energy.
-  decoys:
-  - '6'
-  - '27'
-  prompt: What does more mass do, and what does more speed do?
+  dimension: application
+  prompt: Three equal trucks, but the second one carries a load, so it has 3 times the mass. The third one is empty
+    and 3 times as fast.
   reference_answer: 'The mass counts once. The speed counts twice: 3 × 3 = 9.'
   difficulty: 1
+  format: blanks
+  text: Next to the first truck, the loaded one has {{3 times}} the kinetic energy, and the fast one has {{9 times}}.
+    The brakes have the hardest job in the {{fast}} one.
+  decoys:
+  - 6 times
+  - loaded
 - key: move-apply-1
   concept: kinetic-energy
   kind: end_check
@@ -671,7 +668,7 @@ Your game shows the energy of a skater.
 
 <!-- figure: 5 -->
 
-## Find it, fix it, say why {#together}
+## Read it before you run it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: kinetic-energy -->
 <!-- short -->

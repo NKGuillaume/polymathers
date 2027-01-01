@@ -15,9 +15,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many meters has it come down?
-  - speed × speed = 2 × 10 × those meters.
-  - Which number times itself gives that?
+  - 'A smaller one: a marble starts from rest, 1.25 m up.'
+  - 2 × 10 × 1.25 = 25, and 5 × 5 = 25. So 5 m/s at the bottom.
+  - 'When it’s still 0.8 m up, it has come down 0.45 m: 2 × 10 × 0.45 = 9, so 3 m/s.'
   parts:
   - kind: number
     ask: How fast is it at the bottom, in m/s?
@@ -51,9 +51,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many meters has it come down?
-  - speed × speed = 2 × 10 × those meters.
-  - Which number times itself gives that?
+  - 'A smaller one: a marble starts from rest, 1.25 m up.'
+  - 2 × 10 × 1.25 = 25, and 5 × 5 = 25. So 5 m/s at the bottom.
+  - 'When it’s still 0.8 m up, it has come down 0.45 m: 2 × 10 × 0.45 = 9, so 3 m/s.'
   parts:
   - kind: number
     ask: How fast is it at the bottom, in m/s?
@@ -88,9 +88,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - How many meters has it come down?
-  - speed × speed = 2 × 10 × those meters.
-  - Which number times itself gives that?
+  - 'A smaller one: a marble starts from rest, 1.25 m up.'
+  - 2 × 10 × 1.25 = 25, and 5 × 5 = 25. So 5 m/s at the bottom.
+  - 'When it’s still 0.8 m up, it has come down 0.45 m: 2 × 10 × 0.45 = 9, so 3 m/s.'
   parts:
   - kind: number
     ask: How fast is it at the bottom, in m/s?
@@ -187,9 +187,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Count both: the motion it has, and the height.'
-  - Add speed × speed and 2 × 10 × height.
-  - On the other side, all the motion turns into height.
+  - 'A smaller one: 3 m/s at the start, 0.8 m up.'
+  - 3 × 3 + 2 × 10 × 0.8 = 9 + 16 = 25, so 5 m/s at the bottom.
+  - 'On the other side: 25 ÷ 20 = 1.25 m.'
   parts:
   - kind: number
     ask: How fast is it at the bottom, in m/s?
@@ -219,9 +219,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Count both: the motion it has, and the height.'
-  - Add speed × speed and 2 × 10 × height.
-  - On the other side, all the motion turns into height.
+  - 'A smaller one: 3 m/s at the start, 0.8 m up.'
+  - 3 × 3 + 2 × 10 × 0.8 = 9 + 16 = 25, so 5 m/s at the bottom.
+  - 'On the other side: 25 ÷ 20 = 1.25 m.'
   parts:
   - kind: number
     ask: How fast is it at the bottom, in m/s?
@@ -252,9 +252,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Count both: the motion it has, and the height.'
-  - Add speed × speed and 2 × 10 × height.
-  - On the other side, all the motion turns into height.
+  - 'A smaller one: 3 m/s at the start, 0.8 m up.'
+  - 3 × 3 + 2 × 10 × 0.8 = 9 + 16 = 25, so 5 m/s at the bottom.
+  - 'On the other side: 25 ÷ 20 = 1.25 m.'
   parts:
   - kind: number
     ask: How fast is it at the bottom, in m/s?
@@ -284,10 +284,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “a longer slide makes you faster at the bottom.”'
+  - 'Two slides, 3 m and 9 m long, both 2 m high. Nothing rubs: 2 × 10 × 2 is the same for both.'
+  - So look at what stands in speed × speed = 2 × g × height, and what doesn’t.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -297,13 +297,13 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: The slope only changes how long it takes.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
     ask: Which pair breaks it?
     right:
-    - Steep and gentle, both 5 m high
+    - A steep one and a gentle one, both 5 m high
     wrong:
     - t: A steep one, 5 m high, and a gentle one, 2 m high
       note: These differ in height as well, so they don’t test the slope.
@@ -318,7 +318,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a longer slide makes you faster at the bottom.”'
+  - 'Two slides, 3 m and 9 m long, both 2 m high. Nothing rubs: 2 × 10 × 2 is the same for both.'
+  - So look at what stands in speed × speed = 2 × g × height, and what doesn’t.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -328,7 +331,9 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: Half of the energy, not half of the speed.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which numbers break it?
     right:
@@ -349,7 +354,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a longer slide makes you faster at the bottom.”'
+  - 'Two slides, 3 m and 9 m long, both 2 m high. Nothing rubs: 2 × 10 × 2 is the same for both.'
+  - So look at what stands in speed × speed = 2 × g × height, and what doesn’t.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -359,11 +367,13 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: If they start from rest at the same height.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
-    - The mass is on both sides and cancels
+    - The mass cancels on both sides
     wrong:
     - t: The child starts to move earlier
       note: Both start from rest. And it’s about speed, not time.
@@ -380,9 +390,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Energy at the top: mass × 10 × height.'
-  - 'Motion at the bottom: ½ × mass × speed × speed.'
-  - What’s missing is heat, and friction made it along the way.
+  - 'A smaller one: a 2 kg ball starts 5 m up and has 9 m/s at the bottom.'
+  - 'Top: 2 × 10 × 5 = 100 J. Bottom: ½ × 2 × 9 × 9 = 81 J. So 19 J are heat.'
+  - Over a way of 19 m, that’s a friction of 1 N.
   parts:
   - kind: number
     ask: How much energy turned into heat, in J?
@@ -415,9 +425,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Energy at the top: mass × 10 × height.'
-  - 'Motion at the bottom: ½ × mass × speed × speed.'
-  - What’s missing is heat, and friction made it along the way.
+  - 'A smaller one: a 2 kg ball starts 5 m up and has 9 m/s at the bottom.'
+  - 'Top: 2 × 10 × 5 = 100 J. Bottom: ½ × 2 × 9 × 9 = 81 J. So 19 J are heat.'
+  - Over a way of 19 m, that’s a friction of 1 N.
   parts:
   - kind: number
     ask: How much energy turned into heat, in J?
@@ -451,9 +461,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Energy at the top: mass × 10 × height.'
-  - 'Motion at the bottom: ½ × mass × speed × speed.'
-  - What’s missing is heat, and friction made it along the way.
+  - 'A smaller one: a 2 kg ball starts 5 m up and has 9 m/s at the bottom.'
+  - 'Top: 2 × 10 × 5 = 100 J. Bottom: ½ × 2 × 9 × 9 = 81 J. So 19 J are heat.'
+  - Over a way of 19 m, that’s a friction of 1 N.
   parts:
   - kind: number
     ask: How much energy turned into heat, in J?
@@ -487,44 +497,36 @@ exercises:
   dimension: application
   format: steps
   code:
-  - g, h = 10, 20
-  - v = 2 * g * h
-  - 'print(v)   # 400'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - start = 50 * 10 * 5
+  - motion = 0.5 * 50 * 8 * 8
+  - 'heat = 900   # wheels, ramp, air'
+  - print(motion + heat - start)
+  solved:
+  - 'A smaller one: from 5 m, by hand: 2 × 10 × 5 = 100, and that’s speed × speed. So 10 m/s.'
+  - If the code says 100, the root is missing.
+  - If there’s speed or heat already, add up energies first. Speeds don’t add up.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: ½ × v × v = g × h. Which line stops too early?
-    reply: Line 2 gives speed × speed, not the speed.
-  - kind: fix
-    ask: Fix it.
-    text: v = {{(2 * g * h) ** 0.5}}
-    tiles:
-    - t: (g * h) ** 0.5
-      note: 'The half got lost: 14.1.'
-    - t: 2 * (g * h) ** 0.5
-      note: 'The 2 belongs inside the brackets: 28.3.'
-    reply: 20 × 20 = 400, so 20 m/s.
-    typed:
-    - v = (2 * 10 * 20) ** 0.5
-    - v = (2 * h * g) ** 0.5
-    slips: []
+  - kind: number
+    ask: What does it print?
+    right: 0
+    slips:
+    - t: -900
+      note: That’s without the heat.
+    - t: 900
+      note: Motion and heat, minus the start.
+    reply: 1600 + 900 − 2500 = 0.
   - kind: choice
-    ask: Which check finds this at once?
+    ask: 'A tester says: “Without friction it would be 10 m/s. So 900 J are gone!” What do you answer?'
     right:
-    - 'The unit: m²/s² isn’t a speed'
+    - They’re still here, as heat
     wrong:
-    - t: 'The sign: a speed down should be minus'
-      note: How fast it is has no sign.
-    - t: 'The mass: it has to be in every formula'
-      note: Here the mass cancels.
-    reply: g × h is m/s² × m = m²/s². The root of that is m/s.
-  prompt: A cart rolls down from 20 m, with no friction. It should reach 20 m/s. In the game it’s as fast as a jet.
-  reference_answer: speed × speed = 2 × g × height. Then take the root.
+    - t: You’re right, they were destroyed
+      note: Energy is never used up. Count the warm wheels, too.
+    - t: You’re wrong, 900 J are too few to count
+      note: Every joule has to turn up somewhere.
+    reply: If you count the heat, the sum is 0. Nothing is missing.
+  prompt: A 50 kg skater starts 5 m up and is only 8 m/s fast at the bottom. Read the code before you run it.
+  reference_answer: Energy isn’t used up. Friction and drag turned 900 J into heat.
   difficulty: 2
 - key: hill-code-2
   concept: energy-conservation
@@ -534,91 +536,86 @@ exercises:
   code:
   - g, h, start = 10, 3.2, 6
   - v = start + (2 * g * h)**0.5
-  - 'print(round(v, 1))   # 14.0'
-  solved: *id003
+  - print(round(v, 1))
+  solved:
+  - 'A smaller one: from 5 m, by hand: 2 × 10 × 5 = 100, and that’s speed × speed. So 10 m/s.'
+  - If the code says 100, the root is missing.
+  - If there’s speed or heat already, add up energies first. Speeds don’t add up.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: What may you add up here, speeds or energies? Which line adds the wrong ones?
-    reply: Line 2 adds two speeds.
-  - kind: fix
-    ask: Fix it.
-    text: v = ({{start**2}} + 2 * g * h)**0.5
-    tiles:
-    - t: start
-      note: Square it first. Energies add up, and they go with speed × speed.
-    - t: 2 * start
-      note: Twice the speed isn’t the speed times itself.
-    reply: 36 + 64 = 100, and the root of 100 is 10.
-    typed:
-    - v = (6**2 + 2 * g * h)**0.5
-    - v = (2 * g * h + start**2)**0.5
+  - kind: number
+    ask: What does it print?
+    right: 14
     slips:
-    - t: v = (2 * g * h)**0.5
-      note: That forgets that it was moving already.
+    - t: 10
+      note: That’s the real speed. What does line 2 add up?
+    - t: 8
+      note: That’s only the root. Line 2 adds the start.
+    reply: 6 + √64 = 14. By energy it’s √(36 + 64) = 10 m/s.
   - kind: choice
-    ask: Why does the cart gain only 4 m/s?
+    ask: From rest, a cart gains 8 m/s here. Why does this one gain only 4 m/s?
     right:
-    - It’s fast already, so it’s down sooner
+    - It’s on the slope for less time
     wrong:
     - t: Gravity pulls less on fast things
-      note: Gravity doesn’t ask how fast a thing is.
-    - t: Some of its energy turned into heat
+      note: It pulls just as hard on both.
+    - t: Some of its energy turned to heat
       note: There’s no friction here.
-    reply: The same energy gives less extra speed to a thing that’s already fast.
-  prompt: A cart passes at 6 m/s, 3.2 m above the bottom. It should reach 10 m/s down there.
+    reply: The same height gives the same joules, not the same m/s. Add energies, never speeds.
+  prompt: A cart passes at 6 m/s, 3.2 m above the bottom. Read the code before you run it.
   reference_answer: 'Add speed × speed, not the speeds: 6 × 6 + 2 × 10 × 3.2 = 100.'
   difficulty: 2
   case_of: hill-code
 - key: hill-code-3
+  case_of: hill-code
   concept: energy-conservation
   kind: check
   dimension: application
   format: steps
   code:
-  - start = 50 * 10 * 5
-  - motion = 0.5 * 50 * 8 * 8
-  - 'heat = 900   # wheels, ramp, air'
-  - print(motion + heat - start)
-  - '# 0.0'
-  solved: *id003
+  - g, h = 10, 20
+  - v = 2 * g * h
+  - print(v)
+  solved:
+  - 'A smaller one: from 5 m, by hand: 2 × 10 × 5 = 100, and that’s speed × speed. So 10 m/s.'
+  - If the code says 100, the root is missing.
+  - If there’s speed or heat already, add up energies first. Speeds don’t add up.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 400
+    slips:
+    - t: 20
+      note: That’s the real speed. Is there a root in line 2?
+    - t: 200
+      note: Don’t forget the 2.
+    reply: 2 × 10 × 20 = 400. That’s speed × speed, so the real speed is 20 m/s.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: Which check finds this at once?
     right:
-    - With the heat, nothing is missing
+    - 'The unit: m²/s² isn’t a speed'
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: 900 J are too little to care about
-      note: It’s more than a third of the 2500 J. But it isn’t lost.
-    reply: 1600 + 900 = 2500.
-  prompt: 'A 50 kg skater starts 5 m up and is only 8 m/s fast at the bottom. A tester says: “900 J are gone. Energy
-    isn’t conserved!”'
-  reference_answer: Energy isn’t used up. Friction and drag turned 900 J into heat.
+    - t: 'The sign: down should be minus'
+      note: You only ask how fast, not which way.
+    - t: 'The mass: it has to be in every formula'
+      note: It cancels, so it may be missing.
+    reply: g × h is m/s² × m = m²/s². The root of that is m/s.
+  prompt: A cart rolls down from 20 m, with no friction. Read the code before you run it.
+  reference_answer: speed × speed = 2 × g × height. Then take the root.
   difficulty: 2
-  case_of: hill-code
 - key: keep-energy-recall-1
   concept: energy-conservation
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Energy is never made or {{used up}}. It only changes its {{form}}. Friction, for example, turns motion into
-    {{heat}}.
-  decoys:
-  - mass
-  - stored
-  - height
-  prompt: What does conservation of energy say?
-  reference_answer: The total stays the same. Only the form changes.
+  dimension: application
+  prompt: 'A ball bounces lower each time, and then it lies still. A teammate writes: “Its energy is used up.”'
+  reference_answer: Energy only changes its form.
   difficulty: 1
+  format: blanks
+  text: Energy can’t be {{used up}}. Here it’s now {{heat}} in the ball, the floor and the air. All in all, there
+    are {{just as many}} joules as before.
+  decoys:
+  - height
+  - fewer
 - key: keep-energy-recall-2
   concept: energy-conservation
   kind: end_check
@@ -635,15 +632,18 @@ exercises:
   concept: energy-conservation
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Only g and the {{height}} count. The {{shape}} of the slide makes no difference, and the {{mass}} cancels.
-  decoys:
-  - color
-  - energy
-  prompt: You slide down from rest, without friction. What decides your speed at the bottom?
-  reference_answer: speed × speed = 2 × g × height.
+  dimension: application
+  prompt: 'Two slides start 5 m up: one is steep, one has waves. Nothing rubs. A 20 kg child takes the steep one,
+    an 80 kg adult takes the other. Take g = 10 m/s².'
+  reference_answer: speed × speed = 2 × 10 × 5 = 100, whatever the mass and the shape. The energy has the mass in
+    it.
   difficulty: 1
+  format: blanks
+  text: At the bottom, the child has {{10 m/s}}, and the adult has {{the same speed}}. But the adult carries {{4
+    times}} the energy.
+  decoys:
+  - twice the speed
+  - 100 m/s
 - key: keep-energy-apply-1
   concept: energy-conservation
   kind: end_check
@@ -773,7 +773,7 @@ Two of the slides, seen from the side.
 
 <!-- task: the-missing-joules -->
 
-## Find it, fix it, say why {#together}
+## Read it before you run it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: energy-conservation -->
 <!-- short -->
