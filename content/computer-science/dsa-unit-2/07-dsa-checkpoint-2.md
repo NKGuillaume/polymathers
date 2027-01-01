@@ -143,7 +143,9 @@ exercises:
 
 **A library desk**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Follow books through a library desk. Keep the book identifier separate from the slot where a record happens to sit.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

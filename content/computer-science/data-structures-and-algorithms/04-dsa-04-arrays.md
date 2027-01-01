@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Start at byte 100.
   items:
   - Start at byte 100
   - Skip three slots of four bytes
@@ -34,7 +33,8 @@ exercises:
   concept: contiguous-arrays
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: A forward copy overwrites the next unread item.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Copy the first item into the next slot before reading it
   replies:
   - piece: Copy the first item into the next slot before reading it
-    note: A forward copy overwrites the next unread item.
+    note: A forward copy overwrites the next unread item. Try copying B onto C before saving C. Which
+      slot still holds the original C?
 - key: decision
   concept: contiguous-arrays
   kind: check
@@ -99,19 +100,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: contiguous-arrays
   kind: check
-  dimension: application
-  prompt: A playlist is read by position thousands of times. Which supports direct indexing?
-  reference_answer: Links do not reveal the address of an arbitrary position.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Singly linked chain
-    note: Links do not reveal the address of an arbitrary position.
-  - text: Array
-    correct: true
   case_of: repair
+  format: numeric
+  concept: contiguous-arrays
+  prompt: At byte 240, an array begins with slots eight bytes wide. What is the address of index five?
+  answer: 280
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Skip five full slots, or 40 bytes.
 - key: another-decision
   concept: contiguous-arrays
   kind: check
@@ -127,8 +125,8 @@ exercises:
   concept: contiguous-arrays
   kind: check
   dimension: application
-  prompt: A photo strip begins at byte 64 and each frame takes 16 bytes. Which zero-based frame starts at
-    byte 144?
+  prompt: A photo strip begins at byte 64 and each frame takes 16 bytes. Which zero-based frame starts
+    at byte 144?
   reference_answer: The offset of 80 bytes spans five whole frames.
   difficulty: 3
   format: numeric
@@ -165,8 +163,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A photo strip begins at byte 64 and each frame takes 16 bytes. Which zero-based frame starts at
-    byte 144?
+  prompt: A photo strip begins at byte 64 and each frame takes 16 bytes. Which zero-based frame starts
+    at byte 144?
   reference_answer: The offset of 80 bytes spans five whole frames.
   difficulty: 3
   format: numeric
@@ -208,8 +206,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: contiguous-arrays -->
 <!-- short -->
 
@@ -220,19 +221,12 @@ A contiguous array stores equal-width slots side by side. Starting at zero, mult
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: contiguous-arrays -->
 <!-- short -->
-
-**A courier knows the pickup index. Must the computer inspect earlier array slots?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +237,8 @@ Move the last item first and work backward. A forward copy overwrites the next u
 
 <!-- task: new-case -->
 
-### Take it with you
-Links do not reveal the address of an arbitrary position.
-
-**Check your result.** A sample buffer starts at byte 80. Each slot takes 8 bytes. Where does index 5 start? 120. Add 40 bytes to the base.
+### Before you move on
+How many old entries move if X goes at the end?
 
 ## Arrays {#read}
 <!-- locator: Full text -->
@@ -264,6 +256,17 @@ A contiguous array stores equal-width slots side by side. Starting at zero, mult
 Move the last item first and work backward. A forward copy overwrites the next unread item.
 
 **A playlist is read by position thousands of times. Which supports direct indexing?** Links do not reveal the address of an arbitrary position.
+
+### Compare the outcomes
+Insert X before B in A B C with one free slot. Which move keeps C safe?
+
+1. Start → A B C _ → Save C first
+2. Copy C → A B C C → Slot 2 reusable
+3. Copy B → A B B C → Write X at 1
+
+**Watch for this mistake.** Try copying B onto C before saving C. Which slot still holds the original C?
+
+**Think back.** How many old entries move if X goes at the end?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

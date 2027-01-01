@@ -2,8 +2,8 @@
 slug: dsa-28-greedy-algorithms
 title: Greedy algorithms
 objectives:
-- A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires in ten minutes
-  and needs nine minutes. Which choice avoids an immediate deadline risk?
+- A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires in ten
+  minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
 - Which objective justifies earliest finish for unweighted interval scheduling?
 concepts:
 - greedy-algorithms
@@ -13,8 +13,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Try largest coins for 6 with 1, 3, 4.
   items:
   - Try largest coins for 6 with 1, 3, 4
   - Take 4 then two ones
@@ -26,8 +25,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: The nearest delivery takes 3 minutes, then 9 more to the urgent one. Its deadline is minute 10.
-    How many minutes late?
+  prompt: The nearest delivery takes 3 minutes, then 9 more to the urgent one. Its deadline is minute
+    10. How many minutes late?
   answer: 2
   tolerance: 0
   reference_answer: Arrival at minute twelve misses by two.
@@ -36,7 +35,8 @@ exercises:
   concept: greedy-algorithms
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: One failure refutes an always claim.
   difficulty: 2
   format: fix
@@ -50,14 +50,15 @@ exercises:
   - Prove the rule by testing one larger successful input
   replies:
   - piece: Prove the rule by testing one larger successful input
-    note: One failure refutes an always claim.
+    note: One failure refutes an always claim. Six has a two-coin solution. A locally larger coin can
+      force two expensive leftovers.
 - key: decision
   concept: greedy-algorithms
   kind: check
   dimension: application
   prompt: Which objective justifies earliest finish for unweighted interval scheduling?
-  reference_answer: Exchanging the first event for an earlier finish preserves room for later events, but
-    may sacrifice revenue.
+  reference_answer: Exchanging the first event for an earlier finish preserves room for later events,
+    but may sacrifice revenue.
   difficulty: 2
   format: blanks
   text: My decision is {{Maximize the number of nonoverlapping events}}.
@@ -71,8 +72,8 @@ exercises:
   concept: greedy-algorithms
   kind: check
   dimension: application
-  prompt: A festival can book one 3-hour show or three consecutive 1-hour shows in the same slot. How many
-    shows does longest-first lose if count matters?
+  prompt: A festival can book one 3-hour show or three consecutive 1-hour shows in the same slot. How
+    many shows does longest-first lose if count matters?
   reference_answer: Three minus one is two.
   difficulty: 2
   format: numeric
@@ -82,8 +83,8 @@ exercises:
   concept: greedy-algorithms
   kind: check
   dimension: application
-  prompt: A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires in
-    ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
+  prompt: A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires
+    in ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
   reference_answer: The urgent order has one minute of slack.
   difficulty: 2
   format: choice
@@ -105,27 +106,22 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: greedy-algorithms
   kind: check
-  dimension: application
-  prompt: Which objective justifies earliest finish for unweighted interval scheduling?
-  reference_answer: Exchanging the first event for an earlier finish preserves room for later events, but
-    may sacrifice revenue.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Maximize the number of nonoverlapping events
-    correct: true
-  - text: Maximize revenue with unequal fees
-    note: Exchanging the first event for an earlier finish preserves room for later events, but may sacrifice
-      revenue.
   case_of: repair
+  format: numeric
+  concept: greedy-algorithms
+  prompt: Pay 10 using 1, 5 and 8. How many more coins does largest-first take than an optimal plan?
+  answer: 1
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Eight plus two ones uses three. Two fives use two.
 - key: another-decision
   concept: greedy-algorithms
   kind: check
   dimension: application
-  prompt: The nearest delivery takes 3 minutes, then 9 more to the urgent one. Its deadline is minute 10.
-    How many minutes late?
+  prompt: The nearest delivery takes 3 minutes, then 9 more to the urgent one. Its deadline is minute
+    10. How many minutes late?
   reference_answer: Arrival at minute twelve misses by two.
   difficulty: 2
   format: numeric
@@ -136,8 +132,8 @@ exercises:
   concept: greedy-algorithms
   kind: check
   dimension: application
-  prompt: A dispenser has denominations 1, 5 and 7. For 10, how many more coins does largest-first use than
-    the optimum?
+  prompt: A dispenser has denominations 1, 5 and 7. For 10, how many more coins does largest-first use
+    than the optimum?
   reference_answer: Seven plus three ones takes four. Two fives take two.
   difficulty: 3
   format: numeric
@@ -161,8 +157,8 @@ exercises:
   stage: distinguish
   dimension: application
   prompt: Which objective justifies earliest finish for unweighted interval scheduling?
-  reference_answer: Exchanging the first event for an earlier finish preserves room for later events, but
-    may sacrifice revenue.
+  reference_answer: Exchanging the first event for an earlier finish preserves room for later events,
+    but may sacrifice revenue.
   difficulty: 3
   format: choice
   options:
@@ -176,8 +172,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A dispenser has denominations 1, 5 and 7. For 10, how many more coins does largest-first use than
-    the optimum?
+  prompt: A dispenser has denominations 1, 5 and 7. For 10, how many more coins does largest-first use
+    than the optimum?
   reference_answer: Seven plus three ones takes four. Two fives take two.
   difficulty: 3
   format: numeric
@@ -188,8 +184,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires in
-    ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
+  prompt: A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires
+    in ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
   reference_answer: The urgent order has one minute of slack.
   difficulty: 2
   format: choice
@@ -233,8 +229,8 @@ exercises:
   kind: check
   dimension: application
   difficulty: 3
-  prompt: Far is due at minute 12. Taking a four-minute detour before a ten-minute trip makes you how many
-    minutes late?
+  prompt: Far is due at minute 12. Taking a four-minute detour before a ten-minute trip makes you how
+    many minutes late?
   reference_answer: The detour pushes arrival to minute fourteen.
   format: numeric
   answer: 2
@@ -248,8 +244,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: greedy-algorithms -->
 <!-- short -->
 
@@ -260,19 +259,12 @@ A greedy method commits to the locally best move. State the objective before tru
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: greedy-algorithms -->
 <!-- short -->
-
-**A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires in ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -285,10 +277,8 @@ Look for an input on which the first choice blocks a better result. One failure 
 
 <!-- task: new-case -->
 
-### Take it with you
-Exchanging the first event for an earlier finish preserves room for later events, but may sacrifice revenue.
-
-**Check your result.** A festival can book one 3-hour show or three consecutive 1-hour shows in the same slot. How many shows does longest-first lose if count matters? 2. Three minus one is two.
+### Before you move on
+What would you need to prove before trusting this shortcut on every amount?
 
 ## Greedy algorithms {#read}
 <!-- locator: Full text -->
@@ -308,6 +298,17 @@ Look for an input on which the first choice blocks a better result. One failure 
 **Which objective justifies earliest finish for unweighted interval scheduling?** Exchanging the first event for an earlier finish preserves room for later events, but may sacrifice revenue.
 
 **Disprove nearest-first for meeting both deadlines. Near is due at minute 30. Far is due at minute 10. Sort each schedule by whether it is a counterexample.** Only one case misses a deadline when a feasible alternative exists. Far first finishes at 9 and 18 while near first reaches far at 12.
+
+### Compare the outcomes
+Make change using 1, 3 and 4. Compare largest-first against the fewest coins.
+
+1. Amount 4 → 4 → 1 coin
+2. Amount 5 → 4 + 1 → 2 coins
+3. Amount 6 → 4 + 1 + 1 → 3 + 3 wins
+
+**Watch for this mistake.** Six has a two-coin solution. A locally larger coin can force two expensive leftovers.
+
+**Think back.** What would you need to prove before trusting this shortcut on every amount?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

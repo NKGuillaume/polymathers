@@ -146,7 +146,9 @@ exercises:
 
 **A travel planner**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Build a travel plan under constraints. Keep track of what is still possible after each choice and which decisions can be undone.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

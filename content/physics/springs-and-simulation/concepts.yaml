@@ -24,7 +24,7 @@
   - acceleration
   related:
   - area-under-velocity
-- slug: step-size
+- slug: time-step
   name: The size of the time step
   definition: 'A shorter step comes closer to the truth: half the step leaves about half the miss, and costs twice the work.
     A step that is too long can make a simulation jump back and forth or explode.'
@@ -45,7 +45,7 @@
     with the new one: then the energy only wobbles a little, as long as the step isn’t too long.'
   prereqs:
   - euler-method
-  - step-size
+  - time-step
   - spring-energy
   - oscillation
   related:

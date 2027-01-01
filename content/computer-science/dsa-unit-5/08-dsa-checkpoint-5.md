@@ -144,7 +144,9 @@ exercises:
 
 **A subway map**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Plan a subway trip. Decide whether each rider cares about stops, direction or total cost before choosing a route.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

@@ -9,7 +9,7 @@ concepts:
 - spring-force
 - oscillation
 - euler-method
-- step-size
+- time-step
 - spring-energy
 - speed-before-position
 - sensitive-dependence
@@ -528,7 +528,7 @@ exercises:
   difficulty: 2
   case_of: hole-in-the-cushion
 - key: where-it-heads
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -560,7 +560,7 @@ exercises:
     the truth is about 1.5 m. With 0.01 s, half of that is gone: 1.52 m.'
   difficulty: 2
 - key: where-it-heads-2
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -593,7 +593,7 @@ exercises:
   difficulty: 2
   case_of: where-it-heads
 - key: where-it-heads-3
-  concept: step-size
+  concept: time-step
   kind: check
   dimension: application
   format: steps
@@ -1060,7 +1060,7 @@ exercises:
   reference_answer: The drag depends on the speed, and the speed changes all the time.
   difficulty: 3
 - key: smaller-miss
-  concept: step-size
+  concept: time-step
   kind: end_check
   stage: apply
   dimension: application
@@ -1073,7 +1073,7 @@ exercises:
   reference_answer: '12 to 6 to 3: two cuts. Each one doubles the steps: 100, then 200.'
   difficulty: 3
 - key: jumpy-doll
-  concept: step-size
+  concept: time-step
   kind: end_check
   stage: apply
   dimension: analysis

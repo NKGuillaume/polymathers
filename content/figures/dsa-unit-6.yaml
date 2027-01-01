@@ -1,10 +1,10 @@
 greedy-algorithms:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A driver can deliver only one order now.
-    A nearby one can wait an hour. A distant one expires in ten minutes and needs nine minutes. Which choice
-    avoids an immediate deadline risk?
-  caption: A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires in
-    ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
+  alt: Make a prediction before exploring the example. A driver can deliver only one order now. A nearby
+    one can wait an hour. A distant one expires in ten minutes and needs nine minutes. Which choice avoids
+    an immediate deadline risk?
+  caption: A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires
+    in ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
   options:
   - t: The distant one
     right: true
@@ -13,55 +13,55 @@ greedy-algorithms:
     note: The urgent order has one minute of slack.
   then: A greedy method commits to the locally best move.
 - kind: explore
-  alt: Trace the decisions in order. Try largest coins for 6 with 1, 3, 4. Take 4 then two ones. Compare with
-    two threes
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Make change using 1, 3 and 4. Compare largest-first
+    against the fewest coins.
+  caption: Make change using 1, 3 and 4. Compare largest-first against the fewest coins.
+  control: Explore
   frames:
-  - t: Start
+  - t: Amount 4
     figure:
       kind: flow
-      alt: Progress through the example. Try largest coins for 6 with 1, 3, 4. Take 4 then two ones. Compare
-        with two threes
-      caption: Try largest coins for 6 with 1, 3, 4
+      alt: Make change using 1, 3 and 4. Compare largest-first against the fewest coins. Amount 4. 4.
+        1 coin.
+      caption: Amount 4 → 4 → 1 coin
       steps:
-      - t: Try largest coins for 6 with 1, 3, 4
+      - t: Amount 4
+        mark: false
+      - t: '4'
+        mark: false
+      - t: 1 coin
         mark: true
-      - t: Take 4 then two ones
-        mark: false
-      - t: Compare with two threes
-        mark: false
-  - t: Change
+  - t: Amount 5
     figure:
       kind: flow
-      alt: Progress through the example. Try largest coins for 6 with 1, 3, 4. Take 4 then two ones. Compare
-        with two threes
-      caption: Take 4 then two ones
+      alt: Make change using 1, 3 and 4. Compare largest-first against the fewest coins. Amount 5. 4 +
+        1. 2 coins.
+      caption: Amount 5 → 4 + 1 → 2 coins
       steps:
-      - t: Try largest coins for 6 with 1, 3, 4
+      - t: Amount 5
         mark: false
-      - t: Take 4 then two ones
+      - t: 4 + 1
+        mark: false
+      - t: 2 coins
         mark: true
-      - t: Compare with two threes
-        mark: false
-  - t: Result
+  - t: Amount 6
     figure:
       kind: flow
-      alt: Progress through the example. Try largest coins for 6 with 1, 3, 4. Take 4 then two ones. Compare
-        with two threes
-      caption: Compare with two threes
+      alt: Make change using 1, 3 and 4. Compare largest-first against the fewest coins. Amount 6. 4 +
+        1 + 1. 3 + 3 wins.
+      caption: Amount 6 → 4 + 1 + 1 → 3 + 3 wins
       steps:
-      - t: Try largest coins for 6 with 1, 3, 4
+      - t: Amount 6
         mark: false
-      - t: Take 4 then two ones
+      - t: 4 + 1 + 1
         mark: false
-      - t: Compare with two threes
+      - t: 3 + 3 wins
         mark: true
 - kind: plot
-  alt: Four meetings as bars on a time axis. The meetings 9 to 10, 10 to 11 and 11 to 13 are chosen. The meeting
-    from 9 to 12 overlaps with the first one and is dropped.
-  caption: Take the meeting that ends first, drop what overlaps, repeat. An early end leaves the most room
-    for the rest.
+  alt: Four meetings as bars on a time axis. The meetings 9 to 10, 10 to 11 and 11 to 13 are chosen. The
+    meeting from 9 to 12 overlaps with the first one and is dropped.
+  caption: Take the meeting that ends first, drop what overlaps, repeat. An early end leaves the most
+    room for the rest.
   x:
   - 8.6
   - 13.2
@@ -118,8 +118,8 @@ greedy-algorithms:
     - 1
 backtracking-search:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A partial route already breaks a hard
-    capacity limit and later stops only add cargo. Can finishing it repair the overload?
+  alt: Make a prediction before exploring the example. A partial route already breaks a hard capacity
+    limit and later stops only add cargo. Can finishing it repair the overload?
   caption: A partial route already breaks a hard capacity limit and later stops only add cargo. Can finishing
     it repair the overload?
   options:
@@ -130,55 +130,56 @@ backtracking-search:
     note: The load can only increase.
   then: Backtracking grows a partial solution, explores a choice and undoes it before trying a sibling.
 - kind: explore
-  alt: Trace the decisions in order. Reserve seat A for Jo. Discover Pat can only use A. Undo Jo’s booking
-    and try seat B
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Jo can take either seat. Pat needs A. Keep
+    track of which seats are free.
+  caption: Jo can take either seat. Pat needs A. Keep track of which seats are free.
+  control: Explore
   frames:
-  - t: Start
+  - t: Try Jo in A
     figure:
       kind: flow
-      alt: Progress through the example. Reserve seat A for Jo. Discover Pat can only use A. Undo Jo’s booking
-        and try seat B
-      caption: Reserve seat A for Jo
+      alt: Jo can take either seat. Pat needs A. Keep track of which seats are free. Try Jo in A. Only
+        B free. Pat blocked.
+      caption: Try Jo in A → Only B free → Pat blocked
       steps:
-      - t: Reserve seat A for Jo
+      - t: Try Jo in A
+        mark: false
+      - t: Only B free
+        mark: false
+      - t: Pat blocked
         mark: true
-      - t: Discover Pat can only use A
-        mark: false
-      - t: Undo Jo’s booking and try seat B
-        mark: false
-  - t: Change
+  - t: Undo
     figure:
       kind: flow
-      alt: Progress through the example. Reserve seat A for Jo. Discover Pat can only use A. Undo Jo’s booking
-        and try seat B
-      caption: Discover Pat can only use A
+      alt: Jo can take either seat. Pat needs A. Keep track of which seats are free. Undo. Free A. A and
+        B free.
+      caption: Undo → Free A → A and B free
       steps:
-      - t: Reserve seat A for Jo
+      - t: Undo
         mark: false
-      - t: Discover Pat can only use A
+      - t: Free A
+        mark: false
+      - t: A and B free
         mark: true
-      - t: Undo Jo’s booking and try seat B
-        mark: false
-  - t: Result
+  - t: Try Jo in B
     figure:
       kind: flow
-      alt: Progress through the example. Reserve seat A for Jo. Discover Pat can only use A. Undo Jo’s booking
-        and try seat B
-      caption: Undo Jo’s booking and try seat B
+      alt: Jo can take either seat. Pat needs A. Keep track of which seats are free. Try Jo in B. Only
+        A free. Seat Pat in A.
+      caption: Try Jo in B → Only A free → Seat Pat in A
       steps:
-      - t: Reserve seat A for Jo
+      - t: Try Jo in B
         mark: false
-      - t: Discover Pat can only use A
+      - t: Only A free
         mark: false
-      - t: Undo Jo’s booking and try seat B
+      - t: Seat Pat in A
         mark: true
 - kind: graph
   height: 100
   alt: A search tree that begins with 2. The rows 2 1 and 2 3 are forbidden and dropped. The row 2 4 goes
     on. There 2 4 3 is dropped, and 2 4 1 leads to the complete row 2 4 1 3.
-  caption: A forbidden start is dropped at once (dashed), with everything that could have grown below it.
+  caption: A forbidden start is dropped at once (dashed), with everything that could have grown below
+    it.
   nodes:
   - id: r
     x: 50
@@ -230,8 +231,8 @@ backtracking-search:
     b: f
 dsa-saved-results:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Different routes reach exactly the same
-    remaining problem. Can a deterministic answer be reused?
+  alt: Make a prediction before exploring the example. Different routes reach exactly the same remaining
+    problem. Can a deterministic answer be reused?
   caption: Different routes reach exactly the same remaining problem. Can a deterministic answer be reused?
   options:
   - t: Yes, with the same full state
@@ -241,54 +242,54 @@ dsa-saved-results:
     note: Identical inputs and rules yield the same result.
   then: Memoization stores a computed result under a key describing its inputs.
 - kind: explore
-  alt: Trace the decisions in order. Request cost for state 5. Compute and store 12. Return 12 on the next
-    request for 5
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A cache starts empty. Each missing state costs
+    ten steps to compute. Ignore lookup cost.
+  caption: A cache starts empty. Each missing state costs ten steps to compute. Ignore lookup cost.
+  control: Explore
   frames:
-  - t: Start
+  - t: Ask for 5
     figure:
       kind: flow
-      alt: Progress through the example. Request cost for state 5. Compute and store 12. Return 12 on the
-        next request for 5
-      caption: Request cost for state 5
+      alt: A cache starts empty. Each missing state costs ten steps to compute. Ignore lookup cost. Ask
+        for 5. Compute 5. 10 total.
+      caption: Ask for 5 → Compute 5 → 10 total
       steps:
-      - t: Request cost for state 5
+      - t: Ask for 5
+        mark: false
+      - t: Compute 5
+        mark: false
+      - t: 10 total
         mark: true
-      - t: Compute and store 12
-        mark: false
-      - t: Return 12 on the next request for 5
-        mark: false
-  - t: Change
+  - t: Ask for 5 again
     figure:
       kind: flow
-      alt: Progress through the example. Request cost for state 5. Compute and store 12. Return 12 on the
-        next request for 5
-      caption: Compute and store 12
+      alt: A cache starts empty. Each missing state costs ten steps to compute. Ignore lookup cost. Ask
+        for 5 again. Reuse 5. 10 total.
+      caption: Ask for 5 again → Reuse 5 → 10 total
       steps:
-      - t: Request cost for state 5
+      - t: Ask for 5 again
         mark: false
-      - t: Compute and store 12
+      - t: Reuse 5
+        mark: false
+      - t: 10 total
         mark: true
-      - t: Return 12 on the next request for 5
-        mark: false
-  - t: Result
+  - t: Ask for 6
     figure:
       kind: flow
-      alt: Progress through the example. Request cost for state 5. Compute and store 12. Return 12 on the
-        next request for 5
-      caption: Return 12 on the next request for 5
+      alt: A cache starts empty. Each missing state costs ten steps to compute. Ignore lookup cost. Ask
+        for 6. Compute 6. 20 total.
+      caption: Ask for 6 → Compute 6 → 20 total
       steps:
-      - t: Request cost for state 5
+      - t: Ask for 6
         mark: false
-      - t: Compute and store 12
+      - t: Compute 6
         mark: false
-      - t: Return 12 on the next request for 5
+      - t: 20 total
         mark: true
 dsa-state-choice:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Two drivers arrive at the same stop with
-    different fuel. Can their possible next stops differ?
+  alt: Make a prediction before exploring the example. Two drivers arrive at the same stop with different
+    fuel. Can their possible next stops differ?
   caption: Two drivers arrive at the same stop with different fuel. Can their possible next stops differ?
   options:
   - t: 'No'
@@ -298,56 +299,56 @@ dsa-state-choice:
     note: Only one might have enough fuel for the next road.
   then: A subproblem state must include everything that changes legal future choices or their value.
 - kind: explore
-  alt: Trace the decisions in order. Group trips by current stop. Compare two arrivals with different fuel.
-    Split the key into stop and fuel
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. At stop X the next leg needs three fuel units
+    and no refill exists. Compare arrivals.
+  caption: At stop X the next leg needs three fuel units and no refill exists. Compare arrivals.
+  control: Explore
   frames:
-  - t: Start
+  - t: Fuel 2
     figure:
       kind: flow
-      alt: Progress through the example. Group trips by current stop. Compare two arrivals with different
-        fuel. Split the key into stop and fuel
-      caption: Group trips by current stop
+      alt: At stop X the next leg needs three fuel units and no refill exists. Compare arrivals. Fuel
+        2. Short by 1. Blocked.
+      caption: Fuel 2 → Short by 1 → Blocked
       steps:
-      - t: Group trips by current stop
+      - t: Fuel 2
+        mark: false
+      - t: Short by 1
+        mark: false
+      - t: Blocked
         mark: true
-      - t: Compare two arrivals with different fuel
-        mark: false
-      - t: Split the key into stop and fuel
-        mark: false
-  - t: Change
+  - t: Fuel 3
     figure:
       kind: flow
-      alt: Progress through the example. Group trips by current stop. Compare two arrivals with different
-        fuel. Split the key into stop and fuel
-      caption: Compare two arrivals with different fuel
+      alt: At stop X the next leg needs three fuel units and no refill exists. Compare arrivals. Fuel
+        3. Exact fuel. 0 left.
+      caption: Fuel 3 → Exact fuel → 0 left
       steps:
-      - t: Group trips by current stop
+      - t: Fuel 3
         mark: false
-      - t: Compare two arrivals with different fuel
+      - t: Exact fuel
+        mark: false
+      - t: 0 left
         mark: true
-      - t: Split the key into stop and fuel
-        mark: false
-  - t: Result
+  - t: Fuel 5
     figure:
       kind: flow
-      alt: Progress through the example. Group trips by current stop. Compare two arrivals with different
-        fuel. Split the key into stop and fuel
-      caption: Split the key into stop and fuel
+      alt: At stop X the next leg needs three fuel units and no refill exists. Compare arrivals. Fuel
+        5. Enough fuel. 2 left.
+      caption: Fuel 5 → Enough fuel → 2 left
       steps:
-      - t: Group trips by current stop
+      - t: Fuel 5
         mark: false
-      - t: Compare two arrivals with different fuel
+      - t: Enough fuel
         mark: false
-      - t: Split the key into stop and fuel
+      - t: 2 left
         mark: true
 dynamic-programming:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A trip of n blocks ends with a move of
-    one or two blocks. Which smaller distances can precede the last move?
-  caption: A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede the
-    last move?
+  alt: Make a prediction before exploring the example. A trip of n blocks ends with a move of one or two
+    blocks. Which smaller distances can precede the last move?
+  caption: A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede
+    the last move?
   options:
   - t: n minus one and n minus two
     right: true
@@ -356,55 +357,55 @@ dynamic-programming:
     note: The final move partitions the routes into two disjoint groups.
   then: Bottom-up dynamic programming writes base answers first.
 - kind: explore
-  alt: Trace the decisions in order. Set ways for 0 and 1 to 1. Compute ways for 2 as 2. Compute ways for
-    3 as 3
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Climb one or two stairs at a time. Count ordered
+    paths, including one way to stay at zero.
+  caption: Climb one or two stairs at a time. Count ordered paths, including one way to stay at zero.
+  control: Explore
   frames:
-  - t: Start
+  - t: Stair 2
     figure:
       kind: flow
-      alt: Progress through the example. Set ways for 0 and 1 to 1. Compute ways for 2 as 2. Compute ways
-        for 3 as 3
-      caption: Set ways for 0 and 1 to 1
+      alt: Climb one or two stairs at a time. Count ordered paths, including one way to stay at zero.
+        Stair 2. 1 + 1. 2 ways.
+      caption: Stair 2 → 1 + 1 → 2 ways
       steps:
-      - t: Set ways for 0 and 1 to 1
+      - t: Stair 2
+        mark: false
+      - t: 1 + 1
+        mark: false
+      - t: 2 ways
         mark: true
-      - t: Compute ways for 2 as 2
-        mark: false
-      - t: Compute ways for 3 as 3
-        mark: false
-  - t: Change
+  - t: Stair 3
     figure:
       kind: flow
-      alt: Progress through the example. Set ways for 0 and 1 to 1. Compute ways for 2 as 2. Compute ways
-        for 3 as 3
-      caption: Compute ways for 2 as 2
+      alt: Climb one or two stairs at a time. Count ordered paths, including one way to stay at zero.
+        Stair 3. 2 + 1. 3 ways.
+      caption: Stair 3 → 2 + 1 → 3 ways
       steps:
-      - t: Set ways for 0 and 1 to 1
+      - t: Stair 3
         mark: false
-      - t: Compute ways for 2 as 2
+      - t: 2 + 1
+        mark: false
+      - t: 3 ways
         mark: true
-      - t: Compute ways for 3 as 3
-        mark: false
-  - t: Result
+  - t: Stair 4
     figure:
       kind: flow
-      alt: Progress through the example. Set ways for 0 and 1 to 1. Compute ways for 2 as 2. Compute ways
-        for 3 as 3
-      caption: Compute ways for 3 as 3
+      alt: Climb one or two stairs at a time. Count ordered paths, including one way to stay at zero.
+        Stair 4. 3 + 2. 5 ways.
+      caption: Stair 4 → 3 + 2 → 5 ways
       steps:
-      - t: Set ways for 0 and 1 to 1
+      - t: Stair 4
         mark: false
-      - t: Compute ways for 2 as 2
+      - t: 3 + 2
         mark: false
-      - t: Compute ways for 3 as 3
+      - t: 5 ways
         mark: true
 - kind: cells
-  alt: A row of stored answers for the coins 1, 3 and 4. The amounts 0 to 6 need 0, 1, 2, 1, 1, 2 and 2 coins.
-    The answer for 6 is one more than the stored answer for 3.
-  caption: For amount 6 nothing is solved again. Three stored answers are looked up, and the best one gets
-    one more coin.
+  alt: A row of stored answers for the coins 1, 3 and 4. The amounts 0 to 6 need 0, 1, 2, 1, 1, 2 and
+    2 coins. The answer for 6 is one more than the stored answer for 3.
+  caption: For amount 6 nothing is solved again. Three stored answers are looked up, and the best one
+    gets one more coin.
   rows:
   - label: Fewest coins with 1, 3 and 4
     cells:

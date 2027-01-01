@@ -12,22 +12,21 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Pick 5 from [8, 5, 3, 5].
   items:
   - Pick 5 from [8, 5, 3, 5]
   - Group [3], [5, 5] and [8]
   - Join the groups to get [3, 5, 5, 8]
-  reference_answer: Pick 5 from [8, 5, 3, 5] → Group [3], [5, 5] and [8] → Join the groups to get [3, 5, 5,
-    8]
+  reference_answer: Pick 5 from [8, 5, 3, 5] → Group [3], [5, 5] and [8] → Join the groups to get [3,
+    5, 5, 8]
   difficulty: 2
 - key: measure
   concept: dsa-pivot-partition
   kind: check
   dimension: application
   format: numeric
-  prompt: Pivot 4 splits [7, 4, 2, 4, 1, 9]. How many values still need recursive sorting across the two outer
-    groups?
+  prompt: Pivot 4 splits [7, 4, 2, 4, 1, 9]. How many values still need recursive sorting across the two
+    outer groups?
   answer: 4
   tolerance: 0
   reference_answer: Two below and two above remain.
@@ -36,7 +35,8 @@ exercises:
   concept: dsa-pivot-partition
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: On all-equal input the original problem could repeat unchanged.
   difficulty: 2
   format: fix
@@ -50,7 +50,8 @@ exercises:
   - Repartition the whole equal group even when all keys match
   replies:
   - piece: Repartition the whole equal group even when all keys match
-    note: On all-equal input the original problem could repeat unchanged.
+    note: On all-equal input the original problem could repeat unchanged. For [3, 3], sending both threes
+      back to the same call leaves the problem unchanged.
 - key: decision
   concept: dsa-pivot-partition
   kind: check
@@ -101,25 +102,22 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-pivot-partition
   kind: check
-  dimension: application
-  prompt: What must hold for every item to the right of the equal block?
-  reference_answer: Internal order is still unknown.
-  difficulty: 2
-  format: choice
-  options:
-  - text: It exceeds its neighbor
-    note: Internal order is still unknown.
-  - text: It exceeds the pivot
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-pivot-partition
+  prompt: Partition 7, 7, 9, 1, 7 around 7. How many entries can skip both recursive calls?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Set aside all three matches.
 - key: another-decision
   concept: dsa-pivot-partition
   kind: check
   dimension: application
-  prompt: Pivot 4 splits [7, 4, 2, 4, 1, 9]. How many values still need recursive sorting across the two outer
-    groups?
+  prompt: Pivot 4 splits [7, 4, 2, 4, 1, 9]. How many values still need recursive sorting across the two
+    outer groups?
   reference_answer: Two below and two above remain.
   difficulty: 2
   format: numeric
@@ -130,7 +128,8 @@ exercises:
   concept: dsa-pivot-partition
   kind: check
   dimension: application
-  prompt: Partition ratings 3, 5, 3, 8, 1, 3 around 3. How many elements in total remain in the outer groups?
+  prompt: Partition ratings 3, 5, 3, 8, 1, 3 around 3. How many elements in total remain in the outer
+    groups?
   reference_answer: One smaller and two larger ratings need further processing.
   difficulty: 3
   format: numeric
@@ -167,7 +166,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Partition ratings 3, 5, 3, 8, 1, 3 around 3. How many elements in total remain in the outer groups?
+  prompt: Partition ratings 3, 5, 3, 8, 1, 3 around 3. How many elements in total remain in the outer
+    groups?
   reference_answer: One smaller and two larger ratings need further processing.
   difficulty: 3
   format: numeric
@@ -197,8 +197,8 @@ exercises:
   - Pick 5 from [8, 5, 3, 5]
   - Group [3], [5, 5] and [8]
   - Join the groups to get [3, 5, 5, 8]
-  reference_answer: Pick 5 from [8, 5, 3, 5] → Group [3], [5, 5] and [8] → Join the groups to get [3, 5, 5,
-    8]
+  reference_answer: Pick 5 from [8, 5, 3, 5] → Group [3], [5, 5] and [8] → Join the groups to get [3,
+    5, 5, 8]
   difficulty: 2
   stage: apply
 ---
@@ -210,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-pivot-partition -->
 <!-- short -->
 
@@ -219,19 +222,12 @@ Use three groups for less than, equal to and greater than a chosen pivot. Sort t
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-pivot-partition -->
 <!-- short -->
-
-**A pivot separates low and high prices. Are the two sides necessarily sorted?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -242,10 +238,8 @@ Set equal values aside together. On all-equal input the original problem could r
 
 <!-- task: new-case -->
 
-### Take it with you
-Internal order is still unknown.
-
-**Check your result.** Scores [6, 1, 6, 3, 9] use pivot 6. At what zero-based index does the equal block start? 2. Two values are smaller.
+### Before you move on
+What should happen to a list made entirely of equal values?
 
 ## Quicksort: partition around a pivot {#read}
 <!-- locator: Full text -->
@@ -263,6 +257,17 @@ Use three groups for less than, equal to and greater than a chosen pivot. Sort t
 Set equal values aside together. On all-equal input the original problem could repeat unchanged.
 
 **What must hold for every item to the right of the equal block?** Internal order is still unknown.
+
+### Compare the outcomes
+Partition 3, 5, 3, 8 around different pivots. Only the outer groups need sorting.
+
+1. Pivot 3 → 2 equal → 2 outside
+2. Pivot 5 → 1 equal → 3 outside
+3. Pivot 8 → 1 equal → 3 outside
+
+**Watch for this mistake.** For [3, 3], sending both threes back to the same call leaves the problem unchanged.
+
+**Think back.** What should happen to a list made entirely of equal values?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

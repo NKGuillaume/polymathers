@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Read A.next as C.
   items:
   - Read A.next as C
   - Set B.next to that C
@@ -34,7 +33,8 @@ exercises:
   concept: linked-lists
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Otherwise B points to itself and C becomes unreachable from A.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Clear the old successor before reading its address
   replies:
   - piece: Clear the old successor before reading its address
-    note: Otherwise B points to itself and C becomes unreachable from A.
+    note: Otherwise B points to itself and C becomes unreachable from A. If you erase A’s only link first,
+      there is no address left to copy into B.
 - key: decision
   concept: linked-lists
   kind: check
@@ -67,8 +68,8 @@ exercises:
   concept: linked-lists
   kind: check
   dimension: application
-  prompt: Removing the second carriage from a chain of 50 by changing the first carriage’s next pointer takes
-    how many pointer writes?
+  prompt: Removing the second carriage from a chain of 50 by changing the first carriage’s next pointer
+    takes how many pointer writes?
   reference_answer: Point the first directly to the third.
   difficulty: 2
   format: numeric
@@ -100,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: linked-lists
   kind: check
-  dimension: application
-  prompt: What makes insertion after a node constant time?
-  reference_answer: An index still requires walking the links.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Knowing only its index
-    note: An index still requires walking the links.
-  - text: Already holding the node
-    correct: true
   case_of: repair
+  format: numeric
+  concept: linked-lists
+  prompt: Remove B from A to B to C. Ignoring cleanup, how many surviving nodes must change their next
+    link?
+  answer: 1
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Only A must point directly to C.
 - key: another-decision
   concept: linked-lists
   kind: check
@@ -128,8 +127,8 @@ exercises:
   concept: linked-lists
   kind: check
   dimension: application
-  prompt: A singly linked playlist reads A, B, C, D. With a pointer to B, how many existing next links must
-    change to bypass only C?
+  prompt: A singly linked playlist reads A, B, C, D. With a pointer to B, how many existing next links
+    must change to bypass only C?
   reference_answer: Redirect B to D and leave the remaining links alone.
   difficulty: 3
   format: numeric
@@ -166,8 +165,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A singly linked playlist reads A, B, C, D. With a pointer to B, how many existing next links must
-    change to bypass only C?
+  prompt: A singly linked playlist reads A, B, C, D. With a pointer to B, how many existing next links
+    must change to bypass only C?
   reference_answer: Redirect B to D and leave the remaining links alone.
   difficulty: 3
   format: numeric
@@ -209,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: linked-lists -->
 <!-- short -->
 
@@ -221,19 +223,12 @@ Keep a head pointer. To insert after a known node, give the new node the old suc
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: linked-lists -->
 <!-- short -->
-
-**A points to C. Before placing B between them, which link must survive?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -244,10 +239,8 @@ Save C before overwriting A.next. Otherwise B points to itself and C becomes unr
 
 <!-- task: new-case -->
 
-### Take it with you
-An index still requires walking the links.
-
-**Check your result.** Removing the second carriage from a chain of 50 by changing the first carriage’s next pointer takes how many pointer writes? 1. Point the first directly to the third.
+### Before you move on
+How would you remove B while keeping C reachable?
 
 ## Linked lists {#read}
 <!-- locator: Full text -->
@@ -265,6 +258,17 @@ Keep a head pointer. To insert after a known node, give the new node the old suc
 Save C before overwriting A.next. Otherwise B points to itself and C becomes unreachable from A.
 
 **What makes insertion after a node constant time?** An index still requires walking the links.
+
+### Compare the outcomes
+Splice B between A and C. Which reference still reaches the tail?
+
+1. Before → A points to C → B is loose
+2. Link B → B points to C → A still sees C
+3. Link A → A points to B → B reaches C
+
+**Watch for this mistake.** If you erase A’s only link first, there is no address left to copy into B.
+
+**Think back.** How would you remove B while keeping C reachable?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

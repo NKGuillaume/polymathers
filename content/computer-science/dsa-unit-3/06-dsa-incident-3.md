@@ -94,11 +94,11 @@ exercises:
 
 What smaller copy of this problem could you solve?
 
-Read the log, make a claim, identify evidence and test your fix.
+Which input changed while the sorting code stayed the same? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 An extreme pivot on either end can make the same long chain. Compare random pivots on identical input. If splits balance but work stays quadratic, inspect partition costs.
 
 ## Finish line slowdown {#read}

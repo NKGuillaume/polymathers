@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Compare 17 with root 20.
   items:
   - Compare 17 with root 20
   - Move left to 10
@@ -25,8 +24,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: Insert 8, 4, 6 and 5 into an empty ordinary search tree. How many comparisons find 5 including its
-    match?
+  prompt: Insert 8, 4, 6 and 5 into an empty ordinary search tree. How many comparisons find 5 including
+    its match?
   answer: 4
   tolerance: 0
   reference_answer: Visit 8, 4, 6 and 5.
@@ -35,7 +34,8 @@ exercises:
   concept: binary-search-trees
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: A local comparison misses the root bound.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Check only the parent when validating a descendant
   replies:
   - piece: Check only the parent when validating a descendant
-    note: A local comparison misses the root bound.
+    note: A local comparison misses the root bound. A search for 25 turns right at 20. It can never visit
+      a key hidden under 10.
 - key: decision
   concept: binary-search-trees
   kind: check
@@ -68,8 +69,8 @@ exercises:
   concept: binary-search-trees
   kind: check
   dimension: application
-  prompt: A catalog root is 40. Its left child is 18. What is the largest integer allowed as the right child
-    of 18?
+  prompt: A catalog root is 40. Its left child is 18. What is the largest integer allowed as the right
+    child of 18?
   reference_answer: It has to stay strictly below 40.
   difficulty: 2
   format: numeric
@@ -101,25 +102,22 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: binary-search-trees
   kind: check
-  dimension: application
-  prompt: What does an in-order walk produce here?
-  reference_answer: Left, node, right respects every subtree bound.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Insertion order in all cases
-    note: Left, node, right respects every subtree bound.
-  - text: Increasing keys
-    correct: true
   case_of: repair
+  format: numeric
+  concept: binary-search-trees
+  prompt: A key is left of 50 and right of 30 in a strict search tree. How many of 25, 31, 40 and 51 fit?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: 31 and 40 satisfy both bounds.
 - key: another-decision
   concept: binary-search-trees
   kind: check
   dimension: application
-  prompt: Insert 8, 4, 6 and 5 into an empty ordinary search tree. How many comparisons find 5 including its
-    match?
+  prompt: Insert 8, 4, 6 and 5 into an empty ordinary search tree. How many comparisons find 5 including
+    its match?
   reference_answer: Visit 8, 4, 6 and 5.
   difficulty: 2
   format: numeric
@@ -209,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: binary-search-trees -->
 <!-- short -->
 
@@ -221,19 +222,12 @@ For each node all left descendants must be smaller and all right descendants lar
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: binary-search-trees -->
 <!-- short -->
-
-**At key 20, where can key 13 still be in a search tree with distinct keys?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -244,10 +238,8 @@ Keep every key in that subtree below 20. A local comparison misses the root boun
 
 <!-- task: new-case -->
 
-### Take it with you
-Left, node, right respects every subtree bound.
-
-**Check your result.** A catalog root is 40. Its left child is 18. What is the largest integer allowed as the right child of 18? 39. It has to stay strictly below 40.
+### Before you move on
+Which bounds must you carry into the next subtree?
 
 ## Binary search trees {#read}
 <!-- locator: Full text -->
@@ -265,6 +257,17 @@ For each node all left descendants must be smaller and all right descendants lar
 Keep every key in that subtree below 20. A local comparison misses the root bound.
 
 **What does an in-order walk produce here?** Left, node, right respects every subtree bound.
+
+### Compare the outcomes
+Root 20 has left child 10. Which distinct keys fit immediately to the right of 10?
+
+1. Key 8 → Below 10 → Wrong side
+2. Key 15 → Between 10 and 20 → Fits
+3. Key 25 → Above 20 → Wrong subtree
+
+**Watch for this mistake.** A search for 25 turns right at 20. It can never visit a key hidden under 10.
+
+**Think back.** Which bounds must you carry into the next subtree?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
