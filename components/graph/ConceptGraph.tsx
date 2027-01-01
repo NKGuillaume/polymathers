@@ -104,7 +104,9 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
     stage.current = made;
     return () => made.destroy();
   }, []);
-  useEffect(() => stage.current?.show(scene), [scene]);
+  useEffect(() => {
+    stage.current?.show(scene);
+  }, [scene]);
   const node = selected ? nodes.get(selected)! : null;
   const at = node?.kind === "concept" ? node.slug : null;
   useEffect(() => {

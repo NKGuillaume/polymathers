@@ -3,7 +3,7 @@ import { CodeSchema } from "./ask";
 import { samePoint, snapTo } from "@/lib/plane";
 import { PlaneSchema, PointSchema } from "./plane";
 import { encodeKeys, encodePoint, NOTHING_WRONG, type PartData, type PartKey, type SteppedData } from "./step-parts";
-import { plainCode, shuffle, TYPED, type Token } from "./task";
+import { followsRules, mustFollow, plainCode, shuffle, TYPED, type Rule, type Token } from "./task";
 
 const words = z.string().regex(/\S/, "must not be blank");
 const noted = z.strictObject({ t: words, note: words });
@@ -30,9 +30,12 @@ const PartSchema = z.discriminatedUnion("kind", [
     .strictObject({ ...partBase, kind: z.literal("place"), right: PointSchema, start: PointSchema, t: words, slips: z.array(z.strictObject({ t: PointSchema, note: words })).default([]) })
     .refine(({ right, start, slips }) => ![start, ...slips.map((slip) => slip.t)].some((point) => samePoint(point, right)), "the tip starts on the answer, or a slip is the answer"),
   z
-    .strictObject({ ...partBase, kind: z.literal("order"), right: z.array(words).min(3).max(6), wrong: z.array(noted).max(2).default([]), slips: z.array(z.strictObject({ t: words, before: words, note: words })).default([]) })
+    .strictObject({ ...partBase, kind: z.literal("order"), right: z.array(words).min(3).max(6), wrong: z.array(noted).max(2).default([]), before: z.array(z.tuple([words, words])).min(1).optional(), slips: z.array(z.strictObject({ t: words, before: words, note: words })).default([]) })
     .refine(({ right, wrong }) => new Set([...right, ...wrong.map((one) => one.t)]).size === right.length + wrong.length, "the pieces must differ")
-    .refine(({ right, slips }) => slips.every((slip) => right.includes(slip.before) && right.indexOf(slip.t) > right.indexOf(slip.before)), "a slip names a piece placed before one that it must follow"),
+    .refine(({ right, slips }) => slips.every((slip) => right.includes(slip.before) && right.indexOf(slip.t) > right.indexOf(slip.before)), "a slip names a piece placed before one that it must follow")
+    .refine(({ right, before }) => !before || (before.flat().every((piece) => right.includes(piece)) && followsRules(right, before)), "before names two pieces, and the pieces as listed keep to it")
+    .refine(({ right, before }) => !before || right.some((piece, i) => i > 0 && !mustFollow(piece, right[i - 1], before)), "before leaves only one right order: take it out")
+    .refine(({ before, slips }) => !before || slips.every((slip) => mustFollow(slip.t, slip.before, before)), "a slip says that a piece must follow another, but before does not"),
 ]);
 type Part = z.infer<typeof PartSchema>;
 
@@ -91,13 +94,16 @@ function dealPart(part: Part, seed: string): { data: PartData; key: PartKey } {
   }
   if (part.kind === "number") return { data: { kind: "number", ask }, key: { right: String(part.right), reply, value: part.right, tolerance: part.tolerance, notes: Object.fromEntries(part.slips.map((slip) => [String(slip.t), slip.note])) } };
   if (part.kind === "place") return { data: { kind: "place", ask, start: part.start, t: part.t }, key: { right: encodePoint(part.right), reply, notes: Object.fromEntries(part.slips.map((slip) => [encodePoint(slip.t), slip.note])) } };
-  const { bank, key } = deal([...part.right, ...part.wrong.map((one) => one.t)]);
-  const isSolved = part.right.every((text, i) => bank[i].text === text);
+  const texts = [...part.right, ...part.wrong.map((one) => one.t)];
+  const shuffled = shuffle(texts, seed);
+  const { bank, key } = deal(texts, part.before && followsRules(shuffled, part.before) ? shuffled.toReversed() : shuffled);
+  const before = part.before?.map(([first, later]): Rule => [key(first), key(later)]);
+  const isSolved = !before && part.right.every((text, i) => bank[i].text === text);
   const dealt = isSolved ? bank.map((token, i) => ({ ...token, text: bank[(i + 1) % bank.length].text })) : bank;
   const keyOf = isSolved ? (text: string) => dealt.find((token) => token.text === text)!.key : key;
   return {
-    data: { kind: "order", ask, ...(part.wrong.length && { use: part.right.length }), bank: dealt },
-    key: { right: JSON.stringify(part.right.map(keyOf)), reply, replies: [...part.wrong.map((one) => ({ piece: keyOf(one.t), note: one.note })), ...part.slips.map((slip) => ({ piece: keyOf(slip.t), before: keyOf(slip.before), note: slip.note }))] },
+    data: { kind: "order", ask, ...(before && { isLoose: true }), ...(part.wrong.length && { use: part.right.length }), bank: dealt },
+    key: { right: JSON.stringify(part.right.map(keyOf)), reply, ...(before && { before }), replies: [...part.wrong.map((one) => ({ piece: keyOf(one.t), note: one.note })), ...part.slips.map((slip) => ({ piece: keyOf(slip.t), before: keyOf(slip.before), note: slip.note }))] },
   };
 }
 

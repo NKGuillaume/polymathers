@@ -1,0 +1,40 @@
+- slug: orthogonal-projection
+  name: Orthogonal projection
+  definition: The point of a line or plane that is closest to a given vector. What is left over stands at a right
+    angle.
+  prereqs:
+  - dot-product
+  - vector-span
+- slug: least-squares-fit
+  name: Least squares
+  definition: 'The best answer to a system without a solution: the one that makes the sum of the squared misses
+    smallest.'
+  prereqs:
+  - orthogonal-projection
+  - rank-and-null-space
+- slug: orthogonal-bases
+  name: Orthogonal bases
+  definition: Directions that all cross at right angles. On those, the projections of an arrow add up to the arrow
+    again. On slanted lines, something counts twice.
+  prereqs:
+  - orthogonal-projection
+  - basis-and-dimension
+- slug: residuals
+  name: Residuals
+  definition: What a fit leaves over for each example. Their typical size says how far to trust it, and their pattern
+    says where not to.
+  prereqs:
+  - least-squares-fit
+- slug: unstable-fits
+  name: Unstable fits
+  definition: When the examples are bunched together, or two columns say nearly the same, a tiny change in the data
+    swings the answer.
+  prereqs:
+  - least-squares-fit
+  - nearly-zero
+- slug: ridge-regression
+  name: Ridge regression
+  definition: 'A fit with a pull toward zero: add a fixed amount to the bottom of the fraction. With little data
+    the number shrinks a lot, with much data hardly at all.'
+  prereqs:
+  - unstable-fits

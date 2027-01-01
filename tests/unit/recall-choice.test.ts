@@ -19,7 +19,6 @@ const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "how-computing-systems-work": 3,
   "how-the-web-works": 4,
   "how-to-prove-it": 8,
-  "linear-algebra": 8,
   "motion-and-forces": 6,
   "philosophy-of-software-design": 6,
   "pragmatic-programmer": 6,

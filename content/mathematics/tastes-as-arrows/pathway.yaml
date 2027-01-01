@@ -1,8 +1,8 @@
 slug: tastes-as-arrows
-title: Vectors and Similarity
+title: Linear Algebra, Hands On
 objectives:
-- Read a list as an arrow, and add and stretch it place by place
-- Say what a few arrows can reach together, and which of them is a spare
-- Compare two lists by angle or by distance, and choose the one the job needs
+- Read a list as an arrow, and compare two lists by angle or by distance
+- Read a matrix as a machine that moves a picture, and tell when it can be undone
+- Work out by hand what vectors and matrices do, and check it in code
 - Find the line that broke a program, fix it, and say why
 source: polymathers-linear-algebra

@@ -29,11 +29,13 @@ A pathway that adapts an openly licensed work needs a line `ADAPTED <title> by <
 
 ## Tasks inside a lesson
 
-A block in the tasks draft starts with `c` (inside the lesson) or `e1` to `e5` (checkpoint, with its difficulty; `d` asks to tell ideas apart, `t` to use one somewhere new), then the format: `blanks`, `fix`, `order`, `sort`, `choice` or `number`. Add ` code` to the first four for code. Every idea still needs two tasks that are not `choice` or `number`.
+A block in the tasks draft starts with `c` (inside the lesson) or `e1` to `e5` (checkpoint, with its difficulty; `d` asks to tell ideas apart, `t` to use one somewhere new), then the format: `blanks`, `fix`, `order`, `sort`, `link`, `choice` or `number`. Add ` code` to the first four for code. Every idea still needs two tasks that are not `choice` or `number`.
 
 `choice` takes one `+ right answer` and lines `- wrong answer :: why it is wrong`. `number` takes `# answer | tolerance | unit` (the unit may be left out) and `% sum`, which must compute the answer.
 
-A line `~ piece :: note` is a reply that learners see when they put this piece in a wrong place. In `blanks`, `~ piece | 2 :: note` replies only in the second gap. In `order`, `- piece` adds a wrong piece, which must have a reply, and `~ piece | before | other piece :: note` replies when a piece stands before one that it must follow.
+A line `~ piece :: note` is a reply that learners see when they put this piece in a wrong place. In `blanks`, `~ piece | 2 :: note` replies only in the second gap. In `order`, `- piece` adds a wrong piece, which must have a reply, and `~ piece | before | other piece :: note` replies when a piece stands before one that it must follow. An `order` task accepts only the order as written. When others are right too, say what must come first with lines `^ first piece | later piece`: every order that keeps to them is right.
+
+`link` asks which things belong together. It takes 3 to 8 short items, one to a line `: item`, and every right line between two of them as `& item | other item`. The direction does not count. The prompt must say what a line means, and at least one pair must not belong. `~ item | to | other item :: note` replies when that line is missing or drawn by mistake, so write a note that is true both ways.
 
 ```
 c number
@@ -55,7 +57,7 @@ c order
 
 ## Questions in steps
 
-A question with `format: steps` is written straight into the lesson file. It has up to four `parts`, each a `choice`, `line`, `fix`, `number`, `place` or `order`, and may show a `plane` or `code` beside them. The fields are in `lib/content/stepped.ts`, and `tests/fixtures/content/math/working-arrows` has a small one. A `fix` also accepts a typed line: list other right ways to write it under `typed`, and likely wrong ones under `slips`. A line in neither list is not judged; the learner picks the piece instead, and the server logs the line so it can be added.
+A question with `format: steps` is written straight into the lesson file. It has up to four `parts`, each a `choice`, `line`, `fix`, `number`, `place` or `order`, and may show a `plane` or `code` beside them. The fields are in `lib/content/stepped.ts`, and `tests/fixtures/content/math/working-arrows` has a small one. An `order` part with more than one right order lists `before` pairs, first piece then later piece. A `fix` also accepts a typed line: list other right ways to write it under `typed`, and likely wrong ones under `slips`. A line in neither list is not judged; the learner picks the piece instead, and the server logs the line so it can be added.
 
 ## A second case
 
@@ -69,7 +71,7 @@ A long pathway can be written one unit at a time. Each unit after the first has 
 
 `content/figures/<pathway>.yaml` maps a concept slug to a figure, or to a list: two at most, or up to twelve when the lesson places each one itself. Figures are data: the kinds and their fields are in `lib/content/figure.ts`, and `components/lesson/Figure.tsx` draws them in both themes. Each is shown on its own screen after the text of the idea, and on the reading page.
 
-Five kinds ask the learner to act. A `board` is a grid whose arrow is dragged, or whose arrows are stretched by dials, with one to three goals. A `machine` is a grid that a matrix bends: the learner drags where [1, 0] and [0, 1] land, or presses moves and undo. A `motion` is a graph with one point for each second, dragged up and down, and a runner who moves the way the line goes; with `of: velocity` the line is the velocity and the runner moves by the area under it. A `sheet` is a table whose cells are tapped and which can be flipped. An `ask` is a question that is never graded: with `guess` it is asked before the idea, and a later one can reply to it with `after`.
+Eight kinds ask the learner to act. A `board` is a grid whose arrow is dragged, or whose arrows are stretched by dials, with one to three goals. A `machine` is a grid that a matrix bends: the learner drags where [1, 0] and [0, 1] land, or presses moves and undo. A `motion` is a graph with one point for each second, dragged up and down, and a runner who moves the way the line goes; with `of: velocity` the line is the velocity and the runner moves by the area under it. A `sheet` is a table whose cells are tapped and which can be flipped. A `clues` picture draws equations as lines: the learner drags a spot, turns a number with a dial or takes one row from another. A `shadow` drops an arrow, or several dots, onto a line: the learner drags the arrow, the line or the spot on it. A `fit` is a line through dots with a square on every miss: the learner moves its ends, or one dot while the best line follows. An `ask` is a question that is never graded: with `guess` it is asked before the idea, and a later one can reply to it with `after`.
 
 To decide the order of the screens, mark the section `<!-- short -->` and put `<!-- figure: 2 -->` (the second figure of the section's idea) and `<!-- task: key -->` where each one goes. Text before a figure stands beside it, and `### Title` gives a screen its own title. A `<!-- short -->` section is left out of the reading page, so write the full text in a section of its own.
 

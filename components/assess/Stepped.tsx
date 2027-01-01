@@ -16,7 +16,8 @@ import { TYPED } from "@/lib/content/task";
 import { HELP, HELP_SAYS, noteAnswer, useVisit } from "@/lib/help";
 import { saysCorners, saysMachine } from "@/lib/matrix";
 import type { Point } from "@/lib/plane";
-import { Mark, Order, TOKEN } from "./Task";
+import { Mark, TOKEN } from "./pieces";
+import { Order } from "./Task";
 import { useAnswerRecord } from "./useAnswerRecord";
 import { LESSON_CHANGED, NOT_SENT, Problem, REJECTED, Verdict } from "./Verdict";
 
@@ -239,13 +240,14 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
     const choice = now?.kind === "choice" && now.take === 1 && isAsking && now.bank.every((piece) => piece.text.length === 1 && plane!.arrows.some((arrow) => arrow.t === piece.text)) ? now : null;
     const arrows = plane!.arrows.map((arrow) => `${arrow.t ?? "An arrow"} ends ${arrow.at[0]} across, ${arrow.at[1]} up`);
     const stars = plane!.stars.map((star) => `${star.t ?? "A star"} is at ${star.at[0]} across, ${star.at[1]} up`);
+    const lines = (plane!.lines ?? []).map((line) => `${line.t ?? "A line"} holds every spot where ${line.x} × across + ${line.y} × up = ${line.is}`);
     const { machine } = plane!;
     const bent = !machine ? [] : machine.shape === "none" ? [saysMachine(machine)] : [saysCorners(machine.shape, { columns: machine.columns, shift: machine.shift ?? [0, 0] })];
     return (
       <Plane
         plane={{ ...plane!, arrows: [...plane!.arrows, ...moving] }}
         help={place ? Math.max(HELP.grid, helpHere) : helpHere}
-        alt={`A grid from the middle. ${[...arrows, ...stars, ...bent].join(". ")}.`}
+        alt={`A grid from the middle. ${[...arrows, ...stars, ...lines, ...bent].join(". ")}.`}
         tips={place && tip && !check && isAsking ? [{ at: tip, name: place.t, onMove: (to) => change(encodePoint(to)) }] : []}
         choose={choice ? { names: choice.bank.map((piece) => piece.text), chosen: choice.bank.find((piece) => piece.key === draft)?.text ?? "", onChoose: (name) => change(choice.bank.find((piece) => piece.text === name)!.key) } : undefined}
       />
@@ -257,7 +259,7 @@ export function Stepped({ question, view, intro, submit, onNext, nextLabel, onMo
     const answer = answerOf(i);
     if (part.kind === "choice") return <Choices part={part} answer={answer} checked={checked} onAnswer={change} />;
     if (part.kind === "fix") return <FixLine part={part} answer={answer} checked={checked} isTyped={isTyped} line={code?.[fixedLine - 1] ?? ""} onAnswer={change} />;
-    if (part.kind === "order") return <div inert={busy}><Order view={{ format: "order", code: false, use: part.use, bank: part.bank }} labelledBy={`${id}-ask-${i}`} solution={checked ? (JSON.parse(checked.right) as string[]) : null} skipped={checked?.answer === SKIP} onAnswer={change} /></div>;
+    if (part.kind === "order") return <div inert={busy}><Order view={{ format: "order", code: false, isLoose: part.isLoose, use: part.use, bank: part.bank }} labelledBy={`${id}-ask-${i}`} solution={checked ? (JSON.parse(checked.right) as string[]) : null} skipped={checked?.answer === SKIP} onAnswer={change} /></div>;
     if (part.kind === "number")
       return (
         <div className="mt-3 flex items-center gap-3">

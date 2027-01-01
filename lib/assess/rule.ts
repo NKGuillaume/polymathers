@@ -1,10 +1,10 @@
 import type { GradeView } from "@/lib/ai/provider";
 import { scoreParts, type PartKey } from "@/lib/content/step-parts";
-import { HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreTask, smallNumber, type Reply, type Solution, type Typed } from "@/lib/content/task";
+import { closestRightOrder, HINTED_SCORE, isTask, readAnswer, readTyped, repliesTo, scoreLinks, scoreTask, smallNumber, type Reply, type Rule, type Solution, type Typed } from "@/lib/content/task";
 
 export const SKIP = "I don't know yet";
 
-export type AnswerKey = { correct?: string; notes?: Record<string, string>; value?: number; tolerance?: number; solution?: Solution; replies?: Reply[]; typed?: Typed; parts?: PartKey[] };
+export type AnswerKey = { correct?: string; notes?: Record<string, string>; value?: number; tolerance?: number; solution?: Solution; replies?: Reply[]; typed?: Typed; parts?: PartKey[]; before?: Rule[] };
 
 const WITH_BANK = "Right, with the word bank. It will come back, so you can type it yourself.";
 
@@ -30,7 +30,7 @@ export function gradeByRule(format: string, answer: string, key: AnswerKey | nul
     const { solution, typed, replies = [] } = key;
     const read = typed && readTyped(answer, solution, typed);
     const given = typed ? (read?.answer ?? null) : readAnswer(answer, solution.length);
-    const score = given ? scoreTask(JSON.stringify(given), solution) : 0;
+    const score = !given ? 0 : format === "link" ? scoreLinks(given, solution) : scoreTask(JSON.stringify(given), closestRightOrder(given, solution, key.before));
     if (score === 1) return read?.hinted ? result(false, WITH_BANK, HINTED_SCORE) : result(true);
     const slots = solution.map((_, i) => ({ key: `t${i}` }));
     return result(false, given ? repliesTo(format, given, solution, replies, slots).join("\n\n") : "", score);
@@ -44,6 +44,12 @@ export function gradeByRule(format: string, answer: string, key: AnswerKey | nul
     return result(n !== null && Math.abs(n - key.value) <= (key.tolerance ?? 0) + 1e-9);
   }
   return null;
+}
+
+export function rightAnswerTo(answer: string, { solution, before }: AnswerKey): string | null {
+  if (!solution) return null;
+  const given = before && readAnswer(answer, solution.length);
+  return JSON.stringify(given ? closestRightOrder(given, solution, before) : solution);
 }
 
 export const FREE_TRIES = 2;

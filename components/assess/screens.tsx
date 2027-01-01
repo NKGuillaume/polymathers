@@ -41,6 +41,7 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
         format: q.format,
         code: d.code,
         typed: d.typed,
+        isLoose: d.isLoose,
         digits: d.digits,
         use: d.use,
         parts: d.text?.split("{{}}").map((text, i) => {

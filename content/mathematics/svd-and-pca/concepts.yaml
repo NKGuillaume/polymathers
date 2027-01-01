@@ -1,0 +1,28 @@
+- slug: symmetric-matrices
+  name: Symmetric matrices
+  definition: A matrix that stays the same when rows and columns trade places. It only stretches, along eigenvectors
+    that cross at right angles.
+  prereqs:
+  - transpose
+  - eigenvectors-and-eigenvalues
+  - orthogonal-bases
+- slug: singular-value-decomposition
+  name: Singular value decomposition
+  definition: 'Any table is a sum of simple pieces: a size, one number for each row, and one number for each column.
+    The largest pieces make the best short copy.'
+  prereqs:
+  - symmetric-matrices
+  - rank-and-null-space
+- slug: principal-components
+  name: Principal components
+  definition: Take the average away from every column. Then the principal components are the crossed directions
+    along which the data spreads the most.
+  prereqs:
+  - singular-value-decomposition
+- slug: low-rank-prediction
+  name: Low-rank prediction
+  definition: If a few hidden numbers explain a table, fit them to the entries you know and use them to work out
+    the ones you don’t. A gap is unknown, not 0.
+  prereqs:
+  - singular-value-decomposition
+  - least-squares-fit

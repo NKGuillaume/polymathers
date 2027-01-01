@@ -63,6 +63,7 @@ async function readUse(learn: Learn, lessonIds: string[]) {
 
 export async function plan(tree: ContentTree, db: SupabaseClient): Promise<PublishPlan> {
   if (tree.lessons.some((l) => l.exercises.some((e) => e.format === "steps"))) ok(await db.schema("learn").from("attempts").select("confidence").limit(1), "steps questions need the newest migration on this database first");
+  if (tree.lessons.some((l) => l.exercises.some((e) => e.format === "link"))) ok(await db.schema("learn").rpc("exercise_formats", {}, { get: true }), "link questions need the newest migration on this database first");
   if (tree.lessons.length === 0) throw new Error("empty_content: the content tree has no lessons (wrong content root?)");
   const learn = db.schema("learn");
   const docOf = new Map(tree.lessons.map((l) => [l.slug, l]));

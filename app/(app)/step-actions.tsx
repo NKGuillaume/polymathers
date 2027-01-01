@@ -4,7 +4,7 @@ import { Inline } from "@/components/lesson/Prose";
 import { UUID } from "@/lib/assess/answer-record";
 import { parseNumber, SKIP, type AnswerKey } from "@/lib/assess/rule";
 import { currentUser } from "@/lib/auth/current-user";
-import { checkPart } from "@/lib/content/step-parts";
+import { checkPart, rightPartFor } from "@/lib/content/step-parts";
 import { TYPED } from "@/lib/content/task";
 import { visibleLesson } from "@/lib/lesson";
 import { adminClient } from "@/lib/supabase/admin";
@@ -35,7 +35,7 @@ export async function checkStep(exerciseSlug: string, part: number, answer: stri
     console.info(`typed fix to look at, ${exerciseSlug}, step ${part + 1}: ${answer.slice(TYPED.length, TYPED.length + LOGGED_MAX_LENGTH).replace(CONTROL_CHARACTERS, " ")}`);
     return { status: "unknown" };
   }
-  return { status: "ok", isRight: check.isRight, right: key.right, note: check.note ? <Inline markdown={check.note} /> : null, reply: <Inline markdown={key.reply} /> };
+  return { status: "ok", isRight: check.isRight, right: rightPartFor(key, answer), note: check.note ? <Inline markdown={check.note} /> : null, reply: <Inline markdown={key.reply} /> };
 }
 
 const CONFIDENCE = ["low", "medium", "high"] as const;

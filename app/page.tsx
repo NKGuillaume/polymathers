@@ -14,25 +14,28 @@ import { toTask } from "@/lib/content/task";
 import { serverClient } from "@/lib/supabase/server";
 import { Try } from "./try";
 
-export const metadata: Metadata = { description: "Short, hands-on lessons in computer science, maths, philosophy and more." };
+export const metadata: Metadata = {
+  title: "Polymathers | Become a polymath",
+  description: "Explore maths, physics, philosophy, computer science, software engineering and AI. Connect ideas across fields and solve problems in short, interactive lessons.",
+};
 
 const TASK = {
   key: "front-page",
-  prompt: "Fill the gaps so that `score` ends up as 15.",
+  prompt: "A movie app says Leo is Maya’s best match. Does he share her taste or just her film count?",
   format: "blanks" as const,
-  code: true,
-  text: "score = 10\nscore = {{score}} + {{5}}",
-  decoys: ["10", "15"],
+  code: false,
+  text: "Maya watched 2 comedies and 1 thriller.\nLeo watched 1 comedy and 2 thrillers.\nPriya watched 4 comedies and 2 thrillers.\n{{Priya}} matches Maya’s mix. {{Leo}} matches her total.",
+  decoys: [],
   replies: [],
   typed: false,
   accept: [],
 };
-const WHY = "The right side is worked out first. It uses the old value, 10, and adds 5. Then the name `score` moves to 15.";
+const WHY = "Maya and Priya both watched **two comedies for every thriller**. Leo watched the reverse. A ratio from maths helps the app match people by what they watch. To find out which films they actually enjoyed, what else could you ask them?";
 
 const STEPS = [
-  ["Start with something you know", "Every idea opens with an everyday comparison. Then you see how the real thing works, with a picture."],
-  ["Try it yourself", "Fill a gap, put steps in order or repair a line. A missed task comes back before the lesson ends."],
-  ["Answer from memory", "Each lesson ends with a few questions. The ideas come back later, just before you would forget them."],
+  ["Make a prediction", "Start with a question. If a list gets eight times longer, will it take eight times as many guesses to find a number?"],
+  ["Test your idea", "Change the list size from 8 to 64. Compare checking one number at a time with ruling out half the list at each step."],
+  ["Try a new problem", "If you miss a question, you get another chance with a different example. Later reviews bring the idea back so you can practise using it again."],
 ];
 
 const search = (t: string, one: number, half: number, caption: string) => ({
@@ -61,12 +64,12 @@ const HALVES: Fig = {
 };
 
 const SUBJECTS = [
-  ["computer-science", "Computer science", "data-structures-and-algorithms", "How Programs Work, How the Web Works, Data Structures and Algorithms"],
-  ["software-engineering", "Software engineering", "system-design", "System Design, The Pragmatic Programmer, A Philosophy of Software Design"],
-  ["mathematics", "Mathematics", "understanding-the-derivative", "Mathematics Foundations, Probability and Statistics, Understanding the Derivative"],
-  ["artificial-intelligence", "Artificial intelligence", "how-ai-works", "How AI Works, AI Engineering"],
-  ["physics", "Physics", "motion-and-forces", "Motion, Forces and Energy"],
-  ["philosophy", "Philosophy", "thinking-clearly", "Thinking Clearly About Big Questions"],
+  ["mathematics", "Mathematics", "understanding-the-derivative", "How can an arrow represent someone’s taste in films?"],
+  ["physics", "Physics", "motion-and-forces", "How can you use arrows for speed and direction to predict where a ball will land?"],
+  ["computer-science", "Computer science", "data-structures-and-algorithms", "How can you find a number in a thousand sorted entries in just ten guesses?"],
+  ["software-engineering", "Software engineering", "system-design", "What happens when a million people search at once?"],
+  ["artificial-intelligence", "Artificial intelligence", "how-ai-works", "How would you test whether an AI gives reliable answers?"],
+  ["philosophy", "Philosophy", "thinking-clearly", "When does a good reason to believe something count as knowledge?"],
 ];
 
 export default async function Home() {
@@ -92,18 +95,19 @@ export default async function Home() {
           <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 px-4 pt-6 pb-10 md:px-8 md:pt-10 lg:grid-cols-[7fr_6fr]">
             <div className="shell">
               <h1 className="text-poster">
-                Learn it
+                Become a
                 <br />
-                by doing it
+                polymath.
               </h1>
               <p className="mt-6 max-w-[30rem] text-read text-text-2 md:text-card">
-                Short lessons that explain one idea at a time and let you try it at once. Computer science, maths, physics, philosophy, AI and software engineering.
+                Explore maths, physics, philosophy, computing and AI in short, interactive lessons. Learn an idea in one field and use it to solve a problem in another.
               </p>
-              <Link href="/sign-up" className={`${BUTTON} ${PRIMARY} mt-8 min-h-13 px-7 text-ui`}>
-                Create an account
-              </Link>
+              <a href="#try" className={`${BUTTON} ${PRIMARY} mt-8 min-h-13 px-7 text-ui`}>
+                Try the movie puzzle
+              </a>
+              <p className="mt-3 text-small text-text-2">No account needed to try it.</p>
             </div>
-            <section aria-label="Try a task" className="flex min-h-[420px] flex-col rounded-[20px] bg-ground px-4 md:px-6 [&_[data-bar]]:static [&_[data-bar]]:flex-wrap [&_[data-bar]]:bg-transparent">
+            <section id="try" tabIndex={-1} aria-label="Try the movie puzzle" className="flex min-h-[420px] scroll-mt-4 flex-col rounded-[20px] bg-ground px-4 md:px-6 [&_[data-bar]]:static [&_[data-bar]]:flex-wrap [&_[data-bar]]:bg-transparent">
               <Try question={questionView({ slug: TASK.key, format: "blanks", prompt: TASK.prompt, options: data, unit: null } as Parameters<typeof questionView>[0], "")} solution={solution} explanation={<Prose markdown={WHY} />} />
             </section>
           </div>
@@ -113,7 +117,7 @@ export default async function Home() {
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
           <div className="mt-16 grid gap-x-16 gap-y-10 md:mt-24 lg:grid-cols-2">
             <div>
-              <h2 className="text-display-sm text-balance md:text-display">How a lesson goes</h2>
+              <h2 className="text-display-sm text-balance md:text-display">How a lesson works</h2>
               <ol className="mt-8 grid gap-8">
                 {STEPS.map(([title, text], i) => (
                   <li key={title} className="grid grid-cols-[44px_1fr] gap-4">
@@ -133,7 +137,7 @@ export default async function Home() {
             </section>
           </div>
 
-          <h2 className="mt-20 text-display-sm md:mt-28 md:text-display">What you can learn</h2>
+          <h2 className="mt-20 text-display-sm md:mt-28 md:text-display">See how the subjects connect</h2>
           <ul className="mt-6 border-t border-line">
             {SUBJECTS.map(([slug, name, pathway, titles]) => (
               <li key={slug} className="grid grid-cols-[72px_1fr] items-center gap-x-4 border-b border-line py-4 md:grid-cols-[112px_5fr_6fr] md:gap-x-8">
@@ -145,7 +149,7 @@ export default async function Home() {
           </ul>
 
           <div className="shell mt-20 flex flex-col items-start gap-6 rounded-[20px] p-6 md:mt-28 md:flex-row md:items-center md:justify-between md:p-12">
-            <h2 className="text-display-sm text-balance md:text-display">Start with one small task</h2>
+            <h2 className="text-display-sm text-balance md:text-display">Which subject will you explore first?</h2>
             <Link href="/sign-up" className={`${BUTTON} ${PRIMARY} min-h-13 shrink-0 px-7 text-ui`}>
               Create an account
             </Link>

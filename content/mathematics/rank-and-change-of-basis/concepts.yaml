@@ -1,0 +1,52 @@
+- slug: solution-sets
+  name: Solution sets
+  definition: A linear system has no solution, exactly one, or infinitely many. With two
+    unknowns, the lines cross, run side by side, or are the same line.
+  prereqs:
+  - simultaneous-equations
+  - vector-span
+- slug: row-reduction
+  name: Row reduction
+  definition: Solving a system by safe steps on the rows of its table of numbers, until the answer can be read off.
+  prereqs:
+  - simultaneous-equations
+- slug: rank-and-null-space
+  name: Column space, rank and null space
+  definition: The column space holds all outputs of a matrix, and the null space all inputs that it sends to zero.
+    The rank is the dimension of the column space.
+  prereqs:
+  - matrix-rank
+  - basis-and-dimension
+  - matrix-transformations
+- slug: matrix-rank
+  name: Rank
+  definition: The number of rows that bring something new, so that aren’t a mix of the others. Counting columns
+    gives the same number.
+  prereqs:
+  - solution-sets
+  - linear-independence
+- slug: last-row-says
+  name: What the last row says
+  definition: After the safe steps, a row of zeros decides. 0 = 0 repeats what you knew, and 0 = 5 can never be
+    true.
+  prereqs:
+  - row-reduction
+  - matrix-rank
+- slug: unseen-change
+  name: The change nobody sees
+  definition: Add an arrow that a matrix sends to zero, and the output stays the same. All inputs with one output
+    differ by such arrows.
+  prereqs:
+  - rank-and-null-space
+- slug: change-of-basis
+  name: Change of basis
+  definition: The same arrow has other numbers on other axes. With the new axes as the columns of P, P turns new
+    numbers into old ones, and its inverse turns old into new.
+  prereqs:
+  - basis-and-dimension
+  - inverse-matrices
+- slug: axes-for-the-job
+  name: Axes for the job
+  definition: Good axes put the thing you want to change, or compare, into one number of its own.
+  prereqs:
+  - change-of-basis

@@ -1,0 +1,132 @@
+first-wrong-step:
+- kind: ask
+  alt: 'Four lines that name the steps of a recommender: take the averages away, find the strongest direction, find
+    each person’s number, predict stars.'
+  caption: Take a guess. The stars at the end are wrong. Where’s the mistake, most of the time?
+  guess: where-to-look
+  views:
+  - t: The recommender
+    code:
+    - 1  take each film’s average away
+    - 2  find the strongest direction
+    - 3  find each person’s number
+    - 4  predict stars
+  options:
+  - t: In the last line
+  - t: Somewhere before the end
+  - t: In the longest line
+- kind: ask
+  alt: Two short programs. The right one goes from 3 to 5 to 50 to 49. The wrong one multiplies in the second step
+    and goes from 3 to 6 to 60 to 59.
+  caption: Step 2 made the mistake. What do the steps after it do?
+  after:
+    guess: where-to-look
+    says:
+      Somewhere before the end: You guessed somewhere before the end, and that’s right.
+      In the last line: You guessed the last line. It shows the trouble, and seldom causes it.
+      In the longest line: 'You guessed the longest line. Long isn’t wrong: compare numbers and you’ll see.'
+  views:
+  - t: By hand
+    code:
+    - 'x = 3          # 3'
+    - 'x = x + 2      # 5'
+    - 'x = x * 10     # 50'
+    - 'x = x - 1      # 49'
+  - t: The program
+    code:
+    - 'x = 3          # 3'
+    - 'x = x * 2      # 6'
+    - 'x = x * 10     # 60'
+    - 'x = x - 1      # 59'
+    lit: [1]
+  options:
+  - t: They notice it and stop
+    note: Some do, if a number doesn’t fit at all. Most of the time nothing notices.
+  - t: They make up for it
+    note: Nothing in them knows what the number should be.
+  - t: They pass it on
+    right: true
+    note: Yes. They work perfectly, on a wrong number.
+  then: Work a tiny example out by hand, and compare step by step. The first step that disagrees is the one to fix.
+    The later ones only have to run again.
+predict-and-prove:
+- kind: fit
+  alt: A grid with three dots on a slanted line through [0, 0], and a line with two ends that can be dragged up
+    and down. A ring shows what the line says for a film with the number 2.
+  caption: Drag the ends of the line up or down.
+  x: [-3, 3]
+  y: [-3, 3]
+  names:
+  - film’s number
+  - from average
+  dots:
+  - at: [-2, -2]
+  - at: [-1, -1]
+  - at: [1, 1]
+  line:
+    from: [-2, 0]
+    to: [2, 0]
+  drag:
+  - from
+  - to
+  readAt: 2
+  shows:
+  - line
+  - misses
+  - total
+  - reads
+  tasks:
+  - t: Put the line through all three dots.
+    goal:
+      totalAtMost: 0
+    done: 1 up for each step across, so Ida’s number is 1. For a film with the number 2, the line says 2 above its
+      average.
+  - t: 'Now draw somebody with the opposite taste: the number −1.'
+    goal:
+      from: 2
+      to: -2
+    done: 1 down for each step across. The same film now lands 2 below its average.
+  hints:
+  - Left end on −2, right end on 2.
+  - Left end on 2, right end on −2.
+- kind: ask
+  alt: 'Noa’s row in the table: 4, 1 and 3 stars, and the app says 3 for Drones.'
+  caption: Take a guess. Noa hasn’t seen Drones, so nobody knows the right answer. Can you still catch a wrong one?
+  guess: can-you-catch-it
+  views:
+  - t: Noa’s row
+    code:
+    - Heist   4
+    - Robots  1
+    - Chase   3
+    - Drones  the app says 3
+  options:
+  - t: Not until Noa has seen it
+  - t: Only if it’s above 5 stars
+  - t: Yes, right now
+- kind: ask
+  alt: 'Noa’s row in the table: 4, 1 and 3 stars, and the app says 3 for Drones.'
+  caption: How can you catch a wrong prediction without knowing the right one?
+  after:
+    guess: can-you-catch-it
+    says:
+      Yes, right now: You guessed that you can, right now. That’s true.
+      Not until Noa has seen it: You guessed that you have to wait for Noa. You don’t.
+      Only if it’s above 5 stars: You guessed only above 5 stars. You can catch far more than that.
+  views:
+  - t: Noa’s row
+    code:
+    - Heist   4
+    - Robots  1
+    - Chase   3
+    - Drones  the app says 3
+  options:
+  - t: Check that it’s between 1 and 5
+    note: Most wrong predictions lie there too.
+  - t: Change something, and say first what should happen
+    right: true
+    note: Yes. You know how the prediction has to move, even if you don’t know where it should be.
+  - t: Run it a second time
+    note: The same fault gives the same number again.
+  then: Give every rating in the table one star more. Noa’s 4, 1, 3 become 5, 2, 4, and the 3 for Drones has to
+    become 4. If it doesn’t, something is wrong.

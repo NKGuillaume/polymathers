@@ -36,6 +36,15 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["your-project-in-one-minute", "Technical stories"],
     ["the-second-question", "In the room, and practice"],
   ],
+  "tastes-as-arrows": [
+    ["which-way-is-three-one", "Vectors and similarity"],
+    ["where-does-everything-land", "Matrices as transformations"],
+    ["how-many-answers", "Rank and change of basis"],
+    ["arrows-that-dont-turn", "Eigenvectors"],
+    ["projection", "Least squares"],
+    ["symmetric-matrices", "SVD and PCA"],
+    ["four-complaints", "Capstone: Fix the Recommender"],
+  ],
   algebra: [
     ["the-right-kind-of-number", "Numbers"],
     ["letters-for-numbers", "Expressions and roots"],

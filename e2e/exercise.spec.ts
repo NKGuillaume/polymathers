@@ -33,6 +33,7 @@ async function toTask(page: Page) {
     await go.click();
   }
 }
+const SLIP_PX = 9;
 async function drag(page: Page, from: Locator, to: Locator) {
   const a = (await from.boundingBox())!;
   const b = (await to.boundingBox())!;
@@ -131,6 +132,41 @@ const miss = async (page: Page) => {
   await page.getByRole("button", { name: "I don't know yet" }).click();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
 };
+
+test("a loose order says so, shows a wrong answer one right order close to it", async ({ page }) => {
+  const cyd = await userId("cyd");
+  await cleanupLearner(cyd);
+  await enrol(cyd);
+  try {
+    await signIn(page, "cyd");
+    await page.goto("/lesson/sums");
+    for (let done = 0; done < 2; done++) {
+      await toTask(page);
+      await answerRight(page);
+    }
+    await toTask(page);
+    await expect(page.getByText("More than one order can be right.")).toBeVisible();
+    const rows = page.getByRole("list", { name: "Your order" }).getByRole("listitem");
+    const dealt = await rows.allInnerTexts();
+    const top = (await rows.first().boundingBox())!;
+    for (const slip of [SLIP_PX, top.height / 2 + 2]) {
+      await page.mouse.move(top.x + top.width / 2, top.y + top.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(top.x + top.width / 2, top.y + top.height / 2 + slip, { steps: 3 });
+      await page.mouse.up();
+      expect(await rows.allInnerTexts()).toEqual(dealt);
+    }
+    await solve(page);
+    await page.getByRole("button", { name: "Move up: Add both to get 10", exact: true }).click();
+    await page.getByRole("button", { name: "Check", exact: true }).click();
+    const order = page.getByRole("list", { name: "One right order" });
+    await expect(order.getByRole("listitem")).toContainText(["Add 3 and 4 to get 7", "Add 1 and 2 to get 3", "Add both to get 10"]);
+    await expect(order.getByLabel("Right", { exact: true })).toHaveCount(1);
+    expect((await saved(cyd, "attempts")).at(-1)).toMatch(/^sums--c3=0/);
+  } finally {
+    await cleanupLearner(cyd);
+  }
+});
 
 test("a missed task brings a different question on the idea before the lesson ends, and goes on until it is right", async ({ page }) => {
   const cyd = await userId("cyd");

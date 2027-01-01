@@ -550,4 +550,4 @@ And sometimes no tool of this pathway fits. For $2^t = t + 6$ there is no rule t
 <!-- locator: Sources -->
 
 - [ORCCA](https://spot.pcc.edu/math/orcca/ed2/html/orcca.html), open resources for algebra from Portland Community College: each chapter ends with a review and many exercises.
-- Next pathways that use these tools: [Linear Algebra](/pathways/linear-algebra), [Discrete Mathematics](/pathways/discrete-mathematics) and [Understanding the Derivative](/pathways/understanding-the-derivative).
+- Next pathways that use these tools: [Linear Algebra, Hands On](/pathways/tastes-as-arrows), [Discrete Mathematics](/pathways/discrete-mathematics) and [Understanding the Derivative](/pathways/understanding-the-derivative).

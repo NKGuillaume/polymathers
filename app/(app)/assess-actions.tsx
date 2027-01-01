@@ -9,12 +9,13 @@ import { questionView, runnerQuestion } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { aiProvider, type GradeView } from "@/lib/ai/provider";
 import { checkedRecord, UUID, type AnswerRecord } from "@/lib/assess/answer-record";
+import { PASS } from "@/lib/assess/engine";
 import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Question } from "@/lib/assess/session";
 import { currentUser } from "@/lib/auth/current-user";
 import { readParts, type SteppedData } from "@/lib/content/step-parts";
 import { taskOfCase } from "@/lib/content/schema";
-import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
-import { gradeByRule, parseNumber, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
+import { isTask, pairsOf, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
+import { gradeByRule, parseNumber, rightAnswerTo, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { isLendable, type Lendable } from "@/lib/assess/spares";
 import { canTestOut } from "@/lib/assess/test-out";
 import { cleanAnswer, gradeAttempt, type SubmitResult } from "@/lib/grading/submit";
@@ -236,7 +237,8 @@ export async function answerPractice(exerciseSlug: string, raw: string, tries = 
     const helped = tries > 0 || opened;
     const record = checkedRecord(sent);
     await savePractice(user.id, q.id, graded.score, helped, record);
-    if (q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped, record);
+    const isFirstTry = tries === 0 || graded.score < PASS;
+    if (isFirstTry && q.kind === "end_check" && q.concept_id && late.has(q.concept_id)) await countAsReview(user.id, q, answer, helped, record);
   } catch (e) {
     console.error("answerPractice: answer not saved:", e);
   }
@@ -298,7 +300,7 @@ function unusable(q: Asked, answer: string): "not_a_number" | "empty" | null {
   if (q.format === "steps") return readParts(answer, (q.options as unknown as SteppedData).parts.length) ? null : "empty";
   if (!isTask(q.format)) return null;
   const d = q.options as TaskData;
-  const length = q.format === "blanks" ? d.text!.split("{{}}").length - 1 : q.format === "fix" ? 2 : (d.use ?? d.bank.length);
+  const length = q.format === "blanks" ? d.text!.split("{{}}").length - 1 : q.format === "fix" ? 2 : q.format === "link" ? pairsOf(d.bank.map((token) => token.key)).length : (d.use ?? d.bank.length);
   return readAnswer(answer, length) ? null : "empty";
 }
 
@@ -314,7 +316,7 @@ async function feedbackFor(q: Asked, answer: string, graded: SubmitResult | null
   return {
     score: done?.score ?? null,
     skipped,
-    correct: isTask(q.format) ? (k?.solution ? JSON.stringify(k.solution) : null) : q.format === "choice" ? (k?.correct ?? null) : q.format === "numeric" ? String(k?.value ?? "") : null,
+    correct: isTask(q.format) ? k && rightAnswerTo(answer, k) : q.format === "choice" ? (k?.correct ?? null) : q.format === "numeric" ? String(k?.value ?? "") : null,
     note: note || comment ? <Prose markdown={[comment, note].filter(Boolean).join("\n\n")} images={false} /> : null,
     ...(typed && { wrong: typed.answer.flatMap((x, i) => (x === k!.solution![i] ? [] : [i])) }),
     explanation: <Prose markdown={key.reference_answer} />,
