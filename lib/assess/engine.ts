@@ -26,6 +26,7 @@ export const PASS = 0.7;
 const WEAK = 0.5;
 const MAX = 8;
 const PER_CONCEPT = 4;
+export const asksOncePerIdea = (ideas: number) => ideas >= MAX;
 export const TEST_OUT_STAGES: Stage[] = ["distinguish", "transfer"];
 export const TEST_OUT_IDEAS = MAX / TEST_OUT_STAGES.length;
 
@@ -73,7 +74,7 @@ export function nextItem(i: EngineInput): Next | null {
     }
   }
   const seen = history(i);
-  if (seen.length >= Math.max(MAX, i.mode === "review" ? i.targets.length * 2 : 0)) return null;
+  if (seen.length >= Math.max(MAX, i.targets.length * (i.mode === "review" ? 2 : 1))) return null;
   const used = new Set(seen.map((s) => s.item.id));
   const aiDown = seen.some((s) => s.score === null);
 
