@@ -169,12 +169,15 @@
 
 @layer components {
   .plate {
-    background: color-mix(in oklab, var(--subject) 15%, var(--surface));
-    color: var(--subject);
+    background: color-mix(in oklab, var(--good) 15%, var(--surface));
+    color: var(--good);
+  }
+  .subject-tile {
+    background-image: linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg, #fff1 1px, transparent 1px);
+    background-size: clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px);
+    background-position: center;
   }
   .plate-ink {
-    background: var(--subject);
-    color: var(--surface);
     clip-path: inset(0 var(--left) 0 0);
   }
   .arc-plate {

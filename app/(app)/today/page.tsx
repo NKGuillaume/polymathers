@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { enroll } from "@/app/(app)/pathways/[slug]/actions";
+import { SubjectBadge } from "@/components/SubjectArt";
 import { Plate } from "@/components/Plate";
 import { Pending, RowLink } from "@/components/ui/Pending";
 import { dueConcepts } from "@/lib/assess/session";
@@ -249,7 +250,7 @@ export default async function TodayPage() {
                     <li key={slug}>
                       <Link href={`/concepts?subject=${encodeURIComponent(slug)}`} className="block rounded-ui px-2 py-2 hover:bg-surface-2">
                         <span className="flex justify-between gap-4">
-                          <span className="font-semibold">{name}</span>
+                          <span className="flex min-w-0 items-center gap-2 font-semibold"><SubjectBadge subject={slug} />{name}</span>
                           {fades > 0 && <span className="text-small text-text-2">{fades} fading</span>}
                         </span>
                         <span className="mt-1 block text-small text-text-2">{well} of {list.length} ideas known well</span>
