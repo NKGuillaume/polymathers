@@ -64,6 +64,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["random-variables", "Averages and spread"],
     ["uniform-and-binomial", "Distributions and samples"],
     ["resampling", "Confidence intervals and tests"],
+    ["false-alarms-and-missed-effects", "False alarms and weak tests"],
   ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
