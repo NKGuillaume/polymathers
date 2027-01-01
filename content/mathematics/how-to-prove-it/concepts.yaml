@@ -91,3 +91,82 @@
   prereqs:
   - one-to-one-and-onto
   - proof-by-contradiction
+- slug: if-then
+  name: If then
+  definition: "If P then Q is false only when P is true and Q is false."
+  prereqs:
+  - logical-connectives
+- slug: necessary-sufficient
+  name: Necessary and sufficient
+  definition: Sufficient means enough to force the result. Necessary means required, but maybe not enough.
+  prereqs:
+  - if-then
+- slug: truth-tables
+  name: Truth tables
+  definition: A truth table lists every case of a combined claim.
+  prereqs:
+  - logical-connectives
+- slug: quantifier-order
+  name: Order of every and some
+  definition: Every has a backup is not the same as one backup covers all.
+  prereqs:
+  - quantifiers
+- slug: sets
+  name: Sets
+  definition: A set is a collection of distinct items.
+  prereqs: []
+- slug: pr-functions
+  name: Functions
+  definition: A function sends each input to exactly one output.
+  prereqs:
+  - sets
+- slug: counterexamples
+  name: Counterexamples
+  definition: One example where the claim fails ends the claim.
+  prereqs:
+  - direct-proof
+- slug: contrapositive
+  name: Contrapositive
+  definition: If P then Q is the same as if not Q then not P.
+  prereqs:
+  - conditional-statements
+- slug: stuck-proofs
+  name: Finding a proof when stuck
+  definition: Write what you know, what you want, and the gap.
+  prereqs:
+  - direct-proof
+- slug: writing-induction
+  name: Writing an induction proof
+  definition: Name the claim, the base, the step, and where the hypothesis is used.
+  prereqs:
+  - mathematical-induction
+- slug: recursive-induction
+  name: Induction on recursive functions
+  definition: Prove the base, then that the step preserves the claim.
+  prereqs:
+  - mathematical-induction
+- slug: broken-step
+  name: Finding the broken step
+  definition: A proof fails at the first step that does not follow.
+  prereqs:
+  - writing-induction
+- slug: loop-invariant
+  name: Loop invariant
+  definition: A fact true before the loop that stays true after every pass.
+  prereqs:
+  - mathematical-induction
+- slug: invariant-proof
+  name: Proving a loop with its invariant
+  definition: Show it starts true, stays true, and implies the goal.
+  prereqs:
+  - loop-invariant
+- slug: termination
+  name: Proving a loop stops
+  definition: A whole-number measure that shrinks on every pass.
+  prereqs:
+  - invariant-proof
+- slug: halting-problem
+  name: The halting problem
+  definition: No program decides, for every program, whether it stops.
+  prereqs:
+  - termination

@@ -1,8 +1,9 @@
 slug: how-to-prove-it
-title: How to Prove It
+title: Proof and Reasoning
 objectives:
-- Break a statement into its logical parts and negate it correctly
-- Choose a proof strategy from the form of the goal
-- Write direct proofs, proofs by contradiction, by cases and by induction
-- Reason about relations, functions, divisibility and infinite sets
+- What does the claim actually say?
+- Which single example would sink it?
+- Does the first step reach every case?
+- What stays true on every pass?
+- Which part is a check, and which is a search?
 source: polymathers-how-to-prove-it

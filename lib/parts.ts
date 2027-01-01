@@ -1,4 +1,12 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "how-to-prove-it": [
+    ["pr-01-if-then", "Unit 1. Statements and logic"],
+    ["pr-07-sets", "Unit 2. Sets and functions"],
+    ["pr-12-direct-proof", "Unit 3. Methods of proof"],
+    ["pr-18-induction", "Unit 4. Induction"],
+    ["pr-23-loop-invariant", "Unit 5. Loops and the limits of programs"],
+    ["pr-capstone", "Capstone"],
+  ],
   calculus: [
     ["calc-01-limits", "Unit 1. Limits and rates of change"],
     ["calc-05-power-and-sum-rules", "Unit 2. Derivatives and optimization"],
