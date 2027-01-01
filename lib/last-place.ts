@@ -13,3 +13,11 @@ export function levelsOfVisit(sections: Section[], today: Record<string, Level>,
   const [firstPage] = lessonSteps(sections, kept, tasks).map(pageOf);
   return last && last.page !== firstPage ? kept : lessonLevels(sections, today);
 }
+
+export function pastOpening(sections: Section[], saved: unknown, reached: string | null): boolean {
+  const place = readPlace(saved);
+  if (!place && !reached) return false;
+  const [opening] = lessonSteps(sections, place?.levels ?? {}, []);
+  if (!opening) return !!place;
+  return place ? place.page !== pageOf(opening) : sections.findIndex((section) => section.key === reached) > sections.findIndex((section) => section.key === opening.section);
+}
