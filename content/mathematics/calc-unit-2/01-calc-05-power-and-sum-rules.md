@@ -249,6 +249,42 @@ exercises:
     note: A sum gives 3x² + 2x. Multiplying the derivatives would give 6x³.
   - text: Differentiate each term and add
     correct: true
+- key: sum-order
+  concept: sum-rule
+  kind: check
+  dimension: application
+  format: order
+  prompt: Put the sum-rule steps in order.
+  items:
+  - Split the sum
+  - Differentiate each term
+  - Add the results
+  reference_answer: Split the sum then differentiate each term then add the results
+  difficulty: 2
+- key: another-sum-order
+  concept: sum-rule
+  kind: check
+  dimension: application
+  format: order
+  case_of: sum-order
+  prompt: Put the same sum-rule steps in order on a smaller sum.
+  items:
+  - Split the sum
+  - Differentiate each term
+  - Add the results
+  reference_answer: Split the sum then differentiate each term then add the results
+  difficulty: 2
+- key: sum-transfer
+  concept: sum-rule
+  kind: end_check
+  stage: transfer
+  dimension: application
+  format: numeric
+  prompt: "A fresh setting. The derivative of 4x plus 7x. What is the coefficient of x?"
+  answer: 11
+  tolerance: 0
+  reference_answer: "4 plus 7 is 11."
+  difficulty: 2
 ---
 
 ## Power and sum rules {#prediction}
