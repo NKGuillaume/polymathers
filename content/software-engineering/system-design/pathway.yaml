@@ -1,13 +1,10 @@
 slug: system-design
 title: System Design
 objectives:
-- Turn a vague wish into requirements and rough numbers
-- Compute latency, throughput and availability before you build
-- Spread load over several servers, and use caches and CDNs with care
-- Choose a database, and decide what happens when a copy fails
-- Move slow work into queues that survive repeats and overload
-- Design an API that is easy to use, hard to overload and safe
-- Set a goal for reliability, and work through one design from start to finish
-- Fail gracefully, trace a slow request, and undo a bad release
-- Design feeds, uploads, search freshness, alerts, recrawls and a store with copies
+- What would change if you were off by ten times?
+- Which server remembers something it shouldn’t?
+- Which step does most of the waiting?
+- What can two copies disagree about?
+- What happens if this runs twice?
+- Which graph tells the cause from the symptom?
 source: polymathers-system-design

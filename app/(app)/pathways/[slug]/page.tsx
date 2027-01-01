@@ -1,3 +1,4 @@
+import { unitRow, unitCheckpoint } from "@/lib/unit-route";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -59,7 +60,9 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   const next = lessons.find((l) => !done.has(l.id));
   const subject = pathway.subjects as unknown as { slug: string; name: string } | null;
   const suggested = enrolled && !next ? await nextPathway(supabase, user.id, slug) : null;
-  const count = `${done.size} of ${lessonCount(lessons.length)}`;
+  const units = lessons.filter((lesson) => unitCheckpoint(lesson.slug)).length;
+  const summary = units ? `${lessons.length} activities` : lessonCount(lessons.length);
+  const count = `${done.size} of ${summary}`;
 
   return (
     <div className="grid max-w-[1160px] items-start gap-x-12 px-4 py-6 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_336px]">
@@ -69,7 +72,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
           <h1 className="text-lesson-title text-balance wrap-break-word">{pathway.title}</h1>
           <p className="mt-2 text-text-2">
             {subject && <span>{subject.name}, </span>}
-            <span className="tabular-nums">{enrolled ? count : lessonCount(lessons.length)}</span>
+            <span className="tabular-nums">{enrolled ? count : summary}</span>
           </p>
           <div className="mt-5 [&_a]:min-h-12 [&_a]:w-full [&_button]:min-h-12 [&_button]:w-full">
             {!enrolled ? (
@@ -83,7 +86,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
                   <Pending />
                 </Link>
                 <p className="mt-3 text-small text-text-2">
-                  Lesson {next.position}: {next.title}
+                  {units ? (/^\d+$/.test(unitRow(next.slug)?.label ?? "") ? `Lesson ${unitRow(next.slug)?.label}: ` : "") : `Lesson ${next.position}: `}{next.title}
                 </p>
               </>
             ) : (
@@ -127,6 +130,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
             <Pending />
           </Link>
         </div>
+        {units > 0 && <p className="mt-3 text-small text-text-2">{lessons.filter((lesson) => /^\d+$/.test(unitRow(lesson.slug)?.label ?? "")).length} lessons in {units} units. Follow ★ for the short route. Each unit ends with an incident and a ten-question checkpoint.</p>}
         <LessonList lessons={lessons} done={done} levels={levels} next={enrolled ? next : undefined} groups={partsOf(slug, lessons)} />
         {pathway.sources && <SourceFooter source={pathway.sources as unknown as Source} className="mt-12 max-w-(--measure)" />}
       </div>

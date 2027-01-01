@@ -1,0 +1,274 @@
+---
+slug: systems-09-rate-limiting
+title: Rate limiting
+objectives:
+- One script uses the full public allowance. Which key isolates customers?
+- Why can fixed windows allow a burst near a boundary?
+concepts:
+- rate-limiting
+exercises:
+- key: trace
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  format: order
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
+  items:
+  - Begin with three tokens
+  - Accept three calls
+  - Reject a fourth before refill
+  reference_answer: Begin with three tokens → Accept three calls → Reject a fourth before refill
+  difficulty: 2
+- key: measure
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  format: numeric
+  prompt: A bucket has capacity 10 and starts empty. It gains 3 tokens per second. After 4 idle seconds how
+    many calls can pass immediately?
+  answer: 10
+  tolerance: 0
+  reference_answer: Refill stops at the cap.
+  difficulty: 2
+- key: repair
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  reference_answer: Otherwise adding workers multiplies the effective quota.
+  difficulty: 2
+  format: fix
+  lines:
+  - Reset the allowance independently on every server
+  - A rate limit caps accepted requests per key over time
+  - A token bucket refills gradually up to its capacity and spends a token per accepted call
+  wrong: 0
+  fix: Coordinate usage for the same customer across servers
+  decoys:
+  - Give every server a fresh full allowance
+  replies:
+  - piece: Give every server a fresh full allowance
+    note: Otherwise adding workers multiplies the effective quota.
+- key: decision
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: Why can fixed windows allow a burst near a boundary?
+  reference_answer: The boundary resets the counter.
+  difficulty: 2
+  format: blanks
+  text: My decision is {{Two allowances can be used seconds apart}}.
+  decoys:
+  - Unused tokens always transfer
+  replies:
+  - piece: Unused tokens always transfer
+    note: The boundary resets the counter.
+- key: new-case
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: A limit of 12 per minute receives 19 requests in one window. How many are refused?
+  reference_answer: Seven exceed the allowance.
+  difficulty: 2
+  format: numeric
+  answer: 7
+  tolerance: 0
+- key: another-trace
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: One script uses the full public allowance. Which key isolates customers?
+  reference_answer: A global limit cannot allocate each customer a share.
+  difficulty: 2
+  format: choice
+  options:
+  - text: A verified customer ID
+    correct: true
+  - text: A single global counter
+    note: A global limit cannot allocate each customer a share.
+  case_of: trace
+- key: another-measure
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: A bucket has six tokens and spends four without refilling. Tokens left?
+  reference_answer: Subtract the four calls.
+  difficulty: 2
+  format: numeric
+  answer: 2
+  tolerance: 0
+  case_of: measure
+- key: another-repair
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: Why can fixed windows allow a burst near a boundary?
+  reference_answer: The boundary resets the counter.
+  difficulty: 2
+  format: choice
+  options:
+  - text: Unused tokens always transfer
+    note: The boundary resets the counter.
+  - text: Two allowances can be used seconds apart
+    correct: true
+  case_of: repair
+- key: another-decision
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: A bucket has capacity 10 and starts empty. It gains 3 tokens per second. After 4 idle seconds how
+    many calls can pass immediately?
+  reference_answer: Refill stops at the cap.
+  difficulty: 2
+  format: numeric
+  answer: 10
+  tolerance: 0
+  case_of: decision
+- key: another-new-case
+  concept: rate-limiting
+  kind: check
+  dimension: application
+  prompt: A bucket capped at nine has four tokens. It gains three per second for two seconds, then spends
+    six. How many tokens remain?
+  reference_answer: The cap discards one before spending.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
+  case_of: new-case
+- key: count
+  concept: rate-limiting
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: A bucket has six tokens and spends four without refilling. Tokens left?
+  reference_answer: Subtract the four calls.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: Answer {{2}}
+- key: reason
+  concept: rate-limiting
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  prompt: Why can fixed windows allow a burst near a boundary?
+  reference_answer: The boundary resets the counter.
+  difficulty: 3
+  format: choice
+  options:
+  - text: Unused tokens always transfer
+    note: The boundary resets the counter.
+  - text: Two allowances can be used seconds apart
+    correct: true
+- key: elsewhere
+  concept: rate-limiting
+  kind: end_check
+  stage: transfer
+  dimension: application
+  prompt: A bucket capped at nine has four tokens. It gains three per second for two seconds, then spends
+    six. How many tokens remain?
+  reference_answer: The cap discards one before spending.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
+- key: first
+  concept: rate-limiting
+  kind: end_check
+  stage: apply
+  dimension: application
+  prompt: One script uses the full public allowance. Which key isolates customers?
+  reference_answer: A global limit cannot allocate each customer a share.
+  difficulty: 2
+  format: choice
+  options:
+  - text: A verified customer ID
+    correct: true
+  - text: A single global counter
+    note: A global limit cannot allocate each customer a share.
+- key: sequence
+  concept: rate-limiting
+  kind: end_check
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Begin with three tokens
+  - Accept three calls
+  - Reject a fourth before refill
+  reference_answer: Begin with three tokens → Accept three calls → Reject a fourth before refill
+  difficulty: 2
+  stage: apply
+---
+
+## Rate limiting {#prediction}
+<!-- locator: Rate limiting -->
+<!-- concept: rate-limiting -->
+<!-- short -->
+
+<!-- figure: 1 -->
+
+## The rule {#principle}
+<!-- locator: The rule -->
+<!-- concept: rate-limiting -->
+<!-- short -->
+
+A rate limit caps accepted requests per key over time. In a fixed window the counter resets at a boundary. A token bucket refills gradually up to its capacity and spends a token per accepted call.
+
+### A closer look
+<!-- figure: 3 -->
+
+<!-- task: trace -->
+
+### Follow the changes
+<!-- figure: 2 -->
+
+<!-- task: measure -->
+
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
+<!-- concept: rate-limiting -->
+<!-- short -->
+
+**One script uses the full public allowance. Which key isolates customers?**
+
+Test the proposed solution against the smallest example you can construct. Which step fails first?
+
+<!-- task: repair -->
+
+### Why the repair works
+Coordinate usage for the same customer across servers. Otherwise adding workers multiplies the effective quota.
+
+<!-- task: decision -->
+
+<!-- task: new-case -->
+
+### Take it with you
+The boundary resets the counter.
+
+**Check your result.** A limit of 12 per minute receives 19 requests in one window. How many are refused? 7. Seven exceed the allowance.
+
+## Rate limiting {#read}
+<!-- locator: Full text -->
+
+**One script uses the full public allowance. Which key isolates customers?** A global limit cannot allocate each customer a share.
+
+A rate limit caps accepted requests per key over time. In a fixed window the counter resets at a boundary. A token bucket refills gradually up to its capacity and spends a token per accepted call.
+
+1. Begin with three tokens
+2. Accept three calls
+3. Reject a fourth before refill
+
+**A bucket has capacity 10 and starts empty. It gains 3 tokens per second. After 4 idle seconds how many calls can pass immediately?** Refill stops at the cap.
+
+Coordinate usage for the same customer across servers. Otherwise adding workers multiplies the effective quota.
+
+**Why can fixed windows allow a burst near a boundary?** The boundary resets the counter.
+
+## Go deeper {#go-deeper}
+<!-- locator: Sources -->
+
+- [Google SRE book](https://sre.google/sre-book/table-of-contents/)
+- [AWS Builders’ Library](https://aws.amazon.com/builders-library/)

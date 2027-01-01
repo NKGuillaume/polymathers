@@ -5,8 +5,7 @@ import { questionView } from "@/components/assess/screens";
 import { Prose } from "@/components/lesson/Prose";
 import { Figure } from "@/components/lesson/Figure";
 import { Plate } from "@/components/Plate";
-import { SubjectArt, type SubjectSlug } from "@/components/SubjectArt";
-import { PlateArc } from "@/components/PlateWall";
+import { SubjectArc, SubjectArt, type SubjectSlug } from "@/components/SubjectArt";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { Wordmark } from "@/components/Wordmark";
 import { currentUser } from "@/lib/auth/current-user";
@@ -125,7 +124,7 @@ export default async function Home() {
           <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 px-4 pt-6 pb-10 md:px-8 md:pt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]">
             <Try puzzles={puzzles} />
           </div>
-          <PlateArc />
+          <SubjectArc subjects={SUBJECTS.map(([slug]) => slug)} />
         </div>
 
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
