@@ -39,7 +39,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Branch heights 4 and 3 sit below a node. Is the AVL height condition met there?
+  prompt: At every branch, a directory permits a height difference of at most one. With heights 4 and 3, does
+    this branch pass?
   reference_answer: The difference is one.
   difficulty: 2
   format: choice
@@ -125,7 +126,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: What rule must hold in a minimum-priority heap?
+  prompt: The smallest triage code must always sit at the top of a branching waiting list. Which local rule
+    guarantees this throughout the list?
   reference_answer: Comparisons run along edges.
   difficulty: 2
   format: choice

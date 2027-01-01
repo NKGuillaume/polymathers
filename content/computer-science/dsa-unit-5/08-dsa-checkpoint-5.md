@@ -52,8 +52,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A surveyor follows tunnels to a dead end. Which pending fork should be tried next for depth-first
-    exploration?
+  prompt: A surveyor follows each tunnel as far as possible, then retraces the route one junction at a time.
+    Which unfinished fork comes next?
   reference_answer: The most recent decision unwinds first.
   difficulty: 2
   format: choice
