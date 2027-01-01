@@ -1,3 +1,23 @@
+- slug: solution-sets
+  name: Solution sets
+  definition: A linear system has no solution, exactly one, or infinitely many. With two
+    unknowns, the lines cross, run side by side, or are the same line.
+  prereqs:
+  - simultaneous-equations
+  - vector-span
+- slug: row-reduction
+  name: Row reduction
+  definition: Solving a system by safe steps on the rows of its table of numbers, until the answer can be read off.
+  prereqs:
+  - simultaneous-equations
+- slug: rank-and-null-space
+  name: Column space, rank and null space
+  definition: The column space holds all outputs of a matrix, and the null space all inputs that it sends to zero.
+    The rank is the dimension of the column space.
+  prereqs:
+  - matrix-rank
+  - basis-and-dimension
+  - matrix-transformations
 - slug: matrix-rank
   name: Rank
   definition: The number of rows that bring something new, so that aren’t a mix of the others. Counting columns

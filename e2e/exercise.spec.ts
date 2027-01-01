@@ -33,6 +33,7 @@ async function toTask(page: Page) {
     await go.click();
   }
 }
+const SLIP_PX = 9;
 async function drag(page: Page, from: Locator, to: Locator) {
   const a = (await from.boundingBox())!;
   const b = (await to.boundingBox())!;
@@ -145,6 +146,16 @@ test("a loose order says so, shows a wrong answer one right order close to it", 
     }
     await toTask(page);
     await expect(page.getByText("More than one order can be right.")).toBeVisible();
+    const rows = page.getByRole("list", { name: "Your order" }).getByRole("listitem");
+    const dealt = await rows.allInnerTexts();
+    const top = (await rows.first().boundingBox())!;
+    for (const slip of [SLIP_PX, top.height / 2 + 2]) {
+      await page.mouse.move(top.x + top.width / 2, top.y + top.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(top.x + top.width / 2, top.y + top.height / 2 + slip, { steps: 3 });
+      await page.mouse.up();
+      expect(await rows.allInnerTexts()).toEqual(dealt);
+    }
     await solve(page);
     await page.getByRole("button", { name: "Move up: Add both to get 10", exact: true }).click();
     await page.getByRole("button", { name: "Check", exact: true }).click();

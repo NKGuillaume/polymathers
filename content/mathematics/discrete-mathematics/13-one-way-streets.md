@@ -305,7 +305,7 @@ Because reaching is not mutual, "connected" splits into two notions. A directed 
 
 A useful trick: to find everybody who can reach $X$, turn all arrows round and search from $X$. That answers "which programs break if I change this library?" with a single search.
 
-The numbers of arrows alone are a weak measure of importance. The early Google ranked pages with PageRank. A link counts for more if it comes from a page that is itself important. This is a definition that uses itself, but without a base case. It is solved by starting with equal values and [repeating the step](concept:repeated-matrix-steps) until the values settle.
+The numbers of arrows alone are a weak measure of importance. The early Google ranked pages with PageRank. A link counts for more if it comes from a page that is itself important. This is a definition that uses itself, but without a base case. It is solved by starting with equal values and [repeating the step](concept:strongest-direction) until the values settle.
 
 
 ## What must come first {#acyclic-graphs}

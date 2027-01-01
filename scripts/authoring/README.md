@@ -29,11 +29,13 @@ A pathway that adapts an openly licensed work needs a line `ADAPTED <title> by <
 
 ## Tasks inside a lesson
 
-A block in the tasks draft starts with `c` (inside the lesson) or `e1` to `e5` (checkpoint, with its difficulty; `d` asks to tell ideas apart, `t` to use one somewhere new), then the format: `blanks`, `fix`, `order`, `sort`, `choice` or `number`. Add ` code` to the first four for code. Every idea still needs two tasks that are not `choice` or `number`.
+A block in the tasks draft starts with `c` (inside the lesson) or `e1` to `e5` (checkpoint, with its difficulty; `d` asks to tell ideas apart, `t` to use one somewhere new), then the format: `blanks`, `fix`, `order`, `sort`, `link`, `choice` or `number`. Add ` code` to the first four for code. Every idea still needs two tasks that are not `choice` or `number`.
 
 `choice` takes one `+ right answer` and lines `- wrong answer :: why it is wrong`. `number` takes `# answer | tolerance | unit` (the unit may be left out) and `% sum`, which must compute the answer.
 
 A line `~ piece :: note` is a reply that learners see when they put this piece in a wrong place. In `blanks`, `~ piece | 2 :: note` replies only in the second gap. In `order`, `- piece` adds a wrong piece, which must have a reply, and `~ piece | before | other piece :: note` replies when a piece stands before one that it must follow. An `order` task accepts only the order as written. When others are right too, say what must come first with lines `^ first piece | later piece`: every order that keeps to them is right.
+
+`link` asks which things belong together. It takes 3 to 8 short items, one to a line `: item`, and every right line between two of them as `& item | other item`. The direction does not count. The prompt must say what a line means, and at least one pair must not belong. `~ item | to | other item :: note` replies when that line is missing or drawn by mistake, so write a note that is true both ways.
 
 ```
 c number

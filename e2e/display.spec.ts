@@ -260,9 +260,10 @@ test("typed gaps: two free tries with a reply, then a word bank, and help is not
 
 test("the front page task works without an account", async ({ page }) => {
   await page.goto("/");
-  const task = page.getByRole("region", { name: "Try a task" });
-  await task.getByRole("button", { name: "score", exact: true }).click();
-  await task.getByRole("button", { name: "5", exact: true }).click();
+  await page.getByRole("link", { name: "Try the movie puzzle" }).click();
+  const task = page.getByRole("region", { name: "Try the movie puzzle" });
+  await task.getByRole("button", { name: "Priya", exact: true }).click();
+  await task.getByRole("button", { name: "Leo", exact: true }).click();
   await task.getByRole("button", { name: "Check" }).click();
-  await expect(task.getByText("It uses the old value, 10, and adds 5.")).toBeVisible();
+  await expect(task.getByText("two comedies for every thriller")).toBeVisible();
 });

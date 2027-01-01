@@ -29,8 +29,12 @@ A question about one concept, graded by a fixed rule with an answer written in a
 _Avoid_: Question, problem, quiz item
 
 **Task**:
-A hands-on exercise: fill in the gaps, find and fix the mistake, put in order, or sort. Tasks inside a lesson are practice and count as recall at most.
+A hands-on exercise: fill in the gaps, find and fix the mistake, put in order, sort, or link. Tasks inside a lesson are practice and count as recall at most.
 _Avoid_: Game, widget, activity
+
+**Link**:
+A task where the learner draws lines between the things that belong together. It is right with every right line and no extra one. A line has no direction.
+_Avoid_: Matching, connect, edge
 
 **Loose order**:
 A put-in-order task with more than one right order. It lists which piece must come before which, and every order that keeps to that is right.
