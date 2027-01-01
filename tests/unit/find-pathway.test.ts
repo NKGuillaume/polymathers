@@ -23,3 +23,12 @@ test("starts: the known first pathways in order, else the first few", () => {
   expect(starts([{ slug: "how-ai-works" }, { slug: "x" }, { slug: "programming-foundations" }]).map((s) => s.slug)).toEqual(["programming-foundations", "how-ai-works"]);
   expect(starts([{ slug: "a" }, { slug: "b" }, { slug: "c" }, { slug: "d" }])).toHaveLength(3);
 });
+
+test("abbreviations combine with lesson words without matching unrelated courses", () => {
+  const dsa = row("data-structures-and-algorithms", "Data Structures and Algorithms", "Computer Science", ["Binary search"]);
+  const courses = [...rows, dsa];
+  expect(find(courses, "DSA")).toEqual([{ row: dsa, lesson: null }]);
+  expect(find(courses, "dsa binary")?.[0]?.lesson).toBe("Binary search");
+  expect(find(courses, "cs recursion")?.[0]?.row.slug).toBe("prog");
+  expect(find(courses, "constructor")).toEqual([]);
+});

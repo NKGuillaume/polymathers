@@ -2,11 +2,16 @@ export type PathwayRow = { slug: string; title: string; subject: string; lessons
 
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
+const aliases = new Map([
+  ["dsa", "data structures algorithms"], ["cs", "computer science"], ["ai", "artificial intelligence"],
+  ["swe", "software engineering"], ["maths", "math"], ["sysdesign", "system design"],
+]);
+
 export function find(rows: PathwayRow[], text: string): { row: PathwayRow; lesson: string | null }[] | null {
-  const words = fold(text).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean);
+  const words = fold(text).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean).flatMap((word) => (aliases.get(word) ?? word).split(" "));
   if (!words.length) return null;
   const has = (s: string) => {
-    const parts = fold(s).split(/[^\p{L}\p{N}+#]+/u);
+    const parts = fold(s + (/\bai\b/i.test(s) ? " artificial intelligence" : "")).split(/[^\p{L}\p{N}+#]+/u);
     return words.every((w) => parts.some((p) => p.startsWith(w)));
   };
   const hits = rows.flatMap((row): { row: PathwayRow; lesson: string | null; rank: number }[] => {

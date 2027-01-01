@@ -12,6 +12,8 @@ import { currentUser } from "@/lib/auth/current-user";
 import { serverClient } from "@/lib/supabase/server";
 import { dueLabel } from "@/lib/time";
 
+const UPCOMING_LIMIT = 3;
+
 export const metadata: Metadata = { title: "Review · Polymathers" };
 
 export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ done?: string | string[] }> }) {
@@ -76,22 +78,36 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
       <p className="mt-4">
         {due.dueCount
           ? `${due.dueCount} ${due.dueCount === 1 ? "idea is" : "ideas are"} due${due.dueCount > due.concepts.length ? `, and this review asks about ${due.concepts.length} of them` : ""}. Questions are mixed on purpose: switching between ideas helps you tell them apart.`
-          : `Next review ${when}. You can go early, though waiting makes each review count for more.`}
+          : `Next review ${when}. Practise now or wait for your scheduled review.`}
       </p>
+      {due.upcoming.length > 0 && (
+        <section className="mt-6 rounded-[20px] border border-line bg-surface p-5" aria-labelledby="schedule">
+          <h2 className="text-title" id="schedule">Coming up</h2>
+          <ol className="mt-2 divide-y divide-line">
+            {due.upcoming.slice(0, UPCOMING_LIMIT).map(({ name, due: date }, index) => (
+              <li key={index} className="flex items-center justify-between gap-3 py-3">
+                <span className="min-w-0 font-semibold wrap-anywhere">{name}</span>
+                <time dateTime={date} className="shrink-0 rounded-full bg-surface-2 px-3 py-1 text-small capitalize">{dueLabel(profile.data?.timezone, new Date(date), now)}</time>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       <form action={startReview} className="mt-6">
         <SubmitButton primary={due.dueCount > 0}>{due.dueCount ? "Start review" : "Review ahead"}</SubmitButton>
       </form>
-      <PracticeLink />
+      <PracticeLink recommend={!due.dueCount} />
     </Page>
   );
 }
 
-const PracticeLink = () => (
+const PracticeLink = ({ recommend = false }: { recommend?: boolean }) => (
   <div className="mt-6 text-small text-text-2">
-    <Link href="/practice" className="inline-flex min-h-11 items-center font-semibold text-text underline">
+    {recommend && <h2 className="mb-3 text-title text-text">Keep practising between reviews</h2>}
+    <Link href="/practice" className={recommend ? `${BUTTON} ${PRIMARY}` : "inline-flex min-h-11 items-center font-semibold text-text underline"}>
       Endless practice
     </Link>
-    <p>Random questions from lessons you have started. It does not change your reviews.</p>
+    <p className="mt-2">Try a mix of questions from lessons you’ve started. Your review dates stay the same.</p>
   </div>
 );
 
