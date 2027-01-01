@@ -324,10 +324,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “whoever ran further is now further from the start.”'
+  - 'Put numbers on it: 10 m right and 9 m back is 19 m run, 1 m away. 5 m straight is 5 m run, 5 m away.'
+  - Further run, yet closer. One pair like that is enough for “not always”.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -337,7 +337,7 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: Ending where you began is enough for 0.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -358,7 +358,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “whoever ran further is now further from the start.”'
+  - 'Put numbers on it: 10 m right and 9 m back is 19 m run, 1 m away. 5 m straight is 5 m run, 5 m away.'
+  - Further run, yet closer. One pair like that is enough for “not always”.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -368,7 +371,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: The minus sign says which way, not how slow.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which pair breaks it?
     right:
@@ -388,7 +393,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “whoever ran further is now further from the start.”'
+  - 'Put numbers on it: 10 m right and 9 m back is 19 m run, 1 m away. 5 m straight is 5 m run, 5 m away.'
+  - Further run, yet closer. One pair like that is enough for “not always”.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -398,13 +406,15 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: Whatever the run looks like.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
-    - Turning back adds distance and takes displacement away
+    - Turning back only adds distance
     wrong:
-    - t: Speed uses a shorter time
+    - t: Speed is divided by a shorter time
       note: Both divide by the same time.
     - t: Runners speed up as they go
       note: It holds for a steady runner as well.
@@ -590,48 +600,32 @@ exercises:
   - 'distance = 400    # one lap, in m'
   - 'moved = 0         # end minus start'
   - speed = moved / 80
-  - 'print(speed)      # 0.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  - print(speed)
+  solved:
+  - 'A smaller one: a dog runs 4 m right and 4 m back in 2 s.'
+  - The code stores moved = 0, so moved / 2 gives 0. Follow the code first, whatever you expect.
+  - 'Then compare with the story: 8 m run in 2 s is 4 m/s. The code measured something else.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Lines 1 and 2 are true for a lap. Which line picks the wrong one?
-    reply: Line 3 asks how far the runner got, not how much they ran.
-  - kind: fix
-    ask: Fix it.
-    text: speed = {{distance}} / 80
-    tiles:
-    - t: (2 * moved)
-      note: Twice 0 is still 0.
-    - t: (moved - distance)
-      note: That gives −5. A speed has no direction.
-    reply: 400 m in 80 s is 5 m/s. Nobody is standing still.
-    typed:
-    - speed = 400 / 80
-    - speed = distance/80
+  - kind: number
+    ask: What does it print?
+    right: 0
     slips:
-    - t: speed = 80 / distance
-      note: That’s seconds for each meter. Meters go on top.
-    - t: speed = distance
-      note: That’s the distance. Divide it by the time.
+    - t: 5
+      note: 'That’s Ada’s real speed: 400 ÷ 80. Which name does line 3 use?'
+    reply: moved is 0, and 0 ÷ 80 is 0. So the game removes Ada.
   - kind: choice
-    ask: Why did it come out as 0?
+    ask: Why does it come out like that?
     right:
     - A lap ends where it began
     wrong:
-    - t: The runner was too slow
-      note: They ran 5 m each second.
-    - t: The time was too short
+    - t: Ada was too slow for the game
+      note: 400 m in 80 s is 5 m each second.
+    - t: 80 s is too short a time to measure
       note: Any time would give 0 here.
-    - t: Speed can’t be measured on a curve
-      note: 'It can: count the meters along it.'
-    reply: Average velocity only sees the start and the end.
-  prompt: A game removes anyone who stands still. It just removed a runner who did a full lap in 80 s.
-  reference_answer: 'The check used displacement, which is 0 after a lap. Speed needs the distance: 400 ÷ 80 = 5
+    reply: The check should use distance / 80, which is 5 m/s.
+  prompt: A game removes anyone who stands still. Ada just did a full lap in 80 s. Read the code before you run
+    it.
+  reference_answer: 'The code uses displacement, which is 0 after a lap. Speed needs the distance: 400 ÷ 80 = 5
     m/s.'
   difficulty: 2
 - key: kicked-for-running-2
@@ -643,43 +637,32 @@ exercises:
   - start, end = 9, 3
   - seconds = 2
   - velocity = (start - end) / seconds
-  - 'print(velocity)   # 3.0'
-  solved: *id003
+  - print(velocity)
+  solved:
+  - 'A smaller one: a dog runs 4 m right and 4 m back in 2 s.'
+  - The code stores moved = 0, so moved / 2 gives 0. Follow the code first, whatever you expect.
+  - 'Then compare with the story: 8 m run in 2 s is 4 m/s. The code measured something else.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: What does it print?
     right: 3
-    miss: Lines 1 and 2 match the story. Which line turns the crab around?
-    reply: Line 3 takes the end from the start.
-  - kind: fix
-    ask: Fix it.
-    text: velocity = ({{end - start}}) / seconds
-    tiles:
-    - t: end + start
-      note: A sum can’t say which way it went.
-    - t: start
-      note: That’s only where it began.
-    reply: '3 − 9 = −6 m in 2 s is −3 m/s: to the left.'
-    typed:
-    - velocity = -(start - end) / seconds
-    - velocity = (3 - 9) / 2
-    - velocity = (end - start) / 2
     slips:
-    - t: velocity = seconds / (end - start)
-      note: 'That’s upside down: meters go on top.'
+    - t: -3
+      note: That’s the right velocity. Which one does line 3 take away?
+    - t: 6
+      note: Line 3 also divides by the 2 s.
+    reply: (9 − 3) ÷ 2 = 3, and plus means right.
   - kind: choice
-    ask: Why did the crab turn around?
+    ask: What will players see?
     right:
-    - Old minus new flips the sign
+    - The crab walks to the right
     wrong:
-    - t: The crab moved too fast
-      note: The size, 3 m/s, was right all along.
-    - t: The time should be negative
-      note: Time only runs forward.
-    - t: Both positions are above zero
-      note: They can be. The crab still went left.
+    - t: The crab walks to the left
+      note: It should, but plus 3 points to the right.
+    - t: The crab walks far too fast
+      note: 3 m/s is the right size.
     reply: Displacement is new minus old. The other way around, every direction flips.
-  prompt: A crab walks from 9 m to 3 m in 2 s. The game draws it walking to the right.
+  prompt: A crab walks from 9 m to 3 m in 2 s. Read the code before you run it.
   reference_answer: 'Displacement is new minus old: 3 − 9 = −6. Divided by 2 s, that’s −3 m/s.'
   difficulty: 2
   case_of: kicked-for-running
@@ -692,41 +675,32 @@ exercises:
   - meters = 100
   - seconds = 10
   - velocity = seconds / meters
-  - 'print(velocity)   # 0.1'
-  solved: *id003
+  - print(velocity)
+  solved:
+  - 'A smaller one: a dog runs 4 m right and 4 m back in 2 s.'
+  - The code stores moved = 0, so moved / 2 gives 0. Follow the code first, whatever you expect.
+  - 'Then compare with the story: 8 m run in 2 s is 4 m/s. The code measured something else.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: 'Lines 1 and 2 match the story. Say line 3 aloud: seconds for each meter?'
-    reply: Line 3 is upside down.
-  - kind: fix
-    ask: Fix it.
-    text: velocity = {{meters / seconds}}
-    tiles:
-    - t: meters * seconds
-      note: That gives 1000. More time should make it slower, not faster.
-    - t: meters - seconds
-      note: Meters and seconds can’t be taken from each other.
-    reply: 100 m in 10 s is 10 m for each second.
-    typed:
-    - velocity = 100 / 10
+  - kind: number
+    ask: What does it print?
+    right: 0.1
     slips:
-    - t: velocity = meters
-      note: That’s how far, not how far each second.
+    - t: 10
+      note: That’s the right velocity. Which one does line 3 divide by which?
+    - t: 1000
+      note: Line 3 divides, it doesn’t multiply.
+    reply: 10 ÷ 100 = 0.1. The right velocity is 100 ÷ 10 = 10 m/s.
   - kind: choice
-    ask: What did 0.1 really tell you?
+    ask: What does that number really tell you?
     right:
-    - The seconds each meter takes
+    - The seconds for each meter
     wrong:
     - t: The meters in each second
       note: That’s 10, not 0.1.
-    - t: The distance left to go
-      note: There’s no distance to go in this code.
-    - t: 'Nothing: it’s a rounding mistake'
+    - t: Nothing, it’s a rounding mistake
       note: It’s exact. It answers another question.
     reply: Meters per second puts meters on top.
-  prompt: A cart covers 100 m in 10 s, always to the right. The game moves it far too slowly.
+  prompt: A cart covers 100 m in 10 s, always to the right. Read the code before you run it.
   reference_answer: Velocity is meters for each second, so 100 ÷ 10 = 10 m/s.
   difficulty: 2
   case_of: kicked-for-running
@@ -736,112 +710,13 @@ exercises:
   dimension: application
   format: steps
   code:
-  - 'x = 6              # meters'
-  - 'for step in [3, -8, 1]:'
-  - '    x = x + abs(step)'
-  - 'print(x)           # 18'
-  solved: *id003
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: 'Add the steps by hand: 6 + 3 − 8 + 1. Which line loses the minus?'
-    reply: Line 3 makes every step count to the right.
-  - kind: fix
-    ask: Fix it.
-    text: '    x = x + {{step}}'
-    tiles:
-    - t: -step
-      note: 'That sends every step the wrong way: 6 − 3 + 8 − 1 = 10.'
-    - t: max(step, 0)
-      note: That skips the step to the left and ends at 10.
-    reply: 6 + 3 − 8 + 1 = 2.
-    typed:
-    - '    x = step + x'
-    - '    x += step'
-    slips:
-    - t: '    x = step'
-      note: That forgets where the runner was.
-    - t: '    x = x - step'
-      note: That sends every step the wrong way.
-  - kind: choice
-    ask: What was line 3 really adding up?
-    right:
-    - The distance, on top of the start
-    wrong:
-    - t: The displacement
-      note: That would be 3 − 8 + 1 = −4.
-    - t: The velocity
-      note: There’s no time in this code.
-    - t: The number of steps
-      note: There are only 3 steps.
-    reply: '`abs` drops the minus sign, and the sign is what says left.'
-  prompt: The runner starts at 6 m. Steps to the right are plus, steps to the left are minus. It should end at 2
-    m.
-  reference_answer: 'A position needs steps with their signs: 6 + 3 − 8 + 1 = 2.'
-  difficulty: 2
-- key: counting-steps-2
-  concept: position-and-displacement
-  kind: check
-  dimension: application
-  format: steps
-  code:
-  - 'door = 12      # from the left edge'
-  - 'runner = 3     # from the flag'
-  - 'flag = 5       # from the left edge'
-  - to_go = door - runner
-  - 'print(to_go)   # 9'
-  solved: *id003
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: Read the comments. Do both numbers in line 4 count from the same spot?
-    reply: Line 4 mixes two zeros.
-  - kind: fix
-    ask: Fix it.
-    text: to_go = door - ({{runner + flag}})
-    tiles:
-    - t: runner - flag
-      note: That puts the runner left of the edge, and gives 14.
-    - t: flag
-      note: That’s the way from the flag. The runner is 3 m further.
-    reply: The runner is 5 + 3 = 8 m from the edge, and 12 − 8 = 4.
-    typed:
-    - to_go = door - runner - flag
-    - to_go = door - flag - runner
-    - to_go = door - (flag + runner)
-    - to_go = 12 - 8
-    slips:
-    - t: to_go = runner - door
-      note: Same two zeros, and now the sign is flipped as well.
-  - kind: choice
-    ask: Why was 9 wrong?
-    right:
-    - The two positions had different zeros
-    wrong:
-    - t: The door was measured backward
-      note: The door’s 12 m is fine.
-    - t: The runner should be negative
-      note: The runner is past the flag, so 3 is right.
-    - t: Distances can’t be subtracted
-      note: They can, once both count from one zero.
-    reply: Subtract two positions only when they share a zero.
-  prompt: The door is 12 m from the left edge. The runner is 3 m past the flag, and the flag is 5 m from the left
-    edge. How far to the door?
-  reference_answer: 'Bring both to one zero first: the runner is at 8 m, so the door is 4 m away.'
-  difficulty: 2
-  case_of: counting-steps
-- key: counting-steps-3
-  concept: position-and-displacement
-  kind: check
-  dimension: application
-  format: steps
-  code:
   - 'x = 4          # meters'
   - x = x - 7
   - 'print(x)       # -3'
-  solved: *id003
+  solved:
+  - 'A smaller one: start at 1, steps 2 and −5, so it should end at −2.'
+  - A line with abs(step) gives 1 + 2 + 5 = 8 instead.
+  - So look for the line where the minus disappears, or where two zeros get mixed.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -861,7 +736,81 @@ exercises:
   prompt: Zero is the start flag. The runner is at 4 m and goes 7 m left. A tester says a position can’t be negative.
   reference_answer: The runner ends 3 m to the left of the flag. The minus sign says exactly that.
   difficulty: 2
+- key: counting-steps-2
+  concept: position-and-displacement
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - 'door = 12      # from the left edge'
+  - 'runner = 3     # from the flag'
+  - 'flag = 5       # from the left edge'
+  - to_go = door - runner
+  - 'print(to_go)   # 9'
+  solved:
+  - 'A smaller one: start at 1, steps 2 and −5, so it should end at −2.'
+  - A line with abs(step) gives 1 + 2 + 5 = 8 instead.
+  - So look for the line where the minus disappears, or where two zeros get mixed.
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 4
+    miss: Read the comments. Do both numbers in line 4 count from the same spot?
+    reply: Line 4 mixes two zeros.
+  - kind: choice
+    ask: Why was 9 wrong?
+    right:
+    - They count from two zeros
+    wrong:
+    - t: The door was measured from the far end
+      note: The door’s 12 m is fine.
+    - t: The runner should be negative
+      note: The runner is past the flag, so 3 is right.
+    - t: Distances can’t be subtracted
+      note: They can, once both count from one zero.
+    reply: Subtract two positions only when they share a zero.
+  prompt: The door is 12 m from the left edge. The runner is 3 m past the flag, and the flag is 5 m from the left
+    edge. How far to the door?
+  reference_answer: 'Bring both to one zero first: the runner is at 8 m, so the door is 4 m away.'
+  difficulty: 2
   case_of: counting-steps
+- key: counting-steps-3
+  case_of: counting-steps
+  concept: position-and-displacement
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - 'x = 6              # meters'
+  - 'for step in [3, -8, 1]:'
+  - '    x = x + abs(step)'
+  - 'print(x)           # 18'
+  solved:
+  - 'A smaller one: start at 1, steps 2 and −5, so it should end at −2.'
+  - A line with abs(step) gives 1 + 2 + 5 = 8 instead.
+  - So look for the line where the minus disappears, or where two zeros get mixed.
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 3
+    miss: 'Add the steps by hand: 6 + 3 − 8 + 1. Which line loses the minus?'
+    reply: Line 3 makes every step count to the right.
+  - kind: choice
+    ask: What was line 3 really adding up?
+    right:
+    - The distance it ran
+    wrong:
+    - t: The displacement from the start
+      note: That would be 3 − 8 + 1 = −4.
+    - t: The velocity
+      note: There’s no time in this code.
+    - t: The number of steps
+      note: There are only 3 steps.
+    reply: '`abs` drops the minus sign, and the sign is what says left.'
+  prompt: The runner starts at 6 m. Steps to the right are plus, steps to the left are minus. It should end at 2
+    m.
+  reference_answer: 'A position needs steps with their signs: 6 + 3 − 8 + 1 = 2.'
+  difficulty: 2
 - key: sign-of-trouble
   concept: velocity-and-speed
   kind: check
@@ -872,7 +821,10 @@ exercises:
   - seconds = 3
   - velocity = (end - start) / seconds
   - 'print(velocity)   # -2.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: a fly goes from 1 m to −1 m in 1 s, and the code prints −2.'
+  - 'By hand: −1 − 1 = −2 m in 1 s. Your number and the code agree.'
+  - If they agree, nothing is wrong, even if the number looks odd.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -902,7 +854,10 @@ exercises:
   - 'snail = 1          # m/s'
   - is_faster = crab > snail
   - 'print(is_faster)   # False'
-  solved: *id003
+  solved:
+  - 'A smaller one: a fly goes from 1 m to −1 m in 1 s, and the code prints −2.'
+  - 'By hand: −1 − 1 = −2 m in 1 s. Your number and the code agree.'
+  - If they agree, nothing is wrong, even if the number looks odd.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -950,7 +905,10 @@ exercises:
   - seconds = 4
   - velocity = (end - start) / seconds
   - 'print(velocity)   # 0.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: a fly goes from 1 m to −1 m in 1 s, and the code prints −2.'
+  - 'By hand: −1 − 1 = −2 m in 1 s. Your number and the code agree.'
+  - If they agree, nothing is wrong, even if the number looks odd.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -976,32 +934,33 @@ exercises:
   concept: position-and-displacement
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Take the {{old}} position from the {{new}} one. That gives {{−4}} m.
-  decoys:
-  - '4'
-  - '10'
-  replies:
-  - piece: '4'
-    gap: 3
-    note: Right size. The runner went left.
-  prompt: A runner goes from 7 m to 3 m. What is the displacement?
-  reference_answer: 'New minus old: 3 − 7 = −4 m.'
+  dimension: application
+  prompt: 'A teammate takes 7 m minus 3 m and says: “The runner from 7 m to 3 m moved +4 m.”'
+  reference_answer: Displacement is new minus old. The other order flips the direction.
   difficulty: 1
+  format: blanks
+  text: New minus old is {{3 − 7}}, so {{−4}} m. Your teammate’s number would be right for a runner from {{3 m to
+    7 m}}.
+  decoys:
+  - 7 − 3
+  - 7 m to 4 m
 - key: position-recall-2
   concept: position-and-displacement
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Distance counts {{every meter}} of the way. Displacement only compares the {{end}} with the {{start}}.
-  decoys:
-  - the fastest part
-  - middle
-  prompt: What do distance and displacement look at?
-  reference_answer: Distance adds up every meter of the way. Displacement only compares the two ends.
+  dimension: application
+  prompt: A guard walks 50 m along a wall and 50 m back, all night long. You may save one number each hour. Which
+    one shows when new shoes are due?
+  reference_answer: Shoes wear down with every meter, in both directions. Only distance counts them all.
   difficulty: 1
+  format: choice
+  options:
+  - text: The distance walked so far
+    correct: true
+  - text: The displacement since the start
+    note: After every round trip it’s 0 again.
+  - text: The position along the wall
+    note: It only says where the guard is now.
 - key: position-apply-1
   concept: position-and-displacement
   kind: end_check
@@ -1055,15 +1014,21 @@ exercises:
   concept: velocity-and-speed
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: '{{Velocity}} can be below zero, because its sign says {{which way}}. {{Speed}} never is.'
-  decoys:
-  - Time
-  - how long
-  prompt: Which one knows the direction?
-  reference_answer: Velocity says how fast and which way. Speed only says how fast.
+  dimension: application
+  prompt: 'Two robots share one rail. Sort the pairs: will they ever meet?'
+  reference_answer: Speeds alone can’t tell you. The signs say who goes which way, and then you compare.
   difficulty: 1
+  format: sort
+  groups:
+    They meet:
+    - Left one 2 m/s, right one −1 m/s
+    - Left one 3 m/s, right one 1 m/s
+    They never meet:
+    - Left one −2 m/s, right one 1 m/s
+    - Left one 1 m/s, right one 3 m/s
+  replies:
+  - piece: Left one 1 m/s, right one 3 m/s
+    note: Both go right, and the front one is faster. The gap grows.
 - key: velocity-recall-2
   concept: velocity-and-speed
   kind: end_check
@@ -1126,23 +1091,18 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - start, end = 10, 4
-  - seconds = 3
-  - v = abs(end - start) / seconds
-  wrong: 2
-  fix: v = (end - start) / seconds
-  decoys:
-  - v = (end + start) / seconds
-  - v = abs(start - end) / seconds
-  replies:
-  - piece: v = abs(start - end) / seconds
-    note: '`abs` still drops the sign, whichever comes first.'
-  prompt: A ball rolls from 10 m to 4 m in 3 s. On screen it rolls the wrong way. Fix the wrong line.
-  reference_answer: '`abs` throws the minus sign away. Without it, −6 ÷ 3 = −2 m/s, to the left.'
+  prompt: A ball rolls from 10 m to 4 m in 3 s, and the code says v = abs(end - start) / seconds. Which ball would
+    hide this bug?
+  reference_answer: abs changes nothing for a move to the right. So test a game in both directions.
   difficulty: 3
+  format: choice
+  options:
+  - text: One that rolls from 4 m to 10 m
+    correct: true
+  - text: One that rolls from 10 m to −4 m
+    note: It goes left, so abs turns it around and you see the bug.
+  - text: One that rolls from 10 m to 4 m in 6 s
+    note: Slower, but still to the left, and still turned around.
 ---
 
 ## Same distance, same velocity? {#velocity}

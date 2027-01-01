@@ -1,6 +1,6 @@
 ---
 slug: twice-as-far-on-a-slower-laptop
-title: Twice as far on a slower laptop
+title: Half as far on a slower laptop
 objectives:
 - Say in one sentence what a game gets wrong
 - Point to the line of a log that backs you up
@@ -14,27 +14,94 @@ exercises:
   dimension: application
   format: steps
   code:
-  - friend  10 frames a second, 1.2 m
-  - laptop  5 frames a second, 2.4 m
-  - both    v = 6 m/s, key held for 2 s
-  - step    x = x + v * dt * dt
-  - server  no errors tonight
+  - server  answered in 30 ms
+  - step    x = x + v
+  - friend  10 frames a second, 120 m
+  - laptop  5 frames a second, 60 m
+  - both    v = 6, key held for 2 s
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: a tap drips 1 drop in every frame, and the fast computer fills its cup sooner.'
+  - 'Claim: it counts frames, not time. The line that says “+1 each frame” shows it.'
+  - '“The fast cup is full” only repeats the complaint. Fix: drops per second × dt.'
+  - If the cups still fill at different times, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The frame time dt is multiplied in twice
+    - It moves 6 m in every frame
     wrong:
-    - t: The laptop runs the loop more often
+    - t: The frame time is multiplied in twice
+      note: Then the slower laptop would get further, not less far.
+    - t: The laptop has a lower v than the friend
+      note: Line 5 says 6 for both.
+    - t: The server answers the laptop too slowly
+      note: 30 ms is quick, and the step doesn’t ask the server.
+    reply: It should be 6 m in every second. Twice as many frames, twice as many steps.
+  - kind: line
+    ask: 'Your evidence: tap the line that backs you up.'
+    right: 2
+    miss: Lines 3 and 4 are the complaint in numbers. Lines 1 and 5 are the same for both.
+    reply: x is in meters and v in m/s. They can’t be added.
+    isLog: true
+  - kind: fix
+    ask: 'Your fix: one frame’s worth of meters.'
+    text: x = x + {{v * dt}}
+    tiles:
+    - t: v * dt * dt
+      note: 'Now the laptop gets twice as far: 2.4 m and 1.2 m.'
+    - t: v * 2
+      note: That helps the laptop and makes the friend’s character fly.
+    reply: Now both get 12 m.
+    typed:
+    - x = x + v * dt
+    - x += v * dt
+    - x = x + dt * v
+    slips:
+    - t: x = x + v / 2
+      note: Both get slower, and one still gets twice as far.
+  - kind: choice
+    ask: What would prove you wrong?
+    right:
+    - The laptop still falls behind
+    wrong:
+    - t: The friend’s character slows down
+      note: 'It should: it was ten times too fast.'
+    - t: The laptop still draws fewer frames
+      note: It always will. That isn’t the bug.
+    reply: If both frame rates give the same distance, the claim holds.
+  prompt: 'A player writes: “My laptop is slower than my friend’s computer. With the same key, my character gets
+    only half as far!”'
+  reference_answer: Without dt, the computer that draws more frames moves more. With v × dt, both get 12 m.
+  difficulty: 4
+- key: slower-laptop-2
+  case_of: slower-laptop
+  concept: claim-and-evidence
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - sister  10 frames a second, 1.2 m
+  - tablet  5 frames a second, 2.4 m
+  - both    v = 6 m/s, key held for 2 s
+  - step    x = x + v * dt * dt
+  - server  no errors tonight
+  solved:
+  - 'Another game: a tap drips 1 drop in every frame, and the fast computer fills its cup sooner.'
+  - 'Claim: it counts frames, not time. The line that says “+1 each frame” shows it.'
+  - '“The fast cup is full” only repeats the complaint. Fix: drops per second × dt.'
+  - If the cups still fill at different times, the claim was wrong.
+  parts:
+  - kind: choice
+    ask: 'Your claim: what’s going on?'
+    right:
+    - dt is multiplied in twice
+    wrong:
+    - t: The tablet runs the loop more often
       note: 'It runs it half as often: 5 times a second, not 10.'
-    - t: The laptop uses a higher v
+    - t: The tablet uses a higher v
       note: Both have 6 m/s.
     - t: The frame time is left out
-      note: Then the slower laptop would get half as far, not twice.
+      note: Then the slower tablet would get half as far, not twice.
     reply: 'A frame twice as long counts four times, and there are half as many: twice as far.'
   - kind: line
     ask: 'Your evidence: tap the line that backs you up.'
@@ -48,9 +115,9 @@ exercises:
     text: x = x + {{v * dt}}
     tiles:
     - t: v
-      note: 'Without dt, the slower laptop gets half as far: 60 m and 120 m.'
+      note: 'Without dt, the slower tablet gets half as far: 60 m and 120 m.'
     - t: v * dt * dt / 2
-      note: Still twice as far on the laptop, only less on both.
+      note: Still twice as far on the tablet, only less on both.
     reply: 'Now both get 12 m: 6 m/s for 2 s.'
     typed:
     - x = x + v * dt
@@ -66,78 +133,13 @@ exercises:
     wrong:
     - t: Both now get further than before
       note: They should. 6 m/s for 2 s is 12 m.
-    - t: The laptop still draws fewer frames
+    - t: The tablet still draws fewer frames
       note: It always will. That isn’t the bug.
     reply: Then something else would depend on the computer.
-  prompt: 'A player writes: “My laptop is slower than my friend’s computer. In two seconds my character gets twice
-    as far!”'
+  prompt: 'The fix is out. Now a player writes: “On my old tablet the character gets twice as far as on my sister’s,
+    with the same key!”'
   reference_answer: dt went in twice, so longer frames counted too much. With v × dt both computers get 12 m.
   difficulty: 4
-- key: slower-laptop-2
-  concept: claim-and-evidence
-  kind: check
-  dimension: application
-  format: steps
-  code:
-  - server  answered in 30 ms
-  - step    x = x + v
-  - sister  10 frames a second, 120 m
-  - tablet  5 frames a second, 60 m
-  - both    v = 6, key held for 2 s
-  solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
-  parts:
-  - kind: choice
-    ask: 'Your claim: what’s going on?'
-    right:
-    - It moves 6 m in every frame, not in every second
-    wrong:
-    - t: The frame time is multiplied in twice
-      note: Then the slower tablet would get further, not less far.
-    - t: The tablet has a lower v
-      note: Line 5 says 6 for both.
-    - t: The server is slow for the tablet
-      note: 30 ms is quick, and the step doesn’t ask the server.
-    reply: Twice as many frames, twice as many steps.
-  - kind: line
-    ask: 'Your evidence: tap the line that backs you up.'
-    right: 2
-    miss: Lines 3 and 4 are the complaint in numbers. Lines 1 and 5 are the same for both.
-    reply: x is in meters and v in m/s. They can’t be added.
-    isLog: true
-  - kind: fix
-    ask: 'Your fix: one frame’s worth of meters.'
-    text: x = x + {{v * dt}}
-    tiles:
-    - t: v * dt * dt
-      note: 'Now the tablet gets twice as far: 2.4 m and 1.2 m.'
-    - t: v * 2
-      note: That helps the tablet and makes the sister’s character fly.
-    reply: Now both get 12 m.
-    typed:
-    - x = x + v * dt
-    - x += v * dt
-    - x = x + dt * v
-    slips:
-    - t: x = x + v / 2
-      note: Both get slower, and one still gets twice as far.
-  - kind: choice
-    ask: What would prove you wrong?
-    right:
-    - The tablet still falls behind
-    wrong:
-    - t: The sister’s character slows down
-      note: 'It should: it was ten times too fast.'
-    - t: The tablet shows fewer frames
-      note: It always will. That isn’t the bug.
-    reply: If both frame rates give the same distance, the claim holds.
-  prompt: 'A player writes: “On my old tablet the character crawls. My sister’s gets twice as far with the same
-    key.”'
-  reference_answer: Without dt, the computer that draws more frames moves more. With v × dt, both get 12 m.
-  difficulty: 4
-  case_of: slower-laptop
 - key: slower-laptop-3
   concept: claim-and-evidence
   kind: check
@@ -150,14 +152,15 @@ exercises:
   - step    v = v + a
   - step    x = x + v * dt
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: a tap drips 1 drop in every frame, and the fast computer fills its cup sooner.'
+  - 'Claim: it counts frames, not time. The line that says “+1 each frame” shows it.'
+  - '“The fast cup is full” only repeats the complaint. Fix: drops per second × dt.'
+  - If the cups still fill at different times, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - It gains 2 m/s in every frame, not in every second
+    - It gains 2 m/s in every frame
     wrong:
     - t: The laptop has a smaller a
       note: Line 1 says 2 m/s² for both.
@@ -165,7 +168,7 @@ exercises:
       note: Line 5 uses dt once, as it should.
     - t: The laptop’s kart is heavier
       note: Nothing in the log is about weight.
-    reply: More frames, more gains. And even 10 m/s is too much for 1 s.
+    reply: It should be 2 m/s in every second. More frames, more gains, and even 10 m/s is too much for 1 s.
   - kind: line
     ask: 'Your evidence: tap the line that backs you up.'
     right: 4
@@ -191,7 +194,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - The karts still end at different speeds
+    - They still end at different speeds
     wrong:
     - t: Both karts are slower than before
       note: 'They should be: 2 m/s² for 1 s gives 2 m/s.'
@@ -214,14 +217,15 @@ exercises:
   - step    x = x + v * dt
   - 'frames  10 and 5 a second: same'
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: every door opens 60 times too late, on every computer.'
+  - Frames can’t be it, because all computers agree. So look for a unit or a formula.
+  - A line says “delay = minutes”, and the timer counts seconds. That line is your evidence.
+  - If a door with the right unit still opens late, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The sign is in km/h, and the game takes it as m/s
+    - It reads km/h as m/s
     wrong:
     - t: The frame time is missing in the step
       note: Then the two computers would differ. Line 4 says they don’t.
@@ -254,7 +258,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - With v = 10 the karts are still too fast
+    - They’re too fast at v = 10
     wrong:
     - t: Another level feels slower
       note: Only levels with a sign should change.
@@ -276,14 +280,15 @@ exercises:
   - rule    x = a * t * t
   - frames  10 or 5 a second, both 36 m
   solved:
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, for every computer.
+  - 'Another game: every door opens 60 times too late, on every computer.'
+  - Frames can’t be it, because all computers agree. So look for a unit or a formula.
+  - A line says “delay = minutes”, and the timer counts seconds. That line is your evidence.
+  - If a door with the right unit still opens late, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The rule forgets that the rocket starts slowly
+    - It ignores the slow start
     wrong:
     - t: The frame time is multiplied in twice
       note: Then the two computers would differ. Line 4 says they don’t.
@@ -318,7 +323,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - A rocket with a = 2 still misses its plan
+    - A second rocket misses its plan
     wrong:
     - t: The units stay the same
       note: 'They should: they were fine all along.'
@@ -342,9 +347,9 @@ exercises:
   - flag    at 8 m from the left edge
   - sound   the lock clicked
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the lamp is dark because it’s unplugged.”'
+  - “The room is dark” fits either way. “The plug lies on the floor” is there only if you’re right.
+  - 'Test: plug it in. If it stays dark, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -355,11 +360,11 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - The door stays shut with the key at 12 m from the edge
+    - It stays shut with the key at 12 m
     wrong:
     - t: The key has another color
       note: The rule only asks for the place.
-    - t: The flag moves to 9 m
+    - t: Somebody moves the flag one meter further
       note: That changes the numbers, not the reason.
     reply: Then the zero wasn’t the trouble.
   prompt: '**Claim:** the door stays shut because the key is counted from another zero.'
@@ -377,9 +382,9 @@ exercises:
   - rule    v = abs(end - start) / 3
   - music   plays as it should
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the lamp is dark because it’s unplugged.”'
+  - “The room is dark” fits either way. “The plug lies on the floor” is there only if you’re right.
+  - 'Test: plug it in. If it stays dark, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -390,9 +395,9 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - A ghost without abs still goes the wrong way
+    - It still goes right without abs
     wrong:
-    - t: A ghost going right is drawn correctly
+    - t: A ghost that goes right is drawn correctly
       note: 'It should be: abs leaves plus alone.'
     - t: The music stops
       note: Music has nothing to do with the sign.
@@ -419,16 +424,19 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Evidence is a line that would be there {{only if}} your {{claim}} is true. A line that repeats the {{complaint}}
-    doesn’t count.
-  decoys:
-  - even if
-  - fix
-  prompt: Which line of a log counts as evidence?
-  reference_answer: One that would be there only if the claim is true.
+  dimension: application
+  prompt: 'Your claim: “the clock runs slow because it counts frames.” Sort what the log says.'
+  reference_answer: Evidence would be missing if the claim were false. The complaint and “it ran” are there either
+    way.
   difficulty: 1
+  format: sort
+  groups:
+    Backs the claim:
+    - rule   clock = clock + 1 each frame
+    - test   at 5 frames a second it runs half as fast
+    Says nothing about why:
+    - player  “the clock is slow!”
+    - game   started without an error
 - key: incident-apply-1
   concept: claim-and-evidence
   kind: end_check
@@ -483,28 +491,22 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - 'v = 6   # m/s'
-  - 'for frame in range(frames):'
-  - '    x = x + v'
-  - print(x)
-  wrong: 2
-  fix: '    x = x + v * dt'
-  decoys:
-  - '    x = x + v * dt * dt'
-  - '    x = x + v / 2'
-  replies:
-  - piece: '    x = x + v * dt * dt'
-    note: Now the slow computer gets further.
-  prompt: On a fast computer the character gets twice as far as on a slow one, with the same key. Fix the wrong
-    line.
-  reference_answer: Each frame should move it by v × dt. Without dt, more frames mean more meters.
+  prompt: On a fast computer a character gets twice as far as on a slow one. Somebody changed the step to x = x
+    + v * dt. Which test tells you most?
+  reference_answer: The claim is about frame rates, so change only the frame rate. If the distances still differ,
+    the claim was wrong.
   difficulty: 3
+  format: choice
+  options:
+  - text: Same key, same seconds, two frame rates
+    correct: true
+  - text: The fast computer, played for an hour longer
+    note: One frame rate can’t show a difference between two.
+  - text: A new character with a higher v on both computers
+    note: A higher v moves both further. It doesn’t show whether frames still count.
 ---
 
-## Twice as far {#incident}
+## The same key, another distance {#incident}
 <!-- locator: Idea 1 -->
 <!-- concept: claim-and-evidence -->
 <!-- short -->
@@ -522,16 +524,16 @@ Say what’s wrong, point to what shows it, fix it, then say what would prove yo
 ### Case closed
 Same key, same two seconds, different distance: that smells like frames. The same mistake on every computer points to a formula or a unit.
 
-And the unit check from the last lesson would have caught the first bug before the release.
+And the unit check from the last lesson would have caught the first bug before the release: m and m/s can’t be added.
 
-## Why the slower laptop ran further {#full-incident}
+## Why the slower laptop fell behind {#full-incident}
 <!-- locator: Full text -->
 
 A game moves things in small steps, one for each frame. A step should add velocity times the length of the frame: **x = x + v × dt**. With 10 frames a second, dt is 0.1 s. With 5 frames, it’s 0.2 s. Twice as long, half as many, the same distance: 12 m in 2 s at 6 m/s.
 
-The broken game multiplied by dt twice. A frame twice as long then counts four times as much. With half as many frames, the slower laptop gets twice as far: 2.4 m against 1.2 m.
+The broken game left dt out. Every frame adds the full 6, so the computer that draws more frames gets further: 120 m against 60 m.
 
-Leaving dt out gives the opposite. Every frame adds the full 6, so the computer that draws more frames gets further: 120 m against 60 m.
+Multiplying by dt twice gives the opposite. A frame twice as long then counts four times as much. With half as many frames, the slower computer gets twice as far: 2.4 m against 1.2 m.
 
 Both bugs fail the unit check. x is in meters, so what you add has to be in meters too. v × dt is. v alone isn’t, and v × dt × dt isn’t either.
 

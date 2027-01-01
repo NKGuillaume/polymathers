@@ -15,9 +15,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Swap every letter for its unit.
-  - Cancel what’s on top and below.
-  - Both sides have to match.
+  - 'A smaller one: price = apples × dollars per apple.'
+  - 'Swap in the units: apples × dollars ÷ apples. The apples cancel, and dollars remain.'
+  - Dividing would leave apples × apples ÷ dollars. That’s no price.
   parts:
   - kind: choice
     ask: What unit comes out on the right?
@@ -49,9 +49,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Swap every letter for its unit.
-  - Cancel what’s on top and below.
-  - Both sides have to match.
+  - 'A smaller one: price = apples × dollars per apple.'
+  - 'Swap in the units: apples × dollars ÷ apples. The apples cancel, and dollars remain.'
+  - Dividing would leave apples × apples ÷ dollars. That’s no price.
   parts:
   - kind: choice
     ask: What unit comes out on the right?
@@ -83,9 +83,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Swap every letter for its unit.
-  - Cancel what’s on top and below.
-  - Both sides have to match.
+  - 'A smaller one: price = apples × dollars per apple.'
+  - 'Swap in the units: apples × dollars ÷ apples. The apples cancel, and dollars remain.'
+  - Dividing would leave apples × apples ÷ dollars. That’s no price.
   parts:
   - kind: choice
     ask: What unit comes out on the right?
@@ -102,8 +102,8 @@ exercises:
     right:
     - velocity × velocity ÷ distance
     wrong:
-    - t: velocity × time
-      note: That gives m.
+    - t: velocity × time × acceleration
+      note: That gives m²/s².
     - t: distance ÷ time
       note: That gives m/s.
     reply: m²/s² ÷ m = m/s². You’ll meet that one again when things go in circles.
@@ -238,9 +238,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - First take the formula at its word.
-  - Then find the velocity at the end, and halve it.
-  - Average velocity times seconds gives the real distance.
+  - 'A smaller one: from rest, 2 m/s more each second, for 1 s.'
+  - The formula a × t × t gives 2 m.
+  - 'By hand: from 0 to 2 m/s, so 1 m/s on average, for 1 s. That’s 1 m, half as much.'
   parts:
   - kind: number
     ask: What does the formula give, in m?
@@ -274,9 +274,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - First take the formula at its word.
-  - Then find the velocity at the end, and halve it.
-  - Average velocity times seconds gives the real distance.
+  - 'A smaller one: from rest, 2 m/s more each second, for 1 s.'
+  - The formula a × t × t gives 2 m.
+  - 'By hand: from 0 to 2 m/s, so 1 m/s on average, for 1 s. That’s 1 m, half as much.'
   parts:
   - kind: number
     ask: What does the formula give, in m?
@@ -311,9 +311,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - First take the formula at its word.
-  - Then find the velocity at the end, and halve it.
-  - Average velocity times seconds gives the real distance.
+  - 'A smaller one: from rest, 2 m/s more each second, for 1 s.'
+  - The formula a × t × t gives 2 m.
+  - 'By hand: from 0 to 2 m/s, so 1 m/s on average, for 1 s. That’s 1 m, half as much.'
   parts:
   - kind: number
     ask: What does the formula give, in m?
@@ -346,41 +346,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Not always
-    wrong:
-    - t: Yes, always
-      note: Look for one run that breaks it.
-    reply: A match is only the first hurdle.
-    inOrder: &id002
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: Which formula breaks it?
-    right:
-    - distance = 7 × velocity × time
-    wrong:
-    - t: distance = velocity + time
-      note: Its units don’t match, so the claim says nothing about it.
-    - t: distance = velocity × time
-      note: Its units match and it’s right. That fits.
-    reply: Meters on both sides, and seven times too far.
-  prompt: '**Claim:** if the units on both sides match, the formula is right.'
-  reference_answer: Units can’t see plain numbers. Any factor in front slips through.
-  difficulty: 2
-- key: what-a-match-means-2
-  concept: what-units-miss
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if two prices are in dollars, they’re equal.”'
+  - 'A 2 dollar tea and a 9 dollar lunch break it. The same unit only says: the same kind of thing.'
+  - Look for a pair where the unit fits and the amount is off.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -390,11 +359,13 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: No test run needed.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
-    - A distance can never equal something that isn’t one
+    - A distance is never a time
     wrong:
     - t: Units are always written wrongly
       note: Here we check them, and they’re right.
@@ -404,13 +375,50 @@ exercises:
   prompt: '**Claim:** if the units on both sides differ, the formula is wrong.'
   reference_answer: Two sides that measure different things can’t be equal. That’s why the check is so quick.
   difficulty: 2
+- key: what-a-match-means-2
   case_of: what-a-match-means
+  concept: what-units-miss
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “if two prices are in dollars, they’re equal.”'
+  - 'A 2 dollar tea and a 9 dollar lunch break it. The same unit only says: the same kind of thing.'
+  - Look for a pair where the unit fits and the amount is off.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Not always
+    wrong:
+    - t: Yes, always
+      note: Look for one run that breaks it.
+    reply: A match is only the first hurdle.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: Which formula breaks it?
+    right:
+    - distance = 7 × v × time
+    wrong:
+    - t: distance = velocity + time
+      note: Its units don’t match, so the claim says nothing about it.
+    - t: distance = velocity × time
+      note: Its units match and it’s right. That fits.
+    reply: Meters on both sides, and seven times too far.
+  prompt: '**Claim:** if the units on both sides match, the formula is right.'
+  reference_answer: Units can’t see plain numbers. Any factor in front slips through.
+  difficulty: 2
 - key: what-a-match-means-3
   concept: what-units-miss
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “if two prices are in dollars, they’re equal.”'
+  - 'A 2 dollar tea and a 9 dollar lunch break it. The same unit only says: the same kind of thing.'
+  - Look for a pair where the unit fits and the amount is off.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -420,15 +428,17 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: The same unit is needed, and not enough.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which pair breaks it?
     right:
-    - Your height and the length of a road
+    - Your height and a road’s length
     wrong:
     - t: 2 m and 3 s
       note: These don’t share a unit, so the claim says nothing about them.
-    - t: 3 m walked, then 2 m more
+    - t: 3 m walked to the right, then 2 m more
       note: 5 m walked. That’s useful, so it fits.
     reply: Both are in meters, and the sum answers no question.
   prompt: '**Claim:** two numbers with the same unit can always be added to something useful.'
@@ -445,31 +455,16 @@ exercises:
   - 'v = 5            # m/s'
   - wait = distance * v
   - 'print(wait)      # 500'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: 6 m at 2 m/s should take 3 s.'
+  - A line with 6 * 2 gives 12, in m × m/s. Seconds can’t come out of that.
+  - Write the unit behind every name, then go line by line.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: What unit does each line have? The wait should be in seconds.
     reply: Line 3 gives m²/s, not seconds.
-  - kind: fix
-    ask: Fix it.
-    text: wait = {{distance / v}}
-    tiles:
-    - t: v / distance
-      note: 'That’s 1/s: 0.05.'
-    - t: distance - v
-      note: Meters minus m/s makes no sense.
-    reply: 100 m ÷ 5 m/s = 20 s.
-    typed:
-    - wait = 100 / 5
-    - wait = 1 / v * distance
-    slips:
-    - t: wait = distance
-      note: That’s in meters, not in seconds.
   - kind: choice
     ask: How could you know without running it?
     right:
@@ -493,36 +488,22 @@ exercises:
   - seconds = 10
   - x = v * seconds
   - 'print(x)       # 720'
-  solved: *id003
+  solved:
+  - 'A smaller one: 6 m at 2 m/s should take 3 s.'
+  - A line with 6 * 2 gives 12, in m × m/s. Seconds can’t come out of that.
+  - Write the unit behind every name, then go line by line.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Read the notes behind the numbers. Which line puts km/h and seconds together?
     reply: Line 3 multiplies km/h by seconds.
-  - kind: fix
-    ask: Fix it.
-    text: x = {{v / 3.6}} * seconds
-    tiles:
-    - t: v * 3.6
-      note: km/h is the bigger number of the two. Going to m/s makes it smaller.
-    - t: v / 60
-      note: An hour has 60 × 60 seconds, and a kilometer 1000 m.
-    reply: 72 km/h is 20 m/s, and 20 × 10 = 200 m.
-    typed:
-    - x = 72 / 3.6 * 10
-    - x = v * seconds / 3.6
-    - x = 20.0 * seconds
-    - x = v * 1000 / 3600 * seconds
-    slips:
-    - t: x = v * seconds / 60
-      note: That turns seconds into minutes. You need hours, and then meters.
   - kind: choice
     ask: Why is 720 not meters?
     right:
-    - km/h × s leaves hours and seconds mixed
+    - It mixes hours and seconds
     wrong:
-    - t: 72 is too fast for a car
+    - t: 72 km/h is too fast for a car
       note: It’s an ordinary speed on a road.
     - t: 10 s is too short
       note: Any time would come out wrong here.
@@ -541,35 +522,22 @@ exercises:
   - 'wait = 500   # milliseconds'
   - x = v * wait
   - 'print(x)     # 3000'
-  solved: *id003
+  solved:
+  - 'A smaller one: 6 m at 2 m/s should take 3 s.'
+  - A line with 6 * 2 gives 12, in m × m/s. Seconds can’t come out of that.
+  - Write the unit behind every name, then go line by line.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: 'Half a second at 6 m/s: how far is that? Which line can’t get there?'
     reply: Line 3 multiplies m/s by milliseconds.
-  - kind: fix
-    ask: Fix it.
-    text: x = v * {{wait / 1000}}
-    tiles:
-    - t: wait * 1000
-      note: Now it’s six million.
-    - t: wait / 60
-      note: A second has 1000 milliseconds, not 60.
-    reply: 0.5 s × 6 m/s = 3 m.
-    typed:
-    - x = 6 * 0.5
-    - x = v * 0.5
-    - x = v * wait / 1000
-    slips:
-    - t: x = v / wait
-      note: Half a second should be multiplied, not divided by.
   - kind: choice
     ask: What would have shown it at once?
     right:
-    - 'Writing the unit in the name: wait_ms'
+    - 'A better name: wait_ms'
     wrong:
-    - t: A bigger map
+    - t: A bigger map for the ghost
       note: The ghost would still be wrong.
     - t: A slower ghost
       note: It would still be 1000 times too far.
@@ -587,45 +555,38 @@ exercises:
   - 'a = 2      # m/s²'
   - 't = 4      # s'
   - x = a * t * t
-  - 'print(x)   # 32'
-  solved: *id003
+  - print(x)
+  solved:
+  - 'A smaller one: “two dogs have 4 legs”. Animals × legs per animal: the unit fits.'
+  - 'Try one dog: the rule says 2 legs. So the number in the rule is off, not the unit.'
+  - An easy case is one where you know the answer before you calculate.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: How fast is it at the end, and on average? Which line uses the end velocity all along?
-    reply: Line 3 pretends it had top speed from the start.
-  - kind: fix
-    ask: Fix it.
-    text: x = {{a * t / 2}} * t
-    tiles:
-    - t: a / t
-      note: That gives 2, and the units no longer fit.
-    - t: a * t * 2
-      note: 'That’s twice too much, twice over: 64.'
-    reply: 'The average is 4 m/s: 4 × 4 = 16 m.'
-    typed:
-    - x = a * t * t / 2
-    - x = a * t**2 / 2
-    - x = 2 * 4 * 4 / 2
-    - x = 0.5 * a * t * t
-    slips:
-    - t: x = a * t
-      note: That’s the velocity at the end, in m/s.
+  - kind: choice
+    ask: Which test shows the bug for sure?
+    right:
+    - t = 1, worked out by hand
+    wrong:
+    - t: t = 0, worked out by hand
+      note: Right and wrong code both give 0 there.
+    - t: t = 4, checked by units once more
+      note: Meters again. Units can’t see it.
+    - t: t = 1000, to see if it crashes
+      note: It won’t crash. It will just be wrong.
+    reply: By hand it’s 1 m. The code gives 2 × 1 × 1 = 2.
   - kind: choice
     ask: Why did the units say nothing?
     right:
     - 1/2 is a number without a unit
     wrong:
     - t: The units were written down wrongly
-      note: m/s² × s × s really is meters.
-    - t: Units only work for velocities
-      note: They work for everything you measure.
-    reply: 32 m and 16 m are both meters.
-  prompt: 'A rocket starts from rest and gains 2 m/s every second, for 4 s. Checked by units: fine. It still flies
-    too far.'
-  reference_answer: Starting from rest, the average velocity is half of the last one, so the distance is a × t ×
-    t ÷ 2.
+      note: m/s² × s × s is meters, as it should be.
+    - t: Units only work for a velocity, not here
+      note: They work for everything you can measure.
+    reply: The fix is a * t * t / 2. Both versions are in meters.
+  prompt: 'A rocket starts from rest and gains 2 m/s every second, for 4 s. The units were checked: fine. You have
+    time for one more test.'
+  reference_answer: From 0 to 2 m/s the average is 1 m/s, so after 1 s it has to be at 1 m. The code says 2, so
+    a 1/2 is missing.
   difficulty: 2
 - key: units-look-fine-2
   concept: what-units-miss
@@ -636,42 +597,35 @@ exercises:
   - 'v = 10     # m/s'
   - 'a = -2     # m/s²'
   - v = v - a * 3
-  - 'print(v)   # 16'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: “two dogs have 4 legs”. Animals × legs per animal: the unit fits.'
+  - 'Try one dog: the rule says 2 legs. So the number in the rule is off, not the unit.'
+  - An easy case is one where you know the answer before you calculate.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Braking should leave less than 10. Which line makes it more?
-    reply: Line 3 takes a minus away, and that adds.
-  - kind: fix
-    ask: Fix it.
-    text: v = {{v + a}} * 3
-    tiles:
-    - t: a
-      note: That forgets the 10 m/s it had.
-    - t: v - 2 * a
-      note: 'Now it’s 22: even faster.'
-    reply: 10 − 2 × 3 = 4 m/s.
-    typed:
-    - v = v + 3 * a
-    - v = 10 - 2 * 3
-    - v += a * 3
-    slips:
-    - t: v = v / a * 3
-      note: Dividing the two gives seconds.
+  - kind: choice
+    ask: Which test shows the bug for sure?
+    right:
+    - Is it slower after 1 s?
+    wrong:
+    - t: Is v still in m/s?
+      note: It is, and it’s still wrong.
+    - t: Is v right after 0 s?
+      note: After 0 s nothing has changed yet, so both versions say 10.
+    reply: The code says 12 m/s after 1 s. A braking car can’t do that.
   - kind: choice
     ask: Why did the units say nothing?
     right:
     - A sign has no unit
     wrong:
     - t: m/s² can’t be added to m/s
-      note: a × 3 s is in m/s, so that part is fine.
+      note: a * 3 is in m/s, so it can.
     - t: The units were never checked
-      note: They were, and they do fit.
-    reply: Units don’t see which way. An easy case does.
-  prompt: 'A car at 10 m/s brakes: it loses 2 m/s every second, for 3 s. Checked by units: fine.'
-  reference_answer: 'a is already negative, so add it: 10 + (−2) × 3 = 4 m/s.'
+      note: They were, and they fit.
+    reply: The fix is v + a * 3, since a is already minus.
+  prompt: 'A car at 10 m/s brakes by 2 m/s every second, for 3 s. The units were checked: fine. You have time for
+    one more test.'
+  reference_answer: 'Braking has to make it slower: 10 − 2 × 3 = 4 m/s. The code subtracts a minus and gets 16.'
   difficulty: 2
   case_of: units-look-fine
 - key: units-look-fine-3
@@ -683,42 +637,53 @@ exercises:
   - 'a = 4      # m/s²'
   - 't = 3      # s'
   - x = a * t * t / 2
-  - 'print(x)   # 18.0'
-  solved: *id003
+  - print(x)
+  solved:
+  - 'A smaller one: “two dogs have 4 legs”. Animals × legs per animal: the unit fits.'
+  - 'Try one dog: the rule says 2 legs. So the number in the rule is off, not the unit.'
+  - An easy case is one where you know the answer before you calculate.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: Which test settles it?
     right:
-    - 'From 0 to 12 m/s: 6 m/s on average, for 3 s'
+    - Average velocity × time, by hand
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The units match, so it’s right
-      note: That’s not enough. 36 m would match as well.
-    reply: A plain number is allowed. It comes from the average, not from a measurement.
+    - t: Taking the 2 away to see if the units still fit
+      note: They fit with and without it.
+    - t: Running the same code a second time
+      note: It gives the same number again.
+    reply: '6 m/s on average, for 3 s: 18 m.'
+  - kind: number
+    ask: What does the code print?
+    right: 18
+    slips:
+    - t: 36
+      note: There’s a / 2 at the end.
+    - t: 6
+      note: That’s the average velocity.
+    reply: 4 × 3 × 3 ÷ 2 = 18. It agrees, so the 2 belongs there.
   prompt: 'A kart starts from rest with 4 m/s², for 3 s. A tester says: “That 2 has no unit, so the formula must
     be wrong.”'
-  reference_answer: The average of 0 and 12 m/s is 6 m/s, and 6 × 3 = 18 m. The 2 is the 2 of “half”.
+  reference_answer: From 0 to 12 m/s the average is 6 m/s. For 3 s that’s 18 m, just what the code gives. Plain
+    numbers are allowed.
   difficulty: 2
   case_of: units-look-fine
 - key: units-recall-1
   concept: unit-checking
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: m/s² × s = {{m/s}}, so acceleration times time is a {{velocity}}.
-  decoys:
-  - m/s³
-  - distance
-  prompt: What unit do you get from acceleration times time?
-  reference_answer: 'm/s² × s = m/s: one s cancels.'
+  dimension: application
+  prompt: A note says “gain = acceleration × time” and the unit got smudged. Which unit has to stand there?
+  reference_answer: 'm/s² × s = m/s: one s cancels. So the gain is a velocity.'
   difficulty: 1
+  format: choice
+  options:
+  - text: m/s
+    correct: true
+  - text: m/s³
+    note: That’s dividing by the time. Multiplying cancels one s.
+  - text: m
+    note: That needs one more second.
 - key: units-recall-2
   concept: unit-checking
   kind: end_check
@@ -784,15 +749,22 @@ exercises:
   concept: what-units-miss
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: If the units {{differ}}, the formula is wrong. If they {{match}}, it {{may still be}} wrong.
-  decoys:
-  - can’t be
-  - are missing
-  prompt: What does a unit check prove?
-  reference_answer: It can prove a formula wrong, never right.
+  dimension: application
+  prompt: Four formulas for a distance. What does the unit check let you say about each? x is a distance, v a velocity,
+    t a time.
+  reference_answer: If the units differ, the formula is out. If they match, it still needs a test with easy numbers.
   difficulty: 1
+  format: sort
+  groups:
+    Surely wrong:
+    - x = v ÷ t
+    - x = v + t
+    May be right:
+    - x = 5 × v × t
+    - x = v × t
+  replies:
+  - piece: x = 5 × v × t
+    note: The units fit. Whether the 5 belongs there, they can’t say.
 - key: blind-recall-2
   concept: what-units-miss
   kind: end_check
@@ -930,7 +902,7 @@ A rocket starts from rest with 2 m/s². How far is it after 4 s?
 ### Tell a friend
 Swap the letters for units. If the two sides differ, throw the formula out. If they match, try it with easy numbers, because units don’t see a missing 1/2 or a lost minus sign.
 
-Next: players write in. On some laptops, your character runs twice as far. Time to use all of this at once.
+Next: players write in. On some laptops, your character gets only half as far. Time to use all of this at once.
 
 ## Check the units first {#full-units}
 <!-- locator: Full text -->

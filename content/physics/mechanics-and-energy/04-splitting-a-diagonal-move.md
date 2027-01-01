@@ -16,9 +16,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Draw a triangle: the path is the long side.'
-  - 'Cosine: the share next to the angle.'
-  - 'Sine: the share across from the angle.'
+  - 'A smaller one: 100 m/s at 20° from the ground, with cos 20° ≈ 0.94 and sin 20° ≈ 0.34.'
+  - 'Sideways touches the angle, so it gets the cosine: 100 × 0.94 = 94.'
+  - 'Up lies across from the angle, so it gets the sine: 100 × 0.34 = 34.'
+  - If the angle sits at straight up instead, the two swap.
   parts:
   - kind: number
     ask: How fast does it go sideways, in m/s?
@@ -50,9 +51,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Draw a triangle: the path is the long side.'
-  - 'Cosine: the share next to the angle.'
-  - 'Sine: the share across from the angle.'
+  - 'A smaller one: 100 m/s at 20° from the ground, with cos 20° ≈ 0.94 and sin 20° ≈ 0.34.'
+  - 'Sideways touches the angle, so it gets the cosine: 100 × 0.94 = 94.'
+  - 'Up lies across from the angle, so it gets the sine: 100 × 0.34 = 34.'
+  - If the angle sits at straight up instead, the two swap.
   parts:
   - kind: number
     ask: How fast does it go sideways, in m/s?
@@ -85,9 +87,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Draw a triangle: the path is the long side.'
-  - 'Cosine: the share next to the angle.'
-  - 'Sine: the share across from the angle.'
+  - 'A smaller one: 100 m/s at 20° from the ground, with cos 20° ≈ 0.94 and sin 20° ≈ 0.34.'
+  - 'Sideways touches the angle, so it gets the cosine: 100 × 0.94 = 94.'
+  - 'Up lies across from the angle, so it gets the sine: 100 × 0.34 = 34.'
+  - If the angle sits at straight up instead, the two swap.
   parts:
   - kind: number
     ask: How fast does it go sideways, in m/s?
@@ -120,9 +123,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - 'Draw a triangle: the path is the long side.'
-  - 'Cosine: the share next to the angle.'
-  - 'Sine: the share across from the angle.'
+  - 'A smaller one: 100 m/s at 20° from the ground, with cos 20° ≈ 0.94 and sin 20° ≈ 0.34.'
+  - 'Sideways touches the angle, so it gets the cosine: 100 × 0.94 = 94.'
+  - 'Up lies across from the angle, so it gets the sine: 100 × 0.34 = 34.'
+  - If the angle sits at straight up instead, the two swap.
   parts:
   - kind: number
     ask: How fast does it go sideways, in m/s?
@@ -164,9 +168,9 @@ exercises:
     - sideways
     - up
   solved:
-  - The sideways part is given. Mark it first.
-  - The up part squared is 5² − 3².
-  - 'Then look which way: up.'
+  - 'A smaller one: speed 13, sideways part −5, moving down.'
+  - The missing part squared is 13² − 5² = 144, so its size is 12.
+  - Down is minus, so the arrow ends at [−5, −12].
   parts:
   - kind: place
     ask: Drag the tip there.
@@ -206,9 +210,9 @@ exercises:
     - sideways
     - up
   solved:
-  - The up part is given. Mark it first.
-  - The sideways part squared is 5² − 4².
-  - 'Then look which way: to the right.'
+  - 'A smaller one: speed 13, sideways part −5, moving down.'
+  - The missing part squared is 13² − 5² = 144, so its size is 12.
+  - Down is minus, so the arrow ends at [−5, −12].
   parts:
   - kind: place
     ask: Drag the tip there.
@@ -249,9 +253,9 @@ exercises:
     - sideways
     - up
   solved:
-  - The sideways part is given. Mark it first.
-  - The up part squared is 10² − 6².
-  - 'Then look which way: up.'
+  - 'A smaller one: speed 13, sideways part −5, moving down.'
+  - The missing part squared is 13² − 5² = 144, so its size is 12.
+  - Down is minus, so the arrow ends at [−5, −12].
   parts:
   - kind: place
     ask: Drag the tip there.
@@ -341,9 +345,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Square both parts and add them.
-  - Take the square root of the sum.
-  - For the height, use the up part alone.
+  - 'A smaller one: 9 m/s sideways and 12 m/s up.'
+  - 'Path: 81 + 144 = 225, and the root of that is 15 m/s.'
+  - After 10 s it is 12 × 10 = 120 m higher. The sideways part adds no height.
   parts:
   - kind: number
     ask: How fast is it along its path, in m/s?
@@ -376,9 +380,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Square both parts and add them.
-  - Take the square root of the sum.
-  - For the height, use the up part alone.
+  - 'A smaller one: 9 m/s sideways and 12 m/s up.'
+  - 'Path: 81 + 144 = 225, and the root of that is 15 m/s.'
+  - After 10 s it is 12 × 10 = 120 m higher. The sideways part adds no height.
   parts:
   - kind: number
     ask: How fast is it along its path, in m/s?
@@ -412,9 +416,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Square both parts and add them.
-  - Take the square root of the sum.
-  - For the height, use the up part alone.
+  - 'A smaller one: 9 m/s sideways and 12 m/s up.'
+  - 'Path: 81 + 144 = 225, and the root of that is 15 m/s.'
+  - After 10 s it is 12 × 10 = 120 m higher. The sideways part adds no height.
   parts:
   - kind: number
     ask: How fast is it along its path, in m/s?
@@ -447,10 +451,80 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “the up part is always the smaller one.”'
+  - 'Try a flat throw: it fits. Try a steep one: the up part is bigger.'
+  - One case breaks the claim, so it’s “not always”. If nothing you try breaks it, ask why not.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: Equal at most, if the other part is 0.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - The slanted side is the longest one
+    wrong:
+    - t: Both parts are always above zero
+      note: A part can point left or down.
+    - t: The angle is always below 45°
+      note: Steep moves follow the same rule.
+    reply: In a right triangle, nothing is longer than the side across from the right angle.
+  prompt: '**Claim:** neither part is ever bigger than the speed along the path.'
+  reference_answer: A part is the share of the speed in one direction. A share is never more than the whole.
+  difficulty: 2
+- key: true-for-every-split-2
+  concept: rebuilding-a-move
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “the up part is always the smaller one.”'
+  - 'Try a flat throw: it fits. Try a steep one: the up part is bigger.'
+  - One case breaks the claim, so it’s “not always”. If nothing you try breaks it, ask why not.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: Whatever the two parts are.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - Every side grows alike
+    wrong:
+    - t: Doubling any part always adds 2 m/s
+      note: From 6 to 12 m/s it adds 6.
+    - t: The angle doubles as well
+      note: The direction stays the same. Only the size grows.
+    reply: 3 and 4 give 5. 6 and 8 give 10.
+  prompt: '**Claim:** if both parts double, the speed along the path doubles too.'
+  reference_answer: 'The same shape, twice as big: every side doubles, the slanted one too.'
+  difficulty: 2
+  case_of: true-for-every-split
+- key: true-for-every-split-3
+  case_of: true-for-every-split
+  concept: rebuilding-a-move
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “the up part is always the smaller one.”'
+  - 'Try a flat throw: it fits. Try a steep one: the up part is bigger.'
+  - One case breaks the claim, so it’s “not always”. If nothing you try breaks it, ask why not.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -460,7 +534,7 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: It holds only if one part is 0.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -476,66 +550,6 @@ exercises:
   prompt: '**Claim:** the speed along the path is the two parts added together.'
   reference_answer: The parts stand at a right angle. The straight way is shorter than going around the corner.
   difficulty: 2
-- key: true-for-every-split-2
-  concept: rebuilding-a-move
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: Whatever the two parts are.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - The whole triangle grows by the same factor
-    wrong:
-    - t: Doubling a part adds 2 m/s
-      note: From 6 to 12 m/s it adds 6.
-    - t: The angle doubles as well
-      note: The direction stays the same. Only the size grows.
-    reply: 3 and 4 give 5. 6 and 8 give 10.
-  prompt: '**Claim:** if both parts double, the speed along the path doubles too.'
-  reference_answer: 'The same shape, twice as big: every side doubles, the slanted one too.'
-  difficulty: 2
-  case_of: true-for-every-split
-- key: true-for-every-split-3
-  concept: rebuilding-a-move
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: Equal at most, if the other part is 0.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - The slanted side is the longest one
-    wrong:
-    - t: Parts are always positive
-      note: A part can point left or down.
-    - t: The angle is always below 45°
-      note: Steep moves follow the same rule.
-    reply: In a right triangle, nothing is longer than the side across from the right angle.
-  prompt: '**Claim:** neither part is ever bigger than the speed along the path.'
-  reference_answer: A part is the share of the speed in one direction. A share is never more than the whole.
-  difficulty: 2
-  case_of: true-for-every-split
 - key: angle-trouble
   concept: motion-components
   kind: check
@@ -546,10 +560,10 @@ exercises:
   - 'angle = 60    # degrees'
   - sideways = 10 * cos(angle)
   - 'print(round(sideways, 1))   # -9.5'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: a throw at 90° should give sideways = 0.'
+  - The code says 10 * cos(90) and prints −4.5, so that line is where the two part.
+  - 'Ask what each name holds there: 90 is in degrees, and cos counts in radians.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -574,9 +588,9 @@ exercises:
   - kind: choice
     ask: Why did the ball fly backward?
     right:
-    - 60 was read as radians, many full turns
+    - 60 was read as radians
     wrong:
-    - t: A cosine is always negative
+    - t: A cosine of an angle is negative
       note: It’s plus for every angle below 90°.
     - t: 10 m/s is too fast for the game
       note: Any speed would be turned the same way.
@@ -594,7 +608,10 @@ exercises:
   - angle = radians(30)
   - up = 10 * cos(angle)
   - 'print(round(up, 1))   # 8.7'
-  solved: *id003
+  solved:
+  - 'A smaller one: a throw at 90° should give sideways = 0.'
+  - The code says 10 * cos(90) and prints −4.5, so that line is where the two part.
+  - 'Ask what each name holds there: 90 is in degrees, and cos counts in radians.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -617,11 +634,11 @@ exercises:
   - kind: choice
     ask: How can you catch this without a formula?
     right:
-    - A flat leap must go more sideways than up
+    - Flat means more sideways than up
     wrong:
     - t: The up part must always be 5
       note: Only for this leap.
-    - t: The result must be a whole number
+    - t: A right result is always a whole number
       note: Most results aren’t.
     reply: 'Try 0°: nothing may go up. cos 0° is 1, so it can’t be the up part.'
   prompt: A frog leaps at 10 m/s, only 30° above the ground. In the game it shoots up almost to the roof.
@@ -638,7 +655,10 @@ exercises:
   - angle = radians(90)
   - sideways = 10 * cos(angle)
   - 'print(round(sideways, 1))   # 0.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: a throw at 90° should give sideways = 0.'
+  - The code says 10 * cos(90) and prints −4.5, so that line is where the two part.
+  - 'Ask what each name holds there: 90 is in degrees, and cos counts in radians.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -650,7 +670,7 @@ exercises:
     right:
     - Straight up, nothing is left for sideways
     wrong:
-    - t: The code ran without an error
+    - t: The code ran to its end without an error
       note: Broken code often runs without one too.
     - t: Cosines are always small
       note: At 0° it’s 1, and the whole speed goes sideways.
@@ -667,41 +687,34 @@ exercises:
   code:
   - 'sideways, up = 3, 4   # m/s'
   - speed = sideways + up
-  - 'print(speed)   # 7'
-  solved: *id003
+  - print(speed)
+  solved:
+  - 'A smaller one: sideways is 1, up is 1. Walk through the code.'
+  - sideways + up gives 2. The real slanted way is √2, about 1.4.
+  - First follow the code. Then compare with your drawing.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Draw 3 to the side and 4 up. How long is the slanted line? Which line gets it wrong?
-    reply: Line 2 walks around the corner.
-  - kind: fix
-    ask: Fix it.
-    text: speed = {{(sideways**2 + up**2)}} ** 0.5
-    tiles:
-    - t: (sideways + up)
-      note: That’s the root of 7, about 2.6.
-    - t: (sideways * up)
-      note: That’s the root of 12, about 3.5.
-    reply: 9 + 16 = 25, and the root of 25 is 5.
-    typed:
-    - speed = (3**2 + 4**2) ** 0.5
-    - speed = (up**2 + sideways**2) ** 0.5
+  - kind: number
+    ask: What does it print?
+    right: 7
     slips:
-    - t: speed = sideways**2 + up**2
-      note: That’s 25. The root is missing.
+    - t: 5
+      note: That’s the right speed. This code works it out another way.
+    - t: 25
+      note: Nothing is squared in this code.
+    reply: 3 + 4 = 7. The real speed is 5.
   - kind: choice
-    ask: Why is 7 too much?
+    ask: What will players notice?
     right:
-    - The slanted way is shorter than side plus up
+    - They run faster on the diagonal
     wrong:
-    - t: The joystick moves too far
-      note: 3 and 4 are right.
-    - t: Speeds can’t be put together
-      note: They can, with the right triangle.
-    reply: 'Many games have this bug: characters run faster on the diagonal.'
-  prompt: The joystick points 3 to the side and 4 up. The character should move at 5 m/s, but it’s faster.
-  reference_answer: 'The two parts stand at a right angle: √(3² + 4²) = 5.'
+    - t: They run slower on the diagonal
+      note: 7 is more than 5.
+    - t: They run too fast in every direction
+      note: With one key held, the other part is 0, and the sum is right.
+    reply: With one key, 3 + 0 is right. Many games had this bug.
+  prompt: The joystick points 3 to the side and 4 up. Read the code before you run it.
+  reference_answer: The code adds 3 + 4 = 7. The slanted way is only √(3² + 4²) = 5, so characters run too fast,
+    but only on the diagonal.
   difficulty: 2
 - key: speed-from-parts-2
   concept: rebuilding-a-move
@@ -712,26 +725,34 @@ exercises:
   - 'sideways, up = 5, -12   # m/s'
   - squares = sideways**2 + up**2
   - speed = squares ** 0.5
-  - 'print(speed)   # 13.0'
-  solved: *id003
+  - print(speed)
+  solved:
+  - 'A smaller one: sideways is 1, up is 1. Walk through the code.'
+  - sideways + up gives 2. The real slanted way is √2, about 1.4.
+  - First follow the code. Then compare with your drawing.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 13
+    slips:
+    - t: -7
+      note: That’s the sum. The code squares both parts first.
+    - t: 17
+      note: That’s the way around the corner. Look at line 2.
+    - t: 169
+      note: Line 3 still takes the root.
+    reply: 25 + 144 = 169, and the root is 13.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: “Down is minus, so it should be slower.” What do you answer?
     right:
-    - Squaring removes the sign, as it should
+    - A sign says which way, not how fast
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The minus sign gets lost by mistake
+    - t: You’re right, take away the 12
+      note: Then a dive would be slower than a walk.
+    - t: The minus sign got lost by mistake
       note: 'It’s on purpose: the way down is as long as the way up.'
-    reply: The sign says which way. The length of the arrow doesn’t care.
-  prompt: 'A diver goes 5 m/s to the right and 12 m/s down. A tester says: “Down is minus, so the speed must be
-    smaller.”'
+    reply: Squaring removes the sign, as it should.
+  prompt: A diver goes 5 m/s to the right and 12 m/s down. Read the code before you run it.
   reference_answer: 25 + 144 = 169, and the root of 169 is 13. Down or up, the arrow is equally long.
   difficulty: 2
   case_of: speed-from-parts
@@ -744,40 +765,32 @@ exercises:
   - 'sideways, up = 8, 6   # m/s'
   - speed = 10
   - height = speed * 2
-  - 'print(height)   # 20'
-  solved: *id003
+  - print(height)
+  solved:
+  - 'A smaller one: sideways is 1, up is 1. Walk through the code.'
+  - sideways + up gives 2. The real slanted way is √2, about 1.4.
+  - First follow the code. Then compare with your drawing.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Which of the three numbers makes it climb? Which line uses another one?
-    reply: Line 3 measures along the slanted path.
-  - kind: fix
-    ask: Fix it.
-    text: height = {{up}} * 2
-    tiles:
-    - t: sideways
-      note: 'That’s how far it gets to the side: 16 m.'
-    - t: (speed - sideways)
-      note: The parts don’t add up like that.
-    reply: '6 m/s up for 2 s: 12 m.'
-    typed:
-    - height = 6 * 2
-    - height = 2 * up
+  - kind: number
+    ask: What does it print?
+    right: 20
     slips:
-    - t: height = up
-      note: That’s after one second.
+    - t: 12
+      note: That’s the real height. The code multiplies another number.
+    - t: 16
+      note: That’s how far it gets to the side.
+    reply: 10 × 2 = 20. The real height is 6 × 2 = 12 m.
   - kind: choice
-    ask: What was 20 m?
+    ask: What is that number really?
     right:
-    - The way along the slanted path
+    - The length of the slanted path
     wrong:
-    - t: The way to the side
-      note: That’s 16 m.
-    - t: The height after 4 s
+    - t: The way it got to the side so far
+      note: That’s 8 × 2 = 16 m.
+    - t: Its height after 4 s, not after 2 s
       note: That would be 24 m.
-    reply: 'Each part does its own job: up changes the height, sideways doesn’t.'
-  prompt: A drone flies along a slanted path for 2 s. The height on the screen is too big.
+    reply: Only the up part changes the height.
+  prompt: A drone flies along a slanted path for 2 s. Read the code before you run it.
   reference_answer: 'Only the up part climbs: 6 × 2 = 12 m.'
   difficulty: 2
   case_of: speed-from-parts
@@ -785,15 +798,16 @@ exercises:
   concept: motion-components
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Sideways part = speed × {{cosine}}. Up part = speed × {{sine}}.
-  decoys:
-  - angle
-  - radius
-  prompt: The angle is measured from the ground. Which part needs which?
-  reference_answer: Sideways lies next to the angle, so cosine. Up lies across from it, so sine.
+  dimension: application
+  prompt: A ramp rises at 30° from the floor. A box slides up it at 4 m/s.
+  reference_answer: 'The floor touches the angle, so it gets the cosine. Climbing is across from it: 4 × 0.5 = 2
+    m/s.'
   difficulty: 1
+  format: blanks
+  text: Its speed along the floor is 4 × {{cos 30°}}. It climbs at 4 × {{sin 30°}}, which is {{2}} m/s.
+  decoys:
+  - tan 30°
+  - '3.5'
 - key: parts-recall-2
   concept: motion-components
   kind: end_check
@@ -855,15 +869,15 @@ exercises:
   concept: rebuilding-a-move
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
+  prompt: A hiker ends 5 km east and 12 km north of camp. Put the steps to the straight way back in order.
+  reference_answer: Square each part, add the squares, and take the root last.
+  difficulty: 1
   format: order
   items:
-  - Square each part
-  - Add the two squares
-  - Take the square root
-  prompt: How do you get the speed from the sideways part and the up part?
-  reference_answer: Square both, add them, take the square root.
-  difficulty: 1
+  - 5² = 25 and 12² = 144
+  - 25 + 144 = 169
+  - √169 = 13 km
 - key: whole-recall-2
   concept: rebuilding-a-move
   kind: end_check
