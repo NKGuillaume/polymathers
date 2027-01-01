@@ -974,7 +974,7 @@ exercises:
   - t = up / 10
   - x = sideways * t
   - print(x)
-  wrong: 2
+  wrong: 1
   fix: t = 2 * up / 10
   decoys:
   - t = 2 * sideways / 10

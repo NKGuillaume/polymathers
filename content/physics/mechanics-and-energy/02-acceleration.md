@@ -957,7 +957,7 @@ exercises:
   - 'for second in range(3):'
   - '    v = a'
   - print(v)
-  wrong: 3
+  wrong: 2
   fix: '    v = v + a'
   decoys:
   - '    v = v - a'

@@ -111,11 +111,11 @@ weight-and-mass:
     lit:
     - 1
   options:
+  - t: Gravity really pulls equally on both
+    note: 60 N against 10 N. The pull isn’t equal.
   - t: It’s also 6 times as hard to speed up
     right: true
     note: Yes. The mass goes in twice, and it cancels.
-  - t: Gravity really pulls equally on both
-    note: 60 N against 10 N. The pull isn’t equal.
   - t: The roof is too low to see it win
     note: From any height they land together, as long as there’s no air.
   then: Weight = mass × g is the pull. Acceleration = pull ÷ mass. So everything falls with g, about 10 m/s² on Earth, if
@@ -181,13 +181,13 @@ free-fall:
     lit:
     - 1
   options:
-  - t: That the ball starts at 0
-    right: true
-    note: Yes. It reaches 10 m/s only at the end of that second.
   - t: How heavy the ball is
     note: Without air, the mass makes no difference.
   - t: That gravity grows on the way
     note: It stays the same all the way down.
+  - t: That the ball starts at 0
+    right: true
+    note: Yes. It reaches 10 m/s only at the end of that second.
   then: 'From rest, the average speed is half of the last one. After t seconds it has fallen 5 × t × t meters: 5, 20, 45,
     80.'
 - kind: ask
@@ -349,13 +349,13 @@ independent-motions:
         - 6
         - 0.0
   options:
-  - t: Throwing it sideways doesn’t change how it falls
-    right: true
-    note: Yes. At every second both are equally high.
   - t: The thrown one is faster, and that makes up for its longer way
     note: It is faster along its path. But the fall would take as long at any sideways speed.
   - t: They have the same mass
     note: With different masses they’d land together as well.
+  - t: Throwing it sideways doesn’t change how it falls
+    right: true
+    note: Yes. At every second both are equally high.
   then: Sideways, nothing pushes, so that velocity stays. Up and down, it’s free fall. The two share only the clock.
 landing-spot:
 - kind: ask
@@ -376,11 +376,11 @@ landing-spot:
     lit:
     - 1
   options:
+  - t: Gravity on the sideways part
+    note: Gravity pulls down only. The 4 m/s stay.
   - t: The way back down
     right: true
     note: Yes. After 1 s it’s at the top, not on the ground.
-  - t: Gravity on the sideways part
-    note: Gravity pulls down only. The 4 m/s stay.
   - t: The weight of the character
     note: Without air, the mass makes no difference.
   then: 'First ask the up and down part: how long is it in the air? Then give that time to the sideways part: sideways speed
@@ -399,11 +399,11 @@ landing-spot:
     - 'computed: 8 m'
     - 'measured: 3 m'
   options:
+  - t: It’s too light for gravity to pull
+    note: It falls, so gravity does pull it.
   - t: Air slows its sideways part, too
     right: true
     note: Yes. Then the sideways velocity doesn’t stay the same.
-  - t: It’s too light for gravity to pull
-    note: It falls, so gravity does pull it.
   - t: Its two parts are swapped
     note: Both left the same way, with the same parts.
   then: 'The recipe needs free fall: nothing but gravity. With strong drag you go in tiny steps instead, and work out both
@@ -505,13 +505,13 @@ centripetal-acceleration:
         t: a
         tone: active
   options:
-  - t: The direction of the velocity
-    right: true
-    note: Yes. And a new direction means a new velocity.
   - t: The speed, a little
     note: It shows 10 m/s all the time.
   - t: The distance to the center
     note: On a circle, that stays the same too.
+  - t: The direction of the velocity
+    right: true
+    note: Yes. And a new direction means a new velocity.
   then: A change in direction is an acceleration. On a circle at a steady speed it points to the center, and its size is
     speed × speed ÷ radius.
 centripetal-force:
@@ -555,13 +555,13 @@ centripetal-force:
     - 'you: want to go straight on'
     - 'door: turns left, into you'
   options:
-  - t: None. The door pushes you inward
-    right: true
-    note: Yes. Without the door you’d go straight on, while the car turns away to the left.
   - t: An outward force of every circle
     note: Who should be pulling? Nobody out there touches you.
   - t: Gravity
     note: It points down, as always.
+  - t: None. The door pushes you inward
+    right: true
+    note: Yes. Without the door you’d go straight on, while the car turns away to the left.
   then: No outward force acts on you. Your body keeps its velocity, and the door has to push it into the circle.
 - kind: ask
   alt: A car in a bend at a steady speed has only an inward force. A car that also brakes has an inward force and a force
@@ -579,11 +579,11 @@ centripetal-force:
     lit:
     - 1
   options:
+  - t: The inward part of the force
+    note: At each moment it still does, with the speed of that moment.
   - t: The part of the force along the path
     right: true
     note: Yes. The inward part still follows the rule, with the speed of that moment.
-  - t: The inward part of the force
-    note: At each moment it still does, with the speed of that moment.
   - t: The mass of the car
     note: You need to know that before you start.
   then: The rule gives the inward part. If the speed changes as well, there’s also a push along the path, and the whole
@@ -2339,11 +2339,11 @@ orbits:
     lit:
     - 1
   options:
+  - t: Gravity is switched off up there
+    note: Then it would go straight on and leave the Earth.
   - t: The ground bends away just as fast
     right: true
     note: Yes. It falls around the Earth and never onto it.
-  - t: Gravity is switched off up there
-    note: Then it would go straight on and leave the Earth.
   - t: Its speed holds it up
     note: Nothing holds it up. It does fall, 5 m in this first second.
   then: An orbit is a fall that keeps missing the ground. Gravity is the inward force, so speed × speed ÷ radius = g. No
@@ -2385,13 +2385,13 @@ weightlessness:
     - 'astronaut: 8.7 m/s²'
     - 'cup: 8.7 m/s²'
   options:
-  - t: They and the station fall together
-    right: true
-    note: Yes. The floor falls as fast as their feet, so nothing presses.
   - t: There’s no air around the station
     note: Inside there is air, and they float all the same.
   - t: The pull is too weak to notice
     note: For 80 kg it’s about 700 N. On Earth you notice that very well.
+  - t: They and the station fall together
+    right: true
+    note: Yes. The floor falls as fast as their feet, so nothing presses.
   then: You feel your weight when a floor pushes back. In free fall no floor does, so you float, although gravity pulls.
 - kind: ask
   alt: A log of the space station. Its height sinks slowly from 420 to 415 kilometers. Then a short push from an engine
