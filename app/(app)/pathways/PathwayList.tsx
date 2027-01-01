@@ -6,7 +6,7 @@ import { Plate } from "@/components/Plate";
 import { RowLink } from "@/components/ui/Pending";
 import { INPUT } from "@/components/ui/styles";
 import { find, type PathwayRow } from "@/lib/find-pathway";
-import { lessonCount } from "@/lib/lesson-count";
+import { pathwayCount } from "@/lib/lesson-count";
 
 type Row = PathwayRow & { subjectSlug?: string };
 
@@ -66,7 +66,7 @@ export function PathwayList({ rows, children }: { rows: Row[]; children: React.R
               </h2>
               <ul className="-mx-2 mt-3 grid gap-1 sm:grid-cols-2 sm:gap-x-4">
                 {list.map((p) => (
-                  <Item key={p.slug} p={p} note={p.enrolled ? `${p.done} of ${lessonCount(p.lessons.length)}` : lessonCount(p.lessons.length)} />
+                  <Item key={p.slug} p={p} note={p.enrolled ? `${p.done} of ${pathwayCount(p.lessons.length, p.slug)}` : pathwayCount(p.lessons.length, p.slug)} />
                 ))}
               </ul>
             </section>
