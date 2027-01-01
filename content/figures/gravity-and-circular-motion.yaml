@@ -1466,9 +1466,9 @@ orbits:
   - t: 7.5 km/s
     figure:
       kind: plot
-      alt: The Earth as a circle, and the path of a ball shot sideways from a tower 400 km high. It lands almost on the
-        other side.
-      caption: It lands almost on the other side.
+      alt: The Earth as a circle, and the path of a ball shot sideways from a tower 400 km high. It lands about a third
+        of the way around.
+      caption: It lands about a third of the way around.
       equal: true
       axes: false
       x:
