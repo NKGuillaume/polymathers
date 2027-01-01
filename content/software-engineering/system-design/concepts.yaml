@@ -1,25 +1,25 @@
 - slug: system-requirements
   name: Requirements
-  definition: What a system must do (functional) and how well it must do it (quality), written so that you could check
-    it.
+  definition: What a system must do (functional) and how well it must do it (quality), written so that you
+    could check it.
   prereqs: []
 - slug: capacity-estimates
   name: Rough numbers
-  definition: Quick sums for requests per second, storage and traffic. They only have to be right to within a factor
-    of a few.
+  definition: Quick sums for requests per second, storage and traffic. They only have to be right to within
+    a factor of a few.
   prereqs:
   - system-requirements
 - slug: latency-and-throughput
   name: Latency and throughput
-  definition: Latency is the time for one request, throughput the number finished per second. A system that scales
-    well keeps both good as the load grows.
+  definition: Latency is the time for one request, throughput the number finished per second. A system that
+    scales well keeps both good as the load grows.
   prereqs:
   - capacity-estimates
   - tail-latency
 - slug: availability-arithmetic
   name: Availability in numbers
-  definition: The share of time in which a service works. Parts that are all needed multiply their availability. Copies
-    of which one is enough multiply their failures.
+  definition: The share of time in which a service works. Parts that are all needed multiply their availability.
+    Copies of which one is enough multiply their failures.
   prereqs:
   - reliability
 - slug: load-balancing
@@ -30,8 +30,8 @@
   - reliability
 - slug: stateless-servers
   name: Stateless servers
-  definition: Servers that keep nothing of their own between requests. Any of them can then serve anybody, and can
-    be added or removed.
+  definition: Servers that keep nothing of their own between requests. Any of them can then serve anybody,
+    and can be added or removed.
   prereqs:
   - load-balancing
 - slug: reverse-proxy-layers
@@ -43,8 +43,8 @@
   - http-requests
 - slug: service-discovery
   name: Microservices and discovery
-  definition: Splitting a program into services that are released separately, and a registry that tells them which
-    instances of each are alive.
+  definition: Splitting a program into services that are released separately, and a registry that tells them
+    which instances of each are alive.
   prereqs:
   - stateless-servers
   - decoupling
@@ -69,30 +69,30 @@
   - latency-and-throughput
 - slug: cache-update-strategies
   name: When to write the cache
-  definition: Cache-aside, write-through, write-behind and refresh-ahead differ in who fills the cache, and in when
-    the database gets the value.
+  definition: Cache-aside, write-through, write-behind and refresh-ahead differ in who fills the cache, and
+    in when the database gets the value.
   prereqs:
   - cache-invalidation
 - slug: sql-or-nosql
   name: SQL or NoSQL
-  definition: Choosing a relational, key-value, document, wide-column or graph database by the questions that it has
-    to answer.
+  definition: Choosing a relational, key-value, document, wide-column or graph database by the questions that
+    it has to answer.
   prereqs:
   - relational-and-document-models
   - graph-data-models
   - atomic-transactions
 - slug: federation-and-denormalisation
   name: Federation and denormalisation
-  definition: Federation splits a database by subject. Denormalisation keeps an extra copy of a fact, to save work
-    on each read.
+  definition: Federation splits a database by subject. Denormalisation keeps an extra copy of a fact, to save
+    work on each read.
   prereqs:
   - normalisation
   - partitioning
   - caching
 - slug: failover-patterns
   name: Fail-over
-  definition: 'How a spare server takes over when another fails: active-passive or active-active, without losing writes
-    or having two leaders.'
+  definition: 'How a spare server takes over when another fails: active-passive or active-active, without
+    losing writes or having two leaders.'
   prereqs:
   - availability-arithmetic
   - leader-replication
@@ -101,15 +101,15 @@
   - leader-failover
 - slug: consistency-choices
   name: CAP and consistency
-  definition: When the network between copies fails, a copy gives an error or perhaps an old value. Choose for each
-    operation.
+  definition: When the network between copies fails, a copy gives an error or perhaps an old value. Choose
+    for each operation.
   prereqs:
   - linearizability
   - replication-lag
 - slug: message-queues
   name: Work queues
-  definition: A waiting line between the part that accepts work and the part that does it. The user need not wait,
-    and peaks are smoothed.
+  definition: A waiting line between the part that accepts work and the part that does it. The user need not
+    wait, and peaks are smoothed.
   prereqs:
   - stateless-servers
 - slug: idempotent-operations
@@ -120,28 +120,29 @@
   - partial-failure
 - slug: tcp-and-udp
   name: TCP and UDP
-  definition: TCP delivers every byte in order and repeats what is lost. UDP sends single packets with no promise.
-    HTTP/3 uses UDP by way of QUIC.
+  definition: TCP delivers every byte in order and repeats what is lost. UDP sends single packets with no
+    promise. HTTP/3 uses UDP by way of QUIC.
   prereqs:
   - http-requests
   - latency-and-throughput
 - slug: rpc-and-rest
   name: RPC and REST
-  definition: Two styles of interface. RPC names actions and looks like a function call. REST names things and uses
-    the methods of HTTP.
+  definition: Two styles of interface. RPC names actions and looks like a function call. REST names things
+    and uses the methods of HTTP.
   prereqs:
   - web-apis-and-json
   - partial-failure
   - tcp-and-udp
 - slug: api-contracts
   name: API design
-  definition: 'The promise that a service makes to its callers: names, fields, errors and paging. Changes must not
-    break those who rely on it.'
+  definition: 'The promise that a service makes to its callers: names, fields, errors and paging. Changes
+    must not break those who rely on it.'
   prereqs:
   - system-requirements
 - slug: rate-limiting
   name: Rate limiting
-  definition: Allowing each caller only so many requests in a given time, so that one of them cannot use up everything.
+  definition: Allowing each caller only so many requests in a given time, so that one of them cannot use up
+    everything.
   prereqs:
   - api-contracts
   - capacity-estimates
@@ -153,31 +154,32 @@
   - rate-limiting
 - slug: service-security-basics
   name: Basic security of a service
-  definition: Know who is asking, check each right, encrypt data, check input, and give each part only the rights
-    it needs.
+  definition: Know who is asking, check each right, encrypt data, check input, and give each part only the
+    rights it needs.
   prereqs:
   - cookies-and-sessions
   - sql-injection
   - cross-site-scripting
 - slug: service-level-objectives
   name: Goals and monitoring
-  definition: A measurable goal for a service, such as 99.9% good requests in 30 days. What is left over is the error
-    budget.
+  definition: A measurable goal for a service, such as 99.9% good requests in 30 days. What is left over is
+    the error budget.
   prereqs:
   - tail-latency
   - reliability
   - availability-arithmetic
 - slug: design-walkthrough
   name: A design, step by step
-  definition: Going from needs to numbers to a simple design, then finding the weakest part and improving only that.
+  definition: Going from needs to numbers to a simple design, then finding the weakest part and improving
+    only that.
   prereqs:
   - caching
   - load-balancing
   - message-queues
 - slug: calls-from-user-actions
   name: Calls from user actions
-  definition: Each action of a user becomes one API call. For each call, write down what goes in and what must come
-    back.
+  definition: Each action of a user becomes one API call. For each call, write down what goes in and what
+    must come back.
   prereqs:
   - system-requirements
   - rpc-and-rest
@@ -185,8 +187,8 @@
   - api-contracts
 - slug: keys-from-reads
   name: Keys chosen by the reads
-  definition: List how the data will be read. What each frequent read searches by becomes a key or an index of the
-    table.
+  definition: List how the data will be read. What each frequent read searches by becomes a key or an index
+    of the table.
   prereqs:
   - calls-from-user-actions
   - primary-and-foreign-keys
@@ -205,8 +207,8 @@
   - remote-call-pitfalls
 - slug: circuit-breakers
   name: Circuit breakers
-  definition: After several failures, a circuit breaker stops the calls to a part for a while. Then it lets a trial
-    call through and decides again.
+  definition: After several failures, a circuit breaker stops the calls to a part for a while. Then it lets
+    a trial call through and decides again.
   prereqs:
   - fallback-answers
   - partial-failure
@@ -215,8 +217,8 @@
   - ambiguous-retries
 - slug: request-tracing
   name: Following one request
-  definition: Each request gets a number that travels with it. All parts note their times under this number, so
-    one slow request can be followed through the system.
+  definition: Each request gets a number that travels with it. All parts note their times under this number,
+    so one slow request can be followed through the system.
   prereqs:
   - latency-and-throughput
   - service-discovery
@@ -225,7 +227,8 @@
   - finding-the-bottleneck
 - slug: rollback-first
   name: Rolling back first
-  definition: If a change caused the trouble, go back to the last good version first, and look for the cause afterwards.
+  definition: If a change caused the trouble, go back to the last good version first, and look for the cause
+    afterwards.
   prereqs:
   - request-tracing
   - service-level-objectives
@@ -234,8 +237,8 @@
   - evolvability
 - slug: timeline-rules
   name: The rules of a timeline
-  definition: 'A timeline is a set of rules: whose posts appear, in which order, how far back, and how soon a change
-    must show.'
+  definition: 'A timeline is a set of rules: whose posts appear, in which order, how far back, and how soon
+    a change must show.'
   prereqs:
   - system-requirements
   related:
@@ -243,8 +246,8 @@
   - fan-out-on-read
 - slug: follows-both-ways
   name: Followers in both directions
-  definition: Following goes in one direction, but it is asked about from both ends. So each follow is stored to
-    be found by follower and by followed.
+  definition: Following goes in one direction, but it is asked about from both ends. So each follow is stored
+    to be found by follower and by followed.
   prereqs:
   - keys-from-reads
   - timeline-rules
@@ -262,8 +265,8 @@
   - multicolumn-index-order
 - slug: search-freshness
   name: How soon a post is found
-  definition: A new post can be found only after all the waits on its way into the search. The longest waits, added
-    up, give the worst case.
+  definition: A new post can be found only after all the waits on its way into the search. The longest waits,
+    added up, give the worst case.
   prereqs:
   - message-queues
   - inverted-index
@@ -281,8 +284,8 @@
   - content-delivery-networks
 - slug: media-variants
   name: Other sizes, made later
-  definition: The original is kept. Smaller sizes of a photo or video are made from it in background work, and each
-    screen gets the size that it needs.
+  definition: The original is kept. Smaller sizes of a photo or video are made from it in background work,
+    and each screen gets the size that it needs.
   prereqs:
   - direct-uploads
   - message-queues
@@ -301,8 +304,8 @@
   - change-data-capture
 - slug: limit-crossing-alerts
   name: Alerts at the moment of crossing
-  definition: A warning belongs to the moment in which a total crosses its limit. Before the change it was not over
-    the limit, and after it, it is.
+  definition: A warning belongs to the moment in which a total crosses its limit. Before the change it was
+    not over the limit, and after it, it is.
   prereqs:
   - notices-not-polling
   - aggregate-functions
@@ -317,8 +320,8 @@
   - monthly-to-per-second
 - slug: conditional-fetches
   name: Conditional fetches
-  definition: The crawler sends along the label of its copy. If nothing has changed, the server answers with a few
-    bytes and not with the whole page.
+  definition: The crawler sends along the label of its copy. If nothing has changed, the server answers with
+    a few bytes and not with the whole page.
   prereqs:
   - http-responses
   - adaptive-recrawl
@@ -326,8 +329,8 @@
   - content-delivery-networks
 - slug: copies-along-the-ring
   name: Copies along the ring
-  definition: Each value is saved on the next few different servers along the ring, and these servers stand in different
-    buildings.
+  definition: Each value is saved on the next few different servers along the ring, and these servers stand
+    in different buildings.
   prereqs:
   - consistent-hashing
   - quorum-reads-and-writes
@@ -336,10 +339,67 @@
   - replication-lag
 - slug: hinted-handoff
   name: Hinted handoff
-  definition: If a server is down, another one takes the write for it, with a note saying whom it is for, and hands
-    it over later.
+  definition: If a server is down, another one takes the write for it, with a note saying whom it is for,
+    and hands it over later.
   prereqs:
   - copies-along-the-ring
   related:
   - choosing-timeouts
   - fallback-answers
+- slug: systems-scaling
+  name: Scaling up and scaling out
+  definition: Scaling up gives one machine more resources. Scaling out adds machines and distributes independent
+    work. Check the shared bottleneck before assuming capacities add.
+  prereqs: []
+- slug: systems-health-checks
+  name: 'Health checks: skip a server that’s down'
+  definition: A readiness probe tests whether an instance can serve traffic. Remove an instance after a failure
+    threshold and admit it again after successful probes. A liveness check instead asks whether a restart
+    is needed.
+  prereqs:
+  - load-balancing
+- slug: systems-eviction
+  name: Cache eviction
+  definition: Eviction frees space when the cache is full. Least recently used removes the entry whose latest
+    access was earliest. A read updates recency even if the value never changes.
+  prereqs:
+  - cache-invalidation
+- slug: systems-replication
+  name: Replication
+  definition: Replication maintains copies of the same records. A synchronous write waits for specified replicas.
+    Asynchronous copying reduces waiting at the cost of lag and possible loss if the primary fails early.
+  prereqs:
+  - sql-or-nosql
+- slug: systems-sharding
+  name: Sharding
+  definition: Sharding divides distinct data across owners using a shard key. Queries with that key can target
+    one shard. A popular key can overload one owner even when the data is evenly divided.
+  prereqs:
+  - systems-replication
+- slug: systems-partition-tradeoff
+  name: The CAP trade-off
+  definition: During a network partition, CAP forces a choice between a single up-to-date view and a successful
+    response to every request at a working node. A disconnected site can refuse an operation or accept the
+    risk of disagreement. Choose per operation.
+  prereqs:
+  - consistency-choices
+- slug: systems-pub-sub
+  name: Pub/sub (optional)
+  definition: A publisher emits an event to a topic. Each subscription receives its own delivery. Workers
+    on the same subscription can share its work while another subscription progresses independently.
+  prereqs:
+  - message-queues
+- slug: systems-retry-budget
+  name: Timeouts and retries
+  definition: A timeout bounds waiting for one attempt. Retry transient failures within a total deadline and
+    an attempt limit. Increase delays and add random jitter to spread clients out, and check that repeating
+    the operation is safe.
+  prereqs:
+  - systems-pub-sub
+- slug: systems-observability
+  name: Logs and metrics
+  definition: Metrics summarize counts, rates and durations over time. Logs describe individual events with
+    timestamps and identifiers. Compare rates using matching windows and inspect examples before blaming a
+    change.
+  prereqs:
+  - circuit-breakers

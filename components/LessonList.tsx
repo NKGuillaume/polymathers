@@ -31,7 +31,7 @@ export function LessonList({ lessons, done, levels, next, groups }: { lessons: L
           </span>
           <span className="flex min-w-0 flex-1 flex-col pt-1 wrap-anywhere sm:flex-row sm:gap-4">
             <span className="min-w-0 flex-1">
-              <span className="block text-title">{l.title}{route && route.starred && <span aria-label="Short route" className="ml-2 text-accent">★</span>}</span>
+              <span className="block text-title">{l.title}{route && route.starred && <span role="img" aria-label="Short route" className="ml-2 text-accent-edge">★</span>}</span>
               {!route && <span className="mt-0.5 block text-small text-text-2">{taughtIdeas(l).map((c) => c.name).join(", ")}</span>}
             </span>
             {(isDone || showsLevel) && (
