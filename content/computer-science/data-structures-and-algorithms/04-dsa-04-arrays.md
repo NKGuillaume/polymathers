@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Start at byte 100
   - Skip three slots of four bytes
@@ -126,15 +127,13 @@ exercises:
   concept: contiguous-arrays
   kind: check
   dimension: application
-  prompt: A courier knows the pickup index. Must the computer inspect earlier array slots?
-  reference_answer: Equal slot widths turn an index into an offset.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Yes, from slot zero
-    note: Equal slot widths turn an index into an offset.
-  - text: No, it can compute the address
-    correct: true
+  prompt: A photo strip begins at byte 64 and each frame takes 16 bytes. Which zero-based frame starts at
+    byte 144?
+  reference_answer: The offset of 80 bytes spans five whole frames.
+  difficulty: 3
+  format: numeric
+  answer: 5
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: contiguous-arrays
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A sample buffer starts at byte 80. Each slot takes 8 bytes. Where does index 5 start?
-  reference_answer: Add 40 bytes to the base.
+  prompt: A photo strip begins at byte 64 and each frame takes 16 bytes. Which zero-based frame starts at
+    byte 144?
+  reference_answer: The offset of 80 bytes spans five whole frames.
   difficulty: 3
   format: numeric
-  answer: 120
+  answer: 5
   tolerance: 0
 - key: first
   concept: contiguous-arrays
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Start at byte 100
   - Skip three slots of four bytes

@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Request cost for state 5
   - Compute and store 12
@@ -126,15 +127,12 @@ exercises:
   concept: dsa-saved-results
   kind: check
   dimension: application
-  prompt: Different routes reach exactly the same remaining problem. Can a deterministic answer be reused?
-  reference_answer: Identical inputs and rules yield the same result.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Yes, with the same full state
-    correct: true
-  - text: Never
-    note: Identical inputs and rules yield the same result.
+  prompt: Starting empty, an unlimited cache receives states A, B, A, C, B, A. How many computations are avoided?
+  reference_answer: Only first visits compute, including a legitimate zero result.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-saved-results
@@ -166,11 +164,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A game evaluates 40 calls over 9 distinct states, each evaluated once. How many calls reuse an answer?
-  reference_answer: Subtract nine computations from forty calls.
+  prompt: Starting empty, an unlimited cache receives states A, B, A, C, B, A. How many computations are avoided?
+  reference_answer: Only first visits compute, including a legitimate zero result.
   difficulty: 3
   format: numeric
-  answer: 31
+  answer: 3
   tolerance: 0
 - key: first
   concept: dsa-saved-results
@@ -191,7 +189,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Request cost for state 5
   - Compute and store 12

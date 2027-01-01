@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Pick 5 from [8, 5, 3, 5]
   - Group [3], [5, 5] and [8]
@@ -129,15 +130,12 @@ exercises:
   concept: dsa-pivot-partition
   kind: check
   dimension: application
-  prompt: A pivot separates low and high prices. Are the two sides necessarily sorted?
-  reference_answer: Partitioning promises only how values compare to the pivot.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'No'
-    correct: true
-  - text: 'Yes'
-    note: Partitioning promises only how values compare to the pivot.
+  prompt: Partition ratings 3, 5, 3, 8, 1, 3 around 3. How many elements in total remain in the outer groups?
+  reference_answer: One smaller and two larger ratings need further processing.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-pivot-partition
@@ -169,11 +167,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Scores [6, 1, 6, 3, 9] use pivot 6. At what zero-based index does the equal block start?
-  reference_answer: Two values are smaller.
+  prompt: Partition ratings 3, 5, 3, 8, 1, 3 around 3. How many elements in total remain in the outer groups?
+  reference_answer: One smaller and two larger ratings need further processing.
   difficulty: 3
   format: numeric
-  answer: 2
+  answer: 3
   tolerance: 0
 - key: first
   concept: dsa-pivot-partition
@@ -194,7 +192,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Pick 5 from [8, 5, 3, 5]
   - Group [3], [5, 5] and [8]

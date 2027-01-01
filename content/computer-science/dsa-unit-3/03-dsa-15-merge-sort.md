@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Compare [2, 9] and [4, 6]
   - Take 2 then 4 then 6
@@ -126,15 +127,12 @@ exercises:
   concept: merge-sort
   kind: check
   dimension: application
-  prompt: Two sorted pickup lists start with 4 and 7. Which value belongs first in their merged list?
-  reference_answer: Neither list can hide anything smaller than its own front.
-  difficulty: 2
-  format: choice
-  options:
-  - text: '7'
-    note: Neither list can hide anything smaller than its own front.
-  - text: '4'
-    correct: true
+  prompt: Interleave sorted feeds 1, 5, 9 and 2, 6. Count front comparisons before one feed runs out.
+  reference_answer: Compare for 1, 2, 5 and 6. Append 9 directly.
+  difficulty: 3
+  format: numeric
+  answer: 4
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: merge-sort
@@ -166,11 +164,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Sorted scores [1, 6, 8] and [3, 7] merge. Which number appears fourth?
-  reference_answer: The result starts 1, 3, 6, 7.
+  prompt: Interleave sorted feeds 1, 5, 9 and 2, 6. Count front comparisons before one feed runs out.
+  reference_answer: Compare for 1, 2, 5 and 6. Append 9 directly.
   difficulty: 3
   format: numeric
-  answer: 7
+  answer: 4
   tolerance: 0
 - key: first
   concept: merge-sort
@@ -191,7 +189,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Compare [2, 9] and [4, 6]
   - Take 2 then 4 then 6

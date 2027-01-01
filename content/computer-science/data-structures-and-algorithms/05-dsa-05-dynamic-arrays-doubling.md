@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Fill four slots
   - Allocate eight and copy four
@@ -126,15 +127,13 @@ exercises:
   concept: dsa-array-doubling
   kind: check
   dimension: application
-  prompt: A list has four items in four slots. Can the next append always fit in place?
-  reference_answer: A full backing array may need a new block.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'No'
-    correct: true
-  - text: 'Yes'
-    note: A full backing array may need a new block.
+  prompt: A recording buffer doubles from capacity 1 and never shrinks. How many old frames are copied in
+    total while saving its first nine frames?
+  reference_answer: Copies occur at 1, 2, 4 and 8.
+  difficulty: 3
+  format: numeric
+  answer: 15
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-array-doubling
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A log doubles from capacity 8 when full. How many unused slots just after entry 9?
-  reference_answer: Sixteen slots now hold nine entries.
+  prompt: A recording buffer doubles from capacity 1 and never shrinks. How many old frames are copied in
+    total while saving its first nine frames?
+  reference_answer: Copies occur at 1, 2, 4 and 8.
   difficulty: 3
   format: numeric
-  answer: 7
+  answer: 15
   tolerance: 0
 - key: first
   concept: dsa-array-doubling
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Fill four slots
   - Allocate eight and copy four

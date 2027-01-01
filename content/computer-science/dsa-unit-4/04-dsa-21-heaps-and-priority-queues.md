@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Remove 2 from [2, 4, 6, 9]
   - Move 9 to the root
@@ -126,15 +127,13 @@ exercises:
   concept: heaps
   kind: check
   dimension: application
-  prompt: A dispatcher repeatedly takes the earliest deadline. Which value belongs at a min-heap root?
-  reference_answer: The root must beat every descendant.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Smallest deadline
-    correct: true
-  - text: Latest deadline
-    note: The root must beat every descendant.
+  prompt: A min-heap contains priorities 4, 8, 10, 12. Remove the minimum, then insert 6. Which priority leaves
+    next?
+  reference_answer: After removing four, six is the smallest.
+  difficulty: 3
+  format: numeric
+  answer: 6
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: heaps
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A min-heap of jobs receives priorities 12, 4, 7 and 2. What is the second extracted priority?
-  reference_answer: Two is first, then four.
+  prompt: A min-heap contains priorities 4, 8, 10, 12. Remove the minimum, then insert 6. Which priority leaves
+    next?
+  reference_answer: After removing four, six is the smallest.
   difficulty: 3
   format: numeric
-  answer: 4
+  answer: 6
   tolerance: 0
 - key: first
   concept: heaps
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Remove 2 from [2, 4, 6, 9]
   - Move 9 to the root

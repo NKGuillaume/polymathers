@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Offer A to B for 8 and A to C for 2
   - Settle C and add the edge to B costing 3
@@ -128,15 +129,13 @@ exercises:
   concept: dsa-weighted-paths
   kind: check
   dimension: application
-  prompt: Travel costs vary but are nonnegative. Which unsettled stop comes next in Dijkstra’s search?
-  reference_answer: Distances measure accumulated cost.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Lowest tentative total
-    correct: true
-  - text: Fewest edges from home
-    note: Distances measure accumulated cost.
+  prompt: From a depot, a direct trip costs 13. A detour costs 3 to X, 4 from X to Y and 2 from Y to the destination.
+    By how much does relaxation lower 13?
+  reference_answer: The detour costs nine.
+  difficulty: 3
+  format: numeric
+  answer: 4
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-weighted-paths
@@ -168,12 +167,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A cable route to X costs 6. Extending through X costs 7 more. Y already has cost 12. What value
-    remains for Y?
-  reference_answer: Thirteen is worse than twelve.
+  prompt: From a depot, a direct trip costs 13. A detour costs 3 to X, 4 from X to Y and 2 from Y to the destination.
+    By how much does relaxation lower 13?
+  reference_answer: The detour costs nine.
   difficulty: 3
   format: numeric
-  answer: 12
+  answer: 4
   tolerance: 0
 - key: first
   concept: dsa-weighted-paths
@@ -194,7 +193,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Offer A to B for 8 and A to C for 2
   - Settle C and add the edge to B costing 3

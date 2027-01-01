@@ -13,7 +13,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Begin at depot depth 0
   - Follow one edge to aisle depth 1
@@ -129,16 +130,13 @@ exercises:
   concept: dsa-tree-paths
   kind: check
   dimension: application
-  prompt: A warehouse hierarchy has one root and each other node has one parent. Can two different simple
-    paths join the same two nodes?
-  reference_answer: Two routes would create a cycle.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'Yes'
-    note: Two routes would create a cycle.
-  - text: 'No'
-    correct: true
+  prompt: A family tree contains a great-grandparent, grandparent, parent and child on one path. How many
+    edges from first to last?
+  reference_answer: Each change of generation is one edge.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-tree-paths
@@ -170,11 +168,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A directory tree has 19 folders including its root. How many parent links?
-  reference_answer: Every folder except the root has one parent.
+  prompt: A family tree contains a great-grandparent, grandparent, parent and child on one path. How many
+    edges from first to last?
+  reference_answer: Each change of generation is one edge.
   difficulty: 3
   format: numeric
-  answer: 18
+  answer: 3
   tolerance: 0
 - key: first
   concept: dsa-tree-paths
@@ -196,7 +195,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Begin at depot depth 0
   - Follow one edge to aisle depth 1

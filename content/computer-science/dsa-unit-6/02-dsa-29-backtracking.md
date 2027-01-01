@@ -13,7 +13,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Reserve seat A for Jo
   - Discover Pat can only use A
@@ -128,16 +129,13 @@ exercises:
   concept: backtracking-search
   kind: check
   dimension: application
-  prompt: A partial route already breaks a hard capacity limit and later stops only add cargo. Can finishing
-    it repair the overload?
-  reference_answer: The load can only increase.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'No'
-    correct: true
-  - text: 'Yes'
-    note: The load can only increase.
+  prompt: A puzzle places one of three distinct symbols in each of two spaces without repetition. How many
+    complete assignments should a correct undo step allow?
+  reference_answer: Each of three first choices leaves two second choices.
+  difficulty: 3
+  format: numeric
+  answer: 6
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: backtracking-search
@@ -169,11 +167,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Five distinct books can fill two ordered slots without reuse. How many branches reach length two?
-  reference_answer: Five choices leave four second choices.
+  prompt: A puzzle places one of three distinct symbols in each of two spaces without repetition. How many
+    complete assignments should a correct undo step allow?
+  reference_answer: Each of three first choices leaves two second choices.
   difficulty: 3
   format: numeric
-  answer: 20
+  answer: 6
   tolerance: 0
 - key: first
   concept: backtracking-search
@@ -195,7 +194,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Reserve seat A for Jo
   - Discover Pat can only use A

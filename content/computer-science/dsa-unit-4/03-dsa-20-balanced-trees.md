@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Insert 1, 2, 3 in order
   - Rotate left at 1
@@ -126,15 +127,13 @@ exercises:
   concept: dsa-tree-balance
   kind: check
   dimension: application
-  prompt: A search tree grows only to the right. What happens to a lookup for the last key?
-  reference_answer: There is no substantial opposite branch to discard.
-  difficulty: 2
-  format: choice
-  options:
-  - text: It skips half at each step
-    note: There is no substantial opposite branch to discard.
-  - text: It visits every node
-    correct: true
+  prompt: An AVL node has child heights 2 and 5. If only the shorter side grows, how much additional height
+    is needed to meet the local rule?
+  reference_answer: The short side must reach at least four.
+  difficulty: 3
+  format: numeric
+  answer: 2
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-tree-balance
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A perfect binary tree holds 15 files. How many edges on a longest root path?
-  reference_answer: Levels hold 1, 2, 4 and 8 nodes.
+  prompt: An AVL node has child heights 2 and 5. If only the shorter side grows, how much additional height
+    is needed to meet the local rule?
+  reference_answer: The short side must reach at least four.
   difficulty: 3
   format: numeric
-  answer: 3
+  answer: 2
   tolerance: 0
 - key: first
   concept: dsa-tree-balance
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Insert 1, 2, 3 in order
   - Rotate left at 1

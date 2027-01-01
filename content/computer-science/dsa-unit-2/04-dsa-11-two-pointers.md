@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Compare 1 + 9 with target 13
   - Discard 1 because 10 is too small
@@ -130,15 +131,13 @@ exercises:
   concept: dsa-inward-pointers
   kind: check
   dimension: application
-  prompt: Two sorted prices sum below the target at the outer ends. Which end can you discard?
-  reference_answer: Even the largest partner is too small for the current minimum.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The smaller end
-    correct: true
-  - text: The larger end
-    note: Even the largest partner is too small for the current minimum.
+  prompt: In sorted prices 1, 4, 8, 10, seek 12. How many outer-pair sums are tested before success, including
+    the match?
+  reference_answer: The sums are 11, 14 and 12.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-inward-pointers
@@ -171,12 +170,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A boat needs two distinct riders totaling 90 kg. From [35, 40, 50, 70] what is the lighter matching
-    mass?
-  reference_answer: Forty pairs with fifty.
+  prompt: In sorted prices 1, 4, 8, 10, seek 12. How many outer-pair sums are tested before success, including
+    the match?
+  reference_answer: The sums are 11, 14 and 12.
   difficulty: 3
   format: numeric
-  answer: 40
+  answer: 3
   tolerance: 0
 - key: first
   concept: dsa-inward-pointers
@@ -197,7 +196,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Compare 1 + 9 with target 13
   - Discard 1 because 10 is too small

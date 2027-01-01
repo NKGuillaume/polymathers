@@ -18,7 +18,7 @@ import { visibleLesson } from "@/lib/lesson";
 import { lessonTabTitle } from "@/lib/page-title";
 import { practiceCard } from "@/lib/practice-card";
 import { serverClient } from "@/lib/supabase/server";
-import { lessonCount } from "@/lib/lesson-count";
+import { pathwayCount } from "@/lib/lesson-count";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   return { title: await lessonTabTitle((await params).slug, "checkpoint") };
@@ -121,7 +121,7 @@ export default async function RecallPage({ params, searchParams }: { params: Pro
   const goOn = next ? { href: `/lesson/${next.slug}`, label: `Next: ${next.title}` } : { href: `/pathways/${pathway.slug}`, label: "Back to the pathway" };
   const retry = (primary: boolean) => (
     <form action={startRecall.bind(null, lesson.slug)}>
-      <SubmitButton primary={primary}>Try again with new questions</SubmitButton>
+      <SubmitButton primary={primary}>{unitCheckpoint(lesson.slug) ? "Retry these ten questions" : "Try again with new questions"}</SubmitButton>
     </form>
   );
   const title = resultTitle({ ideasToPractise: gaps.length, nextLessonNeedsThem: held.length > 0, isPathwayFinished: finished === total });
@@ -134,7 +134,7 @@ export default async function RecallPage({ params, searchParams }: { params: Pro
           <figcaption className="mt-3 flex justify-between gap-4 text-small">
             <span className="font-semibold">{pathway.title}</span>
             <span className="shrink-0 text-text-2 tabular-nums">
-              {finished} of {lessonCount(total)}
+              {finished} of {pathwayCount(total, pathway.slug)}
             </span>
           </figcaption>
         </figure>

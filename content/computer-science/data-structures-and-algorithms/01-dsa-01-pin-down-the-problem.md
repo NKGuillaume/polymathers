@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - List five orders
   - Apply a two-order limit
@@ -126,15 +127,13 @@ exercises:
   concept: dsa-problem-contract
   kind: check
   dimension: application
-  prompt: An AI promises the fastest delivery route. Which missing fact can change the set of legal trips?
-  reference_answer: A driver who can carry two orders can combine stops.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Orders allowed per driver
-    correct: true
-  - text: Drivers’ names
-    note: A driver who can carry two orders can combine stops.
+  prompt: A trail group has 11 riders and two guides. Each shuttle holds 5 people including guides. How many
+    one-way shuttle loads for everyone?
+  reference_answer: Count all 13 passengers before rounding up.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-problem-contract
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A van carries four boxes. How many complete return trips deliver 17 boxes?
-  reference_answer: Four loads leave one box behind.
+  prompt: A trail group has 11 riders and two guides. Each shuttle holds 5 people including guides. How many
+    one-way shuttle loads for everyone?
+  reference_answer: Count all 13 passengers before rounding up.
   difficulty: 3
   format: numeric
-  answer: 5
+  answer: 3
   tolerance: 0
 - key: first
   concept: dsa-problem-contract
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - List five orders
   - Apply a two-order limit
@@ -199,6 +199,37 @@ exercises:
   reference_answer: List five orders → Apply a two-order limit → Round up to three trips
   difficulty: 2
   stage: apply
+- key: challenge
+  concept: dsa-problem-contract
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: Plan the fewest trips for a single van. Separate the data, the binding limits and the irrelevant
+    details.
+  reference_answer: The orders describe the work, the limits rule out illegal loads and the colors cannot
+    affect trip count.
+  format: sort
+  groups:
+    Input:
+    - List of parcels
+    - Weight of each parcel
+    Limit:
+    - At most 4 parcels per trip
+    - No load above 40 kg
+    Ignore:
+    - Logo color
+    - Driver’s favorite color
+- key: retry-challenge
+  case_of: challenge
+  concept: dsa-problem-contract
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: Six parcels weigh 8 kg each. The van carries up to 40 kg and at most four parcels. Minimum trips?
+  reference_answer: Weight permits five but count permits only four. Take four then two.
+  format: numeric
+  answer: 2
+  tolerance: 0
 ---
 
 ## Pin down the problem {#prediction}
@@ -236,6 +267,8 @@ Test the proposed solution against the smallest example you can construct. Which
 ### Why the repair works
 Reject routes over capacity first. A short route can still be illegal.
 
+<!-- task: challenge -->
+
 <!-- task: decision -->
 
 <!-- task: new-case -->
@@ -261,6 +294,8 @@ Before choosing a method, specify the input, the permitted moves and the output.
 Reject routes over capacity first. A short route can still be illegal.
 
 **A customer wants the best route. What resolves a tie between cheap and fast?** Minimizing time and minimizing cost can yield different winners.
+
+**Plan the fewest trips for a single van. Separate the data, the binding limits and the irrelevant details.** The orders describe the work, the limits rule out illegal loads and the colors cannot affect trip count.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

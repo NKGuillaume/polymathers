@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Compare 17 with root 20
   - Move left to 10
@@ -129,15 +130,12 @@ exercises:
   concept: binary-search-trees
   kind: check
   dimension: application
-  prompt: At key 20, where can key 13 still be in a search tree with distinct keys?
-  reference_answer: Everything on the right exceeds twenty.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Right subtree
-    note: Everything on the right exceeds twenty.
-  - text: Left subtree
-    correct: true
+  prompt: A search moves right at 30, then left at 50. Among 28, 39, 44 and 52, how many keys remain possible?
+  reference_answer: Only 39 and 44 fit both bounds.
+  difficulty: 3
+  format: numeric
+  answer: 2
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: binary-search-trees
@@ -169,12 +167,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A catalog root is 40. Its left child is 18. What is the largest integer allowed as the right child
-    of 18?
-  reference_answer: It has to stay strictly below 40.
+  prompt: A search moves right at 30, then left at 50. Among 28, 39, 44 and 52, how many keys remain possible?
+  reference_answer: Only 39 and 44 fit both bounds.
   difficulty: 3
   format: numeric
-  answer: 39
+  answer: 2
   tolerance: 0
 - key: first
   concept: binary-search-trees
@@ -195,7 +192,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Compare 17 with root 20
   - Move left to 10

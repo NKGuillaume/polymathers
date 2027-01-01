@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Choose the only ready job A
   - Remove A’s edge to B
@@ -127,15 +128,12 @@ exercises:
   concept: dsa-dependency-order
   kind: check
   dimension: application
-  prompt: A receipt requires payment. Which task can run first if it has no other dependencies?
-  reference_answer: An incoming prerequisite blocks the receipt.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Payment
-    correct: true
-  - text: Receipt
-    note: An incoming prerequisite blocks the receipt.
+  prompt: Tasks A and B precede C. C precedes D. A alone is complete. How many unfinished tasks are ready?
+  reference_answer: B is ready while C and D still depend on unfinished tasks.
+  difficulty: 3
+  format: numeric
+  answer: 1
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-dependency-order
@@ -167,11 +165,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Three independent drafts all precede one final review. How many valid orders?
-  reference_answer: The drafts have six permutations and review must be last.
+  prompt: Tasks A and B precede C. C precedes D. A alone is complete. How many unfinished tasks are ready?
+  reference_answer: B is ready while C and D still depend on unfinished tasks.
   difficulty: 3
   format: numeric
-  answer: 6
+  answer: 1
   tolerance: 0
 - key: first
   concept: dsa-dependency-order
@@ -192,7 +190,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Choose the only ready job A
   - Remove A’s edge to B

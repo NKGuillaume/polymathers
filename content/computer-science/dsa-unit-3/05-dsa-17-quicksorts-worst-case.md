@@ -13,7 +13,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Choose 1 from [1, 2, 3, 4]
   - Leave [2, 3, 4] on one side
@@ -131,16 +132,13 @@ exercises:
   concept: dsa-pivot-skew
   kind: check
   dimension: application
-  prompt: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots
-    if partition preserves order?
-  reference_answer: Every first key is then the smallest.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Median first
-    note: Every first key is then the smallest.
-  - text: Already ascending
-    correct: true
+  prompt: A partitioner scans all remaining smaller items for a descending list of six distinct dates with
+    the first date as pivot. Total comparisons with pivots?
+  reference_answer: The scans have lengths five through one.
+  difficulty: 3
+  format: numeric
+  answer: 15
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-pivot-skew
@@ -172,11 +170,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A ranking of 9 entries splits around its exact median. How many entries in the larger outer group?
-  reference_answer: The eight nonpivot entries split evenly.
+  prompt: A partitioner scans all remaining smaller items for a descending list of six distinct dates with
+    the first date as pivot. Total comparisons with pivots?
+  reference_answer: The scans have lengths five through one.
   difficulty: 3
   format: numeric
-  answer: 4
+  answer: 15
   tolerance: 0
 - key: first
   concept: dsa-pivot-skew
@@ -198,7 +197,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Choose 1 from [1, 2, 3, 4]
   - Leave [2, 3, 4] on one side

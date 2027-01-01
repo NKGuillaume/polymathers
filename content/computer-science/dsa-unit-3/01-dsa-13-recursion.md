@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Ask for sum through 2
   - Reduce through 1 to base sum 0
@@ -126,15 +127,13 @@ exercises:
   concept: dsa-recursive-progress
   kind: check
   dimension: application
-  prompt: A delivery contains nested boxes. Which call should stop immediately?
-  reference_answer: An empty box has no remaining work.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A box with smaller boxes inside
-    note: An empty box has no remaining work.
-  - text: An empty box
-    correct: true
+  prompt: A nesting doll opens two smaller dolls at each non-leaf. Starting with one outer doll, two branching
+    levels lead to sealed leaves. Count all visited dolls.
+  reference_answer: One plus two plus four visits.
+  difficulty: 3
+  format: numeric
+  answer: 7
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-recursive-progress
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A countdown halves 16 using integer division until it reaches 1. How many reductions?
-  reference_answer: The path is 16, 8, 4, 2, 1.
+  prompt: A nesting doll opens two smaller dolls at each non-leaf. Starting with one outer doll, two branching
+    levels lead to sealed leaves. Count all visited dolls.
+  reference_answer: One plus two plus four visits.
   difficulty: 3
   format: numeric
-  answer: 4
+  answer: 7
   tolerance: 0
 - key: first
   concept: dsa-recursive-progress
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Ask for sum through 2
   - Reduce through 1 to base sum 0

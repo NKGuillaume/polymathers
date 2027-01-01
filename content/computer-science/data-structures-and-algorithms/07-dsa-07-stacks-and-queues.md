@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Enqueue ticket 4
   - Enqueue ticket 9 behind it
@@ -126,15 +127,13 @@ exercises:
   concept: stacks
   kind: check
   dimension: application
-  prompt: A kitchen wants the oldest unserved ticket. Which rule fits?
-  reference_answer: New tickets must wait behind older ones.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Last in, first out
-    note: New tickets must wait behind older ones.
-  - text: First in, first out
-    correct: true
+  prompt: A printer queues pages 2, 5 and 7. It prints one and moves the rest in service order onto an empty
+    stack. What page is on top?
+  reference_answer: Five enters first and seven is placed above it.
+  difficulty: 3
+  format: numeric
+  answer: 7
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: stacks
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Undo edits numbered 2, 5 and 8 in reverse time. Which edit is undone first?
-  reference_answer: The latest edit sits on top.
+  prompt: A printer queues pages 2, 5 and 7. It prints one and moves the rest in service order onto an empty
+    stack. What page is on top?
+  reference_answer: Five enters first and seven is placed above it.
   difficulty: 3
   format: numeric
-  answer: 8
+  answer: 7
   tolerance: 0
 - key: first
   concept: stacks
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Enqueue ticket 4
   - Enqueue ticket 9 behind it

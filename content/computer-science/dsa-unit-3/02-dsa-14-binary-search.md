@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Search 8 in [2, 5, 8, 9]
   - Read 5 at index 1 and discard indices 0 and 1
@@ -127,15 +128,12 @@ exercises:
   concept: dsa-halving-search
   kind: check
   dimension: application
-  prompt: Can a middle value rule out half an arbitrary unsorted file?
-  reference_answer: Only an ordering guarantee justifies the elimination.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'Yes'
-    note: Only an ordering guarantee justifies the elimination.
-  - text: 'No'
-    correct: true
+  prompt: Find 19 in the sorted values 2, 4, 7, 10, 13, 16, 19. How many middle probes including the match?
+  reference_answer: The probe values are 10, 16 and 19.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-halving-search
@@ -167,11 +165,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A sorted archive has IDs [3, 6, 9, 12, 15]. Looking for 12 with the lower middle, how many probes?
-  reference_answer: Probe 9 and then 12.
+  prompt: Find 19 in the sorted values 2, 4, 7, 10, 13, 16, 19. How many middle probes including the match?
+  reference_answer: The probe values are 10, 16 and 19.
   difficulty: 3
   format: numeric
-  answer: 2
+  answer: 3
   tolerance: 0
 - key: first
   concept: dsa-halving-search
@@ -192,7 +190,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Search 8 in [2, 5, 8, 9]
   - Read 5 at index 1 and discard indices 0 and 1

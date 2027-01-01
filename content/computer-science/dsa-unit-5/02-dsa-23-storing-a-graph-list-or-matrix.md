@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Label three stops A, B, C
   - Record A to B and A to C
@@ -127,16 +128,13 @@ exercises:
   concept: dsa-graph-storage
   kind: check
   dimension: application
-  prompt: A map has a million stops and only two exits per stop. Which avoids reserving space for every possible
-    pair?
-  reference_answer: Lists store actual neighbors.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A full matrix
-    note: Lists store actual neighbors.
-  - text: Adjacency lists
-    correct: true
+  prompt: A hiking network has 15 two-way paths and no loops. Count neighbor entries if both endpoints list
+    each path.
+  reference_answer: Each path contributes two entries.
+  difficulty: 3
+  format: numeric
+  answer: 30
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-graph-storage
@@ -168,11 +166,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A friendship graph has 9 undirected edges. How many neighbor entries in total?
-  reference_answer: Each edge is listed at both ends.
+  prompt: A hiking network has 15 two-way paths and no loops. Count neighbor entries if both endpoints list
+    each path.
+  reference_answer: Each path contributes two entries.
   difficulty: 3
   format: numeric
-  answer: 18
+  answer: 30
   tolerance: 0
 - key: first
   concept: dsa-graph-storage
@@ -194,7 +193,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Label three stops A, B, C
   - Record A to B and A to C

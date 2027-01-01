@@ -12,7 +12,7 @@ import { fading, masteryLevel, type ConceptState } from "@/lib/pks/level";
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn, dueLabel } from "@/lib/time";
-import { lessonCount } from "@/lib/lesson-count";
+import { activityName, pathwayCount } from "@/lib/lesson-count";
 
 export const metadata: Metadata = { title: "Today · Polymathers" };
 
@@ -66,7 +66,7 @@ export default async function TodayPage() {
           go: "Start",
         }
       : lead?.next
-        ? { href: `/lesson/${lead.next.slug}`, verb: lead.done ? "Continue" : "Start", label: lead.next.title, side: `${lead.title}, lesson ${lead.next.position} of ${lead.lessons.length}`, go: lead.done ? "Continue" : "Start" }
+        ? { href: `/lesson/${lead.next.slug}`, verb: lead.done ? "Continue" : "Start", label: lead.next.title, side: `${lead.title}, ${activityName(lead.slug)} ${lead.next.position} of ${lead.lessons.length}`, go: lead.done ? "Continue" : "Start" }
         : null;
   const heroPathway = open ? pathways.find((p) => p.id === open.lesson?.pathway_id) : due.dueCount ? undefined : lead;
 
@@ -151,7 +151,7 @@ export default async function TodayPage() {
           {heroPathway && !mine.length && (
             <section className="rounded-[20px] border border-line bg-surface p-5">
               <h2 className="text-title">{heroPathway.title}</h2>
-              <p className="mt-2 text-text-2">{heroPathway.done} of {lessonCount(heroPathway.lessons.length)} complete</p>
+              <p className="mt-2 text-text-2">{heroPathway.done} of {pathwayCount(heroPathway.lessons.length, heroPathway.slug)} complete</p>
               <div aria-hidden="true" className="my-3 h-2 overflow-hidden rounded-full bg-surface-2">
                 <div className="h-full bg-text" style={{ width: `${100 * heroPathway.done / heroPathway.lessons.length}%` }} />
               </div>
@@ -172,7 +172,7 @@ export default async function TodayPage() {
                         <span className="block text-title">{p.title}</span>
                         <span className="mt-1 block text-small text-text-2">{p.next ? `Next: ${p.next.title}` : "Finished. Reviews keep it fresh."}</span>
                         <span className="block text-small text-text-2 tabular-nums">
-                          {p.done} of {lessonCount(p.lessons.length)}
+                          {p.done} of {pathwayCount(p.lessons.length, p.slug)}
                           <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-surface-2">
                             <span className="block h-full rounded-full bg-text" style={{ width: `${100 * p.done / p.lessons.length}%` }} />
                           </span>

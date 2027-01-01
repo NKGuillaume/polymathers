@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Enter A then B
   - Visit B’s only child D
@@ -129,16 +130,13 @@ exercises:
   concept: dsa-depth-walk
   kind: check
   dimension: application
-  prompt: To explore one corridor to its end before trying another, which pending choice should you resume
-    first?
-  reference_answer: You unwind from the deepest unfinished point.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Oldest fork
-    note: You unwind from the deepest unfinished point.
-  - text: Most recent fork
-    correct: true
+  prompt: A search visits the chain P, Q, R, S and finds no new exit. How many backtracking steps return it
+    to Q?
+  reference_answer: Pop S then R.
+  difficulty: 3
+  format: numeric
+  answer: 2
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-depth-walk
@@ -170,11 +168,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A folder walk descends 6 edges from its root. How many calls are active there including the root?
-  reference_answer: Each edge adds a child call.
+  prompt: A search visits the chain P, Q, R, S and finds no new exit. How many backtracking steps return it
+    to Q?
+  reference_answer: Pop S then R.
   difficulty: 3
   format: numeric
-  answer: 7
+  answer: 2
   tolerance: 0
 - key: first
   concept: dsa-depth-walk
@@ -196,7 +195,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Enter A then B
   - Visit B’s only child D

@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Group trips by current stop
   - Compare two arrivals with different fuel
@@ -128,15 +129,13 @@ exercises:
   concept: dsa-state-choice
   kind: check
   dimension: application
-  prompt: Two drivers arrive at the same stop with different fuel. Can their possible next stops differ?
-  reference_answer: Only one might have enough fuel for the next road.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'No'
-    note: Only one might have enough fuel for the next road.
-  - text: 'Yes'
-    correct: true
+  prompt: A trip planner has four stops, three possible fuel levels and two ticket states. All combinations
+    matter. How many separate state entries can it need?
+  reference_answer: Multiply the independent possibilities.
+  difficulty: 3
+  format: numeric
+  answer: 24
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-state-choice
@@ -168,12 +167,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A packing table tracks 6 possible item indices and remaining capacity from 0 through 5. How many
-    cells?
-  reference_answer: Six indices times six capacities.
+  prompt: A trip planner has four stops, three possible fuel levels and two ticket states. All combinations
+    matter. How many separate state entries can it need?
+  reference_answer: Multiply the independent possibilities.
   difficulty: 3
   format: numeric
-  answer: 36
+  answer: 24
   tolerance: 0
 - key: first
   concept: dsa-state-choice
@@ -194,7 +193,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Group trips by current stop
   - Compare two arrivals with different fuel

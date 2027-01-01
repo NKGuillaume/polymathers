@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Set ways for 0 and 1 to 1
   - Compute ways for 2 as 2
@@ -128,16 +129,13 @@ exercises:
   concept: dynamic-programming
   kind: check
   dimension: application
-  prompt: A trip of n blocks ends with a move of one or two blocks. Which smaller distances can precede the
-    last move?
-  reference_answer: The final move partitions the routes into two disjoint groups.
-  difficulty: 2
-  format: choice
-  options:
-  - text: n minus one and n minus two
-    correct: true
-  - text: Only n minus one
-    note: The final move partitions the routes into two disjoint groups.
+  prompt: A stair robot can take steps of one or three. With one way to stay at zero, how many sequences reach
+    step five?
+  reference_answer: Starting at zero, the counts are 1, 1, 1, 2, 3 and 4.
+  difficulty: 3
+  format: numeric
+  answer: 4
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dynamic-programming
@@ -169,12 +167,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A staircase has 8 ways to reach step 5 and 13 to reach step 6. With the same jump rule how many
-    reach 7?
-  reference_answer: The last jump starts at either 5 or 6.
+  prompt: A stair robot can take steps of one or three. With one way to stay at zero, how many sequences reach
+    step five?
+  reference_answer: Starting at zero, the counts are 1, 1, 1, 2, 3 and 4.
   difficulty: 3
   format: numeric
-  answer: 21
+  answer: 4
   tolerance: 0
 - key: first
   concept: dynamic-programming
@@ -196,7 +194,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Set ways for 0 and 1 to 1
   - Compute ways for 2 as 2

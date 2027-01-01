@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Take ID 26
   - Divide by 8 and keep the remainder
@@ -127,15 +128,13 @@ exercises:
   concept: hash-tables
   kind: check
   dimension: application
-  prompt: A dispatcher has an order ID. Which avoids scanning every receipt on a typical lookup?
-  reference_answer: A key can direct the lookup to a small candidate set.
-  difficulty: 2
-  format: choice
-  options:
-  - text: An index keyed by ID
-    correct: true
-  - text: An unsorted pile of receipts
-    note: A key can direct the lookup to a small candidate set.
+  prompt: A slot rule uses the remainder on division by 10. Of ticket IDs 5, 12, 25, 40 and 95, how many candidates
+    share the starting slot of 35?
+  reference_answer: Five, 25 and 95 end in five.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: hash-tables
@@ -167,9 +166,9 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A dictionary receives keys 9, 2, 9 and 5. Later writes replace earlier values. How many entries
-    remain?
-  reference_answer: The second write to 9 replaces a value.
+  prompt: A slot rule uses the remainder on division by 10. Of ticket IDs 5, 12, 25, 40 and 95, how many candidates
+    share the starting slot of 35?
+  reference_answer: Five, 25 and 95 end in five.
   difficulty: 3
   format: numeric
   answer: 3
@@ -193,7 +192,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Take ID 26
   - Divide by 8 and keep the remainder

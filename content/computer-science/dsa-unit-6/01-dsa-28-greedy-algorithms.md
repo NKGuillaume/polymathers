@@ -13,7 +13,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Try largest coins for 6 with 1, 3, 4
   - Take 4 then two ones
@@ -135,16 +136,13 @@ exercises:
   concept: greedy-algorithms
   kind: check
   dimension: application
-  prompt: A driver can deliver only one order now. A nearby one can wait an hour. A distant one expires in
-    ten minutes and needs nine minutes. Which choice avoids an immediate deadline risk?
-  reference_answer: The urgent order has one minute of slack.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The distant one
-    correct: true
-  - text: Always the nearest
-    note: The urgent order has one minute of slack.
+  prompt: A dispenser has denominations 1, 5 and 7. For 10, how many more coins does largest-first use than
+    the optimum?
+  reference_answer: Seven plus three ones takes four. Two fives take two.
+  difficulty: 3
+  format: numeric
+  answer: 2
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: greedy-algorithms
@@ -178,9 +176,9 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A festival can book one 3-hour show or three consecutive 1-hour shows in the same slot. How many
-    shows does longest-first lose if count matters?
-  reference_answer: Three minus one is two.
+  prompt: A dispenser has denominations 1, 5 and 7. For 10, how many more coins does largest-first use than
+    the optimum?
+  reference_answer: Seven plus three ones takes four. Two fives take two.
   difficulty: 3
   format: numeric
   answer: 2
@@ -205,7 +203,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Try largest coins for 6 with 1, 3, 4
   - Take 4 then two ones
@@ -213,6 +211,34 @@ exercises:
   reference_answer: Try largest coins for 6 with 1, 3, 4 → Take 4 then two ones → Compare with two threes
   difficulty: 2
   stage: apply
+- key: challenge
+  concept: greedy-algorithms
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: Disprove nearest-first for meeting both deadlines. Near is due at minute 30. Far is due at minute
+    10. Sort each schedule by whether it is a counterexample.
+  reference_answer: Only one case misses a deadline when a feasible alternative exists. Far first finishes
+    at 9 and 18 while near first reaches far at 12.
+  format: sort
+  groups:
+    Breaks the rule:
+    - Near first arrives at 3 and 12. Far first arrives at 9 and 18.
+    Does not disprove it:
+    - Near first arrives at 3 and 9. Far first arrives at 6 and 12.
+    - Near first arrives at 3 and 15. Far first arrives at 12 and 24.
+- key: retry-challenge
+  case_of: challenge
+  concept: greedy-algorithms
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: Far is due at minute 12. Taking a four-minute detour before a ten-minute trip makes you how many
+    minutes late?
+  reference_answer: The detour pushes arrival to minute fourteen.
+  format: numeric
+  answer: 2
+  tolerance: 0
 ---
 
 ## Greedy algorithms {#prediction}
@@ -253,6 +279,8 @@ Test the proposed solution against the smallest example you can construct. Which
 ### Why the repair works
 Look for an input on which the first choice blocks a better result. One failure refutes an always claim.
 
+<!-- task: challenge -->
+
 <!-- task: decision -->
 
 <!-- task: new-case -->
@@ -278,6 +306,8 @@ A greedy method commits to the locally best move. State the objective before tru
 Look for an input on which the first choice blocks a better result. One failure refutes an always claim.
 
 **Which objective justifies earliest finish for unweighted interval scheduling?** Exchanging the first event for an earlier finish preserves room for later events, but may sacrifice revenue.
+
+**Disprove nearest-first for meeting both deadlines. Near is due at minute 30. Far is due at minute 10. Sort each schedule by whether it is a counterexample.** Only one case misses a deadline when a feasible alternative exists. Far first finishes at 9 and 18 while near first reaches far at 12.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

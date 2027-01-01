@@ -13,7 +13,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Count n choices for the first order
   - Pair each with n choices
@@ -128,16 +129,12 @@ exercises:
   concept: dsa-growth-rates
   kind: check
   dimension: application
-  prompt: One worker checks every order. Another checks every ordered pair including self. Which suffers more
-    when demand doubles?
-  reference_answer: Both dimensions of the pair grid grow.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The pair checker
-    correct: true
-  - text: The single scan
-    note: Both dimensions of the pair grid grow.
+  prompt: A square wall uses one tile per cell. If each side triples, by what factor does tile count grow?
+  reference_answer: Both dimensions contribute a factor of three.
+  difficulty: 3
+  format: numeric
+  answer: 9
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-growth-rates
@@ -169,11 +166,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A hall compares every pair of distinct guests once. How many pairs for 6 guests?
-  reference_answer: Six times five counts each pair twice.
+  prompt: A square wall uses one tile per cell. If each side triples, by what factor does tile count grow?
+  reference_answer: Both dimensions contribute a factor of three.
   difficulty: 3
   format: numeric
-  answer: 15
+  answer: 9
   tolerance: 0
 - key: first
   concept: dsa-growth-rates
@@ -195,7 +192,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Count n choices for the first order
   - Pair each with n choices

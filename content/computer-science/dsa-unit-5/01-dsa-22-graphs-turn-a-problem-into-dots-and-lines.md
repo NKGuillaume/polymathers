@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Name stops A and B
   - Record a one-way ride from A to B
@@ -127,15 +128,13 @@ exercises:
   concept: dsa-graph-model
   kind: check
   dimension: application
-  prompt: A street lets riders travel only east. Should the model automatically add a return edge?
-  reference_answer: The reverse move would be illegal.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'Yes'
-    note: The reverse move would be illegal.
-  - text: 'No'
-    correct: true
+  prompt: Each of three rooms can be visited either holding a key or empty-handed. If the key changes legal
+    exits, how many distinct room and key states are possible?
+  reference_answer: Each room needs two versions.
+  difficulty: 3
+  format: numeric
+  answer: 6
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-graph-model
@@ -167,11 +166,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Each of 4 rooms can reach every other room directly. Count directed links without self-loops.
-  reference_answer: Each room has three destinations.
+  prompt: Each of three rooms can be visited either holding a key or empty-handed. If the key changes legal
+    exits, how many distinct room and key states are possible?
+  reference_answer: Each room needs two versions.
   difficulty: 3
   format: numeric
-  answer: 12
+  answer: 6
   tolerance: 0
 - key: first
   concept: dsa-graph-model
@@ -192,7 +192,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Name stops A and B
   - Record a one-way ride from A to B

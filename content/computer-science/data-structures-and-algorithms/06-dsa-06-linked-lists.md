@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Read A.next as C
   - Set B.next to that C
@@ -127,15 +128,13 @@ exercises:
   concept: linked-lists
   kind: check
   dimension: application
-  prompt: A points to C. Before placing B between them, which link must survive?
-  reference_answer: A singly linked node only knows its successor.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The path to C
-    correct: true
-  - text: A link back from C
-    note: A singly linked node only knows its successor.
+  prompt: A singly linked playlist reads A, B, C, D. With a pointer to B, how many existing next links must
+    change to bypass only C?
+  reference_answer: Redirect B to D and leave the remaining links alone.
+  difficulty: 3
+  format: numeric
+  answer: 1
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: linked-lists
@@ -167,9 +166,9 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Removing the second carriage from a chain of 50 by changing the first carriage’s next pointer takes
-    how many pointer writes?
-  reference_answer: Point the first directly to the third.
+  prompt: A singly linked playlist reads A, B, C, D. With a pointer to B, how many existing next links must
+    change to bypass only C?
+  reference_answer: Redirect B to D and leave the remaining links alone.
   difficulty: 3
   format: numeric
   answer: 1
@@ -193,7 +192,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Read A.next as C
   - Set B.next to that C

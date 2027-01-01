@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Put 13 in slot 1 of 4
   - Double to eight buckets
@@ -126,15 +127,13 @@ exercises:
   concept: dsa-hash-resize
   kind: check
   dimension: application
-  prompt: A table doubles its bucket count. Can every key safely keep its old slot?
-  reference_answer: The remainder can change with the divisor.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 'Yes'
-    note: The remainder can change with the divisor.
-  - text: 'No'
-    correct: true
+  prompt: A table grows when load would exceed 0.75. It has 16 buckets and 9 keys. How many more distinct
+    insertions fit without growing?
+  reference_answer: Twelve is the last permitted count.
+  difficulty: 3
+  format: numeric
+  answer: 3
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-hash-resize
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A catalog holds 24 titles in 32 buckets. Double the buckets. What is the new load percentage?
-  reference_answer: Divide 24 by 64 and multiply by 100.
+  prompt: A table grows when load would exceed 0.75. It has 16 buckets and 9 keys. How many more distinct
+    insertions fit without growing?
+  reference_answer: Twelve is the last permitted count.
   difficulty: 3
   format: numeric
-  answer: 37.5
+  answer: 3
   tolerance: 0
 - key: first
   concept: dsa-hash-resize
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Put 13 in slot 1 of 4
   - Double to eight buckets

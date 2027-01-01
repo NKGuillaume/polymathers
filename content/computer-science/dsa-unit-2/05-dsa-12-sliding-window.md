@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Start with 2 + 8 + 3 = 13
   - Remove 2 to leave 11
@@ -127,16 +128,12 @@ exercises:
   concept: dsa-rolling-window
   kind: check
   dimension: application
-  prompt: The dashboard shows the last three minutes. What should happen to the oldest count when a new minute
-    arrives?
-  reference_answer: Only three minutes belong in the total.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Keep it forever
-    note: Only three minutes belong in the total.
-  - text: Subtract it
-    correct: true
+  prompt: Foot traffic over five hours is 5, 1, 8, 2, 7. What is the largest three-hour total?
+  reference_answer: The three windows total 14, 11 and 17.
+  difficulty: 3
+  format: numeric
+  answer: 17
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-rolling-window
@@ -168,11 +165,11 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: How many complete four-day windows fit in a ten-day record if they advance daily?
-  reference_answer: They start on days one through seven.
+  prompt: Foot traffic over five hours is 5, 1, 8, 2, 7. What is the largest three-hour total?
+  reference_answer: The three windows total 14, 11 and 17.
   difficulty: 3
   format: numeric
-  answer: 7
+  answer: 17
   tolerance: 0
 - key: first
   concept: dsa-rolling-window
@@ -194,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Start with 2 + 8 + 3 = 13
   - Remove 2 to leave 11

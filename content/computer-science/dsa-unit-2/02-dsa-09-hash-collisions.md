@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Try occupied slot 7 of 8
   - Wrap to occupied slot 0
@@ -127,15 +128,13 @@ exercises:
   concept: hash-collisions
   kind: check
   dimension: application
-  prompt: IDs 12 and 22 use the last digit as their slot. Has one order been duplicated?
-  reference_answer: The full IDs are distinct.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Yes, both are the same order
-    note: The full IDs are distinct.
-  - text: No, only their slots match
-    correct: true
+  prompt: Eight slots are numbered from zero. Starting at 6, slots 6, 7 and 0 are occupied. Which slot does
+    linear probing use next?
+  reference_answer: After seven the scan wraps to zero, then one.
+  difficulty: 3
+  format: numeric
+  answer: 1
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: hash-collisions
@@ -167,9 +166,9 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: At a cloakroom with 10 slots, probe forward from occupied 8 past occupied 9 and 0. Which free slot
-    comes next?
-  reference_answer: After nine the search wraps through zero.
+  prompt: Eight slots are numbered from zero. Starting at 6, slots 6, 7 and 0 are occupied. Which slot does
+    linear probing use next?
+  reference_answer: After seven the scan wraps to zero, then one.
   difficulty: 3
   format: numeric
   answer: 1
@@ -193,7 +192,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Try occupied slot 7 of 8
   - Wrap to occupied slot 0

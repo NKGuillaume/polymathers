@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Open the register once
   - Scan six orders once
@@ -126,15 +127,13 @@ exercises:
   concept: dsa-counting-work
   kind: check
   dimension: application
-  prompt: Checking every order takes one scan. Which quantity grows as orders arrive?
-  reference_answer: Each extra order adds a check on the same machine.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Checks per scan
-    correct: true
-  - text: Scanners installed
-    note: Each extra order adds a check on the same machine.
+  prompt: A lab pays 30 seconds of setup per batch plus 4 seconds per slide. A 10-slide batch becomes a 20-slide
+    batch. By how many seconds does total time rise?
+  reference_answer: Only ten new slides add time.
+  difficulty: 3
+  format: numeric
+  answer: 40
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: dsa-counting-work
@@ -166,11 +165,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A photo filter reads 8 rows of 9 pixels once. How many reads?
-  reference_answer: Each of eight rows contributes nine reads.
+  prompt: A lab pays 30 seconds of setup per batch plus 4 seconds per slide. A 10-slide batch becomes a 20-slide
+    batch. By how many seconds does total time rise?
+  reference_answer: Only ten new slides add time.
   difficulty: 3
   format: numeric
-  answer: 72
+  answer: 40
   tolerance: 0
 - key: first
   concept: dsa-counting-work
@@ -191,7 +191,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Open the register once
   - Scan six orders once
@@ -199,6 +199,35 @@ exercises:
   reference_answer: Open the register once → Scan six orders once → Add 1 + 6 to get 7 steps
   difficulty: 2
   stage: apply
+- key: challenge
+  concept: dsa-counting-work
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: One scanner opens a shift once, then scans and labels each order. When the order count doubles,
+    which totals change?
+  reference_answer: Each order adds one scan and one label. Shift setup happens once.
+  format: sort
+  groups:
+    Doubles:
+    - Scan count
+    - Labels printed
+    Stays fixed:
+    - Scanners installed
+    - Shifts opened
+    - Scans per order
+- key: retry-challenge
+  case_of: challenge
+  concept: dsa-counting-work
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: A shift opens in 5 steps and serves 20 orders at two steps each. How many steps for twice that many
+    orders?
+  reference_answer: Double 20 before multiplying by two, then add the same five.
+  format: numeric
+  answer: 85
+  tolerance: 0
 ---
 
 ## Counting steps as the input grows {#prediction}
@@ -236,6 +265,8 @@ Test the proposed solution against the smallest example you can construct. Which
 ### Why the repair works
 Keep setup fixed and double the repeated checks. Opening the register still happens once.
 
+<!-- task: challenge -->
+
 <!-- task: decision -->
 
 <!-- task: new-case -->
@@ -261,6 +292,8 @@ Count one operation whose cost stays roughly constant. Separate setup from repet
 Keep setup fixed and double the repeated checks. Opening the register still happens once.
 
 **A scan always stops after 10 records even if a million remain. What bounds its checks?** It touches at most ten records.
+
+**One scanner opens a shift once, then scans and labels each order. When the order count doubles, which totals change?** Each order adds one scan and one label. Shift setup happens once.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

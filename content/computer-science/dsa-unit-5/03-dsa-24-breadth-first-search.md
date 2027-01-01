@@ -12,7 +12,8 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
   - Enqueue A at distance 0
   - Discover B and C at distance 1
@@ -129,15 +130,13 @@ exercises:
   concept: breadth-first-search
   kind: check
   dimension: application
-  prompt: All roads cost one hop. Which frontier discipline reaches nearer stops first?
-  reference_answer: A queue finishes older discoveries before newer ones.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Stack
-    note: A queue finishes older discoveries before newer ones.
-  - text: FIFO queue
-    correct: true
+  prompt: An alert travels from S to A or B, then A to C and B to D. Both C and D reach E. How many unique
+    vertices are discovered at distance two?
+  reference_answer: C and D form that layer.
+  difficulty: 3
+  format: numeric
+  answer: 2
+  tolerance: 0
   case_of: new-case
 - key: count
   concept: breadth-first-search
@@ -170,12 +169,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A message reaches all friends in one round and their friends in the next. A recipient first appears
-    in round 4. Minimum hops?
-  reference_answer: Each round adds one edge.
+  prompt: An alert travels from S to A or B, then A to C and B to D. Both C and D reach E. How many unique
+    vertices are discovered at distance two?
+  reference_answer: C and D form that layer.
   difficulty: 3
   format: numeric
-  answer: 4
+  answer: 2
   tolerance: 0
 - key: first
   concept: breadth-first-search
@@ -196,7 +195,7 @@ exercises:
   kind: end_check
   dimension: application
   format: order
-  prompt: Reconstruct the worked example from its starting state to its result.
+  prompt: Put the reasoning in order, starting with the given data.
   items:
   - Enqueue A at distance 0
   - Discover B and C at distance 1
