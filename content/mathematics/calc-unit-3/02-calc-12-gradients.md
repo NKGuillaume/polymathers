@@ -212,7 +212,7 @@ exercises:
 <!-- concept: gradients -->
 <!-- short -->
 
-Which direction increases the function fastest?
+An AI says the gradient points toward the nearest minimum. What does the gradient actually point toward?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -235,6 +235,8 @@ The gradient is the vector of all partial derivatives. It points in the directio
 **An AI says the gradient points downhill. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -269,5 +271,7 @@ The gradient points in the direction of steepest increase. The opposite is steep
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

@@ -42,7 +42,7 @@ exercises:
   - "Power rule: bring power down and reduce by one"
   - Derivative of a sum is the product of the derivatives
   - Apply power rule to each term separately
-  wrong: 2
+  wrong: 1
   fix: Derivative of a sum is the sum of the derivatives
   decoys:
   - Add the powers first
@@ -235,6 +235,20 @@ exercises:
   reference_answer: Bring the power down → Subtract one from the power → Multiply the coefficient
   difficulty: 2
   stage: apply
+- key: power-rule-contrast
+  concept: power-rule
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: Which derivative rule applies directly to x cubed plus x squared?
+  reference_answer: A sum gives 3x² + 2x. Multiplying the derivatives would give 6x³.
+  format: choice
+  options:
+  - text: Multiply the two derivatives
+    note: A sum gives 3x² + 2x. Multiplying the derivatives would give 6x³.
+  - text: Differentiate each term and add
+    correct: true
 ---
 
 ## Power and sum rules {#prediction}
@@ -242,7 +256,7 @@ exercises:
 <!-- concept: power-rule -->
 <!-- short -->
 
-What is the derivative of a power and of a sum?
+An AI says the derivative of x^2 + x is 2x times 1. Which rule did it mix up?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -265,6 +279,8 @@ Power rule: bring the power down and reduce it by one. Sum rule: the derivative 
 **An AI says the derivative of x^2 + x is 2x * 1. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -299,5 +315,7 @@ Derivative of a sum is the sum of the derivatives. Each term keeps its own power
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

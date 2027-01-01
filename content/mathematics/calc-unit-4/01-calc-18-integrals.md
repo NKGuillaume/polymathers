@@ -203,7 +203,7 @@ exercises:
 <!-- concept: integrals -->
 <!-- short -->
 
-What does an integral accumulate?
+An AI adds the heights and calls it the area. What did it forget to multiply by?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ An integral accumulates the product of height and width over an interval. The ar
 **An AI says the integral is just the final height. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Integral accumulates height times width. Width is required for the area.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

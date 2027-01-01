@@ -203,7 +203,7 @@ exercises:
 <!-- concept: average-rate -->
 <!-- short -->
 
-What grows, and what stays fixed, between two points?
+An AI reports the average speed was 40. What number is missing that would change the claim most?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ The average rate is the rise over the run between two points. It hides everythin
 **An AI reports the average speed was 40. What number is missing that would change the claim most?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Average speed needs distance and time. Color does not affect the rate.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

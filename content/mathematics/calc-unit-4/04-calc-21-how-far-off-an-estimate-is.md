@@ -209,7 +209,7 @@ exercises:
 <!-- concept: integral-error -->
 <!-- short -->
 
-How wrong could this total be?
+An AI reports a total with no range. What slope bound would make the total untrustworthy?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -232,6 +232,8 @@ The error of a strip estimate is bounded by the strip width times the maximum va
 **An AI says the strip total is exact. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -266,5 +268,7 @@ Thinner strips shrink the error. Wider strips increase the possible error.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

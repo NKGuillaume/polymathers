@@ -203,7 +203,7 @@ exercises:
 <!-- concept: derivative -->
 <!-- short -->
 
-What does the average rate become as the interval shrinks to zero?
+An AI says the derivative of position is acceleration. What units check would fail?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ The derivative is the instantaneous rate of change: the limit of average rates a
 **An AI says the derivative of position is acceleration. Which claim fails a units check?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Derivative of position is velocity. Units of the derivative of position are mete
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

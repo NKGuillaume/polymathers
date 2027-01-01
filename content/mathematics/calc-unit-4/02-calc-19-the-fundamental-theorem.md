@@ -203,7 +203,7 @@ exercises:
 <!-- concept: fundamental-theorem -->
 <!-- short -->
 
-How are the derivative and the integral related?
+An AI says the integral of a derivative is the derivative. What boundary values would show that fails?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ The fundamental theorem says the integral of a rate equals the change in an anti
 **An AI says the integral of a rate is the derivative of the rate. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Integral uses an antiderivative of the rate. Differentiating the rate is the wro
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

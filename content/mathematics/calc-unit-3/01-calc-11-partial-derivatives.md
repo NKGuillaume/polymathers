@@ -203,7 +203,7 @@ exercises:
 <!-- concept: partial-derivatives -->
 <!-- short -->
 
-How does a function change when only one input moves?
+An AI differentiates every variable when asked for a partial. What did it fail to hold still?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ A partial derivative holds every other variable fixed and differentiates with re
 **An AI says the partial with respect to x differentiates every variable. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ A partial treats other variables as constants. Only one variable moves.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.
