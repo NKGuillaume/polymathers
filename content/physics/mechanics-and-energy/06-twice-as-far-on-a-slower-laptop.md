@@ -490,7 +490,7 @@ exercises:
   - 'for frame in range(frames):'
   - '    x = x + v'
   - print(x)
-  wrong: 3
+  wrong: 2
   fix: '    x = x + v * dt'
   decoys:
   - '    x = x + v * dt * dt'
