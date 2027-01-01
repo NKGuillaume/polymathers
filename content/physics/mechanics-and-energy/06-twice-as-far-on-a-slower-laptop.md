@@ -432,11 +432,11 @@ exercises:
   format: sort
   groups:
     Backs the claim:
-    - rule   clock = clock + 1 each frame
-    - test   at 5 frames a second it runs half as fast
+    - 'rule: clock = clock + 1 each frame'
+    - 'test: at 5 frames a second it runs half as fast'
     Says nothing about why:
-    - player  “the clock is slow!”
-    - game   started without an error
+    - 'player: “the clock is slow!”'
+    - 'game: started without an error'
 - key: incident-apply-1
   concept: claim-and-evidence
   kind: end_check
