@@ -80,13 +80,10 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which number is the base whose exponential is its own derivative?
-  options:
-  - text: e
-    correct: true
-  - text: "10"
-    note: The derivative of 10^x carries an extra factor.
+  format: blanks
+  prompt: Complete the identity for the exponential that is its own derivative.
+  text: "The base is {{e}}."
+  decoys: ["10", "2"]
   reference_answer: Only e has that property.
   difficulty: 1
 - key: end-growth
@@ -100,6 +97,102 @@ exercises:
   tolerance: 0
   reference_answer: Rate equals k times amount.
   difficulty: 2
+- key: number-e-contrast
+  concept: number-e
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: Which derivative at zero distinguishes the base e from the base 10?
+  reference_answer: Both powers start at one. Their slopes there are the natural logs of their bases.
+  format: choice
+  options:
+  - text: The initial slope is one
+    correct: true
+  - text: The initial value is one
+    note: Both powers start at one. Their slopes there are the natural logs of their bases.
+- key: number-e-field
+  concept: number-e
+  kind: end_check
+  stage: transfer
+  dimension: application
+  difficulty: 3
+  prompt: A signal follows exp(t). At the time its value reaches 12, what is its instantaneous rate?
+  reference_answer: The exponential with base e is its own derivative.
+  format: numeric
+  answer: 12.0
+  tolerance: 0
+- key: number-e-practice
+  concept: number-e
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: If the natural log of a base is one, what is the base to two decimal places?
+  reference_answer: Exponentiate one and round 2.71828 to two decimals.
+  format: numeric
+  answer: 2.72
+  tolerance: 0
+- key: number-e-revisit
+  concept: number-e
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: For y equal to e raised to x, what is the slope at zero?
+  reference_answer: The slope is e raised to zero.
+  format: numeric
+  answer: 1.0
+  tolerance: 0
+- key: continuous-growth-contrast
+  concept: continuous-growth
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: Which observation fits constant positive proportional growth?
+  reference_answer: A fixed proportional rate multiplies the current amount.
+  format: choice
+  options:
+  - text: Doubling the amount doubles the instantaneous gain
+    correct: true
+  - text: Doubling the amount leaves the gain fixed
+    note: A fixed proportional rate multiplies the current amount.
+- key: continuous-growth-field
+  concept: continuous-growth
+  kind: end_check
+  stage: transfer
+  dimension: application
+  difficulty: 3
+  prompt: A subscription base of 600 grows continuously at a relative rate of 0.03 per month. What is
+    its current gain in subscriptions per month?
+  reference_answer: Multiply 600 by 0.03.
+  format: numeric
+  answer: 18.0
+  tolerance: 0
+- key: continuous-growth-practice
+  concept: continuous-growth
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A balance of 400 is gaining 20 per year. What is the instantaneous relative rate as a percentage?
+  reference_answer: Divide 20 by 400 and multiply by 100.
+  format: numeric
+  answer: 5.0
+  tolerance: 0
+- key: continuous-growth-revisit
+  concept: continuous-growth
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A quantity grows at 6 units per minute. If its size triples at the same relative rate, what
+    is the new rate in units per minute?
+  reference_answer: Tripling the size triples the gain.
+  format: numeric
+  answer: 18.0
+  tolerance: 0
 ---
 
 ## The claim {#prediction}

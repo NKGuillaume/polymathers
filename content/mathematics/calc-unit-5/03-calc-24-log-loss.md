@@ -87,6 +87,54 @@ exercises:
     note: Near a coin flip the penalty stays small.
   reference_answer: Confidence on the wrong answer is expensive.
   difficulty: 2
+- key: log-loss-contrast
+  concept: log-loss
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: For a correct class, which change reduces log loss?
+  reference_answer: The negative logarithm decreases as probability rises.
+  format: choice
+  options:
+  - text: Raise its assigned probability from 0.4 to 0.8
+    correct: true
+  - text: Lower its assigned probability from 0.4 to 0.2
+    note: The negative logarithm decreases as probability rises.
+- key: log-loss-field
+  concept: log-loss
+  kind: end_check
+  stage: transfer
+  dimension: application
+  difficulty: 3
+  prompt: Two predictions incur losses of 0.4 and 1.6. What is the mean loss?
+  reference_answer: Divide the combined loss of two by two predictions.
+  format: numeric
+  answer: 1.0
+  tolerance: 0
+- key: log-loss-practice
+  concept: log-loss
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A correct class has probability one. What is its natural log loss?
+  reference_answer: The natural log of one is zero.
+  format: numeric
+  answer: 0.0
+  tolerance: 0
+- key: log-loss-revisit
+  concept: log-loss
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: The natural log of the probability on the true class is minus three. What loss does the example
+    contribute?
+  reference_answer: Negate the logged probability.
+  format: numeric
+  answer: 3.0
+  tolerance: 0
 ---
 
 ## The claim {#prediction}

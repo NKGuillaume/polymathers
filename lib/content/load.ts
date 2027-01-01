@@ -262,6 +262,8 @@ export function loadContent(root: string): ContentTree {
   for (const [i, one] of units.entries()) {
     const home = tree.pathways.find((p) => p.slug === one.pathway);
     if (home?.subject !== one.subject) fail(one.file, `"${one.pathway}" is not a pathway of this subject`);
+    if (one.unit === 1 && raws.some((raw) => raw.folder === `${one.subject}/${one.pathway}`))
+      fail(one.file, "unit: the pathway folder already contains the first unit");
     if (!raws.some((raw) => raw.folder === one.folder)) fail(one.file, "a unit needs at least one lesson");
     if (units.slice(0, i).some((other) => other.pathway === one.pathway && other.unit === one.unit)) fail(one.file, `"${one.pathway}" has two units ${one.unit}`);
   }

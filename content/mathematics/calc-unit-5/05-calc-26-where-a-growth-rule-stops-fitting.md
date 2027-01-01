@@ -87,6 +87,56 @@ exercises:
     note: Fixed size is a ceiling.
   reference_answer: Pure exponential growth assumes no ceiling.
   difficulty: 2
+- key: growth-limits-contrast
+  concept: growth-limits
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: Which pattern contradicts a constant positive relative growth rate?
+  reference_answer: A fixed gain on twice the amount halves the relative rate.
+  format: choice
+  options:
+  - text: The amount doubles while the absolute gain per hour stays fixed
+    correct: true
+  - text: The amount and its gain per hour both double
+    note: A fixed gain on twice the amount halves the relative rate.
+- key: growth-limits-field
+  concept: growth-limits
+  kind: end_check
+  stage: transfer
+  dimension: application
+  difficulty: 3
+  prompt: A hall has 250 seats and 235 distinct confirmed bookings. How many of 40 additional bookings
+    cannot fit?
+  reference_answer: Only 15 more fit. Subtract 15 from 40.
+  format: numeric
+  answer: 25.0
+  tolerance: 0
+- key: growth-limits-practice
+  concept: growth-limits
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: An island has 800 residents. If 620 already use a service, how many residents remain available
+    to join?
+  reference_answer: Subtract current users from the population.
+  format: numeric
+  answer: 180.0
+  tolerance: 0
+- key: growth-limits-revisit
+  concept: growth-limits
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A model triples 60 customers in a month. With a hard cap of 150, by how many customers does
+    the prediction exceed the cap?
+  reference_answer: The prediction is 180 and the cap is 150.
+  format: numeric
+  answer: 30.0
+  tolerance: 0
 ---
 
 ## The claim {#prediction}

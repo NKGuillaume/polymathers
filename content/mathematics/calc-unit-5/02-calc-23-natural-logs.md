@@ -38,7 +38,7 @@ exercises:
   difficulty: 2
   format: fix
   lines:
-  - ln of a product equals the sum of the lns
+  - Both factors are positive
   - ln of a product equals the product of the lns
   - ln undoes the exponential base e
   wrong: 1
@@ -88,6 +88,53 @@ exercises:
     note: That is the function, not its derivative.
   reference_answer: The derivative of ln(x) is 1/x.
   difficulty: 2
+- key: natural-logs-contrast
+  concept: natural-logs
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: Which real input has a defined natural logarithm?
+  reference_answer: A real exponential always has positive output.
+  format: choice
+  options:
+  - text: Negative one half
+    note: A real exponential always has positive output.
+  - text: One half
+    correct: true
+- key: natural-logs-field
+  concept: natural-logs
+  kind: end_check
+  stage: transfer
+  dimension: application
+  difficulty: 3
+  prompt: A sensor reports ln(y) = 3t + 4. How much does its logged reading increase over two time units?
+  reference_answer: The intercept cancels. Multiply the slope by two.
+  format: numeric
+  answer: 6.0
+  tolerance: 0
+- key: natural-logs-practice
+  concept: natural-logs
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: What is ln of e raised to the seventh power, with the power taken before the logarithm?
+  reference_answer: The natural logarithm undoes exponentiation with base e.
+  format: numeric
+  answer: 7.0
+  tolerance: 0
+- key: natural-logs-revisit
+  concept: natural-logs
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: At what positive x does the derivative of ln(x) equal 0.25?
+  reference_answer: Solve 1 divided by x equals one quarter.
+  format: numeric
+  answer: 4.0
+  tolerance: 0
 ---
 
 ## The claim {#prediction}

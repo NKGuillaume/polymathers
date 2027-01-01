@@ -87,6 +87,55 @@ exercises:
     note: Many curves share one point.
   reference_answer: The derivative must match the rate rule.
   difficulty: 2
+- key: differential-equations-contrast
+  concept: differential-equations
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  difficulty: 3
+  prompt: Two proposed cooling curves start at the observed temperature. Which test can rule one out?
+  reference_answer: One mismatch in the rate equation rules out the entire candidate.
+  format: choice
+  options:
+  - text: Recheck the shared initial value
+    note: One mismatch in the rate equation rules out the entire candidate.
+  - text: Compare its derivative with the specified rate at a later time
+    correct: true
+- key: differential-equations-field
+  concept: differential-equations
+  kind: end_check
+  stage: transfer
+  dimension: application
+  difficulty: 3
+  prompt: A tank drains at a rate of 0.04 times its current volume per minute. At 150 liters what is
+    the signed rate in liters per minute?
+  reference_answer: Volume decreases, so multiply 150 by minus 0.04.
+  format: numeric
+  answer: -6.0
+  tolerance: 0
+- key: differential-equations-practice
+  concept: differential-equations
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A model obeys y prime equals 3y. What slope must it have where y is 7?
+  reference_answer: The equation sets the slope at three times the value.
+  format: numeric
+  answer: 21.0
+  tolerance: 0
+- key: differential-equations-revisit
+  concept: differential-equations
+  kind: end_check
+  stage: apply
+  dimension: application
+  difficulty: 2
+  prompt: A room is at 20 degrees. Cooling follows minus 0.2 times the excess above room temperature.
+    What is the signed rate at 30 degrees?
+  reference_answer: The excess is ten, so the rate is minus two.
+  format: numeric
+  answer: -2.0
+  tolerance: 0
 ---
 
 ## The claim {#prediction}
