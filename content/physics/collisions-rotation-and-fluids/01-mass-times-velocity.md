@@ -561,7 +561,7 @@ exercises:
   - kind: choice
     ask: Which case breaks it?
     right:
-    - An apple on its way down
+    - An apple on its way down from the tree
     wrong:
     - t: A spaceship far away from everything
       note: There nothing pulls, so its momentum does stay.

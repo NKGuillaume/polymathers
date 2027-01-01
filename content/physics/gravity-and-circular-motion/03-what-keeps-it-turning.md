@@ -424,7 +424,7 @@ exercises:
   - kind: choice
     ask: What happens?
     right:
-    - It slides out
+    - It slides out of the bend
     wrong:
     - t: It stays in the bend
       note: It needs 12000 N. Compare that with 9000 N.
@@ -494,7 +494,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - Its velocity keeps turning
+    - Its velocity changes direction, and only a force can do that
     wrong:
     - t: Moving things always have a force on them
       note: Going straight on at a steady speed needs none.
@@ -529,7 +529,7 @@ exercises:
   - kind: choice
     ask: Which pair breaks it?
     right:
-    - '10 m/s: 5000 N, 20 m/s: 20000 N'
+    - 10 m/s needs 5000 N, 20 m/s needs 20000 N
     wrong:
     - t: A car of 1000 kg, a truck of 2000 kg, both at 10 m/s
       note: Twice the mass does need twice the force. But the claim is about speed.

@@ -371,7 +371,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - Something has to bend their path
+    - Without that pull, nothing would bend their path into a circle
     wrong:
     - t: The air in the station presses them down
       note: Air presses from all sides. It has nothing to do with the orbit.
@@ -406,7 +406,7 @@ exercises:
   - kind: choice
     ask: Which case breaks it?
     right:
-    - You jump with the scale on your feet
+    - You jump off a wall with the scale tied to your feet
     wrong:
     - t: You float far away from every planet
       note: There it’s 0, and there’s hardly any pull. The claim fits.
@@ -454,7 +454,7 @@ exercises:
   - kind: choice
     ask: Why did the ship fly off at 400 m/s?
     right:
-    - It’s too fast for gravity to bend
+    - Gravity is far too weak to bend such a fast path into the circle
     wrong:
     - t: Gravity ends just above the ground
       note: It gets weaker only slowly, and it never just stops.

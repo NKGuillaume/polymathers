@@ -365,7 +365,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - A distance is never a time
+    - A distance can never equal something that isn’t one
     wrong:
     - t: Units are always written wrongly
       note: Here we check them, and they’re right.
@@ -400,7 +400,7 @@ exercises:
   - kind: choice
     ask: Which formula breaks it?
     right:
-    - distance = 7 × v × time
+    - distance = 7 × velocity × time
     wrong:
     - t: distance = velocity + time
       note: Its units don’t match, so the claim says nothing about it.
@@ -434,7 +434,7 @@ exercises:
   - kind: choice
     ask: Which pair breaks it?
     right:
-    - Your height and a road’s length
+    - Your height and the length of a road
     wrong:
     - t: 2 m and 3 s
       note: These don’t share a unit, so the claim says nothing about them.

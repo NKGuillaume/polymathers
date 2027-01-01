@@ -412,7 +412,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - Turning back only adds distance
+    - Turning back adds distance and takes displacement away
     wrong:
     - t: Speed is divided by a shorter time
       note: Both divide by the same time.
@@ -760,7 +760,7 @@ exercises:
   - kind: choice
     ask: Why was 9 wrong?
     right:
-    - They count from two zeros
+    - The two positions had different zeros
     wrong:
     - t: The door was measured from the far end
       note: The door’s 12 m is fine.
@@ -798,7 +798,7 @@ exercises:
   - kind: choice
     ask: What was line 3 really adding up?
     right:
-    - The distance it ran
+    - The distance, on top of the start
     wrong:
     - t: The displacement from the start
       note: That would be 3 − 8 + 1 = −4.

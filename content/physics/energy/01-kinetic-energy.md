@@ -344,7 +344,7 @@ exercises:
   - kind: choice
     ask: Which cart breaks it?
     right:
-    - '2 kg at −3 m/s: 9 J'
+    - 2 kg at −3 m/s has 9 J
     wrong:
     - t: 2 kg at 3 m/s has 9 J
       note: This one rolls to the right. The claim is about the left.

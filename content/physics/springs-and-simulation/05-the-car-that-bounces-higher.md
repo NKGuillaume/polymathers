@@ -27,7 +27,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The damper pushes the wrong way
+    - The damper pushes along with the motion
     wrong:
     - t: The car moves with the old velocity
       note: Line 2 says that the velocity is updated first.
@@ -91,7 +91,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The rule has car and wheel swapped
+    - The rule takes the difference the wrong way around
     wrong:
     - t: The wheel isn’t moving, and that’s the trouble
       note: On a flat road it shouldn’t move up or down.
@@ -154,7 +154,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - This one car’s damping is minus
+    - The damping of this one car has the wrong sign
     wrong:
     - t: The rule for the damper has the wrong sign
       note: The truck uses the same rule, and it calms down.

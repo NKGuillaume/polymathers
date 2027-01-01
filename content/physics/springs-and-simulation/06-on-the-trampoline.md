@@ -864,7 +864,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The saved start is rounded
+    - The saved start isn’t quite the real one
     wrong:
     - t: The ball moves by chance
       note: Line 4 says no. And then it wouldn’t be right at first.

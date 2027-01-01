@@ -194,7 +194,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - They still end at different speeds
+    - The karts still end at different speeds
     wrong:
     - t: Both karts are slower than before
       note: 'They should be: 2 m/s² for 1 s gives 2 m/s.'
@@ -225,7 +225,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - It reads km/h as m/s
+    - The sign is in km/h, and the game takes it as m/s
     wrong:
     - t: The frame time is missing in the step
       note: Then the two computers would differ. Line 4 says they don’t.
@@ -258,7 +258,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - They’re too fast at v = 10
+    - With v = 10 the karts are still too fast
     wrong:
     - t: Another level feels slower
       note: Only levels with a sign should change.

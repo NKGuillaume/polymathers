@@ -424,7 +424,7 @@ exercises:
   - kind: choice
     ask: What breaks it?
     right:
-    - 'Truck on bike: 2000 N on each'
+    - A truck and a bicycle, 2000 N on each
     wrong:
     - t: Two cars of the same mass
       note: Neither is heavier, so the claim says nothing about them.
@@ -560,7 +560,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - Equal pushes, different masses
+    - Equal pushes do different things to different masses
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.

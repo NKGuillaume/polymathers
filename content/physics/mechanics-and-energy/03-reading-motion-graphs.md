@@ -631,7 +631,7 @@ exercises:
   - kind: choice
     ask: When would line 3 have been right?
     right:
-    - If x were 0 m at 1 s
+    - If it had been at 0 m at 1 s
     wrong:
     - t: If it had moved a lot faster
       note: The speed isn’t the trouble, the starting place is.
@@ -680,7 +680,7 @@ exercises:
   - kind: choice
     ask: What did 0.5 tell you?
     right:
-    - The seconds per 1 m/s
+    - The seconds needed for 1 m/s more
     wrong:
     - t: The meters it moves in each second
       note: That would be the velocity.

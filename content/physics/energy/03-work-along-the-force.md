@@ -444,7 +444,7 @@ exercises:
   - kind: choice
     ask: Which push breaks it?
     right:
-    - 500 N against a firm wall
+    - 500 N against a wall that stays put
     wrong:
     - t: 500 N on a car that rolls 10 m
       note: That’s 5000 J. Here the claim fits.

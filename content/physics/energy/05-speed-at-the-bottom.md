@@ -373,7 +373,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - The mass cancels on both sides
+    - The mass is on both sides and cancels
     wrong:
     - t: The child starts to move earlier
       note: Both start from rest. And it’s about speed, not time.

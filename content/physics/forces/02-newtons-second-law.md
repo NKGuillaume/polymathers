@@ -150,7 +150,7 @@ exercises:
   - kind: choice
     ask: What breaks it?
     right:
-    - A train at a steady 30 m/s
+    - A train at a steady 30 m/s on a straight track
     wrong:
     - t: A heavy book that has been lying on a table all day
       note: Net force 0, and it does stand still. That fits.
@@ -589,7 +589,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - Steady means nothing is left over
+    - Its velocity stays the same, so nothing may be left over
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.

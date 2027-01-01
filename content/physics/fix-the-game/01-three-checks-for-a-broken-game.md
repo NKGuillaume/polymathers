@@ -613,7 +613,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - Emptied each time, the bounces still get higher
+    - With the pad emptied each time, the bounces still get higher
     wrong:
     - t: With the pad emptied each time, every bounce gets to 1 m
       note: That’s what you expect if you’re right.
@@ -682,7 +682,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With a minus, Blob still gets faster
+    - With a minus in that line, Blob still gets faster
     wrong:
     - t: With a minus in that line, Blob slows down
       note: That’s what you expect if you’re right.

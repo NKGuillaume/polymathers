@@ -296,7 +296,7 @@ exercises:
   - kind: choice
     ask: Which moment breaks it?
     right:
-    - A ball at its highest point
+    - A ball thrown up, at its highest point
     wrong:
     - t: A parked car
       note: Here both are 0, so the claim fits.
@@ -366,7 +366,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - There is no change to measure
+    - Acceleration measures the change, and there is none
     wrong:
     - t: Things at a steady velocity move slowly
       note: A steady jet doesn’t.
@@ -610,7 +610,7 @@ exercises:
   - kind: choice
     ask: What did line 2 forget?
     right:
-    - Which way it moves
+    - Which way the car is going
     wrong:
     - t: How long it brakes
       note: Time doesn’t matter for “right now”.

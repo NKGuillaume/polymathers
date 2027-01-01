@@ -452,7 +452,7 @@ exercises:
   - kind: choice
     ask: What breaks it?
     right:
-    - A sofa that stays under a light push
+    - A sofa that stays put under a gentle push
     wrong:
     - t: A sofa at the moment just before it gives way
       note: There it really is at its greatest. That fits the claim.
@@ -557,7 +557,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - Ten times the rubbing, ten times the mass
+    - More friction, and just as much more mass to slow down
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.

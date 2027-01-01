@@ -203,7 +203,7 @@ exercises:
   - kind: choice
     ask: What breaks it?
     right:
-    - Your hand out of a car window
+    - Your hand out of the window, in town and on the highway
     wrong:
     - t: A crate sliding over the floor
       note: That’s friction, and it does keep about the same size.
@@ -237,7 +237,7 @@ exercises:
   - kind: choice
     ask: What shows that it’s wrong?
     right:
-    - At twice the speed, it gets twice the drag
+    - Twice as fast, dust gets only twice the drag
     wrong:
     - t: Dust has much less drag than a car at any speed
       note: Less, yes. The rule could still be the same.
@@ -546,7 +546,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - Dust follows the other rule
+    - For dust, drag grows with the speed itself
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.

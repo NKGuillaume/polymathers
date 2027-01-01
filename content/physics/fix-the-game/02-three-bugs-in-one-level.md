@@ -65,7 +65,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - 'Bug: loading lifts Blob up'
+    - 'Bug: loading puts Blob too high'
     wrong:
     - t: 'No bug: the jet adds it'
       note: Look at line 3. This time the jet does nothing.
@@ -179,7 +179,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - 'Bug: a limit slows the crate'
+    - 'Bug: a speed limit cuts the crate’s motion'
     wrong:
     - t: 'No bug: the floor pushes, too'
       note: The crate is free and the ice is smooth. Nothing pushes from outside.
@@ -216,7 +216,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - 'No bug: the belt pushes, too'
+    - 'No bug: the belt pushes them along'
     wrong:
     - t: 'Bug: the crash makes momentum'
       note: 10 before and 10 after. The crash is fine.

@@ -964,7 +964,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - They count from two zeros
+    - Order and flight count from different zeros
     wrong:
     - t: The battery is too weak for the way
       note: It had 80% left when it let go.

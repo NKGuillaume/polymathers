@@ -503,7 +503,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - The frozen number stays right
+    - A frozen number that never changes isn’t old
     wrong:
     - t: Long steps are more exact than short ones
       note: Never more exact. Here they’re just as good.

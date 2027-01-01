@@ -195,7 +195,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - Gravity pulls only straight down
+    - Gravity pulls straight down, and nothing else pulls
     wrong:
     - t: The throw keeps pushing the ball along
       note: The push ended when the ball left the hand.
@@ -265,7 +265,7 @@ exercises:
   - kind: choice
     ask: Which throw breaks it?
     right:
-    - One thrown up at a slant
+    - One that goes up at a slant
     wrong:
     - t: One thrown straight up into the air
       note: That one does stop for an instant. The claim fits.
@@ -603,7 +603,7 @@ exercises:
   - kind: choice
     ask: How could you spot this without numbers?
     right:
-    - Falling doesn’t ask for a sideways speed
+    - A sideways speed has no place in a sum for falling
     wrong:
     - t: The roof is missing
       note: How far it falls in 2 s doesn’t depend on the roof.

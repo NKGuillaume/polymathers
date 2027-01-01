@@ -124,7 +124,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - Fixed, Dan’s side still goes down
+    - With the fix, Dan’s side still goes down
     wrong:
     - t: Fixed, Cleo’s side goes down
       note: That’s what you’d expect if you’re right.
@@ -156,7 +156,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - Mass and distance are added up
+    - Mass and distance are added, not multiplied
     wrong:
     - t: The rule leaves out the distance
       note: It’s in there. But 1 m more changes the turn by only 1.

@@ -195,7 +195,7 @@ exercises:
   - kind: choice
     ask: What tells you?
     right:
-    - The gap is still 0.1 mm
+    - The gap stays as small as it was
     wrong:
     - t: The gap is never exactly 0
       note: It doesn’t have to be. It just doesn’t grow.
@@ -236,7 +236,7 @@ exercises:
   - kind: choice
     ask: What tells you?
     right:
-    - The gap doesn’t really grow
+    - The gap stays as small as it was
     wrong:
     - t: The gap is never exactly 0
       note: It doesn’t have to be. It just doesn’t grow.

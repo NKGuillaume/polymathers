@@ -460,7 +460,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - Each step’s factor is above 1
+    - The factor for each step is always above 1
     wrong:
     - t: Short steps take the computer more time
       note: That’s true, but it says nothing about energy.

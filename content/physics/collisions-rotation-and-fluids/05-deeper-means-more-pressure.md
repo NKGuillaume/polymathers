@@ -420,7 +420,7 @@ exercises:
   - kind: choice
     ask: Which numbers show that it’s wrong?
     right:
-    - 30,000 Pa in both, 3 m below the surface
+    - '3 m down: 30,000 Pa from the water in both'
     wrong:
     - t: 3 m down in one, 6 m down in the other
       note: Then the depths differ. The claim is about the same depth.
@@ -521,7 +521,7 @@ exercises:
   - kind: choice
     ask: What if you lift one leg off the floor?
     right:
-    - It goes up, three legs carry it all
+    - The pressure goes up, three legs carry it all
     wrong:
     - t: It goes down, one leg is gone
       note: The weight is still there, on less area.

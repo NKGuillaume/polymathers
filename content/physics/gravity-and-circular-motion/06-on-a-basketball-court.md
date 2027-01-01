@@ -1025,7 +1025,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - Line 4 forgets a division
+    - The pull isn’t divided by the mass
     wrong:
     - t: The heavy ball is thrown downward
       note: Both fall from rest, and nothing in the log says otherwise.
@@ -1069,7 +1069,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The curve got too tight
+    - The curve got too tight for that speed
     wrong:
     - t: The floor got more slippery than before
       note: Line 3 says the grip is as before.
@@ -1316,7 +1316,7 @@ exercises:
   dimension: analysis
   format: choice
   options:
-  - text: It’s pulled, but everything around it falls along
+  - text: It’s pulled almost as hard as here, but everything around it falls along
     correct: true
   - text: It’s pulled, but the air in the station carries it
     note: Air holds up a ball in the station no better than in your room.

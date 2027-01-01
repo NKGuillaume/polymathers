@@ -381,7 +381,7 @@ exercises:
   - kind: choice
     ask: Which crash breaks it?
     right:
-    - 1 kg at 4 m/s into 1 kg, then 2 and 2 m/s
+    - 1 kg at 4 m/s into 1 kg, then both at 2 m/s
     wrong:
     - t: 1 kg at 4 m/s into 1 kg, then 0 and 4 m/s
       note: There both are kept, so it fits the claim.
@@ -482,7 +482,7 @@ exercises:
   - kind: choice
     ask: What about the momentum of this ball?
     right:
-    - It’s −6 kg·m/s, as it goes left
+    - It’s −6 kg·m/s, and there the minus belongs
     wrong:
     - t: It’s 6 kg·m/s, never below 0
       note: Momentum has a direction. To the left is minus.
@@ -516,7 +516,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - The sum is still 4, with the −2
+    - The light cart has −2, so the sum is still 4
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.

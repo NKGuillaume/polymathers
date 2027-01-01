@@ -504,7 +504,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - Every side grows alike
+    - The whole triangle grows by the same factor
     wrong:
     - t: Doubling any part always adds 2 m/s
       note: From 6 to 12 m/s it adds 6.

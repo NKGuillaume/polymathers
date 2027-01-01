@@ -191,7 +191,7 @@ exercises:
   - kind: choice
     ask: Who gives this force?
     right:
-    - The floor below it
+    - The floor, which rubs back
     wrong:
     - t: The crate’s motion, which goes on
       note: Motion isn’t a force, and it points the other way.
@@ -519,7 +519,7 @@ exercises:
   - kind: choice
     ask: What breaks it?
     right:
-    - A crate you pull up on
+    - A crate while you pull up on its rope
     wrong:
     - t: A crate lying alone on a level floor
       note: There the two are equal. That fits the claim.
@@ -758,7 +758,7 @@ exercises:
   - kind: choice
     ask: What does a floor do?
     right:
-    - It pushes as hard as it has to
+    - It pushes only as hard as it has to
     wrong:
     - t: It always pushes with the weight of the thing
       note: Only if nothing else pushes up or down.

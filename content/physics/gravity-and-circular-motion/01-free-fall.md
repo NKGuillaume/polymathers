@@ -134,7 +134,7 @@ exercises:
   - kind: choice
     ask: What does the claim forget?
     right:
-    - It’s twice as hard to speed up
+    - Twice the mass is also twice as hard to speed up
     wrong:
     - t: Gravity pulls equally hard on both
       note: 'It doesn’t: the heavy one is pulled twice as hard.'
@@ -203,7 +203,7 @@ exercises:
   - kind: choice
     ask: What makes it true?
     right:
-    - No part of it got lost
+    - Mass is how much stuff there is, and none got lost
     wrong:
     - t: The Moon pulls as hard as Earth
       note: It pulls about six times less.
@@ -590,7 +590,7 @@ exercises:
   - kind: choice
     ask: Why did heavy crates fall faster?
     right:
-    - Nobody divided by the mass
+    - The pull grew with the mass, and nothing divided it out
     wrong:
     - t: 10 N per kilogram is too much
       note: It’s about right for Earth.

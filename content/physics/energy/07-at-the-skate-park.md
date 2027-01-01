@@ -961,7 +961,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The speed limit takes energy
+    - The speed limit throws energy away
     wrong:
     - t: The rim is higher since Tuesday
       note: Line 1 says that it’s as before.

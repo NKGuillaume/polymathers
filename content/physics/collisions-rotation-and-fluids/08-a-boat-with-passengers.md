@@ -1020,7 +1020,7 @@ exercises:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The program takes the middle speed
+    - The program takes the middle of the two speeds
     wrong:
     - t: Some of the momentum was lost in the jerk
       note: 600 kg at 2 m/s have 1200, as much as our boat had before.

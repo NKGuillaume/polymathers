@@ -28,7 +28,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The cut turns the velocity
+    - The game turns the velocity outward at the cut
     wrong:
     - t: The ball gets faster at the cut
       note: Line 5 says 8 m/s, before and after.
@@ -59,7 +59,7 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - The ball still leaves straight outward
+    - Cut anywhere, and the ball still leaves along the line of the string
     wrong:
     - t: Cut later, and the ball leaves another way
       note: It should. It goes on the way it’s moving at that moment.
@@ -155,7 +155,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The cut adds one more pull
+    - The cut adds a whole second of pull at once
     wrong:
     - t: The pull of the string is worked out wrongly
       note: 6 × 6 ÷ 4 = 9, toward the hand. Line 2 is right.

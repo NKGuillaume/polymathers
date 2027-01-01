@@ -430,7 +430,7 @@ exercises:
   - kind: choice
     ask: When would line 3 be right?
     right:
-    - If the clay just stopped dead
+    - If the clay dropped dead and the block went on
     wrong:
     - t: If the block were a lot lighter than the clay
       note: Both still move on together.
@@ -463,7 +463,7 @@ exercises:
   - kind: choice
     ask: What would line 1 be right for?
     right:
-    - Two robots rolling side by side
+    - Two robots side by side, both at 4 m/s
     wrong:
     - t: Two robots that bounce off each other
       note: The total momentum would still need the minus.
@@ -498,7 +498,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - There was none before, either
+    - There was none before the crash either
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.

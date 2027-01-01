@@ -225,7 +225,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The carpet’s number is off
+    - Somebody mistyped the number for the carpet
     wrong:
     - t: The friction rule is broken
       note: Then stone and wood would be wrong, too.
@@ -346,7 +346,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The friction turns it around
+    - The friction goes on after the stop and turns it around
     wrong:
     - t: The player keeps tapping the key
       note: Line 4 says that it’s released.
@@ -446,7 +446,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With one drag, the top is still 14 m/s
+    - With the drag taken off once, it still tops out at 14 m/s
     wrong:
     - t: With one drag, the kart gains speed sooner
       note: That’s what you’d expect after the fix.

@@ -184,7 +184,7 @@ exercises:
   - kind: choice
     ask: Which numbers show that it’s wrong?
     right:
-    - '3 liters: 30 N at 2 m, 30 N at 20 m'
+    - 'A 3 liter stone: 30 N at 2 m, and 30 N at 20 m'
     wrong:
     - t: 'A 3 liter stone: 30 N. A 6 liter stone: 60 N'
       note: Those are two sizes. The claim is about the depth.
@@ -218,7 +218,7 @@ exercises:
   - kind: choice
     ask: What shows that it’s wrong?
     right:
-    - It’s the water that pushes it up
+    - The water pushes up, and the pull stays the same
     wrong:
     - t: The stone gets smaller when it’s completely wet
       note: It keeps its size, and its mass.
