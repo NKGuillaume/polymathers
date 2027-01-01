@@ -1,0 +1,361 @@
+hash-tables:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A dispatcher has an order ID. Which avoids
+    scanning every receipt on a typical lookup?
+  caption: A dispatcher has an order ID. Which avoids scanning every receipt on a typical lookup?
+  options:
+  - t: An index keyed by ID
+    right: true
+    note: A key can direct the lookup to a small candidate set.
+  - t: An unsorted pile of receipts
+    note: A key can direct the lookup to a small candidate set.
+  then: A hash table maps each key to a starting slot and compares actual keys there.
+- kind: explore
+  alt: Trace the decisions in order. Take ID 26. Divide by 8 and keep the remainder. Inspect slot 2 for key
+    26
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Take ID 26. Divide by 8 and keep the remainder. Inspect slot 2 for
+        key 26
+      caption: Take ID 26
+      steps:
+      - t: Take ID 26
+        mark: true
+      - t: Divide by 8 and keep the remainder
+        mark: false
+      - t: Inspect slot 2 for key 26
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Take ID 26. Divide by 8 and keep the remainder. Inspect slot 2 for
+        key 26
+      caption: Divide by 8 and keep the remainder
+      steps:
+      - t: Take ID 26
+        mark: false
+      - t: Divide by 8 and keep the remainder
+        mark: true
+      - t: Inspect slot 2 for key 26
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Take ID 26. Divide by 8 and keep the remainder. Inspect slot 2 for
+        key 26
+      caption: Inspect slot 2 for key 26
+      steps:
+      - t: Take ID 26
+        mark: false
+      - t: Divide by 8 and keep the remainder
+        mark: false
+      - t: Inspect slot 2 for key 26
+        mark: true
+- kind: cells
+  alt: The letters of cab have the numbers 99, 97 and 98, together 294. The remainder after division by 8
+    is 6, so cab lies in slot 6 of eight. The word ii lies in slot 2.
+  caption: To find `cab`, calculate its slot and look there. The other slots are not searched.
+  rows:
+  - label: The key `cab` as numbers
+    cells:
+    - '99'
+    - '97'
+    - '98'
+    index:
+    - c
+    - a
+    - b
+    note: sum 294, and 294 % 8 = 6
+  - label: The table
+    cells:
+    - ''
+    - ''
+    - ii
+    - ''
+    - ''
+    - ''
+    - cab
+    - ''
+    marks:
+    - 6
+    index: true
+hash-collisions:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. IDs 12 and 22 use the last digit as their
+    slot. Has one order been duplicated?
+  caption: IDs 12 and 22 use the last digit as their slot. Has one order been duplicated?
+  options:
+  - t: Yes, both are the same order
+    note: The full IDs are distinct.
+  - t: No, only their slots match
+    right: true
+    note: The full IDs are distinct.
+  then: A collision means distinct keys share a starting position.
+- kind: explore
+  alt: Trace the decisions in order. Try occupied slot 7 of 8. Wrap to occupied slot 0. Store in free slot
+    1
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Try occupied slot 7 of 8. Wrap to occupied slot 0. Store in free
+        slot 1
+      caption: Try occupied slot 7 of 8
+      steps:
+      - t: Try occupied slot 7 of 8
+        mark: true
+      - t: Wrap to occupied slot 0
+        mark: false
+      - t: Store in free slot 1
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Try occupied slot 7 of 8. Wrap to occupied slot 0. Store in free
+        slot 1
+      caption: Wrap to occupied slot 0
+      steps:
+      - t: Try occupied slot 7 of 8
+        mark: false
+      - t: Wrap to occupied slot 0
+        mark: true
+      - t: Store in free slot 1
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Try occupied slot 7 of 8. Wrap to occupied slot 0. Store in free
+        slot 1
+      caption: Store in free slot 1
+      steps:
+      - t: Try occupied slot 7 of 8
+        mark: false
+      - t: Wrap to occupied slot 0
+        mark: false
+      - t: Store in free slot 1
+        mark: true
+- kind: cells
+  alt: In a table of 8 slots the keys 13 and 21 share slot 5. In a table of 16 slots, 21 is in slot 5 and
+    13 in slot 13.
+  caption: Growing the table changes the rule from % 8 to % 16. Keys that shared a slot can now part.
+  rows:
+  - label: 8 slots, key % 8
+    cells:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - 13 21
+    - ''
+    - ''
+    marks:
+    - 5
+    index: true
+  - label: 16 slots, key % 16
+    cells:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - '21'
+    - ''
+    - ''
+    marks:
+    - 5
+    index: true
+  - cells:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - '13'
+    - ''
+    - ''
+    marks:
+    - 5
+    index:
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    - '13'
+    - '14'
+    - '15'
+dsa-hash-resize:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A table doubles its bucket count. Can
+    every key safely keep its old slot?
+  caption: A table doubles its bucket count. Can every key safely keep its old slot?
+  options:
+  - t: 'Yes'
+    note: The remainder can change with the divisor.
+  - t: 'No'
+    right: true
+    note: The remainder can change with the divisor.
+  then: Load factor divides entries by buckets.
+- kind: explore
+  alt: Trace the decisions in order. Put 13 in slot 1 of 4. Double to eight buckets. Recompute 13 modulo 8
+    as 5
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Put 13 in slot 1 of 4. Double to eight buckets. Recompute 13 modulo
+        8 as 5
+      caption: Put 13 in slot 1 of 4
+      steps:
+      - t: Put 13 in slot 1 of 4
+        mark: true
+      - t: Double to eight buckets
+        mark: false
+      - t: Recompute 13 modulo 8 as 5
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Put 13 in slot 1 of 4. Double to eight buckets. Recompute 13 modulo
+        8 as 5
+      caption: Double to eight buckets
+      steps:
+      - t: Put 13 in slot 1 of 4
+        mark: false
+      - t: Double to eight buckets
+        mark: true
+      - t: Recompute 13 modulo 8 as 5
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Put 13 in slot 1 of 4. Double to eight buckets. Recompute 13 modulo
+        8 as 5
+      caption: Recompute 13 modulo 8 as 5
+      steps:
+      - t: Put 13 in slot 1 of 4
+        mark: false
+      - t: Double to eight buckets
+        mark: false
+      - t: Recompute 13 modulo 8 as 5
+        mark: true
+dsa-inward-pointers:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. Two sorted prices sum below the target
+    at the outer ends. Which end can you discard?
+  caption: Two sorted prices sum below the target at the outer ends. Which end can you discard?
+  options:
+  - t: The smaller end
+    right: true
+    note: Even the largest partner is too small for the current minimum.
+  - t: The larger end
+    note: Even the largest partner is too small for the current minimum.
+  then: For a sorted list, compare the outer pair with the target.
+- kind: explore
+  alt: Trace the decisions in order. Compare 1 + 9 with target 13. Discard 1 because 10 is too small. Pair
+    4 and 9 for 13
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Compare 1 + 9 with target 13. Discard 1 because 10 is too small.
+        Pair 4 and 9 for 13
+      caption: Compare 1 + 9 with target 13
+      steps:
+      - t: Compare 1 + 9 with target 13
+        mark: true
+      - t: Discard 1 because 10 is too small
+        mark: false
+      - t: Pair 4 and 9 for 13
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Compare 1 + 9 with target 13. Discard 1 because 10 is too small.
+        Pair 4 and 9 for 13
+      caption: Discard 1 because 10 is too small
+      steps:
+      - t: Compare 1 + 9 with target 13
+        mark: false
+      - t: Discard 1 because 10 is too small
+        mark: true
+      - t: Pair 4 and 9 for 13
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Compare 1 + 9 with target 13. Discard 1 because 10 is too small.
+        Pair 4 and 9 for 13
+      caption: Pair 4 and 9 for 13
+      steps:
+      - t: Compare 1 + 9 with target 13
+        mark: false
+      - t: Discard 1 because 10 is too small
+        mark: false
+      - t: Pair 4 and 9 for 13
+        mark: true
+dsa-rolling-window:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. The dashboard shows the last three minutes.
+    What should happen to the oldest count when a new minute arrives?
+  caption: The dashboard shows the last three minutes. What should happen to the oldest count when a new minute
+    arrives?
+  options:
+  - t: Keep it forever
+    note: Only three minutes belong in the total.
+  - t: Subtract it
+    right: true
+    note: Only three minutes belong in the total.
+  then: A fixed window keeps a running aggregate over adjacent entries.
+- kind: explore
+  alt: Trace the decisions in order. Start with 2 + 8 + 3 = 13. Remove 2 to leave 11. Add 6 to reach 17
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Start with 2 + 8 + 3 = 13. Remove 2 to leave 11. Add 6 to reach 17
+      caption: Start with 2 + 8 + 3 = 13
+      steps:
+      - t: Start with 2 + 8 + 3 = 13
+        mark: true
+      - t: Remove 2 to leave 11
+        mark: false
+      - t: Add 6 to reach 17
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Start with 2 + 8 + 3 = 13. Remove 2 to leave 11. Add 6 to reach 17
+      caption: Remove 2 to leave 11
+      steps:
+      - t: Start with 2 + 8 + 3 = 13
+        mark: false
+      - t: Remove 2 to leave 11
+        mark: true
+      - t: Add 6 to reach 17
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Start with 2 + 8 + 3 = 13. Remove 2 to leave 11. Add 6 to reach 17
+      caption: Add 6 to reach 17
+      steps:
+      - t: Start with 2 + 8 + 3 = 13
+        mark: false
+      - t: Remove 2 to leave 11
+        mark: false
+      - t: Add 6 to reach 17
+        mark: true

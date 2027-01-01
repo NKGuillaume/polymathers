@@ -1,0 +1,336 @@
+dsa-recursive-progress:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A delivery contains nested boxes. Which
+    call should stop immediately?
+  caption: A delivery contains nested boxes. Which call should stop immediately?
+  options:
+  - t: A box with smaller boxes inside
+    note: An empty box has no remaining work.
+  - t: An empty box
+    right: true
+    note: An empty box has no remaining work.
+  then: Recursion solves a smaller instance and combines its answer with the current step.
+- kind: explore
+  alt: Trace the decisions in order. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to 1 then
+    3
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to
+        1 then 3
+      caption: Ask for sum through 2
+      steps:
+      - t: Ask for sum through 2
+        mark: true
+      - t: Reduce through 1 to base sum 0
+        mark: false
+      - t: Unwind to 1 then 3
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to
+        1 then 3
+      caption: Reduce through 1 to base sum 0
+      steps:
+      - t: Ask for sum through 2
+        mark: false
+      - t: Reduce through 1 to base sum 0
+        mark: true
+      - t: Unwind to 1 then 3
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Ask for sum through 2. Reduce through 1 to base sum 0. Unwind to
+        1 then 3
+      caption: Unwind to 1 then 3
+      steps:
+      - t: Ask for sum through 2
+        mark: false
+      - t: Reduce through 1 to base sum 0
+        mark: false
+      - t: Unwind to 1 then 3
+        mark: true
+dsa-halving-search:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. Can a middle value rule out half an arbitrary
+    unsorted file?
+  caption: Can a middle value rule out half an arbitrary unsorted file?
+  options:
+  - t: 'Yes'
+    note: Only an ordering guarantee justifies the elimination.
+  - t: 'No'
+    right: true
+    note: Only an ordering guarantee justifies the elimination.
+  then: On ascending data keep an inclusive interval of possible indices.
+- kind: explore
+  alt: Trace the decisions in order. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0 and
+    1. Read 8 at index 2
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0
+        and 1. Read 8 at index 2
+      caption: Search 8 in [2, 5, 8, 9]
+      steps:
+      - t: Search 8 in [2, 5, 8, 9]
+        mark: true
+      - t: Read 5 at index 1 and discard indices 0 and 1
+        mark: false
+      - t: Read 8 at index 2
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0
+        and 1. Read 8 at index 2
+      caption: Read 5 at index 1 and discard indices 0 and 1
+      steps:
+      - t: Search 8 in [2, 5, 8, 9]
+        mark: false
+      - t: Read 5 at index 1 and discard indices 0 and 1
+        mark: true
+      - t: Read 8 at index 2
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Search 8 in [2, 5, 8, 9]. Read 5 at index 1 and discard indices 0
+        and 1. Read 8 at index 2
+      caption: Read 8 at index 2
+      steps:
+      - t: Search 8 in [2, 5, 8, 9]
+        mark: false
+      - t: Read 5 at index 1 and discard indices 0 and 1
+        mark: false
+      - t: Read 8 at index 2
+        mark: true
+merge-sort:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. Two sorted pickup lists start with 4
+    and 7. Which value belongs first in their merged list?
+  caption: Two sorted pickup lists start with 4 and 7. Which value belongs first in their merged list?
+  options:
+  - t: '7'
+    note: Neither list can hide anything smaller than its own front.
+  - t: '4'
+    right: true
+    note: Neither list can hide anything smaller than its own front.
+  then: Split to lists of length one, then repeatedly merge sorted runs.
+- kind: explore
+  alt: Trace the decisions in order. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining 9
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining
+        9
+      caption: Compare [2, 9] and [4, 6]
+      steps:
+      - t: Compare [2, 9] and [4, 6]
+        mark: true
+      - t: Take 2 then 4 then 6
+        mark: false
+      - t: Copy the remaining 9
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining
+        9
+      caption: Take 2 then 4 then 6
+      steps:
+      - t: Compare [2, 9] and [4, 6]
+        mark: false
+      - t: Take 2 then 4 then 6
+        mark: true
+      - t: Copy the remaining 9
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Compare [2, 9] and [4, 6]. Take 2 then 4 then 6. Copy the remaining
+        9
+      caption: Copy the remaining 9
+      steps:
+      - t: Compare [2, 9] and [4, 6]
+        mark: false
+      - t: Take 2 then 4 then 6
+        mark: false
+      - t: Copy the remaining 9
+        mark: true
+- kind: graph
+  height: 78
+  alt: Four single items 5, 2, 9 and 1. They are merged to the pairs 2 5 and 1 9, and the pairs are merged
+    to 1 2 5 9.
+  caption: A single item is always sorted. Four items need two rounds of merging, and eight would need only
+    three.
+  nodes:
+  - id: a
+    x: 10
+    y: 7
+    t: '5'
+  - id: b
+    x: 34
+    y: 7
+    t: '2'
+  - id: c
+    x: 66
+    y: 7
+    t: '9'
+  - id: d
+    x: 90
+    y: 7
+    t: '1'
+  - id: e
+    x: 22
+    y: 39
+    t: 2 · 5
+  - id: f
+    x: 78
+    y: 39
+    t: 1 · 9
+  - id: g
+    x: 50
+    y: 71
+    t: 1 · 2 · 5 · 9
+    mark: true
+  edges:
+  - a: a
+    b: e
+  - a: b
+    b: e
+  - a: c
+    b: f
+  - a: d
+    b: f
+  - a: e
+    b: g
+    t: merge
+  - a: f
+    b: g
+    t: merge
+dsa-pivot-partition:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A pivot separates low and high prices.
+    Are the two sides necessarily sorted?
+  caption: A pivot separates low and high prices. Are the two sides necessarily sorted?
+  options:
+  - t: 'No'
+    right: true
+    note: Partitioning promises only how values compare to the pivot.
+  - t: 'Yes'
+    note: Partitioning promises only how values compare to the pivot.
+  then: Use three groups for less than, equal to and greater than a chosen pivot.
+- kind: explore
+  alt: Trace the decisions in order. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
+    to get [3, 5, 5, 8]
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
+        to get [3, 5, 5, 8]
+      caption: Pick 5 from [8, 5, 3, 5]
+      steps:
+      - t: Pick 5 from [8, 5, 3, 5]
+        mark: true
+      - t: Group [3], [5, 5] and [8]
+        mark: false
+      - t: Join the groups to get [3, 5, 5, 8]
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
+        to get [3, 5, 5, 8]
+      caption: Group [3], [5, 5] and [8]
+      steps:
+      - t: Pick 5 from [8, 5, 3, 5]
+        mark: false
+      - t: Group [3], [5, 5] and [8]
+        mark: true
+      - t: Join the groups to get [3, 5, 5, 8]
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Pick 5 from [8, 5, 3, 5]. Group [3], [5, 5] and [8]. Join the groups
+        to get [3, 5, 5, 8]
+      caption: Join the groups to get [3, 5, 5, 8]
+      steps:
+      - t: Pick 5 from [8, 5, 3, 5]
+        mark: false
+      - t: Group [3], [5, 5] and [8]
+        mark: false
+      - t: Join the groups to get [3, 5, 5, 8]
+        mark: true
+dsa-pivot-skew:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A sorter always picks the first key.
+    Which input of distinct keys guarantees repeated extreme pivots if partition preserves order?
+  caption: A sorter always picks the first key. Which input of distinct keys guarantees repeated extreme pivots
+    if partition preserves order?
+  options:
+  - t: Median first
+    note: Every first key is then the smallest.
+  - t: Already ascending
+    right: true
+    note: Every first key is then the smallest.
+  then: Quicksort pays for each partition.
+- kind: explore
+  alt: Trace the decisions in order. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 + 2 +
+    1 comparisons in total
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 +
+        2 + 1 comparisons in total
+      caption: Choose 1 from [1, 2, 3, 4]
+      steps:
+      - t: Choose 1 from [1, 2, 3, 4]
+        mark: true
+      - t: Leave [2, 3, 4] on one side
+        mark: false
+      - t: Pay 3 + 2 + 1 comparisons in total
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 +
+        2 + 1 comparisons in total
+      caption: Leave [2, 3, 4] on one side
+      steps:
+      - t: Choose 1 from [1, 2, 3, 4]
+        mark: false
+      - t: Leave [2, 3, 4] on one side
+        mark: true
+      - t: Pay 3 + 2 + 1 comparisons in total
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Choose 1 from [1, 2, 3, 4]. Leave [2, 3, 4] on one side. Pay 3 +
+        2 + 1 comparisons in total
+      caption: Pay 3 + 2 + 1 comparisons in total
+      steps:
+      - t: Choose 1 from [1, 2, 3, 4]
+        mark: false
+      - t: Leave [2, 3, 4] on one side
+        mark: false
+      - t: Pay 3 + 2 + 1 comparisons in total
+        mark: true

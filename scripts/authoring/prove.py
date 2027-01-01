@@ -103,7 +103,7 @@ def check_lesson(folder,lesson):
     proofs=load_proofs(folder); bad=[]; shown=total=0
     for e in exercises(folder/lesson):
         if re.search(r'\bdecoys?\b',repr({**e,'decoys':0}).replace("'decoys'",''),re.I): bad.append(f'{e["key"]}: learners do not know the word "decoy"')
-        if not e.get('code'): continue
+        if e.get('code') is not True: continue
         shown+=1
         if e['key'] not in proofs: bad.append(f'{e["key"]}: no proof'); continue
         b,n=prove(e,proofs[e['key']]); bad+=b; total+=n
@@ -116,7 +116,7 @@ def run_lesson(folder,lesson):
 def main(repo,subject,pathway):
     folder=pathlib.Path(repo)/'content'/subject/pathway; found=lessons(folder)
     if not found: sys.exit(f'no lessons in {folder}')
-    code_tasks={e['key'] for lesson in found for e in exercises(lesson) if e.get('code')}
+    code_tasks={e['key'] for lesson in found for e in exercises(lesson) if e.get('code') is True}
     with ThreadPoolExecutor(LESSONS_AT_ONCE) as pool: done=list(pool.map(lambda lesson:run_lesson(folder,lesson),found))
     bad=[line for r in done for line in r['bad']]+[f'{k}: no such task' for k in sorted(set(load_proofs(folder))-code_tasks)]
     print(f'{sum(r["shown"] for r in done)} tasks shown as code, {sum(r["tried"] for r in done)} variants tried, {len(bad)} problems'); print(*bad,sep='\n'); return bool(bad)

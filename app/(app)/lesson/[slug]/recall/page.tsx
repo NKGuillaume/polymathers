@@ -1,3 +1,4 @@
+import { unitCheckpoint } from "@/lib/unit-route";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -67,7 +68,7 @@ export default async function RecallPage({ params, searchParams }: { params: Pro
           Answer a few questions without looking back. Pulling an idea out of memory is what makes it stick, so a hard question here is doing its job.
         </p>
         <p className="mt-3 text-text-2">
-          Each question depends on your last answer. Most people see 3 to 8. It never locks the next lesson.
+          {unitCheckpoint(lesson.slug) ? "You’ll answer ten new questions from this unit. Have paper ready." : "Each question depends on your last answer. Most people see 3 to 8."} It never locks the next lesson.
         </p>
         <form action={startRecall.bind(null, lesson.slug)} className="mt-6">
           <SubmitButton>Start</SubmitButton>

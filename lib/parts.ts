@@ -1,4 +1,13 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "data-structures-and-algorithms": [
+    ["dsa-01-pin-down-the-problem", "Unit 1. Cost, arrays and lists"],
+    ["dsa-08-hash-tables", "Unit 2. Hashing and single-pass scans"],
+    ["dsa-13-recursion", "Unit 3. Recursion, searching and sorting"],
+    ["dsa-18-trees-nodes-height-and-paths", "Unit 4. Trees and heaps"],
+    ["dsa-22-graphs-turn-a-problem-into-dots-and-lines", "Unit 5. Graphs"],
+    ["dsa-28-greedy-algorithms", "Unit 6. Greedy, backtracking and dynamic programming"],
+    ["dsa-capstone", "Capstone"],
+  ],
   "how-computing-systems-work": [
     ["switches-with-a-value", "Bits, logic and types"],
     ["one-line-many-steps", "Follow a computation"],
