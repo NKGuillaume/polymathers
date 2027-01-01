@@ -1,0 +1,419 @@
+linear-regression:
+- kind: fit
+  alt: 'Four points on a grid: posters to the right, sign-ups upward. A line with two ends that can be dragged up
+    and down, and a square on each miss.'
+  caption: Four neighborhoods. Drag the ends of the line up or down. Each square shows a miss.
+  x:
+  - 0
+  - 7
+  y:
+  - 0
+  - 9
+  names:
+  - posters
+  - sign-ups
+  dots:
+  - at:
+    - 1
+    - 3
+  - at:
+    - 2
+    - 2
+  - at:
+    - 4
+    - 4
+  - at:
+    - 5
+    - 7
+  line:
+    from:
+    - 0
+    - 4
+    to:
+    - 6
+    - 4
+  drag:
+  - from
+  - to
+  shows:
+  - line
+  - misses
+  - total
+  tasks:
+  - t: Put the line through the first and the last point.
+    goal:
+      from: 2
+      to: 8
+    done: Two hits. But the two in the middle are off by 2 each, and the squares make 8.
+  - t: Now make all squares together as small as you can. 4 is possible.
+    goal:
+      totalAtMost: 4
+    done: 'No hit at all, and still the best line: it’s never off by more than 1.'
+  hints:
+  - Left end on 2, right end on 8.
+  - Keep the slope, and lower both ends by one.
+- kind: ask
+  alt: 'The best line: 1 plus 1 times posters. It misses each of the four points by 1.'
+  caption: The best line hits **none** of the four points. Why is it still the best?
+  views: []
+  options:
+  - t: It goes through the middle of the picture
+    note: Many lines do that. This one has the smallest squares.
+  - t: It’s never far off
+    right: true
+    note: 'Right. Squares punish large misses: one miss of 3 counts as much as nine of 1.'
+  - t: The points were measured badly
+    note: People just vary. No line can hit them all.
+  then: 'The line says: 1 + 1 × posters. The first number is where it starts, without posters. The second is what
+    each poster adds. What’s left over, the misses, is everything the line doesn’t know.'
+- kind: ask
+  alt: The line was made from 1 to 5 posters. For 200 posters it says 201 sign-ups.
+  caption: 'Our line comes from neighborhoods with 1 to 5 posters. For 200 posters it says: 201 sign-ups. Would
+    you **bet** on that?'
+  views: []
+  options:
+  - t: Yes, a line is a line
+    note: The line is straight. The world doesn’t have to be.
+  - t: Yes, as long as the squares are small
+    note: They only say how well it fits from 1 to 5.
+  - t: No, it has never seen that
+    right: true
+    note: Right. From 5 to 200, the line is only guessing that everything goes on as before.
+  then: A line goes on forever, and what it knows doesn’t. Trust it only on the stretch it was made from.
+overfitting:
+- kind: ask
+  alt: 'Question: does a curve with more bends predict better?'
+  caption: A straight line is off by 5 sign-ups. A curve with five bends hits **all** seven neighborhoods exactly.
+    Which one predicts seven **new** ones better?
+  guess: more-bends
+  views: []
+  options:
+  - t: The curve, it’s never off
+  - t: The straight line
+  - t: Both the same
+- kind: explore
+  alt: Two bars, one for the miss on old neighborhoods and one for the miss on new ones, for five curves with more
+    and more bends.
+  caption: Give the curve more and more bends. Watch both bars.
+  control: Curve
+  frames:
+  - t: flat
+    figure:
+      kind: bars
+      alt: 'How far off: 16.6 sign-ups on old neighborhoods, 17.0 on new ones.'
+      caption: Always the same number. Far off on both.
+      top: 18
+      bars:
+      - t: 7 old neighborhoods
+        v: 16.6
+        s: off by 16.6
+        mark: true
+      - t: 7 new neighborhoods
+        v: 17.0
+        s: off by 17.0
+  - t: straight
+    figure:
+      kind: bars
+      alt: 'How far off: 5.0 sign-ups on old neighborhoods, 4.7 on new ones.'
+      caption: 'Two knobs: start and slope.'
+      top: 18
+      bars:
+      - t: 7 old neighborhoods
+        v: 5.0
+        s: off by 5.0
+        mark: true
+      - t: 7 new neighborhoods
+        v: 4.7
+        s: off by 4.7
+  - t: 1 bend
+    figure:
+      kind: bars
+      alt: 'How far off: 5.1 sign-ups on old neighborhoods, 4.5 on new ones.'
+      caption: Hardly any change.
+      top: 18
+      bars:
+      - t: 7 old neighborhoods
+        v: 5.1
+        s: off by 5.1
+        mark: true
+      - t: 7 new neighborhoods
+        v: 4.5
+        s: off by 4.5
+  - t: 3 bends
+    figure:
+      kind: bars
+      alt: 'How far off: 3.9 sign-ups on old neighborhoods, 5.6 on new ones.'
+      caption: Better on old ones, worse on new ones.
+      top: 18
+      bars:
+      - t: 7 old neighborhoods
+        v: 3.9
+        s: off by 3.9
+        mark: true
+      - t: 7 new neighborhoods
+        v: 5.6
+        s: off by 5.6
+  - t: 5 bends
+    figure:
+      kind: bars
+      alt: 'How far off: 0.0 sign-ups on old neighborhoods, 9.6 on new ones.'
+      caption: Hits all the old ones. For 8 posters, it says −749 sign-ups.
+      top: 18
+      bars:
+      - t: 7 old neighborhoods
+        v: 0.0
+        s: off by 0.0
+        mark: true
+      - t: 7 new neighborhoods
+        v: 9.6
+        s: off by 9.6
+- kind: ask
+  alt: Old miss 0 and new miss 9.6 for five bends, old miss 5.0 and new miss 4.7 for the straight line.
+  caption: With five bends, nothing is off on the old ones, and a lot on the new ones. What did the curve learn?
+  views: []
+  options:
+  - t: The luck of the old ones, too
+    right: true
+    note: Yes. Some neighborhoods just had a good week. The curve took that for a rule.
+  - t: A secret pattern nobody had noticed
+    note: Then it would help on new ones, too.
+  - t: Nothing at all
+    note: It learned the old ones perfectly. That’s the trouble.
+  then: Every number is pattern plus luck. The pattern comes back, the luck doesn’t. A model with enough knobs learns
+    both by heart. It’s called overfitting, and you only see it on new data.
+  after:
+    guess: more-bends
+    says:
+      The curve, it’s never off: You guessed the curve. It’s never off on old ones, and twice as far off on new
+        ones.
+      The straight line: 'You guessed the line, and that’s right: off by 4.7 in place of 9.6.'
+      Both the same: You guessed the same. The curve is off twice as far.
+held-out-testing:
+- kind: ask
+  alt: 'Question: a model gets 98% right on data it learned from. What about new data?'
+  caption: “98% right!” The model was tested on the same people it had learned from. What will it get with new people?
+  guess: ninety-eight-percent
+  views: []
+  options:
+  - t: About 98%
+  - t: Less, perhaps much less
+  - t: More, it’s had practice
+- kind: ask
+  alt: 'Two ways to use 1,000 sign-ups: learn from all of them, or learn from 800 and keep 200 locked away.'
+  caption: You have only these 1,000, and no time to collect new ones. How do you find out **today** how good it
+    will be?
+  views:
+  - t: Learned all
+    code:
+    - learn    1,000
+    - test     200 of these 1,000
+    - right    98%
+    lit:
+    - 1
+  - t: 200 hidden
+    code:
+    - learn    800
+    - test     200 never seen
+    - right    71%
+    lit:
+    - 1
+  options:
+  - t: Ask it how sure it is of its answers
+    note: It’s sure of what it learned by heart, too.
+  - t: Hide some from it before it learns
+    right: true
+    note: Yes. To the model, hidden cases are as new as tomorrow’s.
+  - t: Test it on all 1,000
+    note: It knows all of those answers.
+  then: 'Lock some away before the model learns. To the model, they’re new, so they show how it will do tomorrow.
+    But only once: as soon as you change something because of them, they’re part of learning.'
+  after:
+    guess: ninety-eight-percent
+    says:
+      About 98%: You guessed 98%. On hidden people, it was 71%.
+      Less, perhaps much less: 'You guessed less, and that’s right: on hidden people, it was 71%.'
+      More, it’s had practice: You guessed more. On hidden people, it was 71%.
+- kind: ask
+  alt: The best of 40 models got 60 percent on the hidden pile.
+  caption: 'You test 40 models on the same hidden pile, and take the best: 60%. What does it get on **fresh** data?'
+  views: []
+  options:
+  - t: 60%, as in the test
+    note: It was picked **because** its number was high. Part of that was luck.
+  - t: More than 60%, it’s the best
+    note: It may be the best. But its luck won’t come along.
+  - t: Less than 60%
+    right: true
+    note: Usually, yes. Whoever wins among 40 was also lucky, and the luck stays behind.
+  then: 'Choosing with the hidden pile uses it up. So take three piles: one to learn from, one to choose with, and
+    one you open only once, at the very end.'
+maximum-likelihood:
+- kind: explore
+  alt: 'Two bars: how often exactly 7 of 10 people sign up, if the true share is the one on the slider.'
+  caption: You saw 7 of 10 sign up. Try out true shares. Which one gives you **that** most often?
+  control: True share
+  start: 1
+  frames:
+  - t: 10%
+    figure:
+      kind: bars
+      alt: If the true share is 10 percent, exactly 7 of 10 sign up in 0.0 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 0.0
+        s: 0.0%
+        mark: true
+      - t: Any other number
+        v: 100.0
+        s: 100.0%
+  - t: 20%
+    figure:
+      kind: bars
+      alt: If the true share is 20 percent, exactly 7 of 10 sign up in 0.1 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 0.1
+        s: 0.1%
+        mark: true
+      - t: Any other number
+        v: 99.9
+        s: 99.9%
+  - t: 30%
+    figure:
+      kind: bars
+      alt: If the true share is 30 percent, exactly 7 of 10 sign up in 0.9 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 0.9
+        s: 0.9%
+        mark: true
+      - t: Any other number
+        v: 99.1
+        s: 99.1%
+  - t: 40%
+    figure:
+      kind: bars
+      alt: If the true share is 40 percent, exactly 7 of 10 sign up in 4.2 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 4.2
+        s: 4.2%
+        mark: true
+      - t: Any other number
+        v: 95.8
+        s: 95.8%
+  - t: 50%
+    figure:
+      kind: bars
+      alt: If the true share is 50 percent, exactly 7 of 10 sign up in 11.7 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 11.7
+        s: 11.7%
+        mark: true
+      - t: Any other number
+        v: 88.3
+        s: 88.3%
+  - t: 60%
+    figure:
+      kind: bars
+      alt: If the true share is 60 percent, exactly 7 of 10 sign up in 21.5 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 21.5
+        s: 21.5%
+        mark: true
+      - t: Any other number
+        v: 78.5
+        s: 78.5%
+  - t: 70%
+    figure:
+      kind: bars
+      alt: If the true share is 70 percent, exactly 7 of 10 sign up in 26.7 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 26.7
+        s: 26.7%
+        mark: true
+      - t: Any other number
+        v: 73.3
+        s: 73.3%
+  - t: 80%
+    figure:
+      kind: bars
+      alt: If the true share is 80 percent, exactly 7 of 10 sign up in 20.1 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 20.1
+        s: 20.1%
+        mark: true
+      - t: Any other number
+        v: 79.9
+        s: 79.9%
+  - t: 90%
+    figure:
+      kind: bars
+      alt: If the true share is 90 percent, exactly 7 of 10 sign up in 5.7 percent of cases.
+      caption: How often 10 people would give you exactly 7 sign-ups.
+      top: 100
+      unit: '%'
+      bars:
+      - t: Exactly 7 of 10
+        v: 5.7
+        s: 5.7%
+        mark: true
+      - t: Any other number
+        v: 94.3
+        s: 94.3%
+- kind: ask
+  alt: The chance of exactly 7 of 10 is highest for a true share of 70 percent, and nearly as high for 60 and 80.
+  caption: For exactly 7 of 10, 70% gives the longest bar. Does that mean the truth **is** 70%?
+  views: []
+  options:
+  - t: It’s the best guess, not a sure one
+    right: true
+    note: Right. 60% and 80% give nearly as long a bar, so they’re still in the race.
+  - t: Yes, the longest bar wins for certain
+    note: With 60%, you’d see 7 of 10 nearly as often.
+  - t: No, the bar is below 50%
+    note: Any single result is rare. What counts is the comparison.
+  then: 'Go through all explanations, and ask each: if you were true, how often would I see this? Take the one with
+    the largest answer. That’s called maximum likelihood.'
+- kind: ask
+  alt: Hooves outside the window in Ohio. A horse and a zebra explain the sound equally well.
+  caption: You hear hooves outside the window, in Ohio. A zebra would explain that **perfectly**. What was it?
+  views: []
+  options:
+  - t: A zebra, it explains it perfectly
+    note: So does a horse. And there are many more of those.
+  - t: A horse, they’re far more common
+    right: true
+    note: Right. Both explain the sound. But how many zebras live in Ohio?
+  - t: Both equally likely
+    note: Both explain it equally well. That’s only half of it.
+  then: 'Two questions: how well does it explain what I saw, and how common is it anyway? Maximum likelihood answers
+    only the first. For “is it true?”, you need both.'
