@@ -797,16 +797,14 @@ exercises:
   concept: matrix-rank
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Go from the top. Count the rows that aren’t a {{mix}} of the rows {{before}} them.
-  decoys:
-  - number
-  - zeros
-  - copy
-  format: blanks
-  prompt: What does the rank of a table count?
-  reference_answer: A row that you could build from the rows before it brings nothing new.
-  difficulty: 1
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: 'The films so far, one row each: [1, 2], [2, 4], [0, 1], [1, 3]. Go from the top. Which row is the first
+    that says nothing new?'
+  reference_answer: '[2, 4] is 2 × [1, 2]. Row 4 brings nothing new either, so the rank is 2.'
+  difficulty: 2
 - key: rank-apply-1
   concept: matrix-rank
   kind: end_check
@@ -863,22 +861,24 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - rank = np.linalg.matrix_rank(films)
-  - unknowns = films.shape[0]
-  - settled = rank == unknowns
-  wrong: 1
-  fix: unknowns = films.shape[1]
+  - before = np.linalg.matrix_rank(rows)
+  - more = np.vstack([rows, new])
+  - after = np.linalg.matrix_rank(more)
+  - is_new = after == before
+  wrong: 3
+  fix: is_new = after > before
   decoys:
-  - unknowns = films.size
-  - unknowns = len(films)
+  - is_new = after == len(more)
+  - is_new = after > 0
   replies:
-  - piece: unknowns = len(films)
-    note: That’s the number of films, just like `shape[0]`.
-  - piece: unknowns = films.size
-    note: That’s all the numbers in the table.
+  - piece: is_new = after == len(more)
+    note: That asks whether every film was new. After one repeat, it says no for ever.
+  - piece: is_new = after > 0
+    note: Any film that isn’t all zeros passes that.
   format: fix
-  prompt: This should say whether the films pin down a taste. Fix the wrong line.
-  reference_answer: Each column is one unknown number of the taste. Each row is only a film.
+  prompt: Does a new film tell us something that the earlier ones don’t? After [1, 1], the film [3, 3] brings nothing
+    new. The program says True.
+  reference_answer: A row that the others can make leaves the rank as it is. A new one raises it by 1.
   difficulty: 3
 - key: last-row-recall-1
   concept: last-row-says
@@ -1012,17 +1012,17 @@ Sometimes a whole left side cancels. Here are two endings.
 
 <!-- task: make-it-fit -->
 
-<!-- task: enough-to-settle-it -->
-
-## Put it together {#together}
-<!-- locator: Idea 3 -->
-<!-- concept: matrix-rank -->
-<!-- short -->
-
 ### One tool
 `np.linalg.matrix_rank(films)` counts the rows that bring something new.
 
 <!-- task: is-it-settled -->
+
+## Is it settled? {#together}
+<!-- locator: Idea 3 -->
+<!-- concept: matrix-rank -->
+<!-- short -->
+
+<!-- task: enough-to-settle-it -->
 
 ### Tell a friend
 Ten witnesses who repeat one story are one clue. The rank counts the clues, and a last row of 0 = 3 tells you that somebody is wrong.

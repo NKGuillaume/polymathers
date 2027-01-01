@@ -1131,15 +1131,15 @@ exercises:
   concept: transpose
   kind: end_check
   stage: recall
-  dimension: recall
-  text: The number at row 3, column 1 moves to row {{1}}, column {{3}}.
+  dimension: application
+  text: Row {{1}}, column {{3}}
   decoys:
   - '2'
   - '4'
   format: blanks
-  prompt: What does the transpose do?
-  reference_answer: Row and column trade places.
-  difficulty: 1
+  prompt: In `ratings`, row 3 is Maya and column 1 is Heist. Where does Maya’s rating of Heist stand in `ratings.T`?
+  reference_answer: The films are the rows now, and the people are the columns.
+  difficulty: 2
 - key: transpose-recall-2
   concept: transpose
   kind: end_check
@@ -1207,15 +1207,21 @@ exercises:
   concept: shapes-that-fit
   kind: end_check
   stage: recall
-  dimension: recall
-  text: When the {{columns}} of A are as many as the {{rows}} of B.
-  decoys:
-  - entries
-  - tables
-  format: blanks
-  prompt: When does `A @ B` run?
-  reference_answer: The two middle numbers of the shapes have to match.
-  difficulty: 1
+  dimension: application
+  groups:
+    Runs:
+    - (2, 5)
+    - (2, 1)
+    Stops:
+    - (4, 2)
+    - (5, 4)
+  replies:
+  - piece: (4, 2)
+    note: 'The same shape isn’t what counts: 2 columns meet 4 rows.'
+  format: sort
+  prompt: '`A` has the shape (4, 2). Which shapes can stand to its right, as `B` in `A @ B`?'
+  reference_answer: A has 2 columns, so B needs 2 rows. Its columns can be as many as you like.
+  difficulty: 2
 - key: shapes-apply-1
   concept: shapes-that-fit
   kind: end_check
@@ -1274,23 +1280,22 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - '# tastes: (3, 2), films: (4, 2)'
-  - upright = films.reshape(2, 4)
-  - scores = tastes @ upright
-  wrong: 1
-  fix: upright = films.T
+  - 'ratings = np.ones((3, 4))  # people, films'
+  - 'genres = np.ones((4, 2))   # films, genres'
+  - totals = genres @ ratings
+  wrong: 2
+  fix: totals = ratings @ genres
   decoys:
-  - upright = films.T.T
-  - upright = films[:2]
+  - totals = ratings @ genres.T
+  - totals = ratings * genres
   replies:
-  - piece: upright = films.T.T
-    note: 'Two flips give the first table back: (4, 2).'
-  - piece: upright = films[:2]
-    note: That keeps two films and drops the others. It runs, and it’s wrong.
+  - piece: totals = ratings @ genres.T
+    note: Now 4 columns meet 2 rows, and it stops again.
+  - piece: totals = ratings * genres
+    note: '`*` needs two tables of the same shape, so it stops too.'
   format: fix
-  prompt: This should give a score for each person and each film. The columns of `films` should be single films.
-    Fix the wrong line.
-  reference_answer: '`reshape` tears the films apart. `.T` stands each one upright.'
+  prompt: 'This should give each person a total for each genre: 3 rows and 2 columns. It stops with an error.'
+  reference_answer: '(3, 4) and (4, 2): the films meet in the middle, and people and genres are left.'
   difficulty: 3
 - key: back-to-chains-3
   concept: matrix-multiplication

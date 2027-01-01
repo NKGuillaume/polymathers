@@ -833,15 +833,18 @@ exercises:
   concept: nearly-zero
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Use np.{{isclose}}(a, b) in place of a {{==}} b.
-  decoys:
-  - array
-  - '!='
-  format: blanks
-  prompt: Two rounded numbers should be equal. How do you compare them in Python?
-  reference_answer: Rounding changes the last digits, so ask whether they’re close.
-  difficulty: 1
+  dimension: application
+  groups:
+    '`==` is fine':
+    - Two counts of viewers
+    - Two film titles
+    Use `np.isclose`:
+    - 0.1 + 0.2 and 0.3
+    - 0 and a determinant of decimals
+  format: sort
+  prompt: You want to know whether two things are equal in Python. Where is `==` good enough?
+  reference_answer: Counts and words are stored exactly. Results with decimals are often a hair off.
+  difficulty: 2
 - key: zero-apply-1
   concept: nearly-zero
   kind: end_check
@@ -900,37 +903,27 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - first = (0.1 + 0.2) / 2
-  - second = 0.15
-  - is_tie = first == second
+  - shelf = 0.3
+  - box = 0.1
+  - count = int(shelf / box)
   wrong: 2
-  fix: is_tie = np.isclose(first, second)
+  fix: count = round(shelf / box)
   decoys:
-  - is_tie = first >= second
-  - is_tie = first != second
+  - count = int(shelf / box) + 1
+  - count = int(shelf) / int(box)
   replies:
-  - piece: is_tie = first >= second
-    note: Then a film with a higher rating would count as a tie.
-  - piece: is_tie = first != second
-    note: That says True for everything that isn’t a tie.
+  - piece: count = int(shelf / box) + 1
+    note: That’s right here by luck. A shelf of 0.2 m would get 3 boxes.
+  - piece: count = int(shelf) / int(box)
+    note: Both become 0, and the program stops.
   format: fix
-  prompt: Two films should have the same average rating, and this says that they don’t. Fix the wrong line.
-  reference_answer: Averages are divided, so the last digits get rounded. Ask whether they’re close.
+  prompt: A shelf is 0.3 m wide, and a box is 0.1 m. The shelves are always made for a whole number of boxes. The
+    program says that 2 fit, but it’s 3.
+  reference_answer: 0.3 / 0.1 comes out as 2.9999999999999996, and `int` cuts everything off after the point.
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: matrix-determinant -->
-<!-- short -->
-
-<!-- task: back-to-the-sign -->
-
-<!-- task: back-to-order -->
-
-<!-- task: back-to-table-shapes -->
-
 ## Zero, or nearly zero? {#zero}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: nearly-zero -->
 <!-- short -->
 
@@ -955,6 +948,17 @@ Back to the studio. This machine is flat: its columns are [0.1, 1] and [0.3, 3].
 <!-- task: equal-or-close -->
 
 <!-- task: small-or-flat -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: matrix-determinant -->
+<!-- short -->
+
+<!-- task: back-to-the-sign -->
+
+<!-- task: back-to-order -->
+
+<!-- task: back-to-table-shapes -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

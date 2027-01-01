@@ -63,7 +63,7 @@ exercises:
     wrong:
     - t: The new total is 1,200
       note: That’s what your claim expects.
-    - t: Some viewers switch shelves
+    - t: In the first month, 600 viewers switch to romance
       note: They do each month. Nobody is lost by that.
     reply: Then the way it was called isn’t the cause.
   format: steps
@@ -162,7 +162,7 @@ exercises:
       note: '1 and 0.25: one part stays, and the other dies out.'
     - t: It took the wrong eigenvalue
       note: Number 1 in the list is the eigenvalue 1. That’s the right one.
-    - t: Some viewers left the app
+    - t: Some viewers left the app, so a number went below 0
       note: Then the eigenvalue 1 would be missing.
     reply: So it mixed one number from each eigenvector.
   - kind: line
@@ -226,7 +226,7 @@ exercises:
       note: 1.5 is above 1, so one does.
     - t: It took a row
       note: '`vecs[:, 0]` is a column. Is it the right one?'
-    - t: The ads drove people away
+    - t: The ads annoyed people, and that drove them away
       note: The factor was 0.5 before the first ad ran.
     reply: That one belongs to 0.5. The one that grows comes second.
   - kind: line
@@ -260,7 +260,7 @@ exercises:
     wrong:
     - t: The group is popular on Mondays
       note: One weekday says nothing about month after month.
-    - t: The other group is small today
+    - t: The other group is much smaller than this one today
       note: A small part with the larger factor still wins.
     reply: Then the program picked the right group.
   format: steps
@@ -293,7 +293,7 @@ exercises:
       note: The team says nobody did.
     - t: The months were counted twice
       note: Then the split would be off. The total would still be 1,200.
-    - t: Rounding adds a few people
+    - t: Rounding adds a few people every single month
       note: 120 people in one month aren’t rounding.
     reply: 110% of each group end up somewhere, month after month.
   - kind: line
@@ -472,15 +472,15 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Does the total stay the same?
-  - Does one step by hand agree with the program?
-  - Is the other eigenvalue’s part really gone?
-  format: order
-  prompt: A forecast for many months looks wrong. What do you check, and in which order?
-  reference_answer: First the total, then one step, then the long run.
-  difficulty: 1
+  dimension: application
+  answer: 1000
+  tolerance: 0
+  format: numeric
+  prompt: The app has 1,000 viewers, and nobody joins or leaves. The columns of its month matrix are [0.6, 0.4]
+    and [0.3, 0.7]. The forecast for next month adds up to 940. What should it add up to?
+  reference_answer: 'Both columns add up to 1, so nobody gets lost. Check the total first: it shows that the program
+    is off before you follow a single step.'
+  difficulty: 2
 - key: forecast-apply-1
   concept: claim-and-evidence
   kind: end_check
@@ -520,7 +520,7 @@ exercises:
     correct: true
   - text: The model is useless
     note: It gets tomorrow right.
-  - text: The computer is too slow
+  - text: The computer is too slow for a whole month
     note: Then you’d wait longer. The answer would be the same.
   format: choice
   prompt: A weather model gets tomorrow right, and next month completely wrong. What’s a fair first guess?

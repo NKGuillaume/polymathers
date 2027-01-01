@@ -956,16 +956,23 @@ exercises:
   concept: rank-and-null-space
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Every arrow that the matrix sends to {{zero}}.
-  decoys:
-  - itself
-  - its double
-  - the first column
-  format: blanks
-  prompt: What is in the null space of a matrix?
-  reference_answer: Those are the changes that never show up in the output.
-  difficulty: 1
+  dimension: application
+  groups:
+    Hidden:
+    - '[1, 2]'
+    - '[−2, −4]'
+    Noticed:
+    - '[2, 1]'
+    - '[1, 0]'
+  replies:
+  - piece: '[−2, −4]'
+    note: 2 × −2 − (−4) = 0. Backward is hidden as well.
+  - piece: '[2, 1]'
+    note: 2 × 2 − 1 = 3.
+  format: sort
+  prompt: A score is 2 × the first number − the second. Which changes does it never notice?
+  reference_answer: A change is hidden when the score of the change itself is 0.
+  difficulty: 2
 - key: null-recall-2
   concept: rank-and-null-space
   kind: end_check
@@ -1030,16 +1037,26 @@ exercises:
   concept: unseen-change
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Add everything from the {{null space}} to it.
-  decoys:
-  - rank
-  - first column
-  - right side
-  format: blanks
-  prompt: How do you get every answer from one?
-  reference_answer: Those changes never show, so the output stays the same.
-  difficulty: 1
+  dimension: application
+  groups:
+    Fits:
+    - '[3, 3]'
+    - '[0, −6]'
+    Doesn’t fit:
+    - '[1, 3]'
+    - '[4, 0]'
+  replies:
+  - piece: '[1, 3]'
+    note: That’s the hidden change by itself. Add it to [2, 0].
+  - piece: '[0, −6]'
+    note: '[2, 0] − 2 × [1, 3] = [0, −6].'
+  - piece: '[4, 0]'
+    note: Twice an answer gives twice the scores.
+  format: sort
+  prompt: The taste [2, 0] fits all the ratings. The null space holds [1, 3] and its multiples. Which tastes fit
+    as well?
+  reference_answer: Start at [2, 0] and add any multiple of [1, 3].
+  difficulty: 2
 - key: unseen-apply-1
   concept: unseen-change
   kind: end_check

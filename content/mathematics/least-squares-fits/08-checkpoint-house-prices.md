@@ -1079,18 +1079,18 @@ exercises:
   concept: orthogonal-projection
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
   groups:
     Projection:
-    - The closest spot on a line
+    - Where on this straight road am I closest to the lake?
     Residual:
-    - What a fit leaves over
+    - How far is this sale from what the line said?
     Ridge regression:
-    - A fit with a pull toward zero
+    - How do I keep two sales from deciding everything?
   format: sort
-  prompt: Which word goes with which picture?
+  prompt: Which idea helps with each question?
   reference_answer: 'All three come from one idea: get as close as you can.'
-  difficulty: 1
+  difficulty: 2
 - key: fits-apply-1
   concept: least-squares-fit
   kind: end_check

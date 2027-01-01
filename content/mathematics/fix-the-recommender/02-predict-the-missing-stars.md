@@ -1054,17 +1054,13 @@ exercises:
   concept: predict-and-prove
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Take each film’s average away
-  - Find the person’s number, without the gaps
-  - Multiply it by the film’s number
-  - Add the film’s average again
-  - Bring it to between 1 and 5
-  format: order
-  prompt: Put the steps of a prediction in order.
-  reference_answer: The average goes away first and comes back at the end.
-  difficulty: 1
+  dimension: application
+  answer: 5
+  tolerance: 0
+  format: numeric
+  prompt: A film’s average is 4, and its number is 0.8. Ana’s number is 2. How many stars should the app show Ana?
+  reference_answer: 4 + 2 × 0.8 = 5.6. Stars end at 5, so that’s what the app shows.
+  difficulty: 2
 - key: proving-apply-1
   concept: predict-and-prove
   kind: end_check

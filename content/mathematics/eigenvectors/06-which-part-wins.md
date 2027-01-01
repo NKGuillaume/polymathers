@@ -623,15 +623,14 @@ exercises:
   concept: strongest-direction
   kind: end_check
   stage: recall
-  dimension: recall
-  text: The one with the {{largest}} eigenvalue, if you ignore the {{sign}}.
-  decoys:
-  - smallest
-  - arrow
-  format: blanks
-  prompt: After many steps, which part of the start is left?
-  reference_answer: It outgrows the others, or outlives them.
-  difficulty: 1
+  dimension: application
+  answer: -0.9
+  tolerance: 0.001
+  format: numeric
+  prompt: A matrix has the eigenvalues 0.5, −0.9 and 0.2. The start has some of every part. After many steps, one
+    part is much larger than the others. What’s its eigenvalue?
+  reference_answer: They all fade, and the one farthest from 0 fades slowest. The minus only makes it swing.
+  difficulty: 2
 - key: strongest-apply-1
   concept: strongest-direction
   kind: end_check
@@ -669,7 +668,7 @@ exercises:
   stage: transfer
   dimension: application
   options:
-  - text: The second, whatever it starts with
+  - text: The second, in spite of its small start
     correct: true
   - text: The first, because it starts 100 times larger
     note: A head start is a fixed factor. The gap in growth multiplies every year.
@@ -678,7 +677,8 @@ exercises:
   format: choice
   prompt: Two savings plans start at 1,000 and at 10 dollars. The first grows by 1% a year, the second by 10%. Which
     is larger in the very long run?
-  reference_answer: The larger growth factor wins in the end, however small its start.
+  reference_answer: The larger growth factor wins in the end, however small its start. Only a start of 0 would stay
+    behind.
   difficulty: 2
 - key: strongest-connect-1
   concept: strongest-direction
@@ -687,23 +687,23 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - v = np.random.rand(2)
-  - 'for _ in range(1000):'
-  - '    v = A @ v'
-  - print(v)
-  wrong: 2
-  fix: '    v = A @ v / np.linalg.norm(A @ v)'
+  - vals, vecs = np.linalg.eig(A)
+  - strongest = np.argmax(vals)
+  - print(vecs[:, strongest])
+  wrong: 1
+  fix: strongest = np.argmax(np.abs(vals))
   decoys:
-  - '    v = A @ v / 2'
-  - '    v = np.linalg.norm(A @ v)'
+  - strongest = np.argmin(vals)
+  - strongest = np.abs(np.argmax(vals))
   replies:
-  - piece: '    v = A @ v / 2'
-    note: That helps only if the largest factor happens to be about 2.
-  - piece: '    v = np.linalg.norm(A @ v)'
-    note: That’s one number, the length. The direction is gone.
+  - piece: strongest = np.argmin(vals)
+    note: That’s right here by luck. With 5 and 1, it would pick the 1.
+  - piece: strongest = np.abs(np.argmax(vals))
+    note: That takes the minus off the place in the list, not off the eigenvalue.
   format: fix
-  prompt: This should find the strongest direction. The numbers get too large. Fix the wrong line.
-  reference_answer: Shorten the arrow to length 1 after every step. Its direction is what you’re after.
+  prompt: The eigenvalues are 2 and −3. After many steps, the arrows line up with the −3 direction. The program
+    names the other one.
+  reference_answer: Each step makes that part 3 times as long and turns it around. Size decides, and the sign doesn’t.
   difficulty: 3
 ---
 ## Warm up {#warm-up}
@@ -739,14 +739,14 @@ Each press is one run. Watch which way “lands” is heading.
 
 <!-- task: how-fast -->
 
-<!-- task: winner-claims -->
+<!-- task: find-the-strongest -->
 
-## Put it together {#together}
+## Try to break it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: strongest-direction -->
 <!-- short -->
 
-<!-- task: find-the-strongest -->
+<!-- task: winner-claims -->
 
 ### Tell a friend
 Repeat a step often enough, and only the part with the largest eigenvalue is left. A head start doesn’t help the others.

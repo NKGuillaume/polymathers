@@ -29,7 +29,7 @@ exercises:
     wrong:
     - t: The turn goes the wrong way
       note: They do lie the way the shop wants.
-    - t: The move is too short
+    - t: The move is a few squares too short
       note: It’s 6 and 1 either way, only in other directions.
     - t: The posters are too big
       note: Nobody complained about the size.
@@ -62,10 +62,10 @@ exercises:
     right:
     - Turned first, they still land on [−1, 6]
     wrong:
-    - t: The posters look better in blue
-      note: Color says nothing about the corner.
-    - t: Another shop has no trouble
-      note: Maybe that shop only moves its posters. It doesn’t test your claim.
+    - t: A smaller poster lands on [−1, 6] as well
+      note: Your claim expects that. The order is wrong for every size.
+    - t: Another shop, which only moves its posters, has no trouble
+      note: That shop never turns anything, so it doesn’t test the order.
     reply: Then the order isn’t the cause.
   format: steps
   prompt: 'The shop writes: “Every poster should lie on its side in the corner [6, 1]. They do lie on their side,
@@ -92,7 +92,7 @@ exercises:
     right:
     - The landing spots were typed as rows
     wrong:
-    - t: The shop mixed up left and right
+    - t: The shop mixed up left and right in its order
       note: '[1, 0] landing on [0, 1] is a turn to the left. They’re right.'
     - t: The turn ran twice
       note: Then the posters would be upside down.
@@ -128,8 +128,8 @@ exercises:
     right:
     - With the spots in the columns, it still turns right
     wrong:
-    - t: The turn to the right looks fine
-      note: That’s taste. It doesn’t test your claim.
+    - t: The next poster turns to the right as well
+      note: Your claim expects that. Nothing has been fixed yet.
     - t: Fewer posters come out tomorrow
       note: The number of posters says nothing about the turn.
     reply: Then something else turns them.
@@ -159,7 +159,7 @@ exercises:
     wrong:
     - t: The move is built wrong
       note: Its third column is [4, 0, 1]. That’s 4 to the right.
-    - t: 4 is too small to see
+    - t: The posters did move, but 4 is too small to see
       note: It’s more than the width of a poster.
     - t: The program never ran
       note: It printed 5,000 posters.
@@ -192,7 +192,7 @@ exercises:
     right:
     - With a 1 at the end, it still doesn’t move
     wrong:
-    - t: The corner [0, 0] moves too
+    - t: With a 1 at the end, the corner [0, 0] moves as well
       note: It should. Everything moves by the same amount.
     - t: A bigger poster doesn’t move either
       note: It has a 0 at the end as well. Nothing new.
@@ -222,7 +222,7 @@ exercises:
     wrong:
     - t: The turn goes the wrong way
       note: Then the nail would still stay put. It doesn’t.
-    - t: The nail is in the wrong place
+    - t: The shop put the nail in the wrong place
       note: The shop chose [3, 2]. The program has to follow it.
     - t: The posters are too heavy
       note: It’s a program, not a wall.
@@ -256,9 +256,9 @@ exercises:
     right:
     - With all three steps, the nail still moves
     wrong:
-    - t: The nail is rusty
-      note: That says nothing about the program.
-    - t: Another corner moves
+    - t: The next poster hangs in the air too
+      note: Your claim expects that. Nothing has been fixed yet.
+    - t: With all three steps, another corner of the poster moves
       note: It should. Only the nail stays put.
     reply: Then a missing step isn’t the cause.
   format: steps
@@ -286,8 +286,8 @@ exercises:
     right:
     - The machine was flat, and the test missed it
     wrong:
-    - t: The printer ran out of white
-      note: Printers don’t work like that.
+    - t: The printer ran out of white after the first poster
+      note: Then the first poster would be fine. All 5,000 are black.
     - t: The undo ran in the wrong order
       note: There’s only one machine here.
     - t: The machine flipped the posters
@@ -323,8 +323,8 @@ exercises:
     right:
     - The columns turn out to be on different lines
     wrong:
-    - t: The shop finds a poster it likes
-      note: That doesn’t test anything.
+    - t: The exact determinant turns out to be 0
+      note: That’s just what you claim. It backs you up.
     - t: The next machine works fine
       note: It may not be flat. That doesn’t test this one.
     reply: Then the machine isn’t flat, and something else went wrong.
@@ -354,7 +354,7 @@ exercises:
     wrong:
     - t: The posters take no paper
       note: 'The size is in the 1: just as much as before.'
-    - t: The determinant is wrong
+    - t: The determinant was worked out wrong, and it’s 1
       note: 0 × 0 − 1 × 1 = −1. It’s right.
     - t: The machine is flat
       note: Then the determinant would be 0.
@@ -392,8 +392,8 @@ exercises:
     wrong:
     - t: The supplier raises the price
       note: Price says nothing about size.
-    - t: The next order is larger
-      note: More posters need more paper. Nothing new.
+    - t: The next order, for 6,000 posters, says −36,000 squares
+      note: 'Your claim expects that: more posters, and the same minus.'
     reply: Then the minus would mean something for the order.
   format: steps
   prompt: 'The paper supplier writes: “Your order says −30,000 squares of paper. What does that mean?”'
@@ -425,7 +425,7 @@ exercises:
     right:
     - Heads go missing in the other order too
     wrong:
-    - t: There are 15 complaints on Tuesday
+    - t: On Tuesday, 15 people complain instead of 12
       note: More trouble doesn’t say where it comes from.
     - t: Photo 8 has no people in it
       note: No head, no test.
@@ -459,8 +459,8 @@ exercises:
     right:
     - Swapped back, the shops stay in the sea
     wrong:
-    - t: A 42nd shop opens
-      note: One more shop doesn’t test the order.
+    - t: A 42nd shop is sent the same way and lands in the sea too
+      note: Your claim expects that. It’s the same mistake once more.
     - t: The colors change back
       note: Colors don’t move shops.
     reply: Then the order isn’t the cause.
@@ -473,16 +473,15 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Follow one corner by hand
-  - Name the first step that goes wrong
-  - Fix that step
-  - Test it on another corner
-  format: order
-  prompt: A picture lands in the wrong place, and there’s no error. Put the steps in order.
-  reference_answer: The first step where the corner goes wrong is the cause. Fix that, and nothing else.
-  difficulty: 1
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: By hand, three steps take a corner to [2, 0], then [0, 2], then [5, 2]. The program gives [2, 0], [0,
+    −2] and [5, −2]. Which step do you fix?
+  reference_answer: Step 2 is the first one that differs. Step 3 adds 5 across, as it should, and only passes the
+    mistake on.
+  difficulty: 2
 - key: wall-apply-1
   concept: claim-and-evidence
   kind: end_check
@@ -529,7 +528,7 @@ exercises:
     correct: true
   - text: Buy better wheels
     note: That’s a fix without a cause.
-  - text: Tell it to drive 6 steps
+  - text: Tell it to drive 6 steps, and see if that helps
     note: You’d change something before you know what’s wrong.
   format: choice
   prompt: A robot should drive 5 steps and then turn left. It ends up somewhere else. What’s the best first test?
@@ -543,7 +542,7 @@ exercises:
   options:
   - text: 'Nothing: every machine keeps [0, 0]'
     correct: true
-  - text: The turn works
+  - text: The turn works, since the corner landed where it should
     note: A broken turn keeps [0, 0] as well.
   - text: The turn is still broken
     note: It says nothing either way.

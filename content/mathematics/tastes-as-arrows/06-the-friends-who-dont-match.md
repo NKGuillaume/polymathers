@@ -62,11 +62,12 @@ exercises:
     right:
     - Leo still ranks first on these same lists
     wrong:
-    - t: Leo’s score changes too
+    - t: Leo’s distance to Maya changes along with Priya’s
       note: It should. Everyone is measured the new way.
     - t: Priya rates another film
       note: That tells you nothing about the fix.
-    reply: Maya and Priya should have angle 0°. If Leo wins, check which lists and measure the ranking actually used.
+    reply: Maya and Priya should have angle 0°. If Leo wins, check which lists and measure the ranking actually
+      used.
   format: steps
   prompt: 'Maya writes: “Priya and I love the same films. You say we’re far apart, and that I’m closer to Leo.”'
   reference_answer: '[10, 2] is [5, 1] doubled. Angle sees one direction, distance sees a gap.'
@@ -126,13 +127,14 @@ exercises:
     right:
     - A partner row [3, 1] still loads as [3, 1]
     wrong:
-    - t: Partner films load more slowly
+    - t: The next 40 partner films take twice as long to load
       note: Speed says nothing about order.
     - t: Leo rates something new
       note: That changes Leo, not the import.
     reply: The imported row should read [1, 3]. Use unequal entries so a missed swap is visible.
   format: steps
-  prompt: 'Support writes: “We copied 40 partner rows as sent. Now romance fans get car chases. A means action and R means romance.”'
+  prompt: 'Support writes: “We copied 40 partner rows as sent. Now romance fans get car chases. A means action and
+    R means romance.”'
   reference_answer: The partner’s first place means romance. Swap the two places when the films come in.
   difficulty: 4
   case_of: far-apart
@@ -189,7 +191,7 @@ exercises:
     right:
     - Crash Kiss still wins without stunts
     wrong:
-    - t: Tess watches Crash Kiss anyway
+    - t: Tess watches Crash Kiss tonight and gives it 5 stars
       note: She might. That doesn’t test the ranking.
     - t: The page gets faster
       note: Nice, but it isn’t evidence.
@@ -253,7 +255,7 @@ exercises:
     right:
     - She rates five films, still blank
     wrong:
-    - t: She rates nothing all week
+    - t: She rates nothing all week, and it stays blank
       note: Then nothing gets tested.
     - t: Maya’s scores change
       note: Maya was never affected.
@@ -290,7 +292,7 @@ exercises:
     wrong:
     - t: Fewer people visit on Friday
       note: That says nothing about speed after an update.
-    - t: The update was a big one
+    - t: The update changed 300 files, more than ever before
       note: Size isn’t a cause.
     reply: Then something else slowed it down.
   format: steps
@@ -336,17 +338,19 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - 'Claim: say what went wrong'
-  - 'Evidence: point to the line that shows it'
-  - Fix the cause
-  - Say what would prove you wrong
-  format: order
-  prompt: Put the four steps in order.
-  reference_answer: Without a claim you can’t tell evidence from noise, and without a test you can’t tell a fix
-    from luck.
-  difficulty: 1
+  dimension: application
+  groups:
+    Claim:
+    - It’s slow because nothing gets stored for reuse
+    Evidence:
+    - 'The log says: 0 stored results used'
+    Would prove it wrong:
+    - With storing switched on, it’s just as slow
+  format: sort
+  prompt: Notes from a team whose search got slow. What is each note?
+  reference_answer: A claim can be tested, evidence comes from the log, and the last kind says in advance what would
+    sink the claim.
+  difficulty: 2
 - key: evidence-apply-1
   concept: claim-and-evidence
   kind: end_check
@@ -399,7 +403,7 @@ exercises:
     correct: true
   - text: The plant was cheap
     note: That doesn’t test the claim.
-  - text: The leaves are brown
+  - text: The leaves are brown, and some have fallen off
     note: Brown leaves come with too little water and with too much.
   format: choice
   prompt: “My plant died because I watered it too little.” What would prove that wrong?

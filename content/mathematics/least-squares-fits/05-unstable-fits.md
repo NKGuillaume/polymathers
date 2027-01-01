@@ -752,29 +752,33 @@ exercises:
   concept: unstable-fits
   kind: end_check
   stage: recall
-  dimension: recall
-  text: When a {{tiny}} change in the data makes a {{large}} change in the answer.
-  decoys:
-  - rare
-  - small
-  format: blanks
-  prompt: When is a fit unstable?
-  reference_answer: Bunched dots and twin columns are the usual reasons.
-  difficulty: 1
+  dimension: application
+  groups:
+    Unstable:
+    - One rating moves by 0.1, and the prediction by 3
+    - Without one of 40 ratings, 4 stars become 1
+    Steady:
+    - One rating moves by 1, and the prediction by 0.1
+    - 'Whichever rating you leave out: 3.9 to 4.1 stars'
+  replies:
+  - piece: One rating moves by 1, and the prediction by 0.1
+    note: That’s a large nudge with hardly any effect.
+  format: sort
+  prompt: Which of these predictions come from an unstable fit?
+  reference_answer: Compare what changed in the data with what changed in the answer.
+  difficulty: 2
 - key: unstable-recall-2
   concept: unstable-fits
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Fit the model and write the prediction down
-  - Change one rating a little
-  - Fit it again
-  - Compare the two predictions
-  format: order
-  prompt: How do you test whether a prediction is steady? Put the steps in order.
-  reference_answer: That’s the nudge test.
-  difficulty: 1
+  dimension: application
+  answer: 6
+  tolerance: 0.001
+  format: numeric
+  prompt: The model predicts 3.2 stars. You raise one rating by 0.5 and fit again. Now it says 6.2. By how much
+    does the prediction move for each star on that rating?
+  reference_answer: 3 stars for half a star makes 6 for a whole one. A prediction like that hangs on one rating.
+  difficulty: 2
 - key: unstable-apply-1
   concept: unstable-fits
   kind: end_check
@@ -823,19 +827,8 @@ exercises:
   reference_answer: One hundred people more or less in 2025 become thousands in 2100.
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: least-squares-fit -->
-<!-- short -->
-
-<!-- task: back-to-one-number -->
-
-<!-- task: back-to-one-line -->
-
-<!-- task: back-to-flat-machines -->
-
 ## One star more {#swing}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: unstable-fits -->
 <!-- short -->
 
@@ -865,6 +858,17 @@ Give a model two columns that say nearly the same, such as action and explosions
 <!-- task: leave-one-out -->
 
 <!-- task: wobble-claims -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: least-squares-fit -->
+<!-- short -->
+
+<!-- task: back-to-one-number -->
+
+<!-- task: back-to-one-line -->
+
+<!-- task: back-to-flat-machines -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

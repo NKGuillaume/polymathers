@@ -1118,15 +1118,20 @@ exercises:
   concept: change-of-basis
   kind: end_check
   stage: recall
-  dimension: recall
-  text: It turns {{new}} numbers into {{old}} ones.
-  decoys:
-  - small
-  - large
-  format: blanks
-  prompt: P has the new axes as its columns. What does `P @ v` do?
-  reference_answer: So many of each new axis, added up, gives the arrow in old numbers.
-  difficulty: 1
+  dimension: application
+  groups:
+    '`P @ x`':
+    - 'x says: 2 of axis one, 1 of axis two'
+    - x came out of `inv(P) @ film`
+    '`inv(P) @ x`':
+    - 'x says: 5 action, 1 romance'
+  replies:
+  - piece: x came out of `inv(P) @ film`
+    note: The inverse made new numbers out of it. P takes them back.
+  format: sort
+  prompt: '`P` has the new axes as its columns. You want the other kind of numbers. Which one do you run?'
+  reference_answer: P turns new numbers into old ones. Its inverse goes the other way.
+  difficulty: 2
 - key: basis-change-recall-2
   concept: change-of-basis
   kind: end_check
@@ -1195,15 +1200,14 @@ exercises:
   concept: axes-for-the-job
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Turn the old numbers into new ones
-  - Change the one number you care about
-  - Turn the new numbers back into old ones
-  format: order
-  prompt: In which order do you change something on better axes?
-  reference_answer: There, change, back.
-  difficulty: 1
+  dimension: application
+  answer: 3
+  tolerance: 0
+  format: numeric
+  prompt: The new axes are [1, 1] and [1, −1]. The film [5, 1] is 3 of the first and 2 of the second. You set the
+    second number to 0 and go back to old numbers. What’s the first one?
+  reference_answer: '3 × [1, 1] + 0 × [1, −1] = [3, 3]. Going back is part of the job: 3 and 0 are still new numbers.'
+  difficulty: 2
 - key: axes-apply-1
   concept: axes-for-the-job
   kind: end_check
@@ -1277,19 +1281,8 @@ exercises:
   reference_answer: '`solve` goes from old to new. The way back is `P @ new`.'
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: rank-and-null-space -->
-<!-- short -->
-
-<!-- task: back-to-the-blind-spot -->
-
-<!-- task: back-to-all-the-answers -->
-
-<!-- task: back-to-one-unknown -->
-
 ## One film, two descriptions {#new-axes}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: change-of-basis -->
 <!-- short -->
 
@@ -1318,7 +1311,7 @@ P has the new axes as its columns: [1, 1] and [1, −1]. The arrow you drag is a
 <!-- task: new-axes-claims -->
 
 ## Pick axes that fit the job {#job}
-<!-- locator: Idea 3 -->
+<!-- locator: Idea 2 -->
 <!-- concept: axes-for-the-job -->
 <!-- short -->
 
@@ -1330,6 +1323,17 @@ This film is 3 appeal and 2 lean. Marketing wants it without any lean. On the ol
 <!-- task: change-one-thing -->
 
 <!-- task: pick-the-axes -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 3 -->
+<!-- concept: rank-and-null-space -->
+<!-- short -->
+
+<!-- task: back-to-the-blind-spot -->
+
+<!-- task: back-to-all-the-answers -->
+
+<!-- task: back-to-one-unknown -->
 
 ## Put it together {#together}
 <!-- locator: Idea 4 -->
