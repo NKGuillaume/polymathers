@@ -1,0 +1,51 @@
+- slug: free-fall
+  name: Free fall
+  definition: Motion with gravity as the only force. The velocity changes by about 10 m/s downward in every second, on the
+    way up, at the top and on the way down, whatever the mass.
+  prereqs:
+  - weight-and-mass
+  - acceleration
+  related:
+  - area-under-velocity
+- slug: independent-motions
+  name: Sideways and falling at once
+  definition: Without air, a thrown thing keeps its sideways velocity while it falls freely. The two motions don’t disturb
+    each other and share only the time.
+  prereqs:
+  - free-fall
+  - motion-components
+- slug: landing-spot
+  name: Where a throw lands
+  definition: The up and down motion says how long a throw is in the air. The sideways velocity times that time says where
+    it lands.
+  prereqs:
+  - independent-motions
+- slug: centripetal-acceleration
+  name: Acceleration toward the center
+  definition: On a circle at a steady speed, the direction of the velocity changes all the time. That is an acceleration
+    toward the center, and its size is speed times speed, divided by the radius.
+  prereqs:
+  - acceleration
+  - motion-components
+- slug: centripetal-force
+  name: What keeps a thing turning
+  definition: To keep turning, a thing needs a net force toward the center of mass times speed squared, divided by the radius.
+    A real force does that job, such as a string, friction or gravity. It is never an extra force.
+  prereqs:
+  - centripetal-acceleration
+  - newtons-second-law
+  - friction
+- slug: orbits
+  name: Falling around the Earth
+  definition: An orbit is free fall with so much sideways speed that the ground bends away as fast as the thing falls. Gravity
+    is the inward force, and no engine is needed.
+  prereqs:
+  - centripetal-force
+  - independent-motions
+- slug: weightlessness
+  name: Floating in orbit
+  definition: Astronauts float because they and their station fall together, so no floor presses on them. Gravity at the
+    space station is still almost 90% as strong as on the ground.
+  prereqs:
+  - orbits
+  - weight-and-mass
