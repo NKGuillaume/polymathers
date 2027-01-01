@@ -13,32 +13,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is a cache miss?
-  options:
-  - text: The answer is not in the cache
-    correct: true
-  - text: The answer in the cache is wrong
-    note: That is a stale copy, which is another problem.
-  - text: The answer is lost for good
-    note: The original is still in the database.
-  reference_answer: The request has to go to the slow place, and the answer is then kept.
+  format: blanks
+  prompt: A cache answers 85 out of 100 reads. Every miss makes one database read. How many reads reach the database?
+  typed: true
+  text: '{{15}} reads'
+  decoys:
+  - '85'
+  - '100'
+  reference_answer: Only the 15 misses reach the database.
   difficulty: 1
 - key: caching-recall-2
   concept: caching
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When does a cache help most?
-  options:
-  - text: When many people ask for the same things
-    correct: true
-  - text: When each request asks for something new
-    note: Then the cache never has the answer.
-  - text: When data is written but hardly ever read
-    note: Nobody would use the copy.
-  reference_answer: The gain comes from using one answer many times.
+  format: blanks
+  prompt: An empty cache holds one photo indefinitely. The same photo is requested 8 times in sequence. How many
+    hits occur?
+  typed: true
+  text: '{{7}} hits'
+  decoys:
+  - '1'
+  - '8'
+  reference_answer: The first request fills the cache. The next seven find the photo there.
   difficulty: 1
 - key: caching-apply-1
   concept: caching
@@ -57,32 +54,31 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does a TTL of 60 seconds mean?
-  options:
-  - text: A copy may be used for up to 60 seconds
-    correct: true
-  - text: A request may take as long as 60 seconds
-    note: That would be a timeout.
-  - text: A copy is made once in every 60 seconds
-    note: It is only fetched again when somebody asks after that time.
-  reference_answer: After that, the next request gets a fresh one.
+  format: blanks
+  prompt: A price is cached at second 20 for 60 seconds. Reads never renew it. At what second does it expire?
+  typed: true
+  text: Second {{80}}
+  decoys:
+  - '40'
+  - '60'
+  reference_answer: Add the lifetime to the insertion time.
   difficulty: 1
 - key: cache-invalidation-recall-2
   concept: cache-invalidation
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What should happen to the cached copy when the data changes?
-  options:
-  - text: It should be deleted
-    correct: true
-  - text: It should be kept for as long as possible
-    note: Then readers see the old value.
-  - text: It should be copied to a second cache
-    note: Then there would be two wrong copies.
-  reference_answer: The next reader misses, and fetches the new value.
+  format: blanks
+  prompt: A price changes with 45 seconds left on the cached copy. Should you evict or keep that copy if the next
+    read must fetch the new price?
+  typed: true
+  text: '{{evict}}'
+  decoys:
+  - keep
+  - extend
+  accept:
+  - - Evict
+  reference_answer: Removing the stale entry forces a fresh lookup on the next read.
   difficulty: 1
 - key: cache-invalidation-apply-1
   concept: cache-invalidation

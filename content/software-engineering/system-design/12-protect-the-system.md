@@ -13,32 +13,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why should a queue have a limit?
-  options:
-  - text: So that nobody waits for longer than makes sense
-    correct: true
-  - text: So that each worker does its jobs faster
-    note: The workers' speed does not depend on it.
-  - text: So that fewer jobs arrive in the first place
-    note: The same number arrive. Some are refused early.
-  reference_answer: Beyond some length, the callers have gone before their turn comes.
+  format: blanks
+  prompt: A queue has room for 30 jobs and holds 26. Ten jobs arrive before any finish. How many must be turned
+    away if there is no overflow storage?
+  typed: true
+  text: '{{6}} jobs'
+  decoys:
+  - '4'
+  - '10'
+  reference_answer: Four fit into the free slots. Six need to wait upstream or retry.
   difficulty: 1
 - key: back-pressure-recall-2
   concept: back-pressure
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: The whole service is too busy at the moment. Which status code fits?
-  options:
-  - text: '`503`'
-    correct: true
-  - text: '`404`'
-    note: This means that the thing does not exist.
-  - text: '`429`'
-    note: This tells one caller that they send too much.
-  reference_answer: It means "Service Unavailable", and `Retry-After` can say when to come back.
+  format: blanks
+  prompt: A whole service is temporarily unavailable due to overload. Which HTTP code means Service Unavailable?
+  typed: true
+  text: '{{503}}'
+  decoys:
+  - '429'
+  - '404'
+  reference_answer: 503 indicates temporary unavailability of the service.
   difficulty: 1
 - key: back-pressure-apply-1
   concept: back-pressure
@@ -58,32 +55,33 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does authorisation decide?
-  options:
-  - text: What a known user may do
-    correct: true
-  - text: Who the user is
-    note: That is authentication, and it comes first.
-  - text: How the data is encrypted
-    note: That is a matter for TLS and the disks.
-  reference_answer: First the passport, then the card.
+  format: blanks
+  prompt: A reporting service only needs to read invoices. Under least privilege, how many invoice write permissions
+    should it get?
+  typed: true
+  text: '{{0}} write permissions'
+  decoys:
+  - '1'
+  - '2'
+  reference_answer: Reading invoices requires no permission to change them.
   difficulty: 1
 - key: service-security-basics-recall-2
   concept: service-security-basics
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does "least privilege" mean?
-  options:
-  - text: Each part gets only the rights it needs
-    correct: true
-  - text: Only the owner of the company has any rights
-    note: Then nothing else could work.
-  - text: All services share one account with few rights
-    note: One of them needs more, and then all of them have it.
-  reference_answer: If one part is broken into, the damage stays small.
+  format: blanks
+  prompt: A user is already signed in. Which step decides whether they can read an invoice, authentication or authorisation?
+  typed: true
+  text: '{{authorisation}}'
+  decoys:
+  - authentication
+  - encryption
+  accept:
+  - - Authorisation
+    - authorization
+    - Authorization
+  reference_answer: Authentication establishes identity. Authorisation checks permission for a specific action.
   difficulty: 1
 - key: service-security-basics-apply-1
   concept: service-security-basics

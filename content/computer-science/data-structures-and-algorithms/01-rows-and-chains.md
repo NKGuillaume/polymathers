@@ -13,32 +13,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why can an array jump straight to item 500?
-  options:
-  - text: Its place in memory can be computed
-    correct: true
-  - text: It keeps a sorted copy of its items
-    note: An array need not be sorted, and it keeps no second copy.
-  - text: It checks the items at great speed
-    note: It does not check the items before it at all.
-  reference_answer: Start plus 500 times the item size gives the address in one step.
+  format: blanks
+  prompt: An array starts at address 100. Each slot takes 4 bytes. Where does index 3 start?
+  typed: true
+  text: Address {{112}}
+  decoys:
+  - '104'
+  - '108'
+  reference_answer: Skip three slots from index zero. That adds 12 bytes.
   difficulty: 1
 - key: contiguous-arrays-recall-2
   concept: contiguous-arrays
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What makes `a.insert(0, x)` slow for a long list?
-  options:
-  - text: All the other items have to move along
-    correct: true
-  - text: Python has to sort the list once more
-    note: Inserting does not sort anything.
-  - text: The list must first be searched for `x`
-    note: Nothing is searched. The position is given.
-  reference_answer: There is no gap at the front, so one has to be made.
+  format: blanks
+  prompt: Insert a song at index 1 of a five-song array with a spare slot at the end. How many songs shift right?
+  typed: true
+  text: '{{4}} songs'
+  decoys:
+  - '1'
+  - '5'
+  reference_answer: The song at index 0 stays put. The songs at indices 1 through 4 move.
   difficulty: 1
 - key: contiguous-arrays-apply-1
   concept: contiguous-arrays
@@ -61,32 +57,34 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does each node of a linked list hold?
-  options:
-  - text: A value and a link to the next node
-    correct: true
-  - text: A value and its position number
-    note: Positions are not stored. You count them by walking.
-  - text: A copy of all the values behind it
-    note: It only refers to one node, which refers to the next.
-  reference_answer: Follow the links from the head and you meet every value.
+  format: blanks
+  prompt: In A → B → C → D, start at A and follow two links. Which node do you reach?
+  typed: true
+  text: Node {{C}}
+  decoys:
+  - B
+  - D
+  accept:
+  - - c
+  reference_answer: One link reaches B. The next reaches C.
   difficulty: 1
 - key: linked-lists-recall-2
   concept: linked-lists
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: How do you reach the 50th item of a linked list?
-  options:
-  - text: Walk from the head, link by link
-    correct: true
-  - text: Compute its address in one step
-    note: That works for arrays, where the items lie side by side.
-  - text: Halve the list again and again
-    note: Halving needs a way to jump to the middle, which a chain lacks.
-  reference_answer: Without positions in memory to compute, you have to follow the links.
+  format: blanks
+  prompt: A points to C. A bug sets A.next to B and then B.next to A.next. To repair the chain A → B → C, which
+    node must B point to?
+  typed: true
+  text: Node {{C}}
+  decoys:
+  - A
+  - B
+  accept:
+  - - c
+  reference_answer: B currently points to itself. Restore the link to C. Next time, save the old link before changing
+    A.
   difficulty: 1
 - key: linked-lists-apply-1
   concept: linked-lists

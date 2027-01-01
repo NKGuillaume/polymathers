@@ -22,7 +22,7 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
 
   return (
     <>
-      <form onSubmit={onSubmit} className="grid gap-4">
+      <form onSubmit={onSubmit} className="grid gap-3">
         <div className="grid gap-2">
           <label htmlFor="identifier" className="text-small font-bold">
             Email or username
@@ -30,9 +30,10 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
           <input id="identifier" name="identifier" autoComplete="username" autoCapitalize="none" spellCheck={false} required className={INPUT} />
         </div>
         <div className="grid gap-2">
-          <label htmlFor="password" className="text-small font-bold">
-            Password
-          </label>
+          <div className="flex items-center justify-between">
+            <label htmlFor="password" className="text-small font-bold">Password</label>
+            <Link prefetch={false} className="inline-flex min-h-11 items-center -my-3 text-small font-semibold underline" href="/forgot-password">Forgot password?</Link>
+          </div>
           <PasswordField autoComplete="current-password" />
         </div>
         <Turnstile ref={human} onToken={setToken} />
@@ -50,15 +51,13 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>
-        {!token && (
-          <p id="human-wait" className="text-small text-text-2">
-            Sign in unlocks when the human check passes.
-          </p>
-        )}
+        <p id="human-wait" className="sr-only" hidden={!!token}>
+          Sign in unlocks when the human check passes.
+        </p>
       </form>
-      <div className="my-6 h-px bg-line" />
+      <div className="my-3 h-px bg-line" />
       <GoogleButton setError={setError} />
-      <p className="mt-8 text-small text-text-2">
+      <p className="mt-3 text-small text-text-2">
         New here?{" "}
         <Link href="/sign-up" className="font-semibold text-text underline">
           Create an account

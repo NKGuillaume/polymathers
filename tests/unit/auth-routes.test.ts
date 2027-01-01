@@ -16,6 +16,7 @@ const m = vi.hoisted(() => ({
   profileRow: null as unknown,
   profileErr: null as unknown,
   exchange: vi.fn(),
+  recover: vi.fn(),
   emailLookup: { data: null, error: null } as { data: unknown; error: unknown },
 }));
 vi.mock("@supabase/ssr", () => ({
@@ -27,6 +28,7 @@ vi.mock("@supabase/ssr", () => ({
           opts.cookies.setAll([{ name: "sb-refreshed", value: "v", options: {} }], { "Cache-Control": "private, no-store" });
           return { data: { user: m.userErr ? null : m.user }, error: m.userErr };
         },
+        resetPasswordForEmail: m.recover,
         exchangeCodeForSession: m.exchange,
         signUp: m.signUp,
         signInWithPassword: m.signIn,
@@ -47,6 +49,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 
 import { POST as profile } from "@/app/api/profile/route";
 import { POST as signUp } from "@/app/api/auth/sign-up/route";
+import { POST as recover } from "@/app/api/auth/recover/route";
 import { POST as password } from "@/app/api/auth/password/route";
 import { GET as callback } from "@/app/auth/callback/route";
 
@@ -281,5 +284,37 @@ describe("GET /auth/callback final Location (C1)", () => {
     m.profileRow = null;
     const res = await callback(new NextRequest("http://localhost/auth/callback?code=c&next=/lesson/x"));
     expect(res.headers.get("location")).toBe("http://localhost/welcome");
+  });
+});
+
+describe("password recovery", () => {
+  const email = "learner@example.test";
+  const path = "/api/auth/recover";
+  it("requires the same origin, a valid address and verification", async () => {
+    expect((await recover(req(path, { email }, { origin: "https://other.test" }))).status).toBe(403);
+    expect((await recover(req(path, { email: [] }))).status).toBe(400);
+    m.ts = false;
+    expect((await recover(req(path, { email }))).status).toBe(400);
+    expect(m.recover).not.toHaveBeenCalled();
+  });
+  it("uses the existing callback and keeps account existence private", async () => {
+    for (const error of [null, { status: 400, code: "user_not_found" }]) {
+      m.recover.mockResolvedValueOnce({ error });
+      const result = await recover(req(path, { email }));
+      expect(await result.json()).toEqual({ ok: true });
+      expect(m.recover).toHaveBeenCalledWith(email, { redirectTo: "http://localhost/auth/callback" });
+    }
+  });
+  it("honours rate limits and outages", async () => {
+    for (const status of [429, 503]) {
+      m.recover.mockResolvedValueOnce({ error: { status } });
+      expect((await recover(req(path, { email }))).status).toBe(status);
+    }
+  });
+  it("sends a recovery session to password entry", async () => {
+    m.exchange.mockResolvedValueOnce({ data: { user: m.user, redirectType: "recovery" }, error: null });
+    const result = await callback(new NextRequest("http://localhost/auth/callback?code=test&sb_flow_id=abc"));
+    expect(m.exchange).toHaveBeenCalledWith("test", { flowId: "abc" });
+    expect(result.headers.get("location")).toBe("http://localhost/reset-password");
   });
 });

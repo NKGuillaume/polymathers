@@ -13,32 +13,30 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is an error budget?
-  options:
-  - text: The share of failures that the goal allows
-    correct: true
-  - text: The money that is set aside for repairs
-    note: It is counted in requests or minutes, not in money.
-  - text: The number of bugs that are still open
-    note: Bugs may cause failures, but the budget counts the failures themselves.
-  reference_answer: With a goal of 99.9%, it is the other 0.1%.
+  format: blanks
+  prompt: A service promises 99.9% successful requests. How many failures fit the budget for 10,000 requests?
+  typed: true
+  text: '{{10}} failures'
+  decoys:
+  - '1'
+  - '100'
+  reference_answer: A tenth of one percent of 10,000 is ten.
   difficulty: 1
 - key: service-level-objectives-recall-2
   concept: service-level-objectives
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which of these is one of the four golden signals?
-  options:
-  - text: 'Latency: how long requests take'
-    correct: true
-  - text: 'Staff: how many people are at work'
-    note: Useful to know, but not a signal of the system.
-  - text: 'Age: how old the source code is'
-    note: Old code can run very well.
-  reference_answer: The other three are traffic, errors and saturation.
+  format: blanks
+  prompt: A team tracks how long each request takes. Which golden signal measures that delay?
+  typed: true
+  text: '{{latency}}'
+  decoys:
+  - traffic
+  - saturation
+  accept:
+  - - Latency
+  reference_answer: Latency measures elapsed time per request. Traffic counts requests over time.
   difficulty: 1
 - key: service-level-objectives-apply-1
   concept: service-level-objectives
@@ -57,32 +55,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What comes first in a design?
-  options:
-  - text: Clear needs and rough numbers
-    correct: true
-  - text: A drawing with all the servers
-    note: How many you need depends on the numbers.
-  - text: The choice of a database product
-    note: This follows from how the data is used.
-  reference_answer: Without them, you cannot tell a good design from a bad one.
+  format: blanks
+  prompt: A link service receives 600 redirects and 12 new links each minute. How many reads are there per write?
+  typed: true
+  text: '{{50}} reads'
+  decoys:
+  - '12'
+  - '60'
+  reference_answer: Each redirect reads a destination. Divide 600 by 12.
   difficulty: 1
 - key: design-walkthrough-recall-2
   concept: design-walkthrough
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When should you add another part, such as a cache?
-  options:
-  - text: When a number shows that it is needed
-    correct: true
-  - text: When other large companies have one too
-    note: They have other needs and other numbers.
-  - text: When the drawing still has room for it
-    note: Each part has to be run, watched and paid for.
-  reference_answer: Each part has a price, so it needs a reason.
+  format: blanks
+  prompt: A link service handles 500 redirects per second. A cache serves 80% of them. Each miss needs one lookup.
+    How many lookups reach storage each second?
+  typed: true
+  text: '{{100}} lookups'
+  decoys:
+  - '80'
+  - '400'
+  reference_answer: The remaining 20% of requests reach storage.
   difficulty: 1
 - key: design-walkthrough-apply-1
   concept: design-walkthrough

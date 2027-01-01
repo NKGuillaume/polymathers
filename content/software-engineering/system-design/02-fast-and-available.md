@@ -13,32 +13,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is latency?
-  options:
-  - text: The time that one request takes
-    correct: true
-  - text: The number of requests done in a second
-    note: That is throughput.
-  - text: The number of users at the same moment
-    note: That is a load. It may change the latency, but it is not the same.
-  reference_answer: You feel latency as waiting.
+  format: blanks
+  prompt: A request starts at 15 ms and finishes at 90 ms on the same clock. What is its latency?
+  typed: true
+  text: '{{75}} ms'
+  decoys:
+  - '90'
+  - '105'
+  reference_answer: Subtract the start time from the finish time.
   difficulty: 1
 - key: latency-and-throughput-recall-2
   concept: latency-and-throughput
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: A page is fast for one user and slow for 10,000. What kind of problem is this?
-  options:
-  - text: A scalability problem
-    correct: true
-  - text: A performance problem for each user
-    note: Then it would be slow for a single user too.
-  - text: A problem with the user's own computer
-    note: 10,000 people do not all have a slow computer.
-  reference_answer: The system does not keep up as the load grows.
+  format: blanks
+  prompt: Four workers each complete 25 jobs per second. What is their combined throughput at full speed?
+  typed: true
+  text: '{{100}} jobs per second'
+  decoys:
+  - '25'
+  - '50'
+  reference_answer: Add the four rates. A single job still takes the same time.
   difficulty: 1
 - key: latency-and-throughput-apply-1
   concept: latency-and-throughput
@@ -57,32 +53,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: A request needs three services, each up 99.9% of the time. How available is the whole?
-  options:
-  - text: Less than 99.9%
-    correct: true
-  - text: Exactly 99.9%
-    note: Only if the three always failed at the same moment.
-  - text: More than 99.9%
-    note: That needs copies of which one is enough. Here all three are needed.
-  reference_answer: 0.999 × 0.999 × 0.999 is about 99.7%.
+  format: blanks
+  prompt: A service must be up for 99% of a 1,000-minute event. How many full minutes of downtime are allowed?
+  typed: true
+  text: '{{10}} minutes'
+  decoys:
+  - '1'
+  - '99'
+  reference_answer: One percent of 1,000 minutes is ten minutes.
   difficulty: 1
 - key: availability-arithmetic-recall-2
   concept: availability-arithmetic
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: How long may a service with 99.99% be down in a year?
-  options:
-  - text: Just under an hour
-    correct: true
-  - text: Nearly nine hours
-    note: That is 99.9%.
-  - text: Nearly four days
-    note: That is 99%.
-  reference_answer: Each nine divides the time by ten.
+  format: blanks
+  prompt: A service is offline for 6 minutes out of 600. What percentage of the time is it available?
+  typed: true
+  text: '{{99}} percent'
+  decoys:
+  - '1'
+  - '94'
+  reference_answer: It is online for 594 of 600 minutes.
   difficulty: 1
 - key: availability-arithmetic-apply-1
   concept: availability-arithmetic

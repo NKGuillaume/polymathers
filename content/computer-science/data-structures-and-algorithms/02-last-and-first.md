@@ -13,32 +13,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: You push 1, 2 and 3 onto an empty stack. What does the first pop return?
-  options:
-  - text: '3'
-    correct: true
-  - text: '1'
-    note: That is the oldest item. It would come first from a queue.
-  - text: '2'
-    note: The middle item comes out only after 3 has been removed.
-  reference_answer: Last in, first out.
+  format: blanks
+  prompt: Push 6, then 9, then 2 onto an empty stack. Pop twice. What does the second pop return?
+  typed: true
+  text: '{{9}}'
+  decoys:
+  - '2'
+  - '6'
+  reference_answer: The first pop removes 2, exposing 9.
   difficulty: 1
 - key: stacks-recall-2
   concept: stacks
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which feature is a natural fit for a stack?
-  options:
-  - text: Undoing the latest change first
-    correct: true
-  - text: Serving customers in order of arrival
-    note: 'That is first in, first out: a queue.'
-  - text: Finding a phone number by its name
-    note: That calls for a lookup by key, such as a dictionary.
-  reference_answer: Undo goes backwards in time, from the newest to the oldest.
+  format: blanks
+  prompt: A stack holds 4 items. Push once, pop twice, then push twice. How many items remain?
+  typed: true
+  text: '{{5}} items'
+  decoys:
+  - '3'
+  - '4'
+  reference_answer: Push adds one and pop removes one. The net change is one extra item.
   difficulty: 1
 - key: stacks-apply-1
   concept: stacks
@@ -71,32 +67,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: In a queue, where is an item added and where is one taken?
-  options:
-  - text: Added at the back, taken from the front
-    correct: true
-  - text: Added at the front, taken from the front
-    note: 'That is a stack: the newest comes out first.'
-  - text: Added and taken wherever there is room
-    note: The fixed ends are just what keeps the order.
-  reference_answer: This way the item that has waited longest comes out first.
+  format: blanks
+  prompt: Jobs 6, 9 and 2 arrive in that order in an empty FIFO queue. Which job leaves first?
+  typed: true
+  text: Job {{6}}
+  decoys:
+  - '2'
+  - '9'
+  reference_answer: The job that has waited longest leaves first.
   difficulty: 1
 - key: queues-recall-2
   concept: queues
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why is `deque` better than a list for a long queue?
-  options:
-  - text: Taking from the front does not move the rest
-    correct: true
-  - text: It sorts the items as soon as they arrive
-    note: It keeps the order of arrival. It does not sort.
-  - text: It can hold items that are not all the same type
-    note: A list can do that as well.
-  reference_answer: '`popleft()` is O(1), and `pop(0)` on a list is O(n).'
+  format: blanks
+  prompt: Jobs 4 and 8 are waiting, with 4 first. Serve one job, then add job 3. Which job is next?
+  typed: true
+  text: Job {{8}}
+  decoys:
+  - '3'
+  - '4'
+  reference_answer: Job 4 has left. Job 3 joins behind job 8.
   difficulty: 1
 - key: queues-apply-1
   concept: queues
