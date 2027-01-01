@@ -29,6 +29,7 @@ type Props = {
   intro?: string;
   submit: (answer: string, tries: number, record: AnswerRecord) => Promise<AnswerResult>;
   onNext: () => void;
+  onRetry?: () => void;
   nextLabel: (f: Feedback) => string;
   onMoved?: () => void;
   asksConfidence?: boolean;
@@ -36,7 +37,7 @@ type Props = {
 
 export const QuestionForm = (props: Props) => (props.question.stepped ? <Stepped {...props} view={props.question.stepped} /> : <OneAnswer {...props} />);
 
-function OneAnswer({ question: shown, intro, submit, onNext, nextLabel, onMoved }: Props) {
+function OneAnswer({ question: shown, intro, submit, onNext, onRetry, nextLabel, onMoved }: Props) {
   const id = useId();
   const page = usePathname();
   const [answer, setAnswer] = useState("");
@@ -165,6 +166,9 @@ function OneAnswer({ question: shown, intro, submit, onNext, nextLabel, onMoved 
 
       <div aria-hidden="true" className="min-h-6 flex-1" />
       <div data-bar className={`${BAR} flex-wrap`}>
+        {feedback && onRetry && (
+          <button type="button" onClick={onRetry} className={`${BUTTON} ${GHOST} min-h-12 max-sm:px-2`}>Try again</button>
+        )}
         {feedback ? (
           <button type="button" onClick={onNext} className={`${BUTTON} ${PRIMARY} ${ONWARD}`}>
             {nextLabel(feedback)}

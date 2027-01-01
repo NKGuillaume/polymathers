@@ -296,3 +296,86 @@ test("password visibility keeps the field label unique", async ({ page }) => {
   await page.getByRole("button", { name: "Hide password" }).click();
   await expect(field).toHaveAttribute("type", "password");
 });
+
+test("phone visitors can retry in place and replay from the headline", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Try the movie puzzle" }).click();
+  const task = page.getByRole("region", { name: "Try the movie puzzle" });
+  for (const name of ["Leo", "Priya", "Check"]) await task.getByRole("button", { name, exact: true }).click();
+  const retry = task.getByRole("button", { name: "Try again" });
+  await expect(retry).toBeInViewport({ ratio: 1 });
+  await expect(task.getByRole("button", { name: "Next puzzle" })).toBeInViewport({ ratio: 1 });
+  await retry.click();
+  for (const name of ["Next puzzle", "Next puzzle", "Finish demo"]) {
+    await task.getByRole("button", { name: "I don't know yet" }).click();
+    await task.getByRole("button", { name }).click();
+  }
+  await page.getByRole("link", { name: "Play again" }).click();
+  await expect(task.getByText("Puzzle 1 of 3")).toBeVisible();
+  await expect(task.getByRole("button", { name: "Check" })).toBeDisabled();
+});
+
+test("each subject offers a keyboard-accessible lesson sample", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#subjects details");
+  await expect(cards).toHaveCount(6);
+  for (const card of await cards.all()) {
+    await card.locator("summary").press("Enter");
+    const open = card.getByRole("button", { name: "Preview a lesson" });
+    await open.click();
+    const dialog = page.getByRole("dialog");
+    await dialog.locator("button[aria-pressed]").first().press("Enter");
+    await expect(dialog.getByRole("status")).toContainText(/Correct|Not quite/);
+    await page.keyboard.press("Escape");
+    await expect(open).toBeFocused();
+  }
+});
+
+test("verification errors offer a way to retry and recovery remains available", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
+  await page.goto("/sign-in");
+  await expect(page.getByRole("button", { name: "Reload page" })).toBeVisible();
+  await page.getByRole("link", { name: "Forgot password?" }).click();
+  await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send reset link" })).toBeDisabled();
+});
+
+test("sign in stays in place as verification finishes and accepts the first click", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: `window.turnstile = {
+        render(box, options) {
+          window.addEventListener("test-verified", () => {
+            box.style.height = "65px";
+            options.callback("test");
+          });
+          box.dataset.ready = "yes";
+          return "widget";
+        },
+        reset() {},
+        remove() {}
+      }`,
+    }),
+  );
+  await page.route("**/api/auth/password", (route) => route.fulfill({ status: 400, json: { error: "Test response" } }));
+  await page.goto("/sign-in");
+  await page.locator('[data-ready="yes"]').waitFor({ state: "attached" });
+  await page.getByLabel("Email or username").fill("demo");
+  await page.getByLabel("Password").fill("demo");
+  const submit = page.getByRole("button", { name: "Sign in", exact: true });
+  await expect(submit).toBeDisabled();
+  await page.evaluate(() => document.fonts.ready);
+  const before = await submit.boundingBox();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
+  await page.evaluate(() => window.dispatchEvent(new Event("test-verified")));
+  await expect(submit).toBeEnabled();
+  expect((await submit.boundingBox())?.y).toBe(before?.y);
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(640);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await submit.click();
+  await expect(page.getByText("Test response")).toBeVisible();
+});
