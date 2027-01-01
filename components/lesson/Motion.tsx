@@ -18,7 +18,7 @@ const TRACK_LINE = 36;
 const RUNNER_RADIUS = 9;
 const RUNNER_AT = TRACK_LINE - RUNNER_RADIUS - 2;
 const HEADING_LENGTH = 24;
-const GRAPH_TOP = 24;
+const GRAPH_TOP = 30;
 const GRAPH_HEIGHT = 210;
 const GRAPH_BOTTOM = 48;
 const SECONDS_AT = 22;
@@ -37,7 +37,7 @@ const KEYS: Record<string, number> = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1,
 const signed = (n: number) => String(tidy(n)).replace("-", "\u2212");
 const UNITS = { position: { value: "m", rate: "m/s", name: "Position", axis: "↑ meters" }, velocity: { value: "m/s", rate: "m/s²", name: "Velocity", axis: "↑ velocity, m/s" } };
 type Units = (typeof UNITS)[keyof typeof UNITS];
-const divided = (amount: number, seconds: number, rate: number, units: Units) => `${signed(amount)}\u00a0${units.value}\u00a0÷\u00a0${seconds}\u00a0s =\u00a0${signed(rate)}\u00a0${units.rate}`;
+const divided = (amount: number, seconds: number, rate: number, units: Units) => `${signed(amount)}\u00a0${units.value} ÷\u00a0${seconds}\u00a0s ${tidy(rate) === rate ? "=" : "≈"}\u00a0${signed(rate)}\u00a0${units.rate}`;
 const whole = ([low, high]: Point) => Array.from({ length: high - low + 1 }, (_, i) => low + i);
 const numbered = (range: Point, unit: number, room: number) => {
   const every = NUMBER_STEPS.find((step) => step * unit >= room) ?? NUMBER_STEPS[NUMBER_STEPS.length - 1];
