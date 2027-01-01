@@ -131,7 +131,7 @@ test("in a lesson, a lost reply followed by another answer is a second try, and 
     const signedIn = await context.cookies();
     await context.clearCookies();
     await check(page).click();
-    await expect(page.getByText(/signed out/)).toBeVisible();
+    await expect(page.getByText(/signed out, so this/)).toBeVisible();
     expect(await saved("attempts", rae)).toEqual([]);
     await context.addCookies(signedIn);
 
@@ -257,7 +257,7 @@ test("an answer whose reply is lost is saved once, even when the learner is sign
     const signedIn = await context.cookies();
     await context.clearCookies();
     await skip.click();
-    await expect(page.getByText(/signed out/)).toBeVisible();
+    await expect(page.getByText(/signed out, so this/)).toBeVisible();
     await context.addCookies(signedIn);
     await skip.click();
     await expect(page.locator("[data-verdict]")).toBeVisible();
