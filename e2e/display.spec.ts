@@ -373,6 +373,9 @@ test("sign in stays in place as verification finishes and accepts the first clic
   await page.evaluate(() => window.dispatchEvent(new Event("test-verified")));
   await expect(submit).toBeEnabled();
   expect((await submit.boundingBox())?.y).toBe(before?.y);
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(640);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await submit.click();
   await expect(page.getByText("Test response")).toBeVisible();
 });

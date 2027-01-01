@@ -47,7 +47,7 @@ export function Turnstile({ onToken, ref }: { onToken: (token: string) => void; 
 
   return (
     <>
-      <div className="relative min-h-[65px] [@media(max-width:331px)]:min-h-[140px]">
+      <div className="relative min-h-[65px] [@media(max-width:319px)]:min-h-[140px]">
         {loading && !failed && <p role="status" className="absolute inset-x-0 top-0 text-small text-text-2">Loading verification…</p>}
         <div ref={box} />
         {failed && (
