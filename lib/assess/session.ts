@@ -150,16 +150,17 @@ export async function turn(db: SupabaseClient, userId: string, a: Assessment, kn
   return { answered, expected: answered + questionsLeft(input), next: n && { question: n.item as Question, reason: n.reason }, outcome: outcome(input), material: { prereqs, wanted, bank } };
 }
 
-export type Due = { concepts: string[]; dueCount: number; nextDue: string | null };
+export type Due = { upcoming: { name: string; due: string }[]; concepts: string[]; dueCount: number; nextDue: string | null };
 
 export async function dueConcepts(db: SupabaseClient, userId: string, now = new Date()): Promise<Due> {
-  const rows = ok(await db.schema("learn").from("concept_state").select("concept_id, due, concepts!inner(exercises!inner(lessons!inner()))").eq("user_id", userId).not("due", "is", null)
+  const rows = ok(await db.schema("learn").from("concept_state").select("concept_id, due, concepts!inner(name, exercises!inner(lessons!inner()))").eq("user_id", userId).not("due", "is", null)
     .eq("concepts.exercises.kind", "end_check").eq("concepts.exercises.lessons.status", "published")
     .order("due").limit(200), "review lookup");
   const dueCount = rows.filter((r) => Date.parse(r.due) <= now.getTime()).length;
   return {
     concepts: rows.slice(0, Math.min(REVIEW_MAX, Math.max(REVIEW_MIN, dueCount))).map((r) => r.concept_id),
     dueCount,
+    upcoming: rows.slice(dueCount).map((row) => ({ name: (row.concepts as unknown as { name: string }).name, due: row.due })),
     nextDue: rows[dueCount]?.due ?? null,
   };
 }

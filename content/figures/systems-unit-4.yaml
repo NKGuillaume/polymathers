@@ -1,0 +1,435 @@
+sql-or-nosql:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. Deleting a club must remove its memberships
+    in one transaction. What should guide storage choice?
+  caption: Deleting a club must remove its memberships in one transaction. What should guide storage choice?
+  options:
+  - t: The widest column name
+    note: Related records must stay consistent through failures.
+  - t: Required relationships and atomic changes
+    right: true
+    note: Related records must stay consistent through failures.
+  then: Relational databases model relationships with tables, constraints and joins.
+- kind: explore
+  alt: Trace the decisions in order. List reads by short code. Check whether links are independent. Test direct
+    key lookup
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. List reads by short code. Check whether links are independent. Test
+        direct key lookup
+      caption: List reads by short code
+      steps:
+      - t: List reads by short code
+        mark: true
+      - t: Check whether links are independent
+        mark: false
+      - t: Test direct key lookup
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. List reads by short code. Check whether links are independent. Test
+        direct key lookup
+      caption: Check whether links are independent
+      steps:
+      - t: List reads by short code
+        mark: false
+      - t: Check whether links are independent
+        mark: true
+      - t: Test direct key lookup
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. List reads by short code. Check whether links are independent. Test
+        direct key lookup
+      caption: Test direct key lookup
+      steps:
+      - t: List reads by short code
+        mark: false
+      - t: Check whether links are independent
+        mark: false
+      - t: Test direct key lookup
+        mark: true
+- kind: table
+  alt: A wide-column store with one row per device and the readings sorted by time. The row for device 7 holds
+    21, 22 and 24 degrees at 9:00, 9:20 and 9:40, side by side.
+  caption: '"The last hour of device 7" is one row, found by its key. "Which devices were above 30°?" has
+    no key here, so it reads every row. Invented readings.'
+  head:
+  - device
+  - '9:00'
+  - '9:20'
+  - '9:40'
+  rows:
+  - - '3'
+    - 18°
+    - 18°
+    - 19°
+  - - '7'
+    - 21°
+    - 22°
+    - 24°
+  - - '9'
+    - 30°
+    - 31°
+    - 31°
+  marks:
+  - - 1
+    - 1
+  - - 1
+    - 2
+  - - 1
+    - 3
+systems-replication:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A worker writes an edit to a primary.
+    Must an asynchronous follower already show it?
+  caption: A worker writes an edit to a primary. Must an asynchronous follower already show it?
+  options:
+  - t: No, delivery may lag
+    right: true
+    note: The primary can acknowledge before propagation.
+  - t: Yes, all copies commit together
+    note: The primary can acknowledge before propagation.
+  then: Replication maintains copies of the same records.
+- kind: explore
+  alt: Trace the decisions in order. Primary commits version 8. Follower receives its update. Follower serves
+    version 8
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Primary commits version 8. Follower receives its update. Follower
+        serves version 8
+      caption: Primary commits version 8
+      steps:
+      - t: Primary commits version 8
+        mark: true
+      - t: Follower receives its update
+        mark: false
+      - t: Follower serves version 8
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Primary commits version 8. Follower receives its update. Follower
+        serves version 8
+      caption: Follower receives its update
+      steps:
+      - t: Primary commits version 8
+        mark: false
+      - t: Follower receives its update
+        mark: true
+      - t: Follower serves version 8
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Primary commits version 8. Follower receives its update. Follower
+        serves version 8
+      caption: Follower serves version 8
+      steps:
+      - t: Primary commits version 8
+        mark: false
+      - t: Follower receives its update
+        mark: false
+      - t: Follower serves version 8
+        mark: true
+systems-sharding:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A table no longer fits on one disk. Which
+    change divides ownership?
+  caption: A table no longer fits on one disk. Which change divides ownership?
+  options:
+  - t: Make a second full copy
+    note: Each full copy still needs the whole table.
+  - t: Place different key ranges on different servers
+    right: true
+    note: Each full copy still needs the whole table.
+  then: Sharding divides distinct data across owners using a shard key.
+- kind: explore
+  alt: Trace the decisions in order. Choose customer ID as the key. Route customer 17 to shard 2. Read that
+    customer on shard 2
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Choose customer ID as the key. Route customer 17 to shard 2. Read
+        that customer on shard 2
+      caption: Choose customer ID as the key
+      steps:
+      - t: Choose customer ID as the key
+        mark: true
+      - t: Route customer 17 to shard 2
+        mark: false
+      - t: Read that customer on shard 2
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Choose customer ID as the key. Route customer 17 to shard 2. Read
+        that customer on shard 2
+      caption: Route customer 17 to shard 2
+      steps:
+      - t: Choose customer ID as the key
+        mark: false
+      - t: Route customer 17 to shard 2
+        mark: true
+      - t: Read that customer on shard 2
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Choose customer ID as the key. Route customer 17 to shard 2. Read
+        that customer on shard 2
+      caption: Read that customer on shard 2
+      steps:
+      - t: Choose customer ID as the key
+        mark: false
+      - t: Route customer 17 to shard 2
+        mark: false
+      - t: Read that customer on shard 2
+        mark: true
+copies-along-the-ring:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. A node joins between two owners on a
+    ring. Which keys change under clockwise assignment?
+  caption: A node joins between two owners on a ring. Which keys change under clockwise assignment?
+  options:
+  - t: Every key on the ring
+    note: Only a section of the old owner’s range changes.
+  - t: Keys that now encounter it first
+    right: true
+    note: Only a section of the old owner’s range changes.
+  then: Consistent hashing puts keys and owners on a circle of positions.
+- kind: explore
+  alt: Trace the decisions in order. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner 10
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner
+        10
+      caption: Place nodes at 10 and 60
+      steps:
+      - t: Place nodes at 10 and 60
+        mark: true
+      - t: Place key 75 beyond both
+        mark: false
+      - t: Wrap to owner 10
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner
+        10
+      caption: Place key 75 beyond both
+      steps:
+      - t: Place nodes at 10 and 60
+        mark: false
+      - t: Place key 75 beyond both
+        mark: true
+      - t: Wrap to owner 10
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner
+        10
+      caption: Wrap to owner 10
+      steps:
+      - t: Place nodes at 10 and 60
+        mark: false
+      - t: Place key 75 beyond both
+        mark: false
+      - t: Wrap to owner 10
+        mark: true
+- kind: graph
+  alt: 'A ring of five servers: A at 10, B at 30, C at 50, D at 70, E at 90. A key at 35 lies between B and
+    C. Its copies are on C, D and E.'
+  caption: The key falls on 35. The next three servers along the ring get a copy.
+  height: 100
+  nodes:
+  - id: a
+    x: 72
+    y: 14
+    t: A|10
+  - id: b
+    x: 86
+    y: 52
+    t: B|30
+  - id: c
+    x: 50
+    y: 86
+    t: C|50
+    mark: true
+  - id: d
+    x: 14
+    y: 52
+    t: D|70
+    mark: true
+  - id: e
+    x: 28
+    y: 14
+    t: E|90
+    mark: true
+  edges:
+  - a: a
+    b: b
+  - a: b
+    b: c
+    t: key 35
+  - a: c
+    b: d
+  - a: d
+    b: e
+  - a: e
+    b: a
+consistency-choices:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. You save revision 9 but the refresh shows
+    revision 8. Is the write definitely lost?
+  caption: You save revision 9 but the refresh shows revision 8. Is the write definitely lost?
+  options:
+  - t: The write definitely vanished
+    note: A follower may be behind the successful write.
+  - t: A lagging read is possible
+    right: true
+    note: A follower may be behind the successful write.
+  then: Eventual consistency allows copies to differ temporarily.
+- kind: explore
+  alt: Trace the decisions in order. Save revision 12. Observe a follower at 11. Wait until it reaches 12
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Save revision 12. Observe a follower at 11. Wait until it reaches
+        12
+      caption: Save revision 12
+      steps:
+      - t: Save revision 12
+        mark: true
+      - t: Observe a follower at 11
+        mark: false
+      - t: Wait until it reaches 12
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Save revision 12. Observe a follower at 11. Wait until it reaches
+        12
+      caption: Observe a follower at 11
+      steps:
+      - t: Save revision 12
+        mark: false
+      - t: Observe a follower at 11
+        mark: true
+      - t: Wait until it reaches 12
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Save revision 12. Observe a follower at 11. Wait until it reaches
+        12
+      caption: Wait until it reaches 12
+      steps:
+      - t: Save revision 12
+        mark: false
+      - t: Observe a follower at 11
+        mark: false
+      - t: Wait until it reaches 12
+        mark: true
+- kind: sequence
+  alt: Copy A sells the last room. The message to copy B is lost, because the network has failed. A guest
+    asks copy B if a room is free. A CP copy answers with an error, an AP copy says one room is free, which
+    is old.
+  caption: B cannot know that it is behind. It only knows that it cannot reach A. Refusing or answering anyway
+    is the whole choice.
+  who:
+  - Copy A
+  - Copy B
+  - Guest
+  steps:
+  - at: 0
+    note: sells the|last room
+  - a: 0
+    b: 1
+    t: 0 rooms left
+    lost: true
+  - a: 2
+    b: 1
+    t: a room free?
+  - at: 1
+    note: 'CP: error, ask later|AP: yes, 1 room (old)'
+    mark: true
+systems-partition-tradeoff:
+- kind: ask
+  alt: Decide which of two predictions fits the following situation. Two sites cannot communicate and either
+    could sell the last seat. What protects unique ownership?
+  caption: Two sites cannot communicate and either could sell the last seat. What protects unique ownership?
+  options:
+  - t: Refuse sales without authority
+    right: true
+    note: Independent acceptance can sell one seat twice.
+  - t: Accept every local sale
+    note: Independent acceptance can sell one seat twice.
+  then: During a network partition, CAP forces a choice between a single up-to-date view and a successful
+    response to every request at a working node.
+- kind: explore
+  alt: Trace the decisions in order. Isolate the secondary site. Request a sale there. Refuse until authority
+    returns
+  caption: Move through the example. Before each step, predict what will change.
+  control: Trace
+  frames:
+  - t: Start
+    figure:
+      kind: flow
+      alt: Progress through the example. Isolate the secondary site. Request a sale there. Refuse until authority
+        returns
+      caption: Isolate the secondary site
+      steps:
+      - t: Isolate the secondary site
+        mark: true
+      - t: Request a sale there
+        mark: false
+      - t: Refuse until authority returns
+        mark: false
+  - t: Change
+    figure:
+      kind: flow
+      alt: Progress through the example. Isolate the secondary site. Request a sale there. Refuse until authority
+        returns
+      caption: Request a sale there
+      steps:
+      - t: Isolate the secondary site
+        mark: false
+      - t: Request a sale there
+        mark: true
+      - t: Refuse until authority returns
+        mark: false
+  - t: Result
+    figure:
+      kind: flow
+      alt: Progress through the example. Isolate the secondary site. Request a sale there. Refuse until authority
+        returns
+      caption: Refuse until authority returns
+      steps:
+      - t: Isolate the secondary site
+        mark: false
+      - t: Request a sale there
+        mark: false
+      - t: Refuse until authority returns
+        mark: true

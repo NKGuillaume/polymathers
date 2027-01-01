@@ -1,9 +1,10 @@
 slug: data-structures-and-algorithms
 title: Data Structures and Algorithms
 objectives:
-- Choose a structure by the operations that your program does most
-- Use stacks, queues, hash tables, trees and heaps in short programs
-- Sort data and search a graph, and say what each costs
-- Tell when a greedy choice is safe and when to store partial results
-- Search every possibility once, and give up early on dead ends
+- What must you know about the orders first?
+- What can you remember so that you never look twice?
+- What smaller copy of this problem could you solve?
+- What does each step let you rule out?
+- What are the dots, and what are the lines?
+- Which input would prove this method wrong?
 source: polymathers-data-structures-and-algorithms

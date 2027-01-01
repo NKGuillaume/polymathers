@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { TripExample } from "@/components/lesson/TripExample";
+import { practicePrompt } from "@/lib/practice-prompt";
 import { questionView } from "@/components/assess/screens";
 import { Figure } from "@/components/lesson/Figure";
 import { Opened } from "@/components/lesson/Opened";
@@ -68,7 +70,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     return { slug, concept: concepts?.slug ?? null, score: a.score === null ? null : Number(a.score), at: Date.parse(a.created_at) };
   }).toSorted((a, b) => a.at - b.at);
   const lastSeen = Object.fromEntries(answers.map((a) => [a.slug, a.at]));
-  const views = new Map(questions.map((q) => [q.slug, questionView(q, user.id)]));
+  const views = new Map(questions.map((q) => [q.slug, questionView({ ...q, prompt: practicePrompt(q.slug, q.prompt) }, user.id)]));
   const lendable = isCheckpoint(lesson) ? questions.filter((q) => q.kind === "check") : questions;
   const progress = progressRes.data;
   const isFinished = !!progress?.completed_at;
@@ -84,7 +86,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     const words = s.kind === "figure" ? s.lead : s.markdown;
     const markdown = words ?? (s.kind === "figure" && s.figure.kind === "explore" ? s.figure.caption : undefined);
     const opensIdea = steps.findIndex((x) => x.section === s.section) === i;
-    return { kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" && <Figure figure={s.figure} captionBeside={!words} /> };
+    const example = lesson.slug === "dsa-01-pin-down-the-problem" && s.section === "principle" && opensIdea;
+    return { kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" ? <Figure figure={s.figure} captionBeside={!words} /> : example ? <TripExample /> : null };
   });
   const place = (c: Concept) => lesson.sections.findIndex((s) => s.concept === c.slug);
   const concepts = conceptRes.data!.map((c) => c.concepts as unknown as Concept).sort((a, b) => place(a) - place(b));

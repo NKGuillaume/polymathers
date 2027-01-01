@@ -1,4 +1,22 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "data-structures-and-algorithms": [
+    ["dsa-01-pin-down-the-problem", "Unit 1. Cost, arrays and lists"],
+    ["dsa-08-hash-tables", "Unit 2. Hashing and single-pass scans"],
+    ["dsa-13-recursion", "Unit 3. Recursion, searching and sorting"],
+    ["dsa-18-trees-nodes-height-and-paths", "Unit 4. Trees and heaps"],
+    ["dsa-22-graphs-turn-a-problem-into-dots-and-lines", "Unit 5. Graphs"],
+    ["dsa-28-greedy-algorithms", "Unit 6. Greedy, backtracking and dynamic programming"],
+    ["dsa-capstone", "Capstone"],
+  ],
+  "system-design": [
+    ["needs-and-numbers", "Unit 1. Requirements and estimates"],
+    ["systems-05-scaling-up-and-scaling-out", "Unit 2. Scaling out"],
+    ["systems-10-caching", "Unit 3. Caching"],
+    ["systems-14-sql-or-nosql", "Unit 4. Databases at scale"],
+    ["systems-20-queues", "Unit 5. Queues and safe retries"],
+    ["systems-24-redundancy-and-failover", "Unit 6. Failure, monitoring and full designs"],
+    ["systems-capstone", "Capstone"],
+  ],
   "how-computing-systems-work": [
     ["switches-with-a-value", "Bits, logic and types"],
     ["one-line-many-steps", "Follow a computation"],
@@ -59,14 +77,6 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["one-button-one-drink", "Functions and growth"],
     ["as-the-crow-flies", "Shapes and angles"],
     ["the-rule-behind-the-list", "Patterns, sums and the final"],
-  ],
-  "system-design": [
-    ["needs-and-numbers", "Needs, numbers and load"],
-    ["copies-close-by", "Caches and databases"],
-    ["work-for-later", "Queues, APIs and operation"],
-    ["needs-to-calls-and-tables", "Plan it, and keep it running"],
-    ["who-follows-whom", "Feeds, search and media"],
-    ["finance-service-again", "Design it again"],
   ],
   "data-intensive-applications": [
     ["source-of-truth", "Data systems and requirements"],

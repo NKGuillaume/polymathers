@@ -1,379 +1,326 @@
 ---
 slug: needs-and-numbers
-title: Needs and numbers
+title: Requirements and scope
 objectives:
-- Tell what a system does from how well it does it
-- Estimate load and storage in a minute
+- The team has ten minutes before sketching a link service. What could change the architecture?
+- Which acceptance test makes fast precise?
 concepts:
 - system-requirements
-- capacity-estimates
 exercises:
-- key: system-requirements-recall-1
+- key: trace
   concept: system-requirements
-  kind: end_check
-  stage: recall
-  dimension: recall
-  format: blanks
-  prompt: A rider must be able to cancel a booking. Does this describe a feature or a limit? Use one of those words.
-  typed: true
-  text: A {{feature}}
-  decoys:
-  - limit
-  - target
-  accept:
-  - - Feature
-  reference_answer: Cancellation describes an action the system must support.
-  difficulty: 1
-- key: system-requirements-recall-2
-  concept: system-requirements
-  kind: end_check
-  stage: recall
-  dimension: recall
-  format: blanks
-  prompt: At least 95 of every 100 searches must finish within 200 ms. How many may take longer?
-  typed: true
-  text: '{{5}} searches'
-  decoys:
-  - '95'
-  - '10'
-  reference_answer: The other five can miss the target.
-  difficulty: 1
-- key: system-requirements-apply-1
-  concept: system-requirements
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: choice
-  prompt: A client wants "a fast site that is always up". What do you do first?
-  options:
-  - text: Ask how fast, how often down, and for how many
-    correct: true
-  - text: Pick the largest servers that the budget allows
-    note: Without numbers you cannot tell whether they are too large or too small.
-  - text: Promise that it will never be down for a moment
-    note: No system can keep this promise.
-  reference_answer: Turn each vague word into a number that both sides accept.
-  difficulty: 2
-- key: capacity-estimates-recall-1
-  concept: capacity-estimates
-  kind: end_check
-  stage: recall
-  dimension: recall
-  format: blanks
-  prompt: A photo app gets 12,000 uploads in 60 seconds. What is the average upload rate?
-  typed: true
-  text: '{{200}} uploads per second'
-  decoys:
-  - '20'
-  - '720'
-  reference_answer: Divide the upload count by the number of seconds.
-  difficulty: 1
-- key: capacity-estimates-recall-2
-  concept: capacity-estimates
-  kind: end_check
-  stage: recall
-  dimension: recall
-  format: blanks
-  prompt: A launch triples the usual 200 uploads per second. Each worker handles 50 per second. How many workers
-    just match the peak rate?
-  typed: true
-  text: '{{12}} workers'
-  decoys:
-  - '4'
-  - '6'
-  reference_answer: Peak traffic is 600 per second. Twelve workers cover that rate with no spare capacity.
-  difficulty: 1
-- key: capacity-estimates-apply-1
-  concept: capacity-estimates
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: An app gets 8,640,000 requests a day. How many is that each second, on average?
-  answer: 100
-  tolerance: 0
-  unit: per second
-  reference_answer: A day has 86,400 seconds. The peak may well be some times higher.
-  difficulty: 2
-- key: capacity-estimates-connect-1
-  concept: capacity-estimates
-  kind: end_check
-  stage: connect
-  dimension: synthesis
-  format: choice
-  prompt: A team wants 50 servers for an internal tool with 2,000 users. Nobody has written down a requirement.
-    What helps most?
-  options:
-  - text: Ask for the need, then estimate the load
-    correct: true
-  - text: Buy half as many servers as a compromise
-    note: Half of a guess is still a guess.
-  - text: Buy the servers, as more is always safer
-    note: More machines cost money, and more parts can fail.
-  reference_answer: Even 100 requests a day from each user are only 200,000, about 2 each second. One small server
-    would do, plus a spare.
-  difficulty: 3
-- key: system-requirements-do-1
-  concept: system-requirements
-  kind: check
-  dimension: application
-  format: sort
-  prompt: A new photo app. What it does, or how well?
-  groups:
-    What it does:
-    - Users can upload a photo
-    - Users can share a link
-    How well:
-    - An upload takes less than 2 seconds
-    - The app is down for at most 1 hour a year
-  reference_answer: Functions are the "what". Speed, availability and cost are the "how well".
-  difficulty: 2
-- key: system-requirements-do-2
-  concept: system-requirements
-  kind: check
-  dimension: application
-  format: blanks
-  prompt: Turn a vague wish into a requirement that can be checked.
-  text: '{{95%}} of page views take less than {{300 ms}}, also with {{10,000}} users at the same time.'
-  decoys:
-  - quickly
-  - many
-  - mostly
-  reference_answer: Only numbers can be checked later. "Quickly" and "many" mean something else to everyone.
-  difficulty: 2
-- key: system-requirements-solve-3
-  concept: system-requirements
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: fix
-  prompt: A list of requirements for a ticket shop. Find the line that nobody can check, and fix it.
-  lines:
-  - A user can buy up to 6 tickets.
-  - A seat is never sold twice.
-  - The page with the seats is very fast.
-  - Video is not part of the first version.
-  wrong: 2
-  fix: The page with the seats loads within 1 second for 95% of users.
-  decoys:
-  - The page with the seats is faster than that of others.
-  - The page with the seats is modern and quick.
-  reference_answer: A share of users and a time limit make it something that you can measure.
-  difficulty: 2
-- key: capacity-estimates-do-1
-  concept: capacity-estimates
-  kind: check
-  dimension: application
-  format: blanks
-  prompt: An app gets 17,280,000 requests a day. Fill the gaps so that the program prints 200, the average per second.
-  code: true
-  text: |-
-    requests = 17_280_000
-    seconds = {{24}} * 60 * 60
-    print(round(requests {{/}} {{seconds}}))
-  decoys:
-  - '7'
-  - '12'
-  - '*'
-  reference_answer: A day has 24 × 60 × 60 = 86,400 seconds.
-  difficulty: 2
-- key: capacity-estimates-do-2
-  concept: capacity-estimates
   kind: check
   dimension: application
   format: order
-  prompt: Put a rough estimate in order.
+  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
+    result.
   items:
-  - Guess how many users there are, and what each does in a day
-  - Multiply them to get the requests per day
-  - Divide by the seconds in a day
-  - Multiply by 3 or so to allow for the peak
-  reference_answer: From people to a day, from a day to a second, and from the average to the peak.
+  - Ask who may open a link
+  - Restrict access to employees
+  - Test a signed-out visitor for denial
+  reference_answer: Ask who may open a link → Restrict access to employees → Test a signed-out visitor for
+    denial
   difficulty: 2
-- key: capacity-estimates-solve-3
-  concept: capacity-estimates
+- key: measure
+  concept: system-requirements
+  kind: check
+  dimension: application
+  format: numeric
+  prompt: Private links must expire after 60 minutes. A link is 47 minutes old. Minutes left?
+  answer: 13
+  tolerance: 0
+  reference_answer: Subtract the age from the lifetime.
+  difficulty: 2
+- key: repair
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  reference_answer: Without volumes there is no capacity target.
+  difficulty: 2
+  format: fix
+  lines:
+  - Spend the first ten minutes identifying users, the essential action and measurable limits
+  - Pick ten database machines before asking how many links exist
+  - Name what can wait and test a boundary before choosing infrastructure
+  wrong: 1
+  fix: Establish link count and peak lookups first
+  decoys:
+  - Decide from the requested launch date alone
+  replies:
+  - piece: Decide from the requested launch date alone
+    note: Without volumes there is no capacity target.
+- key: decision
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: Which acceptance test makes fast precise?
+  reference_answer: The first gives a measurable threshold.
+  difficulty: 2
+  format: blanks
+  text: My decision is {{95 of 100 opens finish within 200 ms}}.
+  decoys:
+  - The home page feels quick
+  replies:
+  - piece: The home page feels quick
+    note: The first gives a measurable threshold.
+- key: new-case
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: A team promises 99 percent success. In 200 attempts how many failures are allowed?
+  reference_answer: One percent of 200 is two.
+  difficulty: 2
+  format: numeric
+  answer: 2
+  tolerance: 0
+- key: another-trace
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: The team has ten minutes before sketching a link service. What could change the architecture?
+  reference_answer: Private links need authorization, peaks set capacity and expiry needs enforcement.
+  difficulty: 2
+  format: choice
+  options:
+  - text: Who can read links, peak traffic and expiry rules
+    correct: true
+  - text: Font, logo and button position
+    note: Private links need authorization, peaks set capacity and expiry needs enforcement.
+  case_of: trace
+- key: another-measure
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: A contract allows 2 failed opens in 100. How many failures at most in 500 at the same rate?
+  reference_answer: There are five groups of 100.
+  difficulty: 2
+  format: numeric
+  answer: 10
+  tolerance: 0
+  case_of: measure
+- key: another-repair
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: Which acceptance test makes fast precise?
+  reference_answer: The first gives a measurable threshold.
+  difficulty: 2
+  format: choice
+  options:
+  - text: The home page feels quick
+    note: The first gives a measurable threshold.
+  - text: 95 of 100 opens finish within 200 ms
+    correct: true
+  case_of: repair
+- key: another-decision
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: Private links must expire after 60 minutes. A link is 47 minutes old. Minutes left?
+  reference_answer: Subtract the age from the lifetime.
+  difficulty: 2
+  format: numeric
+  answer: 13
+  tolerance: 0
+  case_of: decision
+- key: another-new-case
+  concept: system-requirements
+  kind: check
+  dimension: application
+  prompt: A link must vanish exactly 24 hours after creation. A reader opens it 18 hours later. How many hours
+    of validity remain?
+  reference_answer: Subtract elapsed time from the agreed lifetime.
+  difficulty: 3
+  format: numeric
+  answer: 6
+  tolerance: 0
+  case_of: new-case
+- key: count
+  concept: system-requirements
+  kind: end_check
+  stage: recall
+  dimension: recall
+  prompt: A contract allows 2 failed opens in 100. How many failures at most in 500 at the same rate?
+  reference_answer: There are five groups of 100.
+  difficulty: 2
+  format: blanks
+  typed: true
+  text: Answer {{10}}
+- key: reason
+  concept: system-requirements
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  prompt: Which acceptance test makes fast precise?
+  reference_answer: The first gives a measurable threshold.
+  difficulty: 3
+  format: choice
+  options:
+  - text: The home page feels quick
+    note: The first gives a measurable threshold.
+  - text: 95 of 100 opens finish within 200 ms
+    correct: true
+- key: elsewhere
+  concept: system-requirements
+  kind: end_check
+  stage: transfer
+  dimension: application
+  prompt: A link must vanish exactly 24 hours after creation. A reader opens it 18 hours later. How many hours
+    of validity remain?
+  reference_answer: Subtract elapsed time from the agreed lifetime.
+  difficulty: 3
+  format: numeric
+  answer: 6
+  tolerance: 0
+- key: first
+  concept: system-requirements
   kind: end_check
   stage: apply
   dimension: application
-  format: fix
-  prompt: Users upload 200,000 photos of 5 MB each day. The program should print 1.0, in terabytes, but prints 1000.0.
-    Find the line to fix.
-  code: true
-  lines:
-  - photos = 200_000
-  - mb_each = 5
-  - mb_in_a_tb = 1_000
-  - print(photos * mb_each / mb_in_a_tb)
-  wrong: 2
-  fix: mb_in_a_tb = 1_000_000
-  decoys:
-  - mb_in_a_tb = 100_000
-  - mb_in_a_tb = 1_000_000_000
-  reference_answer: A thousand MB make a GB, and a thousand GB make a TB. So a TB is a million MB.
-  difficulty: 3
-- key: system-requirements-distinguish-1
+  prompt: The team has ten minutes before sketching a link service. What could change the architecture?
+  reference_answer: Private links need authorization, peaks set capacity and expiry needs enforcement.
+  difficulty: 2
+  format: choice
+  options:
+  - text: Who can read links, peak traffic and expiry rules
+    correct: true
+  - text: Font, logo and button position
+    note: Private links need authorization, peaks set capacity and expiry needs enforcement.
+- key: sequence
   concept: system-requirements
   kind: end_check
-  stage: distinguish
-  dimension: analysis
+  dimension: application
+  format: order
+  prompt: Put the reasoning in order, starting with the given data.
+  items:
+  - Ask who may open a link
+  - Restrict access to employees
+  - Test a signed-out visitor for denial
+  reference_answer: Ask who may open a link → Restrict access to employees → Test a signed-out visitor for
+    denial
+  difficulty: 2
+  stage: apply
+- key: challenge
+  concept: system-requirements
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: You have ten minutes to scope a link shortener. Pick the three questions whose answers change access,
+    capacity or retention.
+  reference_answer: Readers determine authorization. Peak demand determines capacity. Expiry determines how
+    long mappings must remain usable.
   format: sort
-  prompt: Notes for a clinic booking app. Which lines say what is needed, and which say how to build it?
   groups:
-    A need:
-    - Patients can cancel a visit
-    - Free times show within 1 second
-    - No booking is lost in a power cut
-    A way to build it:
-    - Keep the bookings in PostgreSQL
-    - Put a cache before the database
-    - Run three copies of the server
-  replies:
-  - piece: Patients can cancel a visit
-    note: This is something a user can do.
-  - piece: Free times show within 1 second
-    note: This says how well. It names no way to do it.
-  - piece: No booking is lost in a power cut
-    note: This is a promise about the data, not a method.
-  - piece: Keep the bookings in PostgreSQL
-    note: This picks a product.
-  - piece: Put a cache before the database
-    note: This picks a part of the design.
-  - piece: Run three copies of the server
-    note: This is one way to stay up.
-  reference_answer: A requirement says what must be true. A product, a number of servers or a technique is one way
-    to get there.
-  difficulty: 3
-- key: system-requirements-transfer-1
+    Ask now:
+    - Who can open a link?
+    - How many opens at peak?
+    - When must links expire?
+    Defer:
+    - What color is the copy button?
+    - Which typeface labels the chart?
+    - What should we name the repository?
+- key: retry-challenge
+  case_of: challenge
   concept: system-requirements
-  kind: end_check
-  stage: transfer
-  dimension: synthesis
+  kind: check
+  dimension: application
+  difficulty: 3
+  prompt: A product permits one hour of use. A link was issued 35 minutes ago. How many usable minutes remain?
+  reference_answer: Sixty minus thirty-five leaves twenty-five.
   format: numeric
-  prompt: A lift company promises that 95% of calls are answered within 40 seconds. In a test of 400 calls, 372
-    were answered within 40 seconds. How many more calls had to be that quick to keep the promise?
-  answer: 8
+  answer: 25
   tolerance: 0
-  unit: calls
-  reference_answer: 95% of 400 is 380, and 380 - 372 = 8. A requirement with a share and a time can be checked like
-    this.
-  difficulty: 3
-- key: capacity-estimates-distinguish-1
-  concept: capacity-estimates
-  kind: end_check
-  stage: distinguish
-  dimension: analysis
-  format: blanks
-  prompt: An app gets 4,320,000 requests a day. In the busiest hour, requests arrive at 4 times the average rate
-    of the day.
-  text: |-
-    Average: {{50}} requests a second
-    Peak: {{200}} requests a second
-  decoys:
-  - '12.5'
-  - 1,200
-  - 180,000
-  replies:
-  - piece: '12.5'
-    note: This divides the average by 4. The busiest hour is above the average.
-  - piece: 1,200
-    note: 4,320,000 / 3,600 is the rate if the whole day arrived in one hour.
-  - piece: 180,000
-    note: This is the number in an average hour, not in a second.
-  reference_answer: A day has 86,400 seconds, so the average is 50. The peak is 4 times that.
-  difficulty: 3
-- key: capacity-estimates-transfer-1
-  concept: capacity-estimates
-  kind: end_check
-  stage: transfer
-  dimension: synthesis
-  format: numeric
-  prompt: 40 door cameras each record 2 GB a day. The videos are kept for 30 days, and each one is stored twice.
-    How many terabytes are needed? 1 TB is 1,000 GB.
-  answer: 4.8
-  tolerance: 0
-  unit: TB
-  reference_answer: 40 x 2 GB x 30 x 2 = 4,800 GB, which is 4.8 TB.
-  difficulty: 3
+retired:
+- system-requirements-recall-1
+- system-requirements-recall-2
+- system-requirements-apply-1
+- capacity-estimates-recall-1
+- capacity-estimates-recall-2
+- capacity-estimates-apply-1
+- capacity-estimates-connect-1
+- system-requirements-do-1
+- system-requirements-do-2
+- system-requirements-solve-3
+- capacity-estimates-do-1
+- capacity-estimates-do-2
+- capacity-estimates-solve-3
+- system-requirements-distinguish-1
+- system-requirements-transfer-1
+- capacity-estimates-distinguish-1
+- capacity-estimates-transfer-1
 ---
 
-## Ask before you build {#system-requirements}
-<!-- locator: Idea 1 -->
+## Requirements and scope {#prediction}
+<!-- locator: Requirements and scope -->
 <!-- concept: system-requirements -->
-<!-- level: beginner -->
+<!-- short -->
 
-"Build me a bridge." For whom? People on foot, or trains? How many each day? What if it is closed for a week?
+<!-- figure: 1 -->
 
-A bridge for ten hikers and a bridge for trains are both bridges. They have nearly nothing else in common.
+## The rule {#principle}
+<!-- locator: The rule -->
+<!-- concept: system-requirements -->
+<!-- short -->
 
-It is the same with software. Before you draw boxes, ask two kinds of question.
+Spend the first ten minutes identifying users, the essential action and measurable limits. A requirement says what must happen or how well it must work. Name what can wait and test a boundary before choosing infrastructure.
 
-*What must it do?* Users can upload a photo.
+### A closer look
+<!-- figure: 3 -->
 
-*How well must it do it?* The photo is there within two seconds, also when a million people use it.
+<!-- task: trace -->
 
-<!-- level: intermediate -->
+### Follow the changes
+<!-- figure: 2 -->
 
-Two kinds of requirement:
+<!-- task: measure -->
 
-- **Functional:** what it does. "A user can share a photo with a link."
-- **Non-functional:** how well. Speed, availability, how fresh data must be, cost, privacy.
+## Find, fix, reason {#review}
+<!-- locator: Find, fix, reason -->
+<!-- concept: system-requirements -->
+<!-- short -->
 
-A good requirement can be checked. "Fast" cannot. "95% of page views take less than 300 ms" can.
+**The team has ten minutes before sketching a link service. What could change the architecture?**
 
-Write down what is *out of scope* too. "No video in the first version" saves weeks.
+Test the proposed solution against the smallest example you can construct. Which step fails first?
 
-Then ask which operation is the most frequent, and which failure would be the worst. Those two shape the design more than anything else.
+<!-- task: repair -->
 
-<!-- level: advanced -->
+### Why the repair works
+Establish link count and peak lookups first. Without volumes there is no capacity target.
 
-Qualities pull against each other. Data that is always fresh costs speed, or availability when a network link fails. More copies cost money and make changes harder. So do not only list the qualities: rank them. A bank ranks correctness first. A feed of cat pictures would rather be a minute old than down.
+<!-- task: challenge -->
 
-Requirements are guesses about the future, and some will be wrong. Ask which decisions are hard to undo, such as the data model and public APIs, and spend your time there. A design for a thousand times today's load is usually a waste: the needs will have changed before the load arrives.
+<!-- task: decision -->
 
+<!-- task: new-case -->
 
-## On the back of an envelope {#capacity-estimates}
-<!-- locator: Idea 2 -->
-<!-- concept: capacity-estimates -->
-<!-- level: beginner -->
+### Take it with you
+The first gives a measurable threshold.
 
-You plan a party for 60 people. How many pizzas? You do not need the exact number. Half a pizza each, so about 30. Not 3, and not 300.
+**Check your result.** A team promises 99 percent success. In 200 attempts how many failures are allowed? 2. One percent of 200 is two.
 
-A designer does the same. "How many requests come in each second?" One day has about 100,000 seconds. So a million requests a day are about 10 each second.
+## Requirements and scope {#read}
+<!-- locator: Full text -->
 
-Ten in a second: one computer can do that. Now you know that you do not need a hundred.
+**The team has ten minutes before sketching a link service. What could change the architecture?** Private links need authorization, peaks set capacity and expiry needs enforcement.
 
-Such a rough sum takes one minute, and can save months.
+Spend the first ten minutes identifying users, the essential action and measurable limits. A requirement says what must happen or how well it must work. Name what can wait and test a boundary before choosing infrastructure.
 
-<!-- level: intermediate -->
+1. Ask who may open a link
+2. Restrict access to employees
+3. Test a signed-out visitor for denial
 
-Handy numbers: a day has 86,400 seconds, so round to 100,000. A thousand KB is 1 MB, then GB, then TB.
+**Private links must expire after 60 minutes. A link is 47 minutes old. Minutes left?** Subtract the age from the lifetime.
 
-Example: 20 million page views a day, and 2 million new photos of 500 KB each.
+Establish link count and peak lookups first. Without volumes there is no capacity target.
 
-```python
-views_per_second = 20_000_000 / 86_400
-print(round(views_per_second))  # 231
-peak = 3 * views_per_second
-print(round(peak))  # 694
-terabytes_per_day = 2_000_000 * 500 / 1_000_000_000
-print(terabytes_per_day)  # 1.0
-```
+**Which acceptance test makes fast precise?** The first gives a measurable threshold.
 
-- Plan for the **peak**, not for the average. If you have no data, a factor of 2 to 5 is a common guess.
-- Note the ratio of reads to writes. Here it is 10 to 1, so make reading cheap.
-- One terabyte a day is 365 in a year, before any backup copies.
-
-<!-- level: advanced -->
-
-**Little's law** links three numbers: requests in progress = arrival rate × time per request. At 200 requests a second and 0.5 seconds each, 100 are in progress at any time. If a slow database doubles the time, you suddenly need twice as many workers for the same traffic.
-
-Queues form well before 100% use. In the simplest queueing model, the waiting time grows like u / (1 - u), where u is the share of time that the server is busy. At 50% that factor is 1, at 90% it is 9. So leave headroom.
-
-State your assumptions beside the result. An estimate that others can correct is worth more than one that is exact but cannot be explained.
-
+**You have ten minutes to scope a link shortener. Pick the three questions whose answers change access, capacity or retention.** Readers determine authorization. Peak demand determines capacity. Expiry determines how long mappings must remain usable.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Service Level Objectives](https://sre.google/sre-book/service-level-objectives/), in Google's Site Reliability Engineering.
-- [Introducing Non-Abstract Large System Design](https://sre.google/workbook/non-abstract-design/), in The Site Reliability Workbook.
+- [Google SRE book](https://sre.google/sre-book/table-of-contents/)
+- [AWS Builders’ Library](https://aws.amazon.com/builders-library/)
