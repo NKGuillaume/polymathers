@@ -969,7 +969,7 @@ exercises:
   - 'for v in [4, -1, 3]:'
   - '    x = v'
   - print(x)
-  wrong: 3
+  wrong: 2
   fix: '    x = x + v'
   decoys:
   - '    x = x * v'

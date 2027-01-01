@@ -866,7 +866,7 @@ exercises:
   - 'v = 4           # m/s'
   - seconds = v / distance
   - print(seconds)
-  wrong: 3
+  wrong: 2
   fix: seconds = distance / v
   decoys:
   - seconds = distance * v
