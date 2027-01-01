@@ -1,4 +1,18 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "databases": [
+    ["db-01-tables", "Unit 1. Tables and data modeling"],
+    ["db-07-sql", "Unit 2. Queries and joins"],
+    ["db-13-indexes", "Unit 3. Indexes and query plans"],
+    ["db-18-transactions", "Unit 4. Transactions and safe changes"],
+    ["db-capstone", "Capstone"],
+  ],
+  "networking": [
+    ["net-01-life-of-a-request", "Unit 1. Addresses and names"],
+    ["net-08-tcp-udp", "Unit 2. Reliable delivery"],
+    ["net-12-http-requests", "Unit 3. HTTP and serving many visitors"],
+    ["net-19-tls", "Unit 4. Secure connections and debugging"],
+    ["net-capstone", "Capstone"],
+  ],
   "operating-systems": [
     ["os-01-what-an-os-does", "Unit 1. Processes and the kernel"],
     ["os-07-threads", "Unit 2. Threads and locks"],
