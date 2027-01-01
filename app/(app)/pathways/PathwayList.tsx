@@ -37,11 +37,18 @@ export function PathwayList({ rows, children }: { rows: Row[]; children: React.R
         </label>
         <div className="relative mt-2">
           <MagnifyingGlassIcon size={20} aria-hidden="true" className="absolute top-1/2 left-3.5 -translate-y-1/2 text-text-2" />
-          <input id="find" type="search" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" enterKeyHint="search" maxLength={100} className={`${INPUT} pl-11`} />
+          <input id="find" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Try DSA, system design or recursion" autoComplete="off" enterKeyHint="search" maxLength={100} className={`${INPUT} pl-11`} />
         </div>
         <p role="status" className="mt-2 text-small text-text-2 empty:hidden">
           {found && (found.length ? `${found.length} ${found.length === 1 ? "pathway" : "pathways"}` : "Nothing matches. Try one word, or look through the subjects.")}
         </p>
+        {found?.length === 0 && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {["DSA", "System design", "AI", "Maths"].filter((term) => find(rows, term)?.length).map((term) => (
+              <button type="button" key={term} onClick={() => setText(term)} className="min-h-11 rounded-full border border-field bg-surface px-4 text-small font-semibold hover:bg-surface-2">{term}</button>
+            ))}
+          </div>
+        )}
       </search>
       {found?.length ? (
         <ul className="-mx-2 mt-2 grid gap-1 sm:grid-cols-2 sm:gap-x-4">

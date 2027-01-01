@@ -99,7 +99,9 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   const scene = useMemo(() => {
     const on = new Set(fits.filter((n) => !off.includes(n.subject)).map((n) => n.id));
     const shown = shownNodes({ nodes: graph.nodes, edges }, (n) => on.has(n.id), selected);
-    return { nodes: graph.nodes.filter((n) => shown.has(n.id)), edges, status, selected, choices: `${view} ${show} ${off.join(",")}` };
+    const focused = view !== "all" && view !== "mine" && !selected;
+    const visible = graph.nodes.filter((n) => shown.has(n.id) && (!focused || n.kind === "concept" || (n.kind === "pathway" && n.slug === view)));
+    return { nodes: visible, edges, status, selected, choices: `${view} ${show} ${off.join(",")}` };
   }, [graph, edges, fits, off, selected, status, view, show]);
   const links = useMemo(() => {
     const shown = new Set(scene.nodes.map((n) => n.id));
@@ -155,7 +157,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
           <h1 className="text-display-sm">Concept graph</h1>
-          <p className="mt-1 text-small text-text-2">Select an idea to see what it builds on and where it leads.</p>
+          <p className="mt-1 text-small text-text-2">Choose a pathway to focus the map. Select an idea to see its prerequisites and lessons.</p>
         </div>
         <div role="group" aria-label="View" className="grid w-full grid-cols-2 items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
           {[["all", "All concepts"], ["mine", "My pathways"]].map(([key, name]) => (
@@ -163,7 +165,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
               {name}
             </button>
           ))}
-          <select aria-label="One pathway" value={one ? askedView : ""} onChange={(e) => see(e.target.value || "all")} className={`${SELECT} min-w-0 sm:w-56! ${one ? "border-text" : ""}`}>
+          <select aria-label="One pathway" value={one ? askedView : ""} onChange={(e) => see(e.target.value || "all")} className={`${SELECT} col-span-2 min-w-0 sm:w-80! ${one ? "border-text" : ""}`}>
             <option value="">One pathway</option>
             {[["Started", mine], ["Not started", others]].map(([name, group]) => (group as PathwayInfo[]).length > 0 && (
               <optgroup key={name as string} label={name as string}>
@@ -171,7 +173,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
               </optgroup>
             ))}
           </select>
-          <select aria-label="Show" value={show} onChange={(e) => setShow(e.target.value)} className={`${SELECT} min-w-0 sm:w-52! ${show ? "border-text" : ""}`}>
+          <select aria-label="Show" value={show} onChange={(e) => setShow(e.target.value)} className={`${SELECT} col-span-2 min-w-0 sm:w-52! ${show ? "border-text" : ""}`}>
             <option value="">Every level</option>
             <option value="ready">What to learn next</option>
             <option value="weak">Needs more practice</option>
@@ -235,7 +237,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
         <div ref={panel} className="min-h-0 scroll-mt-3 rounded-[20px] border border-line bg-surface p-4 lg:row-span-2 lg:overflow-y-auto">
           {Boolean(filtered) && (
             <div className="mb-2 flex items-center justify-between gap-2 text-small">
-              <span className="font-semibold">{singleSubject?.name ?? "Filtered view"}</span>
+              <span className="min-w-0 font-semibold wrap-anywhere">{singleSubject?.name ?? pathways.find((pathway) => pathway.slug === askedView)?.name ?? "Filtered view"}</span>
               <button type="button" className="min-h-11 shrink-0 px-1 font-semibold underline" onClick={reset}>Reset filters</button>
             </div>
           )}
@@ -251,7 +253,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
                     <input type="checkbox" checked={!hidden} ref={(box) => { if (box) box.indeterminate = hidden > 0 && hidden < inside.length; }} onChange={() => setOff(hidden ? [] : inside.map((s) => s.slug))} className="size-4 accent-text" />
                     Every subject
                   </label>
-                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-x-2">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-x-2">
                     {inside.map((s) => (
                       <label key={s.slug} className={`flex min-h-11 cursor-pointer items-center gap-2 text-small ${off.includes(s.slug) ? "text-text-2" : ""}`}>
                         <input type="checkbox" checked={!off.includes(s.slug)} onChange={() => flip(s.slug)} className="size-4 shrink-0 accent-text" />

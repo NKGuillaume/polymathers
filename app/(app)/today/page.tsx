@@ -13,6 +13,8 @@ import { fading, masteryLevel, type ConceptState } from "@/lib/pks/level";
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn, dueLabel } from "@/lib/time";
+import { readPlace } from "@/lib/last-place";
+import { ALL_PAGES_SEEN } from "@/lib/lesson-page";
 import { activityName, pathwayCount } from "@/lib/lesson-count";
 
 export const metadata: Metadata = { title: "Today · Polymathers" };
@@ -31,29 +33,38 @@ export default async function TodayPage() {
   const now = new Date();
   const weekAgo = new Date(now.getTime() - 8 * 86_400_000).toISOString();
 
-  const [profile, enrolled, catalog, progress, sessions, states, due] = await Promise.all([
+  const [profile, enrolled, catalog, progress, sessions, states, due, answers, practice] = await Promise.all([
     learn.from("profiles").select("username, timezone").eq("user_id", user.id).maybeSingle(),
     learn.from("enrollments").select("started_at, pathways(id, slug, title, subjects(slug, name), lessons(id, slug, title, position, status))").eq("user_id", user.id).order("started_at"),
     learn.from("pathways").select("id, slug, title, subjects(slug, name), lessons!inner(id)").eq("lessons.status", "published").is("owner_id", null).order("title"),
-    learn.from("lesson_progress").select("lesson_id").eq("user_id", user.id).not("completed_at", "is", null),
+    learn.from("lesson_progress").select("lesson_id, opened_at, last_place, completed_at, section_reached").eq("user_id", user.id).order("opened_at", { ascending: false, nullsFirst: false }),
     learn.from("assessments").select("finished_at, started_at, lesson_id, lessons(slug, title, pathway_id)").eq("user_id", user.id).or(`finished_at.is.null,finished_at.gte.${weekAgo}`).order("started_at", { ascending: false }),
     learn.from("concept_state").select("concept_id, mastery, evidence_count, due, concepts(name, subjects(name, slug))").eq("user_id", user.id),
     dueConcepts(supabase, user.id, now),
+    learn.from("practice_answers").select("created_at").eq("user_id", user.id).gte("created_at", weekAgo),
+    learn.from("attempts").select("created_at").eq("user_id", user.id).gte("created_at", weekAgo),
   ]);
-  for (const r of [profile, enrolled, catalog, progress, sessions, states]) if (r.error) throw new Error(`today lookup failed: ${r.error.message}`);
+  for (const r of [profile, enrolled, catalog, progress, sessions, states, answers, practice]) if (r.error) throw new Error(`today lookup failed: ${r.error.message}`);
 
   const tz = profile.data?.timezone;
-  const done = new Set(progress.data!.map((p) => p.lesson_id as string));
+  const done = new Set(progress.data!.filter((p) => p.completed_at).map((p) => p.lesson_id as string));
+  const partial = progress.data!.filter((p) => !p.completed_at && (p.section_reached || readPlace(p.last_place)));
   const pathways = enrolled.data!.map((e) => {
     const p = e.pathways as unknown as { id: string; slug: string; title: string; subjects: Subject; lessons: Lesson[] };
     const lessons = p.lessons.filter((l) => l.status === "published").sort((a, b) => a.position - b.position);
-    return { ...p, lessons, done: lessons.filter((l) => done.has(l.id)).length, next: lessons.find((l) => !done.has(l.id)) };
+    const saved = partial.find((row) => lessons.some((lesson) => lesson.id === row.lesson_id));
+    const resume = lessons.find((lesson) => lesson.id === saved?.lesson_id);
+    return { ...p, lessons, saved, done: lessons.filter((l) => done.has(l.id)).length, next: resume ?? lessons.find((l) => !done.has(l.id)) };
   }).filter((p) => p.lessons.length > 0);
   const recent = sessions.data!.map((s) => ({ ...s, lesson: s.lessons as unknown as { slug: string; title: string; pathway_id: string } | null }));
 
   const open = unfinished(recent);
   const last = recent.find((s) => s.lesson)?.lesson?.pathway_id;
-  const lead = pathways.find((p) => p.id === last && p.next) ?? pathways.find((p) => p.next && p.done) ?? pathways.find((p) => p.next);
+  const latest = pathways.filter((p) => p.saved).sort((a, b) => partial.indexOf(a.saved!) - partial.indexOf(b.saved!))[0];
+  const lead = latest ?? pathways.find((p) => p.id === last && p.next) ?? pathways.find((p) => p.next && p.done) ?? pathways.find((p) => p.next);
+  const goNext = lead?.saved ? "Continue lesson" : lead?.done ? "Continue" : "Start";
+  const savedStep = readPlace(lead?.saved?.last_place)?.page;
+  const resumeNote = !lead?.saved ? "" : savedStep === ALL_PAGES_SEEN ? " · Final steps" : " · In progress";
   const ideas = new Map(states.data!.map((c) => [c.concept_id as string, (c.concepts as unknown as { name: string } | null)?.name]));
   const oneSitting = due.concepts.slice(0, due.dueCount);
   const plane = open
@@ -67,11 +78,12 @@ export default async function TodayPage() {
           go: "Start",
         }
       : lead?.next
-        ? { href: `/lesson/${lead.next.slug}`, verb: lead.done ? "Continue" : "Start", label: lead.next.title, side: `${lead.title}, ${activityName(lead.slug)} ${lead.next.position} of ${lead.lessons.length}`, go: lead.done ? "Continue" : "Start" }
+        ? { href: `/lesson/${lead.next.slug}`, verb: goNext, label: lead.next.title, side: `${lead.title}, ${activityName(lead.slug)} ${lead.next.position} of ${lead.lessons.length}${resumeNote}`, go: goNext }
         : null;
   const heroPathway = open ? pathways.find((p) => p.id === open.lesson?.pathway_id) : due.dueCount ? undefined : lead;
 
   const studied = new Set(recent.filter((s) => s.finished_at).map((s) => dayIn(tz, new Date(s.finished_at!))));
+  for (const answer of [...answers.data!, ...practice.data!]) studied.add(dayIn(tz, new Date(answer.created_at)));
   const week = Array.from({ length: 7 }, (_, i) => dayIn(tz, new Date(now.getTime() - (6 - i) * 86_400_000)));
   const active = week.filter((d) => studied.has(d)).length;
 
@@ -84,7 +96,7 @@ export default async function TodayPage() {
     subjects.set(subject.slug, group);
   }
   const completed = pathways.reduce((sum, pathway) => sum + pathway.done, 0);
-  const wellKnown = [...subjects.values()].flatMap((group) => group.states).filter((state) => ["Mastered", "Solid"].includes(masteryLevel(state))).length;
+  const wellKnown = [...subjects.values()].flatMap((group) => group.states).filter((state) => masteryLevel(state) === "Mastered").length;
   const others = catalog.data!.filter((p) => !pathways.some((m) => m.id === p.id));
   const rank = (p: (typeof pathways)[number]) => (!p.next ? 3 : p === lead ? 0 : p.done ? 1 : 2);
   const mine = pathways.filter((p) => p !== heroPathway).toSorted((a, b) => rank(a) - rank(b)).slice(0, SHOWN);
@@ -132,7 +144,7 @@ export default async function TodayPage() {
           <nav aria-label="Study summary" className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
             {[
               { count: completed, label: completed === 1 ? "Lesson done" : "Lessons done", href: "/pathways" },
-              { count: wellKnown, label: wellKnown === 1 ? "Idea known well" : "Ideas known well", href: "/concepts" },
+              { count: wellKnown, label: wellKnown === 1 ? "Idea mastered" : "Ideas mastered", href: "/concepts" },
               { count: due.dueCount, label: "Due for review", href: "/review" },
             ].map(({ count, label, href }) => (
               <Link key={href} href={href} className="group flex min-w-0 flex-col rounded-ui border border-line bg-surface p-2.5 hover:border-field sm:p-4">
@@ -156,6 +168,7 @@ export default async function TodayPage() {
               <div aria-hidden="true" className="my-3 h-2 overflow-hidden rounded-full bg-surface-2">
                 <div className="h-full bg-text" style={{ width: `${100 * heroPathway.done / heroPathway.lessons.length}%` }} />
               </div>
+              {heroPathway.saved && <p className="mt-3 text-small font-semibold">In progress · {heroPathway.next?.title}</p>}
               <Link className="inline-flex min-h-11 items-center text-small font-semibold underline" href={`/concepts?view=${heroPathway.slug}`}>Explore these concepts</Link>
             </section>
           )}
@@ -171,7 +184,7 @@ export default async function TodayPage() {
                       <Plate slug={p.slug} subject={p.subjects?.slug} done={p.done} total={p.lessons.length} className="aspect-[4/3] w-24 shrink-0 md:w-28" />
                       <span className="min-w-0 flex-1">
                         <span className="block text-title">{p.title}</span>
-                        <span className="mt-1 block text-small text-text-2">{p.next ? `Next: ${p.next.title}` : "Finished. Reviews keep it fresh."}</span>
+                        <span className="mt-1 block text-small text-text-2">{p.next ? `${p.saved ? "Continue" : "Next"}: ${p.next.title}` : "Finished. Reviews keep it fresh."}</span>
                         <span className="block text-small text-text-2 tabular-nums">
                           {p.done} of {pathwayCount(p.lessons.length, p.slug)}
                           <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-surface-2">
@@ -226,6 +239,7 @@ export default async function TodayPage() {
               <h2 id="week" className="text-title">
                 {active} of 7 days active
               </h2>
+              <p className="mt-1 text-small text-text-2">Days you answered a question or finished a review.</p>
               <ol className="mt-3 grid max-w-[304px] grid-cols-7 gap-1">
                 {week.map((d, i) => (
                   <li key={d} className="grid justify-items-center gap-1 text-label text-text-2">
@@ -245,7 +259,7 @@ export default async function TodayPage() {
                 {[...subjects].map(([slug, { name, states: list }]) => {
                   const fades = list.filter((s) => fading(s, now)).length;
                   const known = list.map(masteryLevel);
-                  const well = known.filter((l) => l === "Mastered" || l === "Solid").length;
+                  const well = known.filter((l) => l === "Mastered").length;
                   return (
                     <li key={slug}>
                       <Link href={`/concepts?subject=${encodeURIComponent(slug)}`} className="block rounded-ui px-2 py-2 hover:bg-surface-2">
@@ -253,7 +267,7 @@ export default async function TodayPage() {
                           <span className="flex min-w-0 items-center gap-2 font-semibold"><SubjectBadge subject={slug} />{name}</span>
                           {fades > 0 && <span className="text-small text-text-2">{fades} fading</span>}
                         </span>
-                        <span className="mt-1 block text-small text-text-2">{well} of {list.length} ideas known well</span>
+                        <span className="mt-1 block text-small text-text-2">{well} of {list.length} {list.length === 1 ? "idea" : "ideas"} mastered</span>
                         <span aria-hidden="true" className="mt-2 flex h-2 overflow-hidden rounded-full bg-surface-2">
                           <span className="bg-text" style={{ width: `${100 * well / list.length}%` }} />
                         </span>
