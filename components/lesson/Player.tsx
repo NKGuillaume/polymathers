@@ -200,7 +200,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
           />
         ) : (
           <div key={at} className="flex flex-1 flex-col gap-5 pt-4">
-            <div className={`my-auto rounded-[20px] border border-line bg-surface p-5 md:p-8 ${screen.figure && screen.body ? "grid items-center gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,528px)] lg:gap-x-12" : screen.figure ? "grid gap-y-6" : "w-full [&>div]:max-w-[720px]"}`}>
+            <div className={`my-auto rounded-[20px] border border-line bg-surface p-5 md:p-8 ${screen.figure && screen.body ? "grid items-center gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,528px)] lg:gap-x-12" : screen.figure ? "mx-auto grid w-full max-w-[808px] gap-y-3" : "mx-auto w-full max-w-[808px] [&>div]:max-w-[720px]"}`}>
               <div className={screen.figure && screen.body ? "md:self-end" : ""}>
                 <h2 className={screen.opensIdea ? "text-display-sm text-balance md:text-display" : "text-heading"}>{screen.title}</h2>
                 {screen.body && <div className={`mt-4 [&_.reading>:last-child]:mb-0 md:mt-6 ${screen.setLarge && !screen.figure ? "[&_.reading]:text-say-sm md:[&_.reading]:text-say" : "md:[&_.reading]:text-card"}`}>{screen.body}</div>}

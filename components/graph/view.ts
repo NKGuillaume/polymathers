@@ -5,6 +5,12 @@ type Camera = { x: number; y: number; k: number };
 type Box = [number, number, number, number];
 
 const [MIN, MAX] = [0.03, 3];
+const MIN_ICON_RADIUS = 12;
+const OVERVIEW_ZOOM = 0.32;
+const OVERVIEW_PATHWAYS = 6;
+const OVERVIEW_EDGE_ALPHA = 0.12;
+const OVERVIEW_DOT = 1.8;
+const LABEL_MARGIN = 8;
 const BEND = 0.12;
 export const NEW = 0.45;
 export const ARROWS: EdgeKind[] = ["needs", "applies"];
@@ -27,6 +33,7 @@ export class GraphView {
   private size: ResizeObserver;
   private ctx: CanvasRenderingContext2D;
   private sized = false;
+  private glyphs = new Map<string, HTMLImageElement>();
 
   constructor(private canvas: HTMLCanvasElement, private inks: HTMLElement, private pick: (id: string | null) => void) {
     this.ctx = canvas.getContext("2d")!;
@@ -68,6 +75,14 @@ export class GraphView {
   }
 
   show(scene: Scene) {
+    for (const svg of this.inks.querySelectorAll("svg")) {
+      const subject = svg.parentElement?.dataset.ink;
+      if (!subject || this.glyphs.has(subject)) continue;
+      const image = new Image();
+      this.glyphs.set(subject, image);
+      image.addEventListener("load", () => this.draw(), { once: true, signal: this.stop.signal });
+      image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    }
     const before = this.scene;
     this.scene = { ...scene, nodes: scene.nodes.map((n) => ({ ...n, ...this.moved.get(n.id) })) };
     this.at = new Map(this.scene.nodes.map((n) => [n.id, n]));
@@ -173,7 +188,8 @@ export class GraphView {
     let best: string | null = null;
     let closest = Infinity;
     for (const n of this.scene.nodes) {
-      const d = (Math.hypot(n.x - x, n.y - y) - n.r) * this.camera.k;
+      const radius = Math.max(n.kind === "subject" ? MIN_ICON_RADIUS : 0, n.r * this.camera.k);
+      const d = Math.hypot(n.x - x, n.y - y) * this.camera.k - radius;
       if (d < slack && d < closest) [best, closest] = [n.id, d];
     }
     return best;
@@ -196,7 +212,8 @@ export class GraphView {
     ink.font = getComputedStyle(canvas).fontFamily;
     const sx = (n: { x: number }) => (n.x - x) * k + w / 2;
     const sy = (n: { y: number }) => (n.y - y) * k + h / 2;
-    const size = (n: GraphNode) => Math.max(n.kind === "concept" ? 2.5 : 5, n.r * k);
+    const overview = k <= OVERVIEW_ZOOM && nodes.filter((n) => n.kind === "pathway").length > OVERVIEW_PATHWAYS;
+    const size = (n: GraphNode) => Math.max(n.kind === "subject" ? MIN_ICON_RADIUS : n.kind === "concept" ? (overview ? OVERVIEW_DOT : 2.5) : 5, n.r * k);
     const inView = (n: GraphNode) => Math.abs(sx(n) - w / 2) < w / 2 + 40 && Math.abs(sy(n) - h / 2) < h / 2 + 40;
     const near = (id: string) => !!((selected && this.ties.get(selected)?.has(id)) || (hover && this.ties.get(hover)?.has(id)));
     const lit = (id: string) => !selected || id === selected || id === hover || near(id);
@@ -210,7 +227,7 @@ export class GraphView {
       const own = [e.from, e.to].some((id) => id === selected || id === hover);
       const [ax, ay, bx, by] = [sx(a), sy(a), sx(b), sy(b)];
       const [mx, my] = [(ax + bx) / 2 + (by - ay) * BEND, (ay + by) / 2 - (bx - ax) * BEND];
-      ctx.globalAlpha = own ? 1 : selected ? 0.08 : e.kind === "part" ? 0.25 : 0.5;
+      ctx.globalAlpha = own ? 1 : selected ? 0.08 : overview ? OVERVIEW_EDGE_ALPHA : e.kind === "part" ? 0.25 : 0.5;
       ctx.strokeStyle = ctx.fillStyle = own && e.kind !== "part" ? ink.text : (ink[a.subject] ?? ink.field);
       ctx.lineWidth = own ? 2 : e.kind === "related" ? 1.75 : 1;
       ctx.setLineDash(DASH[e.kind]);
@@ -251,7 +268,14 @@ export class GraphView {
       ctx.globalAlpha = 1;
       if (lit(n.id)) dot(cx, cy, r, ink.surface);
       ctx.globalAlpha = shown * (state === "new" ? NEW : 1);
-      dot(cx, cy, r, tone);
+      const icon = n.kind === "subject" && r >= MIN_ICON_RADIUS ? this.glyphs.get(n.subject) : undefined;
+      if (icon?.naturalWidth) {
+        dot(cx, cy, r, ink.rail);
+        ring(r, 2, tone);
+        ctx.drawImage(icon, cx - r, cy - r, r * 2, r * 2);
+      } else {
+        dot(cx, cy, r, tone);
+      }
       ctx.globalAlpha = shown;
       const line = Math.min(2, Math.max(1, r / 5));
       if (state === "progress") ring(r + line * 1.5, line, ink.text, Math.PI / 2, Math.PI * 1.5);
@@ -272,12 +296,16 @@ export class GraphView {
     const spots = seen.map((n): [string, Box] => [n.id, [sx(n) - size(n), sy(n) - size(n), sx(n) + size(n), sy(n) + size(n)]]);
     const touch = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const taken: Box[] = [];
-    const named = k > 0.32 || nodes.filter((n) => n.kind === "pathway").length <= 6;
+    const named = !overview;
     for (const n of seen.filter((n) => (rank(n) >= 3 || (lit(n.id) && (n.kind === "pathway" ? named : n.r * k > 9)))).sort((a, b) => rank(b) - rank(a))) {
       const big = n.kind === "subject" ? 16 : n.kind === "pathway" ? 14 : 13;
       ctx.font = `${n.kind === "concept" ? 500 : 700} ${big}px ${ink.font}`;
-      const wide = ctx.measureText(n.name).width;
-      const [cx, top] = [Math.min(Math.max(sx(n), wide / 2 + 8), Math.max(w - wide / 2 - 8, wide / 2 + 8)), sy(n) + size(n) + (n.id === selected ? 10 : 5)];
+      const available = w - LABEL_MARGIN * 2;
+      if (available <= 0) continue;
+      const wide = Math.min(available, ctx.measureText(n.name).width);
+      const [cx, below] = [Math.min(Math.max(sx(n), wide / 2 + 8), Math.max(w - wide / 2 - 8, wide / 2 + 8)), sy(n) + size(n) + (n.id === selected ? 10 : 5)];
+      const top = below + big + LABEL_MARGIN > h ? sy(n) - size(n) - big - LABEL_MARGIN : below;
+      if (top < 0 || top + big > h || sy(n) < 0 || sy(n) > h) continue;
       const box: Box = [cx - wide / 2 - 4, top - 2, cx + wide / 2 + 4, top + big + 4];
       if (rank(n) < 5 && taken.some((t) => touch(box, t))) continue;
       if (rank(n) < 2 && spots.some(([id, spot]) => id !== n.id && touch(box, spot))) continue;
@@ -285,9 +313,9 @@ export class GraphView {
       ctx.globalAlpha = lit(n.id) || n.id === hover ? 1 : 0.45;
       ctx.lineWidth = 4;
       ctx.strokeStyle = ink.surface;
-      ctx.strokeText(n.name, cx, top);
+      ctx.strokeText(n.name, cx, top, available);
       ctx.fillStyle = ink.text;
-      ctx.fillText(n.name, cx, top);
+      ctx.fillText(n.name, cx, top, available);
     }
     ctx.globalAlpha = 1;
   }
