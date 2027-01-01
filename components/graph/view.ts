@@ -95,8 +95,8 @@ export class GraphView {
     const [xs, ys] = [nodes.map((n) => n.x), nodes.map((n) => n.y)];
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     const { clientWidth: w, clientHeight: h } = this.canvas;
-    const edge = Math.min(100, w * 0.12);
-    this.glide({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: clamp(Math.min((w - edge) / (x1 - x0 + 1), (h - 80) / (y1 - y0 + 1), 1.4)) });
+    const edge = Math.min(120, w * 0.28);
+    this.glide({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: clamp(Math.min((w - edge) / (x1 - x0 + 1), (h - 116) / (y1 - y0 + 1), 1.4)) });
   }
 
   zoom(by: number) {

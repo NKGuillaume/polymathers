@@ -8,7 +8,7 @@ import { Pending, RowLink } from "@/components/ui/Pending";
 import { dueConcepts } from "@/lib/assess/session";
 import { currentUser } from "@/lib/auth/current-user";
 import { unfinished } from "@/lib/assess/unfinished";
-import { fading, masteryLevel, type ConceptState, type MasteryLevel } from "@/lib/pks/level";
+import { fading, masteryLevel, type ConceptState } from "@/lib/pks/level";
 import { STARTS, starts } from "@/lib/starts";
 import { serverClient } from "@/lib/supabase/server";
 import { dayIn, dueLabel } from "@/lib/time";
@@ -18,8 +18,6 @@ export const metadata: Metadata = { title: "Today · Polymathers" };
 const MIN_PER_REVIEW = 1.5;
 const SHOWN = 4;
 const HERO = "mt-5 grid w-full max-w-[960px] overflow-hidden rounded-[20px] text-left shell transition-transform duration-(--duration) ease-out hover:-translate-y-0.5 active:translate-y-0 md:grid-cols-[5fr_6fr]";
-const ORDER: MasteryLevel[] = ["Mastered", "Solid", "Learning", "New"];
-const FILL: Record<MasteryLevel, string> = { Mastered: "bg-text", Solid: "bg-text", Learning: "bg-linear-to-t from-text from-50% to-transparent to-50%", New: "" };
 type Subject = { slug: string; name: string } | null;
 type Lesson = { id: string; slug: string; title: string; position: number; status: string };
 
@@ -37,7 +35,7 @@ export default async function TodayPage() {
     learn.from("pathways").select("id, slug, title, subjects(slug, name), lessons!inner(id)").eq("lessons.status", "published").is("owner_id", null).order("title"),
     learn.from("lesson_progress").select("lesson_id").eq("user_id", user.id).not("completed_at", "is", null),
     learn.from("assessments").select("finished_at, started_at, lesson_id, lessons(slug, title, pathway_id)").eq("user_id", user.id).or(`finished_at.is.null,finished_at.gte.${weekAgo}`).order("started_at", { ascending: false }),
-    learn.from("concept_state").select("concept_id, mastery, evidence_count, due, concepts(name, subjects(name))").eq("user_id", user.id),
+    learn.from("concept_state").select("concept_id, mastery, evidence_count, due, concepts(name, subjects(name, slug))").eq("user_id", user.id),
     dueConcepts(supabase, user.id, now),
   ]);
   for (const r of [profile, enrolled, catalog, progress, sessions, states]) if (r.error) throw new Error(`today lookup failed: ${r.error.message}`);
@@ -75,11 +73,16 @@ export default async function TodayPage() {
   const week = Array.from({ length: 7 }, (_, i) => dayIn(tz, new Date(now.getTime() - (6 - i) * 86_400_000)));
   const active = week.filter((d) => studied.has(d)).length;
 
-  const subjects = new Map<string, ConceptState[]>();
+  const subjects = new Map<string, { name: string; states: ConceptState[] }>();
   for (const s of states.data!) {
-    const name = (s.concepts as unknown as { subjects: { name: string } | null } | null)?.subjects?.name;
-    if (name) subjects.set(name, [...(subjects.get(name) ?? []), s as unknown as ConceptState]);
+    const subject = (s.concepts as unknown as { subjects: Subject } | null)?.subjects;
+    if (!subject) continue;
+    const group = subjects.get(subject.slug) ?? { name: subject.name, states: [] as ConceptState[] };
+    group.states.push(s);
+    subjects.set(subject.slug, group);
   }
+  const completed = pathways.reduce((sum, pathway) => sum + pathway.done, 0);
+  const wellKnown = [...subjects.values()].flatMap((group) => group.states).filter((state) => ["Mastered", "Solid"].includes(masteryLevel(state))).length;
   const others = catalog.data!.filter((p) => !pathways.some((m) => m.id === p.id));
   const rank = (p: (typeof pathways)[number]) => (!p.next ? 3 : p === lead ? 0 : p.done ? 1 : 2);
   const mine = pathways.filter((p) => p !== heroPathway).toSorted((a, b) => rank(a) - rank(b)).slice(0, SHOWN);
@@ -89,7 +92,7 @@ export default async function TodayPage() {
   const hero = (h: { verb: string; label: string; side: string; go: string }, art: React.ReactNode) => (
     <>
       {art}
-      <span className="flex min-w-0 flex-col justify-end gap-2 p-6 md:min-h-[300px] md:p-8">
+      <span className="flex min-w-0 flex-col justify-end gap-2 p-6 md:min-h-[260px] md:p-8">
         <span className="text-lesson-title text-balance md:text-display">
           {h.verb && <span className="sr-only">{h.verb}: </span>}
           {h.label}
@@ -106,9 +109,9 @@ export default async function TodayPage() {
   const ART = "aspect-[2/1] rounded-none! md:aspect-auto";
 
   return (
-    <div>
-      <header className="px-4 pt-6 md:px-12 md:pt-12">
-        <h1 className="text-lesson-title md:text-display-sm">{profile.data?.username ? `Hello, ${profile.data.username}` : "Today"}</h1>
+    <div className="mx-auto max-w-[1056px]">
+      <header className="px-4 pt-6 md:px-8 md:pt-9 lg:px-12">
+        <h1 className="text-lesson-title wrap-anywhere md:text-display-sm">{profile.data?.username ? `Hello, ${profile.data.username}` : "Today"}</h1>
         <p className="mt-1 text-text-2">{date}</p>
         {plane ? (
           <Link href={plane.href} className={HERO}>
@@ -123,10 +126,37 @@ export default async function TodayPage() {
         ) : (
           pathways.length > 0 && <p className="mt-6 text-title">All caught up{due.nextDue ? `. Next review ${dueLabel(tz, new Date(due.nextDue), now)}.` : "."}</p>
         )}
+        {pathways.length > 0 && (
+          <nav aria-label="Study summary" className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
+            {[
+              { count: completed, label: completed === 1 ? "Lesson done" : "Lessons done", href: "/pathways" },
+              { count: wellKnown, label: wellKnown === 1 ? "Idea known well" : "Ideas known well", href: "/concepts" },
+              { count: due.dueCount, label: "Due for review", href: "/review" },
+            ].map(({ count, label, href }) => (
+              <Link key={href} href={href} className="group flex min-w-0 flex-col rounded-ui border border-line bg-surface p-2.5 hover:border-field sm:p-4">
+                <span className="flex items-center justify-between gap-1 text-heading tabular-nums">
+                  {count}
+                  <ArrowRightIcon aria-hidden="true" size={18} className="hidden text-text-2 sm:block" />
+                </span>
+                <span className="mt-1 text-label wrap-anywhere text-text-2 group-hover:underline sm:text-small">{label}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
       </header>
 
-      <div className="grid max-w-[1056px] gap-12 px-4 py-8 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid max-w-[1056px] gap-7 px-4 py-8 md:px-8 lg:px-12 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
+          {heroPathway && !mine.length && (
+            <section className="rounded-[20px] border border-line bg-surface p-5">
+              <h2 className="text-title">{heroPathway.title}</h2>
+              <p className="mt-2 text-text-2">{heroPathway.done} of {heroPathway.lessons.length} lessons complete</p>
+              <div aria-hidden="true" className="my-3 h-2 overflow-hidden rounded-full bg-surface-2">
+                <div className="h-full bg-text" style={{ width: `${100 * heroPathway.done / heroPathway.lessons.length}%` }} />
+              </div>
+              <Link className="inline-flex min-h-11 items-center text-small font-semibold underline" href={`/concepts?view=${heroPathway.slug}`}>Explore these concepts</Link>
+            </section>
+          )}
           {mine.length > 0 && (
             <section aria-labelledby="mine">
               <h2 id="mine" className="text-heading">
@@ -137,11 +167,14 @@ export default async function TodayPage() {
                   <li key={p.id}>
                     <RowLink href={p.next ? `/lesson/${p.next.slug}` : `/pathways/${p.slug}`} className="flex items-center gap-4 py-2">
                       <Plate slug={p.slug} subject={p.subjects?.slug} done={p.done} total={p.lessons.length} className="aspect-[4/3] w-24 shrink-0 md:w-28" />
-                      <span className="min-w-0">
+                      <span className="min-w-0 flex-1">
                         <span className="block text-title">{p.title}</span>
                         <span className="mt-1 block text-small text-text-2">{p.next ? `Next: ${p.next.title}` : "Finished. Reviews keep it fresh."}</span>
                         <span className="block text-small text-text-2 tabular-nums">
                           {p.done} of {p.lessons.length} lessons
+                          <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-surface-2">
+                            <span className="block h-full rounded-full bg-text" style={{ width: `${100 * p.done / p.lessons.length}%` }} />
+                          </span>
                         </span>
                       </span>
                     </RowLink>
@@ -186,10 +219,10 @@ export default async function TodayPage() {
         </div>
 
         {pathways.length > 0 && (
-          <aside aria-label="Your progress" className="grid content-start gap-8 self-start rounded-[20px] bg-surface p-5">
+          <aside aria-label="Your progress" className="grid content-start gap-7 self-start rounded-[20px] border border-line bg-surface p-5">
             <section aria-labelledby="week">
               <h2 id="week" className="text-title">
-                {active} of 7 days this week
+                {active} of 7 days active
               </h2>
               <ol className="mt-3 grid max-w-[304px] grid-cols-7 gap-1">
                 {week.map((d, i) => (
@@ -205,26 +238,22 @@ export default async function TodayPage() {
               <h2 id="mastery" className="text-title">
                 What you know
               </h2>
-              <p className="mt-1 text-small text-text-2">{subjects.size === 0 ? "Fills in as you answer questions." : "One square is one idea. A full square is one you know well."}</p>
+              <p className="mt-1 text-small text-text-2">{subjects.size === 0 ? "Fills in as you answer questions." : "Choose a subject to explore its concept graph."}</p>
               <ul className="-mx-2 mt-2">
-                {[...subjects].map(([name, list]) => {
+                {[...subjects].map(([slug, { name, states: list }]) => {
                   const fades = list.filter((s) => fading(s, now)).length;
-                  const known = list.map(masteryLevel).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+                  const known = list.map(masteryLevel);
                   const well = known.filter((l) => l === "Mastered" || l === "Solid").length;
                   return (
-                    <li key={name}>
-                      <Link href="/concepts?view=mine" className="block rounded-ui px-2 py-2 hover:bg-surface-2">
+                    <li key={slug}>
+                      <Link href={`/concepts?subject=${encodeURIComponent(slug)}`} className="block rounded-ui px-2 py-2 hover:bg-surface-2">
                         <span className="flex justify-between gap-4">
                           <span className="font-semibold">{name}</span>
                           {fades > 0 && <span className="text-small text-text-2">{fades} fading</span>}
                         </span>
-                        <span className="sr-only">
-                          : {well} of {list.length} ideas known well
-                        </span>
-                        <span aria-hidden="true" className="mt-2 flex flex-wrap gap-1">
-                          {known.map((l, i) => (
-                            <span key={i} className={`size-3.5 rounded-[3px] border-[1.5px] ${l === "New" ? "border-field" : "border-text"} ${FILL[l]}`} />
-                          ))}
+                        <span className="mt-1 block text-small text-text-2">{well} of {list.length} ideas known well</span>
+                        <span aria-hidden="true" className="mt-2 flex h-2 overflow-hidden rounded-full bg-surface-2">
+                          <span className="bg-text" style={{ width: `${100 * well / list.length}%` }} />
                         </span>
                       </Link>
                     </li>

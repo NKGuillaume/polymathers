@@ -1,5 +1,8 @@
 "use client";
 
+import { PasswordField } from "../PasswordField";
+import { GoogleButton } from "../GoogleButton";
+
 import { useState } from "react";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
@@ -8,7 +11,7 @@ import { useHumanSubmit } from "@/components/useHumanSubmit";
 import { BUTTON, INPUT, PRIMARY } from "@/components/ui/styles";
 
 export function SignUpForm() {
-  const { token, setToken, busy, error, taken, human, router, submit } = useHumanSubmit();
+  const { token, setToken, busy, error, setError, taken, human, router, submit } = useHumanSubmit();
   const [confirm, setConfirm] = useState(false);
   const onSubmit = submit(
     "/api/auth/sign-up",
@@ -27,6 +30,8 @@ export function SignUpForm() {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
+      <GoogleButton setError={setError} />
+      <p className="text-center text-small text-text-2">or sign up with email</p>
       <div className="grid gap-2">
         <label htmlFor="email" className="text-small font-bold">
           Email
@@ -65,7 +70,7 @@ export function SignUpForm() {
         <label htmlFor="password" className="text-small font-bold">
           Password
         </label>
-        <input id="password" name="password" type="password" autoComplete="new-password" required className={INPUT} />
+        <PasswordField autoComplete="new-password" />
       </div>
       <Turnstile ref={human} onToken={setToken} />
       {error && (

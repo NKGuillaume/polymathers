@@ -18,6 +18,12 @@ export function SectionNav({
   return (
     <nav aria-label="Lesson sections">
       <h2 className="mb-2 px-2 text-title">Sections</h2>
+      <div className="mx-2 mb-4">
+        <p className="text-small text-text-2">Section {current + 1} of {sections.length}</p>
+        <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
+          <div className="h-full rounded-full bg-text" style={{ width: `${100 * (current + 1) / sections.length}%` }} />
+        </div>
+      </div>
       <ol className="grid gap-1">
         {sections.map((s, i) => {
           const here = i === current;
