@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
@@ -190,7 +190,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
         {!screen ? (
           <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={learnedToday.length ? learnedToday : ideas} />
         ) : screen.kind === "task" ? (
-          <div key={at} className="flex flex-1 flex-col">
+          <Fragment key={at}>
             {previous?.kind === "card" && <Revisit card={previous} />}
             <QuestionForm
               question={question!}
@@ -200,7 +200,7 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
               onNext={next}
               nextLabel={() => "Continue"}
             />
-          </div>
+          </Fragment>
         ) : (
           <div key={at} className="flex flex-1 flex-col gap-5 pt-4">
             <div className={`my-auto rounded-[20px] border border-line bg-surface p-5 md:p-8 ${screen.figure && screen.body ? "grid items-center gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,528px)] lg:gap-x-12" : screen.figure ? "mx-auto grid w-full max-w-[808px] gap-y-3" : "mx-auto w-full max-w-[808px] [&>div]:max-w-[720px]"}`}>
