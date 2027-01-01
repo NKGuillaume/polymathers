@@ -419,16 +419,18 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  options:
-  - text: It also learned the luck
-    correct: true
-  - text: It has too few bends
-    note: It has so many that it gets everywhere.
-  - text: New points are always higher
-    note: They can lie on either side.
-  prompt: Why does a curve that hits every point usually do badly on new ones?
-  reference_answer: Each point is pattern plus luck.
+  format: sort
+  groups:
+    Comes back:
+    - More posters, more sign-ups
+    Was just luck:
+    - A street fair on that one day
+    - Somebody told forty friends
+  replies:
+  - piece: A street fair on that one day
+    note: The new neighborhoods have no fair.
+  prompt: A curve hits every old neighborhood. Which of the things it learned come back in new ones?
+  reference_answer: The pattern comes back, the luck doesn’t.
   difficulty: 1
 - key: overfit-apply-1
   concept: overfitting
