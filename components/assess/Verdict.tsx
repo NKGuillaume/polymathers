@@ -21,8 +21,12 @@ export const LESSON_CHANGED = "This lesson has changed since you opened it. Relo
 export const NOT_SENT = "Not sent. Check your connection and try again. Your answer is still here.";
 
 export function Problem({ id, reason, page }: { id: string; reason: string; page: string }) {
+  const message = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    message.current?.scrollIntoView({ block: "nearest" });
+  }, [reason]);
   return (
-    <p id={id} role="alert" className="mt-3 flex items-start gap-2 text-small">
+    <p ref={message} id={id} role="alert" className="mt-3 flex scroll-mb-40 items-start gap-2 text-small">
       <WarningIcon size={20} aria-hidden="true" className="shrink-0" />
       <span>
         {reason}

@@ -13,3 +13,6 @@
   name: Arrow shadow
   definition: The spot on a line that is closest to an arrow's tip.
   prereqs: [arrow]
+- slug: clash-map
+  name: Clash map
+  definition: Dots for things, and a line between two that cannot happen together.

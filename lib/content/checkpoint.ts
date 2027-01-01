@@ -10,7 +10,7 @@ function textOf(question: Exercise): string {
   if (question.format === "steps") texts.push(...question.parts.map((part) => part.ask));
   if (question.format === "blanks") texts.push(question.text);
   if (question.format === "fix") texts.push(...question.lines);
-  if (question.format === "order") texts.push(...question.items);
+  if (question.format === "order" || question.format === "link") texts.push(...question.items);
   if (question.format === "sort") texts.push(...Object.values(question.groups).flat());
   if (question.format === "choice") texts.push(...question.options.map((option) => option.text));
   return texts.join(" ");

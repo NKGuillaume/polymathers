@@ -72,6 +72,10 @@ export default defineConfig([
           selector: "CallExpression[callee.property.name='rpc'][arguments.0.value=/^save_(attempt|practice_answer)$/]:not(:has(Property[key.name='p_answer_id']))",
           message: "Send p_answer_id from checkedRecord(). Without it a resent answer is saved twice and its round is counted wrong.",
         },
+        {
+          selector: "CallExpression[callee.name=/^use(Layout)?Effect$/] > ArrowFunctionExpression.arguments:first-child:matches([body.type='CallExpression'], [body.type='ChainExpression'])",
+          message: "Put the body in braces. React calls whatever an effect returns as its clean-up, and newer browsers return a promise from scrollIntoView, which crashes the page.",
+        },
       ],
     },
   },

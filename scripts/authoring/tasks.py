@@ -4,13 +4,13 @@ T={};S={};cur=ex=None;short=None
 ROUNDING=1e-9
 STAGES={'d':'distinguish','t':'transfer'}
 def new(h):
-    m=re.match(r'^(c|[edt](\d)) (blanks|fix|order|sort|choice|number)( code)?$',h)
+    m=re.match(r'^(c|[edt](\d)) (blanks|fix|order|sort|link|choice|number)( code)?$',h)
     if not m: return None
-    return {'kind':'check' if m[1]=='c' else 'end_check','st':STAGES.get(m[1][0]),'d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{},'options':[],'replies':[],'before':[]}
+    return {'kind':'check' if m[1]=='c' else 'end_check','st':STAGES.get(m[1][0]),'d':int(m[2] or 2),'format':m[3],'code':bool(m[4]),'L':[],'dec':[],'g':{},'options':[],'replies':[],'before':[],'links':[]}
 def number(s): v=float(s); return int(v) if v.is_integer() else v
 def reply(v,code):
     target,note=v.split(' :: ',1); piece,*where=[x if code else x.strip() for x in target.split(' | ')]
-    place={} if not where else {'before':where[1]} if where[0]=='before' else {'gap':int(where[0])}
+    place={} if not where else {where[0]:where[1]} if where[0] in ('before','to') else {'gap':int(where[0])}
     return {'piece':piece,**place,'note':note.strip()}
 for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     if short is not None:
@@ -31,6 +31,7 @@ for n,l in enumerate(open(src,encoding='utf8').read().split('\n'),1):
     elif k=='#': ex['answer'],ex['tolerance'],*ex['unit']=v.split(' | ')
     elif k=='%': ex['sum']=v
     elif k=='~': ex['replies'].append(reply(v,ex['code']))
+    elif k=='&' and ex['format']=='link': ex['links'].append([x.strip() for x in v.split(' | ')])
     elif k=='^' and ex['format']=='order': ex['before'].append([x if ex['code'] else x.strip() for x in v.split(' | ')])
     elif k=='-': ex['dec']+=[x if ex['code'] else x.strip() for x in v.split(' | ')]
     elif k=='>': a,b=v.split(': ',1); ex['g'][a]=[x.strip() for x in b.split(' | ')]
@@ -71,6 +72,7 @@ def out(c,i,e):
     if f=='fix': o|={'lines':e['L'],'wrong':e['wrong'],'fix':e['fix'],'decoys':e['dec']}
     if f=='order': o|={'items':e['L']}|({'decoys':e['dec']} if e['dec'] else {})|({'before':e['before']} if e['before'] else {})
     if f=='sort': o['groups']=e['g']
+    if f=='link': o|={'items':[x.strip() for x in e['L']],'links':e['links']}
     if f=='choice': o['options']=e['options']
     if f=='number': o|={'answer':number(e['answer']),'tolerance':number(e['tolerance'])}|({'unit':e['unit'][0].strip()} if e['unit'] else {})
     if e['replies']: o['replies']=e['replies']

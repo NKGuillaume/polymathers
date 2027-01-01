@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Figure } from "./figure";
 import { steppedProblems, steppedShape } from "./stepped";
-import { blanksIn, followsRules, mustFollow, plainCode, smallNumber } from "./task";
+import { blanksIn, followsRules, joins, mustFollow, pairsOf, plainCode, smallNumber } from "./task";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "must be a lowercase slug");
 const filled = z.string().regex(/\S/, "must not be blank");
@@ -71,6 +71,8 @@ const differ = (xs: string[]) => new Set(xs.map(same)).size === xs.length;
 const DOTS = /^\s*(\.|·)(\s|·|$)/m;
 const indented = (e: { code: boolean }, ...xs: string[]) => !e.code || !xs.some((x) => DOTS.test(x));
 const SPACES = "code is indented with a dot, which learners would see: use real spaces after the marker";
+const LONGEST_LINK_ITEM = 48;
+const isPairOf = (items: string[]) => ([one, other]: [string, string]) => one !== other && items.includes(one) && items.includes(other);
 const reply = z.strictObject({ piece: z.string().min(1), gap: z.number().int().min(1).optional(), before: z.string().min(1).optional(), note: z.string().min(1) });
 const taskBase = { ...exerciseBase, code: z.boolean().default(false), replies: z.array(reply).default([]) };
 export const ExerciseSchema = z.preprocess(
@@ -121,6 +123,13 @@ export const ExerciseSchema = z.preprocess(
       .refine((e) => differ(Object.values(e.groups).flat()), "items must differ")
       .refine((e) => !Object.keys(e.groups).some((g) => g.trim().toLowerCase() === "check"), 'a group cannot be named "Check": it clashes with the Check button')
       .refine((e) => e.replies.every((r) => !r.gap && !r.before && Object.values(e.groups).flat().includes(r.piece)), "a reply must name an item"),
+    z
+      .strictObject({ ...exerciseBase, format: z.literal("link"), items: z.array(filled.max(LONGEST_LINK_ITEM)).min(3).max(8), links: z.array(z.tuple([filled, filled])).min(1), replies: z.array(z.strictObject({ piece: filled, to: filled, note: filled })).default([]) })
+      .refine((e) => differ(e.items), "items must differ")
+      .refine((e) => e.links.every(isPairOf(e.items)), "a link joins two different items of the list")
+      .refine((e) => e.links.every((link, i) => e.links.findIndex(joins(link)) === i), "the same two items are linked twice")
+      .refine((e) => e.links.length < pairsOf(e.items).length, "everything is linked to everything: leave a pair that does not belong")
+      .refine((e) => e.replies.every((r) => isPairOf(e.items)([r.piece, r.to])), "a reply names two different items of the list"),
     z.strictObject({ ...exerciseBase, ...steppedShape }).superRefine((e, ctx) => {
       if (e.kind === "end_check") ctx.addIssue({ code: "custom", message: "a steps question shows an answer after each part, so it belongs inside a lesson (check)" });
       for (const message of steppedProblems(e)) ctx.addIssue({ code: "custom", message });

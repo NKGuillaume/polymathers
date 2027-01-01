@@ -14,7 +14,7 @@ import { COLS, dueConcepts, start, turn, type Assessment, type Material, type Qu
 import { currentUser } from "@/lib/auth/current-user";
 import { readParts, type SteppedData } from "@/lib/content/step-parts";
 import { taskOfCase } from "@/lib/content/schema";
-import { isTask, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
+import { isTask, pairsOf, readAnswer, readTyped, type TaskData } from "@/lib/content/task";
 import { gradeByRule, parseNumber, rightAnswerTo, SKIP, typedMiss, type AnswerKey } from "@/lib/assess/rule";
 import { isLendable, type Lendable } from "@/lib/assess/spares";
 import { canTestOut } from "@/lib/assess/test-out";
@@ -300,7 +300,7 @@ function unusable(q: Asked, answer: string): "not_a_number" | "empty" | null {
   if (q.format === "steps") return readParts(answer, (q.options as unknown as SteppedData).parts.length) ? null : "empty";
   if (!isTask(q.format)) return null;
   const d = q.options as TaskData;
-  const length = q.format === "blanks" ? d.text!.split("{{}}").length - 1 : q.format === "fix" ? 2 : (d.use ?? d.bank.length);
+  const length = q.format === "blanks" ? d.text!.split("{{}}").length - 1 : q.format === "fix" ? 2 : q.format === "link" ? pairsOf(d.bank.map((token) => token.key)).length : (d.use ?? d.bank.length);
   return readAnswer(answer, length) ? null : "empty";
 }
 
