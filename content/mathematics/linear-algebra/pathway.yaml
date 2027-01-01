@@ -1,9 +1,0 @@
-slug: linear-algebra
-title: Linear Algebra
-objectives:
-- Add, scale and measure vectors, and say what a set of them can reach
-- Read a matrix as a movement of space, and combine or undo such movements
-- Solve systems of equations by row reduction, and say how many solutions there are
-- Find the closest answer when no exact one exists
-- Use eigenvectors to see what a repeated step does in the long run
-source: polymathers-linear-algebra

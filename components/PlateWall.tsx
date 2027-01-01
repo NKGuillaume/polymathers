@@ -6,7 +6,7 @@ const WALL: [slug: string, subject: string][] = [
   ["how-ai-works", "artificial-intelligence"],
   ["thinking-clearly", "philosophy"],
   ["motion-and-forces", "physics"],
-  ["linear-algebra", "mathematics"],
+  ["tastes-as-arrows", "mathematics"],
   ["system-design", "software-engineering"],
   ["databases-and-sql", "computer-science"],
   ["how-the-web-works", "computer-science"],

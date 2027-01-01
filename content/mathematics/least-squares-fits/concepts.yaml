@@ -1,3 +1,17 @@
+- slug: orthogonal-projection
+  name: Orthogonal projection
+  definition: The point of a line or plane that is closest to a given vector. What is left over stands at a right
+    angle.
+  prereqs:
+  - dot-product
+  - vector-span
+- slug: least-squares-fit
+  name: Least squares
+  definition: 'The best answer to a system without a solution: the one that makes the sum of the squared misses
+    smallest.'
+  prereqs:
+  - orthogonal-projection
+  - rank-and-null-space
 - slug: orthogonal-bases
   name: Orthogonal bases
   definition: Directions that all cross at right angles. On those, the projections of an arrow add up to the arrow
