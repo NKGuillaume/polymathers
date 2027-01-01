@@ -166,3 +166,37 @@
   prereqs:
   - graph-models
   - subsets
+- slug: counting-halvings
+  name: Logarithms as counting halvings
+  definition: A logarithm counts how many times you can halve a number before it reaches 1. It turns a doubling into an addition.
+  prereqs:
+  - arrangements
+- slug: growth-rates
+  name: Ranking growth rates
+  definition: When the input doubles, some costs add a constant, some double, and some square. Ranking them means naming which one grows fastest.
+  prereqs:
+  - counting-halvings
+- slug: recursion-tree
+  name: The recursion tree
+  definition: A picture of every call a recursive function makes. The cost is the sum of the work at every level.
+  prereqs:
+  - recurrences
+- slug: shortest-paths
+  name: Shortest paths
+  definition: The cheapest route from one dot to another, when each line has a cost. A shorter path cannot contain a longer one.
+  prereqs:
+  - graph-models
+- slug: boolean-logic
+  name: Boolean logic
+  definition: Claims that are true or false, combined with and, or, and not. A truth table lists every case.
+  prereqs: []
+- slug: state-machines
+  name: State machines
+  definition: A system that is always in one state, and moves to another when an event happens. The unplanned state is the one that causes bugs.
+  prereqs:
+  - directed-graphs
+- slug: np-problems
+  name: NP problems
+  definition: Problems where checking a proposed answer is easy, but finding one may be hard. Hand over the finding; keep the checking.
+  prereqs:
+  - graph-colouring

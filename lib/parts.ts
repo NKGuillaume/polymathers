@@ -7,6 +7,14 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["calc-22-exponential-growth-and-e", "Unit 5. Growth and its limits"],
     ["calc-capstone", "Capstone"],
   ],
+  "discrete-mathematics": [
+    ["dm-01-counting-when-order-matters", "Unit 1. Counting"],
+    ["dm-08-modular-arithmetic", "Unit 2. Modular arithmetic and public keys"],
+    ["dm-14-logarithms", "Unit 3. How work grows"],
+    ["dm-19-graphs", "Unit 4. Graphs"],
+    ["dm-23-boolean-logic", "Unit 5. Rules, states and schedules"],
+    ["dm-capstone", "Capstone"],
+  ],
   "data-structures-and-algorithms": [
     ["dsa-01-pin-down-the-problem", "Unit 1. Cost, arrays and lists"],
     ["dsa-08-hash-tables", "Unit 2. Hashing and single-pass scans"],

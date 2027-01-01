@@ -1,0 +1,81 @@
+---
+slug: dm-checkpoint-5
+title: 'Checkpoint: Seating at a wedding'
+objectives:
+- Can you use the unit without the lesson name?
+concepts:
+- boolean-logic
+- state-machines
+- graph-colouring
+- np-problems
+exercises:
+- key: field-01
+  concept: boolean-logic
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: "A guest sits only if they replied and they are on the list. Reply is missing. Which value is the and?"
+  options:
+  - text: "False"
+    correct: true
+  - text: "True"
+    note: That is the claim that fails.
+  reference_answer: "False"
+  difficulty: 2
+- key: field-02
+  concept: state-machines
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: "The seating plan locks after the final count, and no event reopens it. What was missing?"
+  options:
+  - text: "An event that leaves the locked state"
+    correct: true
+  - text: "Another guest"
+    note: That is the claim that fails.
+  reference_answer: "An event that leaves the locked state"
+  difficulty: 2
+- key: field-03
+  concept: graph-colouring
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: "Two guests who cannot share a table are linked. Which assignment works?"
+  options:
+  - text: "Linked guests get different tables"
+    correct: true
+  - text: "Linked guests share a table"
+    note: That is the claim that fails.
+  reference_answer: "Linked guests get different tables"
+  difficulty: 2
+- key: field-04
+  concept: np-problems
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: "A proposed seating has no linked pair together. Which part is the check you keep?"
+  options:
+  - text: "Confirming the proposal has no clash"
+    correct: true
+  - text: "Proving no better seating exists"
+    note: That is the claim that fails.
+  reference_answer: "Confirming the proposal has no clash"
+  difficulty: 2
+---
+
+## The setting {#prediction}
+<!-- locator: The setting -->
+<!-- concept: boolean-logic -->
+<!-- short -->
+
+Checkpoint: Seating at a wedding
+
+## Read {#read}
+<!-- locator: Read -->
+<!-- concept: boolean-logic -->
+
+Use the unit's rules on a new setting. The lesson names are not a hint.
