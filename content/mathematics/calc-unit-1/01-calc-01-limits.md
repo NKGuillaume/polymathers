@@ -203,7 +203,7 @@ exercises:
 <!-- concept: limits -->
 <!-- short -->
 
-What do you see as you zoom in?
+An AI says zooming in on a corner makes it smooth. What would you look for to test that?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ A limit asks what value a process is heading toward, even if it never quite arri
 **An AI says the slope at a corner is zero because the graph is continuous. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Zooming does not remove a true corner. A true corner remains a corner under any 
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

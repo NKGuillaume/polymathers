@@ -203,7 +203,7 @@ exercises:
 <!-- concept: chain-rule -->
 <!-- short -->
 
-How do you differentiate a composition of functions?
+An AI says the derivative of sin(x^2) is cos(x^2). What factor is missing?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ The chain rule is the outer derivative (with the inner kept) times the inner der
 **An AI says the derivative of sin(x^2) is cos(x^2). Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ Multiply by the derivative of the inner. The inner derivative is required.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

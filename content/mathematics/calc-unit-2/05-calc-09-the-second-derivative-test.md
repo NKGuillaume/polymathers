@@ -212,7 +212,7 @@ exercises:
 <!-- concept: second-derivative-test -->
 <!-- short -->
 
-How does the second derivative tell you min or max?
+An AI says a zero second derivative means a minimum. What example breaks that?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -235,6 +235,8 @@ At a critical point, a positive second derivative means a local minimum; a negat
 **An AI says a zero second derivative means a minimum. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -269,5 +271,7 @@ The test is inconclusive when the second derivative is zero. Zero is inconclusiv
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.

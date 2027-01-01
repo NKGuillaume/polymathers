@@ -130,3 +130,26 @@
   definition: Using the same weights in multiple places, so a single parameter appears in more than one partial derivative.
   prereqs:
   - backpropagation
+
+- slug: natural-logs
+  name: Natural logarithms
+  definition: The logarithm base e. It undoes the exponential, turns products into sums, and turns proportional growth into a straight line.
+  prereqs:
+  - number-e
+- slug: log-loss
+  name: Log loss
+  definition: A score that punishes confident wrong answers more than uncertain ones. The loss is the negative log of the probability assigned to the correct answer.
+  prereqs:
+  - natural-logs
+- slug: differential-equations
+  name: Differential equations
+  definition: An equation that relates a quantity to its own rate of change. Solving it means finding a function whose derivative matches that rule.
+  prereqs:
+  - derivative
+  - continuous-growth
+- slug: growth-limits
+  name: Where a growth rule stops fitting
+  definition: An exponential rule assumes unlimited room. When a market, a population, or a resource has a ceiling, the rule stops fitting and growth slows.
+  prereqs:
+  - continuous-growth
+  - differential-equations

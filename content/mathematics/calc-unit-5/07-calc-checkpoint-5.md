@@ -1,156 +1,91 @@
 ---
 slug: calc-checkpoint-5
-title: 'Checkpoint: A cooling cup of coffee'
+title: 'Checkpoint: A cup of coffee going cold'
 objectives:
-- Does this growth have a ceiling?
+- When is the cooling rate proportional to the excess temperature?
+- What would show a growth or cooling rule has stopped fitting?
 concepts:
-- continuous-growth
 - number-e
-- exp-log-derivatives
-- log-plots
-- compound-interest
+- natural-logs
+- log-loss
+- differential-equations
+- growth-limits
 exercises:
 - key: field-01
-  concept: continuous-growth
+  concept: number-e
   kind: end_check
   stage: apply
   dimension: application
-  format: numeric
-  prompt: "For the exponential review, Temperature difference is 40, k = -0.1. Instantaneous rate of cooling?"
-  answer: -4
-  tolerance: 0
-  reference_answer: -0.1 * 40 = -4.
+  format: choice
+  prompt: Identify the unique number base for which differentiating the exponential leaves the function unchanged.
+  options:
+  - text: The base e
+    correct: true
+  - text: The base 10
+    note: The derivative of 10^x carries an extra ln(10).
+  reference_answer: Only e has that property.
   difficulty: 2
 - key: field-02
-  concept: number-e
+  concept: natural-logs
   kind: end_check
   stage: apply
   dimension: application
   format: numeric
-  prompt: "Evaluate the derivative of the exponential e to the power kx when the input is zero."
-  answer:  1
+  prompt: Excess temperature follows e to the minus 0.1 t. Slope of the natural log of the excess against time?
+  answer: -0.1
   tolerance: 0
-  reference_answer: k.
+  reference_answer: The log of e to the minus 0.1 t is minus 0.1 t, so the slope is minus 0.1.
   difficulty: 2
 - key: field-03
-  concept: exp-log-derivatives
+  concept: log-loss
   kind: end_check
   stage: apply
   dimension: application
-  format: numeric
-  prompt: "For the exponential review, Derivative of ln(T) at T=5?"
-  answer: 0.2
-  tolerance: 0
-  reference_answer: 1/T at 5 is 0.2.
+  format: choice
+  prompt: A model was 99 percent sure the coffee would still be hot, and it was cold. Another was 55 percent sure. Which miss should log loss punish more?
+  options:
+  - text: The 99 percent miss
+    correct: true
+  - text: The 55 percent miss
+    note: Near a coin flip the log penalty stays small.
+  reference_answer: Confidence on the wrong answer is the expensive miss.
   difficulty: 2
 - key: field-04
-  concept: log-plots
+  concept: differential-equations
   kind: end_check
   stage: apply
   dimension: application
   format: numeric
-  prompt: "The excess temperature follows e to the -0.1 t. What is the slope when you plot the natural log of the excess against time?"
-  answer: -0.1
-  tolerance: 0
-  reference_answer: Slope is -0.1.
-  difficulty: 2
-- key: field-05
-  concept: compound-interest
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: choice
-  prompt: "As the number of compounding periods grows without bound, which expression does the accumulated amount approach?"
-  options:
-  - text: P e^(rt)
-    correct: true
-  - text: P (1 + r)
-    note: That is annual compounding.
-  reference_answer: Continuous limit is P e^(rt).
-  difficulty: 2
-- key: field-06
-  concept: continuous-growth
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: choice
-  prompt: "For the exponential review, Does pure exponential cooling have a ceiling?"
-  options:
-  - text: Yes, the room temperature
-    correct: true
-  - text: No ceiling
-    note: Excess approaches zero, so temperature approaches room temperature.
-  reference_answer: The excess approaches zero, so there is a ceiling at room temperature.
-  difficulty: 2
-- key: field-07
-  concept: log-plots
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: choice
-  prompt: A straight line on a log plot of the excess means what?
-  options:
-  - text: Constant relative cooling rate
-    correct: true
-  - text: The coffee is already cold
-    note: Straight means constant k.
-  reference_answer: Straight log plot means constant relative rate.
-  difficulty: 2
-- key: field-08
-  concept: number-e
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: choice
-  prompt: "Identify the unique number base whose exponential function is unchanged by differentiation."
-  options:
-  - text: e
-    correct: true
-  - text: "10"
-    note: Only e has that property.
-  reference_answer: Only e.
-  difficulty: 2
-- key: field-09
-  concept: exp-log-derivatives
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: "For the exponential review, Derivative of e^(-0.1 t) at t=0?"
-  answer: -0.1
-  tolerance: 0
-  reference_answer: -0.1.
-  difficulty: 2
-- key: field-10
-  concept: continuous-growth
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: numeric
-  prompt: When the excess temperature doubles while the decay constant remains fixed, the cooling rate was -2. What is the new cooling rate?
+  prompt: The excess over the room is forty degrees and the constant in the cooling rule is minus one tenth. Compute the instantaneous rate.
   answer: -4
   tolerance: 0
-  reference_answer: Rate doubles when excess doubles.
+  reference_answer: Rate equals constant times excess, so minus 0.1 times 40 is minus 4.
+  difficulty: 2
+- key: field-05
+  concept: growth-limits
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A cooling model says the coffee will reach absolute zero. Which assumption has failed?
+  options:
+  - text: The model has no floor at room temperature
+    correct: true
+  - text: The cup is too small
+    note: Size does not remove the room-temperature floor.
+  reference_answer: Cooling approaches room temperature, not absolute zero.
   difficulty: 2
 ---
 
-## A cooling cup of coffee {#brief}
-<!-- locator: A cooling cup of coffee -->
-
+## The cup {#prediction}
+<!-- locator: The cup -->
+<!-- concept: differential-equations -->
 <!-- short -->
 
-**A cooling cup of coffee**
+The coffee is cooling. What would show that a constant cooling rate is the wrong rule?
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+## Read {#read}
+<!-- locator: Read -->
+<!-- concept: differential-equations -->
 
-## Before you start {#read}
-<!-- locator: Full text -->
-
-Does this growth have a ceiling?
-
-Use only what you learned in this unit. Check your units and test a small case before committing.
-
-## Go deeper {#go-deeper}
-<!-- locator: Sources -->
-
-- [Active Calculus](https://activecalculus.org/), Boelkins et al.
+Cooling toward a room and unlimited growth are different rules. The checkpoint asks you to tell them apart.

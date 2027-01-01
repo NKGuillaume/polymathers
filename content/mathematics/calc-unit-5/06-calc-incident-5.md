@@ -1,112 +1,87 @@
 ---
 slug: calc-incident-5
-title: 'Incident: The model says the metric will double next week'
+title: 'Incident: Nine billion users by June'
 objectives:
-- Does this growth have a ceiling?
+- What assumption does the growth forecast make?
+- What would show the rule has stopped fitting?
 concepts:
-- continuous-growth
-- log-plots
+- growth-limits
 exercises:
 - key: case
-  concept: continuous-growth
+  concept: growth-limits
   kind: check
   dimension: application
   format: steps
-  reference_answer: See the solved steps for the correct diagnosis.
+  reference_answer: The forecast assumes unlimited room. A population or market ceiling makes 9 billion impossible.
   difficulty: 2
-  prompt: The model says the metric will double next week. The metric is already near its ceiling.
+  prompt: A growth forecast says the app will have 9 billion users by June.
   code:
-  - Pure exponential fit
-  - Metric is 95% of known maximum
-  - Model predicts 190% next week
-  - No saturation term in the model
+  - Current users are 2 million
+  - Recent monthly growth looks exponential
+  - Forecast extends the same rate to June
+  - Result is 9 billion users
   solved:
-  - The pure exponential ignores the ceiling
-  - Model predicts 190% next week
-  - Add a carrying capacity or switch to a logistic model and recheck
+  - The rule assumes unlimited room
+  - World population is about 8 billion
+  - The forecast has left the model
   parts:
   - kind: choice
     ask: Which claim fits the failure?
     right:
-    - The pure exponential ignores the ceiling
+    - The rule assumes unlimited room
     wrong:
-    - t: The data is wrong
-      note: The ceiling is known and already near.
-    reply: Pure exponential growth has no ceiling, so it overshoots near a limit.
+    - t: The computer rounded the rate
+      note: Rounding does not create billions of extra users.
+    reply: Pure exponential growth has no ceiling.
   - kind: line
     isLog: true
-    ask: Which reading shows the cause?
-    right: 3
-    miss: Look for a prediction above the known maximum.
-    reply: Model predicts 190% next week
+    ask: Which reading shows the rule has stopped fitting?
+    right: 4
+    miss: Look for a result past a real ceiling.
+    reply: Result is 9 billion users
   - kind: choice
-    ask: Choose an action and a check that could prove you wrong.
+    ask: What would overturn the diagnosis?
     right:
-    - Add a carrying capacity or switch to a logistic model and recheck
+    - Evidence that the addressable market really is larger than 9 billion
     wrong:
-    - t: Keep the pure exponential and ignore the ceiling
-      note: A ceiling must appear in the model near the limit.
-    reply: A logistic or carrying-capacity term keeps the prediction under the ceiling.
-- key: second-look
-  concept: continuous-growth
-  kind: check
-  dimension: application
-  format: numeric
-  prompt: Metric is 95% of ceiling. Pure exponential predicts doubling. Is the prediction above the ceiling? (1 = yes)
-  answer: 1
-  tolerance: 0
-  reference_answer: 190% exceeds 100%.
-  difficulty: 2
-  case_of: case
-- key: evidence
-  concept: continuous-growth
-  kind: end_check
-  stage: recall
-  dimension: recall
-  prompt: Metric is 95% of ceiling. Pure exponential predicts doubling. Is the prediction above the ceiling? (1 = yes)
-  reference_answer: 190% exceeds 100%.
-  difficulty: 2
-  format: numeric
-  answer: 1
-  tolerance: 0
-- key: postmortem
-  concept: continuous-growth
+    - t: A prettier chart of the same curve
+      note: A chart does not remove a ceiling.
+    reply: A real ceiling is what the rule ignored.
+
+- key: end-case
+  concept: growth-limits
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Which response tests the diagnosis?
-  reference_answer: A logistic or carrying-capacity term keeps the prediction under the ceiling.
-  difficulty: 2
   format: choice
+  prompt: The forecast says 9 billion users. Which assumption has failed?
   options:
-  - text: Add a carrying capacity or switch to a logistic model and recheck
+  - text: Unlimited room
     correct: true
-  - text: Keep the pure exponential and ignore the ceiling
-    note: A ceiling must appear in the model near the limit.
+  - text: The chart used the wrong color
+    note: Color does not create users.
+  reference_answer: The rule assumed no ceiling.
+  difficulty: 2
 ---
 
-## Investigate {#report}
-<!-- locator: Investigate -->
-<!-- concept: continuous-growth -->
+## The claim {#prediction}
+<!-- locator: The claim -->
+<!-- concept: growth-limits -->
 <!-- short -->
 
-Does this growth have a ceiling?
+The forecast says 9 billion users by June. What would make that number impossible?
 
-Read the behavior, make a claim, identify evidence and test your fix.
+## The diagnosis {#principle}
+<!-- locator: The diagnosis -->
+<!-- concept: growth-limits -->
+<!-- short -->
+
+The curve was fitted on recent growth and extended. The extension assumes the same rate can continue without a ceiling. A population or a market has one. Once the forecast passes that ceiling, the rule has stopped fitting.
 
 <!-- task: case -->
 
-### After the incident
-A logistic or carrying-capacity term keeps the prediction under the ceiling. Pure exponential growth has no ceiling, so it overshoots near a limit.
+## Read {#read}
+<!-- locator: Read -->
+<!-- concept: growth-limits -->
 
-## The model says the metric will double next week {#read}
-<!-- locator: Full text -->
-
-The model says the metric will double next week. The metric is already near its ceiling.
-
-A logistic or carrying-capacity term keeps the prediction under the ceiling. Pure exponential growth has no ceiling, so it overshoots near a limit.
-
-## Go deeper {#go-deeper}
-<!-- locator: Sources -->
-
-- [Active Calculus](https://activecalculus.org/), Boelkins et al.
+A forecast that passes a real ceiling has left the model. Name the ceiling before you extend the curve.

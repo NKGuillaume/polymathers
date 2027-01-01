@@ -203,7 +203,7 @@ exercises:
 <!-- concept: weight-share -->
 <!-- short -->
 
-How much of the error does one weight control?
+An AI says one weight owns the whole error. What would show the error is shared?
 
 ## The rule {#principle}
 <!-- locator: The rule -->
@@ -226,6 +226,8 @@ One weight’s share of the error is the partial derivative of the loss with res
 **An AI says every weight shares the error equally. Which part has the least support?**
 
 Test the claim against the smallest example you can construct. Which step fails first?
+
+What would change your mind: a single counterexample, or a number the claim left out.
 
 <!-- task: repair -->
 
@@ -260,5 +262,7 @@ One weight’s share is its partial of the loss. Different weights can have diff
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
+
+When would this rule fail on a case the lesson did not show?
 
 - [Active Calculus](https://activecalculus.org/), Boelkins et al.
