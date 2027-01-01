@@ -169,34 +169,27 @@
 
 @layer components {
   .plate {
-    background: color-mix(in oklab, var(--subject) 15%, var(--surface));
-    color: var(--subject);
+    background: color-mix(in oklab, var(--good) 15%, var(--surface));
+    color: var(--good);
+  }
+  .subject-tile {
+    background-image: linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg, #fff1 1px, transparent 1px);
+    background-size: clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px);
+    background-position: center;
   }
   .plate-ink {
-    background: var(--subject);
-    color: var(--surface);
     clip-path: inset(0 var(--left) 0 0);
   }
   .arc-plate {
     animation: rise 700ms calc(var(--i, 0) * 60ms) var(--ease) backwards;
   }
+  .arc-plate:nth-child(1), .arc-plate:nth-child(6) { margin-top: min(4vw, 52px); rotate: -7deg; }
+  .arc-plate:nth-child(2), .arc-plate:nth-child(5) { margin-top: min(1.4vw, 18px); rotate: -4deg; }
   .arc-plate:nth-child(2) { --i: 1; }
-  .arc-plate:nth-child(3) { --i: 2; }
-  .arc-plate:nth-child(4) { --i: 3; }
-  .arc-plate:nth-child(5) { --i: 4; }
-  .arc-plate:nth-child(6) { --i: 5; }
-  .arc-plate:nth-child(7) { --i: 6; }
-  .arc-plate > .plate-ink {
-    animation-delay: calc(500ms + var(--i, 0) * 90ms);
-  }
-  @media (min-width: 768px) {
-    .arc-plate:nth-child(1), .arc-plate:nth-child(7) { margin-top: 72px; rotate: -7deg; }
-    .arc-plate:nth-child(2), .arc-plate:nth-child(6) { margin-top: 30px; rotate: -4deg; }
-    .arc-plate:nth-child(3), .arc-plate:nth-child(5) { margin-top: 7px; rotate: -2deg; }
-    .arc-plate:nth-child(5) { rotate: 2deg; }
-    .arc-plate:nth-child(6) { rotate: 4deg; }
-    .arc-plate:nth-child(7) { rotate: 7deg; }
-  }
+  .arc-plate:nth-child(3) { --i: 2; rotate: -1deg; }
+  .arc-plate:nth-child(4) { --i: 3; rotate: 1deg; }
+  .arc-plate:nth-child(5) { --i: 4; rotate: 4deg; }
+  .arc-plate:nth-child(6) { --i: 5; rotate: 7deg; }
   .shell {
     --ground: var(--rail);
     --surface-2: rgb(255 255 255 / 0.1);
