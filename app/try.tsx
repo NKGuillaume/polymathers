@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { QuestionForm, type QuestionView } from "@/components/assess/QuestionForm";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
 import { gradeByRule, SKIP } from "@/lib/assess/rule";
@@ -18,11 +18,13 @@ export function Try({ puzzles }: { puzzles: Puzzle[] }) {
   function show(next: number) {
     setAttempt((value) => value + 1);
     setIndex(next);
-    requestAnimationFrame(() => {
-      title.current?.focus({ preventScroll: true });
-      title.current?.scrollIntoView({ block: "nearest" });
-    });
   }
+
+  useLayoutEffect(() => {
+    if (!attempt) return;
+    title.current?.focus({ preventScroll: true });
+    title.current?.scrollIntoView({ block: "nearest" });
+  }, [attempt]);
 
   return (
     <>

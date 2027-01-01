@@ -4,7 +4,7 @@ import Script from "next/script";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 
 const LOAD_TIMEOUT_MS = 12000;
-const FLEXIBLE_MIN_WIDTH = 300;
+const NORMAL_WIDTH = 300;
 
 type TurnstileApi = {
   render(el: HTMLElement, options: Record<string, unknown>): string;
@@ -47,8 +47,8 @@ export function Turnstile({ onToken, ref }: { onToken: (token: string) => void; 
 
   return (
     <>
-      <div className="relative">
-        {loading && !failed && <p role="status" className="text-small text-text-2">Loading verification…</p>}
+      <div className="relative min-h-[65px] [@media(max-width:331px)]:min-h-[140px]">
+        {loading && !failed && <p role="status" className="absolute inset-x-0 top-0 text-small text-text-2">Loading verification…</p>}
         <div ref={box} />
         {failed && (
           <div className="rounded-ui bg-surface-2 px-3 py-2 text-small">
@@ -67,7 +67,7 @@ export function Turnstile({ onToken, ref }: { onToken: (token: string) => void; 
           try {
             id.current = window.turnstile.render(box.current, {
               sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
-              size: box.current.clientWidth < FLEXIBLE_MIN_WIDTH ? "compact" : "flexible",
+              size: box.current.clientWidth < NORMAL_WIDTH ? "compact" : "normal",
               callback: (token: string) => {
                 setFailed(false);
                 onToken(token);

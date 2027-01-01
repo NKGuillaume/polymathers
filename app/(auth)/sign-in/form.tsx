@@ -35,7 +35,7 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
           </label>
           <PasswordField autoComplete="current-password" />
         </div>
-        <Link className="inline-flex min-h-11 items-center justify-self-end text-small font-semibold underline" href="/forgot-password">Forgot password?</Link>
+        <Link prefetch={false} className="inline-flex min-h-11 items-center justify-self-end text-small font-semibold underline" href="/forgot-password">Forgot password?</Link>
         <Turnstile ref={human} onToken={setToken} />
         {error && (
           <p role="alert" className="flex items-start gap-2 text-small">
@@ -51,11 +51,9 @@ export function SignInForm({ returnTo, initialError = "" }: { returnTo: string; 
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>
-        {!token && (
-          <p id="human-wait" className="text-small text-text-2">
-            Sign in unlocks when the human check passes.
-          </p>
-        )}
+        <p id="human-wait" className={`text-small text-text-2 ${token ? "invisible" : ""}`}>
+          Sign in unlocks when the human check passes.
+        </p>
       </form>
       <div className="my-6 h-px bg-line" />
       <GoogleButton setError={setError} />

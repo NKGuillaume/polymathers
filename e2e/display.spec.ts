@@ -340,3 +340,37 @@ test("verification errors offer a way to retry and recovery remains available", 
   await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Send reset link" })).toBeDisabled();
 });
+
+test("sign in stays in place as verification finishes and accepts the first click", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: `window.turnstile = {
+        render(box, options) {
+          window.addEventListener("test-verified", () => {
+            box.style.height = "65px";
+            options.callback("test");
+          });
+          box.dataset.ready = "yes";
+          return "widget";
+        },
+        reset() {},
+        remove() {}
+      }`,
+    }),
+  );
+  await page.route("**/api/auth/password", (route) => route.fulfill({ status: 400, json: { error: "Test response" } }));
+  await page.goto("/sign-in");
+  await page.locator('[data-ready="yes"]').waitFor({ state: "attached" });
+  await page.getByLabel("Email or username").fill("demo");
+  await page.getByLabel("Password").fill("demo");
+  const submit = page.getByRole("button", { name: "Sign in", exact: true });
+  await expect(submit).toBeDisabled();
+  await page.evaluate(() => document.fonts.ready);
+  const before = await submit.boundingBox();
+  await page.evaluate(() => window.dispatchEvent(new Event("test-verified")));
+  await expect(submit).toBeEnabled();
+  expect((await submit.boundingBox())?.y).toBe(before?.y);
+  await submit.click();
+  await expect(page.getByText("Test response")).toBeVisible();
+});
