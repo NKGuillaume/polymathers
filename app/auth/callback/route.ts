@@ -10,9 +10,14 @@ export async function GET(req: NextRequest) {
   const bad = (reason = "callback") => NextResponse.redirect(new URL(`/sign-in?error=${reason}`, origin));
   if (!code) return bad();
 
-  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+  const flowId = searchParams.get("sb_flow_id");
+  const { data, error } = await supabase.auth.exchangeCodeForSession(code, flowId ? { flowId } : undefined);
   if (error && (isOutage(error) || isRateLimited(error))) return bad("unreachable");
   if (error || !data.user) return bad();
+
+  if ("redirectType" in data && data.redirectType === "recovery") {
+    return withCookies(NextResponse.redirect(new URL("/reset-password", origin)));
+  }
 
   const { data: p, error: profileError } = await adminClient().schema("learn").from("profiles").select("username").eq("user_id", data.user.id).maybeSingle();
   const isKnown = profileError || p?.username;

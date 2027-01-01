@@ -13,32 +13,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is typical of a greedy algorithm?
-  options:
-  - text: It takes the best choice now and keeps it
-    correct: true
-  - text: It tries every choice and keeps the best
-    note: That is exhaustive search. It is right, but often far too slow.
-  - text: It takes a choice, and undoes it if it fails
-    note: That is backtracking. Greedy never goes back.
-  reference_answer: This makes it fast, and at times wrong.
+  format: blanks
+  prompt: Pay 12 with coins worth 1, 5 and 8. Always take the largest coin that fits. What is the first coin worth?
+  typed: true
+  text: '{{8}}'
+  decoys:
+  - '1'
+  - '5'
+  reference_answer: Eight is the largest available value at most 12.
   difficulty: 1
 - key: greedy-algorithms-recall-2
   concept: greedy-algorithms
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: How can you show that a greedy rule is wrong?
-  options:
-  - text: Find one case with a better answer
-    correct: true
-  - text: Show that it gives different results at times
-    note: Different inputs should give different results.
-  - text: Show that it is slower than other methods
-    note: Speed says nothing about whether the answer is right.
-  reference_answer: A single counterexample is enough.
+  format: blanks
+  prompt: Pay 6 using coins worth 1, 3 and 4. How many coins does largest-first take?
+  typed: true
+  text: '{{3}} coins'
+  decoys:
+  - '2'
+  - '4'
+  reference_answer: It takes 4, 1 and 1. Two coins of 3 would do better.
   difficulty: 1
 - key: greedy-algorithms-apply-1
   concept: greedy-algorithms
@@ -56,32 +52,30 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does dynamic programming store?
-  options:
-  - text: The answers to smaller problems
-    correct: true
-  - text: The choices that turned out wrong
-    note: Those are not needed. The best answers to the parts are.
-  - text: The input, in a compressed form
-    note: Compression has nothing to do with it.
-  reference_answer: Each small problem is solved once, and then only looked up.
+  format: blanks
+  prompt: A table counts ways to climb stairs in steps of one or two. It shows 3 ways to reach stair 3 and 5 ways
+    to reach stair 4. How many ways reach stair 5?
+  typed: true
+  text: '{{8}} ways'
+  decoys:
+  - '2'
+  - '15'
+  reference_answer: The last step starts at stair 3 or stair 4. Add the two counts.
   difficulty: 1
 - key: dynamic-programming-recall-2
   concept: dynamic-programming
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When does storing results help most?
-  options:
-  - text: When the same small problems come back
-    correct: true
-  - text: When every small problem is different
-    note: Then no stored answer would be used again.
-  - text: When the program has just one problem
-    note: Without repeated parts, there is nothing to reuse.
-  reference_answer: Overlapping subproblems are what makes the notes worthwhile.
+  format: blanks
+  prompt: A memoised function receives inputs 2, 4, 2, 2 and 4. It starts with an empty cache and makes no other
+    calls. How many results must it compute from scratch?
+  typed: true
+  text: '{{2}} results'
+  decoys:
+  - '3'
+  - '5'
+  reference_answer: Only the first call for each distinct input misses the cache.
   difficulty: 1
 - key: dynamic-programming-apply-1
   concept: dynamic-programming

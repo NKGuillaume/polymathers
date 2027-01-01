@@ -13,32 +13,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: In dictionary order, which row follows 1 4 3 2?
-  options:
-  - text: 2 1 3 4
-    correct: true
-  - text: 2 4 3 1
-    note: The first item is right, but the rest has to start again from the smallest order.
-  - text: 1 4 2 3
-    note: This one comes before 1 4 3 2.
-  reference_answer: The end 4 3 2 only falls, so the 1 must go up to 2. The rest is then 1 3 4.
+  format: blanks
+  prompt: What follows 123 in dictionary order when each of the digits 1, 2 and 3 appears once?
+  typed: true
+  text: '{{132}}'
+  decoys:
+  - '213'
+  - '321'
+  reference_answer: Keep the first digit and exchange the last two.
   difficulty: 1
 - key: generating-permutations-recall-2
   concept: generating-permutations
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: How do you recognise the last row in dictionary order?
-  options:
-  - text: It falls from the first item to the last
-    correct: true
-  - text: It rises from the first item to the last
-    note: This is the first row.
-  - text: Its first and last item have changed places
-    note: For 1 2 3 4 that would be 4 2 3 1, and 4 3 2 1 comes later.
-  reference_answer: If no item is smaller than its right neighbour, nothing can go up.
+  format: blanks
+  prompt: How many different rows can you make using each of three distinct cards exactly once?
+  typed: true
+  text: '{{6}} rows'
+  decoys:
+  - '3'
+  - '9'
+  reference_answer: There are three choices, then two, then one.
   difficulty: 1
 - key: generating-permutations-apply-1
   concept: generating-permutations
@@ -67,32 +63,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does the line `row.pop()` do in the search?
-  options:
-  - text: It undoes the last step before the next try
-    correct: true
-  - text: It ends the search as soon as one row is found
-    note: The search goes on and finds all the rows.
-  - text: It takes out the person at the start of the row
-    note: '`pop()` without a number removes the last item.'
-  reference_answer: Without the undo, the next try would begin with a row that is already spoilt.
+  format: blanks
+  prompt: A search builds [4, 1, 3] and calls pop once to undo its last choice. Which value is now last?
+  typed: true
+  text: '{{1}}'
+  decoys:
+  - '3'
+  - '4'
+  reference_answer: Removing 3 restores the previous prefix.
   difficulty: 1
 - key: backtracking-search-recall-2
   concept: backtracking-search
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When may a search cut off a branch?
-  options:
-  - text: If no solution can lie below it
-    correct: true
-  - text: If the branch has taken longer than others
-    note: Time says nothing about whether a solution is there.
-  - text: If one solution has been found in it already
-    note: There may be more, if you are looking for all of them.
-  reference_answer: Only then is it certain that nothing gets lost.
+  format: blanks
+  prompt: Adjacent numbers may never differ by 1. How many valid rows can start with 3, 4 if you can only append
+    numbers?
+  typed: true
+  text: '{{0}} rows'
+  decoys:
+  - '1'
+  - '2'
+  reference_answer: Appending cannot separate the first two numbers, so prune the branch now.
   difficulty: 1
 - key: backtracking-search-apply-1
   concept: backtracking-search

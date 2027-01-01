@@ -13,32 +13,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: In a binary search tree with 40 at the top, where is 55?
-  options:
-  - text: Somewhere in the right branch
-    correct: true
-  - text: Somewhere in the left branch
-    note: Only keys smaller than 40 go there.
-  - text: In either one, by order of arrival
-    note: Arrival shapes the tree, but larger keys always go right.
-  reference_answer: Larger keys are on the right, at every node.
+  format: blanks
+  prompt: The root is 10. Its left child is 4 and its right child is 16. Search for 6 in this binary search tree.
+    Which key do you visit just after 10?
+  typed: true
+  text: '{{4}}'
+  decoys:
+  - '6'
+  - '16'
+  reference_answer: Six is smaller than ten, so take the left branch.
   difficulty: 1
 - key: binary-search-trees-recall-2
   concept: binary-search-trees
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What makes a search in a binary search tree slow?
-  options:
-  - text: A tree that has grown into a long chain
-    correct: true
-  - text: A tree whose keys are very large numbers
-    note: The size of a number hardly changes the cost of comparing.
-  - text: A tree with equal numbers on both sides
-    note: That is the good case. It keeps the tree flat.
-  reference_answer: The cost follows the height, and in a chain the height is the number of keys.
+  format: blanks
+  prompt: A binary search tree contains 12, 3, 7 and 18. What is the first key in an ascending traversal?
+  typed: true
+  text: '{{3}}'
+  decoys:
+  - '7'
+  - '12'
+  reference_answer: The leftmost key is the smallest.
   difficulty: 1
 - key: binary-search-trees-apply-1
   concept: binary-search-trees
@@ -61,32 +58,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does a min-heap promise?
-  options:
-  - text: The smallest item is at the top
-    correct: true
-  - text: All the items are in sorted order
-    note: Only the top is certain. The rest is loosely ordered.
-  - text: The oldest item is at the top
-    note: That is a queue. A heap goes by value.
-  reference_answer: It promises just enough to hand out the next smallest quickly.
+  format: blanks
+  prompt: A min-heap holds 8, 2, 11 and 5. Remove its minimum. What is the new root?
+  typed: true
+  text: '{{5}}'
+  decoys:
+  - '2'
+  - '11'
+  reference_answer: Five is the smallest remaining value.
   difficulty: 1
 - key: heaps-recall-2
   concept: heaps
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: How is a heap usually stored?
-  options:
-  - text: In a list, with positions as links
-    correct: true
-  - text: In a chain, with each node linking on
-    note: Children are found from the index, so no links are needed.
-  - text: In a hash table, with keys as slots
-    note: Hashing would lose the order between parents and children.
-  reference_answer: The children of index `i` are at `2*i + 1` and `2*i + 2`.
+  format: blanks
+  prompt: A min-heap has root 6. Insert 3 and then 9. What value is at the root now?
+  typed: true
+  text: '{{3}}'
+  decoys:
+  - '6'
+  - '9'
+  reference_answer: The new minimum rises to the root. Adding 9 leaves it there.
   difficulty: 1
 - key: heaps-apply-1
   concept: heaps

@@ -13,32 +13,32 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is the main gain of a queue for the user?
-  options:
-  - text: They need not wait for slow work
-    correct: true
-  - text: Their work is finished sooner
-    note: It may even take a little longer. They just do not have to wait.
-  - text: Their work is done two times
-    note: That can happen by accident, but is no gain.
-  reference_answer: The system confirms quickly, and does the work afterwards.
+  format: blanks
+  prompt: An empty queue receives 50 jobs per second and finishes 40 per second for 5 seconds. How many jobs are
+    left?
+  typed: true
+  text: '{{50}} jobs'
+  decoys:
+  - '10'
+  - '200'
+  reference_answer: The backlog grows by ten jobs each second.
   difficulty: 1
 - key: message-queues-recall-2
   concept: message-queues
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: When should a worker acknowledge a message?
-  options:
-  - text: After the work is done
-    correct: true
-  - text: Before the work is started
-    note: If it then crashes, the message is gone and the work is lost.
-  - text: As soon as the queue is empty
-    note: The rest of the queue does not matter for this message.
-  reference_answer: Until then, the queue can give it to another worker.
+  format: blanks
+  prompt: A worker must tell the queue it finished a job. Complete the name of that message using the three-letter
+    abbreviation.
+  typed: true
+  text: '{{ACK}}'
+  decoys:
+  - TTL
+  - TCP
+  accept:
+  - - ack
+  reference_answer: An acknowledgement lets the queue retire the job.
   difficulty: 1
 - key: message-queues-apply-1
   concept: message-queues
@@ -58,32 +58,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which operation is idempotent?
-  options:
-  - text: Set the lamp to "off"
-    correct: true
-  - text: Switch the lamp over
-    note: Doing this twice brings back the first state.
-  - text: Add one more lamp
-    note: Doing this twice gives two more lamps.
-  reference_answer: However often you set it to "off", it is off.
+  format: blanks
+  prompt: An order with one unique request ID is delivered four times. The worker records processed IDs atomically
+    with the shipment. How many shipments result?
+  typed: true
+  text: '{{1}} shipment'
+  decoys:
+  - '3'
+  - '4'
+  reference_answer: All copies share a single ID. Only the first delivery creates a shipment.
   difficulty: 1
 - key: idempotent-operations-recall-2
   concept: idempotent-operations
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Who chooses the idempotency key for a payment?
-  options:
-  - text: The caller, before the first attempt
-    correct: true
-  - text: The server, after each new attempt
-    note: Each attempt would then have a new key, and look like a new payment.
-  - text: The bank, at the end of the month
-    note: That is far too late to recognise a repeat.
-  reference_answer: Only the caller knows that the second attempt means the same payment.
+  format: blanks
+  prompt: A speaker accepts the command Set volume to 7 three times. What is the final volume?
+  typed: true
+  text: '{{7}}'
+  decoys:
+  - '3'
+  - '21'
+  reference_answer: Repeating an assignment leaves the value unchanged.
   difficulty: 1
 - key: idempotent-operations-apply-1
   concept: idempotent-operations

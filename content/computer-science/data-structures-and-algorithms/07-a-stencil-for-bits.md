@@ -12,36 +12,28 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which expression switches bit 3 of `x` on and leaves the others alone?
-  options:
-  - text: '`x | (1 << 3)`'
-    correct: true
-  - text: '`x & (1 << 3)`'
-    note: This keeps only bit 3 and clears all the others.
-  - text: '`x + (1 << 3)`'
-    note: If the bit is already on, adding carries over into the next place.
-  reference_answer: OR with a mask sets the bit, whether or not it was set before.
+  format: blanks
+  prompt: Number bits from zero on the right. What decimal mask selects bit 3 alone?
+  typed: true
+  text: '{{8}}'
+  decoys:
+  - '3'
+  - '4'
+  reference_answer: Bit 3 has value 2 raised to the third power.
   difficulty: 1
 - key: bit-masks-recall-2
   concept: bit-masks
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: |-
-    What does this program print?
-    ```python
-    print(13 & 6)
-    ```
-  options:
-  - text: '4'
-    correct: true
-  - text: '15'
-    note: This is `13 | 6`, all the bits that are on in either number.
-  - text: '19'
-    note: This is the sum. AND does not add.
-  reference_answer: '`1101` and `0110` share only the bit worth 4.'
+  format: blanks
+  prompt: A permissions mask is 4 for read plus 2 for write. Clear write. What decimal value remains?
+  typed: true
+  text: '{{4}}'
+  decoys:
+  - '2'
+  - '6'
+  reference_answer: Removing the write bit leaves just the read bit.
   difficulty: 1
 - key: bit-masks-apply-1
   concept: bit-masks

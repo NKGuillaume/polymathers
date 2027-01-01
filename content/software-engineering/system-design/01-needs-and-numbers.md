@@ -13,32 +13,30 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which of these is a non-functional requirement?
-  options:
-  - text: A search answers within half a second
-    correct: true
-  - text: A user can search for a book by title
-    note: This says what the system does, so it is functional.
-  - text: A user can delete an old search again
-    note: This is a function too.
-  reference_answer: It says *how well* the search works.
+  format: blanks
+  prompt: A rider must be able to cancel a booking. Does this describe a feature or a limit? Use one of those words.
+  typed: true
+  text: A {{feature}}
+  decoys:
+  - limit
+  - target
+  accept:
+  - - Feature
+  reference_answer: Cancellation describes an action the system must support.
   difficulty: 1
 - key: system-requirements-recall-2
   concept: system-requirements
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What makes a requirement useful?
-  options:
-  - text: It can be checked
-    correct: true
-  - text: It sounds ambitious
-    note: An ambitious wish that nobody can check settles no argument.
-  - text: It names a product
-    note: '"Use database X" is a solution. The need behind it is missing.'
-  reference_answer: You should be able to say later whether it was met.
+  format: blanks
+  prompt: At least 95 of every 100 searches must finish within 200 ms. How many may take longer?
+  typed: true
+  text: '{{5}} searches'
+  decoys:
+  - '95'
+  - '10'
+  reference_answer: The other five can miss the target.
   difficulty: 1
 - key: system-requirements-apply-1
   concept: system-requirements
@@ -61,32 +59,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why do designers round 86,400 to 100,000?
-  options:
-  - text: A rough result is enough to choose a design
-    correct: true
-  - text: A day on a server is longer than one on a clock
-    note: A day is the same everywhere. It is only rounding.
-  - text: A computer cannot divide by 86,400
-    note: It can, of course. The rounding is for your head.
-  reference_answer: You want to know whether it is 10, 1,000 or 100,000 in a second.
+  format: blanks
+  prompt: A photo app gets 12,000 uploads in 60 seconds. What is the average upload rate?
+  typed: true
+  text: '{{200}} uploads per second'
+  decoys:
+  - '20'
+  - '720'
+  reference_answer: Divide the upload count by the number of seconds.
   difficulty: 1
 - key: capacity-estimates-recall-2
   concept: capacity-estimates
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which load should a system be planned for?
-  options:
-  - text: The load in the busiest hours
-    correct: true
-  - text: The average load over a year
-    note: Then it fails each time the load is above average.
-  - text: The load on the very first day
-    note: This is often the smallest it will ever see.
-  reference_answer: Traffic comes in waves, and users notice the peaks.
+  format: blanks
+  prompt: A launch triples the usual 200 uploads per second. Each worker handles 50 per second. How many workers
+    just match the peak rate?
+  typed: true
+  text: '{{12}} workers'
+  decoys:
+  - '4'
+  - '6'
+  reference_answer: Peak traffic is 600 per second. Twelve workers cover that rate with no spare capacity.
   difficulty: 1
 - key: capacity-estimates-apply-1
   concept: capacity-estimates

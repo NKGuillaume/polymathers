@@ -13,6 +13,7 @@ import { currentUser } from "@/lib/auth/current-user";
 import type { Figure as Fig } from "@/lib/content/figure";
 import { toTask } from "@/lib/content/task";
 import { serverClient } from "@/lib/supabase/server";
+import { LessonPreview } from "./LessonPreview";
 import { Try } from "./try";
 
 export const metadata: Metadata = {
@@ -122,26 +123,7 @@ export default async function Home() {
       <main id="main" className="pb-20">
         <div className="bg-rail">
           <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 px-4 pt-6 pb-10 md:px-8 md:pt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]">
-            <div className="shell">
-              <h1 className="text-poster">
-                Become a
-                <br />
-                polymath.
-              </h1>
-              <p className="mt-6 max-w-[30rem] text-read text-text-2 md:text-card">
-                Explore six subjects through short, interactive lessons. Use a simple ratio to go from movie night to testing an algorithm.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3 max-sm:[&_a]:w-full">
-                <a href="#try" className={`${BUTTON} ${PRIMARY} min-h-13 px-7 text-ui`}>
-                  Try the movie puzzle
-                </a>
-                <a href="#subjects" className={`${BUTTON} ${GHOST} min-h-13`}>Explore subjects</a>
-              </div>
-              <p className="mt-3 text-small text-text-2">Three free puzzles. No account needed.</p>
-            </div>
-            <section id="try" tabIndex={-1} aria-label="Try the movie puzzle" className="flex min-w-0 [&_form]:pt-4 scroll-mt-4 flex-col rounded-[20px] bg-ground px-4 md:px-6 [&_[data-bar]]:static [&_[data-bar]]:flex-wrap [&_[data-bar]]:bg-transparent">
-              <Try puzzles={puzzles} />
-            </section>
+            <Try puzzles={puzzles} />
           </div>
           <PlateArc />
         </div>
@@ -161,7 +143,10 @@ export default async function Home() {
                     </span>
                     <span className="mt-2 block px-2 pb-2 text-text-2 lg:min-h-[5rem]">{question}</span>
                   </summary>
-                  <p className="mx-5 border-t border-line py-5 text-read">{answer}</p>
+                  <div className="mx-5 border-t border-line py-5">
+                    <p className="text-read">{answer}</p>
+                    <LessonPreview subject={slug} name={name} />
+                  </div>
                 </details>
               ))}
             </div>

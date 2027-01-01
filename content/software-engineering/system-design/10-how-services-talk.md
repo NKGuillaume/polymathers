@@ -13,32 +13,32 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does TCP do that UDP does not?
-  options:
-  - text: It sends lost data again and keeps the order
-    correct: true
-  - text: It encrypts all the data on its way
-    note: That is the job of TLS.
-  - text: It makes the network cable itself faster
-    note: TCP even adds some waiting.
-  reference_answer: It also slows down when the network is full.
+  format: blanks
+  prompt: Which transport provides an ordered byte stream, TCP or UDP? Use the abbreviation.
+  typed: true
+  text: '{{TCP}}'
+  decoys:
+  - UDP
+  - HTTP
+  accept:
+  - - tcp
+  reference_answer: TCP puts bytes back in order before delivering them to the application.
   difficulty: 1
 - key: tcp-and-udp-recall-2
   concept: tcp-and-udp
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does HTTP/3 run on?
-  options:
-  - text: QUIC, on top of UDP
-    correct: true
-  - text: TCP, just as HTTP/2 does
-    note: This is the main difference between the two.
-  - text: UDP alone, with nothing added
-    note: Then pages could arrive with holes.
-  reference_answer: QUIC adds order, repeats and encryption to UDP.
+  format: blanks
+  prompt: Which transport carries QUIC packets for HTTP/3, TCP or UDP?
+  typed: true
+  text: '{{UDP}}'
+  decoys:
+  - TCP
+  - HTTP
+  accept:
+  - - udp
+  reference_answer: QUIC runs over UDP and supplies its own reliability mechanisms.
   difficulty: 1
 - key: tcp-and-udp-apply-1
   concept: tcp-and-udp
@@ -61,32 +61,33 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does a path name in a REST API?
-  options:
-  - text: A thing, such as `/orders/17`
-    correct: true
-  - text: An action, such as `/createOrder`
-    note: That is the style of RPC.
-  - text: A server, such as `/machine-4`
-    note: Callers should not know which server answers.
-  reference_answer: The action is in the method, such as `GET` or `DELETE`.
+  format: blanks
+  prompt: A client invokes a function on another machine as if it were local. Give the three-letter abbreviation
+    for a remote procedure call.
+  typed: true
+  text: '{{RPC}}'
+  decoys:
+  - TCP
+  - API
+  accept:
+  - - rpc
+  reference_answer: RPC represents a network request as a call to a remote function.
   difficulty: 1
 - key: rpc-and-rest-recall-2
   concept: rpc-and-rest
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What happens in gRPC if you set no deadline?
-  options:
-  - text: The call may wait for ever
-    correct: true
-  - text: The call fails after one second
-    note: There is no such limit unless you set it.
-  - text: The call is sent a second time
-    note: A missing deadline does not cause a repeat.
-  reference_answer: So set one for each call, and pass on what is left of it.
+  format: blanks
+  prompt: A client reads a resource at /books/7. Which HTTP method is intended for fetching it, GET or POST?
+  typed: true
+  text: '{{GET}}'
+  decoys:
+  - POST
+  - PUT
+  accept:
+  - - get
+  reference_answer: GET requests a representation of the resource.
   difficulty: 1
 - key: rpc-and-rest-apply-1
   concept: rpc-and-rest

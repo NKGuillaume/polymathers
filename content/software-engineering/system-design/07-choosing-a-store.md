@@ -13,32 +13,31 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What should you look at first when you choose a database?
-  options:
-  - text: The questions that the app will ask
-    correct: true
-  - text: The number of people in your company
-    note: The data does not care how many colleagues you have.
-  - text: The year in which the product came out
-    note: New or old says nothing about how it fits.
-  reference_answer: The access pattern decides which kind fits.
+  format: blanks
+  prompt: Which language is used for a relational query with SELECT and JOIN? Give the three-letter abbreviation.
+  typed: true
+  text: '{{SQL}}'
+  decoys:
+  - HTTP
+  - JSON
+  accept:
+  - - sql
+  reference_answer: SQL lets you join rows on matching keys.
   difficulty: 1
 - key: sql-or-nosql-recall-2
   concept: sql-or-nosql
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Which family fits log-in sessions that are always looked up by their id?
-  options:
-  - text: Key-value
-    correct: true
-  - text: Graph
-    note: It is for following links. A session has none to follow.
-  - text: Wide-column
-    note: It would work, but it is built for huge, sorted groups of rows.
-  reference_answer: One known key gives one value, which is the simplest kind of lookup.
+  format: blanks
+  prompt: A key-value store receives three writes to key A and two to key B. Writes replace the previous value.
+    How many keys are stored if it started empty?
+  typed: true
+  text: '{{2}} keys'
+  decoys:
+  - '3'
+  - '5'
+  reference_answer: Only A and B exist, regardless of the number of updates.
   difficulty: 1
 - key: sql-or-nosql-apply-1
   concept: sql-or-nosql
@@ -62,32 +61,32 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: How does federation split a database?
-  options:
-  - text: By subject, such as users and products
-    correct: true
-  - text: By rows, such as users A to M and N to Z
-    note: That is partitioning.
-  - text: By age, such as old rows and new rows
-    note: That is archiving, also a split of rows.
-  reference_answer: Each part has its own tables and its own load.
+  format: blanks
+  prompt: A shop splits billing, search and profiles into separate databases by function. Is this federation or
+    replication?
+  typed: true
+  text: '{{federation}}'
+  decoys:
+  - replication
+  - caching
+  accept:
+  - - Federation
+  reference_answer: Federation divides responsibilities. Replication keeps copies of the same data.
   difficulty: 1
 - key: federation-and-denormalisation-recall-2
   concept: federation-and-denormalisation
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What do you trade in denormalisation?
-  options:
-  - text: More work for each write, less for each read
-    correct: true
-  - text: More work for each read, less for each write
-    note: It is the other way round.
-  - text: More safety for the data, less speed for both
-    note: A second copy can be wrong, so it does not add safety.
-  reference_answer: It pays when reads are far more frequent than writes.
+  format: blanks
+  prompt: A display name is copied into 40 posts as well as the profile. To change it everywhere, how many records
+    must be updated?
+  typed: true
+  text: '{{41}} records'
+  decoys:
+  - '1'
+  - '40'
+  reference_answer: Denormalisation makes reads easier but creates 40 additional copies to maintain.
   difficulty: 1
 - key: federation-and-denormalisation-apply-1
   concept: federation-and-denormalisation

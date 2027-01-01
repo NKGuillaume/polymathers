@@ -13,32 +13,29 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What does a hash function do in a hash table?
-  options:
-  - text: It turns a key into a number for the slot
-    correct: true
-  - text: It locks a key so that nobody can read it
-    note: That would be encryption. This only decides the place.
-  - text: It puts the keys into alphabetical order
-    note: Hashing scatters keys. It keeps no order.
-  reference_answer: The number, modulo the table size, says where to look.
+  format: blanks
+  prompt: A table uses the remainder after division by 8 as its slot number. Where does key 29 start?
+  typed: true
+  text: Slot {{5}}
+  decoys:
+  - '3'
+  - '4'
+  reference_answer: Three groups of eight account for 24. Five remain.
   difficulty: 1
 - key: hash-tables-recall-2
   concept: hash-tables
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: Why must a key not change while it is in the table?
-  options:
-  - text: Its hash would then point to another slot
-    correct: true
-  - text: The table would then become too large
-    note: The number of entries stays the same.
-  - text: Its value would be deleted right away
-    note: The value is still there, but you would look for it in the wrong place.
-  reference_answer: The entry sits in the slot of the old key. The new key leads elsewhere.
+  format: blanks
+  prompt: An empty dictionary receives three assignments to the same key, with values 6, 8 and 9. How many keys
+    does it hold?
+  typed: true
+  text: '{{1}} key'
+  decoys:
+  - '2'
+  - '3'
+  reference_answer: Each assignment replaces the value in the same entry.
   difficulty: 1
 - key: hash-tables-apply-1
   concept: hash-tables
@@ -56,32 +53,30 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What is a collision in a hash table?
-  options:
-  - text: Two different keys get the same slot
-    correct: true
-  - text: The same key is stored a second time
-    note: That simply replaces the old value.
-  - text: Two programs use the table at once
-    note: That is a problem of concurrency, and has another name.
-  reference_answer: There are more possible keys than slots, so it has to happen at times.
+  format: blanks
+  prompt: Slot 2 already holds keys 7 and 12 in a chain. Insert a new key 17 into that chain. How many keys are
+    there now?
+  typed: true
+  text: '{{3}} keys'
+  decoys:
+  - '1'
+  - '2'
+  reference_answer: Colliding keys can share a slot while keeping separate entries.
   difficulty: 1
 - key: hash-collisions-recall-2
   concept: hash-collisions
   kind: end_check
   stage: recall
   dimension: recall
-  format: choice
-  prompt: What happens when a hash table becomes too full?
-  options:
-  - text: It grows, and the entries are placed again
-    correct: true
-  - text: It deletes the entries that are the oldest
-    note: That would lose data. A cache may do it, but a plain hash table does not.
-  - text: It stops hashing, and becomes a sorted list
-    note: It stays a hash table, with more slots.
-  reference_answer: Fewer entries per slot keep the lookups short.
+  format: blanks
+  prompt: A table has slots 0 through 7. Linear probing moves one slot forward and wraps around. Slots 7 and 0 are
+    full. Where does a key starting at 7 land if all other slots are free?
+  typed: true
+  text: Slot {{1}}
+  decoys:
+  - '0'
+  - '6'
+  reference_answer: After 7, try 0 and then 1.
   difficulty: 1
 - key: hash-collisions-apply-1
   concept: hash-collisions
