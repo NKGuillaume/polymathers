@@ -342,6 +342,7 @@ test("verification errors offer a way to retry and recovery remains available", 
 });
 
 test("sign in stays in place as verification finishes and accepts the first click", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.route("https://challenges.cloudflare.com/**", (route) =>
     route.fulfill({
       contentType: "application/javascript",
@@ -368,6 +369,7 @@ test("sign in stays in place as verification finishes and accepts the first clic
   await expect(submit).toBeDisabled();
   await page.evaluate(() => document.fonts.ready);
   const before = await submit.boundingBox();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
   await page.evaluate(() => window.dispatchEvent(new Event("test-verified")));
   await expect(submit).toBeEnabled();
   expect((await submit.boundingBox())?.y).toBe(before?.y);
