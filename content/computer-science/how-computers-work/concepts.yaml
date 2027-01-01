@@ -1,0 +1,97 @@
+- slug: hcw-bits
+  name: Bits and bytes
+  definition: A bit is 0 or 1. A byte is 8 bits.
+  prereqs: []
+- slug: hcw-binary
+  name: Binary and hex
+  definition: Binary is base 2. Hex is base 16, and one hex digit is four bits.
+  prereqs:
+  - hcw-bits
+- slug: hcw-twos-complement
+  name: Two's complement
+  definition: Negative numbers flip the bits and add one, so addition still works.
+  prereqs:
+  - hcw-binary
+- slug: hcw-overflow
+  name: Integer overflow
+  definition: A fixed width wraps around when the result does not fit.
+  prereqs:
+  - hcw-twos-complement
+- slug: hcw-floating-point
+  name: Floating-point rounding
+  definition: Most decimals cannot be stored exactly. The stored value is the nearest representable number.
+  prereqs:
+  - hcw-binary
+- slug: hcw-text
+  name: Text encoding
+  definition: Text is numbers. ASCII uses one byte. UTF-8 uses one to four.
+  prereqs:
+  - hcw-bits
+- slug: hcw-gates
+  name: Logic gates
+  definition: AND needs both inputs. OR needs one. NOT flips one.
+  prereqs:
+  - hcw-bits
+- slug: hcw-combining-gates
+  name: Combining gates
+  definition: Any rule on bits can be built from AND, OR and NOT.
+  prereqs:
+  - hcw-gates
+- slug: hcw-memory-cells
+  name: Memory cells and the clock
+  definition: A memory cell holds a bit until the clock says to store a new one.
+  prereqs:
+  - hcw-gates
+- slug: hcw-fetch-decode
+  name: Fetch decode execute
+  definition: The processor fetches an instruction, decodes it, then executes it, then the next.
+  prereqs:
+  - hcw-memory-cells
+- slug: hcw-assembly
+  name: Machine code and assembly
+  definition: Machine code is bits. Assembly is the same instructions written as words.
+  prereqs:
+  - hcw-fetch-decode
+- slug: hcw-hierarchy
+  name: The memory hierarchy
+  definition: Registers are fastest and smallest. Disk is slowest and largest.
+  prereqs: []
+- slug: hcw-caches
+  name: Caches
+  definition: A cache keeps recent data close so the next read does not go to main memory.
+  prereqs:
+  - hcw-hierarchy
+- slug: hcw-locality
+  name: Locality
+  definition: Walking data in order hits the cache. Jumping around misses it.
+  prereqs:
+  - hcw-caches
+- slug: hcw-cores
+  name: Multiple cores
+  definition: Two cores run two things at once, until they need the same data.
+  prereqs:
+  - hcw-caches
+- slug: hcw-compiling
+  name: Compiling and interpreting
+  definition: A compiler translates ahead of time. An interpreter translates as it runs.
+  prereqs: []
+- slug: hcw-linking
+  name: Linking and loading
+  definition: Linking joins compiled pieces. Loading puts the result in memory to run.
+  prereqs:
+  - hcw-compiling
+- slug: hcw-call-stack
+  name: The call stack
+  definition: Each call pushes a frame. A return pops it.
+  prereqs:
+  - hcw-compiling
+- slug: hcw-heap
+  name: The heap
+  definition: The heap holds data that outlives the call that made it.
+  prereqs:
+  - hcw-call-stack
+- slug: hcw-pointers
+  name: Pointers and references
+  definition: A pointer is an address. Following a bad one reads whatever is there now.
+  prereqs:
+  - hcw-heap

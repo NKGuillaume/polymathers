@@ -1,0 +1,8 @@
+slug: operating-systems
+title: Operating Systems
+objectives:
+- What does each program get to ignore?
+- Which process waits longest, and what does a different policy cost?
+- Which reading rules out the processor?
+- What does this program see, and what is really there?
+source: polymathers-operating-systems
