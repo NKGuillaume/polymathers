@@ -43,6 +43,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["kinetic-energy", "Energy"],
     ["mass-times-velocity", "Collisions, rotation and fluids"],
     ["springs-pull-back", "Springs and simulation"],
+    ["three-checks-for-a-broken-game", "Capstone: Fix the Game"],
   ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
