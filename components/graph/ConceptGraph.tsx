@@ -21,13 +21,14 @@ type Props = {
   ready: string[];
   weak: string[];
   review: Record<string, string>;
-  start: { view: string; at: string | null };
+  start: { view: string; at: string | null; subject?: string };
 };
 
 const STATUS: Record<Status, string> = { new: "New", progress: "In progress", mastered: "Mastered", due: "Due for review" };
 const EDGES: Record<EdgeKind, string> = { needs: "Builds on", applies: "Applies elsewhere", related: "Related", part: "Belongs to" };
 const INKS = ["text", "surface", "field", "focus", "accent"];
 const FEW = 12;
+const ALL_KINDS = Object.keys(EDGES) as EdgeKind[];
 const SELECT = `${INPUT} min-h-11 cursor-pointer py-2 text-small`;
 const ICON = "grid size-11 place-items-center rounded-ui border-[1.5px] border-field bg-surface hover:bg-surface-2";
 
@@ -51,11 +52,16 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   const [loadedView] = useState(start.view);
   const view = sent.isWhole ? askedView : loadedView;
   const [selected, setSelected] = useState(() => graph.nodes.find((n) => n.kind === "concept" && n.slug === start.at)?.id ?? null);
-  const [off, setOff] = useState<string[]>([]);
+  const subjects = useMemo(() => graph.nodes.filter((n) => n.kind === "subject").toSorted((a, b) => a.name.localeCompare(b.name)), [graph]);
+  const [off, setOff] = useState<string[]>(() => subjects.some((s) => s.slug === start.subject)
+    ? subjects.filter((s) => s.slug !== start.subject).map((s) => s.slug)
+    : []);
+  const visibleSubjects = subjects.filter((s) => !off.includes(s.slug));
+  const singleSubject = off.length && visibleSubjects.length === 1 ? visibleSubjects[0] : undefined;
   const [show, setShow] = useState("");
   const [find, setFind] = useState("");
   const [most, setMost] = useState(FEW);
-  const [kinds, setKinds] = useState<EdgeKind[]>(["needs", "applies", "related", "part"]);
+  const [kinds, setKinds] = useState<EdgeKind[]>(ALL_KINDS);
   const canvas = useRef<HTMLCanvasElement>(null);
   const inks = useRef<HTMLSpanElement>(null);
   const stage = useRef<GraphView | null>(null);
@@ -92,7 +98,7 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   const scene = useMemo(() => {
     const on = new Set(fits.filter((n) => !off.includes(n.subject)).map((n) => n.id));
     const shown = shownNodes({ nodes: graph.nodes, edges }, (n) => on.has(n.id), selected);
-    return { nodes: graph.nodes.filter((n) => shown.has(n.id)), edges, status, selected, choices: `${view} ${show}` };
+    return { nodes: graph.nodes.filter((n) => shown.has(n.id)), edges, status, selected, choices: `${view} ${show} ${off.join(",")}` };
   }, [graph, edges, fits, off, selected, status, view, show]);
   const links = useMemo(() => {
     const shown = new Set(scene.nodes.map((n) => n.id));
@@ -100,7 +106,12 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   }, [scene, edges]);
 
   useEffect(() => {
-    const made = new GraphView(canvas.current!, inks.current!, setSelected);
+    const made = new GraphView(canvas.current!, inks.current!, (id) => {
+      setSelected(id);
+      if (id && window.matchMedia("(max-width: 1023px)").matches) {
+        requestAnimationFrame(() => panel.current?.scrollIntoView({ block: "start" }));
+      }
+    });
     stage.current = made;
     return () => made.destroy();
   }, []);
@@ -110,9 +121,9 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   const node = selected ? nodes.get(selected)! : null;
   const at = node?.kind === "concept" ? node.slug : null;
   useEffect(() => {
-    const query = new URLSearchParams({ ...(askedView !== "all" && { view: askedView }), ...(at && { at }) }).toString();
+    const query = new URLSearchParams({ ...(singleSubject && { subject: singleSubject.slug }), ...(askedView !== "all" && { view: askedView }), ...(at && { at }) }).toString();
     history.replaceState(null, "", `/concepts${query && `?${query}`}`);
-  }, [askedView, at]);
+  }, [askedView, at, singleSubject]);
 
   const choose = (id: string | null) => {
     forgetFailure();
@@ -121,7 +132,6 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   };
   const see = (next: string) => { forgetFailure(); setAskedView(next); setOff([]); };
   const flip = (slug: string) => setOff((had) => (had.includes(slug) ? had.filter((s) => s !== slug) : [...had, slug]));
-  const subjects = graph.nodes.filter((n) => n.kind === "subject").toSorted((a, b) => a.name.localeCompare(b.name));
   const inside = subjects.filter((s) => counts.has(s.slug));
   const hidden = inside.filter((s) => off.includes(s.slug)).length;
   const dots = scene.nodes.filter((n) => n.kind === "concept").length;
@@ -130,10 +140,22 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
   const others = pathways.filter((p) => !enrolled.includes(p.slug));
   const nothingStarted = view === "mine" && !enrolled.length;
 
+  const reset = () => {
+    setFind("");
+    setShow("");
+    setMost(FEW);
+    setKinds(ALL_KINDS);
+    see("all");
+    choose(null);
+  };
+  const filtered = off.length || find.trim() || show || askedView !== "all" || kinds.length !== ALL_KINDS.length;
   return (
-    <div className="flex flex-col px-4 py-6 md:px-8 lg:h-dvh lg:min-h-[640px]">
+    <div className="flex flex-col px-4 py-6 md:px-8 lg:h-dvh lg:min-h-[760px]">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <h1 className="text-display-sm">Concept graph</h1>
+        <div>
+          <h1 className="text-display-sm">Concept graph</h1>
+          <p className="mt-1 text-small text-text-2">Select an idea to see what it builds on and where it leads.</p>
+        </div>
         <div role="group" aria-label="View" className="grid w-full grid-cols-2 items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
           {[["all", "All concepts"], ["mine", "My pathways"]].map(([key, name]) => (
             <button key={key} type="button" aria-pressed={askedView === key} onClick={() => see(key)} className={`${BUTTON} ${GHOST} aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-ground`}>
@@ -157,14 +179,16 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
         </div>
       </div>
 
-      <div className="mt-4 grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[minmax(0,1fr)_auto]">
-        <div className="relative h-[52dvh] min-h-80 overflow-hidden rounded-[20px] bg-surface lg:h-auto">
-          <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full touch-none select-none" />
+      <div className="mt-4 grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(300px,34%)] lg:grid-rows-[minmax(0,1fr)_auto]">
+        <div className="relative h-[46dvh] min-h-80 overflow-hidden rounded-[20px] border border-line bg-surface lg:h-auto">
+          <button type="button" className={`${BUTTON} ${GHOST} absolute bottom-2 left-2 z-1 bg-surface max-sm:px-2 lg:hidden`} onClick={() => choose(null)}>Find an idea</button>
+          <canvas ref={canvas} aria-hidden="true" className="absolute inset-x-0 top-0 h-[calc(100%-3.75rem)] w-full touch-none select-none" />
           <span ref={inks} hidden>
             {INKS.map((name) => <span key={name} data-ink={name} style={{ color: `var(--${name})` }} />)}
             {subjects.map((s) => <span key={s.slug} data-ink={s.slug} style={{ color: `var(--subject-${s.slug}, var(--text))` }} />)}
           </span>
-          <div className="absolute right-3 bottom-3 grid gap-2">
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-1 border-t border-line px-2 py-2">
+            <span className="mr-auto hidden pl-2 text-small text-text-2 lg:block">Drag to move</span>
             <button type="button" aria-label="Zoom in" onClick={() => stage.current?.zoom(1.5)} className={ICON}><PlusIcon size={18} aria-hidden="true" /></button>
             <button type="button" aria-label="Zoom out" onClick={() => stage.current?.zoom(1 / 1.5)} className={ICON}><MinusIcon size={18} aria-hidden="true" /></button>
             <button type="button" aria-label="Show the whole graph" onClick={() => stage.current?.fit()} className={ICON}><CornersOutIcon size={18} aria-hidden="true" /></button>
@@ -178,17 +202,18 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
             )}
           </div>
           {!scene.nodes.length && !needsRest && (
-            <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
+            <div className="absolute inset-x-0 top-0 bottom-16 grid place-content-center justify-items-center gap-4 p-6 text-center">
               <p>{nothingStarted ? "Start a pathway and its concepts appear here." : "No concept fits these choices."}</p>
+              {!nothingStarted && <button type="button" className={`${BUTTON} ${GHOST}`} onClick={reset}>Show all concepts</button>}
               {nothingStarted && <Link href="/pathways" className={`${BUTTON} ${PRIMARY}`}>See the pathways</Link>}
             </div>
           )}
         </div>
 
-        <div className={`${node ? "hidden lg:flex" : "flex"} flex-wrap items-center gap-x-4 lg:col-start-1 lg:row-start-2`}>
+        <div className={`${node ? "hidden lg:flex" : "flex"} order-last flex-wrap items-center gap-x-4 lg:order-none lg:col-start-1 lg:row-start-2`}>
           <fieldset className="contents">
             <legend className="sr-only">Lines to draw</legend>
-            {(Object.keys(EDGES) as EdgeKind[]).map((kind) => (
+            {ALL_KINDS.map((kind) => (
               <label key={kind} className="flex min-h-11 cursor-pointer items-center gap-2 text-small">
                 <input type="checkbox" checked={kinds.includes(kind)} onChange={() => setKinds((had) => (had.includes(kind) ? had.filter((k) => k !== kind) : [...had, kind]))} className="size-4 accent-text" />
                 <svg aria-hidden="true" viewBox="0 0 24 8" className="h-2 w-6">
@@ -204,7 +229,13 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
           </ul>
         </div>
 
-        <div ref={panel} className="min-h-0 lg:row-span-2 lg:overflow-y-auto">
+        <div ref={panel} className="min-h-0 scroll-mt-3 rounded-[20px] border border-line bg-surface p-4 lg:row-span-2 lg:overflow-y-auto">
+          {Boolean(filtered) && (
+            <div className="mb-2 flex items-center justify-between gap-2 text-small">
+              <span className="font-semibold">{singleSubject?.name ?? "Filtered view"}</span>
+              <button type="button" className="min-h-11 shrink-0 px-1 font-semibold underline" onClick={reset}>Reset filters</button>
+            </div>
+          )}
           {node ? (
             <Details key={node.id} node={node} nodes={nodes} graph={graph} pathways={pathways} status={status} review={review[node.id]} weak={weak.includes(node.id)} choose={choose} open={(slug) => { see(slug); choose(null); }} />
           ) : (
@@ -217,16 +248,19 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
                     <input type="checkbox" checked={!hidden} ref={(box) => { if (box) box.indeterminate = hidden > 0 && hidden < inside.length; }} onChange={() => setOff(hidden ? [] : inside.map((s) => s.slug))} className="size-4 accent-text" />
                     Every subject
                   </label>
-                  <div className="grid grid-cols-2 gap-x-3">
+                  <div className="grid grid-cols-2 gap-x-2">
                     {inside.map((s) => (
                       <label key={s.slug} className={`flex min-h-11 cursor-pointer items-center gap-2 text-small ${off.includes(s.slug) ? "text-text-2" : ""}`}>
                         <input type="checkbox" checked={!off.includes(s.slug)} onChange={() => flip(s.slug)} className="size-4 shrink-0 accent-text" />
                         <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ background: `var(--subject-${s.slug}, var(--text))` }} />
-                        <span className="min-w-0 leading-tight">{s.name} <span className="text-text-2 tabular-nums">{counts.get(s.slug)!.length}</span></span>
+                        <span className="min-w-0 leading-tight wrap-anywhere">{s.name} <span className="text-text-2 tabular-nums">{counts.get(s.slug)!.length}</span></span>
                       </label>
                     ))}
                   </div>
                 </fieldset>
+              )}
+              {!list.length && find.trim() && !found.hidden.length && (
+                <p role="status" className="mt-4 text-small">No matches here. Try a shorter name or reset the filters.</p>
               )}
               <h2 id="list" className="mt-4 text-title">
                 {list.length === 1 ? "1 concept" : `${list.length} concepts`}
@@ -241,10 +275,10 @@ export function ConceptGraph({ sent: firstSent, pathways, enrolled, status, read
               <ul className="mt-2">
                 {list.slice(0, most).map((n) => (
                   <li key={n.id} className="border-b border-line">
-                    <button type="button" onClick={() => choose(n.id)} className="flex min-h-12 w-full items-center gap-3 rounded-ui px-2 py-2 text-left hover:bg-surface-2">
+                    <button type="button" onClick={() => choose(n.id)} className="flex min-h-14 w-full items-center gap-2 rounded-ui py-2 text-left hover:bg-surface-2">
                       <Mark status={status[n.id] ?? "new"} tone={n.subject} />
-                      <span className="min-w-0 flex-1 font-medium">{n.name}</span>
-                      <span className="shrink-0 text-label text-text-2">{STATUS[status[n.id] ?? "new"]}</span>
+                      <span className="min-w-0 flex-1 font-medium wrap-anywhere">{n.name}</span>
+                      <span className={`max-w-24 rounded-ui px-2 py-1 text-center text-label ${status[n.id] === "due" ? "bg-accent text-on-accent" : "bg-surface-2 text-text-2"}`}>{STATUS[status[n.id] ?? "new"]}</span>
                     </button>
                   </li>
                 ))}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { WarningIcon } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { markSection } from "@/app/(app)/lesson/[slug]/actions";
@@ -140,20 +140,24 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
   const doneInEarlierVisit = new Set(sectionsIn(stops.slice(0, flow.start)).filter((s) => !stillOpen.includes(s)));
   const learnedToday = ideas.filter((i) => !doneInEarlierVisit.has(i.section));
   const progress = lessonProgress(flow, screens.length);
+  const upcoming = stops[at + 1];
+  const nextScreen = upcoming && screens[upcoming.screen];
+  const nextLabel = !nextScreen ? "Recap" : upcoming.why === "again" ? "Retry" : nextScreen.kind === "task" ? "Practice" : nextScreen.title;
+  const idea = ideas.find((item) => item.section === section);
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[1040px] flex-col px-4 md:min-h-[min(100dvh,820px)] md:px-6">
       <header className="sticky top-0 z-5 -mx-4 bg-ground px-4 pt-2 pb-3 md:-mx-6 md:px-6 md:pt-4">
         <div className="flex items-center gap-4">
           <div className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-4">
-            <h1 className="truncate text-title">{title}</h1>
+            <h1 className="line-clamp-2 text-title wrap-anywhere">{title}</h1>
             <p className="shrink-0 text-small text-text-2 tabular-nums">{progressInWords(progress)}</p>
           </div>
           <Link href={backHref} aria-label={unsaved ? "Leave the lesson. Your place isn't saved." : "Leave the lesson. Your place is saved."} className="grid size-11 shrink-0 place-items-center rounded-ui hover:bg-surface-2">
             <XIcon size={20} aria-hidden="true" />
           </Link>
         </div>
-        <div aria-hidden="true" className="mt-1 h-2.5 overflow-hidden rounded-full bg-line">
+        <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-line">
           <span className="block size-full rounded-full bg-accent shadow-[inset_0_0_0_1.5px_var(--accent-edge)] transition-transform duration-300 ease-out" style={{ transform: `translateX(${100 * Math.max(SMALLEST_FILL, progress.finished / progress.pages) - 100}%)` }} />
         </div>
         {unsaved && (
@@ -173,6 +177,14 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
         )}
       </header>
 
+      {screen && (
+        <div className="mt-3 flex items-center gap-3 text-small">
+          <span className="shrink-0 rounded-full bg-text px-3 py-1.5 font-semibold text-ground">
+            {stop.why === "again" ? "Try again" : onCard ? "Learn" : "Practice"}
+          </span>
+          <span className="min-w-0 text-text-2">{onCard && idea ? idea.name : `Section ${sections.indexOf(screen.section) + 1} of ${sections.length}`}</span>
+        </div>
+      )}
       <div ref={body} tabIndex={-1} data-screen={movedBy} className="flex flex-1 flex-col outline-none">
         {!screen ? (
           <Recap slug={slug} readHref={readHref} map={map} names={ideas.map((i) => i.name)} ideas={learnedToday.length ? learnedToday : ideas} />
@@ -187,8 +199,8 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
             nextLabel={() => "Continue"}
           />
         ) : (
-          <div key={at} className="flex flex-1 flex-col">
-            <div className={`my-auto pt-6 pb-8 ${screen.figure && screen.body ? "grid items-center gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,528px)] lg:gap-x-12" : screen.figure ? "grid gap-y-6" : "max-w-[720px]"}`}>
+          <div key={at} className="flex flex-1 flex-col gap-5 pt-4">
+            <div className={`my-auto rounded-[20px] border border-line bg-surface p-5 md:p-8 ${screen.figure && screen.body ? "grid items-center gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,528px)] lg:gap-x-12" : screen.figure ? "grid gap-y-6" : "w-full [&>div]:max-w-[720px]"}`}>
               <div className={screen.figure && screen.body ? "md:self-end" : ""}>
                 <h2 className={screen.opensIdea ? "text-display-sm text-balance md:text-display" : "text-heading"}>{screen.title}</h2>
                 {screen.body && <div className={`mt-4 [&_.reading>:last-child]:mb-0 md:mt-6 ${screen.setLarge && !screen.figure ? "[&_.reading]:text-say-sm md:[&_.reading]:text-say" : "md:[&_.reading]:text-card"}`}>{screen.body}</div>}
@@ -206,6 +218,10 @@ export function Player({ slug, title, backHref, readHref, testOutHref, screens: 
               </p>
             </div>
             <div data-bar className={BAR}>
+              <span className="mr-auto hidden min-w-0 items-center gap-2 text-small text-text-2 sm:flex">
+                <span className="shrink-0 font-semibold">Up next</span>
+                <span className="truncate">{nextLabel}</span>
+              </span>
               {canGoBack && (
                 <button type="button" onClick={() => move(-1)} className={`${BUTTON} ${GHOST} min-h-12`}>
                   Back
@@ -228,16 +244,25 @@ function Recap({ slug, readHref, ideas, map, names }: { map: { needs: Near[]; le
       <div className="my-auto grid gap-12 py-8">
         <section aria-label="Today you learned">
           <h2 className="text-display-sm md:text-display">Today you learned</h2>
-          <ul className="mt-6">
-            {ideas.map((c, i) => (
-              <li key={c.name} className="flex gap-4 border-t border-line py-4">
-                <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 animate-cell place-items-center rounded-full border-[1.5px] border-good bg-good text-ground" style={{ animationDelay: `${150 + i * 90}ms` }}>
-                  <CheckIcon size={20} weight="bold" />
-                </span>
-                <div className="min-w-0 max-w-(--measure)">
-                  <p className="text-title">{c.name}</p>
-                  {c.definition}
-                </div>
+          <p className="mt-3 text-read text-text-2">Explain each idea from memory, then check your answer.</p>
+          <ul className="mt-6 grid gap-3">
+            {ideas.map((concept) => (
+              <li key={concept.name} className="rounded-ui border border-line bg-surface">
+                {concept.definition ? (
+                  <details className="group">
+                    <summary className="flex min-h-14 cursor-pointer list-none flex-wrap items-center justify-between gap-2 rounded-ui px-5 py-4 hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+                      <span className="text-title wrap-anywhere">{concept.name}</span>
+                      <span className="flex shrink-0 items-center gap-2 text-small font-semibold">
+                        <span className="group-open:hidden">Reveal</span>
+                        <span className="hidden group-open:inline">Hide</span>
+                        <CaretDownIcon aria-hidden="true" className="group-open:rotate-180" />
+                      </span>
+                    </summary>
+                    <div className="mx-5 max-w-(--measure) border-t border-line py-4">{concept.definition}</div>
+                  </details>
+                ) : (
+                  <Link href={`${readHref}#s-${concept.section}`} className="flex min-h-14 items-center justify-between gap-4 px-5 py-4 font-bold">{concept.name}<span className="text-small underline">Read more</span></Link>
+                )}
               </li>
             ))}
           </ul>
@@ -246,7 +271,7 @@ function Recap({ slug, readHref, ideas, map, names }: { map: { needs: Near[]; le
         <p className="max-w-(--measure)">One thing left: a short checkpoint from memory. It adapts to your answers and finishes the lesson.</p>
       </div>
       <form data-bar action={startRecall.bind(null, slug)} className={BAR}>
-        <Link href={readHref} className={`${BUTTON} ${GHOST} min-h-12`}>
+        <Link href={readHref} className={`${BUTTON} ${GHOST} min-h-12 max-sm:px-2`}>
           Full version
         </Link>
         <SubmitButton className={`${ONWARD} max-sm:px-2`}>Start the checkpoint</SubmitButton>

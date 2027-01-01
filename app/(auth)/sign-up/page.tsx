@@ -14,7 +14,7 @@ export default async function SignUpPage() {
       {open ? (
         <>
           <h1 className="mb-2 text-display-sm md:text-display">Create an account</h1>
-          <p className="mb-6 text-text-2">Short, hands-on lessons in computer science, maths and more.</p>
+          <p className="mb-6 text-text-2">Save your progress and review what you learn for free.</p>
           <SignUpForm />
         </>
       ) : (
