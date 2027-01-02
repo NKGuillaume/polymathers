@@ -414,13 +414,13 @@ exercises:
 - key: capstone-own-1
   concept: owning-technology-decisions
   kind: end_check
-  stage: apply
-  dimension: application
+  stage: distinguish
+  dimension: analysis
   format: choice
   prompt: The board decides against your position. It gives reasons, names the strongest objection and a date when
     it’ll look again. What’s a fair way to take it?
   reference_answer: You may go on disagreeing. Now you know what would change *their* minds, and by when.
-  difficulty: 3
+  difficulty: 4
   options:
   - text: Write down what you’d need to see by then
     correct: true
