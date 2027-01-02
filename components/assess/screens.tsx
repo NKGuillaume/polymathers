@@ -39,6 +39,7 @@ export function questionView(q: Pick<Question, "slug" | "format" | "prompt" | "o
       format: "task",
       task: {
         format: q.format,
+        argument: q.format === "fix" && q.slug.includes("--ct-argument"),
         code: d.code,
         typed: d.typed,
         isLoose: d.isLoose,

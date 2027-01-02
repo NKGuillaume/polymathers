@@ -1,4 +1,11 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "thinking-clearly": [
+    ["what-is-an-argument", "Unit 1. Arguments and assumptions"],
+    ["evidence-and-fallacies", "Unit 2. Fallacies and bias"],
+    ["ct-13-burden", "Unit 3. Evidence and sources"],
+    ["ct-18-steelman", "Unit 4. Disagreeing and changing your mind"],
+    ["ct-capstone", "Capstone"],
+  ],
   "ai-engineering": [
     ["standing-on-big-models", "Unit 1. Model answers and how to test them"],
     ["what-the-model-reads", "Unit 2. Prompts and output formats"],

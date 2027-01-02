@@ -46,7 +46,7 @@ export function arrange(placed: string[], key: string, target: string, use: numb
 }
 
 export function Task(p: TaskProps) {
-  const Body = { blanks: Blanks, fix: Fix, order: Order, sort: Sort, link: Links }[p.view.format];
+  const Body = { blanks: Blanks, fix: p.view.argument ? ArgumentRepair : Fix, order: Order, sort: Sort, link: Links }[p.view.format];
   return (
     <div role="group" aria-labelledby={p.labelledBy}>
       <Body {...p} />
@@ -244,6 +244,56 @@ function Blanks({ view, solution, skipped, wrong, retry, onAnswer }: TaskProps) 
         </div>
       )}
     </div>
+  );
+}
+
+function ArgumentRepair({ view, solution, skipped, retry, onAnswer }: TaskProps) {
+  const [[selected, repair], put] = useSlots(2, onAnswer);
+  const lines = view.lines!;
+  const selectedIndex = solution ? solution[0] : selected;
+  const showRepairs = !!solution || selected !== null;
+  return (
+    <>
+      <p className={HINT}>{solution ? "Review the highlighted sentence and the repair." : "Choose one weak premise or inference. Then choose a revision the evidence supports."}</p>
+      <div className="mt-3 rounded-ui border border-line bg-surface p-4 text-read leading-loose">
+        {lines.map((sentence, index) => {
+          const active = selectedIndex === index;
+          const missed = solution && !skipped && selected === index && !active;
+          return (
+            <Fragment key={index}>
+              <button
+                type="button"
+                aria-pressed={active}
+                disabled={!!solution}
+                className={`inline min-h-11 max-w-full rounded px-1 text-left align-baseline wrap-anywhere focus-visible:outline-2 focus-visible:outline-focus ${active ? "bg-accent-soft font-semibold underline decoration-2 underline-offset-4" : missed ? "bg-wrong-soft line-through" : "enabled:hover:bg-surface-2"}`}
+                onClick={() => selected !== index && put([index, null])}
+              >
+                {sentence}
+                {active && solution && <span className="sr-only"> Weak sentence</span>}
+              </button>{" "}
+            </Fragment>
+          );
+        })}
+      </div>
+      {retry && <p className="mt-3 text-small text-text-2" role="status">{retry.note}</p>}
+      {showRepairs && (
+        <div className="mt-5 grid gap-2" role="group" aria-label="Choose a repair">
+          <p className="font-semibold" aria-live="polite">{solution ? "Supported revision" : `Replace sentence ${Number(selected) + 1}`}</p>
+          {view.bank.map(piece => {
+            const correct = solution && solution[1] === piece.key;
+            const picked = repair === piece.key;
+            return (
+              <button key={piece.key} type="button" disabled={!!solution} aria-pressed={picked}
+                className={`${TOKEN} w-full gap-2 ${correct ? "border-good bg-good-soft" : picked ? solution ? "border-wrong bg-wrong-soft" : "border-accent-edge bg-accent-soft" : "border-field enabled:hover:bg-surface-2"}`}
+                onClick={() => put([selected, piece.key])}>
+                {piece.label}
+                {solution && (correct || picked) && <Mark right={!!correct} />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </>
   );
 }
 

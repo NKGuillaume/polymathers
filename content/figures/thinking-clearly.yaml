@@ -1,60 +1,1223 @@
 arguments:
-  kind: graph
-  alt: 'Structure of an argument. Two premises point to the conclusion, do not trust him. One is spoken: he is a politician. The other, politicians cannot be trusted, is dashed because it was left unsaid.'
-  caption: The spoken reason reaches the conclusion only with the help of a premise that nobody said. Say it aloud and you can question it.
-  height: 64
-  nodes:
-  - {id: a, x: 20, y: 9, t: He is a|politician}
-  - {id: b, x: 74, y: 9, t: No politician|can be trusted, ghost: true}
-  - {id: c, x: 50, y: 54, t: Don't trust him, mark: true}
-  edges:
-  - {a: a, b: c, t: said}
-  - {a: b, b: c, t: unsaid, dashed: true}
+- kind: ask
+  caption: The last bus leaves at six, so the club should end at five. What is the writer trying to persuade you
+    of?
+  alt: Predict the answer to this argument before comparing cases. The last bus leaves at six, so the club should
+    end at five. What is the writer trying to persuade you of?
+  options:
+  - t: End at five
+    right: true
+    note: An argument uses reasons called premises to support a conclusion.
+  - t: The bus leaves at six
+    note: An argument uses reasons called premises to support a conclusion.
+  then: A report can list the same facts without defending a decision.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for What an argument is.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Bus at six → Club ends at five → Two facts
+      caption: Bus at six → Club ends at five → Two facts
+      steps:
+      - t: Bus at six
+        mark: false
+      - t: Club ends at five
+        mark: false
+      - t: Two facts
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Bus at six → End early to catch it → Reason given
+      caption: Bus at six → End early to catch it → Reason given
+      steps:
+      - t: Bus at six
+        mark: false
+      - t: End early to catch it
+        mark: false
+      - t: Reason given
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Later bus added → Could meet later → Reconsider
+      caption: Later bus added → Could meet later → Reconsider
+      steps:
+      - t: Later bus added
+        mark: false
+      - t: Could meet later
+        mark: false
+      - t: Reconsider
+        mark: true
 validity:
-  kind: plot
-  alt: A circle for days when it rained lies inside a larger circle for days with wet grass. A highlighted dot, a day with the sprinkler on, lies in the wet circle but outside the rain circle.
-  caption: 'The dot is a counterexample: the grass is wet, and it did not rain. So "wet, therefore rain" is not valid.'
-  x: [0, 100]
-  y: [0, 82]
-  marks:
-  - area: [[89.0, 40.0], [88.786, 44.077], [88.148, 48.109], [87.091, 52.052], [85.628, 55.863], [83.775, 59.5], [81.552, 62.924], [78.983, 66.096], [76.096, 68.983], [72.924, 71.552], [69.5, 73.775], [65.863, 75.628], [62.052, 77.091], [58.109, 78.148], [54.077, 78.786], [50.0, 79.0], [45.923, 78.786], [41.891, 78.148], [37.948, 77.091], [34.137, 75.628], [30.5, 73.775], [27.076, 71.552], [23.904, 68.983], [21.017, 66.096], [18.448, 62.924], [16.225, 59.5], [14.372, 55.863], [12.909, 52.052], [11.852, 48.109], [11.214, 44.077], [11.0, 40.0], [11.214, 35.923], [11.852, 31.891], [12.909, 27.948], [14.372, 24.137], [16.225, 20.5], [18.448, 17.076], [21.017, 13.904], [23.904, 11.017], [27.076, 8.448], [30.5, 6.225], [34.137, 4.372], [37.948, 2.909], [41.891, 1.852], [45.923, 1.214], [50.0, 1.0], [54.077, 1.214], [58.109, 1.852], [62.052, 2.909], [65.863, 4.372], [69.5, 6.225], [72.924, 8.448], [76.096, 11.017], [78.983, 13.904], [81.552, 17.076], [83.775, 20.5], [85.628, 24.137], [87.091, 27.948], [88.148, 31.891], [88.786, 35.923]]
-  - area: [[54.0, 36.0], [53.896, 37.986], [53.585, 39.95], [53.07, 41.871], [52.357, 43.728], [51.454, 45.5], [50.371, 47.168], [49.12, 48.713], [47.713, 50.12], [46.168, 51.371], [44.5, 52.454], [42.728, 53.357], [40.871, 54.07], [38.95, 54.585], [36.986, 54.896], [35.0, 55.0], [33.014, 54.896], [31.05, 54.585], [29.129, 54.07], [27.272, 53.357], [25.5, 52.454], [23.832, 51.371], [22.287, 50.12], [20.88, 48.713], [19.629, 47.168], [18.546, 45.5], [17.643, 43.728], [16.93, 41.871], [16.415, 39.95], [16.104, 37.986], [16.0, 36.0], [16.104, 34.014], [16.415, 32.05], [16.93, 30.129], [17.643, 28.272], [18.546, 26.5], [19.629, 24.832], [20.88, 23.287], [22.287, 21.88], [23.832, 20.629], [25.5, 19.546], [27.272, 18.643], [29.129, 17.93], [31.05, 17.415], [33.014, 17.104], [35.0, 17.0], [36.986, 17.104], [38.95, 17.415], [40.871, 17.93], [42.728, 18.643], [44.5, 19.546], [46.168, 20.629], [47.713, 21.88], [49.12, 23.287], [50.371, 24.832], [51.454, 26.5], [52.357, 28.272], [53.07, 30.129], [53.585, 32.05], [53.896, 34.014]]
-  - text: wet grass
-    at: [50, 69]
-  - text: it rained
-    at: [35, 36]
-  - dots: [[71.0, 40.0]]
-    mark: true
-    t: sprinkler
-    at: [71, 32]
-  axes: false
-  equal: true
+- kind: ask
+  caption: All birds swim. A sparrow is a bird. Therefore a sparrow swims. Assume the first premise is false. What
+    still works?
+  alt: Predict the answer to this argument before comparing cases. All birds swim. A sparrow is a bird. Therefore
+    a sparrow swims. Assume the first premise is false. What still works?
+  options:
+  - t: The factual support
+    note: Validity means no possible case has true premises and a false conclusion.
+  - t: The inference
+    right: true
+    note: Validity means no possible case has true premises and a false conclusion.
+  then: Test the structure before investigating the facts.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Valid and sound.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. All A are B → X is A → X is B
+      caption: All A are B → X is A → X is B
+      steps:
+      - t: All A are B
+        mark: false
+      - t: X is A
+        mark: false
+      - t: X is B
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Some A are B → X is A → Unknown
+      caption: Some A are B → X is A → Unknown
+      steps:
+      - t: Some A are B
+        mark: false
+      - t: X is A
+        mark: false
+      - t: Unknown
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. All A are B → X is B → May be outside A
+      caption: All A are B → X is B → May be outside A
+      steps:
+      - t: All A are B
+        mark: false
+      - t: X is B
+        mark: false
+      - t: May be outside A
+        mark: true
+ct-map:
+- kind: ask
+  caption: A roof leaks and rain is forecast, so move the paintings. Which detail makes the forecast matter?
+  alt: Predict the answer to this argument before comparing cases. A roof leaks and rain is forecast, so move the
+    paintings. Which detail makes the forecast matter?
+  options:
+  - t: The paintings are under the leak
+    right: true
+    note: Map the evidence, the claim it supports and the action it might justify.
+  - t: The roof is old
+    note: Map the evidence, the claim it supports and the action it might justify.
+  then: Remove a reason and check whether the remaining reason still works alone.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Mapping an argument.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Rain expected → Roof sealed → No leak risk
+      caption: Rain expected → Roof sealed → No leak risk
+      steps:
+      - t: Rain expected
+        mark: false
+      - t: Roof sealed
+        mark: false
+      - t: No leak risk
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Leak present → Dry forecast → No immediate rain
+      caption: Leak present → Dry forecast → No immediate rain
+      steps:
+      - t: Leak present
+        mark: false
+      - t: Dry forecast
+        mark: false
+      - t: No immediate rain
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Rain and leak → Art below → Move art
+      caption: Rain and leak → Art below → Move art
+      steps:
+      - t: Rain and leak
+        mark: false
+      - t: Art below
+        mark: false
+      - t: Move art
+        mark: true
 induction:
-  kind: plot
-  alt: 'Sixty voters as dots, filled for one party and hollow for the other. A box marks a sample of nine taken next to one party''s office: 9 of the 9 are filled, but only 32 of all 60.'
-  caption: In the sample 9 of 9 have a filled dot, for one party. In the town it is 32 of 60. More people from the same corner would not help.
-  x: [-0.7, 9.7]
-  y: [-1.4, 6.6]
-  marks:
-  - area: [[-0.5, 1.5], [2.5, 1.5], [2.5, 4.5], [-0.5, 4.5]]
-    mark: true
-  - dots: [[0.0, 0.0], [0.0, 1.0], [0.0, 2.0], [0.0, 3.0], [0.0, 4.0], [0.0, 5.0], [1.0, 0.0], [1.0, 1.0], [1.0, 2.0], [1.0, 3.0], [1.0, 4.0], [1.0, 5.0], [2.0, 0.0], [2.0, 1.0], [2.0, 2.0], [2.0, 3.0], [2.0, 4.0], [2.0, 5.0], [3.0, 1.0], [3.0, 2.0], [4.0, 1.0], [4.0, 5.0], [5.0, 1.0], [5.0, 5.0], [7.0, 2.0], [7.0, 3.0], [7.0, 5.0], [8.0, 0.0], [8.0, 2.0], [9.0, 1.0], [9.0, 3.0], [9.0, 5.0]]
-  - dots: [[3.0, 0.0], [3.0, 3.0], [3.0, 4.0], [3.0, 5.0], [4.0, 0.0], [4.0, 2.0], [4.0, 3.0], [4.0, 4.0], [5.0, 0.0], [5.0, 2.0], [5.0, 3.0], [5.0, 4.0], [6.0, 0.0], [6.0, 1.0], [6.0, 2.0], [6.0, 3.0], [6.0, 4.0], [6.0, 5.0], [7.0, 0.0], [7.0, 1.0], [7.0, 4.0], [8.0, 1.0], [8.0, 3.0], [8.0, 4.0], [8.0, 5.0], [9.0, 0.0], [9.0, 2.0], [9.0, 4.0]]
-    hollow: true
-  - text: sample by the party office
-    at: [2.3, 6.1]
-  - text: whole town
-    at: [5, -1.1]
-  axes: false
+- kind: ask
+  caption: Nine buses ran late. Must the tenth be late?
+  alt: Predict the answer to this argument before comparing cases. Nine buses ran late. Must the tenth be late?
+  options:
+  - t: 'Yes'
+    note: Deduction claims necessity.
+  - t: 'No'
+    right: true
+    note: Deduction claims necessity.
+  then: A larger representative sample can improve a forecast without guaranteeing the next case.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Deduction and induction.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. One late bus → Little history → Weak forecast
+      caption: One late bus → Little history → Weak forecast
+      steps:
+      - t: One late bus
+        mark: false
+      - t: Little history
+        mark: false
+      - t: Weak forecast
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Many similar days → Stable pattern → Better forecast
+      caption: Many similar days → Stable pattern → Better forecast
+      steps:
+      - t: Many similar days
+        mark: false
+      - t: Stable pattern
+        mark: false
+      - t: Better forecast
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Road reopens → Conditions change → Check again
+      caption: Road reopens → Conditions change → Check again
+      steps:
+      - t: Road reopens
+        mark: false
+      - t: Conditions change
+        mark: false
+      - t: Check again
+        mark: true
+ct-abduction:
+- kind: ask
+  caption: The floor is wet near a window. What best separates rain from a leaking pipe?
+  alt: Predict the answer to this argument before comparing cases. The floor is wet near a window. What best separates
+    rain from a leaking pipe?
+  options:
+  - t: Check whether water flows during dry weather
+    right: true
+    note: An explanation earns support when it predicts an observation a rival would struggle to explain.
+  - t: Measure how wet the floor is
+    note: An explanation earns support when it predicts an observation a rival would struggle to explain.
+  then: A good fit still leaves room for a third cause.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for The best explanation.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Both plausible → Wet floor → Unresolved
+      caption: Both plausible → Wet floor → Unresolved
+      steps:
+      - t: Both plausible
+        mark: false
+      - t: Wet floor
+        mark: false
+      - t: Unresolved
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Pipe isolated → Water still flows → Check another source
+      caption: Pipe isolated → Water still flows → Check another source
+      steps:
+      - t: Pipe isolated
+        mark: false
+      - t: Water still flows
+        mark: false
+      - t: Check another source
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Window sealed → Rain stays out → Supports rain
+      caption: Window sealed → Rain stays out → Supports rain
+      steps:
+      - t: Window sealed
+        mark: false
+      - t: Rain stays out
+        mark: false
+      - t: Supports rain
+        mark: true
+ct-assumptions:
+- kind: ask
+  caption: A cheaper train ticket makes the whole trip cheaper. What might overturn that conclusion?
+  alt: Predict the answer to this argument before comparing cases. A cheaper train ticket makes the whole trip cheaper.
+    What might overturn that conclusion?
+  options:
+  - t: A costly ride to the station
+    right: true
+    note: A hidden assumption connects a reason to a conclusion.
+  - t: A shorter ride on the train
+    note: A hidden assumption connects a reason to a conclusion.
+  then: If the conclusion loses its support, you found a dependency.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Hidden assumptions.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Save 8 on fare → No other costs → Save 8
+      caption: Save 8 on fare → No other costs → Save 8
+      steps:
+      - t: Save 8 on fare
+        mark: false
+      - t: No other costs
+        mark: false
+      - t: Save 8
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Save 8 on fare → Transfer costs 8 → Tie
+      caption: Save 8 on fare → Transfer costs 8 → Tie
+      steps:
+      - t: Save 8 on fare
+        mark: false
+      - t: Transfer costs 8
+        mark: false
+      - t: Tie
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Save 8 on fare → Transfer costs 12 → Lose 4
+      caption: Save 8 on fare → Transfer costs 12 → Lose 4
+      steps:
+      - t: Save 8 on fare
+        mark: false
+      - t: Transfer costs 12
+        mark: false
+      - t: Lose 4
+        mark: true
 fallacies:
-  kind: graph
-  alt: Diagram of a straw man. The real claim, fewer cars, is swapped for a distorted one, nobody may go out. The attack hits only the distorted claim and never reaches the real one.
-  caption: The straw man. The reply knocks down a claim that nobody made, and the real one is untouched.
-  height: 62
-  nodes:
-  - {id: r, x: 22, y: 10, t: 'You said:|fewer cars'}
-  - {id: s, x: 76, y: 10, t: '"Nobody|may go out!"', mark: true}
-  - {id: x, x: 76, y: 52, t: The attack}
-  edges:
-  - {a: r, b: s, t: swap, dashed: true}
-  - {a: x, b: s, t: hits}
+- kind: ask
+  caption: A student requests one late bus. A critic replies that running buses all night is too costly. What changed?
+  alt: Predict the answer to this argument before comparing cases. A student requests one late bus. A critic replies
+    that running buses all night is too costly. What changed?
+  options:
+  - t: The proposal
+    right: true
+    note: A straw man replaces a position with an easier target.
+  - t: Only the budget estimate
+    note: A straw man replaces a position with an easier target.
+  then: Compare the reply with the exact claim before judging it.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Attacking the person or a straw man.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. One late bus → Cost of one trip → Relevant
+      caption: One late bus → Cost of one trip → Relevant
+      steps:
+      - t: One late bus
+        mark: false
+      - t: Cost of one trip
+        mark: false
+      - t: Relevant
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. One late bus → All night service → Distorted
+      caption: One late bus → All night service → Distorted
+      steps:
+      - t: One late bus
+        mark: false
+      - t: All night service
+        mark: false
+      - t: Distorted
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. One late bus → Student is lazy → Personal
+      caption: One late bus → Student is lazy → Personal
+      steps:
+      - t: One late bus
+        mark: false
+      - t: Student is lazy
+        mark: false
+      - t: Personal
+        mark: true
+ct-dilemma:
+- kind: ask
+  caption: Either ban phones or let them interrupt every lesson. What is missing?
+  alt: Predict the answer to this argument before comparing cases. Either ban phones or let them interrupt every
+    lesson. What is missing?
+  options:
+  - t: Which side is more popular
+    note: A false choice hides a feasible alternative.
+  - t: A silent mode rule
+    right: true
+    note: A false choice hides a feasible alternative.
+  then: Some questions really do have only two possible outcomes.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for False choices.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Unrestricted → Alerts sound → Interruptions
+      caption: Unrestricted → Alerts sound → Interruptions
+      steps:
+      - t: Unrestricted
+        mark: false
+      - t: Alerts sound
+        mark: false
+      - t: Interruptions
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Silent mode → Messages wait → Middle option
+      caption: Silent mode → Messages wait → Middle option
+      steps:
+      - t: Silent mode
+        mark: false
+      - t: Messages wait
+        mark: false
+      - t: Middle option
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Ban → No devices → Less access
+      caption: Ban → No devices → Less access
+      steps:
+      - t: Ban
+        mark: false
+      - t: No devices
+        mark: false
+      - t: Less access
+        mark: true
+ct-equivocation:
+- kind: ask
+  caption: A free trial costs nothing. A free citizen makes choices. Is free doing the same work?
+  alt: Predict the answer to this argument before comparing cases. A free trial costs nothing. A free citizen makes
+    choices. Is free doing the same work?
+  options:
+  - t: 'No'
+    right: true
+    note: Equivocation uses one word in different senses as if they were interchangeable.
+  - t: 'Yes'
+    note: Equivocation uses one word in different senses as if they were interchangeable.
+  then: Replace each use with its precise meaning and test the argument again.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Words that change meaning.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Free sample → No price → Cost
+      caption: Free sample → No price → Cost
+      steps:
+      - t: Free sample
+        mark: false
+      - t: No price
+        mark: false
+      - t: Cost
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Free person → Can choose → Agency
+      caption: Free person → Can choose → Agency
+      steps:
+      - t: Free person
+        mark: false
+      - t: Can choose
+        mark: false
+      - t: Agency
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Free time → No commitment → Availability
+      caption: Free time → No commitment → Availability
+      steps:
+      - t: Free time
+        mark: false
+      - t: No commitment
+        mark: false
+      - t: Availability
+        mark: true
+ct-axes:
+- kind: ask
+  caption: A score falls from 98 to 96 on a chart starting at 95. How many points were lost?
+  alt: Predict the answer to this argument before comparing cases. A score falls from 98 to 96 on a chart starting
+    at 95. How many points were lost?
+  options:
+  - t: '2'
+    right: true
+    note: An axis sets the visual baseline.
+  - t: '67'
+    note: An axis sets the visual baseline.
+  then: A close-up can help show small changes if labeled clearly.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Misleading graphs.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Start at 95 → Lengths 3 and 1 → Looks steep
+      caption: Start at 95 → Lengths 3 and 1 → Looks steep
+      steps:
+      - t: Start at 95
+        mark: false
+      - t: Lengths 3 and 1
+        mark: false
+      - t: Looks steep
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Start at 0 → Lengths 98 and 96 → Looks slight
+      caption: Start at 0 → Lengths 98 and 96 → Looks slight
+      steps:
+      - t: Start at 0
+        mark: false
+      - t: Lengths 98 and 96
+        mark: false
+      - t: Looks slight
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Read labels → 98 minus 96 → Same 2 points
+      caption: Read labels → 98 minus 96 → Same 2 points
+      steps:
+      - t: Read labels
+        mark: false
+      - t: 98 minus 96
+        mark: false
+      - t: Same 2 points
+        mark: true
+ct-comparison:
+- kind: ask
+  caption: A club had 30 complaints and another had 12. Which has the higher complaint rate?
+  alt: Predict the answer to this argument before comparing cases. A club had 30 complaints and another had 12.
+    Which has the higher complaint rate?
+  options:
+  - t: Need membership counts
+    right: true
+    note: A count needs a denominator to become a rate.
+  - t: The first club
+    note: A count needs a denominator to become a rate.
+  then: To claim an intervention helped, compare with a similar group without it.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Missing comparisons.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. 30 of 300 → One in ten → 10%
+      caption: 30 of 300 → One in ten → 10%
+      steps:
+      - t: 30 of 300
+        mark: false
+      - t: One in ten
+        mark: false
+      - t: 10%
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. 12 of 60 → One in five → 20%
+      caption: 12 of 60 → One in five → 20%
+      steps:
+      - t: 12 of 60
+        mark: false
+      - t: One in five
+        mark: false
+      - t: 20%
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Compare rates → Smaller count → Higher rate
+      caption: Compare rates → Smaller count → Higher rate
+      steps:
+      - t: Compare rates
+        mark: false
+      - t: Smaller count
+        mark: false
+      - t: Higher rate
+        mark: true
+ct-bias:
+- kind: ask
+  caption: You suspect remote work hurts output. What should you actively look for?
+  alt: Predict the answer to this argument before comparing cases. You suspect remote work hurts output. What should
+    you actively look for?
+  options:
+  - t: Comparable teams that improved
+    right: true
+    note: Confirmation bias favors evidence that fits an existing belief.
+  - t: More reports of failure
+    note: Confirmation bias favors evidence that fits an existing belief.
+  then: Decide what would count against it before searching and apply the same standards to both sides.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Confirmation bias.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Failures only → Five examples → One-sided
+      caption: Failures only → Five examples → One-sided
+      steps:
+      - t: Failures only
+        mark: false
+      - t: Five examples
+        mark: false
+      - t: One-sided
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. All teams → Five of fifty → Base rate
+      caption: All teams → Five of fifty → Base rate
+      steps:
+      - t: All teams
+        mark: false
+      - t: Five of fifty
+        mark: false
+      - t: Base rate
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Matched teams → Similar rates → Revise
+      caption: Matched teams → Similar rates → Revise
+      steps:
+      - t: Matched teams
+        mark: false
+      - t: Similar rates
+        mark: false
+      - t: Revise
+        mark: true
+ct-burden:
+- kind: ask
+  caption: A vendor claims a filter removes every duplicate. Who should supply the initial evidence?
+  alt: Predict the answer to this argument before comparing cases. A vendor claims a filter removes every duplicate.
+    Who should supply the initial evidence?
+  options:
+  - t: The vendor
+    right: true
+    note: The person asserting a claim owes evidence suited to its scope.
+  - t: Anyone who doubts it
+    note: The person asserting a claim owes evidence suited to its scope.
+  then: Asserting the opposite creates a new burden.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for The burden of proof.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Promise → All removed → Ask for tests
+      caption: Promise → All removed → Ask for tests
+      steps:
+      - t: Promise
+        mark: false
+      - t: All removed
+        mark: false
+      - t: Ask for tests
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. No tests → Claim pending → Withhold
+      caption: No tests → Claim pending → Withhold
+      steps:
+      - t: No tests
+        mark: false
+      - t: Claim pending
+        mark: false
+      - t: Withhold
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. One duplicate → Universal fails → Reject
+      caption: One duplicate → Universal fails → Reject
+      steps:
+      - t: One duplicate
+        mark: false
+      - t: Universal fails
+        mark: false
+      - t: Reject
+        mark: true
+ct-standard:
+- kind: ask
+  caption: An assistant correctly quotes a policy then predicts a fee waiver. Which claim needs a second check?
+  alt: Predict the answer to this argument before comparing cases. An assistant correctly quotes a policy then predicts
+    a fee waiver. Which claim needs a second check?
+  options:
+  - t: The waiver prediction
+    right: true
+    note: Match the evidence to each claim and to the consequence of error.
+  - t: The verified quote
+    note: Match the evidence to each claim and to the consequence of error.
+  then: Ask what result would change the action.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for How much evidence is enough.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Quote → Original text → Supported
+      caption: Quote → Original text → Supported
+      steps:
+      - t: Quote
+        mark: false
+      - t: Original text
+        mark: false
+      - t: Supported
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Prediction → No decision yet → Uncertain
+      caption: Prediction → No decision yet → Uncertain
+      steps:
+      - t: Prediction
+        mark: false
+      - t: No decision yet
+        mark: false
+      - t: Uncertain
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Commitment → Written approval → Can proceed
+      caption: Commitment → Written approval → Can proceed
+      steps:
+      - t: Commitment
+        mark: false
+      - t: Written approval
+        mark: false
+      - t: Can proceed
+        mark: true
+ct-lateral:
+- kind: ask
+  caption: Five sites repeat a quote from a single press release. How many original accounts do you have?
+  alt: Predict the answer to this argument before comparing cases. Five sites repeat a quote from a single press
+    release. How many original accounts do you have?
+  options:
+  - t: Five
+    note: Read laterally by leaving the page to investigate its author, funding and reputation.
+  - t: One
+    right: true
+    note: Read laterally by leaving the page to investigate its author, funding and reputation.
+  then: Count independent observations separately from repeated wording.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Checking a source from the outside.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Five articles → One release → One account
+      caption: Five articles → One release → One account
+      steps:
+      - t: Five articles
+        mark: false
+      - t: One release
+        mark: false
+      - t: One account
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Add a witness → Direct observation → Second account
+      caption: Add a witness → Direct observation → Second account
+      steps:
+      - t: Add a witness
+        mark: false
+      - t: Direct observation
+        mark: false
+      - t: Second account
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Find a correction → Original changed → Review copies
+      caption: Find a correction → Original changed → Review copies
+      steps:
+      - t: Find a correction
+        mark: false
+      - t: Original changed
+        mark: false
+      - t: Review copies
+        mark: true
+ct-falsifiable:
+- kind: ask
+  caption: A coach says every outcome proves the routine works. What is missing?
+  alt: Predict the answer to this argument before comparing cases. A coach says every outcome proves the routine
+    works. What is missing?
+  options:
+  - t: A possible failure result
+    right: true
+    note: A testable claim rules out an observable outcome.
+  - t: A more enthusiastic explanation
+    note: A testable claim rules out an observable outcome.
+  then: Failed predictions may also reveal bad measurement.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Claims that could be proven wrong.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Always works → No failure defined → Cannot test
+      caption: Always works → No failure defined → Cannot test
+      steps:
+      - t: Always works
+        mark: false
+      - t: No failure defined
+        mark: false
+      - t: Cannot test
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Under ten minutes → Clock shows twelve → Prediction fails
+      caption: Under ten minutes → Clock shows twelve → Prediction fails
+      steps:
+      - t: Under ten minutes
+        mark: false
+      - t: Clock shows twelve
+        mark: false
+      - t: Prediction fails
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Clock faulty → Check timer → Repeat test
+      caption: Clock faulty → Check timer → Repeat test
+      steps:
+      - t: Clock faulty
+        mark: false
+      - t: Check timer
+        mark: false
+      - t: Repeat test
+        mark: true
+ct-delegate:
+- kind: ask
+  caption: An assistant can draft a cancellation or send it immediately. Which step should remain with the owner
+    when the booking is nonrefundable?
+  alt: Predict the answer to this argument before comparing cases. An assistant can draft a cancellation or send
+    it immediately. Which step should remain with the owner when the booking is nonrefundable?
+  options:
+  - t: Drafting
+    note: Delegation transfers a task while accountability stays with a named person.
+  - t: Sending
+    right: true
+    note: Delegation transfers a task while accountability stays with a named person.
+  then: Require approval before an irreversible step.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: 'Compare the conditions, evidence and outcomes for Delegation: hand it over or keep it.'
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Draft → Private preview → Low consequence
+      caption: Draft → Private preview → Low consequence
+      steps:
+      - t: Draft
+        mark: false
+      - t: Private preview
+        mark: false
+      - t: Low consequence
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Send → Booking lost → Approval first
+      caption: Send → Booking lost → Approval first
+      steps:
+      - t: Send
+        mark: false
+      - t: Booking lost
+        mark: false
+      - t: Approval first
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Unclear terms → Pause → Ask owner
+      caption: Unclear terms → Pause → Ask owner
+      steps:
+      - t: Unclear terms
+        mark: false
+      - t: Pause
+        mark: false
+      - t: Ask owner
+        mark: true
+ct-steelman:
+- kind: ask
+  caption: A neighbor opposes midnight deliveries because of noise. What objection should you answer?
+  alt: Predict the answer to this argument before comparing cases. A neighbor opposes midnight deliveries because
+    of noise. What objection should you answer?
+  options:
+  - t: Sleep disruption
+    right: true
+    note: Steelmanning means reconstructing the strongest fair version of an argument.
+  - t: Opposition to all deliveries
+    note: Steelmanning means reconstructing the strongest fair version of an argument.
+  then: Keep the original scope, add only defensible support and invite the speaker to correct your account.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Steelmanning.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Original → Quiet at night → Limited claim
+      caption: Original → Quiet at night → Limited claim
+      steps:
+      - t: Original
+        mark: false
+      - t: Quiet at night
+        mark: false
+      - t: Limited claim
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Distortion → No deliveries ever → Wrong scope
+      caption: Distortion → No deliveries ever → Wrong scope
+      steps:
+      - t: Distortion
+        mark: false
+      - t: No deliveries ever
+        mark: false
+      - t: Wrong scope
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Fair version → Protect sleep → Test timing
+      caption: Fair version → Protect sleep → Test timing
+      steps:
+      - t: Fair version
+        mark: false
+      - t: Protect sleep
+        mark: false
+      - t: Test timing
+        mark: true
+ct-disagreement:
+- kind: ask
+  caption: Two people agree the trip costs 20. One calls it affordable and the other disagrees. What should they
+    clarify first?
+  alt: Predict the answer to this argument before comparing cases. Two people agree the trip costs 20. One calls
+    it affordable and the other disagrees. What should they clarify first?
+  options:
+  - t: Their affordability thresholds
+    right: true
+    note: Separate disputes about facts, values and definitions.
+  - t: The printed price again
+    note: Separate disputes about facts, values and definitions.
+  then: If the facts are shared, clarify terms and priorities before collecting more data.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: 'Compare the conditions, evidence and outcomes for Finding the real disagreement: facts, values or words.'
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Different receipts → Check charges → Fact
+      caption: Different receipts → Check charges → Fact
+      steps:
+      - t: Different receipts
+        mark: false
+      - t: Check charges
+        mark: false
+      - t: Fact
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Different cutoffs → Define affordable → Word
+      caption: Different cutoffs → Define affordable → Word
+      steps:
+      - t: Different cutoffs
+        mark: false
+      - t: Define affordable
+        mark: false
+      - t: Word
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Different goals → Price or speed → Value
+      caption: Different goals → Price or speed → Value
+      steps:
+      - t: Different goals
+        mark: false
+      - t: Price or speed
+        mark: false
+      - t: Value
+        mark: true
+ct-analogy:
+- kind: ask
+  caption: A team treats a shared document like a printed flyer. Which difference matters for correcting a mistake?
+  alt: Predict the answer to this argument before comparing cases. A team treats a shared document like a printed
+    flyer. Which difference matters for correcting a mistake?
+  options:
+  - t: The font
+    note: An analogy supports an inference only through relevant similarities.
+  - t: Who can see later edits
+    right: true
+    note: An analogy supports an inference only through relevant similarities.
+  then: Check whether it also operates in the target.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Analogies.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Shared link → Edit original → Readers see change
+      caption: Shared link → Edit original → Readers see change
+      steps:
+      - t: Shared link
+        mark: false
+      - t: Edit original
+        mark: false
+      - t: Readers see change
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Paper copy → Edit original → Copies stay old
+      caption: Paper copy → Edit original → Copies stay old
+      steps:
+      - t: Paper copy
+        mark: false
+      - t: Edit original
+        mark: false
+      - t: Copies stay old
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Downloaded file → Separate copy → Check distribution
+      caption: Downloaded file → Separate copy → Check distribution
+      steps:
+      - t: Downloaded file
+        mark: false
+      - t: Separate copy
+        mark: false
+      - t: Check distribution
+        mark: true
+ct-thought:
+- kind: ask
+  caption: Two identical essays receive different scores after author names change. Which variable did the test
+    isolate?
+  alt: Predict the answer to this argument before comparing cases. Two identical essays receive different scores
+    after author names change. Which variable did the test isolate?
+  options:
+  - t: The displayed name
+    right: true
+    note: A thought experiment changes one feature while holding the others fixed.
+  - t: Writing quality
+    note: A thought experiment changes one feature while holding the others fixed.
+  then: An imagined outcome cannot measure real prevalence.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Thought experiments.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Same essay → Name hidden → Baseline
+      caption: Same essay → Name hidden → Baseline
+      steps:
+      - t: Same essay
+        mark: false
+      - t: Name hidden
+        mark: false
+      - t: Baseline
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Same essay → Name shown → Compare
+      caption: Same essay → Name shown → Compare
+      steps:
+      - t: Same essay
+        mark: false
+      - t: Name shown
+        mark: false
+      - t: Compare
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. New essay → Name shown → Two changes
+      caption: New essay → Name shown → Two changes
+      steps:
+      - t: New essay
+        mark: false
+      - t: Name shown
+        mark: false
+      - t: Two changes
+        mark: true
+ct-calibration:
+- kind: ask
+  caption: Ten predictions each had 70% confidence. How many successes would match that confidence exactly?
+  alt: Predict the answer to this argument before comparing cases. Ten predictions each had 70% confidence. How
+    many successes would match that confidence exactly?
+  options:
+  - t: Ten
+    note: Calibration compares stated confidence with observed frequency across similar forecasts.
+  - t: Seven
+    right: true
+    note: Calibration compares stated confidence with observed frequency across similar forecasts.
+  then: Look for a persistent gap over many cases.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Confidence as a number.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Ten forecasts → Seven right → Matches 70%
+      caption: Ten forecasts → Seven right → Matches 70%
+      steps:
+      - t: Ten forecasts
+        mark: false
+      - t: Seven right
+        mark: false
+      - t: Matches 70%
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Ten forecasts → Four right → Overconfident here
+      caption: Ten forecasts → Four right → Overconfident here
+      steps:
+      - t: Ten forecasts
+        mark: false
+      - t: Four right
+        mark: false
+      - t: Overconfident here
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Ten forecasts → Nine right → Underconfident here
+      caption: Ten forecasts → Nine right → Underconfident here
+      steps:
+      - t: Ten forecasts
+        mark: false
+      - t: Nine right
+        mark: false
+      - t: Underconfident here
+        mark: true
+ct-update:
+- kind: ask
+  caption: A source retracts the only quote behind a headline. What should change first?
+  alt: Predict the answer to this argument before comparing cases. A source retracts the only quote behind a headline.
+    What should change first?
+  options:
+  - t: Confidence in that headline
+    right: true
+    note: Update the claim touched by the evidence.
+  - t: Every belief about the speaker
+    note: Update the claim touched by the evidence.
+  then: Correct the public record when other people may still rely on it.
+- kind: explore
+  caption: Compare the three cases. What changes the conclusion?
+  alt: Compare the conditions, evidence and outcomes for Changing your mind well.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Single quote → Provisional story → Wait
+      caption: Single quote → Provisional story → Wait
+      steps:
+      - t: Single quote
+        mark: false
+      - t: Provisional story
+        mark: false
+      - t: Wait
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Independent record → Corroboration → Raise confidence
+      caption: Independent record → Corroboration → Raise confidence
+      steps:
+      - t: Independent record
+        mark: false
+      - t: Corroboration
+        mark: false
+      - t: Raise confidence
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      alt: Follow the evidence in this example. Record corrected → Check scope → Revise
+      caption: Record corrected → Check scope → Revise
+      steps:
+      - t: Record corrected
+        mark: false
+      - t: Check scope
+        mark: false
+      - t: Revise
+        mark: true

@@ -1,3 +1,4 @@
+import { EditorialDesk } from "@/components/lesson/EditorialDesk";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -110,7 +111,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     }
     const frontDesk = lesson.slug === "aie-capstone" && s.section === "lab" && opensIdea;
     const example = lesson.slug === "dsa-01-pin-down-the-problem" && s.section === "principle" && opensIdea;
-    return { kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" ? <Figure figure={s.figure} captionBeside={!words} /> : frontDesk ? <FrontDesk /> : example ? <TripExample /> : null };
+    return { kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" ? <Figure figure={s.figure} captionBeside={!words} /> : lesson.slug === "ct-capstone" && s.section === "newsroom" && opensIdea ? <EditorialDesk /> : frontDesk ? <FrontDesk /> : example ? <TripExample /> : null };
   });
   const place = (c: Concept) => lesson.sections.findIndex((s) => s.concept === c.slug);
   const concepts = conceptRes.data!.map((c) => c.concepts as unknown as Concept).sort((a, b) => place(a) - place(b));
