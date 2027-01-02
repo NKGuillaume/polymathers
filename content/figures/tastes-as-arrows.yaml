@@ -490,8 +490,7 @@ linear-independence:
     note: Two already reached everything.
   - t: Nia’s taste has two answers
     note: Her taste is one spot. The recipes multiplied.
-  then: 'An arrow you can mix from the others is a spare. No spares, and everything in reach? That’s a basis: one
-    recipe for every spot.'
+  then: 'An arrow you can mix from the others is a spare. It adds no reach, only more recipes for the same spot.'
 basis-and-dimension:
 - kind: ask
   alt: Two recipe cards for the same star. After the fix, only action and romance are left.

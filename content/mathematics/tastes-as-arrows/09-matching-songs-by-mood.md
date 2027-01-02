@@ -717,7 +717,7 @@ exercises:
   difficulty: 3
   case_of: turn-it-up
 - key: the-broken-preset
-  concept: basis-and-dimension
+  concept: linear-independence
   kind: check
   dimension: application
   solved:
@@ -777,7 +777,7 @@ exercises:
   reference_answer: C is 2 of A and 1 of B, so the song is 7 of A and 6 of B. C was a spare, so nothing is lost.
   difficulty: 3
 - key: the-broken-preset-2
-  concept: basis-and-dimension
+  concept: linear-independence
   kind: check
   dimension: application
   solved:
@@ -832,7 +832,7 @@ exercises:
   difficulty: 3
   case_of: the-broken-preset
 - key: the-broken-preset-3
-  concept: basis-and-dimension
+  concept: linear-independence
   kind: check
   dimension: application
   solved:
