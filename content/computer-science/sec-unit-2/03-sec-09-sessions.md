@@ -2,8 +2,8 @@
 slug: sec-09-sessions
 title: Sessions and tokens
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - authentication
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for a session token.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Issue a token after the secret check
+  - Set a time when the token stops working
+  - Check the token on each request
+  - Refuse when the token is expired or revoked
+  reference_answer: Issue a token after the secret check → Set a time when the token stops working → Check the token on each request → Refuse when the token is expired or revoked
   difficulty: 2
   decoys:
-  - Skip the check
+  - Let the token work forever
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Let the token work forever
+    note: A stolen token would work forever.
 - key: measure
   concept: authentication
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "A token from last year is presented. How many protected actions should it allow?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
   concept: authentication
@@ -42,38 +42,38 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "Sessions last forever"
+  - "A session ends, and a stolen token should stop working"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "A session ends, and a stolen token should stop working"
   decoys:
-  - "Log the failure and continue"
+  - "Only expire tokens after a year"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Only expire tokens after a year"
+    note: A year is still a long window for a stolen token.
+  reference_answer: "A session ends, and a stolen token should stop working"
   difficulty: 2
 - key: decision
   concept: authentication
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What should happen to an old token?"
+  reference_answer: "it should stop working"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "An old token {{should stop working}}."
   decoys:
-  - "after the action"
+  - "it should work forever"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "it should work forever"
+    note: Then a stolen token never dies.
 - key: new-case
   concept: authentication
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second token was copied. How many actions should it allow after revocation?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A token from last year arrives. What should happen?"
+  reference_answer: "Refuse the request"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "Refuse the request"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Allow it"
+    note: "The token is expired."
 - key: another-measure
   concept: authentication
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: authentication
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "A user changes their password. What should happen to the old session?"
+  reference_answer: "It should stop working"
   options:
-  - text: "The integrity check"
+  - text: "It should stop working"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "It should stay valid"
+    note: "Then the thief stays logged in."
   difficulty: 2
 - key: elsewhere
   concept: authentication
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new path issues tokens with no expiry. How many of those tokens should still work after a year?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A request arrives with a token. What do you look for first?"
+  reference_answer: "Whether the token is still valid"
   options:
-  - text: "Who could read it"
+  - text: "Whether the token is still valid"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The token length"
+    note: "Length is not expiry."
   difficulty: 2
 - key: recall
   concept: authentication
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "A stolen token should stop working."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: authentication -->
 <!-- short -->
 
-An AI says a session lasts forever. What is the security move?
+An AI says a session lasts forever. What is the move?
 
 ### Try it
-An AI says a session lasts forever. What is the security move?
+An AI says a session lasts forever. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ A session ends, and a stolen token should stop working.
 <!-- concept: authentication -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+Expiry and revocation limit the window a stolen token is useful.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Sessions and tokens {#read}
 <!-- locator: Full text -->
 
-**An AI says a session lasts forever. What is the security move?** A session ends, and a stolen token should stop working.
+**An AI says a session lasts forever. What is the move?** A session ends, and a stolen token should stop working.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Issue a token after the secret check
+2. Set a time when the token stops working
+3. Check the token on each request
+4. Refuse when the token is expired or revoked
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** When does this token stop working?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

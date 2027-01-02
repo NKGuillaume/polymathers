@@ -1,212 +1,209 @@
 ---
 slug: sd-15-configuration
-title: Configuration and defaults
+title: Configuration
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- pulling-complexity-down
+- configuration
 exercises:
 - key: trace
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for adding a setting.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name the difference the setting would capture
+  - Name who needs that difference
+  - Add the setting only if the difference is real
+  - Hard-code it if only one value is ever used
+  reference_answer: Name the difference the setting would capture → Name who needs that difference → Add the setting only if the difference is real → Hard-code it if only one value is ever used
   difficulty: 2
   decoys:
-  - Skip the check
+  - Add a setting for every value
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Add a setting for every value
+    note: Unused settings are complexity.
 - key: measure
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A system has twenty settings and two are ever changed. How many settings are unused?"
+  answer: 18
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "Eighteen."
   difficulty: 2
 - key: repair
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "More settings means more flexibility"
+  - "Add a setting only for a real difference"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Add a setting only for a real difference"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Make everything configurable"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Make everything configurable"
+    note: That is complexity without a user.
+  reference_answer: "Add a setting only for a real difference"
   difficulty: 2
 - key: decision
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "When should a value be a setting?"
+  reference_answer: "when a real difference exists"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Make it a setting {{when a real difference exists}}."
   decoys:
-  - "in every caller"
+  - "always"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "always"
+    note: Always is how unused settings appear.
 - key: new-case
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A second value never changes. How many settings should it be?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "None."
   difficulty: 2
 - key: another-trace
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "A setting has had one value for a year. What should it be?"
+  reference_answer: "A constant"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "A constant"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "A setting"
+    note: "No one changes it."
 - key: another-measure
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: pulling-complexity-down
+  concept: configuration
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: pulling-complexity-down
+  concept: configuration
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "Operators must set a value that never varies. What is extra?"
+  reference_answer: "The setting"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "The setting"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "Nothing"
+    note: "A constant would do."
   difficulty: 2
 - key: elsewhere
-  concept: pulling-complexity-down
+  concept: configuration
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new system hard-codes a value that never changes. How many unused settings does it add?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: pulling-complexity-down
+  concept: configuration
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A system has many settings. What do you look for first?"
+  reference_answer: "Which settings ever change"
   options:
-  - text: "The shared decision"
+  - text: "Which settings ever change"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "How many settings there are"
+    note: "Count is not use."
   difficulty: 2
 - key: recall
-  concept: pulling-complexity-down
+  concept: configuration
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Add a setting only for a real difference."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Configuration and defaults {#prediction}
-<!-- locator: Configuration and defaults -->
-<!-- concept: pulling-complexity-down -->
+## Configuration {#prediction}
+<!-- locator: Configuration -->
+<!-- concept: configuration -->
 <!-- short -->
 
-An AI says every option should be required. What is the design move?
+An AI says more configuration is more flexible. What is the move?
 
 ### Try it
-An AI says every option should be required. What is the design move?
+An AI says more configuration is more flexible. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: pulling-complexity-down -->
+<!-- concept: configuration -->
 <!-- short -->
 
-A good default means most callers never set the option.
+Configuration is complexity. Add it only when a real difference exists.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ A good default means most callers never set the option.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: pulling-complexity-down -->
+<!-- concept: configuration -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+An unused setting is complexity someone must understand.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Configuration and defaults {#read}
+## Configuration {#read}
 <!-- locator: Full text -->
 
-**An AI says every option should be required. What is the design move?** A good default means most callers never set the option.
+**An AI says more configuration is more flexible. What is the move?** Configuration is complexity. Add it only when a real difference exists.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name the difference the setting would capture
+2. Name who needs that difference
+3. Add the setting only if the difference is real
+4. Hard-code it if only one value is ever used
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Does this value ever change?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

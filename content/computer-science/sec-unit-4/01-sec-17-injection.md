@@ -2,8 +2,8 @@
 slug: sec-17-injection
 title: Injection
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - injection
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for handling a search term.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Take the search term as data
+  - Keep it out of the command text
+  - Pass it as a separate value
+  - Check that the term cannot change the command
+  reference_answer: Take the search term as data → Keep it out of the command text → Pass it as a separate value → Check that the term cannot change the command
   difficulty: 2
   decoys:
-  - Skip the check
+  - Place the term into the command text
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Place the term into the command text
+    note: Then the attacker writes the command.
 - key: measure
   concept: injection
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
+  prompt: "User input is placed into a SQL query. How many of those queries can the attacker change?"
   answer: 1
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "All of them."
   difficulty: 2
 - key: repair
   concept: injection
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "User input is just data, so it can go in the command"
+  - "Treat input as data, not as instructions"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "Treat input as data, not as instructions"
   decoys:
-  - "Log the failure and continue"
+  - "Escape only quotes"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Escape only quotes"
+    note: Escaping is easy to get wrong. Separate the value.
+  reference_answer: "Treat input as data, not as instructions"
   difficulty: 2
 - key: decision
   concept: injection
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What should user input never become?"
+  reference_answer: "part of the command"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "User input should never become {{part of the command}}."
   decoys:
-  - "after the action"
+  - "a separate value"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "a separate value"
+    note: A separate value is the safe move.
 - key: new-case
   concept: injection
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
-  answer: 0
+  prompt: "A second field is placed into a shell command. How many of those commands can the attacker change?"
+  answer: 1
   tolerance: 0
-  reference_answer: "None."
+  reference_answer: "All of them."
   difficulty: 2
 - key: another-trace
   concept: injection
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A search term contains a quote and a drop command. What can the attacker do?"
+  reference_answer: "Write the command"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "Write the command"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Only fill a form"
+    note: "The term became instructions."
 - key: another-measure
   concept: injection
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: injection
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "User input became a command. What was treated as instructions?"
+  reference_answer: "The input"
   options:
-  - text: "The integrity check"
+  - text: "The input"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "The page title"
+    note: "The title was not the input."
   difficulty: 2
 - key: elsewhere
   concept: injection
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new path puts input into a command. How many of those commands stay unchanged?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A query did something unexpected. What do you look for first?"
+  reference_answer: "Whether input became part of the command"
   options:
-  - text: "Who could read it"
+  - text: "Whether input became part of the command"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The query length"
+    note: "Length is not the problem."
   difficulty: 2
 - key: recall
   concept: injection
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "Treat input as data, not as instructions."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: injection -->
 <!-- short -->
 
-An AI says user input is just data. What is the security move?
+An AI says user input is just data. What is the move?
 
 ### Try it
-An AI says user input is just data. What is the security move?
+An AI says user input is just data. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ Treat input as data, not as instructions, or the attacker writes the command.
 <!-- concept: injection -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+If input is part of the command, the attacker writes the command.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Injection {#read}
 <!-- locator: Full text -->
 
-**An AI says user input is just data. What is the security move?** Treat input as data, not as instructions, or the attacker writes the command.
+**An AI says user input is just data. What is the move?** Treat input as data, not as instructions, or the attacker writes the command.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Take the search term as data
+2. Keep it out of the command text
+3. Pass it as a separate value
+4. Check that the term cannot change the command
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Can this input change what the command does?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

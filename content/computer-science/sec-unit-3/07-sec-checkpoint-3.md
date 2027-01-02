@@ -15,7 +15,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The file name is hidden but the contents are plain. Is it encrypted?"
+  prompt: "A spreadsheet's title is hidden. Can someone without a key still read the cells?"
   reference_answer: "No"
   options:
   - text: "No"
@@ -29,7 +29,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "One bit of the message changed and the check still passed. What failed?"
+  prompt: "One character in a payment message was altered and the check passed. What should have happened?"
   reference_answer: "The integrity check"
   options:
   - text: "The integrity check"
@@ -43,7 +43,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The message crosses a network you do not control. What protects it?"
+  prompt: "A receipt travels across a public wifi network with no protection. What should have wrapped the receipt before it left?"
   reference_answer: "Encryption on the path"
   options:
   - text: "Encryption on the path"
@@ -57,7 +57,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A key was copied. What should happen to the old key?"
+  prompt: "An API key was copied last week. What should be true of that key today?"
   reference_answer: "It should stop working"
   options:
   - text: "It should stop working"
@@ -71,7 +71,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Anyone can attach your name to a message. What is missing?"
+  prompt: "A note claims to be from the billing system but has no signature. Should you act on it?"
   reference_answer: "A signature check"
   options:
   - text: "A signature check"
@@ -85,7 +85,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A message arrived changed and was accepted. What check failed?"
+  prompt: "A shipped update arrived with one byte different and was applied. What check failed to run?"
   reference_answer: "The integrity check"
   options:
   - text: "The integrity check"

@@ -5,79 +5,80 @@ objectives:
 - Can you use the unit without the lesson name?
 concepts:
 - information-hiding
-- design-it-twice
-- precise-names
-- useful-comments
+- design-twice
+- names
+- comments
+- obvious-code
 exercises:
 - key: field-01
-  concept: design-it-twice
+  concept: design-twice
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "The first design works. What does writing a second one reveal?"
-  reference_answer: "The trade-offs"
+  prompt: "You sketched one design and started building. What was skipped?"
+  reference_answer: "A second design to compare"
   options:
-  - text: "The trade-offs"
+  - text: "A second design to compare"
     correct: true
-  - text: "That the first was perfect"
-    note: "That does not hide the decision."
+  - text: "More features"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-02
-  concept: precise-names
+  concept: names
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A variable is named data. What does the name fail to tell the reader?"
-  reference_answer: "What it is for"
+  prompt: "A variable named tmp holds the unpaid balance. What does the name fail to say?"
+  reference_answer: "What the value is"
   options:
-  - text: "What it is for"
+  - text: "What the value is"
     correct: true
-  - text: "Its type"
-    note: "That does not hide the decision."
+  - text: "How it is stored"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-03
-  concept: useful-comments
+  concept: comments
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A comment restates the next line of code. What does it add?"
-  reference_answer: "Nothing"
+  prompt: "A comment repeats the line below it. What fact does the comment add?"
+  reference_answer: "None"
   options:
-  - text: "Nothing"
+  - text: "None"
     correct: true
-  - text: "The invariant"
-    note: "That does not hide the decision."
+  - text: "The why"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-04
-  concept: design-it-twice
+  concept: obvious-code
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A common path does something the reader would not expect. What is that?"
-  reference_answer: "A design bug"
+  prompt: "A price rule is three nested conditions on one line. What must a reviewer reconstruct?"
+  reference_answer: "The rule"
   options:
-  - text: "A design bug"
+  - text: "The rule"
     correct: true
-  - text: "A feature"
-    note: "That does not hide the decision."
+  - text: "The line length"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-05
-  concept: useful-comments
+  concept: comments
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "The name and structure already say what the code does. What is a comment here?"
-  reference_answer: "Noise that may become a lie"
+  prompt: "You chose a timeout for a reason that is not in the code. When should that reason be written?"
+  reference_answer: "When you choose it"
   options:
-  - text: "Noise that may become a lie"
+  - text: "When you choose it"
     correct: true
-  - text: "Required"
-    note: "That does not hide the decision."
+  - text: "At the end of the project"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-inc
   concept: information-hiding
@@ -85,49 +86,46 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Two designs both work, and a later change touched three names. What does the second design need to hide?"
-  reference_answer: "The decision the names still expose"
+  prompt: "Callers depended on the order of fields in a private structure and a reorder broke them. What decision had leaked?"
+  reference_answer: "The reviewer had to reconstruct the rule"
   options:
-  - text: "The decision the names still expose"
+  - text: "The reviewer had to reconstruct the rule"
     correct: true
-  - text: "Nothing, names are free"
-    note: "That does not hide the decision."
+  - text: "The file had too many comments"
+    note: "That does not address the decision."
   difficulty: 2
 ---
 
 ## Checkpoint: Unit 4 {#prediction}
 <!-- locator: Checkpoint -->
-<!-- concept: design-it-twice -->
+<!-- concept: design-twice -->
 <!-- short -->
 
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ### Try it
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: design-it-twice -->
+<!-- concept: design-twice -->
 <!-- short -->
 
-Hide the shared decision behind one interface so the next caller does not depend on it.
-
-### A closer look
+Name the decision, count the places it lives, and move it to the place that should own it.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: design-it-twice -->
+<!-- concept: design-twice -->
 <!-- short -->
 
-Which design hides more for the next caller?
-
+Which check fails first if the claim is false?
 
 ## Checkpoint: Unit 4 {#read}
 <!-- locator: Full text -->
 
-Hide the shared decision. Prefer the design whose interface is smaller and whose callers stay simple.
+A decision in one place needs one edit. A decision in many places needs many.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-What would change your mind about which layer owns the decision?
+What would change your mind about where this decision belongs?

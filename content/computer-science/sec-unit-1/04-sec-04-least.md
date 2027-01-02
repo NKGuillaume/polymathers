@@ -2,8 +2,8 @@
 slug: sec-04-least
 title: Least privilege
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - least-privilege
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for giving a report job its rights.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Name the job the part does
+  - Name the rights that job needs
+  - Remove every other right
+  - Check that the job still works
+  reference_answer: Name the job the part does → Name the rights that job needs → Remove every other right → Check that the job still works
   difficulty: 2
   decoys:
-  - Skip the check
+  - Give the report job delete rights
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Give the report job delete rights
+    note: The report job does not need to delete.
 - key: measure
   concept: least-privilege
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "A report job needs to read. How many delete rights should it have?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
   concept: least-privilege
@@ -42,38 +42,38 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "The report job can also delete accounts"
+  - "The report job can only read the report data"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "The report job can only read the report data"
   decoys:
-  - "Log the failure and continue"
+  - "Give every job admin rights"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Give every job admin rights"
+    note: Admin rights are more than the job needs.
+  reference_answer: "The report job can only read the report data"
   difficulty: 2
 - key: decision
   concept: least-privilege
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What rights does the report job keep?"
+  reference_answer: "only the read right"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "The report job keeps {{only the read right}}."
   decoys:
-  - "after the action"
+  - "every right"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "every right"
+    note: Every right is more than the job needs.
 - key: new-case
   concept: least-privilege
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second job only sends email. How many database delete rights should it have?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A job can delete accounts but only needs to read. What is extra?"
+  reference_answer: "The delete right"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "The delete right"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "The read right"
+    note: "The read right is the one it needs."
 - key: another-measure
   concept: least-privilege
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: least-privilege
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "A backup job can also change user passwords. What is extra?"
+  reference_answer: "The password change right"
   options:
-  - text: "The integrity check"
+  - text: "The password change right"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "The backup read right"
+    note: "The backup needs the read."
   difficulty: 2
 - key: elsewhere
   concept: least-privilege
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new job only lists files. How many write rights should it have?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A job has many rights. What do you look for first?"
+  reference_answer: "Which rights the job does not need"
   options:
-  - text: "Who could read it"
+  - text: "Which rights the job does not need"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The job's name"
+    note: "The name is not a right."
   difficulty: 2
 - key: recall
   concept: least-privilege
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "A job should have only the rights its work needs."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: least-privilege -->
 <!-- short -->
 
-An AI says more access is safer. What is the security move?
+An AI says more access is safer. What is the move?
 
 ### Try it
-An AI says more access is safer. What is the security move?
+An AI says more access is safer. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ Give each part only the access it needs for its job.
 <!-- concept: least-privilege -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+Extra rights are extra ways an attacker can use the job.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Least privilege {#read}
 <!-- locator: Full text -->
 
-**An AI says more access is safer. What is the security move?** Give each part only the access it needs for its job.
+**An AI says more access is safer. What is the move?** Give each part only the access it needs for its job.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Name the job the part does
+2. Name the rights that job needs
+3. Remove every other right
+4. Check that the job still works
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Which rights does this job not need?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

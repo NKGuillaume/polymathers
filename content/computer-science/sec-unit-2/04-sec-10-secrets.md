@@ -2,8 +2,8 @@
 slug: sec-10-secrets
 title: Where secrets live
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - secrets
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for placing a database password.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Put the password outside the source file
+  - Give read access only to the part that connects
+  - Keep it out of logs
+  - Rotate it when it may have been copied
+  reference_answer: Put the password outside the source file → Give read access only to the part that connects → Keep it out of logs → Rotate it when it may have been copied
   difficulty: 2
   decoys:
-  - Skip the check
+  - Put the password in the source file
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Put the password in the source file
+    note: Anyone with the code can read it.
 - key: measure
   concept: secrets
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
+  prompt: "The password is in the source file. How many people with the code can read it?"
   answer: 1
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "At least everyone with the code."
   difficulty: 2
 - key: repair
   concept: secrets
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "The password is in the source file"
+  - "The password lives outside the code"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "The password lives outside the code"
   decoys:
-  - "Log the failure and continue"
+  - "Put the password in a comment"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Put the password in a comment"
+    note: A comment is still in the code.
+  reference_answer: "The password lives outside the code"
   difficulty: 2
 - key: decision
   concept: secrets
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "Where does the database password live?"
+  reference_answer: "outside the code"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "The password lives {{outside the code}}."
   decoys:
-  - "after the action"
+  - "in the source file"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "in the source file"
+    note: Then anyone with the code can read it.
 - key: new-case
   concept: secrets
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
-  answer: 0
+  prompt: "A second secret is in a log line. How many people with log access can read it?"
+  answer: 1
   tolerance: 0
-  reference_answer: "None."
+  reference_answer: "At least everyone with log access."
   difficulty: 2
 - key: another-trace
   concept: secrets
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A password appears in a source file. What is wrong?"
+  reference_answer: "The secret is in the code"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "The secret is in the code"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Nothing"
+    note: "Anyone with the code can read it."
 - key: another-measure
   concept: secrets
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: secrets
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "A secret was printed in a log. Who can read it?"
+  reference_answer: "Anyone with log access"
   options:
-  - text: "The integrity check"
+  - text: "Anyone with log access"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "Only the server"
+    note: "Logs are readable by more than the server."
   difficulty: 2
 - key: elsewhere
   concept: secrets
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new secret is committed to the repository. How many people with repo access can read it?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A secret moved. What do you look for first?"
+  reference_answer: "Who can read the place it moved to"
   options:
-  - text: "Who could read it"
+  - text: "Who can read the place it moved to"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The secret's length"
+    note: "Length is not access."
   difficulty: 2
 - key: recall
   concept: secrets
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "A secret should live outside the code."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: secrets -->
 <!-- short -->
 
-An AI says put the password in the code. What is the security move?
+An AI says put the password in the code. What is the move?
 
 ### Try it
-An AI says put the password in the code. What is the security move?
+An AI says put the password in the code. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ A secret lives outside the code, and only the part that needs it can read it.
 <!-- concept: secrets -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+Code is copied. A secret in the code is copied with it.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Where secrets live {#read}
 <!-- locator: Full text -->
 
-**An AI says put the password in the code. What is the security move?** A secret lives outside the code, and only the part that needs it can read it.
+**An AI says put the password in the code. What is the move?** A secret lives outside the code, and only the part that needs it can read it.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Put the password outside the source file
+2. Give read access only to the part that connects
+3. Keep it out of logs
+4. Rotate it when it may have been copied
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Who can read the place this secret lives?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

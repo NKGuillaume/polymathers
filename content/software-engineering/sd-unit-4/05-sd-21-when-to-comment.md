@@ -1,212 +1,209 @@
 ---
 slug: sd-21-when-to-comment
-title: When not to comment
+title: When to comment
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- useful-comments
+- comments
 exercises:
 - key: trace
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for capturing a why.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Notice a decision that is not obvious
+  - Write the why while you still know it
+  - Place it next to the decision
+  - Update it if the decision changes
+  reference_answer: Notice a decision that is not obvious → Write the why while you still know it → Place it next to the decision → Update it if the decision changes
   difficulty: 2
   decoys:
-  - Skip the check
+  - Plan to comment later
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Plan to comment later
+    note: Later you will have forgotten the why.
 - key: measure
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A non-obvious timeout was added with no comment. How many future readers will know why it is 30 seconds?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Add comments at the end"
+  - "Write the why when you learn it"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Write the why when you learn it"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Leave a TODO to comment"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Leave a TODO to comment"
+    note: A TODO is not the why.
+  reference_answer: "Write the why when you learn it"
   difficulty: 2
 - key: decision
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "When should you write a why comment?"
+  reference_answer: "when you learn the why"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Write the why {{when you learn it}}."
   decoys:
-  - "in every caller"
+  - "at the end"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "at the end"
+    note: By the end you may have forgotten.
 - key: new-case
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
+  prompt: "A second decision is commented when it is made. How many readers can see the why?"
   answer: 1
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "The ones who read the comment."
   difficulty: 2
 - key: another-trace
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "You just chose 30 seconds for a reason that is not in the code. What do you do?"
+  reference_answer: "Write the why now"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "Write the why now"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "Remember it for later"
+    note: "Later it will be gone."
 - key: another-measure
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: useful-comments
+  concept: comments
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: useful-comments
+  concept: comments
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "No one knows why a constant exists. What was skipped?"
+  reference_answer: "Writing the why when it was decided"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "Writing the why when it was decided"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "Nothing"
+    note: "The why was known then."
   difficulty: 2
 - key: elsewhere
-  concept: useful-comments
+  concept: comments
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new constant is commented with its why. How many readers must guess?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: useful-comments
+  concept: comments
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A constant looks arbitrary. What do you look for first?"
+  reference_answer: "Whether the why was written down"
   options:
-  - text: "The shared decision"
+  - text: "Whether the why was written down"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether the number is round"
+    note: "Round is not a reason."
   difficulty: 2
 - key: recall
-  concept: useful-comments
+  concept: comments
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Write the why when you learn it."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## When not to comment {#prediction}
-<!-- locator: When not to comment -->
-<!-- concept: useful-comments -->
+## When to comment {#prediction}
+<!-- locator: When to comment -->
+<!-- concept: comments -->
 <!-- short -->
 
-An AI says more comments always help. What is the design move?
+An AI says comments should be added at the end. What is the move?
 
 ### Try it
-An AI says more comments always help. What is the design move?
+An AI says comments should be added at the end. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: useful-comments -->
+<!-- concept: comments -->
 <!-- short -->
 
-If the name and structure are clear, a comment is noise and may become a lie.
+Write the comment when you learn the why, because that is when you know it.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ If the name and structure are clear, a comment is noise and may become a lie.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: useful-comments -->
+<!-- concept: comments -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+The moment you know the why is the moment you can record it.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## When not to comment {#read}
+## When to comment {#read}
 <!-- locator: Full text -->
 
-**An AI says more comments always help. What is the design move?** If the name and structure are clear, a comment is noise and may become a lie.
+**An AI says comments should be added at the end. What is the move?** Write the comment when you learn the why, because that is when you know it.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Notice a decision that is not obvious
+2. Write the why while you still know it
+3. Place it next to the decision
+4. Update it if the decision changes
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Will a future reader know why this value was chosen?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

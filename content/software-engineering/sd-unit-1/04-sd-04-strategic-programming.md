@@ -2,211 +2,208 @@
 slug: sd-04-strategic-programming
 title: Strategic programming
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- software-complexity
+- strategic-programming
 exercises:
 - key: trace
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for a change that will happen again.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name the change
+  - Name how many times it will happen
+  - Spend a little now to make the next one smaller
+  - Check that the next change touches fewer places
+  reference_answer: Name the change → Name how many times it will happen → Spend a little now to make the next one smaller → Check that the next change touches fewer places
   difficulty: 2
   decoys:
-  - Skip the check
+  - Ship it and leave the copies
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Ship it and leave the copies
+    note: The next change still touches every copy.
 - key: measure
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A rule will change three more times and lives in four places. How many edits does the next change need?"
+  answer: 4
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "Four, until the rule is in one place."
   difficulty: 2
 - key: repair
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Ship the feature and clean it later"
+  - "Invest a little now so the next change is smaller"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Invest a little now so the next change is smaller"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Copy the rule to ship faster"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Copy the rule to ship faster"
+    note: The copy makes the next change larger.
+  reference_answer: "Invest a little now so the next change is smaller"
   difficulty: 2
 - key: decision
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "When should you spend time on the design?"
+  reference_answer: "before the next change"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Spend a little on the design {{before the next change}}."
   decoys:
-  - "in every caller"
+  - "after all the changes"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "after all the changes"
+    note: Then every change paid the full cost.
 - key: new-case
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
-  tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
-  difficulty: 2
-- key: another-trace
-  concept: software-complexity
-  kind: check
-  dimension: application
-  format: choice
-  case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
-  difficulty: 2
-  options:
-  - text: "The shared decision"
-    correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
-- key: another-measure
-  concept: software-complexity
-  kind: check
-  dimension: application
-  format: numeric
-  case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
+  prompt: "A second rule will change twice and lives in one place. How many places does the next change touch?"
   answer: 1
   tolerance: 0
   reference_answer: "One."
   difficulty: 2
+- key: another-trace
+  concept: strategic-programming
+  kind: check
+  dimension: application
+  format: choice
+  case_of: trace
+  prompt: "A change will happen again. What do you do now?"
+  reference_answer: "Make the next one smaller"
+  difficulty: 2
+  options:
+  - text: "Make the next one smaller"
+    correct: true
+  - text: "Copy it and ship"
+    note: "The copy makes the next one larger."
+- key: another-measure
+  concept: strategic-programming
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: measure
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
+  tolerance: 0
+  reference_answer: "None."
+  difficulty: 2
 - key: another-repair
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: software-complexity
+  concept: strategic-programming
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: software-complexity
+  concept: strategic-programming
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "The same change cost more each time. What was missing?"
+  reference_answer: "An investment that shrinks the next change"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "An investment that shrinks the next change"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "More copies"
+    note: "Copies make it larger."
   difficulty: 2
 - key: elsewhere
-  concept: software-complexity
+  concept: strategic-programming
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new rule lives in one place. How many places does its next change touch?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: software-complexity
+  concept: strategic-programming
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A change keeps getting harder. What do you look for first?"
+  reference_answer: "Whether the decision is in one place"
   options:
-  - text: "The shared decision"
+  - text: "Whether the decision is in one place"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether the feature shipped"
+    note: "Shipping does not shrink the next change."
   difficulty: 2
 - key: recall
-  concept: software-complexity
+  concept: strategic-programming
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Invest a little now so the next change is smaller."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
-
 
 ## Strategic programming {#prediction}
 <!-- locator: Strategic programming -->
-<!-- concept: software-complexity -->
+<!-- concept: strategic-programming -->
 <!-- short -->
 
-An AI says the fastest fix is always the right one. What is the design move?
+An AI says ship the feature, clean it later. What is the move?
 
 ### Try it
-An AI says the fastest fix is always the right one. What is the design move?
+An AI says ship the feature, clean it later. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: software-complexity -->
+<!-- concept: strategic-programming -->
 <!-- short -->
 
-A little extra time now reduces the cost of future changes.
+Invest a little in the design now so the next change is smaller.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ A little extra time now reduces the cost of future changes.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: software-complexity -->
+<!-- concept: strategic-programming -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+A decision in one place makes every future change smaller.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Strategic programming {#read}
 <!-- locator: Full text -->
 
-**An AI says the fastest fix is always the right one. What is the design move?** A little extra time now reduces the cost of future changes.
+**An AI says ship the feature, clean it later. What is the move?** Invest a little in the design now so the next change is smaller.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name the change
+2. Name how many times it will happen
+3. Spend a little now to make the next one smaller
+4. Check that the next change touches fewer places
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Will this change happen again?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

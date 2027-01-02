@@ -15,7 +15,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "User input is placed into a command. What can the attacker do?"
+  prompt: "A search box value is concatenated into a database command. What can a visitor change?"
   reference_answer: "Write the command"
   options:
   - text: "Write the command"
@@ -29,7 +29,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A page includes what the user typed, and it runs. What was missing?"
+  prompt: "A product review includes a tag that the browser executes. What should have happened to that review before it was shown?"
   reference_answer: "Escaping"
   options:
   - text: "Escaping"
@@ -43,7 +43,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Another site sends a request using the user's login. What was missing?"
+  prompt: "A different website submits a form that uses the member's existing login. What origin check is missing?"
   reference_answer: "A check that the request came from your page"
   options:
   - text: "A check that the request came from your page"
@@ -57,7 +57,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "One caller can start unlimited work. What is missing?"
+  prompt: "One client can open a million connections. What limit is absent?"
   reference_answer: "A bound"
   options:
   - text: "A bound"
@@ -71,7 +71,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A known flaw has a public fix. What is the move?"
+  prompt: "A dependency your service loads has a public patch for a flaw. The service still loads the old version. What should change before the next deploy?"
   reference_answer: "Update or isolate"
   options:
   - text: "Update or isolate"
@@ -85,7 +85,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "User input became a command. What was treated as instructions?"
+  prompt: "A filename from a form was inserted into a shell line and the shell ran extra commands. What did the form value become?"
   reference_answer: "The input"
   options:
   - text: "The input"

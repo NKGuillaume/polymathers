@@ -15,7 +15,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A file holds customer names. What is the asset?"
+  prompt: "A pharmacy keeps prescription records. What would an attacker want from that store?"
   reference_answer: "The names"
   options:
   - text: "The names"
@@ -29,7 +29,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A service trusts every request from inside the building. Where is the boundary?"
+  prompt: "A partner system sends orders with no shared secret. What should your side refuse to believe?"
   reference_answer: "Missing"
   options:
   - text: "Missing"
@@ -43,7 +43,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "One attacker wants to read, another wants to change. Same goal?"
+  prompt: "One visitor wants the mailing list, another wants the checkout to stop. Do they want the same thing?"
   reference_answer: "No"
   options:
   - text: "No"
@@ -57,7 +57,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A report job can also delete accounts. What is extra?"
+  prompt: "A nightly summary job can also wipe user accounts. Which ability is beyond the summary?"
   reference_answer: "The delete right"
   options:
   - text: "The delete right"
@@ -71,7 +71,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The check service is down. What should the action do?"
+  prompt: "The role service is unreachable. Should a funds transfer still complete?"
   reference_answer: "Not run"
   options:
   - text: "Not run"
@@ -85,7 +85,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A log line says the action happened. Did the log stop it?"
+  prompt: "An entry notes that a download finished. Did that entry block the download?"
   reference_answer: "No"
   options:
   - text: "No"
@@ -99,7 +99,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A check was skipped and the action ran. What should have happened first?"
+  prompt: "A transfer completed and a note was written afterward. What was missing before the transfer?"
   reference_answer: "The check"
   options:
   - text: "The check"

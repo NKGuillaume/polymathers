@@ -2,8 +2,8 @@
 slug: sec-03-threats
 title: Threats and goals
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - security-assets
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for naming what an attacker wants.
   items:
   - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Name whether they want to read, change, or deny
+  - Name the check that blocks that goal
+  - Name what still works if they succeed
+  reference_answer: Name the asset → Name whether they want to read, change, or deny → Name the check that blocks that goal → Name what still works if they succeed
   difficulty: 2
   decoys:
-  - Skip the check
+  - Assume every attacker wants the password
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Assume every attacker wants the password
+    note: Some want to change data, some want to stop the service.
 - key: measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "An attacker can only deny service. How many secrets do they need to read?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None. Denial does not require reading."
   difficulty: 2
 - key: repair
   concept: security-assets
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "Every attacker wants the same secret"
+  - "Name the goal: read, change, or deny"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "Name the goal: read, change, or deny"
   decoys:
-  - "Log the failure and continue"
+  - "Treat every request as a password theft"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Treat every request as a password theft"
+    note: A denial attack may not touch a password.
+  reference_answer: "Name the goal: read, change, or deny"
   difficulty: 2
 - key: decision
   concept: security-assets
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What do you name before you pick a check?"
+  reference_answer: "the attacker goal"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "You name {{the attacker goal}} before you pick a check."
   decoys:
-  - "after the action"
+  - "the file size"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "the file size"
+    note: Size is not a goal.
 - key: new-case
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second attacker wants to change one record. How many secrets must they read to do it?"
   answer: 0
   tolerance: 0
-  reference_answer: "None."
+  reference_answer: "None. Changing does not require reading the secret."
   difficulty: 2
 - key: another-trace
   concept: security-assets
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A request tries to overwrite a record. What goal is this?"
+  reference_answer: "Change"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "Change"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Read"
+    note: "Overwriting is a change."
 - key: another-measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: security-assets
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "An attacker floods the service. What is their goal?"
+  reference_answer: "Deny"
   options:
-  - text: "The integrity check"
+  - text: "Deny"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "Read a secret"
+    note: "Flooding does not read a secret."
   difficulty: 2
 - key: elsewhere
   concept: security-assets
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new attacker wants only to change. How many secrets do they need?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "Something failed. What do you look for first?"
+  reference_answer: "Whether the attacker wanted to read, change, or deny"
   options:
-  - text: "Who could read it"
+  - text: "Whether the attacker wanted to read, change, or deny"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The file name"
+    note: "The name is not the goal."
   difficulty: 2
 - key: recall
   concept: security-assets
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "Different attackers can want to read, change, or deny."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: security-assets -->
 <!-- short -->
 
-An AI says every attacker wants the same thing. What is the security move?
+An AI says every attacker wants the same thing. What is the move?
 
 ### Try it
-An AI says every attacker wants the same thing. What is the security move?
+An AI says every attacker wants the same thing. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ Different attackers want different assets: read, change, or deny.
 <!-- concept: security-assets -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+Naming the goal tells you which check matters.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Threats and goals {#read}
 <!-- locator: Full text -->
 
-**An AI says every attacker wants the same thing. What is the security move?** Different attackers want different assets: read, change, or deny.
+**An AI says every attacker wants the same thing. What is the move?** Different attackers want different assets: read, change, or deny.
 
 1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+2. Name whether they want to read, change, or deny
+3. Name the check that blocks that goal
+4. Name what still works if they succeed
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Did they want to read, change, or stop the service?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

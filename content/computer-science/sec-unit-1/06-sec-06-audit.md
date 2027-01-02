@@ -2,8 +2,8 @@
 slug: sec-06-audit
 title: What to record
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - security-assets
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for recording an access.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Run the check
+  - Allow or refuse the action
+  - Record who asked and what happened
+  - Keep the record where the attacker cannot change it
+  reference_answer: Run the check → Allow or refuse the action → Record who asked and what happened → Keep the record where the attacker cannot change it
   difficulty: 2
   decoys:
-  - Skip the check
+  - Skip the check and only log
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Skip the check and only log
+    note: A log does not stop the action.
 - key: measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "A log line says the download happened. How many downloads did the log prevent?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None. The log recorded it."
   difficulty: 2
 - key: repair
   concept: security-assets
@@ -42,38 +42,38 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "The log is the check"
+  - "The log records what the check decided"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "The log records what the check decided"
   decoys:
-  - "Log the failure and continue"
+  - "Log the action and skip the check"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Log the action and skip the check"
+    note: Then the action runs unchecked.
+  reference_answer: "The log records what the check decided"
   difficulty: 2
 - key: decision
   concept: security-assets
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What does a log do?"
+  reference_answer: "record what happened"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "A log {{records what happened}}."
   decoys:
-  - "after the action"
+  - "stops the action"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "stops the action"
+    note: A log does not stop the action.
 - key: new-case
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second log is written after the action. How many actions did that log prevent?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A log says a delete happened. Did the log stop the delete?"
+  reference_answer: "No"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "No"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Yes"
+    note: "The log recorded the delete."
 - key: another-measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: security-assets
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "An attacker changed a record and a log line exists. What did the log do?"
+  reference_answer: "Recorded the change"
   options:
-  - text: "The integrity check"
+  - text: "Recorded the change"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "Prevented the change"
+    note: "The change already happened."
   difficulty: 2
 - key: elsewhere
   concept: security-assets
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new action is only logged. How many of those actions were stopped by the log?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A log line appears. What do you look for first?"
+  reference_answer: "Whether a check ran before the action"
   options:
-  - text: "Who could read it"
+  - text: "Whether a check ran before the action"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The log file size"
+    note: "Size is not a check."
   difficulty: 2
 - key: recall
   concept: security-assets
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "A log records what happened. It does not stop it."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: security-assets -->
 <!-- short -->
 
-An AI says logs replace checks. What is the security move?
+An AI says logs replace checks. What is the move?
 
 ### Try it
-An AI says logs replace checks. What is the security move?
+An AI says logs replace checks. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ A log records what happened. It does not stop it.
 <!-- concept: security-assets -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+The check stops the action. The log remembers it.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## What to record {#read}
 <!-- locator: Full text -->
 
-**An AI says logs replace checks. What is the security move?** A log records what happened. It does not stop it.
+**An AI says logs replace checks. What is the move?** A log records what happened. It does not stop it.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Run the check
+2. Allow or refuse the action
+3. Record who asked and what happened
+4. Keep the record where the attacker cannot change it
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Did a check run, or only a log line?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

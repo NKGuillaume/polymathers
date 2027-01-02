@@ -1,212 +1,209 @@
 ---
 slug: sd-07-layers
-title: Layers of abstraction
+title: Layers
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- layers-of-abstraction
+- layers
 exercises:
 - key: trace
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for judging a layer.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name what the layer hides from the layer above
+  - Name what a caller must still know
+  - Remove the layer if it hides nothing
+  - Keep the layer if a change below stays below
+  reference_answer: Name what the layer hides from the layer above → Name what a caller must still know → Remove the layer if it hides nothing → Keep the layer if a change below stays below
   difficulty: 2
   decoys:
-  - Skip the check
+  - Add a layer that only forwards
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Add a layer that only forwards
+    note: A forwarding layer hides nothing.
 - key: measure
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A layer only forwards calls. How many decisions does it hide?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "More layers always help"
+  - "A layer should hide something"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "A layer should hide something"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Add a layer for every class"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Add a layer for every class"
+    note: A class is not a hidden decision.
+  reference_answer: "A layer should hide something"
   difficulty: 2
 - key: decision
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "When is a layer worth keeping?"
+  reference_answer: "when it hides a decision"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Keep a layer {{when it hides a decision}}."
   decoys:
-  - "in every caller"
+  - "when it only forwards"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "when it only forwards"
+    note: Forwarding hides nothing.
 - key: new-case
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A second layer hides the storage format. How many callers must know the format?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "None."
   difficulty: 2
 - key: another-trace
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "A layer's only method calls the same method below. What does it hide?"
+  reference_answer: "Nothing"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "Nothing"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "The format"
+    note: "It only forwards."
 - key: another-measure
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: layers-of-abstraction
+  concept: layers
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: layers-of-abstraction
+  concept: layers
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "Removing a layer changed no caller. What did the layer hide?"
+  reference_answer: "Nothing"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "Nothing"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "A storage decision"
+    note: "If it hid something, callers would notice."
   difficulty: 2
 - key: elsewhere
-  concept: layers-of-abstraction
+  concept: layers
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new layer only renames a method. How many decisions does it hide?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: layers-of-abstraction
+  concept: layers
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A design has many layers. What do you look for first?"
+  reference_answer: "What each layer hides"
   options:
-  - text: "The shared decision"
+  - text: "What each layer hides"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "How many layers there are"
+    note: "Count is not hiding."
   difficulty: 2
 - key: recall
-  concept: layers-of-abstraction
+  concept: layers
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "A layer should hide something."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Layers of abstraction {#prediction}
-<!-- locator: Layers of abstraction -->
-<!-- concept: layers-of-abstraction -->
+## Layers {#prediction}
+<!-- locator: Layers -->
+<!-- concept: layers -->
 <!-- short -->
 
-An AI says more layers always help. What is the design move?
+An AI says more layers always help. What is the move?
 
 ### Try it
-An AI says more layers always help. What is the design move?
+An AI says more layers always help. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: layers-of-abstraction -->
+<!-- concept: layers -->
 <!-- short -->
 
-Each layer should hide a decision the layer below it does not.
+A layer should hide something. A layer that only forwards is a cost.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ Each layer should hide a decision the layer below it does not.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: layers-of-abstraction -->
+<!-- concept: layers -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+A layer that hides nothing is only a cost.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Layers of abstraction {#read}
+## Layers {#read}
 <!-- locator: Full text -->
 
-**An AI says more layers always help. What is the design move?** Each layer should hide a decision the layer below it does not.
+**An AI says more layers always help. What is the move?** A layer should hide something. A layer that only forwards is a cost.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name what the layer hides from the layer above
+2. Name what a caller must still know
+3. Remove the layer if it hides nothing
+4. Keep the layer if a change below stays below
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** What does this layer hide?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

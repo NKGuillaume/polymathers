@@ -1,212 +1,209 @@
 ---
 slug: sd-16-consistency
-title: Consistency reduces load
+title: Consistency
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- software-complexity
+- consistency
 exercises:
 - key: trace
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for naming a new method.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Find the existing name for this idea
+  - Use that name
+  - Change the old name only if it is wrong
+  - Check that a reader can predict the next name
+  reference_answer: Find the existing name for this idea → Use that name → Change the old name only if it is wrong → Check that a reader can predict the next name
   difficulty: 2
   decoys:
-  - Skip the check
+  - Invent a new name for the same idea
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Invent a new name for the same idea
+    note: Then the reader must learn two names.
 - key: measure
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
+  prompt: "The same idea has three names in one module. How many names should it have?"
   answer: 1
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "One."
   difficulty: 2
 - key: repair
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Each place can choose its own name"
+  - "Use the same name for the same idea"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Use the same name for the same idea"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Rename everything to be unique"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Rename everything to be unique"
+    note: Unique names hide the sameness.
+  reference_answer: "Use the same name for the same idea"
   difficulty: 2
 - key: decision
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "What should two places call the same idea?"
+  reference_answer: "the same name"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Two places should use {{the same name}} for the same idea."
   decoys:
-  - "in every caller"
+  - "different names"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "different names"
+    note: Different names force the reader to translate.
 - key: new-case
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
-  tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
-  difficulty: 2
-- key: another-trace
-  concept: software-complexity
-  kind: check
-  dimension: application
-  format: choice
-  case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
-  difficulty: 2
-  options:
-  - text: "The shared decision"
-    correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
-- key: another-measure
-  concept: software-complexity
-  kind: check
-  dimension: application
-  format: numeric
-  case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
+  prompt: "A second module uses one name for an idea. How many names must a reader learn?"
   answer: 1
   tolerance: 0
   reference_answer: "One."
   difficulty: 2
+- key: another-trace
+  concept: consistency
+  kind: check
+  dimension: application
+  format: choice
+  case_of: trace
+  prompt: "A reader cannot predict the next method's name. What is missing?"
+  reference_answer: "Consistency"
+  difficulty: 2
+  options:
+  - text: "Consistency"
+    correct: true
+  - text: "More comments"
+    note: "Comments do not make the next name predictable."
+- key: another-measure
+  concept: consistency
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: measure
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
+  tolerance: 0
+  reference_answer: "None."
+  difficulty: 2
 - key: another-repair
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: software-complexity
+  concept: consistency
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: software-complexity
+  concept: consistency
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "The same concept has two names. What should change?"
+  reference_answer: "Use one name"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "Use one name"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "Add a glossary"
+    note: "A glossary does not fix the code."
   difficulty: 2
 - key: elsewhere
-  concept: software-complexity
+  concept: consistency
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new module uses the existing name. How many new names does a reader learn?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: software-complexity
+  concept: consistency
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "Code is hard to follow. What do you look for first?"
+  reference_answer: "Whether the same idea has different names"
   options:
-  - text: "The shared decision"
+  - text: "Whether the same idea has different names"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether there are comments"
+    note: "Comments do not unify names."
   difficulty: 2
 - key: recall
-  concept: software-complexity
+  concept: consistency
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Use the same name for the same idea."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Consistency reduces load {#prediction}
-<!-- locator: Consistency reduces load -->
-<!-- concept: software-complexity -->
+## Consistency {#prediction}
+<!-- locator: Consistency -->
+<!-- concept: consistency -->
 <!-- short -->
 
-An AI says each place can use its own form. What is the design move?
+An AI says each place can name things its own way. What is the move?
 
 ### Try it
-An AI says each place can use its own form. What is the design move?
+An AI says each place can name things its own way. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: software-complexity -->
+<!-- concept: consistency -->
 <!-- short -->
 
-The same idea should look the same everywhere, so the reader does not re-learn it.
+Use the same names and patterns so a reader can predict the next place.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ The same idea should look the same everywhere, so the reader does not re-learn i
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: software-complexity -->
+<!-- concept: consistency -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+A reader who knows one place can predict the next.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Consistency reduces load {#read}
+## Consistency {#read}
 <!-- locator: Full text -->
 
-**An AI says each place can use its own form. What is the design move?** The same idea should look the same everywhere, so the reader does not re-learn it.
+**An AI says each place can name things its own way. What is the move?** Use the same names and patterns so a reader can predict the next place.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Find the existing name for this idea
+2. Use that name
+3. Change the old name only if it is wrong
+4. Check that a reader can predict the next name
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Can a reader predict the next name?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

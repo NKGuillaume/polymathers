@@ -2,8 +2,8 @@
 slug: sec-07-authn
 title: Authentication
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - authentication
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for checking who a user is.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Ask for a secret only the real user has
+  - Check the secret
+  - Issue a short-lived session if it matches
+  - Refuse if it does not
+  reference_answer: Ask for a secret only the real user has → Check the secret → Issue a short-lived session if it matches → Refuse if it does not
   difficulty: 2
   decoys:
-  - Skip the check
+  - Accept the name alone
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Accept the name alone
+    note: A name is not a secret.
 - key: measure
   concept: authentication
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "A user types a name and no secret. How many sessions should start?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
   concept: authentication
@@ -42,38 +42,38 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "A name is enough to log in"
+  - "A secret the real user has is required"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "A secret the real user has is required"
   decoys:
-  - "Log the failure and continue"
+  - "Accept any long string"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Accept any long string"
+    note: Length is not a secret check.
+  reference_answer: "A secret the real user has is required"
   difficulty: 2
 - key: decision
   concept: authentication
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What proves the user is who they claim?"
+  reference_answer: "a secret others do not have"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "Authentication checks {{a secret others do not have}}."
   decoys:
-  - "after the action"
+  - "the user's name"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "the user's name"
+    note: A name is public.
 - key: new-case
   concept: authentication
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second user knows the name but not the secret. How many sessions should they get?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A login arrives with only a username. What is missing?"
+  reference_answer: "The secret"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "The secret"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "A longer name"
+    note: "The name is not the proof."
 - key: another-measure
   concept: authentication
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: authentication
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "Someone logs in with a stolen name. What should stop them?"
+  reference_answer: "The secret check"
   options:
-  - text: "The integrity check"
+  - text: "The secret check"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "The name length"
+    note: "Name length is not a check."
   difficulty: 2
 - key: elsewhere
   concept: authentication
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new login path accepts only a name. How many sessions should it start?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A login succeeded. What do you look for first?"
+  reference_answer: "Whether a secret was checked"
   options:
-  - text: "Who could read it"
+  - text: "Whether a secret was checked"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The username spelling"
+    note: "Spelling is not the proof."
   difficulty: 2
 - key: recall
   concept: authentication
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "Authentication checks a secret the real user has."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: authentication -->
 <!-- short -->
 
-An AI says a name is enough to prove who you are. What is the security move?
+An AI says a name is enough to prove who you are. What is the move?
 
 ### Try it
-An AI says a name is enough to prove who you are. What is the security move?
+An AI says a name is enough to prove who you are. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ Authentication checks a secret the real user has and others do not.
 <!-- concept: authentication -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+Without a secret, anyone who knows the name can log in.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Authentication {#read}
 <!-- locator: Full text -->
 
-**An AI says a name is enough to prove who you are. What is the security move?** Authentication checks a secret the real user has and others do not.
+**An AI says a name is enough to prove who you are. What is the move?** Authentication checks a secret the real user has and others do not.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Ask for a secret only the real user has
+2. Check the secret
+3. Issue a short-lived session if it matches
+4. Refuse if it does not
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** What secret did this login check?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
