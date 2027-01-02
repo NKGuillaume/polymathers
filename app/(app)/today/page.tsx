@@ -1,3 +1,4 @@
+import { coreRoute, isCore } from "@/lib/daily-route";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -51,9 +52,10 @@ export default async function TodayPage() {
   const partial = progress.data!.filter((p) => !p.completed_at && (p.section_reached || readPlace(p.last_place)));
   const pathways = enrolled.data!.map((e) => {
     const p = e.pathways as unknown as { id: string; slug: string; title: string; subjects: Subject; lessons: Lesson[] };
-    const lessons = p.lessons.filter((l) => l.status === "published").sort((a, b) => a.position - b.position);
-    const saved = partial.find((row) => lessons.some((lesson) => lesson.id === row.lesson_id));
-    const resume = lessons.find((lesson) => lesson.id === saved?.lesson_id);
+    const available = p.lessons.filter((l) => l.status === "published").sort((a, b) => a.position - b.position);
+    const lessons = coreRoute(available);
+    const saved = partial.find((row) => available.some((lesson) => lesson.id === row.lesson_id));
+    const resume = available.find((lesson) => lesson.id === saved?.lesson_id);
     return { ...p, lessons, saved, done: lessons.filter((l) => done.has(l.id)).length, next: resume ?? lessons.find((l) => !done.has(l.id)) };
   }).filter((p) => p.lessons.length > 0);
   const recent = sessions.data!.map((s) => ({ ...s, lesson: s.lessons as unknown as { slug: string; title: string; pathway_id: string } | null }));
@@ -78,7 +80,7 @@ export default async function TodayPage() {
           go: "Start",
         }
       : lead?.next
-        ? { href: `/lesson/${lead.next.slug}`, verb: goNext, label: lead.next.title, side: `${lead.title}, ${activityName(lead.slug)} ${lead.next.position} of ${lead.lessons.length}${resumeNote}`, go: goNext }
+        ? { href: `/lesson/${lead.next.slug}`, verb: goNext, label: lead.next.title, side: `${lead.title}, ${isCore(lead.next) ? `${activityName(lead.slug)} ${lead.lessons.indexOf(lead.next) + 1} of ${lead.lessons.length}` : "Optional practice"}${resumeNote}`, go: goNext }
         : null;
   const heroPathway = open ? pathways.find((p) => p.id === open.lesson?.pathway_id) : due.dueCount ? undefined : lead;
 

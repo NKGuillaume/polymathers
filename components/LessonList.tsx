@@ -67,7 +67,7 @@ export function LessonList({ lessons, done, levels, next, groups }: { lessons: L
               <span className="min-w-0 flex-1">
                 <span className="block text-title">{planned ? part.title.replace(/^Unit \d+\. /, "") : part.title}</span>
                 <span className="mt-0.5 block text-small text-text-2">
-                  {planned ? (length === 1 ? "Final challenge" : `${length - 2} lessons, incident and checkpoint`) : length === 1 ? `Lesson ${part.lessons[0].position}` : `Lessons ${part.lessons[0].position} to ${part.lessons[length - 1].position}`}
+                  {planned ? (length === 1 ? "Final challenge" : `${length - 2} lessons, incident and checkpoint`) : length === 1 ? `Lesson ${part.lessons[0].position}` : part.lessons[length - 1].position - part.lessons[0].position + 1 === length ? `Lessons ${part.lessons[0].position} to ${part.lessons[length - 1].position}` : `${length} lessons`}
                   {finished > 0 && `, ${finished === length ? "all" : finished} done`}
                 </span>
               </span>

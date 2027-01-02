@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { FrontDesk } from "@/components/lesson/FrontDesk";
@@ -87,6 +88,26 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     const words = s.kind === "figure" ? s.lead : s.markdown;
     const markdown = words ?? (s.kind === "figure" && s.figure.kind === "explore" ? s.figure.caption : undefined);
     const opensIdea = steps.findIndex((x) => x.section === s.section) === i;
+    if (s.kind === "card" && s.pause) {
+      return {
+        kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: false,
+        body: <><p>{s.markdown}</p><Link className="mt-4 inline-flex min-h-12 items-center font-semibold underline" href={`/pathways/${pathway.slug}`}>Pause here and return to pathway</Link></>,
+      };
+    }
+    if (s.kind === "card" && (s.deeper || s.reflect)) {
+      return {
+        kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: false,
+        body: <>
+          {s.reflect ? <p>{s.reflect}</p> : <Prose markdown={s.markdown} terms={terms} />}
+          <details className="mt-4">
+            <summary className="min-h-11 cursor-pointer text-ui font-semibold underline">
+              {s.reflect ? "Compare your reasoning" : "Go deeper"}
+            </summary>
+            <Prose markdown={s.deeper ?? s.markdown} terms={terms} />
+          </details>
+        </>,
+      };
+    }
     const frontDesk = lesson.slug === "aie-capstone" && s.section === "lab" && opensIdea;
     const example = lesson.slug === "dsa-01-pin-down-the-problem" && s.section === "principle" && opensIdea;
     return { kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: !!markdown && isShortPlainText(markdown, opensIdea ? 34 : undefined), body: markdown && <Prose markdown={markdown} terms={terms} />, figure: s.kind === "figure" ? <Figure figure={s.figure} captionBeside={!words} /> : frontDesk ? <FrontDesk /> : example ? <TripExample /> : null };

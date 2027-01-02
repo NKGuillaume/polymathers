@@ -1,3 +1,4 @@
+import { coreRoute, isCore } from "@/lib/daily-route";
 import { unitRow, unitCheckpoint } from "@/lib/unit-route";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -38,7 +39,9 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
   ]);
   if (lessonsRes.error) throw new Error(`lesson lookup failed: ${lessonsRes.error.message}`);
   if (enrolRes.error) throw new Error(`enrolment lookup failed: ${enrolRes.error.message}`);
-  const lessons = lessonsRes.data as unknown as Lesson[];
+  const allLessons = lessonsRes.data as unknown as Lesson[];
+  const lessons = coreRoute(allLessons);
+  const extras = allLessons.filter(l => !isCore(l) && !lessons.includes(l));
   if (!lessons.length) notFound();
   type State = ConceptState & { concepts: { slug: string } };
   const [{ data: progress, error: perr }, states] = await Promise.all([
@@ -46,7 +49,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
       .from("lesson_progress")
       .select("lesson_id")
       .eq("user_id", user.id)
-      .in("lesson_id", lessons.map((l) => l.id))
+      .in("lesson_id", allLessons.map((l) => l.id))
       .not("completed_at", "is", null),
     allRows<State>("mastery lookup", (from, to) =>
       learn.from("concept_state").select("mastery, evidence_count, due, concepts!inner(slug)").eq("user_id", user.id).order("concept_id").range(from, to).overrideTypes<State[], { merge: false }>()),
@@ -55,8 +58,12 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
 
   const done = new Set(progress.map((p) => p.lesson_id as string));
   const stateOf = new Map(states.map((s) => [s.concepts.slug, s]));
-  const levels = new Map(lessons.map((l) => [l.id, weakestLevel(l.lesson_concepts.flatMap((c) => (c.concepts ? [stateOf.get(c.concepts.slug)] : [])))]));
+  const levels = new Map(allLessons.map((l) => [l.id, weakestLevel(l.lesson_concepts.flatMap((c) => (c.concepts ? [stateOf.get(c.concepts.slug)] : [])))]));
   const enrolled = !!enrolRes.data;
+  const coreDone = lessons.filter(l => done.has(l.id)).length;
+  const groups = partsOf(slug, allLessons)?.map(group => ({
+    ...group, lessons: group.lessons.filter(l => lessons.includes(l)),
+  })).filter(group => group.lessons.length);
   const next = lessons.find((l) => !done.has(l.id));
   const subject = pathway.subjects as unknown as { slug: string; name: string } | null;
   const suggested = enrolled && !next ? await nextPathway(supabase, user.id, slug) : null;
@@ -73,17 +80,17 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
     "Trace a production incident and test whether a retry is safe.",
   ] : pathway.objectives as string[];
   const summary = units ? `${lessons.length} activities` : lessonCount(lessons.length);
-  const count = `${done.size} of ${summary}`;
+  const count = `${coreDone} of ${summary}`;
 
   return (
     <div className="grid max-w-[1160px] items-start gap-x-12 px-4 py-6 md:px-12 md:py-12 lg:grid-cols-[minmax(0,1fr)_336px]">
       <div className="overflow-hidden rounded-[20px] shell lg:sticky lg:top-12 lg:col-start-2">
-        <Plate slug={slug} subject={subject?.slug} done={done.size} total={lessons.length} className="aspect-[5/2] rounded-none! lg:aspect-[4/3]" />
+        <Plate slug={slug} subject={subject?.slug} done={coreDone} total={lessons.length} className="aspect-[5/2] rounded-none! lg:aspect-[4/3]" />
         <div className="p-5 md:p-6">
           <h1 className="text-lesson-title text-balance wrap-break-word">{pathway.title}</h1>
           <p className="mt-2 text-text-2">
             {subject && <span>{subject.name}, </span>}
-            <span className="tabular-nums">{enrolled ? count : summary}</span>
+            <span className="tabular-nums">{enrolled ? count : summary}{extras.length > 0 && ` on the core route · ${extras.length} optional`}</span>
           </p>
           <div className="mt-5 [&_a]:min-h-12 [&_a]:w-full [&_button]:min-h-12 [&_button]:w-full">
             {!enrolled ? (
@@ -93,7 +100,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
             ) : next ? (
               <>
                 <Link href={`/lesson/${next.slug}`} className={`${BUTTON} ${PRIMARY}`}>
-                  {done.size ? "Continue" : "Start"}
+                  {coreDone ? "Continue" : "Start"}
                   <Pending />
                 </Link>
                 <p className="mt-3 text-small text-text-2">
@@ -102,7 +109,7 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
               </>
             ) : (
               <>
-                <p className="font-semibold">Every lesson done. Reviews keep it fresh.</p>
+                <p className="font-semibold">{extras.length ? "Core route complete. Explore optional cases below." : "Every lesson done. Reviews keep it fresh."}</p>
                 {suggested && (
                   <>
                     <Link href={`/pathways/${suggested.slug}`} className={`${BUTTON} ${PRIMARY} mt-4 h-auto text-balance`}>
@@ -147,7 +154,14 @@ export default async function PathwayPage({ params }: { params: Promise<{ slug: 
             <p className="mt-1 text-text-2">Follow ★ for the short route. Each unit closes with a real-world problem and a ten-question checkpoint.</p>
           </div>
         )}
-        <LessonList lessons={lessons} done={done} levels={levels} next={enrolled ? next : undefined} groups={partsOf(slug, lessons)} />
+        {extras.length > 0 && <p className="mt-3 text-small text-text-2">The core route covers the essentials. Optional cases are below and won’t affect your core progress.</p>}
+        <LessonList lessons={lessons} done={done} levels={levels} next={enrolled ? next : undefined} groups={groups} />
+        {extras.length > 0 && (
+          <details className="mt-6 rounded-ui border border-line p-4">
+            <summary className="cursor-pointer font-semibold">Optional practice · {extras.filter(l => done.has(l.id)).length} of {extras.length} completed</summary>
+            <LessonList lessons={extras} done={done} levels={levels} />
+          </details>
+        )}
         {pathway.sources && <SourceFooter source={pathway.sources as unknown as Source} className="mt-12 max-w-(--measure)" />}
       </div>
     </div>
