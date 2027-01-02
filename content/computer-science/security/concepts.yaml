@@ -1,0 +1,22 @@
+- slug: security-assets
+  name: Security assets
+- slug: trust-boundaries
+  name: Trust boundaries
+- slug: least-privilege
+  name: Least privilege
+- slug: fail-closed
+  name: Fail closed
+- slug: authentication
+  name: Authentication
+- slug: authorization
+  name: Authorization
+- slug: secrets
+  name: Secrets
+- slug: encryption
+  name: Encryption
+- slug: integrity
+  name: Integrity
+- slug: injection
+  name: Injection
+- slug: availability
+  name: Availability

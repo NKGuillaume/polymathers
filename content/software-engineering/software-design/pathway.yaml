@@ -1,0 +1,8 @@
+slug: software-design
+title: Software Design
+objectives:
+- What makes this hard to change later?
+- Which decision did the interface hide?
+- Who should own this complication?
+- What would change if you designed it twice?
+source: polymathers-software-design
