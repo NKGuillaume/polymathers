@@ -243,14 +243,14 @@ exercises:
   dimension: application
   format: order
   prompt: Put the work before a launch in order.
-  reference_answer: The last one is often left out. It’s the one you need on a bad day.
+  reference_answer: The fourth is often left out. It’s the one you need on a bad day.
   difficulty: 2
   items:
   - Say what’s being decided
   - List everyone it touches
   - Ask those who had no say
+  - Name who may stop it
   - Try it small, with a way back
-  - Say who stops it if it goes wrong
 - key: owner-apply-1
   concept: owning-technology-decisions
   kind: end_check

@@ -442,9 +442,13 @@ Programs like this exist, and schools do use them. So: **should the school read 
 Say your answer out loud, yes or no, before you go on. Nobody will grade it. What gets tested is whether you can carry it.
 
 ### The numbers
+Begin with what the program can do, and what it gets wrong.
+
 <!-- task: what-it-can-do -->
 
 ### The reasons
+There are good reasons on *both* sides. Sort them before you lean.
+
 <!-- task: both-sides -->
 
 ## Your position {#part-2}
@@ -455,12 +459,18 @@ Say your answer out loud, yes or no, before you go on. Nobody will grade it. Wha
 You’ll answer for *both* sides now, whichever one is yours. That’s the point.
 
 ### The objection that hurts
+Don’t take the one that’s easy to answer. Take the one that would keep you awake.
+
 <!-- task: strongest-objection -->
 
 ### You and the machine
+Whatever you decide, some of the work can go to a program. Some of it can’t. Where’s your line?
+
 <!-- task: hand-over-and-keep -->
 
 ### Six sentences
+Now put it all together, in the order that a reader needs.
+
 <!-- task: build-your-case -->
 
 ### Done

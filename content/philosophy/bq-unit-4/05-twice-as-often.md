@@ -117,7 +117,7 @@ exercises:
     reply: Then searches wouldn’t be justified equally often.
   prompt: 'Customs uses a program to pick suitcases. Report 1: “Searches are justified equally often in both halls.”
     Report 2: “Honest travelers in hall 1 are searched four times as often!” Look at the log.'
-  reference_answer: Honest people in hall 1 are paying for how many others there aren’t.
+  reference_answer: The same 10 needless searches fall on 50 honest people in one hall and on 200 in the other.
   difficulty: 4
   case_of: two-reports
 - key: two-reports-3

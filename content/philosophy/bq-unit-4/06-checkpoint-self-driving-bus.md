@@ -72,10 +72,10 @@ exercises:
     - t: According to need
       note: That would be plan 2.
     - t: The best for the worst off
-      note: They’d have to pay $2 in plan 1.
+      note: They’d have to pay 2 dollars in plan 1.
     reply: The same for all, whatever they have.
   - kind: choice
-    ask: 'Someone else: “$2 is nothing for me, and lunch for her.” Which idea of fair is that?'
+    ask: 'Someone else: “Two dollars is nothing for me, and lunch for her.” Which idea of fair is that?'
     right:
     - According to need
     wrong:
@@ -94,8 +94,8 @@ exercises:
     - t: Ask how much the bus cost to buy last year
       note: Both plans have to pay for that.
     reply: The veil again, in simple words.
-  prompt: 'The bus is paid for by the town. Plan 1: everybody pays $2 a ride. Plan 2: free for those with little
-    money, $3 for the others. Someone says: “Only the same price for everybody is fair!”'
+  prompt: 'The bus is paid for by the town. Plan 1: everybody pays 2 dollars a ride. Plan 2: free for those with
+    little money, 3 dollars for the others. Someone says: “Only the same price for everybody is fair!”'
   reference_answer: Both said “fair”. Now they know that they mean different things.
   difficulty: 2
   case_of: which-route

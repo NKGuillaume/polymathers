@@ -232,7 +232,7 @@ exercises:
   items:
   - You’re carried out of the room
   - You leave because someone threatens you
-  - You leave because you promised to
+  - You leave because a friend nags you
   - You leave because you feel like a walk
 - key: free-apply-1
   concept: free-will

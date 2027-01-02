@@ -210,7 +210,7 @@ exercises:
   stage: recall
   dimension: application
   format: order
-  prompt: Put the argument in order, with the premise that’s usually left unsaid.
+  prompt: 'Put the argument in order: the fact first, then the premise that’s usually left unsaid, then the conclusion.'
   reference_answer: Fact, value, “should”.
   difficulty: 1
   items:

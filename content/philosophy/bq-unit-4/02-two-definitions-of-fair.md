@@ -240,8 +240,9 @@ exercises:
   prompt: What can’t you have all at once?
   reference_answer: Shown in 2016 by several researchers independently.
   difficulty: 1
-  text: If one group has more {{real cases}} than the other and the system makes {{mistakes}}, a mark can’t mean
-    the same in both groups *and* hit {{innocent people}} equally often, unless it misses more.
+  text: 'If one group has more {{real cases}} than the other and the system makes {{mistakes}}, three things don’t
+    fit together: a mark means the same, real cases get caught equally often, and {{innocent people}} get hit equally
+    often.'
   decoys:
   - computers
   - money

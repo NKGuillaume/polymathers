@@ -554,7 +554,7 @@ exercises:
   stage: apply
   dimension: application
   format: order
-  prompt: Put the argument in order, with the step nobody says aloud.
+  prompt: Begin with the fact, end with the advice, and put the step nobody says aloud in between.
   reference_answer: Another patient, another middle line, another end.
   difficulty: 2
   items:

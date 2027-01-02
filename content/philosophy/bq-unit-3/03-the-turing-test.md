@@ -226,7 +226,7 @@ exercises:
   stage: recall
   dimension: application
   format: order
-  prompt: Put the argument “it thinks” in order.
+  prompt: Put the argument “it thinks” in order. Start with what was observed.
   reference_answer: The middle step is where people part.
   difficulty: 2
   items:

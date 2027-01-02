@@ -228,7 +228,7 @@ exercises:
   stage: recall
   dimension: application
   format: order
-  prompt: Put the argument about the sun in order, with its silent premise.
+  prompt: 'Put the argument about the sun in order: what was seen, then the silent premise, then the conclusion.'
   reference_answer: The middle line is the one nobody says.
   difficulty: 1
   items:
