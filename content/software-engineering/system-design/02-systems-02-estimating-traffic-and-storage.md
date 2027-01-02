@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Count 600 opens in a minute.
   items:
   - Count 600 opens in a minute
   - Divide by 60 to get 10 per second
@@ -26,16 +25,17 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: Store 500 links daily for 30 days at 2 KB each. Total decimal MB without copies?
-  answer: 30
+  prompt: Keep 8,000 bookings per day for 30 days. Each uses 2 KB. With two copies total and no overhead,
+    how many decimal MB are needed?
+  answer: 960
   tolerance: 0
-  reference_answer: Fifteen thousand records use 30000 KB.
+  reference_answer: 8,000 × 30 × 2 KB × 2 copies gives 960,000 KB. Divide by 1,000.
   difficulty: 2
 - key: repair
   concept: capacity-estimates
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Averages hide overload at the high end.
   difficulty: 2
   format: fix
@@ -49,7 +49,8 @@ exercises:
   - Plan from last month’s quietest hour
   replies:
   - piece: Plan from last month’s quietest hour
-    note: Averages hide overload at the high end.
+    note: Averages hide overload at the high end. A quiet hour hides the rush. Even two workers fall behind
+      by ten requests each second during the burst.
 - key: decision
   concept: capacity-estimates
   kind: check
@@ -68,18 +69,19 @@ exercises:
   concept: capacity-estimates
   kind: check
   dimension: application
-  prompt: At 1200 requests per second how many 500 per second servers are needed with perfect sharing?
-  reference_answer: Round 2.4 up.
+  prompt: For 300 seconds, arrivals hold at 70 per second. Two workers each handle 30 per second. Starting
+    empty with no drops, how many requests are waiting at the end?
+  reference_answer: The queue grows by ten requests each second for 300 seconds.
   difficulty: 2
   format: numeric
-  answer: 3
+  answer: 3000
   tolerance: 0
 - key: another-trace
   concept: capacity-estimates
   kind: check
   dimension: application
-  prompt: Between 100 and 900 reads per second are plausible. One server handles 400. Does one server cover
-    both?
+  prompt: Between 100 and 900 reads per second are plausible. One server handles 400. Does one server
+    cover both?
   reference_answer: The high estimate needs at least three such servers.
   difficulty: 2
   format: choice
@@ -101,19 +103,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: capacity-estimates
   kind: check
-  dimension: application
-  prompt: Both estimates fit one server with headroom. What does the range alone justify?
-  reference_answer: Availability is a separate requirement.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Keep one for capacity planning
-    correct: true
-  - text: Always split across two
-    note: Availability is a separate requirement.
   case_of: repair
+  format: numeric
+  concept: capacity-estimates
+  prompt: A burst brings 85 requests per second to identical workers handling 30 each. With perfect sharing
+    and no queue growth, how many workers are needed at minimum?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Two workers cover only 60. Three cover 90.
 - key: another-decision
   concept: capacity-estimates
   kind: check
@@ -129,8 +129,8 @@ exercises:
   concept: capacity-estimates
   kind: check
   dimension: application
-  prompt: A campaign expects 150 to 450 creates per minute for two hours. How many extra records does the
-    high scenario add compared with the low one?
+  prompt: A campaign expects 150 to 450 creates per minute for two hours. How many extra records does
+    the high scenario add compared with the low one?
   reference_answer: Multiply 300 additional creates per minute by 120.
   difficulty: 3
   format: numeric
@@ -167,8 +167,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A campaign expects 150 to 450 creates per minute for two hours. How many extra records does the
-    high scenario add compared with the low one?
+  prompt: A campaign expects 150 to 450 creates per minute for two hours. How many extra records does
+    the high scenario add compared with the low one?
   reference_answer: Multiply 300 additional creates per minute by 120.
   difficulty: 3
   format: numeric
@@ -179,8 +179,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: Between 100 and 900 reads per second are plausible. One server handles 400. Does one server cover
-    both?
+  prompt: Between 100 and 900 reads per second are plausible. One server handles 400. Does one server
+    cover both?
   reference_answer: The high estimate needs at least three such servers.
   difficulty: 2
   format: choice
@@ -208,10 +208,10 @@ exercises:
   kind: check
   dimension: application
   difficulty: 3
-  prompt: Estimate both ends before choosing a design. A campaign may bring 6000 to 54000 visits in one minute,
-    evenly spread. Each server handles 400 visits per second. Ignore redundancy.
-  reference_answer: The range is 100 to 900 per second. One server covers the low estimate. Three are needed
-    at the high end.
+  prompt: Estimate both ends before choosing a design. A campaign may bring 6000 to 54000 visits in one
+    minute, evenly spread. Each server handles 400 visits per second. Ignore redundancy.
+  reference_answer: The range is 100 to 900 per second. One server covers the low estimate. Three are
+    needed at the high end.
   format: sort
   groups:
     Low estimate:
@@ -243,8 +243,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: capacity-estimates -->
 <!-- short -->
 
@@ -255,19 +258,12 @@ Estimate a low and high rate by dividing requests by seconds. Multiply writes by
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: capacity-estimates -->
 <!-- short -->
-
-**Between 100 and 900 reads per second are plausible. One server handles 400. Does one server cover both?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -280,10 +276,8 @@ Check which end crosses the capacity limit. Averages hide overload at the high e
 
 <!-- task: new-case -->
 
-### Take it with you
-Availability is a separate requirement.
-
-**Check your result.** At 1200 requests per second how many 500 per second servers are needed with perfect sharing? 3. Round 2.4 up.
+### Before you move on
+Which assumption about sharing work matters when you add a third worker?
 
 ## Estimating traffic and storage {#read}
 <!-- locator: Full text -->
@@ -303,6 +297,19 @@ Check which end crosses the capacity limit. Averages hide overload at the high e
 **Both estimates fit one server with headroom. What does the range alone justify?** Availability is a separate requirement.
 
 **Estimate both ends before choosing a design. A campaign may bring 6000 to 54000 visits in one minute, evenly spread. Each server handles 400 visits per second. Ignore redundancy.** The range is 100 to 900 per second. One server covers the low estimate. Three are needed at the high end.
+
+### Compare the outcomes
+Compare 36,000 bookings in an hour. A worker serves 25 per second. Predict the queue after 600 seconds, starting empty with even arrivals in each interval.
+
+1. Steady, 1 worker → 10/s vs 25/s → 0 waiting
+2. Burst, 1 worker → 60/s vs 25/s → 21,000 waiting
+3. Burst, 2 workers → 60/s vs 50/s → 6,000 waiting
+4. Burst, 3 workers → 60/s vs 75/s → 0 waiting
+5. Burst, 4 workers → 60/s vs 100/s → 0 waiting
+
+**Watch for this mistake.** A quiet hour hides the rush. Even two workers fall behind by ten requests each second during the burst.
+
+**Think back.** Which assumption about sharing work matters when you add a third worker?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

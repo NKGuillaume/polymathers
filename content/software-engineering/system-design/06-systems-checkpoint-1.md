@@ -143,7 +143,9 @@ exercises:
 
 **A pizza chain**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Size a pizza chain’s ordering service. Separate what customers must be able to do from the rate at which they need to do it.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

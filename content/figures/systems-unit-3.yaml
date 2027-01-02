@@ -1,7 +1,7 @@
 caching:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A read spends 2 ms in the app and 90
-    ms fetching the same public destination. Which step offers the largest saving?
+  alt: Make a prediction before exploring the example. A read spends 2 ms in the app and 90 ms fetching
+    the same public destination. Which step offers the largest saving?
   caption: A read spends 2 ms in the app and 90 ms fetching the same public destination. Which step offers
     the largest saving?
   options:
@@ -12,53 +12,54 @@ caching:
     note: Repeated storage reads dominate the delay.
   then: A cache stores reusable results close to readers.
 - kind: explore
-  alt: Trace the decisions in order. Miss on code fox. Read the source and fill fox. Serve the next fox from
-    memory
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Two private dashboards share page number 1.
+    Compare cache keys when Sam opens the page before Lee.
+  caption: Two private dashboards share page number 1. Compare cache keys when Sam opens the page before
+    Lee.
+  control: Compare
   frames:
-  - t: Start
+  - t: Sam, page 1
     figure:
       kind: flow
-      alt: Progress through the example. Miss on code fox. Read the source and fill fox. Serve the next fox
-        from memory
-      caption: Miss on code fox
+      alt: Two private dashboards share page number 1. Compare cache keys when Sam opens the page before
+        Lee. Sam, page 1. Store as 1. Sam’s data.
+      caption: Sam, page 1 → Store as 1 → Sam’s data
       steps:
-      - t: Miss on code fox
+      - t: Sam, page 1
+        mark: false
+      - t: Store as 1
+        mark: false
+      - t: Sam’s data
         mark: true
-      - t: Read the source and fill fox
-        mark: false
-      - t: Serve the next fox from memory
-        mark: false
-  - t: Change
+  - t: Lee, page 1
     figure:
       kind: flow
-      alt: Progress through the example. Miss on code fox. Read the source and fill fox. Serve the next fox
-        from memory
-      caption: Read the source and fill fox
+      alt: Two private dashboards share page number 1. Compare cache keys when Sam opens the page before
+        Lee. Lee, page 1. Read key 1. Data leak.
+      caption: Lee, page 1 → Read key 1 → Data leak
       steps:
-      - t: Miss on code fox
+      - t: Lee, page 1
         mark: false
-      - t: Read the source and fill fox
+      - t: Read key 1
+        mark: false
+      - t: Data leak
         mark: true
-      - t: Serve the next fox from memory
-        mark: false
-  - t: Result
+  - t: Lee, isolated
     figure:
       kind: flow
-      alt: Progress through the example. Miss on code fox. Read the source and fill fox. Serve the next fox
-        from memory
-      caption: Serve the next fox from memory
+      alt: Two private dashboards share page number 1. Compare cache keys when Sam opens the page before
+        Lee. Lee, isolated. Read Lee + 1. Own entry.
+      caption: Lee, isolated → Read Lee + 1 → Own entry
       steps:
-      - t: Miss on code fox
+      - t: Lee, isolated
         mark: false
-      - t: Read the source and fill fox
+      - t: Read Lee + 1
         mark: false
-      - t: Serve the next fox from memory
+      - t: Own entry
         mark: true
 - kind: cells
-  alt: Ten requests. Without a cache each takes 50 ms, 500 ms in total. With a cache nine are hits of 1 ms
-    and one is a miss of 50 ms, 59 ms in total, or 5.9 ms on average.
+  alt: Ten requests. Without a cache each takes 50 ms, 500 ms in total. With a cache nine are hits of
+    1 ms and one is a miss of 50 ms, 59 ms in total, or 5.9 ms on average.
   caption: The average falls from 50 ms to 5.9 ms. Of the 59 ms that are left, the single miss takes 50.
   rows:
   - label: Ten requests without a cache, ms
@@ -91,8 +92,8 @@ caching:
     note: 59 ms together
 cache-invalidation:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A cached link lasts 60 seconds. It changes
-    one second after fill. How long could old data remain?
+  alt: Make a prediction before exploring the example. A cached link lasts 60 seconds. It changes one
+    second after fill. How long could old data remain?
   caption: A cached link lasts 60 seconds. It changes one second after fill. How long could old data remain?
   options:
   - t: 59 seconds
@@ -102,55 +103,56 @@ cache-invalidation:
     note: The expiry clock starts at fill.
   then: Time to live sets a deadline for reuse after a fill.
 - kind: explore
-  alt: Trace the decisions in order. Fill at second 10 with lifetime 30. Change the source at 15. Reload on
-    the first request at or after 40
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A result is cached at second 10 with a fixed
+    30-second lifetime. The source changes at 15. Predict the first fresh read without invalidation.
+  caption: A result is cached at second 10 with a fixed 30-second lifetime. The source changes at 15.
+    Predict the first fresh read without invalidation.
+  control: Compare
   frames:
-  - t: Start
+  - t: Second 14
     figure:
       kind: flow
-      alt: Progress through the example. Fill at second 10 with lifetime 30. Change the source at 15. Reload
-        on the first request at or after 40
-      caption: Fill at second 10 with lifetime 30
+      alt: A result is cached at second 10 with a fixed 30-second lifetime. The source changes at 15.
+        Predict the first fresh read without invalidation. Second 14. Age 4. Still current.
+      caption: Second 14 → Age 4 → Still current
       steps:
-      - t: Fill at second 10 with lifetime 30
+      - t: Second 14
+        mark: false
+      - t: Age 4
+        mark: false
+      - t: Still current
         mark: true
-      - t: Change the source at 15
-        mark: false
-      - t: Reload on the first request at or after 40
-        mark: false
-  - t: Change
+  - t: Second 39
     figure:
       kind: flow
-      alt: Progress through the example. Fill at second 10 with lifetime 30. Change the source at 15. Reload
-        on the first request at or after 40
-      caption: Change the source at 15
+      alt: A result is cached at second 10 with a fixed 30-second lifetime. The source changes at 15.
+        Predict the first fresh read without invalidation. Second 39. Age 29. Stale hit.
+      caption: Second 39 → Age 29 → Stale hit
       steps:
-      - t: Fill at second 10 with lifetime 30
+      - t: Second 39
         mark: false
-      - t: Change the source at 15
+      - t: Age 29
+        mark: false
+      - t: Stale hit
         mark: true
-      - t: Reload on the first request at or after 40
-        mark: false
-  - t: Result
+  - t: Second 40
     figure:
       kind: flow
-      alt: Progress through the example. Fill at second 10 with lifetime 30. Change the source at 15. Reload
-        on the first request at or after 40
-      caption: Reload on the first request at or after 40
+      alt: A result is cached at second 10 with a fixed 30-second lifetime. The source changes at 15.
+        Predict the first fresh read without invalidation. Second 40. Age 30. Reload.
+      caption: Second 40 → Age 30 → Reload
       steps:
-      - t: Fill at second 10 with lifetime 30
+      - t: Second 40
         mark: false
-      - t: Change the source at 15
+      - t: Age 30
         mark: false
-      - t: Reload on the first request at or after 40
+      - t: Reload
         mark: true
 - kind: plot
-  alt: The price in the database rises from 30 to 35 at second 20. The cached copy, taken at second 0 with
-    a TTL of 60 seconds, stays at 30 until second 60. Between 20 and 60 it is stale.
-  caption: With a TTL of 60 seconds alone, readers can see the old price for 40 seconds here. Deleting the
-    copy at second 20 would close the gap.
+  alt: The price in the database rises from 30 to 35 at second 20. The cached copy, taken at second 0
+    with a TTL of 60 seconds, stays at 30 until second 60. Between 20 and 60 it is stale.
+  caption: With a TTL of 60 seconds alone, readers can see the old price for 40 seconds here. Deleting
+    the copy at second 20 would close the gap.
   x:
   - 0
   - 80
@@ -206,8 +208,8 @@ cache-invalidation:
     - 29
 systems-eviction:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Memory holds two entries. Both remain
-    valid. What forces a removal when a third arrives?
+  alt: Make a prediction before exploring the example. Memory holds two entries. Both remain valid. What
+    forces a removal when a third arrives?
   caption: Memory holds two entries. Both remain valid. What forces a removal when a third arrives?
   options:
   - t: Capacity
@@ -217,50 +219,55 @@ systems-eviction:
     note: Even fresh values can compete for space.
   then: Eviction frees space when the cache is full.
 - kind: explore
-  alt: Trace the decisions in order. Fill A then B. Read A again. Insert C and evict B
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A two-entry cache holds A then B, oldest first.
+    Touch one key before inserting C. Which entry leaves under least recently used eviction?
+  caption: A two-entry cache holds A then B, oldest first. Touch one key before inserting C. Which entry
+    leaves under least recently used eviction?
+  control: Compare
   frames:
-  - t: Start
+  - t: No touch
     figure:
       kind: flow
-      alt: Progress through the example. Fill A then B. Read A again. Insert C and evict B
-      caption: Fill A then B
+      alt: A two-entry cache holds A then B, oldest first. Touch one key before inserting C. Which entry
+        leaves under least recently used eviction? No touch. A then B. Evict A.
+      caption: No touch → A then B → Evict A
       steps:
-      - t: Fill A then B
+      - t: No touch
+        mark: false
+      - t: A then B
+        mark: false
+      - t: Evict A
         mark: true
-      - t: Read A again
-        mark: false
-      - t: Insert C and evict B
-        mark: false
-  - t: Change
+  - t: Read A
     figure:
       kind: flow
-      alt: Progress through the example. Fill A then B. Read A again. Insert C and evict B
-      caption: Read A again
+      alt: A two-entry cache holds A then B, oldest first. Touch one key before inserting C. Which entry
+        leaves under least recently used eviction? Read A. B then A. Evict B.
+      caption: Read A → B then A → Evict B
       steps:
-      - t: Fill A then B
+      - t: Read A
         mark: false
-      - t: Read A again
+      - t: B then A
+        mark: false
+      - t: Evict B
         mark: true
-      - t: Insert C and evict B
-        mark: false
-  - t: Result
+  - t: Read B
     figure:
       kind: flow
-      alt: Progress through the example. Fill A then B. Read A again. Insert C and evict B
-      caption: Insert C and evict B
+      alt: A two-entry cache holds A then B, oldest first. Touch one key before inserting C. Which entry
+        leaves under least recently used eviction? Read B. A then B. Evict A.
+      caption: Read B → A then B → Evict A
       steps:
-      - t: Fill A then B
+      - t: Read B
         mark: false
-      - t: Read A again
+      - t: A then B
         mark: false
-      - t: Insert C and evict B
+      - t: Evict A
         mark: true
 cache-update-strategies:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A successful write lives only in volatile
-    cache memory. What does a sudden power loss risk?
+  alt: Make a prediction before exploring the example. A successful write lives only in volatile cache
+    memory. What does a sudden power loss risk?
   caption: A successful write lives only in volatile cache memory. What does a sudden power loss risk?
   options:
   - t: Losing an acknowledged change
@@ -270,55 +277,56 @@ cache-update-strategies:
     note: The backing store has no copy yet.
   then: Write-through waits for backing storage before confirming success.
 - kind: explore
-  alt: Trace the decisions in order. Update memory. Confirm before storage finishes. Flush the dirty entry
-    later
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A worker crashes after acknowledging an edit.
+    The only surviving data is in durable storage. Which revision survives?
+  caption: A worker crashes after acknowledging an edit. The only surviving data is in durable storage.
+    Which revision survives?
+  control: Compare
   frames:
-  - t: Start
+  - t: Before edit
     figure:
       kind: flow
-      alt: Progress through the example. Update memory. Confirm before storage finishes. Flush the dirty entry
-        later
-      caption: Update memory
+      alt: A worker crashes after acknowledging an edit. The only surviving data is in durable storage.
+        Which revision survives? Before edit. Disk holds 4. Read 4.
+      caption: Before edit → Disk holds 4 → Read 4
       steps:
-      - t: Update memory
+      - t: Before edit
+        mark: false
+      - t: Disk holds 4
+        mark: false
+      - t: Read 4
         mark: true
-      - t: Confirm before storage finishes
-        mark: false
-      - t: Flush the dirty entry later
-        mark: false
-  - t: Change
+  - t: RAM only
     figure:
       kind: flow
-      alt: Progress through the example. Update memory. Confirm before storage finishes. Flush the dirty entry
-        later
-      caption: Confirm before storage finishes
+      alt: A worker crashes after acknowledging an edit. The only surviving data is in durable storage.
+        Which revision survives? RAM only. Confirm 5. Recover 4.
+      caption: RAM only → Confirm 5 → Recover 4
       steps:
-      - t: Update memory
+      - t: RAM only
         mark: false
-      - t: Confirm before storage finishes
+      - t: Confirm 5
+        mark: false
+      - t: Recover 4
         mark: true
-      - t: Flush the dirty entry later
-        mark: false
-  - t: Result
+  - t: Disk committed
     figure:
       kind: flow
-      alt: Progress through the example. Update memory. Confirm before storage finishes. Flush the dirty entry
-        later
-      caption: Flush the dirty entry later
+      alt: A worker crashes after acknowledging an edit. The only surviving data is in durable storage.
+        Which revision survives? Disk committed. Confirm 5. Recover 5.
+      caption: Disk committed → Confirm 5 → Recover 5
       steps:
-      - t: Update memory
+      - t: Disk committed
         mark: false
-      - t: Confirm before storage finishes
+      - t: Confirm 5
         mark: false
-      - t: Flush the dirty entry later
+      - t: Recover 5
         mark: true
 - kind: plot
-  alt: Write-behind over 14 seconds. The count in the cache climbs steadily and is at 1,000 at second 10.
-    The count in the database stays at 0 and then jumps to 1,000 in one write.
-  caption: 'Write-behind: 1,000 views become one write to the database. Until then, a crash of the cache loses
-    the gap. The ten seconds are an example.'
+  alt: Write-behind over 14 seconds. The count in the cache climbs steadily and is at 1,000 at second
+    10. The count in the database stays at 0 and then jumps to 1,000 in one write.
+  caption: 'Write-behind: 1,000 views become one write to the database. Until then, a crash of the cache
+    loses the gap. The ten seconds are an example.'
   x:
   - 0
   - 14.5

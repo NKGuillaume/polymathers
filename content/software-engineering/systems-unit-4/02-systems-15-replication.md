@@ -12,13 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Primary commits version 8.
   items:
   - Primary commits version 8
   - Follower receives its update
   - Follower serves version 8
-  reference_answer: Primary commits version 8 → Follower receives its update → Follower serves version 8
+  reference_answer: Primary commits version 8 → Follower receives its update → Follower serves version
+    8
   difficulty: 2
 - key: measure
   concept: systems-replication
@@ -34,7 +34,7 @@ exercises:
   concept: systems-replication
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Copies do not split the dataset.
   difficulty: 2
   format: fix
@@ -48,7 +48,8 @@ exercises:
   - Divide the database size by the replica count
   replies:
   - piece: Divide the database size by the replica count
-    note: Copies do not split the dataset.
+    note: Copies do not split the dataset. Dividing by the copy count describes splitting a dataset. A
+      full replica must still hold every record.
 - key: decision
   concept: systems-replication
   kind: check
@@ -67,7 +68,8 @@ exercises:
   concept: systems-replication
   kind: check
   dimension: application
-  prompt: A follower is 80 updates behind. With no new writes it applies 20 per second. Seconds to catch up?
+  prompt: A follower is 80 updates behind. With no new writes it applies 20 per second. Seconds to catch
+    up?
   reference_answer: Divide the backlog by the apply rate.
   difficulty: 2
   format: numeric
@@ -99,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-replication
   kind: check
-  dimension: application
-  prompt: What exposes replication lag?
-  reference_answer: Versions directly show how far a copy trails.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Count machines alone
-    note: Versions directly show how far a copy trails.
-  - text: Compare applied versions on different copies
-    correct: true
   case_of: repair
+  format: numeric
+  concept: systems-replication
+  prompt: A 24 GB dataset has one primary and two full backups. How many GB do the three copies occupy
+    before overhead?
+  answer: 72
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Multiply the logical size by three.
 - key: another-decision
   concept: systems-replication
   kind: check
@@ -196,7 +196,8 @@ exercises:
   - Primary commits version 8
   - Follower receives its update
   - Follower serves version 8
-  reference_answer: Primary commits version 8 → Follower receives its update → Follower serves version 8
+  reference_answer: Primary commits version 8 → Follower receives its update → Follower serves version
+    8
   difficulty: 2
   stage: apply
 ---
@@ -208,8 +209,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-replication -->
 <!-- short -->
 
@@ -217,19 +221,12 @@ Replication maintains copies of the same records. A synchronous write waits for 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-replication -->
 <!-- short -->
-
-**A worker writes an edit to a primary. Must an asynchronous follower already show it?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -240,10 +237,8 @@ Reserve space for the same data on every full replica. Copies do not split the d
 
 <!-- task: new-case -->
 
-### Take it with you
-Versions directly show how far a copy trails.
-
-**Check your result.** A follower is 80 updates behind. With no new writes it applies 20 per second. Seconds to catch up? 4. Divide the backlog by the apply rate.
+### Before you move on
+Which failure can replication survive and which mistaken write might it copy?
 
 ## Replication {#read}
 <!-- locator: Full text -->
@@ -261,6 +256,17 @@ Replication maintains copies of the same records. A synchronous write waits for 
 Reserve space for the same data on every full replica. Copies do not split the dataset.
 
 **What exposes replication lag?** Versions directly show how far a copy trails.
+
+### Compare the outcomes
+One logical dataset occupies 40 GB. Add full replicas without compression. How much unique data is represented?
+
+1. 1 copy → 40 GB stored → 40 GB unique
+2. 2 copies → 80 GB stored → 40 GB unique
+3. 3 copies → 120 GB stored → 40 GB unique
+
+**Watch for this mistake.** Dividing by the copy count describes splitting a dataset. A full replica must still hold every record.
+
+**Think back.** Which failure can replication survive and which mistaken write might it copy?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

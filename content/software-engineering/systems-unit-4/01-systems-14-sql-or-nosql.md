@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. List reads by short code.
   items:
   - List reads by short code
   - Check whether links are independent
@@ -34,7 +33,7 @@ exercises:
   concept: sql-or-nosql
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Equal volumes can hide very different access needs.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Select by the length of the longest record
   replies:
   - piece: Select by the length of the longest record
-    note: Equal volumes can hide very different access needs.
+    note: Equal volumes can hide very different access needs. Record length alone tells you nothing about
+      multi-record guarantees. Check the operations that must succeed together.
 - key: decision
   concept: sql-or-nosql
   kind: check
@@ -67,8 +67,8 @@ exercises:
   concept: sql-or-nosql
   kind: check
   dimension: application
-  prompt: A product has six variants in each of five regions. How many entries for one key per variant and
-    region pair?
+  prompt: A product has six variants in each of five regions. How many entries for one key per variant
+    and region pair?
   reference_answer: Every pair needs its own entry.
   difficulty: 2
   format: numeric
@@ -100,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: sql-or-nosql
   kind: check
-  dimension: application
-  prompt: Which operation favors built-in joins?
-  reference_answer: A join combines related rows across tables.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Combine owners and links on owner ID
-    correct: true
-  - text: Fetch one value by its exact key
-    note: A join combines related rows across tables.
   case_of: repair
+  format: numeric
+  concept: sql-or-nosql
+  prompt: A transfer must update two balances and insert one ledger row as one atomic operation. How many
+    row changes must succeed together?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Both balances and the audit record belong to the transaction.
 - key: another-decision
   concept: sql-or-nosql
   kind: check
@@ -209,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: sql-or-nosql -->
 <!-- short -->
 
@@ -221,19 +222,12 @@ Relational databases model relationships with tables, constraints and joins. A k
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: sql-or-nosql -->
 <!-- short -->
-
-**Deleting a club must remove its memberships in one transaction. What should guide storage choice?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -244,10 +238,8 @@ List the queries and atomic updates it must support. Equal volumes can hide very
 
 <!-- task: new-case -->
 
-### Take it with you
-A join combines related rows across tables.
-
-**Check your result.** A product has six variants in each of five regions. How many entries for one key per variant and region pair? 30. Every pair needs its own entry.
+### Before you move on
+What product guarantee would you verify before moving a transfer between stores?
 
 ## SQL or NoSQL {#read}
 <!-- locator: Full text -->
@@ -265,6 +257,17 @@ Relational databases model relationships with tables, constraints and joins. A k
 List the queries and atomic updates it must support. Equal volumes can hide very different access needs.
 
 **Which operation favors built-in joins?** A join combines related rows across tables.
+
+### Compare the outcomes
+The same million records can require different operations. Change the request before choosing storage.
+
+1. By ID → One key → Direct lookup
+2. By author → Many records → Index author
+3. Transfer → Two balances → Atomic change
+
+**Watch for this mistake.** Record length alone tells you nothing about multi-record guarantees. Check the operations that must succeed together.
+
+**Think back.** What product guarantee would you verify before moving a transfer between stores?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

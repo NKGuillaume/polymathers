@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Choose customer ID as the key.
   items:
   - Choose customer ID as the key
   - Route customer 17 to shard 2
   - Read that customer on shard 2
-  reference_answer: Choose customer ID as the key → Route customer 17 to shard 2 → Read that customer on shard
-    2
+  reference_answer: Choose customer ID as the key → Route customer 17 to shard 2 → Read that customer
+    on shard 2
   difficulty: 2
 - key: measure
   concept: systems-sharding
@@ -35,7 +34,7 @@ exercises:
   concept: systems-sharding
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: One row can receive most of the reads.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Count customers without checking request frequency
   replies:
   - piece: Count customers without checking request frequency
-    note: One row can receive most of the reads.
+    note: One row can receive most of the reads. Equal customer counts can hide a single busy customer.
+      Compare traffic by key before moving records.
 - key: decision
   concept: systems-sharding
   kind: check
@@ -100,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-sharding
   kind: check
-  dimension: application
-  prompt: A query lacks the routing key and secondary indexes. What cost can appear?
-  reference_answer: Any owner might hold matching data.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Always reading one local row
-    note: Any owner might hold matching data.
-  - text: Searching all shards
-    correct: true
   case_of: repair
+  format: numeric
+  concept: systems-sharding
+  prompt: A shard handles 60 requests per second and receives 85 per second for four seconds. Starting
+    empty, how many requests wait at the end?
+  answer: 100
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each second adds 25 requests to the queue.
 - key: another-decision
   concept: systems-sharding
   kind: check
@@ -128,8 +126,8 @@ exercises:
   concept: systems-sharding
   kind: check
   dimension: application
-  prompt: A ten-shard service handles 5000 reads per second. One owner takes 1800 and the others share the
-    rest. How many reads per second must move off that owner to reach an even split?
+  prompt: A ten-shard service handles 5000 reads per second. One owner takes 1800 and the others share
+    the rest. How many reads per second must move off that owner to reach an even split?
   reference_answer: The balanced target is 500.
   difficulty: 3
   format: numeric
@@ -166,8 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A ten-shard service handles 5000 reads per second. One owner takes 1800 and the others share the
-    rest. How many reads per second must move off that owner to reach an even split?
+  prompt: A ten-shard service handles 5000 reads per second. One owner takes 1800 and the others share
+    the rest. How many reads per second must move off that owner to reach an even split?
   reference_answer: The balanced target is 500.
   difficulty: 3
   format: numeric
@@ -197,8 +195,8 @@ exercises:
   - Choose customer ID as the key
   - Route customer 17 to shard 2
   - Read that customer on shard 2
-  reference_answer: Choose customer ID as the key → Route customer 17 to shard 2 → Read that customer on shard
-    2
+  reference_answer: Choose customer ID as the key → Route customer 17 to shard 2 → Read that customer
+    on shard 2
   difficulty: 2
   stage: apply
 ---
@@ -210,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-sharding -->
 <!-- short -->
 
@@ -219,19 +220,12 @@ Sharding divides distinct data across owners using a shard key. Queries with tha
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-sharding -->
 <!-- short -->
-
-**A table no longer fits on one disk. Which change divides ownership?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -242,10 +236,8 @@ Measure requests per owner and the busiest keys. One row can receive most of the
 
 <!-- task: new-case -->
 
-### Take it with you
-Any owner might hold matching data.
-
-**Check your result.** One customer generates 72 of 120 calls. What percentage reaches its owner at minimum? 60. Other customers may add more.
+### Before you move on
+When would splitting by customer still leave the busiest shard overloaded?
 
 ## Sharding {#read}
 <!-- locator: Full text -->
@@ -263,6 +255,17 @@ Sharding divides distinct data across owners using a shard key. Queries with tha
 Measure requests per owner and the busiest keys. One row can receive most of the reads.
 
 **A query lacks the routing key and secondary indexes. What cost can appear?** Any owner might hold matching data.
+
+### Compare the outcomes
+Two shards each hold 500 accounts. Route 100 reads per second and vary the fraction going to A. Each shard handles 70.
+
+1. 50% to A → A 50, B 50 → Both fit
+2. 70% to A → A 70, B 30 → A at limit
+3. 95% to A → A 95, B 5 → A short 25/s
+
+**Watch for this mistake.** Equal customer counts can hide a single busy customer. Compare traffic by key before moving records.
+
+**Think back.** When would splitting by customer still leave the busiest shard overloaded?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

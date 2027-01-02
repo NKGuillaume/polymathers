@@ -94,11 +94,11 @@ exercises:
 
 Which server remembers something it shouldn’t?
 
-Read the log, make a claim, identify evidence and test your fix.
+Which observation would distinguish an expired session from a change of worker? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 Other processes cannot read A’s private memory. Move session data to a shared store and alternate servers. If failures persist with identical shared reads, inspect validation.
 
 ## Vanishing logins {#read}

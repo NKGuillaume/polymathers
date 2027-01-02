@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Send request 1 to A.
   items:
   - Send request 1 to A
   - Send request 2 to B
@@ -34,7 +33,7 @@ exercises:
   concept: load-balancing
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Slow calls can pile up on one machine.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Count only completed requests at the end of the day
   replies:
   - piece: Count only completed requests at the end of the day
-    note: Slow calls can pile up on one machine.
+    note: Slow calls can pile up on one machine. Both workers finish two requests under either plan. Completion
+      counts conceal the long wait behind the second slow job.
 - key: decision
   concept: load-balancing
   kind: check
@@ -100,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: load-balancing
   kind: check
-  dimension: application
-  prompt: What breaks perfect rotation as a load guarantee?
-  reference_answer: Job cost matters alongside count.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Some jobs take a hundred times longer
-    correct: true
-  - text: All jobs cost the same
-    note: Job cost matters alongside count.
   case_of: repair
+  format: numeric
+  concept: load-balancing
+  prompt: A router assigns jobs lasting 7 and 5 seconds to A, and 2 and 1 to B. Each processes jobs serially.
+    Both start together. When do all jobs finish, in seconds?
+  answer: 12
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The busier worker takes twelve seconds.
 - key: another-decision
   concept: load-balancing
   kind: check
@@ -128,7 +126,8 @@ exercises:
   concept: load-balancing
   kind: check
   dimension: application
-  prompt: A rotation sends 23 calls to four workers beginning at worker one. How many calls reach worker four?
+  prompt: A rotation sends 23 calls to four workers beginning at worker one. How many calls reach worker
+    four?
   reference_answer: Worker four gets calls 4, 8, 12, 16 and 20.
   difficulty: 3
   format: numeric
@@ -165,7 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A rotation sends 23 calls to four workers beginning at worker one. How many calls reach worker four?
+  prompt: A rotation sends 23 calls to four workers beginning at worker one. How many calls reach worker
+    four?
   reference_answer: Worker four gets calls 4, 8, 12, 16 and 20.
   difficulty: 3
   format: numeric
@@ -207,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: load-balancing -->
 <!-- short -->
 
@@ -219,19 +222,12 @@ A load balancer selects a healthy backend for each request. Round robin rotates 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: load-balancing -->
 <!-- short -->
-
-**A pool rotates requests evenly but one worker gets long exports. What can still differ?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -242,10 +238,8 @@ Compare active work and duration per server. Slow calls can pile up on one machi
 
 <!-- task: new-case -->
 
-### Take it with you
-Job cost matters alongside count.
-
-**Check your result.** A has 5 active connections and B has 2. Send two new ones to the least busy with no departures. How many on B now? 4. B stays below five until both arrive.
+### Before you move on
+Which measurement would let a router notice a slow worker before the day ends?
 
 ## Load balancing: spread the requests {#read}
 <!-- locator: Full text -->
@@ -263,6 +257,17 @@ A load balancer selects a healthy backend for each request. Round robin rotates 
 Compare active work and duration per server. Slow calls can pile up on one machine.
 
 **What breaks perfect rotation as a load guarantee?** Job cost matters alongside count.
+
+### Compare the outcomes
+Four requests cost 9, 1, 9 and 1 seconds on two serial workers. Compare total work assigned before execution.
+
+1. Alternate → A gets 9 + 9 → B gets 1 + 1
+2. Swap last two → A gets 9 + 1 → B gets 1 + 9
+3. Compare → 18 vs 10 s → 8 s saved
+
+**Watch for this mistake.** Both workers finish two requests under either plan. Completion counts conceal the long wait behind the second slow job.
+
+**Think back.** Which measurement would let a router notice a slow worker before the day ends?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

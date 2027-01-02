@@ -557,6 +557,8 @@ Present the two trade-offs aloud. Disconnect the receiver, retry the same send, 
 <!-- concept: systems-observability -->
 <!-- short -->
 
+Replay a send that succeeded just before a timeout. Draw the message history that both devices should see after reconnecting. What observation would contradict your delivery guarantee?
+
 <!-- task: signoff -->
 
 ## Capstone: Design a chat app {#read}

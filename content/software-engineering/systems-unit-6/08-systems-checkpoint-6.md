@@ -140,7 +140,9 @@ exercises:
 
 **An airline’s check-in**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Reopen airline check-in. Track one passenger through overlapping calls and verify the final state after a disruption.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

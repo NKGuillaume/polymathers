@@ -1,7 +1,6 @@
 failover-patterns:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. How can you prove a standby works before
-    a failure?
+  alt: Make a prediction before exploring the example. How can you prove a standby works before a failure?
   caption: How can you prove a standby works before a failure?
   options:
   - t: Rehearse promotion and verify a known recent write
@@ -11,54 +10,57 @@ failover-patterns:
     note: A running copy can be stale or inaccessible.
   then: Redundancy provides a spare and failover redirects work to it.
 - kind: explore
-  alt: Trace the decisions in order. Write a test marker. Fence the old primary and promote the standby. Read
-    the marker through the normal endpoint
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A primary saved marker 104. Check a promoted
+    standby through the normal client route. Can you declare full recovery?
+  caption: A primary saved marker 104. Check a promoted standby through the normal client route. Can you
+    declare full recovery?
+  control: Compare
   frames:
-  - t: Start
+  - t: Connects
     figure:
       kind: flow
-      alt: Progress through the example. Write a test marker. Fence the old primary and promote the standby.
-        Read the marker through the normal endpoint
-      caption: Write a test marker
+      alt: A primary saved marker 104. Check a promoted standby through the normal client route. Can you
+        declare full recovery? Connects. Reads 102. Missing writes.
+      caption: Connects → Reads 102 → Missing writes
       steps:
-      - t: Write a test marker
+      - t: Connects
+        mark: false
+      - t: Reads 102
+        mark: false
+      - t: Missing writes
         mark: true
-      - t: Fence the old primary and promote the standby
-        mark: false
-      - t: Read the marker through the normal endpoint
-        mark: false
-  - t: Change
+  - t: Reads 104
     figure:
       kind: flow
-      alt: Progress through the example. Write a test marker. Fence the old primary and promote the standby.
-        Read the marker through the normal endpoint
-      caption: Fence the old primary and promote the standby
+      alt: A primary saved marker 104. Check a promoted standby through the normal client route. Can you
+        declare full recovery? Reads 104. Write refused. Read only.
+      caption: Reads 104 → Write refused → Read only
       steps:
-      - t: Write a test marker
+      - t: Reads 104
         mark: false
-      - t: Fence the old primary and promote the standby
+      - t: Write refused
+        mark: false
+      - t: Read only
         mark: true
-      - t: Read the marker through the normal endpoint
-        mark: false
-  - t: Result
+  - t: Reads 104
     figure:
       kind: flow
-      alt: Progress through the example. Write a test marker. Fence the old primary and promote the standby.
-        Read the marker through the normal endpoint
-      caption: Read the marker through the normal endpoint
+      alt: A primary saved marker 104. Check a promoted standby through the normal client route. Can you
+        declare full recovery? Reads 104. Write succeeds. Check fencing.
+      caption: Reads 104 → Write succeeds → Check fencing
       steps:
-      - t: Write a test marker
+      - t: Reads 104
         mark: false
-      - t: Fence the old primary and promote the standby
+      - t: Write succeeds
         mark: false
-      - t: Read the marker through the normal endpoint
+      - t: Check fencing
         mark: true
 - kind: plot
   alt: A timeline of a takeover. The active server beats at seconds 0, 5 and 10 and then fails. The beats
-    at 15, 20 and 25 are missing. The switch takes 20 more seconds, and the standby answers from second 45.
-  caption: Three missing beats take 15 seconds, the switch 20 more. So the service is down for about 35 seconds.
+    at 15, 20 and 25 are missing. The switch takes 20 more seconds, and the standby answers from second
+    45.
+  caption: Three missing beats take 15 seconds, the switch 20 more. So the service is down for about 35
+    seconds.
   x:
   - 0
   - 55
@@ -136,8 +138,8 @@ failover-patterns:
     - 2.4
 circuit-breakers:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A dependency is failing every call. What
-    prevents each new request waiting for a timeout?
+  alt: Make a prediction before exploring the example. A dependency is failing every call. What prevents
+    each new request waiting for a timeout?
   caption: A dependency is failing every call. What prevents each new request waiting for a timeout?
   options:
   - t: Add another immediate retry
@@ -147,54 +149,55 @@ circuit-breakers:
     note: Failing fast protects limited worker slots.
   then: A closed circuit allows calls.
 - kind: explore
-  alt: Trace the decisions in order. Reach the failure threshold. Open the circuit and wait. Allow one recovery
-    probe
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. A failed dependency can now handle two calls
+    per second. A hundred callers are waiting. Compare ways of reopening.
+  caption: A failed dependency can now handle two calls per second. A hundred callers are waiting. Compare
+    ways of reopening.
+  control: Compare
   frames:
-  - t: Start
+  - t: Still open
     figure:
       kind: flow
-      alt: Progress through the example. Reach the failure threshold. Open the circuit and wait. Allow one
-        recovery probe
-      caption: Reach the failure threshold
+      alt: A failed dependency can now handle two calls per second. A hundred callers are waiting. Compare
+        ways of reopening. Still open. 0 calls. Unproven.
+      caption: Still open → 0 calls → Unproven
       steps:
-      - t: Reach the failure threshold
+      - t: Still open
+        mark: false
+      - t: 0 calls
+        mark: false
+      - t: Unproven
         mark: true
-      - t: Open the circuit and wait
-        mark: false
-      - t: Allow one recovery probe
-        mark: false
-  - t: Change
+  - t: Single probe
     figure:
       kind: flow
-      alt: Progress through the example. Reach the failure threshold. Open the circuit and wait. Allow one
-        recovery probe
-      caption: Open the circuit and wait
+      alt: A failed dependency can now handle two calls per second. A hundred callers are waiting. Compare
+        ways of reopening. Single probe. 1 call succeeds. Increase slowly.
+      caption: Single probe → 1 call succeeds → Increase slowly
       steps:
-      - t: Reach the failure threshold
+      - t: Single probe
         mark: false
-      - t: Open the circuit and wait
+      - t: 1 call succeeds
+        mark: false
+      - t: Increase slowly
         mark: true
-      - t: Allow one recovery probe
-        mark: false
-  - t: Result
+  - t: Full release
     figure:
       kind: flow
-      alt: Progress through the example. Reach the failure threshold. Open the circuit and wait. Allow one
-        recovery probe
-      caption: Allow one recovery probe
+      alt: A failed dependency can now handle two calls per second. A hundred callers are waiting. Compare
+        ways of reopening. Full release. 100 calls. Overload.
+      caption: Full release → 100 calls → Overload
       steps:
-      - t: Reach the failure threshold
+      - t: Full release
         mark: false
-      - t: Open the circuit and wait
+      - t: 100 calls
         mark: false
-      - t: Allow one recovery probe
+      - t: Overload
         mark: true
 - kind: graph
-  alt: 'The three states of a circuit breaker. Closed: calls go through. Five failures lead to open: no calls.
-    After 30 seconds it is half-open: one trial call. If the trial works, it closes. If it fails, it opens
-    again.'
+  alt: 'The three states of a circuit breaker. Closed: calls go through. Five failures lead to open: no
+    calls. After 30 seconds it is half-open: one trial call. If the trial works, it closes. If it fails,
+    it opens again.'
   caption: Failures open the breaker, time leads to a trial, and the trial decides.
   height: 100
   nodes:
@@ -228,8 +231,8 @@ circuit-breakers:
     t: works
 systems-observability:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Errors climb after a deploy. Which evidence
-    locates the first failing operation?
+  alt: Make a prediction before exploring the example. Errors climb after a deploy. Which evidence locates
+    the first failing operation?
   caption: Errors climb after a deploy. Which evidence locates the first failing operation?
   options:
   - t: A correlated error log with operation and time
@@ -239,55 +242,57 @@ systems-observability:
     note: A volume graph lacks per-event details.
   then: Metrics summarize counts, rates and durations over time.
 - kind: explore
-  alt: Trace the decisions in order. See a spike in failed redirects. Filter logs to that minute. Compare
-    failing versions with healthy ones
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Compare failed requests with total traffic
+    over equal windows. Does doubling the error count always mean reliability fell?
+  caption: Compare failed requests with total traffic over equal windows. Does doubling the error count
+    always mean reliability fell?
+  control: Compare
   frames:
-  - t: Start
+  - t: Baseline
     figure:
       kind: flow
-      alt: Progress through the example. See a spike in failed redirects. Filter logs to that minute. Compare
-        failing versions with healthy ones
-      caption: See a spike in failed redirects
+      alt: Compare failed requests with total traffic over equal windows. Does doubling the error count
+        always mean reliability fell? Baseline. 10 of 1000. 1% fail.
+      caption: Baseline → 10 of 1000 → 1% fail
       steps:
-      - t: See a spike in failed redirects
+      - t: Baseline
+        mark: false
+      - t: 10 of 1000
+        mark: false
+      - t: 1% fail
         mark: true
-      - t: Filter logs to that minute
-        mark: false
-      - t: Compare failing versions with healthy ones
-        mark: false
-  - t: Change
+  - t: Busier
     figure:
       kind: flow
-      alt: Progress through the example. See a spike in failed redirects. Filter logs to that minute. Compare
-        failing versions with healthy ones
-      caption: Filter logs to that minute
+      alt: Compare failed requests with total traffic over equal windows. Does doubling the error count
+        always mean reliability fell? Busier. 20 of 2000. 1% fail.
+      caption: Busier → 20 of 2000 → 1% fail
       steps:
-      - t: See a spike in failed redirects
+      - t: Busier
         mark: false
-      - t: Filter logs to that minute
+      - t: 20 of 2000
+        mark: false
+      - t: 1% fail
         mark: true
-      - t: Compare failing versions with healthy ones
-        mark: false
-  - t: Result
+  - t: Same traffic
     figure:
       kind: flow
-      alt: Progress through the example. See a spike in failed redirects. Filter logs to that minute. Compare
-        failing versions with healthy ones
-      caption: Compare failing versions with healthy ones
+      alt: Compare failed requests with total traffic over equal windows. Does doubling the error count
+        always mean reliability fell? Same traffic. 20 of 1000. 2% fail.
+      caption: Same traffic → 20 of 1000 → 2% fail
       steps:
-      - t: See a spike in failed redirects
+      - t: Same traffic
         mark: false
-      - t: Filter logs to that minute
+      - t: 20 of 1000
         mark: false
-      - t: Compare failing versions with healthy ones
+      - t: 2% fail
         mark: true
 request-tracing:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Two parallel calls last 30 and 80 ms.
-    How much time passes before both finish if they start together?
-  caption: Two parallel calls last 30 and 80 ms. How much time passes before both finish if they start together?
+  alt: Make a prediction before exploring the example. Two parallel calls last 30 and 80 ms. How much
+    time passes before both finish if they start together?
+  caption: Two parallel calls last 30 and 80 ms. How much time passes before both finish if they start
+    together?
   options:
   - t: 80 ms
     right: true
@@ -296,55 +301,55 @@ request-tracing:
     note: Overlapping durations cannot simply be added.
   then: A trace links spans of work for one request.
 - kind: explore
-  alt: Trace the decisions in order. Start both calls together. First finishes at 30 ms. Second finishes at
-    80 ms
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Calls A and B take 30 and 80 ms. Start A at
+    zero and delay B. When have both finished?
+  caption: Calls A and B take 30 and 80 ms. Start A at zero and delay B. When have both finished?
+  control: Compare
   frames:
-  - t: Start
+  - t: B starts at 0
     figure:
       kind: flow
-      alt: Progress through the example. Start both calls together. First finishes at 30 ms. Second finishes
-        at 80 ms
-      caption: Start both calls together
+      alt: Calls A and B take 30 and 80 ms. Start A at zero and delay B. When have both finished? B starts
+        at 0. B ends at 80. 80 ms.
+      caption: B starts at 0 → B ends at 80 → 80 ms
       steps:
-      - t: Start both calls together
+      - t: B starts at 0
+        mark: false
+      - t: B ends at 80
+        mark: false
+      - t: 80 ms
         mark: true
-      - t: First finishes at 30 ms
-        mark: false
-      - t: Second finishes at 80 ms
-        mark: false
-  - t: Change
+  - t: B starts at 10
     figure:
       kind: flow
-      alt: Progress through the example. Start both calls together. First finishes at 30 ms. Second finishes
-        at 80 ms
-      caption: First finishes at 30 ms
+      alt: Calls A and B take 30 and 80 ms. Start A at zero and delay B. When have both finished? B starts
+        at 10. B ends at 90. 90 ms.
+      caption: B starts at 10 → B ends at 90 → 90 ms
       steps:
-      - t: Start both calls together
+      - t: B starts at 10
         mark: false
-      - t: First finishes at 30 ms
+      - t: B ends at 90
+        mark: false
+      - t: 90 ms
         mark: true
-      - t: Second finishes at 80 ms
-        mark: false
-  - t: Result
+  - t: B starts at 30
     figure:
       kind: flow
-      alt: Progress through the example. Start both calls together. First finishes at 30 ms. Second finishes
-        at 80 ms
-      caption: Second finishes at 80 ms
+      alt: Calls A and B take 30 and 80 ms. Start A at zero and delay B. When have both finished? B starts
+        at 30. B ends at 110. 110 ms.
+      caption: B starts at 30 → B ends at 110 → 110 ms
       steps:
-      - t: Start both calls together
+      - t: B starts at 30
         mark: false
-      - t: First finishes at 30 ms
+      - t: B ends at 110
         mark: false
-      - t: Second finishes at 80 ms
+      - t: 110 ms
         mark: true
 - kind: plot
-  alt: The trace of one order over 900 milliseconds as four bars. The website runs from 0 to 900, orders from
-    50 to 850, stock from 100 to 160 and prices, highlighted, from 170 to 820.
-  caption: One request, four parts. The upper two bars are long because they wait. The time is really spent
-    in prices.
+  alt: The trace of one order over 900 milliseconds as four bars. The website runs from 0 to 900, orders
+    from 50 to 850, stock from 100 to 160 and prices, highlighted, from 170 to 820.
+  caption: One request, four parts. The upper two bars are long because they wait. The time is really
+    spent in prices.
   x:
   - 0
   - 900
@@ -414,8 +419,8 @@ request-tracing:
     - 0.75
 design-walkthrough:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A shortener serves 10000 opens per creation.
-    Which path deserves the tightest read benchmark?
+  alt: Make a prediction before exploring the example. A shortener serves 10000 opens per creation. Which
+    path deserves the tightest read benchmark?
   caption: A shortener serves 10000 opens per creation. Which path deserves the tightest read benchmark?
   options:
   - t: Resolving a code
@@ -425,52 +430,57 @@ design-walkthrough:
     note: Each mapping serves many redirects.
   then: Create a unique short code with an atomic insert and retry a collision.
 - kind: explore
-  alt: Trace the decisions in order. POST a destination. Insert an unused code. Resolve the code on GET
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Code sun already points to page A. Create
+    a link for page B and try sun first. What survives each step?
+  caption: Code sun already points to page A. Create a link for page B and try sun first. What survives
+    each step?
+  control: Compare
   frames:
-  - t: Start
+  - t: Try sun
     figure:
       kind: flow
-      alt: Progress through the example. POST a destination. Insert an unused code. Resolve the code on GET
-      caption: POST a destination
+      alt: Code sun already points to page A. Create a link for page B and try sun first. What survives
+        each step? Try sun. Unique conflict. A unchanged.
+      caption: Try sun → Unique conflict → A unchanged
       steps:
-      - t: POST a destination
+      - t: Try sun
+        mark: false
+      - t: Unique conflict
+        mark: false
+      - t: A unchanged
         mark: true
-      - t: Insert an unused code
-        mark: false
-      - t: Resolve the code on GET
-        mark: false
-  - t: Change
+  - t: Try moon
     figure:
       kind: flow
-      alt: Progress through the example. POST a destination. Insert an unused code. Resolve the code on GET
-      caption: Insert an unused code
+      alt: Code sun already points to page A. Create a link for page B and try sun first. What survives
+        each step? Try moon. Insert succeeds. B at moon.
+      caption: Try moon → Insert succeeds → B at moon
       steps:
-      - t: POST a destination
+      - t: Try moon
         mark: false
-      - t: Insert an unused code
+      - t: Insert succeeds
+        mark: false
+      - t: B at moon
         mark: true
-      - t: Resolve the code on GET
-        mark: false
-  - t: Result
+  - t: Read sun
     figure:
       kind: flow
-      alt: Progress through the example. POST a destination. Insert an unused code. Resolve the code on GET
-      caption: Resolve the code on GET
+      alt: Code sun already points to page A. Create a link for page B and try sun first. What survives
+        each step? Read sun. Original mapping. Still A.
+      caption: Read sun → Original mapping → Still A
       steps:
-      - t: POST a destination
+      - t: Read sun
         mark: false
-      - t: Insert an unused code
+      - t: Original mapping
         mark: false
-      - t: Resolve the code on GET
+      - t: Still A
         mark: true
 - kind: graph
-  alt: The design of the link service. Browsers send 1,157 openings a second to a load balancer, which passes
-    them to several servers. The servers ask the cache first and the table of links after a miss. Clicks go
-    into a queue.
-  caption: The table could easily take 12 new links a second. The 1,157 openings are the reason for the cache.
-    Clicks are counted later, from the queue.
+  alt: The design of the link service. Browsers send 1,157 openings a second to a load balancer, which
+    passes them to several servers. The servers ask the cache first and the table of links after a miss.
+    Clicks go into a queue.
+  caption: The table could easily take 12 new links a second. The 1,157 openings are the reason for the
+    cache. Clicks are counted later, from the queue.
   height: 112
   nodes:
   - id: b
@@ -515,8 +525,8 @@ design-walkthrough:
     t: after|a miss
 timeline-rules:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. An author has ten million followers.
-    What makes copying each post into every inbox expensive?
+  alt: Make a prediction before exploring the example. An author has ten million followers. What makes
+    copying each post into every inbox expensive?
   caption: An author has ten million followers. What makes copying each post into every inbox expensive?
   options:
   - t: The author types more characters
@@ -526,54 +536,55 @@ timeline-rules:
     note: One post creates many deliveries.
   then: Fan-out on write prepares timelines when authors publish.
 - kind: explore
-  alt: Trace the decisions in order. Read the prepared inbox. Merge recent posts from popular sources. Sort
-    by timestamp and ID and return a page
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Posts sort by descending time then descending
+    ID. At time 9 the IDs are 8, 7 and 6. The page ends at 7. What does the next page include?
+  caption: Posts sort by descending time then descending ID. At time 9 the IDs are 8, 7 and 6. The page
+    ends at 7. What does the next page include?
+  control: Compare
   frames:
-  - t: Start
+  - t: Time below 9
     figure:
       kind: flow
-      alt: Progress through the example. Read the prepared inbox. Merge recent posts from popular sources.
-        Sort by timestamp and ID and return a page
-      caption: Read the prepared inbox
+      alt: Posts sort by descending time then descending ID. At time 9 the IDs are 8, 7 and 6. The page
+        ends at 7. What does the next page include? Time below 9. Skip ID 6. Missing post.
+      caption: Time below 9 → Skip ID 6 → Missing post
       steps:
-      - t: Read the prepared inbox
+      - t: Time below 9
+        mark: false
+      - t: Skip ID 6
+        mark: false
+      - t: Missing post
         mark: true
-      - t: Merge recent posts from popular sources
-        mark: false
-      - t: Sort by timestamp and ID and return a page
-        mark: false
-  - t: Change
+  - t: Time at most 9
     figure:
       kind: flow
-      alt: Progress through the example. Read the prepared inbox. Merge recent posts from popular sources.
-        Sort by timestamp and ID and return a page
-      caption: Merge recent posts from popular sources
+      alt: Posts sort by descending time then descending ID. At time 9 the IDs are 8, 7 and 6. The page
+        ends at 7. What does the next page include? Time at most 9. Repeat 8 and 7. Duplicates.
+      caption: Time at most 9 → Repeat 8 and 7 → Duplicates
       steps:
-      - t: Read the prepared inbox
+      - t: Time at most 9
         mark: false
-      - t: Merge recent posts from popular sources
+      - t: Repeat 8 and 7
+        mark: false
+      - t: Duplicates
         mark: true
-      - t: Sort by timestamp and ID and return a page
-        mark: false
-  - t: Result
+  - t: Below pair 9,7
     figure:
       kind: flow
-      alt: Progress through the example. Read the prepared inbox. Merge recent posts from popular sources.
-        Sort by timestamp and ID and return a page
-      caption: Sort by timestamp and ID and return a page
+      alt: Posts sort by descending time then descending ID. At time 9 the IDs are 8, 7 and 6. The page
+        ends at 7. What does the next page include? Below pair 9,7. Include ID 6. Correct boundary.
+      caption: Below pair 9,7 → Include ID 6 → Correct boundary
       steps:
-      - t: Read the prepared inbox
+      - t: Below pair 9,7
         mark: false
-      - t: Merge recent posts from popular sources
+      - t: Include ID 6
         mark: false
-      - t: Sort by timestamp and ID and return a page
+      - t: Correct boundary
         mark: true
 - kind: sequence
-  alt: Mo posts at 10:00, and the timeline service puts the id into the list for Nia a little later. Mo deletes
-    the post at 10:05. When Nia opens the app at 10:06, the service checks the id, finds the post deleted
-    and leaves it out.
+  alt: Mo posts at 10:00, and the timeline service puts the id into the list for Nia a little later. Mo
+    deletes the post at 10:05. When Nia opens the app at 10:06, the service checks the id, finds the post
+    deleted and leaves it out.
   caption: The list may be old, because each post is checked again just before it is shown.
   who:
   - Mo

@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. POST a destination.
   items:
   - POST a destination
   - Insert an unused code
@@ -34,7 +33,7 @@ exercises:
   concept: design-walkthrough
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: The original alias must keep its destination.
   difficulty: 2
   format: fix
@@ -48,7 +47,8 @@ exercises:
   - Redirect the existing owner to the new destination
   replies:
   - piece: Redirect the existing owner to the new destination
-    note: The original alias must keep its destination.
+    note: The original alias must keep its destination. Redirecting sun to B breaks existing links. Make
+      creation conditional on the code being free.
 - key: decision
   concept: design-walkthrough
   kind: check
@@ -99,19 +99,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: design-walkthrough
   kind: check
-  dimension: application
-  prompt: An alias expires in 20 seconds and the normal cache lifetime is 60. What should cap this fill?
-  reference_answer: A cached redirect must honor expiry.
-  difficulty: 2
-  format: choice
-  options:
-  - text: 20 seconds
-    correct: true
-  - text: 60 seconds
-    note: A cached redirect must honor expiry.
   case_of: repair
+  format: numeric
+  concept: design-walkthrough
+  prompt: Three code attempts collide before one new mapping succeeds. How many existing destinations
+    should change?
+  answer: 0
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: A failed conditional insertion leaves each original mapping intact.
 - key: another-decision
   concept: design-walkthrough
   kind: check
@@ -127,8 +125,8 @@ exercises:
   concept: design-walkthrough
   kind: check
   dimension: application
-  prompt: A short link can be reused from cache for 120 seconds by policy but expires in 45 seconds. By how
-    many seconds must the proposed lifetime shrink?
+  prompt: A short link can be reused from cache for 120 seconds by policy but expires in 45 seconds. By
+    how many seconds must the proposed lifetime shrink?
   reference_answer: The remaining lifetime bounds reuse.
   difficulty: 3
   format: numeric
@@ -165,8 +163,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A short link can be reused from cache for 120 seconds by policy but expires in 45 seconds. By how
-    many seconds must the proposed lifetime shrink?
+  prompt: A short link can be reused from cache for 120 seconds by policy but expires in 45 seconds. By
+    how many seconds must the proposed lifetime shrink?
   reference_answer: The remaining lifetime bounds reuse.
   difficulty: 3
   format: numeric
@@ -208,8 +206,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: design-walkthrough -->
 <!-- short -->
 
@@ -220,19 +221,12 @@ Create a unique short code with an atomic insert and retry a collision. Resolve 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: design-walkthrough -->
 <!-- short -->
-
-**A shortener serves 10000 opens per creation. Which path deserves the tightest read benchmark?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +237,8 @@ Retry generation after a uniqueness conflict. The original alias must keep its d
 
 <!-- task: new-case -->
 
-### Take it with you
-A cached redirect must honor expiry.
-
-**Check your result.** At 4000 lookups per second with 95 percent hits, how many source reads per second remain? 200. Five percent miss.
+### Before you move on
+Between checking a code and saving it, what can a second writer do?
 
 ## Full design: a URL shortener {#read}
 <!-- locator: Full text -->
@@ -264,6 +256,17 @@ Create a unique short code with an atomic insert and retry a collision. Resolve 
 Retry generation after a uniqueness conflict. The original alias must keep its destination.
 
 **An alias expires in 20 seconds and the normal cache lifetime is 60. What should cap this fill?** A cached redirect must honor expiry.
+
+### Compare the outcomes
+Code sun already points to page A. Create a link for page B and try sun first. What survives each step?
+
+1. Try sun → Unique conflict → A unchanged
+2. Try moon → Insert succeeds → B at moon
+3. Read sun → Original mapping → Still A
+
+**Watch for this mistake.** Redirecting sun to B breaks existing links. Make creation conditional on the code being free.
+
+**Think back.** Between checking a code and saving it, what can a second writer do?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
