@@ -1,0 +1,516 @@
+justice-as-fairness:
+- kind: ask
+  alt: You’ll be born into one of three villages, and you don’t know into which family.
+  caption: 'Tomorrow you’ll be born again, in one of three villages. You may pick the village, not the family. Take
+    a guess: what will you look at?'
+  guess: which-village
+  views: []
+  options:
+  - t: At how much there is in all
+  - t: At how the poorest live
+  - t: At whether all have the same
+- kind: explore
+  alt: Three villages share water among three families. All the same gives 4, 4, 4. Largest total gives 1, 8, 12.
+    Best for the poorest gives 6, 7, 8.
+  caption: 'Three villages. Before you choose: you don’t know which family you’ll be in.'
+  control: Village
+  start: 0
+  frames:
+  - t: All the same
+    figure:
+      kind: bars
+      alt: 'Village one: every family has 4 glasses of water a day.'
+      caption: Glasses of water a day for three families.
+      top: 12
+      bars:
+      - t: Worst off
+        v: 4
+        s: '4'
+        mark: true
+      - t: Middle
+        v: 4
+        s: '4'
+      - t: Best off
+        v: 4
+        s: '4'
+  - t: Largest total
+    figure:
+      kind: bars
+      alt: 'Village two: the worst off have 1 glass, the middle 8, the best off 12.'
+      caption: Glasses of water a day for three families.
+      top: 12
+      bars:
+      - t: Worst off
+        v: 1
+        s: '1'
+        mark: true
+      - t: Middle
+        v: 8
+        s: '8'
+      - t: Best off
+        v: 12
+        s: '12'
+  - t: Poorest first
+    figure:
+      kind: bars
+      alt: 'Village three: the worst off have 6 glasses, the middle 7, the best off 8.'
+      caption: Glasses of water a day for three families.
+      top: 12
+      bars:
+      - t: Worst off
+        v: 6
+        s: '6'
+        mark: true
+      - t: Middle
+        v: 7
+        s: '7'
+      - t: Best off
+        v: 8
+        s: '8'
+- kind: ask
+  alt: The three villages as numbers. Totals are 12, 21 and 21.
+  caption: “Largest total” and “Poorest first” both come to 21 glasses. Most people still wouldn’t toss a coin.
+    Why not?
+  after:
+    guess: which-village
+    says:
+      At how much there is in all: You guessed the total. Then 21 and 21 would be the same to you. Are they?
+      At how the poorest live: You guessed the poorest. That’s what Rawls says, too.
+      At whether all have the same: You guessed the same for all. Then you’d take 4, 4, 4, though in the third village
+        everyone has more.
+  views:
+  - t: Largest total
+    code:
+    - 1 + 8 + 12 = 21
+  - t: Poorest first
+    code:
+    - 6 + 7 + 8 = 21
+  options:
+  - t: In the first I might get the 1
+    right: true
+    note: Yes. The sum doesn’t show that.
+  - t: In the first there’s less water
+    note: 21 glasses each time.
+  - t: In the second all have the same
+    note: 6, 7 and 8 aren’t the same.
+  then: 'John Rawls: a fair rule is one you’d choose **without knowing which place will be yours**. He calls that
+    the *veil of ignorance*. Whoever chooses like that, he says, allows differences only if they also help the **worst
+    off**.'
+- kind: ask
+  alt: 'Two cars of a game: play safe for 6, or take a chance on 1 or 12.'
+  caption: 'John Harsanyi objected to Rawls: if you don’t know who you’ll be, go by the *average*, not by the worst
+    case. What are the two arguing about?'
+  views: []
+  options:
+  - t: Whether the poorest need water
+    note: Both know that they do.
+  - t: How careful to be when you can’t know
+    right: true
+    note: 'Yes. Rawls: this is your whole life, and you can’t play again.'
+  - t: Whether the veil is a good idea at all
+    note: Both use it.
+  then: 'Behind the veil, the careful ones look at the worst place, the bold ones at the average. And some refuse
+    the game altogether. Robert Nozick says: don’t ask how it’s *divided*, ask **how it came about**. If everyone
+    got theirs by fair trades, it’s fair, however it looks.'
+fairness-trade-offs:
+- kind: ask
+  alt: The system marks likely late returners. In both districts, a mark is right in 80 of 100 cases.
+  caption: 'Juno marks people who’ll probably return books late. They pay a deposit. In the North and in the South,
+    a mark is right 80% of the time. Take a guess: is that fair to everyone who’s always on time?'
+  guess: same-mark
+  views: []
+  options:
+  - t: Yes, a mark means the same
+  - t: No, something’s still missing
+  - t: Only if nobody has to pay
+- kind: explore
+  alt: 'A table for North and South in three versions. One rule: marks right 80 and 80 percent, on time but marked
+    20 and 5. Stricter in the North: 91 and 80, then 5 and 5. Equally many late: 80 and 80, 20 and 20.'
+  caption: 200 people in each district. Look at the last two rows. Can you get *both* of them to be the same?
+  control: Version
+  start: 0
+  frames:
+  - t: One rule
+    figure:
+      kind: table
+      alt: 'One rule for both: marks are right 80 percent in each, and 20 against 5 percent of punctual people are
+        marked.'
+      caption: The North has more who are late.
+      head:
+      - ''
+      - North
+      - South
+      rows:
+      - - Really late
+        - '100'
+        - '40'
+      - - Marked
+        - '100'
+        - '40'
+      - - Marks right
+        - 80%
+        - 80%
+      - - On time, marked
+        - 20%
+        - 5%
+      marks: [[3, 1], [3, 2]]
+  - t: Stricter in North
+    figure:
+      kind: table
+      alt: 'Stricter in the North: punctual people are marked 5 percent in both, marks are right 91 against 80 percent.'
+      caption: Half of the late ones in the North slip through.
+      head:
+      - ''
+      - North
+      - South
+      rows:
+      - - Really late
+        - '100'
+        - '40'
+      - - Marked
+        - '55'
+        - '40'
+      - - Marks right
+        - 91%
+        - 80%
+      - - On time, marked
+        - 5%
+        - 5%
+      marks: [[3, 1], [3, 2]]
+  - t: As many late
+    figure:
+      kind: table
+      alt: 'Equally many late in both: now both rows are the same in North and South.'
+      caption: If both districts were alike.
+      head:
+      - ''
+      - North
+      - South
+      rows:
+      - - Really late
+        - '100'
+        - '100'
+      - - Marked
+        - '100'
+        - '100'
+      - - Marks right
+        - 80%
+        - 80%
+      - - On time, marked
+        - 20%
+        - 20%
+      marks: [[3, 1], [3, 2]]
+- kind: ask
+  alt: 'One rule: 80 and 80, then 20 and 5. Stricter in the North: 91 and 80, then 5 and 5.'
+  caption: As soon as one row matches, the other one doesn’t. Only in the third version did both match. What was
+    different there?
+  after:
+    guess: same-mark
+    says:
+      Yes, a mark means the same: You guessed yes. By the first measure, you’re right. Omar, who’s always on time,
+        looks at the other one.
+      No, something’s still missing: You guessed that something’s missing. It’s the last row.
+      Only if nobody has to pay: 'You guessed that it depends on paying. Good thought: the less a mark does to you,
+        the less a wrong one hurts.'
+  views:
+  - t: One rule
+    code:
+    - 'marks right:     80%  80%'
+    - 'on time, marked: 20%   5%'
+  - t: Stricter in North
+    code:
+    - 'marks right:     91%  80%'
+    - 'on time, marked:  5%   5%'
+  options:
+  - t: The program had become much better at it
+    note: It still marked 20 for nothing.
+  - t: Nobody had to pay any more
+    note: The deposit has nothing to do with the table.
+  - t: Equally many people were late in both
+    right: true
+    note: Yes. That’s the reason, and nobody set it that way.
+  then: 'Two good definitions of **fair**: *a mark means the same for everyone*, and *people who did nothing get
+    hit equally often.* If the groups differ and the system makes mistakes, **you can’t have both** without giving
+    up something else. So somebody has to choose.'
+- kind: ask
+  alt: The library in the North closes at 4, the one in the South at 8.
+  caption: 'Omar says: “Our library closes at 4. Yours is open until 8. *That’s* why we’re late more often!” What
+    does that change?'
+  views:
+  - t: North
+    code:
+    - closes at 4
+    - 'late: 100 of 200'
+  - t: South
+    code:
+    - closes at 8
+    - 'late: 40 of 200'
+  options:
+  - t: The numbers show our hours, not only people
+    right: true
+    note: Yes. Then the mark punishes them for something we did.
+  - t: Nothing, late is late, whatever the reason
+    note: Then you’d charge people for your own opening hours.
+  - t: The marks are no longer right 80% of the time
+    note: They are. They predict it well, and that’s the trap.
+  then: Before you choose a measure, ask **why the groups differ**. Maybe you can mend the cause. A prediction can
+    be perfectly correct and still carry an old injustice on.
+responsibility-for-software:
+- kind: ask
+  alt: A program sets the order of calls. A man with chest pain is number 14. The nurse goes from the top down.
+  caption: 'A program sets the order in which nurse Tia calls patients back. A man with chest pain is put at number
+    14. She goes from the top down and gets to him too late. Take a guess: is Tia to blame?'
+  guess: blame-the-nurse
+  views: []
+  options:
+  - t: Yes, she made the calls
+  - t: No, the program did it
+  - t: That depends on what she saw
+- kind: explore
+  alt: 'A table about nurse Tia in four versions: what she saw and whether she could change the order. Her share
+    goes from hardly any to a lot.'
+  caption: The same calls, the same order. Change only what Tia *saw* and what she *could do*.
+  control: Version
+  start: 0
+  frames:
+  - t: Next name only
+    figure:
+      kind: table
+      alt: 'She saw only the next name and couldn’t change it: hardly anything is on her.'
+      caption: The list was hidden.
+      head:
+      - Nurse Tia
+      - ''
+      rows:
+      - - Made the calls
+        - 'yes'
+      - - Saw “chest pain”
+        - 'no'
+      - - Could change the order
+        - 'no'
+      - - How much is on her?
+        - hardly anything
+      marks: [[3, 1]]
+  - t: Saw, gray button
+    figure:
+      kind: table
+      alt: 'She saw chest pain and couldn’t change the order: what’s on her is to shout for help.'
+      caption: There’s still the phone to the boss.
+      head:
+      - Nurse Tia
+      - ''
+      rows:
+      - - Made the calls
+        - 'yes'
+      - - Saw “chest pain”
+        - 'yes'
+      - - Could change the order
+        - 'no'
+      - - How much is on her?
+        - to shout for help
+      marks: [[3, 1]]
+  - t: Could, didn’t look
+    figure:
+      kind: table
+      alt: 'She could have seen it with one click and changed it: some of it is on her.'
+      caption: The notes were folded up.
+      head:
+      - Nurse Tia
+      - ''
+      rows:
+      - - Made the calls
+        - 'yes'
+      - - Saw “chest pain”
+        - no, but one click away
+      - - Could change the order
+        - 'yes'
+      - - How much is on her?
+        - some
+      marks: [[3, 1]]
+  - t: Saw and could
+    figure:
+      kind: table
+      alt: 'She saw it and could change the order: a lot is on her.'
+      caption: And she went on with number 1.
+      head:
+      - Nurse Tia
+      - ''
+      rows:
+      - - Made the calls
+        - 'yes'
+      - - Saw “chest pain”
+        - 'yes'
+      - - Could change the order
+        - 'yes'
+      - - How much is on her?
+        - a lot
+      marks: [[3, 1]]
+- kind: ask
+  alt: In the first version hardly anything is on Tia, in the last one a lot. The program is the same each time.
+  caption: The program made the same mistake all four times. Why does Tia’s share change so much?
+  after:
+    guess: blame-the-nurse
+    says:
+      Yes, she made the calls: You guessed yes. In the last version, that’s right. In the first, she didn’t have
+        a chance.
+      No, the program did it: You guessed the program. But it can’t regret or repair anything. Who stands behind
+        it?
+      That depends on what she saw: You guessed that it depends on what she saw. And on what she could do about
+        it.
+  views:
+  - t: Next name only
+    code:
+    - 'saw it:    no'
+    - 'could act: no'
+  - t: Saw and could
+    code:
+    - 'saw it:    yes'
+    - 'could act: yes'
+  options:
+  - t: The program did more of it in the first version
+    note: 'It did the same: number 14.'
+  - t: Her chances to know and act have changed
+    right: true
+    note: Yes. Blame follows chances.
+  - t: In the last one the man was worse off
+    note: Nothing about the man has changed.
+  then: Somebody answers for a harm if they **helped to cause it**, **knew or could have known**, and **could have
+    acted differently**. You can hand over the *work* to software. What you keep is whatever you still knew and
+    could do.
+- kind: ask
+  alt: Between patient and program stand the nurse, the clinic that bought it, the firm that built it.
+  caption: In the first version, Tia had no chance. Does that mean nobody answers for it?
+  views: []
+  options:
+  - t: 'Yes: if it’s not Tia, it’s nobody at all'
+    note: The screen didn’t build itself.
+  - t: 'No: the program has to answer for it'
+    note: You can switch it off. You can’t hold it to account.
+  - t: 'No: ask who hid the list from her'
+    right: true
+    note: Yes. Somebody decided that she’d see only one name.
+  then: 'If someone in front has no chance, **go one step back**: who bought it, who built it, who knew of complaints?
+    With *many hands*, each likes to point to the next one. So settle it beforehand: **who can say no, and who gets
+    told if it goes wrong?**'
+owning-technology-decisions:
+- kind: ask
+  alt: At the end of a video, the next one begins by itself after five seconds.
+  caption: 'The episode is over. In five seconds, the next one starts by itself. Take a guess: who decided that
+    you’ll keep watching?'
+  guess: next-episode
+  views: []
+  options:
+  - t: I did, I could stop it
+  - t: The ones who set it that way
+  - t: Nobody, that’s the technology
+- kind: explore
+  alt: Three pieces of technology with who decides, who gains, who bears it, and who was asked. The last row often
+    says nobody.
+  caption: Three things you know. Watch the last row.
+  control: What
+  start: 0
+  frames:
+  - t: Next episode
+    figure:
+      kind: table
+      alt: 'The next episode starts itself: the service decides and gains, you’re tired, nobody was asked.'
+      caption: It could also wait for a tap.
+      head:
+      - ''
+      - ''
+      rows:
+      - - Decides
+        - the video service
+      - - Gains
+        - 'the service: more hours'
+      - - Bears it
+        - you, tired in the morning
+      - - Was asked
+        - nobody
+      marks: [[3, 1]]
+  - t: A low curb
+    figure:
+      kind: table
+      alt: 'A lowered curb: the city decides, wheels gain, people who can’t see lose the edge, wheelchair users
+        were asked.'
+      caption: Good will, and still someone was missed.
+      head:
+      - ''
+      - ''
+      rows:
+      - - Decides
+        - the city
+      - - Gains
+        - wheels of every kind
+      - - Bears it
+        - 'people who can’t see: no edge to feel'
+      - - Was asked
+        - wheelchair users
+      marks: [[3, 1]]
+  - t: Lock in the app
+    figure:
+      kind: table
+      alt: 'A bike lock in an app: the firm decides and gains, anyone with a dead battery bears it, testers were
+        asked.'
+      caption: It worked perfectly in the office.
+      head:
+      - ''
+      - ''
+      rows:
+      - - Decides
+        - the bike firm
+      - - Gains
+        - 'the firm: no more keys'
+      - - Bears it
+        - anyone with a dead battery
+      - - Was asked
+        - testers with new phones
+      marks: [[3, 1]]
+- kind: ask
+  alt: The curb was built with good will and still missed someone. The next episode was set for more hours.
+  caption: With the curb, everybody meant well. Still, someone’s worse off. Why didn’t anybody notice?
+  after:
+    guess: next-episode
+    says:
+      I did, I could stop it: You guessed yourself. You can stop it, true. But who chose what happens if you do
+        nothing?
+      The ones who set it that way: You guessed the ones who set it. They chose what happens when you do nothing.
+      Nobody, that’s the technology: You guessed nobody. But it could just as well stop and wait. Somebody chose.
+  views:
+  - t: A low curb
+    code:
+    - 'gains: wheels'
+    - 'bears: blind people'
+    - 'asked: wheelchair users'
+  options:
+  - t: Those it makes worse off weren’t asked
+    right: true
+    note: Yes. They would have known at once.
+  - t: They didn’t think about it for long enough
+    note: Longer thinking by the same people? They still wouldn’t have known.
+  - t: It was impossible to know beforehand
+    note: One question to one blind person would have done.
+  then: Technology doesn’t fall from the sky. **Name the decision, its owner, and the people it touches who had
+    no say.** Then ask *them*. Today, many lowered curbs have bumps that you can feel with a cane. Somebody asked.
+- kind: ask
+  alt: 'Two launches: one in a single branch for a month, one everywhere for good.'
+  caption: You don’t know whether a new system will do harm. What’s a good reason to start small?
+  views:
+  - t: Small
+    code:
+    - one branch, one month
+    - can be stopped
+  - t: Everywhere
+    code:
+    - all at once
+    - old system sold
+  options:
+  - t: Small things never do any harm to anybody
+    note: They do. But to fewer people, and for less time.
+  - t: You find mistakes while you can still go back
+    right: true
+    note: Yes. You’re deciding how expensive a mistake will be.
+  - t: Then nobody notices it at all if it goes wrong
+    note: Then you wouldn’t learn a thing.
+  then: 'You’ll rarely know everything beforehand. So look at **what can be undone**. Easy to undo: try it, with
+    open eyes. Hard to undo: ask more people, demand better reasons. And say **who may stop it**.'

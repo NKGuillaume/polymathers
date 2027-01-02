@@ -119,6 +119,13 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["heat-flow", "Modern physics"],
     ["one-voice-message", "Capstone: One voice message"],
   ],
+  "big-questions": [
+    ["what-counts-as-knowledge", "Unit 1. Knowledge and moral claims"],
+    ["utilitarianism", "Unit 2. Three ways to judge right and wrong"],
+    ["free-will", "Unit 3. Minds and persons"],
+    ["justice-and-fairness", "Unit 4. Fairness and responsibility"],
+    ["big-questions-capstone", "Capstone"],
+  ],
   "statistics-hands-on": [
     ["adding-chances", "Probability and Bayes"],
     ["random-variables", "Averages and spread"],
