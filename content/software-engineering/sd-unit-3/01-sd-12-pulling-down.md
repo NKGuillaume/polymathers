@@ -125,6 +125,57 @@ exercises:
   tolerance: 0
   reference_answer: "One module."
   difficulty: 2
+
+- key: another-new-case
+  concept: pulling-complexity-down
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: new-case
+  prompt: "A third caller appears. How many copies of the decision should exist?"
+  answer: 1
+  tolerance: 0
+  reference_answer: "Still one."
+  difficulty: 2
+- key: reason
+  concept: pulling-complexity-down
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  format: choice
+  prompt: "A module with three methods hides one decision. Is it deep?"
+  reference_answer: "Yes, if the interface stays small"
+  options:
+  - text: "Yes, if the interface stays small"
+    correct: true
+  - text: "No, method count is not depth"
+    note: "Depth is work hidden, not method count."
+  difficulty: 2
+- key: elsewhere
+  concept: pulling-complexity-down
+  kind: end_check
+  stage: transfer
+  dimension: application
+  format: numeric
+  prompt: "After the decision is hidden, how many callers still see it?"
+  answer: 0
+  tolerance: 0
+  reference_answer: "None."
+  difficulty: 2
+- key: first
+  concept: pulling-complexity-down
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: "A change touched three files. What do you look for first?"
+  reference_answer: "The shared decision"
+  options:
+  - text: "The shared decision"
+    correct: true
+  - text: "The file count"
+    note: "The count is the symptom."
+  difficulty: 2
 - key: recall
   concept: pulling-complexity-down
   kind: end_check
