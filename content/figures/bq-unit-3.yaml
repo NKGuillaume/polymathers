@@ -101,11 +101,11 @@ free-will:
     - has causes
     - excuse
   options:
+  - t: Whether there was any cause for it at all
+    note: Then all four would be excused.
   - t: Whether it ran through their wishes and reasons
     right: true
     note: Yes. The cause alone doesn’t excuse.
-  - t: Whether there was any cause for it at all
-    note: Then all four would be excused.
   - t: Whether they’re sorry for it a good while afterward
     note: You can be sorry about anger, too.
   then: '**Two meanings of “free”.** One: with the very same past, I could have done *otherwise*. Two: I did what
@@ -125,11 +125,11 @@ free-will:
   options:
   - t: Yes, then it’s no longer fixed
     note: Not fixed, and not up to you, either.
+  - t: Yes, and I’d be to blame if it’s tails
+    note: For a coin toss?
   - t: No, chance isn’t me deciding, either
     right: true
     note: Yes. A coin in the head is no more “you” than a chain of causes.
-  - t: Yes, and I’d be to blame if it’s tails
-    note: For a coin toss?
   then: 'Chance doesn’t help, either. That’s why many look for freedom not in a *gap* between causes, but in **which
     causes** they are. Others say: then there’s no real freedom, and we should blame people less. Both are serious
     answers.'
@@ -234,13 +234,13 @@ mind-body:
     - 'brain:  no'
     - 'role:   yes'
   options:
+  - t: They mean different things by “pain”
+    right: true
+    note: Yes. That’s what we have to talk about.
   - t: They saw different behavior
     note: It was the same in both.
   - t: One of them miscounted the chips
     note: All three know that it’s all of them.
-  - t: They mean different things by “pain”
-    right: true
-    note: Yes. That’s what we have to talk about.
   then: Three answers to “what’s a mind?” **Dualism:** something apart from the body. **Identity theory:** the brain
     itself, in certain states. **Functionalism:** whatever does the job, in any material. In everyday life they
     hardly differ. With chips and animals, they do.
@@ -249,11 +249,11 @@ mind-body:
   caption: A hit on the head can change your memory, your mood, even your character. Who has to explain that?
   views: []
   options:
+  - t: Whoever says that it’s the brain itself
+    note: 'Damage the brain, change the mind: just what they’d expect.'
   - t: Whoever says that the mind is apart
     right: true
     note: Yes. They need a story about how the two are tied together.
-  - t: Whoever says that it’s the brain itself
-    note: 'Damage the brain, change the mind: just what they’d expect.'
   - t: Whoever says that it’s a role
     note: Break the thing that plays the role, and it’s played badly.
   then: Each view has its own sore spot. **Apart:** how does it act on the body? **Brain:** can’t an octopus hurt?
@@ -367,11 +367,11 @@ turing-test:
   options:
   - t: It’s useless, since small talk fools you
     note: The last question didn’t fool you.
+  - t: It’s perfect, since you found out in the end
+    note: With this list. A better machine gets that one right as well.
   - t: It’s as good as the questions you ask
     right: true
     note: Yes. Small talk proves little, surprises more.
-  - t: It’s perfect, since you found out in the end
-    note: With this list. A better machine gets that one right as well.
   then: 'Alan Turing found “Can machines think?” too vague. So in 1950 he proposed a game: **if a judge can’t tell
     it from a person, take it seriously.** Passing is *evidence* of a skill. Whether the skill is *thinking* depends
     on one more premise: that nobody could talk like that without thinking.'
@@ -381,13 +381,13 @@ turing-test:
     too?'
   views: []
   options:
+  - t: From how they talk and act, and since they’re like me
+    right: true
+    note: Yes. And the second half is what the machine lacks.
   - t: I can look into their head
     note: Not even a brain scan shows you a thought as they have it.
   - t: I don’t know it, and so I can’t really talk to them
     note: 'You do it all day. Remember unit 1: not certain, and still well supported.'
-  - t: From how they talk and act, and since they’re like me
-    right: true
-    note: Yes. And the second half is what the machine lacks.
   then: 'With people, you have **two** reasons: they act like you, and they’re *built* like you. With a machine,
     only the first one is left. Turing said that it’s enough, out of politeness, so to speak. Searle will disagree.'
 chinese-room:
@@ -488,11 +488,11 @@ chinese-room:
     - in   “Are you lonely?”
     - out  “Not at all”
   options:
+  - t: Now my answer is a better one
+    note: It’s the same two triangles.
   - t: Now I know what I’m saying
     right: true
     note: Yes. And nobody outside can notice.
-  - t: Now my answer is a better one
-    note: It’s the same two triangles.
   - t: Now the rule book has a mistake in it
     note: The rule hasn’t changed.
   then: 'John Searle, 1980: a computer does what you did. It follows rules for **signs**, and nothing in the rules
@@ -512,11 +512,11 @@ chinese-room:
   options:
   - t: A thick book can hold more than a person knows
     note: Holding isn’t understanding. Searle would agree.
+  - t: A room has more space than a head
+    note: Size isn’t the question.
   - t: A cell in your head doesn’t understand, either
     right: true
     note: Yes. And yet you do. So why not the room?
-  - t: A room has more space than a head
-    note: Size isn’t the question.
   then: '**Where do they part?** Not over the facts: the person in the room understands nothing, the answers are
     perfect. They part over *one premise*: “If the one following the rules doesn’t understand, nobody does.” Searle
     says yes. His critics say: look at the whole.'
@@ -607,13 +607,13 @@ personal-identity:
     - 'Earth:  me, at dinner'
     - 'Mars:   “a copy”'
   options:
+  - t: It wasn’t only about the one on Mars
+    right: true
+    note: Yes. In the first case, we only didn’t see the gap.
   - t: The one on Mars is lying in the last case
     note: They believe it just as firmly both times.
   - t: The first machine works better than the last
     note: On Mars, both do exactly the same.
-  - t: It wasn’t only about the one on Mars
-    right: true
-    note: Yes. In the first case, we only didn’t see the gap.
   then: '**Alike** isn’t **one and the same.** What keeps *you* the same could be your living **body**. Or your
     linked **memories**. Usually they travel together. The copy separates them: it has all your memories, and it
     isn’t sitting where you’re sitting.'
@@ -623,11 +623,11 @@ personal-identity:
     finish your plans, and love your friends. What does he suggest?'
   views: []
   options:
+  - t: Then nobody should ever use such a machine again
+    note: He’s asking how bad it would be.
   - t: Perhaps being *me* matters less than we think
     right: true
     note: Yes. What matters is that it goes on, he says.
-  - t: Then nobody should ever use such a machine again
-    note: He’s asking how bad it would be.
   - t: Then the one on Mars is a better person
     note: They’re exactly alike.
   then: 'Parfit: “Is it *me*?” may have no clear answer, like “Is it still the same club?” **Ask what hangs on it.**
@@ -744,11 +744,11 @@ moral-status:
   options:
   - t: That babies don’t count after all
     note: You’d give up the baby to save a line?
+  - t: That it makes no difference where the line is
+    note: It decides who’s in and who’s out.
   - t: That talking is the wrong feature
     right: true
     note: Yes. You were surer about the baby than about the line.
-  - t: That it makes no difference where the line is
-    note: It decides who’s in and who’s out.
   then: 'Somebody has **moral status** if they count for their *own* sake. To say who, name a **feature** and test
     it on *everyone*, not only on those you were thinking of. Jeremy Bentham put it like this: the question isn’t
     whether they can reason or talk, but whether they can **suffer**.'
@@ -758,13 +758,13 @@ moral-status:
     thing to do?
   views: []
   options:
+  - t: Spare it, since a mistake would be worse
+    right: true
+    note: Yes. One minute, against pain that you can’t take back.
   - t: Nothing, as long as it isn’t proven
     note: You’d never act like that with a fire alarm.
   - t: Give it all the same rights as a child has
     note: That’s a lot for a “maybe”.
-  - t: Spare it, since a mistake would be worse
-    right: true
-    note: Yes. One minute, against pain that you can’t take back.
   then: '**When in doubt, look at both mistakes.** If it feels and you ignore it, you do harm. If it doesn’t and
     you’re careful, you lose a minute. The same goes for machines. But both mistakes cost something: whoever looks
     after a machine that feels nothing may be missing from a person who does.'

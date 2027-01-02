@@ -216,17 +216,19 @@ exercises:
   kind: end_check
   stage: recall
   dimension: application
-  format: choice
-  prompt: Two coins look exactly alike. Why aren’t they one and the same coin?
+  format: sort
+  prompt: Two coins look exactly alike. Which sentences are true of them?
   reference_answer: Alike isn’t one. That’s the whole trick in the copy case.
   difficulty: 1
-  options:
-  - text: You can spend one and keep the other
-    correct: true
-  - text: They were made in different years
-    note: Even from the same minute, they’d be two.
-  - text: Nothing is ever exactly alike
-    note: 'Even if they were: there’d still be two.'
+  groups:
+    'True':
+    - They’re alike in every way
+    - You can spend one and keep the other
+    Not true:
+    - They’re one and the same coin
+  replies:
+  - piece: You can spend one and keep the other
+    note: 'That’s the test: if something can happen to just one of them, they’re two.'
 - key: identity-recall-3
   concept: personal-identity
   kind: end_check
