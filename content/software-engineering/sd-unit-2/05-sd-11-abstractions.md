@@ -1,212 +1,209 @@
 ---
 slug: sd-11-abstractions
-title: Choosing abstractions
+title: Abstractions
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- general-purpose-interfaces
+- abstractions
 exercises:
 - key: trace
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for judging an abstraction.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name what the caller sees
+  - Name what is hidden
+  - Check that the seen part is simpler than the hidden part
+  - Simplify the seen part if it is not
+  reference_answer: Name what the caller sees → Name what is hidden → Check that the seen part is simpler than the hidden part → Simplify the seen part if it is not
   difficulty: 2
   decoys:
-  - Skip the check
+  - Make the abstraction match every internal detail
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Make the abstraction match every internal detail
+    note: Then it hides nothing.
 - key: measure
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "An abstraction exposes every internal field. How many fields does it hide?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "An abstraction should match the implementation"
+  - "An abstraction should be simpler than what it hides"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "An abstraction should be simpler than what it hides"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Expose the fields for clarity"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Expose the fields for clarity"
+    note: Exposed fields are not hidden.
+  reference_answer: "An abstraction should be simpler than what it hides"
   difficulty: 2
 - key: decision
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "What makes an abstraction useful?"
+  reference_answer: "it is simpler than what it hides"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "An abstraction is useful when {{it is simpler than what it hides}}."
   decoys:
-  - "in every caller"
+  - "it matches the implementation"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "it matches the implementation"
+    note: Then it hides nothing.
 - key: new-case
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A second abstraction hides a parser behind one method. How many parser rules does the caller see?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "None."
   difficulty: 2
 - key: another-trace
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "A caller must know the internal structure to use an abstraction. What is wrong?"
+  reference_answer: "The abstraction is not simpler"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "The abstraction is not simpler"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "Nothing"
+    note: "It should hide the structure."
 - key: another-measure
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "An abstraction is as hard as the thing it wraps. What is missing?"
+  reference_answer: "Simplification"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "Simplification"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "More detail"
+    note: "More detail makes it harder."
   difficulty: 2
 - key: elsewhere
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new abstraction hides five steps behind one call. How many steps does the caller manage?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "An abstraction is hard to use. What do you look for first?"
+  reference_answer: "Whether it is simpler than what it hides"
   options:
-  - text: "The shared decision"
+  - text: "Whether it is simpler than what it hides"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether it has documentation"
+    note: "Documentation does not simplify it."
   difficulty: 2
 - key: recall
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "An abstraction should be simpler than what it hides."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Choosing abstractions {#prediction}
-<!-- locator: Choosing abstractions -->
-<!-- concept: general-purpose-interfaces -->
+## Abstractions {#prediction}
+<!-- locator: Abstractions -->
+<!-- concept: abstractions -->
 <!-- short -->
 
-An AI says more detail in the interface is always safer. What is the design move?
+An AI says an abstraction should match the implementation. What is the move?
 
 ### Try it
-An AI says more detail in the interface is always safer. What is the design move?
+An AI says an abstraction should match the implementation. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: general-purpose-interfaces -->
+<!-- concept: abstractions -->
 <!-- short -->
 
-An abstraction hides what the caller can ignore and shows what the caller must know.
+An abstraction should be simpler than the thing it hides.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ An abstraction hides what the caller can ignore and shows what the caller must k
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: general-purpose-interfaces -->
+<!-- concept: abstractions -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+If it is not simpler, the caller still carries the complexity.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Choosing abstractions {#read}
+## Abstractions {#read}
 <!-- locator: Full text -->
 
-**An AI says more detail in the interface is always safer. What is the design move?** An abstraction hides what the caller can ignore and shows what the caller must know.
+**An AI says an abstraction should match the implementation. What is the move?** An abstraction should be simpler than the thing it hides.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name what the caller sees
+2. Name what is hidden
+3. Check that the seen part is simpler than the hidden part
+4. Simplify the seen part if it is not
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Is this easier than the thing it hides?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

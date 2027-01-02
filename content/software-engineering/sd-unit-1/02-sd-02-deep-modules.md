@@ -2,8 +2,8 @@
 slug: sd-02-deep-modules
 title: Deep modules
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - deep-modules
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for judging a module's depth.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name what a caller must know to use it
+  - Name what the module hides inside
+  - Compare the interface size to the hidden work
+  - Prefer the module that hides more behind less
+  reference_answer: Name what a caller must know to use it → Name what the module hides inside → Compare the interface size to the hidden work → Prefer the module that hides more behind less
   difficulty: 2
   decoys:
-  - Skip the check
+  - Count only the lines inside
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Count only the lines inside
+    note: Lines inside are not the interface.
 - key: measure
   concept: deep-modules
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A module has a one-method interface and hides a complex parser. How many parser details must a caller know?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
   concept: deep-modules
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "A module should expose its implementation"
+  - "A deep module hides complexity behind a simple interface"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "A deep module hides complexity behind a simple interface"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Make the interface match the implementation"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Make the interface match the implementation"
+    note: Then the caller must know the implementation.
+  reference_answer: "A deep module hides complexity behind a simple interface"
   difficulty: 2
 - key: decision
   concept: deep-modules
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "What makes a module deep?"
+  reference_answer: "a simple interface over complex work"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "A deep module has {{a simple interface over complex work}}."
   decoys:
-  - "in every caller"
+  - "a large interface"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "a large interface"
+    note: A large interface is shallow.
 - key: new-case
   concept: deep-modules
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
+  prompt: "A second module exposes every internal step. How many of those steps must a caller understand?"
   answer: 1
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "All of them."
   difficulty: 2
 - key: another-trace
   concept: deep-modules
@@ -84,24 +84,24 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "A caller must know the internal data structure to use a module. What is the module?"
+  reference_answer: "Shallow"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "Shallow"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "Deep"
+    note: "A deep module hides that structure."
 - key: another-measure
   concept: deep-modules
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
   concept: deep-modules
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,22 +120,21 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
   concept: deep-modules
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
   concept: deep-modules
@@ -143,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "A module's interface is as complex as its implementation. What is missing?"
+  reference_answer: "Hidden complexity"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "Hidden complexity"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "More methods"
+    note: "More methods make it shallower."
   difficulty: 2
 - key: elsewhere
   concept: deep-modules
@@ -157,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new module hides its parser. How many parser rules must a caller know?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -168,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A module is hard to use. What do you look for first?"
+  reference_answer: "How much of the inside the caller must know"
   options:
-  - text: "The shared decision"
+  - text: "How much of the inside the caller must know"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "How many lines it has"
+    note: "Lines are not the interface."
   difficulty: 2
 - key: recall
   concept: deep-modules
@@ -183,30 +182,28 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "A deep module has a simple interface and hides complexity."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
-
 
 ## Deep modules {#prediction}
 <!-- locator: Deep modules -->
 <!-- concept: deep-modules -->
 <!-- short -->
 
-An AI says a module is better when it has more methods. What is the design move?
+An AI says a module should be small inside and out. What is the move?
 
 ### Try it
-An AI says a module is better when it has more methods. What is the design move?
+An AI says a module should be small inside and out. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
 <!-- concept: deep-modules -->
 <!-- short -->
 
-A deep module hides a large amount of work behind a small interface.
+A deep module has a simple interface and hides a complex implementation.
 
 ### A closer look
 <!-- task: trace -->
@@ -218,42 +215,42 @@ A deep module hides a large amount of work behind a small interface.
 <!-- concept: deep-modules -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+The caller depends on the interface, not the inside.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Deep modules {#read}
 <!-- locator: Full text -->
 
-**An AI says a module is better when it has more methods. What is the design move?** A deep module hides a large amount of work behind a small interface.
+**An AI says a module should be small inside and out. What is the move?** A deep module has a simple interface and hides a complex implementation.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name what a caller must know to use it
+2. Name what the module hides inside
+3. Compare the interface size to the hidden work
+4. Prefer the module that hides more behind less
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** How much must a caller know to use this module?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

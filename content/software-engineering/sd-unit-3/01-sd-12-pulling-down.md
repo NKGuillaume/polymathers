@@ -1,9 +1,9 @@
 ---
 slug: sd-12-pulling-down
-title: Pull complexity down
+title: Pulling complexity down
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - pulling-complexity-down
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for moving complexity.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name the complexity callers currently see
+  - Move that complexity inside the module
+  - Give callers a simpler call
+  - Check that callers no longer see the complexity
+  reference_answer: Name the complexity callers currently see → Move that complexity inside the module → Give callers a simpler call → Check that callers no longer see the complexity
   difficulty: 2
   decoys:
-  - Skip the check
+  - Leave the complexity in every caller
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Leave the complexity in every caller
+    note: Then every caller carries it.
 - key: measure
   concept: pulling-complexity-down
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "Error handling lives in eight callers. How many callers must know the error rules?"
+  answer: 8
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "Eight, until it moves inside."
   difficulty: 2
 - key: repair
   concept: pulling-complexity-down
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Leave complexity where you found it"
+  - "Pull complexity into the module"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Pull complexity into the module"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Document the complexity for callers"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Document the complexity for callers"
+    note: Documentation does not remove it from callers.
+  reference_answer: "Pull complexity into the module"
   difficulty: 2
 - key: decision
   concept: pulling-complexity-down
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
+  prompt: "Where should complexity live?"
   reference_answer: "inside the module"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Complexity should live {{inside the module}}."
   decoys:
   - "in every caller"
   replies:
   - piece: "in every caller"
-    note: Then one change touches many places.
+    note: Then every caller carries it.
 - key: new-case
   concept: pulling-complexity-down
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A second complexity is pulled inside. How many callers still see it?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "None."
   difficulty: 2
 - key: another-trace
   concept: pulling-complexity-down
@@ -84,24 +84,24 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "Callers each handle the same error. Where should that handling move?"
+  reference_answer: "Inside the module"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "Inside the module"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "Stay in the callers"
+    note: "Then every caller keeps it."
 - key: another-measure
   concept: pulling-complexity-down
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
   concept: pulling-complexity-down
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,22 +120,21 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
   concept: pulling-complexity-down
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
   concept: pulling-complexity-down
@@ -143,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "Every caller has the same ten lines. What should happen to those lines?"
+  reference_answer: "Move them inside the module"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "Move them inside the module"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "Copy them again"
+    note: "Another copy adds a place."
   difficulty: 2
 - key: elsewhere
   concept: pulling-complexity-down
@@ -157,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new module hides the error rules. How many callers still have those rules?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -168,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "The same code appears in many callers. What do you look for first?"
+  reference_answer: "Whether it can move inside a module"
   options:
-  - text: "The shared decision"
+  - text: "Whether it can move inside a module"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether the lines are correct"
+    note: "Correct lines can still be in the wrong place."
   difficulty: 2
 - key: recall
   concept: pulling-complexity-down
@@ -183,30 +182,28 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Pull complexity into the module so callers see less."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Pull complexity down {#prediction}
-<!-- locator: Pull complexity down -->
+## Pulling complexity down {#prediction}
+<!-- locator: Pulling complexity down -->
 <!-- concept: pulling-complexity-down -->
 <!-- short -->
 
-An AI says every caller should handle the hard case. What is the design move?
+An AI says complexity should stay where it was found. What is the move?
 
 ### Try it
-An AI says every caller should handle the hard case. What is the design move?
+An AI says complexity should stay where it was found. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
 <!-- concept: pulling-complexity-down -->
 <!-- short -->
 
-If every caller must handle the same complication, it belongs inside the module.
+Pull complexity into the module so callers see less of it.
 
 ### A closer look
 <!-- task: trace -->
@@ -218,42 +215,42 @@ If every caller must handle the same complication, it belongs inside the module.
 <!-- concept: pulling-complexity-down -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+One place inside is easier to change than many callers.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Pull complexity down {#read}
+## Pulling complexity down {#read}
 <!-- locator: Full text -->
 
-**An AI says every caller should handle the hard case. What is the design move?** If every caller must handle the same complication, it belongs inside the module.
+**An AI says complexity should stay where it was found. What is the move?** Pull complexity into the module so callers see less of it.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name the complexity callers currently see
+2. Move that complexity inside the module
+3. Give callers a simpler call
+4. Check that callers no longer see the complexity
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Can this complexity move inside?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

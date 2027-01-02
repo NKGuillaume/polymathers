@@ -2,8 +2,8 @@
 slug: sec-21-updates
 title: Updates and known flaws
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - security-assets
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for a known flaw.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Name the part that has the flaw
+  - Name what an attacker can do with it
+  - Update the part or isolate it
+  - Check that the flaw is no longer reachable
+  reference_answer: Name the part that has the flaw → Name what an attacker can do with it → Update the part or isolate it → Check that the flaw is no longer reachable
   difficulty: 2
   decoys:
-  - Skip the check
+  - Leave it because it works
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Leave it because it works
+    note: Working does not mean safe.
 - key: measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "A known flaw has a public fix. How many days should the part stay reachable without the fix?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
   concept: security-assets
@@ -42,38 +42,38 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "Old software is fine if it works"
+  - "Update or isolate the part with the known flaw"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "Update or isolate the part with the known flaw"
   decoys:
-  - "Log the failure and continue"
+  - "Wait for the next release cycle"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Wait for the next release cycle"
+    note: The flaw is already public.
+  reference_answer: "Update or isolate the part with the known flaw"
   difficulty: 2
 - key: decision
   concept: security-assets
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What is the move for a known flaw?"
+  reference_answer: "update or isolate"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "For a known flaw, {{update or isolate}}."
   decoys:
-  - "after the action"
+  - "wait"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "wait"
+    note: Waiting leaves the map in place.
 - key: new-case
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second part has a known flaw. How many of those parts should stay reachable without a fix?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A public fix exists for a flaw. What is the move?"
+  reference_answer: "Update or isolate"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "Update or isolate"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Wait"
+    note: "The flaw is already known."
 - key: another-measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: security-assets
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "An attacker used a known flaw. What was missing?"
+  reference_answer: "The update or the isolation"
   options:
-  - text: "The integrity check"
+  - text: "The update or the isolation"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "A longer uptime"
+    note: "Uptime is not a fix."
   difficulty: 2
 - key: elsewhere
   concept: security-assets
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new part has a known flaw and no fix applied. How many of those flaws are still reachable?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A known flaw is public. What do you look for first?"
+  reference_answer: "Whether the part was updated or isolated"
   options:
-  - text: "Who could read it"
+  - text: "Whether the part was updated or isolated"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "Whether the part still starts"
+    note: "Starting is not safety."
   difficulty: 2
 - key: recall
   concept: security-assets
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "A known flaw is a map. Update or isolate the part."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: security-assets -->
 <!-- short -->
 
-An AI says old software is fine if it works. What is the security move?
+An AI says old software is fine if it works. What is the move?
 
 ### Try it
-An AI says old software is fine if it works. What is the security move?
+An AI says old software is fine if it works. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ A known flaw is a map. Update or isolate the part that has it.
 <!-- concept: security-assets -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+A public flaw tells an attacker exactly where to look.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Updates and known flaws {#read}
 <!-- locator: Full text -->
 
-**An AI says old software is fine if it works. What is the security move?** A known flaw is a map. Update or isolate the part that has it.
+**An AI says old software is fine if it works. What is the move?** A known flaw is a map. Update or isolate the part that has it.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Name the part that has the flaw
+2. Name what an attacker can do with it
+3. Update the part or isolate it
+4. Check that the flaw is no longer reachable
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Is this known flaw still reachable?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

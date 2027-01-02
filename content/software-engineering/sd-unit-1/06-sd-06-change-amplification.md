@@ -2,211 +2,208 @@
 slug: sd-06-change-amplification
 title: Change amplification
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- software-complexity
+- change-amplification
 exercises:
 - key: trace
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for measuring change amplification.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name the decision that changed
+  - Count the places that embed that decision
+  - Name the place that should own it
+  - Move the decision so the next change is one edit
+  reference_answer: Name the decision that changed → Count the places that embed that decision → Name the place that should own it → Move the decision so the next change is one edit
   difficulty: 2
   decoys:
-  - Skip the check
+  - Leave the decision in every caller
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Leave the decision in every caller
+    note: Then every change touches every caller.
 - key: measure
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A status code is checked in eight places. How many places must change to add a new code?"
+  answer: 8
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "Eight."
   difficulty: 2
 - key: repair
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "One change should touch many files"
+  - "One decision change should be one edit"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "One decision change should be one edit"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Copy the check to be safe"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Copy the check to be safe"
+    note: The copy is the amplification.
+  reference_answer: "One decision change should be one edit"
   difficulty: 2
 - key: decision
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "What is change amplification?"
+  reference_answer: "one decision forcing many edits"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Change amplification is {{one decision forcing many edits}}."
   decoys:
-  - "in every caller"
+  - "one edit for one decision"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "one edit for one decision"
+    note: That is the goal.
 - key: new-case
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
-  tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
-  difficulty: 2
-- key: another-trace
-  concept: software-complexity
-  kind: check
-  dimension: application
-  format: choice
-  case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
-  difficulty: 2
-  options:
-  - text: "The shared decision"
-    correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
-- key: another-measure
-  concept: software-complexity
-  kind: check
-  dimension: application
-  format: numeric
-  case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
+  prompt: "A second code is checked in one place. How many places must change to add a value?"
   answer: 1
   tolerance: 0
   reference_answer: "One."
   difficulty: 2
+- key: another-trace
+  concept: change-amplification
+  kind: check
+  dimension: application
+  format: choice
+  case_of: trace
+  prompt: "Adding a status required edits in six files. What is that?"
+  reference_answer: "Change amplification"
+  difficulty: 2
+  options:
+  - text: "Change amplification"
+    correct: true
+  - text: "A deep module"
+    note: "A deep module would need one edit."
+- key: another-measure
+  concept: change-amplification
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: measure
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
+  tolerance: 0
+  reference_answer: "None."
+  difficulty: 2
 - key: another-repair
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: software-complexity
+  concept: change-amplification
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: software-complexity
+  concept: change-amplification
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "One rule change touched four modules. What was copied?"
+  reference_answer: "The rule"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "The rule"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "The module name"
+    note: "The name is not the rule."
   difficulty: 2
 - key: elsewhere
-  concept: software-complexity
+  concept: change-amplification
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new rule lives in one function. How many places change to update it?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: software-complexity
+  concept: change-amplification
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A small change took many edits. What do you look for first?"
+  reference_answer: "How many places embed the decision"
   options:
-  - text: "The shared decision"
+  - text: "How many places embed the decision"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "How many tests exist"
+    note: "Tests are not the copies."
   difficulty: 2
 - key: recall
-  concept: software-complexity
+  concept: change-amplification
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Change amplification is one decision forcing many edits."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
-
 
 ## Change amplification {#prediction}
 <!-- locator: Change amplification -->
-<!-- concept: software-complexity -->
+<!-- concept: change-amplification -->
 <!-- short -->
 
-An AI says touching five files is normal. What is the design move?
+An AI says one change should touch many files. What is the move?
 
 ### Try it
-An AI says touching five files is normal. What is the design move?
+An AI says one change should touch many files. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: software-complexity -->
+<!-- concept: change-amplification -->
 <!-- short -->
 
-One small change that touches many files means a decision is not hidden.
+Change amplification is when one decision change forces many edits.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ One small change that touches many files means a decision is not hidden.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: software-complexity -->
+<!-- concept: change-amplification -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+A decision in one place needs one edit.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Change amplification {#read}
 <!-- locator: Full text -->
 
-**An AI says touching five files is normal. What is the design move?** One small change that touches many files means a decision is not hidden.
+**An AI says one change should touch many files. What is the move?** Change amplification is when one decision change forces many edits.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name the decision that changed
+2. Count the places that embed that decision
+3. Name the place that should own it
+4. Move the decision so the next change is one edit
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** How many places embed this decision?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

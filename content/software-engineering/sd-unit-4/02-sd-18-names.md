@@ -1,212 +1,209 @@
 ---
 slug: sd-18-names
-title: Names that create a picture
+title: Names
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- precise-names
+- names
 exercises:
 - key: trace
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for naming a variable.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name what the value represents
+  - Use a word a reader would use for that thing
+  - Add detail only if two things would otherwise share a name
+  - Check that a reader can predict the use from the name
+  reference_answer: Name what the value represents → Use a word a reader would use for that thing → Add detail only if two things would otherwise share a name → Check that a reader can predict the use from the name
   difficulty: 2
   decoys:
-  - Skip the check
+  - Use a single letter for a domain thing
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Use a single letter for a domain thing
+    note: A letter forces the reader into the implementation.
 - key: measure
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A variable named d holds a delivery date. How many readers can tell that from the name alone?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Short names are always clearer"
+  - "A name should say what the thing is"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "A name should say what the thing is"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Use abbreviations to save space"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Use abbreviations to save space"
+    note: Abbreviations hide the meaning.
+  reference_answer: "A name should say what the thing is"
   difficulty: 2
 - key: decision
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "What should a name tell the reader?"
+  reference_answer: "what the thing is"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "A name should say {{what the thing is}}."
   decoys:
-  - "in every caller"
+  - "how it is stored"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "how it is stored"
+    note: Storage is the implementation.
 - key: new-case
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A second variable is named deliveryDate. How many readers need the code to know what it holds?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "None."
   difficulty: 2
 - key: another-trace
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "A method is named process. What is missing?"
+  reference_answer: "What it processes"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "What it processes"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "Nothing"
+    note: "Process does not say what happens."
 - key: another-measure
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: precise-names
+  concept: names
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: precise-names
+  concept: names
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "A reader must open the method to know what it does. What is weak?"
+  reference_answer: "The name"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "The name"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "The length"
+    note: "Length is not meaning."
   difficulty: 2
 - key: elsewhere
-  concept: precise-names
+  concept: names
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new method is named calculateTax. How many readers need the body to know its job?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: precise-names
+  concept: names
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A name is unclear. What do you look for first?"
+  reference_answer: "Whether it says what the thing is"
   options:
-  - text: "The shared decision"
+  - text: "Whether it says what the thing is"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether it is short"
+    note: "Short is not clear."
   difficulty: 2
 - key: recall
-  concept: precise-names
+  concept: names
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "A name should say what the thing is."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Names that create a picture {#prediction}
-<!-- locator: Names that create a picture -->
-<!-- concept: precise-names -->
+## Names {#prediction}
+<!-- locator: Names -->
+<!-- concept: names -->
 <!-- short -->
 
-An AI says any name will do. What is the design move?
+An AI says a short name is always clearer. What is the move?
 
 ### Try it
-An AI says any name will do. What is the design move?
+An AI says a short name is always clearer. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: precise-names -->
+<!-- concept: names -->
 <!-- short -->
 
-A name should tell the reader what the thing is for, so they do not need to look inside.
+A name should say what the thing is, precisely enough that a reader does not need the implementation.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ A name should tell the reader what the thing is for, so they do not need to look
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: precise-names -->
+<!-- concept: names -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+A precise name lets the reader skip the implementation.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Names that create a picture {#read}
+## Names {#read}
 <!-- locator: Full text -->
 
-**An AI says any name will do. What is the design move?** A name should tell the reader what the thing is for, so they do not need to look inside.
+**An AI says a short name is always clearer. What is the move?** A name should say what the thing is, precisely enough that a reader does not need the implementation.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name what the value represents
+2. Use a word a reader would use for that thing
+3. Add detail only if two things would otherwise share a name
+4. Check that a reader can predict the use from the name
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Can a reader predict the use from this name?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

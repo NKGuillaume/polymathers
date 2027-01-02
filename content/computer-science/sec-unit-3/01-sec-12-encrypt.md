@@ -2,8 +2,8 @@
 slug: sec-12-encrypt
 title: Encryption
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - encryption
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for protecting a file's contents.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Name the contents as the secret
+  - Encrypt the contents with a key
+  - Keep the key out of the file
+  - Check that someone without the key cannot read the contents
+  reference_answer: Name the contents as the secret → Encrypt the contents with a key → Keep the key out of the file → Check that someone without the key cannot read the contents
   difficulty: 2
   decoys:
-  - Skip the check
+  - Only hide the file name
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Only hide the file name
+    note: The contents are still readable.
 - key: measure
   concept: encryption
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
+  prompt: "The file name is hidden but the contents are plain. How many people without the key can read the contents?"
   answer: 1
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "Anyone who can open the file."
   difficulty: 2
 - key: repair
   concept: encryption
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "Hiding the file name encrypts it"
+  - "Encryption means someone without the key cannot read the contents"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "Encryption means someone without the key cannot read the contents"
   decoys:
-  - "Log the failure and continue"
+  - "Rename the file to encrypt it"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Rename the file to encrypt it"
+    note: A name is not a key.
+  reference_answer: "Encryption means someone without the key cannot read the contents"
   difficulty: 2
 - key: decision
   concept: encryption
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What does encryption protect?"
+  reference_answer: "the contents"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "Encryption protects {{the contents}}."
   decoys:
-  - "after the action"
+  - "the file name"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "the file name"
+    note: The name is not the secret.
 - key: new-case
   concept: encryption
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
-  answer: 0
+  prompt: "A second file has plain contents. How many people without a key can read it?"
+  answer: 1
   tolerance: 0
-  reference_answer: "None."
+  reference_answer: "Anyone who can open it."
   difficulty: 2
 - key: another-trace
   concept: encryption
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A file's name is hidden. Are the contents encrypted?"
+  reference_answer: "No"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "No"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Yes"
+    note: "The name is not the contents."
 - key: another-measure
   concept: encryption
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: encryption
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "Someone without the key opens the file and reads it. What was missing?"
+  reference_answer: "Encryption of the contents"
   options:
-  - text: "The integrity check"
+  - text: "Encryption of the contents"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "A longer file name"
+    note: "The name does not hide the contents."
   difficulty: 2
 - key: elsewhere
   concept: encryption
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new file has plain contents. How many people without a key can read it?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A file was copied. What do you look for first?"
+  reference_answer: "Whether the contents were encrypted"
   options:
-  - text: "Who could read it"
+  - text: "Whether the contents were encrypted"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The file name"
+    note: "The name is not the contents."
   difficulty: 2
 - key: recall
   concept: encryption
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "Encryption means someone without the key cannot read the contents."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: encryption -->
 <!-- short -->
 
-An AI says hiding the file name is enough. What is the security move?
+An AI says hiding the file name is enough. What is the move?
 
 ### Try it
-An AI says hiding the file name is enough. What is the security move?
+An AI says hiding the file name is enough. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ Encryption means someone without the key cannot read the contents.
 <!-- concept: encryption -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+Without the key, the contents stay unreadable.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Encryption {#read}
 <!-- locator: Full text -->
 
-**An AI says hiding the file name is enough. What is the security move?** Encryption means someone without the key cannot read the contents.
+**An AI says hiding the file name is enough. What is the move?** Encryption means someone without the key cannot read the contents.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Name the contents as the secret
+2. Encrypt the contents with a key
+3. Keep the key out of the file
+4. Check that someone without the key cannot read the contents
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Can someone without the key read this file?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

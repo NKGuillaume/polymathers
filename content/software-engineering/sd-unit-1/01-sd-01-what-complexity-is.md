@@ -2,8 +2,8 @@
 slug: sd-01-what-complexity-is
 title: What makes software hard
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - software-complexity
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for finding why a small change is hard.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name the change you want to make
+  - Count the places that must change with it
+  - Name what you must understand to make the change
+  - Name the place that should own the decision
+  reference_answer: Name the change you want to make → Count the places that must change with it → Name what you must understand to make the change → Name the place that should own the decision
   difficulty: 2
   decoys:
-  - Skip the check
+  - Count the lines in the file
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Count the lines in the file
+    note: Length is not the number of places a change touches.
 - key: measure
   concept: software-complexity
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A one-line rule change touches five files. How many places own that rule?"
+  answer: 5
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "Five. The rule is copied."
   difficulty: 2
 - key: repair
   concept: software-complexity
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Complexity is just a long file"
+  - "Complexity is when one change forces many places to change"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Complexity is when one change forces many places to change"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Split the file to remove complexity"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Split the file to remove complexity"
+    note: Splitting does not remove the shared decision.
+  reference_answer: "Complexity is when one change forces many places to change"
   difficulty: 2
 - key: decision
   concept: software-complexity
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "What makes a change hard?"
+  reference_answer: "the number of places that must change"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "A change is hard when {{many places must change}}."
   decoys:
-  - "in every caller"
+  - "the file is long"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "the file is long"
+    note: Length is not the problem.
 - key: new-case
   concept: software-complexity
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A second rule lives in three modules. How many modules must change to update it?"
+  answer: 3
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "Three."
   difficulty: 2
 - key: another-trace
   concept: software-complexity
@@ -90,18 +90,18 @@ exercises:
   options:
   - text: "The shared decision"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "The file lengths"
+    note: "Length is not the shared decision."
 - key: another-measure
   concept: software-complexity
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
   concept: software-complexity
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,22 +120,21 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
   concept: software-complexity
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
   concept: software-complexity
@@ -143,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "One rule change required edits in four places. What is the complexity?"
+  reference_answer: "The rule is copied"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "The rule is copied"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "The files are long"
+    note: "Length is not the copy."
   difficulty: 2
 - key: elsewhere
   concept: software-complexity
@@ -157,10 +156,10 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
-  answer: 0
+  prompt: "A new rule lives in one place. How many files must change to update it?"
+  answer: 1
   tolerance: 0
-  reference_answer: "None."
+  reference_answer: "One."
   difficulty: 2
 - key: first
   concept: software-complexity
@@ -168,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A change was harder than expected. What do you look for first?"
+  reference_answer: "How many places own the decision"
   options:
-  - text: "The shared decision"
+  - text: "How many places own the decision"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "How many lines the file has"
+    note: "Lines are not ownership."
   difficulty: 2
 - key: recall
   concept: software-complexity
@@ -183,30 +182,28 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Complexity is when one change forces many places to change."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
-
 
 ## What makes software hard {#prediction}
 <!-- locator: What makes software hard -->
 <!-- concept: software-complexity -->
 <!-- short -->
 
-An AI says complexity is just more lines of code. What is the design move?
+An AI says complexity is just a long file. What is the move?
 
 ### Try it
-An AI says complexity is just more lines of code. What is the design move?
+An AI says complexity is just a long file. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
 <!-- concept: software-complexity -->
 <!-- short -->
 
-Complexity shows up as change amplification, cognitive load, and unknown unknowns.
+Complexity is when a small change forces you to understand many places.
 
 ### A closer look
 <!-- task: trace -->
@@ -218,42 +215,42 @@ Complexity shows up as change amplification, cognitive load, and unknown unknown
 <!-- concept: software-complexity -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+If the decision lives in one place, one change is enough.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
 ## What makes software hard {#read}
 <!-- locator: Full text -->
 
-**An AI says complexity is just more lines of code. What is the design move?** Complexity shows up as change amplification, cognitive load, and unknown unknowns.
+**An AI says complexity is just a long file. What is the move?** Complexity is when a small change forces you to understand many places.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name the change you want to make
+2. Count the places that must change with it
+3. Name what you must understand to make the change
+4. Name the place that should own the decision
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** How many places must change for this one decision?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

@@ -4,9 +4,12 @@ title: "Checkpoint: Unit 1"
 objectives:
 - Can you use the unit without the lesson name?
 concepts:
+- software-complexity
 - deep-modules
 - information-hiding
-- software-complexity
+- strategic-programming
+- interfaces
+- change-amplification
 exercises:
 - key: field-01
   concept: software-complexity
@@ -14,13 +17,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A one-line change forced edits in five files. What is the symptom?"
-  reference_answer: "Change amplification"
+  prompt: "A pricing rule appears in the checkout, the receipt, and the refund path. What makes a change to that rule hard?"
+  reference_answer: "It lives in three places"
   options:
-  - text: "Change amplification"
+  - text: "It lives in three places"
     correct: true
-  - text: "Too many comments"
-    note: "That does not hide the decision."
+  - text: "The files are long"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-02
   concept: deep-modules
@@ -28,13 +31,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Two modules both work. One has a small interface and hides a lot of work. Which is deeper?"
-  reference_answer: "The one that hides more work"
+  prompt: "A parser exposes one method and hides a grammar. How much of the grammar must a caller know?"
+  reference_answer: "None"
   options:
-  - text: "The one that hides more work"
+  - text: "None"
     correct: true
-  - text: "The one with more methods"
-    note: "That does not hide the decision."
+  - text: "All of it"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-03
   concept: information-hiding
@@ -42,91 +45,88 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Callers must know the storage format to use the module. What leaked?"
-  reference_answer: "A design decision"
+  prompt: "Callers switch on a storage enum the module exports. What leaked?"
+  reference_answer: "The storage decision"
   options:
-  - text: "A design decision"
+  - text: "The storage decision"
     correct: true
   - text: "The module name"
-    note: "That does not hide the decision."
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-04
-  concept: software-complexity
+  concept: strategic-programming
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A quick fix solves today and leaves the same decision in three places. What did it skip?"
-  reference_answer: "Reducing future complexity"
+  prompt: "A feature will change every sprint and the decision is copied in three modules. What did the quick fix skip?"
+  reference_answer: "Putting the decision in one place"
   options:
-  - text: "Reducing future complexity"
+  - text: "Putting the decision in one place"
     correct: true
-  - text: "Adding a test"
-    note: "That does not hide the decision."
+  - text: "Shipping the feature"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-05
-  concept: information-hiding
+  concept: interfaces
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "The interface lists every internal field. What should change?"
-  reference_answer: "Hide the fields and show the promise"
+  prompt: "An interface lists twenty methods and callers use three. What is larger than the job?"
+  reference_answer: "The interface"
   options:
-  - text: "Hide the fields and show the promise"
+  - text: "The interface"
     correct: true
-  - text: "Add more fields"
-    note: "That does not hide the decision."
+  - text: "The implementation"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-06
-  concept: software-complexity
+  concept: change-amplification
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "After the fix, one decision lives in one place. How many files does the next change touch?"
-  reference_answer: "One"
+  prompt: "Adding one order status required edits in six services. What was copied?"
+  reference_answer: "The status decision"
   options:
-  - text: "One"
+  - text: "The status decision"
     correct: true
-  - text: "Five"
-    note: "That does not hide the decision."
+  - text: "The service name"
+    note: "That does not address the decision."
   difficulty: 2
 ---
 
 ## Checkpoint: Unit 1 {#prediction}
 <!-- locator: Checkpoint -->
-<!-- concept: deep-modules -->
+<!-- concept: software-complexity -->
 <!-- short -->
 
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ### Try it
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: deep-modules -->
+<!-- concept: software-complexity -->
 <!-- short -->
 
-Hide the shared decision behind one interface so the next caller does not depend on it.
-
-### A closer look
+Name the decision, count the places it lives, and move it to the place that should own it.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: deep-modules -->
+<!-- concept: software-complexity -->
 <!-- short -->
 
-Which design hides more for the next caller?
-
+Which check fails first if the claim is false?
 
 ## Checkpoint: Unit 1 {#read}
 <!-- locator: Full text -->
 
-Hide the shared decision. Prefer the design whose interface is smaller and whose callers stay simple.
+A decision in one place needs one edit. A decision in many places needs many.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-What would change your mind about which layer owns the decision?
+What would change your mind about where this decision belongs?

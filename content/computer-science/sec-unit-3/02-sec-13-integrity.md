@@ -2,8 +2,8 @@
 slug: sec-13-integrity
 title: Integrity
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - integrity
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for checking a message was not changed.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Compute a check value over the message
+  - Send the message and the check value
+  - Recompute the check value on arrival
+  - Refuse if the values differ
+  reference_answer: Compute a check value over the message → Send the message and the check value → Recompute the check value on arrival → Refuse if the values differ
   difficulty: 2
   decoys:
-  - Skip the check
+  - Accept the message because it arrived
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Accept the message because it arrived
+    note: Arrival does not mean unchanged.
 - key: measure
   concept: integrity
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "One bit of the message changed and the check still passed. How many integrity checks worked?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None. The check should have failed."
   difficulty: 2
 - key: repair
   concept: integrity
@@ -42,38 +42,38 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "If it arrives, it is unchanged"
+  - "An integrity check fails if any bit changed"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "An integrity check fails if any bit changed"
   decoys:
-  - "Log the failure and continue"
+  - "Check only the length"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Check only the length"
+    note: Length can stay the same while bits change.
+  reference_answer: "An integrity check fails if any bit changed"
   difficulty: 2
 - key: decision
   concept: integrity
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What does an integrity check catch?"
+  reference_answer: "any changed bit"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "An integrity check catches {{any changed bit}}."
   decoys:
-  - "after the action"
+  - "only a missing message"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "only a missing message"
+    note: A missing message is a different problem.
 - key: new-case
   concept: integrity
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second message has one bit flipped. How many of those should pass the check?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A message arrives with one bit different. What should the check do?"
+  reference_answer: "Fail"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "Fail"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "Pass"
+    note: "A changed bit should fail the check."
 - key: another-measure
   concept: integrity
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: integrity
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
+  prompt: "A message was accepted after one bit changed. What failed?"
   reference_answer: "The integrity check"
   options:
   - text: "The integrity check"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "Nothing"
+    note: "The check should have caught the change."
   difficulty: 2
 - key: elsewhere
   concept: integrity
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new path accepts messages with no check. How many changed messages does it catch?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A message arrived. What do you look for first?"
+  reference_answer: "Whether the integrity check passed"
   options:
-  - text: "Who could read it"
+  - text: "Whether the integrity check passed"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The message length"
+    note: "Length is not integrity."
   difficulty: 2
 - key: recall
   concept: integrity
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "An integrity check fails if any bit of the message changed."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: integrity -->
 <!-- short -->
 
-An AI says if it arrives, it is unchanged. What is the security move?
+An AI says if it arrives, it is unchanged. What is the move?
 
 ### Try it
-An AI says if it arrives, it is unchanged. What is the security move?
+An AI says if it arrives, it is unchanged. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ An integrity check fails if any bit of the message changed.
 <!-- concept: integrity -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+The check value only matches the original message.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Integrity {#read}
 <!-- locator: Full text -->
 
-**An AI says if it arrives, it is unchanged. What is the security move?** An integrity check fails if any bit of the message changed.
+**An AI says if it arrives, it is unchanged. What is the move?** An integrity check fails if any bit of the message changed.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Compute a check value over the message
+2. Send the message and the check value
+3. Recompute the check value on arrival
+4. Refuse if the values differ
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Would this check catch a single flipped bit?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

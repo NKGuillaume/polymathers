@@ -1,212 +1,209 @@
 ---
 slug: sd-13-errors-away
-title: Define errors away
+title: Defining errors away
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- defining-errors-away
+- errors
 exercises:
 - key: trace
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for an error the module can handle.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Name the error
+  - Name whether the module can resolve it
+  - Handle it inside if it can
+  - Expose it only if the caller must decide
+  reference_answer: Name the error → Name whether the module can resolve it → Handle it inside if it can → Expose it only if the caller must decide
   difficulty: 2
   decoys:
-  - Skip the check
+  - Expose every error
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Expose every error
+    note: Then the caller handles errors the module could hide.
 - key: measure
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "A module can retry a timeout itself. How many callers must handle that timeout?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Expose every error to the caller"
+  - "Handle an error inside when the module can"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Handle an error inside when the module can"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Return every error code"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Return every error code"
+    note: Most codes are the module's problem.
+  reference_answer: "Handle an error inside when the module can"
   difficulty: 2
 - key: decision
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "When should an error stay inside?"
+  reference_answer: "when the module can handle it"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "An error stays inside {{when the module can handle it}}."
   decoys:
-  - "in every caller"
+  - "always"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "always"
+    note: Some errors need a caller decision.
 - key: new-case
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
+  prompt: "A second error needs the caller to choose. How many callers must see it?"
   answer: 1
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "The ones that call."
   difficulty: 2
 - key: another-trace
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "A module retries and succeeds. Should the caller have seen the failure?"
+  reference_answer: "No"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "No"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "Yes"
+    note: "The module handled it."
 - key: another-measure
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One module."
+  reference_answer: "None."
   difficulty: 2
-
 - key: another-new-case
-  concept: defining-errors-away
+  concept: errors
   kind: check
   dimension: application
   format: numeric
   case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "Still one."
+  reference_answer: "None."
   difficulty: 2
 - key: reason
-  concept: defining-errors-away
+  concept: errors
   kind: end_check
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
+  prompt: "Callers all retry the same way. What should change?"
+  reference_answer: "The module should retry"
   options:
-  - text: "Yes, if the interface stays small"
+  - text: "The module should retry"
     correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
+  - text: "Each caller should keep retrying"
+    note: "That copies the decision."
   difficulty: 2
 - key: elsewhere
-  concept: defining-errors-away
+  concept: errors
   kind: end_check
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "A new module handles its own timeouts. How many callers see those timeouts?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: first
-  concept: defining-errors-away
+  concept: errors
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "An error reaches the caller. What do you look for first?"
+  reference_answer: "Whether the module could have handled it"
   options:
-  - text: "The shared decision"
+  - text: "Whether the module could have handled it"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether the error has a code"
+    note: "A code is not a reason to expose it."
   difficulty: 2
 - key: recall
-  concept: defining-errors-away
+  concept: errors
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Handle an error inside when the module can."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Define errors away {#prediction}
-<!-- locator: Define errors away -->
-<!-- concept: defining-errors-away -->
+## Defining errors away {#prediction}
+<!-- locator: Defining errors away -->
+<!-- concept: errors -->
 <!-- short -->
 
-An AI says every error must be handled by the caller. What is the design move?
+An AI says every error should be exposed to the caller. What is the move?
 
 ### Try it
-An AI says every error must be handled by the caller. What is the design move?
+An AI says every error should be exposed to the caller. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: defining-errors-away -->
+<!-- concept: errors -->
 <!-- short -->
 
-Some errors can be removed by redefining the operation so the case cannot happen.
+Define an error away when the module can handle it without the caller.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ Some errors can be removed by redefining the operation so the case cannot happen
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: defining-errors-away -->
+<!-- concept: errors -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+An error the module handles is not the caller's problem.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Define errors away {#read}
+## Defining errors away {#read}
 <!-- locator: Full text -->
 
-**An AI says every error must be handled by the caller. What is the design move?** Some errors can be removed by redefining the operation so the case cannot happen.
+**An AI says every error should be exposed to the caller. What is the move?** Define an error away when the module can handle it without the caller.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Name the error
+2. Name whether the module can resolve it
+3. Handle it inside if it can
+4. Expose it only if the caller must decide
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** Can the module resolve this without the caller?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

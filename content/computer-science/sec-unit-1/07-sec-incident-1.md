@@ -2,8 +2,8 @@
 slug: sec-incident-1
 title: Incident 1
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - security-assets
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps after a check was skipped and a customer list left.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Name the list that left
+  - Name who received it
+  - Name the check that should have run first
+  - Name what still needs to be done
+  reference_answer: Name the list that left → Name who received it → Name the check that should have run first → Name what still needs to be done
   difficulty: 2
   decoys:
-  - Skip the check
+  - Only add a log line
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Only add a log line
+    note: The list already left.
 - key: measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
-  answer: 1
+  prompt: "A check was skipped and the list left. How many lists did the later log prevent?"
+  answer: 0
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
   concept: security-assets
@@ -42,41 +42,41 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "The check can wait until after"
+  - "The check runs before the list is returned"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "The check runs before the list is returned"
   decoys:
   - "Log the failure and continue"
   replies:
   - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+    note: Then the list still leaves.
+  reference_answer: "The check runs before the list is returned"
   difficulty: 2
 - key: decision
   concept: security-assets
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "When should the check have run?"
+  reference_answer: "before the list left"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "The check should have run {{before the list left}}."
   decoys:
-  - "after the action"
+  - "after the log line"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "after the log line"
+    note: Then the list already left.
 - key: new-case
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
-  answer: 0
+  prompt: "A second path skipped the check. How many lists left on that path?"
+  answer: 1
   tolerance: 0
-  reference_answer: "None."
+  reference_answer: "At least one."
   difficulty: 2
 - key: another-trace
   concept: security-assets
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A list left and a log line exists. What was missing?"
+  reference_answer: "The check before the return"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "The check before the return"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "A longer log"
+    note: "The log did not stop the list."
 - key: another-measure
   concept: security-assets
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: security-assets
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "A check was skipped and the action ran. What should have happened first?"
+  reference_answer: "The check"
   options:
-  - text: "The integrity check"
+  - text: "The check"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "The log"
+    note: "The log records. It does not stop."
   difficulty: 2
 - key: elsewhere
   concept: security-assets
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new path has no check. How many of its actions are stopped?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "An action ran that should not have. What do you look for first?"
+  reference_answer: "Whether a check ran before it"
   options:
-  - text: "Who could read it"
+  - text: "Whether a check ran before it"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The log length"
+    note: "Length is not a check."
   difficulty: 2
 - key: recall
   concept: security-assets
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: security-assets -->
 <!-- short -->
 
-An AI says the check can wait until after. What is the security move?
+An AI says the check can wait until after. What is the move?
 
 ### Try it
-An AI says the check can wait until after. What is the security move?
+An AI says the check can wait until after. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ Run the check before the action, or the action already happened.
 <!-- concept: security-assets -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+The check has to run before the list leaves.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Incident 1 {#read}
 <!-- locator: Full text -->
 
-**An AI says the check can wait until after. What is the security move?** Run the check before the action, or the action already happened.
+**An AI says the check can wait until after. What is the move?** Run the check before the action, or the action already happened.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Name the list that left
+2. Name who received it
+3. Name the check that should have run first
+4. Name what still needs to be done
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Did the check run before the list left?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

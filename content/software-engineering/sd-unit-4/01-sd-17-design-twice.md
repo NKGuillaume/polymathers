@@ -1,212 +1,209 @@
 ---
 slug: sd-17-design-twice
-title: Design it twice
+title: Design twice
 objectives:
-- What decision might leak here?
-- Which layer should own it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
-- design-it-twice
+- design-twice
 exercises:
 - key: trace
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: order
-  prompt: Build the design steps in order.
+  prompt: Build the steps for choosing a design.
   items:
-  - Name the decision
-  - Choose the layer
-  - Hide it
-  - Check callers
-  reference_answer: Name the decision → Choose the layer → Hide it → Check callers
+  - Write the first design
+  - Write a second design that solves the same problem
+  - Compare which one hides more and changes less
+  - Build the simpler one
+  reference_answer: Write the first design → Write a second design that solves the same problem → Compare which one hides more and changes less → Build the simpler one
   difficulty: 2
   decoys:
-  - Skip the check
+  - Build the first idea
   replies:
-  - piece: Skip the check
-    note: The check is what shows the leak is gone.
+  - piece: Build the first idea
+    note: The first idea is rarely the simplest.
 - key: measure
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must change for this one decision?"
-  answer: 1
+  prompt: "You wrote one design. How many alternatives did you compare?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One place, once the decision is hidden."
+  reference_answer: "None."
   difficulty: 2
 - key: repair
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The decision leaks to every caller"
-  - "The decision stays inside the module"
-  - The rule still needs a check
+  - "Build the first design"
+  - "Compare two designs before you build"
+  - The rule still needs a test
   wrong: 0
-  fix: "The decision stays inside the module"
+  fix: "Compare two designs before you build"
   decoys:
-  - "Add a comment and leave the leak"
+  - "Add features to the first design"
   replies:
-  - piece: "Add a comment and leave the leak"
-    note: A comment does not stop the next caller from depending on the decision.
-  reference_answer: "The decision stays inside the module"
+  - piece: "Add features to the first design"
+    note: Features do not make it simpler.
+  reference_answer: "Compare two designs before you build"
   difficulty: 2
 - key: decision
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the decision belong?"
-  reference_answer: "inside the module"
+  prompt: "What should you do before building?"
+  reference_answer: "compare two designs"
   difficulty: 2
-  text: "The decision belongs {{inside the module}}."
+  text: "Before building, {{compare two designs}}."
   decoys:
-  - "in every caller"
+  - "build the first idea"
   replies:
-  - piece: "in every caller"
-    note: Then one change touches many places.
+  - piece: "build the first idea"
+    note: The first idea is rarely the simplest.
 - key: new-case
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second caller appears. How many copies of the decision should exist?"
-  answer: 1
+  prompt: "A second problem has two designs and you pick the one with fewer exposed decisions. How many designs did you compare?"
+  answer: 2
   tolerance: 0
-  reference_answer: "One, hidden behind the shared interface."
+  reference_answer: "Two."
   difficulty: 2
 - key: another-trace
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A small change touched five files. What do you check first?"
-  reference_answer: "The shared decision"
+  prompt: "You are about to build the first idea. What is missing?"
+  reference_answer: "A second design to compare"
   difficulty: 2
   options:
-  - text: "The shared decision"
+  - text: "A second design to compare"
     correct: true
-  - text: "The number of comments"
-    note: Comments do not reduce the number of places that must change.
+  - text: "More features"
+    note: "Features are not a comparison."
 - key: another-measure
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After hiding the decision, how many places must change?"
-  answer: 1
+  prompt: "After the fix, how many of the bad paths remain?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One."
+  reference_answer: "None."
   difficulty: 2
 - key: another-repair
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many callers still see the decision?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
 - key: another-decision
-  concept: design-it-twice
+  concept: design-twice
   kind: check
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places own the hard case?"
-  answer: 1
-  tolerance: 0
-  reference_answer: "One module."
-  difficulty: 2
-
-- key: another-new-case
-  concept: design-it-twice
-  kind: check
-  dimension: application
-  format: numeric
-  case_of: new-case
-  prompt: "A third caller appears. How many copies of the decision should exist?"
-  answer: 1
-  tolerance: 0
-  reference_answer: "Still one."
-  difficulty: 2
-- key: reason
-  concept: design-it-twice
-  kind: end_check
-  stage: distinguish
-  dimension: application
-  format: choice
-  prompt: "A module with three methods hides one decision. Is it deep?"
-  reference_answer: "Yes, if the interface stays small"
-  options:
-  - text: "Yes, if the interface stays small"
-    correct: true
-  - text: "No, method count is not depth"
-    note: "Depth is work hidden, not method count."
-  difficulty: 2
-- key: elsewhere
-  concept: design-it-twice
-  kind: end_check
-  stage: transfer
-  dimension: application
-  format: numeric
-  prompt: "After the decision is hidden, how many callers still see it?"
+  prompt: "Apply the decision. How many places still skip the check?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
   difficulty: 2
+- key: another-new-case
+  concept: design-twice
+  kind: check
+  dimension: application
+  format: numeric
+  case_of: new-case
+  prompt: "A third path appears. How many of them skip the check?"
+  answer: 0
+  tolerance: 0
+  reference_answer: "None."
+  difficulty: 2
+- key: reason
+  concept: design-twice
+  kind: end_check
+  stage: distinguish
+  dimension: application
+  format: choice
+  prompt: "The built design was harder to change than a sketch you discarded. What was skipped?"
+  reference_answer: "The comparison"
+  options:
+  - text: "The comparison"
+    correct: true
+  - text: "Nothing"
+    note: "The comparison would have shown the simpler one."
+  difficulty: 2
+- key: elsewhere
+  concept: design-twice
+  kind: end_check
+  stage: transfer
+  dimension: application
+  format: numeric
+  prompt: "A new problem gets two sketches. How many designs are compared?"
+  answer: 2
+  tolerance: 0
+  reference_answer: "Two."
+  difficulty: 2
 - key: first
-  concept: design-it-twice
+  concept: design-twice
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A change touched three files. What do you look for first?"
-  reference_answer: "The shared decision"
+  prompt: "A design feels forced. What do you look for first?"
+  reference_answer: "Whether a second design was compared"
   options:
-  - text: "The shared decision"
+  - text: "Whether a second design was compared"
     correct: true
-  - text: "The file count"
-    note: "The count is the symptom."
+  - text: "Whether it has enough classes"
+    note: "Classes are not a comparison."
   difficulty: 2
 - key: recall
-  concept: design-it-twice
+  concept: design-twice
   kind: end_check
   stage: recall
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A deep module hides work behind a small interface."
+  prompt: "Compare two designs before you build."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
-
 ---
 
-
-## Design it twice {#prediction}
-<!-- locator: Design it twice -->
-<!-- concept: design-it-twice -->
+## Design twice {#prediction}
+<!-- locator: Design twice -->
+<!-- concept: design-twice -->
 <!-- short -->
 
-An AI says the first design is good enough. What is the design move?
+An AI says the first design is the one to build. What is the move?
 
 ### Try it
-An AI says the first design is good enough. What is the design move?
+An AI says the first design is the one to build. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: design-it-twice -->
+<!-- concept: design-twice -->
 <!-- short -->
 
-Write two designs and compare them; the second reveals the trade-offs.
+Compare two designs before you build, because the first idea is rarely the simplest.
 
 ### A closer look
 <!-- task: trace -->
@@ -215,45 +212,45 @@ Write two designs and compare them; the second reveals the trade-offs.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: design-it-twice -->
+<!-- concept: design-twice -->
 <!-- short -->
 
-**An AI says the decision can leak. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
-Test the claim against the smallest example you can construct. Which design hides more?
+Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a second caller that still needs the leaked detail, or a measurement that one change still touches many places.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-Hiding the decision means the next caller does not depend on it.
+The second design often reveals a simpler place for the complexity.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which layer should own the decision, and what would a second caller still need to know?
+Which check runs first, and what can still go wrong if it fails?
 
-## Design it twice {#read}
+## Design twice {#read}
 <!-- locator: Full text -->
 
-**An AI says the first design is good enough. What is the design move?** Write two designs and compare them; the second reveals the trade-offs.
+**An AI says the first design is the one to build. What is the move?** Compare two designs before you build, because the first idea is rarely the simplest.
 
-1. Name the decision
-2. Choose the layer
-3. Hide it
-4. Check callers
+1. Write the first design
+2. Write a second design that solves the same problem
+3. Compare which one hides more and changes less
+4. Build the simpler one
 
-**How many places must change?** One, once the decision is hidden.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
-A leaked decision forces every caller to change. A hidden decision changes in one place.
+A late check records the problem. An early check prevents it.
 
-**Watch for this mistake.** Adding a comment does not hide the decision.
+**Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Which layer owns the hard case?
+**Think back.** What would the other design hide?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

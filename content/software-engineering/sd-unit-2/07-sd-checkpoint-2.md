@@ -5,78 +5,80 @@ objectives:
 - Can you use the unit without the lesson name?
 concepts:
 - information-hiding
-- general-purpose-interfaces
-- layers-of-abstraction
+- layers
+- general-interfaces
+- pass-through
+- abstractions
 exercises:
 - key: field-01
-  concept: layers-of-abstraction
+  concept: layers
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A layer only forwards its arguments. What does it hide?"
+  prompt: "A class only renames methods from the class below. What does that class hide?"
   reference_answer: "Nothing"
   options:
   - text: "Nothing"
     correct: true
   - text: "The storage format"
-    note: "That does not hide the decision."
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-02
-  concept: general-purpose-interfaces
+  concept: general-interfaces
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "The interface works for one caller and breaks for the second. What was it shaped for?"
-  reference_answer: "One caller"
+  prompt: "An options object supports three formats and the product uses one. What is unused?"
+  reference_answer: "Two of the formats"
   options:
-  - text: "One caller"
+  - text: "Two of the formats"
     correct: true
-  - text: "The task"
-    note: "That does not hide the decision."
+  - text: "The one format in use"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-03
-  concept: layers-of-abstraction
+  concept: layers
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A higher layer checks a lower-layer error code. What leaked up?"
-  reference_answer: "A lower-layer detail"
+  prompt: "The page rejects dates the database would accept. Which side is missing the rule the other side uses?"
+  reference_answer: "Next to the rule"
   options:
-  - text: "A lower-layer detail"
+  - text: "Next to the rule"
     correct: true
-  - text: "The module name"
-    note: "That does not hide the decision."
+  - text: "Stay in the page"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-04
-  concept: layers-of-abstraction
+  concept: pass-through
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A method only calls the one below it with the same arguments. What is the move?"
-  reference_answer: "Remove it or make it hide something"
+  prompt: "A function body is one call with the same arguments. What does the function add?"
+  reference_answer: "Nothing"
   options:
-  - text: "Remove it or make it hide something"
+  - text: "Nothing"
     correct: true
-  - text: "Add another forwarder"
-    note: "That does not hide the decision."
+  - text: "A hidden decision"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-05
-  concept: general-purpose-interfaces
+  concept: abstractions
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "The caller must know three internal steps to finish the task. What is missing?"
-  reference_answer: "An abstraction that hides those steps"
+  prompt: "A wrapper exposes every field of the thing it wraps. Is the wrapper simpler than what it hides?"
+  reference_answer: "No"
   options:
-  - text: "An abstraction that hides those steps"
+  - text: "No"
     correct: true
-  - text: "More documentation"
-    note: "That does not hide the decision."
+  - text: "Yes"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-inc
   concept: information-hiding
@@ -84,49 +86,46 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A layer only forwarded arguments and a change still touched four files. What do you look for?"
-  reference_answer: "The decision the layer failed to hide"
+  prompt: "A storage choice was visible to three callers and a format change broke all three. What should have stayed inside the module?"
+  reference_answer: "Nothing"
   options:
-  - text: "The decision the layer failed to hide"
+  - text: "Nothing"
     correct: true
-  - text: "More forwarding methods"
-    note: "That does not hide the decision."
+  - text: "A hidden storage decision"
+    note: "That does not address the decision."
   difficulty: 2
 ---
 
 ## Checkpoint: Unit 2 {#prediction}
 <!-- locator: Checkpoint -->
-<!-- concept: general-purpose-interfaces -->
+<!-- concept: layers -->
 <!-- short -->
 
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ### Try it
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: general-purpose-interfaces -->
+<!-- concept: layers -->
 <!-- short -->
 
-Hide the shared decision behind one interface so the next caller does not depend on it.
-
-### A closer look
+Name the decision, count the places it lives, and move it to the place that should own it.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: general-purpose-interfaces -->
+<!-- concept: layers -->
 <!-- short -->
 
-Which design hides more for the next caller?
-
+Which check fails first if the claim is false?
 
 ## Checkpoint: Unit 2 {#read}
 <!-- locator: Full text -->
 
-Hide the shared decision. Prefer the design whose interface is smaller and whose callers stay simple.
+A decision in one place needs one edit. A decision in many places needs many.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-What would change your mind about which layer owns the decision?
+What would change your mind about where this decision belongs?

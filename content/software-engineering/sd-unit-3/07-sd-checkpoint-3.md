@@ -5,9 +5,11 @@ objectives:
 - Can you use the unit without the lesson name?
 concepts:
 - information-hiding
-- defining-errors-away
 - pulling-complexity-down
-- software-complexity
+- errors
+- exceptions
+- configuration
+- consistency
 exercises:
 - key: field-01
   concept: pulling-complexity-down
@@ -15,69 +17,69 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Every caller handles the same retry. Where should the retry live?"
-  reference_answer: "Inside the module"
+  prompt: "Eight handlers each contain the same retry loop. Where should that loop live?"
+  reference_answer: "Inside the module they call"
   options:
-  - text: "Inside the module"
+  - text: "Inside the module they call"
     correct: true
-  - text: "In every caller"
-    note: "That does not hide the decision."
+  - text: "In each handler"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-02
-  concept: defining-errors-away
+  concept: errors
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "An operation can fail if the list is empty. A new definition returns an empty result instead. What happened?"
-  reference_answer: "The error was defined away"
+  prompt: "A client can refresh an expired token itself. Should callers see the expiry?"
+  reference_answer: "No"
   options:
-  - text: "The error was defined away"
+  - text: "No"
     correct: true
-  - text: "The error was documented"
-    note: "That does not hide the decision."
+  - text: "Yes"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-03
-  concept: defining-errors-away
+  concept: exceptions
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "A special case needs its own path in every caller. What is the design move?"
-  reference_answer: "Make the special case ordinary"
+  prompt: "A shopper enters a code that is often absent. The lookup throws on absence. What result would keep the normal path free of a catch?"
+  reference_answer: "A return value that says not found"
   options:
-  - text: "Make the special case ordinary"
+  - text: "A return value that says not found"
     correct: true
-  - text: "Add more special paths"
-    note: "That does not hide the decision."
+  - text: "Another exception type"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-04
-  concept: pulling-complexity-down
+  concept: configuration
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "Most callers never change one option. What should it have?"
-  reference_answer: "A safe default"
+  prompt: "A flag has been true in every environment for a year. What should it become?"
+  reference_answer: "A constant"
   options:
-  - text: "A safe default"
+  - text: "A constant"
     correct: true
-  - text: "No default"
-    note: "That does not hide the decision."
+  - text: "Another setting"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-05
-  concept: software-complexity
+  concept: consistency
   kind: end_check
   stage: apply
   dimension: application
   format: choice
-  prompt: "Two places do the same thing with different names. What does that cost the reader?"
-  reference_answer: "They must re-learn each place"
+  prompt: "Two modules call the same idea getUser and fetchPerson. What should a reader be able to do?"
+  reference_answer: "Predict the next name"
   options:
-  - text: "They must re-learn each place"
+  - text: "Predict the next name"
     correct: true
-  - text: "Nothing"
-    note: "That does not hide the decision."
+  - text: "Learn both names"
+    note: "That does not address the decision."
   difficulty: 2
 - key: field-inc
   concept: information-hiding
@@ -85,49 +87,46 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Every caller still retries the same failure after a change. Where should that retry move?"
-  reference_answer: "Inside the module that owns the operation"
+  prompt: "An internal retry policy was documented for callers and half of them implemented it differently. What should callers not have been able to see?"
+  reference_answer: "One endpoint kept the old rule"
   options:
-  - text: "Inside the module that owns the operation"
+  - text: "One endpoint kept the old rule"
     correct: true
-  - text: "Into a shared comment"
-    note: "That does not hide the decision."
+  - text: "The endpoints loaded faster"
+    note: "That does not address the decision."
   difficulty: 2
 ---
 
 ## Checkpoint: Unit 3 {#prediction}
 <!-- locator: Checkpoint -->
-<!-- concept: defining-errors-away -->
+<!-- concept: pulling-complexity-down -->
 <!-- short -->
 
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ### Try it
-A change touched several files. Which design move reduces the next change?
+A change is harder than it should be. Which decision is in the wrong place?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
-<!-- concept: defining-errors-away -->
+<!-- concept: pulling-complexity-down -->
 <!-- short -->
 
-Hide the shared decision behind one interface so the next caller does not depend on it.
-
-### A closer look
+Name the decision, count the places it lives, and move it to the place that should own it.
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
-<!-- concept: defining-errors-away -->
+<!-- concept: pulling-complexity-down -->
 <!-- short -->
 
-Which design hides more for the next caller?
-
+Which check fails first if the claim is false?
 
 ## Checkpoint: Unit 3 {#read}
 <!-- locator: Full text -->
 
-Hide the shared decision. Prefer the design whose interface is smaller and whose callers stay simple.
+A decision in one place needs one edit. A decision in many places needs many.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-What would change your mind about which layer owns the decision?
+What would change your mind about where this decision belongs?

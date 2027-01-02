@@ -2,8 +2,8 @@
 slug: sec-19-csrf
 title: Cross-site requests
 objectives:
-- What can an attacker do here?
-- Which check would catch it?
+- What is the asset or decision here?
+- Which check fails first if the claim is false?
 concepts:
 - authorization
 exercises:
@@ -12,28 +12,28 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the security steps in order.
+  prompt: Build the steps for accepting a state-changing request.
   items:
-  - Name the asset
-  - Name the attacker
-  - Name the check
-  - Name what still works
-  reference_answer: Name the asset → Name the attacker → Name the check → Name what still works
+  - Confirm the user is logged in
+  - Check that the request came from your page
+  - Accept only if both checks pass
+  - Refuse if the request came from another site
+  reference_answer: Confirm the user is logged in → Check that the request came from your page → Accept only if both checks pass → Refuse if the request came from another site
   difficulty: 2
   decoys:
-  - Skip the check
+  - Accept because the user is logged in
   replies:
-  - piece: Skip the check
-    note: The check is what shows the attack failed.
+  - piece: Accept because the user is logged in
+    note: Another site can send the request.
 - key: measure
   concept: authorization
   kind: check
   dimension: application
   format: numeric
-  prompt: "How many places must the secret stay out of?"
+  prompt: "Another site sends a request using the user's login. How many of those should succeed without a check?"
   answer: 1
   tolerance: 0
-  reference_answer: "At least the places the attacker can read."
+  reference_answer: "All of them, if unchecked."
   difficulty: 2
 - key: repair
   concept: authorization
@@ -42,38 +42,38 @@ exercises:
   format: fix
   prompt: Find the faulty line and replace it.
   lines:
-  - "The check is optional"
-  - "The check runs before the action"
+  - "A logged-in browser only sends requests the user meant"
+  - "Check that the request came from your page"
   - The rule still needs a test
   wrong: 0
-  fix: "The check runs before the action"
+  fix: "Check that the request came from your page"
   decoys:
-  - "Log the failure and continue"
+  - "Only check the login"
   replies:
-  - piece: "Log the failure and continue"
-    note: Logging does not stop the action.
-  reference_answer: "The check runs before the action"
+  - piece: "Only check the login"
+    note: The login is what the other site uses.
+  reference_answer: "Check that the request came from your page"
   difficulty: 2
 - key: decision
   concept: authorization
   kind: check
   dimension: application
   format: blanks
-  prompt: "Where does the check belong?"
-  reference_answer: "before the action"
+  prompt: "What must a state-changing request prove?"
+  reference_answer: "that it came from your page"
   difficulty: 2
-  text: "The check belongs {{before the action}}."
+  text: "A state-changing request must prove {{that it came from your page}}."
   decoys:
-  - "after the action"
+  - "that the user is logged in"
   replies:
-  - piece: "after the action"
-    note: Then the action already happened.
+  - piece: "that the user is logged in"
+    note: Login is not origin.
 - key: new-case
   concept: authorization
   kind: check
   dimension: application
   format: numeric
-  prompt: "A second attacker can only read. How many secrets should they see?"
+  prompt: "A second site sends a delete using the user's cookie. How many of those should succeed?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -84,21 +84,21 @@ exercises:
   dimension: application
   format: choice
   case_of: trace
-  prompt: "A request arrives with a changed field. What do you check first?"
-  reference_answer: "The integrity check"
+  prompt: "A request arrives from another site with the user's cookie. What is missing?"
+  reference_answer: "A check that the request came from your page"
   difficulty: 2
   options:
-  - text: "The integrity check"
+  - text: "A check that the request came from your page"
     correct: true
-  - text: "The page title"
-    note: "The title is not what the attacker changed."
+  - text: "A new password"
+    note: "The password is not the missing check."
 - key: another-measure
   concept: authorization
   kind: check
   dimension: application
   format: numeric
   case_of: measure
-  prompt: "After the fix, how many unchecked paths remain?"
+  prompt: "After the fix, how many of the bad paths remain?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -109,7 +109,7 @@ exercises:
   dimension: application
   format: numeric
   case_of: repair
-  prompt: "After the repair, how many secrets does a read-only attacker see?"
+  prompt: "After the repair, how many callers still see the secret or the decision?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -120,10 +120,10 @@ exercises:
   dimension: application
   format: numeric
   case_of: decision
-  prompt: "Apply the decision. How many places run the check?"
-  answer: 1
+  prompt: "Apply the decision. How many places still skip the check?"
+  answer: 0
   tolerance: 0
-  reference_answer: "One, before the action."
+  reference_answer: "None."
   difficulty: 2
 - key: another-new-case
   concept: authorization
@@ -142,13 +142,13 @@ exercises:
   stage: distinguish
   dimension: application
   format: choice
-  prompt: "An attacker can change one field. What fails first?"
-  reference_answer: "The integrity check"
+  prompt: "A delete happened from another site. What was missing?"
+  reference_answer: "An origin check"
   options:
-  - text: "The integrity check"
+  - text: "An origin check"
     correct: true
-  - text: "The welcome message"
-    note: "The message is not a check."
+  - text: "A login"
+    note: "The user was already logged in."
   difficulty: 2
 - key: elsewhere
   concept: authorization
@@ -156,7 +156,7 @@ exercises:
   stage: transfer
   dimension: application
   format: numeric
-  prompt: "A fresh setting. The token is missing. How many protected actions run?"
+  prompt: "A new path accepts any request with a cookie. How many cross-site deletes succeed?"
   answer: 0
   tolerance: 0
   reference_answer: "None."
@@ -167,13 +167,13 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "Something sensitive moved. What do you look for first?"
-  reference_answer: "Who could read it"
+  prompt: "A state change happened. What do you look for first?"
+  reference_answer: "Whether the request came from your page"
   options:
-  - text: "Who could read it"
+  - text: "Whether the request came from your page"
     correct: true
-  - text: "The file size"
-    note: "Size is not the secret."
+  - text: "The cookie name"
+    note: "The cookie is not the origin."
   difficulty: 2
 - key: recall
   concept: authorization
@@ -182,7 +182,7 @@ exercises:
   dimension: recall
   format: blanks
   typed: true
-  prompt: "A check that runs after the action is too late."
+  prompt: "Check that a state-changing request came from your page."
   reference_answer: "True"
   text: "Answer {{True}}"
   difficulty: 1
@@ -193,10 +193,10 @@ exercises:
 <!-- concept: authorization -->
 <!-- short -->
 
-An AI says a logged-in browser only sends requests the user meant. What is the security move?
+An AI says a logged-in browser only sends requests the user meant. What is the move?
 
 ### Try it
-An AI says a logged-in browser only sends requests the user meant. What is the security move?
+An AI says a logged-in browser only sends requests the user meant. What is the move?
 
 ## How it works {#principle}
 <!-- locator: How it works -->
@@ -215,42 +215,42 @@ Check that the request came from your page, not from another site.
 <!-- concept: authorization -->
 <!-- short -->
 
-**An AI says the check can wait. Which move fixes it?**
+**An AI says the obvious move works. Which check shows it fails?**
 
 Test the claim against the smallest example you can construct. Which check fails first?
 
-What would change your mind: a path that skips the check and still stays safe, or a measurement that the secret stayed hidden.
+What would change your mind: a case where the obvious move stays safe, or a measurement that shows the secret or the decision stayed hidden.
 
 <!-- task: repair -->
 
 ### Why the repair works
-A check that runs before the action stops the action. A check after it only records what already happened.
+Another site can send a request the user did not mean.
 
 <!-- task: decision -->
 
 <!-- task: new-case -->
 
 ### Before you move on
-Which check runs first, and what can an attacker still do if it fails?
+Which check runs first, and what can still go wrong if it fails?
 
 ## Cross-site requests {#read}
 <!-- locator: Full text -->
 
-**An AI says a logged-in browser only sends requests the user meant. What is the security move?** Check that the request came from your page, not from another site.
+**An AI says a logged-in browser only sends requests the user meant. What is the move?** Check that the request came from your page, not from another site.
 
-1. Name the asset
-2. Name the attacker
-3. Name the check
-4. Name what still works
+1. Confirm the user is logged in
+2. Check that the request came from your page
+3. Accept only if both checks pass
+4. Refuse if the request came from another site
 
-**How many unchecked paths remain?** None, once every path runs the check first.
+**How many unchecked paths remain?** None, once every path runs the right check first.
 
 ### Compare the outcomes
 A late check records the problem. An early check prevents it.
 
 **Watch for this mistake.** Logging a failure and continuing still lets the action happen.
 
-**Think back.** Who can read the secret, and who can change the message?
+**Think back.** Did this request come from your page?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

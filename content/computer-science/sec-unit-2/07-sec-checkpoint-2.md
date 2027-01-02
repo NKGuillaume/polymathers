@@ -15,7 +15,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A user types a name and no secret. Are they authenticated?"
+  prompt: "A visitor types an email and nothing else. Should a session start?"
   reference_answer: "No"
   options:
   - text: "No"
@@ -29,7 +29,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A logged-in user asks to delete another user's data. What is missing?"
+  prompt: "A signed-in member asks to edit another member's profile. What check is still needed?"
   reference_answer: "An authorization check"
   options:
   - text: "An authorization check"
@@ -43,7 +43,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A token from last year still works. What should change?"
+  prompt: "A login token from two years ago is presented. Should it still open the account?"
   reference_answer: "It should expire"
   options:
   - text: "It should expire"
@@ -57,7 +57,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The password is in the source file. Who can read it?"
+  prompt: "Ten engineers can clone the repository. The connection string is in a config file there. Who among them can see the connection string?"
   reference_answer: "Anyone with the code"
   options:
   - text: "Anyone with the code"
@@ -71,7 +71,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "The database stores the password as typed. What should it store?"
+  prompt: "A password file was copied. What should that file have contained instead of the password?"
   reference_answer: "A slow hash"
   options:
   - text: "A slow hash"
@@ -85,7 +85,7 @@ exercises:
   stage: apply
   dimension: application
   format: choice
-  prompt: "A secret was in the logs. Who could read it?"
+  prompt: "An operations team can read the application logs. A signing key was written into one of those lines. Who on that team can now use the key?"
   reference_answer: "Anyone with log access"
   options:
   - text: "Anyone with log access"
