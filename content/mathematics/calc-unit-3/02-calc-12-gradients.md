@@ -41,7 +41,7 @@ exercises:
   - Gradient is the vector of partials
   - Gradient points downhill
   - Steepest increase follows the gradient
-  wrong: 2
+  wrong: 1
   fix: Gradient points in the direction of steepest increase
   decoys:
   - Gradient is a scalar

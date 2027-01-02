@@ -1226,7 +1226,8 @@ exercises:
   - piece: can_undo = np.isclose(det, 0)
     note: That says True for the flat ones.
   format: fix
-  prompt: This should say whether a machine can be undone, whatever numbers it holds. Fix the wrong line.
+  prompt: This should say whether a machine can be undone. None of them shrinks a picture to almost nothing. Fix
+    the wrong line.
   reference_answer: Mirrors are below 0 and can be undone. Rounding can hide a 0.
   difficulty: 3
 - key: reverse-recall-1
@@ -1442,8 +1443,6 @@ This time there’s no button. The poster has already leaned.
 
 <!-- task: back-or-lost -->
 
-<!-- task: undo-claims -->
-
 ## Two steps back {#reverse}
 <!-- locator: Idea 3 -->
 <!-- concept: undo-in-reverse -->
@@ -1458,14 +1457,16 @@ This poster got twice as wide, and then turned a quarter to the left. Bring it h
 
 <!-- task: last-one-first -->
 
-## Put it together {#together}
+<!-- task: rewind -->
+
+<!-- task: no-way-back -->
+
+## Try to break it {#together}
 <!-- locator: Idea 4 -->
 <!-- concept: inverse-matrices -->
 <!-- short -->
 
-<!-- task: rewind -->
-
-<!-- task: no-way-back -->
+<!-- task: undo-claims -->
 
 ### Tell a friend
 You can take a machine back unless it squashed something flat. With several steps, take back the last one first.

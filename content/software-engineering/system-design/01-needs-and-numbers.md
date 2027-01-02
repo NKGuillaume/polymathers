@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Ask who may open a link.
   items:
   - Ask who may open a link
   - Restrict access to employees
   - Test a signed-out visitor for denial
-  reference_answer: Ask who may open a link → Restrict access to employees → Test a signed-out visitor for
-    denial
+  reference_answer: Ask who may open a link → Restrict access to employees → Test a signed-out visitor
+    for denial
   difficulty: 2
 - key: measure
   concept: system-requirements
@@ -35,7 +34,7 @@ exercises:
   concept: system-requirements
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Without volumes there is no capacity target.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Decide from the requested launch date alone
   replies:
   - piece: Decide from the requested launch date alone
-    note: Without volumes there is no capacity target.
+    note: Without volumes there is no capacity target. Two services can launch on the same date with very
+      different traffic and privacy rules. Which test would expose that difference?
 - key: decision
   concept: system-requirements
   kind: check
@@ -100,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: system-requirements
   kind: check
-  dimension: application
-  prompt: Which acceptance test makes fast precise?
-  reference_answer: The first gives a measurable threshold.
-  difficulty: 2
-  format: choice
-  options:
-  - text: The home page feels quick
-    note: The first gives a measurable threshold.
-  - text: 95 of 100 opens finish within 200 ms
-    correct: true
   case_of: repair
+  format: numeric
+  concept: system-requirements
+  prompt: A launch must support four schools with 120 simultaneous readers each. If all schools peak together,
+    how many concurrent readers must the test include?
+  answer: 480
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Sum the four overlapping groups.
 - key: another-decision
   concept: system-requirements
   kind: check
@@ -128,8 +126,8 @@ exercises:
   concept: system-requirements
   kind: check
   dimension: application
-  prompt: A link must vanish exactly 24 hours after creation. A reader opens it 18 hours later. How many hours
-    of validity remain?
+  prompt: A link must vanish exactly 24 hours after creation. A reader opens it 18 hours later. How many
+    hours of validity remain?
   reference_answer: Subtract elapsed time from the agreed lifetime.
   difficulty: 3
   format: numeric
@@ -166,8 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A link must vanish exactly 24 hours after creation. A reader opens it 18 hours later. How many hours
-    of validity remain?
+  prompt: A link must vanish exactly 24 hours after creation. A reader opens it 18 hours later. How many
+    hours of validity remain?
   reference_answer: Subtract elapsed time from the agreed lifetime.
   difficulty: 3
   format: numeric
@@ -197,8 +195,8 @@ exercises:
   - Ask who may open a link
   - Restrict access to employees
   - Test a signed-out visitor for denial
-  reference_answer: Ask who may open a link → Restrict access to employees → Test a signed-out visitor for
-    denial
+  reference_answer: Ask who may open a link → Restrict access to employees → Test a signed-out visitor
+    for denial
   difficulty: 2
   stage: apply
 - key: challenge
@@ -206,10 +204,10 @@ exercises:
   kind: check
   dimension: application
   difficulty: 3
-  prompt: You have ten minutes to scope a link shortener. Pick the three questions whose answers change access,
-    capacity or retention.
-  reference_answer: Readers determine authorization. Peak demand determines capacity. Expiry determines how
-    long mappings must remain usable.
+  prompt: You have ten minutes to scope a link shortener. Pick the three questions whose answers change
+    access, capacity or retention.
+  reference_answer: Readers determine authorization. Peak demand determines capacity. Expiry determines
+    how long mappings must remain usable.
   format: sort
   groups:
     Ask now:
@@ -226,7 +224,8 @@ exercises:
   kind: check
   dimension: application
   difficulty: 3
-  prompt: A product permits one hour of use. A link was issued 35 minutes ago. How many usable minutes remain?
+  prompt: A product permits one hour of use. A link was issued 35 minutes ago. How many usable minutes
+    remain?
   reference_answer: Sixty minus thirty-five leaves twenty-five.
   format: numeric
   answer: 25
@@ -258,8 +257,11 @@ retired:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: system-requirements -->
 <!-- short -->
 
@@ -270,19 +272,12 @@ Spend the first ten minutes identifying users, the essential action and measurab
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: system-requirements -->
 <!-- short -->
-
-**The team has ten minutes before sketching a link service. What could change the architecture?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -295,10 +290,8 @@ Establish link count and peak lookups first. Without volumes there is no capacit
 
 <!-- task: new-case -->
 
-### Take it with you
-The first gives a measurable threshold.
-
-**Check your result.** A team promises 99 percent success. In 200 attempts how many failures are allowed? 2. One percent of 200 is two.
+### Before you move on
+How would you test the exact instant a private link expires?
 
 ## Requirements and scope {#read}
 <!-- locator: Full text -->
@@ -318,6 +311,17 @@ Establish link count and peak lookups first. Without volumes there is no capacit
 **Which acceptance test makes fast precise?** The first gives a measurable threshold.
 
 **You have ten minutes to scope a link shortener. Pick the three questions whose answers change access, capacity or retention.** Readers determine authorization. Peak demand determines capacity. Expiry determines how long mappings must remain usable.
+
+### Compare the outcomes
+An employee-only link expires at noon. Which visitors may open it? Change one condition at a time.
+
+1. 11:59 staff → Employee → Allow
+2. 11:59 guest → Visitor → Deny access
+3. 12:00 → Employee → Expired
+
+**Watch for this mistake.** Two services can launch on the same date with very different traffic and privacy rules. Which test would expose that difference?
+
+**Think back.** How would you test the exact instant a private link expires?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

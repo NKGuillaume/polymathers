@@ -1402,18 +1402,22 @@ exercises:
   concept: matrix-transformations
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
   groups:
     The columns:
-    - Where [1, 0] and [0, 1] land
+    - Where does [0, 1] go?
     The determinant:
-    - How much areas grow
+    - How much ink does the drawing need now?
+    - Can the tool be undone?
     The shape:
-    - What it can be multiplied with
+    - Can it take points with three numbers?
+  replies:
+  - piece: Can the tool be undone?
+    note: Only flat is lost for good, and flat means that the determinant is 0.
   format: sort
-  prompt: What does each part of a machine’s work tell you?
-  reference_answer: Columns are spots, the determinant is about area, and the shape says what fits.
-  difficulty: 1
+  prompt: You get a tool as a table of numbers. Where do you look for each answer?
+  reference_answer: Columns are landing spots, the determinant is about area, and the shape says what fits.
+  difficulty: 2
 - key: unit-apply-1
   concept: matrix-multiplication
   kind: end_check

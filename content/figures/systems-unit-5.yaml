@@ -1,7 +1,7 @@
 message-queues:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A receipt email is slow. What could move
-    off the purchase path?
+  alt: Make a prediction before exploring the example. A receipt email is slow. What could move off the
+    purchase path?
   caption: A receipt email is slow. What could move off the purchase path?
   options:
   - t: Recording the purchase only after email
@@ -11,55 +11,56 @@ message-queues:
     note: The customer needs a reliable purchase record first.
   then: A producer places a job in a queue.
 - kind: explore
-  alt: Trace the decisions in order. Enqueue receipt 42. Worker sends receipt 42. Acknowledge the completed
-    job
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. One queued job changes a balance. Crash the
+    worker at different points and assume unacknowledged jobs are redelivered.
+  caption: One queued job changes a balance. Crash the worker at different points and assume unacknowledged
+    jobs are redelivered.
+  control: Compare
   frames:
-  - t: Start
+  - t: Ack first
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue receipt 42. Worker sends receipt 42. Acknowledge the completed
-        job
-      caption: Enqueue receipt 42
+      alt: One queued job changes a balance. Crash the worker at different points and assume unacknowledged
+        jobs are redelivered. Ack first. Crash before work. Job lost.
+      caption: Ack first → Crash before work → Job lost
       steps:
-      - t: Enqueue receipt 42
+      - t: Ack first
+        mark: false
+      - t: Crash before work
+        mark: false
+      - t: Job lost
         mark: true
-      - t: Worker sends receipt 42
-        mark: false
-      - t: Acknowledge the completed job
-        mark: false
-  - t: Change
+  - t: Apply first
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue receipt 42. Worker sends receipt 42. Acknowledge the completed
-        job
-      caption: Worker sends receipt 42
+      alt: One queued job changes a balance. Crash the worker at different points and assume unacknowledged
+        jobs are redelivered. Apply first. Crash before ack. Replay risk.
+      caption: Apply first → Crash before ack → Replay risk
       steps:
-      - t: Enqueue receipt 42
+      - t: Apply first
         mark: false
-      - t: Worker sends receipt 42
+      - t: Crash before ack
+        mark: false
+      - t: Replay risk
         mark: true
-      - t: Acknowledge the completed job
-        mark: false
-  - t: Result
+  - t: Deduplicate
     figure:
       kind: flow
-      alt: Progress through the example. Enqueue receipt 42. Worker sends receipt 42. Acknowledge the completed
-        job
-      caption: Acknowledge the completed job
+      alt: One queued job changes a balance. Crash the worker at different points and assume unacknowledged
+        jobs are redelivered. Deduplicate. Replay same ID. One effect.
+      caption: Deduplicate → Replay same ID → One effect
       steps:
-      - t: Enqueue receipt 42
+      - t: Deduplicate
         mark: false
-      - t: Worker sends receipt 42
+      - t: Replay same ID
         mark: false
-      - t: Acknowledge the completed job
+      - t: One effect
         mark: true
 - kind: plot
-  alt: The length of a queue over one minute. With 100 jobs a second arriving and 80 done, it grows to 1,200.
-    If the rush ends after 20 seconds, the queue peaks at 400 and is empty again at second 40.
-  caption: The workers do 80 jobs a second. After a rush of 100 for 20 seconds, 60 a second arrive and the
-    queue drains. If the rush goes on, it only grows.
+  alt: The length of a queue over one minute. With 100 jobs a second arriving and 80 done, it grows to
+    1,200. If the rush ends after 20 seconds, the queue peaks at 400 and is empty again at second 40.
+  caption: The workers do 80 jobs a second. After a rush of 100 for 20 seconds, 60 a second arrive and
+    the queue drains. If the rush goes on, it only grows.
   x:
   - 0
   - 60
@@ -102,8 +103,8 @@ message-queues:
     - 250
 systems-pub-sub:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Billing and analytics both need every
-    order event. Should they compete on one subscription?
+  alt: Make a prediction before exploring the example. Billing and analytics both need every order event.
+    Should they compete on one subscription?
   caption: Billing and analytics both need every order event. Should they compete on one subscription?
   options:
   - t: Give each a separate subscription
@@ -113,54 +114,54 @@ systems-pub-sub:
     note: Competing consumers divide deliveries instead of broadcasting them.
   then: A publisher emits an event to a topic.
 - kind: explore
-  alt: Trace the decisions in order. Publish an order event. Deliver a copy to each subscription. Track each
-    acknowledgement separately
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Billing and analytics each need every event.
+    Trace one event with different subscription arrangements.
+  caption: Billing and analytics each need every event. Trace one event with different subscription arrangements.
+  control: Compare
   frames:
-  - t: Start
+  - t: One shared queue
     figure:
       kind: flow
-      alt: Progress through the example. Publish an order event. Deliver a copy to each subscription. Track
-        each acknowledgement separately
-      caption: Publish an order event
+      alt: Billing and analytics each need every event. Trace one event with different subscription arrangements.
+        One shared queue. Billing wins. Analytics misses.
+      caption: One shared queue → Billing wins → Analytics misses
       steps:
-      - t: Publish an order event
+      - t: One shared queue
+        mark: false
+      - t: Billing wins
+        mark: false
+      - t: Analytics misses
         mark: true
-      - t: Deliver a copy to each subscription
-        mark: false
-      - t: Track each acknowledgement separately
-        mark: false
-  - t: Change
+  - t: Two subscriptions
     figure:
       kind: flow
-      alt: Progress through the example. Publish an order event. Deliver a copy to each subscription. Track
-        each acknowledgement separately
-      caption: Deliver a copy to each subscription
+      alt: Billing and analytics each need every event. Trace one event with different subscription arrangements.
+        Two subscriptions. Both get a copy. Both process.
+      caption: Two subscriptions → Both get a copy → Both process
       steps:
-      - t: Publish an order event
+      - t: Two subscriptions
         mark: false
-      - t: Deliver a copy to each subscription
+      - t: Both get a copy
+        mark: false
+      - t: Both process
         mark: true
-      - t: Track each acknowledgement separately
-        mark: false
-  - t: Result
+  - t: Billing scales
     figure:
       kind: flow
-      alt: Progress through the example. Publish an order event. Deliver a copy to each subscription. Track
-        each acknowledgement separately
-      caption: Track each acknowledgement separately
+      alt: Billing and analytics each need every event. Trace one event with different subscription arrangements.
+        Billing scales. Two workers. One billing job.
+      caption: Billing scales → Two workers → One billing job
       steps:
-      - t: Publish an order event
+      - t: Billing scales
         mark: false
-      - t: Deliver a copy to each subscription
+      - t: Two workers
         mark: false
-      - t: Track each acknowledgement separately
+      - t: One billing job
         mark: true
 systems-retry-budget:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. An operation times out at 100 ms. Did
-    the server definitely stop?
+  alt: Make a prediction before exploring the example. An operation times out at 100 ms. Did the server
+    definitely stop?
   caption: An operation times out at 100 ms. Did the server definitely stop?
   options:
   - t: It must have cancelled the write
@@ -170,54 +171,55 @@ systems-retry-budget:
     note: The caller stopped waiting and may not know what happened.
   then: A timeout bounds waiting for one attempt.
 - kind: explore
-  alt: Trace the decisions in order. Stop waiting after 100 ms. Wait a random bounded delay. Retry within
-    the remaining budget
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. One hundred clients time out together. Compare
+    retry starts when every failed request retries once.
+  caption: One hundred clients time out together. Compare retry starts when every failed request retries
+    once.
+  control: Compare
   frames:
-  - t: Start
+  - t: Fixed 1 s
     figure:
       kind: flow
-      alt: Progress through the example. Stop waiting after 100 ms. Wait a random bounded delay. Retry within
-        the remaining budget
-      caption: Stop waiting after 100 ms
+      alt: One hundred clients time out together. Compare retry starts when every failed request retries
+        once. Fixed 1 s. All wait 1 s. 100 together.
+      caption: Fixed 1 s → All wait 1 s → 100 together
       steps:
-      - t: Stop waiting after 100 ms
+      - t: Fixed 1 s
+        mark: false
+      - t: All wait 1 s
+        mark: false
+      - t: 100 together
         mark: true
-      - t: Wait a random bounded delay
-        mark: false
-      - t: Retry within the remaining budget
-        mark: false
-  - t: Change
+  - t: Fixed 2 s
     figure:
       kind: flow
-      alt: Progress through the example. Stop waiting after 100 ms. Wait a random bounded delay. Retry within
-        the remaining budget
-      caption: Wait a random bounded delay
+      alt: One hundred clients time out together. Compare retry starts when every failed request retries
+        once. Fixed 2 s. All wait 2 s. 100 together.
+      caption: Fixed 2 s → All wait 2 s → 100 together
       steps:
-      - t: Stop waiting after 100 ms
+      - t: Fixed 2 s
         mark: false
-      - t: Wait a random bounded delay
+      - t: All wait 2 s
+        mark: false
+      - t: 100 together
         mark: true
-      - t: Retry within the remaining budget
-        mark: false
-  - t: Result
+  - t: Example spread
     figure:
       kind: flow
-      alt: Progress through the example. Stop waiting after 100 ms. Wait a random bounded delay. Retry within
-        the remaining budget
-      caption: Retry within the remaining budget
+      alt: One hundred clients time out together. Compare retry starts when every failed request retries
+        once. Example spread. 10 equal groups. 10 per slot.
+      caption: Example spread → 10 equal groups → 10 per slot
       steps:
-      - t: Stop waiting after 100 ms
+      - t: Example spread
         mark: false
-      - t: Wait a random bounded delay
+      - t: 10 equal groups
         mark: false
-      - t: Retry within the remaining budget
+      - t: 10 per slot
         mark: true
 idempotent-operations:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A payment succeeds but the reply is lost.
-    What should stay the same on retry?
+  alt: Make a prediction before exploring the example. A payment succeeds but the reply is lost. What
+    should stay the same on retry?
   caption: A payment succeeds but the reply is lost. What should stay the same on retry?
   options:
   - t: The original operation ID
@@ -227,56 +229,57 @@ idempotent-operations:
     note: A stable ID lets the server recognize the same intent.
   then: An idempotent operation has the same intended effect when repeated.
 - kind: explore
-  alt: Trace the decisions in order. Reserve key P for the purchase. Commit the charge and result together.
-    Replay that result on retry
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Two requests with the same payment key arrive
+    together. A charge and its result can share one database transaction.
+  caption: Two requests with the same payment key arrive together. A charge and its result can share one
+    database transaction.
+  control: Compare
   frames:
-  - t: Start
+  - t: Separate checks
     figure:
       kind: flow
-      alt: Progress through the example. Reserve key P for the purchase. Commit the charge and result together.
-        Replay that result on retry
-      caption: Reserve key P for the purchase
+      alt: Two requests with the same payment key arrive together. A charge and its result can share one
+        database transaction. Separate checks. Both see free. 2 charges.
+      caption: Separate checks → Both see free → 2 charges
       steps:
-      - t: Reserve key P for the purchase
+      - t: Separate checks
+        mark: false
+      - t: Both see free
+        mark: false
+      - t: 2 charges
         mark: true
-      - t: Commit the charge and result together
-        mark: false
-      - t: Replay that result on retry
-        mark: false
-  - t: Change
+  - t: Atomic claim
     figure:
       kind: flow
-      alt: Progress through the example. Reserve key P for the purchase. Commit the charge and result together.
-        Replay that result on retry
-      caption: Commit the charge and result together
+      alt: Two requests with the same payment key arrive together. A charge and its result can share one
+        database transaction. Atomic claim. One owner. 1 charge.
+      caption: Atomic claim → One owner → 1 charge
       steps:
-      - t: Reserve key P for the purchase
+      - t: Atomic claim
         mark: false
-      - t: Commit the charge and result together
+      - t: One owner
+        mark: false
+      - t: 1 charge
         mark: true
-      - t: Replay that result on retry
-        mark: false
-  - t: Result
+  - t: Retry after loss
     figure:
       kind: flow
-      alt: Progress through the example. Reserve key P for the purchase. Commit the charge and result together.
-        Replay that result on retry
-      caption: Replay that result on retry
+      alt: Two requests with the same payment key arrive together. A charge and its result can share one
+        database transaction. Retry after loss. Read result. 0 new charges.
+      caption: Retry after loss → Read result → 0 new charges
       steps:
-      - t: Reserve key P for the purchase
+      - t: Retry after loss
         mark: false
-      - t: Commit the charge and result together
+      - t: Read result
         mark: false
-      - t: Replay that result on retry
+      - t: 0 new charges
         mark: true
 - kind: sequence
   alt: An app sends the payment k1 of 50. The server books it, the balance is 50, but the answer is lost.
-    The app sends k1 again. The server knows the key, books nothing, and answers paid. The balance is still
-    50.
-  caption: The app cannot tell a lost request from a lost answer, so it sends the same key again. The server
-    knows `k1` and does not book it twice.
+    The app sends k1 again. The server knows the key, books nothing, and answers paid. The balance is
+    still 50.
+  caption: The app cannot tell a lost request from a lost answer, so it sends the same key again. The
+    server knows `k1` and does not book it twice.
   who:
   - App
   - Server

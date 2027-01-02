@@ -1000,18 +1000,18 @@ exercises:
   concept: symmetric-matrices
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
   groups:
     Symmetric matrix:
-    - The same after a flip
+    - Write down who is friends with whom
     SVD:
-    - A table as a sum of pieces
+    - Store a huge table as a few short lists
     PCA:
-    - The direction that sets people apart
+    - Find what sets students apart the most
   format: sort
-  prompt: Which word goes with which picture?
+  prompt: Which idea helps with each job?
   reference_answer: The SVD is built from a symmetric matrix, and PCA is built from the SVD.
-  difficulty: 1
+  difficulty: 2
 - key: pieces-distinguish-1
   concept: principal-components
   kind: end_check

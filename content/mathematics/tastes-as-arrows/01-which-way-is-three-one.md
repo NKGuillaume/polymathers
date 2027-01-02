@@ -1246,15 +1246,23 @@ exercises:
   concept: vector-arithmetic
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Go 2 steps to the {{left}}, then 4 steps {{up}}.
+  dimension: application
+  text: Go {{2}} steps to the {{left}}, then {{4}} steps up.
   decoys:
   - right
-  - down
+  - '1'
+  - '5'
+  replies:
+  - piece: right
+    note: 1 is less than 3, so you go back.
+    gap: 2
+  - piece: '5'
+    note: That’s where you end. You already start 1 up.
+    gap: 3
   format: blanks
-  prompt: A vector starts in the middle. What does each number of [−2, 4] tell you?
-  reference_answer: The first number is across, and a minus sign means left. The second is up.
-  difficulty: 1
+  prompt: You stand at [3, 1] and want to get to [1, 5]. Which arrow takes you there?
+  reference_answer: 1 − 3 = −2, which is 2 to the left. 5 − 1 = 4, which is up.
+  difficulty: 2
 - key: vectors-apply-1
   concept: vector-arithmetic
   kind: end_check
@@ -1307,16 +1315,13 @@ exercises:
   concept: shared-order
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Matching places must {{mean the same thing}}.
-  decoys:
-  - hold the same number
-  - be positive
-  format: blanks
-  prompt: What has to be the same before two lists can be added?
-  reference_answer: Adding joins the first with the first and the second with the second, so they have to stand
-    for the same thing.
-  difficulty: 1
+  dimension: application
+  answer: 9
+  tolerance: 0
+  format: numeric
+  prompt: Ana writes [rent, food] = [5, 2]. Ben writes [food, rent] = [3, 4]. How much rent do they pay together?
+  reference_answer: 'Ben’s rent stands second: 5 + 4 = 9. Adding place by place gives 8, which is rent plus food.'
+  difficulty: 2
 - key: order-apply-1
   concept: shared-order
   kind: end_check

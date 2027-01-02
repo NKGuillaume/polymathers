@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. A stores the login in shared storage.
   items:
   - A stores the login in shared storage
   - Browser sends the session ID to B
   - B reads the same login
-  reference_answer: A stores the login in shared storage → Browser sends the session ID to B → B reads the
-    same login
+  reference_answer: A stores the login in shared storage → Browser sends the session ID to B → B reads
+    the same login
   difficulty: 2
 - key: measure
   concept: stateless-servers
@@ -35,7 +34,7 @@ exercises:
   concept: stateless-servers
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: A restart destroys local memory.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Keep a separate unsynchronized cart on each machine
   replies:
   - piece: Keep a separate unsynchronized cart on each machine
-    note: A restart destroys local memory.
+    note: A restart destroys local memory. Two local carts can diverge after a single add. Replay the
+      same session on a different machine.
 - key: decision
   concept: stateless-servers
   kind: check
@@ -101,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: stateless-servers
   kind: check
-  dimension: application
-  prompt: Which test supports stateless handling?
-  reference_answer: Only a change of worker tests the dependency.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Repeat every call on A
-    note: Only a change of worker tests the dependency.
-  - text: Force the next call onto another worker
-    correct: true
   case_of: repair
+  format: numeric
+  concept: stateless-servers
+  prompt: Of five workers, only one holds a session in local memory. How many other workers cannot recover
+    that session without a copy?
+  answer: 4
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The remaining workers each lack the state.
 - key: another-decision
   concept: stateless-servers
   kind: check
@@ -198,8 +196,8 @@ exercises:
   - A stores the login in shared storage
   - Browser sends the session ID to B
   - B reads the same login
-  reference_answer: A stores the login in shared storage → Browser sends the session ID to B → B reads the
-    same login
+  reference_answer: A stores the login in shared storage → Browser sends the session ID to B → B reads
+    the same login
   difficulty: 2
   stage: apply
 ---
@@ -211,8 +209,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: stateless-servers -->
 <!-- short -->
 
@@ -223,19 +224,12 @@ A stateless handler needs no memory of a previous request on that machine. Keep 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: stateless-servers -->
 <!-- short -->
-
-**A login works only on the server that handled it. Where is the likely dependency?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -246,10 +240,8 @@ Save the cart by user in shared storage. A restart destroys local memory.
 
 <!-- task: new-case -->
 
-### Take it with you
-Only a change of worker tests the dependency.
-
-**Check your result.** Eight workers share a session store. Three restart. How many surviving workers can read an existing session? 5. All five survivors can look up the same key.
+### Before you move on
+If A disappears permanently, what does sticky routing fail to protect?
 
 ## Stateless services {#read}
 <!-- locator: Full text -->
@@ -267,6 +259,17 @@ A stateless handler needs no memory of a previous request on that machine. Keep 
 Save the cart by user in shared storage. A restart destroys local memory.
 
 **Which test supports stateless handling?** Only a change of worker tests the dependency.
+
+### Compare the outcomes
+A user puts a book in the cart on A. Send the next request to B. What state is visible?
+
+1. Local on A → Read on A → 1 book
+2. Local on A → Read on B → Empty cart
+3. Shared store → Read on B → 1 book
+
+**Watch for this mistake.** Two local carts can diverge after a single add. Replay the same session on a different machine.
+
+**Think back.** If A disappears permanently, what does sticky routing fail to protect?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

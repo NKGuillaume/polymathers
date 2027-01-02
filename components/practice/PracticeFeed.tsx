@@ -90,6 +90,10 @@ export function PracticeFeed({ start }: { start: PracticeBatch }) {
             <XIcon size={20} aria-hidden="true" />
           </Link>
         </div>
+        <nav aria-label="Repair practice" className="mx-auto flex max-w-[720px] gap-5 px-4 text-small font-semibold md:px-6">
+          <Link className="inline-flex min-h-11 items-center underline" href="/practice/repair?kind=expression">Fix an expression</Link>
+          <Link className="inline-flex min-h-11 items-center underline" href="/practice/repair?kind=algorithm">Fix an algorithm</Link>
+        </nav>
       </header>
 
       {empty ? (

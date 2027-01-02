@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Reach the failure threshold.
   items:
   - Reach the failure threshold
   - Open the circuit and wait
@@ -25,8 +24,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: A breaker opens on failure 4. Ten sequential calls arrive before recovery and all attempted calls
-    fail. How many are blocked?
+  prompt: A breaker opens on failure 4. Ten sequential calls arrive before recovery and all attempted
+    calls fail. How many are blocked?
   answer: 6
   tolerance: 0
   reference_answer: Four reach the dependency first.
@@ -35,7 +34,7 @@ exercises:
   concept: circuit-breakers
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: A fragile dependency can collapse under the whole backlog.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Let the entire queue serve as the first probe
   replies:
   - piece: Let the entire queue serve as the first probe
-    note: A fragile dependency can collapse under the whole backlog.
+    note: A fragile dependency can collapse under the whole backlog. The waiting queue measures demand.
+      Releasing it as a probe may cause the next outage.
 - key: decision
   concept: circuit-breakers
   kind: check
@@ -92,8 +92,8 @@ exercises:
   concept: circuit-breakers
   kind: check
   dimension: application
-  prompt: The first two calls fail and open the circuit. Of eight calls in total before recovery, how many
-    never reach the dependency?
+  prompt: The first two calls fail and open the circuit. Of eight calls in total before recovery, how
+    many never reach the dependency?
   reference_answer: The circuit stops the remaining six.
   difficulty: 2
   format: numeric
@@ -101,25 +101,23 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: circuit-breakers
   kind: check
-  dimension: application
-  prompt: A half-open probe fails. What protects the dependency?
-  reference_answer: The probe provided evidence of continued failure.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Immediately drain all waiting work
-    note: The probe provided evidence of continued failure.
-  - text: Reopen and wait
-    correct: true
   case_of: repair
+  format: numeric
+  concept: circuit-breakers
+  prompt: A half-open circuit admits two probes and rejects all other calls. Ten calls arrive before the
+    probes finish. How many are rejected?
+  answer: 8
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Only two calls can test the recovering service.
 - key: another-decision
   concept: circuit-breakers
   kind: check
   dimension: application
-  prompt: A breaker opens on failure 4. Ten sequential calls arrive before recovery and all attempted calls
-    fail. How many are blocked?
+  prompt: A breaker opens on failure 4. Ten sequential calls arrive before recovery and all attempted
+    calls fail. How many are blocked?
   reference_answer: Four reach the dependency first.
   difficulty: 2
   format: numeric
@@ -130,8 +128,8 @@ exercises:
   concept: circuit-breakers
   kind: check
   dimension: application
-  prompt: A circuit opens at second 20 for 15 seconds. Its first probe fails and triggers another full wait.
-    Assuming an instant probe, at what second can it probe again?
+  prompt: A circuit opens at second 20 for 15 seconds. Its first probe fails and triggers another full
+    wait. Assuming an instant probe, at what second can it probe again?
   reference_answer: The first trial is at 35 and the next at 50.
   difficulty: 3
   format: numeric
@@ -143,8 +141,8 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  prompt: The first two calls fail and open the circuit. Of eight calls in total before recovery, how many
-    never reach the dependency?
+  prompt: The first two calls fail and open the circuit. Of eight calls in total before recovery, how
+    many never reach the dependency?
   reference_answer: The circuit stops the remaining six.
   difficulty: 2
   format: blanks
@@ -169,8 +167,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A circuit opens at second 20 for 15 seconds. Its first probe fails and triggers another full wait.
-    Assuming an instant probe, at what second can it probe again?
+  prompt: A circuit opens at second 20 for 15 seconds. Its first probe fails and triggers another full
+    wait. Assuming an instant probe, at what second can it probe again?
   reference_answer: The first trial is at 35 and the next at 50.
   difficulty: 3
   format: numeric
@@ -212,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: circuit-breakers -->
 <!-- short -->
 
@@ -224,19 +225,12 @@ A closed circuit allows calls. After enough failures it opens and fails fast. A 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: circuit-breakers -->
 <!-- short -->
-
-**A dependency is failing every call. What prevents each new request waiting for a timeout?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -247,10 +241,8 @@ Admit a small recovery probe first. A fragile dependency can collapse under the 
 
 <!-- task: new-case -->
 
-### Take it with you
-The probe provided evidence of continued failure.
-
-**Check your result.** An open circuit waits 30 seconds starting at second 18. Earliest probe second? 48. Add the cooldown to the opening time.
+### Before you move on
+If the first probe fails, what should happen to the next caller?
 
 ## Circuit breakers {#read}
 <!-- locator: Full text -->
@@ -268,6 +260,17 @@ A closed circuit allows calls. After enough failures it opens and fails fast. A 
 Admit a small recovery probe first. A fragile dependency can collapse under the whole backlog.
 
 **A half-open probe fails. What protects the dependency?** The probe provided evidence of continued failure.
+
+### Compare the outcomes
+A failed dependency can now handle two calls per second. A hundred callers are waiting. Compare ways of reopening.
+
+1. Still open → 0 calls → Unproven
+2. Single probe → 1 call succeeds → Increase slowly
+3. Full release → 100 calls → Overload
+
+**Watch for this mistake.** The waiting queue measures demand. Releasing it as a probe may cause the next outage.
+
+**Think back.** If the first probe fails, what should happen to the next caller?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

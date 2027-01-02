@@ -4,11 +4,461 @@ title: Do we need all three?
 objectives:
 - Find the arrow that the others can already make
 - Say why a spare gives many recipes for one spot
-- Check that a set of features has no spare and no gap
+- Ask again after you drop one
 concepts:
 - linear-independence
-- basis-and-dimension
+retired:
+- fine-on-paper
+- one-too-many
+- one-too-few
+- nothing-is-lost
+- basis-recall-1
+- basis-apply-1
+- basis-distinguish-1
+- basis-transfer-1
+- basis-connect-1
 exercises:
+- key: three-on-a-flat-map
+  concept: linear-independence
+  kind: check
+  dimension: application
+  plane:
+    x: [-1, 4]
+    y: [-1, 4]
+    arrows:
+    - at: [2, 1]
+      t: '[2, 1]'
+    - at: [1, 2]
+      t: '[1, 2]'
+    - at: [3, 3]
+      t: '[3, 3]'
+  confidence: true
+  solved:
+  - For two arrows, run the same-line test.
+  - For three, try to mix one from the others.
+  - If you can, there’s a spare.
+  parts:
+  - kind: choice
+    ask: Are they independent, so that none is a mix of the others?
+    right:
+    - 'No: [3, 3] is the first two added'
+    wrong:
+    - t: 'Yes: they all point differently'
+      note: So did date night, and it was a spare.
+    - t: 'No: the arrows aren’t at right angles'
+      note: Slanted arrows can be independent.
+    reply: It’s a mix of the others, so it’s a spare.
+  format: steps
+  prompt: '[2, 1], [1, 2] and [3, 3]. No two share a line.'
+  reference_answer: It’s a mix of the others, so it’s a spare.
+  difficulty: 2
+- key: three-on-a-flat-map-2
+  concept: linear-independence
+  kind: check
+  dimension: application
+  plane:
+    x: [-1, 4]
+    y: [-1, 3]
+    arrows:
+    - at: [1, 0]
+      t: '[1, 0]'
+    - at: [1, 2]
+      t: '[1, 2]'
+  confidence: true
+  solved:
+  - For two arrows, run the same-line test.
+  - For three, try to mix one from the others.
+  - If you can, there’s a spare.
+  parts:
+  - kind: choice
+    ask: Are they independent, so that none is a mix of the others?
+    right:
+    - 'Yes: neither is a stretch of the other'
+    wrong:
+    - t: 'No: they lean the same way'
+      note: Leaning together isn’t sharing a line.
+    - t: 'No: one of them has a zero'
+      note: A zero in one place is fine.
+    reply: No amount of [1, 0] ever climbs.
+  format: steps
+  prompt: '[1, 0] and [1, 2].'
+  reference_answer: No amount of [1, 0] ever climbs.
+  difficulty: 2
+  case_of: three-on-a-flat-map
+- key: three-on-a-flat-map-3
+  concept: linear-independence
+  kind: check
+  dimension: application
+  plane:
+    x: [-5, 4]
+    y: [-3, 2]
+    arrows:
+    - at: [2, 1]
+      t: '[2, 1]'
+    - at: [-4, -2]
+      t: '[−4, −2]'
+  confidence: true
+  solved:
+  - For two arrows, run the same-line test.
+  - For three, try to mix one from the others.
+  - If you can, there’s a spare.
+  parts:
+  - kind: choice
+    ask: Are they independent, so that none is a mix of the others?
+    right:
+    - 'No: the second is −2 of the first'
+    wrong:
+    - t: 'Yes: they point opposite ways'
+      note: Opposite ways, one line.
+    - t: 'Yes: two arrows for two numbers'
+      note: The count is right and the directions repeat.
+    reply: Backward along the same line is still the same line.
+  format: steps
+  prompt: '[2, 1] and [−4, −2].'
+  reference_answer: Backward along the same line is still the same line.
+  difficulty: 2
+  case_of: three-on-a-flat-map
+- key: three-on-a-flat-map-4
+  concept: linear-independence
+  kind: check
+  dimension: application
+  plane:
+    x: [-1, 4]
+    y: [-1, 4]
+    arrows:
+    - at: [1, 3]
+      t: '[1, 3]'
+    - at: [2, 0]
+      t: '[2, 0]'
+  confidence: true
+  solved:
+  - For two arrows, run the same-line test.
+  - For three, try to mix one from the others.
+  - If you can, there’s a spare.
+  parts:
+  - kind: choice
+    ask: Are they independent, so that none is a mix of the others?
+    right:
+    - 'No: [0, 0] is a mix of the others'
+    wrong:
+    - t: 'Yes: [0, 0] takes no room'
+      note: It takes a slot and adds no direction.
+    - t: 'Yes: no two are doubles'
+      note: '[0, 0] is 0 times each of them.'
+    reply: Zero of each makes [0, 0], so it’s always a spare.
+  format: steps
+  prompt: '[1, 3], [2, 0] and [0, 0].'
+  reference_answer: Zero of each makes [0, 0], so it’s always a spare.
+  difficulty: 2
+  case_of: three-on-a-flat-map
+- key: write-the-test
+  concept: linear-independence
+  kind: check
+  dimension: application
+  solved:
+  - Same line means the two products match.
+  - Without a spare, two arrows lie on two different lines.
+  - So the products must differ.
+  parts:
+  - kind: fix
+    ask: Which piece goes in the gap?
+    text: no_spare = v[0]*w[1] {{!=}} v[1]*w[0]
+    tiles:
+    - t: ==
+      note: That says True when they share a line.
+    - t: '>'
+      note: Smaller is just as good as bigger. Only equal is bad.
+    - t: +
+      note: That adds the products. It never compares them.
+    reply: Different products, different lines, so no spare.
+  - kind: choice
+    ask: What does it say for [1, 2] and [3, 6]?
+    right:
+    - 'False: 1 × 6 and 2 × 3 match'
+    wrong:
+    - t: 'True: the lists differ'
+      note: Different lists can still share a line.
+    reply: They share a line, so one of them is a spare.
+  format: steps
+  prompt: '`v` and `w` are two arrows. Finish the line, so that it says True when neither is a spare.'
+  reference_answer: Matching products mean one line, and one line means a spare.
+  difficulty: 2
+- key: write-the-test-2
+  concept: linear-independence
+  kind: check
+  dimension: application
+  solved:
+  - Same line means the two products match.
+  - A spare on a flat map lies on the other arrow’s line.
+  - So here the products must match.
+  parts:
+  - kind: fix
+    ask: Which piece goes in the gap?
+    text: spare = v[0]*w[1] == {{v[1]*w[0]}}
+    tiles:
+    - t: v[0]*w[0]
+      note: That multiplies the two first numbers. Cross over instead.
+    - t: v[1]*w[1]
+      note: That multiplies the two second numbers. Cross over instead.
+    reply: Matching products mean one line, so w adds nothing.
+    typed:
+    - spare = v[0]*w[1] == w[0]*v[1]
+    - spare = v[1]*w[0] == v[0]*w[1]
+    - spare = v[0]*w[1] - v[1]*w[0] == 0
+    - spare = not v[0]*w[1] != v[1]*w[0]
+  - kind: choice
+    ask: What does it say for [2, 1] and [1, 2]?
+    right:
+    - 'False: 2 × 2 and 1 × 1 differ'
+    wrong:
+    - t: 'True: the same two numbers'
+      note: Swapped places give a different line.
+    reply: Two different lines, so w is needed.
+  format: steps
+  prompt: '`v` and `w` are two arrows. Finish the line, so that it says True when w is a spare.'
+  reference_answer: 'Cross over: the first number of one with the second number of the other.'
+  difficulty: 2
+  case_of: write-the-test
+- key: write-the-test-3
+  concept: linear-independence
+  kind: check
+  dimension: application
+  solved:
+  - Same line means the two products match.
+  - A spare on a flat map lies on the other arrow’s line.
+  - So here the products must match.
+  parts:
+  - kind: number
+    ask: What is the missing number?
+    right: 10
+    reply: '[4, 10] is [2, 5] doubled.'
+    slips:
+    - t: 7
+      note: Adding 2 to both places tilts the arrow. Multiply instead.
+  format: steps
+  prompt: '[2, 5] and [4, ?] should hide a spare.'
+  reference_answer: 'One is a spare when they share a line: [4, 10] is [2, 5] doubled.'
+  difficulty: 2
+  case_of: write-the-test
+- key: write-the-test-4
+  concept: linear-independence
+  kind: check
+  dimension: application
+  solved:
+  - Same line means the two products match.
+  - A spare on a flat map lies on the other arrow’s line.
+  - So here the products must match.
+  parts:
+  - kind: number
+    ask: What is the missing number?
+    right: -6
+    reply: '[−6, 2] is −2 times [3, −1].'
+    slips:
+    - t: 6
+      note: 'Check the signs: [6, 2] climbs and [3, −1] falls.'
+  format: steps
+  prompt: '[3, −1] and [?, 2] should hide a spare.'
+  reference_answer: 'One is a spare when they share a line: [−6, 2] is −2 times [3, −1].'
+  difficulty: 2
+  case_of: write-the-test
+- key: who-can-go
+  concept: linear-independence
+  kind: check
+  dimension: analysis
+  solved:
+  - 'Ask of each one: can the others rebuild it?'
+  - After you drop one, ask again. The answers can change.
+  - Stop when nobody left can be rebuilt.
+  parts:
+  - kind: choice
+    ask: Which of the three is a spare?
+    right:
+    - Any one of them
+    wrong:
+    - t: Only the difference
+      note: Sun and difference give you the shade too.
+    - t: 'None: all three differ'
+      note: Different isn’t the same as needed.
+    reply: Any two of them rebuild the third, so you choose which one goes.
+  - kind: choice
+    ask: The difference gets deleted. Can one more go?
+    right:
+    - 'No: sun can’t rebuild shade'
+    wrong:
+    - t: 'Yes: shade, it’s the smaller one'
+      note: Size never decides it. What would rebuild the shade?
+    - t: 'Yes: either one of the two'
+      note: That was true while the difference was there.
+    reply: With the difference gone, both are needed.
+  format: steps
+  prompt: 'A weather station stores three numbers: the temperature in the sun, the temperature in the shade, and the
+    difference between them.'
+  reference_answer: Being a spare depends on who else is there. Drop one, then ask again.
+  difficulty: 3
+- key: who-can-go-2
+  concept: linear-independence
+  kind: check
+  dimension: analysis
+  solved:
+  - 'Ask of each one: can the others rebuild it?'
+  - After you drop one, ask again. The answers can change.
+  - Stop when nobody left can be rebuilt.
+  parts:
+  - kind: choice
+    ask: Which of the three is a spare?
+    right:
+    - Any one of them
+    wrong:
+    - t: Only how long it took
+      note: Start and length give you the finish too.
+    - t: Only the finish
+      note: Start and finish give you the length too.
+    reply: Any two of them rebuild the third.
+  - kind: choice
+    ask: The start gets deleted. Can one more go?
+    right:
+    - 'No: the length can’t rebuild the finish'
+    wrong:
+    - t: 'Yes: the length, it was worked out'
+      note: Without the start, nothing else can work it out.
+    - t: 'Yes: the finish'
+      note: The length alone doesn’t say when the run ended.
+    reply: Now both are needed.
+  format: steps
+  prompt: 'A running app stores three times: the start, the finish, and how long the run took.'
+  reference_answer: Being a spare depends on who else is there. Drop one, then ask again.
+  difficulty: 3
+  case_of: who-can-go
+- key: who-can-go-3
+  concept: linear-independence
+  kind: check
+  dimension: analysis
+  solved:
+  - 'Ask of each one: can the others rebuild it?'
+  - After you drop one, ask again. The answers can change.
+  - Stop when nobody left can be rebuilt.
+  parts:
+  - kind: choice
+    ask: Which of the three is a spare?
+    right:
+    - Any one of them
+    wrong:
+    - t: Only [1, 1, 2]
+      note: Take [0, 1, 1] away from it, and you get [1, 0, 1].
+    - t: 'None: no two share a line'
+      note: Two at a time isn’t enough. Add the first two.
+    reply: The third is the first two added, so any two rebuild the one that’s missing.
+  - kind: choice
+    ask: '[1, 1, 2] gets dropped. Can one more go?'
+    right:
+    - 'No: neither is a stretch of the other'
+    wrong:
+    - t: 'Yes: [0, 1, 1]'
+      note: Which stretch of [1, 0, 1] would give it back?
+    - t: 'Yes: either one'
+      note: That was true while the third was there.
+    reply: Two lines, two arrows, no spare.
+  format: steps
+  prompt: Your arrows are [1, 0, 1], [0, 1, 1] and [1, 1, 2].
+  reference_answer: '[1, 1, 2] is the first two added. Once it’s gone, the other two are both needed.'
+  difficulty: 3
+  case_of: who-can-go
+- key: more-than-a-copy
+  concept: linear-independence
+  kind: check
+  dimension: application
+  code:
+  - price = np.array([10, 20, 40])
+  - ship = np.array([5, 3, 4])
+  - total = np.array([15, 23, 44])
+  - is_spare = all(total == price)
+  - 'print(is_spare)      # False'
+  solved:
+  - What does the check compare, in plain words?
+  - Name every way a column could be rebuilt.
+  - Which of those ways would it miss?
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 4
+    miss: The three columns are right. Which line decides what counts as a spare?
+    reply: Line 4 only asks whether total is a copy of price.
+  - kind: fix
+    ask: Fix it.
+    text: is_spare = all(total == {{price + ship}})
+    tiles:
+    - t: ship
+      note: That’s looking for a copy again.
+    - t: price * 2
+      note: That gives [20, 40, 80]. It only tries one stretch.
+    reply: Now it asks whether a mix gives total back.
+    typed:
+    - is_spare = all(total == ship + price)
+    - is_spare = all(total - price == ship)
+    - is_spare = all(total - ship == price)
+  - kind: choice
+    ask: What did the first check miss?
+    right:
+    - A mix of two columns
+    wrong:
+    - t: A column of zeros
+      note: There are no zeros in this table.
+    - t: A column that was too short
+      note: All three columns have three numbers.
+    reply: A copy is only the simplest kind of spare.
+  format: steps
+  prompt: This looks for a column that the others can rebuild. In every row, total is price plus shipping. The check
+    finds nothing.
+  reference_answer: A spare is any mix of the others. A copy is just one example.
+  difficulty: 2
+- key: more-than-a-copy-2
+  concept: linear-independence
+  kind: check
+  dimension: application
+  code:
+  - minutes = np.array([90, 120, 100])
+  - seconds = np.array([5400, 7200, 6000])
+  - is_spare = all(seconds == minutes)
+  - 'print(is_spare)      # False'
+  solved:
+  - What does the check compare, in plain words?
+  - Name every way a column could be rebuilt.
+  - Which of those ways would it miss?
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 3
+    miss: Both columns are right. Which line decides what counts as a spare?
+    reply: Line 3 only asks whether the two are equal.
+  - kind: fix
+    ask: Fix it.
+    text: is_spare = all(seconds == {{minutes * 60}})
+    tiles:
+    - t: minutes + 60
+      note: Adding 60 to each row isn’t a stretch. 90 would become 150.
+    - t: minutes / 60
+      note: That turns minutes into hours.
+    reply: Every number is 60 times its partner, so one column is enough.
+    typed:
+    - is_spare = all(seconds == 60 * minutes)
+    - is_spare = all(seconds / 60 == minutes)
+    - is_spare = all(minutes == seconds / 60)
+  - kind: choice
+    ask: What did the first check miss?
+    right:
+    - A stretched copy
+    wrong:
+    - t: A mix of three columns
+      note: There are only two columns here.
+    - t: A rounding error
+      note: These numbers divide evenly.
+    reply: Two columns on one line hold the same news.
+  format: steps
+  prompt: This looks for a column that the other one can rebuild. The film lengths are stored twice, in minutes and in
+    seconds. The check finds nothing.
+  reference_answer: A stretched copy shares a line with the first column, so it’s a spare.
+  difficulty: 2
+  case_of: more-than-a-copy
 - key: back-to-reach
   concept: vector-span
   kind: check
@@ -427,730 +877,6 @@ exercises:
   reference_answer: 3 + 3 is 2 × 3, in every place.
   difficulty: 2
   case_of: back-to-always
-- key: three-on-a-flat-map
-  concept: linear-independence
-  kind: check
-  dimension: application
-  plane:
-    x: [-1, 4]
-    y: [-1, 4]
-    arrows:
-    - at: [2, 1]
-      t: '[2, 1]'
-    - at: [1, 2]
-      t: '[1, 2]'
-    - at: [3, 3]
-      t: '[3, 3]'
-  confidence: true
-  solved:
-  - For two arrows, run the same-line test.
-  - For three, try to mix one from the others.
-  - If you can, there’s a spare.
-  parts:
-  - kind: choice
-    ask: Are they independent, so that none is a mix of the others?
-    right:
-    - 'No: [3, 3] is the first two added'
-    wrong:
-    - t: 'Yes: they all point differently'
-      note: So did date night, and it was a spare.
-    - t: 'No: the arrows aren’t at right angles'
-      note: Slanted arrows can be independent.
-    reply: It’s a mix of the others, so it’s a spare.
-  format: steps
-  prompt: '[2, 1], [1, 2] and [3, 3]. No two share a line.'
-  reference_answer: It’s a mix of the others, so it’s a spare.
-  difficulty: 2
-- key: three-on-a-flat-map-2
-  concept: linear-independence
-  kind: check
-  dimension: application
-  plane:
-    x: [-1, 4]
-    y: [-1, 3]
-    arrows:
-    - at: [1, 0]
-      t: '[1, 0]'
-    - at: [1, 2]
-      t: '[1, 2]'
-  confidence: true
-  solved:
-  - For two arrows, run the same-line test.
-  - For three, try to mix one from the others.
-  - If you can, there’s a spare.
-  parts:
-  - kind: choice
-    ask: Are they independent, so that none is a mix of the others?
-    right:
-    - 'Yes: neither is a stretch of the other'
-    wrong:
-    - t: 'No: they lean the same way'
-      note: Leaning together isn’t sharing a line.
-    - t: 'No: one of them has a zero'
-      note: A zero in one place is fine.
-    reply: No amount of [1, 0] ever climbs.
-  format: steps
-  prompt: '[1, 0] and [1, 2].'
-  reference_answer: No amount of [1, 0] ever climbs.
-  difficulty: 2
-  case_of: three-on-a-flat-map
-- key: three-on-a-flat-map-3
-  concept: linear-independence
-  kind: check
-  dimension: application
-  plane:
-    x: [-5, 4]
-    y: [-3, 2]
-    arrows:
-    - at: [2, 1]
-      t: '[2, 1]'
-    - at: [-4, -2]
-      t: '[−4, −2]'
-  confidence: true
-  solved:
-  - For two arrows, run the same-line test.
-  - For three, try to mix one from the others.
-  - If you can, there’s a spare.
-  parts:
-  - kind: choice
-    ask: Are they independent, so that none is a mix of the others?
-    right:
-    - 'No: the second is −2 of the first'
-    wrong:
-    - t: 'Yes: they point opposite ways'
-      note: Opposite ways, one line.
-    - t: 'Yes: two arrows for two numbers'
-      note: The count is right and the directions repeat.
-    reply: Backward along the same line is still the same line.
-  format: steps
-  prompt: '[2, 1] and [−4, −2].'
-  reference_answer: Backward along the same line is still the same line.
-  difficulty: 2
-  case_of: three-on-a-flat-map
-- key: three-on-a-flat-map-4
-  concept: linear-independence
-  kind: check
-  dimension: application
-  plane:
-    x: [-1, 4]
-    y: [-1, 4]
-    arrows:
-    - at: [1, 3]
-      t: '[1, 3]'
-    - at: [2, 0]
-      t: '[2, 0]'
-  confidence: true
-  solved:
-  - For two arrows, run the same-line test.
-  - For three, try to mix one from the others.
-  - If you can, there’s a spare.
-  parts:
-  - kind: choice
-    ask: Are they independent, so that none is a mix of the others?
-    right:
-    - 'No: [0, 0] is a mix of the others'
-    wrong:
-    - t: 'Yes: [0, 0] takes no room'
-      note: It takes a slot and adds no direction.
-    - t: 'Yes: no two are doubles'
-      note: '[0, 0] is 0 times each of them.'
-    reply: Zero of each makes [0, 0], so it’s always a spare.
-  format: steps
-  prompt: '[1, 3], [2, 0] and [0, 0].'
-  reference_answer: Zero of each makes [0, 0], so it’s always a spare.
-  difficulty: 2
-  case_of: three-on-a-flat-map
-- key: write-the-test
-  concept: linear-independence
-  kind: check
-  dimension: application
-  solved:
-  - Same line means the two products match.
-  - A basis on a flat map needs two different lines.
-  - So the products must differ.
-  parts:
-  - kind: fix
-    ask: Which piece goes in the gap?
-    text: basis = v[0]*w[1] {{!=}} v[1]*w[0]
-    tiles:
-    - t: ==
-      note: That says True when they share a line.
-    - t: '>'
-      note: Smaller is just as good as bigger. Only equal is bad.
-    - t: +
-      note: That adds the products. It never compares them.
-    reply: Different products, different lines, so no spare.
-  - kind: choice
-    ask: What does it say for [1, 2] and [3, 6]?
-    right:
-    - 'False: 1 × 6 and 2 × 3 match'
-    wrong:
-    - t: 'True: the lists differ'
-      note: Different lists can still share a line.
-    reply: They share a line, so one of them is a spare.
-  format: steps
-  prompt: '`v` and `w` are two arrows. Finish the line, so that it says True when they reach the whole map and False
-    when one is a spare.'
-  reference_answer: Matching products mean one line, and one line means a spare.
-  difficulty: 2
-- key: write-the-test-2
-  concept: linear-independence
-  kind: check
-  dimension: application
-  solved:
-  - Same line means the two products match.
-  - A spare on a flat map lies on the other arrow’s line.
-  - So here the products must match.
-  parts:
-  - kind: fix
-    ask: Which piece goes in the gap?
-    text: spare = v[0]*w[1] == {{v[1]*w[0]}}
-    tiles:
-    - t: v[0]*w[0]
-      note: That multiplies the two first numbers. Cross over instead.
-    - t: v[1]*w[1]
-      note: That multiplies the two second numbers. Cross over instead.
-    reply: Matching products mean one line, so w adds nothing.
-    typed:
-    - spare = v[0]*w[1] == w[0]*v[1]
-    - spare = v[1]*w[0] == v[0]*w[1]
-    - spare = v[0]*w[1] - v[1]*w[0] == 0
-    - spare = not v[0]*w[1] != v[1]*w[0]
-  - kind: choice
-    ask: What does it say for [2, 1] and [1, 2]?
-    right:
-    - 'False: 2 × 2 and 1 × 1 differ'
-    wrong:
-    - t: 'True: the same two numbers'
-      note: Swapped places give a different line.
-    reply: Two different lines, so w is needed.
-  format: steps
-  prompt: '`v` and `w` are two arrows. Finish the line, so that it says True when w is a spare.'
-  reference_answer: 'Cross over: the first number of one with the second number of the other.'
-  difficulty: 2
-  case_of: write-the-test
-- key: write-the-test-3
-  concept: linear-independence
-  kind: check
-  dimension: application
-  solved:
-  - Same line means the two products match.
-  - A spare on a flat map lies on the other arrow’s line.
-  - So here the products must match.
-  parts:
-  - kind: number
-    ask: What is the missing number?
-    right: 10
-    reply: '[4, 10] is [2, 5] doubled.'
-    slips:
-    - t: 7
-      note: Adding 2 to both places tilts the arrow. Multiply instead.
-  format: steps
-  prompt: '[2, 5] and [4, ?] should fail as a basis.'
-  reference_answer: 'They fail when they share a line: [4, 10] is [2, 5] doubled.'
-  difficulty: 2
-  case_of: write-the-test
-- key: write-the-test-4
-  concept: linear-independence
-  kind: check
-  dimension: application
-  solved:
-  - Same line means the two products match.
-  - A spare on a flat map lies on the other arrow’s line.
-  - So here the products must match.
-  parts:
-  - kind: number
-    ask: What is the missing number?
-    right: -6
-    reply: '[−6, 2] is −2 times [3, −1].'
-    slips:
-    - t: 6
-      note: 'Check the signs: [6, 2] climbs and [3, −1] falls.'
-  format: steps
-  prompt: '[3, −1] and [?, 2] should fail as a basis.'
-  reference_answer: 'They fail when they share a line: [−6, 2] is −2 times [3, −1].'
-  difficulty: 2
-  case_of: write-the-test
-- key: fine-on-paper
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  solved:
-  - Try the friendly example first.
-  - Then try arrows that are almost the same.
-  - Look for one that quietly repeats the others.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Not always
-    wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: Passing the test isn’t the same as being safe.
-    inOrder:
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: A taste moves from [3, 0] to [3, 0.1]. Which pair’s recipe jumps wildly?
-    right:
-    - '[1, 0] and [1, 0.01]'
-    wrong:
-    - t: '[1, 0] and [0, 1]'
-      note: It moves from 3 and 0 to 3 and 0.1.
-    - t: '[1, 1] and [1, −1]'
-      note: Both amounts move by only 0.05.
-    reply: The recipe leaps from 3 and 0 to −7 and 10.
-  format: steps
-  prompt: '**Claim:** independent arrows give steady recipes.'
-  reference_answer: Two arrows that almost share a line pass the test, and their recipes swing at every tiny change.
-  difficulty: 2
-- key: fine-on-paper-2
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  solved:
-  - Try the friendly example first.
-  - Then try arrows that are almost the same.
-  - Look for one that quietly repeats the others.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Not always
-    wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: Comparing pairs can miss it.
-    inOrder:
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: Which three break it?
-    right:
-    - '[1, 0, 1], [0, 1, 0], [1, 1, 1]'
-    wrong:
-    - t: '[1, 0, 0], [0, 1, 0], [0, 0, 1]'
-      note: Each has a direction the others lack.
-    - t: '[1, 1, 0], [0, 1, 1], [0, 0, 1]'
-      note: They overlap, but none is a mix of the others.
-    reply: The third is the first two added.
-  format: steps
-  prompt: '**Claim:** if no two arrows share a line, there’s no spare.'
-  reference_answer: A spare can be a mix of two others without being a stretch of either.
-  difficulty: 2
-  case_of: fine-on-paper
-- key: fine-on-paper-3
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  solved:
-  - Try the friendly example first.
-  - Then try arrows that are almost the same.
-  - Look for one that quietly repeats the others.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: The map is full after two.
-    inOrder:
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - A flat map only has two directions
-    wrong:
-    - t: Three arrows must share a line
-      note: '[1, 0], [0, 1] and [1, 1] don’t.'
-    - t: The longest one is extra
-      note: Length never decides it.
-    reply: Once two arrows cover the map, a third is always a mix of them.
-  format: steps
-  prompt: '**Claim:** three arrows on a flat map include a spare.'
-  reference_answer: A flat map has two directions, so it has room for two independent arrows.
-  difficulty: 2
-  case_of: fine-on-paper
-- key: fine-on-paper-4
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  solved:
-  - Try the friendly example first.
-  - Then try arrows that are almost the same.
-  - Look for one that quietly repeats the others.
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Not always
-    wrong:
-    - t: Yes, always
-      note: Look for one case that breaks it.
-    reply: The spare is in one particular group.
-    inOrder:
-    - Yes, always
-    - Not always
-  - kind: choice
-    ask: From [1, 2], [2, 4] and [1, 0], which one must stay?
-    right:
-    - '[1, 0]'
-    wrong:
-    - t: '[1, 2]'
-      note: '[2, 4] still covers its line.'
-    - t: '[2, 4]'
-      note: '[1, 2] still covers its line.'
-    reply: Without it, the other two share one line.
-  format: steps
-  prompt: '**Claim:** if there’s a spare, you can drop any arrow and still reach everything.'
-  reference_answer: Drop an arrow only if the rest can still make it.
-  difficulty: 2
-  case_of: fine-on-paper
-- key: one-too-many
-  concept: linear-independence
-  kind: check
-  dimension: application
-  code:
-  - v, w = [1, 2], [2, 4]
-  - basis = len([v, w]) == 2
-  - 'print(basis)         # True'
-  solved:
-  - List the arrows the code keeps.
-  - Can one be mixed from the rest?
-  - Did it throw away a direction nothing else has?
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: The arrows are given. Which line decides they’re good enough?
-    reply: Line 2 only counts them.
-  - kind: fix
-    ask: Fix it.
-    text: basis = v[0]*w[1] != {{v[1]*w[0]}}
-    tiles:
-    - t: v[0]*w[0]
-      note: That multiplies the two first numbers. Cross over instead.
-    - t: '2'
-      note: That’s still counting.
-    reply: Now it compares directions instead of counting.
-    typed:
-    - basis = v[1]*w[0] != v[0]*w[1]
-    - basis = v[0]*w[1] - v[1]*w[0] != 0
-    - basis = not (v[0]*w[1] == v[1]*w[0])
-    - basis = v[0]*w[1] != w[0]*v[1]
-    slips:
-    - t: basis = v != w
-      note: Different lists can still share a line.
-    - t: basis = 0 not in v + w
-      note: Neither has a zero, and they still share a line.
-  - kind: choice
-    ask: Why did the check say yes?
-    right:
-    - Counting can’t see a shared line
-    wrong:
-    - t: The dropped feature had no backup
-      note: Nothing was dropped here.
-    - t: The model can’t pick one recipe
-      note: No recipe is being picked here.
-    - t: Slanted arrows aren’t spare arrows
-      note: The slant plays no part here.
-    - t: The arrows have different lengths
-      note: Length never makes an arrow spare.
-    reply: Two is the right number of arrows. These two only cover one line.
-  format: steps
-  prompt: The app says these two arrows are a basis. Most of the map can’t be reached.
-  reference_answer: Two arrows are enough only if they lie on two lines.
-  difficulty: 2
-- key: one-too-many-2
-  concept: linear-independence
-  kind: check
-  dimension: application
-  code:
-  - v, w = [1, 1], [1, 3]
-  - 'basis = v[1] == 0 and w[0] == 0  # only flat and upright'
-  - 'print(basis)         # False'
-  solved:
-  - List the arrows the code keeps.
-  - Can one be mixed from the rest?
-  - Did it throw away a direction nothing else has?
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Can v and w reach everything? Then which line is too strict?
-    reply: Line 2 only takes one flat arrow and one upright arrow.
-  - kind: fix
-    ask: Fix it.
-    text: basis = {{v[0]*w[1]}} != v[1]*w[0]
-    tiles:
-    - t: v[0]*w[0]
-      note: That multiplies the two first numbers. Cross over instead.
-    - t: v[1]*w[0]
-      note: That compares a number with itself.
-    reply: 1 × 3 and 1 × 1 differ, so the pair passes.
-    typed:
-    - basis = v[1]*w[0] != v[0]*w[1]
-    - basis = v[0]*w[1] - v[1]*w[0] != 0
-    - basis = not (v[0]*w[1] == v[1]*w[0])
-    - basis = v[0]*w[1] != w[0]*v[1]
-    slips:
-    - t: basis = v[0]*w[1] == v[1]*w[0]
-      note: That says True for arrows on one line.
-    - t: basis = v[1] == 0 or w[0] == 0
-      note: Still asking for a flat or an upright arrow, a bit more politely.
-  - kind: choice
-    ask: Why is “False” wrong here?
-    right:
-    - Slanted arrows aren’t spare arrows
-    wrong:
-    - t: Counting can’t see a shared line
-      note: Nothing here was decided by counting.
-    - t: The dropped feature had no backup
-      note: Nothing was dropped here.
-    - t: The model can’t pick one recipe
-      note: No recipe is being picked here.
-    - t: The arrows have different lengths
-      note: Length never makes an arrow spare.
-    reply: '[1, 1] and [1, 3] sit on different lines, so they reach everything with one recipe each.'
-  format: steps
-  prompt: The app rejects this pair, so it asks for new features it doesn’t need.
-  reference_answer: A basis doesn’t need right angles. It needs no spare and full reach.
-  difficulty: 2
-  case_of: one-too-many
-- key: one-too-few
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  code:
-  - 'film = {"action": 0, "romance": 0, "comedy": 5}'
-  - 'features = ["action", "romance"]  # few comedies'
-  - stored = [film[f] for f in features]
-  - 'print(stored)        # [0, 0]'
-  solved:
-  - List the arrows the code keeps.
-  - Can one be mixed from the rest?
-  - Did it throw away a direction nothing else has?
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Line 1 still knows it’s a comedy. Which line made the app forget?
-    reply: Line 2 left comedy out.
-  - kind: fix
-    ask: Fix it.
-    text: features = ["action", "romance", {{"comedy"}}]
-    tiles:
-    - t: '"action"'
-      note: Three slots, two directions.
-    - t: '"romance"'
-      note: Three slots, two directions.
-    reply: Comedy is back, and Laugh Riot has a place to go.
-    typed:
-    - features = ["comedy", "action", "romance"]
-    - features = ["action", "comedy", "romance"]
-    - features = ["romance", "action", "comedy"]
-    - features = ["romance", "comedy", "action"]
-    - features = ["comedy", "romance", "action"]
-    - features = list(film)
-    slips:
-    - t: features = ["action"]
-      note: That drops a second direction.
-  - kind: choice
-    ask: Why did Laugh Riot vanish?
-    right:
-    - The dropped feature had no backup
-    wrong:
-    - t: Counting can’t see a shared line
-      note: Nothing here was decided by counting.
-    - t: The model can’t pick one recipe
-      note: No recipe is being picked here.
-    - t: Slanted arrows aren’t spare arrows
-      note: The slant plays no part here.
-    - t: The arrows have different lengths
-      note: Length never makes an arrow spare.
-    reply: Rare isn’t spare. No mix of action and romance makes comedy.
-  format: steps
-  prompt: Laugh Riot is a pure comedy, [0, 0, 5]. After a cleanup, no search finds it.
-  reference_answer: Drop a feature only if the others can rebuild it. Nothing here rebuilds comedy.
-  difficulty: 2
-- key: one-too-few-2
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  code:
-  - 'arrows = {"action": [1, 0], "romance": [0, 1], "stunts": [1, 0]}'
-  - features = ["action", "romance", "stunts"]
-  - '# Monday:  3 action, 2 romance, 0 stunts'
-  - '# Tuesday: 1 action, 2 romance, 2 stunts'
-  solved:
-  - List the arrows the code keeps.
-  - Can one be mixed from the rest?
-  - Did it throw away a direction nothing else has?
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Compare the arrows in line 1. Which line lets a copy into the model?
-    reply: Line 2 keeps action and its copy.
-  - kind: fix
-    ask: Fix it.
-    text: features = ["action", {{"romance"}}]
-    tiles:
-    - t: '"stunts"'
-      note: Those two are copies. Romance is gone.
-    - t: '"action"'
-      note: That’s the same arrow twice.
-    reply: No copies left, so there’s one recipe for [3, 2].
-    typed:
-    - features = ["romance", "action"]
-    - features = ["stunts", "romance"]
-    - features = ["romance", "stunts"]
-    slips:
-    - t: features = ["action"]
-      note: Now nothing can make romance.
-  - kind: choice
-    ask: Why do the amounts keep changing?
-    right:
-    - The model can’t pick one recipe
-    wrong:
-    - t: Counting can’t see a shared line
-      note: Nothing here was decided by counting.
-    - t: The dropped feature had no backup
-      note: Nothing was dropped here.
-    - t: Slanted arrows aren’t spare arrows
-      note: The slant plays no part here.
-    - t: The arrows have different lengths
-      note: Length never makes an arrow spare.
-    reply: Action and stunts are the same arrow, so the amounts can slide between them.
-  format: steps
-  prompt: Every night the app learns Nia’s taste, [3, 2]. Every morning the amounts are different.
-  reference_answer: A copy lets the amounts slide. Keep one of the two.
-  difficulty: 2
-  case_of: one-too-few
-- key: nothing-is-lost
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  code:
-  - '# romcom = romance + comedy, exactly'
-  - features = ["action", "romance", "comedy", "romcom"]
-  - features.remove("romcom")
-  - 'print(features)      # [''action'', ''romance'', ''comedy'']'
-  solved:
-  - List the arrows the code keeps.
-  - Can one be mixed from the rest?
-  - Did it throw away a direction nothing else has?
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: It’s all in order this time. Check each line against the goal.
-    reply: Nothing’s wrong here.
-  - kind: choice
-    ask: How do you know it’s fine?
-    right:
-    - Romance and comedy can rebuild it
-    wrong:
-    - t: Few films are romcoms
-      note: Rare isn’t spare. Comedy was rare too.
-    - t: Three is a good number
-      note: The count alone proves nothing.
-    reply: It was a spare, so nothing is lost.
-  format: steps
-  prompt: CineMatch drops “romcom” to save space.
-  reference_answer: Romcom is a mix of two features that stay, so every film can still be told apart.
-  difficulty: 2
-- key: nothing-is-lost-2
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  code:
-  - '# romcom = romance + comedy, exactly'
-  - features = ["action", "romance", "comedy", "romcom"]
-  - features.remove("action")
-  - 'print(features)      # [''romance'', ''comedy'', ''romcom'']'
-  solved:
-  - List the arrows the code keeps.
-  - Can one be mixed from the rest?
-  - Did it throw away a direction nothing else has?
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Line 2 lists what’s there. Which line throws something away?
-    reply: Line 3 drops action, and nothing else makes it.
-  - kind: fix
-    ask: Fix it.
-    text: features.remove({{"romcom"}})
-    tiles:
-    - t: '"action"'
-      note: That’s how it was. No mix of the others makes action.
-    - t: '"horror"'
-      note: There’s no such feature, so Python stops with an error.
-    reply: Romance and comedy can rebuild romcom, so nothing is lost.
-    typed:
-    - features.remove("romance")
-    - features.remove("comedy")
-    - features.pop()
-    - features.pop(3)
-    - del features[3]
-    - features = ["action", "romance", "comedy"]
-    slips:
-    - t: features = features[:2]
-      note: Comedy and romcom are both gone, and nothing rebuilds comedy.
-  - kind: choice
-    ask: Why was action the wrong one to drop?
-    right:
-    - No mix of the rest makes action
-    wrong:
-    - t: Action films are popular
-      note: Popular isn’t the test. Can the others rebuild it?
-    - t: Four features were too few
-      note: Four was one too many.
-    reply: It was the only one going that way.
-  format: steps
-  prompt: CineMatch drops one feature to save space. Nothing should be lost.
-  reference_answer: Drop only what the others can rebuild. That’s romcom, never action.
-  difficulty: 2
-  case_of: nothing-is-lost
-- key: nothing-is-lost-3
-  concept: basis-and-dimension
-  kind: check
-  dimension: application
-  code:
-  - '# with_tax = price * 1.2, for every product'
-  - columns = ["price", "weight", "with_tax"]
-  - columns.remove("with_tax")
-  - 'print(columns)       # [''price'', ''weight'']'
-  solved:
-  - List the arrows the code keeps.
-  - Can one be mixed from the rest?
-  - Did it throw away a direction nothing else has?
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: It’s all in order this time. Check each line against the goal.
-    reply: Nothing’s wrong here.
-  - kind: choice
-    ask: How do you know it’s fine?
-    right:
-    - It’s always 1.2 times the price
-    wrong:
-    - t: Nobody looks at it
-      note: Rarely used isn’t the same as spare.
-    - t: Two columns are enough
-      note: The count alone proves nothing.
-    reply: One stretch of a column that stays, so it can be worked out again.
-  format: steps
-  prompt: A shop drops “price with tax” from its table.
-  reference_answer: The dropped column is a stretch of one that stays.
-  difficulty: 2
-  case_of: nothing-is-lost
 - key: spare-recall-1
   concept: linear-independence
   kind: end_check
@@ -1174,15 +900,23 @@ exercises:
   concept: linear-independence
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Arrows are independent when none of them is {{a mix}} of the others.
-  decoys:
-  - a neighbor
-  - longer than one
-  format: blanks
-  prompt: Finish the sentence.
-  reference_answer: If one can be mixed from the others, it’s a spare.
-  difficulty: 1
+  dimension: application
+  groups:
+    Proves them wrong:
+    - The third is the first plus the second
+    - One is −2 times another
+    Doesn’t:
+    - One is much longer than the others
+    - Two of them cross at a right angle
+  replies:
+  - piece: One is −2 times another
+    note: Backward on the same line is still a stretch of it.
+  - piece: One is much longer than the others
+    note: Length doesn’t matter. Can the others make it?
+  format: sort
+  prompt: 'Someone says: “None of my three arrows is a spare.” Which findings prove them wrong?'
+  reference_answer: A spare is an arrow that the others can make. Length and angle don’t decide that.
+  difficulty: 2
 - key: spare-apply-1
   concept: linear-independence
   kind: end_check
@@ -1227,98 +961,9 @@ exercises:
     it is?
   reference_answer: Age can be worked out from the birth year. Height can’t be worked out from either.
   difficulty: 3
-- key: basis-recall-1
-  concept: basis-and-dimension
-  kind: end_check
-  stage: recall
-  dimension: recall
-  text: With a basis, every spot has {{exactly one}} recipe. A flat map needs {{two}} arrows.
-  decoys:
-  - at least one
-  - three
-  format: blanks
-  prompt: Finish the sentence.
-  reference_answer: No spare means no second recipe, and full reach means there is one.
-  difficulty: 1
-- key: basis-apply-1
-  concept: basis-and-dimension
-  kind: end_check
-  stage: apply
-  dimension: application
-  answer: 4
-  tolerance: 0
-  format: numeric
-  prompt: The basis is [1, 1] and [1, −1]. How much of **[1, 1]** is in the recipe for [7, 1]?
-  reference_answer: 4 × [1, 1] + 3 × [1, −1] = [7, 1].
-  difficulty: 2
-- key: basis-distinguish-1
-  concept: basis-and-dimension
-  kind: end_check
-  stage: distinguish
-  dimension: analysis
-  groups:
-    Full reach, with a spare:
-    - '[1, 0], [0, 1], [1, 1]'
-    Not enough reach:
-    - '[2, 5]'
-    - '[1, 3], [2, 6]'
-    'Nothing: it’s a basis':
-    - '[2, 1], [1, 1]'
-  replies:
-  - piece: '[1, 3], [2, 6]'
-    note: One is a spare too, but the trouble is that they only cover a line.
-  - piece: '[2, 1], [1, 1]'
-    note: Slanted is fine. The products 2 and 1 differ.
-  format: sort
-  prompt: What is wrong with each set as a basis for a flat map?
-  reference_answer: 'Check both: no spare, and everything in reach.'
-  difficulty: 3
-- key: basis-transfer-1
-  concept: basis-and-dimension
-  kind: end_check
-  stage: transfer
-  dimension: application
-  options:
-  - text: Blue
-    correct: true
-  - text: Orange
-    note: More red than green makes orange.
-  - text: A yellowish green
-    note: Mostly green with a little red gets close.
-  format: choice
-  prompt: A lamp mixes light from red, green and yellow, where yellow is equal parts red and green. Which color
-    can it not make?
-  reference_answer: Yellow is a spare. Three lamps give two directions, and blue isn’t in either.
-  difficulty: 3
-- key: basis-connect-1
-  concept: basis-and-dimension
-  kind: end_check
-  stage: connect
-  dimension: synthesis
-  items:
-  - List every feature you have
-  - 'Ask one of them: can the others make you?'
-  - If yes, drop that one and ask the rest again
-  - Stop when all of them answer no
-  - Check that every film still has an address
-  format: order
-  prompt: Put the steps for choosing features in order.
-  reference_answer: Drop one at a time. After each drop, the others may suddenly be needed.
-  difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: vector-span -->
-<!-- short -->
-
-<!-- task: back-to-reach -->
-
-<!-- task: back-to-search -->
-
-<!-- task: back-to-always -->
-
 ## Do we need all three? {#spare}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: linear-independence -->
 <!-- short -->
 
@@ -1340,38 +985,30 @@ With all three switched on, the recipes never ran out. With two, there was one.
 
 <!-- task: write-the-test -->
 
-## One recipe for every spot {#basis}
-<!-- locator: Idea 3 -->
-<!-- concept: basis-and-dimension -->
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: vector-span -->
 <!-- short -->
 
-### The weights that wouldn’t settle
-Each night the app learns what Nia likes. Her taste hasn’t changed.
+<!-- task: back-to-reach -->
 
-<!-- figure: 1 -->
+<!-- task: back-to-search -->
 
-### Ask each arrow one question
-Can the others make you? If yes, drop it and ask again. Arrows that all answer no are called **independent**.
-
-<!-- figure: 2 -->
-
-<!-- task: fine-on-paper -->
+<!-- task: back-to-always -->
 
 ## Put it together {#together}
-<!-- locator: Idea 4 -->
+<!-- locator: Idea 3 -->
 <!-- concept: linear-independence -->
 <!-- short -->
 
-<!-- task: one-too-many -->
+<!-- task: more-than-a-copy -->
 
-<!-- task: one-too-few -->
+<!-- task: who-can-go -->
 
-<!-- task: nothing-is-lost -->
+### Tell a friend
+A spare is an arrow that the others can make. Drop it, and nothing is lost. Then ask the rest again.
 
-### Every film has one address
-No spares, and everything in reach: that’s a basis, and every spot gets one recipe.
-
-Now every film has one address, and Maya has an arrow. How do two lists become one score?
+Next puzzle: Nia’s taste hasn’t changed, and the app learns a different recipe for it every night. **Why?**
 
 ## Spares, and why they cause trouble {#full-spare}
 <!-- locator: Full text -->
@@ -1387,24 +1024,7 @@ The arrow [0, 0] is always a spare, because zero of everything makes it.
 
 A spare looks harmless. It adds no reach, but it gives every spot endless recipes. Nia’s taste [3, 2] is 3 action and 2 romance. It’s also 1 action and 2 date night. A program that learns her taste can land on either one, so the amounts jump around from night to night while her taste stays put.
 
-## One recipe for every spot {#full-basis}
-<!-- locator: Full text -->
-
-A **basis** is a set of arrows with two properties: no spare, and everything in reach. Then every spot has exactly one recipe. A flat map takes two arrows, a map with three numbers takes three. That count is called the **dimension**.
-
-The count alone proves nothing. [1, 2] and [2, 4] are two arrows and cover one line. The slant proves nothing either: [2, 1] and [1, 1] lean the same way and still make a fine basis.
-
-There are two ways to get it wrong:
-
-1. **One too many.** A copy slips in, and the amounts won’t settle.
-2. **One too few.** Someone drops a feature because it’s rare. If the others can’t rebuild it, a whole direction is gone. Without comedy, a pure comedy is stored as [0, 0].
-
-So before you drop a column, ask whether the rest can rebuild it, not how often it’s used.
-
-One caution. Two arrows that almost share a line pass the test and still give nervous recipes. With [1, 0] and [1, 0.01], moving a taste by a tenth swings the amounts by ten.
-
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
 - [Linear independence](https://textbooks.math.gatech.edu/ila/linear-independence.html) in Interactive Linear Algebra by Dan Margalit and Joseph Rabinoff, an open textbook.
-- [Basis and dimension](https://textbooks.math.gatech.edu/ila/dimension.html) in the same book.

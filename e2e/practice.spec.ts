@@ -269,3 +269,32 @@ test("after a first lesson with nothing missed, the card holds only that lesson'
     await cleanupLearner(gus);
   }
 });
+
+test("repair practice keeps a partial answer and checks a changed case", async ({ page }) => {
+  await signIn(page, "gus");
+  await page.goto("/practice");
+  await page.getByRole("link", { name: "Fix an expression" }).click();
+  const button = (name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string", disabled: false });
+  await button(/^Term 2/).press("Enter");
+  await button("5").click();
+  await button("Check repair").click();
+  await expect(page.getByRole("status").filter({ hasText: "Keep that replacement" })).toBeVisible();
+  await button("5 then 5").click();
+  await button(/^Term 1/).click();
+  await page.reload();
+  await expect(page.getByRole("textbox")).toHaveValue("5");
+  await page.getByRole("textbox").fill("5.0");
+  await button("Check repair").click();
+  await button("41").click();
+  await expect(page.getByText("Solved with support")).toBeVisible();
+  await button("Try a fresh one").click();
+  await expect(button(/^Term 1, twelve/)).toBeVisible();
+  await page.getByRole("link", { name: "Back to practice" }).click();
+  await page.getByRole("link", { name: "Fix an algorithm" }).click();
+  await button(/^Line 6/).click();
+  await axe(page);
+  await button(/lo = m \+ 1$/).click();
+  await button("Check repair").click();
+  await button("−1").click();
+  await expect(page.getByText("Solved independently")).toBeVisible();
+});

@@ -41,7 +41,7 @@ exercises:
   - Partial treats other variables as constants
   - Partial differentiates every variable at once
   - Only the chosen variable moves
-  wrong: 2
+  wrong: 1
   fix: Partial treats other variables as constants
   decoys:
   - Differentiate all at once

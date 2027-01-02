@@ -732,28 +732,27 @@ exercises:
   concept: the-extra-one
   kind: end_check
   stage: recall
-  dimension: recall
-  text: '[7, 4, {{1}}]'
-  decoys:
-  - '0'
-  - '7'
-  format: blanks
-  prompt: How do you write the point [7, 4], so that a matrix can move it?
-  reference_answer: The extra 1 switches on the third column.
-  difficulty: 1
+  dimension: application
+  answer: 0
+  tolerance: 0
+  format: numeric
+  prompt: A 3 by 3 matrix moves points 3 to the right. By mistake, you send the corner [7, 4] as [7, 4, 0]. How
+    far does it move?
+  reference_answer: The third column holds the move, and 0 times it is nothing. With [7, 4, 1], it moves by 3.
+  difficulty: 2
 - key: extra-recall-2
   concept: the-extra-one
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Where the {{middle}} lands.
+  dimension: application
+  text: '[{{5}}, {{2}}]'
   decoys:
-  - top corner
-  - poster ends
+  - '0'
+  - '1'
   format: blanks
-  prompt: What does the third column of a 3 by 3 picture matrix tell you?
-  reference_answer: '[0, 0, 1] takes nothing of the first two columns, and the third one once.'
-  difficulty: 1
+  prompt: The third column of a 3 by 3 picture matrix is [5, 2, 1]. Where does the middle of the picture land?
+  reference_answer: 'The middle is [0, 0, 1]: nothing of the first two columns, and the third one once.'
+  difficulty: 2
 - key: extra-apply-1
   concept: the-extra-one
   kind: end_check
@@ -895,19 +894,8 @@ exercises:
   difficulty: 2
   case_of: back-to-the-order
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: transpose -->
-<!-- short -->
-
-<!-- task: back-to-flipping -->
-
-<!-- task: back-to-shapes -->
-
-<!-- task: back-to-the-order -->
-
 ## How do you move the middle? {#extra}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: the-extra-one -->
 <!-- short -->
 
@@ -932,6 +920,17 @@ Take the top row, [1, 0, 3], and the point [2, 5, 1]: 1 × 2 + 0 × 5 + 3 × 1 =
 <!-- task: move-and-double -->
 
 <!-- task: one-or-zero -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: transpose -->
+<!-- short -->
+
+<!-- task: back-to-flipping -->
+
+<!-- task: back-to-shapes -->
+
+<!-- task: back-to-the-order -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

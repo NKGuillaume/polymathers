@@ -1377,20 +1377,24 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - v, w = [1, 1], [1, 2]
-  - amounts = range(0, 3)
-  - found = search(v, w, [4, 7], amounts)
-  wrong: 1
-  fix: amounts = range(0, 4)
+  - tried = range(-5, 6)
+  - found = any(3 * a == 7 for a in tried)
+  - print("possible" if found else "impossible")
+  wrong: 2
+  fix: print("possible" if found else "not among these")
   decoys:
-  - amounts = range(1, 3)
-  - amounts = range(-9, 3)
+  - print("impossible" if found else "possible")
+  - print("possible")
   replies:
-  - piece: amounts = range(-9, 3)
-    note: It looks further back, and still stops at 2.
+  - piece: print("impossible" if found else "possible")
+    note: 'Now it says “possible” just because the search failed. That’s luck here: 0 × a = 7 would get the same
+      answer.'
+  - piece: print("possible")
+    note: It never looks at the search any more.
   format: fix
-  prompt: '[4, 7] should be reachable from [1, 1] and [1, 2]. The search says no. Fix the wrong line.'
-  reference_answer: It takes 1 of [1, 1] and 3 of [1, 2]. `range(0, 3)` stops at 2.
+  prompt: No whole number works for 3 × a = 7, but a = 7 / 3 does. The program says “impossible”. Fix the line that
+    claims more than the search has shown.
+  reference_answer: A search that finds nothing only speaks about what it tried.
   difficulty: 3
 ---
 ## Warm up {#warm-up}
@@ -1457,9 +1461,9 @@ The dials below start at 0 and stop at 5. The star is at [−2, 3].
 <!-- concept: vector-span -->
 <!-- short -->
 
-<!-- task: the-test-says-yes -->
-
 <!-- task: covers-the-map -->
+
+<!-- task: the-test-says-yes -->
 
 ### The wasted slot
 Two arrows on different lines can mix their way to any spot on a flat map.

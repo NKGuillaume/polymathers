@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Write a test marker.
   items:
   - Write a test marker
   - Fence the old primary and promote the standby
@@ -35,7 +34,7 @@ exercises:
   concept: failover-patterns
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Connectivity alone cannot prove freshness or write access.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Check only whether the new machine accepts connections
   replies:
   - piece: Check only whether the new machine accepts connections
-    note: Connectivity alone cannot prove freshness or write access.
+    note: Connectivity alone cannot prove freshness or write access. The host can accept connections while
+      serving old data. Test freshness and writes through the real route.
 - key: decision
   concept: failover-patterns
   kind: check
@@ -100,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: failover-patterns
   kind: check
-  dimension: application
-  prompt: What would disprove a successful recovery despite a green health light?
-  reference_answer: The marker directly tests the promised data.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A missing committed test marker
-    correct: true
-  - text: A different host name
-    note: The marker directly tests the promised data.
   case_of: repair
+  format: numeric
+  concept: failover-patterns
+  prompt: The primary logged through sequence 250. The standby has a continuous prefix through 242. How
+    many entries are absent?
+  answer: 8
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: The missing range starts at 243 and includes 250.
 - key: another-decision
   concept: failover-patterns
   kind: check
@@ -128,8 +126,8 @@ exercises:
   concept: failover-patterns
   kind: check
   dimension: application
-  prompt: The maximum acceptable loss is five minutes. A restored snapshot trails by fourteen minutes. By
-    how many minutes did recovery exceed its target?
+  prompt: The maximum acceptable loss is five minutes. A restored snapshot trails by fourteen minutes.
+    By how many minutes did recovery exceed its target?
   reference_answer: Fourteen minus five is nine.
   difficulty: 3
   format: numeric
@@ -166,8 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: The maximum acceptable loss is five minutes. A restored snapshot trails by fourteen minutes. By
-    how many minutes did recovery exceed its target?
+  prompt: The maximum acceptable loss is five minutes. A restored snapshot trails by fourteen minutes.
+    By how many minutes did recovery exceed its target?
   reference_answer: Fourteen minus five is nine.
   difficulty: 3
   format: numeric
@@ -206,10 +204,10 @@ exercises:
   kind: check
   dimension: application
   difficulty: 3
-  prompt: You promise zero lost confirmations and recovery within 60 seconds. Which rehearsal results demonstrate
-    both guarantees for the tested writes?
-  reference_answer: A passing rehearsal restores every test write through the normal endpoint and proves that
-    writes work again before the deadline.
+  prompt: You promise zero lost confirmations and recovery within 60 seconds. Which rehearsal results
+    demonstrate both guarantees for the tested writes?
+  reference_answer: A passing rehearsal restores every test write through the normal endpoint and proves
+    that writes work again before the deadline.
   format: sort
   groups:
     Passes the drill:
@@ -226,8 +224,8 @@ exercises:
   kind: check
   dimension: application
   difficulty: 3
-  prompt: The target is one minute. A test spends 15 seconds detecting and 28 switching. Seconds left for
-    verification?
+  prompt: The target is one minute. A test spends 15 seconds detecting and 28 switching. Seconds left
+    for verification?
   reference_answer: Subtract 43 from the 60-second budget.
   format: numeric
   answer: 17
@@ -241,8 +239,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: failover-patterns -->
 <!-- short -->
 
@@ -253,19 +254,12 @@ Redundancy provides a spare and failover redirects work to it. Rehearse in isola
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: failover-patterns -->
 <!-- short -->
-
-**How can you prove a standby works before a failure?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -278,10 +272,8 @@ Verify the latest marker and run a write through the normal route. Connectivity 
 
 <!-- task: new-case -->
 
-### Take it with you
-The marker directly tests the promised data.
-
-**Check your result.** Detection takes 12 seconds, promotion 20 and routing 8 sequentially. Seconds unavailable? 40. Sum all three intervals.
+### Before you move on
+Why must the previous primary be prevented from accepting writes?
 
 ## Redundancy and failover {#read}
 <!-- locator: Full text -->
@@ -301,6 +293,17 @@ Verify the latest marker and run a write through the normal route. Connectivity 
 **What would disprove a successful recovery despite a green health light?** The marker directly tests the promised data.
 
 **You promise zero lost confirmations and recovery within 60 seconds. Which rehearsal results demonstrate both guarantees for the tested writes?** A passing rehearsal restores every test write through the normal endpoint and proves that writes work again before the deadline.
+
+### Compare the outcomes
+A primary saved marker 104. Check a promoted standby through the normal client route. Can you declare full recovery?
+
+1. Connects → Reads 102 → Missing writes
+2. Reads 104 → Write refused → Read only
+3. Reads 104 → Write succeeds → Check fencing
+
+**Watch for this mistake.** The host can accept connections while serving old data. Test freshness and writes through the real route.
+
+**Think back.** Why must the previous primary be prevented from accepting writes?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
