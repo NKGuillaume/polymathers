@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Save revision 12.
   items:
   - Save revision 12
   - Observe a follower at 11
@@ -25,8 +24,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: A copy has applied version 83. Your edit is version 90. How many sequential changes must it apply
-    to include it?
+  prompt: A copy has applied version 83. Your edit is version 90. How many sequential changes must it
+    apply to include it?
   answer: 7
   tolerance: 0
   reference_answer: Versions 84 through 90 remain.
@@ -35,22 +34,23 @@ exercises:
   concept: consistency-choices
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Convergence alone promises no fixed delay.
   difficulty: 2
   format: fix
   lines:
   - Assume eventual means visible in one second
   - Eventual consistency allows copies to differ temporarily
-  - For read-your-writes, remember the saved version and wait for a copy at least that current or read from
-    the current leader
+  - For read-your-writes, remember the saved version and wait for a copy at least that current or read
+    from the current leader
   wrong: 0
   fix: Track the required revision explicitly
   decoys:
   - Sleep for a fixed delay without checking the revision
   replies:
   - piece: Sleep for a fixed delay without checking the revision
-    note: Convergence alone promises no fixed delay.
+    note: Convergence alone promises no fixed delay. A fixed sleep can be longer than necessary or shorter
+      than the lag. Check the revision itself.
 - key: decision
   concept: consistency-choices
   kind: check
@@ -101,25 +101,22 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: consistency-choices
   kind: check
-  dimension: application
-  prompt: Which test checks read-your-writes?
-  reference_answer: The guarantee concerns this writer’s earlier change.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Read an unrelated record tomorrow
-    note: The guarantee concerns this writer’s earlier change.
-  - text: Read immediately as the writer and inspect the revision
-    correct: true
   case_of: repair
+  format: numeric
+  concept: consistency-choices
+  prompt: A reader requires revision 21 or later. Among copies at 19, 20, 21 and 23, how many qualify?
+  answer: 2
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: 21 and 23 meet the requirement.
 - key: another-decision
   concept: consistency-choices
   kind: check
   dimension: application
-  prompt: A copy has applied version 83. Your edit is version 90. How many sequential changes must it apply
-    to include it?
+  prompt: A copy has applied version 83. Your edit is version 90. How many sequential changes must it
+    apply to include it?
   reference_answer: Versions 84 through 90 remain.
   difficulty: 2
   format: numeric
@@ -211,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: consistency-choices -->
 <!-- short -->
 
@@ -223,19 +223,12 @@ Eventual consistency allows copies to differ temporarily. With updates stopped a
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: consistency-choices -->
 <!-- short -->
-
-**You save revision 9 but the refresh shows revision 8. Is the write definitely lost?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -246,10 +239,8 @@ Track the required revision explicitly. Convergence alone promises no fixed dela
 
 <!-- task: new-case -->
 
-### Take it with you
-The guarantee concerns this writer’s earlier change.
-
-**Check your result.** A change commits at second 8 and appears on a copy at second 14. Lag in seconds? 6. Subtract the commit time from the visibility time.
+### Before you move on
+Does seeing your own write prove you have seen everyone else’s latest write?
 
 ## Stale reads and eventual consistency {#read}
 <!-- locator: Full text -->
@@ -267,6 +258,17 @@ Eventual consistency allows copies to differ temporarily. With updates stopped a
 Track the required revision explicitly. Convergence alone promises no fixed delay.
 
 **Which test checks read-your-writes?** The guarantee concerns this writer’s earlier change.
+
+### Compare the outcomes
+Your save returned revision 12. A follower catches up at an unknown speed. When can it satisfy a read requiring at least 12?
+
+1. Follower 10 → Behind by 2 → Wait or reroute
+2. Follower 11 → Behind by 1 → Still behind
+3. Follower 13 → Past 12 → Serve
+
+**Watch for this mistake.** A fixed sleep can be longer than necessary or shorter than the lag. Check the revision itself.
+
+**Think back.** Does seeing your own write prove you have seen everyone else’s latest write?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

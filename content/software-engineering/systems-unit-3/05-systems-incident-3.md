@@ -94,11 +94,11 @@ exercises:
 
 Which step does most of the waiting?
 
-Read the log, make a claim, identify evidence and test your fix.
+What changes at the instant a popular entry expires? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 Concurrent readers can all miss before the first response fills the entry. Share one in-flight refill per key and replay. If source traffic stays high despite one refill, inspect other queries.
 
 ## The famous redirect {#read}

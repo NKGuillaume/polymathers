@@ -2,8 +2,8 @@
 slug: systems-10-caching
 title: Caching
 objectives:
-- A read spends 2 ms in the app and 90 ms fetching the same public destination. Which step offers the largest
-  saving?
+- A read spends 2 ms in the app and 90 ms fetching the same public destination. Which step offers the
+  largest saving?
 - Every request uses a unique key once. What should you expect?
 concepts:
 - caching
@@ -13,8 +13,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Miss on code fox.
   items:
   - Miss on code fox
   - Read the source and fill fox
@@ -35,7 +34,7 @@ exercises:
   concept: caching
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Different users may have different permissions.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Key private responses only by page number
   replies:
   - piece: Key private responses only by page number
-    note: Different users may have different permissions.
+    note: Different users may have different permissions. Different audiences can request the same page
+      number. Recheck authorization and include all relevant identity and permission scopes.
 - key: decision
   concept: caching
   kind: check
@@ -101,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: caching
   kind: check
-  dimension: application
-  prompt: Every request uses a unique key once. What should you expect?
-  reference_answer: There is no second visit.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A near-perfect hit rate
-    note: There is no second visit.
-  - text: Extra lookup cost with no reuse
-    correct: true
   case_of: repair
+  format: numeric
+  concept: caching
+  prompt: Four users each request the same two private pages. With one cached result per user and page,
+    how many distinct entries exist?
+  answer: 8
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Include both identity and page.
 - key: another-decision
   concept: caching
   kind: check
@@ -129,8 +127,8 @@ exercises:
   concept: caching
   kind: check
   dimension: application
-  prompt: A source lookup takes 40 ms. A cache adds 2 ms per request and skips the source on 75 percent of
-    requests. Average total ms?
+  prompt: A source lookup takes 40 ms. A cache adds 2 ms per request and skips the source on 75 percent
+    of requests. Average total ms?
   reference_answer: All requests pay two, and a quarter pay forty more.
   difficulty: 3
   format: numeric
@@ -167,8 +165,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A source lookup takes 40 ms. A cache adds 2 ms per request and skips the source on 75 percent of
-    requests. Average total ms?
+  prompt: A source lookup takes 40 ms. A cache adds 2 ms per request and skips the source on 75 percent
+    of requests. Average total ms?
   reference_answer: All requests pay two, and a quarter pay forty more.
   difficulty: 3
   format: numeric
@@ -211,8 +209,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: caching -->
 <!-- short -->
 
@@ -223,19 +224,12 @@ A cache stores reusable results close to readers. On a miss, fetch the source an
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: caching -->
 <!-- short -->
-
-**A read spends 2 ms in the app and 90 ms fetching the same public destination. Which step offers the largest saving?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -246,10 +240,8 @@ Include every input that changes the allowed result. Different users may have di
 
 <!-- task: new-case -->
 
-### Take it with you
-There is no second visit.
-
-**Check your result.** Out of 500 requests, 425 hit. How many source reads if every miss loads once? 75. Subtract hits from requests.
+### Before you move on
+What must happen when a user loses permission after an entry is cached?
 
 ## Caching {#read}
 <!-- locator: Full text -->
@@ -267,6 +259,17 @@ A cache stores reusable results close to readers. On a miss, fetch the source an
 Include every input that changes the allowed result. Different users may have different permissions.
 
 **Every request uses a unique key once. What should you expect?** There is no second visit.
+
+### Compare the outcomes
+Two private dashboards share page number 1. Compare cache keys when Sam opens the page before Lee.
+
+1. Sam, page 1 → Store as 1 → Sam’s data
+2. Lee, page 1 → Read key 1 → Data leak
+3. Lee, isolated → Read Lee + 1 → Own entry
+
+**Watch for this mistake.** Different audiences can request the same page number. Recheck authorization and include all relevant identity and permission scopes.
+
+**Think back.** What must happen when a user loses permission after an entry is cached?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

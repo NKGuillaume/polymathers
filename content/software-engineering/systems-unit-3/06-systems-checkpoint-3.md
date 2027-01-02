@@ -143,7 +143,9 @@ exercises:
 
 **A sports scores app**
 
-Take ten new decisions in this setting. Work out quantities on paper, and ask which assumption would change each answer. No method is named for you.
+Keep sports scores current during a final. Decide which requests can share an answer and how long that answer remains useful.
+
+Make ten decisions independently. For each miss, identify the assumption you would check first on a second attempt.
 
 ## Before you start {#read}
 <!-- locator: Full text -->

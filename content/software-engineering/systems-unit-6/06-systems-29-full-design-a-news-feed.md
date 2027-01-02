@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Read the prepared inbox.
   items:
   - Read the prepared inbox
   - Merge recent posts from popular sources
@@ -35,14 +34,14 @@ exercises:
   concept: timeline-rules
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Equal timestamps need a stable tie-break to avoid skipped posts.
   difficulty: 2
   format: fix
   lines:
   - Fan-out on write prepares timelines when authors publish
-  - A hybrid can precompute ordinary feeds and merge popular accounts on demand using a stable time and ID
-    order
+  - A hybrid can precompute ordinary feeds and merge popular accounts on demand using a stable time and
+    ID order
   - Use only a timestamp as the cursor despite ties
   wrong: 2
   fix: Use timestamp and a unique post ID together
@@ -50,7 +49,8 @@ exercises:
   - Drop posts with duplicate timestamps
   replies:
   - piece: Drop posts with duplicate timestamps
-    note: Equal timestamps need a stable tie-break to avoid skipped posts.
+    note: Equal timestamps need a stable tie-break to avoid skipped posts. Equal timestamps can belong
+      to distinct posts. A unique tie-breaker preserves each one across pages.
 - key: decision
   concept: timeline-rules
   kind: check
@@ -101,19 +101,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: timeline-rules
   kind: check
-  dimension: application
-  prompt: Rarely active readers follow very popular accounts. What avoids unused inbox copies?
-  reference_answer: Read-time work only runs for active readers.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Merge those accounts at read time
-    correct: true
-  - text: Copy every post to every dormant reader
-    note: Read-time work only runs for active readers.
   case_of: repair
+  format: numeric
+  concept: timeline-rules
+  prompt: IDs 12, 10, 8 and 6 share a timestamp and sort descending. A page ends at ID 10. Which ID starts
+    the next page?
+  answer: 8
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Keep the tied timestamp and continue below 10.
 - key: another-decision
   concept: timeline-rules
   kind: check
@@ -129,8 +127,8 @@ exercises:
   concept: timeline-rules
   kind: check
   dimension: application
-  prompt: Three authors have 100, 200 and 900 followers. Each posts once. If the largest is merged only on
-    read, how many inbox writes remain?
+  prompt: Three authors have 100, 200 and 900 followers. Each posts once. If the largest is merged only
+    on read, how many inbox writes remain?
   reference_answer: Only the first two authors push copies.
   difficulty: 3
   format: numeric
@@ -167,8 +165,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Three authors have 100, 200 and 900 followers. Each posts once. If the largest is merged only on
-    read, how many inbox writes remain?
+  prompt: Three authors have 100, 200 and 900 followers. Each posts once. If the largest is merged only
+    on read, how many inbox writes remain?
   reference_answer: Only the first two authors push copies.
   difficulty: 3
   format: numeric
@@ -211,8 +209,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: timeline-rules -->
 <!-- short -->
 
@@ -223,19 +224,12 @@ Fan-out on write prepares timelines when authors publish. Fan-out on read merges
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: timeline-rules -->
 <!-- short -->
-
-**An author has ten million followers. What makes copying each post into every inbox expensive?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -246,10 +240,8 @@ Use timestamp and a unique post ID together. Equal timestamps need a stable tie-
 
 <!-- task: new-case -->
 
-### Take it with you
-Read-time work only runs for active readers.
-
-**Check your result.** A reader follows 12 authors. Pull the latest 5 posts from each before merging. Maximum candidates? 60. Twelve times five is sixty.
+### Before you move on
+If two sources deliver the same post, which field lets you remove a genuine duplicate?
 
 ## Full design: a news feed {#read}
 <!-- locator: Full text -->
@@ -267,6 +259,17 @@ Fan-out on write prepares timelines when authors publish. Fan-out on read merges
 Use timestamp and a unique post ID together. Equal timestamps need a stable tie-break to avoid skipped posts.
 
 **Rarely active readers follow very popular accounts. What avoids unused inbox copies?** Read-time work only runs for active readers.
+
+### Compare the outcomes
+Posts sort by descending time then descending ID. At time 9 the IDs are 8, 7 and 6. The page ends at 7. What does the next page include?
+
+1. Time below 9 → Skip ID 6 → Missing post
+2. Time at most 9 → Repeat 8 and 7 → Duplicates
+3. Below pair 9,7 → Include ID 6 → Correct boundary
+
+**Watch for this mistake.** Equal timestamps can belong to distinct posts. A unique tie-breaker preserves each one across pages.
+
+**Think back.** If two sources deliver the same post, which field lets you remove a genuine duplicate?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

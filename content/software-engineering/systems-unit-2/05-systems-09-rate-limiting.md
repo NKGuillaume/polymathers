@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Begin with three tokens.
   items:
   - Begin with three tokens
   - Accept three calls
@@ -25,8 +24,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: A bucket has capacity 10 and starts empty. It gains 3 tokens per second. After 4 idle seconds how
-    many calls can pass immediately?
+  prompt: A bucket has capacity 10 and starts empty. It gains 3 tokens per second. After 4 idle seconds
+    how many calls can pass immediately?
   answer: 10
   tolerance: 0
   reference_answer: Refill stops at the cap.
@@ -35,7 +34,7 @@ exercises:
   concept: rate-limiting
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Otherwise adding workers multiplies the effective quota.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Give every server a fresh full allowance
   replies:
   - piece: Give every server a fresh full allowance
-    note: Otherwise adding workers multiplies the effective quota.
+    note: Otherwise adding workers multiplies the effective quota. With separate full buckets, switching
+      servers doubles the allowance. Trace one customer across both machines.
 - key: decision
   concept: rate-limiting
   kind: check
@@ -100,25 +100,23 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: rate-limiting
   kind: check
-  dimension: application
-  prompt: Why can fixed windows allow a burst near a boundary?
-  reference_answer: The boundary resets the counter.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Unused tokens always transfer
-    note: The boundary resets the counter.
-  - text: Two allowances can be used seconds apart
-    correct: true
   case_of: repair
+  format: numeric
+  concept: rate-limiting
+  prompt: A bucket starts with five tokens and no refill. A client sends four requests to A and four to
+    B. With one shared bucket, how many requests are rejected?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: All eight share five tokens.
 - key: another-decision
   concept: rate-limiting
   kind: check
   dimension: application
-  prompt: A bucket has capacity 10 and starts empty. It gains 3 tokens per second. After 4 idle seconds how
-    many calls can pass immediately?
+  prompt: A bucket has capacity 10 and starts empty. It gains 3 tokens per second. After 4 idle seconds
+    how many calls can pass immediately?
   reference_answer: Refill stops at the cap.
   difficulty: 2
   format: numeric
@@ -210,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: rate-limiting -->
 <!-- short -->
 
@@ -222,19 +223,12 @@ A rate limit caps accepted requests per key over time. In a fixed window the cou
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: rate-limiting -->
 <!-- short -->
-
-**One script uses the full public allowance. Which key isolates customers?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -245,10 +239,8 @@ Coordinate usage for the same customer across servers. Otherwise adding workers 
 
 <!-- task: new-case -->
 
-### Take it with you
-The boundary resets the counter.
-
-**Check your result.** A limit of 12 per minute receives 19 requests in one window. How many are refused? 7. Seven exceed the allowance.
+### Before you move on
+What should the next request see after one token refills?
 
 ## Rate limiting {#read}
 <!-- locator: Full text -->
@@ -266,6 +258,17 @@ A rate limit caps accepted requests per key over time. In a fixed window the cou
 Coordinate usage for the same customer across servers. Otherwise adding workers multiplies the effective quota.
 
 **Why can fixed windows allow a burst near a boundary?** The boundary resets the counter.
+
+### Compare the outcomes
+A customer has three tokens shared across servers. Each accepted call costs one. No refill occurs during this run.
+
+1. Two calls to A → Spend 2 → 1 left
+2. One call to B → Spend 1 → 0 left
+3. Back to A → Empty bucket → Reject
+
+**Watch for this mistake.** With separate full buckets, switching servers doubles the allowance. Trace one customer across both machines.
+
+**Think back.** What should the next request see after one token refills?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

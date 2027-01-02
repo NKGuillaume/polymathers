@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Probe a loading instance.
   items:
   - Probe a loading instance
   - Exclude it while unready
@@ -25,8 +24,8 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: Probes at seconds 5, 10 and 15 all fail. Remove on the third failure. At what second is the machine
-    excluded?
+  prompt: Probes at seconds 5, 10 and 15 all fail. Remove on the third failure. At what second is the
+    machine excluded?
   answer: 15
   tolerance: 0
   reference_answer: The third failed probe occurs at 15.
@@ -35,7 +34,7 @@ exercises:
   concept: systems-health-checks
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Startup can finish after a process appears.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Check the process ID instead of the request path
   replies:
   - piece: Check the process ID instead of the request path
-    note: Startup can finish after a process appears.
+    note: Startup can finish after a process appears. A process ID can exist before routes load or after
+      draining starts. Check whether this instance can take new work.
 - key: decision
   concept: systems-health-checks
   kind: check
@@ -101,25 +101,23 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-health-checks
   kind: check
-  dimension: application
-  prompt: A single lost probe occurs on a busy network. What reduces flapping?
-  reference_answer: A threshold filters transient noise.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Remove on any delayed packet
-    note: A threshold filters transient noise.
-  - text: Require consecutive failures
-    correct: true
   case_of: repair
+  format: numeric
+  concept: systems-health-checks
+  prompt: Nine instances are alive. Two are warming up and another is draining. How many can receive new
+    requests if all others are ready?
+  answer: 6
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Exclude three distinct instances.
 - key: another-decision
   concept: systems-health-checks
   kind: check
   dimension: application
-  prompt: Probes at seconds 5, 10 and 15 all fail. Remove on the third failure. At what second is the machine
-    excluded?
+  prompt: Probes at seconds 5, 10 and 15 all fail. Remove on the third failure. At what second is the
+    machine excluded?
   reference_answer: The third failed probe occurs at 15.
   difficulty: 2
   format: numeric
@@ -130,8 +128,8 @@ exercises:
   concept: systems-health-checks
   kind: check
   dimension: application
-  prompt: Readiness needs three consecutive successes. At seconds 1 through 6 outcomes are pass, fail, pass,
-    pass, pass, fail. At what second is the worker first eligible?
+  prompt: Readiness needs three consecutive successes. At seconds 1 through 6 outcomes are pass, fail,
+    pass, pass, pass, fail. At what second is the worker first eligible?
   reference_answer: The failure resets the streak before seconds three to five.
   difficulty: 3
   format: numeric
@@ -168,8 +166,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Readiness needs three consecutive successes. At seconds 1 through 6 outcomes are pass, fail, pass,
-    pass, pass, fail. At what second is the worker first eligible?
+  prompt: Readiness needs three consecutive successes. At seconds 1 through 6 outcomes are pass, fail,
+    pass, pass, pass, fail. At what second is the worker first eligible?
   reference_answer: The failure resets the streak before seconds three to five.
   difficulty: 3
   format: numeric
@@ -211,8 +209,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-health-checks -->
 <!-- short -->
 
@@ -220,19 +221,12 @@ A readiness probe tests whether an instance can serve traffic. Remove an instanc
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-health-checks -->
 <!-- short -->
-
-**A server accepts network connections but cannot load its routes. Should it receive traffic?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -243,10 +237,8 @@ Wait for the readiness condition. Startup can finish after a process appears.
 
 <!-- task: new-case -->
 
-### Take it with you
-A threshold filters transient noise.
-
-**Check your result.** Two consecutive successes are required. The last failure was at 12 seconds and probes run every 4 seconds. Earliest return time in seconds? 20. The successes occur at 16 and 20.
+### Before you move on
+Why might restarting a live but temporarily unready server make a rollout worse?
 
 ## Health checks: skip a server that’s down {#read}
 <!-- locator: Full text -->
@@ -264,6 +256,17 @@ A readiness probe tests whether an instance can serve traffic. Remove an instanc
 Wait for the readiness condition. Startup can finish after a process appears.
 
 **A single lost probe occurs on a busy network. What reduces flapping?** A threshold filters transient noise.
+
+### Compare the outcomes
+A server starts, loads routes, then drains before shutdown. Should it receive a new request?
+
+1. Starting → Process alive → Routes missing
+2. Ready → Probe succeeds → Admit traffic
+3. Draining → Finish old work → No new calls
+
+**Watch for this mistake.** A process ID can exist before routes load or after draining starts. Check whether this instance can take new work.
+
+**Think back.** Why might restarting a live but temporarily unready server make a rollout worse?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

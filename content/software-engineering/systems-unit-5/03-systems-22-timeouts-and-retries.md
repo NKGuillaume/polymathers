@@ -12,13 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Stop waiting after 100 ms.
   items:
   - Stop waiting after 100 ms
   - Wait a random bounded delay
   - Retry within the remaining budget
-  reference_answer: Stop waiting after 100 ms → Wait a random bounded delay → Retry within the remaining budget
+  reference_answer: Stop waiting after 100 ms → Wait a random bounded delay → Retry within the remaining
+    budget
   difficulty: 2
 - key: measure
   concept: systems-retry-budget
@@ -34,22 +34,23 @@ exercises:
   concept: systems-retry-budget
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Synchronized retries create another peak.
   difficulty: 2
   format: fix
   lines:
   - A timeout bounds waiting for one attempt
   - Retry every client at exactly the same instant
-  - Increase delays and add random jitter to spread clients out, and check that repeating the operation is
-    safe
+  - Increase delays and add random jitter to spread clients out, and check that repeating the operation
+    is safe
   wrong: 1
   fix: Stagger retries randomly and cap the attempts
   decoys:
   - Double each client’s delay on the same shared schedule
   replies:
   - piece: Double each client’s delay on the same shared schedule
-    note: Synchronized retries create another peak.
+    note: Synchronized retries create another peak. Doubling identical delays moves a spike in time. A
+      random delay spreads starts but cannot guarantee equal groups.
 - key: decision
   concept: systems-retry-budget
   kind: check
@@ -68,7 +69,8 @@ exercises:
   concept: systems-retry-budget
   kind: check
   dimension: application
-  prompt: A service allows two retries after the first call. Fifty callers exhaust their budgets. Total attempts?
+  prompt: A service allows two retries after the first call. Fifty callers exhaust their budgets. Total
+    attempts?
   reference_answer: Each makes three attempts.
   difficulty: 2
   format: numeric
@@ -100,19 +102,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-retry-budget
   kind: check
-  dimension: application
-  prompt: Which response normally calls for changing the input first?
-  reference_answer: Waiting alone cannot repair malformed data.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A malformed request error
-    correct: true
-  - text: A temporary unavailable response
-    note: Waiting alone cannot repair malformed data.
   case_of: repair
+  format: numeric
+  concept: systems-retry-budget
+  prompt: Forty clients each make an initial call and up to two retries. If every attempt fails and budgets
+    permit all retries, how many calls occur?
+  answer: 120
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each client makes three attempts.
 - key: another-decision
   concept: systems-retry-budget
   kind: check
@@ -197,7 +197,8 @@ exercises:
   - Stop waiting after 100 ms
   - Wait a random bounded delay
   - Retry within the remaining budget
-  reference_answer: Stop waiting after 100 ms → Wait a random bounded delay → Retry within the remaining budget
+  reference_answer: Stop waiting after 100 ms → Wait a random bounded delay → Retry within the remaining
+    budget
   difficulty: 2
   stage: apply
 ---
@@ -209,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-retry-budget -->
 <!-- short -->
 
@@ -218,19 +222,12 @@ A timeout bounds waiting for one attempt. Retry transient failures within a tota
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-retry-budget -->
 <!-- short -->
-
-**An operation times out at 100 ms. Did the server definitely stop?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -241,10 +238,8 @@ Stagger retries randomly and cap the attempts. Synchronized retries create anoth
 
 <!-- task: new-case -->
 
-### Take it with you
-Waiting alone cannot repair malformed data.
-
-**Check your result.** A service allows two retries after the first call. Fifty callers exhaust their budgets. Total attempts? 150. Each makes three attempts.
+### Before you move on
+When should the caller give up even if another attempt remains?
 
 ## Timeouts and retries {#read}
 <!-- locator: Full text -->
@@ -262,6 +257,17 @@ A timeout bounds waiting for one attempt. Retry transient failures within a tota
 Stagger retries randomly and cap the attempts. Synchronized retries create another peak.
 
 **Which response normally calls for changing the input first?** Waiting alone cannot repair malformed data.
+
+### Compare the outcomes
+One hundred clients time out together. Compare retry starts when every failed request retries once.
+
+1. Fixed 1 s → All wait 1 s → 100 together
+2. Fixed 2 s → All wait 2 s → 100 together
+3. Example spread → 10 equal groups → 10 per slot
+
+**Watch for this mistake.** Doubling identical delays moves a spike in time. A random delay spreads starts but cannot guarantee equal groups.
+
+**Think back.** When should the caller give up even if another attempt remains?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

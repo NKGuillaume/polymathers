@@ -12,14 +12,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Reserve key P for the purchase.
   items:
   - Reserve key P for the purchase
   - Commit the charge and result together
   - Replay that result on retry
-  reference_answer: Reserve key P for the purchase → Commit the charge and result together → Replay that result
-    on retry
+  reference_answer: Reserve key P for the purchase → Commit the charge and result together → Replay that
+    result on retry
   difficulty: 2
 - key: measure
   concept: idempotent-operations
@@ -35,7 +34,7 @@ exercises:
   concept: idempotent-operations
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Two simultaneous requests can both pass a separate check.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Save the key only after sending the success reply
   replies:
   - piece: Save the key only after sending the success reply
-    note: Two simultaneous requests can both pass a separate check.
+    note: Two simultaneous requests can both pass a separate check. If the response vanishes before the
+      key is saved, the next request can charge again. Close that failure window.
 - key: decision
   concept: idempotent-operations
   kind: check
@@ -100,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: idempotent-operations
   kind: check
-  dimension: application
-  prompt: An existing key arrives with a different total. What is safe?
-  reference_answer: The payload no longer matches the original intent.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Reject the conflict
-    correct: true
-  - text: Silently treat it as the first amount
-    note: The payload no longer matches the original intent.
   case_of: repair
+  format: numeric
+  concept: idempotent-operations
+  prompt: Five submissions reuse one purchase key. Two further purchases each use a new key. How many
+    charges result if all unique purchases succeed exactly once?
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: One charge belongs to the repeated key, plus two independent charges.
 - key: another-decision
   concept: idempotent-operations
   kind: check
@@ -197,8 +195,8 @@ exercises:
   - Reserve key P for the purchase
   - Commit the charge and result together
   - Replay that result on retry
-  reference_answer: Reserve key P for the purchase → Commit the charge and result together → Replay that result
-    on retry
+  reference_answer: Reserve key P for the purchase → Commit the charge and result together → Replay that
+    result on retry
   difficulty: 2
   stage: apply
 ---
@@ -210,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: idempotent-operations -->
 <!-- short -->
 
@@ -222,19 +223,12 @@ An idempotent operation has the same intended effect when repeated. Atomically r
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: idempotent-operations -->
 <!-- short -->
-
-**A payment succeeds but the reply is lost. What should stay the same on retry?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -245,10 +239,8 @@ Make the key claim and effect atomic. Two simultaneous requests can both pass a 
 
 <!-- task: new-case -->
 
-### Take it with you
-The payload no longer matches the original intent.
-
-**Check your result.** Seven retries follow one successful purchase with the same key. Count new charges from retries. 0. All retries reuse the recorded result.
+### Before you move on
+What should happen if the same key returns with a different amount?
 
 ## Idempotency {#read}
 <!-- locator: Full text -->
@@ -266,6 +258,17 @@ An idempotent operation has the same intended effect when repeated. Atomically r
 Make the key claim and effect atomic. Two simultaneous requests can both pass a separate check.
 
 **An existing key arrives with a different total. What is safe?** The payload no longer matches the original intent.
+
+### Compare the outcomes
+Two requests with the same payment key arrive together. A charge and its result can share one database transaction.
+
+1. Separate checks → Both see free → 2 charges
+2. Atomic claim → One owner → 1 charge
+3. Retry after loss → Read result → 0 new charges
+
+**Watch for this mistake.** If the response vanishes before the key is saved, the next request can charge again. Close that failure window.
+
+**Think back.** What should happen if the same key returns with a different amount?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. See a spike in failed redirects.
   items:
   - See a spike in failed redirects
   - Filter logs to that minute
@@ -35,7 +34,7 @@ exercises:
   concept: systems-observability
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: Traffic may have doubled as well.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Count total log lines regardless of traffic
   replies:
   - piece: Count total log lines regardless of traffic
-    note: Traffic may have doubled as well.
+    note: Traffic may have doubled as well. A single request can emit many log lines. Use failed requests
+      over comparable total requests and check the version mix.
 - key: decision
   concept: systems-observability
   kind: check
@@ -100,19 +100,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-observability
   kind: check
-  dimension: application
-  prompt: Which field helps link logs without storing customer content?
-  reference_answer: An identifier can correlate events without copying the payload.
-  difficulty: 2
-  format: choice
-  options:
-  - text: A request ID
-    correct: true
-  - text: The entire message body
-    note: An identifier can correlate events without copying the payload.
   case_of: repair
+  format: numeric
+  concept: systems-observability
+  prompt: A release sees 45 failed requests among 1500 attempts. What percentage fail? Enter a whole percent.
+  answer: 3
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Divide 45 by 1500 and multiply by 100.
 - key: another-decision
   concept: systems-observability
   kind: check
@@ -210,8 +207,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-observability -->
 <!-- short -->
 
@@ -219,19 +219,12 @@ Metrics summarize counts, rates and durations over time. Logs describe individua
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-observability -->
 <!-- short -->
-
-**Errors climb after a deploy. Which evidence locates the first failing operation?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -242,10 +235,8 @@ Compare errors per request and check version-specific logs. Traffic may have dou
 
 <!-- task: new-case -->
 
-### Take it with you
-An identifier can correlate events without copying the payload.
-
-**Check your result.** Errors rise from 10 in 100 to 15 in 300. New error percentage? 5. Fifteen divided by 300 equals five percent.
+### Before you move on
+What might an unchanged global error rate hide about one region?
 
 ## Logs and metrics {#read}
 <!-- locator: Full text -->
@@ -263,6 +254,17 @@ Metrics summarize counts, rates and durations over time. Logs describe individua
 Compare errors per request and check version-specific logs. Traffic may have doubled as well.
 
 **Which field helps link logs without storing customer content?** An identifier can correlate events without copying the payload.
+
+### Compare the outcomes
+Compare failed requests with total traffic over equal windows. Does doubling the error count always mean reliability fell?
+
+1. Baseline → 10 of 1000 → 1% fail
+2. Busier → 20 of 2000 → 1% fail
+3. Same traffic → 20 of 1000 → 2% fail
+
+**Watch for this mistake.** A single request can emit many log lines. Use failed requests over comparable total requests and check the version mix.
+
+**Think back.** What might an unchanged global error rate hide about one region?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

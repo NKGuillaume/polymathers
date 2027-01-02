@@ -1,7 +1,7 @@
 sql-or-nosql:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Deleting a club must remove its memberships
-    in one transaction. What should guide storage choice?
+  alt: Make a prediction before exploring the example. Deleting a club must remove its memberships in
+    one transaction. What should guide storage choice?
   caption: Deleting a club must remove its memberships in one transaction. What should guide storage choice?
   options:
   - t: The widest column name
@@ -11,55 +11,56 @@ sql-or-nosql:
     note: Related records must stay consistent through failures.
   then: Relational databases model relationships with tables, constraints and joins.
 - kind: explore
-  alt: Trace the decisions in order. List reads by short code. Check whether links are independent. Test direct
-    key lookup
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. The same million records can require different
+    operations. Change the request before choosing storage.
+  caption: The same million records can require different operations. Change the request before choosing
+    storage.
+  control: Compare
   frames:
-  - t: Start
+  - t: By ID
     figure:
       kind: flow
-      alt: Progress through the example. List reads by short code. Check whether links are independent. Test
-        direct key lookup
-      caption: List reads by short code
+      alt: The same million records can require different operations. Change the request before choosing
+        storage. By ID. One key. Direct lookup.
+      caption: By ID → One key → Direct lookup
       steps:
-      - t: List reads by short code
+      - t: By ID
+        mark: false
+      - t: One key
+        mark: false
+      - t: Direct lookup
         mark: true
-      - t: Check whether links are independent
-        mark: false
-      - t: Test direct key lookup
-        mark: false
-  - t: Change
+  - t: By author
     figure:
       kind: flow
-      alt: Progress through the example. List reads by short code. Check whether links are independent. Test
-        direct key lookup
-      caption: Check whether links are independent
+      alt: The same million records can require different operations. Change the request before choosing
+        storage. By author. Many records. Index author.
+      caption: By author → Many records → Index author
       steps:
-      - t: List reads by short code
+      - t: By author
         mark: false
-      - t: Check whether links are independent
+      - t: Many records
+        mark: false
+      - t: Index author
         mark: true
-      - t: Test direct key lookup
-        mark: false
-  - t: Result
+  - t: Transfer
     figure:
       kind: flow
-      alt: Progress through the example. List reads by short code. Check whether links are independent. Test
-        direct key lookup
-      caption: Test direct key lookup
+      alt: The same million records can require different operations. Change the request before choosing
+        storage. Transfer. Two balances. Atomic change.
+      caption: Transfer → Two balances → Atomic change
       steps:
-      - t: List reads by short code
+      - t: Transfer
         mark: false
-      - t: Check whether links are independent
+      - t: Two balances
         mark: false
-      - t: Test direct key lookup
+      - t: Atomic change
         mark: true
 - kind: table
-  alt: A wide-column store with one row per device and the readings sorted by time. The row for device 7 holds
-    21, 22 and 24 degrees at 9:00, 9:20 and 9:40, side by side.
-  caption: '"The last hour of device 7" is one row, found by its key. "Which devices were above 30°?" has
-    no key here, so it reads every row. Invented readings.'
+  alt: A wide-column store with one row per device and the readings sorted by time. The row for device
+    7 holds 21, 22 and 24 degrees at 9:00, 9:20 and 9:40, side by side.
+  caption: '"The last hour of device 7" is one row, found by its key. "Which devices were above 30°?"
+    has no key here, so it reads every row. Invented readings.'
   head:
   - device
   - '9:00'
@@ -87,8 +88,8 @@ sql-or-nosql:
     - 3
 systems-replication:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A worker writes an edit to a primary.
-    Must an asynchronous follower already show it?
+  alt: Make a prediction before exploring the example. A worker writes an edit to a primary. Must an asynchronous
+    follower already show it?
   caption: A worker writes an edit to a primary. Must an asynchronous follower already show it?
   options:
   - t: No, delivery may lag
@@ -98,54 +99,55 @@ systems-replication:
     note: The primary can acknowledge before propagation.
   then: Replication maintains copies of the same records.
 - kind: explore
-  alt: Trace the decisions in order. Primary commits version 8. Follower receives its update. Follower serves
-    version 8
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. One logical dataset occupies 40 GB. Add full
+    replicas without compression. How much unique data is represented?
+  caption: One logical dataset occupies 40 GB. Add full replicas without compression. How much unique
+    data is represented?
+  control: Compare
   frames:
-  - t: Start
+  - t: 1 copy
     figure:
       kind: flow
-      alt: Progress through the example. Primary commits version 8. Follower receives its update. Follower
-        serves version 8
-      caption: Primary commits version 8
+      alt: One logical dataset occupies 40 GB. Add full replicas without compression. How much unique
+        data is represented? 1 copy. 40 GB stored. 40 GB unique.
+      caption: 1 copy → 40 GB stored → 40 GB unique
       steps:
-      - t: Primary commits version 8
+      - t: 1 copy
+        mark: false
+      - t: 40 GB stored
+        mark: false
+      - t: 40 GB unique
         mark: true
-      - t: Follower receives its update
-        mark: false
-      - t: Follower serves version 8
-        mark: false
-  - t: Change
+  - t: 2 copies
     figure:
       kind: flow
-      alt: Progress through the example. Primary commits version 8. Follower receives its update. Follower
-        serves version 8
-      caption: Follower receives its update
+      alt: One logical dataset occupies 40 GB. Add full replicas without compression. How much unique
+        data is represented? 2 copies. 80 GB stored. 40 GB unique.
+      caption: 2 copies → 80 GB stored → 40 GB unique
       steps:
-      - t: Primary commits version 8
+      - t: 2 copies
         mark: false
-      - t: Follower receives its update
+      - t: 80 GB stored
+        mark: false
+      - t: 40 GB unique
         mark: true
-      - t: Follower serves version 8
-        mark: false
-  - t: Result
+  - t: 3 copies
     figure:
       kind: flow
-      alt: Progress through the example. Primary commits version 8. Follower receives its update. Follower
-        serves version 8
-      caption: Follower serves version 8
+      alt: One logical dataset occupies 40 GB. Add full replicas without compression. How much unique
+        data is represented? 3 copies. 120 GB stored. 40 GB unique.
+      caption: 3 copies → 120 GB stored → 40 GB unique
       steps:
-      - t: Primary commits version 8
+      - t: 3 copies
         mark: false
-      - t: Follower receives its update
+      - t: 120 GB stored
         mark: false
-      - t: Follower serves version 8
+      - t: 40 GB unique
         mark: true
 systems-sharding:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A table no longer fits on one disk. Which
-    change divides ownership?
+  alt: Make a prediction before exploring the example. A table no longer fits on one disk. Which change
+    divides ownership?
   caption: A table no longer fits on one disk. Which change divides ownership?
   options:
   - t: Make a second full copy
@@ -155,54 +157,55 @@ systems-sharding:
     note: Each full copy still needs the whole table.
   then: Sharding divides distinct data across owners using a shard key.
 - kind: explore
-  alt: Trace the decisions in order. Choose customer ID as the key. Route customer 17 to shard 2. Read that
-    customer on shard 2
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Two shards each hold 500 accounts. Route 100
+    reads per second and vary the fraction going to A. Each shard handles 70.
+  caption: Two shards each hold 500 accounts. Route 100 reads per second and vary the fraction going to
+    A. Each shard handles 70.
+  control: Compare
   frames:
-  - t: Start
+  - t: 50% to A
     figure:
       kind: flow
-      alt: Progress through the example. Choose customer ID as the key. Route customer 17 to shard 2. Read
-        that customer on shard 2
-      caption: Choose customer ID as the key
+      alt: Two shards each hold 500 accounts. Route 100 reads per second and vary the fraction going to
+        A. Each shard handles 70. 50% to A. A 50, B 50. Both fit.
+      caption: 50% to A → A 50, B 50 → Both fit
       steps:
-      - t: Choose customer ID as the key
+      - t: 50% to A
+        mark: false
+      - t: A 50, B 50
+        mark: false
+      - t: Both fit
         mark: true
-      - t: Route customer 17 to shard 2
-        mark: false
-      - t: Read that customer on shard 2
-        mark: false
-  - t: Change
+  - t: 70% to A
     figure:
       kind: flow
-      alt: Progress through the example. Choose customer ID as the key. Route customer 17 to shard 2. Read
-        that customer on shard 2
-      caption: Route customer 17 to shard 2
+      alt: Two shards each hold 500 accounts. Route 100 reads per second and vary the fraction going to
+        A. Each shard handles 70. 70% to A. A 70, B 30. A at limit.
+      caption: 70% to A → A 70, B 30 → A at limit
       steps:
-      - t: Choose customer ID as the key
+      - t: 70% to A
         mark: false
-      - t: Route customer 17 to shard 2
+      - t: A 70, B 30
+        mark: false
+      - t: A at limit
         mark: true
-      - t: Read that customer on shard 2
-        mark: false
-  - t: Result
+  - t: 95% to A
     figure:
       kind: flow
-      alt: Progress through the example. Choose customer ID as the key. Route customer 17 to shard 2. Read
-        that customer on shard 2
-      caption: Read that customer on shard 2
+      alt: Two shards each hold 500 accounts. Route 100 reads per second and vary the fraction going to
+        A. Each shard handles 70. 95% to A. A 95, B 5. A short 25/s.
+      caption: 95% to A → A 95, B 5 → A short 25/s
       steps:
-      - t: Choose customer ID as the key
+      - t: 95% to A
         mark: false
-      - t: Route customer 17 to shard 2
+      - t: A 95, B 5
         mark: false
-      - t: Read that customer on shard 2
+      - t: A short 25/s
         mark: true
 copies-along-the-ring:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. A node joins between two owners on a
-    ring. Which keys change under clockwise assignment?
+  alt: Make a prediction before exploring the example. A node joins between two owners on a ring. Which
+    keys change under clockwise assignment?
   caption: A node joins between two owners on a ring. Which keys change under clockwise assignment?
   options:
   - t: Every key on the ring
@@ -212,52 +215,53 @@ copies-along-the-ring:
     note: Only a section of the old owner’s range changes.
   then: Consistent hashing puts keys and owners on a circle of positions.
 - kind: explore
-  alt: Trace the decisions in order. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner 10
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. On a clockwise ring, owners sit at 10 and
+    60. Add owner 40. Which keys change hands?
+  caption: On a clockwise ring, owners sit at 10 and 60. Add owner 40. Which keys change hands?
+  control: Compare
   frames:
-  - t: Start
+  - t: Key 25
     figure:
       kind: flow
-      alt: Progress through the example. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner
-        10
-      caption: Place nodes at 10 and 60
+      alt: On a clockwise ring, owners sit at 10 and 60. Add owner 40. Which keys change hands? Key 25.
+        60 becomes 40. Moves.
+      caption: Key 25 → 60 becomes 40 → Moves
       steps:
-      - t: Place nodes at 10 and 60
+      - t: Key 25
+        mark: false
+      - t: 60 becomes 40
+        mark: false
+      - t: Moves
         mark: true
-      - t: Place key 75 beyond both
-        mark: false
-      - t: Wrap to owner 10
-        mark: false
-  - t: Change
+  - t: Key 50
     figure:
       kind: flow
-      alt: Progress through the example. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner
-        10
-      caption: Place key 75 beyond both
+      alt: On a clockwise ring, owners sit at 10 and 60. Add owner 40. Which keys change hands? Key 50.
+        60 stays 60. Stays.
+      caption: Key 50 → 60 stays 60 → Stays
       steps:
-      - t: Place nodes at 10 and 60
+      - t: Key 50
         mark: false
-      - t: Place key 75 beyond both
+      - t: 60 stays 60
+        mark: false
+      - t: Stays
         mark: true
-      - t: Wrap to owner 10
-        mark: false
-  - t: Result
+  - t: Key 75
     figure:
       kind: flow
-      alt: Progress through the example. Place nodes at 10 and 60. Place key 75 beyond both. Wrap to owner
-        10
-      caption: Wrap to owner 10
+      alt: On a clockwise ring, owners sit at 10 and 60. Add owner 40. Which keys change hands? Key 75.
+        10 stays 10. Wraps.
+      caption: Key 75 → 10 stays 10 → Wraps
       steps:
-      - t: Place nodes at 10 and 60
+      - t: Key 75
         mark: false
-      - t: Place key 75 beyond both
+      - t: 10 stays 10
         mark: false
-      - t: Wrap to owner 10
+      - t: Wraps
         mark: true
 - kind: graph
-  alt: 'A ring of five servers: A at 10, B at 30, C at 50, D at 70, E at 90. A key at 35 lies between B and
-    C. Its copies are on C, D and E.'
+  alt: 'A ring of five servers: A at 10, B at 30, C at 50, D at 70, E at 90. A key at 35 lies between
+    B and C. Its copies are on C, D and E.'
   caption: The key falls on 35. The next three servers along the ring get a copy.
   height: 100
   nodes:
@@ -298,8 +302,8 @@ copies-along-the-ring:
     b: a
 consistency-choices:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. You save revision 9 but the refresh shows
-    revision 8. Is the write definitely lost?
+  alt: Make a prediction before exploring the example. You save revision 9 but the refresh shows revision
+    8. Is the write definitely lost?
   caption: You save revision 9 but the refresh shows revision 8. Is the write definitely lost?
   options:
   - t: The write definitely vanished
@@ -309,55 +313,57 @@ consistency-choices:
     note: A follower may be behind the successful write.
   then: Eventual consistency allows copies to differ temporarily.
 - kind: explore
-  alt: Trace the decisions in order. Save revision 12. Observe a follower at 11. Wait until it reaches 12
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Your save returned revision 12. A follower
+    catches up at an unknown speed. When can it satisfy a read requiring at least 12?
+  caption: Your save returned revision 12. A follower catches up at an unknown speed. When can it satisfy
+    a read requiring at least 12?
+  control: Compare
   frames:
-  - t: Start
+  - t: Follower 10
     figure:
       kind: flow
-      alt: Progress through the example. Save revision 12. Observe a follower at 11. Wait until it reaches
-        12
-      caption: Save revision 12
+      alt: Your save returned revision 12. A follower catches up at an unknown speed. When can it satisfy
+        a read requiring at least 12? Follower 10. Behind by 2. Wait or reroute.
+      caption: Follower 10 → Behind by 2 → Wait or reroute
       steps:
-      - t: Save revision 12
+      - t: Follower 10
+        mark: false
+      - t: Behind by 2
+        mark: false
+      - t: Wait or reroute
         mark: true
-      - t: Observe a follower at 11
-        mark: false
-      - t: Wait until it reaches 12
-        mark: false
-  - t: Change
+  - t: Follower 11
     figure:
       kind: flow
-      alt: Progress through the example. Save revision 12. Observe a follower at 11. Wait until it reaches
-        12
-      caption: Observe a follower at 11
+      alt: Your save returned revision 12. A follower catches up at an unknown speed. When can it satisfy
+        a read requiring at least 12? Follower 11. Behind by 1. Still behind.
+      caption: Follower 11 → Behind by 1 → Still behind
       steps:
-      - t: Save revision 12
+      - t: Follower 11
         mark: false
-      - t: Observe a follower at 11
+      - t: Behind by 1
+        mark: false
+      - t: Still behind
         mark: true
-      - t: Wait until it reaches 12
-        mark: false
-  - t: Result
+  - t: Follower 13
     figure:
       kind: flow
-      alt: Progress through the example. Save revision 12. Observe a follower at 11. Wait until it reaches
-        12
-      caption: Wait until it reaches 12
+      alt: Your save returned revision 12. A follower catches up at an unknown speed. When can it satisfy
+        a read requiring at least 12? Follower 13. Past 12. Serve.
+      caption: Follower 13 → Past 12 → Serve
       steps:
-      - t: Save revision 12
+      - t: Follower 13
         mark: false
-      - t: Observe a follower at 11
+      - t: Past 12
         mark: false
-      - t: Wait until it reaches 12
+      - t: Serve
         mark: true
 - kind: sequence
   alt: Copy A sells the last room. The message to copy B is lost, because the network has failed. A guest
-    asks copy B if a room is free. A CP copy answers with an error, an AP copy says one room is free, which
-    is old.
-  caption: B cannot know that it is behind. It only knows that it cannot reach A. Refusing or answering anyway
-    is the whole choice.
+    asks copy B if a room is free. A CP copy answers with an error, an AP copy says one room is free,
+    which is old.
+  caption: B cannot know that it is behind. It only knows that it cannot reach A. Refusing or answering
+    anyway is the whole choice.
   who:
   - Copy A
   - Copy B
@@ -377,8 +383,8 @@ consistency-choices:
     mark: true
 systems-partition-tradeoff:
 - kind: ask
-  alt: Decide which of two predictions fits the following situation. Two sites cannot communicate and either
-    could sell the last seat. What protects unique ownership?
+  alt: Make a prediction before exploring the example. Two sites cannot communicate and either could sell
+    the last seat. What protects unique ownership?
   caption: Two sites cannot communicate and either could sell the last seat. What protects unique ownership?
   options:
   - t: Refuse sales without authority
@@ -389,47 +395,48 @@ systems-partition-tradeoff:
   then: During a network partition, CAP forces a choice between a single up-to-date view and a successful
     response to every request at a working node.
 - kind: explore
-  alt: Trace the decisions in order. Isolate the secondary site. Request a sale there. Refuse until authority
-    returns
-  caption: Move through the example. Before each step, predict what will change.
-  control: Trace
+  alt: Compare the settings and follow the outcome in each. Two disconnected offices each see one remaining
+    seat. No office has a separate reservation quota. Compare their promises.
+  caption: Two disconnected offices each see one remaining seat. No office has a separate reservation
+    quota. Compare their promises.
+  control: Compare
   frames:
-  - t: Start
+  - t: Both confirm
     figure:
       kind: flow
-      alt: Progress through the example. Isolate the secondary site. Request a sale there. Refuse until authority
-        returns
-      caption: Isolate the secondary site
+      alt: Two disconnected offices each see one remaining seat. No office has a separate reservation
+        quota. Compare their promises. Both confirm. 2 receipts. 1 seat short.
+      caption: Both confirm → 2 receipts → 1 seat short
       steps:
-      - t: Isolate the secondary site
+      - t: Both confirm
+        mark: false
+      - t: 2 receipts
+        mark: false
+      - t: 1 seat short
         mark: true
-      - t: Request a sale there
-        mark: false
-      - t: Refuse until authority returns
-        mark: false
-  - t: Change
+  - t: A owns seat
     figure:
       kind: flow
-      alt: Progress through the example. Isolate the secondary site. Request a sale there. Refuse until authority
-        returns
-      caption: Request a sale there
+      alt: Two disconnected offices each see one remaining seat. No office has a separate reservation
+        quota. Compare their promises. A owns seat. B defers. 1 receipt.
+      caption: A owns seat → B defers → 1 receipt
       steps:
-      - t: Isolate the secondary site
+      - t: A owns seat
         mark: false
-      - t: Request a sale there
+      - t: B defers
+        mark: false
+      - t: 1 receipt
         mark: true
-      - t: Refuse until authority returns
-        mark: false
-  - t: Result
+  - t: Both defer
     figure:
       kind: flow
-      alt: Progress through the example. Isolate the secondary site. Request a sale there. Refuse until authority
-        returns
-      caption: Refuse until authority returns
+      alt: Two disconnected offices each see one remaining seat. No office has a separate reservation
+        quota. Compare their promises. Both defer. 0 receipts. Seat unsold.
+      caption: Both defer → 0 receipts → Seat unsold
       steps:
-      - t: Isolate the secondary site
+      - t: Both defer
         mark: false
-      - t: Request a sale there
+      - t: 0 receipts
         mark: false
-      - t: Refuse until authority returns
+      - t: Seat unsold
         mark: true

@@ -12,8 +12,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Publish an order event.
   items:
   - Publish an order event
   - Deliver a copy to each subscription
@@ -35,7 +34,7 @@ exercises:
   concept: systems-pub-sub
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check what happens under load or failure.
   reference_answer: A single shared work list can give an event to only one audience.
   difficulty: 2
   format: fix
@@ -49,7 +48,8 @@ exercises:
   - Share a single subscription across all audiences
   replies:
   - piece: Share a single subscription across all audiences
-    note: A single shared work list can give an event to only one audience.
+    note: A single shared work list can give an event to only one audience. Competing consumers divide
+      work within a subscription. A second audience requires its own delivery position.
 - key: decision
   concept: systems-pub-sub
   kind: check
@@ -100,19 +100,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: systems-pub-sub
   kind: check
-  dimension: application
-  prompt: A slow analytics subscriber falls behind. What allows billing to continue?
-  reference_answer: One subscriber need not wait for another.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Independent acknowledgement positions
-    correct: true
-  - text: One shared acknowledgement for both
-    note: One subscriber need not wait for another.
   case_of: repair
+  format: numeric
+  concept: systems-pub-sub
+  prompt: Four independent subscriptions each receive every one of seven events once. How many deliveries
+    occur in total?
+  answer: 28
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each subscription receives its own seven.
 - key: another-decision
   concept: systems-pub-sub
   kind: check
@@ -128,8 +126,8 @@ exercises:
   concept: systems-pub-sub
   kind: check
   dimension: application
-  prompt: A topic has five subscriptions. Two subscribe only after the first four events and receive no history.
-    Ten events are published. Total deliveries without retries?
+  prompt: A topic has five subscriptions. Two subscribe only after the first four events and receive no
+    history. Ten events are published. Total deliveries without retries?
   reference_answer: Three get ten and two get six.
   difficulty: 3
   format: numeric
@@ -166,8 +164,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A topic has five subscriptions. Two subscribe only after the first four events and receive no history.
-    Ten events are published. Total deliveries without retries?
+  prompt: A topic has five subscriptions. Two subscribe only after the first four events and receive no
+    history. Ten events are published. Total deliveries without retries?
   reference_answer: Three get ten and two get six.
   difficulty: 3
   format: numeric
@@ -210,8 +208,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: systems-pub-sub -->
 <!-- short -->
 
@@ -219,19 +220,12 @@ A publisher emits an event to a topic. Each subscription receives its own delive
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: systems-pub-sub -->
 <!-- short -->
-
-**Billing and analytics both need every order event. Should they compete on one subscription?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -242,10 +236,8 @@ Create separate subscriptions for independent audiences. A single shared work li
 
 <!-- task: new-case -->
 
-### Take it with you
-One subscriber need not wait for another.
-
-**Check your result.** Two subscriptions have four workers each. Ten events arrive once per subscription. Total deliveries? 20. The worker count affects sharing within each group.
+### Before you move on
+Which audience should retry if only analytics fails?
 
 ## Pub/sub (optional) {#read}
 <!-- locator: Full text -->
@@ -263,6 +255,17 @@ A publisher emits an event to a topic. Each subscription receives its own delive
 Create separate subscriptions for independent audiences. A single shared work list can give an event to only one audience.
 
 **A slow analytics subscriber falls behind. What allows billing to continue?** One subscriber need not wait for another.
+
+### Compare the outcomes
+Billing and analytics each need every event. Trace one event with different subscription arrangements.
+
+1. One shared queue → Billing wins → Analytics misses
+2. Two subscriptions → Both get a copy → Both process
+3. Billing scales → Two workers → One billing job
+
+**Watch for this mistake.** Competing consumers divide work within a subscription. A second audience requires its own delivery position.
+
+**Think back.** Which audience should retry if only analytics fails?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

@@ -94,11 +94,11 @@ exercises:
 
 What can two copies disagree about?
 
-Read the log, make a claim, identify evidence and test your fix.
+Where would you look for evidence that a successful edit is still present? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 The follower is one change behind and later catches up. Require at least version 19 on refresh. If the UI still shows 18 after a verified 19 response, inspect client state.
 
 ## An edit disappears {#read}
