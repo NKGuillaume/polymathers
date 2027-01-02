@@ -21,7 +21,6 @@ const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "motion-and-forces": 6,
   "philosophy-of-software-design": 6,
   "pragmatic-programmer": 6,
-  "probability-and-statistics": 6,
   "programming-foundations": 6,
   "system-design-interview": 10,
   "thinking-clearly": 6,
