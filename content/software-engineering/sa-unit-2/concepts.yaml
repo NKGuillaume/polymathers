@@ -1,0 +1,54 @@
+- slug: build-buy-or-rent
+  name: Build, buy or rent
+  definition: 'Compare the full cost over several years, and what you hand over with it: who decides on prices,
+    changes and repairs. Build only what sets you apart.'
+  prereqs:
+  - quality-scenarios
+  related:
+  - managed-services
+  - trade-off-statements
+- slug: cloud-machines-and-doors
+  name: Machines and doors in the cloud
+  definition: Rent a machine that fits the busiest hour, put it near its users, and open only the doors that the
+    outside world really needs.
+  prereqs:
+  - build-buy-or-rent
+  - data-obligations
+  related:
+  - least-privilege
+  - load-balancing
+- slug: serverless-fit
+  name: When serverless fits
+  definition: You hand over a function and pay per call. It suits short, uneven work that remembers nothing. Steady
+    load, long jobs and many open connections speak against it.
+  prereqs:
+  - cloud-machines-and-doors
+  related:
+  - stateless-servers
+  - autoscaling-headroom
+- slug: storage-by-use
+  name: Storage by how it is used
+  definition: Files that are read whole go into object storage, facts that are searched and changed into a database,
+    and what’s hardly ever read onto a cheaper, slower shelf.
+  prereqs:
+  - build-buy-or-rent
+  related:
+  - sql-or-nosql
+  - managed-services
+- slug: bill-estimates
+  name: Estimating a bill
+  definition: Each line is a count times a price for the same unit and the same month. Work it out for a quiet and
+    a busy case, and say which assumption makes the difference.
+  prereqs:
+  - build-buy-or-rent
+  related:
+  - capacity-estimates
+  - monthly-to-per-second
+- slug: cost-drivers
+  name: What makes a bill grow
+  definition: Some costs stay flat, some grow with use, some pile up, and some grow with users times users. The
+    one that grows fastest wins, however small it is today.
+  prereqs:
+  - bill-estimates
+  related:
+  - growth-rates

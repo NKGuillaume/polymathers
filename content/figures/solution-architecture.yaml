@@ -1,0 +1,638 @@
+needs-to-requirements:
+- kind: ask
+  alt: 'A clinic owner says: we need an app. Three possible first questions.'
+  caption: 'Dr. Osei owns a small clinic. She says: “We need an app. How soon can you start?” Take a guess: what’s
+    the most useful thing to ask first?'
+  guess: first-question
+  views: []
+  options:
+  - t: “iPhone or Android?”
+  - t: “What goes wrong today?”
+  - t: “How much can you spend?”
+- kind: explore
+  alt: The same request at three depths. An app leads to a generic app. A busy phone leads to online booking or
+    a second line. 30 of 120 callers give up leads to any fix that gets it down to 6.
+  caption: You keep asking “why?”. Watch what the answer lets you build.
+  control: Ask why
+  start: 0
+  frames:
+  - t: Not at all
+    figure:
+      kind: flow
+      alt: At the first depth, the request is an app, and an app gets built.
+      caption: Where you stop asking decides what gets built.
+      steps:
+      - t: “We need an app”
+        n: a thing
+        mark: true
+      - t: An app
+        n: with whatever you think belongs in it
+      links:
+      - so you build
+  - t: Once
+    figure:
+      kind: flow
+      alt: At the second depth, the phone is always busy, so online booking or a second line could be built.
+      caption: Where you stop asking decides what gets built.
+      steps:
+      - t: “The phone is always busy”
+        n: a trouble
+        mark: true
+      - t: Online booking, or a second line
+        n: two ideas can compete
+      links:
+      - so you build
+  - t: Twice
+    figure:
+      kind: flow
+      alt: At the third depth, 30 of 120 callers give up, so anything that brings it down to 6 could be built.
+      caption: Where you stop asking decides what gets built.
+      steps:
+      - t: “30 of 120 callers give up”
+        n: a trouble with a size
+        mark: true
+      - t: Anything that gets 30 down to 6
+        n: and you’ll know if it worked
+      links:
+      - so you build
+- kind: ask
+  alt: Two projects. Project A delivered an app on time, and 29 callers still give up. Project B added a call-back
+    button, and 5 callers give up.
+  caption: Two clinics, half a year later. Only one of these projects did its job. How can you tell?
+  after:
+    guess: first-question
+    says:
+      “iPhone or Android?”: You guessed the phone type. That’s a fine question once you know that an app is the
+        answer.
+      “What goes wrong today?”: You guessed the trouble. That’s the question that saved clinic B.
+      “How much can you spend?”: You guessed the money. You’ll need it soon, but you don’t know yet what for.
+  views:
+  - t: Clinic A
+    code:
+    - 'asked for: an app'
+    - 'got:       an app, on time'
+    - 'give up:   29 of 120'
+  - t: Clinic B
+    code:
+    - 'asked for: 6 of 120 or fewer'
+    - 'got:       a call-back button'
+    - 'give up:   5 of 120'
+  options:
+  - t: By which one was delivered on time
+    note: A was on time. Patients still can’t get through.
+  - t: By the callers who still give up
+    right: true
+    note: Yes. A got exactly what it asked for, and it didn’t help.
+  - t: By which one has the newer technology
+    note: A call-back button is old. It works.
+  then: A **requirement** says what has to be true in the end, so that you can check it. The *solution* stays open.
+    Whoever writes the solution into the requirement can be “done” without having helped.
+- kind: ask
+  alt: 'The doctor says: bookings must be kept for ten years because the law says so.'
+  caption: 'Then Dr. Osei says: “All bookings have to be kept for ten years.” You ask why. She says: “It’s the law
+    here.” What now?'
+  views: []
+  options:
+  - t: Keep asking why until you get a need
+    note: Asking “why” is for finding out what can move. This can’t.
+  - t: Treat it as her wish and suggest two years
+    note: Then she’d break the law with your design.
+  - t: Write it down as a limit
+    right: true
+    note: Yes. Nobody in this room can trade it away. Do check the law, though.
+  then: 'Not everything is up for discussion. A **limit** (people say *constraint*) is given: a law, a budget, a
+    date. Write it down next to the needs, along with who says so.'
+decision-owners:
+- kind: ask
+  alt: The clinic could lose up to one day of bookings if the computer dies. Who decides whether that is acceptable?
+  caption: 'If a computer dies, some bookings may be lost. Losing at most one hour costs more than losing at most
+    a day. Take a guess: who picks the number?'
+  guess: who-says-yes
+  views: []
+  options:
+  - t: You, since you know computers
+  - t: Dr. Osei, since it’s her clinic
+  - t: Tomas, since he works with it
+- kind: explore
+  alt: Three choices with the same three people. For hours lost, the owner decides. For the database, you decide.
+    For desk hours, Tomas decides.
+  caption: The same three people, another choice each time. Who moves to the top?
+  control: The choice
+  start: 0
+  frames:
+  - t: Hours we may lose
+    figure:
+      kind: table
+      alt: For the hours of lost bookings, Doctor Osei decides, and you and Tomas are asked.
+      caption: How many hours of bookings could we stand to lose?
+      head:
+      - Who
+      - Role
+      rows:
+      - - Dr. Osei
+        - decides
+      - - You
+        - say what each hour costs
+      - - Tomas
+        - says how he’d get them back
+      marks: [[0, 1]]
+  - t: Which database
+    figure:
+      kind: table
+      alt: For the database, you decide, the owner hears the price, and Tomas isn’t asked.
+      caption: Which database stores the bookings?
+      head:
+      - Who
+      - Role
+      rows:
+      - - You
+        - decide
+      - - Dr. Osei
+        - hears the price
+      - - Tomas
+        - needn’t be asked
+      marks: [[0, 1]]
+  - t: Lunch at the desk
+    figure:
+      kind: table
+      alt: For lunch at the desk, Tomas decides, the owner is asked, and you hear about it.
+      caption: May the front desk close for lunch?
+      head:
+      - Who
+      - Role
+      rows:
+      - - Tomas
+        - decides
+      - - Dr. Osei
+        - is asked before
+      - - You
+        - hear about it
+      marks: [[0, 1]]
+- kind: ask
+  alt: Two lists of roles. In list A, one person decides everything. In list B, the decider changes with the choice.
+  caption: Dr. Osei owns the clinic. So why isn’t her name at the top every time?
+  after:
+    guess: who-says-yes
+    says:
+      You, since you know computers: You guessed yourself. You know what it *costs*. You don’t know what a lost
+        day does to the clinic.
+      Dr. Osei, since it’s her clinic: You guessed Dr. Osei. She’s the one who’d have to face the patients.
+      Tomas, since he works with it: You guessed Tomas. He can tell you how he’d win the bookings back. That’s worth
+        asking before she decides.
+  views: []
+  options:
+  - t: Others have to live with some choices
+    right: true
+    note: Yes. And they know more about them.
+  - t: She doesn’t have the time for all of them
+    note: True, but if she had, she still wouldn’t be the right one for the database.
+  - t: She isn’t allowed to decide on technology
+    note: She is. She has just left it to the one who answers for it.
+  then: 'Roles belong to a **choice**, not to a person. Ask: who has to *live with it* if it goes wrong, and who
+    can really say yes? That’s the one who **decides**. Everyone with a say or a stake is called a **stakeholder**.'
+- kind: ask
+  alt: 'The owner says: you’re the expert, you decide everything.'
+  caption: 'Dr. Osei is busy: “You’re the expert. Just decide it all.” How many hours may be lost? What do you answer?'
+  views:
+  - t: What she hears
+    code:
+    - “RPO 1 h or 24 h?”
+  - t: What she could hear
+    code:
+    - '“If it dies at 5 pm: do you call'
+    - '  4 patients, or 60?”'
+  options:
+  - t: Accept, since she told you to
+    note: Then you’ll be the one who chose the 60 calls for her.
+  - t: Ask it again in her own words
+    right: true
+    note: Yes. In those words, she can decide it in ten seconds.
+  - t: Refuse, and wait until she has time
+    note: She has time. She just didn’t understand the question.
+  then: When somebody hands you a choice that isn’t yours, it’s often because you asked it in *your* language. Translate
+    it into what would happen to them.
+quality-scenarios:
+- kind: ask
+  alt: 'Two designs with the same list of functions: book, cancel, remind, print.'
+  caption: 'Two designs for the clinic. Both can book, cancel, remind and print. Take a guess: what do you still
+    need to know to choose between them?'
+  guess: same-list
+  views:
+  - t: Design A
+    code:
+    - book, cancel, remind, print
+  - t: Design B
+    code:
+    - book, cancel, remind, print
+  options:
+  - t: Nothing, they do the same
+  - t: How they do on a bad day
+  - t: Which one has more screens
+- kind: explore
+  alt: 'Seconds to save a booking in two designs. Wednesday: A 1, B 2. Monday at 8: A 11, B 2. Front desk and doctors
+    together: A 6, B 2.'
+  caption: Same functions, same people. Change the moment.
+  control: When
+  start: 0
+  frames:
+  - t: Wed 3 pm
+    figure:
+      kind: bars
+      alt: On a quiet Wednesday, design A takes 1 second and design B takes 2.
+      caption: Seconds until a booking is saved.
+      top: 12
+      bars:
+      - t: Design A
+        v: 1
+        s: 1 s
+      - t: Design B
+        v: 2
+        s: 2 s
+  - t: Fri noon
+    figure:
+      kind: bars
+      alt: On Friday at noon, design A takes 4 seconds and design B takes 2.
+      caption: Seconds until a booking is saved.
+      top: 12
+      bars:
+      - t: Design A
+        v: 4
+        s: 4 s
+      - t: Design B
+        v: 2
+        s: 2 s
+  - t: Mon 8 am
+    figure:
+      kind: bars
+      alt: On Monday at 8, design A takes 11 seconds and design B takes 2.
+      caption: Seconds until a booking is saved.
+      top: 12
+      bars:
+      - t: Design A
+        v: 11
+        s: 11 s
+        mark: true
+      - t: Design B
+        v: 2
+        s: 2 s
+- kind: ask
+  alt: Design A is faster on Wednesday and much slower on Monday at 8.
+  caption: The seller of design A only ever shows it on Wednesdays. Which sentence would have protected the clinic?
+  after:
+    guess: same-list
+    says:
+      Nothing, they do the same: You guessed nothing. On Wednesday you’d have been right.
+      How they do on a bad day: You guessed the bad day. That’s where the two part ways.
+      Which one has more screens: You guessed the screens. More to look at while you wait.
+  views: []
+  options:
+  - t: “The system has to be really fast”
+    note: A *is* really fast. On Wednesday.
+  - t: “The system can book and cancel”
+    note: Both can.
+  - t: “On Monday at 8, within 3 seconds”
+    right: true
+    note: Yes. Design A fails it, and you find out before you pay.
+  then: 'What a system does is called **functional**. How well it does it is called **non-functional**. To pin down
+    a quality, tell a little scene: *who* does *what*, *when*, and *how much is good enough*.'
+- kind: values
+  alt: 'Ten people book. Two sliders: waiting time of eight people and of two people. Shown are the average and
+    the time within which nine of ten are done.'
+  caption: Ten people press “Book”. Move the sliders. “9 of 10 done within” is the time by which nine of the ten
+    have finished.
+  range: [1, 12]
+  step: 1
+  unit: s
+  rows:
+  - t: Eight people
+    value: 1
+    times: 8
+  - t: Two people
+    value: 1
+    times: 2
+  lines: []
+  shows:
+  - value: mean
+    t: Average
+  - value: high
+    t: 9 of 10 done within
+  tasks:
+  - t: Make two people wait, until the average is exactly 2 seconds.
+    goal:
+      mean: [2, 2]
+    way: [1, 6]
+    done: The average says 2 seconds. Two people waited 6, and nobody waited 2.
+  - t: Now let nobody wait over 3 seconds, and keep the average above 1.
+    goal:
+      mean: [1.2, 3]
+      high: [2, 3]
+    way: [1, 3]
+    done: Now nine of ten are done within 3 seconds. That’s a promise people can feel.
+  hints:
+  - Only move the two people. Their extra seconds are shared among all ten.
+  - Bring the two people down to 2 or 3.
+data-obligations:
+- kind: ask
+  alt: 'A phone on a table shows a text: see you Tuesday at 9 at the fertility clinic, Doctor Osei.'
+  caption: 'A phone lies on a desk at work. It lights up: “See you Tuesday at 9 at the fertility clinic, Dr. Osei.”
+    Nobody has hacked anything. Take a guess: has something gone wrong?'
+  guess: lock-screen
+  views: []
+  options:
+  - t: No, nobody broke in
+  - t: Yes, the text says too much
+  - t: Only if a stranger picks it up
+- kind: explore
+  alt: Three versions of a reminder. With the specialty, a stranger learns of a medical matter. With the clinic’s
+    name, that the person sees a doctor. With only day, time and a phone number, hardly anything.
+  caption: Shorten the text. What’s left for somebody who only glances at it?
+  control: The text
+  start: 0
+  frames:
+  - t: All of it
+    figure:
+      kind: flow
+      alt: The full text gives away a very private matter.
+      caption: 'Left: the text. Right: what a stranger learns from it.'
+      steps:
+      - t: “Tuesday 9:00, fertility clinic, Dr. Osei”
+      - t: A very private matter
+        n: and when the person won’t be at work
+        mark: true
+      links:
+      - a stranger reads
+  - t: Without the field
+    figure:
+      kind: flow
+      alt: Without the specialty, the text says only that the person sees a doctor.
+      caption: 'Left: the text. Right: what a stranger learns from it.'
+      steps:
+      - t: “Tuesday 9:00, Cedar Clinic”
+      - t: This person is seeing a doctor
+        n: but not why
+        mark: true
+      links:
+      - a stranger reads
+  - t: Day, time, number
+    figure:
+      kind: flow
+      alt: With only day, time and a number, it could be any appointment.
+      caption: 'Left: the text. Right: what a stranger learns from it.'
+      steps:
+      - t: '“Tuesday 9:00. To cancel: 555-0142”'
+      - t: There’s some appointment
+        n: could be a haircut
+        mark: true
+      links:
+      - a stranger reads
+- kind: ask
+  alt: Two leaks. Clinic A stored names, phones, diagnoses and employers. Clinic B stored names, phones and times.
+  caption: Two clinics, the same break-in on the same night. Why does one of them sleep better?
+  after:
+    guess: lock-screen
+    says:
+      No, nobody broke in: You guessed no. But data can also leak through the front door, if you send it out yourself.
+      Yes, the text says too much: You guessed that it says too much. It does, and no lock in the world would help.
+      Only if a stranger picks it up: You guessed that it takes a stranger. A colleague who glances over is enough.
+  views:
+  - t: Clinic A
+    code:
+    - name, phone, diagnosis,
+    - employer, date of birth,
+    - “notes”
+  - t: Clinic B
+    code:
+    - name, phone, time
+  options:
+  - t: It had less to lose
+    right: true
+    note: Yes. The thieves got the same access, and much less with it.
+  - t: It had the better lock
+    note: Same night, same way in.
+  - t: It had the newer computers
+    note: That didn’t stop anybody here.
+  then: The cheapest protection is **not having the data**. For all that’s left, decide who sees it, how long it
+    stays, and how you’d *show* that. Following rules in a way that you can show is called **compliance**.
+- kind: ask
+  alt: The doctor suggests to delete all bookings after a month, so nothing can leak.
+  caption: 'Dr. Osei likes it: “Then we delete all of it after a month!” Your lawyer shakes her head. Why?'
+  views: []
+  options:
+  - t: Deleted data can always be brought back
+    note: Sometimes, but that’s not what worries her.
+  - t: Some records have to be kept by law
+    right: true
+    note: Yes. Too early can be as wrong as too late.
+  - t: Storing it costs hardly anything
+    note: True, and no reason to keep it.
+  then: '“Less is better” ends where a duty to keep begins. So each kind of data gets **its own date**: reminders
+    for weeks, treatment records for years. The exact numbers come from the law where you are, so ask, don’t guess.'
+monolith-or-services:
+- kind: ask
+  alt: One large program, or twelve small services that call each other.
+  caption: 'The clinic has two developers. A friend says: “Big companies use hundreds of small services. Split yours
+    into twelve, then a fault only ever hits one.” Take a guess: will booking be down less often?'
+  guess: twelve-small
+  views: []
+  options:
+  - t: Less often
+  - t: More often
+  - t: The same
+- kind: explore
+  alt: 'Minutes a month in which booking is down if every part is needed: 1 part 43, 3 parts 130, 6 parts 259. Each
+    part alone is down for 43.'
+  caption: A booking needs *every* part. Each one works 99.9% of the time, so it’s down for 43 minutes a month.
+    Cut the program into more parts.
+  control: Parts
+  start: 0
+  frames:
+  - t: 1 part
+    figure:
+      kind: bars
+      alt: 'One program: booking is down for 43 minutes a month.'
+      caption: Minutes a month in which nobody can book. Each part alone is down for 43.
+      top: 300
+      bars:
+      - t: One part
+        v: 43
+        s: 43 min
+      - t: Booking
+        v: 43
+        s: 43 min
+        mark: true
+  - t: 3 parts
+    figure:
+      kind: bars
+      alt: 'Three services: booking is down for about 130 minutes a month.'
+      caption: Minutes a month in which nobody can book. Each part alone is down for 43.
+      top: 300
+      bars:
+      - t: One part
+        v: 43
+        s: 43 min
+      - t: Booking
+        v: 130
+        s: 130 min
+        mark: true
+  - t: 6 parts
+    figure:
+      kind: bars
+      alt: 'Six services: booking is down for about 259 minutes a month.'
+      caption: Minutes a month in which nobody can book. Each part alone is down for 43.
+      top: 300
+      bars:
+      - t: One part
+        v: 43
+        s: 43 min
+      - t: Booking
+        v: 259
+        s: 259 min
+        mark: true
+- kind: ask
+  alt: The same company has 300 developers and two hundred services. The clinic has two developers.
+  caption: The large company has the same trouble with its many parts. Why does it split anyway?
+  after:
+    guess: twelve-small
+    says:
+      Less often: You guessed less often. That would be so if the parts could do without each other.
+      More often: You guessed more often. Every part that’s needed is one more that can stop the booking.
+      The same: You guessed the same. But the minutes add up, since each part fails at its own time.
+  views:
+  - t: Large company
+    code:
+    - 300 developers
+    - 40 releases a day
+  - t: The clinic
+    code:
+    - 2 developers
+    - 1 release a week
+  options:
+  - t: Because small services hardly ever fail
+    note: They fail as often. There are just more of them.
+  - t: Because one program can’t serve so many users
+    note: You can run many copies of one program.
+  - t: So that teams needn’t wait for each other
+    right: true
+    note: Yes. That’s worth a lot of trouble to them.
+  then: 'One program is called a **monolith**, many small ones **microservices**. A split buys *independence*: for
+    teams, for releases, for parts that need other machines. You pay with network calls and more places to fail.
+    No one who needs the independence? Then you only pay.'
+- kind: ask
+  alt: In the evening, the clinic turns X-ray scans into small pictures. During that time, booking becomes slow.
+  caption: A year later. Each evening, the program shrinks 400 X-ray pictures. Meanwhile, booking crawls. Two developers,
+    as before. Split now?
+  views: []
+  options:
+  - t: Yes, but only the picture part
+    right: true
+    note: Yes. That’s a reason you can point to.
+  - t: No, two developers means one program
+    note: That was a rule of thumb. Here’s a part that needs something else.
+  - t: Yes, and now into all twelve at once
+    note: Eleven of them have given you no reason.
+  then: The choice isn’t *one or twelve*. Take out the **one** part that has to run differently, and leave the rest
+    together. If it needn’t answer at once, give it a queue, and booking won’t even notice when it’s down.
+decision-records:
+- kind: ask
+  alt: 'A note from half a year ago says only: one program.'
+  caption: 'Half a year later. A new developer, Ana, finds a note: “One program, not twelve.” That’s all. She’d
+    like to split off the X-ray part. Take a guess: what will she do with that note?'
+  guess: who-decided
+  views: []
+  options:
+  - t: Follow it
+  - t: Ignore it
+  - t: Spend days finding out why
+- kind: explore
+  alt: 'A record in three versions. Choice only: she can obey or ignore it. With the reason: she can check whether
+    it still holds. With a reopening fact: she knows whether it’s time.'
+  caption: The note grows, one line at a time.
+  control: The record
+  start: 0
+  frames:
+  - t: The choice
+    figure:
+      kind: table
+      alt: With the choice alone, Ana can obey it or ignore it.
+      caption: The new developer reads this. What can she do with it?
+      head:
+      - In the record
+      - She can…
+      rows:
+      - - “One program”
+        - obey, or ignore it
+      marks: [[0, 1]]
+  - t: + the reason
+    figure:
+      kind: table
+      alt: With the reason as well, she can check whether it still holds.
+      caption: The new developer reads this. What can she do with it?
+      head:
+      - In the record
+      - She can…
+      rows:
+      - - “One program”
+        - obey, or ignore it
+      - - “Two people look after it”
+        - check if that’s still so
+      marks: [[1, 1]]
+  - t: + when to reopen
+    figure:
+      kind: table
+      alt: With a reopening fact, she can see that it’s time to decide again.
+      caption: The new developer reads this. What can she do with it?
+      head:
+      - In the record
+      - She can…
+      rows:
+      - - “One program”
+        - obey, or ignore it
+      - - “Two people look after it”
+        - check if that’s still so
+      - - “Reopen if X-rays slow booking”
+        - see that it’s time
+      marks: [[2, 1]]
+- kind: ask
+  alt: 'Two records. The first says that one program is best. The second says: two developers, so one program, reopen
+    if X-rays slow booking down.'
+  caption: Both records are six months old, and both choices were right at the time. Which one still works for Ana?
+  after:
+    guess: who-decided
+    says:
+      Follow it: You guessed she’d follow it. Then booking stays slow, out of respect for a note.
+      Ignore it: You guessed she’d ignore it. Maybe she’s right. She just can’t know what she’s breaking.
+      Spend days finding out why: You guessed she’d dig. That’s what careful people do, and it costs them days.
+  views:
+  - t: Record 1
+    code:
+    - One program is best.
+  - t: Record 2
+    code:
+    - Two developers.
+    - 'So: one program.'
+    - 'Owner: the architect.'
+    - Reopen if X-rays slow booking.
+  options:
+  - t: Record 1, since it’s short and clear
+    note: Clear, and wrong since the evening with the X-rays.
+  - t: Record 2, since it says when it ends
+    right: true
+    note: Yes. It’s been waiting for just this day.
+  - t: Neither, since old notes are out of date
+    note: The second knew that it would be, and said when.
+  then: A **decision record** keeps not only *what* you chose, but *why*, *at what price*, *who owns it* and **what
+    would reopen it**. Then nobody has to choose between blind obedience and starting from zero.
+- kind: ask
+  alt: Ana decides to split off the X-ray part. What should happen to the old record?
+  caption: 'Ana decides: the X-ray part moves out. What happens to the old record?'
+  views: []
+  options:
+  - t: Change the text, so that it fits again
+    note: Then it looks as if it had always been so, and nobody knows why it wasn’t.
+  - t: Delete it, so that nobody follows it
+    note: And the question “why one program?” comes back next year.
+  - t: It stays, with a link to the new one
+    right: true
+    note: Yes. Then everyone can follow the whole story.
+  then: 'Records aren’t corrected, they’re **replaced**. The old one gets a line: “Replaced by number 14.” A wrong-looking
+    choice was often right for its day.'

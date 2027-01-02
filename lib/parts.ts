@@ -126,6 +126,12 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["justice-and-fairness", "Unit 4. Fairness and responsibility"],
     ["big-questions-capstone", "Capstone"],
   ],
+  "solution-architecture": [
+    ["needs-to-requirements", "Unit 1. Requirements and decisions"],
+    ["build-buy-or-use-the-cloud", "Unit 2. Cloud choices and cost"],
+    ["integrating-with-existing-systems", "Unit 3. Migration, reliability and review"],
+    ["solution-architecture-capstone", "Capstone"],
+  ],
   "statistics-hands-on": [
     ["adding-chances", "Probability and Bayes"],
     ["random-variables", "Averages and spread"],

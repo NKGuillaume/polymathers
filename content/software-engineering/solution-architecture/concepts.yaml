@@ -1,0 +1,53 @@
+- slug: needs-to-requirements
+  name: From a wish to a requirement
+  definition: People often ask for a solution. Ask what goes wrong today until you reach the need, then write it
+    with a number that both sides can check.
+  prereqs: []
+  related:
+  - system-requirements
+  - scoping-questions
+- slug: decision-owners
+  name: Who decides, who advises, who hears
+  definition: For each choice, one person decides, some are asked before, and some are told after. The one who decides
+    is the one who has to live with the result.
+  prereqs:
+  - needs-to-requirements
+  related:
+  - owning-technology-decisions
+- slug: quality-scenarios
+  name: How well it has to work
+  definition: A quality such as “fast” becomes a requirement once it says who does what, in which situation, and
+    which measured answer is good enough.
+  prereqs:
+  - needs-to-requirements
+  related:
+  - system-requirements
+  - tail-latency
+- slug: data-obligations
+  name: What you owe the data you keep
+  definition: 'For each piece of data: do we need it, who may see it, how long do we keep it, and how could we prove
+    that? Renting a cloud doesn’t move these duties away.'
+  prereqs:
+  - quality-scenarios
+  related:
+  - least-privilege
+  - security-assets
+- slug: monolith-or-services
+  name: One program or many services
+  definition: Splitting a program lets teams release and scale parts separately. It costs network calls, more places
+    to fail and harder fixes. Split only for a reason you can point to.
+  prereqs:
+  - quality-scenarios
+  related:
+  - service-boundaries
+  - service-discovery
+  - availability-arithmetic
+- slug: decision-records
+  name: Decision records
+  definition: 'A short note for each important choice: the situation, the choice, the reason, its price, its owner,
+    and the fact that would reopen it.'
+  prereqs:
+  - needs-to-requirements
+  related:
+  - trade-off-statements
+  - design-it-twice

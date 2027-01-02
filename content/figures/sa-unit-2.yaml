@@ -1,0 +1,635 @@
+build-buy-or-rent:
+- kind: ask
+  alt: Build for 18,000 dollars plus upkeep, or buy for 40 dollars a month per person.
+  caption: 'You know what the clinic needs. Now: build it for \$18,000, or buy it for \$40 a month per person? 8
+    people work there. Take a guess: what’s cheaper over three years?'
+  guess: cheaper-in-three-years
+  views: []
+  options:
+  - t: 'Building: you pay just once'
+  - t: Buying
+  - t: About the same
+- kind: explore
+  alt: Cost over three years. Building stays at 27,000 dollars. Buying costs 11,520 for 8 people, 28,800 for 20
+    and 57,600 for 40.
+  caption: Building includes $250 a month, as somebody has to look after it. Now let the clinic grow. The highlighted
+    one is cheaper.
+  control: People
+  start: 0
+  frames:
+  - t: 8 people
+    figure:
+      kind: bars
+      alt: '8 people: building costs 27,000 dollars, buying 11,520.'
+      caption: Three years in dollars. Made-up prices.
+      top: 60000
+      bars:
+      - t: Build
+        v: 27000
+        s: 27,000
+      - t: Buy
+        v: 11520
+        s: 11,520
+        mark: true
+  - t: 20 people
+    figure:
+      kind: bars
+      alt: '20 people: building costs 27,000 dollars, buying 28,800.'
+      caption: Three years in dollars. Made-up prices.
+      top: 60000
+      bars:
+      - t: Build
+        v: 27000
+        s: 27,000
+        mark: true
+      - t: Buy
+        v: 28800
+        s: 28,800
+  - t: 40 people
+    figure:
+      kind: bars
+      alt: '40 people: building costs 27,000 dollars, buying 57,600.'
+      caption: Three years in dollars. Made-up prices.
+      top: 60000
+      bars:
+      - t: Build
+        v: 27000
+        s: 27,000
+        mark: true
+      - t: Buy
+        v: 57600
+        s: 57,600
+- kind: ask
+  alt: For 8 people buying is cheaper, for 20 people about even, for 40 people building is cheaper.
+  caption: “So what do you recommend?” asks Dr. Osei. Which answer is honest *and* of use to her?
+  after:
+    guess: cheaper-in-three-years
+    says:
+      'Building: you pay just once': You guessed building, as you pay once. But software needs looking after, month
+        after month.
+      Buying: You guessed buying. Right, for 8 people.
+      About the same: You guessed about the same. That happens at 19 people.
+  views: []
+  options:
+  - t: “Buy, unless you grow beyond 19 people”
+    right: true
+    note: Yes. She has an answer, and she knows what it rests on.
+  - t: “It depends on lots of things”
+    note: Honest. But she still can’t do anything.
+  - t: “Buy, it’s always cheaper”
+    note: Then she merges next year, and wonders.
+  then: A good recommendation names **the assumption that would turn it around**. Here it’s the number of people.
+    In another case, it may be the price of upkeep or how long you’ll stay.
+- kind: ask
+  alt: 'Four parts of running software: the program, the database, the machines and the building. Who looks after
+    each?'
+  caption: 'There’s something in between: **rent** the base from a cloud provider, and build only your part on top.
+    What does the clinic take on with that?'
+  views:
+  - t: Buy it ready
+    code:
+    - program     supplier
+    - database    supplier
+    - machines    supplier
+  - t: Rent the base
+    code:
+    - program     you
+    - database    provider
+    - machines    provider
+  options:
+  - t: Nothing, the cloud looks after it all
+    note: It looks after what’s rented. Your program is yours.
+  - t: Its own program, but not the machines
+    right: true
+    note: Yes. That’s less than building it all, and more than buying.
+  - t: All of it, as if it had built everything
+    note: Nobody at the clinic has to replace a broken disk.
+  then: 'The more you hand over, the less work you have, and the less you get to decide: when it’s updated, what
+    it costs, what it can do. Hand over what’s **the same for everyone**. Keep what makes you **different**.'
+cloud-machines-and-doors:
+- kind: ask
+  alt: A new machine in the cloud with a public address and a database.
+  caption: 'You rent a machine, put the database on it, and give it a public address. You’ve told nobody. Take a
+    guess: when will the first stranger try a password?'
+  guess: ten-minutes
+  views: []
+  options:
+  - t: Within hours
+  - t: In about a year
+  - t: Never, nobody knows it
+- kind: compare
+  alt: 'Two ways to lay out the network. Left: web server and database both have a public address. Right: only the
+    web server has one.'
+  caption: Two ways to lay out the same system. Which parts can a stranger reach?
+  columns:
+  - t: All public
+    lines:
+    - 'Web server: anyone'
+    - 'Database: anyone'
+    - 'Repairs: anyone'
+    mark: true
+  - t: One front door
+    lines:
+    - 'Web server: anyone'
+    - 'Database: web server only'
+    - 'Repairs: your office only'
+- kind: ask
+  alt: 'Left: the database has a public address and a strong password. Right: only the web server can reach the
+    database.'
+  caption: Patients notice no difference between the two. Strangers do. What’s different for them?
+  after:
+    guess: ten-minutes
+    says:
+      Within hours: 'You guessed within hours. That’s what it’s like: addresses get scanned all the time.'
+      In about a year: You guessed a year. But nobody looks for *you*. Programs try every address, one after another.
+      Never, nobody knows it: You guessed never. They don’t have to know it. They try all of them.
+  views:
+  - t: All public
+    code:
+    - 3 doors to try
+    - one leaked password = all data
+  - t: One front door
+    code:
+    - 1 door to try
+    - a leaked password
+    - doesn’t reach the database
+  options:
+  - t: On the right, they need a longer password
+    note: The password can be the same.
+  - t: On the right, they won’t find the clinic
+    note: They will. The booking page has to be found.
+  - t: On the right, they can’t even knock
+    right: true
+    note: Yes. Without a way in, a stolen password isn’t much use.
+  then: Programs search the internet for open doors day and night. So give each part **only the door it needs**.
+    The part with a public address is called a *public* network, the rest is *private*. The rules for who may reach
+    what are called a **firewall**.
+- kind: ask
+  alt: Two web servers stand in two buildings. Both use one database, which stands in the first building.
+  caption: For safety, you put a second web server into another building (the cloud calls it a *zone*). The database
+    stays in the first. The first building loses power. What happens?
+  views: []
+  options:
+  - t: Booking is down all the same
+    right: true
+    note: Yes. Both web servers needed the one database.
+  - t: The second web server takes over
+    note: It’s running. It just has nothing to read.
+  - t: Booking runs at half the speed
+    note: Without a database, it doesn’t run at all.
+  then: Two of everything only helps if nothing’s left that exists **just once**. Before you pay for a second one,
+    follow the request to its end, and look for the part that both of them share.
+serverless-fit:
+- kind: ask
+  alt: At 3 in the morning nobody books. The server runs on.
+  caption: 'At 3 in the morning, nobody books. Your server runs, and costs the same as on Monday at 8. A provider
+    says: “Give us only the *function*. You pay per call.” Take a guess: who’ll save money with that?'
+  guess: three-am
+  views: []
+  options:
+  - t: Everybody
+  - t: Those with few calls
+  - t: Those with many calls
+- kind: explore
+  alt: 'Monthly cost of a function at 5 dollars per million calls and a server at 30 dollars. 1 million: 5 and 30.
+    6 million: 30 and 30. 20 million: 100 and 30.'
+  caption: \$5 for each million calls, or \$30 for a small server. Let it get busier.
+  control: Calls a month
+  start: 0
+  frames:
+  - t: 1 million
+    figure:
+      kind: bars
+      alt: '1 million calls: the function costs 5 dollars, the server 30.'
+      caption: Dollars a month. Made-up prices.
+      top: 100
+      bars:
+      - t: Function
+        v: 5
+        s: $5
+        mark: true
+      - t: Server
+        v: 30
+        s: $30
+  - t: 6 million
+    figure:
+      kind: bars
+      alt: '6 million calls: the function and the server both cost 30 dollars.'
+      caption: Dollars a month. Made-up prices.
+      top: 100
+      bars:
+      - t: Function
+        v: 30
+        s: $30
+      - t: Server
+        v: 30
+        s: $30
+  - t: 20 million
+    figure:
+      kind: bars
+      alt: '20 million calls: the function costs 100 dollars, the server 30.'
+      caption: Dollars a month. Made-up prices.
+      top: 100
+      bars:
+      - t: Function
+        v: 100
+        s: $100
+      - t: Server
+        v: 30
+        s: $30
+        mark: true
+- kind: ask
+  alt: At 1 million calls the function is cheaper, at 6 million they are even, at 20 million the server is cheaper.
+  caption: The price per call never changed. So why does the cheap one become the dear one?
+  after:
+    guess: three-am
+    says:
+      Everybody: You guessed everybody. At 20 million calls, you’d be paying three times as much.
+      Those with few calls: You guessed those with few calls. The clinic’s one of them.
+      Those with many calls: You guessed those with many. They’re better off with something they use around the
+        clock.
+  views: []
+  options:
+  - t: The function gets slower with more calls
+    note: The provider just starts more copies.
+  - t: The server’s price is shared by more calls
+    right: true
+    note: Yes. \$30 for 20 million calls makes \$1.50 a million.
+  - t: The server gets a discount for loyalty
+    note: It costs $30 each time.
+  then: Handing over single functions and paying per call is called **serverless**. There are servers, but you don’t
+    see them, and when nothing’s going on, you pay (nearly) nothing. It fits work that’s *small or uneven*.
+- kind: ask
+  alt: A burst of 300 bookings starts 300 copies of a function. Each opens a connection to a database that allows
+    100.
+  caption: Flu season. At 8 sharp, 300 people press “Book”. The provider starts 300 copies, just as promised. Each
+    one opens its own line to the database. It can take 100. What happens?
+  views: []
+  options:
+  - t: All is well, that’s what it’s made for
+    note: For the function, yes. Follow the request further.
+  - t: The function starts 200 databases, too
+    note: Nobody’s told it to.
+  - t: 200 bookings fail at the database
+    right: true
+    note: Yes. The function scaled up. The database didn’t.
+  then: A part that grows without limits passes the crowd on to **the part that can’t**. So put a limit on the number
+    of copies, or a waiting line in between. (Here we assume that each copy handles one call at a time. Some providers
+    let a copy handle several.)
+storage-by-use:
+- kind: ask
+  alt: '500 gigabytes of old X-rays. Front shelf: 2 cents per gigabyte. Archive: under half a cent.'
+  caption: 'The clinic has to keep 500 GB of old X-rays. The normal shelf costs 2 cents per GB, an archive shelf
+    0.4 cents. Take a guess: where’s the catch?'
+  guess: a-fifth
+  views: []
+  options:
+  - t: You pay to read them
+  - t: They’re less safe there
+  - t: There isn’t one
+- kind: explore
+  alt: The same X-ray in three places. In file storage you can’t search by content. In a database, each list gets
+    heavy. In the archive you wait for hours and pay to read.
+  caption: The same X-ray, three places. Each one has something that it’s bad at.
+  control: Where
+  start: 0
+  frames:
+  - t: File storage
+    figure:
+      kind: table
+      alt: 'File storage: it can’t search by content, opens a file at once, and costs 2 cents per gigabyte.'
+      caption: 'File storage: like shelves with labeled boxes.'
+      head:
+      - You want…
+      - What happens
+      rows:
+      - - all from May
+        - 'no: it only knows file names'
+      - - open this one
+        - at once
+      - - keep it 10 years
+        - fine, 2 cents per GB
+      marks: [[0, 1]]
+  - t: Database
+    figure:
+      kind: table
+      alt: 'Database: it finds all from May at once, but pictures make each row heavy, and it costs the most.'
+      caption: 'Database: like a card index.'
+      head:
+      - You want…
+      - What happens
+      rows:
+      - - all from May
+        - at once
+      - - open this one
+        - 'works, but no fun: each row is heavy'
+      - - keep it 10 years
+        - the dearest place
+      marks: [[1, 1]]
+  - t: Archive
+    figure:
+      kind: table
+      alt: 'Archive: opening a file takes hours and costs a fee, but keeping it is cheapest.'
+      caption: 'Archive: like a cellar across town.'
+      head:
+      - You want…
+      - What happens
+      rows:
+      - - all from May
+        - ask the database which ones
+      - - open this one
+        - after some hours, for a fee
+      - - keep it 10 years
+        - 0.4 cents per GB
+      marks: [[2, 1]]
+- kind: ask
+  alt: 'Three uses: searching bookings by day, showing one X-ray, keeping X-rays from nine years ago.'
+  caption: So which one’s the best?
+  after:
+    guess: a-fifth
+    says:
+      You pay to read them: You guessed that reading costs. Right, and it takes time, too.
+      They’re less safe there: You guessed that they’re less safe. Usually they’re kept as carefully. You pay with
+        time and a fee.
+      There isn’t one: You guessed that there’s no catch. If it costs a fifth, it’s worth asking what it doesn’t
+        do.
+  views: []
+  options:
+  - t: It depends on what you do with the data
+    right: true
+    note: Yes. Each of them is the best at one thing.
+  - t: The database, as it can do the most
+    note: It can. But you pay for it with each picture.
+  - t: The archive, as it’s the cheapest
+    note: Until someone wants to have a look.
+  then: 'Ask **how it’s used**, not what it is. Searched and changed: *database*. Opened whole: *file storage* (often
+    called *object storage*). Hardly ever read: *archive*. Often one thing is split: the picture on the shelf, and
+    its address in the database.'
+- kind: ask
+  alt: The clinic moves one-month-old X-rays to the archive. It has a minimum of 90 days. The pictures are deleted
+    after 40.
+  caption: You move some test pictures to the archive, and delete them after 40 days. The bill charges you for 90.
+    Is that a mistake?
+  views: []
+  options:
+  - t: Yes, deleted files can’t cost anything
+    note: On this shelf, they can.
+  - t: No, some shelves have a minimum time
+    right: true
+    note: Yes. It’s in the small print, and it’s normal.
+  - t: Yes, the archive has lost count of the days
+    note: 'It’s counted well: up to 90.'
+  then: Cheap shelves often come with a **minimum time**, a **fee for reading** and a **wait**. So only put things
+    there that you’ll *keep for long* and *hardly read*. For everything else, the dear shelf is the cheap one.
+bill-estimates:
+- kind: ask
+  alt: A server for 72 dollars, and a budget of 500.
+  caption: 'Your server costs \$72 a month, the budget’s \$500. “So there’s \$428 to spare!” says Dr. Osei. Take
+    a guess: how much will really be left?'
+  guess: server-only
+  views: []
+  options:
+  - t: About $428
+  - t: About $200
+  - t: It’ll be over budget
+- kind: explore
+  alt: 'The estimate grows. Server only: 72 dollars. With database and texts: 282. With a test system, backups and
+    data leaving the cloud: 412.'
+  caption: The list gets longer. Nobody has mentioned the last three lines yet.
+  control: The list
+  start: 0
+  frames:
+  - t: First idea
+    figure:
+      kind: table
+      alt: 'First idea: only the server, 72 dollars in total.'
+      caption: 'Made-up prices. Budget: $500.'
+      head:
+      - Line
+      - A month
+      rows:
+      - - Server
+        - $72
+      - - '**Total**'
+        - '**$72**'
+      marks: [[1, 1]]
+  - t: What patients use
+    figure:
+      kind: table
+      alt: With the database for 90 and texts for 120 dollars, the total is 282.
+      caption: 'Made-up prices. Budget: $500.'
+      head:
+      - Line
+      - A month
+      rows:
+      - - Server
+        - $72
+      - - Database
+        - $90
+      - - Texts
+        - $120
+      - - '**Total**'
+        - '**$282**'
+      marks: [[3, 1]]
+  - t: What nobody sees
+    figure:
+      kind: table
+      alt: With a test system for 80, backups for 20 and outgoing data for 30 dollars, the total is 412.
+      caption: 'Made-up prices. Budget: $500.'
+      head:
+      - Line
+      - A month
+      rows:
+      - - Server
+        - $72
+      - - Database
+        - $90
+      - - Texts
+        - $120
+      - - Test system
+        - $80
+      - - Backups
+        - $20
+      - - Data going out
+        - $30
+      - - '**Total**'
+        - '**$412**'
+      marks: [[6, 1]]
+- kind: ask
+  alt: The first idea was 72 dollars. The full list came to 412.
+  caption: \$72 became \$412, and each price was right from the start. What was wrong with the first figure?
+  after:
+    guess: server-only
+    says:
+      About $428: You guessed 428. You’d have been $340 short.
+      About $200: You guessed about 200. It’s 88. You were on the right track, but the invisible lines cost more.
+      It’ll be over budget: You guessed that it’s over budget. Not quite. But it’s tight enough that a busy month
+        could do it.
+  views: []
+  options:
+  - t: The price of the server was out of date
+    note: It’s still $72.
+  - t: Somebody had got the sum wrong
+    note: 72 is 72.
+  - t: Most of the lines weren’t there
+    right: true
+    note: Yes. What’s missing from the list doesn’t show up in any sum.
+  then: 'An **estimate** begins with a *complete list*: what patients use, and what nobody sees. Then each line
+    gets a count, a price and the same month. Being off by 10% in one line matters less than one line that’s missing.'
+- kind: values
+  alt: 'Three sliders: packs of 1,000 texts at 10 dollars, servers at 72 dollars and test systems at 40 dollars.
+    The database is fixed at 90. Shown is the total in dollars.'
+  caption: The clinic’s bill. Move the counts and watch the total. The database costs $90 and stays.
+  range: [0, 30]
+  step: 1
+  rows:
+  - t: Texts, packs of 1,000
+    value: 12
+    times: 10
+  - t: Servers
+    value: 1
+    times: 72
+  - t: Test systems
+    value: 2
+    times: 40
+  - t: Database, 90 × $1
+    value: 1
+    times: 90
+    isFixed: true
+  lines: []
+  shows:
+  - value: total
+    t: Dollars a month
+  tasks:
+  - t: 'Flu season: bring the texts up until you pass $500. At how many packs does it happen?'
+    goal:
+      total: [500, 519]
+    way: [26, 1, 2, 1]
+    done: 26 packs, so 26,000 texts. That’s 433 visits a day, with two texts each.
+  - t: Get it back to $450 or less without touching the texts.
+    goal:
+      total: [300, 450]
+    way: [20, 1, 2, 1]
+    done: That’s one way to do it. Fewer test systems is another. Now you know what you’d talk about.
+  hints:
+  - 12,000 texts cost $120. Each further pack adds $10.
+  - Test systems cost $40 each. Does anybody need two of them in flu season?
+cost-drivers:
+- kind: ask
+  alt: 'Three costs: database 90 dollars, texts 30, live updates 5.'
+  caption: 'Three lines on the first bill: database \$90, texts \$30, live updates \$5. The clinic might open more
+    branches. Take a guess: which line will you worry about then?'
+  guess: three-lines
+  views: []
+  options:
+  - t: Database
+  - t: Texts
+  - t: Live updates
+- kind: explore
+  alt: 'Cost for 1, 4 and 16 branches. Database: 90 each time. Texts: 30, 120, 480. Live updates: 5, 80, 1,280.'
+  caption: Each booking shows up at once on *every* screen in *every* branch. Open more branches.
+  control: Branches
+  start: 0
+  frames:
+  - t: 1 branch
+    figure:
+      kind: bars
+      alt: 'One branch: database 90 dollars, texts 30, live updates 5.'
+      caption: Dollars a month. Made-up prices. The highlighted line is the largest.
+      top: 1300
+      bars:
+      - t: Database
+        v: 90
+        s: '90'
+        mark: true
+      - t: Texts
+        v: 30
+        s: '30'
+      - t: Live updates
+        v: 5
+        s: '5'
+  - t: 4 branches
+    figure:
+      kind: bars
+      alt: 'Four branches: database 90 dollars, texts 120, live updates 80.'
+      caption: Dollars a month. Made-up prices. The highlighted line is the largest.
+      top: 1300
+      bars:
+      - t: Database
+        v: 90
+        s: '90'
+      - t: Texts
+        v: 120
+        s: '120'
+        mark: true
+      - t: Live updates
+        v: 80
+        s: '80'
+  - t: 16 branches
+    figure:
+      kind: bars
+      alt: 'Sixteen branches: database 90 dollars, texts 480, live updates 1,280.'
+      caption: Dollars a month. Made-up prices. The highlighted line is the largest.
+      top: 1300
+      bars:
+      - t: Database
+        v: 90
+        s: '90'
+      - t: Texts
+        v: 480
+        s: '480'
+      - t: Live updates
+        v: 1280
+        s: 1,280
+        mark: true
+- kind: ask
+  alt: With 4 times as many branches, texts cost 4 times as much, and live updates 16 times as much.
+  caption: '4 times the branches: texts × 4, live updates × 16. Why 16?'
+  after:
+    guess: three-lines
+    says:
+      Database: You guessed the database. It’s the largest now, and it’ll still be $90 with 16 branches.
+      Texts: You guessed the texts. With 4 branches, you’d have been right.
+      Live updates: You guessed the live updates. Small lines with a steep shape are the dangerous ones.
+  views:
+  - t: Texts
+    code:
+    - 4 × as many bookings
+    - → 4 × as many texts
+  - t: Live updates
+    code:
+    - 4 × as many bookings,
+    - each sent to 4 × as many screens
+  options:
+  - t: More bookings *and* more screens for each
+    right: true
+    note: Yes. 4 × 4.
+  - t: Live updates got four times dearer each
+    note: The price of one stayed the same.
+  - t: The other branches send more than they should
+    note: They send just what they were told to.
+  then: 'Costs grow in different **shapes**: flat, with use, piling up, or *users × users*. The shape wins over
+    the starting price. What makes a line grow is called a **cost driver**. Find it while the line is still small.'
+- kind: ask
+  alt: 'January: 280 dollars for 4,000 visits. June: 560 dollars for 14,000 visits.'
+  caption: 'In June the bill’s twice as high. Dr. Osei’s alarmed: “Where are we wasting money?” What do you look
+    at before you answer?'
+  views:
+  - t: January
+    code:
+    - bill    $280
+    - visits  4,000
+  - t: June
+    code:
+    - bill    $560
+    - visits  14,000
+  options:
+  - t: Which line has the highest price
+    note: Useful later. First find out whether there’s a problem.
+  - t: What one visit costs
+    right: true
+    note: Yes. 7 cents in January, 4 cents in June.
+  - t: How to get back to $280
+    note: With 14,000 visits?
+  then: 'A bill that grows isn’t a fault by itself. Divide it by what the clinic gets out of it: **cost per visit**.
+    If that falls, you’re growing well. If it rises, go looking for the driver.'
