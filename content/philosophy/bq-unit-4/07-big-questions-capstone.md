@@ -414,7 +414,7 @@ exercises:
 - key: capstone-own-1
   concept: owning-technology-decisions
   kind: end_check
-  stage: transfer
+  stage: apply
   dimension: application
   format: choice
   prompt: The board decides against your position. It gives reasons, names the strongest objection and a date when
