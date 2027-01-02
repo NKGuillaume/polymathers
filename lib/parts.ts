@@ -1,4 +1,13 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "ai-engineering": [
+    ["standing-on-big-models", "Unit 1. Model answers and how to test them"],
+    ["what-the-model-reads", "Unit 2. Prompts and output formats"],
+    ["looking-it-up", "Unit 3. Retrieval"],
+    ["models-that-act", "Unit 4. Tools and agents"],
+    ["aie-26-prompt-injection", "Unit 5. Attacks, permissions and approval"],
+    ["aie-30-regression", "Unit 6. Checks, proof and trust"],
+    ["aie-capstone", "Capstone"],
+  ],
   "databases": [
     ["db-01-tables", "Unit 1. Tables and data modeling"],
     ["db-07-sql", "Unit 2. Queries and joins"],

@@ -5,7 +5,6 @@ import { loadContent } from "@/lib/content/load";
 const PHONE_CODE_CHARACTERS = 36;
 const CODE_BLOCK = /^```[^\n]*\n([\s\S]*?)^```/gm;
 const WIDE_LINES_BEFORE_THIS_TEST: Record<string, number> = {
-  "ai-engineering": 7,
   "code-hidden-language": 1,
   "code-patterns": 156,
   "data-intensive-applications": 5,

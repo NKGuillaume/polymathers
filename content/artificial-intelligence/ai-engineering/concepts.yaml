@@ -1,36 +1,22 @@
-- slug: building-on-foundation-models
-  name: Building on foundation models
-  definition: Starting from a large general model that somebody else has trained, and adapting it to a task, instead
-    of training one from nothing.
-  prereqs:
-  - next-token-prediction
-  - supervised-learning
 - slug: token-sampling
   name: Sampling the next token
   definition: Drawing the next token from the model's probabilities. Temperature, top-k and top-p decide how much
     chance is allowed.
   prereqs:
   - next-token-prediction
-- slug: structured-model-output
-  name: Structured output
-  definition: Getting a model to answer in a fixed format, such as JSON, and checking the format and values before
-    a program uses them.
+- slug: ai-grounding
+  name: Confident wrong answers
+  definition: A hallucination is a plausible answer without adequate factual grounding.
   prereqs:
   - token-sampling
-  - web-apis-and-json
 - slug: evaluating-open-answers
   name: Evaluating open answers
   definition: Judging output that has many acceptable forms, by splitting quality into criteria and using the most
     exact check that each one allows.
   prereqs:
+  - ai-grounding
   - held-out-testing
   - hallucination
-- slug: ai-as-judge
-  name: A model as judge
-  definition: Using one model to score or compare the answers of others. It is quick, but has biases, so it must
-    be compared with human judgement.
-  prereqs:
-  - evaluating-open-answers
 - slug: own-evaluation-sets
   name: Your own evaluation set
   definition: A collection of marked cases from your real task. It is used to choose a model and to test every later
@@ -38,6 +24,178 @@
   prereqs:
   - evaluating-open-answers
   - sampling-variation
+- slug: comparable-scores
+  name: Keeping scores comparable
+  definition: Comparing only scores that come from the same judge, and marking the old answers again whenever the
+    judge changes.
+  prereqs:
+  - own-evaluation-sets
+- slug: ai-as-judge
+  name: A model as judge
+  definition: Using one model to score or compare the answers of others. It is quick, but has biases, so it must
+    be compared with human judgement.
+  prereqs:
+  - evaluating-open-answers
+- slug: prompt-and-context-design
+  name: Designing prompts and context
+  definition: 'Choosing what the model reads: clear instructions, examples and only the facts that the task needs,
+    in a useful order.'
+  prereqs:
+  - token-sampling
+  - attention
+- slug: ai-instructions
+  name: Instructions, task, rules and format
+  definition: A prompt can name the job, the rules and the output format.
+  prereqs:
+  - prompt-and-context-design
+- slug: ai-few-shot
+  name: Examples in the prompt
+  definition: Few-shot prompting supplies worked input and output pairs.
+  prereqs:
+  - ai-instructions
+- slug: ai-budget
+  name: Choosing what goes in the prompt
+  definition: A context window is a limited budget shared by the request and generated answer in this example.
+  prereqs:
+  - prompt-and-context-design
+- slug: structured-model-output
+  name: Structured output
+  definition: Getting a model to answer in a fixed format, such as JSON, and checking the format and values before
+    a program uses them.
+  prereqs:
+  - ai-instructions
+  - web-apis-and-json
+- slug: ai-fact-validation
+  name: Right format, wrong value
+  definition: Syntactic validation checks shape.
+  prereqs:
+  - structured-model-output
+- slug: inference-speed-and-cost
+  name: Speed and cost of inference
+  definition: Running a model costs time and money for every token. Batching, caching and shorter output change
+    the balance.
+  prereqs:
+  - token-sampling
+  - tail-latency
+  - caching
+- slug: retrieval-augmented-generation
+  name: Retrieval-augmented generation
+  definition: Fetching passages that match a question and giving them to the model, so that the answer can rest
+    on them.
+  prereqs:
+  - prompt-and-context-design
+  - hallucination
+- slug: ai-citations
+  name: Citations
+  definition: A citation is a pointer.
+  prereqs:
+  - retrieval-augmented-generation
+- slug: ai-text-vectors
+  name: Embeddings
+  definition: An embedding represents text as a list of numbers.
+  prereqs:
+  - retrieval-augmented-generation
+- slug: keyword-and-embedding-search
+  name: Keyword search, embedding search and reranking
+  definition: Keyword search matches words, and embedding search matches meaning. A reranker sorts the best candidates
+    again with more care.
+  prereqs:
+  - ai-text-vectors
+  - precision-recall
+- slug: ai-chunks
+  name: Cutting documents into pieces
+  definition: A chunk is a passage retrieved as one unit.
+  prereqs:
+  - retrieval-augmented-generation
+- slug: ai-search-trace
+  name: Search errors and answer errors
+  definition: Inspect the passages the model actually received.
+  prereqs:
+  - retrieval-augmented-generation
+- slug: when-to-fine-tune
+  name: When to fine-tune
+  definition: Training an existing model further on examples. It suits lasting behaviour better than changing facts.
+    LoRA trains only a small addition.
+  prereqs:
+  - own-evaluation-sets
+  - gradient-descent
+- slug: tool-using-agents
+  name: Agents and tools
+  definition: 'A model in a loop: it asks for a tool, a program runs it, and the result helps the model to choose
+    the next step.'
+  prereqs:
+  - structured-model-output
+- slug: ai-loop
+  name: The agent loop
+  definition: An agent loop alternates between a decision, an allowed action and an observation.
+  prereqs:
+  - tool-using-agents
+- slug: ai-stop
+  name: When an agent should stop
+  definition: A timeout leaves the outcome unknown.
+  prereqs:
+  - ai-loop
+- slug: ai-chain-risk
+  name: Small errors multiply
+  definition: For a chain that needs every stage, multiply each chance of success given all previous stages succeeded.
+  prereqs:
+  - ai-loop
+- slug: building-on-foundation-models
+  name: Building on foundation models
+  definition: Starting from a large general model that somebody else has trained, and adapting it to a task, instead
+    of training one from nothing.
+  prereqs:
+  - tool-using-agents
+  - next-token-prediction
+  - supervised-learning
+- slug: prompt-injection
+  name: Prompt injection
+  definition: Text that makes a model follow an attacker's instructions. It may come from the user or be hidden
+    in material that the model reads.
+  prereqs:
+  - prompt-and-context-design
+- slug: ai-layers
+  name: Why no defense stops every attack
+  definition: Defense in depth uses several controls with different failure modes.
+  prereqs:
+  - prompt-injection
+- slug: agent-permissions
+  name: Limits for agents
+  definition: Giving an agent only the tools, access and freedom that its task needs, with limits enforced outside
+    the model.
+  prereqs:
+  - tool-using-agents
+- slug: ai-approval
+  name: What the approver needs to see
+  definition: Show who is affected, what changes, sensitive fields and whether the action can be undone.
+  prereqs:
+  - agent-permissions
+- slug: ai-regression
+  name: Turn corrections into checks
+  definition: A regression test turns a verified correction into a repeatable check.
+  prereqs:
+  - own-evaluation-sets
+- slug: ai-run-evidence
+  name: Proof, not “done”
+  definition: Match evidence to the claim.
+  prereqs:
+  - ai-regression
+- slug: ai-invariants
+  name: Rules that must always hold
+  definition: An invariant is a rule that must hold for every allowed state or transition.
+  prereqs:
+  - ai-run-evidence
+- slug: ai-delegation
+  name: When an agent may act alone
+  definition: Grant autonomy per action.
+  prereqs:
+  - ai-approval
+- slug: guardrails-and-feedback
+  name: Guardrails, monitoring and feedback
+  definition: Checks around a model, records of what it does, and signals from users that lead to new test cases.
+  prereqs:
+  - ai-delegation
+  - service-level-objectives
 - slug: judge-bias-tests
   name: Testing a judge for bias
   definition: Changing one thing that should not count, such as length or order, and seeing whether the judge changes
@@ -57,64 +215,6 @@
   prereqs:
   - ai-as-judge
   - precision-recall
-- slug: comparable-scores
-  name: Keeping scores comparable
-  definition: Comparing only scores that come from the same judge, and marking the old answers again whenever the
-    judge changes.
-  prereqs:
-  - ai-as-judge
-  - own-evaluation-sets
-- slug: prompt-and-context-design
-  name: Designing prompts and context
-  definition: 'Choosing what the model reads: clear instructions, examples and only the facts that the task needs,
-    in a useful order.'
-  prereqs:
-  - building-on-foundation-models
-  - attention
-- slug: prompt-injection
-  name: Prompt injection
-  definition: Text that makes a model follow an attacker's instructions. It may come from the user or be hidden
-    in material that the model reads.
-  prereqs:
-  - prompt-and-context-design
-- slug: retrieval-augmented-generation
-  name: Retrieval-augmented generation
-  definition: Fetching passages that match a question and giving them to the model, so that the answer can rest
-    on them.
-  prereqs:
-  - prompt-and-context-design
-  - hallucination
-- slug: keyword-and-embedding-search
-  name: Keyword search, embedding search and reranking
-  definition: Keyword search matches words, and embedding search matches meaning. A reranker sorts the best candidates
-    again with more care.
-  prereqs:
-  - retrieval-augmented-generation
-  - precision-recall
-  related:
-  - vector-similarity-search
-- slug: tool-using-agents
-  name: Agents and tools
-  definition: 'A model in a loop: it asks for a tool, a program runs it, and the result helps the model to choose
-    the next step.'
-  prereqs:
-  - structured-model-output
-  - prompt-and-context-design
-- slug: agent-permissions
-  name: Limits for agents
-  definition: Giving an agent only the tools, access and freedom that its task needs, with limits enforced outside
-    the model.
-  prereqs:
-  - tool-using-agents
-  - prompt-injection
-- slug: when-to-fine-tune
-  name: When to fine-tune
-  definition: Training an existing model further on examples. It suits lasting behaviour better than changing facts.
-    LoRA trains only a small addition.
-  prereqs:
-  - building-on-foundation-models
-  - gradient-descent
-  - retrieval-augmented-generation
 - slug: fine-tuning-data
   name: Data for fine-tuning
   definition: Examples that are correct, varied and free of duplicates. Generated examples can help if they are
@@ -123,18 +223,3 @@
   - when-to-fine-tune
   - overfitting
   - dataset-bias
-- slug: inference-speed-and-cost
-  name: Speed and cost of inference
-  definition: Running a model costs time and money for every token. Batching, caching and shorter output change
-    the balance.
-  prereqs:
-  - token-sampling
-  - tail-latency
-  - caching
-- slug: guardrails-and-feedback
-  name: Guardrails, monitoring and feedback
-  definition: Checks around a model, records of what it does, and signals from users that lead to new test cases.
-  prereqs:
-  - own-evaluation-sets
-  - agent-permissions
-  - service-level-objectives

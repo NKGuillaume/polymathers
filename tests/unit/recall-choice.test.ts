@@ -5,7 +5,6 @@ import { loadContent } from "@/lib/content/load";
 const MAX_RECALL_CHOICE_SHARE = 1 / 4;
 
 const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
-  "ai-engineering": 10,
   "algebra": 6,
   "code-hidden-language": 6,
   "code-patterns": 36,
