@@ -600,28 +600,25 @@ exercises:
   concept: low-rank-prediction
   kind: end_check
   stage: recall
-  dimension: recall
-  text: average + the {{person’s}} number × the {{film’s}} number
-  decoys:
-  - shop’s
-  - year’s
-  format: blanks
-  prompt: How does the model predict a rating?
-  reference_answer: Both numbers come from ratings that you know.
-  difficulty: 1
+  dimension: application
+  answer: 0.5
+  tolerance: 0.001
+  format: numeric
+  prompt: A film’s average is 3, and its number is 2. For Ben, the model predicts 4 stars. What’s Ben’s number?
+  reference_answer: 3 + Ben’s number × 2 = 4, so it’s 0.5.
+  difficulty: 2
 - key: filling-recall-2
   concept: low-rank-prediction
   kind: end_check
   stage: recall
-  dimension: recall
-  text: '{{Leave it out}} of the fit. It is unknown, not {{0}}.'
-  decoys:
-  - Guess it
-  - '5'
-  format: blanks
-  prompt: What do you do with a rating that’s missing?
-  reference_answer: Stored as 0, it would count as hatred.
-  difficulty: 1
+  dimension: application
+  answer: 3
+  tolerance: 0
+  format: numeric
+  prompt: Ana gave 2 and 4 stars, and hasn’t seen the third film. A program says that Ana’s average is 2. What should
+    it say?
+  reference_answer: 'The program counted the gap as 0 stars. Leave it out: (2 + 4) / 2 = 3.'
+  difficulty: 2
 - key: filling-apply-1
   concept: low-rank-prediction
   kind: end_check

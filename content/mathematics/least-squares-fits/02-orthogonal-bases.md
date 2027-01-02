@@ -736,15 +736,14 @@ exercises:
   concept: orthogonal-bases
   kind: end_check
   stage: recall
-  dimension: recall
-  text: When the two lines cross at a {{right angle}}, so the dot product of their arrows is {{0}}.
-  decoys:
-  - slant
-  - '1'
-  format: blanks
-  prompt: When do two shadows add up to the arrow again?
-  reference_answer: Then the lines share nothing, and nothing is counted twice.
-  difficulty: 1
+  dimension: application
+  answer: -6
+  tolerance: 0
+  format: numeric
+  prompt: You want the shadows on [3, 1] and on [2, k] to add up to the arrow again, for every arrow. What must
+    k be?
+  reference_answer: 'The lines have to cross at a right angle: 3 × 2 + 1 × k = 0, so k = −6.'
+  difficulty: 2
 - key: shadows-apply-1
   concept: orthogonal-bases
   kind: end_check
@@ -798,37 +797,27 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - u = np.array([3, 1])
-  - v = np.array([1, 3])
-  - parts = [cast(b, u), cast(b, v)]
-  wrong: 1
-  fix: v = np.array([-1, 3])
+  - u = np.array([2, 0])
+  - v = np.array([0, 1])
+  - adds_up = np.isclose(u @ u, v @ v)
+  wrong: 2
+  fix: adds_up = np.isclose(u @ v, 0)
   decoys:
-  - v = np.array([6, 2])
-  - v = np.array([-1, -3])
+  - adds_up = u[0] * v[1] != u[1] * v[0]
+  - adds_up = np.isclose(u @ v, 1)
   replies:
-  - piece: v = np.array([6, 2])
-    note: That’s the same line as `u`.
-  - piece: v = np.array([-1, -3])
-    note: −3 − 3 = −6. Flip only one sign.
+  - piece: adds_up = u[0] * v[1] != u[1] * v[0]
+    note: That only asks for two different lines. [1, 0] and [1, 1] pass, and their shadows count something twice.
+  - piece: adds_up = np.isclose(u @ v, 1)
+    note: At a right angle the dot product is 0, not 1.
   format: fix
-  prompt: This should split an arrow into two parts that add up to it again. Fix the wrong line.
-  reference_answer: 3 × −1 + 1 × 3 = 0, so the two lines cross at a right angle.
+  prompt: Do the shadows on u and v add up to the arrow again? For [2, 0] and [0, 1] they do, but the program says
+    False.
+  reference_answer: How long the two arrows are doesn’t matter. They have to cross at a right angle.
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: orthogonal-projection -->
-<!-- short -->
-
-<!-- task: back-to-one-projection -->
-
-<!-- task: back-to-crossing-it -->
-
-<!-- task: back-to-two-walks -->
-
 ## Bring Maya back {#adding}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: orthogonal-bases -->
 <!-- short -->
 
@@ -850,6 +839,17 @@ Leave projections alone for a moment. How much of [1, 1] and how much of [1, −
 <!-- task: which-pairs-work -->
 
 <!-- task: basis-claims -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: orthogonal-projection -->
+<!-- short -->
+
+<!-- task: back-to-one-projection -->
+
+<!-- task: back-to-crossing-it -->
+
+<!-- task: back-to-two-walks -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

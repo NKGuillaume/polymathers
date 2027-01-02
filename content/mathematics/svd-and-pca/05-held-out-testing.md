@@ -89,15 +89,15 @@ exercises:
     right: 2
     reply: 'The misses are 2, −2, 2, −2: typically 2.'
   - kind: choice
-    ask: Is the model any good?
+    ask: On these four, which one did better?
     right:
-    - Yes, it beats “always 3”
+    - The model, by half the typical miss
     wrong:
-    - t: No, it never hit a rating
+    - t: “Always 3”, because the model never hit a rating
       note: Nobody hits them all. The question is by how much it misses.
-    - t: Nobody can tell from four
-      note: Four are few. They still speak for it, not against.
-    reply: It’s off by half as much.
+    - t: Neither, because four ratings are too few to compare
+      note: They’re too few for a promise about all films. On these four, 1 is still less than 2.
+    reply: It’s off by half as much. Before you promise that to anyone, hide more than four.
   format: steps
   prompt: 'Four ratings were hidden: 5, 1, 5, 1. Without seeing them, the model predicted 4, 2, 4, 2.'
   reference_answer: The model is typically off by 1, and “always 3” by 2. It’s off by half as much.
@@ -688,16 +688,21 @@ exercises:
   concept: held-out-testing
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Hide some known ratings
-  - Fit the model to the rest
-  - Predict the hidden ones
-  - Work out the typical miss
-  format: order
-  prompt: Put the steps of “hide and check” in order.
-  reference_answer: The hidden ones must be out before the fit begins.
-  difficulty: 1
+  dimension: application
+  groups:
+    Honest:
+    - Hide 1,000 ratings, then average the rest
+    - Hide each person’s newest rating, then fit
+    Spoiled:
+    - Average all ratings, then hide 1,000
+    - Change the model until the hidden ones fit
+  replies:
+  - piece: Average all ratings, then hide 1,000
+    note: The averages already know the hidden ones.
+  format: sort
+  prompt: You want to know how well a model does on ratings it has never seen. Which tests are honest?
+  reference_answer: Anything that is worked out from the hidden ratings carries them into the model, averages too.
+  difficulty: 2
 - key: hiding-apply-1
   concept: held-out-testing
   kind: end_check
@@ -759,17 +764,8 @@ exercises:
   reference_answer: Pick among 500, and chance picks along. Keep a second hidden group for the final test.
   difficulty: 4
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: residuals -->
-<!-- short -->
-
-<!-- task: back-to-the-typical-miss -->
-
-<!-- task: back-to-filling-in -->
-
 ## Hide and check {#hide}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: held-out-testing -->
 <!-- short -->
 
@@ -800,6 +796,15 @@ Try 500 models on the same hidden ratings, and the winner may simply have been l
 So careful teams hide **two** groups. One chooses the model. The other is opened once, at the very end, and says how good it really is.
 
 <!-- task: testing-claims -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: residuals -->
+<!-- short -->
+
+<!-- task: back-to-the-typical-miss -->
+
+<!-- task: back-to-filling-in -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

@@ -789,28 +789,26 @@ exercises:
   concept: singular-value-decomposition
   kind: end_check
   stage: recall
-  dimension: recall
-  text: One {{size}}, one number for each {{row}}, and one number for each {{column}}.
-  decoys:
-  - average
-  - table
-  format: blanks
-  prompt: What is one piece of an SVD made of?
-  reference_answer: Multiply the three, and you have what the piece adds to a spot.
-  difficulty: 1
+  dimension: application
+  answer: 0.4
+  tolerance: 0.001
+  format: numeric
+  prompt: One piece of a table has the size 10, and Ana’s number in it is 0.5. At Ana and Heist, the piece adds
+    2. What’s the number of Heist?
+  reference_answer: 10 × 0.5 × film = 2, so the film’s number is 2 / 5 = 0.4.
+  difficulty: 2
 - key: svd-recall-2
   concept: singular-value-decomposition
   kind: end_check
   stage: recall
-  dimension: recall
-  text: As many as its {{rank}}. For a good copy, keep the {{largest}} ones.
-  decoys:
-  - average
-  - newest
-  format: blanks
-  prompt: How many pieces rebuild a table exactly?
-  reference_answer: Each piece brings one direction.
-  difficulty: 1
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: A table of 50 people and 20 films has the sizes 9, 4, 0, 0 and so on. How many pieces do you need to rebuild
+    it exactly?
+  reference_answer: A piece of size 0 adds nothing. As many pieces as the rank are enough.
+  difficulty: 2
 - key: svd-apply-1
   concept: singular-value-decomposition
   kind: end_check
@@ -860,19 +858,8 @@ exercises:
     million.
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: rank-and-null-space -->
-<!-- short -->
-
-<!-- task: back-to-rank -->
-
-<!-- task: back-to-stretching -->
-
-<!-- task: back-to-leftover-parts -->
-
 ## Rebuild a table from pieces {#pieces}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: singular-value-decomposition -->
 <!-- short -->
 
@@ -901,6 +888,17 @@ In the second piece, action fans and action films have 0.5, and the others have 
 <!-- task: svd-claims -->
 
 <!-- task: read-the-sizes -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: rank-and-null-space -->
+<!-- short -->
+
+<!-- task: back-to-rank -->
+
+<!-- task: back-to-stretching -->
+
+<!-- task: back-to-leftover-parts -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

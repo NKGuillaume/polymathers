@@ -31,7 +31,7 @@ exercises:
       note: 'They didn’t: [4, 0] and [0, 4].'
     - t: The scores were added up wrong
       note: 'Check one: 4 × 2 + 0 × 2 = 8. It’s right.'
-    - t: Three films are too few
+    - t: Three films are too few to tell anyone apart
       note: Two would do, if they went different ways.
     reply: Each one is as much action as romance, so the rank is 1.
   - kind: line
@@ -72,7 +72,7 @@ exercises:
     right:
     - They still tie on a film like [1, 0]
     wrong:
-    - t: They tie on the film [4, 4] too
+    - t: They tie on the films [4, 4] and [7, 7] as well
       note: Your claim says so. It doesn’t test it.
     - t: Anna likes the next film
       note: One happy viewer doesn’t test it.
@@ -139,7 +139,7 @@ exercises:
     right:
     - Their raw scores turn out to be the same
     wrong:
-    - t: A third viewer gets a 10 too
+    - t: A third viewer with another taste gets a 10 as well
       note: Your claim expects that. It’s no test.
     - t: The sisters agree on one film
       note: People with different tastes can still agree on one film.
@@ -206,8 +206,8 @@ exercises:
     wrong:
     - t: The film [0, 0] comes back as [0, 0]
       note: It does in either direction. That tests nothing.
-    - t: The team liked the film better before
-      note: That’s taste. The numbers are the question.
+    - t: The film [2, 0] comes back twice as large as it should
+      note: 'Your claim expects that: the same wrong step, for every film.'
     reply: Then step 1 isn’t the cause.
   format: steps
   prompt: 'The team writes: “We took the lean out of the film [4, 2]. It should come back as [3, 3]. It came back
@@ -234,7 +234,7 @@ exercises:
     right:
     - The two axes lie on one line
     wrong:
-    - t: Film 2 was typed in wrong
+    - t: The second film was typed in wrong
       note: '[3, 1] is a film like any other. Look at what it’s measured with.'
     - t: The axes are too long
       note: Long axes only make the numbers smaller.
@@ -302,7 +302,7 @@ exercises:
     wrong:
     - t: The ratings disagree
       note: Then the last row would say something like 0 = 3.
-    - t: '[4, 0] doesn’t fit her ratings'
+    - t: '[4, 0] doesn’t even fit her two ratings'
       note: 'It does: 4 and 8. It just isn’t the only one.'
     - t: She changed her mind
       note: Maybe, but her two ratings fit a romance fan just fine.
@@ -337,7 +337,7 @@ exercises:
     wrong:
     - t: '[4, 0] gives a 4 and an 8'
       note: It does. Your claim says that others do too.
-    - t: She rates [3, 6] a 12
+    - t: She rates [3, 6] next, and gives it a 12
       note: That’s the same film once more, and nothing new.
     reply: Then the two ratings would pin her down.
   format: steps
@@ -364,7 +364,7 @@ exercises:
     right:
     - The ratings disagree a little
     wrong:
-    - t: There are too few ratings
+    - t: There are too few ratings to find a taste
       note: Three ratings are more than enough for two numbers. Too few would leave many tastes open, not none.
     - t: One film repeats another
       note: '[2, 1] is a mix of the others. What clashes is its rating.'
@@ -399,7 +399,7 @@ exercises:
     wrong:
     - t: Another viewer gets a taste
       note: Their ratings may agree. That doesn’t test hers.
-    - t: She rates a fourth film
+    - t: She rates a fourth film, and there’s still no taste
       note: One more rating can’t take the clash away.
     reply: Then the ratings wouldn’t clash.
   format: steps
@@ -433,7 +433,7 @@ exercises:
     right:
     - One film gives their difference a 3
     wrong:
-    - t: A third viewer gets other scores
+    - t: A third viewer gets other scores for all 40 films
       note: They differ from the two in another way. That’s fine.
     - t: The 41st film is a comedy
       note: What it’s called doesn’t matter. What does it score on the difference?
@@ -481,15 +481,13 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Take the difference of the two inputs
-  - Send the difference through the matrix
-  - If it gives zeros, add a row that notices it
-  format: order
-  prompt: Two inputs give the same output. Put your steps in order.
-  reference_answer: If the difference doesn’t give zeros, the matrix can tell them apart, and the cause comes later.
-  difficulty: 1
+  dimension: application
+  answer: -2
+  tolerance: 0
+  format: numeric
+  prompt: The inputs [5, 1] and [2, 3] give the same output. So the matrix misses the change [3, k]. What’s k?
+  reference_answer: '[5, 1] − [2, 3] = [3, −2]. The matrix sends that to zero.'
+  difficulty: 2
 - key: same-apply-1
   concept: claim-and-evidence
   kind: end_check

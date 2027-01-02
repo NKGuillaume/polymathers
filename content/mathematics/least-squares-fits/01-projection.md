@@ -938,28 +938,34 @@ exercises:
   concept: orthogonal-projection
   kind: end_check
   stage: recall
-  dimension: recall
-  text: It crosses the line at a {{right}} angle, so its dot product with the line is {{0}}.
-  decoys:
-  - sharp
-  - '1'
-  format: blanks
-  prompt: What is always true of what’s left over after a projection?
-  reference_answer: Otherwise you could slide along the line and get closer.
-  difficulty: 1
+  dimension: application
+  answer: 5
+  tolerance: 0
+  format: numeric
+  prompt: 'Someone says that [2, 1] is the closest spot to [3, 4] on the line of [2, 1]. Test it: dot what’s left
+    over with the line’s arrow. What do you get?'
+  reference_answer: '[3, 4] − [2, 1] = [1, 3], and [1, 3] · [2, 1] = 5. At the closest spot it would be 0. So go
+    further along, to [4, 2].'
+  difficulty: 2
 - key: projection-recall-4
   concept: orthogonal-projection
   kind: end_check
   stage: recall
-  dimension: recall
-  text: (a · b) / ({{a · a}}) × {{a}}
+  dimension: application
+  text: '{{12}} / {{4}} of a'
   decoys:
-  - b · b
-  - b
+  - '40'
+  - '2'
+  replies:
+  - piece: '40'
+    note: b is the one that throws the shadow. Divide by the line’s own arrow.
+  - piece: '2'
+    note: That’s the length of a. Here you need a · a.
   format: blanks
-  prompt: Complete the shadow of b on the line of a.
-  reference_answer: Measure with the line’s arrow, then stretch the line’s arrow.
-  difficulty: 1
+  prompt: You want the shadow of b on the line of a. You know that a · b = 12, a · a = 4 and b · b = 40. How much
+    of a is it?
+  reference_answer: Divide by the arrow whose line it is. The shadow is 3 × a.
+  difficulty: 2
 - key: projection-apply-3
   concept: orthogonal-projection
   kind: end_check

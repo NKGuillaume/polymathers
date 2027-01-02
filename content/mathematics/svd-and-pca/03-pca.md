@@ -636,16 +636,20 @@ exercises:
   concept: principal-components
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Average every column
-  - Take the averages away
-  - Run the SVD
-  - Read the directions from the rows of Vt
-  format: order
-  prompt: Put the steps of PCA in order.
-  reference_answer: Center first. Otherwise the first direction only points at the average.
-  difficulty: 1
+  dimension: application
+  groups:
+    What everybody shares:
+    - You ran the SVD on the raw stars
+    - All of its numbers are about the same
+    How people differ:
+    - You took each film’s average away first
+    - Action films get a plus, and romances a minus
+  format: sort
+  prompt: Each column is a film, each row a person, and the stars go from 1 to 5. What does the first direction
+    show in each case?
+  reference_answer: Raw stars all sit far from 0, so the first direction points at the average. Take it away first,
+    and the differences are left.
+  difficulty: 2
 - key: pca-apply-1
   concept: principal-components
   kind: end_check
@@ -748,14 +752,14 @@ Add a third column: the length of the films, in minutes. Stars differ by 1 or 2.
 
 <!-- figure: 4 -->
 
-<!-- task: pca-claims -->
+<!-- task: the-middle-got-in-the-way -->
 
-## Put it together {#together}
+## Try to break it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: principal-components -->
 <!-- short -->
 
-<!-- task: the-middle-got-in-the-way -->
+<!-- task: pca-claims -->
 
 ### Tell a friend
 Take the average away, use one scale, and keep the direction in which people differ the most.

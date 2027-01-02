@@ -861,28 +861,26 @@ exercises:
   concept: symmetric-matrices
   kind: end_check
   stage: recall
-  dimension: recall
-  text: The number at row 2, column 5 equals the one at row {{5}}, column {{2}}.
-  decoys:
-  - '3'
-  - '7'
-  format: blanks
-  prompt: What makes a matrix symmetric?
-  reference_answer: It’s the same after a flip.
-  difficulty: 1
+  dimension: application
+  answer: 7
+  tolerance: 0
+  format: numeric
+  prompt: A table says how well each pair of friends gets along, so it’s symmetric. Row 2 is [1, 0, 7]. What stands
+    in row 3, column 2?
+  reference_answer: Row 3, column 2 is the same pair as row 2, column 3.
+  difficulty: 2
 - key: symmetric-recall-2
   concept: symmetric-matrices
   kind: end_check
   stage: recall
-  dimension: recall
-  text: It only {{stretches}}, along directions that cross at a {{right}} angle.
-  decoys:
-  - turns
-  - sharp
-  format: blanks
-  prompt: What does a symmetric matrix do?
-  reference_answer: There’s no twist in it.
-  difficulty: 1
+  dimension: application
+  answer: 5
+  tolerance: 0
+  format: numeric
+  prompt: A symmetric matrix stretches [1, 1] by 4 and leaves [1, −1] as it is. Where does [2, 0] land? Give the
+    first number.
+  reference_answer: '[2, 0] = [1, 1] + [1, −1]. That lands on [4, 4] + [1, −1] = [5, 3].'
+  difficulty: 2
 - key: symmetric-apply-1
   concept: symmetric-matrices
   kind: end_check
