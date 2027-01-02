@@ -1,0 +1,251 @@
+hcw-speed-up:
+- kind: ask
+  alt: 'A game level takes 10 seconds to start: 6 for unpacking and 4 for downloading.'
+  caption: 'A game level takes **10 seconds** to start: 6 for unpacking, 4 for downloading. Your new unpacker is
+    three times as fast. How long does the level take to start now?'
+  guess: three-times-faster
+  views: []
+  options:
+  - t: About 3.3 seconds
+  - t: 6 seconds
+  - t: 8 seconds
+- kind: explore
+  alt: Bars for unpacking, downloading and the total. As unpacking gets faster, the total falls from 10 to 7, 6,
+    4.6 and finally 4 seconds, but never below.
+  caption: Make the unpacker faster. What does the total do?
+  control: Unpacker
+  start: 0
+  frames:
+  - t: as it was
+    figure:
+      kind: bars
+      alt: 'Starting the level: unpacking 6 seconds, downloading 4 seconds, in total 10 seconds.'
+      caption: In total 10 seconds.
+      top: 10
+      bars:
+      - t: Unpack
+        v: 6
+        s: 6 s
+        mark: true
+      - t: Download
+        v: 4
+        s: 4 s
+      - t: Total
+        v: 10
+        s: 10 s
+  - t: 2 times
+    figure:
+      kind: bars
+      alt: 'Starting the level: unpacking 3 seconds, downloading 4 seconds, in total 7 seconds.'
+      caption: In total 7 seconds.
+      top: 10
+      bars:
+      - t: Unpack
+        v: 3
+        s: 3 s
+        mark: true
+      - t: Download
+        v: 4
+        s: 4 s
+      - t: Total
+        v: 7
+        s: 7 s
+  - t: 3 times
+    figure:
+      kind: bars
+      alt: 'Starting the level: unpacking 2 seconds, downloading 4 seconds, in total 6 seconds.'
+      caption: In total 6 seconds.
+      top: 10
+      bars:
+      - t: Unpack
+        v: 2
+        s: 2 s
+        mark: true
+      - t: Download
+        v: 4
+        s: 4 s
+      - t: Total
+        v: 6
+        s: 6 s
+  - t: 10 times
+    figure:
+      kind: bars
+      alt: 'Starting the level: unpacking 0.6 seconds, downloading 4 seconds, in total 4.6 seconds.'
+      caption: In total 4.6 seconds.
+      top: 10
+      bars:
+      - t: Unpack
+        v: 0.6
+        s: 0.6 s
+        mark: true
+      - t: Download
+        v: 4
+        s: 4 s
+      - t: Total
+        v: 4.6
+        s: 4.6 s
+  - t: no time at all
+    figure:
+      kind: bars
+      alt: 'Starting the level: unpacking 0 seconds, downloading 4 seconds, in total 4 seconds.'
+      caption: In total 4 seconds.
+      top: 10
+      bars:
+      - t: Unpack
+        v: 0
+        s: 0 s
+        mark: true
+      - t: Download
+        v: 4
+        s: 4 s
+      - t: Total
+        v: 4
+        s: 4 s
+- kind: ask
+  alt: The level now takes 2 seconds for unpacking and 4 seconds for downloading.
+  caption: The level takes 2 seconds to unpack and 4 to download. You have one more week. What do you work on?
+  after:
+    guess: three-times-faster
+    says:
+      About 3.3 seconds: 'You guessed 3.3: everything divided by 3. But the download didn’t get faster.'
+      6 seconds: 'You guessed 6. Right: 2 for unpacking and 4 for downloading.'
+      8 seconds: 'You guessed 8. It’s better than that: unpacking falls from 6 to 2 seconds.'
+  views: []
+  options:
+  - t: The unpacker, since you know it well by now
+    note: Even at zero, it would save only 2 seconds.
+  - t: Both, a bit of each
+    note: You can. But an hour spent on the 4 seconds can bring more.
+  - t: The download, now the larger part
+    right: true
+    note: Yes. Half of 4 is more than all of 2.
+  then: 'A part that gets faster saves at most the time it took. So two questions come first: **how large is its
+    share**, and **what’s left without it**? This is known as **Amdahl’s law**.'
+- kind: ask
+  alt: A job takes 100 seconds on one core. 20 seconds of it cannot be shared among cores.
+  caption: A job takes 100 seconds on one core. 20 of them can’t be shared. A seller offers a machine with 1,000
+    cores. Is it 1,000 times as fast?
+  views: []
+  options:
+  - t: No, not even 5 times
+    right: true
+    note: Yes. The 20 seconds stay, and 100 ÷ 20 = 5.
+  - t: Yes, since every core does its share
+    note: Of the 80 seconds, yes. What about the other 20?
+  - t: No, about 800 times, since 80% is shared
+    note: 'Add it up: almost 0 seconds for the shared part, plus 20.'
+  then: More cores shrink only what can be shared. The rest soon decides. Before you buy more cores, find out how
+    large the rest is.
+hcw-batch:
+- kind: ask
+  alt: Saving costs 10 ms for each trip to the disk, plus 1 ms for each score.
+  caption: A game saves scores. Each trip to the disk costs 10 ms, plus 1 ms for each score it carries. A new score
+    arrives every 10 ms. How many do you save at once?
+  guess: best-batch
+  views: []
+  options:
+  - t: One at a time
+  - t: About 20
+  - t: As many as possible
+- kind: explore
+  alt: Two bars for batch sizes 1, 5, 20 and 100. The time for saving falls from 1,100 to 110 ms, while the first
+    score waits longer, from 0 up to 990 ms.
+  caption: Make the batch larger. One bar shrinks and the other one grows. Where would you stop?
+  control: Batch
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: 'In batches of 1: saving all 100 scores takes 1100 ms, and the first score waits 0 ms for the others.'
+      caption: Waiting counts only the time until the batch is full. A score arrives every 10 ms.
+      top: 1100
+      bars:
+      - t: Saving 100
+        v: 1100
+        s: 1100 ms
+      - t: First waits
+        v: 0
+        s: 0 ms
+        mark: true
+  - t: '5'
+    figure:
+      kind: bars
+      alt: 'In batches of 5: saving all 100 scores takes 300 ms, and the first score waits 40 ms for the others.'
+      caption: Waiting counts only the time until the batch is full. A score arrives every 10 ms.
+      top: 1100
+      bars:
+      - t: Saving 100
+        v: 300
+        s: 300 ms
+      - t: First waits
+        v: 40
+        s: 40 ms
+        mark: true
+  - t: '20'
+    figure:
+      kind: bars
+      alt: 'In batches of 20: saving all 100 scores takes 150 ms, and the first score waits 190 ms for the others.'
+      caption: Waiting counts only the time until the batch is full. A score arrives every 10 ms.
+      top: 1100
+      bars:
+      - t: Saving 100
+        v: 150
+        s: 150 ms
+      - t: First waits
+        v: 190
+        s: 190 ms
+        mark: true
+  - t: '100'
+    figure:
+      kind: bars
+      alt: 'In batches of 100: saving all 100 scores takes 110 ms, and the first score waits 990 ms for the others.'
+      caption: Waiting counts only the time until the batch is full. A score arrives every 10 ms.
+      top: 1100
+      bars:
+      - t: Saving 100
+        v: 110
+        s: 110 ms
+      - t: First waits
+        v: 990
+        s: 990 ms
+        mark: true
+- kind: ask
+  alt: Going from batches of 20 to batches of 100 saves 40 ms in total, and the first score waits 800 ms longer.
+  caption: From 20 to 100, saving gets only 40 ms cheaper. Why so little?
+  after:
+    guess: best-batch
+    says:
+      One at a time: You guessed one at a time. Nobody waits, but 1,000 of the 1,100 ms are trips.
+      About 20: 'You guessed about 20. That’s a good balance here: most of the trips are gone, and the wait is short.'
+      As many as possible: You guessed as many as possible. That’s the cheapest, but the first score waits a whole
+        second.
+  views:
+  - t: 100 scores
+    code:
+    - '20 each: 5 x 10 + 100 = 150 ms'
+    - '100 each: 1 x 10 + 100 = 110 ms'
+  options:
+  - t: Large batches are slow to carry
+    note: Each score costs 1 ms, in any batch.
+  - t: The trips were already a small part
+    right: true
+    note: Yes. Of the 150 ms, only 50 were trips. The scores themselves stay.
+  - t: The disk needs a break between trips
+    note: Nothing in the numbers says so.
+  then: A **batch** shares one fixed cost among many items. The first steps save a lot, the later ones hardly anything.
+    Meanwhile the first item waits longer and longer.
+- kind: ask
+  alt: A bus stop. The bus leaves only when all 50 seats are taken, and it is late on a Sunday evening.
+  caption: A bus leaves only when all 50 seats are taken. By day it works well. Late on Sunday there are three of
+    you. What’s missing?
+  views: []
+  options:
+  - t: A smaller bus
+    note: With 20 seats, the three of you wait as well.
+  - t: A faster bus
+    note: It isn’t driving at all.
+  - t: A latest time to leave
+    right: true
+    note: Yes. Full, or ten past, whichever comes first.
+  then: 'A batch needs **two** rules: a size for busy times, and a time limit for quiet ones.'

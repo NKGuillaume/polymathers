@@ -8,6 +8,8 @@ concepts:
 - hcw-caches
 - hcw-locality
 - hcw-cores
+- hcw-speed-up
+- hcw-batch
 exercises:
 - key: field-01
   concept: hcw-hierarchy
@@ -65,6 +67,32 @@ exercises:
     note: "Separate work scales."
   reference_answer: "Yes"
   difficulty: 2
+- key: field-05
+  concept: hcw-speed-up
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: An album opens in 8 seconds, and three quarters of that go into unpacking JPEGs. A new chip does that
+    part three times as fast. How long until the album is open?
+  reference_answer: Three quarters of 8 is 6, and 6 ÷ 3 = 2. The other 2 seconds stay.
+  difficulty: 2
+  answer: 4
+  tolerance: 0
+  unit: s
+- key: field-06
+  concept: hcw-batch
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: Uploading costs 50 ms per connection plus 2 ms per thumbnail. How many ms do 100 thumbnails take in groups
+    of 25?
+  reference_answer: 4 connections × 50 = 200, and 100 × 2 = 200.
+  difficulty: 2
+  answer: 400
+  tolerance: 0
+  unit: ms
 ---
 
 ## A photo app {#brief}

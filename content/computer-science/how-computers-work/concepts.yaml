@@ -166,3 +166,29 @@
   definition: A pointer is an address. Following a bad one reads whatever is there now.
   prereqs:
   - hcw-heap
+- slug: hcw-pipeline
+  name: Pipelining
+  definition: A core starts the next instruction before the last one is finished. A wrong guess or a missing result
+    makes it wait.
+  prereqs:
+  - hcw-assembly
+- slug: hcw-speed-up
+  name: Limits of a speed-up
+  definition: Speeding up one part only saves time in that part. The rest sets the limit.
+  prereqs:
+  - hcw-cores
+- slug: hcw-batch
+  name: Working in batches
+  definition: A batch shares one fixed cost among many items. The first item pays with waiting.
+  prereqs:
+  - hcw-hierarchy
+- slug: hcw-recursion-loop
+  name: Recursion or a loop
+  definition: Each unfinished call keeps a frame on the stack. A loop reuses one frame.
+  prereqs:
+  - hcw-call-stack
+- slug: hcw-buffer
+  name: Buffer overflows
+  definition: Writing past the end of a buffer changes whatever lies next to it in memory.
+  prereqs:
+  - hcw-pointers

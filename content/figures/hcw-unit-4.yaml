@@ -1,0 +1,297 @@
+hcw-recursion-loop:
+- kind: ask
+  alt: Two programs add 50,000 numbers. One uses a loop, the other a function that calls itself for each number.
+  caption: Two Python programs add up 50,000 numbers. One uses a loop. In the other, a function calls itself for
+    each number. Both are correct for 10 numbers. And for 50,000?
+  guess: fifty-thousand
+  views: []
+  options:
+  - t: Both work, one is just slower
+  - t: The one that calls itself stops
+  - t: The loop stops
+- kind: explore
+  alt: The call stack while sum of 3 runs, from one frame up to four frames and back down to one, and next to it
+    the single frame of a loop.
+  caption: Watch the stack while `sum(3)` runs. When can the first frame go?
+  control: Moment
+  start: 0
+  frames:
+  - t: start
+    figure:
+      kind: layers
+      alt: 'The stack holds two frames: main, and on top of it sum(3), which needs sum(2).'
+      caption: sum(3) can’t add yet. It needs sum(2) first.
+      layers:
+      - t: sum(3)
+        n: waits for sum(2)
+        mark: true
+      - t: main
+  - t: deeper
+    figure:
+      kind: layers
+      alt: The stack holds main, sum(3), sum(2) and sum(1). Each waits for the one above it.
+      caption: Three are waiting, and none has added anything.
+      layers:
+      - t: sum(1)
+        n: waits for sum(0)
+        mark: true
+      - t: sum(2)
+        n: waits for sum(1)
+      - t: sum(3)
+        n: waits for sum(2)
+      - t: main
+  - t: deepest
+    figure:
+      kind: layers
+      alt: The stack holds main and four frames from sum(3) up to sum(0), which answers 0.
+      caption: 'Here it turns. sum(0) has an answer: 0.'
+      layers:
+      - t: sum(0)
+        n: answers 0
+        mark: true
+      - t: sum(1)
+        n: waits
+      - t: sum(2)
+        n: waits
+      - t: sum(3)
+        n: waits
+      - t: main
+  - t: on the way back
+    figure:
+      kind: layers
+      alt: sum(0) and sum(1) are finished and gone. sum(2) now answers 3, and sum(3) still waits.
+      caption: 'Only now is anything added: 1, then 3.'
+      layers:
+      - t: sum(2)
+        n: answers 3
+        mark: true
+      - t: sum(3)
+        n: waits
+      - t: main
+  - t: with a loop
+    figure:
+      kind: layers
+      alt: With a loop, the stack holds main and a single frame with total and i, which are overwritten each round.
+      caption: One frame for the whole job. total and i are overwritten.
+      layers:
+      - t: sumLoop
+        n: total 6, i 3
+        mark: true
+      - t: main
+- kind: ask
+  alt: A call of sum for 50,000 numbers needs 50,001 frames at the same time. Python allows about 1,000 levels.
+  caption: '`sum(50000)` needs 50,001 frames at the same moment. Python stops at about 1,000. Why does a loop have
+    no trouble?'
+  after:
+    guess: fifty-thousand
+    says:
+      Both work, one is just slower: You guessed that both work. For 10 numbers, yes. For 50,000, the frames don’t
+        fit.
+      The one that calls itself stops: You guessed that the one that calls itself stops. Right. Python ends it at
+        about 1,000 levels.
+      The loop stops: You guessed that the loop stops. A loop can run a billion rounds in a single frame.
+  views: []
+  options:
+  - t: It finishes each round before the next
+    right: true
+    note: Yes. Nothing waits, so nothing piles up.
+  - t: Loops use the heap instead of the stack
+    note: The loop’s variables are on the stack, too. In how many frames?
+  - t: Python makes an exception for loops
+    note: No exception is needed. What would pile up?
+  then: 'Each **unfinished** call keeps a frame. Recursion needs as many frames as it is deep. When the stack is
+    full, the program stops: a **stack overflow**.'
+- kind: ask
+  alt: A folder tree with 90,000 files, at most 12 folders deep.
+  caption: You search a disk with 90,000 files. The folders are at most 12 deep. Is a function that calls itself
+    for each folder safe?
+  views: []
+  options:
+  - t: No, 90,000 calls are far too many
+    note: Too many at the same time? How many are waiting at once?
+  - t: Yes, about 12 frames at most
+    right: true
+    note: Yes. Each folder is finished before its neighbour begins.
+  - t: No, recursion is never safe
+    note: It is, as long as you know how deep it gets.
+  then: The number of calls doesn’t matter, only the **depth**. For trees, which are wide but not deep, recursion
+    is often the clearest way. For a long chain, take a loop.
+hcw-buffer:
+- kind: ask
+  alt: Memory with 8 places for a name, and behind them one place for lives and one for the level.
+  caption: A game has room for a name with **8** letters. Right behind it in memory are the lives (3) and the level
+    (1). The code copies whatever you type. You type **Maximilian**, with 10 letters. What happens?
+  guess: ten-letters
+  views: []
+  options:
+  - t: The name is cut off
+  - t: The player suddenly has 97 lives
+  - t: The game refuses the name
+- kind: explore
+  alt: 'A row of ten places in memory: eight for a name, then lives and level. With ten letters, the last two overwrite
+    lives and level.'
+  caption: Places 0 to 7 are the name, 8 the lives, 9 the level. Type longer names.
+  control: Name
+  start: 0
+  frames:
+  - t: Ana
+    figure:
+      kind: cells
+      alt: Ana fills places 0 to 2. Lives is 3 and level is 1, as they should be.
+      caption: Three letters. Lives 3, level 1.
+      rows:
+      - label: name, lives, level
+        cells:
+        - A
+        - n
+        - a
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        - '3'
+        - '1'
+        marks: []
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+  - t: Benjamin
+    figure:
+      kind: cells
+      alt: Benjamin fills places 0 to 7 exactly. Lives is still 3, and level is still 1.
+      caption: Eight letters, and it just fits.
+      rows:
+      - label: name, lives, level
+        cells:
+        - B
+        - e
+        - n
+        - j
+        - a
+        - m
+        - i
+        - n
+        - '3'
+        - '1'
+        marks: []
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+  - t: Alexandra
+    figure:
+      kind: cells
+      alt: Alexandra has nine letters. The last one, an a, lands in lives.
+      caption: The ninth letter lands in the lives. Read as a number, “a” is 97.
+      rows:
+      - label: name, lives, level
+        cells:
+        - A
+        - l
+        - e
+        - x
+        - a
+        - n
+        - d
+        - r
+        - a
+        - '1'
+        marks: [8]
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+  - t: Maximilian
+    figure:
+      kind: cells
+      alt: Maximilian has ten letters. The a lands in lives and the n in level.
+      caption: 97 lives, and level 110.
+      rows:
+      - label: name, lives, level
+        cells:
+        - M
+        - a
+        - x
+        - i
+        - m
+        - i
+        - l
+        - i
+        - a
+        - n
+        marks: [8, 9]
+        index:
+        - '0'
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+- kind: ask
+  alt: A loop that copies every letter of the input into a name with 8 places, without comparing the length.
+  caption: Which information is missing in this loop?
+  after:
+    guess: ten-letters
+    says:
+      The name is cut off: You guessed that it’s cut off. That would take a check, and the code has none.
+      The player suddenly has 97 lives: 'You guessed 97 lives. Right: the ninth letter is an “a”, and as a number
+        that’s 97.'
+      The game refuses the name: You guessed that the game refuses. It should, but nobody told it to.
+  views:
+  - t: Copy a name
+    code:
+    - char name[8];
+    - for (i = 0; i < length; i++)
+    - '  name[i] = input[i];'
+  options:
+  - t: How many letters were typed
+    note: That’s `length`, and the loop obeys it.
+  - t: Where the name begins
+    note: '`name` is that address.'
+  - t: How many letters fit
+    right: true
+    note: Yes. The 8 is in the first line only, and the loop never looks at it.
+  then: 'A **buffer** is a stretch of memory with a fixed size. Copying more than fits overwrites what lies behind
+    it: a **buffer overflow**. In C, nobody checks for you.'
+- kind: ask
+  alt: In the stack frame, the address to return to can lie behind a buffer. An oversized input can overwrite it.
+  caption: 'Behind a name in a stack frame, there may be something more important than lives: the **address where
+    the program goes on** after the call. Who decides what’s in there after an overflow?'
+  views: []
+  options:
+  - t: Whoever sent the long input
+    right: true
+    note: Yes. So a name can steer the program.
+  - t: The operating system, which protects it
+    note: It makes this harder today. But it can’t know what belongs in there.
+  - t: Nobody, it’s just a random number
+    note: Random only if the sender wasn’t careful. What if they chose the letters?
+  then: That’s why an overflow is more than a bug. An attacker can choose what is written. Cores, compilers and
+    systems have added hurdles, but the repair is the check.

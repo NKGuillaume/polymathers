@@ -11,6 +11,9 @@ concepts:
 - net-cdn
 - net-lb
 - net-ws
+- net-json
+- net-api
+- net-fetch
 exercises:
 - key: field-01
   concept: net-http-req
@@ -110,6 +113,47 @@ exercises:
     note: "Either side can send on an open socket."
   reference_answer: "An open socket"
   difficulty: 2
+- key: field-08
+  concept: net-json
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: 'The cart page receives `{"items": [{"sku": "A1", "qty": 2}, {"sku": "B7", "qty": 5}]}`. What is `cart.items[1].qty`?'
+  reference_answer: Position 1 is the second article.
+  difficulty: 2
+  answer: 5
+  tolerance: 0
+- key: field-09
+  concept: net-api
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: Checkout was interrupted, and the browser has no idea what got through. What may it repeat without a second
+    thought?
+  reference_answer: An end state can be set twice. A payment adds up.
+  difficulty: 2
+  groups:
+    Repeat:
+    - Reading the delivery options
+    - Setting the address to “Main St 5”
+    Ask the store first:
+    - Paying 40 euros
+    - Creating a new order
+- key: field-10
+  concept: net-fetch
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: The store page asks for reviews (250 ms), stock (150 ms) and similar articles (400 ms), all at the same
+    moment. How many ms until the last one is in?
+  reference_answer: They overlap, so the slowest decides.
+  difficulty: 2
+  answer: 400
+  tolerance: 0
+  unit: ms
 ---
 
 ## An online store {#brief}

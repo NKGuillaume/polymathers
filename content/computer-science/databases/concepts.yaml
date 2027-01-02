@@ -104,3 +104,28 @@
   definition: A migration changes the shape of the tables without losing the rows.
   prereqs:
   - db-tables
+- slug: db-query-clauses
+  name: Clauses of a query
+  definition: A query names columns, a table, a condition, an order and a limit. The condition picks rows before
+    the limit cuts the list.
+  prereqs:
+  - db-sql
+- slug: db-null
+  name: Missing values (NULL)
+  definition: NULL means that a value is missing. Comparing with it gives unknown, and a condition keeps only rows
+    where it is true.
+  prereqs:
+  - db-query-clauses
+- slug: db-having
+  name: Filtering groups
+  definition: WHERE drops rows before the grouping. HAVING drops whole groups after it.
+  prereqs:
+  - db-group
+  - db-query-clauses
+- slug: db-subquery
+  name: Subqueries
+  definition: A query in brackets is answered first. The outer query then uses its value or its list.
+  prereqs:
+  - db-query-clauses
+  - db-null
+  - db-group

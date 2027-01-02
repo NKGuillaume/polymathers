@@ -10,6 +10,10 @@ concepts:
 - db-group
 - db-double
 - db-window
+- db-query-clauses
+- db-null
+- db-having
+- db-subquery
 exercises:
 - key: field-01
   concept: db-sql
@@ -95,6 +99,77 @@ exercises:
     note: "A window does not collapse."
   reference_answer: "A window"
   difficulty: 2
+- key: field-07
+  concept: db-query-clauses
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: order
+  prompt: The league’s page needs the three sides with the most goals in group B. Build it. One line isn’t needed.
+  reference_answer: Filter the group, sort, then cut.
+  difficulty: 2
+  code: true
+  items:
+  - SELECT side, goals
+  - FROM standings
+  - WHERE pool = 'B'
+  - ORDER BY goals DESC
+  - LIMIT 3;
+  decoys:
+  - ORDER BY goals
+  replies:
+  - piece: ORDER BY goals
+    note: Without `DESC`, the sides with the fewest goals come first.
+- key: field-08
+  concept: db-null
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: 24 matches are on the schedule. 9 ended with a home win, 8 without one, and 7 haven’t been played, so
+    their `winner` is NULL. How many rows come back for `winner <> 'home'`?
+  reference_answer: For the 7 open matches the comparison is unknown.
+  difficulty: 2
+  answer: 8
+  tolerance: 0
+  unit: rows
+- key: field-09
+  concept: db-having
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: fix
+  prompt: Referees with more than five red cards in total should be listed. The statement is refused. Repair it.
+  reference_answer: Totals exist only after the grouping.
+  difficulty: 2
+  code: true
+  lines:
+  - SELECT referee, SUM(red)
+  - FROM matches
+  - GROUP BY referee
+  - WHERE SUM(red) > 5;
+  wrong: 3
+  fix: HAVING SUM(red) > 5;
+  decoys:
+  - HAVING red > 5;
+  - ORDER BY SUM(red) > 5;
+  replies:
+  - piece: HAVING red > 5;
+    note: One match rarely has that many. The total counts.
+  - piece: ORDER BY SUM(red) > 5;
+    note: That sorts and drops nobody.
+- key: field-10
+  concept: db-subquery
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: Five strikers scored 2, 4, 6, 8 and 20 times. The coach lists those with `goals > (SELECT AVG(goals) FROM
+    strikers)`. How many names appear?
+  reference_answer: The average is 40 ÷ 5 = 8. Only 20 is above it, since 8 isn’t more than 8.
+  difficulty: 2
+  answer: 1
+  tolerance: 0
 ---
 
 ## A sports league {#brief}

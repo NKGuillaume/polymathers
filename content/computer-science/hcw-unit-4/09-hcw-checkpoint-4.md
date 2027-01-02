@@ -9,6 +9,8 @@ concepts:
 - hcw-call-stack
 - hcw-heap
 - hcw-pointers
+- hcw-recursion-loop
+- hcw-buffer
 exercises:
 - key: field-01
   concept: hcw-compiling
@@ -80,6 +82,36 @@ exercises:
     note: "Freed is not yours."
   reference_answer: "Whatever is there now"
   difficulty: 2
+- key: field-06
+  concept: hcw-recursion-loop
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: A playlist may contain playlists. A helper that calls itself for each inner one is 30 levels deep, and
+    each level needs 200 bytes. How many bytes of stack are in use?
+  reference_answer: 'All 30 are waiting for the one below: 30 × 200.'
+  difficulty: 2
+  answer: 6000
+  tolerance: 0
+  unit: bytes
+- key: field-07
+  concept: hcw-buffer
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: A song file says its artist name is 300 letters long. The player has reserved 64 places and copies all
+    300. What should it have done?
+  reference_answer: Never let the sender decide how much is written.
+  difficulty: 2
+  options:
+  - text: Compared the length with 64 first
+    correct: true
+  - text: Reserved more places, such as 256
+    note: The next file says 1,000.
+  - text: Trusted the file, since it plays
+    note: The length comes from whoever made the file.
 ---
 
 ## A music player {#brief}

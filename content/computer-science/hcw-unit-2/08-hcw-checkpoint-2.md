@@ -9,6 +9,7 @@ concepts:
 - hcw-memory-cells
 - hcw-fetch-decode
 - hcw-assembly
+- hcw-pipeline
 exercises:
 - key: field-01
   concept: hcw-gates
@@ -80,6 +81,19 @@ exercises:
     note: "The processor runs the bits."
   reference_answer: "The machine bits behind the mnemonic"
   difficulty: 2
+- key: field-06
+  concept: hcw-pipeline
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: The cabin’s chip reads a command, decodes it and carries it out, one tick for each part, and it never
+    lets a part stand idle. After how many ticks has it carried out 10 commands that don’t depend on each other?
+  reference_answer: 'The first needs 3, and after that one finishes at each tick: 3 + 9 = 12.'
+  difficulty: 3
+  answer: 12
+  tolerance: 0
+  unit: ticks
 ---
 
 ## An elevator controller {#brief}
