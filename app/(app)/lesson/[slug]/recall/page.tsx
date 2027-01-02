@@ -1,4 +1,5 @@
 import { unitCheckpoint } from "@/lib/unit-route";
+import { coreRoute, isCore } from "@/lib/daily-route";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -100,18 +101,20 @@ export default async function RecallPage({ params, searchParams }: { params: Pro
   const [rows, prereqs, nextRes, partsRes, doneRes, subjectRes] = await Promise.all([
     resultRows(supabase, done),
     prereqMap(supabase),
-    learn.from("lessons").select("slug, title, lesson_concepts(concept_id)").eq("pathway_id", pathway.id).eq("status", "published")
-      .gt("position", lesson.position).order("position").limit(1).maybeSingle(),
-    learn.from("lessons").select("id").eq("pathway_id", pathway.id).eq("status", "published"),
+    learn.from("lessons").select("id, slug, title, lesson_concepts(concept_id)").eq("pathway_id", pathway.id).eq("status", "published")
+      .gt("position", lesson.position).order("position"),
+    learn.from("lessons").select("id, slug").eq("pathway_id", pathway.id).eq("status", "published"),
     learn.from("lesson_progress").select("lesson_id, completed_at, lessons!inner(pathway_id, status)").eq("user_id", user.id).eq("lessons.pathway_id", pathway.id).eq("lessons.status", "published").not("completed_at", "is", null),
     learn.from("subjects").select("slug").eq("id", pathway.subject_id).maybeSingle(),
   ]);
   for (const r of [nextRes, partsRes, doneRes, subjectRes]) if (r.error) throw new Error(`result lookup failed: ${r.error.message}`);
-  const total = partsRes.data!.length;
-  const finished = doneRes.data!.length;
+  const core = coreRoute(partsRes.data!);
+  const total = core.length;
+  const completed = new Set(doneRes.data!.map(d => d.lesson_id));
+  const finished = core.filter(l => completed.has(l.id)).length;
   const mine = doneRes.data!.find((d) => d.lesson_id === lesson.id);
-  const finishedJustNow = !!mine && new Date().getTime() - Date.parse(mine.completed_at) < 120_000;
-  const next = nextRes.data as { slug: string; title: string; lesson_concepts: { concept_id: string }[] } | null;
+  const finishedJustNow = isCore(lesson) && !!mine && new Date().getTime() - Date.parse(mine.completed_at) < 120_000;
+  const next = isCore(lesson) ? nextRes.data!.find(l => isCore(l) && !completed.has(l.id)) : null;
   const gaps = rows.filter((r) => r.status === "gap");
   const holds = next ? blocking(gaps.map((g) => g.id), next.lesson_concepts.map((c) => c.concept_id), prereqs) : [];
   const held = gaps.filter((g) => holds.includes(g.id)).map((g) => g.name);

@@ -1,3 +1,4 @@
+import { isCore } from "@/lib/daily-route";
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { prereqMap } from "@/lib/assess/session";
@@ -24,18 +25,18 @@ export function suggestNext(finished: string, taught: TaughtIdea[], prereqs: Rec
   return { slug, title, ideasBuiltOn };
 }
 
-type TaughtRow = { concept_id: string; lesson_id: string; lessons: { pathways: { slug: string; title: string; subjects: { slug: string } } } };
+type TaughtRow = { concept_id: string; lesson_id: string; lessons: { slug: string; pathways: { slug: string; title: string; subjects: { slug: string } } } };
 
 export async function nextPathway(db: SupabaseClient, userId: string, finished: string): Promise<Suggestion | null> {
   const learn = db.schema("learn");
   const [rows, prereqs, progress] = await Promise.all([
     allRows<TaughtRow>("taught idea lookup", (from, to) =>
-      learn.from("lesson_concepts").select("concept_id, lesson_id, lessons!inner(pathways!inner(slug, title, subjects!inner(slug)))").eq("lessons.status", "published").is("lessons.pathways.owner_id", null)
+      learn.from("lesson_concepts").select("concept_id, lesson_id, lessons!inner(slug, pathways!inner(slug, title, subjects!inner(slug)))").eq("lessons.status", "published").is("lessons.pathways.owner_id", null)
         .order("lesson_id").order("concept_id").range(from, to).overrideTypes<TaughtRow[], { merge: false }>()),
     prereqMap(db),
     allRows<{ lesson_id: string }>("progress lookup", (from, to) =>
       learn.from("lesson_progress").select("lesson_id").eq("user_id", userId).not("completed_at", "is", null).order("lesson_id").range(from, to)),
   ]);
-  const taught = rows.map(({ concept_id, lesson_id, lessons: { pathways } }) => ({ concept: concept_id, lesson: lesson_id, pathway: { slug: pathways.slug, title: pathways.title, subject: pathways.subjects.slug } }));
+  const taught = rows.filter(row => isCore(row.lessons)).map(({ concept_id, lesson_id, lessons: { pathways } }) => ({ concept: concept_id, lesson: lesson_id, pathway: { slug: pathways.slug, title: pathways.title, subject: pathways.subjects.slug } }));
   return suggestNext(finished, taught, prereqs, new Set(progress.map((row) => row.lesson_id)));
 }

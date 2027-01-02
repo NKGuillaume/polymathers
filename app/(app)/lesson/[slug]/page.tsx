@@ -91,7 +91,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     if (s.kind === "card" && s.pause) {
       return {
         kind: "card", section: s.section, page: pageOf(s), title: s.title, opensIdea, setLarge: false,
-        body: <><p>{s.markdown}</p><Link className="mt-4 inline-flex min-h-12 items-center font-semibold underline" href={`/pathways/${pathway.slug}`}>Return to pathway</Link></>,
+        body: <><p>{s.markdown}</p><Link className="mt-4 inline-flex min-h-12 items-center font-semibold underline" href={`/pathways/${pathway.slug}`}>Pause here and return to pathway</Link></>,
       };
     }
     if (s.kind === "card" && (s.deeper || s.reflect)) {
@@ -101,7 +101,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           {s.reflect ? <p>{s.reflect}</p> : <Prose markdown={s.markdown} terms={terms} />}
           <details className="mt-4">
             <summary className="min-h-11 cursor-pointer text-ui font-semibold underline">
-              {s.reflect ? "Check your reasoning" : "Go deeper"}
+              {s.reflect ? "Compare your reasoning" : "Go deeper"}
             </summary>
             <Prose markdown={s.deeper ?? s.markdown} terms={terms} />
           </details>

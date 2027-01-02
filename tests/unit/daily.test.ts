@@ -1,3 +1,4 @@
+import { coreRoute, isCore } from "@/lib/daily-route";
 import path from "node:path";
 import { begin } from "@/lib/lesson-flow";
 import { expect, it } from "vitest";
@@ -19,7 +20,7 @@ it("gives each of the 195 lessons its own ungraded prediction and a boundary", (
     const prediction = steps[0];
     if (prediction.kind !== "figure") throw Error(lesson.slug);
     expect(FigureSchema.parse(prediction.figure).kind).toBe("ask");
-    expect(steps.at(-1)).toMatchObject({ kind: "card", markdown: expect.stringContaining(dailyOpenings.get(lesson.slug)!.boundary) });
+    expect(steps.at(-1)).toMatchObject({ kind: "card", reflect: dailyOpenings.get(lesson.slug)!.challenge, markdown: dailyOpenings.get(lesson.slug)!.solution });
     expect(steps.flatMap(s => s.kind === "task" ? [s.slug] : []).sort()).toEqual(tasks.map(t => t.slug).sort());
     expect(new Set(steps.map(pageOf)).size, lesson.slug).toBe(steps.length);
     let count = 0;
@@ -49,5 +50,20 @@ it("resumes at each pause, with earlier mistakes still due and every example ava
         if (seen.length) expect(flow.stops.at(-1)?.why).toBe("again");
       }
     });
+  }
+});
+
+it("keeps the core route independent of optional practice and gives every lesson a fresh case", () => {
+  const core = coreRoute(lessons);
+  expect(core).toHaveLength(150);
+  const taught = new Set(core.flatMap(l => l.concepts));
+  const extra = new Set(lessons.filter(l => !isCore(l)).flatMap(l => l.concepts));
+  const concepts = loadContent(path.resolve(__dirname, "../../content")).concepts;
+  expect(concepts.filter(c => taught.has(c.slug) && c.prereqs.some(p => extra.has(p) && !taught.has(p))).map(c => c.slug)).toEqual([]);
+  const items = [...dailyOpenings.values()];
+  expect(new Set(items.map(item => item.challenge)).size).toBe(195);
+  for (const item of items) {
+    expect(item.challenge).not.toEqual(item.question);
+    expect(item.solution.trim()).toBeTruthy();
   }
 });

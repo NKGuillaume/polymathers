@@ -130,8 +130,8 @@ export function lessonSteps(sections: Section[], levels: Record<string, Level>, 
     const item = dailyOpenings.get(slug)!;
     const last = stepped.at(-1)!;
     daily.push({
-      kind: "card", section: last.key, locator: last.locator, title: "What decides the answer?",
-      reflect: item.question, markdown: item.answer + ". " + item.reason + "\n\n" + item.boundary,
+      kind: "card", section: last.key, locator: last.locator, title: "Try a new case",
+      reflect: item.challenge, markdown: item.solution,
     });
     return daily;
   }
