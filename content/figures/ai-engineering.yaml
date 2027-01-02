@@ -416,377 +416,487 @@ ai-as-judge:
         mark: true
 prompt-and-context-design:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. The deadline is visible on screen but absent from
-    the request and no lookup tool is connected. Can the assistant read that screen?
-  caption: The deadline is visible on screen but absent from the request and no lookup tool is connected. Can the
-    assistant read that screen?
+  alt: 'A student sees a form, the calendar and an old chat on the screen. The request holds only the rules and
+    the question: When is this form due?'
+  caption: 'A student looks at a form and types: “When is *this* form due?” Front Desk sends the request on the
+    right. What can the model know about the form?'
+  views:
+  - t: On the screen
+    code:
+    - fee form, due May 8
+    - calendar
+    - last week’s chat
+  - t: In the request
+    code:
+    - 'rules: be brief'
+    - 'question: “When is'
+    - '  this form due?”'
   options:
-  - t: No, send the relevant text
+  - t: The date, as it’s on the student’s screen
+    note: The student sees the screen. The model gets a text, and the form isn’t in it.
+  - t: Nothing, as the form wasn’t sent
     right: true
-    note: Context is the information available for this response.
-  - t: Yes, the user can see it
-    note: Context is the information available for this response.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. “This” points at the screen. The model has no screen.
+  - t: The date, if they talked about it last week
+    note: Last week’s chat isn’t in the request either. It doesn’t remember it.
+  then: All that goes into one request is called the **context**. The model works with what’s in there and with
+    what it learned in training. Your screen, your files and your last chat aren’t part of it, unless a program
+    puts them in.
 - kind: explore
-  alt: Three illustrative cases for The model only sees what you send. Compare the observation and result.
-  caption: Simulation · The model only sees what you send. Follow what changes from one case to the next.
-  control: Case
+  alt: Three requests with the same question. Without the form, the model has to ask. With the form, it answers
+    May 8. With last year’s form, it answers the wrong date.
+  caption: The same question. Change what’s sent along.
+  control: Sent along
+  start: 0
   frames:
-  - t: Screen only
+  - t: Nothing
     figure:
       kind: flow
-      caption: Screen only → No passage → Ask for text
-      alt: Worked example for The model only sees what you send. Screen only → No passage → Ask for text
+      alt: Nothing is sent along, so the best answer is a question.
+      caption: The best it can do is ask. A guess is the worst.
       steps:
-      - t: Screen only
-        mark: false
-      - t: No passage
-        mark: false
-      - t: Ask for text
+      - t: “When is this form due?”
+      - t: Which form do you mean?
         mark: true
-  - t: Paste notice
+  - t: The form
     figure:
       kind: flow
-      caption: Paste notice → Term missing → Ask which term
-      alt: Worked example for The model only sees what you send. Paste notice → Term missing → Ask which term
+      alt: With the fee form, the model answers May 8.
+      caption: Now “this” means something.
       steps:
-      - t: Paste notice
-        mark: false
-      - t: Term missing
-        mark: false
-      - t: Ask which term
+      - t: “When is this form due?”
+      - t: + fee form
+      - t: May 8
         mark: true
-  - t: Term added
+  - t: Last year’s form
     figure:
       kind: flow
-      caption: Term added → Notice fits → Answer
-      alt: Worked example for The model only sees what you send. Term added → Notice fits → Answer
+      alt: With last year’s form, the model answers May 12, which is out of date.
+      caption: It answers just as well. It can’t see that the form is out of date.
       steps:
-      - t: Term added
-        mark: false
-      - t: Notice fits
-        mark: false
-      - t: Answer
+      - t: “When is this form due?”
+      - t: + last year’s form
+      - t: May 12, and wrong
         mark: true
 ai-instructions:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. “Help with registration” repeatedly produces essays.
-    What most directly constrains the answer length?
-  caption: “Help with registration” repeatedly produces essays. What most directly constrains the answer length?
+  alt: 'The instruction says: Write something about the deadline, nicely. Two people follow it. One writes a poem,
+    the other one line.'
+  caption: Two people get the same instruction. Why are the results so different?
+  views:
+  - t: The instruction
+    code:
+    - “Write something nice
+    - '  about the deadline.”'
+  - t: What comes back
+    code:
+    - '1: a poem with 12 lines'
+    - '2: “May 8. Good luck!”'
   options:
-  - t: Specify one sentence
+  - t: One of them didn’t read it carefully
+    note: Both did exactly what it says. That’s the problem.
+  - t: It’s too short to be understood
+    note: “Translate into Spanish” is shorter, and clear.
+  - t: It leaves open what the text is for
     right: true
-    note: A prompt can name the job, the rules and the output format.
-  - t: Repeat “be helpful”
-    note: A prompt can name the job, the rules and the output format.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. Who reads it? How long? What must be in it? Each of them filled the gaps alone.
+  then: 'Good instructions have three parts: the **job** (what, and for whom), the **rules** (what must or mustn’t
+    happen), and the **format** (what the answer looks like). If a colleague would have to ask back, the model has
+    to guess.'
 - kind: explore
-  alt: Three illustrative cases for Instructions, task, rules and format. Compare the observation and result.
-  caption: Simulation · Instructions, task, rules and format. Follow what changes from one case to the next.
-  control: Case
+  alt: The instruction grows in three steps. With the job only, the text is long. With a rule, it has the right
+    date. With a format, it is one line.
+  caption: Add one part after the other. What changes in the answer?
+  control: With
+  start: 0
   frames:
-  - t: Task only
+  - t: The job
     figure:
-      kind: flow
-      caption: Task only → Find deadline → Many styles
-      alt: Worked example for Instructions, task, rules and format. Task only → Find deadline → Many styles
-      steps:
-      - t: Task only
-        mark: false
-      - t: Find deadline
-        mark: false
-      - t: Many styles
+      kind: compare
+      alt: With only the job, the answer is long and names a wrong date.
+      caption: It knows what it’s for. The date is invented.
+      columns:
+      - t: Instruction
+        lines:
+        - Remind students of
+        - the fee deadline.
+      - t: Answer
+        lines:
+        - “Dear students, as you
+        - know, it’s May 15 …”
         mark: true
-  - t: Add rule
+  - t: + a rule
     figure:
-      kind: flow
-      caption: Add rule → Term unclear → Clarify
-      alt: Worked example for Instructions, task, rules and format. Add rule → Term unclear → Clarify
-      steps:
-      - t: Add rule
-        mark: false
-      - t: Term unclear
-        mark: false
-      - t: Clarify
+      kind: compare
+      alt: With a rule about the source, the date is right.
+      caption: Now the date comes from the notice. It’s still a letter.
+      columns:
+      - t: Instruction
+        lines:
+        - … Use only the date
+        - in the notice.
+      - t: Answer
+        lines:
+        - “Dear students, as you
+        - know, it’s May 8 …”
         mark: true
-  - t: Add format
+  - t: + a format
     figure:
-      kind: flow
-      caption: Add format → One match → One date
-      alt: Worked example for Instructions, task, rules and format. Add format → One match → One date
-      steps:
-      - t: Add format
-        mark: false
-      - t: One match
-        mark: false
-      - t: One date
+      kind: compare
+      alt: With a format, the answer is a single line.
+      caption: One line, fit for a text message.
+      columns:
+      - t: Instruction
+        lines:
+        - … One line,
+        - under 60 characters.
+      - t: Answer
+        lines:
+        - “Your fee form is due
+        - on May 8.”
         mark: true
 ai-few-shot:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. A labeler sees only examples tagged “approve”. Which
-    new example teaches where approval stops?
-  caption: A labeler sees only examples tagged “approve”. Which new example teaches where approval stops?
+  alt: 'Three examples sort messages. Lost my card is urgent, Card stolen is urgent, My card is broken is urgent.
+    The new message is: How do I get a card?'
+  caption: 'Front Desk sorts messages. You show it three examples. A new message comes in: “How do I get a card?”
+    What might it answer?'
+  views:
+  - t: Your examples
+    code:
+    - “Lost my card”    urgent
+    - “Card stolen”     urgent
+    - “Card is broken”  urgent
   options:
-  - t: A near miss labeled review
+  - t: “Urgent”, as all with “card” were
     right: true
-    note: Few-shot prompting supplies worked input and output pairs.
-  - t: Another easy approval
-    note: Few-shot prompting supplies worked input and output pairs.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. You meant “something’s wrong”. What you *showed* was “card means urgent”.
+  - t: “Not urgent”, as nothing is wrong
+    note: That’s what you’d say. But not one of your examples says “not urgent”.
+  - t: Nothing, as this one isn’t in the list
+    note: It carries on the pattern. That’s what examples are for.
+  then: A prompt with a few worked examples is called **few-shot**. The model copies what the examples have *in
+    common*, also what you didn’t intend. So show both kinds of answers, and cases that look alike but get different
+    ones.
 - kind: explore
-  alt: Three illustrative cases for Examples in the prompt. Compare the observation and result.
-  caption: Simulation · Examples in the prompt. Follow what changes from one case to the next.
-  control: Case
+  alt: 'Three sets of examples for the question: How do I get a card? With only urgent examples the answer is urgent.
+    With a near miss, it is not urgent. With a wrong example, it is urgent again.'
+  caption: 'Change one example, and look at the new message: “How do I get a card?”'
+  control: Examples
+  start: 0
   frames:
-  - t: Case 1
+  - t: All urgent
     figure:
-      kind: flow
-      caption: Signed → Complete → Approve
-      alt: Worked example for Examples in the prompt. Signed → Complete → Approve
-      steps:
-      - t: Signed
-        mark: false
-      - t: Complete
-        mark: false
-      - t: Approve
-        mark: true
-  - t: Case 2
+      kind: table
+      alt: All three examples are urgent, and so is the new answer.
+      caption: One kind of answer is all it has ever seen.
+      head:
+      - Message
+      - Answer
+      rows:
+      - - Lost my card
+        - urgent
+      - - Card stolen
+        - urgent
+      - - New one
+        - urgent
+      marks: [[2, 1]]
+  - t: + a near miss
     figure:
-      kind: flow
-      caption: Unsigned → Same form → Review
-      alt: Worked example for Examples in the prompt. Unsigned → Same form → Review
-      steps:
-      - t: Unsigned
-        mark: false
-      - t: Same form
-        mark: false
-      - t: Review
-        mark: true
-  - t: Case 3
+      kind: table
+      alt: With Card color as a not urgent example, the new answer is not urgent.
+      caption: Same word, other answer. Now “card” alone can’t be the reason.
+      head:
+      - Message
+      - Answer
+      rows:
+      - - Lost my card
+        - urgent
+      - - Card color?
+        - not urgent
+      - - New one
+        - not urgent
+      marks: [[2, 1]]
+  - t: + a mistake
     figure:
-      kind: flow
-      caption: Signed → Missing page → Review
-      alt: Worked example for Examples in the prompt. Signed → Missing page → Review
-      steps:
-      - t: Signed
-        mark: false
-      - t: Missing page
-        mark: false
-      - t: Review
-        mark: true
+      kind: table
+      alt: The near miss carries the wrong label urgent, so the new answer is urgent.
+      caption: The near miss has the wrong label. It learns that, too.
+      head:
+      - Message
+      - Answer
+      rows:
+      - - Lost my card
+        - urgent
+      - - Card color?
+        - urgent
+      - - New one
+        - urgent
+      marks: [[2, 1]]
 ai-budget:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. There is room for only one passage. Which belongs
-    in a question about this fall’s fees?
-  caption: There is room for only one passage. Which belongs in a question about this fall’s fees?
+  alt: A window of 8,000 tokens. The rules take 500 and the handbook takes 7,400. Together that is 7,900.
+  caption: Front Desk’s model can hold 8,000 tokens per request, question and answer together. You send the rules
+    and the whole handbook. What goes wrong?
+  views:
+  - t: 'The window: 8,000'
+    code:
+    - rules        500
+    - handbook   7,400
+    - question      50
   options:
-  - t: Current fall fee table
+  - t: Nothing, as 7,950 is less than 8,000
+    note: The answer needs room, too. It’s written into the same window.
+  - t: There’s hardly any room for the answer
     right: true
-    note: A context window is a limited budget shared by the request and generated answer in this example.
-  - t: Last spring’s complete handbook
-    note: A context window is a limited budget shared by the request and generated answer in this example.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. 50 tokens are left. That’s about two sentences, and then it breaks off.
+  - t: The handbook is too long to be read
+    note: It fits. But what comes after it?
+  then: 'The **context window** is the most that a model can hold at once: what it reads *and* what it writes. So
+    reserve room for the answer first. Then share out the rest.'
 - kind: explore
-  alt: Three illustrative cases for Choosing what goes in the prompt. Compare the observation and result.
-  caption: Simulation · Choosing what goes in the prompt. Follow what changes from one case to the next.
-  control: Case
+  alt: A window of 8,000 tokens split in three ways. With the whole handbook, 50 remain for the answer. With ten
+    pages, 5,450 remain. With one right page, 7,250 remain.
+  caption: Share out the 8,000 tokens. How much is left for the answer?
+  control: Send
+  start: 0
   frames:
-  - t: 800 total
+  - t: All 37 pages
     figure:
-      kind: flow
-      caption: 800 total → 200 reserved → 600 left
-      alt: Worked example for Choosing what goes in the prompt. 800 total → 200 reserved → 600 left
-      steps:
-      - t: 800 total
-        mark: false
-      - t: 200 reserved
-        mark: false
-      - t: 600 left
+      kind: bars
+      alt: All pages take 7,400, and 50 are left for the answer.
+      caption: Everything’s in there. The answer breaks off.
+      top: 8000
+      bars:
+      - t: rules + question
+        v: 550
+        s: '550'
+      - t: handbook
+        v: 7400
+        s: 7,400
+      - t: left
+        v: 50
+        s: '50'
         mark: true
-  - t: 600 left
+  - t: 10 pages
     figure:
-      kind: flow
-      caption: 600 left → 100 rules → 500 left
-      alt: Worked example for Choosing what goes in the prompt. 600 left → 100 rules → 500 left
-      steps:
-      - t: 600 left
-        mark: false
-      - t: 100 rules
-        mark: false
-      - t: 500 left
+      kind: bars
+      alt: Ten pages take 2,000, and 5,450 are left.
+      caption: Enough room. But 9 of the pages are about something else.
+      top: 8000
+      bars:
+      - t: rules + question
+        v: 550
+        s: '550'
+      - t: handbook
+        v: 2000
+        s: 2,000
+      - t: left
+        v: 5450
+        s: 5,450
         mark: true
-  - t: 500 left
+  - t: The right page
     figure:
-      kind: flow
-      caption: 500 left → 450 source → 50 free
-      alt: Worked example for Choosing what goes in the prompt. 500 left → 450 source → 50 free
-      steps:
-      - t: 500 left
-        mark: false
-      - t: 450 source
-        mark: false
-      - t: 50 free
+      kind: bars
+      alt: 'Bars for one page: it takes 200 tokens, and 7,250 of the 8,000 are left.'
+      caption: The one that matters. Cheaper, faster, and nothing to distract it.
+      top: 8000
+      bars:
+      - t: rules + question
+        v: 550
+        s: '550'
+      - t: handbook
+        v: 200
+        s: '200'
+      - t: left
+        v: 7250
+        s: 7,250
         mark: true
 structured-model-output:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. A calendar expects two named fields. Which output
-    is easier for software to validate?
-  caption: A calendar expects two named fields. Which output is easier for software to validate?
+  alt: 'A program expects the JSON keys date and room. The reply begins with the words: Sure! Here’s your answer.'
+  caption: A program wants to enter Front Desk’s reply into a calendar. It expects JSON. This reply comes in. What
+    happens?
+  views:
+  - t: The reply
+    code:
+    - 'Sure! Here’s your data:'
+    - '{"date": "May 8",'
+    - ' "room": 21}'
   options:
-  - t: A record with date and term
+  - t: It takes the date and skips the rest
+    note: Only if somebody wrote a program that looks for it. The normal one reads from the first character.
+  - t: It understands the sentence and ignores it
+    note: It doesn’t understand sentences. It expects a {.
+  - t: It stops at the first word, “Sure”
     right: true
-    note: A schema describes an output contract.
-  - t: A friendly paragraph
-    note: A schema describes an output contract.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: 'Yes. You can skip over that. The program can’t: “Sure” isn’t JSON.'
+  then: '**Structured output** is a reply in a fixed form, which a program can read. **JSON** is the most common
+    one: names with values, in curly brackets. A **schema** says which names must be there and what kind of value
+    each one has.'
 - kind: explore
-  alt: Three illustrative cases for Structured output. Compare the observation and result.
-  caption: Simulation · Structured output. Follow what changes from one case to the next.
-  control: Case
+  alt: Three replies pass through two checks. The one with Sure fails at reading. The one with room as text fails
+    at the schema. The third passes both, but its date, May 80, does not exist.
+  caption: Three replies, two checks. Who gets through?
+  control: Reply
+  start: 0
   frames:
-  - t: No term
+  - t: With “Sure!”
     figure:
       kind: flow
-      caption: No term → Required field → Reject
-      alt: Worked example for Structured output. No term → Required field → Reject
+      alt: The reply with Sure fails the first check.
+      caption: It isn’t JSON at all.
       steps:
-      - t: No term
-        mark: false
-      - t: Required field
-        mark: false
-      - t: Reject
+      - t: 'Sure! {"room": 21}'
+      - t: Is it JSON? No
         mark: true
-  - t: Day is text
+  - t: Room as text
     figure:
       kind: flow
-      caption: Day is text → Integer needed → Reject
-      alt: Worked example for Structured output. Day is text → Integer needed → Reject
+      alt: The reply with twenty-one as text is JSON but fails the schema.
+      caption: It’s JSON. But the schema wants a *number* for the room.
       steps:
-      - t: Day is text
-        mark: false
-      - t: Integer needed
-        mark: false
-      - t: Reject
+      - t: '{"room": "twenty-one"}'
+      - t: Is it JSON? Yes
+      - t: Does it fit the schema? No
         mark: true
-  - t: Day is 5
+  - t: Room −3
     figure:
       kind: flow
-      caption: Day is 5 → Type fits → Check facts
-      alt: Worked example for Structured output. Day is 5 → Type fits → Check facts
+      alt: The reply with room minus 3 passes both checks, although that room doesn’t exist.
+      caption: Both checks say yes. There’s no room −3, but nobody asked about that.
       steps:
-      - t: Day is 5
-        mark: false
-      - t: Type fits
-        mark: false
-      - t: Check facts
+      - t: '{"room": -3}'
+      - t: Is it JSON? Yes
+      - t: Does it fit the schema? Yes
         mark: true
 ai-fact-validation:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. The source says May 8. The response says May 9 in
-    the required date format. Which test failed?
-  caption: The source says May 8. The response says May 9 in the required date format. Which test failed?
+  alt: 'Front Desk saves the fee March 6 for fall. The notice has two rows: fall October 9, spring March 6.'
+  caption: A student asks about *fall*. Front Desk saves the record on the left. The format check says OK. What’s
+    wrong?
+  views:
+  - t: Saved
+    code:
+    - '{"term": "fall",'
+    - ' "due": "Mar 6"}'
+  - t: The notice
+    code:
+    - fall     Oct 9
+    - spring   Mar 6
   options:
-  - t: Agreement with the source
+  - t: The date is real, but it belongs to spring
     right: true
-    note: Syntactic validation checks shape.
-  - t: Presence of a date
-    note: Syntactic validation checks shape.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. Each value exists. They just don’t belong *together*.
+  - t: March 6 isn’t written like a date
+    note: It’s the same way of writing as in the notice.
+  - t: Nothing, as March 6 is in the notice
+    note: It’s in there. In which row?
+  then: A wrong value with a perfect format is the most dangerous kind, as nothing looks odd. **Fact checking**
+    means comparing each value with its source, and with the right *row* of it.
 - kind: explore
-  alt: Three illustrative cases for Right format, wrong value. Compare the observation and result.
-  caption: Simulation · Right format, wrong value. Follow what changes from one case to the next.
-  control: Case
+  alt: Three checks on the same saved record. The format check passes. The question whether March 6 is in the notice
+    passes. Only the check whether fall goes with March 6 fails.
+  caption: The same record, three checks. Which one catches the mistake?
+  control: Check
+  start: 0
   frames:
-  - t: May 8
+  - t: Is it a date?
     figure:
       kind: flow
-      caption: May 8 → Shape passes → Matches
-      alt: Worked example for Right format, wrong value. May 8 → Shape passes → Matches
+      alt: The check whether it is a date says yes.
+      caption: Passed. It is one.
       steps:
-      - t: May 8
-        mark: false
-      - t: Shape passes
-        mark: false
-      - t: Matches
+      - t: fall, Mar 6
+      - t: Is it a date? Yes
         mark: true
-  - t: May 9
+  - t: Is it in the notice?
     figure:
       kind: flow
-      caption: May 9 → Shape passes → Conflict
-      alt: Worked example for Right format, wrong value. May 9 → Shape passes → Conflict
+      alt: The check whether the date is in the notice says yes.
+      caption: Passed. March 6 is in there, one row further down.
       steps:
-      - t: May 9
-        mark: false
-      - t: Shape passes
-        mark: false
-      - t: Conflict
+      - t: fall, Mar 6
+      - t: Is Mar 6 in the notice? Yes
         mark: true
-  - t: No value
+  - t: Do they go together?
     figure:
       kind: flow
-      caption: No value → Shape fails → Stop
-      alt: Worked example for Right format, wrong value. No value → Shape fails → Stop
+      alt: The check whether fall and March 6 are in the same row says no.
+      caption: Caught. Look up “fall”, and compare.
       steps:
-      - t: No value
-        mark: false
-      - t: Shape fails
-        mark: false
-      - t: Stop
+      - t: fall, Mar 6
+      - t: In the row “fall”? No
         mark: true
 inference-speed-and-cost:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. An assistant feels fast at first but takes a minute
-    to finish. Which measurement captures the wait for the entire answer?
-  caption: An assistant feels fast at first but takes a minute to finish. Which measurement captures the wait for
-    the entire answer?
+  alt: An answer takes 1 second until the first word and then 6 seconds to write 300 tokens. 7 seconds in all.
+  caption: An answer of Front Desk takes 7 seconds. Students find it slow. What takes the longest?
+  views:
+  - t: One answer
+    code:
+    - reads the request    1 s
+    - writes 300 tokens    6 s
   options:
-  - t: Time to completion
+  - t: The reading, as the request is so long
+    note: It’s read nearly in one go. Here that’s 1 second.
+  - t: The writing, token by token
     right: true
-    note: Separate the delay before the first token from the time needed to generate the rest.
-  - t: Time to first token
-    note: Separate the delay before the first token from the time needed to generate the rest.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. Each token is a round of its own, and there are 300.
+  - t: The way through the internet and back
+    note: That’s in there, too, but it’s a small part of the first second.
+  then: 'Two numbers describe the wait: the **time to the first token**, and the **tokens per second** after that.
+    Here: 1 second, then 50 per second. So *shorter answers* are the surest way to faster ones.'
 - kind: explore
-  alt: Three illustrative cases for Speed and cost. Compare the observation and result.
-  caption: Simulation · Speed and cost. Follow what changes from one case to the next.
-  control: Case
+  alt: The same question answered in three ways. 300 tokens take 7 seconds, 100 tokens take 3. Showing the text
+    while it is written starts after 1 second, but still takes 7.
+  caption: 1 second to the first token, then 50 tokens per second. What can you do?
+  control: Change
+  start: 0
   frames:
-  - t: Setup
+  - t: As it is
     figure:
-      kind: flow
-      caption: Setup → 1 second → First token
-      alt: Worked example for Speed and cost. Setup → 1 second → First token
-      steps:
-      - t: Setup
-        mark: false
-      - t: 1 second
-        mark: false
-      - t: First token
+      kind: bars
+      alt: '300 tokens: the first word is seen after 7 seconds, and it is finished after 7.'
+      caption: The app waits until everything’s done. So the student sees nothing for 7 seconds.
+      top: 8
+      bars:
+      - t: first word seen
+        v: 7
+        s: 7 s
         mark: true
-  - t: 20 more
+      - t: finished
+        v: 7
+        s: 7 s
+  - t: 100 tokens
     figure:
-      kind: flow
-      caption: 20 more → 10 per second → 3 s total
-      alt: Worked example for Speed and cost. 20 more → 10 per second → 3 s total
-      steps:
-      - t: 20 more
-        mark: false
-      - t: 10 per second
-        mark: false
-      - t: 3 s total
+      kind: bars
+      alt: 'Bars for an answer with 100 tokens: the first word is seen after 3 seconds, and it is finished after
+        3.'
+      caption: 1 + 100 ÷ 50 = 3. And it’s cheaper, too.
+      top: 8
+      bars:
+      - t: first word seen
+        v: 3
+        s: 3 s
         mark: true
-  - t: 50 more
+      - t: finished
+        v: 3
+        s: 3 s
+  - t: Show it at once
     figure:
-      kind: flow
-      caption: 50 more → 10 per second → 6 s total
-      alt: Worked example for Speed and cost. 50 more → 10 per second → 6 s total
-      steps:
-      - t: 50 more
-        mark: false
-      - t: 10 per second
-        mark: false
-      - t: 6 s total
+      kind: bars
+      alt: 'Streaming: the first word is seen after 1 second, finished after 7.'
+      caption: That’s **streaming**. It takes just as long, but you can start reading after 1 second.
+      top: 8
+      bars:
+      - t: first word seen
+        v: 1
+        s: 1 s
         mark: true
+      - t: finished
+        v: 7
+        s: 7 s
 retrieval-augmented-generation:
 - kind: ask
   alt: Predict the outcome before opening the worked example. The scholarship amount changes every term. What should

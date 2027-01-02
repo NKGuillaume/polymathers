@@ -2,135 +2,147 @@
 slug: what-the-model-reads
 title: The model only sees what you send
 objectives:
-- The deadline is visible on screen but absent from the request and no lookup tool is connected. Can the assistant
-  read that screen?
+- List what a model can and can’t know from a request
+- Put rules, sources and questions in the right place
 concepts:
 - prompt-and-context-design
 exercises:
-- key: desk-count
-  concept: prompt-and-context-design
-  kind: end_check
-  stage: recall
-  dimension: recall
-  format: numeric
-  prompt: The chat shows 9 files but only 2 are included in the request. How many are unavailable without a tool?
-  answer: 7
-  tolerance: 0
-  reference_answer: 9 − 2 = 7.
-  difficulty: 1
-- key: desk-pair
-  concept: prompt-and-context-design
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: blanks
-  prompt: Which category best describes “Tool result in chat”?
-  typed: false
-  text: 'Category: {{Included}}'
-  decoys:
-  - Unavailable
-  reference_answer: “Tool result in chat” belongs under “Included”. Context is the information available for this
-    response.
-  difficulty: 2
-- key: desk-classify
+- key: in-the-request
   concept: prompt-and-context-design
   kind: check
   dimension: application
   format: sort
-  prompt: Which examples belong under “Included” and which under “Unavailable”?
   groups:
-    Included:
-    - Sent paragraph
-    Unavailable:
-    - Unsent attachment
-    - Unshared browser tab
-  reference_answer: “Sent paragraph” belongs under “Included”. The other examples fit “Unavailable”. Context is
-    the information available for this response.
-  difficulty: 2
-- key: desk-repair
-  concept: prompt-and-context-design
-  kind: check
-  dimension: application
-  format: fix
-  prompt: The model only sees what you send. Which statement needs repair?
-  lines:
-  - The user refers to a private attachment that was never sent.
-  - Pretend to have reviewed it.
-  wrong: 1
-  fix: Ask for the needed excerpt.
-  decoys:
-  - Invent a likely summary.
+    It can use it:
+    - A sentence on page 2 of the PDF
+    - A word in the question
+    It can’t:
+    - The photo next to the PDF’s text
+    - What the student asked yesterday
   replies:
-  - piece: Invent a likely summary.
-    note: The missing text cannot be verified. Request only the relevant portion.
-  reference_answer: The missing text cannot be verified. Request only the relevant portion.
+  - piece: The photo next to the PDF’s text
+    note: The program sent the text. Some models can read pictures, but only if they get them.
+  - piece: What the student asked yesterday
+    note: A new request starts empty. A program could send yesterday’s chat along. This one doesn’t.
+  prompt: A program sends the rules, the text of a PDF and the student’s question. What can the model use?
+  reference_answer: Only the *text* of the PDF was sent. The photo stayed behind.
   difficulty: 2
-- key: desk-contrast
-  concept: prompt-and-context-design
-  kind: end_check
-  stage: distinguish
-  dimension: application
-  format: choice
-  prompt: A request loses the first turn after truncation. Which evidence can confirm it?
-  options:
-  - text: The actual input trace
-    correct: true
-  - text: The visible chat title
-    note: The display can contain more than the request.
-  reference_answer: The display can contain more than the request.
-  difficulty: 3
-- key: desk-transfer-case
-  concept: prompt-and-context-design
-  kind: end_check
-  stage: transfer
-  dimension: application
-  format: choice
-  prompt: A scorer sees the essay but no grading criteria. What would make the judgment reproducible?
-  options:
-  - text: Supply the rubric
-    correct: true
-  - text: Repeat the essay twice
-    note: A second copy adds no grading standard.
-  reference_answer: A second copy adds no grading standard.
-  difficulty: 4
-- key: retry-desk-classify
+- key: in-the-request-2
   concept: prompt-and-context-design
   kind: check
   dimension: application
-  format: numeric
-  prompt: A request contains 5 messages of 80 tokens each plus 120 instruction tokens. Ignoring overhead, how many
-    input tokens are sent?
-  answer: 520
-  tolerance: 0
-  reference_answer: 5 × 80 + 120 = 520.
+  format: sort
+  groups:
+    It can use it:
+    - A line of the contract
+    - Your question in the letter
+    It can’t:
+    - The email you forgot to put in
+    - The face you made while writing
+  replies:
+  - piece: The email you forgot to put in
+    note: Your friend can’t know that it exists. Only you can.
+  prompt: You ask a friend for advice by letter. You put in a copy of the contract. What can your friend use?
+  reference_answer: A request to a model is like a letter to someone who’s never met you.
   difficulty: 2
-  case_of: desk-classify
-- key: retry-desk-repair
+  case_of: in-the-request
+- key: build-request
   concept: prompt-and-context-design
   kind: check
   dimension: application
+  format: order
+  items:
+  - 'Rule: answer only from the notice'
+  - 'Notice: “Fee form due May 8”'
+  - 'Question: “When is the fee form due?”'
+  decoys:
+  - 'Note to the team: test this on Monday'
+  replies:
+  - piece: 'Note to the team: test this on Monday'
+    note: The model would read that, too, and maybe answer it.
+  - piece: 'Question: “When is the fee form due?”'
+    before: 'Notice: “Fee form due May 8”'
+    note: It often works that way round, too. But with long sources, the question does better at the end.
+  prompt: Put this request together so that the model knows what’s a rule, what’s a source and what’s the question.
+  reference_answer: Long material first and the question last is a good habit. And label the parts.
   difficulty: 2
-  prompt: A tool reads a file but its result never reaches the model. Can the answer use that file as evidence?
-  reference_answer: The model needs the returned content.
-  format: choice
-  options:
-  - text: No, pass the result explicitly
-    correct: true
-  - text: Yes, calling the tool suffices
-    note: The model needs the returned content.
-  case_of: desk-repair
-- key: desk-rule
+- key: build-request-2
+  concept: prompt-and-context-design
+  kind: check
+  dimension: application
+  format: order
+  items:
+  - 'Rule: keep all names as they are'
+  - 'Text: “Dear Ms. Bell, …”'
+  - 'Request: please translate it into Spanish'
+  decoys:
+  - Your shopping list
+  replies:
+  - piece: Your shopping list
+    note: Then you might get it back in Spanish.
+  prompt: You write to a translator. Put the letter together.
+  reference_answer: How to work, what to work on, and what you want.
+  difficulty: 2
+  case_of: build-request
+- key: reads-recall-1
   concept: prompt-and-context-design
   kind: end_check
   stage: recall
-  dimension: recall
-  difficulty: 2
-  prompt: The assistant has no screen access. Which information can guide its answer?
-  reference_answer: The actual input defines the available evidence.
+  dimension: application
   format: blanks
-  text: 'Answer: {{The pasted paragraph}}'
+  prompt: What’s the context of a request?
+  reference_answer: If you aren’t sure, look at the request itself, not at the app.
+  difficulty: 1
+  text: 'Everything that’s {{sent}} along: rules, sources and the question. What stays on the {{screen}} isn’t part
+    of it.'
   decoys:
-  - A note open in another window
+  - stored
+  - server
+- key: reads-recall-2
+  concept: prompt-and-context-design
+  kind: end_check
+  stage: recall
+  dimension: application
+  format: numeric
+  prompt: A chat shows 9 files. The program sends the text of 3, and of one of these only the title. Of how many
+    files can the model use the text?
+  reference_answer: 3 − 1. What the app *shows* doesn’t count.
+  difficulty: 2
+  answer: 2
+  tolerance: 0
+  unit: files
+- key: reads-apply-1
+  concept: prompt-and-context-design
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: 'A tester reports: “It forgot my name from Monday!” What do you look at first?'
+  reference_answer: An app with a “memory” saves notes and puts them into the next request.
+  difficulty: 2
+  options:
+  - text: Whether Monday’s chat was sent along
+    correct: true
+  - text: Whether the model was trained again since
+    note: Chatting doesn’t train it. And training isn’t where a name would be.
+  - text: Whether the name is hard to remember
+    note: It doesn’t memorize anything between two requests.
+- key: reads-apply-2
+  concept: prompt-and-context-design
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: Front Desk gives last year’s date. The request holds last year’s calendar. Where do you repair it?
+  reference_answer: The model did its job. It was given the wrong page.
+  difficulty: 3
+  options:
+  - text: Where the program picks the calendar
+    correct: true
+  - text: 'In the rules: “Always give the newest date”'
+    note: It got only one calendar. How would it know of a newer one?
+  - text: 'In the model: take a bigger one'
+    note: The bigger one would read the same old calendar, only better.
 - key: prompt-and-context-design-distinguish-1
   concept: prompt-and-context-design
   kind: end_check
@@ -158,6 +170,45 @@ exercises:
   reference_answer: Fixed rules go into the system prompt. What changes from request to request goes into the user
     prompt.
   difficulty: 3
+- key: reads-transfer-1
+  concept: prompt-and-context-design
+  kind: end_check
+  stage: transfer
+  dimension: application
+  format: choice
+  prompt: 'A doctor on the phone asks: “Does it look red?” What’s the doctor doing that a model often doesn’t?'
+  reference_answer: 'That’s a good rule for your prompt, too: “If something is missing, ask for it.”'
+  difficulty: 4
+  options:
+  - text: Asking for what can’t be seen from there
+    correct: true
+  - text: Testing whether the patient tells the truth
+    note: You ask because you can’t see it yourself.
+  - text: Saving time by guessing the usual case
+    note: 'It’s the opposite: the question *replaces* the guess.'
+- key: reads-connect-1
+  concept: prompt-and-context-design
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: fix
+  prompt: One line of this bug report blames the wrong thing. Fix it.
+  reference_answer: Before you change the model, read what it was given.
+  difficulty: 3
+  lines:
+  - The student asked about “this form”
+  - The request held no form
+  - So the model is too weak
+  wrong: 2
+  fix: So we must send the form along
+  decoys:
+  - So the student must ask politely
+  - So we must ask it three times
+  replies:
+  - piece: So the student must ask politely
+    note: A polite question has no form in it either.
+  - piece: So we must ask it three times
+    note: Three guesses don’t make a form.
 retired:
 - prompt-and-context-design-recall-1
 - prompt-and-context-design-recall-2
@@ -177,50 +228,51 @@ retired:
 - prompt-injection-transfer-1
 ---
 
-## Make a prediction {#predict}
-<!-- locator: Prediction -->
+## “When is this form due?” {#part-1}
+<!-- locator: Idea 1 -->
 <!-- concept: prompt-and-context-design -->
 <!-- short -->
 
-
+Front Desk runs in an app. The app shows a lot: a form, a calendar, old chats. What of all that gets to the model?
 
 <!-- figure: 1 -->
 
-### Test the idea
+### Change what it gets
 <!-- figure: 2 -->
 
-## How it works {#idea}
-<!-- locator: How it works -->
-<!-- short -->
+<!-- task: in-the-request -->
 
-Context is the information available for this response. A file on your device or an earlier chat is useful only if its contents reach the model through an allowed channel. Inspect the actual request before blaming reasoning. A system prompt sets application rules. A user prompt carries the current request.
+### Who writes which part?
+A request usually has two parts. The **system prompt** comes from the people who built the app. It’s the same for everyone: “You’re Front Desk. Answer only from the notice.” The **user prompt** is what changes each time: the question, and the page that goes with it.
 
-<!-- task: desk-classify -->
+<!-- task: build-request -->
 
-<!-- task: desk-repair -->
+### Tell a friend
+If the answer is odd, don’t ask “What’s wrong with the model?” Ask: “What did it get to read?”
 
-### Why this matters
-The missing text cannot be verified. Request only the relevant portion.
-
-## The model only sees what you send {#read}
+## A worked example {#full-1}
 <!-- locator: Full text -->
 
-**The deadline is visible on screen but absent from the request and no lookup tool is connected. Can the assistant read that screen?** No, send the relevant text.
+A student writes: “I’m in the same program as my sister. Can I use her form?” Front Desk answers: “Yes, you can use the same form.” Is that right? Look at the request:
 
-Context is the information available for this response. A file on your device or an earlier chat is useful only if its contents reach the model through an allowed channel. Inspect the actual request before blaming reasoning. A system prompt sets application rules. A user prompt carries the current request.
+1. **System prompt:** “You’re Front Desk. Answer from the notice. If something is missing, ask.”
+2. **Source:** “Form B is for students in their first year.”
+3. **User prompt:** the question.
 
-### Worked example
-1. Screen only → No passage → Ask for text
-2. Paste notice → Term missing → Ask which term
-3. Term added → Notice fits → Answer
+What year is the student in? It isn’t in there. And the sister’s year isn’t either. So the only honest answer is a question: “Are you in your first year?”
 
-### Review the claim
-The user refers to a private attachment that was never sent. Ask for the needed excerpt. The missing text cannot be verified. Request only the relevant portion.
+The rule to ask was there, and the model still guessed. That happens. That’s why you test such cases, as you learned in the last unit. But without the rule and the source, it would have had no chance at all.
 
-### Try another setting
-A scorer sees the essay but no grading criteria. What would make the judgment reproducible? Supply the rubric. A second copy adds no grading standard.
+## Does a chat remember? {#full-2}
+<!-- locator: Full text -->
+
+It looks as if it does. You write “And in the spring?”, and it knows that you mean the fee deadline.
+
+The trick is simple. With each message, the app sends **the whole chat so far**, from the first line on. The model reads it all again, every time.
+
+Two things follow. A long chat gets slower and costs more with each message. And if the app cuts off the beginning because it has become too long, the model has never heard of what was in there. It won’t say so. It simply carries on.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Engineering guide](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) on choosing what a model gets to read.

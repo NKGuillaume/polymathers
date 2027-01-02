@@ -2,132 +2,172 @@
 slug: text-you-can-check
 title: Structured output
 objectives:
-- A calendar expects two named fields. Which output is easier for software to validate?
+- Say what a format check catches and what it lets through
+- Decide what a program does with a reply that fails
 concepts:
 - structured-model-output
 exercises:
-- key: desk-count
-  concept: structured-model-output
-  kind: end_check
-  stage: recall
-  dimension: recall
-  format: numeric
-  prompt: Each of 9 records requires 3 fields. How many field-presence checks run?
-  answer: 27
-  tolerance: 0
-  reference_answer: 9 × 3 = 27.
-  difficulty: 1
-- key: desk-pair
-  concept: structured-model-output
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: blanks
-  prompt: Which category best describes “Integer type”?
-  typed: false
-  text: 'Category: {{Schema check}}'
-  decoys:
-  - Evidence check
-  reference_answer: “Integer type” belongs under “Schema check”. A schema describes an output contract.
-  difficulty: 2
-- key: desk-classify
+- key: who-catches-it
   concept: structured-model-output
   kind: check
   dimension: application
   format: sort
-  prompt: Which examples belong under “Schema check” and which under “Evidence check”?
   groups:
-    Schema check:
-    - Required key
-    Evidence check:
-    - Actual fee
-    - Correct semester
-  reference_answer: “Required key” belongs under “Schema check”. The other examples fit “Evidence check”. A schema
-    describes an output contract.
-  difficulty: 2
-- key: desk-repair
-  concept: structured-model-output
-  kind: check
-  dimension: application
-  format: fix
-  prompt: Structured output. Which statement needs repair?
-  lines:
-  - The schema requires an integer day. The record contains the string “5”.
-  - Accept it as an integer without conversion.
-  wrong: 1
-  fix: Reject the string and request a number.
-  decoys:
-  - Accept any nonempty text.
+    It catches it:
+    - room is missing
+    - room is "upstairs"
+    It lets it through:
+    - room is 12 instead of 21
+    - date is "yesterday"
   replies:
-  - piece: Accept any nonempty text.
-    note: The characters look right to a reader but have the wrong type for a strict validator.
-  reference_answer: The characters look right to a reader but have the wrong type for a strict validator.
+  - piece: date is "yesterday"
+    note: The schema only asks for text. “Yesterday” is text.
+  - piece: room is "upstairs"
+    note: That’s text, and a whole number was wanted.
+  prompt: 'The schema wants: date (text) and room (whole number), both required. What does the format check catch?'
+  reference_answer: It looks at the *kind* of value. 12 is as good a number as 21.
   difficulty: 2
-- key: desk-contrast
-  concept: structured-model-output
-  kind: end_check
-  stage: distinguish
-  dimension: application
-  format: choice
-  prompt: A valid category is omitted. The schema marks it required. What happens?
-  options:
-  - text: Validation fails
-    correct: true
-  - text: The missing field is automatically true
-    note: Required means the field must appear.
-  reference_answer: Required means the field must appear.
-  difficulty: 3
-- key: desk-transfer-case
-  concept: structured-model-output
-  kind: end_check
-  stage: transfer
-  dimension: application
-  format: choice
-  prompt: A traffic light accepts red, amber or green. The model supplies blue. Which check catches it?
-  options:
-  - text: Allowed-value list
-    correct: true
-  - text: Length above zero
-    note: Blue is a nonempty string outside the permitted set.
-  reference_answer: Blue is a nonempty string outside the permitted set.
-  difficulty: 4
-- key: retry-desk-classify
+- key: who-catches-it-2
   concept: structured-model-output
   kind: check
   dimension: application
-  format: numeric
-  prompt: Out of 32 records, 6 lack a required key and another 4 have the wrong type. How many pass these checks?
-  answer: 22
-  tolerance: 0
-  reference_answer: 32 − 6 − 4 = 22.
+  format: sort
+  groups:
+    It catches it:
+    - A phone number with 7 digits
+    - An email without @
+    It lets it through:
+    - Somebody else’s phone number
+    - An email with a typo in the name
+  replies:
+  - piece: An email with a typo in the name
+    note: There’s an @ in it. That’s all the form asks.
+  prompt: An online form wants a phone number (10 digits) and an email (must contain @). What does the form catch?
+  reference_answer: A form can’t know whose number it is.
   difficulty: 2
-  case_of: desk-classify
-- key: retry-desk-repair
+  case_of: who-catches-it
+- key: what-to-do
   concept: structured-model-output
   kind: check
   dimension: application
+  format: steps
+  code:
+  - '{'
+  - '  "form": "fee form",'
+  - '  "days": "a few"'
+  - '}'
+  solved:
+  - What does the schema ask for? Compare name by name.
+  - Don’t repair what you’d have to guess.
+  parts:
+  - kind: line
+    ask: Tap the line that breaks the schema.
+    right: 3
+    miss: Which value has the wrong kind?
+    reply: “a few” is text. And it isn’t a number you could work with.
+  - kind: choice
+    ask: What should the program do?
+    right:
+    - Ask again, with the error, at most twice
+    wrong:
+    - t: Turn “a few” into a 3 and carry on
+      note: 3 is your guess. Nobody will see later that it was one.
+    - t: Leave the days out and save the rest
+      note: Then the next program trips over the gap.
+    reply: 'The error message helps: “days must be a whole number”. After two tries, a human gets it.'
+  prompt: The schema wants form (text) and days (whole number), both required. This reply comes in.
+  reference_answer: Reject it loudly, rather than repairing it quietly.
   difficulty: 2
-  prompt: A form requires a list of names. It receives one plain string. What failed?
-  reference_answer: Even one name must be inside a list.
-  format: choice
-  options:
-  - text: Container type
-    correct: true
-  - text: Name spelling
-    note: Even one name must be inside a list.
-  case_of: desk-repair
-- key: desk-rule
+- key: what-to-do-2
+  concept: structured-model-output
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - '{'
+  - '  "place": "North gate",'
+  - '  "temp": "cold"'
+  - '}'
+  solved:
+  - What does the schema ask for? Compare name by name.
+  - Don’t repair what you’d have to guess.
+  parts:
+  - kind: line
+    ask: Tap the line that breaks the schema.
+    right: 3
+    miss: Which value has the wrong kind?
+    reply: “cold” is a feeling.
+  - kind: choice
+    ask: What should the program do?
+    right:
+    - Reject it and ask the station again
+    wrong:
+    - t: Enter 0, as that’s about what “cold” is
+      note: In summer, 15 may be cold.
+    - t: Enter yesterday’s temperature again
+      note: Then the gap looks like a measurement.
+    reply: A missing value that you can *see* is better than an invented one.
+  prompt: A weather station sends place (text) and temp (number), both required. This message comes in.
+  reference_answer: An honest gap can be filled. An invented value can’t even be found.
+  difficulty: 2
+  case_of: what-to-do
+- key: struct-recall-1
   concept: structured-model-output
   kind: end_check
   stage: recall
-  dimension: recall
-  difficulty: 2
-  prompt: A date field is optional. Does omitting it alone violate the schema?
-  reference_answer: Only mandatory fields must appear.
+  dimension: application
   format: blanks
-  text: 'Answer: {{No}}'
+  prompt: What does a schema fix?
+  reference_answer: That needs its own check. It’s the next lesson.
+  difficulty: 1
+  text: Which {{names}} must be there and what {{kind}} of value each has. It doesn’t say whether the value is {{true}}.
   decoys:
-  - 'Yes'
+  - pages
+  - size
+  - short
+- key: struct-recall-2
+  concept: structured-model-output
+  kind: end_check
+  stage: recall
+  dimension: application
+  format: order
+  prompt: A reply comes in. Put the checks in order.
+  reference_answer: From cheap to expensive. What isn’t JSON needs no further check.
+  difficulty: 2
+  items:
+  - Read it as JSON
+  - Are all the required names there?
+  - Does each value have the right kind?
+  - Is each value true and sensible?
+  - Hand it to the next program
+- key: struct-apply-1
+  concept: structured-model-output
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: 'The prompt says: “Reply only in JSON.” It works in 97 of 100 cases. What should the program assume?'
+  reference_answer: A prompt asks. A check makes sure.
+  difficulty: 2
+  options:
+  - text: That some replies won’t be JSON
+    correct: true
+  - text: That all are, as the prompt says “only”
+    note: 3 in 100 aren’t. With 1,000 requests, that’s 30.
+  - text: That it’s fixed if “only” is in capitals
+    note: Maybe it’s 98 then. The program must still be ready for the rest.
+- key: struct-apply-2
+  concept: structured-model-output
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: Of 200 replies, 10 aren’t JSON. Of the rest, 5 lack a required name. How many pass the format check?
+  reference_answer: 200 − 10 − 5. How many of these are *true*, you don’t know yet.
+  difficulty: 2
+  answer: 185
+  tolerance: 0
+  unit: replies
 - key: structured-model-output-distinguish-1
   concept: structured-model-output
   kind: end_check
@@ -159,6 +199,62 @@ exercises:
   reference_answer: A format limit decides the shape of the reply. Whether the values are true or sensible needs
     its own check.
   difficulty: 3
+- key: struct-apply-3
+  concept: structured-model-output
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: Some questions have no date at all. The schema makes “date” a required text. What will you get?
+  reference_answer: Allow “no date” in the schema. Otherwise you’re forcing it to make one up.
+  difficulty: 3
+  options:
+  - text: Invented dates
+    correct: true
+  - text: Empty replies
+    note: It has to fill in something, otherwise it breaks the schema.
+  - text: An error message for each of them
+    note: The form is kept perfectly. That’s what makes it so treacherous.
+- key: struct-transfer-1
+  concept: structured-model-output
+  kind: end_check
+  stage: transfer
+  dimension: application
+  format: choice
+  prompt: A form at the doctor’s has a field “Number of children”. Someone writes “two and a half”. What does a
+    good form do?
+  reference_answer: Ask again where the person still is. Later, nobody can tell what was meant.
+  difficulty: 4
+  options:
+  - text: It asks again and accepts only whole numbers
+    correct: true
+  - text: It rounds the number up to three
+    note: Then there’s a child on paper that doesn’t exist.
+  - text: It accepts it, as it’s the patient’s own words
+    note: Then the next program can’t count with it.
+- key: struct-connect-1
+  concept: structured-model-output
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: fix
+  prompt: One line hides errors instead of catching them. Fix it.
+  reference_answer: An error that’s visible gets repaired.
+  difficulty: 3
+  lines:
+  - Read the reply as JSON
+  - If a name is missing, put in a guess
+  - If it’s all there, check the values
+  wrong: 1
+  fix: If a name is missing, reject it
+  decoys:
+  - If a name is missing, put in 0
+  - If a name is missing, skip the check
+  replies:
+  - piece: If a name is missing, put in 0
+    note: 0 is a guess, too. It only looks tidy.
+  - piece: If a name is missing, skip the check
+    note: Then everything after that is unchecked.
 retired:
 - structured-model-output-recall-1
 - structured-model-output-recall-2
@@ -178,50 +274,56 @@ retired:
 - evaluating-open-answers-transfer-1
 ---
 
-## Make a prediction {#predict}
-<!-- locator: Prediction -->
+## “Sure! Here’s your data” {#part-1}
+<!-- locator: Idea 1 -->
 <!-- concept: structured-model-output -->
 <!-- short -->
 
-
+So far, people have read Front Desk’s answers. Now a **program** is going to read them and enter dates into a calendar. Programs are fussier readers.
 
 <!-- figure: 1 -->
 
-### Test the idea
+### Two gates
+First: is it JSON at all? Then: does it fit the schema?
+
 <!-- figure: 2 -->
 
-## How it works {#idea}
-<!-- locator: How it works -->
-<!-- short -->
+<!-- task: who-catches-it -->
 
-A schema describes an output contract. Specify required fields, allowed types and permitted labels. Reject incomplete records before another program reads them. A record can satisfy the contract and still describe the wrong event.
+### Forcing the form
+There’s a way to make sure that the form is always right: **constrained decoding**. You know that the model draws one token after the other. Here, every token that would break the form is struck out before the draw. So “Sure!” can’t come up. What’s *in* the fields is still drawn freely.
 
-<!-- task: desk-classify -->
+### If it fails all the same
+<!-- task: what-to-do -->
 
-<!-- task: desk-repair -->
+### Tell a friend
+The format check answers one question: can my program read this? Not: is it true?
 
-### Why this matters
-The characters look right to a reader but have the wrong type for a strict validator.
-
-## Structured output {#read}
+## A worked example {#full-1}
 <!-- locator: Full text -->
 
-**A calendar expects two named fields. Which output is easier for software to validate?** A record with date and term.
+Front Desk is supposed to pull the date out of an email. The schema: “form” is a text, “due” is a date such as 2027-05-08 or *nothing*, and “sure” is yes or no.
 
-A schema describes an output contract. Specify required fields, allowed types and permitted labels. Reject incomplete records before another program reads them. A record can satisfy the contract and still describe the wrong event.
+The email: “Hi, the housing form is due in about two weeks I think. Bye, Ben.”
 
-### Worked example
-1. No term → Required field → Reject
-2. Day is text → Integer needed → Reject
-3. Day is 5 → Type fits → Check facts
+1. **Without “nothing”,** the model has to write a date. You’d get something like 2027-05-14. It looks perfect, and nobody ever wrote it.
+2. **With “nothing”,** it can write: form “housing form”, due *nothing*, sure “no”. The program sees that, and asks a human.
 
-### Review the claim
-The schema requires an integer day. The record contains the string “5”. Reject the string and request a number. The characters look right to a reader but have the wrong type for a strict validator.
+The schema isn’t just a fence. It’s also the list of things that the model is *allowed to say*. If “I don’t know” isn’t on it, you won’t hear it.
 
-### Try another setting
-A traffic light accepts red, amber or green. The model supplies blue. Which check catches it? Allowed-value list. Blue is a nonempty string outside the permitted set.
+## How constrained decoding works {#full-2}
+<!-- locator: Full text -->
+
+The reply so far is {"room": and the schema wants a whole number.
+
+The model gives all tokens a probability, as always. “21” has 40%, “upstairs” 35%, “Room” 10%. Now the program looks at the schema and strikes out what doesn’t fit. “upstairs” and “Room” are gone. Of what’s left, one is drawn.
+
+That way, the form can’t break. Two things can still go wrong. If the limit for the length is reached, the reply stops in the middle, and the JSON isn’t closed. And the *value* may be wrong: 12 fits just as well as 21.
+
+Many providers offer this as “structured outputs”. Without it, you can still ask in the prompt and check afterward.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Engineering guide](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [JSON Schema, step by step](https://json-schema.org/learn/getting-started-step-by-step) build your first schema.
+- [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) how one provider forces the form.

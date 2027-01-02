@@ -2,174 +2,283 @@
 slug: aie-10-budget
 title: Choosing what goes in the prompt
 objectives:
-- There is room for only one passage. Which belongs in a question about this fall’s fees?
+- Divide a context window between rules, sources and the answer
+- Decide what to leave out when it doesn’t all fit
 concepts:
 - ai-budget
 exercises:
-- key: desk-measure
+- key: share-it-out
+  concept: ai-budget
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - window            8,000
+  - answer            1,000
+  - rules + question  1,000
+  - one page            400
+  solved:
+  - Take off the answer and the rules first.
+  - Then see how many pages fit into the rest.
+  - 'Smaller case: 1,000 in all, 400 for the answer, 100 for rules. 500 remain, so two pages of 250.'
+  parts:
+  - kind: number
+    ask: How many tokens are left for pages?
+    right: 6000
+    slips:
+    - t: 7000
+      note: That’s only without the answer. The rules and the question take up room, too.
+    - t: 8000
+      note: That’s the whole window.
+    reply: 8,000 − 1,000 − 1,000.
+  - kind: number
+    ask: How many whole pages fit?
+    right: 15
+    slips:
+    - t: 20
+      note: That would be 8,000 ÷ 400. Some of it is already taken.
+    reply: 6,000 ÷ 400. That’s the limit, not the goal.
+  prompt: A window of 8,000 tokens. Each page of the handbook has 400.
+  reference_answer: What *fits* isn’t what it *needs*. Three good pages usually do more than 15.
+  difficulty: 2
+- key: share-it-out-2
+  concept: ai-budget
+  kind: check
+  dimension: application
+  format: steps
+  code:
+  - allowed   20 kg
+  - clothes    5 kg
+  - laptop     3 kg
+  - one book 1.5 kg
+  solved:
+  - Take off the answer and the rules first.
+  - Then see how many pages fit into the rest.
+  - 'Smaller case: 1,000 in all, 400 for the answer, 100 for rules. 500 remain, so two pages of 250.'
+  parts:
+  - kind: number
+    ask: How many kg are left for books?
+    right: 12
+    slips:
+    - t: 15
+      note: You have to fit in the laptop, too.
+    - t: 20
+      note: That’s the whole suitcase.
+    reply: 20 − 5 − 3.
+  - kind: number
+    ask: A book weighs 1.5 kg. How many fit?
+    right: 8
+    slips:
+    - t: 13
+      note: That would be for 20 kg.
+    reply: 12 ÷ 1.5.
+  prompt: A suitcase may weigh 20 kg. You’re flying to a conference and want to bring books home.
+  reference_answer: First what you can’t do without, then the rest.
+  difficulty: 2
+  case_of: share-it-out
+- key: keep-or-drop
+  concept: ai-budget
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Goes in:
+    - “Late forms cost $25”
+    - '“Exception: illness, with a doctor’s note”'
+    Stays out:
+    - “The fee office was founded in 1972”
+    - “Library fines are $1 a day”
+  replies:
+  - piece: '“Exception: illness, with a doctor’s note”'
+    note: It changes the answer for some. So it belongs to the rule.
+  - piece: “Library fines are $1 a day”
+    note: 'Late, and money: it *sounds* right. But it’s about books.'
+  prompt: 'The question is: “Can I hand in the fee form late?” There’s room for two pieces. Which ones go in?'
+  reference_answer: The exception is easily forgotten. Without it, the answer would be wrong for somebody who’s
+    ill.
+  difficulty: 2
+- key: keep-or-drop-2
+  concept: ai-budget
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Goes in:
+    - The hotel allows dogs up to 10 kg
+    - Dogs must stay out of the dining room
+    Stays out:
+    - The hotel has a pool
+    - My cousin has two dogs
+  replies:
+  - piece: My cousin has two dogs
+    note: It’s about dogs. But it doesn’t answer anything.
+  prompt: 'A friend asks: “Can I bring my dog to your wedding?” Your answer has room for two facts. Which ones go
+    in?'
+  reference_answer: The rule and its limit.
+  difficulty: 2
+  case_of: keep-or-drop
+- key: budget-recall-1
   concept: ai-budget
   kind: end_check
   stage: recall
-  dimension: recall
-  format: numeric
-  prompt: A shared limit of 1600 tokens reserves 300 for output and 200 for instructions. How many remain for documents?
-  answer: 1100
-  tolerance: 0
-  reference_answer: 1600 − 300 − 200 = 1100.
+  dimension: application
+  format: blanks
+  prompt: What shares the context window?
+  reference_answer: Some models have separate limits for the answer. Look it up for yours.
+  difficulty: 1
+  text: Everything the model reads {{and}} everything it {{writes}}. So {{reserve}} room for the answer first.
+  decoys:
+  - or
+  - deletes
+  - print
+- key: budget-recall-2
+  concept: ai-budget
+  kind: end_check
+  stage: recall
+  dimension: application
+  format: order
+  prompt: You share out a context window. Put the steps in order.
+  reference_answer: The last step is the one most people do first.
   difficulty: 2
-- key: desk-pair
+  items:
+  - Look up how big the window is
+  - Reserve room for the answer
+  - Take off the rules and the question
+  - Pick the sources that answer the question
+  - Fill up with sources only if tests get better
+- key: budget-apply-1
   concept: ai-budget
   kind: end_check
   stage: apply
   dimension: application
-  format: blanks
-  prompt: Which category best describes “Effective date”?
-  typed: false
-  text: 'Category: {{Keep}}'
-  decoys:
-  - Trim first
-  reference_answer: “Effective date” belongs under “Keep”. A context window is a limited budget shared by the request
-    and generated answer in this example.
+  format: numeric
+  prompt: A window holds 4,000 tokens. Rules 300, question 100, answer 600. Each document has 750. How many whole
+    documents fit?
+  reference_answer: 4,000 − 1,000 = 3,000, and 3,000 ÷ 750 = 4.
   difficulty: 2
-- key: desk-classify
+  answer: 4
+  tolerance: 0
+  unit: documents
+- key: budget-apply-2
   concept: ai-budget
-  kind: check
+  kind: end_check
+  stage: apply
   dimension: application
-  format: order
-  prompt: Budget one excerpt after allowing for fixed instructions and the answer.
-  reference_answer: Find the total window size → Subtract both reservations from the total → Choose an excerpt within
-    the remaining space.
-  difficulty: 2
-  items:
-  - Find the total window size
-  - Subtract both reservations from the total
-  - Choose an excerpt within the remaining space
-- key: desk-repair
-  concept: ai-budget
-  kind: check
-  dimension: application
-  format: fix
-  prompt: Choosing what goes in the prompt. Which statement needs repair?
-  lines:
-  - The window is full before any answer can be generated.
-  - Add a second copy of the policy.
-  wrong: 1
-  fix: Remove duplicate background text.
-  decoys:
-  - Cut the exception from the rule.
-  replies:
-  - piece: Cut the exception from the rule.
-    note: A duplicate can go without losing the condition that changes the decision.
-  reference_answer: A duplicate can go without losing the condition that changes the decision.
-  difficulty: 2
-- key: desk-contrast
+  format: choice
+  prompt: Front Desk’s answers stop in the middle of a sentence, but only for long chats. What’s the likely reason?
+  reference_answer: The app sends the whole chat each time. At some point, it takes everything.
+  difficulty: 3
+  options:
+  - text: The chat has used up the room
+    correct: true
+  - text: The model gets tired after many messages
+    note: It starts fresh each time. What grows is the text.
+  - text: Students ask harder questions at the end
+    note: Then the answers would be worse, not cut off.
+- key: budget-distinguish-1
   concept: ai-budget
   kind: end_check
   stage: distinguish
-  dimension: application
+  dimension: analysis
   format: choice
-  prompt: A long transcript repeats a policy ten times. What can be compressed safely if wording is identical?
-  options:
-  - text: Repeated copies
-    correct: true
-  - text: The only exception
-    note: Keep one complete copy with its conditions.
-  reference_answer: Keep one complete copy with its conditions.
+  prompt: A new model has a window of 1,000,000 tokens. “Now we can send all the documents every time!” What’s the
+    best reply?
+  reference_answer: Every token is paid for and read, each time. And important lines can get lost among the many
+    others.
   difficulty: 3
-- key: desk-transfer-case
+  options:
+  - text: It fits, but it costs more and can distract
+    correct: true
+  - text: Right, as more sources always make it better
+    note: Not if they contradict each other, or only look right.
+  - text: It doesn’t work, as no model reads that much
+    note: It does. The question is what you get out of it.
+- key: budget-transfer-1
   concept: ai-budget
   kind: end_check
   stage: transfer
   dimension: application
   format: choice
-  prompt: A brief must fit one slide. Which detail should survive trimming a refund policy?
-  options:
-  - text: Exclusions that change eligibility
-    correct: true
-  - text: A repeated welcome paragraph
-    note: Removing an exception can reverse the answer.
-  reference_answer: Removing an exception can reverse the answer.
+  prompt: You have five minutes to tell a lawyer about your case. You bring 300 emails. What do you do?
+  reference_answer: 'The lawyer has a window, too: five minutes.'
   difficulty: 4
-- key: retry-desk-classify
-  concept: ai-budget
-  kind: check
-  dimension: recall
-  format: numeric
-  prompt: A 2000-token budget already uses 1200 tokens. Reserve 500 for output. How much remains?
-  answer: 300
-  tolerance: 0
-  reference_answer: 2000 − 1200 − 500 = 300.
-  difficulty: 1
-  case_of: desk-classify
-- key: retry-desk-repair
-  concept: ai-budget
-  kind: check
-  dimension: application
-  difficulty: 2
-  prompt: A prompt uses 650 tokens and leaves 350 free. What is the total limit?
-  reference_answer: Add occupied and free capacity.
-  format: numeric
-  answer: 1000
-  tolerance: 0
-  case_of: desk-repair
-- key: desk-rule
+  options:
+  - text: Pick the three that the case hangs on
+    correct: true
+  - text: Read out all of them as fast as you can
+    note: After the twentieth, nobody’s listening.
+  - text: Read out the first ones until time’s up
+    note: The most important one may be number 211.
+- key: budget-connect-1
   concept: ai-budget
   kind: end_check
-  stage: recall
-  dimension: recall
-  difficulty: 2
-  prompt: What can a duplicated reference consume even when it adds no facts?
-  reference_answer: Each copy takes up part of the input.
-  format: blanks
-  text: 'Answer: {{Context space}}'
+  stage: connect
+  dimension: synthesis
+  format: fix
+  prompt: One line of this plan breaks long answers. Fix it.
+  reference_answer: The answer is written into the same window.
+  difficulty: 3
+  lines:
+  - The window holds 8,000 tokens
+  - Fill 7,900 with sources
+  - Put the question last
+  wrong: 1
+  fix: Keep 1,000 free for the answer
   decoys:
-  - Additional verified facts
+  - Fill 8,000 with sources
+  - Fill 7,900 with shorter sources
+  replies:
+  - piece: Fill 8,000 with sources
+    note: Then there’s no room for anything.
+  - piece: Fill 7,900 with shorter sources
+    note: More of them, but just as full.
 ---
 
-## Make a prediction {#predict}
-<!-- locator: Prediction -->
+## It fits, and it still goes wrong {#part-1}
+<!-- locator: Idea 1 -->
 <!-- concept: ai-budget -->
 <!-- short -->
 
-
+The model only knows what you send. So you send everything, to be on the safe side. The whole handbook. Good idea?
 
 <!-- figure: 1 -->
 
-### Test the idea
+### Share it out
 <!-- figure: 2 -->
 
-## How it works {#idea}
-<!-- locator: How it works -->
-<!-- short -->
+<!-- task: share-it-out -->
 
-A context window is a limited budget shared by the request and generated answer in this example. Reserve space for the response first. Rank candidate evidence by relevance, authority and date. Repeating a paragraph uses space without adding evidence.
+### What goes in?
+Not what’s *about the same topic*. What goes in is what would **change the answer** if it were missing. That’s often an exception.
 
-<!-- task: desk-classify -->
+<!-- task: keep-or-drop -->
 
-<!-- task: desk-repair -->
+### Tell a friend
+A window is a suitcase. First what you need, then a bit of room, and the rest stays at home.
 
-### Why this matters
-A duplicate can go without losing the condition that changes the decision.
-
-## Choosing what goes in the prompt {#read}
+## A worked example {#full-1}
 <!-- locator: Full text -->
 
-**There is room for only one passage. Which belongs in a question about this fall’s fees?** Current fall fee table.
+The question: “I’m ill. Can I hand in the fee form next week?” You have 20 pages that mention fees. The window holds 4,000 tokens.
 
-A context window is a limited budget shared by the request and generated answer in this example. Reserve space for the response first. Rank candidate evidence by relevance, authority and date. Repeating a paragraph uses space without adding evidence.
+1. **Answer:** a few sentences. Reserve 500.
+2. **Rules and question:** 400.
+3. **That leaves** 3,100. Each page has 300, so up to 10 would fit.
+4. **Which ones change the answer?** The page with the deadline, the one with the late fee, and the one with the exception for illness. Three pages, 900 tokens.
 
-### Worked example
-1. 800 total → 200 reserved → 600 left
-2. 600 left → 100 rules → 500 left
-3. 500 left → 450 source → 50 free
+And the other 2,200? They stay free. The page “Fees for guest students” looks tempting, but it has another deadline in it. If you send it along, you’re inviting a mix-up.
 
-### Review the claim
-The window is full before any answer can be generated. Remove duplicate background text. A duplicate can go without losing the condition that changes the decision.
+## Lost in the middle {#full-2}
+<!-- locator: Full text -->
 
-### Try another setting
-A brief must fit one slide. Which detail should survive trimming a refund policy? Exclusions that change eligibility. Removing an exception can reverse the answer.
+Researchers hid one useful document among many others and asked a question about it. The models found it well when it was at the **beginning** or at the **end**. In the middle, they missed it more often.
+
+Newer models are better at this. But it’s a cheap habit to put what matters at the edges: the rules at the top, the question at the bottom, and the best source close to one of them.
+
+Whether your model has this weakness is easy to find out. Take ten questions, and put the right page first, in the middle and last. If the results differ, you know what to do.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Engineering guide](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172) the study about documents at the beginning, middle and end.
+- [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) on using as few tokens as the task needs.

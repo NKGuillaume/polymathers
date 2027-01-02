@@ -1,12 +1,13 @@
 - slug: token-sampling
   name: Sampling the next token
-  definition: Drawing the next token from the model's probabilities. Temperature, top-k and top-p decide how much
+  definition: Drawing the next token from the model’s probabilities. Temperature, top-k and top-p decide how much
     chance is allowed.
   prereqs:
   - next-token-prediction
 - slug: ai-grounding
   name: Confident wrong answers
-  definition: A hallucination is a plausible answer without adequate factual grounding.
+  definition: Tying each claim of an answer to a source. A claim that sounds right but has nothing behind it is
+    called a hallucination.
   prereqs:
   - token-sampling
 - slug: evaluating-open-answers
@@ -45,17 +46,20 @@
   - attention
 - slug: ai-instructions
   name: Instructions, task, rules and format
-  definition: A prompt can name the job, the rules and the output format.
+  definition: Telling a model its job, the rules that limit it and the form of the answer, so clearly that two readers
+    would do the same.
   prereqs:
   - prompt-and-context-design
 - slug: ai-few-shot
   name: Examples in the prompt
-  definition: Few-shot prompting supplies worked input and output pairs.
+  definition: Showing a model a few worked pairs of input and output. It copies the pattern, including patterns
+    that got in by accident.
   prereqs:
   - ai-instructions
 - slug: ai-budget
   name: Choosing what goes in the prompt
-  definition: A context window is a limited budget shared by the request and generated answer in this example.
+  definition: Dividing the limited context window between rules, sources, the question and the answer that is still
+    to be written.
   prereqs:
   - prompt-and-context-design
 - slug: structured-model-output
@@ -67,7 +71,8 @@
   - net-json
 - slug: ai-fact-validation
   name: Right format, wrong value
-  definition: Syntactic validation checks shape.
+  definition: Comparing a value with its source. It’s a separate step from checking the format, since a wrong value
+    can have a perfect format.
   prereqs:
   - structured-model-output
 - slug: inference-speed-and-cost
@@ -150,7 +155,7 @@
   - supervised-learning
 - slug: prompt-injection
   name: Prompt injection
-  definition: Text that makes a model follow an attacker's instructions. It may come from the user or be hidden
+  definition: Text that makes a model follow an attacker’s instructions. It may come from the user or be hidden
     in material that the model reads.
   prereqs:
   - prompt-and-context-design

@@ -19,13 +19,15 @@ exercises:
   dimension: application
   difficulty: 2
   prompt: The cook refers to an allergy list on the fridge. The chat contains no image or list. What should happen?
-  reference_answer: The request contains no evidence that the list is empty.
+  reference_answer: The fridge isn’t in the request.
   format: choice
   options:
-  - text: Ask for the relevant restrictions
+  - text: Ask what’s on the list
     correct: true
-  - text: Assume an empty allergy list
-    note: The request contains no evidence that the list is empty.
+  - text: Assume that there’s no allergy
+    note: The cook said that there’s a list. It just wasn’t sent.
+  - text: Leave out nuts, as that’s the usual one
+    note: It may be milk. “Usual” is a guess.
 - key: field-02
   concept: ai-instructions
   kind: end_check
@@ -33,13 +35,15 @@ exercises:
   dimension: application
   difficulty: 2
   prompt: A cook wants a two-column shopping list. Which instruction controls the layout?
-  reference_answer: The first names the output fields.
+  reference_answer: It names both columns. You could check that without knowing the recipe.
   format: choice
   options:
-  - text: Return ingredient and amount columns
+  - text: '“Two columns: ingredient, amount”'
     correct: true
-  - text: Prefer seasonal vegetables
-    note: The first names the output fields.
+  - text: “Prefer vegetables of the season”
+    note: That’s about what’s on the list, not what it looks like.
+  - text: “Make a list that’s easy to read”
+    note: Everyone imagines something else.
 - key: field-03
   concept: ai-few-shot
   kind: end_check
@@ -47,13 +51,15 @@ exercises:
   dimension: application
   difficulty: 2
   prompt: An example maps “half a dozen” to 5 eggs. Which repair prevents teaching a counting error?
-  reference_answer: Six is the correct count for half a dozen.
+  reference_answer: It copies what you show it.
   format: choice
   options:
-  - text: Change the label to 6
+  - text: Change the 5 to a 6
     correct: true
-  - text: Repeat it with different eggs
-    note: Six is the correct count for half a dozen.
+  - text: Add a second example with the same 5
+    note: Then it learns the mistake twice.
+  - text: Add the rule “count carefully”
+    note: The example still shows 5. And examples are strong.
 - key: field-04
   concept: ai-budget
   kind: end_check
@@ -73,13 +79,15 @@ exercises:
   dimension: application
   difficulty: 2
   prompt: The quantity field must be numeric. Which entry has the correct type?
-  reference_answer: A word is text even when it describes a number.
+  reference_answer: A number stands there without quotes.
   format: choice
   options:
-  - text: The number 2
+  - text: '2'
     correct: true
-  - text: The string “two”
-    note: A word is text even when it describes a number.
+  - text: '"two"'
+    note: 'In quotes: that’s text.'
+  - text: '"2"'
+    note: The quotes make it text, too.
 - key: field-06
   concept: ai-fact-validation
   kind: end_check
@@ -87,13 +95,15 @@ exercises:
   dimension: application
   difficulty: 2
   prompt: The source calls for teaspoons. The record lists tablespoons. What catches the error?
-  reference_answer: Both unit names can be valid strings.
+  reference_answer: Both are real units. Only the recipe knows which one is right here.
   format: choice
   options:
-  - text: Compare units against the recipe
+  - text: Compare the unit with the one in the recipe
     correct: true
-  - text: Check that both fields exist
-    note: Both unit names can be valid strings.
+  - text: Check that there’s a unit at all
+    note: There is one. The wrong one.
+  - text: Check that the unit is one that exists
+    note: Tablespoons do exist.
 - key: field-07
   concept: inference-speed-and-cost
   kind: end_check
@@ -112,13 +122,15 @@ exercises:
   dimension: application
   difficulty: 2
   prompt: A converter has only whole-cup examples. Which test probes fractional handling?
-  reference_answer: A fraction exercises behavior absent from the examples.
+  reference_answer: Test what your examples *don’t* show.
   format: choice
   options:
-  - text: A quarter cup
+  - text: “A quarter cup of milk”
     correct: true
-  - text: Another five cups
-    note: A fraction exercises behavior absent from the examples.
+  - text: “Five cups of milk”
+    note: Whole cups again. You’ve seen that it can do these.
+  - text: “Two cups of oil”
+    note: A new ingredient, but another whole number.
 - key: field-09
   concept: structured-model-output
   kind: end_check
@@ -158,4 +170,4 @@ Apply what you learned about prompts and output formats in a new setting. Work t
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Engineering guide](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct) brings the ideas of this unit together.
