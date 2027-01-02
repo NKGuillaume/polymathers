@@ -1,0 +1,61 @@
+- slug: bouncy-collisions
+  name: Bouncy collisions
+  definition: In a fully bouncy crash, the total kinetic energy is kept as well as the total momentum. So the two things
+    part as fast as they came together.
+  prereqs:
+  - momentum-conservation
+  - kinetic-energy
+  - energy-conservation
+  related:
+  - sticky-collisions
+- slug: sticky-collisions
+  name: Sticky collisions
+  definition: 'If two things crash and stick, they share one velocity: all the momentum divided by all the mass. Some kinetic
+    energy turns into heat and bending.'
+  prereqs:
+  - momentum-conservation
+  - kinetic-energy
+  - energy-conservation
+- slug: torque
+  name: Torque
+  definition: 'How well a push turns something: the force times its distance from the turning point, measured at a right
+    angle to the force.'
+  prereqs:
+  - net-force
+  related:
+  - work
+- slug: balanced-torques
+  name: Balanced torques
+  definition: What turns a thing one way and what turns it the other way cancel if the torques are equal. Then it doesn’t
+    start to turn, even if the forces differ.
+  prereqs:
+  - torque
+  - weight-and-mass
+  related:
+  - support-force
+- slug: pressure
+  name: Pressure
+  definition: Force divided by the area it acts on. 1 pascal is 1 newton on 1 square meter.
+  prereqs:
+  - net-force
+  - weight-and-mass
+- slug: pressure-and-depth
+  name: Pressure grows with depth
+  definition: A still liquid presses with density times g times depth, equally in all directions. The air’s pressure comes
+    on top, and the width of the water doesn’t matter.
+  prereqs:
+  - pressure
+- slug: buoyancy
+  name: The push of the water
+  definition: Water pushes a thing up as hard as the water weighs that had to make room for it. What the thing is made of
+    doesn’t matter.
+  prereqs:
+  - pressure-and-depth
+  - weight-and-mass
+  related:
+  - support-force
+- slug: floating-or-sinking
+  name: Floating or sinking
+  definition: A thing floats if it is less dense than the liquid. Then it pushes aside just as much liquid as it weighs.
+  prereqs:
+  - buoyancy

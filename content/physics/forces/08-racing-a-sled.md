@@ -28,15 +28,6 @@ exercises:
   - Compare the two ways.
   parts:
   - kind: number
-    ask: How far does the red one get in those 3 s, in m?
-    right: 24
-    reply: 'Nothing changes its velocity: 8 × 3 = 24.'
-    slips:
-    - t: 12
-      note: That would be a sled that slows to a stop.
-    - t: 8
-      note: That’s one second’s worth.
-  - kind: number
     ask: How far ahead is it when the blue one stops, in m?
     right: 12
     reply: 'Blue: 4 m/s on average, so 12 m.'
@@ -59,15 +50,6 @@ exercises:
   - The blue one falls evenly to 0. Take its average.
   - Compare the two ways.
   parts:
-  - kind: number
-    ask: How far does the red one get in those 4 s, in m?
-    right: 24
-    reply: 'Nothing changes its velocity: 6 × 4 = 24.'
-    slips:
-    - t: 12
-      note: That would be a sled that slows to a stop.
-    - t: 6
-      note: That’s one second’s worth.
   - kind: number
     ask: How far ahead is it when the blue one stops, in m?
     right: 12
@@ -92,15 +74,6 @@ exercises:
   - The blue one falls evenly to 0. Take its average.
   - Compare the two ways.
   parts:
-  - kind: number
-    ask: How far does the red one get in those 5 s, in m?
-    right: 50
-    reply: 'Nothing changes its velocity: 10 × 5 = 50.'
-    slips:
-    - t: 25
-      note: That would be a sled that slows to a stop.
-    - t: 10
-      note: That’s one second’s worth.
   - kind: number
     ask: How far ahead is it when the blue one stops, in m?
     right: 25
@@ -282,15 +255,6 @@ exercises:
   - Share the same force over more kilograms.
   parts:
   - kind: number
-    ask: How much mass did the dogs move before, in kg?
-    right: 60
-    reply: 180 ÷ 3 = 60.
-    slips:
-    - t: 540
-      note: Force = mass × acceleration. Turn it around.
-    - t: 180
-      note: That’s the net force.
-  - kind: number
     ask: What’s the acceleration with the rider, in m/s²?
     right: 2
     reply: 180 ÷ 90 = 2.
@@ -313,15 +277,6 @@ exercises:
   - Add the rider.
   - Share the same force over more kilograms.
   parts:
-  - kind: number
-    ask: How much mass did the dogs move before, in kg?
-    right: 100
-    reply: 200 ÷ 2 = 100.
-    slips:
-    - t: 400
-      note: Force = mass × acceleration. Turn it around.
-    - t: 200
-      note: That’s the net force.
   - kind: number
     ask: What’s the acceleration with the rider, in m/s²?
     right: 1.6
@@ -346,15 +301,6 @@ exercises:
   - Add the rider.
   - Share the same force over more kilograms.
   parts:
-  - kind: number
-    ask: How much mass did the dogs move before, in kg?
-    right: 60
-    reply: 240 ÷ 4 = 60.
-    slips:
-    - t: 960
-      note: Force = mass × acceleration. Turn it around.
-    - t: 240
-      note: That’s the net force.
   - kind: number
     ask: What’s the acceleration with the rider, in m/s²?
     right: 2
@@ -794,15 +740,6 @@ exercises:
   - Speed × speed.
   parts:
   - kind: number
-    ask: How fast does it move through the air, in m/s?
-    right: 15
-    reply: 10 + 5 = 15.
-    slips:
-    - t: 10
-      note: The air comes toward it as well.
-    - t: 5
-      note: That’s with the wind from behind.
-  - kind: number
     ask: How big is the drag today, in N?
     right: 90
     reply: 2.25 times 40 N.
@@ -825,15 +762,6 @@ exercises:
   - How many times as fast as on a calm day?
   - Speed × speed.
   parts:
-  - kind: number
-    ask: How fast does it move through the air, in m/s?
-    right: 16
-    reply: 8 + 8 = 16.
-    slips:
-    - t: 8
-      note: The air comes toward it as well.
-    - t: 0
-      note: That’s with the wind from behind.
   - kind: number
     ask: How big is the drag today, in N?
     right: 100
@@ -859,15 +787,6 @@ exercises:
   - Speed × speed.
   parts:
   - kind: number
-    ask: How fast does it move through the air, in m/s?
-    right: 15
-    reply: 5 + 10 = 15.
-    slips:
-    - t: 5
-      note: The air comes toward it as well.
-    - t: -5
-      note: That’s with the wind from behind.
-  - kind: number
     ask: How big is the drag today, in N?
     right: 54
     reply: 9 times 6 N.
@@ -892,15 +811,6 @@ exercises:
   - Divide, then take the square root.
   parts:
   - kind: number
-    ask: How big is the drag at top speed, in N?
-    right: 90
-    reply: '120 − 30 = 90: then nothing is left over.'
-    slips:
-    - t: 120
-      note: The snow already takes its part.
-    - t: 150
-      note: The snow holds back. It doesn’t push.
-  - kind: number
     ask: What is the top speed, in m/s?
     right: 15
     reply: 0.4 × 15 × 15 = 90.
@@ -923,15 +833,6 @@ exercises:
   - Pull = snow + drag.
   - Divide, then take the square root.
   parts:
-  - kind: number
-    ask: How big is the drag at top speed, in N?
-    right: 160
-    reply: '200 − 40 = 160: then nothing is left over.'
-    slips:
-    - t: 200
-      note: The snow already takes its part.
-    - t: 240
-      note: The snow holds back. It doesn’t push.
   - kind: number
     ask: What is the top speed, in m/s?
     right: 10
@@ -958,15 +859,6 @@ exercises:
   - Divide, then take the square root.
   parts:
   - kind: number
-    ask: How big is the drag at top speed, in N?
-    right: 100
-    reply: '150 − 50 = 100: then nothing is left over.'
-    slips:
-    - t: 150
-      note: The snow already takes its part.
-    - t: 200
-      note: The snow holds back. It doesn’t push.
-  - kind: number
     ask: What is the top speed, in m/s?
     right: 20
     reply: 0.25 × 20 × 20 = 100.
@@ -992,9 +884,9 @@ exercises:
   - mass    50 kg last year, 100 kg now
   - dogs    well rested
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a team says their bike is slow. One log line says: tires flat.'
+  - 'Claim: flat tires rub more. That line is there only if the claim is true.'
+  - 'Put a number on it: if the rubbing doubles, how much push is left?'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1037,9 +929,9 @@ exercises:
   - rule    rub = 0.1*60*10 + push
   - push    60 N, dogs let go long ago
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a team says their bike is slow. One log line says: tires flat.'
+  - 'Claim: flat tires rub more. That line is there only if the claim is true.'
+  - 'Put a number on it: if the rubbing doubles, how much push is left?'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1082,9 +974,9 @@ exercises:
   - 'plan    at 20 m/s: 100 N of drag'
   - snow    so slick it hardly rubs
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a team says their bike is slow. One log line says: tires flat.'
+  - 'Claim: flat tires rub more. That line is there only if the claim is true.'
+  - 'Put a number on it: if the rubbing doubles, how much push is left?'
   parts:
   - kind: choice
     ask: What’s your claim?

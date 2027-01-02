@@ -110,6 +110,10 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["position-and-velocity", "Describing motion"],
     ["newtons-first-law", "Forces"],
     ["free-fall", "Gravity and circular motion"],
+    ["kinetic-energy", "Energy"],
+    ["mass-times-velocity", "Collisions, rotation and fluids"],
+    ["springs-pull-back", "Springs and simulation"],
+    ["three-checks-for-a-broken-game", "Capstone: Fix the Game"],
   ],
   "statistics-hands-on": [
     ["adding-chances", "Probability and Bayes"],

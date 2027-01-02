@@ -277,10 +277,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “a faster car has the bigger acceleration.”'
+  - Try a car at a steady 30 m/s, acceleration 0, and a bike pulling away.
+  - The slower one has the bigger acceleration. One pair breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -290,7 +290,7 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: 0 at one moment, something else a moment later.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -300,7 +300,7 @@ exercises:
     wrong:
     - t: A parked car
       note: Here both are 0, so the claim fits.
-    - t: A train at a steady 30 m/s
+    - t: A train that keeps a steady 30 m/s
       note: Its velocity isn’t 0, so the claim says nothing about it.
     reply: It stands still for an instant, and its velocity is already changing to downward.
   prompt: '**Claim:** if the velocity is 0 right now, the acceleration is 0 too.'
@@ -312,7 +312,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a faster car has the bigger acceleration.”'
+  - Try a car at a steady 30 m/s, acceleration 0, and a bike pulling away.
+  - The slower one has the bigger acceleration. One pair breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -322,7 +325,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: Changing quickly isn’t the same as being fast.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which pair breaks it?
     right:
@@ -342,7 +347,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a faster car has the bigger acceleration.”'
+  - Try a car at a steady 30 m/s, acceleration 0, and a bike pulling away.
+  - The slower one has the bigger acceleration. One pair breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -352,13 +360,15 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: However fast it goes.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
     - Acceleration measures the change, and there is none
     wrong:
-    - t: Steady things move slowly
+    - t: Things at a steady velocity move slowly
       note: A steady jet doesn’t.
     - t: The speed is 0 as well
       note: It can be anything, as long as it stays.
@@ -540,10 +550,10 @@ exercises:
   - 'v, a = -3, -2    # m/s, m/s²'
   - is_faster = a * v > 0
   - 'print(is_faster)   # True'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: v = −2, a = −1.'
+  - One second later v is −3. That’s 3 m each second instead of 2, so it got faster.
+  - Now read what the code says about it, and compare.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -572,7 +582,10 @@ exercises:
   - 'v, a = -3, -2    # m/s, m/s²'
   - is_braking = a < 0
   - 'print(is_braking)   # True'
-  solved: *id003
+  solved:
+  - 'A smaller one: v = −2, a = −1.'
+  - One second later v is −3. That’s 3 m each second instead of 2, so it got faster.
+  - Now read what the code says about it, and compare.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -601,7 +614,7 @@ exercises:
     wrong:
     - t: How long it brakes
       note: Time doesn’t matter for “right now”.
-    - t: How hard it brakes
+    - t: How hard it’s braking
       note: Any amount should turn the lights on.
     reply: Braking means that the change points against the motion.
   prompt: The brake lights come on while a car backs up faster and faster.
@@ -618,7 +631,10 @@ exercises:
   - 'a = -2     # m/s²'
   - seconds = v / a
   - 'print(seconds)   # -4.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: v = −2, a = −1.'
+  - One second later v is −3. That’s 3 m each second instead of 2, so it got faster.
+  - Now read what the code says about it, and compare.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -645,11 +661,11 @@ exercises:
   - kind: choice
     ask: Why did a minus sign turn up?
     right:
-    - The change needed is 0 − 8, not 8
+    - The change is −8, not 8
     wrong:
     - t: Braking runs time backward
       note: Time runs forward, whatever the cart does.
-    - t: The acceleration should be plus
+    - t: The acceleration should have been plus
       note: Then the cart would get faster.
     reply: 'New minus old once more: 0 − 8 = −8.'
   prompt: A cart rolls at 8 m/s and loses 2 m/s every second. The game says it stops in −4 s.
@@ -665,40 +681,32 @@ exercises:
   - 'v = 4      # m/s'
   - 'for second in range(3):'
   - '    v = 2'
-  - 'print(v)   # 2'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: v = 1, and each second adds 1, for 2 s. It should end at 3.'
+  - 'Write down v after every turn of the loop: what does the line really store?'
+  - If it stores 1 every time, the old velocity got lost.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: 'Work it out first: 4, then 6, then 8, then 10. Which line doesn’t count on?'
-    reply: Line 3 throws the old velocity away.
-  - kind: fix
-    ask: Fix it.
-    text: '    v = {{v + 2}}'
-    tiles:
-    - t: v * 2
-      note: 'That doubles it every second: 32.'
-    - t: 4 + 2
-      note: That starts over each second and stays at 6.
-    reply: 4 + 2 + 2 + 2 = 10.
-    typed:
-    - '    v = 2 + v'
-    - '    v += 2'
+  - kind: number
+    ask: What does it print?
+    right: 2
     slips:
-    - t: '    v = 2 * 3'
-      note: That’s what it gains. It had 4 m/s already.
+    - t: 10
+      note: That’s what it should be. What does line 3 do with the old velocity?
+    - t: 6
+      note: Nothing is added in line 3.
+    reply: Line 3 sets v to 2, three times over. It should end at 10.
   - kind: choice
-    ask: What did line 3 mix up?
+    ask: What will players see?
     right:
-    - The change, and the velocity itself
+    - The kart suddenly slows down
     wrong:
-    - t: Meters and seconds
-      note: There are no meters here.
-    - t: Left and right
-      note: Everything goes to the right.
-    reply: Acceleration is what you add, not what you have.
-  prompt: A kart moves at 4 m/s and gains 2 m/s every second, for 3 s. The game slows it down instead.
+    - t: The kart gains speed, but too little
+      note: From 4 to 2 m/s it loses speed.
+    - t: The kart stops after three seconds
+      note: It keeps going at 2 m/s.
+    reply: 'Acceleration is what you add, not what you have: v = v + 2.'
+  prompt: A kart moves at 4 m/s and gains 2 m/s every second, for 3 s. Read the code before you run it.
   reference_answer: 'Each second adds 2 m/s to what’s already there: 4 + 3 × 2 = 10 m/s.'
   difficulty: 2
 - key: gaining-speed-2
@@ -711,42 +719,33 @@ exercises:
   - 'a = 2      # m/s²'
   - 'for frame in range(4):'
   - '    v = v + a'
-  - 'print(v)   # 11'
-  solved: *id003
+  - print(v)
+  solved:
+  - 'A smaller one: v = 1, and each second adds 1, for 2 s. It should end at 3.'
+  - 'Write down v after every turn of the loop: what does the line really store?'
+  - If it stores 1 every time, the old velocity got lost.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: How often does line 4 run in one second? How often should 2 m/s be added?
-    reply: Line 4 adds a whole second’s worth in every frame.
-  - kind: fix
-    ask: Fix it.
-    text: '    v = v + {{a / 4}}'
-    tiles:
-    - t: a * 4
-      note: 'Now it gains even more: 35 m/s.'
-    - t: '4'
-      note: That adds 4 m/s in every frame.
-    reply: Four frames of 0.5 make 2 m/s.
-    typed:
-    - '    v = v + 2 / 4'
-    - '    v += a / 4'
-    - '    v = v + 0.5'
-    - '    v = v + a * 0.25'
+  - kind: number
+    ask: What does it print?
+    right: 11
     slips:
-    - t: '    v = a / 4'
-      note: That throws the old velocity away.
+    - t: 5
+      note: That’s what it should be. How often does line 4 run?
+    - t: 7
+      note: Start at 3 and add 2 four times.
+    reply: 3 + 2 + 2 + 2 + 2 = 11. It should be 5.
   - kind: choice
-    ask: Why did it gain 8 m/s instead of 2?
+    ask: What does line 4 get wrong?
     right:
-    - 2 m/s is for a second, not for a frame
+    - Each frame gets a whole second’s gain
     wrong:
-    - t: The kart started too fast
+    - t: The kart starts with the wrong velocity of 3 m/s
       note: 3 m/s is what the story says.
-    - t: The loop runs one time too many
-      note: Four frames in a second is right.
-    reply: “Per second” has to be shared among the frames of that second.
-  prompt: A slow-motion game draws 4 frames a second. The kart should gain 2 m/s in that second, and end at 5 m/s.
+    - t: The loop runs one time too many for a second
+      note: 4 frames, 4 turns. That fits.
+    reply: 'Each frame gets its share: a / 4.'
+  prompt: A slow-motion game draws 4 frames in one second. In that second the kart should gain 2 m/s. Read the code
+    before you run it.
   reference_answer: Each frame is a quarter of a second, so it adds a quarter of 2 m/s.
   difficulty: 2
   case_of: gaining-speed
@@ -759,39 +758,30 @@ exercises:
   - 'before, after = 4, 10   # m/s'
   - seconds = 2
   - a = after / seconds
-  - 'print(a)   # 5.0'
-  solved: *id003
+  - print(a)
+  solved:
+  - 'A smaller one: v = 1, and each second adds 1, for 2 s. It should end at 3.'
+  - 'Write down v after every turn of the loop: what does the line really store?'
+  - If it stores 1 every time, the old velocity got lost.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: How much did the velocity really change? Which line uses something else?
-    reply: Line 3 pretends that the train started from a standstill.
-  - kind: fix
-    ask: Fix it.
-    text: a = ({{after - before}}) / seconds
-    tiles:
-    - t: after + before
-      note: A sum isn’t a change.
-    - t: before
-      note: That’s only where it started.
-    reply: 6 m/s in 2 s is 3 m/s².
-    typed:
-    - a = (10 - 4) / 2
+  - kind: number
+    ask: What does it print?
+    right: 5
     slips:
-    - t: a = after - before
-      note: That’s the whole change. It took 2 s.
+    - t: 3
+      note: That’s the right acceleration. What does line 3 leave out?
+    reply: 10 ÷ 2 = 5. The right one is (10 − 4) ÷ 2 = 3.
   - kind: choice
-    ask: When would line 3 be right?
+    ask: For which train would this code be right?
     right:
-    - If the train started at 0 m/s
+    - One that starts from rest
     wrong:
-    - t: If it took 1 s
-      note: Then it would give 10 instead of 6.
-    - t: If it were braking
-      note: Braking needs new minus old as well.
-    reply: From 0, the new velocity is the whole change.
-  prompt: A train goes from 4 m/s to 10 m/s in 2 s. The game pushes the passengers back too hard.
+    - t: One that takes 1 s instead of 2 s
+      note: Then it gives 10 instead of 6.
+    - t: One that brakes from 10 m/s to 4 m/s
+      note: It would still forget the velocity before.
+    reply: Then before is 0, and after is the whole change.
+  prompt: A train goes from 4 m/s to 10 m/s in 2 s. Read the code before you run it.
   reference_answer: 'Acceleration is the change shared over the time: (10 − 4) ÷ 2 = 3 m/s².'
   difficulty: 2
   case_of: gaining-speed
@@ -799,15 +789,21 @@ exercises:
   concept: acceleration
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Every {{second}}, the {{velocity}} grows by 3 {{m/s}}.
-  decoys:
-  - meter
-  - position
-  prompt: What does an acceleration of 3 m/s² tell you?
-  reference_answer: Every second, the velocity grows by 3 m/s.
+  dimension: application
+  prompt: A cart has a = 3 m/s². Which log could be its?
+  reference_answer: 3 m/s² means that the velocity grows by 3 m/s in every second, wherever it starts.
   difficulty: 1
+  format: sort
+  groups:
+    Could be this cart:
+    - v = 1, 4, 7 after 0, 1, 2 s
+    - v = −5, −2, 1 after 0, 1, 2 s
+    Can’t be:
+    - x = 0, 3, 6 m after 0, 1, 2 s
+    - v = 3, 3, 3 after 0, 1, 2 s
+  replies:
+  - piece: x = 0, 3, 6 m after 0, 1, 2 s
+    note: 'That’s 3 m each second: a steady velocity, so no acceleration.'
 - key: change-recall-2
   concept: acceleration
   kind: end_check
@@ -872,16 +868,18 @@ exercises:
   concept: speeding-up-or-slowing-down
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: If velocity and acceleration have {{different}} signs, the thing gets {{slower}}. With {{the same}} sign,
-    it gets faster.
-  decoys:
-  - steadier
-  - 'no'
-  prompt: How do you see from the signs whether something slows down?
-  reference_answer: 'Different signs for velocity and acceleration: slower. The same sign: faster.'
+  dimension: application
+  prompt: A dashboard lights the brake light when a is negative. For which car is that wrong?
+  reference_answer: It slows down when v and a have different signs. Backing up faster, both are negative.
   difficulty: 1
+  format: choice
+  options:
+  - text: One that backs up faster and faster
+    correct: true
+  - text: One that slows down before a red light
+    note: v is plus and a is minus. The light is right.
+  - text: One that speeds up on the highway
+    note: a is plus, so the light stays off, as it should.
 - key: sign-recall-2
   concept: speeding-up-or-slowing-down
   kind: end_check

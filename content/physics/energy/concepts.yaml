@@ -1,0 +1,20 @@
+- slug: kinetic-energy
+  name: Kinetic energy
+  definition: 'The energy a thing has because it moves: half of its mass times speed times speed, in joules. Twice the speed
+    is four times the energy. It has no direction and is never below zero.'
+  prereqs:
+  - velocity-and-speed
+  related:
+  - area-under-velocity
+- slug: potential-energy
+  name: Potential energy
+  definition: 'The energy stored in height: mass times g times height, in joules. Only differences in height count, so you
+    may choose where zero is. The way up makes no difference.'
+  prereqs:
+  - weight-and-mass
+- slug: power
+  name: Power
+  definition: 'How fast energy moves: energy divided by time. One joule in each second is one watt. More power does the
+    same job sooner, not with more energy.'
+  prereqs:
+  - work
