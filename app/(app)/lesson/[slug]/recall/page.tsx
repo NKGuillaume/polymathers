@@ -8,7 +8,7 @@ import { Plate } from "@/components/Plate";
 import { PracticeCard } from "@/components/practice/PracticeCard";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { BUTTON, GHOST, PRIMARY } from "@/components/ui/styles";
-import { blocking } from "@/lib/assess/engine";
+import { asksOncePerIdea, blocking } from "@/lib/assess/engine";
 import { resultRows } from "@/lib/assess/result";
 import { resultTitle } from "@/lib/assess/result-title";
 import { lastFinished, openAssessment, prereqMap, turn } from "@/lib/assess/session";
@@ -61,20 +61,29 @@ export default async function RecallPage({ params, searchParams }: { params: Pro
         </form>
       </Frame>
     );
-  if (!done)
+  if (!done) {
+    const ideas = await supabase.schema("learn").from("lesson_concepts").select("concept_id", { count: "exact", head: true }).eq("lesson_id", lesson.id);
+    if (ideas.error) throw new Error(`idea count failed: ${ideas.error.message}`);
+    const ideaCount = ideas.count ?? 0;
+    const whatToExpect = unitCheckpoint(lesson.slug)
+      ? "You’ll answer ten new questions from this unit. Have paper ready."
+      : asksOncePerIdea(ideaCount)
+        ? `You’ll answer ${ideaCount} questions, one on each idea.`
+        : "Each question depends on your last answer. Most people see 3 to 8.";
     return (
       <Frame title={`Recall: ${lesson.title}`} back={back}>
         <p className="mt-4">
           Answer a few questions without looking back. Pulling an idea out of memory is what makes it stick, so a hard question here is doing its job.
         </p>
         <p className="mt-3 text-text-2">
-          {unitCheckpoint(lesson.slug) ? "You’ll answer ten new questions from this unit. Have paper ready." : "Each question depends on your last answer. Most people see 3 to 8."} It never locks the next lesson.
+          {whatToExpect} It never locks the next lesson.
         </p>
         <form action={startRecall.bind(null, lesson.slug)} className="mt-6">
           <SubmitButton>Start</SubmitButton>
         </form>
       </Frame>
     );
+  }
 
   if (done.test_out && Object.values(done.outcome?.concepts ?? {}).some((status) => status !== "secure"))
     return (

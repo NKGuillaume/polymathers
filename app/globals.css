@@ -238,6 +238,10 @@
     touch-action: manipulation;
   }
 
+  svg .touch-none {
+    display: block;
+  }
+
   :is(a, summary):active {
     background-color: var(--surface-2);
   }
