@@ -124,7 +124,8 @@ exercises:
     note: Both read a, and neither changes it.
   - piece: '`n = n + 1`, then `m = n`'
     note: m needs the new n.
-  prompt: Each pair runs one right after the other. Does the second one have to wait for the first one’s result?
+  prompt: In each pair, the second line starts while the first is still under way. Does it have to wait for its
+    result?
   reference_answer: Look at what the second one reads. Did the first one just make it?
   difficulty: 2
   case_of: who-has-to-wait

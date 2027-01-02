@@ -325,6 +325,8 @@ exercises:
 <!-- figure: 4 -->
 
 ### An uninvited guest
+With two conditions in a query, a row can slip in that nobody wanted. When that happens, check the row against each condition, one at a time.
+
 <!-- task: who-let-this-in -->
 
 ### Tell a friend
