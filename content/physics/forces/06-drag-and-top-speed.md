@@ -16,19 +16,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Divide the two speeds.
-  - Multiply that number by itself.
-  - Then take the old drag that many times.
+  - 'A smaller one: 5 N of drag at 1 m/s. What is it at 4 m/s?'
+  - 4 times as fast, so 4 × 4 = 16 times the drag.
+  - 16 × 5 = 80 N.
   parts:
-  - kind: number
-    ask: How many times as fast is that?
-    right: 3
-    reply: 30 ÷ 10 = 3.
-    slips:
-    - t: 20
-      note: That’s how much faster, in m/s. How many times?
-    - t: 0.3333
-      note: That’s the other way around.
   - kind: number
     ask: And the drag, in N?
     right: 1080
@@ -50,19 +41,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Divide the two speeds.
-  - Multiply that number by itself.
-  - Then take the old drag that many times.
+  - 'A smaller one: 5 N of drag at 1 m/s. What is it at 4 m/s?'
+  - 4 times as fast, so 4 × 4 = 16 times the drag.
+  - 16 × 5 = 80 N.
   parts:
-  - kind: number
-    ask: How many times as fast is that?
-    right: 2
-    reply: 10 ÷ 5 = 2.
-    slips:
-    - t: 5
-      note: That’s how much faster, in m/s. How many times?
-    - t: 0.5
-      note: That’s the other way around.
   - kind: number
     ask: And the drag, in N?
     right: 32
@@ -83,19 +65,10 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Divide the two speeds.
-  - Multiply that number by itself.
-  - Then take the old drag that many times.
+  - 'A smaller one: 5 N of drag at 1 m/s. What is it at 4 m/s?'
+  - 4 times as fast, so 4 × 4 = 16 times the drag.
+  - 16 × 5 = 80 N.
   parts:
-  - kind: number
-    ask: How many times as fast is that?
-    right: 0.5
-    reply: 6 ÷ 12 = 0.5.
-    slips:
-    - t: -6
-      note: That’s how much faster, in m/s. How many times?
-    - t: 2
-      note: That’s the other way around.
   - kind: number
     ask: And the drag, in N?
     right: 100
@@ -176,10 +149,45 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “a parked car has some drag too.”'
+  - 'No wind, no motion: no air hits it. Drag is 0.'
+  - Try the two ends, standing still and very fast. That breaks most claims about drag.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: For cars, balls, planes and ships.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - Twice as much air, and hit twice as hard
+    wrong:
+    - t: Twice the speed means half the time
+      note: True for the trip, but it says nothing about a force.
+    - t: The engine pushes four times as hard as before
+      note: It has to, because of the drag. That’s the result, not the reason.
+    reply: '2 × 2 = 4: more air each second, and a bigger kick for each bit of it.'
+  prompt: '**Claim:** if a car drives twice as fast, its drag is four times as big.'
+  reference_answer: Drag grows with speed × speed for anything that has to shove air aside.
+  difficulty: 2
+- key: true-for-drag-2
+  case_of: true-for-drag
+  concept: drag
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “a parked car has some drag too.”'
+  - 'No wind, no motion: no air hits it. Drag is 0.'
+  - Try the two ends, standing still and very fast. That breaks most claims about drag.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -189,7 +197,7 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: You can feel it grow.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -205,42 +213,15 @@ exercises:
   prompt: '**Claim:** drag is like sliding friction: it has one size, however fast you go.'
   reference_answer: Friction between surfaces hardly cares about speed. Drag does.
   difficulty: 2
-- key: true-for-drag-2
-  concept: drag
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: For cars, balls, planes and ships.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - Twice as much air, and hit twice as hard
-    wrong:
-    - t: Twice the speed means half the time
-      note: True for the trip, but it says nothing about a force.
-    - t: The engine pushes four times as hard as before
-      note: It has to, because of the drag. That’s the result, not the reason.
-    reply: '2 × 2 = 4: more air each second, and a bigger kick for each bit of it.'
-  prompt: '**Claim:** if a car drives twice as fast, its drag is four times as big.'
-  reference_answer: Drag grows with speed × speed for anything that has to shove air aside.
-  difficulty: 2
-  case_of: true-for-drag
 - key: true-for-drag-3
   concept: drag
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a parked car has some drag too.”'
+  - 'No wind, no motion: no air hits it. Drag is 0.'
+  - Try the two ends, standing still and very fast. That breaks most claims about drag.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -250,7 +231,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: The smooth flow around it makes the difference.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What shows that it’s wrong?
     right:
@@ -378,19 +361,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Compare the two speeds.
-  - Drag goes with speed × speed.
-  - At top speed, push = drag.
+  - 'A smaller one: a push of 10 N gives a top speed of 2 m/s. You want 6 m/s.'
+  - 3 times as fast, so 3 × 3 = 9 times the drag.
+  - 'At top speed, push = drag: 9 × 10 = 90 N.'
   parts:
-  - kind: number
-    ask: How many times as big is the drag at 40 m/s?
-    right: 4
-    reply: 2 × 2 = 4.
-    slips:
-    - t: 2
-      note: That’s how many times as fast. Drag goes with speed × speed.
-    - t: 20
-      note: That’s the difference in m/s.
   - kind: number
     ask: How big does the push have to be, in N?
     right: 1600
@@ -411,19 +385,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Compare the two speeds.
-  - Drag goes with speed × speed.
-  - At top speed, push = drag.
+  - 'A smaller one: a push of 10 N gives a top speed of 2 m/s. You want 6 m/s.'
+  - 3 times as fast, so 3 × 3 = 9 times the drag.
+  - 'At top speed, push = drag: 9 × 10 = 90 N.'
   parts:
-  - kind: number
-    ask: How many times as big is the drag at 30 m/s?
-    right: 9
-    reply: 3 × 3 = 9.
-    slips:
-    - t: 3
-      note: That’s how many times as fast. Drag goes with speed × speed.
-    - t: 20
-      note: That’s the difference in m/s.
   - kind: number
     ask: How big does the push have to be, in N?
     right: 2700
@@ -445,19 +410,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - Compare the two speeds.
-  - Drag goes with speed × speed.
-  - At top speed, push = drag.
+  - 'A smaller one: a push of 10 N gives a top speed of 2 m/s. You want 6 m/s.'
+  - 3 times as fast, so 3 × 3 = 9 times the drag.
+  - 'At top speed, push = drag: 9 × 10 = 90 N.'
   parts:
-  - kind: number
-    ask: How many times as big is the drag at 6 m/s?
-    right: 0.25
-    reply: 0.5 × 0.5 = 0.25.
-    slips:
-    - t: 0.5
-      note: That’s how many times as fast. Drag goes with speed × speed.
-    - t: -6
-      note: That’s the difference in m/s.
   - kind: number
     ask: How big does the push have to be, in N?
     right: 9
@@ -483,10 +439,10 @@ exercises:
   - 'v = 20      # m/s'
   - drag = k * v
   - 'print(drag)   # 10.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: k = 1 and v = 3 should give 1 × 3 × 3 = 9.'
+  - A line with k * v gives 3. For a dust grain that would be fine, for a car it isn’t.
+  - 'For motion to the left, check the sign as well: drag has to point right.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -531,7 +487,10 @@ exercises:
   - 'v = -10     # m/s, to the left'
   - drag = -k * v * v
   - 'print(drag)   # -50.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: k = 1 and v = 3 should give 1 × 3 × 3 = 9.'
+  - A line with k * v gives 3. For a dust grain that would be fine, for a car it isn’t.
+  - 'For motion to the left, check the sign as well: drag has to point right.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -574,7 +533,10 @@ exercises:
   - speeds = [1, 2, 4]
   - print([k * v for v in speeds])
   - '# [3, 6, 12]'
-  solved: *id003
+  solved:
+  - 'A smaller one: k = 1 and v = 3 should give 1 × 3 × 3 = 9.'
+  - A line with k * v gives 3. For a dust grain that would be fine, for a car it isn’t.
+  - 'For motion to the left, check the sign as well: drag has to point right.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -603,40 +565,32 @@ exercises:
   code:
   - push, k, v = 800, 2, 20
   - net = push + k * v * v
-  - 'print(net)   # 1600'
-  solved: *id003
+  - print(net)
+  solved:
+  - 'A smaller one: push 18, drag 2 × v × v. At v = 3 the drag is 18, so nothing is left over.'
+  - Put 3 into the code. Does it say 0?
+  - If not, look at how push and drag are put together.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: What’s the drag at 20 m/s? What should be left over? Which line gives more?
-    reply: Line 2 lets the air push from behind.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{push - k * v * v}}
-    tiles:
-    - t: push - k * v
-      note: v goes in twice. 760 N are too much.
-    - t: k * v * v
-      note: That’s the drag alone, and it would push the kart forward.
-    reply: 800 − 2 × 400 = 0 N.
-    typed:
-    - net = push - k * v**2
-    - net = -k * v * v + push
-    - net = 800 - 800
-    slips: []
+  - kind: number
+    ask: What does it print?
+    right: 1600
+    slips:
+    - t: 0
+      note: That’s what it should be. Look at the sign in line 2.
+    - t: 840
+      note: The code multiplies v by itself.
+    reply: 800 + 2 × 20 × 20 = 1600. It should be 800 − 800 = 0.
   - kind: choice
-    ask: What happens at a net force of 0?
+    ask: What will players see?
     right:
-    - It keeps its 20 m/s
+    - The kart never stops getting faster
     wrong:
-    - t: It stops
-      note: Nothing left over means no change, not no speed.
-    - t: It slows down bit by bit
-      note: For that, the drag would have to win.
-    reply: That’s the first law again. The engine still pushes.
-  prompt: A kart gets a push of 800 N, and its drag is 2 × v × v. At 20 m/s it should stop gaining speed. In your
-    game it never does.
+    - t: The kart stops dead at 20 m/s
+      note: 'Even the right code wouldn’t do that: 0 left over means a steady speed.'
+    - t: The kart settles at a top speed of 40 m/s
+      note: More speed gives even more push here, so it never settles.
+    reply: 'Drag works against the push: net = push - k * v * v.'
+  prompt: A kart gets a push of 800 N, and its drag is 2 × v × v. Read the code before you run it at 20 m/s.
   reference_answer: Drag works against the motion. At 20 m/s it’s 800 N too, so the speed stays.
   difficulty: 2
 - key: top-speed-code-2
@@ -647,38 +601,30 @@ exercises:
   code:
   - push, k = 800, 2
   - top = push / k
-  - 'print(top)   # 400.0'
-  solved: *id003
+  - print(top)
+  solved:
+  - 'A smaller one: push 18, drag 2 × v × v. At v = 3 the drag is 18, so nothing is left over.'
+  - Put 3 into the code. Does it say 0?
+  - If not, look at how push and drag are put together.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: At top speed, 2 × v × v = 800. What is v × v? Which line stops there?
-    reply: Line 2 gives v × v, not v.
-  - kind: fix
-    ask: Fix it.
-    text: top = {{(push / k) ** 0.5}}
-    tiles:
-    - t: (push * k) ** 0.5
-      note: More drag should make it slower, not faster.
-    - t: push / k / 2
-      note: Halving isn’t the same as the square root.
-    reply: 400 is 20 × 20.
-    typed:
-    - top = (800 / 2) ** 0.5
-    slips: []
+  - kind: number
+    ask: What does it print?
+    right: 400
+    slips:
+    - t: 20
+      note: That’s the right top speed. Is there a root in line 2?
+    reply: 800 ÷ 2 = 400. That’s v × v, not v.
   - kind: choice
-    ask: How can you test a top speed?
+    ask: How can you test a top speed without a formula?
     right:
-    - 'Work out the drag there: it has to equal the push'
+    - Drag there has to equal the push
     wrong:
-    - t: Look whether it’s a round number
-      note: Most top speeds aren’t.
-    - t: Compare it with the speed limit
-      note: The limit says what’s allowed, not what’s possible.
-    reply: 2 × 20 × 20 = 800. It fits.
-  prompt: A kart with a push of 800 N and a drag of 2 × v × v should reach 20 m/s. Your game shows a top speed of
-    400.
+    - t: It has to be a nice round number
+      note: 20 is, and so is 400.
+    - t: It has to be below the speed limit
+      note: The air doesn’t know the speed limit.
+    reply: At 400 m/s the drag would be 320,000 N. At 20 m/s it’s 800 N, as big as the push.
+  prompt: A kart gets a push of 800 N and has a drag of 2 × v × v. Read the code before you run it.
   reference_answer: Push = k × v × v, so v × v = 400 and v = 20 m/s.
   difficulty: 2
   case_of: top-speed-code
@@ -692,25 +638,34 @@ exercises:
   - tops = []
   - 'for push in (800, 3200):'
   - '    tops.append((push / k) ** 0.5)'
-  - 'print(tops)   # [20.0, 40.0]'
-  solved: *id003
+  - print(tops)
+  solved:
+  - 'A smaller one: push 18, drag 2 × v × v. At v = 3 the drag is 18, so nothing is left over.'
+  - Put 3 into the code. Does it say 0?
+  - If not, look at how push and drag are put together.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: What does it print?
     right:
-    - Twice the speed has four times the drag
+    - 20 and 40
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The stronger engine is heavier and slows it down
-      note: Mass isn’t in the top speed. It only changes how soon the kart gets there.
-    reply: '2 × 40 × 40 = 3200: push and drag cancel again.'
-  prompt: 'You give a kart four times the push. A tester says: “It only gets twice as fast. Something is broken.”'
+    - t: 20 and 80
+      note: Four times the push doesn’t give four times the speed. There’s a root in line 4.
+    - t: 400 and 1600
+      note: Line 4 also takes the root.
+    reply: √400 = 20 and √1600 = 40.
+  - kind: choice
+    ask: A tester says that something is broken. What do you answer?
+    right:
+    - Twice the speed takes four times the push
+    wrong:
+    - t: You’re right, it should be four times as fast
+      note: Then the drag would be 16 times as big.
+    - t: You’re right, the root should be taken away
+      note: 'Then the units wouldn’t fit: that’s v × v.'
+    reply: At twice the speed the drag is four times as big. So it fits.
+  prompt: A kart has a drag of 2 × v × v. You give it a push of 800 N, then four times as much. Read the code before
+    you run it.
   reference_answer: To go twice as fast, the push has to beat four times the drag.
   difficulty: 2
   case_of: top-speed-code
@@ -718,29 +673,30 @@ exercises:
   concept: drag
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A car at twice the speed has {{4}} times the drag. A grain of dust at twice the speed has {{2}} times the
-    drag.
-  decoys:
-  - '8'
-  - '1'
-  prompt: How does drag grow with speed?
-  reference_answer: For cars and balls with speed × speed, for dust with the speed itself.
+  dimension: application
+  prompt: A delivery van goes from 20 to 60 m/s on a test track. How many times as big does its drag get?
+  reference_answer: 3 times as fast, so 3 × 3 = 9 times the drag. For a grain of dust it would be only 3 times.
   difficulty: 1
+  format: numeric
+  answer: 9
+  tolerance: 0
+  unit: times
 - key: air-recall-2
   concept: drag
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: Drag comes from the {{air}} or water that a thing moves through. It pushes {{against}} the motion.
-  decoys:
-  - floor
-  - along with
-  prompt: Which way does drag push, and where does it come from?
-  reference_answer: Against the motion through air or water.
+  dimension: application
+  prompt: Right is plus. A bird flies to the left in still air. Which drag can be right?
+  reference_answer: Drag comes from the air and pushes against the motion. Left is minus, so the drag is plus.
   difficulty: 1
+  format: choice
+  options:
+  - text: +2 N
+    correct: true
+  - text: −2 N
+    note: That would push the bird on, and it would get faster for free.
+  - text: 0 N
+    note: It moves through the air, so the air pushes back.
 - key: air-apply-1
   concept: drag
   kind: end_check
@@ -789,17 +745,16 @@ exercises:
   concept: top-speed
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: At top speed, the drag is {{as big as}} the push. The net force is {{zero}}, and the velocity {{stays the
-    same}}.
-  decoys:
-  - smaller than
-  - drops
-  - at its biggest
-  prompt: What is true at top speed?
-  reference_answer: Push and drag cancel, so the velocity stays.
+  dimension: application
+  prompt: A skydiver of 80 kg falls at a steady 50 m/s. Take g = 10 m/s².
+  reference_answer: 'Steady means that nothing is left over: the drag is as big as the pull.'
   difficulty: 1
+  format: blanks
+  text: The Earth pulls with {{800 N}}, so the drag is {{800 N up}}. A moment later the speed is {{still 50 m/s}}.
+  decoys:
+  - 80 N
+  - less than 800 N
+  - 60 m/s
 - key: top-recall-2
   concept: top-speed
   kind: end_check

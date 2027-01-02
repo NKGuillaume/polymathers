@@ -6,5 +6,8 @@ objectives:
 - Throw out a wrong formula by its units, and test a right-looking one
 - Draw every force on a thing, and work out how its motion changes
 - Say where a throw lands, what keeps a thing turning, and why astronauts float
+- Follow energy from height to speed to heat, and use it to skip the forces
+- Work out a crash, a balanced plank, the pressure of water and what floats
+- Simulate springs step by step, and keep the simulation from exploding
 - Find the line that broke a game’s physics, fix it, and say why
 source: polymathers-mechanics-and-energy
