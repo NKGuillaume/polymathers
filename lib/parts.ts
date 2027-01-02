@@ -111,6 +111,15 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["newtons-first-law", "Forces"],
     ["free-fall", "Gravity and circular motion"],
   ],
+  "statistics-hands-on": [
+    ["adding-chances", "Probability and Bayes"],
+    ["random-variables", "Averages and spread"],
+    ["uniform-and-binomial", "Distributions and samples"],
+    ["resampling", "Confidence intervals and tests"],
+    ["false-alarms-and-missed-effects", "False alarms and weak tests"],
+    ["correlation-and-causation", "Correlation and cause"],
+    ["linear-regression", "Fitting and predicting"],
+  ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
     ["where-does-everything-land", "Matrices as transformations"],

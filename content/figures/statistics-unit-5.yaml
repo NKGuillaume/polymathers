@@ -1,0 +1,460 @@
+false-alarms:
+- kind: ask
+  alt: A smoke detector that rings at burnt toast.
+  caption: Your smoke detector rings at every burnt toast. You turn it down so that this stops. What else happens?
+  guess: perfect-detector
+  views: []
+  options:
+  - t: Nothing, it was set badly
+  - t: It misses more fires
+  - t: It lasts longer
+- kind: explore
+  alt: Bars for false alarms and missed fires at five settings.
+  caption: Turn the knob from “sleepy” to “nervous”. Is there a setting without any mistakes?
+  control: How easily it rings
+  start: 2
+  frames:
+  - t: sleepy
+    figure:
+      kind: bars
+      alt: 0 false alarms a year, 40 of 100 fires missed.
+      caption: Never wakes you up. Not even when it should.
+      top: 100
+      bars:
+      - t: False alarms a year
+        v: 0
+        s: '0'
+      - t: Missed, of 100 fires
+        v: 40
+        s: '40'
+        mark: true
+  - t: calm
+    figure:
+      kind: bars
+      alt: 2 false alarms a year, 20 of 100 fires missed.
+      caption: Two false alarms a year, every fifth fire missed.
+      top: 100
+      bars:
+      - t: False alarms a year
+        v: 2
+        s: '2'
+      - t: Missed, of 100 fires
+        v: 20
+        s: '20'
+        mark: true
+  - t: normal
+    figure:
+      kind: bars
+      alt: 10 false alarms a year, 8 of 100 fires missed.
+      caption: About one false alarm a month.
+      top: 100
+      bars:
+      - t: False alarms a year
+        v: 10
+        s: '10'
+      - t: Missed, of 100 fires
+        v: 8
+        s: '8'
+        mark: true
+  - t: alert
+    figure:
+      kind: bars
+      alt: 30 false alarms a year, 3 of 100 fires missed.
+      caption: Every other week you’re standing outside.
+      top: 100
+      bars:
+      - t: False alarms a year
+        v: 30
+        s: '30'
+      - t: Missed, of 100 fires
+        v: 3
+        s: '3'
+        mark: true
+  - t: nervous
+    figure:
+      kind: bars
+      alt: 90 false alarms a year, 1 of 100 fires missed.
+      caption: Rings at every slice of toast.
+      top: 100
+      bars:
+      - t: False alarms a year
+        v: 90
+        s: '90'
+      - t: Missed, of 100 fires
+        v: 1
+        s: '1'
+        mark: true
+- kind: ask
+  alt: None of the five settings brings both bars down to zero.
+  caption: You want fewer false alarms and fewer missed fires. What helps?
+  views: []
+  options:
+  - t: Just the right setting of the knob
+    note: You tried them all. Each one trades.
+  - t: Ringing twice as loud
+    note: Then it makes the same mistakes, louder.
+  - t: A better detector
+    right: true
+    note: Yes. In a test, that means more data.
+  then: 'A test can go wrong in two ways: it rings though nothing’s there, or it stays silent though something is.
+    The knob only trades one for the other. So ask what each mistake costs.'
+  after:
+    guess: perfect-detector
+    says:
+      Nothing, it was set badly: You guessed nothing. But turned down, it also hears less of a real fire.
+      It misses more fires: You guessed more missed fires. That’s the price of quiet.
+      It lasts longer: You guessed it lasts longer. Perhaps. But it also rings later when it burns.
+statistical-power:
+- kind: ask
+  alt: 'A survey: a better page asked about with only 25 people.'
+  caption: 54% of all users like the new page better than the old one. You ask 25 of them. How often will the new
+    page **not** come out ahead?
+  guess: better-page-loses
+  views: []
+  options:
+  - t: Never, it is better
+  - t: About 1 time in 10
+  - t: About 1 time in 3
+- kind: draws
+  alt: Columns for the share of people who prefer the new page, from 20 to 80 percent.
+  caption: 'In truth, 54% prefer the new page. One press is one test. Marked: tests in which it doesn’t come out
+    ahead.'
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 46
+    - - 100
+      - 54
+    result: mean
+    sizes:
+    - 25
+    - 100
+    - 400
+    - 1000
+  seed: 6
+  press:
+  - times: 1
+    t: 1 test
+  - times: 100
+    t: 100 tests
+  axis:
+  - 20
+  - 80
+  bin: 2
+  sizeName: People per test
+  unit: '%'
+  mark:
+    to: 50
+  shows:
+  - value: last
+    t: Last test
+  - value: draws
+    t: Tests
+  - value: marked
+    t: New page not ahead
+  tasks:
+  - t: 25 people per test, at least 200 tests. How often does the better page lose?
+    goal:
+      draws:
+      - 200
+      - 5000
+      size:
+      - 25
+      - 25
+    done: In about every third test. And it is the better one!
+  - t: How many people does it take until that happens in less than 2% of tests?
+    goal:
+      draws:
+      - 200
+      - 5000
+      marked:
+      - 0
+      - 2
+    done: 1,000 people for 4 points. Small differences need large tests.
+  hints:
+  - Press the second button twice.
+  - More people per test.
+- kind: ask
+  alt: With 25 people the better page loses every third test, with 1,000 hardly ever.
+  caption: A test with 25 people finds no winner. What do you conclude?
+  views: []
+  options:
+  - t: Nothing, it was too small for this
+    right: true
+    note: Yes. It would have missed a gain of 4 points most of the time.
+  - t: The pages are equally good, as it shows
+    note: 54 to 46, and the test couldn’t see it.
+  - t: The old page is better
+    note: It lost only because luck helped it.
+  then: 'The power of a test is how often it finds an effect that’s really there. Small effects need many people:
+    half the effect takes 4 times as many. Work that out before the test, not after it.'
+  after:
+    guess: better-page-loses
+    says:
+      Never, it is better: You guessed never. But with 25 people, luck is stronger than 4 points.
+      About 1 time in 10: 'You guessed 1 in 10. It’s worse: about 1 in 3.'
+      About 1 time in 3: You guessed 1 in 3. Right, a better page loses that often.
+many-tests:
+- kind: ask
+  alt: Twenty buttons in twenty colors, all equally good.
+  caption: You test 20 button colors. In truth, color doesn’t matter. Each test gives a false alarm in 5% of cases.
+    What will you probably find?
+  guess: twenty-colors
+  views: []
+  options:
+  - t: No winner
+  - t: About one winner
+  - t: About five winners
+- kind: draws
+  alt: Columns for the number of winners among the colors, from 0 to 6.
+  caption: No color does anything. One press is one team that tests its colors. The columns count “winners” per
+    team.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 19
+    - - 1
+      - 1
+    result: total
+    sizes:
+    - 1
+    - 5
+    - 20
+  seed: 10
+  press:
+  - times: 1
+    t: 1 team
+  - times: 100
+    t: 100 teams
+  axis:
+  - 0
+  - 6
+  bin: 1
+  sizeName: Colors per team
+  mark:
+    from: 1
+  shows:
+  - value: last
+    t: Last team
+  - value: draws
+    t: Teams
+  - value: marked
+    t: At least one winner
+  tasks:
+  - t: One color per team, at least 200 teams. How often is there a winner?
+    goal:
+      draws:
+      - 200
+      - 5000
+      size:
+      - 1
+      - 1
+    done: In about 5% of teams. That’s what was agreed.
+  - t: Now 20 colors per team, at least 200 teams.
+    goal:
+      draws:
+      - 200
+      - 5000
+      size:
+      - 20
+      - 20
+    done: About two teams out of three find a winner, and none of the colors does anything.
+  hints:
+  - Press the second button twice.
+  - Choose 20 colors.
+- kind: ask
+  alt: With 20 colors, about 64 percent of teams find a winner.
+  caption: 'A team tells you: “Purple won, p = 3%!” What do you ask first?'
+  views: []
+  options:
+  - t: How large is the button?
+    note: That doesn’t change what luck can do.
+  - t: How many colors did you test?
+    right: true
+    note: Yes. With one color, 3% is worth a look. With 20, it’s what luck does.
+  - t: Which purple was it exactly?
+    note: First find out whether purple did anything.
+  then: Every test is a chance for luck. One test at 5% rings falsely 1 time in 20. Twenty tests ring at least once
+    about 2 times in 3. So count the tests, also the ones nobody tells you about.
+  after:
+    guess: twenty-colors
+    says:
+      No winner: You guessed none. That happens in about 1 team out of 3.
+      About one winner: 'You guessed one. Right: 5% of 20.'
+      About five winners: You guessed five. It’s 5% of 20, so about one.
+stopping-early:
+- kind: ask
+  alt: A test that runs for weeks, checked each morning.
+  caption: A useless page is tested. Your friend checks the p-value ten times and stops as soon as it’s below 5%.
+    How often does the useless page “win”?
+  guess: look-every-day
+  views: []
+  options:
+  - t: 5%, as agreed
+  - t: About 1 time in 5
+  - t: Nearly always
+- kind: explore
+  alt: Bars for useless pages that win, with 1 to 20 looks.
+  caption: 100 pages that do nothing at all. How many of them “win” if you look more often?
+  control: Looks at the result
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: 'Two bars with 1 looks at the result: 5 of 100 useless pages win, and 5 were agreed.'
+      caption: 1 look, stop at the first p below 5%.
+      top: 40
+      bars:
+      - t: Useless pages that “win”
+        v: 5
+        s: 5 of 100
+        mark: true
+      - t: What was agreed
+        v: 5
+        s: 5 of 100
+  - t: '2'
+    figure:
+      kind: bars
+      alt: 'Two bars with 2 looks at the result: 8 of 100 useless pages win, and 5 were agreed.'
+      caption: 2 looks, stop at the first p below 5%.
+      top: 40
+      bars:
+      - t: Useless pages that “win”
+        v: 8
+        s: 8 of 100
+        mark: true
+      - t: What was agreed
+        v: 5
+        s: 5 of 100
+  - t: '5'
+    figure:
+      kind: bars
+      alt: 'Two bars with 5 looks at the result: 14 of 100 useless pages win, and 5 were agreed.'
+      caption: 5 looks, stop at the first p below 5%.
+      top: 40
+      bars:
+      - t: Useless pages that “win”
+        v: 14
+        s: 14 of 100
+        mark: true
+      - t: What was agreed
+        v: 5
+        s: 5 of 100
+  - t: '10'
+    figure:
+      kind: bars
+      alt: 'Two bars with 10 looks at the result: 19 of 100 useless pages win, and 5 were agreed.'
+      caption: 10 looks, stop at the first p below 5%.
+      top: 40
+      bars:
+      - t: Useless pages that “win”
+        v: 19
+        s: 19 of 100
+        mark: true
+      - t: What was agreed
+        v: 5
+        s: 5 of 100
+  - t: '20'
+    figure:
+      kind: bars
+      alt: 'Two bars with 20 looks at the result: 25 of 100 useless pages win, and 5 were agreed.'
+      caption: 20 looks, stop at the first p below 5%.
+      top: 40
+      bars:
+      - t: Useless pages that “win”
+        v: 25
+        s: 25 of 100
+        mark: true
+      - t: What was agreed
+        v: 5
+        s: 5 of 100
+- kind: ask
+  alt: With ten looks at the result, 19 of 100 useless pages win.
+  caption: Ten looks at the same page. Why don’t the false wins stay at 5%?
+  views: []
+  options:
+  - t: The page changes with each look
+    note: The page doesn’t notice. It’s your decision to stop that changes.
+  - t: p-values get wrong after a week
+    note: Each one is right for a single look.
+  - t: It’s enough to be lucky once
+    right: true
+    note: Yes. On nine days luck loses, and on the tenth you stop.
+  then: A p-value is made for one look at a fixed time. Whoever looks again and again and stops at a good moment
+    picks out luck. So agree on the day before you start, or make each look stricter.
+  after:
+    guess: look-every-day
+    says:
+      5%, as agreed: You guessed 5%. That holds for a single look.
+      About 1 time in 5: 'You guessed 1 in 5. Right: 19 of 100.'
+      Nearly always: You guessed nearly always. With endless looking it would get there, very slowly.
+real-among-winners:
+- kind: ask
+  alt: A hundred ideas are tested, and only ten of them work.
+  caption: Only 10 of 100 ideas really work. The test finds 80% of them, and rings falsely for 10% of the others.
+    An idea wins. How likely is it that it really works?
+  guess: how-many-winners-real
+  views: []
+  options:
+  - t: About 90%
+  - t: About 80%
+  - t: About half
+- kind: crowd
+  alt: One hundred ideas. Squares really work, filled marks win the test.
+  caption: '100 ideas. Squares really work, filled marks win the test. Look at the filled ones: how many are squares?'
+  groups:
+    both: Works, wins
+    onlyA: Works, loses
+    onlyB: Useless, wins
+    neither: Useless, loses
+  start:
+    both: 40
+    onlyA: 10
+    onlyB: 5
+  dials:
+  - turns: size
+    t: Ideas that work
+  - turns: inside
+    t: Wins if it works
+  - turns: outside
+    t: Wins if useless
+  shows:
+  - value: back
+    t: Winners that work
+  tasks:
+  - t: At first, half of all ideas work. Set it to 10, and leave the test as it is.
+    goal:
+      size: 10
+      inside: 80
+      outside: 10
+    done: 8 of 17 winners work, less than half. And the test is as good as before.
+  - t: 'Now make the test perfect at staying silent: no useless idea wins.'
+    goal:
+      size: 10
+      outside: 0
+    done: All winners are real now. In real life, that costs a lot of data.
+  hints:
+  - Use the first dial only.
+  - Use the third dial.
+- kind: ask
+  alt: With ten good ideas among a hundred, 8 of 17 winners are real.
+  caption: Same test, and suddenly half of the winners are duds. What changed?
+  views: []
+  options:
+  - t: Fewer good ideas went in
+    right: true
+    note: Yes. 90 useless ideas give 9 false winners, and 10 good ones only 8 real ones.
+  - t: The test got worse
+    note: 80% and 10%, as before.
+  - t: The winners had bad luck
+    note: The lucky ones are the trouble here.
+  then: How many winners are real depends on what goes in. If good ideas are rare, even a good test hands out many
+    lucky winners. So test a surprising winner again.
+  after:
+    guess: how-many-winners-real
+    says:
+      About 90%: You guessed 90%. But 10% false alarms are of useless ideas, and there are 90 of those.
+      About 80%: You guessed 80%. That’s how many good ideas are found, not how many winners are good.
+      About half: 'You guessed about half. Right: 8 of 17.'

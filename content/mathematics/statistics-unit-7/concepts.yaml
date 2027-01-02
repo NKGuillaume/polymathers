@@ -1,0 +1,19 @@
+- slug: linear-regression
+  name: Linear regression
+  definition: A straight line that predicts one number from another. It is placed so that the squares of its misses
+    add up to as little as possible.
+  prereqs:
+  - mean-and-median
+  - correlation-or-cause
+  related:
+  - least-squares-fit
+  - residuals
+- slug: maximum-likelihood
+  name: Maximum likelihood
+  definition: Of all explanations you are comparing, take the one under which what you saw would have been most
+    likely.
+  prereqs:
+  - multiplying-chances
+  - binomial-distribution
+  related:
+  - updating-on-clues

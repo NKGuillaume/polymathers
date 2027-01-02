@@ -1,0 +1,626 @@
+binomial-distribution:
+- kind: ask
+  alt: Ten coins lie in a row, and five of them show heads.
+  caption: You throw ten coins. On average, five show heads. How often do **exactly** five?
+  guess: exactly-five
+  views: []
+  options:
+  - t: Nearly always
+  - t: About half of the time
+  - t: About a quarter of the time
+- kind: draws
+  alt: Columns for the number of heads, from 0 to 10, that grow with every round.
+  caption: The columns count the heads in each round.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 1
+    - - 1
+      - 1
+    result: total
+    sizes:
+    - 1
+    - 10
+  seed: 5
+  press:
+  - times: 1
+    t: 1 round
+  - times: 100
+    t: 100 rounds
+  axis:
+  - 0
+  - 10
+  bin: 1
+  sizeName: Coins in a round
+  mark:
+    from: 5
+    to: 5
+  shows:
+  - value: last
+    t: Last round
+  - value: draws
+    t: Rounds
+  - value: marked
+    t: Exactly 5
+  tasks:
+  - t: 'First with one coin: play at least 100 rounds.'
+    goal:
+      draws:
+      - 100
+      - 5000
+      size:
+      - 1
+      - 1
+    done: Two columns, about equally tall. That’s flat.
+  - t: 'Now with ten coins: at least 500 rounds.'
+    goal:
+      draws:
+      - 500
+      - 5000
+      size:
+      - 10
+      - 10
+    done: A hump. Five leads, but only in about a quarter of rounds.
+  hints:
+  - Leave it at 1 coin and press the second button.
+  - Switch to 10 coins, then press the second button a few times.
+- kind: ask
+  alt: 'Four coins: all heads has one order, two heads have six orders.'
+  caption: One coin is flat. Why do ten coins pile up in the middle?
+  views:
+  - t: With four coins
+    code:
+    - '4 heads: HHHH'
+    - '2 heads: HHTT HTHT HTTH'
+    - '         THHT THTH TTHH'
+  options:
+  - t: The middle has more orders
+    right: true
+    note: Yes. Each single order is equally rare. There are just more of them with five heads.
+  - t: After many heads, tails is due
+    note: No coin remembers the last one.
+  - t: Coins are heavier in the middle
+    note: They’re fair, and each one is flat.
+  then: 'To get an exact count: work out the chance of one order, then multiply by the number of orders. That’s
+    the binomial distribution.'
+  after:
+    guess: exactly-five
+    says:
+      Nearly always: You guessed nearly always. It’s the likeliest count, and still misses three times out of four.
+      About half of the time: You guessed half. It’s about a quarter. Four and six take a lot.
+      About a quarter of the time: 'You guessed a quarter. Right: 24.6%.'
+poisson-distribution:
+- kind: ask
+  alt: A support inbox with 4 letters an hour on average.
+  caption: '4 letters an hour on average, each on its own. This hour: 8. What do you think?'
+  guess: four-an-hour
+  views: []
+  options:
+  - t: Something broke
+  - t: That happens now and then
+  - t: The average must be wrong
+- kind: draws
+  alt: Columns for the number of letters in an hour, from 0 to 14, that grow with every hour.
+  caption: Every minute, a letter comes with a chance of 1 in 15. The columns count the letters per hour.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 14
+    - - 1
+      - 1
+    result: total
+    sizes:
+    - 60
+  seed: 3
+  press:
+  - times: 1
+    t: 1 hour
+  - times: 250
+    t: 250 hours
+  axis:
+  - 0
+  - 14
+  bin: 1
+  mark:
+    from: 8
+  shows:
+  - value: last
+    t: Last hour
+  - value: draws
+    t: Hours
+  - value: spread
+    t: Usual distance
+  - value: marked
+    t: 8 letters or more
+  tasks:
+  - t: Watch 5 hours, one at a time. How even are they?
+    goal:
+      draws:
+      - 5
+      - 5000
+    done: All hours are alike, and the counts aren’t.
+  - t: Now watch at least 1,000 hours.
+    goal:
+      draws:
+      - 1000
+      - 5000
+    done: '8 or more: about 5 hours in 100. So once a day, without any bug.'
+  hints:
+  - Press the first button.
+  - Press the second button a few times.
+- kind: ask
+  alt: Counts with an average of 4 stray by about 2. With an average of 100, by about 10.
+  caption: 'On average 4, and the usual distance is about 2. On average 100: what would you expect?'
+  views:
+  - t: Average and usual distance
+    code:
+    - '  4 an hour    ±  2'
+    - ' 25 an hour    ±  5'
+    - 100 an hour    ± 10
+  options:
+  - t: About 50, which is half of 100
+    note: 2 is half of 4, by accident. It’s also the root of 4.
+  - t: About 10, the root of 100
+    right: true
+    note: Yes. Larger counts wobble more, but less for their size.
+  - t: About 2, the same as before
+    note: 98, 99, 101, 102? A hundred separate arrivals wobble more than that.
+  then: For arrivals that come one by one and on their own, the usual distance from the average is its root. That’s
+    the Poisson distribution.
+  after:
+    guess: four-an-hour
+    says:
+      Something broke: You guessed that something broke. But 8 comes up about once a day, all by itself.
+      That happens now and then: 'You guessed that it happens. Right: about 5 hours in 100 have 8 or more.'
+      The average must be wrong: You doubted the average. It can be right, and single hours still stray.
+normal-distribution:
+- kind: ask
+  alt: A plant that gets 20 small pushes, up or down.
+  caption: A plant gets 20 small pushes, each 1 mm up or down, by pure luck. Where do most plants end up?
+  guess: twenty-pushes
+  views: []
+  options:
+  - t: Anywhere, all equally often
+  - t: Close to where they started
+  - t: Far up or far down
+- kind: draws
+  alt: Columns for the height after twenty pushes, from minus 20 to 20 millimeters.
+  caption: Each plant gets 20 pushes of 1 mm, up or down. The columns show where the plants end up.
+  from:
+    how: sample
+    pool:
+    - - -1
+      - 1
+    - - 1
+      - 1
+    result: total
+    sizes:
+    - 20
+  seed: 9
+  press:
+  - times: 10
+    t: 10 plants
+  - times: 250
+    t: 250 plants
+  axis:
+  - -20
+  - 20
+  bin: 2
+  unit: ' mm'
+  mark:
+    from: -9
+    to: 9
+  shows:
+  - value: draws
+    t: Plants
+  - value: spread
+    t: Standard deviation
+  - value: marked
+    t: Within 2 of them
+  tasks:
+  - t: Push at least 1,000 plants. How many end up within 2 standard deviations, about 9 mm?
+    goal:
+      draws:
+      - 1000
+      - 5000
+    done: About 95 of 100. And the columns draw a bell.
+  hints:
+  - Press the second button a few times.
+- kind: ask
+  alt: 'A bell curve in words: 68 percent within one standard deviation, 95 within two, 99.7 within three.'
+  caption: Nobody planned a bell. Where does it come from?
+  views:
+  - t: In a bell
+    code:
+    - within 1    68%
+    - within 2    95%
+    - within 3    99.7%
+  options:
+  - t: Plants like to stay close to the average
+    note: They don’t know the average. Each push is a coin.
+  - t: The columns were sorted
+    note: They stand where the plants ended up.
+  - t: Many small pushes mostly cancel out
+    right: true
+    note: Yes. To get far, nearly all of them have to agree, and that’s rare.
+  then: 'The normal curve: 68% lie within 1 standard deviation of the average, 95% within 2, and 99.7% within 3.'
+  after:
+    guess: twenty-pushes
+    says:
+      Anywhere, all equally often: You guessed anywhere. But only one order of pushes leads 20 mm up, and 184,756
+        lead back to 0.
+      Close to where they started: You guessed close to the start. Right, most pushes cancel.
+      Far up or far down: You guessed far away. For that, nearly all pushes have to agree.
+- kind: ask
+  alt: 'Two groups mixed: cats and dogs by weight. Two humps, and an empty middle.'
+  caption: Cats weigh about 4 kg, big dogs about 30. Together, the average is 17 and the standard deviation 13.
+    Is a typical animal 17 kg?
+  views: []
+  options:
+  - t: No, those are two bells
+    right: true
+    note: Yes. Nobody weighs 17 kg. Look at cats and dogs apart.
+  - t: Yes, 17 is the average
+    note: It is. But no animal weighs that.
+  - t: Yes, 68% lie between 4 and 30
+    note: Cats sit at one end, dogs at the other, and the middle is empty.
+  then: Average and standard deviation describe a bell. Draw the values first, and see whether you have one.
+law-of-large-numbers:
+- kind: ask
+  alt: Five heads in a row, and the sixth throw is coming.
+  caption: 'A fair coin: heads, five times in a row. What about the sixth throw?'
+  guess: is-it-due-guess
+  views: []
+  options:
+  - t: Tails is likelier now
+  - t: Heads is likelier now
+  - t: Neither
+- kind: draws
+  alt: Columns for the share of heads, from 0 to 100 percent.
+  caption: One press throws a whole round of coins. The columns show the share of heads per round.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 1
+    - - 100
+      - 1
+    result: mean
+    sizes:
+    - 10
+    - 100
+    - 1000
+  seed: 2
+  press:
+  - times: 1
+    t: 1 round
+  - times: 50
+    t: 50 rounds
+  axis:
+  - 0
+  - 100
+  bin: 5
+  sizeName: Coins per round
+  unit: '%'
+  mark:
+    from: 45
+    to: 55
+  shows:
+  - value: last
+    t: Last round
+  - value: draws
+    t: Rounds
+  - value: marked
+    t: Between 45% and 55%
+  tasks:
+  - t: '10 coins per round: play at least 100 rounds.'
+    goal:
+      draws:
+      - 100
+      - 5000
+      size:
+      - 10
+      - 10
+    done: Shares all over the place. 30% or 70% are nothing special.
+  - t: 'Now make nearly every round land between 45% and 55%: 99 of 100, over at least 100 rounds.'
+    goal:
+      draws:
+      - 100
+      - 5000
+      marked:
+      - 99
+      - 100
+    done: 1,000 coins per round. Nobody balanced anything. There are just very many of them.
+  hints:
+  - Leave it at 10 coins and press the second button.
+  - More coins per round.
+- kind: ask
+  alt: 'After 10 heads in a row, 1,000 more throws: 510 of 1,010 is 50.5 percent.'
+  caption: 10 heads in a row, then 1,000 more throws. You end near 50%. What happened to the streak?
+  views:
+  - t: Heads so far
+    code:
+    - 10 of 10         100%
+    - 60 of 110        54.5%
+    - 510 of 1,010     50.5%
+  options:
+  - t: Extra tails made up for it
+    note: About 500 of the new throws are heads. No extras.
+  - t: It’s still there, but it hardly counts
+    right: true
+    note: Yes. 10 extra heads are a lot in 10 throws, and little in 1,010.
+  - t: The coin forgot it, so it doesn’t count at all
+    note: The coin has no memory. Your list does, and the 10 are on it.
+  then: With many separate tries, the share settles close to the true chance. Not because luck pays back, but because
+    new tries outnumber the old ones.
+  after:
+    guess: is-it-due-guess
+    says:
+      Tails is likelier now: You guessed tails. But the coin doesn’t know about the five heads.
+      Heads is likelier now: You guessed heads. If the coin is fair, a streak changes nothing.
+      Neither: 'You guessed neither. Right: 50% again.'
+central-limit-theorem:
+- kind: ask
+  alt: 'Waits for an answer: most take 1 minute, a few take 40 minutes.'
+  caption: 'Waits are wild: half take 1 minute, a few take 40. You average 40 waits, again and again. What will
+    the chart of these averages look like?'
+  guess: average-of-wild
+  views: []
+  options:
+  - t: Just as lopsided
+  - t: Like a bell
+  - t: Flat
+- kind: draws
+  alt: Columns for the average wait, from 0 to 40 minutes.
+  caption: One press takes some waits and averages them. The columns show the averages.
+  from:
+    how: sample
+    pool:
+    - - 1
+      - 50
+    - - 3
+      - 25
+    - - 8
+      - 12
+    - - 20
+      - 8
+    - - 40
+      - 5
+    result: mean
+    sizes:
+    - 1
+    - 5
+    - 40
+  seed: 4
+  press:
+  - times: 1
+    t: 1 time
+  - times: 250
+    t: 250 times
+  axis:
+  - 0
+  - 40
+  bin: 1
+  sizeName: Waits in each average
+  unit: ' min'
+  shows:
+  - value: last
+    t: Last average
+  - value: draws
+    t: Averages
+  - value: spread
+    t: Standard deviation
+  tasks:
+  - t: With 1 wait each, draw at least 500.
+    goal:
+      draws:
+      - 500
+      - 5000
+      size:
+      - 1
+      - 1
+    done: 'That’s how the waits themselves look: most short, a few very long.'
+  - t: Now average more waits, until the standard deviation is 2 or less. Draw at least 500.
+    goal:
+      draws:
+      - 500
+      - 5000
+      spread:
+      - 0
+      - 2
+    done: A bell, out of very lopsided waits.
+  hints:
+  - Press the second button a few times.
+  - Choose 40 waits, then draw again.
+- kind: ask
+  alt: Averages of 4 stray half as much as single values, averages of 100 a tenth.
+  caption: Why don’t averages of 40 waits reach 40 minutes?
+  views:
+  - t: Averages stray less
+    code:
+    - of 4       ÷ 2
+    - of 25      ÷ 5
+    - of 100     ÷ 10
+  options:
+  - t: Very long waits are left out of the average
+    note: They’re in there, among many short ones.
+  - t: 40 minutes is the limit
+    note: For single waits. For averages, nobody set one.
+  - t: All 40 would have to be very long
+    right: true
+    note: Yes. Long and short ones land in the same average and cancel.
+  then: Averages of many separate values draw a bell, whatever the single values look like. Their standard deviation
+    is that of single values, divided by the root of how many you average.
+  after:
+    guess: average-of-wild
+    says:
+      Just as lopsided: You guessed lopsided. With 2 or 3 waits, yes. With 40, the long ones get evened out.
+      Like a bell: You guessed a bell. Right, and nobody planned it.
+      Flat: You guessed flat. But most averages end up near the middle.
+sampling-variation:
+- kind: ask
+  alt: A survey with 100 people and a margin of 10 points.
+  caption: You ask 100 people. Your result may be off by about 10 points. How many do you need for 5?
+  guess: half-the-margin
+  views: []
+  options:
+  - t: '150'
+  - t: '200'
+  - t: '400'
+- kind: draws
+  alt: Columns for the share of yes answers in a survey, from 0 to 80 percent, with a dashed line at the truth,
+    30 percent.
+  caption: In truth, 30% would pay. One press is one survey. The columns show what the surveys say.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 70
+    - - 100
+      - 30
+    result: mean
+    sizes:
+    - 25
+    - 100
+    - 400
+  seed: 6
+  press:
+  - times: 1
+    t: 1 survey
+  - times: 100
+    t: 100 surveys
+  axis:
+  - 0
+  - 80
+  bin: 4
+  sizeName: People per survey
+  unit: '%'
+  line:
+    at: 30
+    t: truth
+  shows:
+  - value: last
+    t: Last survey
+  - value: draws
+    t: Surveys
+  - value: spread
+    t: Usual miss
+  tasks:
+  - t: With 25 people each, run at least 100 surveys.
+    goal:
+      draws:
+      - 100
+      - 5000
+      size:
+      - 25
+      - 25
+    done: Same question, same country, and very different answers.
+  - t: Now get the usual miss below 3 points, with at least 100 surveys.
+    goal:
+      draws:
+      - 100
+      - 5000
+      spread:
+      - 0
+      - 3
+    done: 16 times as many people, and only 4 times as exact.
+  hints:
+  - Press the second button.
+  - Choose more people per survey.
+- kind: ask
+  alt: '25 people: usual miss 9 points. 100: about 4.6. 400: about 2.3.'
+  caption: Four times as many people. What happens to the usual miss?
+  views:
+  - t: Usual miss
+    code:
+    - 25 people     9   points
+    - 100 people    4.6 points
+    - 400 people    2.3 points
+  options:
+  - t: It halves
+    right: true
+    note: Yes. The root of 4 is 2.
+  - t: It drops to a quarter
+    note: From 25 to 100 people, it went from about 9 to about 4.6.
+  - t: It stays, the country is too large
+    note: 'Look at the numbers: it shrinks. And the country’s size plays no role.'
+  then: For a share, the margin is about 100 points divided by the root of the number of people. Half the margin
+    costs 4 times as many.
+  after:
+    guess: half-the-margin
+    says:
+      '150': You guessed 150. It takes 400.
+      '200': You guessed 200. Twice as many people only cuts it to about 7.
+      '400': You guessed 400. Right, 4 times as many for half the margin.
+sampling-bias:
+- kind: ask
+  alt: 'A survey among users who stayed: 90 percent are happy.'
+  caption: Your friend asks everybody who still uses Sprout after a year. 90% are happy. What do you learn about
+    all who signed up?
+  guess: ninety-percent
+  views: []
+  options:
+  - t: About 90% of them are happy
+  - t: 'Nothing certain: who left?'
+  - t: It depends on how many answered
+- kind: crowd
+  alt: One hundred people who signed up. Squares are still there and get asked, filled marks are happy.
+  caption: Everybody who signed up. Squares are still there, and only they get asked. Filled marks are happy.
+  groups:
+    both: Asked, happy
+    onlyA: Asked, unhappy
+    onlyB: Gone, happy
+    neither: Gone, unhappy
+  start:
+    both: 36
+    onlyA: 4
+    onlyB: 30
+  dials:
+  - turns: size
+    t: Still there
+  - turns: inside
+    t: Happy, if still there
+  - turns: outside
+    t: Happy, if gone
+  shows:
+  - value: inside
+    t: The survey says
+  - value: outside
+    t: Those who left
+  tasks:
+  - t: Only 30 of 100 are still there. Keep the survey at 90%.
+    goal:
+      size: 30
+      inside: 90
+    done: The survey still says 90%. It can’t see the 70 who left.
+  - t: Now make everybody who left unhappy, without changing the survey.
+    goal:
+      size: 30
+      inside: 90
+      outside: 0
+    done: 27 happy people out of 100, and the survey still says 90%.
+  hints:
+  - Use the first dial. Then check the second one.
+  - Use the third dial.
+- kind: ask
+  alt: The survey says 90 percent. In truth, 27 of 100 are happy.
+  caption: What would help your friend?
+  views: []
+  options:
+  - t: Ask ten times as many who stayed
+    note: Then 90% is very exact, and still only about those who stayed.
+  - t: Ask people who left
+    right: true
+    note: Yes. Nobody else can tell why they went.
+  - t: Ask with friendlier words
+    note: Words can bend answers, too. But here people are missing.
+  then: A sample is biased if some people could never get into it and would have answered differently. A larger
+    sample of the same kind only makes you surer of the wrong number.
+  after:
+    guess: ninety-percent
+    says:
+      About 90% of them are happy: You guessed 90%. But whoever was unhappy may have left long ago.
+      'Nothing certain: who left?': You asked who left. That’s the question that counts.
+      It depends on how many answered: You asked how many. First ask who could answer at all.

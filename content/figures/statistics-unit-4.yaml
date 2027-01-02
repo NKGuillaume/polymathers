@@ -1,0 +1,546 @@
+resampling:
+- kind: ask
+  alt: 'Ten users: 2, 3, 3, 4, 5, 5, 6, 7, 9 and 16 days.'
+  caption: Ten users waited 6 days on average before they watered a plant. You can’t ask anybody else. Can you find
+    out how far off 6 might be?
+  guess: ten-users-only
+  views: []
+  options:
+  - t: No, one sample can’t tell
+  - t: Yes, from the ten themselves
+  - t: Only with a formula
+- kind: draws
+  alt: Columns for the average of ten redrawn users, from 2 to 12 days.
+  caption: One press draws ten times from your ten users, and each goes back before the next draw. The columns show
+    the averages.
+  from:
+    how: sample
+    pool:
+    - - 2
+      - 1
+    - - 3
+      - 2
+    - - 4
+      - 1
+    - - 5
+      - 2
+    - - 6
+      - 1
+    - - 7
+      - 1
+    - - 9
+      - 1
+    - - 16
+      - 1
+    result: mean
+    sizes:
+    - 10
+  seed: 5
+  press:
+  - times: 1
+    t: 1 redraw
+  - times: 250
+    t: 250 redraws
+  axis:
+  - 2
+  - 12
+  bin: 0.5
+  unit: ' d'
+  shows:
+  - value: last
+    t: Last redraw
+  - value: draws
+    t: Redraws
+  - value: middle
+    t: Middle 95%
+  tasks:
+  - t: Redraw 5 times, one at a time. Look for the 16.
+    goal:
+      draws:
+      - 5
+      - 5000
+    done: Sometimes the 16 is in there twice, sometimes not at all. And the average jumps.
+  - t: Now at least 1,000 redraws. From where to where does the middle 95% go?
+    goal:
+      draws:
+      - 1000
+      - 5000
+    done: From about 4 to 8.5 days. That’s how far luck can carry an average of ten users like these.
+  hints:
+  - Press the first button, and read “Last redraw”.
+  - Press the second button.
+- kind: ask
+  alt: The redraws run from about 4 to 8.5 days.
+  caption: Your friend asked these ten people on a sunny weekend in June. What can’t the redraws tell you?
+  views: []
+  options:
+  - t: How much the 16 matters
+    note: 'You saw it: with and without the 16, the average jumps.'
+  - t: How it looks in winter
+    right: true
+    note: Yes. Nobody in the ten has seen a winter, so no redraw has.
+  - t: How far off 6 may be by luck
+    note: That’s exactly what they show.
+  then: Redrawing with putting back imitates new samples from people like yours. It shows how far luck could have
+    carried your result. It can’t bring in anybody who was missing.
+  after:
+    guess: ten-users-only
+    says:
+      No, one sample can’t tell: You guessed no. But the ten differ, and how much they differ tells you a lot.
+      Yes, from the ten themselves: You guessed yes. That’s the trick, and it sounds like cheating until you try
+        it.
+      Only with a formula: You guessed a formula. There is one for averages. Redrawing also works for medians, where
+        it’s hard to find one.
+confidence-intervals:
+- kind: ask
+  alt: 'A survey: 60 percent of 25 people say yes.'
+  caption: 60% of 25 users want a dark mode. Your friend needs more than half. Would you start building?
+  guess: sixty-percent-say-yes
+  views: []
+  options:
+  - t: Yes, 60 is more than 50
+  - t: No, 25 people are too few
+  - t: Show me the range first
+- kind: explore
+  alt: The range around 60 percent for 25, 100, 400 and 2,500 people.
+  caption: 60% each time. Move the slider. From where on is the whole range above 50%?
+  control: People asked
+  frames:
+  - t: '25'
+    figure:
+      kind: bars
+      alt: '25 people: the range runs from 40 to 80 percent.'
+      caption: '25 people asked: 60% said yes.'
+      top: 100
+      unit: '%'
+      bars:
+      - t: Lower end
+        v: 40
+        s: 40%
+      - t: Your survey
+        v: 60
+        s: 60%
+        mark: true
+      - t: Upper end
+        v: 80
+        s: 80%
+  - t: '100'
+    figure:
+      kind: bars
+      alt: '100 people: the range runs from 50 to 70 percent.'
+      caption: '100 people asked: 60% said yes.'
+      top: 100
+      unit: '%'
+      bars:
+      - t: Lower end
+        v: 50
+        s: 50%
+      - t: Your survey
+        v: 60
+        s: 60%
+        mark: true
+      - t: Upper end
+        v: 70
+        s: 70%
+  - t: '400'
+    figure:
+      kind: bars
+      alt: '400 people: the range runs from 55 to 65 percent.'
+      caption: '400 people asked: 60% said yes.'
+      top: 100
+      unit: '%'
+      bars:
+      - t: Lower end
+        v: 55
+        s: 55%
+      - t: Your survey
+        v: 60
+        s: 60%
+        mark: true
+      - t: Upper end
+        v: 65
+        s: 65%
+  - t: 2,500
+    figure:
+      kind: bars
+      alt: '2,500 people: the range runs from 58 to 62 percent.'
+      caption: '2,500 people asked: 60% said yes.'
+      top: 100
+      unit: '%'
+      bars:
+      - t: Lower end
+        v: 58
+        s: 58%
+      - t: Your survey
+        v: 60
+        s: 60%
+        mark: true
+      - t: Upper end
+        v: 62
+        s: 62%
+- kind: ask
+  alt: With 25 people, 40 to 80 percent. With 400, 55 to 65 percent.
+  caption: 400 people, 60% yes, range 55% to 65%. What do you know now?
+  views: []
+  options:
+  - t: Exactly 60% want it
+    note: 60 is the best guess. 57 fits, too.
+  - t: 65% will want it in the end
+    note: That’s the friendliest value that still fits.
+  - t: More than half want it
+    right: true
+    note: Yes. Even the lower end is above 50%.
+  then: 'A confidence interval holds all the values that still fit your data. Decide with both ends: if you’d do
+    the same at each of them, the matter is settled.'
+  after:
+    guess: sixty-percent-say-yes
+    says:
+      Yes, 60 is more than 50: You guessed yes. With 25 people, 40% fits as well.
+      No, 25 people are too few: You guessed no. For this question, they are. If 96% had said yes, 25 would do.
+      Show me the range first: You asked for the range. It runs from 40 to 80, so it’s still open.
+confidence-level:
+- kind: ask
+  alt: One hundred teams, and each one makes its own 95 percent range.
+  caption: 100 teams ask different people the same question. Each makes a 95% range. How many of these ranges miss
+    the truth?
+  guess: how-many-of-100
+  views: []
+  options:
+  - t: None, if they work well
+  - t: About 5
+  - t: You can’t say
+- kind: draws
+  alt: Ranges lying below each other, with a dashed line at the truth. Ranges that miss it are thick.
+  caption: One line is one team with its own people. Thick lines miss the truth.
+  from:
+    how: ranges
+    pool:
+    - - 4
+      - 1
+    - - 6
+      - 2
+    - - 8
+      - 4
+    - - 10
+      - 6
+    - - 12
+      - 4
+    - - 14
+      - 2
+    - - 16
+      - 1
+    reach: 1.96
+    sizes:
+    - 40
+    - 160
+  seed: 3
+  press:
+  - times: 1
+    t: 1 team
+  - times: 100
+    t: 100 teams
+  axis:
+  - 6
+  - 14
+  bin: 1
+  sizeName: People per team
+  shows:
+  - value: last
+    t: Last range
+  - value: draws
+    t: Ranges
+  - value: marked
+    t: Missed
+  tasks:
+  - t: 40 people per team. Make at least 200 ranges and watch for misses.
+    goal:
+      draws:
+      - 200
+      - 5000
+      size:
+      - 40
+      - 40
+    done: About 1 in 20 misses, and nobody made a mistake.
+  - t: Now 160 people per team, at least 200 ranges. Are there fewer misses?
+    goal:
+      draws:
+      - 200
+      - 5000
+      size:
+      - 160
+      - 160
+    done: The ranges are half as long. And still about 1 in 20 misses.
+  hints:
+  - Press the second button a few times.
+  - Choose 160, then press again.
+- kind: ask
+  alt: About 5 of 100 ranges miss, with 40 people and with 160.
+  caption: You’re one of the teams. Your range is done. Can you see whether it missed?
+  views: []
+  options:
+  - t: No, misses look like all the others
+    right: true
+    note: Yes. Only we could see the dashed line. Nobody else has it.
+  - t: Yes, if it’s very long
+    note: Long ones catch the truth more easily.
+  - t: Yes, by asking more people right away
+    note: That makes a new, shorter range. It can miss as well.
+  then: '“95% confident” is a promise about the recipe: ranges made this way catch the truth about 95 times out
+    of 100. Whether yours is one of the 5 misses, nobody can see.'
+  after:
+    guess: how-many-of-100
+    says:
+      None, if they work well: You guessed none. But good work doesn’t protect you from luck.
+      About 5: You guessed 5. Right, and it’s built in on purpose.
+      You can’t say: You guessed that nobody can say. Nobody can say which ones. But how many, yes.
+hypothesis-tests:
+- kind: ask
+  alt: 'Ten cups: eight guessed right, two wrong.'
+  caption: Your friend says he can taste bottled water. Ten cups, 8 right. What do you think?
+  guess: taste-of-water
+  views: []
+  options:
+  - t: He can taste it
+  - t: He’s just guessing
+  - t: How often does guessing do that?
+- kind: draws
+  alt: Columns for the number of right answers out of ten, from 0 to 10.
+  caption: Here somebody just guesses, by tossing a coin for each cup. The columns count right answers out of 10.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 1
+    - - 1
+      - 1
+    result: total
+    sizes:
+    - 10
+  seed: 8
+  press:
+  - times: 1
+    t: 1 guesser
+  - times: 250
+    t: 250 guessers
+  axis:
+  - 0
+  - 10
+  bin: 1
+  mark:
+    from: 8
+  shows:
+  - value: last
+    t: Last guesser
+  - value: draws
+    t: Guessers
+  - value: marked
+    t: 8 or more right
+  tasks:
+  - t: Let 10 guessers try, one at a time. Who looks like an expert?
+    goal:
+      draws:
+      - 10
+      - 5000
+    done: Some of them look quite good, and none of them can taste anything.
+  - t: Now at least 1,000 guessers. How many get 8 or more?
+    goal:
+      draws:
+      - 1000
+      - 5000
+    done: About 1 in 20. So guessing can do it, but not often.
+  hints:
+  - Press the first button.
+  - Press the second one.
+- kind: ask
+  alt: About 5 percent of guessers get 8 or more right.
+  caption: 1 in 20 guessers gets 8 or more right. What do you say about your friend?
+  views: []
+  options:
+  - t: It’s 95% certain that he can taste it
+    note: The 5% is about guessers. It doesn’t say how likely he is to be one.
+  - t: Guessing explains it badly, so test again
+    right: true
+    note: Yes. It’s a good reason for 20 more cups, and no proof yet.
+  - t: He’s guessing, since it can happen by luck
+    note: It can. But it’s rare, so guessing is a weak explanation.
+  then: 'To test a claim, first assume the boring thing: nothing’s going on. Work out what luck does then. The worse
+    luck explains your result, the more reason you have to drop the boring explanation.'
+  after:
+    guess: taste-of-water
+    says:
+      He can taste it: You believed him. But 1 in 20 guessers does that well, too.
+      He’s just guessing: You guessed he’s guessing. Possible. But only 1 in 20 guessers gets that far.
+      How often does guessing do that?: You asked how often guessing does that. That’s the whole idea of a test.
+shuffle-test:
+- kind: draws
+  alt: Columns for the difference between two shuffled groups, from minus 6 to 6 minutes.
+  caption: One press mixes all 16 times and deals them out to two groups of eight. The columns show “new” minus
+    “old”.
+  from:
+    how: shuffle
+    a:
+    - 12
+    - 15
+    - 11
+    - 14
+    - 18
+    - 13
+    - 16
+    - 13
+    b:
+    - 9
+    - 12
+    - 10
+    - 14
+    - 11
+    - 8
+    - 13
+    - 11
+  seed: 9
+  press:
+  - times: 1
+    t: 1 shuffle
+  - times: 250
+    t: 250 shuffles
+  axis:
+  - -6
+  - 6
+  bin: 0.5
+  unit: ' min'
+  mark:
+    to: -3
+  shows:
+  - value: last
+    t: New − old
+  - value: draws
+    t: Shuffles
+  - value: marked
+    t: 3 or more minutes faster
+  tasks:
+  - t: Shuffle 10 times, one at a time. Do you get to −3?
+    goal:
+      draws:
+      - 10
+      - 5000
+    done: Mostly around zero. The labels mean nothing now, so there’s no reason for a difference.
+  - t: Now at least 1,000 shuffles. How often is “new” 3 or more minutes faster?
+    goal:
+      draws:
+      - 1000
+      - 5000
+    done: In about 1 of 100 shuffles. Luck can do it, and hardly ever does.
+  hints:
+  - Press the first button.
+  - Press the second one.
+- kind: ask
+  alt: Shuffled labels reach 3 minutes in about 1 percent of cases.
+  caption: Luck gets to 3 minutes in about 1% of shuffles. What does that say about the new sign-up?
+  views:
+  - t: Minutes
+    code:
+    - old  12 15 11 14 18 13 16 13
+    - new   9 12 10 14 11  8 13 11
+  options:
+  - t: It’s 3 minutes faster for every single user
+    note: 3 minutes on average, for these 16. Some with the new one took longer than some with the old one.
+  - t: 99% of users will be faster
+    note: The 1% is about shuffles, not about users.
+  - t: Luck is a poor explanation for 3 minutes
+    right: true
+    note: Yes. So you have a good reason to believe that the new one is faster.
+  then: If the change did nothing, the group labels are only names. So shuffle them, again and again, and see how
+    far apart luck alone puts the groups. Then compare with your real difference.
+p-values:
+- kind: ask
+  alt: 'A report with a single line in it: p = 0.03.'
+  caption: 'New sign-up against old sign-up: “p = 0.03”. What does that tell you?'
+  guess: p-is-003
+  views: []
+  options:
+  - t: 97% sure that it’s better
+  - t: Luck alone rarely does this
+  - t: It’s 3% better
+- kind: draws
+  alt: Columns for the share of heads in a round, from 0 to 100 percent.
+  caption: 'A fair coin. One press throws a round. Marked: rounds with 60% heads or more.'
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 1
+    - - 100
+      - 1
+    result: mean
+    sizes:
+    - 10
+    - 50
+    - 200
+  seed: 11
+  press:
+  - times: 1
+    t: 1 round
+  - times: 250
+    t: 250 rounds
+  axis:
+  - 0
+  - 100
+  bin: 4
+  sizeName: Throws per round
+  unit: '%'
+  mark:
+    from: 60
+  shows:
+  - value: last
+    t: Last round
+  - value: draws
+    t: Rounds
+  - value: marked
+    t: 60% or more
+  tasks:
+  - t: 10 throws per round, at least 500 rounds. How often does a fair coin show 60% or more?
+    goal:
+      draws:
+      - 500
+      - 5000
+      size:
+      - 10
+      - 10
+    done: In more than a third of rounds. So 6 of 10 says nothing against the coin.
+  - t: Same 60%. Find a round length where it happens in less than 1% of rounds.
+    goal:
+      draws:
+      - 500
+      - 5000
+      marked:
+      - 0
+      - 1
+    done: 120 heads in 200 throws. The same 60%, and now luck hardly does it.
+  hints:
+  - Press the second button twice.
+  - Choose more throws per round.
+- kind: ask
+  alt: '60 percent heads: in 10 throws p is 38 percent, in 200 throws 0.3 percent.'
+  caption: 60% heads each time. Why does the p-value shrink from 38% to 0.3%?
+  views:
+  - t: 60% heads, fair coin
+    code:
+    - 10 throws     p = 38%
+    - 50 throws     p = 10%
+    - 200 throws    p = 0.3%
+  options:
+  - t: More throws leave less room for luck
+    right: true
+    note: Yes. So p depends on how large the effect is and on how much you measured.
+  - t: The coin gets more and more bent by use
+    note: It’s a fair coin in all three cases.
+  - t: The effect gets larger
+    note: It’s 60% every time. Only the number of throws grows.
+  then: 'The p-value answers one question: if only luck were at work, how often would a result at least this extreme
+    come up? It doesn’t say how large the effect is, and not how likely it is that you’re right.'
+  after:
+    guess: p-is-003
+    says:
+      97% sure that it’s better: You guessed 97% sure. That’s the most common mistake. p starts from “only luck”,
+        so it can’t say how likely luck is.
+      Luck alone rarely does this: You guessed that luck rarely does this. That’s what it says, and nothing else.
+      It’s 3% better: You guessed 3% better. But the size isn’t in there at all.
