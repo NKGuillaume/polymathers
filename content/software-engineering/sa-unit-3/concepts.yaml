@@ -1,0 +1,65 @@
+- slug: joining-systems
+  name: Joining systems
+  definition: Choose how two systems exchange data by how fresh it has to be and who may be down. Translate the
+    other one’s words in a single place, and keep working when it doesn’t answer.
+  prereqs:
+  - monolith-or-services
+  related:
+  - api-contracts
+  - choosing-timeouts
+- slug: piece-by-piece
+  name: Replacing a system piece by piece
+  definition: Put a switch in front of the old system and move one job at a time. Each step can be taken back. While
+    both run, you pay for both, so the last step has to come.
+  prereqs:
+  - monolith-or-services
+  - decision-records
+  related:
+  - rollback-first
+- slug: moving-live-data
+  name: Moving live data
+  definition: Catch every change first, then copy, then apply what was caught. Compare record by record before you
+    switch, and keep the old copy.
+  prereqs:
+  - piece-by-piece
+  related:
+  - dual-write-problem
+  - change-data-capture
+  - idempotent-operations
+- slug: downtime-budgets
+  name: Uptime targets
+  definition: A percentage is a number of minutes per month that may be lost. Each further nine costs more than
+    the one before, so compare its price with what an hour of downtime costs.
+  prereqs:
+  - quality-scenarios
+  related:
+  - availability
+  - availability-arithmetic
+  - service-level-objectives
+- slug: recovery-goals
+  name: RPO and RTO
+  definition: How much work may be lost, and how long may it take to be back? The gap between copies sets the first,
+    a practiced restore the second.
+  prereqs:
+  - downtime-budgets
+  - storage-by-use
+  related:
+  - failover-patterns
+  - replication-lag
+- slug: design-for-a-listener
+  name: Explaining a design
+  definition: Start with the decision that this listener has to make. Say it in their words, with its price and
+    its risk, and keep the rest for when they ask.
+  prereqs:
+  - decision-records
+  related:
+  - explaining-a-decision
+- slug: architecture-reviews
+  name: Reviewing an architecture
+  definition: Walk a few bad days through the design and look where it stops. Report what would happen and to whom,
+    and keep it apart from what you’d have liked better.
+  prereqs:
+  - quality-scenarios
+  - decision-records
+  related:
+  - trade-off-statements

@@ -1,0 +1,806 @@
+joining-systems:
+- kind: ask
+  alt: The booking asks the insurer. The insurer doesn’t answer.
+  caption: 'Saturday morning: nobody can book at the clinic. Your system is running, and so are the server and the
+    database. Take a guess: what’s stuck?'
+  guess: down-insurer
+  views: []
+  options:
+  - t: Our network
+  - t: Someone else’s system
+  - t: Too many patients
+- kind: explore
+  alt: 'Three links. Ask and wait: fresh to the second, but stuck when they are down. Message: a little later, nothing
+    gets lost. Nightly file: a day old, hardly anything can go wrong.'
+  caption: Three ways to connect two systems. Look at the second row each time.
+  control: Link
+  start: 0
+  frames:
+  - t: Ask and wait
+    figure:
+      kind: table
+      alt: 'Ask and wait: fresh to the second, but when they are down, you’re stuck, too.'
+      caption: 'A phone call: both have to be there.'
+      head:
+      - Question
+      - Answer
+      rows:
+      - - How fresh?
+        - to the second
+      - - They’re down?
+        - you’re stuck, too
+      marks: [[1, 1]]
+  - t: Message
+    figure:
+      kind: table
+      alt: 'Message: it arrives a little later, and when they are down, it waits in the queue.'
+      caption: 'A letter: it lies there until someone opens the box.'
+      head:
+      - Question
+      - Answer
+      rows:
+      - - How fresh?
+        - a little later
+      - - They’re down?
+        - it waits in the queue
+      marks: [[1, 1]]
+  - t: Nightly file
+    figure:
+      kind: table
+      alt: 'Nightly file: a day old, and when they are down, tonight’s file comes tomorrow.'
+      caption: 'A parcel a day: simple, sturdy, never up to date.'
+      head:
+      - Question
+      - Answer
+      rows:
+      - - How fresh?
+        - a day old
+      - - They’re down?
+        - tonight’s comes tomorrow
+      marks: [[1, 1]]
+- kind: ask
+  alt: The booking page waits for the insurer, which has been down since eight in the morning.
+  caption: The booking page asks the insurer and waits. What was decided here without anybody noticing?
+  after:
+    guess: down-insurer
+    says:
+      Our network: You guessed the network. It’s fine. The answer from outside never came.
+      Someone else’s system: You guessed someone else’s system. Right. Yours was healthy, and stuck all the same.
+      Too many patients: You guessed too many patients. There were five. One would have been enough.
+  views:
+  - t: Booking page
+    code:
+    - ask the insurer
+    - wait for the answer
+    - save the booking
+  options:
+  - t: They see all of our bookings
+    note: They only get the question about the insurance.
+  - t: Bookings are checked twice
+    note: Once. And it takes as long as it takes.
+  - t: When they stop, we stop
+    right: true
+    note: Yes. It’s written nowhere, but that’s what the program does.
+  then: 'Every **link** to another system brings along three things: their *words*, their *pace* and their *failures*.
+    Choose the link by *how fresh it has to be*. And where nobody has to wait, don’t wait.'
+- kind: ask
+  alt: A pharmacy link checks whether two drugs may be taken together. There’s no answer.
+  caption: The pharmacy system checks whether two drugs go together. It isn’t answering. “Just go on, like with
+    the insurance!” Good idea?
+  views:
+  - t: Insurance
+    code:
+    - no answer
+    - → go on, check later
+  - t: Drugs
+    code:
+    - no answer
+    - → ?
+  options:
+  - t: 'No: a mistake here can’t be undone'
+    right: true
+    note: 'Yes. Here no answer means: stop, and call.'
+  - t: 'Yes: the same rule goes for all links'
+    note: The same question does. Not the same answer.
+  - t: 'Yes: drugs usually go together'
+    note: Usually. And this time?
+  then: “Go on without an answer” is a decision about *risk*. If you can put it right later, go on. If you can’t,
+    stop and say so loudly. Who decides where that line is? At the clinic, a doctor does.
+piece-by-piece:
+- kind: ask
+  alt: The old program from 2009 with 40 jobs. Of these, 31 are known.
+  caption: 'The old program does 40 things. You’ve found 31 of them. “Let’s switch over in one weekend!” says Dr.
+    Osei. Take a guess: what’ll be the trouble on Monday?'
+  guess: one-weekend
+  views: []
+  options:
+  - t: The new one is too slow
+  - t: Some of the other 9 are missing
+  - t: Nobody knows how to use it
+- kind: explore
+  alt: 'A switch stands in front. Step one: all runs in the old system. Then the reminders move, then the bookings,
+    and at last the patient list.'
+  caption: A switch in front decides who does each job. Patients don’t notice.
+  control: Step
+  start: 0
+  frames:
+  - t: Start
+    figure:
+      kind: table
+      alt: 'At the start: reminders, bookings and patient list all run in the old system.'
+      caption: The switch is in place. Nothing has changed yet.
+      head:
+      - Piece
+      - Runs in
+      rows:
+      - - Reminders
+        - old
+      - - Bookings
+        - old
+      - - Patient list
+        - old
+  - t: '1'
+    figure:
+      kind: table
+      alt: 'Step 1: the reminders run in the new system, the other two in the old one.'
+      caption: 'If it goes wrong: one switch back.'
+      head:
+      - Piece
+      - Runs in
+      rows:
+      - - Reminders
+        - '**new**'
+      - - Bookings
+        - old
+      - - Patient list
+        - old
+      marks: [[0, 1]]
+  - t: '2'
+    figure:
+      kind: table
+      alt: 'Step 2: reminders and bookings run in the new system, the patient list in the old one.'
+      caption: Bookings still get names from the old one.
+      head:
+      - Piece
+      - Runs in
+      rows:
+      - - Reminders
+        - '**new**'
+      - - Bookings
+        - '**new**'
+      - - Patient list
+        - old
+      marks: [[0, 1], [1, 1]]
+  - t: '3'
+    figure:
+      kind: table
+      alt: 'Step 3: all three run in the new system, and the old one can be turned off.'
+      caption: Now turn the old one off. Really.
+      head:
+      - Piece
+      - Runs in
+      rows:
+      - - Reminders
+        - '**new**'
+      - - Bookings
+        - '**new**'
+      - - Patient list
+        - '**new**'
+      marks: [[0, 1], [1, 1], [2, 1]]
+- kind: ask
+  alt: 'Compare: all in one weekend, or in steps with the switch.'
+  caption: In both cases, 9 jobs are unknown. What’s the difference when one of them turns up?
+  after:
+    guess: one-weekend
+    says:
+      The new one is too slow: You guessed that it’s too slow. Possible. You’d have noticed that in a test, though.
+      Some of the other 9 are missing: 'You guessed the unknown jobs. Right: you can’t test what you don’t know
+        about.'
+      Nobody knows how to use it: You guessed that nobody can use it. That’s annoying, but training helps. Nothing
+        helps against missing wages.
+  views:
+  - t: One weekend
+    code:
+    - 'Monday, 8 am:'
+    - nine surprises at once
+  - t: In steps
+    code:
+    - 'one piece moves:'
+    - perhaps one surprise
+  options:
+  - t: In steps, there are fewer unknown jobs
+    note: There are 9 in both cases.
+  - t: In steps, it still runs in the old one
+    right: true
+    note: Yes. Turn the switch back, and look at it in peace.
+  - t: In steps, the move is over sooner
+    note: It takes longer. That’s its price.
+  then: You put a **switch** in front of the old system, and move *one job at a time*. What hasn’t moved keeps running.
+    This is called the **strangler fig**, after a plant that grows around an old tree until it can stand by itself.
+- kind: ask
+  alt: A list for the coffee fund, used by three people, 200 entries. Someone suggests a switch and five steps.
+  caption: The clinic’s coffee fund is a list with 200 entries. Three people use it. “We’ll move it piece by piece,
+    with a switch in front!” What do you say?
+  views: []
+  options:
+  - t: Right, each move goes step by step
+    note: Steps cost something, too. What would you be insuring here?
+  - t: Better not move it at all
+    note: Why not? It’s an hour’s work.
+  - t: Copy it on Saturday, and that’s it
+    right: true
+    note: Yes. If it goes wrong, there’s coffee on credit.
+  then: Steps are insurance. You don’t need it if you *know all the jobs*, if it *may be down*, and if you can *put
+    the old one back* within an hour. Then one big switch is the better plan, and there’s only one rent.
+moving-live-data:
+- kind: ask
+  alt: The copy takes three hours. A patient books in the middle of it.
+  caption: 'The copy takes three hours. In hour two, Mrs. Kim books a visit. Take a guess: where’s her booking at
+    the end?'
+  guess: copy-takes-long
+  views: []
+  options:
+  - t: In the new one
+  - t: In neither of them
+  - t: Only in the old one
+- kind: explore
+  alt: The copy runs from 10 to 1. If changes are caught from 1, an 11 o’clock booking is in neither. If they’re
+    caught from 9, every booking is in at least one of them.
+  caption: The copy runs from 10 to 1. When do you start catching changes?
+  control: Start catching
+  start: 0
+  frames:
+  - t: at 1
+    figure:
+      kind: table
+      alt: 'Catching from 1: the booking from 11 is in neither the copy nor the list of changes.'
+      caption: After the copy. 11:00 falls through the gap.
+      head:
+      - Booked at
+      - In the copy?
+      - In the list of changes?
+      rows:
+      - - '9:30'
+        - 'yes'
+        - 'no'
+      - - '11:00'
+        - '**no**'
+        - '**no**'
+      - - '1:30'
+        - 'no'
+        - 'yes'
+      marks: [[1, 1], [1, 2]]
+  - t: at 10:30
+    figure:
+      kind: table
+      alt: 'Catching from 10:30: the booking from 10:15 is in neither the copy nor the list of changes.'
+      caption: Shortly after the start. A small gap is a gap.
+      head:
+      - Booked at
+      - In the copy?
+      - In the list of changes?
+      rows:
+      - - '9:30'
+        - 'yes'
+        - 'no'
+      - - '10:15'
+        - '**no**'
+        - '**no**'
+      - - '11:00'
+        - 'no'
+        - 'yes'
+      marks: [[1, 1], [1, 2]]
+  - t: at 9
+    figure:
+      kind: table
+      alt: 'Catching from 9: every booking is in the copy, in the list of changes, or in both.'
+      caption: Before the copy. Some are in both, and that’s fine.
+      head:
+      - Booked at
+      - In the copy?
+      - In the list of changes?
+      rows:
+      - - '9:30'
+        - 'yes'
+        - 'yes'
+      - - '11:00'
+        - 'no'
+        - '**yes**'
+      - - '1:30'
+        - 'no'
+        - 'yes'
+      marks: [[1, 1], [1, 2]]
+- kind: ask
+  alt: 'Caught from 9: the 9:30 booking is in the copy and in the list of changes.'
+  caption: If you start early, some bookings are in both. Why isn’t that bad?
+  after:
+    guess: copy-takes-long
+    says:
+      In the new one: You guessed the new one. Only if somebody caught it. The copy had already passed that page.
+      In neither of them: 'You guessed neither. Not quite: the old one still has it. In the new one it’s missing.'
+      Only in the old one: You guessed only in the old one. Right. And after the switch, nobody looks there any
+        more.
+  views:
+  - t: Copy
+    code:
+    - '#101  Kim  9:30'
+  - t: List of changes
+    code:
+    - '#101  Kim  9:30'
+  options:
+  - t: 'Same number: it gets entered only once'
+    right: true
+    note: Yes. Too much can be sorted out. Too little can’t.
+  - t: Two copies are always safer than one
+    note: Not if Mrs. Kim then has two visits.
+  - t: Nobody looks at the list later on
+    note: The program does. Booking by booking.
+  then: '**Catch first, then copy.** What’s double can be recognized by its number. What’s missing leaves no trace.
+    Then apply the changes, **compare each record**, and only then switch.'
+- kind: ask
+  alt: 'Old: 40,000 bookings. New: 40,000 bookings. Number 102 is there twice.'
+  caption: 'Old 40,000, new 40,000. Dr. Osei: “So we can delete the old one.” What do you say?'
+  views:
+  - t: Old
+    code:
+    - 40,000 bookings
+  - t: New
+    code:
+    - 40,000 bookings
+    - '#102 is there twice'
+  options:
+  - t: 'Yes: the numbers match exactly'
+    note: The sums do. And the bookings?
+  - t: 'Not yet: one of them must be missing'
+    right: true
+    note: Yes. One double and the same total.
+  - t: 'Yes: but delete the double one first'
+    note: Then there are 39,999. And who’s missing?
+  then: 'A matching **total** is the cheapest check and the weakest. And even if each record matches: keep the old
+    one for a few weeks, **read only**. Whatever you’ve overlooked, you’ll find there.'
+downtime-budgets:
+- kind: ask
+  alt: The provider promises 99.9% uptime for each month.
+  caption: '“We’re up 99.9% of the time.” Dr. Osei: “Almost a hundred! So about a minute a month?” Take a guess:
+    how long may it be down in a month?'
+  guess: almost-hundred
+  views: []
+  options:
+  - t: About 1 minute
+  - t: About 45 minutes
+  - t: About 7 hours
+- kind: explore
+  alt: 'Price, loss and total for 99%, 99.9% and 99.99%. 99%: 100 plus 1,440. 99.9%: 250 plus 144. 99.99%: 1,500
+    plus 14.'
+  caption: 'More nines: you lose less, and pay more. Watch the last bar.'
+  control: Target
+  start: 0
+  frames:
+  - t: 99%
+    figure:
+      kind: bars
+      alt: '99 percent: price 100 dollars, lost bookings 1,440, together 1,540.'
+      caption: Dollars a month for the clinic. An hour down costs $200. Made-up prices.
+      top: 1600
+      bars:
+      - t: Price
+        v: 100
+        s: '100'
+      - t: Lost bookings
+        v: 1440
+        s: 1,440
+      - t: Together
+        v: 1540
+        s: 1,540
+        mark: true
+  - t: 99.9%
+    figure:
+      kind: bars
+      alt: '99.9 percent: price 250 dollars, lost bookings 144, together 394.'
+      caption: Dollars a month for the clinic. An hour down costs $200. Made-up prices.
+      top: 1600
+      bars:
+      - t: Price
+        v: 250
+        s: '250'
+      - t: Lost bookings
+        v: 144
+        s: '144'
+      - t: Together
+        v: 394
+        s: '394'
+        mark: true
+  - t: 99.99%
+    figure:
+      kind: bars
+      alt: '99.99 percent: price 1,500 dollars, lost bookings 14, together 1,514.'
+      caption: Dollars a month for the clinic. An hour down costs $200. Made-up prices.
+      top: 1600
+      bars:
+      - t: Price
+        v: 1500
+        s: 1,500
+      - t: Lost bookings
+        v: 14
+        s: '14'
+      - t: Together
+        v: 1514
+        s: 1,514
+        mark: true
+- kind: ask
+  alt: '99%: 7.2 hours a month. 99.9%: 43 minutes. 99.99%: 4 minutes.'
+  caption: 'From 99.9% to 99.99%: you gain 39 minutes a month. For the clinic, is that worth $1,250?'
+  after:
+    guess: almost-hundred
+    says:
+      About 1 minute: You guessed about a minute. That would take 99.998%.
+      About 45 minutes: 'You guessed about 45 minutes. Right: 0.1% of 43,200 minutes is 43.'
+      About 7 hours: You guessed about 7 hours. That’s 99%, without the last nine.
+  views:
+  - t: 99.9%
+    code:
+    - 43 minutes
+    - $250
+  - t: 99.99%
+    code:
+    - 4 minutes
+    - $1,500
+  options:
+  - t: Yes, more nines are always better
+    note: Better, and dearer than what they save.
+  - t: You can’t put a price on that
+    note: Roughly you can. $200 an hour was Dr. Osei’s own estimate.
+  - t: No, they’re worth about $130
+    right: true
+    note: Yes. 39 minutes at $200 an hour.
+  then: An **uptime target** is a *budget of minutes* that may be lost. Each further nine leaves a tenth of it.
+    Work out what an hour costs, and **stop where the next nine costs more than it saves**.
+- kind: ask
+  alt: Two months with 43 minutes down. One on a Sunday night, one on Monday at eight.
+  caption: Two months, both at 99.9%. In one of them, the phone rang off the hook. What’s missing in the target?
+  views:
+  - t: March
+    code:
+    - Sunday, 3:00 to 3:43
+  - t: April
+    code:
+    - Monday, 8:00 to 8:43
+  options:
+  - t: Which hours count
+    right: true
+    note: Yes. Nobody books on a Sunday at 3.
+  - t: One more nine
+    note: Then it’d be 4 minutes, perhaps on Monday at 8.
+  - t: The name of the provider
+    note: It was the same one in both months.
+  then: 'A percentage treats each minute alike. So write down **when** it counts and **for what**: bookings on weekdays
+    from 8 to 6, say. That leaves room for updates at night, and gives you the minutes that matter.'
+recovery-goals:
+- kind: ask
+  alt: A second database repeats each change of the first within a second. Someone deletes all bookings.
+  caption: 'The clinic has a second database that repeats every change within a second. At 11 am, somebody deletes
+    all the bookings by mistake. Take a guess: what’s in the second one?'
+  guess: deleted-all
+  views: []
+  options:
+  - t: All the bookings
+  - t: Nothing
+  - t: Yesterday’s bookings
+- kind: explore
+  alt: 'Backup once a day: up to 200 bookings lost. Every hour: up to 20. Every 15 minutes: up to 5.'
+  caption: How often do you make a copy? The worst moment is just before the next one.
+  control: Copy
+  start: 0
+  frames:
+  - t: once a day
+    figure:
+      kind: bars
+      alt: 'A copy once a day: up to 200 bookings are lost, a whole day.'
+      caption: Bookings lost at most, if the disk dies at the worst moment. 20 per hour, 10 hours a day.
+      top: 200
+      bars:
+      - t: Booked in a day
+        v: 200
+        s: '200'
+      - t: Lost at most
+        v: 200
+        s: '200'
+        mark: true
+  - t: every hour
+    figure:
+      kind: bars
+      alt: 'A copy every hour: up to 20 bookings are lost, one hour of work.'
+      caption: Bookings lost at most, if the disk dies at the worst moment. 20 per hour, 10 hours a day.
+      top: 200
+      bars:
+      - t: Booked in a day
+        v: 200
+        s: '200'
+      - t: Lost at most
+        v: 20
+        s: '20'
+        mark: true
+  - t: every 15 min
+    figure:
+      kind: bars
+      alt: 'A copy every 15 minutes: up to 5 bookings are lost, a quarter of an hour.'
+      caption: Bookings lost at most, if the disk dies at the worst moment. 20 per hour, 10 hours a day.
+      top: 200
+      bars:
+      - t: Booked in a day
+        v: 200
+        s: '200'
+      - t: Lost at most
+        v: 5
+        s: '5'
+        mark: true
+- kind: ask
+  alt: Backup at 2 am. The disk dies at 5 pm. Back at 9 pm.
+  caption: The copy’s from 2 am, it dies at 5 pm, and at 9 pm it’s running again. What’s lost, and how long were
+    you away?
+  views:
+  - t: Log
+    code:
+    - 02:00  copy
+    - 17:00  dead
+    - 21:00  back
+  options:
+  - t: 'Lost: 4 hours. Away: since 2 am'
+    note: It’s the other way around. Until 5 pm, all was running.
+  - t: 'Lost: since 2 am. Away: 4 hours'
+    right: true
+    note: Yes. One looks back, the other ahead.
+  - t: 'Lost: nothing. Away: 4 hours'
+    note: And what was booked today?
+  then: 'Two numbers, and the client has to choose both. **RPO** (*recovery point objective*): how much work may
+    be lost? **RTO** (*recovery time objective*): how long may it take? More frequent copies improve the first.
+    Practice and spare machines improve the second.'
+- kind: ask
+  alt: 'The first database: 0 bookings. The second: 0 bookings. Last night’s backup: 40,000.'
+  caption: 11:01. Look at all three. Which disaster does the second database *not* help against?
+  after:
+    guess: deleted-all
+    says:
+      All the bookings: You guessed all of them. That’s what most people hope for. But it repeats every change,
+        including that one.
+      Nothing: You guessed nothing. Right. After a second, it was just as empty.
+      Yesterday’s bookings: You guessed yesterday’s. That would be a backup. The mirror only knows now.
+  views:
+  - t: First and second
+    code:
+    - 0 bookings
+    - 0 bookings
+  - t: Backup, 2 am
+    code:
+    - 40,000 bookings
+  options:
+  - t: Against a dead disk, it’d be dead, too
+    note: It has a disk of its own. That’s what it’s there for.
+  - t: Against a power cut in the building
+    note: If it’s in another building, it helps with that, too.
+  - t: Against mistakes, it repeats them
+    right: true
+    note: Yes. Faster than you can call “stop”.
+  then: A **mirror** knows only *now*. A **backup** knows *back then*. Against broken machines, take the mirror.
+    Against deleting, viruses and faulty programs, only an *older version* helps, best of all one that nobody can
+    change.
+design-for-a-listener:
+- kind: ask
+  alt: Forty slides, ten minutes. On the first one is a diagram with 14 boxes.
+  caption: 'You’ve got 40 slides, and Dr. Osei has ten minutes. Slide 1 shows the whole system, with 14 boxes. Take
+    a guess: what does she say after slide 1?'
+  guess: forty-slides
+  views: []
+  options:
+  - t: “Impressive!”
+  - t: “And what do you need from me?”
+  - t: “What’s in box 9?”
+- kind: explore
+  alt: 'One design in three versions. For Dr. Osei: decision, gain, price. For Tomas: what changes on Monday. For
+    Ana: how the parts connect.'
+  caption: One design, three listeners. Compare what comes first.
+  control: Listener
+  start: 0
+  frames:
+  - t: Dr. Osei
+    figure:
+      kind: flow
+      alt: 'For Dr. Osei: yes or no to 280 dollars, booking at any hour, down for 45 minutes a month.'
+      caption: She has to decide. So start with that.
+      steps:
+      - t: Yes or no to $280?
+        n: by Friday
+        mark: true
+      - t: Booking at any hour
+        n: 30 fewer calls a day
+      - t: Down 45 minutes a month
+        n: '4 minutes: $1,250 more'
+  - t: Tomas
+    figure:
+      kind: flow
+      alt: 'For Tomas: a new screen on Monday, tap a free time, and the paper list in drawer 2 if it’s stuck.'
+      caption: He has to work with it. So start with Monday.
+      steps:
+      - t: New screen on Monday
+        n: instead of the paper book
+        mark: true
+      - t: Tap a free time
+        n: the text goes out by itself
+      - t: It’s stuck?
+        n: the paper list is in drawer 2
+  - t: Ana
+    figure:
+      kind: flow
+      alt: 'For Ana: the booking page is one program with a database, then a queue, then the translator.'
+      caption: She has to build on it. So start with the map.
+      steps:
+      - t: Booking page
+        n: one program, one database
+        mark: true
+      - t: Queue
+        n: between booking and reminders
+      - t: Translator
+        n: all that comes from the insurer
+- kind: ask
+  alt: The same design. For Dr. Osei, it starts with the yes or no to 280 dollars.
+  caption: Nothing in the design has changed. How did you know what comes first?
+  after:
+    guess: forty-slides
+    says:
+      “Impressive!”: You guessed “impressive”. Perhaps, out of politeness. Then she still doesn’t know what it’s
+        about.
+      “And what do you need from me?”: You guessed that she asks what you need. Right. So say it before she has
+        to ask.
+      “What’s in box 9?”: You guessed box 9. Possible. Then you’d spend ten minutes on box 9.
+  views: []
+  options:
+  - t: By what each of them has to do next
+    right: true
+    note: Yes. Decide, work with it, build on it.
+  - t: By what each of them likes to hear
+    note: Dr. Osei doesn’t like to hear about 45 minutes. She needs it.
+  - t: By how the system was built
+    note: Then it’d start with the same box for all three.
+  then: 'Ask before each talk: **what should this person be able to do afterwards?** Start with that. Then the gain,
+    the price and the risk, *in their words*. What doesn’t help them waits until they ask.'
+- kind: ask
+  alt: 'Draft: everything’s safe, nothing can go wrong. In small print: untested restore.'
+  caption: Your draft is short, clear and friendly. Dr. Osei would say yes at once. What’s wrong with it?
+  views:
+  - t: Draft
+    code:
+    - “It’s all safe.”
+    - “Nothing can go wrong.”
+  - t: What you know
+    code:
+    - the restore has never
+    - been tried
+  options:
+  - t: It’s too short for so much money
+    note: Short is fine. Incomplete isn’t.
+  - t: It hides a risk she’d want to know
+    right: true
+    note: Yes. That’s a yes to something else.
+  - t: It has no technical terms in it
+    note: Good. She doesn’t need them for this.
+  then: Simple isn’t the same as *smoothed over*. Say the largest risk **yourself**, in one sentence, with what
+    you plan to do about it. If her yes would become a no once she knew it, it wasn’t a yes.
+architecture-reviews:
+- kind: ask
+  alt: 'A design in four boxes: patient, booking page, database, text service.'
+  caption: 'Ana’s design for the second branch. It’s tidy, each box has a name, and each arrow has a label. Take
+    a guess: how do you find out whether it’s good?'
+  guess: looks-good
+  views: []
+  options:
+  - t: Compare it with one I’d draw
+  - t: Look for missing boxes
+  - t: Send a bad day through it
+- kind: explore
+  alt: 'Three bad days. Text service down: it stops at the last step. Flu day: it stops at the booking page. Disk
+    dead: it stops at the database.'
+  caption: The same design, three bad days. Where does each one stop?
+  control: Day
+  start: 0
+  frames:
+  - t: Texts are down
+    figure:
+      kind: flow
+      alt: 'The text service is down: the booking page waits for an answer, and nobody can book.'
+      caption: The page waits for an answer. Booking is stuck.
+      steps:
+      - t: Patient
+        n: picks a time
+      - t: Booking page
+        n: one server
+      - t: Database
+        n: one, with a backup
+      - t: Text service
+        n: waits for the answer
+        mark: true
+      links:
+      - ''
+      - saves
+      - then
+  - t: Flu day
+    figure:
+      kind: flow
+      alt: 'Flu day: 60 bookings a minute meet a page that can handle 50, so some have to wait.'
+      caption: 60 a minute, and it can handle 50. Some wait.
+      steps:
+      - t: Patient
+        n: picks a time
+      - t: Booking page
+        n: one server
+        mark: true
+      - t: Database
+        n: one, with a backup
+      - t: Text service
+        n: waits for the answer
+      links:
+      - ''
+      - saves
+      - then
+  - t: Disk dies
+    figure:
+      kind: flow
+      alt: 'The disk dies: the database has to be brought back from a backup, which nobody has tried.'
+      caption: Back from the backup. How long does that take? Nobody knows.
+      steps:
+      - t: Patient
+        n: picks a time
+      - t: Booking page
+        n: one server
+      - t: Database
+        n: one, with a backup
+        mark: true
+      - t: Text service
+        n: waits for the answer
+      links:
+      - ''
+      - saves
+      - then
+- kind: ask
+  alt: The drawing didn’t change. Each of the three days stopped at a different box.
+  caption: The drawing looked fine all along. Why did you only see the weak spots now?
+  after:
+    guess: looks-good
+    says:
+      Compare it with one I’d draw: You guessed comparing it with yours. Then you’d find out how you differ, and
+        not what goes wrong.
+      Look for missing boxes: You guessed missing boxes. Useful, too. But all three weak spots were in boxes that
+        were there.
+      Send a bad day through it: You guessed sending a bad day through it. Right. Three days, three weak spots.
+  views: []
+  options:
+  - t: The drawing had mistakes in it
+    note: Every box was right.
+  - t: The weak spots came up just now
+    note: They were there from the start.
+  - t: A drawing shows parts, not what happens
+    right: true
+    note: Yes. Only a day going through it shows that.
+  then: In a **review**, you walk *concrete bad days* through a design, and look where it stops. Each finding says
+    **what happens, when, and to whom**. That’s how a drawing turns into something you can check.
+- kind: ask
+  alt: 'A review with two notes: nobody can book without texts; and I’d have used another database.'
+  caption: Your draft has two notes. Ana’s going to read it. Which one do you take out?
+  views:
+  - t: Note 1
+    code:
+    - If texts are down,
+    - nobody can book.
+  - t: Note 2
+    code:
+    - I’d have used
+    - another database.
+  options:
+  - t: 'Note 2: nothing goes wrong because of it'
+    right: true
+    note: Yes. Or you find what would go wrong, and write that.
+  - t: 'Note 1: it’s rather harsh on Ana'
+    note: It’s about the design, not about her. And it’s true.
+  - t: 'Neither: more notes are more thorough'
+    note: Then she has to find out by herself which one counts.
+  then: Write down a **finding** if you can tell what would happen. Otherwise it’s **taste**, and you can mention
+    that over coffee. It’s Ana’s design. You’re helping to make it hold, not to make it yours.
