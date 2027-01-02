@@ -296,7 +296,7 @@ The idea returns in the pathway **Designing Data-Intensive Applications**, where
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-The pathway [Code](/pathways/code-hidden-language) goes on from here with letters, bytes and the way from switches to words. For data that programs store and send to each other, go on to [Designing Data-Intensive Applications](/pathways/data-intensive-applications).
+The pathway [How Computers Work](/pathways/how-computers-work) goes on from here with letters, bytes and the way from switches to words. For data that programs store and send to each other, go on to [Designing Data-Intensive Applications](/pathways/data-intensive-applications).
 
 - [Character encodings for beginners](https://www.w3.org/International/questions/qa-what-is-encoding), a short page by the World Wide Web Consortium.
 - [Unicode guide](https://docs.python.org/3/howto/unicode.html) in the Python documentation, with small examples to try.
