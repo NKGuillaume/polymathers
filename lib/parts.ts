@@ -101,6 +101,10 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["springs-pull-back", "Springs and simulation"],
     ["three-checks-for-a-broken-game", "Capstone: Fix the Game"],
   ],
+  "waves-electricity-and-modern-physics": [
+    ["frequency-wavelength-and-speed", "Waves and sound"],
+    ["electric-charge", "Electric circuits"],
+  ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
     ["where-does-everything-land", "Matrices as transformations"],
