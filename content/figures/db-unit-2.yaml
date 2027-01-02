@@ -1,0 +1,570 @@
+db-query-clauses:
+- kind: ask
+  alt: 'A question: who are the two best learners in Lagos? Three possible first steps.'
+  caption: Your language app keeps its learners in a table. “Who are our two best learners **in Lagos**?” One of
+    these first steps spoils the answer. Which one?
+  guess: first-step
+  views: []
+  options:
+  - t: Keep only the people from Lagos
+  - t: Sort everybody by points
+  - t: Take the first two rows
+- kind: explore
+  alt: 'A table of five learners shrinks step by step: from all five rows, to three in Lagos, sorted by points,
+    to the first two.'
+  caption: Add one clause at a time. Watch what each one does to the rows.
+  control: Clause
+  start: 0
+  frames:
+  - t: FROM learners
+    figure:
+      kind: table
+      alt: All five learners with city and points, in no order.
+      caption: All the rows, in no special order.
+      head:
+      - name
+      - city
+      - points
+      rows:
+      - - Ana
+        - Lagos
+        - '40'
+      - - Ben
+        - Oslo
+        - '95'
+      - - Cleo
+        - Lagos
+        - '90'
+      - - Dev
+        - Lagos
+        - '60'
+      - - Eli
+        - Oslo
+        - '70'
+  - t: WHERE city = 'Lagos'
+    figure:
+      kind: table
+      alt: Ana 40, Cleo 90 and Dev 60, all from Lagos.
+      caption: Ben and Eli are gone.
+      head:
+      - name
+      - city
+      - points
+      rows:
+      - - Ana
+        - Lagos
+        - '40'
+      - - Cleo
+        - Lagos
+        - '90'
+      - - Dev
+        - Lagos
+        - '60'
+  - t: ORDER BY points DESC
+    figure:
+      kind: table
+      alt: 'The learners from Lagos sorted by points: Cleo 90, Dev 60, Ana 40.'
+      caption: The same three, largest first.
+      head:
+      - name
+      - city
+      - points
+      rows:
+      - - Cleo
+        - Lagos
+        - '90'
+      - - Dev
+        - Lagos
+        - '60'
+      - - Ana
+        - Lagos
+        - '40'
+  - t: LIMIT 2
+    figure:
+      kind: table
+      alt: 'Only the first two rows are left: Cleo 90 and Dev 60.'
+      caption: The list stops after two.
+      head:
+      - name
+      - city
+      - points
+      rows:
+      - - Cleo
+        - Lagos
+        - '90'
+      - - Dev
+        - Lagos
+        - '60'
+  - t: SELECT name
+    figure:
+      kind: table
+      alt: 'Only the names are shown, with their place: 1 Cleo, 2 Dev.'
+      caption: Only the column you asked for. (The places are ours.)
+      head:
+      - place
+      - name
+      rows:
+      - - '1'
+        - Cleo
+      - - '2'
+        - Dev
+- kind: ask
+  alt: The finished query with SELECT, FROM, WHERE, ORDER BY and LIMIT, one clause on each line.
+  caption: Here is the whole query. Why does `LIMIT` have to work last?
+  after:
+    guess: first-step
+    says:
+      Keep only the people from Lagos: 'You picked filtering. That one is safe: the two best are still in.'
+      Sort everybody by points: You picked sorting. It’s extra work, but the right two still come out on top.
+      Take the first two rows: 'You picked the cut. Right: it would leave Ana and Ben, and Ben isn’t even in Lagos.'
+  views:
+  - t: Two best in Lagos
+    code:
+    - SELECT name
+    - FROM learners
+    - WHERE city = 'Lagos'
+    - ORDER BY points DESC
+    - LIMIT 2;
+  options:
+  - t: It’s the slowest part, so it’s saved for the end
+    note: 'Cutting a list off is quick. Try it on the first table: who’d be left?'
+  - t: Earlier, it could cut off the right people
+    right: true
+    note: Yes. The first two rows of the table are Ana and Ben.
+  - t: SQL reads every query from the bottom to the top
+    note: '`FROM` comes first, and it isn’t at the bottom.'
+  then: A query names columns, a table, a condition, an order and a limit, always written in this order. `FROM`
+    and `WHERE` do their work first, and `LIMIT` comes last.
+- kind: ask
+  alt: A query with LIMIT 2 but without ORDER BY. Yesterday it gave Cleo and Dev, today Ana and Cleo.
+  caption: Someone drops the `ORDER BY` line. Yesterday the query gave Cleo and Dev. Today it gives Ana and Cleo,
+    and no data changed. Is the database broken?
+  views: []
+  options:
+  - t: Yes, the same query must give the same rows
+    note: Only if it says which ones. “Any two” leaves it open.
+  - t: No, somebody must have changed the points
+    note: The points play no part in the query any more.
+  - t: No, the query never asked for an order
+    right: true
+    note: Yes. Any two people from Lagos are a correct answer to it.
+  then: A table has no built-in order. If it matters which rows come first, say so with `ORDER BY`.
+db-null:
+- kind: ask
+  alt: 'A count: of 10 learners, 4 live in Oslo, 5 live elsewhere, 1 left the city blank.'
+  caption: 'Your app has 10 learners: 4 in Oslo, 5 in other cities, and Dev, who left the city **blank**. How many
+    rows does `WHERE city <> ''Oslo''` give? (`<>` means “not equal”.)'
+  guess: not-oslo
+  views: []
+  options:
+  - t: '6'
+  - t: '5'
+  - t: An error message
+- kind: explore
+  alt: A table of four learners. For each condition it shows whether it is true, false or unknown, and whether the
+    row is kept. Dev has no city.
+  caption: Change the condition and keep an eye on Dev.
+  control: Condition
+  start: 0
+  frames:
+  - t: city = 'Oslo'
+    figure:
+      kind: table
+      alt: Ben is kept. For Ana and Cleo it’s false, for Dev unknown.
+      caption: Is Dev in Oslo? We can’t say yes.
+      head:
+      - name
+      - city
+      - is it?
+      - kept
+      rows:
+      - - Ana
+        - Lagos
+        - 'false'
+        - 'no'
+      - - Ben
+        - Oslo
+        - 'true'
+        - 'yes'
+      - - Cleo
+        - Lagos
+        - 'false'
+        - 'no'
+      - - Dev
+        - 'NULL'
+        - unknown
+        - 'no'
+      marks: [[3, 2]]
+  - t: city <> 'Oslo'
+    figure:
+      kind: table
+      alt: Ana and Cleo are kept. For Ben it’s false, for Dev unknown.
+      caption: Is Dev somewhere else? We can’t say yes to that either.
+      head:
+      - name
+      - city
+      - is it?
+      - kept
+      rows:
+      - - Ana
+        - Lagos
+        - 'true'
+        - 'yes'
+      - - Ben
+        - Oslo
+        - 'false'
+        - 'no'
+      - - Cleo
+        - Lagos
+        - 'true'
+        - 'yes'
+      - - Dev
+        - 'NULL'
+        - unknown
+        - 'no'
+      marks: [[3, 2]]
+  - t: city = NULL
+    figure:
+      kind: table
+      alt: Unknown for all four learners, so nobody is kept.
+      caption: Even Dev isn’t found. “Equal to something unknown?” Nobody can tell.
+      head:
+      - name
+      - city
+      - is it?
+      - kept
+      rows:
+      - - Ana
+        - Lagos
+        - unknown
+        - 'no'
+      - - Ben
+        - Oslo
+        - unknown
+        - 'no'
+      - - Cleo
+        - Lagos
+        - unknown
+        - 'no'
+      - - Dev
+        - 'NULL'
+        - unknown
+        - 'no'
+      marks: [[3, 2]]
+  - t: city IS NULL
+    figure:
+      kind: table
+      alt: Only Dev is kept. For the other three it is false, since they have a city.
+      caption: 'This asks a different question: is the value missing?'
+      head:
+      - name
+      - city
+      - is it?
+      - kept
+      rows:
+      - - Ana
+        - Lagos
+        - 'false'
+        - 'no'
+      - - Ben
+        - Oslo
+        - 'false'
+        - 'no'
+      - - Cleo
+        - Lagos
+        - 'false'
+        - 'no'
+      - - Dev
+        - 'NULL'
+        - 'true'
+        - 'yes'
+      marks: [[3, 2]]
+- kind: ask
+  alt: Two conditions side by side. City equals Oslo leaves Dev out. City not equal to Oslo leaves Dev out too.
+  caption: 'Dev is in neither list: not in “Oslo”, and not in “not Oslo”. Why?'
+  after:
+    guess: not-oslo
+    says:
+      '6': You guessed 6. That counts Dev, and the database can’t vouch for Dev.
+      '5': You guessed 5. Right. Dev is left out.
+      An error message: You guessed an error. That would be kind. The query runs, and silently leaves Dev out.
+  views: []
+  options:
+  - t: Nobody knows where Dev lives
+    right: true
+    note: Yes. Dev may live in Oslo after all, so neither answer is safe.
+  - t: A blank counts as a city of its own, called NULL
+    note: Then “not Oslo” would be true for Dev, and Dev would be in the list.
+  - t: Rows with a blank are deleted when the table is saved
+    note: Dev is in the table. `IS NULL` finds the row.
+  then: '**NULL** means: the value is missing. Comparing with it gives **unknown**, and `WHERE` keeps a row only
+    if the condition is true. To ask about missing values, use `IS NULL` or `IS NOT NULL`.'
+- kind: ask
+  alt: A new learner hasn’t taken the first test. The points column can hold 0 or NULL.
+  caption: Eli signed up today and hasn’t taken a test. What do you store under points, if you’ll show the class
+    average tomorrow?
+  views: []
+  options:
+  - t: 0, since Eli has no points
+    note: Then the average drops, as if Eli had failed.
+  - t: NULL, since there is no result yet
+    right: true
+    note: Yes. The average then rests on the people who took the test.
+  - t: The class average, so that nothing changes
+    note: That invents a result Eli never had.
+  then: 0 is an answer. NULL is “no answer yet”. Mix them up, and every average is off.
+db-having:
+- kind: ask
+  alt: 'A request: cities with at least two active learners, where active means 50 points or more.'
+  caption: “Show me the cities with **at least two** active learners.” Active means 50 points or more. Can one `WHERE`
+    check both?
+  guess: one-filter-or-two
+  views: []
+  options:
+  - t: Yes, with AND between the two
+  - t: No, it takes two separate filters
+  - t: Yes, if the table is sorted first
+- kind: explore
+  alt: 'Five learners, step by step: all rows, then those with 50 points or more, then one row per city with a count,
+    then only cities with two or more.'
+  caption: One clause at a time. When does the number of learners per city first exist?
+  control: Clause
+  start: 0
+  frames:
+  - t: FROM learners
+    figure:
+      kind: table
+      alt: 'Five learners: Ana, Cleo and Dev in Lagos, Ben and Eli in Oslo, with points.'
+      caption: One row per learner.
+      head:
+      - name
+      - city
+      - points
+      rows:
+      - - Ana
+        - Lagos
+        - '40'
+      - - Ben
+        - Oslo
+        - '95'
+      - - Cleo
+        - Lagos
+        - '90'
+      - - Dev
+        - Lagos
+        - '60'
+      - - Eli
+        - Oslo
+        - '30'
+  - t: WHERE points >= 50
+    figure:
+      kind: table
+      alt: 'Three learners are left: Ben with 95, Cleo with 90 and Dev with 60 points.'
+      caption: Ana and Eli are gone. Still one row per learner.
+      head:
+      - name
+      - city
+      - points
+      rows:
+      - - Ben
+        - Oslo
+        - '95'
+      - - Cleo
+        - Lagos
+        - '90'
+      - - Dev
+        - Lagos
+        - '60'
+  - t: GROUP BY city
+    figure:
+      kind: table
+      alt: 'Two rows: Lagos with 2 learners, Oslo with 1.'
+      caption: Now there is one row per city, and a count.
+      head:
+      - city
+      - COUNT(*)
+      rows:
+      - - Lagos
+        - '2'
+      - - Oslo
+        - '1'
+  - t: HAVING COUNT(*) >= 2
+    figure:
+      kind: table
+      alt: 'Only one row is left: Lagos, with a count of 2 learners.'
+      caption: Oslo has only one active learner, so the whole group goes.
+      head:
+      - city
+      - COUNT(*)
+      rows:
+      - - Lagos
+        - '2'
+- kind: ask
+  alt: 'The full query: SELECT city and count, FROM learners, WHERE points at least 50, GROUP BY city, HAVING count
+    at least 2.'
+  caption: Why does the second condition get a word of its own?
+  after:
+    guess: one-filter-or-two
+    says:
+      Yes, with AND between the two: You guessed one filter with `AND`. But a single learner’s row doesn’t know
+        how many others there are.
+      No, it takes two separate filters: 'You guessed two. Right: one for learners, one for cities.'
+      Yes, if the table is sorted first: You guessed that sorting helps. Sorted rows are still single rows, and
+        nobody has counted them.
+  views:
+  - t: Cities with two active learners
+    code:
+    - SELECT city, COUNT(*)
+    - FROM learners
+    - WHERE points >= 50
+    - GROUP BY city
+    - HAVING COUNT(*) >= 2;
+  options:
+  - t: '`WHERE` can only check one condition'
+    note: It can check many, joined with `AND`. But they all have to be about a row.
+  - t: '`HAVING` is for numbers, `WHERE` is for text'
+    note: '`points >= 50` is a number, and it’s in `WHERE`.'
+  - t: The count doesn’t exist until the groups do
+    right: true
+    note: Yes. `WHERE` is finished before anybody has been counted.
+  then: '**WHERE filters rows before the grouping. HAVING filters groups after it.** Ask: can I check this on one
+    single row? If so, it’s `WHERE`.'
+- kind: ask
+  alt: The condition city is not Oslo could stand in WHERE or in HAVING when grouping by city.
+  caption: You group by city and don’t want Oslo. `city <> 'Oslo'` would work in `WHERE` **and** in `HAVING`. Which
+    do you take?
+  views: []
+  options:
+  - t: '`WHERE`, so Oslo is never counted'
+    right: true
+    note: Yes. Same result, less work.
+  - t: '`HAVING`, since it’s about a city'
+    note: Each learner’s row has the city in it, so a row can be checked.
+  - t: Both, to be safe
+    note: The second one would find nothing left to drop.
+  then: If a condition works in both places, drop the rows early. What’s gone doesn’t have to be grouped.
+db-subquery:
+- kind: ask
+  alt: A query with WHERE points greater than AVG of points, on a table of learners.
+  caption: “Which learners have more points than the average?” You try this. What happens?
+  guess: above-average
+  views:
+  - t: First try
+    code:
+    - SELECT name FROM learners
+    - WHERE points > AVG(points);
+  options:
+  - t: It lists the right people
+  - t: It stops with an error
+  - t: It compares everybody with themselves
+- kind: explore
+  alt: Bars for three learners and their average on three days. When the points change, the average moves as well.
+  caption: The points change every day. Who is above the average?
+  control: Day
+  start: 0
+  frames:
+  - t: Monday
+    figure:
+      kind: bars
+      alt: 'Points of three learners and their average, which is marked: Ana 30, Ben 60, Cleo 120, average 70.'
+      caption: The marked bar is the answer of the inner query.
+      top: 120
+      bars:
+      - t: Ana
+        v: 30
+        s: '30'
+      - t: Ben
+        v: 60
+        s: '60'
+      - t: Cleo
+        v: 120
+        s: '120'
+      - t: Average
+        v: 70
+        s: '70'
+        mark: true
+  - t: Tuesday
+    figure:
+      kind: bars
+      alt: 'Points of three learners and their average, which is marked: Ana 60, Ben 60, Cleo 120, average 80.'
+      caption: The marked bar is the answer of the inner query.
+      top: 120
+      bars:
+      - t: Ana
+        v: 60
+        s: '60'
+      - t: Ben
+        v: 60
+        s: '60'
+      - t: Cleo
+        v: 120
+        s: '120'
+      - t: Average
+        v: 80
+        s: '80'
+        mark: true
+  - t: Wednesday
+    figure:
+      kind: bars
+      alt: 'Points of three learners and their average, which is marked: Ana 100, Ben 50, Cleo 120, average 90.'
+      caption: The marked bar is the answer of the inner query.
+      top: 120
+      bars:
+      - t: Ana
+        v: 100
+        s: '100'
+      - t: Ben
+        v: 50
+        s: '50'
+      - t: Cleo
+        v: 120
+        s: '120'
+      - t: Average
+        v: 90
+        s: '90'
+        mark: true
+- kind: ask
+  alt: Two queries. One compares points with the typed number 70, the other with a query in brackets that works
+    out the average.
+  caption: Query A worked on Monday. Which one do you put in the app, and why?
+  after:
+    guess: above-average
+    says:
+      It lists the right people: You guessed that it works. But `WHERE` looks at one row at a time, and one row
+        has no average.
+      It stops with an error: 'You guessed an error. Right: `WHERE` can’t work out an average.'
+      It compares everybody with themselves: You guessed that each row is its own average. The database refuses
+        before it gets that far.
+  views:
+  - t: A
+    code:
+    - WHERE points > 70
+  - t: B
+    code:
+    - WHERE points > (
+    - '  SELECT AVG(points)'
+    - '  FROM learners'
+    - )
+  options:
+  - t: A, since it’s shorter and means the same
+    note: It meant the same on Monday.
+  - t: B, since it asks for the average each time
+    right: true
+    note: Yes. On Wednesday the average is 90, and B knows.
+  - t: B, since a longer query is more exact
+    note: Length has nothing to do with it. What happens on Wednesday?
+  then: 'A **subquery** is a query in brackets inside another one. It’s answered first, and the outer query uses
+    the result: here one value, in other cases a list for `IN`.'
+- kind: ask
+  alt: An inner query that returns three learner numbers, 3, 5 and 8, is put behind an equals sign.
+  caption: 'Now the inner query gives three numbers: 3, 5 and 8. What becomes of `WHERE id = (...)`?'
+  views: []
+  options:
+  - t: It finds the learners 3, 5 and 8
+    note: That’s what you want, and `IN` does it.
+  - t: It adds the three numbers up
+    note: Nobody asked for a sum.
+  - t: It fails, because one id can’t equal three numbers
+    right: true
+    note: Yes. PostgreSQL says so. SQLite silently takes the first one, which is worse.
+  then: 'Before you use a subquery, ask what it gives back. One value: compare. A list: `IN`.'

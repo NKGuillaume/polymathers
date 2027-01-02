@@ -40,7 +40,7 @@
     and ports, at layer 7 it reads the request.
   prereqs:
   - load-balancing
-  - http-requests
+  - net-http-req
 - slug: service-discovery
   name: Microservices and discovery
   definition: Splitting a program into services that are released separately, and a registry that tells them
@@ -123,14 +123,14 @@
   definition: TCP delivers every byte in order and repeats what is lost. UDP sends single packets with no
     promise. HTTP/3 uses UDP by way of QUIC.
   prereqs:
-  - http-requests
+  - net-http-req
   - latency-and-throughput
 - slug: rpc-and-rest
   name: RPC and REST
   definition: Two styles of interface. RPC names actions and looks like a function call. REST names things
     and uses the methods of HTTP.
   prereqs:
-  - web-apis-and-json
+  - net-api
   - partial-failure
   - tcp-and-udp
 - slug: api-contracts
@@ -157,9 +157,8 @@
   definition: Know who is asking, check each right, encrypt data, check input, and give each part only the
     rights it needs.
   prereqs:
-  - cookies-and-sessions
-  - sql-injection
-  - cross-site-scripting
+  - authentication
+  - injection
 - slug: service-level-objectives
   name: Goals and monitoring
   definition: A measurable goal for a service, such as 99.9% good requests in 30 days. What is left over is
@@ -191,7 +190,7 @@
     of the table.
   prereqs:
   - calls-from-user-actions
-  - primary-and-foreign-keys
+  - db-keys
   - b-tree-indexes
   related:
   - sql-or-nosql
@@ -308,7 +307,7 @@
     not over the limit, and after it, it is.
   prereqs:
   - notices-not-polling
-  - aggregate-functions
+  - db-group
   related:
   - lost-updates
   - deduplication-keys
@@ -323,7 +322,7 @@
   definition: The crawler sends along the label of its copy. If nothing has changed, the server answers with
     a few bytes and not with the whole page.
   prereqs:
-  - http-responses
+  - net-http-res
   - adaptive-recrawl
   related:
   - content-delivery-networks

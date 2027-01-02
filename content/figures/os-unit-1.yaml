@@ -1,0 +1,108 @@
+os-signals:
+- kind: ask
+  alt: A program is writing a list of orders to a file. Somebody ends it with kill -9.
+  caption: A program is writing 100 orders to a file. In the middle, somebody types `kill -9`. What’s in the file
+    afterwards?
+  guess: kill-minus-nine
+  views: []
+  options:
+  - t: All 100, it finishes first
+  - t: Only a part of them
+  - t: The old file, unchanged
+- kind: explore
+  alt: 'Three ways to stop a program that is writing a file: without a handler for SIGTERM, with a handler, and
+    with SIGKILL.'
+  caption: Stop the program in three ways. In which one is the file complete?
+  control: Way
+  start: 0
+  frames:
+  - t: asked, not ready
+    figure:
+      kind: sequence
+      alt: You send SIGTERM. The program has no handler, so it ends at once with half a file.
+      caption: It was asked, but it never learned to listen. So it just ends.
+      who:
+      - You
+      - Program
+      steps:
+      - at: 1
+        note: writing 40 of 100
+      - a: 0
+        b: 1
+        t: SIGTERM
+      - at: 1
+        note: ends, half a file
+  - t: asked, ready
+    figure:
+      kind: sequence
+      alt: You send SIGTERM. The handler sets a flag, the program writes the rest, closes the file and ends.
+      caption: A handler takes note of the request. The program finishes and then ends.
+      who:
+      - You
+      - Program
+      steps:
+      - at: 1
+        note: writing 40 of 100
+      - a: 0
+        b: 1
+        t: SIGTERM
+      - at: 1
+        note: 'notes: please end'
+      - at: 1
+        note: writes the rest, closes
+        mark: true
+      - a: 1
+        b: 0
+        t: done, code 0
+  - t: forced
+    figure:
+      kind: sequence
+      alt: You send SIGKILL. The program ends at once with half a file, although it has a handler.
+      caption: The handler is never asked. The system simply removes the program.
+      who:
+      - You
+      - Program
+      steps:
+      - at: 1
+        note: writing 40 of 100
+      - a: 0
+        b: 1
+        t: SIGKILL
+      - at: 1
+        note: gone, half a file
+- kind: ask
+  alt: A program with a good handler for SIGTERM. With kill -9, the file is incomplete all the same.
+  caption: The second program has a good handler. Why doesn’t it help against `kill -9`?
+  after:
+    guess: kill-minus-nine
+    says:
+      All 100, it finishes first: You guessed that it finishes first. With SIGTERM and a handler, yes. `-9` is SIGKILL.
+      Only a part of them: 'You guessed only a part. Right: it gets no moment to finish.'
+      The old file, unchanged: You guessed the old file. That would be so if it wrote to a second file and swapped
+        them at the end. A good idea, by the way!
+  views: []
+  options:
+  - t: The handler is too slow
+    note: It isn’t even called.
+  - t: The program never gets to see that signal
+    right: true
+    note: Yes. The system removes it without asking.
+  - t: The handler is only for Ctrl+C
+    note: You can write one for SIGTERM and many others. But not for this one.
+  then: A **signal** is a short message to a process. For most of them, a program can set a **handler**. SIGTERM
+    asks it to end. SIGKILL ends it, and no program can refuse.
+- kind: ask
+  alt: A handler can run between any two instructions, even while the program is in the middle of writing.
+  caption: A signal can arrive between any two instructions, even in the middle of a `print`. What should the handler
+    itself do?
+  views: []
+  options:
+  - t: Write all the files and close them
+    note: But perhaps the program was writing just now. Two writers in one file?
+  - t: Print a long message for the user
+    note: If it interrupts a `print`, the two can get in each other’s way.
+  - t: Only set a flag, and nothing else
+    right: true
+    note: Yes. The main loop looks at the flag at a good moment.
+  then: The handler takes note, and the program acts on it between two pieces of work. So nothing is interrupted
+    halfway.

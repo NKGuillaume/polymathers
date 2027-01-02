@@ -17,7 +17,7 @@
     a program uses them.
   prereqs:
   - token-sampling
-  - web-apis-and-json
+  - net-json
 - slug: evaluating-open-answers
   name: Evaluating open answers
   definition: Judging output that has many acceptable forms, by splitting quality into criteria and using the most

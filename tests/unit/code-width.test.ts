@@ -8,10 +8,7 @@ const WIDE_LINES_BEFORE_THIS_TEST: Record<string, number> = {
   "ai-engineering": 7,
   "code-patterns": 156,
   "data-intensive-applications": 5,
-  "databases-and-sql": 17,
   "discrete-mathematics": 0,
-  "how-computing-systems-work": 2,
-  "how-the-web-works": 7,
   "pragmatic-programmer": 4,
   "programming-foundations": 7,
 };

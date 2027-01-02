@@ -512,4 +512,4 @@ In a round: "For a few searches I scan. From about 20 on, I sort. How many will 
 
 - [Computational complexity](https://en.wikipedia.org/wiki/Computational_complexity), on Wikipedia: lower bounds, and why most tasks must read all of their input.
 - [Time complexity of built-in types](https://docs.python.org/3/builtins/time-complexity.html), in the Python documentation: what sorting, sets and dictionaries cost.
-- The lesson "Arrange it to find it" in [How Computing Systems Work](/pathways/how-computing-systems-work) compares scanning and sorting for a box of receipts. "On the guest list" in [Code Patterns](/pathways/code-patterns) compares a set and a sort.
+- The lesson "Indexes" in [Databases](/pathways/databases) compares reading every row with looking in an index. "On the guest list" in [Code Patterns](/pathways/code-patterns) compares a set and a sort.

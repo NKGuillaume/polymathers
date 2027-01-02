@@ -104,3 +104,22 @@
   definition: Time each hop. The slow one is where the request waits.
   prereqs:
   - net-latency
+- slug: net-json
+  name: JSON
+  definition: JSON is text that describes data with names, lists and values. A program has to parse it before it
+    can use a field.
+  prereqs:
+  - net-http-res
+- slug: net-api
+  name: Web APIs
+  definition: A web API is a set of addresses and methods that programs call. Each pair does one agreed thing and
+    answers in an agreed shape.
+  prereqs:
+  - net-http-req
+  - net-json
+- slug: net-fetch
+  name: Fetching data
+  definition: A fetch waits for an answer. An error code is still an answer, so the program checks the status before
+    it reads the body.
+  prereqs:
+  - net-api

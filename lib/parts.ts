@@ -26,6 +26,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["hcw-12-memory-hierarchy", "Unit 3. Memory and speed"],
     ["hcw-16-compiling", "Unit 4. Running a program"],
     ["hcw-capstone", "Capstone"],
+    ["two-signs-are-enough", "Extra: numbers in depth"],
   ],
   "how-to-prove-it": [
     ["pr-01-if-then", "Unit 1. Statements and logic"],
@@ -69,12 +70,6 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["systems-24-redundancy-and-failover", "Unit 6. Failure, monitoring and full designs"],
     ["systems-capstone", "Capstone"],
   ],
-  "how-computing-systems-work": [
-    ["switches-with-a-value", "Bits, logic and types"],
-    ["one-line-many-steps", "Follow a computation"],
-    ["near-far-and-a-copy", "Store and retrieve"],
-    ["fast-for-one-fast-for-many", "Measure performance and grow"],
-  ],
   "code-patterns": [
     ["on-the-guest-list", "Arrays and hashing"],
     ["two-people-one-shelf", "Two pointers"],
@@ -114,6 +109,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["mass-times-velocity", "Collisions, rotation and fluids"],
     ["springs-pull-back", "Springs and simulation"],
     ["three-checks-for-a-broken-game", "Capstone: Fix the Game"],
+    ["describing-motion", "Extra: the first motion lessons"],
   ],
   "waves-electricity-and-modern-physics": [
     ["frequency-wavelength-and-speed", "Waves and sound"],

@@ -9,6 +9,47 @@ concepts:
 - weight-and-mass
 - free-fall
 exercises:
+- key: mass-or-weight
+  concept: weight-and-mass
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Mass:
+    - Measured in kilograms
+    - The same on Earth and on the Moon
+    Weight:
+    - Measured in newtons
+    - Smaller on the Moon than on Earth
+  replies:
+  - piece: The same on Earth and on the Moon
+    note: Nothing was taken away from the crate. So how much stuff is in it?
+  - piece: Smaller on the Moon than on Earth
+    note: The Moon pulls less. Is the pull the mass, or the weight?
+  prompt: Mass or weight? Sort what is said about a crate.
+  reference_answer: Mass is how much stuff there is. Weight is how hard gravity pulls on it.
+  difficulty: 2
+- key: mass-or-weight-2
+  concept: weight-and-mass
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Stays the same:
+    - How much stuff is in the ball
+    - How hard it is to start the ball rolling
+    Gets smaller:
+    - How hard gravity pulls on the ball
+    - How hard the ball presses on your hand
+  replies:
+  - piece: How hard it is to start the ball rolling
+    note: That depends on the mass, and not on gravity.
+  - piece: How hard the ball presses on your hand
+    note: It presses because gravity pulls it down.
+  prompt: A 6 kg bowling ball travels from Earth to the Moon. What changes?
+  reference_answer: The mass is still 6 kg. The weight falls from about 60 N to about 10 N.
+  difficulty: 2
+  case_of: mass-or-weight
 - key: pull-and-pace
   concept: weight-and-mass
   kind: check
@@ -908,6 +949,8 @@ In your head, the roof stands on Earth, and there’s no air.
 Back to the two crates.
 
 <!-- figure: 3 -->
+
+<!-- task: mass-or-weight -->
 
 <!-- task: pull-and-pace -->
 

@@ -166,3 +166,59 @@
   definition: A pointer is an address. Following a bad one reads whatever is there now.
   prereqs:
   - hcw-heap
+- slug: hcw-pipeline
+  name: Pipelining
+  definition: A core starts the next instruction before the last one is finished. A wrong guess or a missing result
+    makes it wait.
+  prereqs:
+  - hcw-assembly
+- slug: hcw-speed-up
+  name: Limits of a speed-up
+  definition: Speeding up one part only saves time in that part. The rest sets the limit.
+  prereqs:
+  - hcw-cores
+- slug: hcw-batch
+  name: Working in batches
+  definition: A batch shares one fixed cost among many items. The first item pays with waiting.
+  prereqs:
+  - hcw-hierarchy
+- slug: hcw-recursion-loop
+  name: Recursion or a loop
+  definition: Each unfinished call keeps a frame on the stack. A loop reuses one frame.
+  prereqs:
+  - hcw-call-stack
+- slug: hcw-buffer
+  name: Buffer overflows
+  definition: Writing past the end of a buffer changes whatever lies next to it in memory.
+  prereqs:
+  - hcw-pointers
+- slug: hcw-line
+  name: Cache lines
+  definition: Memory is fetched in lines of mostly 64 bytes, so neighbours come along. Count the lines and not the
+    reads.
+  prereqs:
+  - hcw-locality
+- slug: hcw-symbols
+  name: When linking fails
+  definition: The compiler sees one file and trusts announcements. The linker needs each name exactly once.
+  prereqs:
+  - hcw-linking
+- slug: hcw-leak
+  name: Memory leaks
+  definition: A leak is memory that nobody needs and nobody gives back. A garbage collector keeps whatever can still
+    be reached.
+  prereqs:
+  - hcw-heap
+- slug: fixed-width-integers
+  name: Integers of fixed size
+  definition: An integer type with n bits has a smallest and a largest value. A result outside this range does not
+    fit, and that is overflow.
+  prereqs:
+  - binary-place-value
+  - types-and-expressions
+- slug: floating-point-rounding
+  name: Floating-point rounding
+  definition: A float keeps a fixed number of significant bits. A result that falls between two floats is rounded,
+    normally to the nearest one.
+  prereqs:
+  - fixed-width-integers

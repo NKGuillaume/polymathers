@@ -184,7 +184,7 @@ export default async function Home() {
             <div className="rounded-[16px] border border-field p-5">
               <p className="text-small font-bold">Today · Example study plan</p>
               {[
-                ["motion-and-forces", "physics", "Review", "Speed and velocity"],
+                ["mechanics-and-energy", "physics", "Review", "Speed and velocity"],
                 ["calculus", "mathematics", "Continue", "Average rate of change"],
               ].map(([pathway, subject, action, title]) => (
                 <div key={pathway} className="mt-4 flex items-center gap-4 border-t border-line pt-4">
