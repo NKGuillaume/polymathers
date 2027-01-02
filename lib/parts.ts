@@ -109,6 +109,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["mass-times-velocity", "Collisions, rotation and fluids"],
     ["springs-pull-back", "Springs and simulation"],
     ["three-checks-for-a-broken-game", "Capstone: Fix the Game"],
+    ["describing-motion", "Extra: the first motion lessons"],
   ],
   "waves-electricity-and-modern-physics": [
     ["frequency-wavelength-and-speed", "Waves and sound"],

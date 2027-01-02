@@ -14,7 +14,7 @@ const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "hello-world-algorithms": 6,
   "how-ai-works": 7,
   "how-to-prove-it": 8,
-  "motion-and-forces": 6,
+  "mechanics-and-energy": 2,
   "philosophy-of-software-design": 6,
   "pragmatic-programmer": 6,
   "programming-foundations": 6,

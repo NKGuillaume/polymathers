@@ -1,0 +1,97 @@
+velocity-and-speed:
+  kind: plot
+  alt: Graph of position against time. It rises from 0 to 100 metres east in 20 seconds, then falls to 60 metres at 40 seconds. A dashed line joins start and end with slope 1.5 metres per second.
+  caption: The slope of each piece is the velocity at that time. The dashed line joins start and end, so its slope is the average velocity.
+  x: [0, 42]
+  y: [0, 120]
+  marks:
+  - line: [[0.0, 0.0], [20.0, 100.0], [40.0, 60.0]]
+  - line: [[0.0, 0.0], [40.0, 60.0]]
+    dashed: true
+    mark: true
+  - text: run|+5 m/s
+    at: [6, 72]
+  - text: walk back|−2 m/s
+    at: [33, 98]
+  - text: average|+1.5 m/s
+    at: [26, 18]
+  - dots: [[40.0, 60.0]]
+    mark: true
+  xlabel: seconds
+  ylabel: metres east
+  xticks: [0, 20, 40]
+  yticks: [0, 60, 100]
+acceleration:
+  kind: plot
+  alt: Velocity against time for a ball thrown straight up at 19.6 metres per second. A straight line falls from plus 19.6 through zero at 2 seconds to minus 19.6 at 4 seconds.
+  caption: At the top the velocity is zero, but the line keeps the same slope. The acceleration is 9.8 m/s² downward all the way.
+  x: [0, 4.2]
+  y: [-22, 22]
+  marks:
+  - line: [[0.0, 19.6], [4.0, -19.6]]
+  - dots: [[2.0, 0.0]]
+    mark: true
+    t: at the top
+    at: [2.75, 4.5]
+  - text: moving up
+    at: [1.75, 15]
+  - text: moving down
+    at: [2.35, -16]
+  xlabel: seconds
+  ylabel: velocity, m/s, up is +
+  xticks: [0, 1, 2, 3, 4]
+  yticks: [-19.6, 0, 19.6]
+inertia:
+  kind: plot
+  alt: Speed against time for a puck. It speeds up to 4 metres per second while the stick pushes. Then on perfect ice the line stays flat, and on a rough floor it falls to zero.
+  caption: The push ends when the stick lets go. After that only friction changes the velocity.
+  x: [0, 4.2]
+  y: [0, 5.2]
+  marks:
+  - area: [[0.0, 0.0], [0.5, 0.0], [0.5, 5.2], [0.0, 5.2]]
+  - line: [[0.0, 0.0], [0.5, 4.0]]
+  - line: [[0.5, 4.0], [4.2, 4.0]]
+    mark: true
+  - line: [[0.5, 4.0], [2.5, 0.0]]
+  - dots: [[0.5, 4.0]]
+  - text: stick|pushes
+    at: [1.1, 0.8]
+  - text: 'smooth ice: no force, no change'
+    at: [2.4, 4.7]
+  - text: rough floor:|friction acts
+    at: [2.75, 2.2]
+  xlabel: seconds
+  ylabel: speed, m/s
+  xticks: [0, 1, 2, 3, 4]
+  yticks: [0, 2, 4]
+net-force:
+  kind: plot
+  alt: Two boxes with force arrows drawn to scale. The first has 50 newtons left and 50 right, so the net force is zero. The second has 50 left and 70 right, leaving a net force of 20 newtons to the right.
+  caption: Both pairs pull hard. Only what is left over changes the motion.
+  x: [-62, 82]
+  y: [-34, 82]
+  marks:
+  - area: [[-9.0, 51.0], [9.0, 51.0], [9.0, 69.0], [-9.0, 69.0]]
+  - arrow: [[-9.0, 60.0], [-59.0, 60.0]]
+  - arrow: [[9.0, 60.0], [59.0, 60.0]]
+  - text: 50 N
+    at: [-34.0, 69]
+  - text: 50 N
+    at: [34.0, 69]
+  - text: 'net force 0: velocity stays the same'
+    at: [10, 38]
+  - area: [[-9.0, -1.0], [9.0, -1.0], [9.0, 17.0], [-9.0, 17.0]]
+  - arrow: [[-9.0, 8.0], [-59.0, 8.0]]
+  - arrow: [[9.0, 8.0], [79.0, 8.0]]
+  - text: 50 N
+    at: [-34.0, 17]
+  - text: 70 N
+    at: [44.0, 17]
+  - arrow: [[0.0, -14.0], [20.0, -14.0]]
+    mark: true
+    t: net force 20 N
+    at: [52, -14]
+  - text: so it speeds up to the right
+    at: [10, -29]
+  axes: false
+  equal: true

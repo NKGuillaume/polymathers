@@ -49,7 +49,7 @@ On 2026-12-22 the owner asked for predefined lessons, difficulty levels and asse
 | Subject | Pathway (slug) | Order informed by |
 |---|---|---|
 | Computer Science | `programming-foundations` | Think Python 3e, CS2023 |
-| Physics | `motion-and-forces` | AP Physics 1, Force Concept Inventory |
+| Physics | `mechanics-and-energy` (replaces `motion-and-forces`) | AP Physics 1, Force Concept Inventory |
 | Psychology | `mind-and-behaviour` (removed on 2026-12-29) | APA introductory psychology pillars |
 | Philosophy | `thinking-clearly` | Rebus *Logic*, Stanford Encyclopedia |
 | Artificial Intelligence | `how-ai-works` | AI4K12, Dive into Deep Learning, CS2023 |

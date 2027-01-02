@@ -1,3 +1,86 @@
+- slug: velocity-and-speed
+  name: Velocity and speed
+  definition: Speed says how fast something moves. Velocity says how fast and in which direction. Average velocity
+    is displacement divided by time.
+  prereqs: []
+  related:
+  - average-rate
+  - slope-and-intercept
+- slug: acceleration
+  name: Acceleration
+  definition: 'The rate at which velocity changes: change in velocity divided by time. Changing direction counts,
+    even at constant speed.'
+  prereqs:
+  - velocity-and-speed
+  related:
+  - second-derivative-test
+- slug: inertia
+  name: Inertia and Newton's first law
+  definition: An object keeps its velocity unless a net force acts on it. Rest is just the case where that velocity
+    is zero.
+  prereqs:
+  - velocity-and-speed
+- slug: net-force
+  name: Net force
+  definition: The combined effect of all the forces on one object, taking direction into account. If it is zero,
+    the forces are balanced and velocity stays the same.
+  prereqs:
+  - inertia
+  related:
+  - vector-arithmetic
+- slug: newtons-second-law
+  name: Newton's second law
+  definition: 'The acceleration of an object is the net force on it divided by its mass: $F_{net} = ma$.'
+  prereqs:
+  - net-force
+  - acceleration
+- slug: action-reaction
+  name: Newton's third law
+  definition: When A pushes B, B pushes A equally hard in the opposite direction. The two forces act on different
+    objects, so they never cancel.
+  prereqs:
+  - net-force
+- slug: weight-and-mass
+  name: Weight and mass
+  definition: Mass is the amount of matter, in kilograms, and is the same everywhere. Weight is the force of gravity
+    on that mass, $W = mg$, in newtons.
+  prereqs:
+  - newtons-second-law
+- slug: friction
+  name: Friction
+  definition: A force between touching surfaces that opposes sliding. Kinetic friction is about $\mu_k N$; static
+    friction takes any value up to $\mu_s N$.
+  prereqs:
+  - weight-and-mass
+  - net-force
+- slug: work
+  name: Work
+  definition: 'Energy transferred by a force acting over a distance: force times the distance moved in the direction
+    of the force.'
+  prereqs:
+  - newtons-second-law
+  related:
+  - dot-product
+- slug: energy-conservation
+  name: Energy and its conservation
+  definition: Energy is never created or destroyed. It moves between objects and changes form, such as kinetic $\frac{1}{2}mv^2$,
+    gravitational $mgh$ and thermal.
+  prereqs:
+  - work
+  - weight-and-mass
+- slug: impulse-and-momentum
+  name: Momentum and impulse
+  definition: Momentum is mass times velocity. A force acting for a time gives an impulse, $F \Delta t$, which equals
+    the change in momentum.
+  prereqs:
+  - newtons-second-law
+- slug: momentum-conservation
+  name: Conservation of momentum
+  definition: If no net external force acts on a group of objects, their total momentum stays the same, whatever
+    they do to each other.
+  prereqs:
+  - impulse-and-momentum
+  - action-reaction
 - slug: position-and-displacement
   name: Position and displacement
   definition: 'Position is where something is, counted from a zero you choose. Displacement is how far, and which
