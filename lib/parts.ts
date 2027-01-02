@@ -137,6 +137,13 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["batches-and-streams", "Batch, streaming and derived data"],
     ["the-best-seller-shelf", "Responsible design and integration"],
   ],
+  "software-design": [
+    ["sd-01-what-complexity-is", "Unit 1. Complexity and deep modules"],
+    ["sd-07-layers", "Unit 2. Layers and interfaces"],
+    ["sd-12-pulling-down", "Unit 3. Pulling complexity down"],
+    ["sd-17-design-twice", "Unit 4. Design twice and clear code"],
+    ["sd-capstone", "Capstone"],
+  ],
 };
 
 export function partsOf<T extends { slug: string }>(pathway: string, lessons: T[]): { title: string; lessons: T[] }[] | null {
