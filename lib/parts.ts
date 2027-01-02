@@ -111,6 +111,13 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["newtons-first-law", "Forces"],
     ["free-fall", "Gravity and circular motion"],
   ],
+  "big-questions": [
+    ["what-counts-as-knowledge", "Unit 1. Knowledge and moral claims"],
+    ["utilitarianism", "Unit 2. Three ways to judge right and wrong"],
+    ["free-will", "Unit 3. Minds and persons"],
+    ["justice-and-fairness", "Unit 4. Fairness and responsibility"],
+    ["big-questions-capstone", "Capstone"],
+  ],
   "statistics-hands-on": [
     ["adding-chances", "Probability and Bayes"],
     ["random-variables", "Averages and spread"],

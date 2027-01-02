@@ -70,11 +70,11 @@ consequentialism:
   options:
   - t: How many people were there
     note: It was 61 on both nights, and all were counted.
+  - t: How much fun there was
+    note: That went in, person by person.
   - t: Who carries the loss
     right: true
     note: Yes. The sum sees how much, not who.
-  - t: How much fun there was
-    note: That went in, person by person.
   then: '**Utilitarianism** judges a choice by its consequences: add up what it does to everyone, count each person
     the same, take the best total. Its strength is that nobody gets left out. What it can’t see is who has to carry
     the loss.'
@@ -88,13 +88,13 @@ consequentialism:
     - 5 saved
     - 1 dead
   options:
+  - t: In the long run, the sum is different
+    right: true
+    note: Yes. Who would still go to a doctor? Many utilitarians count that.
   - t: The visitor isn’t counted
     note: Everybody is counted. That’s the whole idea.
   - t: Five lives weigh less than one
     note: Each weighs the same.
-  - t: In the long run, the sum is different
-    right: true
-    note: Yes. Who would still go to a doctor? Many utilitarians count that.
   then: 'Two kinds of answer are left. Some say: count the later effects as well, or follow the **rules** that do
     the most good over time. Others say: if the sum really came out that way, something’s wrong with judging by
     sums alone. That’s where the next lesson starts.'
@@ -191,11 +191,11 @@ deontology:
     - promises are noise
     - my lie gets me nothing
   options:
+  - t: They’ll be found out sooner or later
+    note: It may never come out. The test doesn’t ask about that.
   - t: They need an exception for themselves
     right: true
     note: Yes. The lie lives on the honesty of others.
-  - t: They’ll be found out sooner or later
-    note: It may never come out. The test doesn’t ask about that.
   - t: They make the world a little sadder
     note: Maybe, but that’s the utilitarian’s reason.
   then: '**Kant** asks for the rule you’re acting on. Could you want everybody to live by it? If it only works as
@@ -210,11 +210,11 @@ deontology:
   options:
   - t: With murderers, results are all that count
     note: Then they’d have given up the test.
+  - t: Friends are worth more than other people
+    note: Then the rule would hold only for friends.
   - t: The rule was written down badly
     right: true
     note: Yes. “I lie to save someone from murder” is one that you could want for all.
-  - t: Friends are worth more than other people
-    note: Then the rule would hold only for friends.
   then: The test depends on **how you put the rule**. “I lie when it helps me” fails. “I lie to stop a murder” may
     pass. That’s a strength, because it makes you think hard, and a weak spot, because you can always tailor a rule
     to fit.
@@ -303,13 +303,13 @@ doing-and-allowing:
     code:
     - “Nobody can ask that.”
   options:
+  - t: Letting it happen can be excused by the cost
+    right: true
+    note: 'Yes. And pushing can’t: not pushing is always possible.'
   - t: Letting it happen is always fine
     note: With wet shoes, hardly anybody would say so.
   - t: Pushing somebody is fine if it’s cheap enough
     note: Pushing didn’t get any better on the left.
-  - t: Letting it happen can be excused by the cost
-    right: true
-    note: 'Yes. And pushing can’t: not pushing is always possible.'
   then: 'Many people see a difference between **doing harm** and **letting it happen**: you must nearly never do
     it, and you must prevent it *if you can at a fair price*. A utilitarian answers: a drowned child is a drowned
     child. Both can explain the wet shoes.'
@@ -320,11 +320,11 @@ doing-and-allowing:
   - t: The question
     says: Would it have happened without this person?
   options:
+  - t: Ask whether they moved their hands at the time
+    note: A driver who doesn’t brake runs someone over, and their hands are still.
   - t: Take the person out of the story in your mind
     right: true
     note: Yes. If the harm is still there, they let it happen.
-  - t: Ask whether they moved their hands at the time
-    note: A driver who doesn’t brake runs someone over, and their hands are still.
   - t: Ask whether they feel bad about it
     note: You can feel bad about what you couldn’t help.
   then: 'Moving or sitting still isn’t the point. **Take the person out** of the story. If the harm stays, they
@@ -420,11 +420,11 @@ virtue-ethics:
   options:
   - t: Yes, one tip is the middle, so always give one tip
     note: Too much for the first-timer, too little for the pro.
+  - t: No, so it doesn’t matter what you say
+    note: It matters a lot. It just isn’t always the same.
   - t: No, it depends on the person in front of you
     right: true
     note: Yes. You have to look.
-  - t: No, so it doesn’t matter what you say
-    note: It matters a lot. It just isn’t always the same.
   then: '**Virtue ethics** asks: what would a good person do *here*? A virtue, like honesty or courage, is a good
     habit that finds the **right amount for the case**, between too little and too much. Aristotle says that it
     takes practice, like playing an instrument.'
@@ -441,13 +441,13 @@ virtue-ethics:
     - sees a camera
     - gives it back
   options:
+  - t: 'Yes: what they’d do without the camera'
+    right: true
+    note: Yes. One deed is the same, the habit isn’t.
   - t: 'No: the wallet is back in both cases'
     note: That’s the utilitarian’s look at this one deed.
   - t: 'Yes: the second one broke a rule about wallets'
     note: Which one? The wallet was returned.
-  - t: 'Yes: what they’d do without the camera'
-    right: true
-    note: Yes. One deed is the same, the habit isn’t.
   then: 'One deed doesn’t tell you much about a **character**. What counts is what somebody does again and again,
     and whether they’re glad to. The price of this view: for a hard case it often gives you no clear answer, only
     “ask someone wise”.'
@@ -537,11 +537,11 @@ when-moral-views-disagree:
     - 'rule:   keep quiet'
     - 'friend: tell'
   options:
+  - t: At how your friend feels about it
+    note: Then it would move with the danger.
   - t: Only at the word you gave
     right: true
     note: Yes. So the danger can rise, and it doesn’t notice.
-  - t: At how your friend feels about it
-    note: Then it would move with the danger.
   - t: At how likely it is that someone finds out
     note: It asks for what you said, not for the risk.
   then: 'Each view sees one thing very clearly and is blind to another. A careful Kantian would put the rule better:
@@ -554,11 +554,11 @@ when-moral-views-disagree:
   options:
   - t: “Who else thinks the way I do about it?”
     note: It’s nice not to be alone. It doesn’t test anything.
+  - t: “How do I make the others see it my way?”
+    note: That’s for afterward.
   - t: “What would make me break it?”
     right: true
     note: Yes. If the answer is “nothing at all”, think again. If it’s “a life”, you know your limit.
-  - t: “How do I make the others see it my way?”
-    note: That’s for afterward.
   then: You don’t have to pick one view for life. Use all three to look. Then say openly **what you lean on**, and
     **what would make you drop it**. If someone can tell you that, you can argue with them. If not, you can only
     shout.
