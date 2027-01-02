@@ -41,7 +41,7 @@ exercises:
   - Split into strips of equal width
   - Any height on a strip gives the exact integral
   - Multiply height by width and sum
-  wrong: 2
+  wrong: 1
   fix: Different height choices give different estimates
   decoys:
   - Width does not matter

@@ -41,7 +41,7 @@ exercises:
   - Error flows backward through the layers
   - Add the local derivatives instead of multiplying
   - Chain rule multiplies the factors
-  wrong: 2
+  wrong: 1
   fix: Chain rule multiplies the factors going backward
   decoys:
   - Compute forward only
