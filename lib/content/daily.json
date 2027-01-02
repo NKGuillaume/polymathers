@@ -1,0 +1,1562 @@
+{
+  "variables-and-expressions": {
+    "question": "A ticket costs 5. You store the total for two tickets, then change the price to 8. What total is stored?",
+    "answer": "10",
+    "alternative": "16",
+    "reason": "Assignment stores the result at that instant.",
+    "boundary": "A spreadsheet formula can recalculate when its inputs change.",
+    "answerFirst": false
+  },
+  "functions-and-scope": {
+    "question": "A function prints 7 and returns 2. Which value can the caller double?",
+    "answer": "2",
+    "alternative": "7",
+    "reason": "The caller receives the returned value.",
+    "boundary": "Printing changes the display even when nothing is returned.",
+    "answerFirst": false
+  },
+  "decisions-and-loops": {
+    "question": "A sensor must sound once for every high reading. Can one check of the first reading do that?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "A decision sees only the reading supplied to it.",
+    "boundary": "A loop repeats the check, including after a low reading.",
+    "answerFirst": true
+  },
+  "lists-and-dictionaries": {
+    "question": "Two names point to the same shopping list. One appends tea. What does the other see?",
+    "answer": "The tea too",
+    "alternative": "The original list",
+    "reason": "Both names reach the same object.",
+    "boundary": "Copying the list first gives the copy its own slots.",
+    "answerFirst": true
+  },
+  "recursion": {
+    "question": "A countdown subtracts two from 5 and stops exactly at zero. Will it stop there?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Every reachable number is odd.",
+    "boundary": "Stopping at zero or below also covers a starting value of 5.",
+    "answerFirst": false
+  },
+  "searching-and-growth": {
+    "question": "A directory is shuffled. The middle name is Zoe. Can you rule out the right half when looking for Amy?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "A comparison discards a half only when order guarantees what lies there.",
+    "boundary": "A sorted directory supplies that guarantee.",
+    "answerFirst": true
+  },
+  "the-right-kind-of-number": {
+    "question": "Does a decimal that repeats 37 forever have an exact fraction?",
+    "answer": "Yes",
+    "alternative": "No",
+    "reason": "Shifting two places and subtracting cancels the repeating tail.",
+    "boundary": "A decimal that never settles into repetition cannot be written as a ratio of integers.",
+    "answerFirst": true
+  },
+  "which-step-first": {
+    "question": "The temperature is −3. It drops by another 4. Where does it land?",
+    "answer": "−7",
+    "alternative": "1",
+    "reason": "A drop moves left from the starting position.",
+    "boundary": "Removing a drop would reverse that direction.",
+    "answerFirst": true
+  },
+  "a-share-of-what": {
+    "question": "A price rises 20% and falls 20%. Starting at 100, where does it finish?",
+    "answer": "96",
+    "alternative": "100",
+    "reason": "The second change uses 120 as its base, so it removes 24.",
+    "boundary": "Equal fixed dollar changes would cancel.",
+    "answerFirst": true
+  },
+  "letters-for-numbers": {
+    "question": "Three boxes each hold x pens and two clips. How many items altogether?",
+    "answer": "3x + 6",
+    "alternative": "3x + 2",
+    "reason": "Every box contributes both kinds of item.",
+    "boundary": "Two extra clips outside the boxes would be counted just once.",
+    "answerFirst": true
+  },
+  "powers-and-products": {
+    "question": "Two groups each contain 2³ beads. How many beads are there?",
+    "answer": "16",
+    "alternative": "64",
+    "reason": "Combining two groups adds their sizes.",
+    "boundary": "Multiplying their sizes would count all possible pairs.",
+    "answerFirst": false
+  },
+  "back-to-the-side": {
+    "question": "A square has area 49. How many possible positive side lengths does it have?",
+    "answer": "One",
+    "alternative": "Two",
+    "reason": "Length cannot be negative.",
+    "boundary": "The equation x² = 49 alone also permits −7.",
+    "answerFirst": true
+  },
+  "keep-the-balance": {
+    "question": "You multiply both sides of 2 < 5 by −1. Which comparison survives?",
+    "answer": "−2 > −5",
+    "alternative": "−2 < −5",
+    "reason": "Reflection across zero reverses order.",
+    "boundary": "Adding the same negative amount preserves order.",
+    "answerFirst": true
+  },
+  "straight-lines": {
+    "question": "A ride costs 4 before moving and 2 per mile. What does one extra mile cost?",
+    "answer": "2",
+    "alternative": "6",
+    "reason": "The starting fee cancels when two fares are subtracted.",
+    "boundary": "The first mile costs 6 including the fee.",
+    "answerFirst": false
+  },
+  "squares-and-curves": {
+    "question": "A ball crosses a window going up and down. Can one height occur at two times?",
+    "answer": "Yes",
+    "alternative": "No",
+    "reason": "One output can come from two inputs.",
+    "boundary": "Only one time gives the peak on a parabolic flight.",
+    "answerFirst": true
+  },
+  "one-button-one-drink": {
+    "question": "A machine gives either tea or juice for the same button depending on stock. Is the button alone enough to predict the drink?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "One specified input must determine one output.",
+    "boundary": "Adding stock status to the input can remove the ambiguity.",
+    "answerFirst": false
+  },
+  "in-the-right-order": {
+    "question": "Double 3, then add 4. Would reversing the steps give 10 too?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The second operation acts on the first result.",
+    "boundary": "Adding first doubles the extra 4 as well.",
+    "answerFirst": false
+  },
+  "growing-fast": {
+    "question": "A colony doubles each hour. How many hours take it from 3 to 24?",
+    "answer": "3",
+    "alternative": "8",
+    "reason": "Each hour supplies one factor of two. The ratio is eight.",
+    "boundary": "Adding two per hour would need a difference instead.",
+    "answerFirst": true
+  },
+  "as-the-crow-flies": {
+    "question": "A route moves 3 east and 4 north. How long is the straight shortcut?",
+    "answer": "5",
+    "alternative": "7",
+    "reason": "Perpendicular distances combine through their squares.",
+    "boundary": "A street grid may require walking all seven blocks.",
+    "answerFirst": false
+  },
+  "round-the-big-wheel": {
+    "question": "A ramp doubles in length at the same angle. What happens to its rise?",
+    "answer": "It doubles",
+    "alternative": "It stays fixed",
+    "reason": "Similar triangles keep the rise divided by length constant.",
+    "boundary": "Changing the angle changes the ratio.",
+    "answerFirst": true
+  },
+  "the-rule-behind-the-list": {
+    "question": "You save 2, 4 and 6 coins on successive days. What is in the jar after day three?",
+    "answer": "12",
+    "alternative": "6",
+    "reason": "The total includes every deposit.",
+    "boundary": "The third term describes only the last deposit.",
+    "answerFirst": false
+  },
+  "one-problem-many-tools": {
+    "question": "A ladder reaches 4 m high with its foot 3 m from a wall. Which measurement gives its length?",
+    "answer": "The diagonal",
+    "alternative": "The sum of the two legs",
+    "reason": "The ladder joins the endpoints of perpendicular legs.",
+    "boundary": "A cable routed along the floor and wall uses both legs instead.",
+    "answerFirst": true
+  },
+  "problems-as-search": {
+    "question": "A map shows a dead end close to home and a bridge farther away. Which fact rules out a route?",
+    "answer": "No exit",
+    "alternative": "Greater apparent distance",
+    "reason": "A route must connect through legal moves.",
+    "boundary": "A distance estimate can guide exploration without proving reachability.",
+    "answerFirst": true
+  },
+  "learning-from-examples": {
+    "question": "Two photos have labels. A third has none. Which can directly expose a wrong class prediction?",
+    "answer": "A labeled photo",
+    "alternative": "The unlabeled photo",
+    "reason": "An error needs a prediction and a reference to compare against.",
+    "boundary": "A wrong label can teach the wrong lesson.",
+    "answerFirst": true
+  },
+  "how-models-improve": {
+    "question": "Training errors fall from 8 to 2 while fresh errors rise from 5 to 9. Which version better served the fresh cases?",
+    "answer": "Earlier",
+    "alternative": "Later",
+    "reason": "The fresh cases test use beyond examples already seen.",
+    "boundary": "Repeatedly tuning on those cases makes a separate final test useful.",
+    "answerFirst": true
+  },
+  "judging-a-model": {
+    "question": "A detector flags 10 messages, 8 correctly. Can you calculate the share of all spam caught?",
+    "answer": "No",
+    "alternative": "Yes, 80%",
+    "reason": "You need the total number of spam messages, including misses.",
+    "boundary": "Eight out of ten measures the quality of alerts.",
+    "answerFirst": false
+  },
+  "neural-networks-inside": {
+    "question": "A hidden unit feeds two outputs. Can both output errors matter to its update?",
+    "answer": "Yes",
+    "alternative": "Only the larger error",
+    "reason": "Both paths carry the effect of changing that unit.",
+    "boundary": "A path with zero local sensitivity contributes nothing on that step.",
+    "answerFirst": false
+  },
+  "language-models": {
+    "question": "A model assigns 90% to the next word Friday. What is that a prediction about?",
+    "answer": "Text continuation",
+    "alternative": "The actual deadline",
+    "reason": "The model distributes probability over possible next pieces of text.",
+    "boundary": "A deadline needs an independent source.",
+    "answerFirst": false
+  },
+  "trusting-ai": {
+    "question": "A chatbot repeats one citation in five replies. How many distinct sources has it named?",
+    "answer": "One",
+    "alternative": "Five",
+    "reason": "Repetition adds no independent evidence.",
+    "boundary": "Even that one citation needs checking against the claim.",
+    "answerFirst": true
+  },
+  "what-algorithms-do": {
+    "question": "A shop always applies a fixed discount on Tuesdays. Does this require learning from examples?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The condition and action are already fully specified.",
+    "boundary": "Estimating which shoppers might return requires evidence beyond that rule.",
+    "answerFirst": false
+  },
+  "trust-and-attention": {
+    "question": "A planner is usually right but the road ahead is visibly closed. What should change the route?",
+    "answer": "The closure",
+    "alternative": "Past accuracy alone",
+    "reason": "Direct evidence can invalidate a particular recommendation.",
+    "boundary": "When the road is hidden, check a current report.",
+    "answerFirst": false
+  },
+  "what-data-give-away": {
+    "question": "Names are removed but one commute starts at a unique home. Is anonymity guaranteed?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "A distinctive pattern can connect a record to a person.",
+    "boundary": "Grouping several streets together reduces detail but still needs checking.",
+    "answerFirst": false
+  },
+  "two-kinds-of-error": {
+    "question": "A filter rejects a qualified candidate. Which count reveals this error?",
+    "answer": "Qualified people rejected",
+    "alternative": "Unqualified people accepted",
+    "reason": "Start with the actual qualification, then compare the decision.",
+    "boundary": "A different mistake appears among accepted applicants.",
+    "answerFirst": false
+  },
+  "predictions-that-spread": {
+    "question": "A patrol visits only one block and records more incidents there. What else could explain the count?",
+    "answer": "More observation",
+    "alternative": "Only more underlying incidents",
+    "reason": "Where people look affects what gets counted.",
+    "boundary": "Equal observation time makes comparisons more informative.",
+    "answerFirst": false
+  },
+  "people-in-charge": {
+    "question": "A reviewer must approve every recommendation but cannot change it. Is there a meaningful appeal?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Review needs a way to correct a decision.",
+    "boundary": "An authorized reviewer also needs evidence and time.",
+    "answerFirst": true
+  },
+  "on-the-guest-list": {
+    "question": "You add each visitor to a set before asking if they have visited. Who looks like a repeat?",
+    "answer": "Everyone",
+    "alternative": "Only returning guests",
+    "reason": "The current visitor is already in the set at lookup time.",
+    "boundary": "Check first to isolate earlier visits.",
+    "answerFirst": true
+  },
+  "the-directory-of-values": {
+    "question": "One card shows 5. Can a lookup for two distinct cards totaling 10 use this card twice?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "A pair needs two positions.",
+    "boundary": "Look up the missing value before storing the current position.",
+    "answerFirst": false
+  },
+  "count-the-votes": {
+    "question": "Two bags both contain red and blue. Do their contents necessarily match?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Membership discards the quantity of each color.",
+    "boundary": "Counts distinguish two reds from two blues.",
+    "answerFirst": true
+  },
+  "totals-from-both-ends": {
+    "question": "For the product of every item except the current one, which factors belong at the first position?",
+    "answer": "All factors to its right",
+    "alternative": "No factors",
+    "reason": "The left side is empty and contributes a multiplier of one.",
+    "boundary": "Division by the current value breaks at zero.",
+    "answerFirst": true
+  },
+  "two-people-one-shelf": {
+    "question": "Sorted prices start at 2 and end at 9. A pair must total 14. Which end can you discard?",
+    "answer": "2",
+    "alternative": "9",
+    "reason": "Even the largest partner leaves 2 short.",
+    "boundary": "Without order, the last price need not be the largest.",
+    "answerFirst": true
+  },
+  "inspect-and-keep": {
+    "question": "You discard the first of five items while compacting a list. Which pointer moves?",
+    "answer": "Reader only",
+    "alternative": "Both pointers",
+    "reason": "The write position counts kept items.",
+    "boundary": "Keeping an item advances both.",
+    "answerFirst": false
+  },
+  "hold-one-piece-still": {
+    "question": "A sorted triple search fixes 3 toward a target of 12. What should the remaining pair total?",
+    "answer": "9",
+    "alternative": "12",
+    "reason": "The fixed item has already spent part of the target.",
+    "boundary": "Repeated fixed values may reproduce the same triple.",
+    "answerFirst": false
+  },
+  "the-shorter-wall": {
+    "question": "A tank is bounded by walls of height 3 and 9. Which wall must move inward for a chance at more area?",
+    "answer": "The 3",
+    "alternative": "The 9",
+    "reason": "Keeping the shorter wall caps height while width shrinks.",
+    "boundary": "Moving it creates a possibility, never a guarantee.",
+    "answerFirst": true
+  },
+  "the-moving-frame": {
+    "question": "How many groups of three consecutive days fit in five days?",
+    "answer": "3",
+    "alternative": "2",
+    "reason": "The first group exists before the first slide.",
+    "boundary": "Fewer than three days give no complete group.",
+    "answerFirst": false
+  },
+  "the-backpack-rule": {
+    "question": "A bag of positive weights is over budget. Can adding another item fix it?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Adding positive weight only increases the total.",
+    "boundary": "A negative adjustment would break that reasoning.",
+    "answerFirst": true
+  },
+  "the-moving-basket": {
+    "question": "A kit needs two bolts and a nut. Does one bolt and one nut meet the requirement?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Each required count must reach its threshold.",
+    "boundary": "Extra nuts cannot replace a missing bolt.",
+    "answerFirst": true
+  },
+  "two-receipts": {
+    "question": "A running total reaches 8 after previously reaching 3 twice. How many segments ending here sum to 5?",
+    "answer": "Two",
+    "alternative": "One",
+    "reason": "Each earlier boundary at 3 leaves a difference of 5.",
+    "boundary": "Keeping only distinct totals loses repeated starts.",
+    "answerFirst": false
+  },
+  "nested-boxes": {
+    "question": "You open a box and then a pouch inside it. Which closes first?",
+    "answer": "Pouch",
+    "alternative": "Box",
+    "reason": "The most recent unfinished opening blocks the earlier one.",
+    "boundary": "Matching counts alone cannot detect crossed pairs.",
+    "answerFirst": false
+  },
+  "pause-and-go-on": {
+    "question": "A calculator pushes 8 then 3 and pops twice to subtract. What is the result in postfix notation?",
+    "answer": "5",
+    "alternative": "−5",
+    "reason": "The first pop is the right operand.",
+    "boundary": "Addition would hide a reversed order.",
+    "answerFirst": true
+  },
+  "waiting-for-someone-taller": {
+    "question": "A height of 7 arrives after waiting heights 6 and 4. Which get a taller successor?",
+    "answer": "Both",
+    "alternative": "Only 4",
+    "reason": "The same arrival can resolve several earlier positions.",
+    "boundary": "An equal height fails a strictly taller test.",
+    "answerFirst": true
+  },
+  "how-far-can-it-stretch": {
+    "question": "Shorter bars stand at indices 2 and 6. How many bars fit strictly between them?",
+    "answer": "3",
+    "alternative": "4",
+    "reason": "The usable indices are 3, 4 and 5.",
+    "boundary": "Including either boundary reduces the supported height.",
+    "answerFirst": false
+  },
+  "open-in-the-middle": {
+    "question": "The sorted middle value is 12 and the target is 9. Should 12 remain a candidate?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The comparison rules out the midpoint and everything larger.",
+    "boundary": "A lower-bound search may retain a larger candidate.",
+    "answerFirst": false
+  },
+  "the-first-good-seat": {
+    "question": "Seats cost 4, 6, 6 and 9. You find a 6. Have you proved it is the first 6?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Equality tells you nothing about earlier ties.",
+    "boundary": "An ordinary membership query could stop immediately.",
+    "answerFirst": true
+  },
+  "the-shifted-bookshelf": {
+    "question": "A rotated list reads 6, 7, 1, 2, 3. Which side of 1 contains 7?",
+    "answer": "Left",
+    "alternative": "Right",
+    "reason": "The right portion runs from 1 through 3 and excludes 7.",
+    "boundary": "Equal endpoints can hide the break in order.",
+    "answerFirst": false
+  },
+  "fast-enough": {
+    "question": "A truck can meet a deadline with capacity 20. Can capacity 21 also work if unused space is allowed?",
+    "answer": "Yes",
+    "alternative": "No",
+    "reason": "It can repeat the exact same loads.",
+    "boundary": "An exact-fill constraint removes that guarantee.",
+    "answerFirst": true
+  },
+  "turn-the-arrows": {
+    "question": "You reverse a link from B to C so it points to A. What must you save first?",
+    "answer": "C",
+    "alternative": "The list length",
+    "reason": "Overwriting the link removes the only forward route from B.",
+    "boundary": "A separate array of nodes would already preserve that route.",
+    "answerFirst": true
+  },
+  "two-runners": {
+    "question": "A runner moves two links while another moves one around a cycle. How much relative distance is gained per turn?",
+    "answer": "One link",
+    "alternative": "Two links",
+    "reason": "Subtract the slower movement from the faster movement.",
+    "boundary": "On an open chain the faster runner may simply reach the end.",
+    "answerFirst": true
+  },
+  "a-first-link-for-free": {
+    "question": "You need to remove the first node using the same rule as any other. What is missing?",
+    "answer": "A predecessor",
+    "alternative": "A second successor",
+    "reason": "Removal rewires the previous link.",
+    "boundary": "A temporary head supplies that link even for a single node.",
+    "answerFirst": false
+  },
+  "two-card-piles": {
+    "question": "Two sorted queues begin with 4 and 6. What is safe to take first?",
+    "answer": "4",
+    "alternative": "Either front",
+    "reason": "Every hidden item is at least as large as its own front.",
+    "boundary": "An unsorted queue can hide a smaller item.",
+    "answerFirst": true
+  },
+  "down-one-branch": {
+    "question": "To delete children before their parent, when should you process the parent?",
+    "answer": "After both branches",
+    "alternative": "On first arrival",
+    "reason": "Deleting the parent first can discard the routes to its children.",
+    "boundary": "Copying a tree may require creating the parent first.",
+    "answerFirst": true
+  },
+  "report-to-the-parent": {
+    "question": "Both subtrees already reported their heights. Do you need to traverse them again for the parent height?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Add one to the larger child height.",
+    "boundary": "Counting nodes would need a different summary.",
+    "answerFirst": false
+  },
+  "floor-by-floor": {
+    "question": "A queue starts a level with three nodes. Visiting the first adds two children. How many nodes belong to this level?",
+    "answer": "Three",
+    "alternative": "Five",
+    "reason": "The initial queue boundary separates generations.",
+    "boundary": "A changing queue length includes the next generation.",
+    "answerFirst": false
+  },
+  "the-allowed-range": {
+    "question": "A root is 10. Its left child is 5 with right child 12. Is this a valid search tree?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The entire left subtree must stay below 10.",
+    "boundary": "Checking only against 5 misses the ancestor bound.",
+    "answerFirst": false
+  },
+  "mark-every-room": {
+    "question": "Two land squares meet only at a corner. With edge moves only, how many islands are there?",
+    "answer": "Two",
+    "alternative": "One",
+    "reason": "Connectivity depends on allowed moves.",
+    "boundary": "Allowing diagonals joins them.",
+    "answerFirst": false
+  },
+  "first-things-first": {
+    "question": "Every remaining job requires another remaining job. Can any run first?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "No job has zero outstanding prerequisites.",
+    "boundary": "A cycle may block additional jobs outside the cycle.",
+    "answerFirst": false
+  },
+  "the-podium": {
+    "question": "Keeping the top three scores, you hold 7, 8 and 9. Which score decides whether 6 enters?",
+    "answer": "7",
+    "alternative": "9",
+    "reason": "A new score has to displace the weakest retained score.",
+    "boundary": "A tie needs a policy if identities matter.",
+    "answerFirst": false
+  },
+  "one-long-booking": {
+    "question": "A booking ends at noon and another begins at noon. End times are excluded. Do they overlap?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "No instant belongs to both bookings.",
+    "boundary": "Cleanup time would extend the occupied interval.",
+    "answerFirst": true
+  },
+  "the-furthest-lamp": {
+    "question": "One free jump reaches position 5 and another reaches 3. Both cover every earlier position. Which gives more reach?",
+    "answer": "5",
+    "alternative": "3",
+    "reason": "The longer range includes every option in the shorter one.",
+    "boundary": "Different jump costs could change the objective.",
+    "answerFirst": false
+  },
+  "back-on-the-shelf": {
+    "question": "A search places a red tile and explores that branch. Before trying blue in the same slot, what should remain of red?",
+    "answer": "Nothing in that slot",
+    "alternative": "Its occupancy flag",
+    "reason": "A sibling branch needs the original starting state.",
+    "boundary": "A copied board isolates changes automatically.",
+    "answerFirst": true
+  },
+  "a-note-for-every-day": {
+    "question": "Ways to climb a stair depend only on the two previous counts. How much history is needed for the next count?",
+    "answer": "Two counts",
+    "alternative": "Every earlier count",
+    "reason": "The recurrence reads only those two entries.",
+    "boundary": "Reconstructing a particular route may need extra records.",
+    "answerFirst": false
+  },
+  "rows-and-columns": {
+    "question": "A grid cell has two routes from above and three from the left. How many arrive if those are the only moves?",
+    "answer": "Five",
+    "alternative": "Six",
+    "reason": "The last move separates routes into disjoint groups.",
+    "boundary": "An obstacle at the destination would rule out all five.",
+    "answerFirst": true
+  },
+  "two-people-one-problem": {
+    "question": "Two candidates produce the same result. Which gives evidence of how they handled uncertainty?",
+    "answer": "Explaining a rejected option",
+    "alternative": "Reading the final code aloud",
+    "reason": "A decision reveals the alternatives and the reason for choosing.",
+    "boundary": "Narrating every keystroke can hide the important choice.",
+    "answerFirst": false
+  },
+  "say-it-back": {
+    "question": "A prompt asks for a matching pair. Which clarification could change what your function returns?",
+    "answer": "Indices or values?",
+    "alternative": "Tabs or spaces?",
+    "reason": "The output contract determines what information must survive.",
+    "boundary": "Sorting values alone can lose original positions.",
+    "answerFirst": false
+  },
+  "limits-are-clues": {
+    "question": "An input may have a million entries. Which fact could permit immediate lookup by position?",
+    "answer": "Keys equal array positions",
+    "alternative": "Keys have short names",
+    "reason": "A position tells you where to read directly.",
+    "boundary": "Arbitrary keys need another way to locate the entry.",
+    "answerFirst": false
+  },
+  "shrink-it": {
+    "question": "To expose a solution that reuses one item for a pair totaling 8, which input is sharper?",
+    "answer": "A single 4",
+    "alternative": "Two 4s",
+    "reason": "Only the first case forces a difference between reuse and distinct positions.",
+    "boundary": "Two 4s make both approaches appear correct.",
+    "answerFirst": true
+  },
+  "slow-first-then-swap": {
+    "question": "You have a slow correct solver. What can it provide while testing a faster one?",
+    "answer": "Expected answers for small cases",
+    "alternative": "A guarantee of fast performance",
+    "reason": "Agreement supplies evidence about correctness on the cases tried.",
+    "boundary": "Small examples reveal little about scaling.",
+    "answerFirst": true
+  },
+  "when-nothing-comes": {
+    "question": "You freeze one value in a three-number sum. What remains?",
+    "answer": "A pair with a smaller target if the value is positive",
+    "alternative": "Another three-number search",
+    "reason": "The fixed value already contributes to the sum.",
+    "boundary": "Fixing a negative number raises the remaining target.",
+    "answerFirst": false
+  },
+  "two-sizes-one-sentence": {
+    "question": "You scan n records then m tags once. What counts the visits?",
+    "answer": "n + m",
+    "alternative": "n × m",
+    "reason": "The second scan happens once overall.",
+    "boundary": "A full tag scan per record would multiply the costs.",
+    "answerFirst": true
+  },
+  "the-tree-of-calls": {
+    "question": "Each call makes two children for three steps. How many calls sit at the last level?",
+    "answer": "8",
+    "alternative": "6",
+    "reason": "Each level doubles the previous count.",
+    "boundary": "Counting all levels also includes the root and internal calls.",
+    "answerFirst": false
+  },
+  "is-there-anything-faster": {
+    "question": "An unsorted list can hide a larger number anywhere. Can you guarantee its maximum after skipping one unseen item?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The skipped value could change the result.",
+    "boundary": "A sorted list with a known direction changes the lower bound.",
+    "answerFirst": true
+  },
+  "without-an-editor": {
+    "question": "A helper finds the first available seat. What does the caller need to know before coding?",
+    "answer": "What happens when none exist",
+    "alternative": "The helper’s loop variable",
+    "reason": "The failure result controls the caller’s next step.",
+    "boundary": "Internal names can change without changing the contract.",
+    "answerFirst": true
+  },
+  "show-that-it-works": {
+    "question": "A loop stops before index 3. Which indices does it visit starting at 0 with step 1?",
+    "answer": "0, 1, 2",
+    "alternative": "0, 1, 2, 3",
+    "reason": "The condition fails before the body runs at 3.",
+    "boundary": "An inclusive comparison would add one visit.",
+    "answerFirst": false
+  },
+  "find-it-repair-it": {
+    "question": "A trace first diverges at step 4 but crashes at step 9. Which transition deserves inspection first?",
+    "answer": "3 to 4",
+    "alternative": "8 to 9",
+    "reason": "The first mismatch is where correct state first became wrong.",
+    "boundary": "A crash can be a downstream symptom.",
+    "answerFirst": false
+  },
+  "say-what-it-costs": {
+    "question": "A loop halves the remaining range on every pass. Doubling the starting range adds roughly how many passes?",
+    "answer": "One",
+    "alternative": "Twice as many",
+    "reason": "One halving undoes the doubling.",
+    "boundary": "Scanning every remaining entry on each pass changes total work.",
+    "answerFirst": false
+  },
+  "the-clock-and-the-hint": {
+    "question": "A hint exposes an input where your approach fails. What is most informative next?",
+    "answer": "Trace the failing input",
+    "alternative": "Rename the variables",
+    "reason": "The counterexample identifies the broken assumption.",
+    "boundary": "A performance hint may instead call for counting operations.",
+    "answerFirst": true
+  },
+  "grids-with-a-rule": {
+    "question": "Two queens share a row but occupy different columns. Which key catches the conflict?",
+    "answer": "Row number",
+    "alternative": "Whole cell coordinates",
+    "reason": "The forbidden property is shared by an entire row.",
+    "boundary": "A diagonal needs a different key.",
+    "answerFirst": false
+  },
+  "sums-for-a-whole-block": {
+    "question": "You add the total above a rectangle to the total left of it. What happens to their shared corner region?",
+    "answer": "Counted twice",
+    "alternative": "Counted once",
+    "reason": "Each subtotal already includes the overlap.",
+    "boundary": "Subtract one copy when forming their union.",
+    "answerFirst": true
+  },
+  "read-it-sign-by-sign": {
+    "question": "A comma appears inside a quoted field. What decides whether it splits the row?",
+    "answer": "Current quote state",
+    "alternative": "Its column number",
+    "reason": "The meaning of this character depends on what opened earlier.",
+    "boundary": "Escaped quotes need their own handling.",
+    "answerFirst": false
+  },
+  "a-place-for-every-number": {
+    "question": "Values 1 through n belong at positions 0 through n−1. Where should 3 go?",
+    "answer": "Index 2",
+    "alternative": "Index 3",
+    "reason": "The position starts one below the value.",
+    "boundary": "Duplicates require a guard against swapping identical values.",
+    "answerFirst": true
+  },
+  "practice-arrays-and-strings": {
+    "question": "A segment sum is too large, but the next number could be negative. Can you safely discard the start based on size alone?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The next addition may bring the same segment back to target.",
+    "boundary": "Nonnegative inputs restore monotonic growth.",
+    "answerFirst": false
+  },
+  "cut-turn-weave": {
+    "question": "You splice B between A and C. What must survive overwriting A’s link?",
+    "answer": "The route to C",
+    "alternative": "The old length alone",
+    "reason": "The remainder still needs an incoming link.",
+    "boundary": "Saving the length cannot reconnect the nodes.",
+    "answerFirst": false
+  },
+  "lately-used": {
+    "question": "A cache finds a node instantly but must unlink it from the middle. Which link avoids a scan from the head?",
+    "answer": "Previous node",
+    "alternative": "Last node",
+    "reason": "Removal changes the predecessor’s outgoing link.",
+    "boundary": "A lookup table holding predecessors could also supply it.",
+    "answerFirst": true
+  },
+  "a-tree-of-beginnings": {
+    "question": "You store cat and car in a prefix tree. How many initial letters share a path?",
+    "answer": "Two",
+    "alternative": "Three",
+    "reason": "The paths coincide until the first differing character.",
+    "boundary": "A word ending along a path needs an end marker.",
+    "answerFirst": false
+  },
+  "what-is-a-node-here": {
+    "question": "You reach the same door twice, once with a key. Can both visits always share one visited flag?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The key changes which next moves are legal.",
+    "boundary": "Position alone works when history never changes available moves.",
+    "answerFirst": false
+  },
+  "the-cheapest-way-there": {
+    "question": "A direct route costs 10. Two legs cost 3 each. Which route wins on total cost?",
+    "answer": "Two legs",
+    "alternative": "Direct",
+    "reason": "Path cost adds the edge weights.",
+    "boundary": "Equal weights would let the fewest hops decide.",
+    "answerFirst": false
+  },
+  "split-around-a-value": {
+    "question": "After partitioning around 5, must the smaller side already be sorted?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Partitioning only promises placement relative to the pivot.",
+    "boundary": "A later recursive step orders each side.",
+    "answerFirst": false
+  },
+  "no-choice-twice": {
+    "question": "Two identical tiles are available. For unique strings, how many distinct first letters can they supply?",
+    "answer": "One",
+    "alternative": "Two",
+    "reason": "Swapping identical choices at the same depth changes no visible result.",
+    "boundary": "A second copy can still appear at the next depth.",
+    "answerFirst": true
+  },
+  "what-must-the-call-know": {
+    "question": "Two calls start at item 4 with different remaining budgets. Can you safely cache by item alone?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The budget changes which choices fit.",
+    "boundary": "A fixed budget shared by every call removes that difference.",
+    "answerFirst": true
+  },
+  "from-a-story-to-classes": {
+    "question": "A cart owns quantities while a catalog owns prices. Who knows how many units were selected?",
+    "answer": "Cart",
+    "alternative": "Catalog",
+    "reason": "A quantity belongs to a specific shopping session.",
+    "boundary": "A price update belongs with the pricing policy.",
+    "answerFirst": true
+  },
+  "mixed-practice-interview": {
+    "question": "Your plan assumes sorted input. What should you establish before relying on it?",
+    "answer": "Whether order is guaranteed",
+    "alternative": "Which midpoint spelling is shorter",
+    "reason": "The search discards entries using that guarantee.",
+    "boundary": "If sorting is required, include its cost.",
+    "answerFirst": true
+  },
+  "final-one-whole-round": {
+    "question": "A solution passes the sample but fails on empty input. What gives the strongest closing evidence after repair?",
+    "answer": "Trace the failing case again",
+    "alternative": "Repeat the happy path",
+    "reason": "The failed example exercises the exact gap you changed.",
+    "boundary": "One repaired case still leaves other boundaries to test.",
+    "answerFirst": true
+  },
+  "what-a-story-proves": {
+    "question": "An interviewer asks about conflict. What supplies evidence of your judgment?",
+    "answer": "How you resolved a disagreement",
+    "alternative": "How many meetings you attended",
+    "reason": "The question asks how you handled competing views.",
+    "boundary": "Attendance alone leaves your actions unknown.",
+    "answerFirst": true
+  },
+  "the-shape-of-a-story": {
+    "question": "A story describes a late launch and a successful recovery. Which missing detail connects them?",
+    "answer": "What you changed",
+    "alternative": "The team’s founding date",
+    "reason": "An action links the starting problem to the result.",
+    "boundary": "A result alone cannot show who contributed.",
+    "answerFirst": false
+  },
+  "set-the-scene-fast": {
+    "question": "You have one sentence to set up a story. Which fact makes the decision understandable?",
+    "answer": "A deadline moved up two days",
+    "alternative": "The office had two floors",
+    "reason": "A constraint explains why an ordinary choice became difficult.",
+    "boundary": "Location matters when it changes the options.",
+    "answerFirst": true
+  },
+  "what-you-did-and-what-changed": {
+    "question": "A team reduced errors. Which statement makes your contribution inspectable?",
+    "answer": "I added a check for duplicate IDs",
+    "alternative": "We improved quality",
+    "reason": "A specific action can be examined and connected to an outcome.",
+    "boundary": "Credit teammates for their separate work too.",
+    "answerFirst": false
+  },
+  "say-it-shorter": {
+    "question": "An interviewer asks what went wrong. What should the first sentence establish?",
+    "answer": "The missed requirement",
+    "alternative": "The entire project history",
+    "reason": "The listener needs the central event to interpret details.",
+    "boundary": "Add context when it changes the cause.",
+    "answerFirst": false
+  },
+  "where-stories-hide": {
+    "question": "Which note is easiest to turn into a real story?",
+    "answer": "Two classmates missed a handoff and I changed the checklist",
+    "alternative": "I am collaborative",
+    "reason": "A particular moment gives you actions and consequences to reconstruct.",
+    "boundary": "A trait alone supplies no event.",
+    "answerFirst": true
+  },
+  "small-stories-true-stories": {
+    "question": "You have never managed an employee. Can a real study-group decision demonstrate leadership?",
+    "answer": "Yes",
+    "alternative": "No",
+    "reason": "Coordinating others can happen without formal authority.",
+    "boundary": "Describe your actual role accurately.",
+    "answerFirst": true
+  },
+  "five-stories-many-questions": {
+    "question": "A project involved a disagreement and a deadline. Can it answer both kinds of question?",
+    "answer": "Yes, with different evidence",
+    "alternative": "Only with the same script",
+    "reason": "Each question selects a different decision from the same events.",
+    "boundary": "The facts must stay consistent.",
+    "answerFirst": true
+  },
+  "different-people-one-team": {
+    "question": "A teammate is struggling with an unfamiliar tool. What reveals how you adapted?",
+    "answer": "How you changed your explanation",
+    "alternative": "Your own speed with the tool",
+    "reason": "Adaptation depends on what the other person needs.",
+    "boundary": "An expert teammate may prefer a short reference.",
+    "answerFirst": false
+  },
+  "when-you-disagree": {
+    "question": "Two redesigns compete. What would make the disagreement easier to resolve?",
+    "answer": "Agree on a test both must pass",
+    "alternative": "Repeat the preferred design",
+    "reason": "A shared criterion lets evidence change the decision.",
+    "boundary": "A value conflict may still require an explicit priority.",
+    "answerFirst": false
+  },
+  "helping-and-being-understood": {
+    "question": "How can you tell a peer can now solve a problem independently?",
+    "answer": "They solve a fresh example",
+    "alternative": "They watch your solution again",
+    "reason": "New work reveals what they can do without your prompts.",
+    "boundary": "Repeating a memorized example offers weaker evidence.",
+    "answerFirst": true
+  },
+  "the-first-step": {
+    "question": "You notice an unowned task. What shows initiative while respecting the team?",
+    "answer": "Propose a first step and check ownership",
+    "alternative": "Quietly replace another person’s work",
+    "reason": "A visible proposal closes a gap while allowing correction.",
+    "boundary": "An irreversible change needs explicit authority.",
+    "answerFirst": true
+  },
+  "moving-a-group-forward": {
+    "question": "Two people each assume the other will present. Which change addresses the failure?",
+    "answer": "Name a presenter and backup",
+    "alternative": "Add another planning document",
+    "reason": "A named commitment removes ambiguity about who acts.",
+    "boundary": "A backup matters when the presenter becomes unavailable.",
+    "answerFirst": false
+  },
+  "yours-to-answer-for": {
+    "question": "A partner team can decline your request. What gives them a reason to help?",
+    "answer": "Explain the shared outcome",
+    "alternative": "Repeat your internal deadline",
+    "reason": "Influence starts with a consequence the other team values.",
+    "boundary": "Their own constraints may still prevent agreement.",
+    "answerFirst": false
+  },
+  "hard-problem-short-time": {
+    "question": "A demo fails ten minutes before a talk. What best shows composure?",
+    "answer": "Explain how you chose a fallback",
+    "alternative": "Say you felt no stress",
+    "reason": "A decision under a constraint is observable evidence.",
+    "boundary": "A fallback still needs a quick check.",
+    "answerFirst": false
+  },
+  "choosing-without-all-the-facts": {
+    "question": "Two options look equal but only one can be undone. Which preserves more room to learn?",
+    "answer": "The reversible option",
+    "alternative": "The permanent option",
+    "reason": "Reversibility lets you adjust after new evidence arrives.",
+    "boundary": "A costly delay can outweigh that benefit.",
+    "answerFirst": true
+  },
+  "what-came-first-and-why": {
+    "question": "You can finish only one task today. Which detail makes the priority defensible?",
+    "answer": "Which task blocks three others",
+    "alternative": "Which task arrived first by a minute",
+    "reason": "Dependencies expose the cost of waiting.",
+    "boundary": "A hard deadline can override the number of dependents.",
+    "answerFirst": true
+  },
+  "a-failure-worth-telling": {
+    "question": "You missed an important handoff. What shows learning after the apology?",
+    "answer": "A later handoff using a new check",
+    "alternative": "A longer explanation of the mistake",
+    "reason": "A changed behavior demonstrates a different response to the same risk.",
+    "boundary": "One success alone cannot establish lasting improvement.",
+    "answerFirst": true
+  },
+  "feedback-and-change": {
+    "question": "A reviewer says your updates are hard to follow. How can you test a change?",
+    "answer": "Ask them to identify the next decision from a revised update",
+    "alternative": "Count the words removed",
+    "reason": "The goal is comprehension.",
+    "boundary": "Shorter text can still hide the decision.",
+    "answerFirst": false
+  },
+  "obstacles-and-small-steps": {
+    "question": "Your first three attempts fail. What shows deliberate persistence?",
+    "answer": "The assumption changed between attempts",
+    "alternative": "The number of identical retries",
+    "reason": "A changed test can eliminate a possible cause.",
+    "boundary": "An intermittent failure may justify a controlled repeat.",
+    "answerFirst": false
+  },
+  "tell-me-about-yourself": {
+    "question": "You have a minute to introduce yourself. Which opening gives the listener a useful anchor?",
+    "answer": "Your current focus and relevant work",
+    "alternative": "Every course in date order",
+    "reason": "An anchor helps the listener interpret your past choices.",
+    "boundary": "Include earlier events when they explain your direction.",
+    "answerFirst": true
+  },
+  "why-us-why-this-job": {
+    "question": "Which reason for joining would survive swapping in any company name?",
+    "answer": "I like talented teams",
+    "alternative": "I want to improve this specific transit tool",
+    "reason": "A generic reason gives little evidence of fit.",
+    "boundary": "Connect a real company detail to work you want to do.",
+    "answerFirst": true
+  },
+  "goals-and-strengths": {
+    "question": "Which claim about a strength can a listener examine?",
+    "answer": "I caught a data mismatch by comparing totals",
+    "alternative": "I have excellent attention to detail",
+    "reason": "An observable example lets someone evaluate the claim.",
+    "boundary": "A single example supports a narrower claim than a long track record.",
+    "answerFirst": false
+  },
+  "a-weakness-and-your-turn": {
+    "question": "You are improving at estimating. What makes that credible?",
+    "answer": "Comparing estimates with actual time",
+    "alternative": "Calling yourself a perfectionist",
+    "reason": "A feedback loop shows how you detect and correct the gap.",
+    "boundary": "A label says little about what changed.",
+    "answerFirst": true
+  },
+  "your-project-in-one-minute": {
+    "question": "Your team built an app. What most clearly separates your work from the team result?",
+    "answer": "Name the component you owned",
+    "alternative": "List all features shipped",
+    "reason": "Ownership links a person to a specific contribution.",
+    "boundary": "Describe shared decisions as shared.",
+    "answerFirst": false
+  },
+  "a-decision-and-a-bug": {
+    "question": "A nontechnical listener asks why you changed a queue. What makes the trade-off concrete?",
+    "answer": "How long customers waited",
+    "alternative": "The internal class names",
+    "reason": "Waiting time gives the decision a visible consequence.",
+    "boundary": "An engineer may also need implementation details.",
+    "answerFirst": false
+  },
+  "the-second-question": {
+    "question": "You remember the improvement but forgot the exact percentage. Which answer is defensible?",
+    "answer": "Give the verified direction and acknowledge the missing figure",
+    "alternative": "Invent a precise estimate",
+    "reason": "Precision implies evidence you may be asked to produce.",
+    "boundary": "A labeled estimate needs a real basis.",
+    "answerFirst": false
+  },
+  "practice-people-and-problems": {
+    "question": "An interviewer asks what you would do tomorrow. What must the answer contain?",
+    "answer": "A proposed next action",
+    "alternative": "Only a past result",
+    "reason": "A hypothetical question asks for a decision under stated conditions.",
+    "boundary": "A past example can justify the proposal.",
+    "answerFirst": false
+  },
+  "practice-failure-and-motivation": {
+    "question": "You lose your place halfway through a story. What helps you recover?",
+    "answer": "Return to the decision you made",
+    "alternative": "Restart the memorized introduction",
+    "reason": "The decision reconnects the problem and outcome.",
+    "boundary": "Correct an inaccurate fact explicitly.",
+    "answerFirst": true
+  },
+  "the-full-practice-interview": {
+    "question": "Three questions ask about different skills. Which preparation gives broader evidence?",
+    "answer": "Map genuine examples to each skill",
+    "alternative": "Repeat one story regardless of fit",
+    "reason": "The evidence should match the question.",
+    "boundary": "One project can still supply several distinct decisions.",
+    "answerFirst": true
+  },
+  "leading-an-open-question": {
+    "question": "A client asks for chat. What changes the architecture more?",
+    "answer": "Whether missed messages must be delivered later",
+    "alternative": "The color of the send button",
+    "reason": "Offline delivery requires state beyond the live connection.",
+    "boundary": "A live-only room can drop messages after everyone leaves.",
+    "answerFirst": false
+  },
+  "numbers-out-loud": {
+    "question": "A service receives 86,400 requests per day. Can you guarantee that one request per second is sufficient capacity?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "An average spreads demand evenly across time.",
+    "boundary": "A single busy hour can exceed that rate many times over.",
+    "answerFirst": false
+  },
+  "choices-against-the-clock": {
+    "question": "A cache cuts latency but may serve old balances. What must you learn before recommending it?",
+    "answer": "How stale a balance may be",
+    "alternative": "The cache product name",
+    "reason": "The acceptable age determines whether a fast answer is usable.",
+    "boundary": "Public descriptions may tolerate a longer delay.",
+    "answerFirst": false
+  },
+  "signals-and-practice": {
+    "question": "A mock interview ran out of time during storage design. What should you measure on the next attempt?",
+    "answer": "Time spent before each major decision",
+    "alternative": "Total diagram boxes",
+    "reason": "A timeline reveals where the available minutes went.",
+    "boundary": "Fast decisions still need technical justification.",
+    "answerFirst": false
+  },
+  "design-a-paste-service": {
+    "question": "Two pastes generate the same short key. What protects the first paste?",
+    "answer": "Reserve the key only if unused",
+    "alternative": "Overwrite and issue the same link",
+    "reason": "A link must identify one stored paste.",
+    "boundary": "A failed reservation needs another key.",
+    "answerFirst": false
+  },
+  "design-a-social-graph": {
+    "question": "You search for a connection between two people in an undirected graph. Where can a connecting path be found?",
+    "answer": "Where the searches meet",
+    "alternative": "Only at a high-degree node",
+    "reason": "A common visited person connects both partial routes.",
+    "boundary": "Finding the shortest route also requires tracking distances.",
+    "answerFirst": false
+  },
+  "design-a-query-cache": {
+    "question": "A cache holds 1 GB. The repeatedly read items total 100 MB. Must the full 50 GB database fit?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Cache value depends on which items get reused.",
+    "boundary": "A scan with no reuse offers little benefit.",
+    "answerFirst": true
+  },
+  "design-a-social-timeline": {
+    "question": "One author has ten million followers. Which strategy creates more immediate work when they post?",
+    "answer": "Copy into every follower feed",
+    "alternative": "Fetch their post when a feed opens",
+    "reason": "Writing one entry per follower multiplies work at publication.",
+    "boundary": "Reading on demand moves work to feed requests.",
+    "answerFirst": false
+  },
+  "design-a-post-search": {
+    "question": "A query requires both words. Which operation combines the two lists of matching posts?",
+    "answer": "Intersection",
+    "alternative": "Union",
+    "reason": "A qualifying post must belong to both lists.",
+    "boundary": "A query accepting either word uses the union.",
+    "answerFirst": true
+  },
+  "grow-to-millions": {
+    "question": "A server takes three minutes to start. Traffic doubles in one minute. Is scaling only at saturation enough?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The extra demand arrives before the capacity.",
+    "boundary": "Spare capacity can cover the startup gap.",
+    "answerFirst": false
+  },
+  "source-of-truth": {
+    "question": "A search index disagrees with the confirmed order ledger. Which should rebuild the other?",
+    "answer": "Ledger rebuilds index",
+    "alternative": "Index rebuilds ledger",
+    "reason": "A derived view can omit information needed to recover the original.",
+    "boundary": "An incomplete ledger first needs recovery from another authoritative copy.",
+    "answerFirst": true
+  },
+  "one-sale-or-a-year": {
+    "question": "One cashier needs a single sale. An analyst needs totals for every store. Which request reads more history?",
+    "answer": "The analyst’s",
+    "alternative": "The cashier’s",
+    "reason": "An aggregate depends on many underlying events.",
+    "boundary": "A precomputed total can shift that work to earlier writes.",
+    "answerFirst": false
+  },
+  "rent-or-own": {
+    "question": "A vendor operates the database. Who still decides how long the app needs order history?",
+    "answer": "The product team",
+    "alternative": "The storage engine",
+    "reason": "Retention follows a business requirement the engine cannot infer.",
+    "boundary": "A managed service can automate a rule once specified.",
+    "answerFirst": true
+  },
+  "reliable-and-fast": {
+    "question": "Two replicas use the same power strip. How many survive if it loses power and neither has backup power?",
+    "answer": "Zero",
+    "alternative": "One",
+    "reason": "Both replicas depend on the same component.",
+    "boundary": "Independent power removes this particular shared failure.",
+    "answerFirst": true
+  },
+  "the-slowest-in-line": {
+    "question": "A page waits for ten parallel calls. Which call determines when all results are ready?",
+    "answer": "The slowest",
+    "alternative": "The average call",
+    "reason": "All required responses must arrive before completion.",
+    "boundary": "Optional results can be displayed later.",
+    "answerFirst": false
+  },
+  "easy-to-look-after": {
+    "question": "A service works until the only person who knows how to restart it leaves. What is missing?",
+    "answer": "A repeatable recovery procedure",
+    "alternative": "A faster processor",
+    "reason": "Safe recovery depends on knowledge available to the operator.",
+    "boundary": "A written procedure also needs a rehearsal.",
+    "answerFirst": false
+  },
+  "shapes-of-data": {
+    "question": "A course has many students and each student takes many courses. Which record naturally captures one registration?",
+    "answer": "A student and course pair",
+    "alternative": "Only the course name",
+    "reason": "The relationship depends on both identities.",
+    "boundary": "A registration date belongs naturally to the relationship.",
+    "answerFirst": true
+  },
+  "links-and-columns": {
+    "question": "A manager can have managers above them to unknown depth. Which query needs repeated link traversal?",
+    "answer": "Find every ancestor",
+    "alternative": "Find the direct manager",
+    "reason": "The next step depends on the previous result.",
+    "boundary": "Cycles require detecting repeated people.",
+    "answerFirst": false
+  },
+  "one-address-book": {
+    "question": "A customer updates a current address copied into six tables. How many copies could go stale if only one changes?",
+    "answer": "Five",
+    "alternative": "Zero",
+    "reason": "Independent copies can disagree after a partial update.",
+    "boundary": "A historical shipping address may intentionally stay unchanged.",
+    "answerFirst": false
+  },
+  "the-ledger-and-the-balance": {
+    "question": "A payment history is replayed to rebuild a balance. Should replay send the original receipts again?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Rebuilding state repeats calculations without repeating external effects.",
+    "boundary": "A new payment can legitimately send a new receipt.",
+    "answerFirst": true
+  },
+  "how-databases-store": {
+    "question": "A deletion marker hides an older value in another file. Is it safe to discard the marker alone?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The old value can reappear when the marker disappears.",
+    "boundary": "Removal is safe once no relevant older version can surface.",
+    "answerFirst": true
+  },
+  "sort-now-or-later": {
+    "question": "A crash interrupts a page update. Which record helps reconstruct a committed change?",
+    "answer": "A durable log written before the page",
+    "alternative": "A plan to log it later",
+    "reason": "Recovery needs evidence that survived the crash.",
+    "boundary": "A log stored only in memory can disappear with the process.",
+    "answerFirst": true
+  },
+  "the-order-of-the-index": {
+    "question": "An index sorts by city and then street. Which request naturally occupies one contiguous range?",
+    "answer": "All streets in one city",
+    "alternative": "One street across all cities",
+    "reason": "The leading key groups a city’s entries together.",
+    "boundary": "Street names can recur in many separate city groups.",
+    "answerFirst": false
+  },
+  "one-column-at-a-time": {
+    "question": "A report sums one field across a wide table. Which layout lets it read that field together?",
+    "answer": "Column storage",
+    "alternative": "Whole rows in arrival order",
+    "reason": "Grouping values of one field avoids reading unrelated fields.",
+    "boundary": "Fetching an entire individual record can favor rows.",
+    "answerFirst": false
+  },
+  "by-title-word-or-meaning": {
+    "question": "You need the exact part number XR7. What is the clearest first lookup?",
+    "answer": "An exact identifier match",
+    "alternative": "The nearest description in meaning",
+    "reason": "A part number represents identity.",
+    "boundary": "A vague description may benefit from semantic similarity.",
+    "answerFirst": false
+  },
+  "data-that-outlives-code": {
+    "question": "Old readers still run during a release. Which change can they handle if they ignore unknown fields?",
+    "answer": "Add an optional field",
+    "alternative": "Remove a required field",
+    "reason": "Old readers still receive the information they require.",
+    "boundary": "A new reader must also handle older records.",
+    "answerFirst": true
+  },
+  "a-call-or-a-letter": {
+    "question": "A remote request times out after reaching the server. Can the operation have completed?",
+    "answer": "Yes",
+    "alternative": "No",
+    "reason": "The reply can be lost after the operation succeeds.",
+    "boundary": "A local failure before transmission has a different implication.",
+    "answerFirst": true
+  },
+  "copies-of-data": {
+    "question": "A leader acknowledges before copying a write. It fails immediately. Is the write guaranteed on the replacement?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "An acknowledgment from one machine proves nothing about an unfinished copy.",
+    "boundary": "Waiting for a suitable replica changes the guarantee and latency.",
+    "answerFirst": true
+  },
+  "an-old-copy": {
+    "question": "A user edits a profile and sees the old name on refresh. Which read would avoid replica lag if the leader still holds the edit?",
+    "answer": "Read from that leader",
+    "alternative": "Read a random replica",
+    "reason": "The leader already holds the accepted update.",
+    "boundary": "A replica can serve it once it catches up.",
+    "answerFirst": true
+  },
+  "more-than-one-writer": {
+    "question": "Two devices edit the same old draft offline. Must the later upload include the earlier upload’s changes?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Neither edit necessarily observed the other.",
+    "boundary": "A version history can expose concurrent branches.",
+    "answerFirst": true
+  },
+  "splitting-data": {
+    "question": "One celebrity key receives most requests. Will hashing that single key across more buckets necessarily spread its traffic?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The same key still selects one bucket.",
+    "boundary": "Splitting the work requires a finer key or additional read copies.",
+    "answerFirst": false
+  },
+  "moving-the-shelves": {
+    "question": "A shard is copied while writes continue. What can be missing after the initial copy?",
+    "answer": "Changes made during copying",
+    "alternative": "Only unused space",
+    "reason": "The source may have changed since each record was read.",
+    "boundary": "Catch up on changes before handing over ownership.",
+    "answerFirst": true
+  },
+  "every-branch-its-catalogue": {
+    "question": "Each region keeps an index of only its local products. Where must a complete worldwide search look?",
+    "answer": "Every relevant region",
+    "alternative": "One arbitrary region",
+    "reason": "A local index cannot describe remote entries.",
+    "boundary": "A complete global index changes the routing decision.",
+    "answerFirst": false
+  },
+  "all-or-nothing": {
+    "question": "A transfer debits one account but cannot credit the other. What should an atomic transfer leave behind?",
+    "answer": "Neither change",
+    "alternative": "Just the debit",
+    "reason": "The two updates form one indivisible outcome.",
+    "boundary": "Durability addresses a different question after commitment.",
+    "answerFirst": true
+  },
+  "two-hands-one-tally": {
+    "question": "Two people read 10 and both save 11 after adding one. What final value preserves both additions?",
+    "answer": "12",
+    "alternative": "11",
+    "reason": "Each stale replacement drops the other person’s increment.",
+    "boundary": "An atomic increment applies to the current value.",
+    "answerFirst": false
+  },
+  "two-doctors-on-call": {
+    "question": "Two on-call doctors each see both present and independently leave. Can separate row updates break the coverage rule?",
+    "answer": "Yes",
+    "alternative": "No",
+    "reason": "The rule spans both rows, so each decision depends on the other row.",
+    "boundary": "Protecting only the row each person edits can miss this conflict.",
+    "answerFirst": false
+  },
+  "as-if-one-at-a-time": {
+    "question": "Two transactions finish together. Must a serializable database literally run them one at a time?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Their combined effect must match some serial order.",
+    "boundary": "A conflicting execution may require a retry.",
+    "answerFirst": true
+  },
+  "everyone-says-yes": {
+    "question": "A participant promises it can commit and then loses contact with the coordinator. Can it safely choose either outcome alone?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Another participant may already know the final decision.",
+    "boundary": "A durable decision record can resolve the uncertainty.",
+    "answerFirst": true
+  },
+  "pay-only-once": {
+    "question": "A charge reply disappears. Which retry identifier helps recognize the same purchase?",
+    "answer": "The original purchase key",
+    "alternative": "A newly generated key",
+    "reason": "The receiver needs a stable identity across attempts.",
+    "boundary": "A distinct purchase needs its own identity.",
+    "answerFirst": true
+  },
+  "when-networks-fail": {
+    "question": "A server misses one heartbeat. What does that prove?",
+    "answer": "No heartbeat arrived in time",
+    "alternative": "The server permanently failed",
+    "reason": "A delay and a crash can look identical to an observer.",
+    "boundary": "A timeout is a decision threshold under uncertainty.",
+    "answerFirst": false
+  },
+  "time-and-order": {
+    "question": "A reply carries an earlier clock reading than its request. Which came first in the causal chain?",
+    "answer": "Request",
+    "alternative": "Reply",
+    "reason": "A reply depends on receipt of a request.",
+    "boundary": "Independent machines can disagree about wall time.",
+    "answerFirst": true
+  },
+  "the-guest-who-came-back": {
+    "question": "A paused writer wakes after its lease expires. What can reject its stale write?",
+    "answer": "Storage checking an increasing ownership token",
+    "alternative": "The writer remembering its old lease",
+    "reason": "The resource must reject older ownership once it has seen a newer token.",
+    "boundary": "A token that nobody checks provides no protection.",
+    "answerFirst": false
+  },
+  "as-if-one-copy": {
+    "question": "A write finishes before a read starts. No other writes occur. Can a linearizable read return the previous value?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "The completed write must precede the later read.",
+    "boundary": "Overlapping operations can allow either order.",
+    "answerFirst": true
+  },
+  "a-majority-decides": {
+    "question": "Five voters require three votes. Can two winning groups have no common member?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Two disjoint groups of three would require six voters.",
+    "boundary": "The protocol must also restrict conflicting votes in a term.",
+    "answerFirst": false
+  },
+  "the-last-item-in-two-shops": {
+    "question": "Two disconnected stores each believe the last item is available. Can both promise it and guarantee no oversale?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Both promises compete for one unit.",
+    "boundary": "Preassigning that unit to one store lets that store proceed.",
+    "answerFirst": true
+  },
+  "batches-and-streams": {
+    "question": "Sales for one customer are spread across workers. What groups the records for a customer total?",
+    "answer": "Customer ID",
+    "alternative": "Arrival time alone",
+    "reason": "Every contribution to a customer total shares that key.",
+    "boundary": "A daily total needs the date as well.",
+    "answerFirst": true
+  },
+  "the-change-ledger": {
+    "question": "A log keeps only the latest value per account. Can you reconstruct every prior balance from it?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Compaction can remove intermediate changes.",
+    "boundary": "The latest state may still be recoverable.",
+    "answerFirst": true
+  },
+  "the-day-it-was-sent": {
+    "question": "A purchase occurs at 11:59 and arrives at 12:01. Which hour owns it in an event-time report?",
+    "answer": "The earlier hour",
+    "alternative": "The later hour",
+    "reason": "The event timestamp controls its reporting window.",
+    "boundary": "A late arrival may require correcting a published result.",
+    "answerFirst": true
+  },
+  "the-bookkeepers-bookmark": {
+    "question": "A worker saves a count but loses its input position. What risk appears on restart?",
+    "answer": "Counting the same inputs twice",
+    "alternative": "No risk because the count survived",
+    "reason": "State and position must describe the same processed prefix.",
+    "boundary": "An external output also needs protection against repeats.",
+    "answerFirst": true
+  },
+  "one-truth-many-views": {
+    "question": "A database update succeeds but the separate search update fails. What would let search recover later?",
+    "answer": "A durable record of the change",
+    "alternative": "A second success message to the user",
+    "reason": "A replayable change survives a temporarily unavailable destination.",
+    "boundary": "The reader may still see stale results during recovery.",
+    "answerFirst": false
+  },
+  "the-best-seller-shelf": {
+    "question": "A site recommends only yesterday’s popular items. What do today’s clicks reflect?",
+    "answer": "Exposure as well as interest",
+    "alternative": "Interest alone",
+    "reason": "People can click only what they see.",
+    "boundary": "Varying exposure helps separate the effects.",
+    "answerFirst": true
+  },
+  "design-a-market-data-platform": {
+    "question": "A market feed must recover missed updates in order. What should a failure drill verify?",
+    "answer": "Replay from the last confirmed position",
+    "alternative": "Only the average display speed",
+    "reason": "Correct recovery depends on detecting and filling the gap.",
+    "boundary": "A latest-price display may have a different recovery requirement.",
+    "answerFirst": false
+  },
+  "what-complexity-is": {
+    "question": "A one-line policy change needs edits in nine places. What makes it hard?",
+    "answer": "Knowing every place affected",
+    "alternative": "The length of the new line",
+    "reason": "A change becomes harder when knowledge is scattered.",
+    "boundary": "One owner of the policy can reduce that burden.",
+    "answerFirst": false
+  },
+  "deep-and-hidden": {
+    "question": "Two libraries do the same work. Which hides more decisions?",
+    "answer": "One that selects safe defaults internally",
+    "alternative": "One that requires every caller to choose all settings",
+    "reason": "Every exposed choice adds work for the caller.",
+    "boundary": "A decision that genuinely varies by caller may belong in the interface.",
+    "answerFirst": false
+  },
+  "general-and-layered": {
+    "question": "Three layers pass the same arguments through unchanged. What should you investigate?",
+    "answer": "Whether each layer adds a distinct responsibility",
+    "alternative": "Whether the names rhyme",
+    "reason": "A useful layer changes what its caller needs to understand.",
+    "boundary": "A forwarding layer may still enforce access policy.",
+    "answerFirst": false
+  },
+  "take-the-pain": {
+    "question": "The goal is to ensure a file is absent. It is already missing. Has the goal been met?",
+    "answer": "Yes",
+    "alternative": "No",
+    "reason": "Success follows from the desired final state.",
+    "boundary": "An audit that must prove a file previously existed has a different contract.",
+    "answerFirst": false
+  },
+  "words-that-help": {
+    "question": "A delay variable stores milliseconds. Which name prevents a unit mistake?",
+    "answer": "delayMilliseconds",
+    "alternative": "value",
+    "reason": "The unit determines how the number is interpreted.",
+    "boundary": "A duration type can also carry that meaning.",
+    "answerFirst": false
+  },
+  "clear-by-design": {
+    "question": "Two designs look plausible. Which comparison reveals a hidden dependency?",
+    "answer": "Implement the same small change in each",
+    "alternative": "Count the letters in each class name",
+    "reason": "A change exposes what the design forces you to touch.",
+    "boundary": "Try more than one likely change before generalizing.",
+    "answerFirst": false
+  },
+  "care-and-decay": {
+    "question": "A flaky test is ignored every day. What information is being lost?",
+    "answer": "Whether a new failure matters",
+    "alternative": "How long the file is",
+    "reason": "Repeated false alarms erode the usefulness of a signal.",
+    "boundary": "Isolate the flaky case while someone fixes the cause.",
+    "answerFirst": true
+  },
+  "easy-to-change": {
+    "question": "Two fees are both 5 today but set by independent teams. Must they share one constant?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Duplication concerns knowledge that must change together.",
+    "boundary": "Two implementations of the same rule should usually share a source.",
+    "answerFirst": true
+  },
+  "finding-the-target": {
+    "question": "A new service must reach an unfamiliar device. Which trial exposes integration risk sooner?",
+    "answer": "Send one real message end to end",
+    "alternative": "Finish every settings screen first",
+    "reason": "A thin working path crosses the uncertain boundary.",
+    "boundary": "A mock cannot prove the device accepts the message.",
+    "answerFirst": false
+  },
+  "when-things-break": {
+    "question": "A failure disappears after three settings change. Do you know which setting mattered?",
+    "answer": "No",
+    "alternative": "Yes",
+    "reason": "Several explanations still fit the observation.",
+    "boundary": "Restore a baseline and vary one factor at a time.",
+    "answerFirst": false
+  },
+  "loose-and-deliberate": {
+    "question": "A report reaches through an order into a customer’s internal address fields. Which change could break it?",
+    "answer": "A change to address storage",
+    "alternative": "Only a report redesign",
+    "reason": "The report depends on details owned by another component.",
+    "boundary": "A stable request for a mailing label can hide the storage choice.",
+    "answerFirst": true
+  },
+  "change-with-confidence": {
+    "question": "You reorganize code without intending to change behavior. What should stay stable?",
+    "answer": "Observable results on the same cases",
+    "alternative": "The internal call order in every case",
+    "reason": "Refactoring preserves the behavior callers depend on.",
+    "boundary": "If order is observable through side effects, test it too.",
+    "answerFirst": false
+  }
+}

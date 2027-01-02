@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { pageName } from "@/lib/lesson-page";
+import { dailyOpenings, practicePerSitting, prediction } from "./daily";
 import type { Figure } from "./figure";
 import type { Level, Section } from "./schema";
 
@@ -41,7 +42,7 @@ function joinShortEnd(cards: string[]): string[] {
 }
 
 export type Step =
-  | { kind: "card"; section: string; title: string; locator: string; markdown: string }
+  | { kind: "card"; section: string; title: string; locator: string; markdown: string; pause?: boolean; deeper?: string; reflect?: string }
   | { kind: "figure"; section: string; title: string; locator: string; figure: Figure; lead?: string }
   | { kind: "task"; section: string; slug: string };
 
@@ -96,6 +97,44 @@ export const lessonLevels = (sections: Section[], today: Record<string, Level>, 
 
 export function lessonSteps(sections: Section[], levels: Record<string, Level>, tasks: { slug: string; concept: string }[]): Step[] {
   const stepped = sections.filter((s) => s.levels || s.short);
+  const slug = tasks[0]?.slug.split("--")[0];
+  const opening = prediction(slug);
+  const first = stepped[0];
+  if (opening && first && stepped.every(s => s.levels?.beginner && !isPlaced(s))) {
+    const daily: Step[] = [{ kind: "figure", section: first.key, locator: first.locator, title: "Make a prediction", figure: opening }];
+    const remaining = new Set(tasks);
+    for (const section of stepped) {
+      const { key, title, locator, figures } = section;
+      const base = { section: key, locator };
+      const cards = joinShortEnd(splitCards(section.levels!.beginner!));
+      const own = tasks.filter(t => remaining.has(t) && t.concept === section.concept);
+      own.forEach(task => remaining.delete(task));
+      if (section === stepped.at(-1)) own.push(...remaining);
+      if (section !== first) daily.push({ ...base, kind: "card", title: "Pause or continue", markdown: "Next up · " + title, pause: true });
+      const level = levels[section.concept ?? ""] ?? "intermediate";
+      const detail = level === "advanced" ? section.levels?.advanced : section.markdown;
+      cards.forEach((markdown, index) => {
+        const deeper = index === cards.length - 1 ? detail : undefined;
+        daily.push({ ...base, kind: "card", title, markdown, deeper });
+      });
+      for (const figure of figures ?? []) daily.push({ ...base, kind: "figure", title, figure });
+      const sittings = Math.ceil(own.length / practicePerSitting);
+      const batch = Math.ceil(own.length / Math.max(1, sittings));
+      own.forEach((task, index) => {
+        if (index && index % batch === 0) {
+          daily.push({ ...base, kind: "card", title: "Pause or continue", markdown: "Try another case · " + title, pause: true });
+        }
+        daily.push({ kind: "task", section: key, slug: task.slug });
+      });
+    }
+    const item = dailyOpenings.get(slug)!;
+    const last = stepped.at(-1)!;
+    daily.push({
+      kind: "card", section: last.key, locator: last.locator, title: "What decides the answer?",
+      reflect: item.question, markdown: item.answer + ". " + item.reason + "\n\n" + item.boundary,
+    });
+    return daily;
+  }
   const placed = new Set(stepped.filter(isPlaced).flatMap(placedIn).flatMap((one) => ("task" in one ? [one.task] : [])));
   const left = tasks.filter((task) => ![...placed].some((key) => isTaskCalled(key)(task)));
   const steps = (stepped.length ? stepped : sections).flatMap((s): Step[] => {
