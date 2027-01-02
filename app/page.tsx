@@ -185,7 +185,7 @@ export default async function Home() {
               <p className="text-small font-bold">Today · Example study plan</p>
               {[
                 ["motion-and-forces", "physics", "Review", "Speed and velocity"],
-                ["understanding-the-derivative", "mathematics", "Continue", "How do we measure velocity?"],
+                ["calculus", "mathematics", "Continue", "Average rate of change"],
               ].map(([pathway, subject, action, title]) => (
                 <div key={pathway} className="mt-4 flex items-center gap-4 border-t border-line pt-4">
                   <Plate slug={pathway} subject={subject} className="aspect-[4/3] w-14 shrink-0 sm:w-20" />

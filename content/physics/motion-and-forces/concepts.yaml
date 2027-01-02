@@ -4,7 +4,7 @@
     is displacement divided by time.
   prereqs: []
   related:
-  - average-velocity
+  - average-rate
   - slope-and-intercept
 - slug: acceleration
   name: Acceleration
@@ -13,7 +13,7 @@
   prereqs:
   - velocity-and-speed
   related:
-  - second-derivative
+  - second-derivative-test
 - slug: inertia
   name: Inertia and Newton's first law
   definition: An object keeps its velocity unless a net force acts on it. Rest is just the case where that velocity

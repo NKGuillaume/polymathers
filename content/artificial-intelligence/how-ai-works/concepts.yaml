@@ -26,7 +26,7 @@
     slope.
   prereqs:
   - loss-function
-  - derivative-at-a-point
+  - derivative
 - slug: overfitting
   name: Overfitting and generalisation
   definition: A model overfits when it learns details of its training examples that do not hold for new ones. Generalisation
