@@ -98,7 +98,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 
 | Subject | Built | Not written yet |
 |---|---|---|
-| Computer science | `how-computing-systems-work`, `code-patterns` (started), `programming-foundations`, `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works` | Operating systems, Computer architecture, Networks, Cybersecurity |
+| Computer science | `how-computers-work`, `operating-systems`, `databases`, `networking`, `security`, `code-patterns` (started), `programming-foundations`, `data-structures-and-algorithms` | |
 | Software engineering | distributed systems and data storage, in `data-intensive-applications`; `system-design` and `system-design-interview` (adapted from The System Design Primer, CC BY 4.0); software design, in `philosophy-of-software-design` | Design patterns, Architecture, Testing, Refactoring |
 | Mathematics | `calculus`; proof and logic, in `how-to-prove-it`; `algebra`; `statistics-hands-on` (units 1 to 7); linear algebra, in `tastes-as-arrows` | Integrals, Discrete mathematics, Mathematical logic, Computability |
 | Physics | `motion-and-forces`; `mechanics-and-energy` (units 1 to 3 of 6) | Electromagnetism, Thermodynamics, Waves and optics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |
@@ -164,7 +164,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 ### Boundaries and implementation order
 
 - Coding interviews (#34) may link to these system design lessons. It should not teach their architecture explanations again.
-- Link to existing building-block lessons for deeper coverage, including How Computing Systems Work, Designing Data-Intensive Applications, and the SRE pathway.
+- Link to existing building-block lessons for deeper coverage, including How Computers Work, Designing Data-Intensive Applications, and the SRE pathway.
 - Preserve the System Design Primer attribution (CC BY 4.0) on adapted lessons and write original examples and questions.
 - Author the nine new lesson files first on the pathway branch. Do not migrate memberships, hide or redirect the old pathway, or publish as part of lesson writing. Those affect learners and require a separate reviewed change and owner approval.
 

@@ -69,12 +69,6 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["systems-24-redundancy-and-failover", "Unit 6. Failure, monitoring and full designs"],
     ["systems-capstone", "Capstone"],
   ],
-  "how-computing-systems-work": [
-    ["switches-with-a-value", "Bits, logic and types"],
-    ["one-line-many-steps", "Follow a computation"],
-    ["near-far-and-a-copy", "Store and retrieve"],
-    ["fast-for-one-fast-for-many", "Measure performance and grow"],
-  ],
   "code-patterns": [
     ["on-the-guest-list", "Arrays and hashing"],
     ["two-people-one-shelf", "Two pointers"],
