@@ -2,7 +2,8 @@
 slug: dsa-23-storing-a-graph-list-or-matrix
 title: 'Storing a graph: list or matrix'
 objectives:
-- A map has a million stops and only two exits per stop. Which avoids reserving space for every possible pair?
+- A map has a million stops and only two exits per stop. Which avoids reserving space for every possible
+  pair?
 - Which structure checks one named edge by reading a single indexed cell?
 concepts:
 - dsa-graph-storage
@@ -12,8 +13,7 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Label three stops A, B, C.
   items:
   - Label three stops A, B, C
   - Record A to B and A to C
@@ -34,7 +34,8 @@ exercises:
   concept: dsa-graph-storage
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Either endpoint must be able to discover the link.
   difficulty: 2
   format: fix
@@ -48,7 +49,8 @@ exercises:
   - Record the edge only at the smaller endpoint
   replies:
   - piece: Record the edge only at the smaller endpoint
-    note: Either endpoint must be able to discover the link.
+    note: Either endpoint must be able to discover the link. A search starting at B fails if only A lists
+      the road. Store both directions for this representation.
 - key: decision
   concept: dsa-graph-storage
   kind: check
@@ -77,8 +79,8 @@ exercises:
   concept: dsa-graph-storage
   kind: check
   dimension: application
-  prompt: A map has a million stops and only two exits per stop. Which avoids reserving space for every possible
-    pair?
+  prompt: A map has a million stops and only two exits per stop. Which avoids reserving space for every
+    possible pair?
   reference_answer: Lists store actual neighbors.
   difficulty: 2
   format: choice
@@ -100,19 +102,17 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-graph-storage
   kind: check
-  dimension: application
-  prompt: Which structure checks one named edge by reading a single indexed cell?
-  reference_answer: A list can require a scan.
-  difficulty: 2
-  format: choice
-  options:
-  - text: Unsorted neighbor list
-    note: A list can require a scan.
-  - text: Matrix
-    correct: true
   case_of: repair
+  format: numeric
+  concept: dsa-graph-storage
+  prompt: A simple undirected network has seven edges. How many neighbor entries are stored across all
+    adjacency lists?
+  answer: 14
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each edge contributes two entries.
 - key: another-decision
   concept: dsa-graph-storage
   kind: check
@@ -128,8 +128,8 @@ exercises:
   concept: dsa-graph-storage
   kind: check
   dimension: application
-  prompt: A hiking network has 15 two-way paths and no loops. Count neighbor entries if both endpoints list
-    each path.
+  prompt: A hiking network has 15 two-way paths and no loops. Count neighbor entries if both endpoints
+    list each path.
   reference_answer: Each path contributes two entries.
   difficulty: 3
   format: numeric
@@ -166,8 +166,8 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: A hiking network has 15 two-way paths and no loops. Count neighbor entries if both endpoints list
-    each path.
+  prompt: A hiking network has 15 two-way paths and no loops. Count neighbor entries if both endpoints
+    list each path.
   reference_answer: Each path contributes two entries.
   difficulty: 3
   format: numeric
@@ -178,8 +178,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: A map has a million stops and only two exits per stop. Which avoids reserving space for every possible
-    pair?
+  prompt: A map has a million stops and only two exits per stop. Which avoids reserving space for every
+    possible pair?
   reference_answer: Lists store actual neighbors.
   difficulty: 2
   format: choice
@@ -210,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-graph-storage -->
 <!-- short -->
 
@@ -219,19 +222,12 @@ A dense matrix reserves V² cells and gives direct edge tests. Lists take O(V + 
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-graph-storage -->
 <!-- short -->
-
-**A map has a million stops and only two exits per stop. Which avoids reserving space for every possible pair?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -242,10 +238,8 @@ Add each endpoint to the other list. Either endpoint must be able to discover th
 
 <!-- task: new-case -->
 
-### Take it with you
-A list can require a scan.
-
-**Check your result.** A friendship graph has 9 undirected edges. How many neighbor entries in total? 18. Each edge is listed at both ends.
+### Before you move on
+How many adjacency entries would five two-way roads need?
 
 ## Storing a graph: list or matrix {#read}
 <!-- locator: Full text -->
@@ -263,6 +257,17 @@ A dense matrix reserves V² cells and gives direct edge tests. Lists take O(V + 
 Add each endpoint to the other list. Either endpoint must be able to discover the link.
 
 **Which structure checks one named edge by reading a single indexed cell?** A list can require a scan.
+
+### Compare the outcomes
+Connect A and B on a two-way map with a third isolated stop C. Inspect each neighbor list.
+
+1. Stop A → List B → 1 neighbor
+2. Stop B → List A → 1 neighbor
+3. Stop C → Empty list → 0 neighbors
+
+**Watch for this mistake.** A search starting at B fails if only A lists the road. Store both directions for this representation.
+
+**Think back.** How many adjacency entries would five two-way roads need?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

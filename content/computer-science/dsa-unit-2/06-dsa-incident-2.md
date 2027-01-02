@@ -91,11 +91,11 @@ exercises:
 
 What can you remember so that you never look twice?
 
-Read the log, make a claim, identify evidence and test your fix.
+What could slow a lookup even with empty buckets available? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 A bucket histogram tests the distribution directly. Mix the whole ID and replay. If the spread improves but probes stay high, inspect lookup logic.
 
 ## One crowded bucket {#read}

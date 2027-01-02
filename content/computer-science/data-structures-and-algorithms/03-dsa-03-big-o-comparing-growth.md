@@ -2,8 +2,8 @@
 slug: dsa-03-big-o-comparing-growth
 title: 'Big-O: comparing growth'
 objectives:
-- One worker checks every order. Another checks every ordered pair including self. Which suffers more when
-  demand doubles?
+- One worker checks every order. Another checks every ordered pair including self. Which suffers more
+  when demand doubles?
 - Which has the tighter usual bound for 8n + 4 operations?
 concepts:
 - dsa-growth-rates
@@ -13,13 +13,13 @@ exercises:
   kind: check
   dimension: application
   format: order
-  prompt: Build the example in order. Start with the initial conditions, then make the change and find the
-    result.
+  prompt: Order the steps to trace this case. Count n choices for the first order.
   items:
   - Count n choices for the first order
   - Pair each with n choices
   - Multiply to get n² comparisons
-  reference_answer: Count n choices for the first order → Pair each with n choices → Multiply to get n² comparisons
+  reference_answer: Count n choices for the first order → Pair each with n choices → Multiply to get n²
+    comparisons
   difficulty: 2
 - key: measure
   concept: dsa-growth-rates
@@ -35,21 +35,24 @@ exercises:
   concept: dsa-growth-rates
   kind: check
   dimension: application
-  prompt: Find the faulty line and replace it. Which change fixes the reasoning?
+  prompt: Which claim fails? Select it and choose the correction. Check the algorithm against a boundary
+    case.
   reference_answer: Only nesting a full scan per item multiplies these counts.
   difficulty: 2
   format: fix
   lines:
   - Call two consecutive scans quadratic
   - Big-O gives an upper bound on growth
-  - Fixed factors matter for a small run, but a squared term eventually dominates any fixed multiple of n
+  - Fixed factors matter for a small run, but a squared term eventually dominates any fixed multiple of
+    n
   wrong: 0
   fix: Add their costs to get linear growth
   decoys:
   - Multiply the costs of consecutive scans
   replies:
   - piece: Multiply the costs of consecutive scans
-    note: Only nesting a full scan per item multiplies these counts.
+    note: Only nesting a full scan per item multiplies these counts. For four items the second scan starts
+      once. Multiplying assumes it starts four times.
 - key: decision
   concept: dsa-growth-rates
   kind: check
@@ -78,8 +81,8 @@ exercises:
   concept: dsa-growth-rates
   kind: check
   dimension: application
-  prompt: One worker checks every order. Another checks every ordered pair including self. Which suffers more
-    when demand doubles?
+  prompt: One worker checks every order. Another checks every ordered pair including self. Which suffers
+    more when demand doubles?
   reference_answer: Both dimensions of the pair grid grow.
   difficulty: 2
   format: choice
@@ -101,19 +104,16 @@ exercises:
   tolerance: 0
   case_of: measure
 - key: another-repair
-  concept: dsa-growth-rates
   kind: check
-  dimension: application
-  prompt: Which has the tighter usual bound for 8n + 4 operations?
-  reference_answer: Divide by n. The ratio approaches eight.
-  difficulty: 2
-  format: choice
-  options:
-  - text: O(n)
-    correct: true
-  - text: O(n²)
-    note: Divide by n. The ratio approaches eight.
   case_of: repair
+  format: numeric
+  concept: dsa-growth-rates
+  prompt: A loop visits each ordered pair of distinct users once. With six users, how many visits?
+  answer: 30
+  tolerance: 0
+  difficulty: 2
+  dimension: application
+  reference_answer: Each of six users can pair with five others.
 - key: another-decision
   concept: dsa-growth-rates
   kind: check
@@ -177,8 +177,8 @@ exercises:
   kind: end_check
   stage: apply
   dimension: application
-  prompt: One worker checks every order. Another checks every ordered pair including self. Which suffers more
-    when demand doubles?
+  prompt: One worker checks every order. Another checks every ordered pair including self. Which suffers
+    more when demand doubles?
   reference_answer: Both dimensions of the pair grid grow.
   difficulty: 2
   format: choice
@@ -197,7 +197,8 @@ exercises:
   - Count n choices for the first order
   - Pair each with n choices
   - Multiply to get n² comparisons
-  reference_answer: Count n choices for the first order → Pair each with n choices → Multiply to get n² comparisons
+  reference_answer: Count n choices for the first order → Pair each with n choices → Multiply to get n²
+    comparisons
   difficulty: 2
   stage: apply
 ---
@@ -209,8 +210,11 @@ exercises:
 
 <!-- figure: 1 -->
 
-## The rule {#principle}
-<!-- locator: The rule -->
+### Try it
+<!-- figure: 2 -->
+
+## How it works {#principle}
+<!-- locator: How it works -->
 <!-- concept: dsa-growth-rates -->
 <!-- short -->
 
@@ -218,19 +222,12 @@ Big-O gives an upper bound on growth. Compare tight bounds for the same input me
 
 <!-- task: trace -->
 
-### Follow the changes
-<!-- figure: 2 -->
-
 <!-- task: measure -->
 
 ## Find, fix, reason {#review}
 <!-- locator: Find, fix, reason -->
 <!-- concept: dsa-growth-rates -->
 <!-- short -->
-
-**One worker checks every order. Another checks every ordered pair including self. Which suffers more when demand doubles?**
-
-Test the proposed solution against the smallest example you can construct. Which step fails first?
 
 <!-- task: repair -->
 
@@ -241,10 +238,8 @@ Add their costs to get linear growth. Only nesting a full scan per item multipli
 
 <!-- task: new-case -->
 
-### Take it with you
-Divide by n. The ratio approaches eight.
-
-**Check your result.** A hall compares every pair of distinct guests once. How many pairs for 6 guests? 15. Six times five counts each pair twice.
+### Before you move on
+Why could a benchmark on two items fool you?
 
 ## Big-O: comparing growth {#read}
 <!-- locator: Full text -->
@@ -262,6 +257,17 @@ Big-O gives an upper bound on growth. Compare tight bounds for the same input me
 Add their costs to get linear growth. Only nesting a full scan per item multiplies these counts.
 
 **Which has the tighter usual bound for 8n + 4 operations?** Divide by n. The ratio approaches eight.
+
+### Compare the outcomes
+Two scans or one scan inside another? Double the input and track the gap.
+
+1. 2 items → 2 + 2 = 4 → 2 × 2 = 4
+2. 4 items → 4 + 4 = 8 → 4 × 4 = 16
+3. 8 items → 8 + 8 = 16 → 8 × 8 = 64
+
+**Watch for this mistake.** For four items the second scan starts once. Multiplying assumes it starts four times.
+
+**Think back.** Why could a benchmark on two items fool you?
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->

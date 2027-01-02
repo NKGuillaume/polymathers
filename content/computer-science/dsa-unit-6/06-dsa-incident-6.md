@@ -91,11 +91,11 @@ exercises:
 
 Which input would prove this method wrong?
 
-Read the log, make a claim, identify evidence and test your fix.
+Whose waiting time is invisible in the dispatch score? Choose a diagnosis, point to the evidence and decide what would make you change your mind.
 
 <!-- task: case -->
 
-### After the incident
+### Check the diagnosis
 A continuous supply of short jobs can starve a distant order. Prioritize jobs past a wait limit and replay arrivals. If waits stay high, check fleet capacity.
 
 ## A two-hour wait {#read}

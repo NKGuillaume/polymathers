@@ -1,12 +1,9 @@
 slug: discrete-mathematics
 title: Discrete Mathematics
 objectives:
-- Combine sets, and count what is in them
-- Decide when to multiply, when to add and when to divide
-- Tell arrangements from selections, and count both
-- Find and repair a count that is too large
-- Prove that a repeat must happen, without finding it
-- See how the cost of loops and of programs that call themselves grows
-- Calculate with remainders, and follow how a public key works
-- Turn a problem into a graph, and reason about it
+- Count it a second way. Do the two counts agree?
+- When can this modular step be undone?
+- What happens to the work when the input doubles?
+- Do the arrows ever loop back?
+- What does your drawing ignore?
 source: polymathers-discrete-mathematics
