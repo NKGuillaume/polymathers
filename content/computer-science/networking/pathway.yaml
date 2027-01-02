@@ -1,0 +1,8 @@
+slug: networking
+title: Networking
+objectives:
+- Is it the name, the address, or the server?
+- What happens if this message never arrives?
+- Who still holds the old copy, and for how long?
+- What would you check next, and what would each result mean?
+source: polymathers-networking

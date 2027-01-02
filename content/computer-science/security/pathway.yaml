@@ -1,0 +1,8 @@
+slug: security
+title: Security
+objectives:
+- What can an attacker change, and what can they only read?
+- Where does the secret live, and who can see it?
+- What would still work if this message were altered?
+- Which check fails first if the claim is false?
+source: polymathers-security
