@@ -772,4 +772,4 @@ A battery pushes only one way. So your charger has to turn back-and-forth into o
 <!-- locator: Sources -->
 
 - [Induced Emf and Magnetic Flux](https://openstax.org/books/college-physics-2e/pages/23-1-induced-emf-and-magnetic-flux) and [Electric Generators](https://openstax.org/books/college-physics-2e/pages/23-5-electric-generators) in College Physics 2e by OpenStax, a free textbook.
-- [Faraday’s Electromagnetic Lab](https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab) by PhET: move a magnet through a coil.
+- [Faraday’s Law](https://phet.colorado.edu/en/simulations/faradays-law) by PhET: move a magnet through a coil.

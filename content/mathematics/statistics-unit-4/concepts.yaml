@@ -1,0 +1,24 @@
+- slug: resampling
+  name: Resampling
+  definition: Drawing again and again from your own sample, with every value put back, to see how much the result
+    could have changed.
+  prereqs:
+  - sampling-variation
+  - sampling-bias
+- slug: confidence-level
+  name: Confidence level
+  definition: How often a method for making ranges catches the truth in the long run. It describes the method, not
+    one finished range.
+  prereqs:
+  - confidence-intervals
+- slug: shuffle-test
+  name: Shuffle test
+  definition: Mix the group labels again and again and count how often luck alone makes a difference as large as
+    yours.
+  prereqs:
+  - hypothesis-tests
+- slug: p-values
+  name: p-value
+  definition: If nothing but luck were at work, how often would a result at least this extreme come up?
+  prereqs:
+  - shuffle-test

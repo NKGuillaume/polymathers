@@ -1,0 +1,8 @@
+slug: databases
+title: Databases
+objectives:
+- What fact is stored more than once?
+- Which rows does this query actually return?
+- Which index would this query use?
+- What happens if this write stops halfway?
+source: polymathers-databases

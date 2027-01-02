@@ -1,0 +1,43 @@
+- slug: adding-chances
+  name: Adding without counting twice
+  definition: The chance of A or B is the chance of A plus the chance of B, minus the chance of both.
+  prereqs:
+  - sample-spaces
+- slug: multiplying-chances
+  name: A share of a share
+  definition: The chance of A and then B is the chance of A, times the share of those who did A that also do B.
+  prereqs:
+  - sample-spaces
+  related:
+  - adding-chances
+  - independent-events
+- slug: shared-cause
+  name: One cause behind two events
+  definition: If one thing can bring two events about, they happen together more often than multiplying their chances
+    says.
+  prereqs:
+  - independent-events
+  - multiplying-chances
+- slug: reversed-conditional
+  name: Which way round
+  definition: “A, given B” and “B, given A” count the same people, but divide by two different groups.
+  prereqs:
+  - conditional-probability
+- slug: base-rates
+  name: The base rate
+  definition: How common a cause is before you see any clue. Where it’s rare, most alarms are false.
+  prereqs:
+  - bayes-rule
+- slug: updating-on-clues
+  name: Updating on clues
+  definition: Write a hunch as two sides, such as 1 to 99. Each separate clue multiplies one side by how many times as
+    likely the clue is there.
+  prereqs:
+  - bayes-rule
+  - base-rates
+- slug: linked-clues
+  name: The same clue twice
+  definition: A second clue counts only if it’s separate from the first. A clue that repeats another one counts once.
+  prereqs:
+  - updating-on-clues
+  - shared-cause

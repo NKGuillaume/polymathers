@@ -1,0 +1,276 @@
+correlation-or-cause:
+- kind: ask
+  alt: Users with dark mode stay 20 percent longer.
+  caption: Users with dark mode stay 20% longer. Your friend wants to switch it on for **everybody**. What will
+    happen?
+  guess: dark-mode-for-all
+  views: []
+  options:
+  - t: Everybody stays 20% longer
+  - t: Perhaps nothing at all
+  - t: People stay less long
+- kind: ask
+  alt: Together dark mode leads 24 to 20. Among fans and among others, both modes are equal.
+  caption: Look at both tables. Where does the lead of dark mode come from?
+  views:
+  - t: Everybody
+    code:
+    - dark     24 minutes
+    - light    20 minutes
+  - t: Fans and others
+    code:
+    - '         fans   others'
+    - dark     40     8    (50% fans)
+    - light    40     8    (37% fans)
+  options:
+  - t: More fans use dark mode
+    right: true
+    note: Yes. Fans stay long in either mode. And fans like to change settings.
+  - t: Dark mode helps fans only
+    note: 'Fans: 40 minutes in both modes.'
+  - t: Light mode scares people off
+    note: 'Others: 8 minutes in both modes.'
+  then: 'Dark mode and staying long go together. But that can have three reasons: this causes that, that causes
+    this, or something else causes both. A link alone never tells you which. To find out, somebody has to change
+    something.'
+  after:
+    guess: dark-mode-for-all
+    says:
+      Everybody stays 20% longer: You guessed 20% longer. But dark mode doesn’t turn anybody into a fan.
+      Perhaps nothing at all: 'You guessed perhaps nothing. Right: fans stay, whatever the color.'
+      People stay less long: You guessed less long. Possible, if they don’t like the dark. The link doesn’t say.
+random-assignment:
+- kind: ask
+  alt: Two groups have to be formed from 500 users.
+  caption: You want two groups that are as alike as possible, for a fair test. Who should split the users?
+  guess: who-splits-best
+  views: []
+  options:
+  - t: An expert who knows them
+  - t: The users themselves
+  - t: A coin
+- kind: draws
+  alt: Columns for the share of fans in a group, from 0 to 80 percent, with a dashed line at 40 percent.
+  caption: 40% of all users are fans, and the coin doesn’t know who. One press puts people into a group by chance.
+    The columns show the share of fans in it.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 60
+    - - 100
+      - 40
+    result: mean
+    sizes:
+    - 10
+    - 50
+    - 400
+  seed: 7
+  press:
+  - times: 1
+    t: 1 group
+  - times: 100
+    t: 100 groups
+  axis:
+  - 0
+  - 80
+  bin: 4
+  sizeName: People per group
+  unit: '%'
+  line:
+    at: 40
+    t: all users
+  shows:
+  - value: last
+    t: Last group
+  - value: draws
+    t: Groups
+  - value: spread
+    t: Usual miss
+  tasks:
+  - t: 10 people per group, at least 100 groups. Are all groups alike?
+    goal:
+      draws:
+      - 100
+      - 5000
+      size:
+      - 10
+      - 10
+    done: Far from it. With 10 people, a group can be full of fans by luck.
+  - t: Now make the usual miss 3 points or less, with at least 100 groups.
+    goal:
+      draws:
+      - 100
+      - 5000
+      spread:
+      - 0
+      - 3
+    done: With 400 per group, the share of fans is nearly the same each time. And nobody knew who the fans were.
+  hints:
+  - Press the second button.
+  - More people per group.
+- kind: ask
+  alt: With 400 people per group the share of fans hardly strays.
+  caption: An expert could have split the fans evenly, too. What can the coin do that the expert can’t?
+  views: []
+  options:
+  - t: Make both groups exactly alike in all ways
+    note: Never exactly. Luck stays, but you can calculate with luck.
+  - t: Even out what nobody thought of
+    right: true
+    note: 'Yes. Cat owners, night owls, bad eyesight: all of it gets split.'
+  - t: Work with only five people
+    note: With five, the coin is no good. It takes many.
+  then: If chance decides who gets what, the groups differ only by luck, also in things nobody knows about. If there’s
+    a clear difference in the end, it can only come from what you changed.
+  after:
+    guess: who-splits-best
+    says:
+      An expert who knows them: You guessed the expert. But experts only even out what they know.
+      The users themselves: You guessed the users. Then the keen ones choose the new thing, and you’re back at the
+        start.
+      A coin: You guessed the coin. It knows nothing, and that’s its strength.
+simpsons-paradox:
+- kind: explore
+  alt: Bars for the share healed in hospitals North and South, for all, easy and hard cases.
+  caption: Two hospitals with 100 cases each. Who heals better? Look at all three.
+  control: Which cases?
+  frames:
+  - t: all
+    figure:
+      kind: bars
+      alt: 'Healed in all: hospital North 63 percent, hospital South 77 percent.'
+      caption: All 100 cases each.
+      top: 100
+      unit: '%'
+      bars:
+      - t: North
+        v: 63
+        s: 63%
+        mark: true
+      - t: South
+        v: 77
+        s: 77%
+  - t: easy
+    figure:
+      kind: bars
+      alt: 'Healed of easy cases: hospital North 90 percent, hospital South 80 percent.'
+      caption: 'Easy cases: North has 10, South has 90.'
+      top: 100
+      unit: '%'
+      bars:
+      - t: North
+        v: 90
+        s: 90%
+        mark: true
+      - t: South
+        v: 80
+        s: 80%
+  - t: hard
+    figure:
+      kind: bars
+      alt: 'Healed of hard cases: hospital North 60 percent, hospital South 50 percent.'
+      caption: 'Hard cases: North has 90, South has 10.'
+      top: 100
+      unit: '%'
+      bars:
+      - t: North
+        v: 60
+        s: 60%
+        mark: true
+      - t: South
+        v: 50
+        s: 50%
+- kind: ask
+  alt: North is better at easy and at hard cases, and worse in all.
+  caption: You have a hard case. Where do you go, and why does the total say the opposite?
+  views: []
+  options:
+  - t: South. 77% is more than 63%
+    note: 'For your hard case: 60% in the North, 50% in the South.'
+  - t: It doesn’t matter, the numbers are wrong
+    note: 9 + 54 = 63, and 72 + 5 = 77. All of it is right.
+  - t: North. It gets nearly all the hard cases
+    right: true
+    note: Yes. 90 of 100 in the North are hard, and hard ones pull its total down.
+  then: 'A total mixes two things: how good somebody is, and what they were given. If the mix differs, the total
+    can say the opposite of each group. So ask who got the harder share.'
+regression-to-the-mean:
+- kind: draws
+  alt: Columns for the number of right answers out of ten, from 0 to 10.
+  caption: 'Everybody here just guesses, 10 questions each. Marked: 2 right or fewer. These are sent to tutoring.'
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 1
+    - - 1
+      - 1
+    result: total
+    sizes:
+    - 10
+  seed: 12
+  press:
+  - times: 1
+    t: 1 pupil
+  - times: 250
+    t: 250 pupils
+  axis:
+  - 0
+  - 10
+  bin: 1
+  mark:
+    to: 2
+  shows:
+  - value: last
+    t: Last pupil
+  - value: draws
+    t: Pupils
+  - value: average
+    t: Average of all
+  - value: marked
+    t: Sent to tutoring
+  tasks:
+  - t: Let at least 500 pupils guess. How many are sent to tutoring?
+    goal:
+      draws:
+      - 500
+      - 5000
+    done: About 1 in 20. They aren’t worse at guessing. They had bad luck.
+  hints:
+  - Press the second button twice.
+- kind: ask
+  alt: Pupils with two right answers or fewer take a second test.
+  caption: The ones who were sent to tutoring learn nothing there. Next week, they guess again. What’s their average
+    now?
+  guess: next-time-they-guess
+  views: []
+  options:
+  - t: About 2, as before
+  - t: About 5, like everybody
+  - t: About 8, it evens out
+- kind: ask
+  alt: First 2, 1, 2, 2, 0. A week later 5, 6, 4, 5, 5.
+  caption: 'The school reports: “From 1.4 to 5! Our tutoring works!” What really happened?'
+  views:
+  - t: Five pupils from tutoring
+    code:
+    - first     2  1  2  2  0
+    - a week on 5  6  4  5  5
+  options:
+  - t: They were picked for their bad luck
+    right: true
+    note: Yes. And bad luck doesn’t come back just because you were picked.
+  - t: Tutoring taught them to guess
+    note: You can’t learn to guess.
+  - t: Good luck made up for the bad luck
+    note: Nobody pays back. They have usual luck now, and that’s about 5.
+  then: Extreme results are part skill and part luck. Whoever was picked for an extreme result has usual luck next
+    time, and so comes closer to their own average. That happens without any cause. So always compare with others
+    who were picked in the same way.
+  after:
+    guess: next-time-they-guess
+    says:
+      About 2, as before: You guessed 2. But they aren’t worse at guessing than others.
+      About 5, like everybody: You guessed 5. Right, they’re ordinary guessers.
+      About 8, it evens out: You guessed 8. But luck doesn’t pay back. They guess like everybody else.

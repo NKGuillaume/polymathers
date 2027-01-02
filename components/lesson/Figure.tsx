@@ -2,6 +2,8 @@ import type { Figure as Fig, Still } from "@/lib/content/figure";
 import { Ask } from "./Ask";
 import { Board } from "./Board";
 import { Clues } from "./Clues";
+import { Crowd } from "./Crowd";
+import { Draws } from "./Draws";
 import { Explore } from "./Explore";
 import { Head, Label, SVG, W, wide } from "./ink";
 import { Fit } from "./Fit";
@@ -10,6 +12,7 @@ import { Motion } from "./Motion";
 import { Inline } from "./Prose";
 import { Shadow } from "./Shadow";
 import { Sheet } from "./Sheet";
+import { Values } from "./Values";
 
 type Of<K extends Fig["kind"]> = Extract<Fig, { kind: K }>;
 type P = readonly [number, number];
@@ -39,6 +42,9 @@ export function Figure({ figure: f, captionBeside = false }: { figure: Fig; capt
   if (f.kind === "clues") return <Clues board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "shadow") return <Shadow board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "fit") return <Fit board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "crowd") return <Crowd crowd={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "values") return <Values board={f} caption={f.caption} alt={f.alt} />;
+  if (f.kind === "draws") return <Draws board={f} caption={f.caption} alt={f.alt} />;
   if (f.kind === "ask") return <AskFigure f={f} />;
   if (f.kind !== "explore")
     return (

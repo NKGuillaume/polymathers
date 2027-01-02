@@ -1,0 +1,767 @@
+adding-chances:
+- kind: ask
+  alt: 'A short note: of 100 people, 40 open your email and 30 open your push message.'
+  caption: Take a guess. How many of them open at least one of the two?
+  guess: reach-both
+  views:
+  - t: 100 people
+    code:
+    - 40 open the email
+    - 30 open the push message
+  options:
+  - t: Exactly 70
+  - t: Somewhere from 40 to 70
+  - t: Fewer than 40
+- kind: crowd
+  alt: One hundred people in a grid. Squares opened the email, filled marks opened the push message, filled squares
+    opened both.
+  caption: Squares opened the email. Filled marks opened the push message. Filled squares opened both.
+  groups:
+    both: Both
+    onlyA: Email only
+    onlyB: Push only
+    neither: Neither
+  start:
+    both: 5
+    onlyA: 35
+    onlyB: 25
+  dials:
+  - turns: overlap
+    t: Opened both
+  shows:
+  - value: sum
+    t: Email + push message
+  - value: either
+    t: At least one
+  - value: neither
+    t: Neither
+  tasks:
+  - t: Turn the dial until 40 + 30 = 70 is the right answer.
+    goal:
+      either: 70
+    done: Nobody opened both, so nobody is counted twice.
+  - t: Now find the smallest number you can reach with 40 and 30.
+    goal:
+      either: 40
+    done: Everyone who opened the push message had opened the email, too. Only 40 people.
+  - t: Make it so that 45 people opened neither.
+    goal:
+      neither: 45
+    done: 15 opened both. 40 + 30 − 15 = 55, and 100 − 55 = 45.
+  hints:
+  - Nobody may open both.
+  - Push the two groups together as far as they go.
+  - 45 opened neither, so 55 opened at least one. How far is that from 70?
+- kind: ask
+  alt: The same hundred people. 40 opened the email, 30 the push message, and 15 of them opened both.
+  caption: Why can 40 + 30 be too many?
+  after:
+    guess: reach-both
+    says:
+      Exactly 70: You guessed exactly 70. That’s right only if nobody opens both.
+      Somewhere from 40 to 70: 'You guessed from 40 to 70. Right: it depends on how many open both.'
+      Fewer than 40: You guessed fewer than 40. But the 40 who open the email already count.
+  views: []
+  options:
+  - t: Some people opened nothing
+    note: They’re in neither number, so they don’t make the sum too big.
+  - t: Whoever opened both is in both numbers
+    right: true
+    note: Yes. They’re one person, and they were counted twice.
+  - t: Some people opened the email one day later
+    note: When they opened it doesn’t matter.
+  then: 'A or B: add the two chances, then take off the chance of both. If both can’t happen, there’s nothing to
+    take off.'
+- kind: ask
+  alt: 'Two facts about one hundred people: 60 open the email, 50 open the push message. How many open both is unknown.'
+  caption: What do you know for sure?
+  views:
+  - t: 100 people
+    code:
+    - 60 open the email
+    - 50 open the push message
+    - 'both: nobody counted'
+    lit:
+    - 2
+  options:
+  - t: Nothing, without the overlap
+    note: You know a little. Can 110 of 100 people open something?
+  - t: Exactly 10 open both
+    note: It could be more. All 50 could be among the 60.
+  - t: At least 10 open both
+    right: true
+    note: Yes. 60 + 50 is 110, and there are only 100 people.
+  then: Two shares alone don’t give you the overlap. So your reach lies somewhere from 60 to 100 people, and only
+    counting tells you where.
+multiplying-chances:
+- kind: crowd
+  alt: One hundred visitors in a grid. Squares clicked the ad, filled squares also signed up.
+  caption: Squares clicked the ad. Filled squares signed up afterward.
+  groups:
+    both: Clicked, signed up
+    onlyA: Clicked only
+    onlyB: Signed up, no click
+    neither: Didn’t click
+  start:
+    both: 10
+    onlyA: 40
+    onlyB: 0
+  dials:
+  - turns: size
+    t: Clicked the ad
+  - turns: inside
+    t: Of those, signed up
+  shows:
+  - value: both
+    t: Clicked and signed up
+  tasks:
+  - t: Keep the 50 clicks. Get 30 of the 100 visitors to sign up.
+    goal:
+      size: 50
+      both: 30
+    done: 60% of 50 is 30. A share of a share.
+  - t: Now only 30 click. Get 24 of them to sign up.
+    goal:
+      size: 30
+      both: 24
+    done: 80% of 30 is 24. Fewer clicks, and a larger share of them.
+  - t: Turn sign-ups up to 100% of those who click. How far do you get with 30 clicks?
+    goal:
+      size: 30
+      inside: 100
+    done: 30, and no further. Nobody signs up without clicking first.
+  hints:
+  - Leave the first dial at 50.
+  - Turn the first dial to 30. Then, what share of 30 is 24?
+  - Leave the first dial at 30.
+- kind: ask
+  alt: The report adds 50 percent and 20 percent and claims 70 percent. After the fix it multiplies and gets 10
+    percent.
+  caption: How can you tell that 70% is wrong, without any formula?
+  views:
+  - t: Mistake
+    code:
+    - 50% of visitors click
+    - 20% of those sign up
+    - 'both: 50 + 20 = 70%'
+    lit:
+    - 2
+  - t: Fix
+    code:
+    - 50% of visitors click
+    - 20% of those sign up
+    - 'both: 20% of 50% = 10%'
+    lit:
+    - 2
+  options:
+  - t: Only half clicked, so at most half can do both
+    right: true
+    note: Yes. A share of those who clicked can’t be more than all who clicked.
+  - t: Percentages can never be added to each other
+    note: 'Sometimes they can: 40% in one group and 10% in another.'
+  - t: 70% is too good for an ad
+    note: Maybe. But look at the numbers themselves.
+  then: 'A and then B: take the share of a share, so multiply. “And” never makes a group larger.'
+independent-events:
+- kind: ask
+  alt: 'A short note: a coin sends half of the visitors to page B, and 20 percent of all visitors own a dog.'
+  caption: Take a guess. What share of visitors sees page B **and** owns a dog?
+  guess: coin-and-dog
+  views:
+  - t: Your test
+    code:
+    - a coin picks page A or B
+    - 20% of visitors own a dog
+  options:
+  - t: About 10%
+  - t: About 20%
+  - t: You can’t know
+- kind: crowd
+  alt: One hundred visitors in a grid. Squares see page B, filled marks own a dog, filled squares do both.
+  caption: Squares see page B. Filled marks own a dog.
+  groups:
+    both: Page B, dog
+    onlyA: Page B, no dog
+    onlyB: Page A, dog
+    neither: Page A, no dog
+  start:
+    both: 16
+    onlyA: 34
+    onlyB: 4
+  dials:
+  - turns: overlap
+    t: Page B and a dog
+  shows:
+  - value: inside
+    t: Dogs on page B
+  - value: outside
+    t: Dogs on page A
+  tasks:
+  - t: Spread the dog owners so that both pages have the same share of them.
+    goal:
+      isSame: true
+    done: 20% on each side. Now the page tells you nothing about dogs.
+  - t: 'Now make the page a sure sign: no dog owner on page A.'
+    goal:
+      both: 20
+    done: 'See page A, and you know there’s no dog. Here 50% × 20% = 10% is wrong: it’s 20%.'
+  hints:
+  - There are 20 dog owners, and the two pages have 50 visitors each.
+  - Move all 20 dog owners to page B.
+- kind: ask
+  alt: One hundred visitors, half on each page, with 10 dog owners on page A and 10 on page B.
+  caption: The coin picks the page. Why may you multiply 50% by 20%?
+  after:
+    guess: coin-and-dog
+    says:
+      About 10%: 'You guessed 10%. Right: a coin doesn’t know who owns a dog.'
+      About 20%: You guessed 20%. But only half of the dog owners land on page B.
+      You can’t know: You guessed that you can’t know. With most things that’s right. But a coin doesn’t know who
+        owns a dog.
+  views: []
+  options:
+  - t: The coin leaves the same share of dogs on both pages
+    right: true
+    note: Yes. Half of the visitors, and half of the dog owners with them.
+  - t: Both numbers are below 100%
+    note: All chances are. That doesn’t let you multiply them.
+  - t: Dogs and pages are such different things
+    note: Hot days and ice cream are different, too, and still linked.
+  then: Two events are independent if knowing one doesn’t change the chance of the other. Then the share of everybody
+    is good enough, and you multiply.
+- kind: ask
+  alt: 'Two small counts: 3 of 10 phone visitors signed up, and 4 of 10 computer visitors.'
+  caption: Are phones and sign-ups linked?
+  views:
+  - t: 20 visitors
+    code:
+    - 'phone:    3 of 10 sign up'
+    - 'computer: 4 of 10 sign up'
+  options:
+  - t: Yes, 30% isn’t 40%
+    note: One more sign-up, and they’d be equal. That can be luck.
+  - t: You can’t tell from so few
+    right: true
+    note: Yes. Two groups of 10 almost never match exactly, even if the phone changes nothing.
+  - t: No, 3 and 4 are close
+    note: They could be linked. 20 visitors can’t show it.
+  then: Independence is about the chances behind the counts. Small counts jump around by luck. How much, you’ll
+    see later in this pathway.
+shared-cause:
+- kind: crowd
+  alt: One hundred mornings in a grid. On square mornings Ana was late, on filled ones Bo was late, on filled squares
+    both were.
+  caption: On squares, Ana was late. On filled marks, Bo was late.
+  groups:
+    both: Both late
+    onlyA: Only Ana late
+    onlyB: Only Bo late
+    neither: Both on time
+  start:
+    both: 10
+    onlyA: 10
+    onlyB: 10
+  dials:
+  - turns: overlap
+    t: Both late
+  shows:
+  - value: both
+    t: Both late
+  - value: neither
+    t: Both on time
+  tasks:
+  - t: They live apart and travel separately. Set what multiplying says.
+    goal:
+      both: 4
+    done: 20% of 20 mornings is 4.
+  - t: Now they ride the same bus, and only the bus ever makes them late.
+    goal:
+      both: 20
+    done: 20 mornings instead of 4. One late bus, two late people.
+  hints:
+  - Take 20% of Bo’s 20 late mornings.
+  - When the bus is late, both are. When it isn’t, neither is.
+- kind: ask
+  alt: A plan multiplies 20 percent by 20 percent and expects nobody at the door on 4 percent of mornings. After
+    the fix it says 20 percent.
+  caption: The office stays closed if both are late. What did the plan forget?
+  views:
+  - t: Mistake
+    code:
+    - 'Ana is late: 20%'
+    - 'Bo is late: 20%'
+    - 'nobody opens: 4%'
+    lit:
+    - 2
+  - t: Fix
+    code:
+    - Ana and Bo ride one bus
+    - 'the bus is late: 20%'
+    - 'nobody opens: 20%'
+    lit:
+    - 2
+  options:
+  - t: That 20% is a lot for two careful people
+    note: It is, but it’s in the plan already.
+  - t: That a third person could open
+    note: That would help. It doesn’t explain why 4% was wrong.
+  - t: That one bus can make both late
+    right: true
+    note: Yes. So both are late together, or not at all.
+  then: A shared cause makes two things happen together more often than multiplying says. Look for one before you
+    multiply.
+reversed-conditional:
+- kind: ask
+  alt: 'The same ten sign-ups and fifty phone users: 8 people are both. 8 of 50 phone users sign up, 8 of 10 sign-ups
+    use a phone.'
+  caption: Same 8 people. Why 16% one way, and 80% the other?
+  after:
+    guess: most-phone-users
+    says:
+      Yes, most of them do: You guessed yes. But only 8 of the 50 phone users signed up.
+      No, most of them don’t: You guessed no. In this crowd that’s right, but 80% alone couldn’t tell you.
+      You can’t tell from that: 'You guessed that you can’t tell. Right: 80% only looks at people who signed up.'
+  views:
+  - t: Phone users
+    code:
+    - 50 people use a phone
+    - 8 of them sign up
+    - 8 of 50 = 16%
+    lit:
+    - 0
+  - t: Sign-ups
+    code:
+    - 10 people sign up
+    - 8 of them use a phone
+    - 8 of 10 = 80%
+    lit:
+    - 0
+  options:
+  - t: Some of the people were counted twice over
+    note: It’s the same 8 both times, each counted once.
+  - t: They’re divided by two different groups
+    right: true
+    note: Yes. 8 of 50 phone users, and 8 of 10 sign-ups.
+  - t: One of the two is wrong
+    note: Both are right. They answer different questions.
+  then: Look for the group after “of” or “given”. Turn the sentence round, and the group changes, so the share does,
+    too.
+- kind: ask
+  alt: The report says that 95 percent of those who deleted the app got the weekly email. The fix adds that 95 percent
+    of all users get it.
+  caption: Does the email drive people away?
+  views:
+  - t: Report
+    code:
+    - Of those who left,
+    - 95% got the weekly email.
+  - t: Everybody
+    code:
+    - Of all users,
+    - 95% get the weekly email.
+  options:
+  - t: No, 95% is too low for that
+    note: Even 100% wouldn’t show it, if everybody gets the email.
+  - t: Yes, nearly all who left got it
+    note: And those who stayed? They got it, too.
+  - t: 'This doesn’t show it: nearly everybody gets the email'
+    right: true
+    note: Yes. Those who left got it exactly as often as everybody else.
+  then: 'Ask the question the other way round: of those who got the email, how many left, and how many of the others?'
+conditional-probability:
+- kind: ask
+  alt: 'A short note: 80 percent of all sign-ups come from a phone.'
+  caption: Take a guess. Do most phone users sign up?
+  guess: most-phone-users
+  views:
+  - t: Your numbers
+    code:
+    - Of 10 sign-ups,
+    - 8 came from a phone.
+  options:
+  - t: Yes, most of them do
+  - t: No, most of them don’t
+  - t: You can’t tell from that
+- kind: crowd
+  alt: One hundred visitors in a grid. Squares use a phone, filled marks signed up, filled squares did both.
+  caption: Squares use a phone. Filled marks signed up.
+  groups:
+    both: Phone, signed up
+    onlyA: Phone, didn’t
+    onlyB: Computer, signed up
+    neither: Computer, didn’t
+  start:
+    both: 8
+    onlyA: 42
+    onlyB: 2
+  dials:
+  - turns: overlap
+    t: Phone and signed up
+  looks:
+    a: Phone
+    b: Sign-ups
+  shows:
+  - value: inside
+    t: Signed up, given a phone
+  - value: back
+    t: Phone, given a sign-up
+  tasks:
+  - t: Look only at the phone users. What share of them signed up?
+    goal:
+      look: a
+    done: '8 of these 50: 16%. That’s “signed up, given a phone”.'
+  - t: Now look only at the sign-ups. What share of them used a phone?
+    goal:
+      look: b
+    done: '8 of these 10: 80%. The same 8 people, in another group.'
+  - t: Turn the dial until half of the sign-ups use a phone, just like half of everybody.
+    goal:
+      back: 50
+    done: '5 of 10. And now 10% sign up, phone or not: the phone tells you nothing.'
+  hints:
+  - Tap “Phone”.
+  - Tap “Sign-ups”.
+  - 10 people signed up. Half of them is 5.
+- kind: ask
+  alt: 'Two facts: of visitors who stay long, 30 percent sign up. Of visitors who leave quickly, 5 percent sign
+    up.'
+  caption: Somebody wants to lock visitors in for a minute, so more sign up. What’s wrong?
+  views:
+  - t: Visitors
+    code:
+    - 'stayed long:   30% sign up'
+    - 'left quickly:   5% sign up'
+  options:
+  - t: Maybe people who want the app stay longer anyway
+    right: true
+    note: Yes. Then it’s the interest that brings both, not the waiting.
+  - t: 30% is still less than half
+    note: It’s six times as much as 5%. That isn’t the trouble.
+  - t: A minute isn’t long enough
+    note: Nothing here says what a longer wait would do.
+  then: “Given” tells you whom you look at. It doesn’t tell you what causes what.
+bayes-rule:
+- kind: ask
+  alt: 'A short note: 10 of 100 sign-ups are bots. The alarm flags 90 percent of bots, and 10 percent of people.'
+  caption: '10 of 100 sign-ups are bots. One gets flagged. Take a guess: how likely is it a bot?'
+  guess: flagged-bot
+  views:
+  - t: Your alarm
+    code:
+    - flags 90% of bots
+    - flags 10% of people
+  options:
+  - t: About 90%
+  - t: About 50%
+  - t: About 10%
+- kind: crowd
+  alt: One hundred sign-ups in a grid. Squares are bots, filled marks are flagged, filled squares are flagged bots.
+  caption: Here, half of the sign-ups are bots.
+  groups:
+    both: Bot, flagged
+    onlyA: Bot, missed
+    onlyB: Person, flagged
+    neither: Person, not flagged
+  start:
+    both: 45
+    onlyA: 5
+    onlyB: 5
+  dials:
+  - turns: size
+    t: Bots in 100 sign-ups
+  - turns: inside
+    t: Bots that get flagged
+  - turns: outside
+    t: People that get flagged
+  shows:
+  - value: back
+    t: Bots among the flagged
+  tasks:
+  - t: 'Same alarm, your app: turn the bots down to 10.'
+    goal:
+      size: 10
+      inside: 90
+      outside: 10
+    done: 9 bots are flagged, and 9 people. A flag now means 50%, not 90%.
+  - t: Keep 10 bots. Make a flag a sure sign of a bot.
+    goal:
+      size: 10
+      back: 100
+    done: No person is flagged by mistake, so every flag is a bot.
+  - t: 'Now make the alarm useless: flag people as often as bots.'
+    goal:
+      size: 10
+      inside: 90
+      outside: 90
+    done: '81 people and 9 bots: 10% of the flagged are bots, the same as without any alarm.'
+  hints:
+  - Only move the first dial.
+  - Which flags aren’t bots? Get rid of those.
+  - 90% of bots are flagged. Flag 90% of people, too.
+- kind: ask
+  alt: Of 100 sign-ups, 9 flagged ones are bots and 9 flagged ones are people.
+  caption: The alarm finds 90% of bots. Why does a flag mean only 50%?
+  after:
+    guess: flagged-bot
+    says:
+      About 90%: You guessed 90%. That’s how often a bot is flagged, not how often a flag is a bot.
+      About 50%: 'You guessed 50%. Right: 9 flagged bots, 9 flagged people.'
+      About 10%: You guessed 10%. That was the chance before the alarm went off.
+  views:
+  - t: 10 bots
+    code:
+    - 90% are flagged
+    - 9 flagged bots
+    lit:
+    - 1
+  - t: 90 people
+    code:
+    - 10% are flagged
+    - 9 flagged people
+    lit:
+    - 1
+  options:
+  - t: The alarm misses a bot
+    note: It misses one. That bot isn’t among the flagged at all.
+  - t: 90% was measured wrongly
+    note: 'It’s right: 9 of 10 bots are flagged.'
+  - t: 10% of many people is as much as 90% of few bots
+    right: true
+    note: Yes. 9 of 90 people, and 9 of 10 bots.
+  then: 'Bayes’ rule: count those who show the clue with the cause, and without it. The chance is the first number,
+    divided by both together.'
+base-rates:
+- kind: ask
+  alt: 'The same alarm in an app without bots: it flags 10 percent of 100 people and no bots, because there are
+    none.'
+  caption: The alarm goes off in your friend’s app. What is the chance that it’s a bot?
+  views:
+  - t: Your app
+    code:
+    - 10 bots, 90 people
+    - 9 bots flagged
+    - 9 people flagged
+  - t: Friend’s app
+    code:
+    - 0 bots, 100 people
+    - 0 bots flagged
+    - 10 people flagged
+  options:
+  - t: 50%, the same alarm as yours
+    note: Same alarm, other crowd. Count the bots that could set it off.
+  - t: 0%
+    right: true
+    note: Yes. 10 people are flagged, and not one bot, because there are none.
+  - t: 90%, it’s a good alarm
+    note: It would find 90% of the bots. There are none.
+  then: How common the cause is before any clue is called the base rate. The same clue means much less where the
+    cause is rare.
+- kind: ask
+  alt: 'Two base rates: 2 percent bots on a normal day, 60 percent last night during the attack.'
+  caption: A sign-up from last night is flagged. Which base rate do you start from?
+  views:
+  - t: Bots
+    code:
+    - 'normal day:  2%'
+    - 'last night:  60%'
+  options:
+  - t: 60%, it’s from last night
+    right: true
+    note: Yes. The base rate has to fit the case in front of you.
+  - t: 2%, that’s the usual number
+    note: The usual number is for usual days. Last night wasn’t one.
+  - t: 31%, halfway between
+    note: Halfway fits neither a normal day nor last night.
+  then: Bayes’ rule is only as good as the numbers you feed it. Take the base rate from the group your case belongs
+    to.
+updating-on-clues:
+- kind: ask
+  alt: 'A short note: 1 in 100 sign-ups is a bot. Two separate clues, each 10 times as likely for a bot.'
+  caption: '1 in 100 sign-ups is a bot. Both clues show up. Take a guess: how likely is it a bot now?'
+  guess: two-clues
+  views:
+  - t: Two separate clues
+    code:
+    - 'fast typing: 10 times as'
+    - '  likely for a bot'
+    - 'odd address: 10 times as'
+    - '  likely for a bot'
+  options:
+  - t: About 2%
+  - t: About 20%
+  - t: About 50%
+- kind: explore
+  alt: Bars for bot and person. With no clue the bot bar is at 1 percent, with one clue at 9, with two at 50, with
+    three at 91.
+  caption: Each clue is 10 times as likely for a bot. Where is the biggest jump?
+  control: Separate clues
+  frames:
+  - t: no clue
+    figure:
+      kind: bars
+      top: 100
+      unit: '%'
+      alt: 'Two bars. A bot: 1 percent. A person: 99 percent.'
+      caption: '1 bot for every 99 people: exactly 1%.'
+      bars:
+      - t: A bot
+        v: 1
+        s: 1%
+        mark: true
+      - t: A person
+        v: 99
+        s: 99%
+  - t: one clue
+    figure:
+      kind: bars
+      top: 100
+      unit: '%'
+      alt: 'Two bars. A bot: 9 percent. A person: 91 percent.'
+      caption: '10 bots for every 99 people: about 9%.'
+      bars:
+      - t: A bot
+        v: 9
+        s: 9%
+        mark: true
+      - t: A person
+        v: 91
+        s: 91%
+  - t: two clues
+    figure:
+      kind: bars
+      top: 100
+      unit: '%'
+      alt: 'Two bars. A bot: 50 percent. A person: 50 percent.'
+      caption: '100 bots for every 99 people: about 50%.'
+      bars:
+      - t: A bot
+        v: 50
+        s: 50%
+        mark: true
+      - t: A person
+        v: 50
+        s: 50%
+  - t: three clues
+    figure:
+      kind: bars
+      top: 100
+      unit: '%'
+      alt: 'Two bars. A bot: 91 percent. A person: 9 percent.'
+      caption: '1,000 bots for every 99 people: about 91%.'
+      bars:
+      - t: A bot
+        v: 91
+        s: 91%
+        mark: true
+      - t: A person
+        v: 9
+        s: 9%
+- kind: ask
+  alt: 'The two sides step by step: 1 to 99, then 10 to 99, then 100 to 99.'
+  caption: Both clues are equally strong. Why did the second one lift you so much more?
+  after:
+    guess: two-clues
+    says:
+      About 2%: You guessed 2%. Each clue multiplies by 10, so it goes much faster.
+      About 20%: 'You guessed 20%, maybe as 10 + 10. But clues multiply: 10 × 10.'
+      About 50%: 'You guessed 50%. Right: 100 bots for every 99 people.'
+  views:
+  - t: 'Bots : people'
+    code:
+    - 'no clue       1 : 99'
+    - 'one clue     10 : 99'
+    - 'two clues   100 : 99'
+    lit:
+    - 2
+  options:
+  - t: The second clue is a better one
+    note: Both are 10 times as likely for a bot.
+  - t: It multiplied 10 bots, the first one only 1
+    right: true
+    note: Yes. 1 became 10, and 10 became 100. Times 10 both times.
+  - t: Each clue adds 10%, and by now it has piled up
+    note: That would give 21%. Clues multiply.
+  then: 'Write a hunch as two sides, bots : people. Each separate clue multiplies one side by how many times as
+    likely it is there.'
+- kind: ask
+  alt: The colleague starts with 0 bots for every 100 people. After ten clues, each ten times as likely for a bot,
+    it is still 0.
+  caption: Ten strong clues point to a bot. What does the colleague’s hunch say now?
+  views:
+  - t: You
+    code:
+    - 'start     1 : 999'
+    - '1 clue   10 : 999'
+    - '2 clues 100 : 999'
+  - t: Colleague
+    code:
+    - 'start     0 : 100'
+    - '1 clue    0 : 100'
+    - '2 clues   0 : 100'
+  options:
+  - t: Almost 100%, ten clues are enough
+    note: For you, yes. But what is 10 times 0?
+  - t: About 50%
+    note: 'Multiply it out: 0, times 10, times 10 …'
+  - t: Still 0%
+    right: true
+    note: Yes. 0 times 10 is 0, as often as you like.
+  then: If you start at exactly 0% or 100%, no clue can ever move you. Leave a little room for being wrong.
+linked-clues:
+- kind: crowd
+  alt: One hundred real people in a grid. Squares type fast, filled marks have an odd address, filled squares show
+    both clues.
+  caption: All 100 are real people. Squares type very fast. Filled marks have an odd address.
+  groups:
+    both: Both clues
+    onlyA: Types fast
+    onlyB: Odd address
+    neither: No clue
+  start:
+    both: 5
+    onlyA: 5
+    onlyB: 5
+  dials:
+  - turns: overlap
+    t: People with both clues
+  shows:
+  - value: inside
+    t: Odd address, if fast
+  - value: outside
+    t: Odd address, if not fast
+  tasks:
+  - t: 'Make the clues separate: an odd address is as common with fast typing as without.'
+    goal:
+      isSame: true
+    done: Only 1 of 100 people shows both. So if you see both, a person is unlikely.
+  - t: 'Now link them completely: whoever shows one shows the other.'
+    goal:
+      both: 10
+    done: 10 of 100 people show both. The second clue told you nothing that the first hadn’t.
+  hints:
+  - 10 of 100 people have an odd address. Among 10 fast ones, that’s how many?
+  - All 10 fast ones have an odd address.
+- kind: ask
+  alt: Three friends say that the app is down. In the second view, all three read it in the same post.
+  caption: How many clues do you have?
+  views:
+  - t: What you hear
+    code:
+    - 'Ana: “Sprout is down!”'
+    - 'Bo:  “Sprout is down!”'
+    - 'Cy:  “Sprout is down!”'
+  - t: Where from
+    code:
+    - Ana read the post
+    - Bo read the post
+    - Cy read the post
+  options:
+  - t: 'One: the post'
+    right: true
+    note: Yes. If the post is wrong, all three are wrong.
+  - t: 'Three: each friend is a voice'
+    note: Three voices, but none of them looked. They all repeat one post.
+  - t: 'None: friends aren’t evidence'
+    note: The post could be right. It counts, but once.
+  then: 'A second clue counts only if it’s separate: if it could have come out differently from the first. A repeated
+    clue counts once.'

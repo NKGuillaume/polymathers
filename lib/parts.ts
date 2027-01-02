@@ -1,4 +1,18 @@
 export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
+  "databases": [
+    ["db-01-tables", "Unit 1. Tables and data modeling"],
+    ["db-07-sql", "Unit 2. Queries and joins"],
+    ["db-13-indexes", "Unit 3. Indexes and query plans"],
+    ["db-18-transactions", "Unit 4. Transactions and safe changes"],
+    ["db-capstone", "Capstone"],
+  ],
+  "networking": [
+    ["net-01-life-of-a-request", "Unit 1. Addresses and names"],
+    ["net-08-tcp-udp", "Unit 2. Reliable delivery"],
+    ["net-12-http-requests", "Unit 3. HTTP and serving many visitors"],
+    ["net-19-tls", "Unit 4. Secure connections and debugging"],
+    ["net-capstone", "Capstone"],
+  ],
   "operating-systems": [
     ["os-01-what-an-os-does", "Unit 1. Processes and the kernel"],
     ["os-07-threads", "Unit 2. Threads and locks"],
@@ -109,6 +123,15 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["heat-flow", "Modern physics"],
     ["one-voice-message", "Capstone: One voice message"],
   ],
+  "statistics-hands-on": [
+    ["adding-chances", "Probability and Bayes"],
+    ["random-variables", "Averages and spread"],
+    ["uniform-and-binomial", "Distributions and samples"],
+    ["resampling", "Confidence intervals and tests"],
+    ["false-alarms-and-missed-effects", "False alarms and weak tests"],
+    ["correlation-and-causation", "Correlation and cause"],
+    ["linear-regression", "Fitting and predicting"],
+  ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],
     ["where-does-everything-land", "Matrices as transformations"],
@@ -134,6 +157,20 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["when-networks-fail", "Distributed failures, consistency and consensus"],
     ["batches-and-streams", "Batch, streaming and derived data"],
     ["the-best-seller-shelf", "Responsible design and integration"],
+  ],
+  "software-design": [
+    ["sd-01-what-complexity-is", "Unit 1. Complexity and deep modules"],
+    ["sd-07-layers", "Unit 2. Layers and interfaces"],
+    ["sd-12-pulling-down", "Unit 3. Pulling complexity down"],
+    ["sd-17-design-twice", "Unit 4. Design twice and clear code"],
+    ["sd-capstone", "Capstone"],
+  ],
+  "security": [
+    ["sec-01-assets", "Unit 1. Assets and trust"],
+    ["sec-07-authn", "Unit 2. Authentication and secrets"],
+    ["sec-12-encrypt", "Unit 3. Encryption and integrity"],
+    ["sec-17-injection", "Unit 4. Attacks and defenses"],
+    ["sec-capstone", "Capstone"],
   ],
 };
 
