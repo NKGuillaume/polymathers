@@ -630,7 +630,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The wobble was made up by sampling
+    - Sampling made it up
     wrong:
     - t: It really wobbles
       note: Then it would do so at any rate.

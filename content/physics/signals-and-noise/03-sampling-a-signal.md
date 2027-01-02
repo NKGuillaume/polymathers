@@ -355,7 +355,7 @@ exercises:
   - kind: choice
     ask: What does it take for that?
     right:
-    - More than two for each wave of the highest tone
+    - More than two for each wave
     wrong:
     - t: An endless number of measurements
       note: Two and a bit are enough.

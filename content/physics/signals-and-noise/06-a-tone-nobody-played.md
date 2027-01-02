@@ -144,7 +144,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - Samples were left out without a filter
+    - Samples were simply left out
     wrong:
     - t: The bird sang differently
       note: It’s the same recording.
@@ -247,7 +247,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - Somebody disturbs the channel in the evening
+    - Somebody disturbs the channel
     wrong:
     - t: The router is too weak
       note: The signal is as strong as in the morning.
@@ -292,7 +292,7 @@ exercises:
   - kind: choice
     ask: 'Your claim: what’s going on?'
     right:
-    - The amplifier makes the noise bigger, too
+    - The noise gets bigger, too
     wrong:
     - t: The amplifier is broken
       note: 'It does just what it should: 100 times.'

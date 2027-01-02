@@ -106,6 +106,8 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["electric-charge", "Electric circuits"],
     ["magnetic-force", "Magnetism and electronics"],
     ["radio-waves", "Signals and noise"],
+    ["heat-flow", "Modern physics"],
+    ["one-voice-message", "Capstone: One voice message"],
   ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],

@@ -162,7 +162,7 @@ exercises:
   - kind: choice
     ask: What helps?
     right:
-    - Keep the cable away from the wall plug
+    - Move the cable away
     wrong:
     - t: Take even more samples
       note: It’s been caught correctly.
