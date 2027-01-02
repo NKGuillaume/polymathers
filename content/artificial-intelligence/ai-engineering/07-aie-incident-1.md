@@ -22,15 +22,17 @@ exercises:
   solved:
   - Date accuracy fell on a fixed set
   - Correct dates 49 to 41
-  - Compare the eight net lost successes by term and replay with current notices. If dates still fail, inspect generation.
+  - Read the questions it used to get right and now misses
   parts:
   - kind: choice
     ask: Which claim fits the evidence?
     right:
     - Date accuracy fell on a fixed set
     wrong:
-    - t: The survey proves correctness
-      note: The same cases lost eight correct dates. Preference measures a different outcome.
+    - t: The students can’t be telling the truth
+      note: They say that they like it, and that can be true. It’s just another question.
+    - t: The new version is better in every way
+      note: Look at the dates. Something got worse.
     reply: The same cases lost eight correct dates. Preference measures a different outcome.
   - kind: line
     ask: Which entry best separates the two explanations?
@@ -41,25 +43,28 @@ exercises:
   - kind: choice
     ask: What would you change and retest?
     right:
-    - Compare the eight net lost successes by term and replay with current notices. If dates still fail, inspect
-      generation.
+    - Read the questions it used to get right and now misses
     wrong:
-    - t: Use satisfaction as the sole release gate
-      note: The same cases lost eight correct dates. Preference measures a different outcome.
-    reply: The same cases lost eight correct dates. Preference measures a different outcome.
+    - t: Release it, since the students like it so much
+      note: They’d like it less with a missed deadline.
+    - t: Write 50 new questions and forget the old ones
+      note: Then you can’t compare the two versions anymore.
+    reply: At least eight questions got worse. What do they have in common? After the repair, run the same 50 again.
 - key: retry-case
   concept: evaluating-open-answers
   kind: check
   dimension: application
   difficulty: 2
   prompt: Which metric tests factual quality directly?
-  reference_answer: Satisfaction and factual accuracy measure different things.
+  reference_answer: You can only count right answers if you know the right answers.
   format: choice
   options:
-  - text: Correct dates on labeled questions
+  - text: Correct dates on questions with a known answer
     correct: true
-  - text: Thumbs up on the greeting
-    note: Satisfaction and factual accuracy measure different things.
+  - text: Thumbs up after the greeting
+    note: That measures how people feel about it.
+  - text: How long the answers are
+    note: Long answers can have wrong dates, too.
   case_of: case
 - key: evidence
   concept: evaluating-open-answers
@@ -79,13 +84,15 @@ exercises:
   dimension: application
   difficulty: 2
   prompt: A revised assistant gains 20 likes but fails one required privacy test. Which result blocks release?
-  reference_answer: A hard requirement is enforced before preferences.
+  reference_answer: Musts come first. Likes only count among versions that pass them.
   format: choice
   options:
   - text: The privacy failure
     correct: true
-  - text: The net gain in likes
-    note: A hard requirement is enforced before preferences.
+  - text: The 20 new likes, as they’re more
+    note: 20 to 1 sounds clear. But a must isn’t a vote.
+  - text: Neither, they cancel each other out
+    note: A must can’t be paid for with likes.
 ---
 
 ## Popular but less accurate {#investigate}
@@ -106,9 +113,9 @@ Students like the new Front Desk. Its benchmark fell. Find the regression before
 - Correct dates 49 to 41
 - Median response time unchanged
 
-**Finding.** The same cases lost eight correct dates. Preference measures a different outcome. Compare the eight net lost successes by term and replay with current notices. If dates still fail, inspect generation.
+**Finding.** The same cases lost eight correct dates. Preference measures a different outcome. Read the questions that the old version got right and the new one misses. Look for what they have in common, such as a missing semester. After the repair, run the same 50 questions again.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Engineering guide](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+- [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) on why you need more than user ratings.

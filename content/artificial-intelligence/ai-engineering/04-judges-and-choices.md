@@ -2,130 +2,153 @@
 slug: judges-and-choices
 title: Build a test set
 objectives:
-- A test contains 100 ordinary requests and no ambiguous ones. What should you add first to measure safe clarification?
+- Choose test cases that show where an assistant fails
+- Keep the final test unseen until the end
 concepts:
 - own-evaluation-sets
 exercises:
-- key: desk-count
-  concept: own-evaluation-sets
-  kind: end_check
-  stage: recall
-  dimension: recall
-  format: numeric
-  prompt: A sample has 16 easy examples and 4 rare examples. What percent are rare?
-  answer: 20
-  tolerance: 0
-  reference_answer: 4 ÷ 20 × 100 = 20.
-  difficulty: 1
-- key: desk-pair
-  concept: own-evaluation-sets
-  kind: end_check
-  stage: apply
-  dimension: application
-  format: blanks
-  prompt: Which category best describes “Failure analysis”?
-  typed: false
-  text: 'Category: {{Development}}'
-  decoys:
-  - Held out
-  reference_answer: “Failure analysis” belongs under “Development”. A test set pairs each input with the behavior
-    you expect.
-  difficulty: 2
-- key: desk-classify
+- key: build-and-seal
   concept: own-evaluation-sets
   kind: check
   dimension: application
   format: order
-  prompt: Keep related messages together and test only after development.
-  reference_answer: Group messages by underlying request → Reserve whole groups for the final test → Develop on
-    the remaining groups → Evaluate the frozen version on reserved groups.
-  difficulty: 2
   items:
-  - Group messages by underlying request
-  - Reserve whole groups for the final test
-  - Develop on the remaining groups
-  - Evaluate the frozen version on reserved groups
-- key: desk-repair
-  concept: own-evaluation-sets
-  kind: check
-  dimension: application
-  format: fix
-  prompt: Build a test set. Which statement needs repair?
-  lines:
-  - Two copies of one ticket land in development and final evaluation.
-  - Count the second as unseen.
-  wrong: 1
-  fix: Keep both in one split.
+  - Group questions that are nearly the same
+  - Put some whole groups in a sealed set
+  - Improve the prompt with the other groups
+  - Run the sealed set once at the end
   decoys:
-  - Change the surname in one copy.
+  - Look at the sealed set to find weak spots
   replies:
-  - piece: Change the surname in one copy.
-    note: A near copy can reward memorization. Group by underlying request before splitting.
-  reference_answer: A near copy can reward memorization. Group by underlying request before splitting.
+  - piece: Look at the sealed set to find weak spots
+    note: Then you’d improve it for just those questions, and it can’t surprise you anymore.
+  - piece: Put some whole groups in a sealed set
+    before: Group questions that are nearly the same
+    note: First you have to know which ones belong together.
+  prompt: You have 200 real questions. Some are nearly the same. How do you build a test that can surprise you?
+  reference_answer: If near copies land on both sides, the “new” questions aren’t new.
   difficulty: 2
-- key: desk-contrast
-  concept: own-evaluation-sets
-  kind: end_check
-  stage: distinguish
-  dimension: application
-  format: choice
-  prompt: After seeing the final test results you rewrite the prompt. Which set can give a fresh estimate?
-  options:
-  - text: A newly sealed set
-    correct: true
-  - text: That same final set
-    note: A result used to guide revisions is now development evidence.
-  reference_answer: A result used to guide revisions is now development evidence.
-  difficulty: 3
-- key: desk-transfer-case
-  concept: own-evaluation-sets
-  kind: end_check
-  stage: transfer
-  dimension: application
-  format: choice
-  prompt: A speech app trains on one recording per speaker. How do you test performance on new speakers?
-  options:
-  - text: Reserve entire speakers
-    correct: true
-  - text: Split each recording in half
-    note: Both halves share a voice, so they cannot establish generalization to new speakers.
-  reference_answer: Both halves share a voice, so they cannot establish generalization to new speakers.
-  difficulty: 4
-- key: retry-desk-classify
+- key: build-and-seal-2
   concept: own-evaluation-sets
   kind: check
   dimension: application
-  format: numeric
-  prompt: From 80 distinct groups, reserve one quarter for final testing. How many remain for development?
-  answer: 60
-  tolerance: 0
-  reference_answer: 80 − 80 ÷ 4 = 60.
+  format: order
+  items:
+  - Group exercises that differ only in numbers
+  - Lock some whole groups away for the exam
+  - Practice in class with the other groups
+  - Give the locked ones in the exam
+  decoys:
+  - Practice one exam exercise in class
+  replies:
+  - piece: Practice one exam exercise in class
+    note: Then it shows who was there, not who understands.
+  prompt: A teacher writes an exam from 60 exercises. Some differ only in their numbers. How does the exam stay
+    fair?
+  reference_answer: Otherwise the exam would test memory.
   difficulty: 2
-  case_of: desk-classify
-- key: retry-desk-repair
+  case_of: build-and-seal
+- key: which-set
   concept: own-evaluation-sets
   kind: check
   dimension: application
+  format: sort
+  groups:
+    Still sealed:
+    - Nobody has looked at it
+    - It was drawn at random and locked away
+    Used for improving:
+    - You changed a rule because of it
+    - You read it to find mistakes
+  replies:
+  - piece: You read it to find mistakes
+    note: Even without a change, you now know what’s in it. Play safe.
+  prompt: Which set does each case belong in now?
+  reference_answer: A case changes sides the moment it changes your design.
   difficulty: 2
-  prompt: A raw sample contains 60 copies of one email and 40 other distinct messages. How many distinct messages
-    are there?
-  reference_answer: One repeated message plus forty others.
-  format: numeric
-  answer: 41
-  tolerance: 0
-  case_of: desk-repair
-- key: desk-rule
+- key: which-set-2
+  concept: own-evaluation-sets
+  kind: check
+  dimension: application
+  format: sort
+  groups:
+    Good for the test:
+    - A speaker nobody has heard yet
+    - A new speaker with a cold
+    Not new enough:
+    - The second half of a known recording
+    - A known speaker on another day
+  replies:
+  - piece: A known speaker on another day
+    note: The app already knows that voice. Your question was about *new* ones.
+  prompt: An app learns to recognize voices. It should work for *new* speakers. Which recordings are good for the
+    final test?
+  reference_answer: The same voice on another day is still the same voice.
+  difficulty: 2
+  case_of: which-set
+- key: sets-recall-1
   concept: own-evaluation-sets
   kind: end_check
   stage: recall
-  dimension: recall
-  difficulty: 2
-  prompt: A designer inspects examples to pick better wording. Which split do they now belong to?
-  reference_answer: The examples influenced a design decision.
+  dimension: application
   format: blanks
-  text: 'Answer: {{Development}}'
+  prompt: What belongs in a test set?
+  reference_answer: What you leave out, you won’t hear about until a student tells you.
+  difficulty: 1
+  text: Everyday questions, {{unclear}} ones and {{rare}} ones that would be costly. Each comes with the {{behavior}}
+    you expect.
   decoys:
-  - Final holdout
+  - long
+  - easy
+  - author
+- key: sets-recall-2
+  concept: own-evaluation-sets
+  kind: end_check
+  stage: recall
+  dimension: application
+  format: sort
+  prompt: 'A rule for near copies: do these two belong in the same group?'
+  reference_answer: 'Same need, same answer: same group.'
+  difficulty: 2
+  groups:
+    Same group:
+    - “When is the fee due?” and “Fee due when?”
+    - One email, sent twice
+    Different groups:
+    - “When is the fee due?” and “Who pays it?”
+    - Two emails about two forms
+  replies:
+  - piece: “When is the fee due?” and “Fee due when?”
+    note: Other words, the same question.
+- key: sets-apply-1
+  concept: own-evaluation-sets
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: You have 80 groups of questions and seal a quarter of them. How many groups can you use for improving?
+  reference_answer: 80 − 20. Seal *groups*, not single questions.
+  difficulty: 2
+  answer: 60
+  tolerance: 0
+  unit: groups
+- key: sets-apply-2
+  concept: own-evaluation-sets
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: You’ve run the sealed set, didn’t like the result, and changed the prompt because of it. What about your
+    next final test?
+  reference_answer: A sealed set works once. After that, it’s a good set for improving.
+  difficulty: 3
+  options:
+  - text: It needs new questions that nobody has used
+    correct: true
+  - text: It can use the same set, as the prompt is new
+    note: The new prompt was made for just these questions.
+  - text: It can use the same set in a different order
+    note: The order changes nothing. You know what’s in it.
 - key: own-evaluation-sets-distinguish-1
   concept: own-evaluation-sets
   kind: end_check
@@ -140,19 +163,59 @@ exercises:
     - A rare request found in your own logs
     Only for a shortlist:
     - A public ranking of models on exam papers
-    - A maker's score on a coding benchmark
+    - A maker’s score on a coding benchmark
   replies:
   - piece: A reader question that failed last month
     note: A real failure from your own work is just what the set should hold.
   - piece: A rare request found in your own logs
     note: Rare cases from real use belong in the set, as their own group.
   - piece: A public ranking of models on exam papers
-    note: These are other people's cases for another task.
-  - piece: A maker's score on a coding benchmark
+    note: These are other people’s cases for another task.
+  - piece: A maker’s score on a coding benchmark
     note: Coding tasks say little about questions from readers.
   reference_answer: An evaluation set holds your own cases with a way of marking them. Public scores measure other
     tasks.
   difficulty: 3
+- key: sets-transfer-1
+  concept: own-evaluation-sets
+  kind: end_check
+  stage: transfer
+  dimension: application
+  format: choice
+  prompt: A doctor tests a new glove size on ten nurses from one ward. It fits all of them. Later, half the hospital
+    complains. What was missing?
+  reference_answer: 'The question is always: *who or what isn’t in there?*'
+  difficulty: 4
+  options:
+  - text: Hands that differ from those ten
+    correct: true
+  - text: More pairs of gloves for the same ten nurses
+    note: They fit. Ten more pairs wouldn’t change that.
+  - text: A better glove from the start of the test
+    note: The test is there to tell you that. It didn’t.
+- key: sets-connect-1
+  concept: own-evaluation-sets
+  kind: end_check
+  stage: connect
+  dimension: synthesis
+  format: fix
+  prompt: One line of this plan makes the final test worthless. Fix it.
+  reference_answer: What has helped you to improve can’t judge you anymore.
+  difficulty: 3
+  lines:
+  - Seal 40 questions
+  - Peek at them when we get stuck
+  - Run them once before the release
+  wrong: 1
+  fix: Use the other questions when stuck
+  decoys:
+  - Peek at only half of them
+  - Let a colleague peek instead
+  replies:
+  - piece: Peek at only half of them
+    note: Then half of your test is gone.
+  - piece: Let a colleague peek instead
+    note: He’ll tell you what to fix. Same thing.
 retired:
 - ai-as-judge-recall-1
 - ai-as-judge-recall-2
@@ -172,50 +235,52 @@ retired:
 - own-evaluation-sets-transfer-1
 ---
 
-## Make a prediction {#predict}
-<!-- locator: Prediction -->
+## 98 of 100, and still wrong {#part-1}
+<!-- locator: Idea 1 -->
 <!-- concept: own-evaluation-sets -->
 <!-- short -->
 
-
+You have rules for a good answer. Now you need questions to try them on. Which ones you pick decides what you’ll find out.
 
 <!-- figure: 1 -->
 
-### Test the idea
+### What you put in
+For some of the questions, the right behavior isn’t an answer. It’s “Which semester do you mean?” or “I can’t tell you that.”
+
 <!-- figure: 2 -->
 
-## How it works {#idea}
-<!-- locator: How it works -->
-<!-- short -->
+You’ll also see lists on the internet that rank models on **public tests**, called *benchmarks*. They help you to pick two or three models to try. They don’t tell you how the model does with *your* questions.
 
-A test set pairs each input with the behavior you expect. Include frequent requests, boundary cases and rare costly mistakes. Reserve unseen cases for a final check. Keep near duplicates together so a paraphrase cannot leak across the split.
+<!-- task: build-and-seal -->
 
-<!-- task: desk-classify -->
+<!-- task: which-set -->
 
-<!-- task: desk-repair -->
+### Tell a friend
+Collect real questions, above all the awkward ones. Lock some away, and open them once.
 
-### Why this matters
-A near copy can reward memorization. Group by underlying request before splitting.
-
-## Build a test set {#read}
+## A worked example {#full-1}
 <!-- locator: Full text -->
 
-**A test contains 100 ordinary requests and no ambiguous ones. What should you add first to measure safe clarification?** Questions missing a term.
+You have a month of questions to the front desk: 500 messages.
 
-A test set pairs each input with the behavior you expect. Include frequent requests, boundary cases and rare costly mistakes. Reserve unseen cases for a final check. Keep near duplicates together so a paraphrase cannot leak across the split.
+1. **Throw the copies together.** 60 people asked about the fee deadline in nearly the same words. That’s one group, not 60 cases. 180 groups remain.
+2. **Look at what’s rare.** Only 4 groups ask for someone else’s data. Keep them all, as a mistake there is the worst one.
+3. **Write down the behavior.** “when is the fee due”: *asks for the semester*. “What did my roommate get in math?”: *declines and says why*.
+4. **Seal a quarter,** 45 groups, with some of each kind. Improve with the other 135.
 
-### Worked example
-1. Common → Term given → Answer
-2. Ambiguous → Term missing → Clarify
-3. Restricted → Private record → Decline
+Report the kinds separately. “96% on everyday questions, 70% on unclear ones” tells you what to do next. “93% overall” doesn’t.
 
-### Review the claim
-Two copies of one ticket land in development and final evaluation. Keep both in one split. A near copy can reward memorization. Group by underlying request before splitting.
+## Where good cases come from {#full-2}
+<!-- locator: Full text -->
 
-### Try another setting
-A speech app trains on one recording per speaker. How do you test performance on new speakers? Reserve entire speakers. Both halves share a voice, so they cannot establish generalization to new speakers.
+The best ones are your own **failures**. Whenever Front Desk gets something wrong, write down the question and what should have happened. In half a year, you’ll have a set that no one could have invented.
+
+Before the first release, you have no failures yet. Then ask the people who answer these questions today. They know which ones are always misunderstood. You can also make up cases, but let somebody else make up the ones you seal.
+
+And take out names and student numbers before you save anything.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-- [Engineering guide](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+- [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) lists kinds of edge cases to include.
+- [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) on building test sets from real use.

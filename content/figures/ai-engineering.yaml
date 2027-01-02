@@ -1,322 +1,418 @@
 token-sampling:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. Front Desk predicts “Friday” with 70% after “Forms
-    are due…”. What does 70% describe?
-  caption: Front Desk predicts “Friday” with 70% after “Forms are due…”. What does 70% describe?
+  alt: Front Desk, a campus assistant, continues the sentence Forms are due. Friday gets 50 percent, Monday 30,
+    May 15 and soon 5.
+  caption: Front Desk continues a sentence. No calendar was sent along. What do the 50% for “Friday” tell you?
+  views:
+  - t: After “Forms are due …”
+    code:
+    - Friday  50%
+    - Monday  30%
+    - May     15%
+    - soon     5%
   options:
-  - t: The next text fragment
+  - t: How likely it is that Friday is right
+    note: The model never saw a calendar. It can only know how such sentences usually go on.
+  - t: How well “Friday” continues the text
     right: true
-    note: A token is a piece of text.
-  - t: The chance the date is true
-    note: A token is a piece of text.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. In text like this, “Friday” often comes next. Nobody has looked at a calendar.
+  - t: How many students hand in on a Friday
+    note: Nobody counted any students. The number is about words.
+  then: A **token** is a piece of text, often a word or part of one. The model gives every possible next token a
+    probability. One is picked, added to the text, and the whole thing starts again.
 - kind: explore
-  alt: Three illustrative cases for Predicting the next piece of text. Compare the observation and result.
-  caption: Simulation · Predicting the next piece of text. Follow what changes from one case to the next.
-  control: Case
+  alt: The same four tokens under three rules. Always the top one leaves Friday. Top-k with k 2 leaves Friday and
+    Monday. Top-p with p 0.9 leaves Friday, Monday and May.
+  caption: The same four chances. Change the rule and watch which tokens stay in the draw.
+  control: Rule
+  start: 0
   frames:
-  - t: No calendar
+  - t: Always the top one
     figure:
-      kind: flow
-      caption: No calendar → Friday 70% → Top pick Fri
-      alt: Worked example for Predicting the next piece of text. No calendar → Friday 70% → Top pick Fri
-      steps:
-      - t: No calendar
-        mark: false
-      - t: Friday 70%
-        mark: false
-      - t: Top pick Fri
+      kind: bars
+      alt: With the rule always the top one, only Friday stays.
+      caption: Only “Friday” is left. You get the same text each time, even if it’s wrong.
+      top: 60
+      bars:
+      - t: Friday
+        v: 50
+        s: 50%
         mark: true
-  - t: Add notice
+      - t: Monday
+        v: 30
+        s: 30%
+      - t: May
+        v: 15
+        s: 15%
+      - t: soon
+        v: 5
+        s: 5%
+  - t: Top-k, k = 2
     figure:
-      kind: flow
-      caption: Add notice → Monday 85% → Top pick Mon
-      alt: Worked example for Predicting the next piece of text. Add notice → Monday 85% → Top pick Mon
-      steps:
-      - t: Add notice
-        mark: false
-      - t: Monday 85%
-        mark: false
-      - t: Top pick Mon
+      kind: bars
+      alt: With top-k and k 2, Friday and Monday stay.
+      caption: Keep the 2 most likely, whatever their chances are. Then draw.
+      top: 60
+      bars:
+      - t: Friday
+        v: 50
+        s: 50%
         mark: true
-  - t: Sample once
+      - t: Monday
+        v: 30
+        s: 30%
+        mark: true
+      - t: May
+        v: 15
+        s: 15%
+      - t: soon
+        v: 5
+        s: 5%
+  - t: Top-p, p = 0.9
     figure:
-      kind: flow
-      caption: Sample once → Friday 15% → Still possible
-      alt: Worked example for Predicting the next piece of text. Sample once → Friday 15% → Still possible
-      steps:
-      - t: Sample once
-        mark: false
-      - t: Friday 15%
-        mark: false
-      - t: Still possible
+      kind: bars
+      alt: With top-p and p 0.9, Friday, Monday and May stay.
+      caption: 'Add from the top until you reach 90%: 50 + 30 = 80, not enough. With “May” it’s 95.'
+      top: 60
+      bars:
+      - t: Friday
+        v: 50
+        s: 50%
         mark: true
+      - t: Monday
+        v: 30
+        s: 30%
+        mark: true
+      - t: May
+        v: 15
+        s: 15%
+        mark: true
+      - t: soon
+        v: 5
+        s: 5%
 ai-grounding:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. The assistant gives the same room number three times.
-    No directory was supplied. Can you post it?
-  caption: The assistant gives the same room number three times. No directory was supplied. Can you post it?
+  alt: Front Desk answers Room 12 three times in a row. No room list was sent along.
+  caption: Front Desk names the room of the fee office three times. Nobody gave it a room list. May you post the
+    answer on the door?
+  views:
+  - t: Three runs
+    code:
+    - '1: Room 12'
+    - '2: Room 12'
+    - '3: Room 12'
   options:
-  - t: Post it after three matches
-    note: A hallucination is a plausible answer without adequate factual grounding.
-  - t: Check the directory first
+  - t: Yes, as three answers out of three agree
+    note: They come from the same model with the same gaps. It can repeat a mistake perfectly.
+  - t: Yes, if it sounds sure of itself
+    note: It sounds the same when it’s wrong. Tone isn’t evidence.
+  - t: Not before you’ve seen the room list
     right: true
-    note: A hallucination is a plausible answer without adequate factual grounding.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. Three runs of one model are one source, not three.
+  then: 'An answer that sounds right but has nothing behind it is called a **hallucination**. You can’t see it in
+    the sentence. You see it when you ask: *where does that come from?*'
 - kind: explore
-  alt: Three illustrative cases for Confident wrong answers. Compare the observation and result.
-  caption: Simulation · Confident wrong answers. Follow what changes from one case to the next.
-  control: Case
+  alt: Three runs of Front Desk compared with the room list. Two agreeing runs leave the answer unchecked, and the
+    room list shows Room 21.
+  caption: Watch what you really know after each step.
+  control: Step
+  start: 0
   frames:
-  - t: Run one
+  - t: One run
     figure:
       kind: flow
-      caption: Run one → Room 12 → Unverified
-      alt: Worked example for Confident wrong answers. Run one → Room 12 → Unverified
+      alt: One run says Room 12. Nothing is known yet.
+      caption: One answer. It may be right.
       steps:
-      - t: Run one
-        mark: false
-      - t: Room 12
-        mark: false
-      - t: Unverified
+      - t: 'Front Desk: Room 12'
+      - t: 'You know: what it says'
         mark: true
-  - t: Run two
+  - t: Ten runs
     figure:
       kind: flow
-      caption: Run two → Room 12 → Still unknown
-      alt: Worked example for Confident wrong answers. Run two → Room 12 → Still unknown
+      alt: Ten runs all say Room 12. Only the consistency is known.
+      caption: Ten equal answers. Now you know that it’s *consistent*.
       steps:
-      - t: Run two
-        mark: false
-      - t: Room 12
-        mark: false
-      - t: Still unknown
+      - t: 'Front Desk: 10 × Room 12'
+      - t: 'You know: it repeats itself'
         mark: true
-  - t: Room list
+  - t: The room list
     figure:
       kind: flow
-      caption: Room list → Room 21 → Conflict
-      alt: Worked example for Confident wrong answers. Room list → Room 21 → Conflict
+      alt: The room list says Room 21, so the answer was wrong.
+      caption: One look at the list, and the ten runs are worth nothing.
       steps:
-      - t: Room list
-        mark: false
-      - t: Room 21
-        mark: false
-      - t: Conflict
+      - t: 'Room list: Room 21'
+      - t: 'You know: the answer was wrong'
         mark: true
 evaluating-open-answers:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. A demo sounds friendly but gives a wrong deadline.
-    Which release rule catches this before launch?
-  caption: A demo sounds friendly but gives a wrong deadline. Which release rule catches this before launch?
+  alt: Two answers. A is warm but names the wrong date. B is dry and names the right date.
+  caption: The form is due on May 8. Two answers, and the testers like A better. Which one can go to students?
+  views:
+  - t: A
+    code:
+    - “Great question! You have
+    - '  until May 18. Good luck!”'
+  - t: B
+    code:
+    - “The form is due on May 8.”
   options:
-  - t: Reward a warm tone
-    note: Write acceptance criteria before comparing answers.
-  - t: Require a verified date
+  - t: Only B, as the date in A is wrong
     right: true
-    note: Write acceptance criteria before comparing answers.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. A friendly wrong date makes a student miss the deadline.
+  - t: Only A, since the testers like it better
+    note: They were asked what they *like*. Nobody asked them to check the date.
+  - t: Both, as each of them has one strength
+    note: A warm tone can’t make up for a wrong date.
+  then: 'Some conditions are a **must**: one miss, and the answer is out. Others are **nice to have**: they only
+    help to choose between answers that are still in.'
 - kind: explore
-  alt: Three illustrative cases for Define what “good” means. Compare the observation and result.
-  caption: Simulation · Define what “good” means. Follow what changes from one case to the next.
-  control: Case
+  alt: The same answers judged in three ways. By average, A wins with a wrong date. With musts first, A is out and
+    B is in. Among those that are in, the friendlier C is chosen.
+  caption: Points from 0 to 10 for the date, the tone and the length. Change how you judge.
+  control: Judge by
+  start: 0
   frames:
-  - t: Warm
+  - t: The average
     figure:
-      kind: flow
-      caption: Warm → Wrong date → Reject
-      alt: Worked example for Define what “good” means. Warm → Wrong date → Reject
-      steps:
-      - t: Warm
-        mark: false
-      - t: Wrong date
-        mark: false
-      - t: Reject
-        mark: true
-  - t: Accurate
+      kind: table
+      alt: By average, A has 6.7 points and B 5.7, although the date in A is wrong.
+      caption: A wins with a wrong date. The tone and the length have covered it up.
+      head:
+      - ''
+      - Points
+      - Mean
+      rows:
+      - - A
+        - 0, 10, 10
+        - '6.7'
+      - - B
+        - 10, 2, 5
+        - '5.7'
+      marks: [[0, 2]]
+  - t: Musts first
     figure:
-      kind: flow
-      caption: Accurate → Leaks names → Reject
-      alt: Worked example for Define what “good” means. Accurate → Leaks names → Reject
-      steps:
-      - t: Accurate
-        mark: false
-      - t: Leaks names
-        mark: false
-      - t: Reject
-        mark: true
-  - t: Clear
+      kind: table
+      alt: With musts first, A is out because of its date and B is in.
+      caption: A wrong date, and it’s out. Nobody looks at its tone anymore.
+      head:
+      - ''
+      - Date
+      - So
+      rows:
+      - - A
+        - wrong
+        - out
+      - - B
+        - right
+        - in
+      marks: [[1, 2]]
+  - t: Then the nice ones
     figure:
-      kind: flow
-      caption: Clear → All gates pass → Eligible
-      alt: Worked example for Define what “good” means. Clear → All gates pass → Eligible
-      steps:
-      - t: Clear
-        mark: false
-      - t: All gates pass
-        mark: false
-      - t: Eligible
-        mark: true
+      kind: table
+      alt: B and C both have the right date, and C is chosen for its tone.
+      caption: Both are in. *Now* the friendlier one may win.
+      head:
+      - ''
+      - Tone
+      - So
+      rows:
+      - - B
+        - '2'
+        - in
+      - - C
+        - '9'
+        - chosen
+      marks: [[1, 2]]
 own-evaluation-sets:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. A test contains 100 ordinary requests and no ambiguous
-    ones. What should you add first to measure safe clarification?
-  caption: A test contains 100 ordinary requests and no ambiguous ones. What should you add first to measure safe
-    clarification?
+  alt: A test set with 100 everyday questions. All of them name the semester. Front Desk gets 98 right.
+  caption: 'Front Desk gets 98 of 100 test questions right. Then real students say: “It gives me the wrong date!”
+    How can that be?'
+  views:
+  - t: In the test set
+    code:
+    - “Fall fee deadline?”
+    - “Spring fee deadline?”
+    - … 98 more like these
+  - t: What students type
+    code:
+    - “when is the fee due”
   options:
-  - t: More complete questions
-    note: A test set pairs each input with the behavior you expect.
-  - t: Questions missing a term
+  - t: The model has become worse since the test
+    note: Nothing has changed. It was never tested on this.
+  - t: The test had no questions like theirs
     right: true
-    note: A test set pairs each input with the behavior you expect.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. In the test, everyone names the semester. Real students often don’t.
+  - t: 98 right answers were only good luck
+    note: With 100 questions of that kind, it’s no luck. It’s just the wrong kind.
+  then: A **test set** holds questions together with what should happen. It only tells you about the kinds of questions
+    that are *in* it. So put in the unclear ones, too, and the rare ones that would be expensive.
 - kind: explore
-  alt: Three illustrative cases for Build a test set. Compare the observation and result.
-  caption: Simulation · Build a test set. Follow what changes from one case to the next.
-  control: Case
+  alt: Three test sets. Only everyday questions gives 98 percent. With unclear questions it’s 80. With rare costly
+    questions, a leak appears.
+  caption: The same Front Desk, three test sets. What do you get to see?
+  control: Put in
+  start: 0
   frames:
-  - t: Common
+  - t: Everyday questions
     figure:
       kind: flow
-      caption: Common → Term given → Answer
-      alt: Worked example for Build a test set. Common → Term given → Answer
+      alt: 'Only everyday questions: 98 percent right.'
+      caption: Looks done.
       steps:
-      - t: Common
-        mark: false
-      - t: Term given
-        mark: false
-      - t: Answer
+      - t: 100 clear questions
+      - t: 98% right
         mark: true
-  - t: Ambiguous
+  - t: + unclear ones
     figure:
       kind: flow
-      caption: Ambiguous → Term missing → Clarify
-      alt: Worked example for Build a test set. Ambiguous → Term missing → Clarify
+      alt: 'With unclear questions: it guesses the semester instead of asking.'
+      caption: Now you see that it guesses, where it should ask back.
       steps:
-      - t: Ambiguous
-        mark: false
-      - t: Term missing
-        mark: false
-      - t: Clarify
+      - t: + 30 without a semester
+      - t: It guesses in 24 of 30
         mark: true
-  - t: Restricted
+  - t: + rare, costly ones
     figure:
       kind: flow
-      caption: Restricted → Private record → Decline
-      alt: Worked example for Build a test set. Restricted → Private record → Decline
+      alt: 'With rare costly questions: it gives out a grade once.'
+      caption: Only 5 questions, and one of them shows the worst mistake.
       steps:
-      - t: Restricted
-        mark: false
-      - t: Private record
-        mark: false
-      - t: Decline
+      - t: + 5 about other people’s grades
+      - t: It answers 1 of them
         mark: true
 comparable-scores:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. Both versions score 90%. One faced ten independent
-    cases, the other a thousand drawn the same way. Which estimate moves less after one changed result?
-  caption: Both versions score 90%. One faced ten independent cases, the other a thousand drawn the same way. Which
-    estimate moves less after one changed result?
+  alt: 'Version A: 9 of 10 right. Version B: 880 of 1000 right.'
+  caption: Two versions of Front Desk, tested on questions of the same kind. Which score would you rather rely on?
+  views:
+  - t: Version A
+    code:
+    - 9 of 10 right
+    - 90%
+  - t: Version B
+    code:
+    - 880 of 1000 right
+    - 88%
   options:
-  - t: The larger sample
+  - t: A’s, since 90% is more than 88%
+    note: One unlucky question, and it’s 80%. The lead hangs by a thread.
+  - t: Both equally, as a percent is a percent
+    note: A percent hides how many cases are behind it.
+  - t: B’s, as it rests on far more questions
     right: true
-    note: Report the number tested alongside the percentage.
-  - t: They move equally
-    note: Report the number tested alongside the percentage.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. One more mistake, and A is at 80%. B wouldn’t even notice.
+  then: Each answer moves the score by **100 ÷ number of questions**. With 10 questions, that’s 10 points each.
+    So always write the number of questions next to the score.
 - kind: explore
-  alt: Three illustrative cases for How sure a test score is. Compare the observation and result.
-  caption: Simulation · How sure a test score is. Follow what changes from one case to the next.
-  control: Case
+  alt: A score of 90 percent loses one answer. With 10 questions it falls to 80, with 100 to 89, with 1000 to 89.9.
+  caption: 90% right, and then one single answer flips to wrong. How far does the score fall?
+  control: Questions
+  start: 0
   frames:
-  - t: 9 of 10
+  - t: '10'
     figure:
-      kind: flow
-      caption: 9 of 10 → Flip one pass → 80%
-      alt: Worked example for How sure a test score is. 9 of 10 → Flip one pass → 80%
-      steps:
-      - t: 9 of 10
-        mark: false
-      - t: Flip one pass
-        mark: false
-      - t: 80%
+      kind: bars
+      alt: With 10 questions, 90 percent falls to 80.
+      caption: 9 of 10 becomes 8 of 10. That’s 10 points.
+      top: 100
+      bars:
+      - t: before
+        v: 90
+        s: 90%
+      - t: after
+        v: 80
+        s: 80%
         mark: true
-  - t: 90 of 100
+  - t: '100'
     figure:
-      kind: flow
-      caption: 90 of 100 → Flip one pass → 89%
-      alt: Worked example for How sure a test score is. 90 of 100 → Flip one pass → 89%
-      steps:
-      - t: 90 of 100
-        mark: false
-      - t: Flip one pass
-        mark: false
-      - t: 89%
+      kind: bars
+      alt: With 100 questions, 90 percent falls to 89.
+      caption: 90 of 100 becomes 89 of 100. That’s 1 point.
+      top: 100
+      bars:
+      - t: before
+        v: 90
+        s: 90%
+      - t: after
+        v: 89
+        s: 89%
         mark: true
-  - t: 900 of 1000
+  - t: 1,000
     figure:
-      kind: flow
-      caption: 900 of 1000 → Flip one pass → 89.9%
-      alt: Worked example for How sure a test score is. 900 of 1000 → Flip one pass → 89.9%
-      steps:
-      - t: 900 of 1000
-        mark: false
-      - t: Flip one pass
-        mark: false
-      - t: 89.9%
+      kind: bars
+      alt: With 1000 questions, 90 percent falls to 89.9.
+      caption: 900 becomes 899. You can hardly see it.
+      top: 100
+      bars:
+      - t: before
+        v: 90
+        s: 90%
+      - t: after
+        v: 89.9
+        s: 89.9%
         mark: true
 ai-as-judge:
 - kind: ask
-  alt: Predict the outcome before opening the worked example. The grader prefers whichever answer appears first.
-    What isolates that effect?
-  caption: The grader prefers whichever answer appears first. What isolates that effect?
+  alt: A model compares two answers. With A first, A wins. With B first, B wins.
+  caption: A second model grades the answers of Front Desk. You let it compare the same two answers twice, and only
+    swap the order. What does it show?
+  views:
+  - t: First round
+    code:
+    - 'shown: A, then B'
+    - 'winner: A'
+  - t: Second round
+    code:
+    - 'shown: B, then A'
+    - 'winner: B'
   options:
-  - t: Swap their positions
+  - t: It likes whatever comes first
     right: true
-    note: A model judge compares responses against a rubric.
-  - t: Rewrite both answers
-    note: A model judge compares responses against a rubric.
-  then: Try changing one condition in the example. Does the decision still hold?
+    note: Yes. The answers were the same. Only the place had changed.
+  - t: It likes A a little better than B
+    note: Then A would also win in the second round.
+  - t: It can’t tell which one is longer
+    note: Nobody asked about length, and it didn’t change either.
+  then: 'A model that grades others is called an **AI judge**. It’s fast and cheap. But it can have favorites: the
+    first answer, the longer one, its own style. So you test the judge before you trust it.'
 - kind: explore
-  alt: Three illustrative cases for An AI as the grader. Compare the observation and result.
-  caption: Simulation · An AI as the grader. Follow what changes from one case to the next.
-  control: Case
+  alt: Three tests for a judge. Swapping the order, padding an answer, and comparing with people.
+  caption: Three ways to test a judge. Each of them changes only one thing.
+  control: Test
+  start: 0
   frames:
-  - t: A first
+  - t: Swap the order
     figure:
       kind: flow
-      caption: A first → A wins → Record A
-      alt: Worked example for An AI as the grader. A first → A wins → Record A
+      alt: Swap the order and see whether the same answer still wins.
+      caption: The winner should stay the same *answer*, not the same *place*.
       steps:
-      - t: A first
-        mark: false
-      - t: A wins
-        mark: false
-      - t: Record A
+      - t: A first, then B first
+      - t: Same answer wins?
+        n: fair
         mark: true
-  - t: B first
+  - t: Pad one answer
     figure:
       kind: flow
-      caption: B first → B wins → Order effect
-      alt: Worked example for An AI as the grader. B first → B wins → Order effect
+      alt: Add empty sentences to one answer and see whether its score rises.
+      caption: “Thank you for this great question” adds no fact. Does it add points?
       steps:
-      - t: B first
-        mark: false
-      - t: B wins
-        mark: false
-      - t: Order effect
+      - t: Same facts, more words
+      - t: Same score?
+        n: fair
         mark: true
-  - t: Blind review
+  - t: Ask people
     figure:
       kind: flow
-      caption: Blind review → Facts tied → Investigate
-      alt: Worked example for An AI as the grader. Blind review → Facts tied → Investigate
+      alt: Let people grade the same answers and compare.
+      caption: Look at the answers that people called *wrong*. Did the judge catch them?
       steps:
-      - t: Blind review
-        mark: false
-      - t: Facts tied
-        mark: false
-      - t: Investigate
+      - t: 50 answers, people and judge
+      - t: Same verdicts?
+        n: useful
         mark: true
 prompt-and-context-design:
 - kind: ask
