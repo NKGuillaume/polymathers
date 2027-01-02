@@ -44,7 +44,7 @@ exercises:
   - A function can be continuous at a point
   - Every continuous function has a derivative
   - Left and right slopes must agree
-  wrong: 2
+  wrong: 1
   fix: A corner can be continuous but not differentiable
   decoys:
   - Continuity requires a derivative

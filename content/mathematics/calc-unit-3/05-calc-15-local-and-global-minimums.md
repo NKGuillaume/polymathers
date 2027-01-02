@@ -41,7 +41,7 @@ exercises:
   - Gradient is zero at a local minimum
   - Every local minimum is the global minimum
   - Other basins can be lower
-  wrong: 2
+  wrong: 1
   fix: A local minimum need not be global
   decoys:
   - One run is enough

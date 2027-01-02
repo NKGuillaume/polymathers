@@ -41,7 +41,7 @@ exercises:
   - Error depends on the strip width
   - Wider strips always give exact answers
   - Halve the width to cut the error
-  wrong: 2
+  wrong: 1
   fix: Thinner strips shrink the error
   decoys:
   - Width does not affect error

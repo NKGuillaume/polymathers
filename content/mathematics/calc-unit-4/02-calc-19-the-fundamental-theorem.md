@@ -41,7 +41,7 @@ exercises:
   - Integral of a rate is the change in the quantity
   - Integral is the derivative of the rate
   - Evaluate the antiderivative at the ends
-  wrong: 2
+  wrong: 1
   fix: Integral uses an antiderivative of the rate
   decoys:
   - Differentiate the rate

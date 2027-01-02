@@ -41,7 +41,7 @@ exercises:
   - The derivative is the limit of average rates
   - Derivative of position is acceleration
   - Units of the derivative of position are meters per second
-  wrong: 2
+  wrong: 1
   fix: Derivative of position is velocity
   decoys:
   - Units are meters squared
