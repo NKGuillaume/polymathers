@@ -760,30 +760,32 @@ exercises:
   concept: steady-state
   kind: end_check
   stage: recall
-  dimension: recall
-  text: A split that one more step leaves {{unchanged}}. It’s an eigenvector with the eigenvalue {{1}}.
-  decoys:
-  - '0'
-  - empty
-  - doubled
-  format: blanks
-  prompt: What is a steady state?
-  reference_answer: People may still move. As many come as go.
-  difficulty: 1
+  dimension: application
+  groups:
+    Steady:
+    - 400 and 800, then 400 and 800. 200 switched each way
+    Not steady:
+    - 400 and 800, then 800 and 400
+    - 400 and 800, then 200 and 400
+  replies:
+  - piece: 400 and 800, then 200 and 400
+    note: The mix is the same, but half the people are gone.
+  format: sort
+  prompt: Two groups of viewers, this month and next month. Which one is in a steady state?
+  reference_answer: Only the split has to stay the same. People may still move, if as many come as go.
+  difficulty: 2
 - key: steady-recall-2
   concept: steady-state
   kind: end_check
   stage: recall
-  dimension: recall
-  text: To {{1}}, because it hands out one {{whole}} group.
-  decoys:
-  - '0'
-  - '2'
-  - empty
-  format: blanks
-  prompt: What does each column of shares add up to, and why?
-  reference_answer: Everyone in the group ends up somewhere.
-  difficulty: 1
+  dimension: application
+  answer: 0.1
+  tolerance: 0.001
+  format: numeric
+  prompt: Each month, 0.7 of a group stay and 0.2 go to group B. The rest go to group C. Nobody leaves the app.
+    What’s the share for C?
+  reference_answer: 'The shares of one group add up to 1, because everyone ends up somewhere: 1 − 0.7 − 0.2 = 0.1.'
+  difficulty: 2
 - key: steady-apply-1
   concept: steady-state
   kind: end_check
@@ -828,19 +830,8 @@ exercises:
   reference_answer: 10% of the healthy has to equal 90% of the sick. So there are 9 times as many healthy people.
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: repeated-matrix-steps -->
-<!-- short -->
-
-<!-- task: back-to-many-steps -->
-
-<!-- task: back-to-three-moves -->
-
-<!-- task: back-to-the-line -->
-
 ## Does it ever settle? {#settle}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: steady-state -->
 <!-- short -->
 
@@ -867,6 +858,17 @@ This time, just one month runs. Look for a start that lands on itself.
 <!-- task: find-the-balance -->
 
 <!-- task: settling-claims -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: repeated-matrix-steps -->
+<!-- short -->
+
+<!-- task: back-to-many-steps -->
+
+<!-- task: back-to-three-moves -->
+
+<!-- task: back-to-the-line -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

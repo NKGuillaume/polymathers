@@ -1,0 +1,97 @@
+- slug: os-role
+  name: What an operating system does
+  definition: An operating system is the set of things a program is allowed to ignore.
+  prereqs: []
+- slug: os-processes
+  name: Processes
+  definition: A process is a running program with its own memory and its own open files.
+  prereqs:
+  - os-role
+- slug: os-syscalls
+  name: System calls
+  definition: A system call is how a program asks the kernel to do something it cannot do itself.
+  prereqs:
+  - os-processes
+- slug: os-fork
+  name: Fork and exec
+  definition: Fork copies a process. Exec replaces that copy with a new program.
+  prereqs:
+  - os-processes
+- slug: os-timeslice
+  name: Time slices
+  definition: A time slice is the stretch a process may run before the kernel switches.
+  prereqs:
+  - os-processes
+- slug: os-scheduling
+  name: Scheduling
+  definition: The scheduler chooses who runs next. The policy decides who waits.
+  prereqs:
+  - os-timeslice
+- slug: os-threads
+  name: Threads
+  definition: Threads share one process's memory and run at the same time.
+  prereqs:
+  - os-processes
+- slug: os-races
+  name: Race conditions
+  definition: A race is two threads updating shared data with no order between them.
+  prereqs:
+  - os-threads
+- slug: os-locks
+  name: Locks
+  definition: A lock lets one thread in at a time. The others wait.
+  prereqs:
+  - os-races
+- slug: os-condvar
+  name: Condition variables
+  definition: A condition variable lets a thread wait until another thread says the condition is true.
+  prereqs:
+  - os-locks
+- slug: os-semaphores
+  name: Semaphores
+  definition: A semaphore counts how many threads may proceed. At zero, the next one waits.
+  prereqs:
+  - os-locks
+- slug: os-deadlock
+  name: Deadlock
+  definition: Deadlock is two threads each holding what the other needs.
+  prereqs:
+  - os-locks
+- slug: os-virtual-memory
+  name: Virtual memory
+  definition: Each process sees its own address space. The kernel maps it to real memory.
+  prereqs: []
+- slug: os-paging
+  name: Paging
+  definition: Memory is split into pages. A page table maps each virtual page to a physical one.
+  prereqs:
+  - os-virtual-memory
+- slug: os-page-faults
+  name: Page faults
+  definition: A page fault is a miss in the page table. The kernel must bring the page in.
+  prereqs:
+  - os-paging
+- slug: os-thrashing
+  name: Thrashing
+  definition: Thrashing is so many page faults that the processor sits idle waiting on disk.
+  prereqs:
+  - os-page-faults
+- slug: os-filesystems
+  name: File systems
+  definition: A file system is the map from a name to the blocks on disk.
+  prereqs: []
+- slug: os-blocking
+  name: Blocking I/O
+  definition: A blocking call waits until the I/O finishes. The thread does nothing else.
+  prereqs:
+  - os-filesystems
+- slug: os-async
+  name: Async I/O
+  definition: An async call starts the I/O and returns. The thread does other work until it finishes.
+  prereqs:
+  - os-blocking
+- slug: os-containers
+  name: Containers
+  definition: A container is a process with its own view of files and the network. Its disk is gone when it stops, unless you mount one.
+  prereqs:
+  - os-filesystems

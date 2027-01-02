@@ -85,6 +85,15 @@ describe("nextItem", () => {
     const own = [q("a-r1", "a", "recall"), q("a-p1", "a", "apply"), q("a-t1", "a", "transfer")];
     expect(play((i) => (i.id === "a-p1" ? 0 : 1), { bank: own }).asked).toEqual(["a-r1", "a-p1", "a-t1"]);
   });
+  it("a checkpoint with many ideas asks about every one of them", () => {
+    const ideas = Array.from({ length: 11 }, (_, index) => `idea-${index}`);
+    const questions = ideas.flatMap((idea) => [q(`${idea}-first`, idea, "apply"), q(`${idea}-second`, idea, "apply")]);
+    for (const score of [0, 1]) {
+      const { asked, out } = play(() => score, { targets: ideas, bank: questions });
+      expect(asked).toHaveLength(ideas.length);
+      expect(Object.values(out.concepts)).not.toContain("unknown");
+    }
+  });
   it("interleaves concepts", () => {
     expect(play(() => 1, { targets: ["a", "b"] }).asked.slice(0, 4)).toEqual(["a-r1", "b-r1", "a-p3", "b-p1"]);
   });

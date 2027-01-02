@@ -925,16 +925,19 @@ exercises:
   concept: row-reduction
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Multiplying a row by {{0}}, because then what it said is {{lost}}.
+  dimension: application
+  text: Before, the row allowed {{one}} value of y. Now it allows {{every}} value.
   decoys:
-  - '2'
-  - −1
-  - doubled
+  - 'no'
+  - two
+  replies:
+  - piece: 'no'
+    note: 0 = 0 is true, whatever y is.
+    gap: 2
   format: blanks
-  prompt: Which step is never safe?
-  reference_answer: You can take back every other multiplication. Times 0 leaves nothing.
-  difficulty: 1
+  prompt: A row says y = 5. Someone multiplies the whole row by 0. What did that do?
+  reference_answer: 0 = 0 is true for any y. The 5 is gone, and no later step brings it back.
+  difficulty: 2
 - key: elimination-recall-2
   concept: row-reduction
   kind: end_check
@@ -994,19 +997,8 @@ exercises:
   reference_answer: 'Take the first bill away from the second: 3 pads cost 9.'
   difficulty: 2
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: solution-sets -->
-<!-- short -->
-
-<!-- task: back-to-how-many -->
-
-<!-- task: back-to-lists -->
-
-<!-- task: back-to-nearly-zero -->
-
 ## One film less another {#eliminate}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: row-reduction -->
 <!-- short -->
 
@@ -1033,6 +1025,17 @@ Here the 1st row has 1 action and the 2nd has 2. So take it away twice.
 <!-- task: climb-the-stairs -->
 
 <!-- task: safe-or-not -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: solution-sets -->
+<!-- short -->
+
+<!-- task: back-to-how-many -->
+
+<!-- task: back-to-lists -->
+
+<!-- task: back-to-nearly-zero -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

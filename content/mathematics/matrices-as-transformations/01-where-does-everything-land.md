@@ -1200,15 +1200,20 @@ exercises:
   concept: matrix-transformations
   kind: end_check
   stage: recall
-  dimension: recall
-  text: The first column is where {{[1, 0]}} lands, and the second is where {{[0, 1]}} lands.
+  dimension: application
+  text: First {{[2, 5]}}, then {{[3, 1]}}.
   decoys:
-  - '[1, 1]'
-  - '[0, 0]'
+  - '[2, 3]'
+  - '[5, 1]'
+  replies:
+  - piece: '[2, 3]'
+    note: 'That’s the first row: it mixes the two landing spots.'
+  - piece: '[5, 1]'
+    note: 'That’s the second row: it mixes the two landing spots.'
   format: blanks
-  prompt: What do the columns of a matrix tell you?
-  reference_answer: Every other arrow is a mix of these two, so its landing spot is the same mix of the columns.
-  difficulty: 1
+  prompt: A machine sends [1, 0] to [2, 5] and [0, 1] to [3, 1]. What are the columns of its matrix?
+  reference_answer: Each landing spot is one column. [2, 3] and [5, 1] are the rows.
+  difficulty: 2
 - key: matrix-recall-2
   concept: matrix-transformations
   kind: end_check
@@ -1274,15 +1279,23 @@ exercises:
   concept: fixed-middle
   kind: end_check
   stage: recall
-  dimension: recall
-  text: '[{{0}}, 0]'
-  decoys:
-  - '1'
-  - '2'
-  format: blanks
-  prompt: Which spot does every matrix leave alone?
-  reference_answer: '[0, 0] takes none of either column.'
-  difficulty: 1
+  dimension: application
+  groups:
+    It could:
+    - '[0, 0] stays, and everything gets twice as wide'
+    - Every spot lands on [0, 0]
+    It couldn’t:
+    - '[0, 0] lands on [0, 3]'
+    - Every spot lands on [2, 2]
+  replies:
+  - piece: Every spot lands on [0, 0]
+    note: With only zeros in the matrix, that’s what happens. [0, 0] stays.
+  - piece: Every spot lands on [2, 2]
+    note: Then [0, 0] lands there too, and no matrix moves it.
+  format: sort
+  prompt: A drawing app changes a picture. Could one 2 by 2 matrix alone have done it?
+  reference_answer: Every matrix keeps [0, 0] where it is. If that spot moved, something was added.
+  difficulty: 2
 - key: middle-apply-1
   concept: fixed-middle
   kind: end_check
@@ -1342,22 +1355,23 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - big = np.array([[2, 0], [0, 2]])
-  - corner = big @ corner
-  - corner = corner * np.array([4, 0])
+  - middle = np.array([0, 0])
+  - lands = np.array([3, 1])
+  - may_be_matrix = middle.shape == lands.shape
   wrong: 2
-  fix: corner = corner + np.array([4, 0])
+  fix: may_be_matrix = np.allclose(lands, middle)
   decoys:
-  - corner = big + np.array([4, 0])
-  - corner = corner + np.array([0, 4])
+  - may_be_matrix = not np.allclose(lands, middle)
+  - may_be_matrix = np.allclose(middle, 0)
   replies:
-  - piece: corner = corner + np.array([0, 4])
-    note: That moves it up. Right is the first place.
-  - piece: corner = big + np.array([4, 0])
-    note: That changes the machine, not the corner.
+  - piece: may_be_matrix = not np.allclose(lands, middle)
+    note: That says True just when the middle moves.
+  - piece: may_be_matrix = np.allclose(middle, 0)
+    note: The middle always starts at 0. What counts is where it lands.
   format: fix
-  prompt: This should make a poster twice as big, then move it 4 to the right. Fix the wrong line.
-  reference_answer: Stretching is a multiply. Moving is an add.
+  prompt: The middle of a picture lands on [3, 1]. The program should say False whenever that alone rules out a
+    2 by 2 matrix. It says True.
+  reference_answer: Every matrix keeps [0, 0]. If the middle moved, something was added.
   difficulty: 3
 - key: back-to-mixing-3
   concept: vector-span
@@ -1442,19 +1456,8 @@ exercises:
   difficulty: 2
   case_of: back-to-scores
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: vector-span -->
-<!-- short -->
-
-<!-- task: back-to-mixing -->
-
-<!-- task: back-to-stretching-arrows -->
-
-<!-- task: back-to-scores -->
-
 ## Where does everything land? {#machine}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: matrix-transformations -->
 <!-- short -->
 
@@ -1481,7 +1484,7 @@ Back to the first machine: [1, 0] lands on [2, 0], and [0, 1] stays.
 <!-- task: build-the-machine -->
 
 ## What no matrix can do {#middle}
-<!-- locator: Idea 3 -->
+<!-- locator: Idea 2 -->
 <!-- concept: fixed-middle -->
 <!-- short -->
 
@@ -1499,6 +1502,17 @@ One more rule: double an arrow, and its landing spot doubles too.
 
 <!-- task: matrix-or-not -->
 
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 3 -->
+<!-- concept: vector-span -->
+<!-- short -->
+
+<!-- task: back-to-mixing -->
+
+<!-- task: back-to-stretching-arrows -->
+
+<!-- task: back-to-scores -->
+
 ## Put it together {#together}
 <!-- locator: Idea 4 -->
 <!-- concept: matrix-transformations -->
@@ -1511,9 +1525,9 @@ First column: 2 and 0. Second column: 1 and 1. `np.column_stack` stands them up 
 
 <!-- task: rows-went-in -->
 
-<!-- task: three-to-the-right -->
-
 <!-- task: quarter-turn -->
+
+<!-- task: three-to-the-right -->
 
 ### Tell a friend
 A matrix is a machine that moves every arrow at once. Its columns say where [1, 0] and [0, 1] land.

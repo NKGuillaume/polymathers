@@ -1,0 +1,527 @@
+random-variable:
+- kind: ask
+  alt: 'A question about the next user of an app: how many plants will they add?'
+  caption: Somebody is about to sign up. How many plants will they add? What can you say already?
+  guess: next-user
+  views: []
+  options:
+  - t: Nothing, it’s luck
+  - t: Which numbers are likelier than others
+  - t: The exact number
+- kind: draws
+  alt: Columns for 0, 1, 2 and 3 plants that grow with every new user.
+  caption: Each press lets new users sign up. The columns count how many plants they add.
+  from:
+    how: sample
+    pool:
+    - - 0
+      - 10
+    - - 1
+      - 50
+    - - 2
+      - 30
+    - - 3
+      - 10
+    result: total
+    sizes:
+    - 1
+  seed: 11
+  press:
+  - times: 1
+    t: 1 user
+  - times: 100
+    t: 100 users
+  axis:
+  - 0
+  - 3
+  bin: 1
+  mark:
+    from: 2
+  shows:
+  - value: last
+    t: Last user
+  - value: draws
+    t: Users so far
+  - value: marked
+    t: 2 plants or more
+  tasks:
+  - t: Let 5 users in, one at a time. Try to call the next number.
+    goal:
+      draws:
+      - 5
+      - 5000
+    done: You can’t call the next one. But some numbers come up more often.
+  - t: Now let in at least 500.
+    goal:
+      draws:
+      - 500
+      - 5000
+    done: 'The columns hold still: about 10%, 50%, 30% and 10%. That’s the table luck draws from.'
+  hints:
+  - Press the first button again and again.
+  - Press the second button a few times.
+- kind: ask
+  alt: 'A table of chances: 0 plants 10 percent, 1 plant 50, 2 plants 30, 3 plants 10.'
+  caption: You still can’t call the next user. What do you know?
+  views:
+  - t: Plants a new user adds
+    code:
+    - 0 plants   10%
+    - 1 plant    50%
+    - 2 plants   30%
+    - 3 plants   10%
+  options:
+  - t: That the next one adds 1 plant
+    note: That’s likeliest, but every second user adds something else.
+  - t: Nothing that helps
+    note: 2 or more comes up in about 40%. You could order pots with that.
+  - t: How often each number comes up
+    right: true
+    note: Yes. And that’s enough to plan with.
+  then: A random variable is a number that luck picks. You describe it by all its values and the chance of each.
+    The chances add up to 100%.
+  after:
+    guess: next-user
+    says:
+      Nothing, it’s luck: You guessed that luck tells you nothing. One user, no. But the chances hold still.
+      Which numbers are likelier than others: You guessed that some are likelier. Right, and that’s all you can
+        know beforehand.
+      The exact number: You guessed the exact number. Nobody can. But you can say how often each one comes.
+- kind: ask
+  alt: 'Two tables with the same chances: one for a quiet spring, one marked with a question mark for winter.'
+  caption: You counted these chances in May. Can you use the table in December?
+  views: []
+  options:
+  - t: Only if users in December act like those in May
+    right: true
+    note: Yes. A table belongs to the crowd it was counted in.
+  - t: Yes, chances don’t change
+    note: Dice don’t change. People buy more plants in spring.
+  - t: No, a table is good for one day only
+    note: Dice give the same table every day. It depends on what you count.
+  then: A table of chances is a claim about the world. It holds as long as luck works the same way as when you counted.
+expected-value:
+- kind: ask
+  alt: Ten tickets, one of them wins 20 dollars, and a ticket costs 3 dollars.
+  caption: Ten tickets. One wins \$20, nine win nothing. Would you pay \$3 for one?
+  guess: ticket-worth
+  views: []
+  options:
+  - t: Yes, \$20 is a lot more than \$3
+  - t: No, it isn’t worth $3
+  - t: It depends on my luck
+- kind: values
+  alt: 'Two rows: nine tickets that win nothing, and one ticket whose prize can be moved from 0 to 50 dollars. A
+    line marks the mean.'
+  caption: You buy all ten tickets. The line shows what one of them pays on average.
+  range:
+  - 0
+  - 50
+  step: 1
+  unit: $
+  rows:
+  - t: 9 tickets
+    value: 0
+    times: 9
+  - t: 1 ticket
+    value: 20
+    times: 1
+  lines:
+  - mean
+  shows:
+  - value: mean
+    t: One ticket, on average
+  tasks:
+  - t: 'Make a ticket worth exactly its price: $3.'
+    goal:
+      mean:
+      - 3
+      - 3
+    way:
+    - 0
+    - 30
+    done: One prize of $30, shared out over ten tickets.
+  - t: 'No big prize now: get to $3 with small prizes, and $3 on the last ticket.'
+    goal:
+      mean:
+      - 3
+      - 3
+      spread:
+      - 0
+      - 0
+    way:
+    - 3
+    - 3
+    done: Ten sure dollars and one lucky shot can be worth the same on average.
+  - t: Now make it worth $5, and let the nine win nothing.
+    goal:
+      mean:
+      - 5
+      - 5
+      median:
+      - 0
+      - 0
+    way:
+    - 0
+    - 50
+    done: $50 once in ten. Most people still go home with nothing.
+  hints:
+  - Ten tickets at $3 cost $30.
+  - All ten rows at $3.
+  - What must ten tickets pay together?
+- kind: ask
+  alt: 'Ten tickets in a row: nine with 0, one with 20. Together 20 dollars, so 2 dollars each.'
+  caption: So what is a ticket worth, with one prize of $20?
+  views:
+  - t: All ten tickets
+    code:
+    - 9 tickets pay    $0
+    - 1 ticket pays   $20
+    - together        $20
+    - each one         $2
+    lit:
+    - 3
+  options:
+  - t: $20, if you win
+    note: That’s one ticket of ten. The other nine win nothing.
+  - t: \$2, since ten tickets bring \$20
+    right: true
+    note: Yes. Buy many, and you get about $2 back for each.
+  - t: \$10, halfway between \$0 and \$20
+    note: That would need as many winners as losers.
+  then: 'The expected value: multiply each value by its chance, and add up. It’s what you get per round, if you
+    play very often.'
+  after:
+    guess: ticket-worth
+    says:
+      Yes, \$20 is a lot more than \$3: You said yes. But ten tickets cost \$30 and bring back \$20.
+      No, it isn’t worth $3: 'You said no. Right: it pays back $2 on average.'
+      It depends on my luck: You said that it depends on luck. One ticket does. A hundred of them don’t.
+- kind: ask
+  alt: 'An offer: a coin decides. Heads pays 25,000 dollars, tails costs 20,000 dollars, all your savings.'
+  caption: 'Heads: you win \$25,000. Tails: you lose \$20,000, and that’s all you have. On average you gain \$2,500.
+    Do you play?'
+  views: []
+  options:
+  - t: Yes, the average is on my side
+    note: It is, for somebody who can play a hundred times.
+  - t: Only with a lucky coin
+    note: The coin is fair. Look at what tails does to you.
+  - t: No, tails would finish me
+    right: true
+    note: Yes. The average needs many rounds, and you may get only one.
+  then: The expected value comes true over many rounds. If you play once, or one loss ends the game, ask what the
+    worst case does to you.
+adding-averages:
+- kind: ask
+  alt: 'A short note: 40 of 100 people open the email, 30 open the push message, and friends open both.'
+  caption: 40 of 100 people open your email, 30 your push message. Many open both. How many **openings** is that,
+    per 100 people?
+  guess: linked-sum
+  views: []
+  options:
+  - t: '70'
+  - t: Fewer than 70
+  - t: You can’t tell without the overlap
+- kind: crowd
+  alt: One hundred people in a grid. Squares opened the email, filled marks the push message, filled squares both.
+  caption: Squares opened the email. Filled marks opened the push message.
+  groups:
+    both: Both
+    onlyA: Email only
+    onlyB: Push only
+    neither: Neither
+  start:
+    both: 12
+    onlyA: 28
+    onlyB: 18
+  dials:
+  - turns: overlap
+    t: Opened both
+  shows:
+  - value: sum
+    t: Openings
+  - value: either
+    t: People reached
+  tasks:
+  - t: 'Link them as tightly as you can: whoever opens the push message opens the email, too.'
+    goal:
+      either: 40
+    done: Only 40 people reached. But still 70 openings.
+  - t: 'Now cut the link: nobody opens both.'
+    goal:
+      either: 70
+    done: 70 people, 70 openings. The sum never moved.
+  hints:
+  - Turn the dial all the way up.
+  - Turn the dial all the way down.
+- kind: ask
+  alt: 'Two counts: one person who opened both adds 1 to the email and 1 to the push message.'
+  caption: Why doesn’t the link change the number of openings?
+  views: []
+  options:
+  - t: Each opening counts, whoever made it
+    right: true
+    note: Yes. You count openings, not people.
+  - t: The dial is too small to matter
+    note: People reached went from 40 to 70. That’s a lot.
+  - t: 40 and 30 happen to fit
+    note: Try any numbers. A sum of two counts is a sum.
+  then: The average of a total is the sum of the averages, whether or not the parts are linked. Only “at least one”
+    cares about the link.
+  after:
+    guess: linked-sum
+    says:
+      '70': You guessed 70. Right, and you didn’t need the overlap.
+      Fewer than 70: You guessed fewer. That’s true for people reached, not for openings.
+      You can’t tell without the overlap: You guessed that you need the overlap. For people, yes. For openings,
+        no.
+- kind: ask
+  alt: 'Two price lists: at 2 dollars 100 pots are sold, at 6 dollars only 20.'
+  caption: 'Half of the time a pot costs \$2 and you sell 100. Half of the time it costs \$6 and you sell 20. On
+    average: \$4 and 60 pots. So \$240?'
+  views:
+  - t: Pots
+    code:
+    - 'at $2: 100 sold'
+    - 'at $6:  20 sold'
+  options:
+  - t: Yes, any two averages can be combined like that
+    note: They can be added. Here you multiply.
+  - t: No, it’s $160, as the two are linked
+    right: true
+    note: Yes. 2 × 100 is \$200, 6 × 20 is \$120, and halfway is \$160.
+  - t: 'No, it’s more: $6 is a good price'
+    note: At $6, hardly anybody buys.
+  then: The rule is for sums. For a product, a link between the parts changes the result.
+standard-deviation:
+- kind: ask
+  alt: Two pumps that both give 5 cups a day on average. A fern drowns above 8 cups.
+  caption: Two pumps, both give 5 cups a day **on average**. Your fern drowns above 8. Which pump do you take?
+  guess: two-pumps
+  views: []
+  options:
+  - t: Either one, 5 is fine
+  - t: I’d ask for more than the average
+  - t: The more expensive one
+- kind: values
+  alt: Four days with a slider each, from 0 to 10 cups. A line marks the mean and a shaded band the standard deviation.
+  caption: Four days of one pump. Keep an eye on the band.
+  range:
+  - 0
+  - 10
+  step: 1
+  unit: cups
+  rows:
+  - t: Mon
+    value: 1
+  - t: Tue
+    value: 9
+  - t: Wed
+    value: 1
+  - t: Thu
+    value: 9
+  lines:
+  - mean
+  - band
+  shows:
+  - value: mean
+    t: Mean
+  - value: spread
+    t: Standard deviation
+  tasks:
+  - t: 'Calm the pump down: same mean of 5, standard deviation 1 or less.'
+    goal:
+      mean:
+      - 5
+      - 5
+      spread:
+      - 0
+      - 1
+    way:
+    - 5
+    - 5
+    - 5
+    - 5
+    done: Same mean, other pump. Now the fern lives.
+  - t: 'Now make the fern drown: mean still 5, and as wild as it gets.'
+    goal:
+      mean:
+      - 5
+      - 5
+      spread:
+      - 5
+      - 5
+    way:
+    - 0
+    - 10
+    - 0
+    - 10
+    done: 5 on average, and never once 5 on a day.
+  hints:
+  - Move the days toward 5, two at a time.
+  - Two days at 0. What do the others need?
+- kind: ask
+  alt: 'A list of days with their distance from 5: minus 4, plus 4, minus 4, plus 4. Added up: 0. Squared: 16 each.'
+  caption: The distances from the mean are −4, 4, −4, 4. Why not take their plain average?
+  views:
+  - t: Distance from 5
+    code:
+    - Monday     1   −4
+    - Tuesday    9   +4
+    - Wednesday  1   −4
+    - Thursday   9   +4
+    lit:
+    - 0
+    - 1
+    - 2
+    - 3
+  options:
+  - t: 4 is too large
+    note: 4 would be a fine answer. But what’s the average of −4, 4, −4 and 4?
+  - t: There are only four days
+    note: With a thousand days it’s the same.
+  - t: 'Up and down cancel: it’s always 0'
+    right: true
+    note: Yes, for any list. Squares can’t cancel.
+  then: 'Variance: the mean of the squared distances. Its root is the standard deviation, a typical distance from
+    the mean in the usual unit.'
+  after:
+    guess: two-pumps
+    says:
+      Either one, 5 is fine: You said either one. But the mean hides how wild the days are.
+      I’d ask for more than the average: 'You’d ask for more. Right: ask how far single days stray.'
+      The more expensive one: You went by price. Ask how far single days stray instead.
+- kind: ask
+  alt: 'Two lists of waits: 4, 5, 6 and one with a single wait of 50 minutes.'
+  caption: Nine waits of 5 minutes and one of 55. Mean 10, standard deviation 15. “So a typical wait is 10, give
+    or take 15.” Is that a good summary?
+  views: []
+  options:
+  - t: No, one wait inflates both
+    right: true
+    note: Yes. Nine people of ten waited 5 minutes.
+  - t: Yes, both numbers are right
+    note: They are. But does anybody wait about 10 minutes?
+  - t: No, 15 must be wrong
+    note: 'Work it out: the squares are nine times 25, and 2,025. Their mean is 225, and the root is 15.'
+  then: Squaring makes far values count a lot. If one value sits far out, look at the list itself before you trust
+    mean and spread.
+percentiles:
+- kind: ask
+  alt: 'A short summary: the average wait for support is 10 minutes.'
+  caption: “Our average wait is 10 minutes.” How long does somebody in the middle wait?
+  guess: average-wait
+  views: []
+  options:
+  - t: About 10 minutes
+  - t: Less than 10
+  - t: You can’t tell from that
+- kind: values
+  alt: Seven waits with a slider each, from 0 to 60 minutes. A solid line marks the mean, a dashed line the median.
+  caption: Seven waits. The solid line is the mean, the dashed one the median.
+  range:
+  - 0
+  - 60
+  step: 1
+  unit: min
+  rows:
+  - t: Ana
+    value: 4
+  - t: Bo
+    value: 5
+  - t: Cy
+    value: 5
+  - t: Dee
+    value: 6
+  - t: Eli
+    value: 7
+  - t: Fay
+    value: 8
+  - t: Gus
+    value: 7
+  lines:
+  - mean
+  - median
+  shows:
+  - value: mean
+    t: Mean
+  - value: median
+    t: Median
+  tasks:
+  - t: Get the mean up to 10 or more. Leave the median at 6.
+    goal:
+      mean:
+      - 10
+      - 20
+      median:
+      - 6
+      - 6
+    way:
+    - 4
+    - 5
+    - 5
+    - 6
+    - 7
+    - 8
+    - 35
+    done: One long wait drags the mean along. The median doesn’t move.
+  - t: 'Now move the median: to 20 or more.'
+    goal:
+      median:
+      - 20
+      - 60
+    way:
+    - 4
+    - 5
+    - 5
+    - 25
+    - 25
+    - 25
+    - 35
+    done: For that, more than half of the people have to wait longer.
+  hints:
+  - Move only one person, and far.
+  - The middle one of seven is the 4th. So four people have to be at 20 or more.
+- kind: ask
+  alt: 'Seven people sorted by their wait: 4, 5, 5, 6, 7, 8, 35. The fourth is marked.'
+  caption: Why does one long wait move the mean and not the median?
+  views:
+  - t: Seven waits
+    code:
+    - 4  5  5  6  7  8  35
+    - '         ^ the middle one'
+  options:
+  - t: The median leaves out the longest wait
+    note: It’s counted, as one person at the end of the line.
+  - t: It’s many minutes, but one person
+    right: true
+    note: Yes. 30 more minutes, but still one person.
+  - t: The mean is a less exact number
+    note: Both are exact. They answer different questions.
+  then: 'The median: half are at or below it. The 90th percentile: 90% are at or below it. Both count places in
+    the sorted list.'
+  after:
+    guess: average-wait
+    says:
+      About 10 minutes: You guessed about 10. But one long wait can lift the mean far above the middle.
+      Less than 10: You guessed less. Often true for waits, but the mean alone doesn’t say so.
+      You can’t tell from that: 'You guessed that you can’t tell. Right: ask for the median.'
+- kind: ask
+  alt: 'Two teams with a median wait of 5 minutes each. Team one: 3, 5, 6. Team two: 3, 5, 90.'
+  caption: Two teams, both with a median of 5 minutes. Are they equally good?
+  views:
+  - t: Waits
+    code:
+    - team one   3  5   6
+    - team two   3  5  90
+  options:
+  - t: Yes, the median is never fooled
+    note: It isn’t moved by the 90. But is that good news here?
+  - t: You can’t say anything about them
+    note: 'You can: one of them lets somebody wait for 90 minutes.'
+  - t: No, the median doesn’t see the 90
+    right: true
+    note: Yes. What keeps it calm also makes it blind.
+  then: No single number tells everything. Ask for the middle, and for a high percentile. Then you see both the
+    usual case and the bad one.

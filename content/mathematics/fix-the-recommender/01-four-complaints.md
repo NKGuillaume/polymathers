@@ -1167,16 +1167,18 @@ exercises:
   concept: first-wrong-step
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Work a tiny example out by hand
-  - Compare each step with it
-  - Fix the first step that disagrees
-  - Run the steps after it again
-  format: order
-  prompt: Put the search for a mistake in order.
-  reference_answer: Later steps only pass the mistake on, so the first difference counts.
-  difficulty: 1
+  dimension: application
+  groups:
+    Run again:
+    - Step 4
+    - Step 5
+    Keep:
+    - Step 1
+    - Step 2
+  format: sort
+  prompt: A program has five steps. By hand, you find that step 3 is the first wrong one, and you repair it. Which other steps have to run again?
+  reference_answer: Steps 1 and 2 never saw the mistake. Everything after step 3 was built on it.
+  difficulty: 2
 - key: wrong-step-apply-1
   concept: first-wrong-step
   kind: end_check
@@ -1235,25 +1237,23 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - averages = stars.mean(axis=0)
-  - left = stars - averages
-  - film = np.linalg.svd(left)[2][0]
-  - number = new @ film
-  - guess = averages + number * film
+  - by_hand = np.array([3, 6, 12, 10])
+  - program = np.array([3, 8, 16, 14])
+  - wrong = np.flatnonzero(by_hand != program)
+  - first = wrong[-1]
   wrong: 3
-  fix: number = (new - averages) @ film
+  fix: first = wrong[0]
   decoys:
-  - number = new * film
-  - guess = number * film
+  - first = np.argmax(np.abs(by_hand - program))
+  - first = len(wrong)
   replies:
-  - piece: number = new * film
-    note: Still the raw stars, and nothing gets added up.
-  - piece: guess = number * film
-    note: 'Line 5 is right: the averages have to come back.'
+  - piece: first = np.argmax(np.abs(by_hand - program))
+    note: That finds the largest gap, at place 2. A mistake can grow on its way.
+  - piece: first = len(wrong)
+    note: That counts the wrong steps. It doesn’t say where they start.
   format: fix
-  prompt: '`new` holds the four stars of a person who isn’t in the table. The program should work out what the model
-    says for that person. Fix the first wrong line.'
-  reference_answer: The new person’s stars need the averages taken away too, just like everyone’s.
+  prompt: This compares a program’s steps with yours. It should name the first place that went wrong, counting from 0. It says 3.
+  reference_answer: Places 1, 2 and 3 differ. Place 1 is the cause, and the others were built on it.
   difficulty: 3
 ---
 ## Warm up {#warm-up}

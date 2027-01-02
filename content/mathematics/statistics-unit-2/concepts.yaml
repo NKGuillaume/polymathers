@@ -1,0 +1,17 @@
+- slug: random-variable
+  name: Random variable
+  definition: 'A number that luck picks: every value it can take, with the chance of each. The chances add up to
+    100%.'
+  prereqs:
+  - sample-spaces
+- slug: adding-averages
+  name: Averages add up
+  definition: The expected value of a sum is the sum of the expected values, whether or not the parts are linked.
+  prereqs:
+  - expected-value
+  - shared-cause
+- slug: percentiles
+  name: Percentiles
+  definition: The value that a given share of a list stays at or below. The median is the 50th percentile.
+  prereqs:
+  - mean-and-median

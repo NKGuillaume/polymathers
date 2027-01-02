@@ -987,29 +987,33 @@ exercises:
   concept: matrix-multiplication
   kind: end_check
   stage: recall
-  dimension: recall
-  text: '{{`A`}} runs first, because it stands next to {{`v`}}.'
-  decoys:
-  - '`B`'
-  - '`@`'
-  format: blanks
-  prompt: '`B` and `A` are machines. In `B @ A @ v`, which one runs first?'
-  reference_answer: Read the chain from right to left, starting at the arrow.
-  difficulty: 1
+  dimension: application
+  answer: 3
+  tolerance: 0
+  format: numeric
+  prompt: '`A` doubles the first number. `B` swaps the two numbers. What’s the first number of `B @ A @ v` for v
+    = [1, 3]?'
+  reference_answer: 'A stands next to v, so it runs first: [2, 3]. Then B swaps: [3, 2]. The other order would give
+    6.'
+  difficulty: 2
 - key: chain-recall-2
   concept: matrix-multiplication
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Send the {{first}} column of `A` through {{`B`}}.
+  dimension: application
+  text: '[{{5}}, {{1}}]'
   decoys:
-  - second
-  - '`A`'
-  - last
+  - '0'
+  - '2'
+  replies:
+  - piece: '0'
+    note: That’s where A leaves it. B still has to run.
+  - piece: '2'
+    note: That’s where A leaves it. B still has to run.
   format: blanks
-  prompt: How do you find the first column of `B @ A`?
-  reference_answer: '[1, 0] lands on the first column of A, and then B moves it on.'
-  difficulty: 1
+  prompt: '`A` sends [1, 0] to [0, 2]. `B` sends [0, 2] to [5, 1]. What’s the first column of `B @ A`?'
+  reference_answer: 'The first column is where [1, 0] ends up: A takes it to [0, 2], and B takes that to [5, 1].'
+  difficulty: 2
 - key: chain-apply-1
   concept: matrix-multiplication
   kind: end_check
@@ -1065,15 +1069,20 @@ exercises:
   concept: order-of-machines
   kind: end_check
   stage: recall
-  dimension: recall
-  text: They can {{swap}} places.
-  decoys:
-  - undo
-  - add up
-  format: blanks
-  prompt: Two machines give the same result in both orders. What do we say about them?
-  reference_answer: Most pairs can’t, so check before you rely on it.
-  difficulty: 1
+  dimension: application
+  groups:
+    Settles it:
+    - '[1, 0] lands on [0, 2] and on [0, 1]'
+    Doesn’t:
+    - '[0, 0] lands on [0, 0] both times'
+    - '[1, 1] lands on [2, 2] both times'
+  replies:
+  - piece: '[1, 1] lands on [2, 2] both times'
+    note: Another arrow may still land on two different spots.
+  format: sort
+  prompt: You run two machines in both orders. Which finding settles that the order matters?
+  reference_answer: One arrow that lands on two different spots is enough. Arrows that agree settle nothing.
+  difficulty: 2
 - key: swap-apply-1
   concept: order-of-machines
   kind: end_check
@@ -1281,20 +1290,20 @@ Not every pair cares about order. **Tall** doubles the height, and **Wide** doub
 
 <!-- figure: 1 -->
 
-<!-- task: can-they-swap -->
-
 <!-- task: swap-or-not -->
-
-## Put it together {#together}
-<!-- locator: Idea 4 -->
-<!-- concept: matrix-multiplication -->
-<!-- short -->
 
 <!-- task: everything-is-zero -->
 
 <!-- task: lost-on-the-way -->
 
 <!-- task: brackets -->
+
+## Try to break it {#together}
+<!-- locator: Idea 4 -->
+<!-- concept: matrix-multiplication -->
+<!-- short -->
+
+<!-- task: can-they-swap -->
 
 ### Tell a friend
 Two machines in a row are one machine. Read the chain from right to left: the one next to the corner runs first.

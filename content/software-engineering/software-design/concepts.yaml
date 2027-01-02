@@ -1,0 +1,65 @@
+- slug: interfaces
+  name: Interfaces
+  definition: The set of methods a caller must know to use a module.
+  prereqs:
+  - deep-modules
+- slug: change-amplification
+  name: Change amplification
+  definition: One decision change that forces many edits.
+  prereqs:
+  - software-complexity
+- slug: layers
+  name: Layers
+  definition: A layer should hide a decision. A layer that only forwards is a cost.
+  prereqs:
+  - information-hiding
+- slug: general-interfaces
+  name: General interfaces
+  definition: Make an interface general only when a second real use exists.
+  prereqs:
+  - interfaces
+- slug: pass-through
+  name: Pass-through methods
+  definition: A method that only forwards a call adds no value.
+  prereqs:
+  - layers
+- slug: abstractions
+  name: Abstractions
+  definition: An abstraction should be simpler than the thing it hides.
+  prereqs:
+  - deep-modules
+- slug: errors
+  name: Errors
+  definition: Handle an error inside the module when the module can.
+  prereqs:
+  - pulling-complexity-down
+- slug: exceptions
+  name: Exceptions
+  definition: Use an exception only when the caller cannot continue normally.
+  prereqs:
+  - errors
+- slug: configuration
+  name: Configuration
+  definition: Add a setting only when a real difference exists.
+  prereqs:
+  - software-complexity
+- slug: consistency
+  name: Consistency
+  definition: Use the same names and patterns so a reader can predict the next place.
+  prereqs:
+  - software-complexity
+- slug: design-twice
+  name: Design twice
+  definition: Compare two designs before building.
+  prereqs:
+  - strategic-programming
+- slug: names
+  name: Names
+  definition: A name should say what the thing is.
+  prereqs:
+  - consistency
+- slug: comments
+  name: Comments
+  definition: A comment should say what the code cannot.
+  prereqs:
+  - names

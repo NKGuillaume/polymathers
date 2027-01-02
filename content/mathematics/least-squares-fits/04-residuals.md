@@ -628,15 +628,13 @@ exercises:
   concept: residuals
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Square every miss
-  - Take the average
-  - Take the square root
-  format: order
-  prompt: How do you work out the typical miss? Put the steps in order.
-  reference_answer: The root brings you back from squared stars to stars.
-  difficulty: 1
+  dimension: application
+  answer: 5
+  tolerance: 0
+  format: numeric
+  prompt: A model missed twice, by 1 and by −7. A program averages the misses and says −3. What’s the typical miss?
+  reference_answer: 'Square first: 1 and 49. The average is 25, and the root of that is 5.'
+  difficulty: 2
 - key: far-off-apply-1
   concept: residuals
   kind: end_check

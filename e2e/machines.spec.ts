@@ -5,6 +5,8 @@ import { cleanupLearner, learn, userId } from "./learner";
 const PHONE = { width: 390, height: 844 };
 const COMPUTER = { width: 1280, height: 900 };
 const SMALLEST_TARGET = 44;
+const FINGER_STEP_MS = 40;
+const FINGER_STEPS = 10;
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const middleOf = async (spot: Locator) => {
@@ -91,3 +93,40 @@ for (const [size, viewport] of Object.entries({ phone: PHONE, computer: COMPUTER
       await cleanupLearner(tia);
     }
   });
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: PHONE });
+  test("a long finger drag moves the dot and not the page", async ({ page }) => {
+    const tia = await userId("tia");
+    await cleanupLearner(tia);
+    const pathway = (await learn().from("pathways").select("id").eq("slug", "working-arrows").single().throwOnError()).data!;
+    await learn().from("enrollments").insert({ user_id: tia, pathway_id: pathway.id }).throwOnError();
+    try {
+      await page.goto("/sign-in");
+      await page.getByLabel("Email or username").fill("tia");
+      await page.getByLabel("Password").fill(process.env.E2E_PASSWORD!);
+      await button(page, "Sign in").click();
+      await page.waitForURL(({ pathname }) => pathname !== "/sign-in");
+      await page.goto("/lesson/move-the-grid");
+
+      const first = page.getByRole("button", { name: /^1st landing spot: / });
+      const second = page.getByRole("button", { name: /^2nd landing spot: / });
+      await second.scrollIntoViewIfNeeded();
+      const from = await middleOf(second);
+      const oneUp = (await middleOf(first)).x - from.x;
+      const scrolledBefore = await page.evaluate(() => scrollY);
+      const screen = await page.context().newCDPSession(page);
+      const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...fingers: { x: number; y: number }[]) => screen.send("Input.dispatchTouchEvent", { type, touchPoints: fingers });
+      await touch("touchStart", from);
+      for (let step = 1; step <= FINGER_STEPS; step++) {
+        await touch("touchMove", { x: from.x, y: from.y - (3 * oneUp * step) / FINGER_STEPS });
+        await page.waitForTimeout(FINGER_STEP_MS);
+      }
+      await touch("touchEnd");
+      await expect(second).toHaveAccessibleName(/^2nd landing spot: 0 across, 4 up/);
+      expect(await page.evaluate(() => scrollY)).toBe(scrolledBefore);
+    } finally {
+      await cleanupLearner(tia);
+    }
+  });
+});

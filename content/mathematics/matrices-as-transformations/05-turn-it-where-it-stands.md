@@ -887,15 +887,23 @@ exercises:
   concept: turn-in-place
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
   items:
-  - Move the corner to the middle
+  - Move by [−3, −2]
   - Turn
-  - Move back
+  - Move by [3, 2]
+  decoys:
+  - Move by [−2, −3]
+  replies:
+  - piece: Move by [−2, −3]
+    note: 'Across comes first: the nail is 3 across and 2 up.'
+  - piece: Turn
+    before: Move by [−3, −2]
+    note: Turned first, the nail swings away from its place.
   format: order
-  prompt: Put the steps for turning a picture around its own corner in order.
-  reference_answer: The middle is the one spot that a turn leaves alone.
-  difficulty: 1
+  prompt: Turn a picture around the nail at [3, 2]. Which three steps do it, and in which order?
+  reference_answer: The nail has to be on [0, 0] while you turn, because that’s the one spot a turn leaves alone.
+  difficulty: 2
 - key: in-place-apply-1
   concept: turn-in-place
   kind: end_check
@@ -952,22 +960,24 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - '# to_middle: by [-3, -1], back: by [3, 1]'
-  - both = half @ back @ to_middle
-  - print(both @ [3, 1, 1])
-  wrong: 1
-  fix: both = back @ half @ to_middle
+  - nail = np.array([4, 1])
+  - at_middle = corner - nail
+  - turned = turn @ at_middle
+  - result = turned - nail
+  wrong: 3
+  fix: result = turned + nail
   decoys:
-  - both = to_middle @ half @ back
-  - both = half @ to_middle
+  - result = turned
+  - result = turned + corner
   replies:
-  - piece: both = to_middle @ half @ back
-    note: 'Read from the right: that goes back first.'
-  - piece: both = half @ to_middle
-    note: That leaves the corner in the middle.
+  - piece: result = turned
+    note: Then the nail stays in the middle, on [0, 0].
+  - piece: result = turned + corner
+    note: That’s right for the nail itself, and for no other corner.
   format: fix
-  prompt: This should make a poster half as big and leave its corner on [3, 1]. Fix the wrong line.
-  reference_answer: To the middle, halve, back. The first step stands on the right.
+  prompt: This should turn a corner around the nail at [4, 1]. The nail itself should stay put, but it lands on
+    [−4, −1].
+  reference_answer: The first step took the nail away, so the last one has to put it back.
   difficulty: 3
 ---
 ## Warm up {#warm-up}
@@ -1006,14 +1016,14 @@ Both posters face the same way. Only one of them still hangs from its nail.
 
 <!-- task: bigger-from-the-nail -->
 
-<!-- task: in-place-claims -->
+<!-- task: swinging-away -->
 
-## Put it together {#together}
+## Try to break it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: turn-in-place -->
 <!-- short -->
 
-<!-- task: swinging-away -->
+<!-- task: in-place-claims -->
 
 ### Tell a friend
 A turn leaves only the middle alone. So go there, turn, and come back.

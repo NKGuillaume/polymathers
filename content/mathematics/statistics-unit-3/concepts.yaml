@@ -1,0 +1,26 @@
+- slug: binomial-distribution
+  name: Uniform and binomial distributions
+  definition: 'Uniform: every value is equally likely. Binomial: how many of n separate tries succeed, each with
+    the same chance.'
+  prereqs:
+  - random-variable
+  - multiplying-chances
+- slug: poisson-distribution
+  name: Poisson distribution
+  definition: How many things happen in a stretch of time if they come one by one, on their own, at a steady average
+    rate.
+  prereqs:
+  - binomial-distribution
+  - standard-deviation
+- slug: central-limit-theorem
+  name: Central limit theorem
+  definition: Averages of many separate values follow a bell curve, whatever the single values look like.
+  prereqs:
+  - normal-distribution
+  - law-of-large-numbers
+- slug: sampling-bias
+  name: Sampling bias
+  definition: A sample is biased if some people could never get into it, or got in more easily, and they differ
+    from the rest.
+  prereqs:
+  - sampling-variation

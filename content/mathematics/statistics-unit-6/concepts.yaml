@@ -1,0 +1,28 @@
+- slug: correlation-or-cause
+  name: Correlation and causation
+  definition: Two things go together. One may cause the other, or the other way around, or something else causes
+    both.
+  prereqs:
+  - shared-cause
+  - sampling-bias
+- slug: random-assignment
+  name: Random assignment
+  definition: Chance decides who gets what, so the groups differ only by luck before the start, even in ways nobody
+    thought of.
+  prereqs:
+  - correlation-or-cause
+  - law-of-large-numbers
+- slug: simpsons-paradox
+  name: Simpson’s paradox
+  definition: A difference that holds in every group can turn around in the total, because the groups are mixed
+    differently.
+  prereqs:
+  - correlation-or-cause
+  - expected-value
+- slug: regression-to-the-mean
+  name: Regression to the mean
+  definition: Whoever was picked for an extreme result is usually closer to their own average the next time, without
+    any cause.
+  prereqs:
+  - law-of-large-numbers
+  - random-assignment

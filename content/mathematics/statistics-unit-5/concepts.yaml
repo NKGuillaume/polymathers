@@ -1,0 +1,32 @@
+- slug: false-alarms
+  name: False alarms and missed effects
+  definition: 'Two ways a test can go wrong: it rings although nothing is there, or it stays silent although something
+    is.'
+  prereqs:
+  - p-values
+- slug: statistical-power
+  name: Power of a test
+  definition: How often a test finds an effect of a given size if that effect is really there.
+  prereqs:
+  - false-alarms
+  - sampling-variation
+- slug: many-tests
+  name: Testing many things at once
+  definition: Each extra test gives luck another chance, so the risk of at least one false alarm grows with the
+    number of tests.
+  prereqs:
+  - false-alarms
+  - multiplying-chances
+- slug: stopping-early
+  name: Stopping a test early
+  definition: Looking again and again and stopping at the first good result raises the share of false alarms far
+    above the agreed one.
+  prereqs:
+  - many-tests
+- slug: real-among-winners
+  name: How many winners are real
+  definition: The share of positive results that are true. It depends on how often such ideas work, not only on
+    the test.
+  prereqs:
+  - base-rates
+  - statistical-power

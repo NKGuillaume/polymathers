@@ -2,9 +2,11 @@ import { movesNow, play, startBoard, type BoardAct, type BoardState } from "@/li
 import { cluesMovesNow, dialsNow, playClues, startClues, type CluesAct, type CluesState } from "@/lib/clues";
 import type { Board } from "@/lib/content/board";
 import type { CluesBoard } from "@/lib/content/clues";
+import type { Crowd } from "@/lib/content/crowd";
 import type { MachineBoard } from "@/lib/content/machine";
 import type { Motion } from "@/lib/content/motion";
 import type { Sheet } from "@/lib/content/sheet";
+import { dialPlaces, playCrowd, startCrowd, type CrowdAct, type CrowdState } from "@/lib/crowd";
 import { machineMovesNow, playMachine, startMachine, staysInPicture, type MachineAct, type MachineState } from "@/lib/machine";
 import { playMotion, startMotion, type MotionAct, type MotionState } from "@/lib/motion";
 import { snapTo, type Point } from "@/lib/plane";
@@ -77,6 +79,18 @@ export const solveMotion = (motion: Motion) =>
     start: (tasksDone) => ({ ...startMotion(motion), tasksDone }),
     actsFrom: ({ points }) => [{ do: "play" }, ...points.flatMap((_, second) => range(motion.y).map((to): MotionAct => ({ do: "set", second, to })))],
     play: (state, act) => playMotion(motion, state, act),
+    seenAs: (state) => JSON.stringify(state),
+  });
+
+export const solveCrowd = (crowd: Crowd) =>
+  solve<CrowdState, CrowdAct>({
+    tasks: crowd.tasks.length,
+    start: (tasksDone) => ({ ...startCrowd(crowd), tasksDone }),
+    actsFrom: (state) => [
+      ...(crowd.looks ? (["all", "a", "b"] as const).map((at): CrowdAct => ({ do: "look", at })) : []),
+      ...crowd.dials.flatMap(({ turns }) => dialPlaces(state, turns).map((to): CrowdAct => ({ do: "turn", dial: turns, to }))),
+    ],
+    play: (state, act) => playCrowd(crowd, state, act),
     seenAs: (state) => JSON.stringify(state),
   });
 
