@@ -1,0 +1,38 @@
+- slug: heat-flow
+  name: Heat flow
+  definition: Heat flows by itself from hotter to cooler, faster if the difference is bigger and the way is easier.
+    A thing gets warmer until as much flows out as comes in.
+  prereqs:
+  - battery-life
+- slug: entropy
+  name: Entropy
+  definition: Entropy counts in how many ways something can be. Spread out has far more ways than sorted, so things
+    spread by themselves. To sort something, you make more entropy elsewhere.
+  prereqs:
+  - heat-flow
+- slug: light-packets
+  name: Light comes in packets
+  definition: Light arrives in packets, photons. Their energy goes with the frequency, their number with the brightness.
+    One electron takes one photon, so too small ones do nothing.
+  prereqs:
+  - light-spectrum
+  - semiconductors
+- slug: energy-steps
+  name: Energy steps in atoms
+  definition: An electron in an atom can only have certain energies. When it falls, it sends a photon with the difference,
+    and it swallows only photons that fit. So each gas has its own lines.
+  prereqs:
+  - light-packets
+- slug: moving-clocks
+  name: Moving clocks run slow
+  definition: Light is equally fast for everybody. In a moving clock it has a longer way, so each tick takes longer.
+    That holds for anything that takes time. On board, nobody notices.
+  prereqs:
+  - light-spectrum
+- slug: gps-and-gravity
+  name: GPS and gravity
+  definition: Stronger gravity slows time. In a GPS orbit, clocks gain 45 millionths of a second a day by height
+    and lose 7 by speed. Uncorrected, distances would be off by 11 km a day.
+  prereqs:
+  - moving-clocks
+  - radio-waves

@@ -1,0 +1,131 @@
+signal-chain:
+- kind: ask
+  alt: You call a friend 3,000 kilometers away. Each word arrives about a tenth of a second late.
+  caption: You call a friend 3000 km away. Each word arrives about a tenth of a second late. Take a guess. Where does most
+    of that time go?
+  guess: where-is-the-time
+  views:
+  - t: You
+    code:
+    - “good morning”
+  - t: Your friend, 3000 km away
+    code:
+    - hears it 0.1 s later
+  options:
+  - t: On the 3000 km
+  - t: In the two phones and the stations
+  - t: In the air in front of your mouth
+- kind: explore
+  alt: 'Two delays of a call. A slider changes the distance: 30, 300, 3000 and 20,000 kilometers give 0.15, 1.5, 15 and 100
+    milliseconds in the fiber. The devices always take 80.'
+  caption: Move your friend farther away. When does the distance begin to count?
+  control: Kilometers
+  start: 0
+  frames:
+  - t: '30'
+    figure:
+      kind: bars
+      alt: On 30 kilometers, the light in the fiber takes 0.15 milliseconds. The devices take 80.
+      caption: '30 km at 200,000 km/s: 0.15 ms.'
+      top: 110
+      bars:
+      - t: light in the fiber
+        v: 0.15
+        s: 0.15 ms
+        mark: true
+      - t: waiting in devices
+        v: 80
+        s: 80 ms
+  - t: '300'
+    figure:
+      kind: bars
+      alt: On 300 kilometers, the light in the fiber takes 1.5 milliseconds. The devices take 80.
+      caption: '300 km at 200,000 km/s: 1.5 ms.'
+      top: 110
+      bars:
+      - t: light in the fiber
+        v: 1.5
+        s: 1.5 ms
+        mark: true
+      - t: waiting in devices
+        v: 80
+        s: 80 ms
+  - t: '3000'
+    figure:
+      kind: bars
+      alt: On 3000 kilometers, the light in the fiber takes 15 milliseconds. The devices take 80.
+      caption: '3000 km at 200,000 km/s: 15 ms.'
+      top: 110
+      bars:
+      - t: light in the fiber
+        v: 15
+        s: 15 ms
+        mark: true
+      - t: waiting in devices
+        v: 80
+        s: 80 ms
+  - t: '20000'
+    figure:
+      kind: bars
+      alt: On 20000 kilometers, the light in the fiber takes 100 milliseconds. The devices take 80.
+      caption: '20000 km at 200,000 km/s: 100 ms.'
+      top: 110
+      bars:
+      - t: light in the fiber
+        v: 100
+        s: 100 ms
+        mark: true
+      - t: waiting in devices
+        v: 80
+        s: 80 ms
+- kind: ask
+  alt: 'At 3000 kilometers the fiber takes 15 milliseconds and the devices 80: collecting voice, squeezing it, and waiting
+    in line.'
+  caption: Mostly in the devices! What are they waiting for, if chips are so fast?
+  after:
+    guess: where-is-the-time
+    says:
+      On the 3000 km: You guessed the 3000 km. That’s only 15 of about 100 ms!
+      In the two phones and the stations: You guessed the phones and stations. Right!
+      In the air in front of your mouth: You guessed the air. That’s less than 1 ms.
+  views:
+  - t: In the devices
+    code:
+    - collect 20 ms of voice
+    - squeeze it, add check bits
+    - keep a small stock, so that
+    - nothing stutters
+  options:
+  - t: Packets come unevenly, so they keep a stock
+    right: true
+    note: Yes. A late packet doesn’t leave a hole then.
+  - t: The chips have to cool down between words
+    note: They’re busy for less than a thousandth of a second.
+  - t: The electrons in the wires are too slow
+    note: The field runs at nearly the speed of light.
+  then: 'Delays **add up**, and you can only shorten the big ones. Speeds are different: in a chain, the **slowest** stretch
+    sets the pace.'
+- kind: ask
+  alt: A height of 1 gets noise at each station. Passed on as it is, the noise adds up. Rounded to 0 or 1 at each station,
+    it disappears each time.
+  caption: Ten stations, and each adds a bit of noise. As a smooth curve, it would be a mess at the end. Why does it work
+    with bits?
+  views:
+  - t: Smooth curve
+    code:
+    - 1.0 → 1.1 → 0.9 → 1.2 → 1.4
+  - t: Bits
+    code:
+    - 1.1 → 1
+    - 0.9 → 1
+    - 1.2 → 1
+  options:
+  - t: Bits are so small that noise can’t hit them
+    note: It hits them as well. But it gets rounded away.
+  - t: Each station rounds, so the noise is gone again
+    right: true
+    note: Yes. Up to half a step, you get it back perfectly.
+  - t: Each station turns up the volume a bit
+    note: Then the noise would get louder, too.
+  then: A **bit** is made fresh at each station. That’s why it can cross an ocean and a hundred devices, and arrive as it
+    left.

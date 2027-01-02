@@ -361,10 +361,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “a ball that rolls uphill is being pushed uphill.”'
+  - Who would push it, after the kick? Nobody touches it there.
+  - It still goes up for a while. One ball breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -374,7 +374,7 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: One thing that moves alone is enough.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -395,7 +395,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a ball that rolls uphill is being pushed uphill.”'
+  - Who would push it, after the kick? Nobody touches it there.
+  - It still goes up for a while. One ball breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -405,7 +408,9 @@ exercises:
     - t: Not always
       note: Try to break it. You can’t.
     reply: This is Newton’s first law.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What makes it true?
     right:
@@ -426,7 +431,10 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a ball that rolls uphill is being pushed uphill.”'
+  - Who would push it, after the kick? Nobody touches it there.
+  - It still goes up for a while. One ball breaks the claim.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -436,7 +444,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: On a rough floor it looks true, and that’s the trap.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -461,32 +471,16 @@ exercises:
   - 'push = 0     # key released'
   - v = push
   - 'print(v)     # 0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: v = 2 and push = 0. After a second it should still be 2.'
+  - Put the numbers into each line. Which one turns the 2 into something else?
+  - A push may add to v. It may never replace it.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Lines 1 and 2 match the story. Which line takes the speed away?
     reply: Line 3 makes the push the velocity.
-  - kind: fix
-    ask: Fix it.
-    text: v = {{v + push}}
-    tiles:
-    - t: push * v
-      note: 0 times anything is 0, so the ship still stops.
-    - t: push - v
-      note: Now it jumps to −5 and flies backward.
-    reply: 'No push adds nothing: 5 + 0 = 5.'
-    typed:
-    - v = push + v
-    - v += push
-    - v = 5
-    slips:
-    - t: v = 0
-      note: 'That’s what the game does already: a dead stop.'
   - kind: choice
     ask: What did line 3 believe?
     right:
@@ -510,28 +504,16 @@ exercises:
   - 'for second in range(3):'
   - '    v = v / 2'
   - 'print(v)         # 1.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: v = 2 and push = 0. After a second it should still be 2.'
+  - Put the numbers into each line. Which one turns the 2 into something else?
+  - A push may add to v. It may never replace it.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Nothing touches the rock. Which line changes its velocity all the same?
     reply: Line 3 halves the speed every second.
-  - kind: fix
-    ask: Fix it.
-    text: '    v = {{v}}'
-    tiles:
-    - t: v - 1
-      note: Still slower every second, only in another way.
-    - t: v * 2
-      note: 'Now it gets faster by itself: 64 m/s.'
-    reply: Nothing pushes, so 8 stays 8.
-    typed:
-    - '    v = v + 0'
-    - '    v = v * 1'
-    slips:
-    - t: '    v = 0'
-      note: That stops the rock at once.
   - kind: choice
     ask: Why does a rock on Earth slow down, and this one not?
     right:
@@ -557,29 +539,16 @@ exercises:
   - 'for second in range(3):'
   - '    v = v + 1'
   - 'print(v)       # 3'
-  solved: *id003
+  solved:
+  - 'A smaller one: v = 2 and push = 0. After a second it should still be 2.'
+  - Put the numbers into each line. Which one turns the 2 into something else?
+  - A push may add to v. It may never replace it.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 4
     miss: Nobody is there. Which line still adds something?
     reply: Line 4 adds 1 m/s out of nowhere.
-  - kind: fix
-    ask: Fix it.
-    text: '    v = v + {{push}}'
-    tiles:
-    - t: '2'
-      note: Now they creep twice as fast.
-    - t: v + 1
-      note: Now they run away even faster.
-    reply: 0 + 0 stays 0.
-    typed:
-    - '    v = push + v'
-    - '    v = v + 0'
-    - '    v += push'
-    slips:
-    - t: '    v = v - 1'
-      note: Now they creep the other way.
   - kind: choice
     ask: What does a crate at rest have in common with a gliding ship?
     right:
@@ -603,40 +572,33 @@ exercises:
   - 'drone = 6         # m/s'
   - 'parcel = 0        # just let go'
   - x = parcel * 2
-  - 'print(x)          # 0'
-  solved: *id003
+  - print(x)
+  solved:
+  - 'A smaller one: you walk at 1 m/s and drop a coin. What is its sideways velocity?'
+  - It had 1 m/s in your hand, and letting go changes nothing. So still 1 m/s.
+  - Now follow the code and see whether it says the same.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: How fast did the parcel move a moment before? Which line forgets that?
-    reply: Line 2 stops the parcel the moment it’s let go.
-  - kind: fix
-    ask: Fix it.
-    text: parcel = {{drone}}
-    tiles:
-    - t: -drone
-      note: Now it flies backward, and nobody pushed it that way.
-    - t: drone / 2
-      note: Half the speed is gone, and nothing took it.
-    reply: It moved with the drone at 6 m/s, and it keeps that.
-    typed:
-    - parcel = 6
+  - kind: number
+    ask: What does it print?
+    right: 0
     slips:
-    - t: parcel = 12
-      note: That’s how far it gets, not how fast it moves.
+    - t: 12
+      note: That’s where it should land. What does line 2 give the parcel?
+    - t: 6
+      note: The code multiplies by the 2 s as well.
+    reply: 0 × 2 = 0. The right place is 6 × 2 = 12 m further on.
   - kind: choice
-    ask: Why doesn’t it simply drop straight down?
+    ask: What will players see?
     right:
-    - Letting go doesn’t take its velocity away
+    - It drops straight down
     wrong:
-    - t: The drone still pulls it along from above
-      note: They no longer touch.
-    - t: The parcel is too light to drop
-      note: It does drop. It moves sideways as well.
-    reply: It falls and moves on at the same time. Each part does its own job.
-  prompt: A drone flies at 6 m/s and lets go of a parcel. This level has no air. In 2 s the parcel should get 12
-    m further to the right.
+    - t: It flies on beside the drone
+      note: It should, but line 2 takes its velocity away.
+    - t: It hangs in the air for ever
+      note: Only its way to the side is 0. It still falls.
+    reply: 'Letting go doesn’t take the 6 m/s away: parcel = drone.'
+  prompt: A drone flies at 6 m/s and lets go of a parcel. This level has no air, and the fall takes 2 s. Read the
+    code before you run it.
   reference_answer: 'The parcel had 6 m/s before and has 6 m/s after: 12 m in 2 s.'
   difficulty: 2
 - key: let-go-2
@@ -648,41 +610,32 @@ exercises:
   - 'bus, ball = 10, 10   # m/s'
   - 'bus = bus - 6        # brakes'
   - 'ball = ball + 6      # thrown'
-  - 'print(ball - bus)    # 12'
-  solved: *id003
+  - print(ball - bus)
+  solved:
+  - 'A smaller one: you walk at 1 m/s and drop a coin. What is its sideways velocity?'
+  - It had 1 m/s in your hand, and letting go changes nothing. So still 1 m/s.
+  - Now follow the code and see whether it says the same.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Who pushes the ball forward? Which line says that somebody does?
-    reply: Line 3 throws the ball, and nobody did.
-  - kind: fix
-    ask: Fix it.
-    text: ball = {{ball}}
-    tiles:
-    - t: ball - 6
-      note: Then something would have to hold the ball back.
-    - t: bus
-      note: That glues the ball to the bus.
-    reply: 'The ball keeps its 10 m/s, and the bus has 4: 6 m/s apart.'
-    typed:
-    - ball = 10
-    - ball = ball + 0
+  - kind: number
+    ask: What does it print?
+    right: 12
     slips:
-    - t: ball = 0
-      note: Nothing stops the ball.
+    - t: 6
+      note: That’s what it should be. What does line 3 do to the ball?
+    - t: 0
+      note: Bus and ball end at 4 and 16.
+    reply: 16 − 4 = 12. It should be 10 − 4 = 6.
   - kind: choice
-    ask: So why does it roll to the front?
+    ask: Why does a real ball roll to the front?
     right:
-    - The bus gets slower, the ball doesn’t
+    - The bus slows down, and it doesn’t
     wrong:
-    - t: The brakes push it forward
-      note: The brakes hold the wheels. They never touch the ball.
-    - t: It wants to get out
-      note: A ball wants nothing. It keeps its velocity.
-    reply: Seen from the street, the ball just goes on.
-  prompt: A bus brakes from 10 m/s to 4 m/s. A ball lies on its smooth floor. In the game it rolls forward far too
-    fast.
+    - t: The brakes push the ball to the front
+      note: Nothing touches the ball from behind.
+    - t: The ball wants to get out of the bus
+      note: Balls want nothing. It just keeps its velocity.
+    reply: 'So line 3 has to go: the ball keeps its 10 m/s.'
+  prompt: A bus brakes from 10 m/s to 4 m/s. A ball lies on its smooth floor. Read the code before you run it.
   reference_answer: Nothing touches the ball sideways, so it stays at 10 m/s while the bus drops to 4.
   difficulty: 2
   case_of: let-go
@@ -695,26 +648,31 @@ exercises:
   - 'train, coin = 30, 30   # m/s'
   - 'seconds = 1            # in the air'
   - behind = (train - coin) * seconds
-  - 'print(behind)          # 0'
-  solved: *id003
+  - print(behind)
+  solved:
+  - 'A smaller one: you walk at 1 m/s and drop a coin. What is its sideways velocity?'
+  - It had 1 m/s in your hand, and letting go changes nothing. So still 1 m/s.
+  - Now follow the code and see whether it says the same.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: What does it print?
     right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+    slips:
+    - t: 30
+      note: That would be right if the coin lost its velocity. Look at line 1.
+    reply: (30 − 30) × 1 = 0.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “It has to land far behind you.” What do you answer?'
     right:
-    - The coin keeps the train’s 30 m/s
+    - It keeps the train’s 30 m/s
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: One second is too short to matter
-      note: In one second the train covers 30 m.
-    reply: Up in the air, it still moves along with you.
-  prompt: 'In a train at a steady 30 m/s, you throw a coin straight up. A tester says: “It has to land far behind
-    you.”'
+    - t: You’re right, the coin should start at 0 m/s
+      note: It was moving with you before the throw.
+    - t: You’re right, but 1 s is too short to see it
+      note: At 30 m/s, one second would be 30 m.
+    reply: No push to the side, no change to the side.
+  prompt: In a train at a steady 30 m/s, you throw a coin straight up. It’s in the air for 1 s. Read the code before
+    you run it.
   reference_answer: Nobody pushes the coin backward. It goes 30 m forward in that second, just like you and the
     train.
   difficulty: 2
@@ -723,16 +681,18 @@ exercises:
   concept: inertia
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It keeps its {{velocity}}. If it was moving, it goes on in a {{straight}} line at a {{steady}} speed.
-  decoys:
-  - push
-  - curved
-  - falling
-  prompt: What does a thing do if nothing pushes or pulls it?
-  reference_answer: It keeps its velocity. That is Newton’s first law.
+  dimension: application
+  prompt: A probe’s engine stops at 4 m/s. Nothing is near it. Which logs could come from it?
+  reference_answer: With no push and no pull, the velocity stays 4 m/s, so it covers 4 m in every second.
   difficulty: 1
+  format: sort
+  groups:
+    Could be:
+    - v = 4, 4, 4 m/s
+    - x = 0, 4, 8, 12 m
+    Can’t be:
+    - v = 4, 2, 1 m/s
+    - x = 0, 4, 6, 7 m
 - key: keep-recall-2
   concept: inertia
   kind: end_check
@@ -750,15 +710,19 @@ exercises:
   concept: inertia
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A push is needed to {{change}} a velocity. It isn’t needed to {{keep}} one.
-  decoys:
-  - measure
-  - see
-  prompt: What does a push do, and what doesn’t it do?
-  reference_answer: It changes a velocity. It isn’t needed to keep one.
+  dimension: application
+  prompt: Each one moves at 3 m/s when its motor or its push stops. What happens next?
+  reference_answer: Nobody has to keep a motion going. A motor on a cart only cancels what the floor and the air
+    do.
   difficulty: 1
+  format: sort
+  groups:
+    It goes on at 3 m/s:
+    - A probe far from everything
+    - A puck on perfectly smooth ice
+    It gets slower:
+    - A cart on a rough floor
+    - A boat in still water
 - key: keep-apply-1
   concept: inertia
   kind: end_check
@@ -860,24 +824,18 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - 'v = 7          # m/s'
-  - 'push = 0       # key released'
-  - v = v * push
-  - print(v)
-  wrong: 2
-  fix: v = v + push
-  decoys:
-  - v = push
-  - v = v - 7
-  replies:
-  - piece: v = push
-    note: Then the velocity is 0 as soon as the push is.
-  prompt: The ship glides at 7 m/s. When the key is released, the game stops it. Fix the wrong line.
-  reference_answer: The push adds a change. No push adds 0, and 7 m/s stay.
+  prompt: You fixed a ship that stopped when the key was released. Now it glides on at 7 m/s. Which test shows that
+    the key still works?
+  reference_answer: A push changes the velocity. So press the key and look for a change.
   difficulty: 3
+  format: choice
+  options:
+  - text: 'Press it: 7 m/s must change'
+    correct: true
+  - text: 'Release it again: 7 m/s must stay'
+    note: That shows the glide, not the key.
+  - text: 'Wait a minute: 7 m/s must stay'
+    note: Without a push it stays either way.
 ---
 
 ## Who keeps it going? {#keep}

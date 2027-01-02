@@ -176,10 +176,46 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “a fast train throws your keys backward when you drop them.”'
+  - In the train, the keys already have the train’s velocity, and nothing takes it away.
+  - 'So look at each direction alone: what pushes or pulls there?'
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: From the hand to the ground.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - Gravity pulls straight down, and nothing else pulls
+    wrong:
+    - t: The throw keeps pushing the ball along
+      note: The push ended when the ball left the hand.
+    - t: The ball is too fast to slow down
+      note: A slow ball keeps its sideways velocity as well.
+    reply: No force sideways, no change sideways.
+  prompt: '**Claim:** without air, the sideways velocity stays the same during the whole flight.'
+  reference_answer: 'It’s the rule you know: without a net force in a direction, the velocity in that direction
+    stays.'
+  difficulty: 2
+- key: true-in-flight-2
+  case_of: true-in-flight
+  concept: independent-motions
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “a fast train throws your keys backward when you drop them.”'
+  - In the train, the keys already have the train’s velocity, and nothing takes it away.
+  - 'So look at each direction alone: what pushes or pulls there?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -189,7 +225,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It never holds.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -205,43 +241,15 @@ exercises:
   prompt: '**Claim:** without air, a ball thrown flat stays up longer than one dropped from the same height.'
   reference_answer: A flat throw adds sideways speed only. The fall is that of a dropped ball.
   difficulty: 2
-- key: true-in-flight-2
-  concept: independent-motions
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: From the hand to the ground.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - Gravity pulls straight down, and nothing else pulls
-    wrong:
-    - t: The throw keeps pushing the ball along
-      note: The push ended when the ball left the hand.
-    - t: The ball is too fast to slow down
-      note: A slow ball keeps its sideways velocity as well.
-    reply: No force sideways, no change sideways.
-  prompt: '**Claim:** without air, the sideways velocity stays the same during the whole flight.'
-  reference_answer: 'It’s the rule you know: without a net force in a direction, the velocity in that direction
-    stays.'
-  difficulty: 2
-  case_of: true-in-flight
 - key: true-in-flight-3
   concept: independent-motions
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a fast train throws your keys backward when you drop them.”'
+  - In the train, the keys already have the train’s velocity, and nothing takes it away.
+  - 'So look at each direction alone: what pushes or pulls there?'
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -251,13 +259,15 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It holds only for a throw straight up.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which throw breaks it?
     right:
     - One that goes up at a slant
     wrong:
-    - t: One that goes straight up
+    - t: One thrown straight up into the air
       note: That one does stop for an instant. The claim fits.
     - t: One that is only dropped
       note: Its highest point is the start, and there it has 0. The claim fits.
@@ -273,9 +283,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Forget the sideways speed first. How long would it just drop?
-  - From rest it falls 5 m after 1 s, 20 after 2, 45 after 3, 80 after 4.
-  - Sideways speed times that time.
+  - 'A smaller one: a cat runs off a wall 1.25 m high, at 2 m/s.'
+  - 'Falling first: 5 × 0.5 × 0.5 = 1.25, so 0.5 s.'
+  - 'Then sideways: 2 m/s for 0.5 s is 1 m.'
   parts:
   - kind: number
     ask: How long does it fall, in s?
@@ -305,9 +315,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Forget the sideways speed first. How long would it just drop?
-  - From rest it falls 5 m after 1 s, 20 after 2, 45 after 3, 80 after 4.
-  - Sideways speed times that time.
+  - 'A smaller one: a cat runs off a wall 1.25 m high, at 2 m/s.'
+  - 'Falling first: 5 × 0.5 × 0.5 = 1.25, so 0.5 s.'
+  - 'Then sideways: 2 m/s for 0.5 s is 1 m.'
   parts:
   - kind: number
     ask: How long does it fall, in s?
@@ -342,9 +352,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Forget the sideways speed first. How long would it just drop?
-  - From rest it falls 5 m after 1 s, 20 after 2, 45 after 3, 80 after 4.
-  - Sideways speed times that time.
+  - 'A smaller one: a cat runs off a wall 1.25 m high, at 2 m/s.'
+  - 'Falling first: 5 × 0.5 × 0.5 = 1.25, so 0.5 s.'
+  - 'Then sideways: 2 m/s for 0.5 s is 1 m.'
   parts:
   - kind: number
     ask: How long does it fall, in s?
@@ -374,19 +384,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - The up part alone decides the time.
-  - Gravity takes 10 m/s each second. When is the up part 0?
-  - Double that time, then multiply by the sideways part.
+  - 'A smaller one: 2 m/s up and 10 m/s sideways.'
+  - 2 m/s are gone after 0.2 s, so it’s in the air for 0.4 s.
+  - Sideways it gets 10 × 0.4 = 4 m. Then compare with the gap.
   parts:
-  - kind: number
-    ask: How long is the jump in the air, in s?
-    right: 1
-    reply: 0.5 s up, 0.5 s down.
-    slips:
-    - t: 0.5
-      note: That’s only the way up. It has to come down again.
-    - t: 0.8333
-      note: That’s how long it would need to cross. How long does it have?
   - kind: number
     ask: How far does it get sideways, in m?
     right: 6
@@ -417,19 +418,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - The up part alone decides the time.
-  - Gravity takes 10 m/s each second. When is the up part 0?
-  - Double that time, then multiply by the sideways part.
+  - 'A smaller one: 2 m/s up and 10 m/s sideways.'
+  - 2 m/s are gone after 0.2 s, so it’s in the air for 0.4 s.
+  - Sideways it gets 10 × 0.4 = 4 m. Then compare with the gap.
   parts:
-  - kind: number
-    ask: How long is the jump in the air, in s?
-    right: 2
-    reply: 1 s up, 1 s down.
-    slips:
-    - t: 1
-      note: That’s only the way up. It has to come down again.
-    - t: 2.3333
-      note: That’s how long it would need to cross. How long does it have?
   - kind: number
     ask: How far does it get sideways, in m?
     right: 6
@@ -461,19 +453,10 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - The up part alone decides the time.
-  - Gravity takes 10 m/s each second. When is the up part 0?
-  - Double that time, then multiply by the sideways part.
+  - 'A smaller one: 2 m/s up and 10 m/s sideways.'
+  - 2 m/s are gone after 0.2 s, so it’s in the air for 0.4 s.
+  - Sideways it gets 10 × 0.4 = 4 m. Then compare with the gap.
   parts:
-  - kind: number
-    ask: How long is the jump in the air, in s?
-    right: 3
-    reply: 1.5 s up, 1.5 s down.
-    slips:
-    - t: 1.5
-      note: That’s only the way up. It has to come down again.
-    - t: 2.75
-      note: That’s how long it would need to cross. How long does it have?
   - kind: number
     ask: How far does it get sideways, in m?
     right: 12
@@ -574,31 +557,16 @@ exercises:
   - 'up = 0 - 10 * t        # m/s'
   - 'sideways = 6 - 10 * t  # m/s'
   - 'print(sideways)        # -14'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: a ball rolls off a table at 1 m/s. After 0.2 s it still has 1 m/s sideways.'
+  - 'Gravity changes only the up part: −2 m/s by then.'
+  - Look for a line where the two directions get mixed.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: Which direction does gravity pull? Which line lets it pull in another one?
     reply: Line 3 takes gravity off the sideways part.
-  - kind: fix
-    ask: Fix it.
-    text: 'sideways = {{6}}  # m/s'
-    tiles:
-    - t: '0'
-      note: Then it stops in the air and drops straight down, as in a cartoon.
-    - t: 6 * t
-      note: That’s how far it gets, in meters.
-    reply: Still 6 m/s after 2 s, or after any time.
-    typed:
-    - sideways = 6 - 0 * t
-    - sideways = 6 + 0 * t
-    slips:
-    - t: sideways = 10 * t
-      note: That’s how fast it falls.
   - kind: choice
     ask: Why does gravity belong in line 2 only?
     right:
@@ -622,29 +590,16 @@ exercises:
   - 't = 2          # s'
   - fallen = 5 * t * t - sideways
   - 'print(fallen)  # 12'
-  solved: *id003
+  solved:
+  - 'A smaller one: a ball rolls off a table at 1 m/s. After 0.2 s it still has 1 m/s sideways.'
+  - 'Gravity changes only the up part: −2 m/s by then.'
+  - Look for a line where the two directions get mixed.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: How far does the dropped one fall in 2 s? Which line gives the pushed one less?
     reply: Line 3 lets the push to the side hold the crate up.
-  - kind: fix
-    ask: Fix it.
-    text: fallen = {{5 * t * t}}
-    tiles:
-    - t: 5 * t
-      note: That would be a steady 5 m/s. Falling things get faster.
-    - t: sideways * t
-      note: That’s how far it gets to the side.
-    reply: 5 × 2 × 2 = 20 m, for both crates.
-    typed:
-    - fallen = 5 * t**2
-    - fallen = 10 * t * t / 2
-    - fallen = 5 * 2 * 2
-    slips:
-    - t: fallen = 10 * t * t
-      note: From rest, the average speed is only half of the last one.
   - kind: choice
     ask: How could you spot this without numbers?
     right:
@@ -652,7 +607,7 @@ exercises:
     wrong:
     - t: The roof is missing
       note: How far it falls in 2 s doesn’t depend on the roof.
-    - t: The crates need the same mass
+    - t: The two crates would need exactly the same mass
       note: Without air, mass makes no difference.
     reply: 'And the units agree: meters minus m/s makes no sense.'
   prompt: Two crates leave a roof together, one dropped, one pushed off sideways. In the game the pushed one falls
@@ -670,7 +625,10 @@ exercises:
   - 't = 1                  # s'
   - up = up - 10 * t
   - 'print(sideways, up)    # 4 0'
-  solved: *id003
+  solved:
+  - 'A smaller one: a ball rolls off a table at 1 m/s. After 0.2 s it still has 1 m/s sideways.'
+  - 'Gravity changes only the up part: −2 m/s by then.'
+  - Look for a line where the two directions get mixed.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -700,42 +658,32 @@ exercises:
   - height, sideways = 45, 6
   - t = height / sideways
   - x = sideways * t
-  - 'print(x)   # 45.0'
-  solved: *id003
+  - print(x)
+  solved:
+  - 'A smaller one: a ledge 5 m high, 3 m/s sideways. It falls for 1 s and lands 3 m out.'
+  - Give these numbers to the code. Which line is the first to say something else?
+  - The time must come from the height alone.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: What should decide how long the kart falls? Which line asks the wrong number?
-    reply: Line 2 lets the sideways speed carry the kart down.
-  - kind: fix
-    ask: Fix it.
-    text: t = ({{height / 5}}) ** 0.5
-    tiles:
-    - t: height / 10
-      note: It falls 5 × t × t meters from rest, not 10 × t × t.
-    - t: height
-      note: The root of 45 is about 6.7 s. How far does it fall in 1 s?
-    reply: 45 ÷ 5 = 9, and the root of 9 is 3 s. 6 × 3 = 18 m.
-    typed:
-    - t = (45 / 5) ** 0.5
-    - t = (2 * height / 10) ** 0.5
-    - t = (height * 2 / 10) ** 0.5
+  - kind: number
+    ask: What does it print?
+    right: 45
     slips:
-    - t: t = height / 10
-      note: It isn’t at 10 m/s all the way down. It starts to fall from 0.
+    - t: 18
+      note: 'That’s the real spot: 3 s × 6 m/s. What does line 2 do?'
+    - t: 7.5
+      note: That’s t. Line 3 goes on.
+    reply: 45 ÷ 6 × 6 = 45. The real spot is 6 × 3 = 18 m.
   - kind: choice
-    ask: Why did x always equal the height?
+    ask: You double the kart’s speed. What does this code say then?
     right:
-    - It divided by the speed, then multiplied by it again
+    - 45 m again
     wrong:
-    - t: 45 is a special height
-      note: Any height would come back out.
-    - t: The kart drives at a slant of 45°
-      note: It leaves the ramp flat.
-    reply: The speed canceled, so it made no difference at all.
-  prompt: A kart leaves a ramp 45 m high, flat, at 6 m/s. The game always puts the landing spot as far out as the
-    ramp is high.
+    - t: 90 m, twice as far
+      note: That would be right, but this code divides by the speed first.
+    - t: 22.5 m, half as far
+      note: t is halved, and then the speed doubles it again.
+    reply: 'The speed cancels. Falling time comes from the height: √(45 ÷ 5) = 3 s.'
+  prompt: A kart leaves a ramp 45 m high, flat, at 6 m/s. Read the code before you run it.
   reference_answer: 'Height gives the time: 5 × t × t = 45, so t = 3 s. Then 6 × 3 = 18 m.'
   difficulty: 2
 - key: landing-trouble-2
@@ -747,40 +695,32 @@ exercises:
   - 'up, sideways = 10, 5   # m/s'
   - t = 2 * up / 10
   - x = (up + sideways) * t
-  - 'print(x)   # 30.0'
-  solved: *id003
+  - print(x)
+  solved:
+  - 'A smaller one: a ledge 5 m high, 3 m/s sideways. It falls for 1 s and lands 3 m out.'
+  - Give these numbers to the code. Which line is the first to say something else?
+  - The time must come from the height alone.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Line 2 gives 2 s. Is that right? Then which line turns it into too many meters?
-    reply: Line 3 also counts the up part as a way along the ground.
-  - kind: fix
-    ask: Fix it.
-    text: x = {{sideways}} * t
-    tiles:
-    - t: up
-      note: The up part carries it up and down again, not along.
-    - t: (up - sideways) * 2
-      note: That gives 20 here, and has no meaning.
-    reply: 5 m/s × 2 s = 10 m.
-    typed:
-    - x = t * sideways
-    - x = 5 * t
+  - kind: number
+    ask: What does it print?
+    right: 30
     slips:
-    - t: x = sideways
-      note: That’s after one second. It flies for 2.
+    - t: 10
+      note: 'That’s the real spot: 5 × 2. What does line 3 add?'
+    - t: 20
+      note: That’s 10 × 2. Line 3 adds both parts.
+    reply: (10 + 5) × 2 = 30. The real spot is 5 × 2 = 10 m.
   - kind: choice
     ask: What is the up part good for?
     right:
     - It sets how long the jump lasts
     wrong:
-    - t: It sets how far the jump goes each second
-      note: That’s the job of the sideways part.
-    - t: It does nothing for the landing spot
-      note: More up means more time, and so more meters.
-    reply: It’s used already, in line 2.
-  prompt: A jump with 10 m/s up and 5 m/s sideways lands much too far away.
+    - t: It adds to the meters along the ground
+      note: Only the sideways part does that.
+    - t: Nothing, if you only want the landing spot
+      note: Without it you wouldn’t know the time.
+    reply: Up gives the time, sideways gives the distance.
+  prompt: A jump on level ground starts with 10 m/s up and 5 m/s sideways. Read the code before you run it.
   reference_answer: 'Up part: time. Sideways part times time: landing spot.'
   difficulty: 2
   case_of: landing-trouble
@@ -793,26 +733,32 @@ exercises:
   - 'up, sideways = 10, 3   # m/s'
   - 'g_moon = 2             # m/s²'
   - t = 2 * up / g_moon
-  - 'print(sideways * t)    # 30.0'
-  solved: *id003
+  - print(sideways * t)
+  solved:
+  - 'A smaller one: a ledge 5 m high, 3 m/s sideways. It falls for 1 s and lands 3 m out.'
+  - Give these numbers to the code. Which line is the first to say something else?
+  - The time must come from the height alone.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 30
+    slips:
+    - t: 6
+      note: That’s on Earth. What is g here?
+    - t: 10
+      note: That’s t. Line 4 multiplies it by 3.
+    reply: t = 20 ÷ 2 = 10 s, and 3 × 10 = 30 m.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: 'A tester says: “The character isn’t faster, so 30 m is a bug.” What do you answer?'
     right:
-    - Weaker gravity needs 5 times as long to bring it down
+    - It’s in the air 5 times as long
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The character weighs less, so it runs faster
-      note: Its speed is the same 3 m/s. Only the time differs.
-    reply: 10 s in the air instead of 2.
-  prompt: 'The same jump goes 5 times as far on the game’s moon. A tester says: “The character isn’t faster, so
-    that’s a bug.”'
+    - t: You’re right, it should be 6 m here as well
+      note: Weaker gravity takes longer to bring it down.
+    - t: You’re wrong, it runs faster when it weighs less
+      note: It still has 3 m/s sideways.
+    reply: g is 5 times smaller, so the same 10 m/s up last 5 times as long.
+  prompt: The same jump on Earth goes 6 m far. This is the code for the game’s moon. Read it before you run it.
   reference_answer: 'On Earth: 2 s and 6 m. With g = 2: 10 s and 30 m, at the same sideways speed.'
   difficulty: 2
   case_of: landing-trouble
@@ -820,16 +766,16 @@ exercises:
   concept: independent-motions
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The sideways part {{stays the same}}. The up part changes by {{10 m/s}} every second. They share only the
-    {{time}}.
-  decoys:
-  - gets smaller
-  - mass
-  prompt: A ball flies through the air, without drag. What happens to its two parts?
-  reference_answer: Sideways nothing pushes. Up and down, gravity does.
+  dimension: application
+  prompt: A ball is thrown with 7 m/s sideways and 20 m/s up. No air, and take g = 10 m/s².
+  reference_answer: Gravity changes only the up part, by 10 m/s every second. Nothing pulls sideways, so 7 stays
+    7.
   difficulty: 1
+  format: blanks
+  text: One second later it has {{7}} m/s sideways and {{10}} m/s up. After 3 s the up part is {{−10}} m/s.
+  decoys:
+  - −3
+  - '30'
 - key: two-recall-b
   concept: independent-motions
   kind: end_check
@@ -895,15 +841,16 @@ exercises:
   concept: landing-spot
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
+  prompt: A jump starts with 5 m/s up and 4 m/s sideways, on level ground. Put the steps to its landing spot in
+    order.
+  reference_answer: The up part gives the time, and the sideways part turns that time into meters.
+  difficulty: 1
   format: order
   items:
-  - Split the throw into an up part and a sideways part
-  - Find the time in the air from the up part
-  - Multiply the sideways part by that time
-  prompt: How do you find out where a throw lands? Put the steps in order.
-  reference_answer: First the time from the up and down motion, then the way sideways.
-  difficulty: 1
+  - 5 m/s up are gone after 0.5 s
+  - '0.5 s up and 0.5 s down: 1 s'
+  - 4 m/s × 1 s = 4 m
 - key: land-recall-b
   concept: landing-spot
   kind: end_check

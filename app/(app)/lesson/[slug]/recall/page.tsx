@@ -158,6 +158,8 @@ export default async function RecallPage({ params, searchParams }: { params: Pro
             </Link>
             {gaps.length > 0 && !held.length && retry(false)}
           </div>
+          {lesson.slug === "calc-05-power-and-sum-rules" && <Link href="/practice/repair?kind=expression" className="mt-4 inline-flex min-h-11 items-center underline">Extra practice · Fix an expression</Link>}
+          {lesson.slug === "dsa-14-binary-search" && <Link href="/practice/repair?kind=algorithm" className="mt-4 inline-flex min-h-11 items-center underline">Extra practice · Fix an algorithm</Link>}
           {practice.length > 0 && <PracticeCard key={done.id} rows={practice.map((question) => ({ question: questionView(question, done.id), idea: question.concepts.name, reason: question.reason }))} />}
         </div>
       </div>

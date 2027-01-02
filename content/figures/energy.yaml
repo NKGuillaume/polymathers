@@ -1,0 +1,930 @@
+kinetic-energy:
+- kind: ask
+  alt: A skater rolls from the path onto grass. At 4 meters per second the skater stops after 4 meters. The question is
+    what happens at 8 meters per second.
+  caption: Take a guess. How far does the skater get at 8 m/s?
+  guess: onto-the-grass
+  views:
+  - t: From the path onto grass
+    code:
+    - 'at 4 m/s: stops after 4 m'
+    - 'at 8 m/s: stops after ? m'
+    - same skater, same grass
+  options:
+  - t: 8 m
+  - t: 12 m
+  - t: 16 m
+- kind: motion
+  of: velocity
+  alt: A graph of the skater’s velocity at each second, from 0 to 4. It starts as a flat line at 4. Each point can be dragged
+    up and down.
+  caption: The grass takes 2 m/s off in every second. Drag the points.
+  y:
+  - 0
+  - 8
+  points:
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  tasks:
+  - t: The skater comes in at 4 m/s. Draw how the grass stops them, then press Play.
+    goal:
+      at:
+      - - 0
+        - 4
+      - - 1
+        - 2
+      - - 2
+        - 0
+      - - 3
+        - 0
+      - - 4
+        - 0
+      isPlayed: true
+    done: Stopped after 2 s. The area under the line is 4 m.
+  - t: Now they come in at 8 m/s, twice as fast. Draw it and press Play again.
+    goal:
+      at:
+      - - 0
+        - 8
+      - - 1
+        - 6
+      - - 2
+        - 4
+      - - 3
+        - 2
+      - - 4
+        - 0
+      isPlayed: true
+    done: 'Stopped after 4 s. Now the area is 16 m: 4 times as far.'
+  hints:
+  - 4, then 2, then 0. After that the skater stands still.
+  - Start at 8 and go down by 2 in each second.
+- kind: ask
+  alt: 'At 4 meters per second the skater needs 2 seconds, at 2 meters per second on average: 4 meters. At 8 meters per
+    second it’s 4 seconds at 4 on average: 16 meters.'
+  caption: Twice as fast. Why does it take 4 times the way to stop?
+  after:
+    guess: onto-the-grass
+    says:
+      8 m: You guessed 8 m, twice as far. It’s 16 m.
+      12 m: 'You guessed 12 m. It’s even more: 16 m.'
+      16 m: You guessed 16 m. Right!
+  views:
+  - t: At 4 m/s
+    code:
+    - stops after 2 s
+    - on average 2 m/s
+    - 2 × 2 = 4 m
+  - t: At 8 m/s
+    code:
+    - stops after 4 s
+    - on average 4 m/s
+    - 4 × 4 = 16 m
+  options:
+  - t: The grass holds a fast skater less firmly
+    note: It takes 2 m/s off in every second, both times.
+  - t: Twice the time, and twice the average speed
+    right: true
+    note: Yes. Twice, and twice again.
+  - t: A skater gets heavier when the speed doubles
+    note: The mass stays the same.
+  then: 'The energy a thing has because it moves is its kinetic energy: ½ × mass × speed × speed. The unit is the joule,
+    J for short.'
+- kind: ask
+  alt: The first sum takes one half times 60 times 4 times 2 and gets 240 joules. The fixed sum takes one half times 60
+    times 4 times 4 and gets 480 joules.
+  caption: A 60 kg skater at 4 m/s. What went wrong in the first sum?
+  views:
+  - t: Mistake
+    code:
+    - ½ × 60 × 4 × 2
+    - = 240 J
+    lit:
+    - 0
+  - t: Fix
+    code:
+    - ½ × 60 × 4 × 4
+    - = 480 J
+    lit:
+    - 0
+  options:
+  - t: It takes only half of the mass
+    note: That’s right, and the fix does it too.
+  - t: It leaves out how hard gravity pulls
+    note: On level ground, gravity doesn’t come into this.
+  - t: It doubles the speed
+    right: true
+    note: Yes. Speed × speed is 4 × 4, not 4 × 2.
+  then: Multiply the speed by itself. That’s why twice the speed is 4 times the energy, and 3 times the speed is 9 times.
+- kind: ask
+  alt: A cup of 0.4 kilograms on the table of a train. Seen from the train it stands still and has 0 joules. Seen from the
+    platform it moves at 50 meters per second and has 500 joules.
+  caption: One cup on a table in a train, two people. Who’s right?
+  views:
+  - t: Seen from the train
+    code:
+    - 'cup: 0 m/s'
+    - so 0 J
+  - t: Seen from the platform
+    code:
+    - 'cup: 50 m/s'
+    - ½ × 0.4 × 50 × 50 = 500 J
+  options:
+  - t: Both, each from their own place
+    right: true
+    note: Yes. Speed depends on where you look from, so this energy does too.
+  - t: The one on the platform, since the train moves
+    note: For someone on the train, it’s the platform that moves.
+  - t: The one on the train, since the cup stands still
+    note: It stands still only for people on the train.
+  then: Choose one place to measure from, such as the ground, and keep to it. Never mix two of them in one sum.
+potential-energy:
+- kind: ask
+  alt: Two skaters of 50 kilograms climb onto the same platform, 3 meters up. One takes a ladder, the other one a long slope.
+  caption: Take a guess. Whose energy of height grows more?
+  guess: ladder-or-slope
+  views:
+  - t: Up to the platform
+    code:
+    - 'both: 50 kg, 3 m higher'
+    - 'Ada: up a ladder'
+    - 'Bo: up a long, gentle slope'
+  options:
+  - t: Ada’s
+  - t: Bo’s
+  - t: Equal
+- kind: ask
+  alt: 'Two ways to a height of 3 meters: straight up a ladder, and along a slope that is much longer.'
+  caption: Bo’s way is more than twice as long. Why isn’t there more energy stored in the end?
+  after:
+    guess: ladder-or-slope
+    says:
+      Ada’s: You guessed Ada’s. Her way is steeper, but both end equally high.
+      Bo’s: You guessed Bo’s. The way is longer, but both end equally high.
+      Equal: You guessed equal. Right!
+  views:
+  - t: Ladder
+    plane:
+      x:
+      - -1
+      - 7
+      y:
+      - -1
+      - 4
+      names:
+      - across
+      - up
+      stars:
+      - at:
+        - 3
+        - 3
+        t: 3 m
+      trails:
+      - - - 3
+          - 0
+        - - 3
+          - 3
+  - t: Slope
+    plane:
+      x:
+      - -1
+      - 7
+      y:
+      - -1
+      - 4
+      names:
+      - across
+      - up
+      stars:
+      - at:
+        - 6
+        - 3
+        t: 3 m
+      trails:
+      - - - 0
+          - 0
+        - - 6
+          - 3
+  options:
+  - t: Only the height difference counts
+    right: true
+    note: Yes. Both end 3 m higher than they began.
+  - t: Walking slowly uses up the energy that is left over
+    note: Slow or fast, it’s the height that is stored.
+  - t: The slope carries part of the weight up
+    note: Both bodies went up by the full 3 m.
+  then: 'The energy stored in height is potential energy: mass × g × height. For both of them it’s 50 × 10 × 3 = 1500 J.'
+- kind: explore
+  alt: 'Three bars for a pot of 2 kilograms: its energy on the shelf, on the floor of the flat, and the difference. A slider
+    changes the place that heights are counted from.'
+  caption: Move the zero. Which bar never changes?
+  control: Count heights from
+  start: 1
+  frames:
+  - t: the cellar
+    figure:
+      kind: bars
+      alt: Height counted from the cellar. On the shelf the pot has 340 joules, on the floor 300 joules. The difference
+        is 40 joules.
+      caption: 'Shelf 17 m, floor 15 m. Difference: 340 − 300 = 40 J.'
+      top: 340
+      bars:
+      - t: On the shelf
+        v: 340
+        s: 340 J
+      - t: On the floor
+        v: 300
+        s: 300 J
+      - t: Difference
+        v: 40
+        s: 40 J
+        mark: true
+  - t: the street
+    figure:
+      kind: bars
+      alt: Height counted from the street. On the shelf the pot has 240 joules, on the floor 200 joules. The difference
+        is 40 joules.
+      caption: 'Shelf 12 m, floor 10 m. Difference: 240 − 200 = 40 J.'
+      top: 340
+      bars:
+      - t: On the shelf
+        v: 240
+        s: 240 J
+      - t: On the floor
+        v: 200
+        s: 200 J
+      - t: Difference
+        v: 40
+        s: 40 J
+        mark: true
+  - t: a balcony below
+    figure:
+      kind: bars
+      alt: Height counted from a balcony below. On the shelf the pot has 140 joules, on the floor 100 joules. The difference
+        is 40 joules.
+      caption: 'Shelf 7 m, floor 5 m. Difference: 140 − 100 = 40 J.'
+      top: 340
+      bars:
+      - t: On the shelf
+        v: 140
+        s: 140 J
+      - t: On the floor
+        v: 100
+        s: 100 J
+      - t: Difference
+        v: 40
+        s: 40 J
+        mark: true
+  - t: the floor
+    figure:
+      kind: bars
+      alt: Height counted from the floor. On the shelf the pot has 40 joules, on the floor 0 joules. The difference is 40
+        joules.
+      caption: 'Shelf 2 m, floor 0 m. Difference: 40 − 0 = 40 J.'
+      top: 340
+      bars:
+      - t: On the shelf
+        v: 40
+        s: 40 J
+      - t: On the floor
+        v: 0
+        s: 0 J
+      - t: Difference
+        v: 40
+        s: 40 J
+        mark: true
+- kind: ask
+  alt: The first sum takes 20 kilograms times 10 times the 8 meters of the slope. The fixed sum takes the 2 meters of height.
+  caption: A 20 kg crate goes up a slope 8 m long and 2 m high. Which number did the first sum take?
+  views:
+  - t: Mistake
+    code:
+    - 20 × 10 × 8
+    - = 1600 J
+    lit:
+    - 0
+  - t: Fix
+    code:
+    - 20 × 10 × 2
+    - = 400 J
+    lit:
+    - 0
+  options:
+  - t: The weight, not the mass
+    note: Both sums take the mass, 20 kg. The 10 is g.
+  - t: The way, not the height
+    right: true
+    note: Yes. 8 m is how far it went, 2 m is how much higher it got.
+  - t: The height, not the way
+    note: It’s the other way around.
+  then: Gravity pulls straight down. So only meters up or down count, never the meters to the side.
+- kind: ask
+  alt: For 1 kilogram on a tower of 100 meters, the rule and the real value are both 980 joules. At 400 kilometers the rule
+    gives 3.9 million joules, and the real value is 3.7 million.
+  caption: Up a tower the rule fits. Why does it give too much for a satellite?
+  views:
+  - t: 1 kg, up 100 m
+    code:
+    - 'rule: 980 J'
+    - 'really: 980 J'
+  - t: 1 kg, up 400 km
+    code:
+    - 'rule: 3.9 million J'
+    - 'really: 3.7 million J'
+  options:
+  - t: There’s no air up there
+    note: Air isn’t in this rule at all.
+  - t: A satellite moves, and that uses up some of it
+    note: Its motion is counted separately, as kinetic energy.
+  - t: Gravity gets weaker on the way up
+    right: true
+    note: Yes. The rule uses the same g all the way.
+  then: 'mass × g × height is for heights where g stays the same: rooms, hills, even planes. Going far out into space needs
+    another rule.'
+work:
+- kind: ask
+  alt: Somebody holds a box of 10 kilograms still for one minute, and their arms get tired.
+  caption: Take a guess. How much energy does the box gain in that minute?
+  guess: hold-the-box
+  views:
+  - t: Holding a box
+    code:
+    - 'box: 10 kg'
+    - held still for 1 minute
+    - your arms get tired
+  options:
+  - t: A lot
+  - t: A little
+  - t: None
+- kind: board
+  alt: A grid with two arrows from the middle. Your push is fixed, 3 to the right. The other arrow is the way of the crate.
+    Its tip can be dragged.
+  caption: Your push is 3 N, to the right. Drag the way the crate moves, in meters. The sum is the energy your push gives,
+    in joules.
+  x:
+  - -5
+  - 5
+  y:
+  - -3
+  - 4
+  names:
+  - sideways
+  - up
+  arrows:
+  - at:
+    - 3
+    - 0
+    t: push
+    tone: plain
+  - at:
+    - 1
+    - 1
+    t: way
+  drag: 1
+  against: 0
+  shows:
+  - products
+  tasks:
+  - t: The crate goes 4 m to the right and 2 m up. How much does your push give?
+    goal:
+      at:
+      - 4
+      - 2
+    done: 3 × 4 = 12 J. The 2 m up add nothing, because your push doesn’t point up.
+  - t: Find a way for which your push gives nothing at all.
+    goal:
+      dot: zero
+    done: 'Straight up or straight down: no meter along the push, so 0 J.'
+  - t: Now find a way for which your push takes energy from the crate.
+    goal:
+      dot: below
+    done: It moves against your push, so the number is below 0. That’s how brakes work.
+  hints:
+  - 4 to the right of the middle, 2 up.
+  - The way must not go to the right or to the left.
+  - Let it move to the left.
+- kind: ask
+  alt: 'Holding: 100 newtons up, 0 meters, so 0 joules. Lifting: 100 newtons up, 1 meter up, so 100 joules.'
+  caption: You push up with 100 N both times. Why does the box gain nothing while you hold it?
+  after:
+    guess: hold-the-box
+    says:
+      A lot: You guessed a lot. Your arms feel it, but the box gains nothing.
+      A little: You guessed a little. The box gains nothing at all.
+      None: You guessed none. Right!
+  views:
+  - t: Holding
+    code:
+    - 'force: 100 N up'
+    - 'way: 0 m'
+    - 100 × 0 = 0 J
+  - t: Lifting by 1 m
+    code:
+    - 'force: 100 N up'
+    - 'way: 1 m up'
+    - 100 × 1 = 100 J
+  options:
+  - t: It doesn’t move
+    right: true
+    note: Yes. It’s as high as before, and as slow.
+  - t: You push less hard while you hold it
+    note: It’s 100 N both times, or the box would fall.
+  - t: A minute is too short for that
+    note: After an hour it would still be 0 J.
+  then: Work = force × distance along the force. It’s energy on the move, in joules. Your muscles do burn energy while you
+    hold the box, but it turns into heat in your arms.
+- kind: ask
+  alt: A bag is carried along a level hall. The first sum is 100 newtons times 20 meters. The fixed sum is 100 newtons times
+    0 meters up.
+  caption: You carry a bag along a level hall at a steady speed. What’s wrong with the first sum?
+  views:
+  - t: Mistake
+    code:
+    - 'your force: 100 N up'
+    - 'way: 20 m along the hall'
+    - 'work: 100 × 20 = 2000 J'
+    lit:
+    - 2
+  - t: Fix
+    code:
+    - 'your force: 100 N up'
+    - 'way up: 0 m'
+    - 'work: 100 × 0 = 0 J'
+    lit:
+    - 2
+  options:
+  - t: The bag is too light to need any work at all
+    note: With a heavy bag it’s 0 J as well.
+  - t: The force points up, the way doesn’t
+    right: true
+    note: Yes. Not one of the 20 m goes along the force.
+  - t: It should count the time in the hall, too
+    note: Time isn’t part of work.
+  then: Count only the meters along the force. At a right angle there are none, so the force gives nothing and takes nothing.
+- kind: ask
+  alt: A steady push of 100 newtons over 0.2 meters gives 20 joules. A spring that needs 0 newtons at first and 100 newtons
+    at the end stores 10 joules over the same way.
+  caption: Both end with 100 N, after 0.2 m. Why does the spring store only half?
+  views:
+  - t: Pushing a crate
+    code:
+    - 100 N all the way
+    - 100 × 0.2 = 20 J
+  - t: Stretching a spring
+    code:
+    - 0 N at first, 100 N at the end
+    - 'stored: 10 J'
+  options:
+  - t: Springs turn half of it into heat
+    note: A good spring loses almost nothing.
+  - t: The last part of the way doesn’t count
+    note: Every part counts, each with its own force.
+  - t: Its force is only 50 N on average
+    right: true
+    note: Yes. 50 × 0.2 = 10 J.
+  then: Force × distance needs a steady force. If it changes, cut the way into short pieces and add them up, like the area
+    under a velocity graph.
+power:
+- kind: ask
+  alt: Ada and Bo each carry a crate of 20 kilograms up 6 meters of stairs. Ada needs 10 seconds, Bo needs 30.
+  caption: Take a guess. Whose crate gains more energy?
+  guess: quick-or-slow
+  views:
+  - t: Two crates, 20 kg each
+    code:
+    - 'Ada: 6 m up in 10 s'
+    - 'Bo: 6 m up in 30 s'
+  options:
+  - t: Ada’s
+  - t: Bo’s
+  - t: Equal
+- kind: explore
+  alt: 'Three bars for a climb: its time, its energy and the energy given in each second. A slider changes the time.'
+  caption: A 60 kg skater climbs 5 m. Change the time. Which bar stays, and which one grows?
+  control: Time for the climb
+  start: 0
+  frames:
+  - t: 60 s
+    figure:
+      kind: bars
+      alt: The climb takes 60 seconds. The energy is 3000 joules, the power is 50 watts.
+      caption: 3000 J ÷ 60 s = 50 J each second
+      top: 60
+      bars:
+      - t: Time
+        v: 60
+        s: 60 s
+      - t: Energy
+        v: 30.0
+        s: 3000 J
+      - t: Each second
+        v: 5.0
+        s: 50 J
+        mark: true
+  - t: 30 s
+    figure:
+      kind: bars
+      alt: The climb takes 30 seconds. The energy is 3000 joules, the power is 100 watts.
+      caption: 3000 J ÷ 30 s = 100 J each second
+      top: 60
+      bars:
+      - t: Time
+        v: 30
+        s: 30 s
+      - t: Energy
+        v: 30.0
+        s: 3000 J
+      - t: Each second
+        v: 10.0
+        s: 100 J
+        mark: true
+  - t: 15 s
+    figure:
+      kind: bars
+      alt: The climb takes 15 seconds. The energy is 3000 joules, the power is 200 watts.
+      caption: 3000 J ÷ 15 s = 200 J each second
+      top: 60
+      bars:
+      - t: Time
+        v: 15
+        s: 15 s
+      - t: Energy
+        v: 30.0
+        s: 3000 J
+      - t: Each second
+        v: 20.0
+        s: 200 J
+        mark: true
+  - t: 10 s
+    figure:
+      kind: bars
+      alt: The climb takes 10 seconds. The energy is 3000 joules, the power is 300 watts.
+      caption: 3000 J ÷ 10 s = 300 J each second
+      top: 60
+      bars:
+      - t: Time
+        v: 10
+        s: 10 s
+      - t: Energy
+        v: 30.0
+        s: 3000 J
+      - t: Each second
+        v: 30.0
+        s: 300 J
+        mark: true
+  - t: 5 s
+    figure:
+      kind: bars
+      alt: The climb takes 5 seconds. The energy is 3000 joules, the power is 600 watts.
+      caption: 3000 J ÷ 5 s = 600 J each second
+      top: 60
+      bars:
+      - t: Time
+        v: 5
+        s: 5 s
+      - t: Energy
+        v: 30.0
+        s: 3000 J
+      - t: Each second
+        v: 60.0
+        s: 600 J
+        mark: true
+- kind: ask
+  alt: Ada gives 1200 joules in 10 seconds, 120 in each second. Bo gives 1200 joules in 30 seconds, 40 in each second.
+  caption: Same crate, same stairs. What does Ada do differently?
+  after:
+    guess: quick-or-slow
+    says:
+      Ada’s: You guessed Ada’s. She’s quicker, but both crates gain the same.
+      Bo’s: You guessed Bo’s. It takes longer, but both crates gain the same.
+      Equal: You guessed equal. Right!
+  views:
+  - t: Ada
+    code:
+    - 1200 J in 10 s
+    - 120 J in each second
+    lit:
+    - 1
+  - t: Bo
+    code:
+    - 1200 J in 30 s
+    - 40 J in each second
+    lit:
+    - 1
+  options:
+  - t: She gives the crate more energy
+    note: 'Both crates gain 1200 J: 20 × 10 × 6.'
+  - t: She gives the energy faster
+    right: true
+    note: Yes. The same amount, in a third of the time.
+  - t: She has to beat a stronger pull
+    note: Both crates weigh 200 N.
+  then: Power = energy ÷ time. One joule in each second is one watt, W for short. Ada’s power is 120 W, Bo’s is 40 W.
+- kind: ask
+  alt: A heater of 2 kilowatts runs for 3 hours. The first note says 6 kilowatts. After the fix it says 6 kilowatt hours.
+  caption: A heater of 2 kW runs for 3 hours. What did the first note mix up?
+  views:
+  - t: Mistake
+    code:
+    - 2 kW × 3 h
+    - = 6 kW
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 2 kW × 3 h
+    - = 6 kWh
+    lit:
+    - 1
+  options:
+  - t: Power and energy
+    right: true
+    note: Yes. kW says how fast, kWh says how much in all.
+  - t: Hours and seconds
+    note: With hours you get kWh, and that’s fine here.
+  - t: Heat and electricity
+    note: Both are energy, and both can be counted in kWh.
+  then: Power × time = energy. 1 kWh is 1000 W for 3600 s, so 3,600,000 J. Your electricity bill counts energy, so it’s
+    in kWh.
+- kind: ask
+  alt: A runner gains 600 joules in the first second and 1800 joules in the next one. Over both seconds that is 2400 joules,
+    or 1200 watts.
+  caption: A runner starts a race. “1200 W” is right. What does it hide?
+  views:
+  - t: Second by second
+    code:
+    - '1st second: 600 J'
+    - '2nd second: 1800 J'
+  - t: Both together
+    code:
+    - 2400 J in 2 s
+    - 2400 ÷ 2 = 1200 W
+  options:
+  - t: That some of the energy has disappeared
+    note: 600 + 1800 = 2400. Nothing is missing.
+  - t: That the runner has a mass
+    note: The mass is already in the joules.
+  - t: That the power changed
+    right: true
+    note: Yes. 600 W at first, then 1800 W.
+  then: Energy ÷ time gives the average power, just like distance ÷ time gives the average speed. For one moment, look at
+    a very short time.
+energy-conservation:
+- kind: ask
+  alt: Three smooth slides start at the same height, 5 meters up, and end on the ground. One is steep, one is long and gentle,
+    one has a bump.
+  caption: Take a guess. On which slide are you fastest at the bottom?
+  guess: three-slides
+  views:
+  - t: Three slides, no friction
+    code:
+    - all start 5 m up
+    - '1: steep and short'
+    - '2: long and gentle'
+    - '3: with a bump on the way'
+  options:
+  - t: The steep one
+  - t: The long one
+  - t: The one with a bump
+  - t: Equal on all three
+- kind: explore
+  alt: 'Three bars for a skater of 50 kilograms on a ramp: energy of height, energy of motion, and both together. A slider
+    moves the skater down and up the other side.'
+  caption: A 50 kg skater starts from rest, 5 m up. Roll them down and up the other side. No friction.
+  control: Where the skater is
+  start: 0
+  frames:
+  - t: start, 5 m up
+    figure:
+      kind: bars
+      alt: The skater is 5 meters up and moves at 0 meters per second. 2500 joules of height, 0 joules of motion, 2500 joules
+        in all.
+      caption: 5 m up, 0 m/s fast.
+      top: 2500
+      bars:
+      - t: Height
+        v: 2500
+        s: 2500 J
+      - t: Motion
+        v: 0
+        s: 0 J
+      - t: Together
+        v: 2500
+        s: 2500 J
+        mark: true
+  - t: 3.2 m up
+    figure:
+      kind: bars
+      alt: The skater is 3.2 meters up and moves at 6 meters per second. 1600 joules of height, 900 joules of motion, 2500
+        joules in all.
+      caption: 3.2 m up, 6 m/s fast.
+      top: 2500
+      bars:
+      - t: Height
+        v: 1600
+        s: 1600 J
+      - t: Motion
+        v: 900
+        s: 900 J
+      - t: Together
+        v: 2500
+        s: 2500 J
+        mark: true
+  - t: 1.8 m up
+    figure:
+      kind: bars
+      alt: The skater is 1.8 meters up and moves at 8 meters per second. 900 joules of height, 1600 joules of motion, 2500
+        joules in all.
+      caption: 1.8 m up, 8 m/s fast.
+      top: 2500
+      bars:
+      - t: Height
+        v: 900
+        s: 900 J
+      - t: Motion
+        v: 1600
+        s: 1600 J
+      - t: Together
+        v: 2500
+        s: 2500 J
+        mark: true
+  - t: bottom
+    figure:
+      kind: bars
+      alt: The skater is 0 meters up and moves at 10 meters per second. 0 joules of height, 2500 joules of motion, 2500
+        joules in all.
+      caption: 0 m up, 10 m/s fast.
+      top: 2500
+      bars:
+      - t: Height
+        v: 0
+        s: 0 J
+      - t: Motion
+        v: 2500
+        s: 2500 J
+      - t: Together
+        v: 2500
+        s: 2500 J
+        mark: true
+  - t: other side, 3.2 m up
+    figure:
+      kind: bars
+      alt: The skater is 3.2 meters up and moves at 6 meters per second. 1600 joules of height, 900 joules of motion, 2500
+        joules in all.
+      caption: 3.2 m up, 6 m/s fast.
+      top: 2500
+      bars:
+      - t: Height
+        v: 1600
+        s: 1600 J
+      - t: Motion
+        v: 900
+        s: 900 J
+      - t: Together
+        v: 2500
+        s: 2500 J
+        mark: true
+  - t: other side, 5 m up
+    figure:
+      kind: bars
+      alt: The skater is 5 meters up and moves at 0 meters per second. 2500 joules of height, 0 joules of motion, 2500 joules
+        in all.
+      caption: 5 m up, 0 m/s fast.
+      top: 2500
+      bars:
+      - t: Height
+        v: 2500
+        s: 2500 J
+      - t: Motion
+        v: 0
+        s: 0 J
+      - t: Together
+        v: 2500
+        s: 2500 J
+        mark: true
+- kind: ask
+  alt: Two slides from 5 meters to the ground. One goes down steeply, the other one is long and has a bump on the way.
+  caption: Why are you equally fast at the bottom?
+  after:
+    guess: three-slides
+    says:
+      The steep one: You guessed the steep one. It gets you there sooner, but not faster.
+      The long one: You guessed the long one. It takes longer, but all three end equally fast.
+      The one with a bump: You guessed the one with a bump. All three end equally fast.
+      Equal on all three: You guessed equal. Right!
+  views:
+  - t: Steep
+    plane:
+      x:
+      - -1
+      - 9
+      y:
+      - -1
+      - 6
+      names:
+      - across
+      - up
+      stars:
+      - at: &id001
+        - 1
+        - 5
+        t: start
+      - at: &id002
+        - 2
+        - 0
+      trails:
+      - - *id001
+        - *id002
+  - t: Long, with a bump
+    plane:
+      x:
+      - -1
+      - 9
+      y:
+      - -1
+      - 6
+      names:
+      - across
+      - up
+      stars:
+      - at: &id003
+        - 0
+        - 5
+        t: start
+      - at: &id006
+        - 8
+        - 0
+      trails:
+      - - *id003
+        - &id004
+          - 3
+          - 1
+      - - *id004
+        - &id005
+          - 5
+          - 3
+      - - *id005
+        - *id006
+  options:
+  - t: The long way gives you more time to speed up
+    note: It does take longer, but it’s also less steep.
+  - t: Both go down by the same height
+    right: true
+    note: Yes. The same height turns into the same motion.
+  - t: The bump takes away what the length adds
+    note: What you lose going up the bump, you get back going down.
+  then: 'Height turns into motion: mass × g × height = ½ × mass × speed × speed. So speed × speed = 2 × g × height. From
+    5 m that’s 100, so 10 m/s.'
+- kind: ask
+  alt: 'The first note says: twice the mass, twice the energy, so twice as fast. The fixed note says: twice the energy,
+    but twice as much to move, so just as fast.'
+  caption: Ada (40 kg) and Bo (80 kg) roll down the same ramp, no friction. What did the first note forget?
+  views:
+  - t: Mistake
+    code:
+    - 'Bo: twice the energy'
+    - so twice as fast
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 'Bo: twice the energy'
+    - and twice the mass to move
+    - so just as fast
+    lit:
+    - 1
+    - 2
+  options:
+  - t: Bo’s own mass has to get moving, too
+    right: true
+    note: Yes. The mass is on both sides, so it cancels, as in free fall.
+  - t: Gravity pulls equally hard on both of them
+    note: It pulls Bo with 800 N and Ada with 400 N.
+  - t: Bo would need a ramp that is twice as high
+    note: For the same speed, they need the same height.
+  then: The speed at the bottom needs only g and the height. Neither the mass nor the shape of the way is in it.
+- kind: ask
+  alt: A skater starts 5 meters up with 2500 joules and gets 4 meters up on the other side, with 2000 joules. 500 joules
+    are missing.
+  caption: With real wheels, the skater gets only 4 m up on the other side. Where are the other 500 J?
+  views:
+  - t: 50 kg skater
+    code:
+    - 'start: 5 m up, 2500 J'
+    - 'other side: 4 m up, 2000 J'
+  - t: Still to find
+    code:
+    - 2500 − 2000 = 500 J
+  options:
+  - t: Used up, so they’re gone for good
+    note: Energy never just disappears. Where could it have gone?
+  - t: Still in the skater, as leftover speed
+    note: At the highest point the skater stands still.
+  - t: In warmer wheels, ramp and air
+    right: true
+    note: Yes. Friction and drag turned them into heat.
+  then: Height and motion alone stay equal only without friction. Count the heat too, and the total never changes. That’s
+    the conservation of energy.

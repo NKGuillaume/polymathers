@@ -1,0 +1,36 @@
+- slug: wave-speed
+  name: Frequency, wavelength and speed
+  definition: Frequency is how many waves go by in a second, wavelength is how long one is. Multiplied, they give
+    the speed. The source sets the frequency, the material sets the speed.
+  prereqs: []
+- slug: pitch-and-loudness
+  name: Pitch and loudness
+  definition: How high a tone sounds goes with its frequency, how loud it is goes with its height. Twice the frequency
+    is one octave up. Twice the height takes 4 times the energy.
+  prereqs:
+  - wave-speed
+- slug: adding-waves
+  name: Adding waves
+  definition: Where two waves meet, their heights add up at each place and each moment. In step they get bigger,
+    out of step they can cancel. Afterward each runs on unchanged.
+  prereqs:
+  - wave-speed
+- slug: sound-canceling
+  name: Canceling sound
+  definition: Play a sound’s upside-down copy, equally high and on time, and the two add up to silence at that spot.
+    A copy that comes late by more than a sixth of a wave makes it louder.
+  prereqs:
+  - adding-waves
+- slug: pure-tones
+  name: Pure tones in a sound
+  definition: Any sound can be built from pure tones. To see how much of a tone is in it, multiply the two point
+    by point and add up. Then you can take a single tone out.
+  prereqs:
+  - adding-waves
+  - pitch-and-loudness
+- slug: light-spectrum
+  name: Light and the spectrum
+  definition: Radio, microwaves, infrared, visible light, ultraviolet and X-rays are one kind of wave. In empty
+    space they all run at 300,000,000 m/s and differ only in frequency and wavelength.
+  prereqs:
+  - wave-speed

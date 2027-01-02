@@ -1,0 +1,44 @@
+- slug: electric-charge
+  name: Electric charge
+  definition: There are two kinds of charge. Equal ones push each other, different ones pull. Twice as far is a
+    quarter of the force. Charge moves around, but the total never changes.
+  prereqs: []
+- slug: electric-field
+  name: Electric fields
+  definition: 'A charge fills the space around it with a field: the force for each bit of charge at a spot, and
+    its direction. It points away from plus and toward minus, and fields add up.'
+  prereqs:
+  - electric-charge
+- slug: voltage-and-current
+  name: Voltage and current
+  definition: Voltage is the energy each coulomb brings, current is how many coulombs come in a second. Multiplied,
+    they give the power. A lamp uses up energy, never charge.
+  prereqs:
+  - electric-charge
+  - electric-field
+- slug: resistance
+  name: Resistance
+  definition: Resistance is how many volts each ampere takes. A longer wire has more, a thicker one less. What the
+    wire keeps becomes heat, and the current counts twice.
+  prereqs:
+  - voltage-and-current
+- slug: series-circuits
+  name: Series circuits
+  definition: 'One behind the other: the same current goes through all, the ohms add up and the volts are shared.
+    One gap stops everything, and all the volts wait there.'
+  prereqs:
+  - resistance
+- slug: parallel-circuits
+  name: Parallel circuits
+  definition: 'Side by side: each part gets all the volts and its own current, and the currents add up. More branches
+    mean less resistance in all. One can fail without the others.'
+  prereqs:
+  - resistance
+  related:
+  - series-circuits
+- slug: battery-life
+  name: Battery life
+  definition: Hours are watt-hours divided by watts. When you don’t know the numbers, give the worst and the best
+    case, and find out the guess that moves the result the most.
+  prereqs:
+  - voltage-and-current
