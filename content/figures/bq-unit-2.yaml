@@ -11,8 +11,8 @@ consequentialism:
   - t: Neither, take a vote
 - kind: values
   alt: 'Three sliders: 50 fans at plus 2, 10 neighbors at minus 3, one ill person at minus 8. The total is 62.'
-  caption: Each slider says how the night is for **one** person in that group, from −10 to +10. The total counts
-    all 61.
+  caption: Each slider says how the night is for one person in that group, from −10 to +10. The total counts all
+    61.
   range: [-10, 10]
   step: 1
   rows:
