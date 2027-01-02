@@ -1,26 +1,118 @@
 - slug: arguments
-  name: Arguments
-  definition: A set of statements in which some, the premises, are offered as reasons for another, the conclusion.
+  name: What an argument is
+  definition: An argument uses reasons called premises to support a conclusion.
   prereqs: []
 - slug: validity
-  name: Validity and soundness
-  definition: An argument is valid if its conclusion must be true whenever its premises are. It is sound if it is
-    valid and its premises are in fact true.
+  name: Valid and sound
+  definition: Validity means no possible case has true premises and a false conclusion.
   prereqs:
   - arguments
   related:
   - conditional-statements
+- slug: ct-map
+  name: Mapping an argument
+  definition: Map the evidence, the claim it supports and the action it might justify.
+  prereqs:
+  - arguments
 - slug: induction
-  name: Inductive reasoning
-  definition: Reasoning in which true premises make the conclusion probable, not certain. Its strength depends on
-    the amount and quality of the evidence.
+  name: Deduction and induction
+  definition: Deduction claims necessity.
   prereqs:
   - validity
   related:
   - sampling-variation
-- slug: fallacies
-  name: Fallacies
-  definition: Common patterns of reasoning that persuade although the premises do not support the conclusion.
+- slug: ct-abduction
+  name: The best explanation
+  definition: An explanation earns support when it predicts an observation a rival would struggle to explain.
+  prereqs:
+  - induction
+- slug: ct-assumptions
+  name: Hidden assumptions
+  definition: A hidden assumption connects a reason to a conclusion.
   prereqs:
   - arguments
-  - validity
+- slug: fallacies
+  name: Attacking the person or a straw man
+  definition: A straw man replaces a position with an easier target.
+  prereqs:
+  - arguments
+- slug: ct-dilemma
+  name: False choices
+  definition: A false choice hides a feasible alternative.
+  prereqs:
+  - arguments
+- slug: ct-equivocation
+  name: Words that change meaning
+  definition: Equivocation uses one word in different senses as if they were interchangeable.
+  prereqs:
+  - arguments
+- slug: ct-axes
+  name: Misleading graphs
+  definition: An axis sets the visual baseline.
+  prereqs:
+  - arguments
+- slug: ct-comparison
+  name: Missing comparisons
+  definition: A count needs a denominator to become a rate.
+  prereqs:
+  - arguments
+- slug: ct-bias
+  name: Confirmation bias
+  definition: Confirmation bias favors evidence that fits an existing belief.
+  prereqs:
+  - arguments
+- slug: ct-burden
+  name: The burden of proof
+  definition: The person asserting a claim owes evidence suited to its scope.
+  prereqs:
+  - arguments
+- slug: ct-standard
+  name: How much evidence is enough
+  definition: Match the evidence to each claim and to the consequence of error.
+  prereqs:
+  - ct-burden
+- slug: ct-lateral
+  name: Checking a source from the outside
+  definition: Read laterally by leaving the page to investigate its author, funding and reputation.
+  prereqs:
+  - ct-burden
+- slug: ct-falsifiable
+  name: Claims that could be proven wrong
+  definition: A testable claim rules out an observable outcome.
+  prereqs:
+  - ct-burden
+- slug: ct-delegate
+  name: 'Delegation: hand it over or keep it'
+  definition: Delegation transfers a task while accountability stays with a named person.
+  prereqs:
+  - ct-standard
+- slug: ct-steelman
+  name: Steelmanning
+  definition: Steelmanning means reconstructing the strongest fair version of an argument.
+  prereqs:
+  - fallacies
+- slug: ct-disagreement
+  name: 'Finding the real disagreement: facts, values or words'
+  definition: Separate disputes about facts, values and definitions.
+  prereqs:
+  - ct-steelman
+- slug: ct-analogy
+  name: Analogies
+  definition: An analogy supports an inference only through relevant similarities.
+  prereqs:
+  - arguments
+- slug: ct-thought
+  name: Thought experiments
+  definition: A thought experiment changes one feature while holding the others fixed.
+  prereqs:
+  - arguments
+- slug: ct-calibration
+  name: Confidence as a number
+  definition: Calibration compares stated confidence with observed frequency across similar forecasts.
+  prereqs:
+  - arguments
+- slug: ct-update
+  name: Changing your mind well
+  definition: Update the claim touched by the evidence.
+  prereqs:
+  - ct-standard

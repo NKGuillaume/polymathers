@@ -6,7 +6,7 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import type { Solution, TaskFormat } from "@/lib/content/task";
 
 export type Tok = { key: string; label: React.ReactNode };
-export type TaskView = { format: TaskFormat; code: boolean; typed?: true; isLoose?: true; digits?: boolean[]; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
+export type TaskView = { format: TaskFormat; code: boolean; argument?: boolean; typed?: true; isLoose?: true; digits?: boolean[]; use?: number; parts?: { glued: string; lines: React.ReactNode[] }[]; lines?: React.ReactNode[]; bins?: React.ReactNode[]; bank: Tok[] };
 export type Slot = string | number | null;
 export type Retry = { wrong: number[]; note: React.ReactNode; bank: boolean; sent: string };
 export type TaskProps = { view: TaskView; labelledBy: string; solution: Solution | null; skipped: boolean; wrong?: number[]; retry?: Retry | null; onAnswer: (answer: string) => void };

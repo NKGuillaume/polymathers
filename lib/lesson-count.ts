@@ -1,4 +1,4 @@
-const unitPathways = new Set(["data-structures-and-algorithms", "system-design"]);
+const unitPathways = new Set(["data-structures-and-algorithms", "system-design", "thinking-clearly"]);
 export const activityName = (pathway: string) => unitPathways.has(pathway) ? "activity" : "lesson";
 export const pathwayCount = (total: number, pathway: string) => {
   if (total === 1) return `1 ${activityName(pathway)}`;
