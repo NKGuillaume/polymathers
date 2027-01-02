@@ -1,0 +1,927 @@
+electric-charge:
+- kind: ask
+  alt: Two strips of sticky tape are stuck side by side on a table. Both are pulled off quickly and held next to each other,
+    without touching.
+  caption: Stick two strips of tape on a table. Rip both off and hold them side by side. Take a guess. What do they do?
+  guess: two-strips
+  views:
+  - t: Two strips of tape
+    code:
+    - both from the same roll
+    - both ripped off the same table
+  options:
+  - t: They pull together
+  - t: They push apart
+  - t: Nothing
+- kind: ask
+  alt: Two strips of tape hang side by side and bend away from each other. Both were ripped off the same table, so both have
+    the same kind of charge.
+  caption: They fly apart. Why does that prove more than sticking would?
+  after:
+    guess: two-strips
+    says:
+      They pull together: You guessed together. They bend apart!
+      They push apart: You guessed apart. Right!
+      Nothing: You guessed nothing. They bend apart!
+  views:
+  - t: What you can see
+    code:
+    - 'charged and neutral: they pull'
+    - 'plus and minus:      they pull'
+    - 'two of the same:     they push'
+  options:
+  - t: A push is always stronger than a pull
+    note: At the same distance, they’re equally strong.
+  - t: Only two charged things push each other
+    right: true
+    note: Yes. A pull could be a neutral strip.
+  - t: Tape only has one kind of charge in it
+    note: It’s full of both. It only got a few too many of one.
+  then: There are two kinds of **charge**, plus and minus. Different ones pull, equal ones push. Rubbing and ripping only
+    move **electrons** from one side to the other. The total stays.
+- kind: explore
+  alt: 'Two charged balls push each other. A slider sets the distance, from 1 to 6 centimeters. The force falls fast: 36,
+    9, 4, then 1 millinewton.'
+  caption: 'Two charged balls. Pull them apart. Twice as far: is the force half as strong?'
+  control: Distance in cm
+  start: 1
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: At 1 centimeter the force is 36 millinewtons.
+      caption: 36 mN. That’s the start.
+      top: 36
+      bars:
+      - t: at 1 cm
+        v: 36
+        s: 36 mN
+      - t: now
+        v: 36
+        s: 36 mN
+        mark: true
+  - t: '2'
+    figure:
+      kind: bars
+      alt: At 2 centimeters the force is 9 millinewtons. At 1 centimeter it would be 36.
+      caption: 2 × 2 = 4, and 36 ÷ 4 = 9 mN.
+      top: 36
+      bars:
+      - t: at 1 cm
+        v: 36
+        s: 36 mN
+      - t: at 2 cm
+        v: 9
+        s: 9 mN
+        mark: true
+  - t: '3'
+    figure:
+      kind: bars
+      alt: At 3 centimeters the force is 4 millinewtons. At 1 centimeter it would be 36.
+      caption: 3 × 3 = 9, and 36 ÷ 9 = 4 mN.
+      top: 36
+      bars:
+      - t: at 1 cm
+        v: 36
+        s: 36 mN
+      - t: at 3 cm
+        v: 4
+        s: 4 mN
+        mark: true
+  - t: '6'
+    figure:
+      kind: bars
+      alt: At 6 centimeters the force is 1 millinewtons. At 1 centimeter it would be 36.
+      caption: 6 × 6 = 36, and 36 ÷ 36 = 1 mN.
+      top: 36
+      bars:
+      - t: at 1 cm
+        v: 36
+        s: 36 mN
+      - t: at 6 cm
+        v: 1
+        s: 1 mN
+        mark: true
+- kind: ask
+  alt: 'A charged balloon next to a neutral wall. In the wall, the charges have shifted a little: plus is closer to the balloon,
+    minus is farther away.'
+  caption: The wall is neutral, and still the balloon sticks. What wins?
+  views:
+  - t: In the wall
+    code:
+    - 'plus:  a bit closer to the balloon'
+    - 'minus: a bit farther away'
+    - 'total: still 0'
+  options:
+  - t: The pull, because plus is closer
+    right: true
+    note: Yes. And closer counts twice.
+  - t: The push, because minus is stronger
+    note: Then the balloon would fly off.
+  - t: Nobody, it’s the sweat on your hand that glues
+    note: Try it with dry hands. It sticks even better.
+  then: Neutral doesn’t mean empty. It means equally many of both. If something charged comes close, they shift a bit, and
+    the closer kind wins.
+electric-field:
+- kind: ask
+  alt: A charged ball hangs in a room. Next to it is an empty spot. Nothing is there, not even a second charge.
+  caption: A charged ball hangs in the room. Beside it there’s nothing. Take a guess. Is something different about that empty
+    spot?
+  guess: empty-spot
+  views:
+  - t: An empty spot
+    code:
+    - a charged ball hangs 5 cm away
+    - nobody has put anything there yet
+  options:
+  - t: No, empty is empty
+  - t: Yes, something is there already
+  - t: Only once you put a charge there
+- kind: ask
+  alt: Three charges were put at the same spot, one after another. 1 microcoulomb feels 3 millinewtons, 2 feel 6, and minus
+    4 feels 12 the other way.
+  caption: Three charges, one after another, at the same spot. What stays the same?
+  after:
+    guess: empty-spot
+    says:
+      No, empty is empty: You guessed no. But the spot has a number already!
+      Yes, something is there already: You guessed yes. Right! And it has a number.
+      Only once you put a charge there: You guessed only with a charge. But the charge only shows it.
+  views:
+  - t: At this spot
+    code:
+    - +1 µC feels  3 mN to the right
+    - +2 µC feels  6 mN to the right
+    - −4 µC feels 12 mN to the left
+  options:
+  - t: The force, it’s always to the right
+    note: −4 µC goes to the left.
+  - t: 3 mN for each µC
+    right: true
+    note: Yes. And that says something about the spot.
+  - t: The charge, it’s always the same one
+    note: It’s 1, then 2, then −4.
+  then: 'Force for each bit of charge: that’s the **electric field**. A charge makes it all around, whether somebody is there
+    or not. It points to where a plus would be pushed: away from plus, toward minus.'
+- kind: explore
+  alt: Two equal plus charges are 6 centimeters apart. A slider moves the spot between them. Close to the left one, the field
+    points to the right. In the middle it is 0. Close to the right one, it points to the left.
+  caption: Two equal plus charges, 6 cm apart. Move between them. Where is the field 0?
+  control: cm from the left one
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: 'At 1 centimeters from the left charge: 36 to the right, 1.44 to the left. In all 34.56, to the right.'
+      caption: 36 − 1.44 = 34.56. It points to the right.
+      top: 36
+      bars:
+      - t: left one pushes right
+        v: 36
+        s: '36'
+      - t: right one pushes left
+        v: 1.44
+        s: '1.44'
+      - t: together
+        v: 34.56
+        s: '34.56'
+        mark: true
+  - t: '2'
+    figure:
+      kind: bars
+      alt: 'At 2 centimeters from the left charge: 9 to the right, 2.25 to the left. In all 6.75, to the right.'
+      caption: 9 − 2.25 = 6.75. It points to the right.
+      top: 36
+      bars:
+      - t: left one pushes right
+        v: 9
+        s: '9'
+      - t: right one pushes left
+        v: 2.25
+        s: '2.25'
+      - t: together
+        v: 6.75
+        s: '6.75'
+        mark: true
+  - t: '3'
+    figure:
+      kind: bars
+      alt: 'At 3 centimeters from the left charge: 4 to the right, 4 to the left. In all 0, nowhere.'
+      caption: 4 − 4 = 0. No field here!
+      top: 36
+      bars:
+      - t: left one pushes right
+        v: 4
+        s: '4'
+      - t: right one pushes left
+        v: 4
+        s: '4'
+      - t: together
+        v: 0
+        s: '0'
+        mark: true
+  - t: '4'
+    figure:
+      kind: bars
+      alt: 'At 4 centimeters from the left charge: 2.25 to the right, 9 to the left. In all 6.75, to the left.'
+      caption: 2.25 − 9 = -6.75. It points to the left.
+      top: 36
+      bars:
+      - t: left one pushes right
+        v: 2.25
+        s: '2.25'
+      - t: right one pushes left
+        v: 9
+        s: '9'
+      - t: together
+        v: 6.75
+        s: '-6.75'
+        mark: true
+  - t: '5'
+    figure:
+      kind: bars
+      alt: 'At 5 centimeters from the left charge: 1.44 to the right, 36 to the left. In all 34.56, to the left.'
+      caption: 1.44 − 36 = -34.56. It points to the left.
+      top: 36
+      bars:
+      - t: left one pushes right
+        v: 1.44
+        s: '1.44'
+      - t: right one pushes left
+        v: 36
+        s: '36'
+      - t: together
+        v: 34.56
+        s: '-34.56'
+        mark: true
+- kind: ask
+  alt: A phone in a closed metal box. The electrons in the metal have shifted until the field inside is 0.
+  caption: In a closed metal box, a phone has no network. What do the electrons in the metal do?
+  views:
+  - t: A metal box
+    code:
+    - 'from outside: a field of 5'
+    - 'from the shifted electrons: −5'
+    - 'inside: 5 − 5 = 0'
+  options:
+  - t: They eat up the radio wave like food
+    note: Nothing gets eaten. Two fields add up to 0.
+  - t: They shift until both fields cancel
+    right: true
+    note: Yes. They can move, so they do, until nothing pushes them anymore.
+  - t: They build a wall that is too thick
+    note: Thin foil is enough, if it’s closed.
+  then: Fields add up, with their directions, like waves do. So you can cancel one with another. Metal does it all by itself.
+voltage-and-current:
+- kind: ask
+  alt: 'A loop: a battery, a wire to a lamp, and a wire back. One meter sits before the lamp, one behind it. The first one
+    reads 2 amps. The second one is covered.'
+  caption: Before the lamp, a meter reads 2 A. What does the one behind the lamp read? Take a guess.
+  guess: two-meters
+  views:
+  - t: One loop
+    code:
+    - battery → meter A → lamp
+    - lamp → meter B → battery
+    - A reads 2 A. And B?
+  options:
+  - t: Less than 2 A
+  - t: 2 A as well
+  - t: 0 A, all used up
+- kind: ask
+  alt: A loop with a battery, a lamp and two meters. Both meters read 2 amps. Before the lamp, each coulomb carries 12 joules,
+    and behind it 0.
+  caption: Both read 2 A. What does the lamp take, then?
+  after:
+    guess: two-meters
+    says:
+      Less than 2 A: You guessed less. But both read the same!
+      2 A as well: You guessed 2 A. Right!
+      0 A, all used up: You guessed 0. But both read the same!
+  views:
+  - t: Before the lamp
+    code:
+    - 2 C in each second
+    - 12 J on each coulomb
+  - t: Behind the lamp
+    code:
+    - 2 C in each second
+    - 0 J on each coulomb
+  options:
+  - t: A few of the electrons that come in
+    note: Then B would read less.
+  - t: The energy that the charge carries
+    right: true
+    note: Yes. The charge goes on, without its load.
+  - t: Nothing, the lamp shines for free
+    note: Each coulomb came with 12 J and left with 0.
+  then: '**Current** is how much charge comes by: 1 ampere is 1 coulomb in each second. **Voltage** is how much energy each
+    coulomb brings: 1 volt is 1 joule for each coulomb. Trucks and their load: the trucks drive back, the load stays.'
+- kind: explore
+  alt: A charger at 2 amps. A slider changes the voltage from 5 to 9, 15 and 20 volts. The power grows from 10 to 18, 30 and
+    40 watts.
+  caption: The cable carries 2 A, no more. So how do fast chargers get more energy through it?
+  control: Voltage
+  start: 0
+  frames:
+  - t: 5 V
+    figure:
+      kind: bars
+      alt: At 5 volts and 2 amps, the power is 10 watts.
+      caption: '5 J for each coulomb, 2 C in each second: 10 W.'
+      top: 40
+      bars:
+      - t: joules for each C
+        v: 5
+        s: 5 V
+      - t: coulombs in a second
+        v: 2
+        s: 2 A
+      - t: joules in a second
+        v: 10
+        s: 10 W
+        mark: true
+  - t: 9 V
+    figure:
+      kind: bars
+      alt: At 9 volts and 2 amps, the power is 18 watts.
+      caption: '9 J for each coulomb, 2 C in each second: 18 W.'
+      top: 40
+      bars:
+      - t: joules for each C
+        v: 9
+        s: 9 V
+      - t: coulombs in a second
+        v: 2
+        s: 2 A
+      - t: joules in a second
+        v: 18
+        s: 18 W
+        mark: true
+  - t: 15 V
+    figure:
+      kind: bars
+      alt: At 15 volts and 2 amps, the power is 30 watts.
+      caption: '15 J for each coulomb, 2 C in each second: 30 W.'
+      top: 40
+      bars:
+      - t: joules for each C
+        v: 15
+        s: 15 V
+      - t: coulombs in a second
+        v: 2
+        s: 2 A
+      - t: joules in a second
+        v: 30
+        s: 30 W
+        mark: true
+  - t: 20 V
+    figure:
+      kind: bars
+      alt: At 20 volts and 2 amps, the power is 40 watts.
+      caption: '20 J for each coulomb, 2 C in each second: 40 W.'
+      top: 40
+      bars:
+      - t: joules for each C
+        v: 20
+        s: 20 V
+      - t: coulombs in a second
+        v: 2
+        s: 2 A
+      - t: joules in a second
+        v: 40
+        s: 40 W
+        mark: true
+- kind: ask
+  alt: 'Two sources. A door handle: 10,000 volts and a millionth of a coulomb, so 0.01 joules. A car battery: 12 volts and
+    200,000 coulombs, so 2,400,000 joules.'
+  caption: Which one can melt a wrench, and why?
+  views:
+  - t: Door handle
+    code:
+    - 10,000 V
+    - 0.000001 C
+  - t: Car battery
+    code:
+    - 12 V
+    - 200,000 C
+  options:
+  - t: The door handle, because of its 10,000 V
+    note: 10,000 J for each coulomb. But how many coulombs are there?
+  - t: Neither, because 12 V is harmless
+    note: Harmless for your dry hands. Not for a wrench across its poles.
+  - t: The car battery, because so much charge comes
+    right: true
+    note: Yes. 12 J each, but 200,000 times.
+  then: Energy = voltage × charge, and power = voltage × current. One number alone never tells you how much arrives.
+resistance:
+- kind: ask
+  alt: A charger gives 5 volts. One phone hangs on a short thick cable, another one on a long thin cable.
+  caption: Same charger, same phone, two cables. Take a guess. What does the long thin one do?
+  guess: two-cables
+  views:
+  - t: Cable A
+    code:
+    - 1 m, thick
+  - t: Cable B
+    code:
+    - 3 m, thin
+  options:
+  - t: Nothing, a cable is a cable
+  - t: It keeps some of the volts
+  - t: It stores some of the charge
+- kind: explore
+  alt: 'A charger of 5 volts and a cable. A slider makes the cable longer, from 1 to 5 meters. The longer it is, the more
+    volts stay in it: 0.4, then 1.2, then 2. The phone gets what’s left.'
+  caption: The same wire, longer and longer, at 2 A. What happens to the 5 V?
+  control: Meters
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: A cable of 1 meters keeps 0.4 of the 5 volts. The phone gets 4.6 volts.
+      caption: '1 m: 2 A × 0.2 Ω = 0.4 V stay in the cable.'
+      top: 5
+      bars:
+      - t: charger
+        v: 5
+        s: 5 V
+      - t: cable keeps
+        v: 0.4
+        s: 0.4 V
+      - t: phone gets
+        v: 4.6
+        s: 4.6 V
+        mark: true
+  - t: '3'
+    figure:
+      kind: bars
+      alt: A cable of 3 meters keeps 1.2 of the 5 volts. The phone gets 3.8 volts.
+      caption: '3 m: 2 A × 0.6 Ω = 1.2 V stay in the cable.'
+      top: 5
+      bars:
+      - t: charger
+        v: 5
+        s: 5 V
+      - t: cable keeps
+        v: 1.2
+        s: 1.2 V
+      - t: phone gets
+        v: 3.8
+        s: 3.8 V
+        mark: true
+  - t: '5'
+    figure:
+      kind: bars
+      alt: A cable of 5 meters keeps 2 of the 5 volts. The phone gets 3 volts.
+      caption: '5 m: 2 A × 1 Ω = 2 V stay in the cable.'
+      top: 5
+      bars:
+      - t: charger
+        v: 5
+        s: 5 V
+      - t: cable keeps
+        v: 2
+        s: 2 V
+      - t: phone gets
+        v: 3
+        s: 3 V
+        mark: true
+- kind: ask
+  alt: A table of volts and amps for one wire. 1 volt, 2 amps. 2 volts, 4 amps. 3 volts, 6 amps.
+  caption: You push harder and harder. What stays the same?
+  after:
+    guess: two-cables
+    says:
+      Nothing, a cable is a cable: You guessed nothing. But it keeps some of the volts!
+      It keeps some of the volts: You guessed the volts. Right!
+      It stores some of the charge: You guessed charge. But what goes in comes out. It keeps volts!
+  views:
+  - t: One wire
+    code:
+    - 1 V pushes 2 A
+    - 2 V push   4 A
+    - 3 V push   6 A
+  options:
+  - t: The amps, a wire takes what it takes
+    note: They go from 2 to 6.
+  - t: Volts ÷ amps, 0.5 each time
+    right: true
+    note: Yes. Half a volt for each ampere.
+  - t: Volts × amps, 2 each time
+    note: 2, then 8, then 18.
+  then: 'That number is the wire’s **resistance**: how many volts you need for each ampere. Its unit is the ohm, Ω. So **volts
+    = amps × ohms**. A longer wire has more of it, a thicker one has less.'
+- kind: ask
+  alt: The first sum takes 4 amps times 0.5 ohms and gets 2. The fixed sum takes 4 times 4 times 0.5 and gets 8 watts.
+  caption: 4 A go through a cable with 0.5 Ω. How hot does it get? What did the first sum find instead?
+  views:
+  - t: Mistake
+    code:
+    - 4 × 0.5 = 2
+    - 'heat: 2 W?'
+    lit: [0]
+  - t: Fix
+    code:
+    - 4 × 4 × 0.5 = 8
+    - 'heat: 8 W'
+    lit: [0]
+  options:
+  - t: The volts that the cable keeps
+    right: true
+    note: 'Yes: 2 V. For the watts, multiply by the 4 A once more.'
+  - t: The heat in half a second
+    note: Half of 8 W would be 4, not 2.
+  - t: The heat of a cable that is half as long
+    note: Then it would be 4 W.
+  then: 'Heat = amps × amps × ohms. Twice the current: 4 times the heat. So whoever wants to send much power through a thin
+    cable raises the volts, not the amps.'
+series-circuits:
+- kind: ask
+  alt: A battery of 12 volts and one lamp in a loop. A second lamp, just like it, is put into the same loop behind the first.
+  caption: One lamp on a battery. You put an equal one behind it, in the same loop. Take a guess. What does the first one
+    do?
+  guess: second-lamp
+  views:
+  - t: Before
+    code:
+    - battery → lamp A → battery
+  - t: After
+    code:
+    - battery → lamp A → lamp B → battery
+  options:
+  - t: It stays as bright
+  - t: It gets darker
+  - t: It stays, but B is darker
+- kind: explore
+  alt: 'Equal lamps of 4 ohms in one loop on 12 volts. A slider adds more of them, from 1 to 4. Each one gets fewer volts:
+    12, 6, 4, 3. The current falls from 3 amps to 0.75.'
+  caption: Put in more and more equal lamps, one behind the other. Two things shrink. Which?
+  control: Lamps
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: '1 equal lamps in one loop on 12 volts: each takes 12 volts, and 3 amps flow.'
+      caption: 1 × 4 Ω = 4 Ω. 12 ÷ 4 = 3 A, and each lamp gets 12 V.
+      top: 12
+      bars:
+      - t: battery
+        v: 12
+        s: 12 V
+      - t: each lamp
+        v: 12
+        s: 12 V
+        mark: true
+      - t: current
+        v: 3
+        s: 3 A
+  - t: '2'
+    figure:
+      kind: bars
+      alt: '2 equal lamps in one loop on 12 volts: each takes 6 volts, and 1.5 amps flow.'
+      caption: 2 × 4 Ω = 8 Ω. 12 ÷ 8 = 1.5 A, and each lamp gets 6 V.
+      top: 12
+      bars:
+      - t: battery
+        v: 12
+        s: 12 V
+      - t: each lamp
+        v: 6
+        s: 6 V
+        mark: true
+      - t: current
+        v: 1.5
+        s: 1.5 A
+  - t: '3'
+    figure:
+      kind: bars
+      alt: '3 equal lamps in one loop on 12 volts: each takes 4 volts, and 1 amps flow.'
+      caption: 3 × 4 Ω = 12 Ω. 12 ÷ 12 = 1 A, and each lamp gets 4 V.
+      top: 12
+      bars:
+      - t: battery
+        v: 12
+        s: 12 V
+      - t: each lamp
+        v: 4
+        s: 4 V
+        mark: true
+      - t: current
+        v: 1
+        s: 1 A
+  - t: '4'
+    figure:
+      kind: bars
+      alt: '4 equal lamps in one loop on 12 volts: each takes 3 volts, and 0.75 amps flow.'
+      caption: 4 × 4 Ω = 16 Ω. 12 ÷ 16 = 0.75 A, and each lamp gets 3 V.
+      top: 12
+      bars:
+      - t: battery
+        v: 12
+        s: 12 V
+      - t: each lamp
+        v: 3
+        s: 3 V
+        mark: true
+      - t: current
+        v: 0.75
+        s: 0.75 A
+- kind: ask
+  alt: Two equal lamps in one loop on 12 volts. Each has 4 ohms. Together 8 ohms, 1.5 amps, and each takes 6 volts.
+  caption: Lamp A got darker, and B is just as dark as A. Why is there less for each?
+  after:
+    guess: second-lamp
+    says:
+      It stays as bright: You guessed as bright. It got darker!
+      It gets darker: You guessed darker. Right!
+      It stays, but B is darker: You guessed that only B is darker. Both are equally dark!
+  views:
+  - t: One loop
+    code:
+    - 4 Ω + 4 Ω = 8 Ω
+    - 12 V ÷ 8 Ω = 1.5 A
+    - 1.5 A × 4 Ω = 6 V each
+  options:
+  - t: A takes most of it, and B gets what’s left
+    note: Then B would be darker than A.
+  - t: They share the volts, and less current flows
+    right: true
+    note: Yes. Half the volts and half the amps.
+  - t: The battery gets weaker with two lamps
+    note: It still gives 12 V.
+  then: 'Parts one behind the other are in **series**. All get the same current, the ohms add up, and the volts are shared:
+    whoever has more ohms takes more.'
+- kind: ask
+  alt: A loop on 12 volts with a gap in lamp 2. No current flows. Lamp 1 shows 0 volts, lamp 2 shows 12 volts, lamp 3 shows
+    0 volts.
+  caption: Lamp 2 has burned out. Why does just the broken one show 12 V?
+  views:
+  - t: No current
+    code:
+    - 'lamp 1: 0 A × 4 Ω = 0 V'
+    - 'lamp 2: the gap'
+    - 'lamp 3: 0 A × 4 Ω = 0 V'
+  options:
+  - t: A broken lamp has more electrons waiting inside
+    note: Charge doesn’t pile up there. It’s the push that waits.
+  - t: The others take nothing, so all of it is left for the gap
+    right: true
+    note: Yes. The volts of a loop always have to add up to 12.
+  - t: The meter shows that it works the hardest
+    note: No current flows through it at all.
+  then: 'That’s the electrician’s trick: a good part without a current shows 0 V. Where all the volts are, there’s the gap.'
+parallel-circuits:
+- kind: ask
+  alt: A battery and one lamp. A second lamp, just like it, gets its own two wires to the same battery.
+  caption: One lamp on a battery. Now a second one gets its own two wires to the same battery. Take a guess. What does the
+    first one do?
+  guess: lamp-beside
+  views:
+  - t: Before
+    code:
+    - battery → lamp A → battery
+  - t: After
+    code:
+    - battery → lamp A → battery
+    - battery → lamp B → battery
+  options:
+  - t: It gets darker
+  - t: It stays as bright
+  - t: It gets brighter
+- kind: explore
+  alt: Equal lamps of 4 ohms side by side on 12 volts. A slider adds more of them, from 1 to 4. Each one takes 3 amps, always.
+    The battery gives 3, 6, 9, then 12 amps.
+  caption: Hang more and more equal lamps side by side. What stays, and what grows?
+  control: Lamps
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: '1 equal lamps side by side on 12 volts: each takes 3 amps, the battery gives 3 amps.'
+      caption: 'Each lamp: 12 V, 3 A. All together: 3 A, as if it were 4 Ω.'
+      top: 12
+      bars:
+      - t: each lamp
+        v: 3
+        s: 3 A
+      - t: the battery gives
+        v: 3
+        s: 3 A
+        mark: true
+  - t: '2'
+    figure:
+      kind: bars
+      alt: '2 equal lamps side by side on 12 volts: each takes 3 amps, the battery gives 6 amps.'
+      caption: 'Each lamp: 12 V, 3 A. All together: 6 A, as if it were 2 Ω.'
+      top: 12
+      bars:
+      - t: each lamp
+        v: 3
+        s: 3 A
+      - t: the battery gives
+        v: 6
+        s: 6 A
+        mark: true
+  - t: '3'
+    figure:
+      kind: bars
+      alt: '3 equal lamps side by side on 12 volts: each takes 3 amps, the battery gives 9 amps.'
+      caption: 'Each lamp: 12 V, 3 A. All together: 9 A, as if it were 1.33 Ω.'
+      top: 12
+      bars:
+      - t: each lamp
+        v: 3
+        s: 3 A
+      - t: the battery gives
+        v: 9
+        s: 9 A
+        mark: true
+  - t: '4'
+    figure:
+      kind: bars
+      alt: '4 equal lamps side by side on 12 volts: each takes 3 amps, the battery gives 12 amps.'
+      caption: 'Each lamp: 12 V, 3 A. All together: 12 A, as if it were 1 Ω.'
+      top: 12
+      bars:
+      - t: each lamp
+        v: 3
+        s: 3 A
+      - t: the battery gives
+        v: 12
+        s: 12 A
+        mark: true
+- kind: ask
+  alt: Two equal lamps side by side on 12 volts. Each has 4 ohms and takes 3 amps. The battery gives 6 amps.
+  caption: Lamp A didn’t notice anything. So who pays for the second lamp?
+  after:
+    guess: lamp-beside
+    says:
+      It gets darker: You guessed darker. It stays as bright!
+      It stays as bright: You guessed as bright. Right!
+      It gets brighter: You guessed brighter. It stays as it was!
+  views:
+  - t: Two ways
+    code:
+    - 'A: 12 V ÷ 4 Ω = 3 A'
+    - 'B: 12 V ÷ 4 Ω = 3 A'
+    - 'battery: 3 + 3 = 6 A'
+  options:
+  - t: The battery gives twice the current
+    right: true
+    note: Yes. Each way gets its own 3 A.
+  - t: Lamp A gives half of its current to B
+    note: Then it would get darker.
+  - t: Nobody, two ways cost no more than one
+    note: The battery will be empty in half the time.
+  then: Parts side by side are in **parallel**. Each gets all the volts, as if it were alone. The currents add up, so more
+    branches mean less resistance in all.
+- kind: ask
+  alt: 'The first sum adds 6 ohms and 3 ohms and gets 9 ohms and 1.33 amps. The fixed sum adds the currents: 2 amps and 4
+    amps are 6 amps, so 2 ohms.'
+  caption: 6 Ω and 3 Ω side by side on 12 V. What does the first sum get wrong?
+  views:
+  - t: Mistake
+    code:
+    - 6 + 3 = 9 Ω
+    - 12 ÷ 9 = 1.33 A
+    lit: [0]
+  - t: Fix
+    code:
+    - 12 ÷ 6 + 12 ÷ 3 = 6 A
+    - 12 ÷ 6 A = 2 Ω
+    lit: [0]
+  options:
+  - t: It sends the charge through both, one after the other
+    right: true
+    note: Yes. That’s one loop. Side by side, each bit of charge takes one way only.
+  - t: It gives each lamp only half of the 12 V
+    note: It doesn’t say anything about that. Look at 6 + 3.
+  - t: It mixes up volts and amps in the second line
+    note: 12 V ÷ 9 Ω does give amps.
+  then: 'Side by side: add the currents, then volts ÷ amps. The result is always less than the smallest branch.'
+battery-life:
+- kind: ask
+  alt: 'An ad for a phone says: up to 20 hours. The phone’s battery holds 15 watt-hours.'
+  caption: An ad says “up to 20 hours”. What would you ask first? Take a guess.
+  guess: up-to-20
+  views:
+  - t: The new phone
+    code:
+    - up to 20 hours!
+    - 'battery: 15 Wh'
+  options:
+  - t: What was it doing?
+  - t: How heavy is the battery?
+  - t: How new was it?
+- kind: explore
+  alt: A battery with 15 watt-hours. A slider changes what the phone does. Music with the screen off takes half a watt and
+    lasts 30 hours, messages 1.5 watts and 10 hours, video 3 watts and 5 hours, a game 6 watts and 2.5 hours.
+  caption: The same battery with 15 Wh, all the time. What changes the hours?
+  control: It does
+  start: 0
+  frames:
+  - t: music
+    figure:
+      kind: bars
+      alt: 'Music with the screen off: 0.5 watts. A battery of 15 watt-hours lasts 30 hours.'
+      caption: 15 Wh ÷ 0.5 W = 30 h. Music with the screen off.
+      top: 30
+      bars:
+      - t: hours
+        v: 30
+        s: 30 h
+        mark: true
+      - t: watts
+        v: 0.5
+        s: 0.5 W
+  - t: chat
+    figure:
+      kind: bars
+      alt: 'Messages on a dim screen: 1.5 watts. A battery of 15 watt-hours lasts 10 hours.'
+      caption: 15 Wh ÷ 1.5 W = 10 h. Messages on a dim screen.
+      top: 30
+      bars:
+      - t: hours
+        v: 10
+        s: 10 h
+        mark: true
+      - t: watts
+        v: 1.5
+        s: 1.5 W
+  - t: video
+    figure:
+      kind: bars
+      alt: 'A film on a bright screen: 3 watts. A battery of 15 watt-hours lasts 5 hours.'
+      caption: 15 Wh ÷ 3 W = 5 h. A film on a bright screen.
+      top: 30
+      bars:
+      - t: hours
+        v: 5
+        s: 5 h
+        mark: true
+      - t: watts
+        v: 3
+        s: 3 W
+  - t: game
+    figure:
+      kind: bars
+      alt: 'A game with many effects: 6 watts. A battery of 15 watt-hours lasts 2.5 hours.'
+      caption: 15 Wh ÷ 6 W = 2.5 h. A game with many effects.
+      top: 30
+      bars:
+      - t: hours
+        v: 2.5
+        s: 2.5 h
+        mark: true
+      - t: watts
+        v: 6
+        s: 6 W
+- kind: ask
+  alt: 'The same phone with the same battery: 30 hours with music, 2.5 hours with a game.'
+  caption: 30 hours or 2.5, the same phone. What does “up to 20 hours” tell you?
+  after:
+    guess: up-to-20
+    says:
+      What was it doing?: You’d ask what it was doing. That’s the one!
+      How heavy is the battery?: You’d ask how heavy it is. But what it was doing matters far more!
+      How new was it?: You’d ask how new it was. That’s 20% at most. What it was doing matters far more!
+  views:
+  - t: 15 Wh, divided by
+    code:
+    - '0.5 W for music: 30 h'
+    - '3 W for a film:   5 h'
+    - '6 W for a game:   2.5 h'
+  options:
+  - t: It lasts 20 hours if the battery is new
+    note: With a game it’s 2.5, even when new.
+  - t: Nothing, as long as you don’t know what it did
+    right: true
+    note: Yes. 20 hours means 0.75 W. That’s nearly nothing.
+  - t: It lasts about 20 hours on most days
+    note: Only if you hardly touch it.
+  then: A battery holds energy, in watt-hours (Wh). **Hours = Wh ÷ watts.** The Wh are fixed. The watts depend on you.
+- kind: ask
+  alt: Three guesses for one estimate. The battery size moves the result from 5.6 to 6.4 hours. The network from 5.5 to 6.5.
+    The time with the screen on from 3 to 12.
+  caption: You guessed three things and get about 6 hours. Where is a better number worth the trouble?
+  views:
+  - t: From one end to the other
+    code:
+    - 'battery: 5.6 to 6.4 h'
+    - 'network: 5.5 to 6.5 h'
+    - 'screen:  3 to 12 h'
+  options:
+  - t: At the screen, it could change everything
+    right: true
+    note: Yes. The other two hardly move the result.
+  - t: At the battery, it stands on the label anyway
+    note: That’s easy to find, but it changes next to nothing.
+  - t: At all three, or the result is worthless
+    note: Two of them may stay rough. You’d waste your time.
+  then: Say what you don’t know as a range. Try both ends of each guess. The one that moves the result the most is the one
+    to find out first.

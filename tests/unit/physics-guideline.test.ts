@@ -3,17 +3,18 @@ import { describe, expect, it } from "vitest";
 import { loadContent } from "@/lib/content/load";
 
 const root = path.resolve(__dirname, "../..");
-const lessons = loadContent(path.join(root, "content")).lessons.filter((lesson) => lesson.pathway === "mechanics-and-energy");
+const everyLesson = loadContent(path.join(root, "content")).lessons;
+const PATHWAYS = ["mechanics-and-energy", "waves-electricity-and-modern-physics"];
 
 const CLEARLY_LONGER = 1.15;
 const MOST_GIVEN_AWAY_BY_LENGTH = 0.4;
 const MOST_LESSONS_ENDING_ON_THE_MISTAKE = 0.5;
-const FEWEST_FIRST_CASES_WITH_NOTHING_WRONG = 5;
+const LESSONS_FOR_EACH_FIRST_CASE_WITH_NOTHING_WRONG = 9;
 const NO_LINE = 0;
 const PREDICT = "What does it print?";
 const FIND_THE_MISTAKE = "Which line is the mistake?";
 
-type Exercise = (typeof lessons)[number]["exercises"][number];
+type Exercise = (typeof everyLesson)[number]["exercises"][number];
 type Choice = { right: string; wrong: string[] };
 
 const partsOf = (exercise: Exercise) => (exercise.format === "steps" ? exercise.parts : []);
@@ -27,10 +28,12 @@ function choicesOf(exercise: Exercise): Choice[] {
   return partsOf(exercise).flatMap((part) => (part.kind === "choice" && part.right.length === 1 && part.wrong.length > 1 ? [{ right: part.right[0], wrong: part.wrong.map((option) => option.t) }] : []));
 }
 
-const choices = lessons.flatMap((lesson) => lesson.exercises.flatMap(choicesOf)).filter((choice) => choice.wrong.length > 1);
 const lengthsOf = (choice: Choice) => [choice.right, ...choice.wrong].map((text) => text.length).sort((a, b) => a - b);
 
-describe("Mechanics & Energy, against the lesson guideline", () => {
+describe.each(PATHWAYS)("%s, against the lesson guideline", (pathway) => {
+  const lessons = everyLesson.filter((lesson) => lesson.pathway === pathway);
+  const choices = lessons.flatMap((lesson) => lesson.exercises.flatMap(choicesOf)).filter((choice) => choice.wrong.length > 1);
+
   it("is not given away by the longest answer", () => {
     const clear = choices.filter((choice) => {
       const lengths = lengthsOf(choice);
@@ -63,7 +66,7 @@ describe("Mechanics & Energy, against the lesson guideline", () => {
 
   it("shows some learners right away that nothing may be wrong", () => {
     const fine = lessons.flatMap((lesson) => lesson.exercises.filter((exercise) => !caseOf(exercise) && partsOf(exercise).some((part) => (part.kind === "line" && part.right === NO_LINE) || (part.kind === "choice" && part.right[0] === "Yes, always"))));
-    expect(fine.length).toBeGreaterThanOrEqual(FEWEST_FIRST_CASES_WITH_NOTHING_WRONG);
+    expect(fine.length).toBeGreaterThanOrEqual(Math.floor(lessons.length / LESSONS_FOR_EACH_FIRST_CASE_WITH_NOTHING_WRONG));
   });
 
   it("does not end every lesson on the hunt for a wrong line", () => {

@@ -1,0 +1,750 @@
+magnetic-force:
+- kind: ask
+  alt: A copper wire hangs loosely between the two poles of a magnet. Copper doesn’t stick to magnets. Then a battery is connected
+    to the wire.
+  caption: A copper wire hangs beside a strong magnet. Copper doesn’t stick to magnets. Now you connect a battery. Take a
+    guess. What happens?
+  guess: wire-and-magnet
+  views:
+  - t: A wire by a magnet
+    code:
+    - copper, hangs loosely
+    - 'battery on: 3 A'
+  options:
+  - t: Nothing, copper isn’t magnetic
+  - t: The wire jumps to one side
+  - t: The wire sticks to the magnet
+- kind: ask
+  alt: Three cases with the same magnet. A charge at rest feels no force. A charge that flies across the field is pushed from
+    the side. A wire with a current is pushed from the side.
+  caption: The wire jumps aside! What do the two that are pushed have in common?
+  after:
+    guess: wire-and-magnet
+    says:
+      Nothing, copper isn’t magnetic: You guessed nothing. But it jumps aside!
+      The wire jumps to one side: You guessed a jump. Right!
+      The wire sticks to the magnet: You guessed that it sticks. It jumps aside!
+  views:
+  - t: Beside the same magnet
+    code:
+    - 'charge at rest:     no push'
+    - 'charge flies by:    pushed aside'
+    - 'wire with 3 A:      pushed aside'
+  options:
+  - t: Both are made of metal
+    note: A single electron isn’t made of metal.
+  - t: In both, charge moves
+    right: true
+    note: Yes. A current is nothing but moving charge.
+  - t: Both stick to the magnet
+    note: They’re pushed aside, not toward a pole.
+  then: 'A magnet pushes **moving charge**, and always from the side. For a wire straight across the field: **force = field
+    × current × length**. The field of a magnet is measured in tesla, T.'
+- kind: explore
+  alt: A wire of 0.2 meters in a field of 0.5 tesla. A slider changes the current from 1 to 8 amps. The push grows along with
+    it, from 0.1 to 0.8 newtons.
+  caption: Turn up the current. How does the push follow?
+  control: Amps
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: With 1 amps, the wire is pushed with 0.1 newtons.
+      caption: 0.5 T × 1 A × 0.2 m = 0.1 N.
+      top: 8
+      bars:
+      - t: amps
+        v: 1
+        s: 1 A
+      - t: push, in tenths of N
+        v: 1
+        s: 0.1 N
+        mark: true
+  - t: '2'
+    figure:
+      kind: bars
+      alt: With 2 amps, the wire is pushed with 0.2 newtons.
+      caption: 0.5 T × 2 A × 0.2 m = 0.2 N.
+      top: 8
+      bars:
+      - t: amps
+        v: 2
+        s: 2 A
+      - t: push, in tenths of N
+        v: 2
+        s: 0.2 N
+        mark: true
+  - t: '4'
+    figure:
+      kind: bars
+      alt: With 4 amps, the wire is pushed with 0.4 newtons.
+      caption: 0.5 T × 4 A × 0.2 m = 0.4 N.
+      top: 8
+      bars:
+      - t: amps
+        v: 4
+        s: 4 A
+      - t: push, in tenths of N
+        v: 4
+        s: 0.4 N
+        mark: true
+  - t: '8'
+    figure:
+      kind: bars
+      alt: With 8 amps, the wire is pushed with 0.8 newtons.
+      caption: 0.5 T × 8 A × 0.2 m = 0.8 N.
+      top: 8
+      bars:
+      - t: amps
+        v: 8
+        s: 8 A
+      - t: push, in tenths of N
+        v: 8
+        s: 0.8 N
+        mark: true
+- kind: ask
+  alt: The cone of a loudspeaker is glued to a coil that sits beside a magnet. The current in the coil goes back and forth,
+    and so does the cone.
+  caption: In your loudspeaker, a coil sits beside a magnet. Why does it swing, and not just jump to one side?
+  views:
+  - t: Coil beside a magnet
+    code:
+    - 'current forward: pushed out'
+    - 'current back:    pushed in'
+    - 440 times in a second
+  options:
+  - t: The current keeps turning around
+    right: true
+    note: Yes. And the push turns with it.
+  - t: The magnet keeps turning around
+    note: It’s glued in place.
+  - t: The air pushes the cone back each time
+    note: It helps a bit. But the coil is pushed both ways.
+  then: Turn the current around, and the push turns around. Turn the magnet around, and it turns as well. Turn both, and nothing
+    has changed.
+electric-motors:
+- kind: ask
+  alt: A drill is stuck in a wall. The button is pressed, but the drill doesn’t turn.
+  caption: You drill into a wall, and the drill gets stuck. You keep pressing the button. Take a guess. How much current flows,
+    next to a free spin?
+  guess: stuck-drill
+  views:
+  - t: A drill
+    code:
+    - 'spinning freely: 2 A'
+    - 'stuck, button pressed: ?'
+  options:
+  - t: None, it stands still
+  - t: As much as before
+  - t: Far more
+- kind: ask
+  alt: 'A coil between two magnets, seen from the front. Left side: pushed up. Right side: pushed down. After half a turn,
+    the two sides have changed places.'
+  caption: First, how does it turn at all? One side is pushed up, one down. What happens after half a turn, if nobody does
+    anything?
+  views:
+  - t: At the start
+    code:
+    - 'left side:  pushed up'
+    - 'right side: pushed down'
+  - t: Half a turn later
+    code:
+    - the same pushes
+    - but the sides have swapped
+  options:
+  - t: The same pushes turn it back
+    right: true
+    note: Yes. So it would only swing to and fro.
+  - t: It just goes on and on
+    note: The side that is pushed up is now on the right.
+  - t: The pushes stop
+    note: There’s still a current in the field.
+  then: So the current has to **turn around** every half turn. In a toy motor, two sliding contacts do that. In a drone, a
+    chip does. Then both sides always push the right way around.
+- kind: explore
+  alt: A drill on 12 volts with a coil of half an ohm. A slider changes how fast it spins. At full speed, the coil makes 11
+    volts itself, and 2 amps flow. At half speed 5.5 volts and 13 amps. Stuck, it makes 0 volts, and 24 amps flow.
+  caption: A coil that spins beside a magnet makes a voltage itself, against the battery. Slow it down. What does the current
+    do?
+  control: Speed
+  start: 0
+  frames:
+  - t: full
+    figure:
+      kind: bars
+      alt: At 100 percent of full speed, the coil makes 11 volts itself. 2 amps flow.
+      caption: 12 V − 11 V = 1 V. ÷ 0.5 Ω = 2 A.
+      top: 24
+      bars:
+      - t: battery
+        v: 12
+        s: 12 V
+      - t: made by spinning
+        v: 11
+        s: 11 V
+      - t: current
+        v: 2
+        s: 2 A
+        mark: true
+  - t: half
+    figure:
+      kind: bars
+      alt: At 50 percent of full speed, the coil makes 5.5 volts itself. 13 amps flow.
+      caption: 12 V − 5.5 V = 6.5 V. ÷ 0.5 Ω = 13 A.
+      top: 24
+      bars:
+      - t: battery
+        v: 12
+        s: 12 V
+      - t: made by spinning
+        v: 5.5
+        s: 5.5 V
+      - t: current
+        v: 13
+        s: 13 A
+        mark: true
+  - t: stuck
+    figure:
+      kind: bars
+      alt: At 0 percent of full speed, the coil makes 0 volts itself. 24 amps flow.
+      caption: 12 V − 0 V = 12 V. ÷ 0.5 Ω = 24 A.
+      top: 24
+      bars:
+      - t: battery
+        v: 12
+        s: 12 V
+      - t: made by spinning
+        v: 0
+        s: 0 V
+      - t: current
+        v: 24
+        s: 24 A
+        mark: true
+- kind: ask
+  alt: 'The drill spins: 12 minus 11 volts, 2 amps. The drill is stuck: 12 minus 0 volts, 24 amps.'
+  caption: Stuck, it draws 12 times as much. What held the current down before?
+  after:
+    guess: stuck-drill
+    says:
+      None, it stands still: You guessed none. It’s 12 times as much!
+      As much as before: You guessed as much as before. It’s 12 times as much!
+      Far more: You guessed far more. Right, 12 times as much!
+  views:
+  - t: Spinning
+    code:
+    - 12 V − 11 V = 1 V
+    - 2 A
+  - t: Stuck
+    code:
+    - 12 V − 0 V = 12 V
+    - 24 A
+  options:
+  - t: The wall, it takes some of the current
+    note: No current flows through the wall.
+  - t: The voltage that it makes by spinning
+    right: true
+    note: Yes. Fast means much of it, so little current.
+  - t: The coil, it has more ohms when it spins
+    note: It has 0.5 Ω, always.
+  then: Every motor is a generator, too. When it has to work harder, it slows down, makes less voltage, and so takes more
+    current. And if it’s stuck, it can burn out. Let go!
+changing-field:
+- kind: ask
+  alt: A strong magnet lies inside a coil of wire. The coil is connected to a small lamp. Nothing moves.
+  caption: A strong magnet lies inside a coil, and the coil is connected to a lamp. Nothing moves. Take a guess. Is the lamp
+    on?
+  guess: magnet-in-coil
+  views:
+  - t: Coil, lamp, magnet
+    code:
+    - the magnet is very strong
+    - it lies still, inside the coil
+  options:
+  - t: Yes, as bright as the magnet is strong
+  - t: Yes, but only for a minute
+  - t: 'No'
+- kind: ask
+  alt: 'Four moments. Magnet outside: 0 volts. Magnet on its way in: 3 volts. Magnet resting inside: 0 volts. Magnet on its
+    way out: minus 3 volts.'
+  caption: The lamp stays dark! But it blinks at two moments. What do these two have in common?
+  after:
+    guess: magnet-in-coil
+    says:
+      Yes, as bright as the magnet is strong: You guessed yes. But it stays dark!
+      Yes, but only for a minute: You guessed for a minute. But it stays dark!
+      'No': You guessed no. Right!
+  views:
+  - t: The meter says
+    code:
+    - 'magnet outside:       0 V'
+    - 'on its way in:      + 3 V'
+    - 'resting inside:       0 V'
+    - 'on its way out:     − 3 V'
+  options:
+  - t: The magnet is as close as it can be
+    note: It’s closest while it rests inside. And then it’s 0 V.
+  - t: The field through the coil changes
+    right: true
+    note: Yes. Resting inside, it’s strongest, and there’s nothing.
+  - t: The coil is being warmed up by your hand
+    note: It works with a stick, too.
+  then: A **changing** field pushes the charge in a wire around. **Volts = turns × change ÷ time.** A steady field does nothing,
+    however strong it is.
+- kind: explore
+  alt: 'The same magnet is pushed into a coil with 10 turns. A slider changes how long that takes: 0.6 seconds make 10 volts,
+    0.3 make 20, 0.1 make 60.'
+  caption: The same magnet, the same coil. Push it in faster. What happens to the volts?
+  control: Seconds
+  start: 0
+  frames:
+  - t: '0.6'
+    figure:
+      kind: bars
+      alt: Pushed in within 0.6 seconds, the magnet makes 10 volts.
+      caption: 10 turns × 0.6 ÷ 0.6 s = 10 V.
+      top: 60
+      bars:
+      - t: change of the field
+        v: 6
+        s: '0.6'
+      - t: volts
+        v: 10
+        s: 10 V
+        mark: true
+  - t: '0.3'
+    figure:
+      kind: bars
+      alt: Pushed in within 0.3 seconds, the magnet makes 20 volts.
+      caption: 10 turns × 0.6 ÷ 0.3 s = 20 V.
+      top: 60
+      bars:
+      - t: change of the field
+        v: 6
+        s: '0.6'
+      - t: volts
+        v: 20
+        s: 20 V
+        mark: true
+  - t: '0.1'
+    figure:
+      kind: bars
+      alt: Pushed in within 0.1 seconds, the magnet makes 60 volts.
+      caption: 10 turns × 0.6 ÷ 0.1 s = 60 V.
+      top: 60
+      bars:
+      - t: change of the field
+        v: 6
+        s: '0.6'
+      - t: volts
+        v: 60
+        s: 60 V
+        mark: true
+- kind: ask
+  alt: A magnet is pushed toward a coil, north pole first. The current in the coil turns it into a magnet whose north pole
+    faces the coming magnet.
+  caption: You push the magnet in, and you feel the coil push back. Why does it have to?
+  views:
+  - t: North pole comes closer
+    code:
+    - a current starts in the coil
+    - the coil becomes a magnet
+    - its north faces yours
+  options:
+  - t: Because copper never likes magnets
+    note: At rest, copper ignores them.
+  - t: Or you’d get energy for nothing
+    right: true
+    note: Yes. If it pulled, the magnet would get faster and make more and more current, all by itself.
+  - t: Because the coil is already full of charge
+    note: It’s as full as ever.
+  then: The current always works against the change that makes it. So whoever turns the generator pays for the light.
+wireless-charging:
+- kind: ask
+  alt: A phone lies on a charging plate. There’s glass and plastic between them, no metal touches. The phone charges.
+  caption: Your phone lies on a plate and charges. Between them there’s only glass and plastic. Take a guess. What goes across?
+  guess: on-the-plate
+  views:
+  - t: Phone on a plate
+    code:
+    - glass and plastic in between
+    - no metal touches
+    - 'it charges: 7 W'
+  options:
+  - t: Electrons, through the glass
+  - t: Heat, and the phone turns it into current
+  - t: Only a field
+- kind: ask
+  alt: 'Lower coil: current back and forth, 100,000 times a second. Field: grows and shrinks. Upper coil: a voltage comes
+    up.'
+  caption: Nothing moves here. And still there’s a voltage in the phone’s coil. What changes?
+  after:
+    guess: on-the-plate
+    says:
+      Electrons, through the glass: You guessed electrons. But not one of them crosses!
+      Heat, and the phone turns it into current: You guessed heat. It gets warm, but that’s what gets lost!
+      Only a field: You guessed a field. Right!
+  views:
+  - t: From the bottom up
+    code:
+    - 'plate: current back and forth'
+    - 'field: grows, shrinks, grows'
+    - 'phone: a voltage comes up'
+  options:
+  - t: The distance between the two coils
+    note: They lie still.
+  - t: The field through the phone’s coil
+    right: true
+    note: Yes. No need to move a magnet. It’s enough to turn the current around.
+  - t: The number of turns in the coil
+    note: They’re wound once and for all.
+  then: Two coils and one **changing field** between them. Each turn gets the same volts. So with half the turns, the second
+    coil has half the volts.
+- kind: explore
+  alt: A plate that takes 10 watts. A slider moves the phone off the center. In the center, 7 watts arrive. 5 millimeters
+    off, 6. 10 millimeters off, 4. 15 millimeters off, 2. The rest becomes heat.
+  caption: Push the phone off the center, millimeter by millimeter. Where do the 10 W go?
+  control: mm off center
+  start: 0
+  frames:
+  - t: '0'
+    figure:
+      kind: bars
+      alt: '0 millimeters off the center: of 10 watts, 7 arrive in the battery, and 3 become heat.'
+      caption: 7 of 10 W arrive. 3 W of heat.
+      top: 10
+      bars:
+      - t: from the plug
+        v: 10
+        s: 10 W
+      - t: in the battery
+        v: 7
+        s: 7 W
+        mark: true
+      - t: heat
+        v: 3
+        s: 3 W
+  - t: '5'
+    figure:
+      kind: bars
+      alt: '5 millimeters off the center: of 10 watts, 6 arrive in the battery, and 4 become heat.'
+      caption: 6 of 10 W arrive. 4 W of heat.
+      top: 10
+      bars:
+      - t: from the plug
+        v: 10
+        s: 10 W
+      - t: in the battery
+        v: 6
+        s: 6 W
+        mark: true
+      - t: heat
+        v: 4
+        s: 4 W
+  - t: '10'
+    figure:
+      kind: bars
+      alt: '10 millimeters off the center: of 10 watts, 4 arrive in the battery, and 6 become heat.'
+      caption: 4 of 10 W arrive. 6 W of heat.
+      top: 10
+      bars:
+      - t: from the plug
+        v: 10
+        s: 10 W
+      - t: in the battery
+        v: 4
+        s: 4 W
+        mark: true
+      - t: heat
+        v: 6
+        s: 6 W
+  - t: '15'
+    figure:
+      kind: bars
+      alt: '15 millimeters off the center: of 10 watts, 2 arrive in the battery, and 8 become heat.'
+      caption: 2 of 10 W arrive. 8 W of heat.
+      top: 10
+      bars:
+      - t: from the plug
+        v: 10
+        s: 10 W
+      - t: in the battery
+        v: 2
+        s: 2 W
+        mark: true
+      - t: heat
+        v: 8
+        s: 8 W
+- kind: ask
+  alt: A coin lies between plate and phone. The plate gives 10 watts, the phone gets 5, heat in the coils takes 2, and 3 watts
+    go into the coin.
+  caption: A coin has slipped under your phone. What happens in it?
+  views:
+  - t: Who gets the 10 W?
+    code:
+    - 'battery: 5 W'
+    - 'both coils: 2 W of heat'
+    - 'coin: 3 W'
+  options:
+  - t: Nothing, it isn’t connected to anything
+    note: Neither is the phone.
+  - t: Currents run in circles and heat it
+    right: true
+    note: Yes. It’s like a coil with one thick turn.
+  - t: It collects charge like a battery
+    note: It can’t store any. All of it becomes heat.
+  then: Any metal in a changing field gets hot. Good plates notice that watts are missing, and stop. Take off metal rings
+    and cards before you put your phone down.
+semiconductors:
+- kind: ask
+  alt: Pure silicon hardly lets any charge through. In one of a million atoms, a phosphorus atom is put in the place of a
+    silicon atom.
+  caption: Pure silicon hardly conducts. Now one in a million of its atoms is swapped for another kind. Take a guess. How
+    much better does it conduct?
+  guess: a-pinch-of-dirt
+  views:
+  - t: Silicon
+    code:
+    - 'pure: hardly conducts'
+    - '1 in a million atoms swapped: ?'
+  options:
+  - t: You can’t measure any difference
+  - t: Twice as well
+  - t: About a million times as well
+- kind: ask
+  alt: 'Silicon has 4 outer electrons, all busy. Phosphorus has 5: one is left over and can move. Boron has 3: one place is
+    empty, and a neighbor can jump in.'
+  caption: A million times better! What does that single foreign atom bring along?
+  after:
+    guess: a-pinch-of-dirt
+    says:
+      You can’t measure any difference: You guessed no difference. It’s about a million times!
+      Twice as well: You guessed twice. It’s about a million times!
+      About a million times as well: You guessed a million times. Right!
+  views:
+  - t: Outer electrons
+    code:
+    - 'silicon:     4, all busy'
+    - 'phosphorus:  5, one left over'
+    - 'boron:       3, one place empty'
+  options:
+  - t: An electron that is free, or an empty place
+    right: true
+    note: Yes. Both can move through the crystal.
+  - t: A lot of heat that shakes the atoms
+    note: It works in the cold as well.
+  - t: A tiny magnet that pulls the charge along
+    note: There’s no magnet in there.
+  then: 'In a **semiconductor** like silicon, nearly all electrons are busy. With a pinch of phosphorus, you get free electrons:
+    **n-type**. With boron, you get empty places, called holes: **p-type**.'
+- kind: explore
+  alt: 'A diode of silicon. A slider changes the voltage across it: at minus 5 volts nothing flows, at 0.3 volts nothing,
+    at 0.6 volts 1 milliamp, at 0.7 volts 50 milliamps.'
+  caption: Put an n piece and a p piece together, and you have a diode. Change the voltage. When does it open?
+  control: Volts
+  start: 0
+  frames:
+  - t: −5
+    figure:
+      kind: bars
+      alt: At -5 volts, 0 milliamps flow through the diode.
+      caption: 'The wrong way around: nothing.'
+      top: 60
+      bars:
+      - t: milliamps
+        v: 0
+        s: 0 mA
+        mark: true
+      - t: volts × 10
+        v: 50
+        s: −5 V
+  - t: '0.3'
+    figure:
+      kind: bars
+      alt: At 0.3 volts, 0 milliamps flow through the diode.
+      caption: The right way around, but still nothing.
+      top: 60
+      bars:
+      - t: milliamps
+        v: 0
+        s: 0 mA
+        mark: true
+      - t: volts × 10
+        v: 3.0
+        s: 0.3 V
+  - t: '0.6'
+    figure:
+      kind: bars
+      alt: At 0.6 volts, 1 milliamps flow through the diode.
+      caption: A first trickle.
+      top: 60
+      bars:
+      - t: milliamps
+        v: 1
+        s: 1 mA
+        mark: true
+      - t: volts × 10
+        v: 6.0
+        s: 0.6 V
+  - t: '0.7'
+    figure:
+      kind: bars
+      alt: At 0.7 volts, 50 milliamps flow through the diode.
+      caption: And now it pours through.
+      top: 60
+      bars:
+      - t: milliamps
+        v: 50
+        s: 50 mA
+        mark: true
+      - t: volts × 10
+        v: 7.0
+        s: 0.7 V
+- kind: ask
+  alt: 'A diode the right way around: the battery pushes free electrons and holes toward the border, where they meet. The
+    wrong way around: it pulls them away from the border, and a strip with nothing that can move gets wider.'
+  caption: Same diode, battery turned around, and nothing flows. What does the battery do to the border?
+  views:
+  - t: The right way
+    code:
+    - electrons → border ← holes
+    - they meet, current flows
+  - t: The wrong way
+    code:
+    - electrons ← border → holes
+    - an empty strip, nothing flows
+  options:
+  - t: It pulls everything that can move away from it
+    right: true
+    note: Yes. And a strip without free charge lets nothing through.
+  - t: It closes the border with a lot of heat
+    note: A diode that blocks stays cold.
+  - t: It turns the n piece into a p piece
+    note: The atoms stay where they are.
+  then: 'One border, one direction. That’s a **diode**. It turns back-and-forth current into one-way current. And with the
+    right material, it shines: an LED is a light-emitting diode.'
+transistors:
+- kind: ask
+  alt: A chip gives 3 volts and hardly any current. A motor needs 24 volts and 5 amps. Between them sits a small part with
+    three legs.
+  caption: A chip gives 3 V and hardly any current. Still it turns a big motor on and off. Take a guess. Where does the motor’s
+    power come from?
+  guess: chip-and-motor
+  views:
+  - t: Chip and motor
+    code:
+    - 'chip: 3 V, hardly any current'
+    - 'motor: 24 V, 5 A'
+  options:
+  - t: From the chip, made stronger
+  - t: From the motor’s own battery
+  - t: From the small part between them
+- kind: ask
+  alt: 'A transistor in the motor’s loop. Gate at 0 volts: closed, 0 amps. Gate at 1 volt: closed. Gate at 3 volts: open,
+    5 amps.'
+  caption: The power comes from the motor’s battery. What does the chip’s 3 V do, then?
+  after:
+    guess: chip-and-motor
+    says:
+      From the chip, made stronger: You guessed the chip. But it only steers!
+      From the motor’s own battery: You guessed its own battery. Right!
+      From the small part between them: You guessed the small part. But it only opens the way!
+  views:
+  - t: The motor’s loop
+    code:
+    - 'gate at 0 V: 0 A'
+    - 'gate at 1 V: 0 A'
+    - 'gate at 3 V: 5 A'
+  options:
+  - t: It adds 3 V to the 24 V of the battery
+    note: Then 1 V would do a bit, too.
+  - t: It opens the way for the big current
+    right: true
+    note: Yes. Like a finger on a water tap.
+  - t: It warms up the silicon until it conducts
+    note: It works within a billionth of a second.
+  then: A **transistor** has a way for the big current and a **gate** beside it. The field of a small charge on the gate pulls
+    electrons into the way, and it opens. Without it, it’s a gap.
+- kind: ask
+  alt: 'Two transistors one behind the other in the loop of a lamp. On and on: lamp on. In the three other cases: lamp off.'
+  caption: Two of them, one behind the other, in the loop of a lamp. What has it become?
+  views:
+  - t: Lamp
+    code:
+    - 'A off, B off: dark'
+    - 'A on,  B off: dark'
+    - 'A off, B on:  dark'
+    - 'A on,  B on:  light'
+  options:
+  - t: 'A part that says: A and B'
+    right: true
+    note: Yes. Two switches that think.
+  - t: 'A part that says: A or B'
+    note: Then one of them would be enough.
+  - t: A lamp that needs twice the volts
+    note: An open transistor keeps almost none.
+  then: 'In a row: **AND**. Side by side: **OR**. And one that pulls the output down when it opens: **NOT**. Out of these
+    three, every computer is built. Your phone has more than 10 billion transistors.'
+- kind: explore
+  alt: A chip that switches at a fixed speed. A slider changes the voltage from 0.5 to 2 volts. At 0.5 volts it takes 1 watt,
+    at 1 volt 4 watts, at 1.5 volts 9 watts, at 2 volts 16 watts.
+  caption: Each switch costs a bit of energy, and it becomes heat. Turn the volts up. What do the watts do?
+  control: Volts
+  start: 0
+  frames:
+  - t: '0.5'
+    figure:
+      kind: bars
+      alt: 'Two bars: at 0.5 volts on the chip, its switching takes 1 watts, all of it turned into heat.'
+      caption: 0.5 × 0.5 = 0.25, times 4 W = 1 W.
+      top: 16
+      bars:
+      - t: volts
+        v: 0.5
+        s: 0.5 V
+      - t: watts
+        v: 1
+        s: 1 W
+        mark: true
+  - t: '1'
+    figure:
+      kind: bars
+      alt: 'Two bars: at 1 volts on the chip, its switching takes 4 watts, all of it turned into heat.'
+      caption: 1 × 1 = 1, times 4 W = 4 W.
+      top: 16
+      bars:
+      - t: volts
+        v: 1
+        s: 1 V
+      - t: watts
+        v: 4
+        s: 4 W
+        mark: true
+  - t: '1.5'
+    figure:
+      kind: bars
+      alt: 'Two bars: at 1.5 volts on the chip, its switching takes 9 watts, all of it turned into heat.'
+      caption: 1.5 × 1.5 = 2.25, times 4 W = 9 W.
+      top: 16
+      bars:
+      - t: volts
+        v: 1.5
+        s: 1.5 V
+      - t: watts
+        v: 9
+        s: 9 W
+        mark: true
+  - t: '2'
+    figure:
+      kind: bars
+      alt: 'Two bars: at 2 volts on the chip, its switching takes 16 watts, all of it turned into heat.'
+      caption: 2 × 2 = 4, times 4 W = 16 W.
+      top: 16
+      bars:
+      - t: volts
+        v: 2
+        s: 2 V
+      - t: watts
+        v: 16
+        s: 16 W
+        mark: true

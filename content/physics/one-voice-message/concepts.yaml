@@ -1,0 +1,10 @@
+- slug: signal-chain
+  name: Following a signal
+  definition: 'A message changes its carrier again and again: air, voltage, bits, radio, light. At each step, ask
+    what carries it, what’s added and what’s lost. The slowest step sets the pace.'
+  prereqs:
+  - sampling-a-signal
+  - modulation
+  - noise-and-the-speed-limit
+  - changing-field
+  - magnetic-force

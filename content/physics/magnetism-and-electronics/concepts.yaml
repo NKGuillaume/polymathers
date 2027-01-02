@@ -1,0 +1,41 @@
+- slug: magnetic-force
+  name: Magnetic force
+  definition: 'A magnet pushes charge that moves across its field, always from the side. For a wire: force = field
+    × current × length. Turn around the current or the magnet, and the push turns.'
+  prereqs:
+  - voltage-and-current
+- slug: electric-motors
+  name: Motors
+  definition: A coil between magnets turns, and every half turn its current has to turn around. By spinning it makes
+    a voltage against the battery, so a stuck motor draws the most current.
+  prereqs:
+  - magnetic-force
+  - resistance
+- slug: changing-field
+  name: Current from a changing field
+  definition: 'When the field through a coil changes, a voltage comes up: turns × change ÷ time. A steady field
+    does nothing. The current works against the change, so the energy is never free.'
+  prereqs:
+  - magnetic-force
+  - voltage-and-current
+- slug: wireless-charging
+  name: Wireless charging
+  definition: A current that goes back and forth in one coil makes a voltage in a second one. Volts go with the
+    turns. Field that misses the second coil, or hits metal, becomes heat.
+  prereqs:
+  - changing-field
+- slug: semiconductors
+  name: Semiconductors
+  definition: 'In silicon, one foreign atom in a million brings a free electron or an empty place. Put both kinds
+    together, and you have a diode: charge gets through in one direction only.'
+  prereqs:
+  - resistance
+  - electric-field
+- slug: transistors
+  name: Transistors
+  definition: A small voltage at the gate opens the way for a big current. Two in a row make AND, two side by side
+    make OR. Switching makes heat that goes with volts × volts.
+  prereqs:
+  - semiconductors
+  - series-circuits
+  - parallel-circuits
