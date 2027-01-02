@@ -105,6 +105,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["frequency-wavelength-and-speed", "Waves and sound"],
     ["electric-charge", "Electric circuits"],
     ["magnetic-force", "Magnetism and electronics"],
+    ["radio-waves", "Signals and noise"],
   ],
   "tastes-as-arrows": [
     ["which-way-is-three-one", "Vectors and similarity"],

@@ -1,0 +1,32 @@
+- slug: radio-waves
+  name: Radio waves
+  definition: Charge that’s pushed to and fro sends out a wave at the speed of light. At twice the distance, a quarter
+    of the power arrives, because it’s spread over 4 times the surface.
+  prereqs:
+  - light-spectrum
+  - changing-field
+- slug: modulation
+  name: Modulation
+  definition: 'A fast, even wave carries a slow message by being changed: in its height (AM), its frequency (FM)
+    or its state. Twice as many states carry one bit more. Faster changes take up more room.'
+  prereqs:
+  - radio-waves
+  - pure-tones
+- slug: sampling-a-signal
+  name: Sampling
+  definition: Measure a sound more than twice for each wave of its highest tone, and nothing is lost. How often
+    decides how high the tones may be, how many bits decides how quiet.
+  prereqs:
+  - pure-tones
+- slug: false-tones
+  name: False tones
+  definition: 'A tone above half the sampling rate comes back as rate minus tone. Change the rate: false tones move,
+    real ones stay. Only a filter before the sampler keeps them out.'
+  prereqs:
+  - sampling-a-signal
+- slug: noise-and-the-speed-limit
+  name: Noise and the speed limit
+  definition: The most a channel can carry is its width times the doublings of 1 + signal ÷ noise. Twice the power
+    brings one bit more for each wave, twice the width nearly twice the speed.
+  prereqs:
+  - modulation
