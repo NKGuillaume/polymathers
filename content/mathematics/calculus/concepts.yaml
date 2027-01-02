@@ -81,7 +81,7 @@
   - derivative
 - slug: integral-error
   name: Integral error
-  definition: The difference between a Riemann sum and the true integral. Controlled by the step size and the curvature of the function.
+  definition: The difference between a Riemann sum and the true integral. Controlled by the step size and how steeply the function changes.
   prereqs:
   - integrals
 - slug: step-size
