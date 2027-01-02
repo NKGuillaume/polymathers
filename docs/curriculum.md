@@ -103,7 +103,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Mathematics | `calculus`; proof and logic, in `how-to-prove-it`; `algebra`; `statistics-hands-on` (units 1 to 7); linear algebra, in `tastes-as-arrows` | Integrals, Discrete mathematics, Mathematical logic, Computability |
 | Physics | `motion-and-forces`; `mechanics-and-energy` (6 units and a capstone); `waves-electricity-and-modern-physics` (5 units and a capstone) | Optics, Thermodynamics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |
 | Psychology | removed on 2026-12-29. Two lessons are kept in `docs/shelved/psychology` until Probability & Statistics and Critical Thinking use them | Cognitive, Behavioural, Developmental and Social psychology, Neuroscience, Cognitive science |
-| Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
+| Philosophy | `thinking-clearly` (arguments and fallacies); `big-questions` (4 units and a capstone) | Logic, Metaphysics, Philosophy of science |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
 ## System Design consolidation for issue #37
