@@ -1,0 +1,106 @@
+- slug: db-tables
+  name: Tables and relations
+  definition: A table is rows of one kind of thing. A relation links two tables.
+  prereqs: []
+- slug: db-keys
+  name: Primary and foreign keys
+  definition: A primary key identifies a row. A foreign key points at one.
+  prereqs:
+  - db-tables
+- slug: db-constraints
+  name: Constraints
+  definition: A constraint is a rule the database refuses to break.
+  prereqs:
+  - db-keys
+- slug: db-normal
+  name: Normalization
+  definition: Store each fact once, so a change cannot disagree with itself.
+  prereqs:
+  - db-tables
+- slug: db-denormal
+  name: Denormalization
+  definition: Copy a fact on purpose when reading it in one place is worth the risk.
+  prereqs:
+  - db-normal
+- slug: db-nosql
+  name: NoSQL
+  definition: NoSQL stores documents or keys instead of tables, and gives up joins.
+  prereqs:
+  - db-tables
+- slug: db-sql
+  name: SQL queries
+  definition: A query names the table, the filter, and the columns.
+  prereqs: []
+- slug: db-inner
+  name: Inner joins
+  definition: An inner join keeps only rows that match on both sides.
+  prereqs:
+  - db-sql
+- slug: db-left
+  name: Left joins
+  definition: A left join keeps every row on the left, with blanks where the right has no match.
+  prereqs:
+  - db-inner
+- slug: db-group
+  name: Grouping and aggregates
+  definition: Grouping collapses rows. An aggregate is the number you compute per group.
+  prereqs:
+  - db-sql
+- slug: db-double
+  name: Joins that count twice
+  definition: A join multiplies rows when one side matches many. Counting after that counts twice.
+  prereqs:
+  - db-inner
+- slug: db-window
+  name: Window functions
+  definition: A window computes over related rows without collapsing them.
+  prereqs:
+  - db-group
+- slug: db-index
+  name: Indexes
+  definition: An index is a sorted side list that finds rows without reading the whole table.
+  prereqs: []
+- slug: db-btree
+  name: B-trees
+  definition: A B-tree keeps an index in sorted pages so a lookup is a short walk.
+  prereqs:
+  - db-index
+- slug: db-multicol
+  name: Multi-column indexes
+  definition: A multi-column index helps a query that filters the columns in order, from the left.
+  prereqs:
+  - db-index
+- slug: db-plan
+  name: Query plans
+  definition: A plan is the database's choice of how to run a query.
+  prereqs:
+  - db-index
+- slug: db-nplus1
+  name: The N+1 problem
+  definition: One query for the list, then one per row, is N+1 trips.
+  prereqs:
+  - db-sql
+- slug: db-txn
+  name: Transactions
+  definition: A transaction is all or nothing. A stop halfway leaves nothing.
+  prereqs: []
+- slug: db-isolation
+  name: Lost updates and dirty reads
+  definition: A lost update is two writes where one vanishes. A dirty read sees a write that was undone.
+  prereqs:
+  - db-txn
+- slug: db-levels
+  name: Isolation levels
+  definition: A level says which of those problems a transaction is willing to see.
+  prereqs:
+  - db-isolation
+- slug: db-wal
+  name: The write-ahead log
+  definition: The log is written before the data, so a crash can be replayed.
+  prereqs:
+  - db-txn
+- slug: db-migrate
+  name: Schema migrations
+  definition: A migration changes the shape of the tables without losing the rows.
+  prereqs:
+  - db-tables

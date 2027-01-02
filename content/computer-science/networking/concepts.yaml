@@ -1,0 +1,106 @@
+- slug: net-request
+  name: The life of a request
+  definition: A request is a name lookup, a route, a connection, and a reply.
+  prereqs: []
+- slug: net-layers
+  name: Layers and packets
+  definition: Each layer adds a header and ignores the one above it.
+  prereqs:
+  - net-request
+- slug: net-ip
+  name: IP addresses
+  definition: An IP address names a machine on a network.
+  prereqs:
+  - net-layers
+- slug: net-routing
+  name: Routing
+  definition: Routing is choosing the next hop toward an address.
+  prereqs:
+  - net-ip
+- slug: net-ports
+  name: Ports and sockets
+  definition: A port picks the program. A socket is the address plus the port.
+  prereqs:
+  - net-ip
+- slug: net-dns
+  name: DNS lookup
+  definition: DNS turns a name into an address.
+  prereqs:
+  - net-ip
+- slug: net-dns-cache
+  name: DNS caching
+  definition: A cached answer is reused until it expires, even if the real answer changed.
+  prereqs:
+  - net-dns
+- slug: net-tcp-udp
+  name: TCP and UDP
+  definition: TCP delivers in order and resends. UDP sends and does not wait.
+  prereqs: []
+- slug: net-handshake
+  name: The TCP handshake
+  definition: Three steps agree that both sides can send before any data.
+  prereqs:
+  - net-tcp-udp
+- slug: net-ack
+  name: Acknowledgments and resending
+  definition: An acknowledgment says a segment arrived. No acknowledgment means send it again.
+  prereqs:
+  - net-handshake
+- slug: net-latency
+  name: Latency and bandwidth
+  definition: Latency is the wait. Bandwidth is how much fits at once.
+  prereqs:
+  - net-tcp-udp
+- slug: net-http-req
+  name: HTTP requests
+  definition: A request is a method, a path, and headers.
+  prereqs: []
+- slug: net-http-res
+  name: HTTP responses
+  definition: A response is a status code, headers, and a body.
+  prereqs:
+  - net-http-req
+- slug: net-http-cache
+  name: HTTP caching
+  definition: A cached response is reused until it is stale.
+  prereqs:
+  - net-http-res
+- slug: net-http2
+  name: HTTP/2 and HTTP/3
+  definition: Newer HTTP sends many requests on one connection, and HTTP/3 uses UDP.
+  prereqs:
+  - net-http-req
+- slug: net-cdn
+  name: CDNs
+  definition: A CDN keeps copies close to visitors.
+  prereqs:
+  - net-http-cache
+- slug: net-lb
+  name: Load balancers
+  definition: A load balancer spreads requests across servers.
+  prereqs:
+  - net-http-req
+- slug: net-ws
+  name: WebSockets
+  definition: A WebSocket stays open so either side can send without a new request.
+  prereqs:
+  - net-http-req
+- slug: net-tls
+  name: TLS encryption
+  definition: TLS hides the bytes in transit so a listener cannot read them.
+  prereqs: []
+- slug: net-certs
+  name: Certificates
+  definition: A certificate says who owns a name, signed by someone you trust.
+  prereqs:
+  - net-tls
+- slug: net-layer-fail
+  name: Finding the layer that fails
+  definition: Test the layer that splits the remaining causes in half.
+  prereqs:
+  - net-layers
+- slug: net-slow
+  name: Finding where a slow request waits
+  definition: Time each hop. The slow one is where the request waits.
+  prereqs:
+  - net-latency
