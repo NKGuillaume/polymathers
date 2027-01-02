@@ -237,15 +237,6 @@ exercises:
   - Mass = force ÷ acceleration.
   parts:
   - kind: number
-    ask: How hard is the blue one pushed, in N?
-    right: 12
-    reply: 2 × 6 = 12 N on the red one, so the blue one gets 12 N too.
-    slips:
-    - t: 6
-      note: Use the acceleration that belongs to the red one.
-    - t: 3
-      note: Force is mass times acceleration.
-  - kind: number
     ask: What is the mass of the blue one, in kg?
     right: 4
     reply: 12 ÷ 3 = 4.
@@ -270,15 +261,6 @@ exercises:
   - The same push acts on the other one.
   - Mass = force ÷ acceleration.
   parts:
-  - kind: number
-    ask: How hard is the new one pushed, in N?
-    right: 12
-    reply: 3 × 4 = 12 N on the old one, so the new one gets 12 N too.
-    slips:
-    - t: 6
-      note: Use the acceleration that belongs to the old one.
-    - t: 1.3333
-      note: Force is mass times acceleration.
   - kind: number
     ask: What is the mass of the new one, in kg?
     right: 6
@@ -305,15 +287,6 @@ exercises:
   - The same push acts on the other one.
   - Mass = force ÷ acceleration.
   parts:
-  - kind: number
-    ask: How hard is the big one pushed, in N?
-    right: 12
-    reply: 1.5 × 8 = 12 N on the small one, so the big one gets 12 N too.
-    slips:
-    - t: 6
-      note: Use the acceleration that belongs to the small one.
-    - t: 5.3333
-      note: Force is mass times acceleration.
   - kind: number
     ask: What is the mass of the big one, in kg?
     right: 3
@@ -397,10 +370,45 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say what each number counts.
-  - Try a turn, a rest and a minus sign.
-  - One run that breaks it is enough for “not always”.
+  solved:
+  - 'Take another claim: “a hammer hits the nail harder than the nail hits the hammer.”'
+  - 'Measure both ends of one hit: the same size. The nail just has far less mass.'
+  - What looks like a harder push is a bigger acceleration.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: This is Newton’s third law.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - One push always has two ends
+    wrong:
+    - t: Things wait a moment, then push back
+      note: Both begin and end at the same moment.
+    - t: Only things that are hard push back
+      note: Water and air do it too. That’s how you swim.
+    reply: A touch is something between two things. Both feel it.
+  prompt: '**Claim:** whenever you push something, it pushes you back equally hard.'
+  reference_answer: You can’t touch without being touched.
+  difficulty: 2
+- key: who-pushes-harder-2
+  case_of: who-pushes-harder
+  concept: action-reaction
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “a hammer hits the nail harder than the nail hits the hammer.”'
+  - 'Measure both ends of one hit: the same size. The nail just has far less mass.'
+  - What looks like a harder push is a bigger acceleration.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -410,7 +418,7 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: It looks that way, because the light one flies off.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -426,42 +434,15 @@ exercises:
   prompt: '**Claim:** in a crash, the heavier one pushes harder.'
   reference_answer: The pushes are equal. The lighter one gets more acceleration from its push.
   difficulty: 2
-- key: who-pushes-harder-2
-  concept: action-reaction
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: This is Newton’s third law.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - One push always has two ends
-    wrong:
-    - t: Things wait a moment, then push back
-      note: Both begin and end at the same moment.
-    - t: Only hard things push back
-      note: Water and air do it too. That’s how you swim.
-    reply: A touch is something between two things. Both feel it.
-  prompt: '**Claim:** whenever you push something, it pushes you back equally hard.'
-  reference_answer: You can’t touch without being touched.
-  difficulty: 2
-  case_of: who-pushes-harder
 - key: who-pushes-harder-3
   concept: action-reaction
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a hammer hits the nail harder than the nail hits the hammer.”'
+  - 'Measure both ends of one hit: the same size. The nail just has far less mass.'
+  - What looks like a harder push is a bigger acceleration.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -471,7 +452,9 @@ exercises:
     - t: Yes, always
       note: Look for one run that breaks it.
     reply: Only forces on the same thing can cancel.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: What breaks it?
     right:
@@ -496,31 +479,16 @@ exercises:
   - 'on_truck = 0      # N'
   - a = on_truck / 4000
   - 'print(a)          # 0.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: a dog bumps a cat with 10 N, to the right.'
+  - 'So the cat gets 10 N to the right, and the dog gets 10 N to the left: −10.'
+  - Look for the line that gives one of them something else, or uses the other one’s mass.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 2
     miss: Who pushes the truck? Which line says nobody?
     reply: Line 2 leaves out the other end of the push.
-  - kind: fix
-    ask: Fix it.
-    text: on_truck = {{-push}}
-    tiles:
-    - t: push
-      note: Then the crash makes the truck faster.
-    - t: -push / 200
-      note: The truck is 200 times as heavy, but the push doesn’t shrink.
-    reply: '−2000 N on 4000 kg: −0.5 m/s².'
-    typed:
-    - on_truck = -2000
-    - on_truck = 0 - push
-    slips:
-    - t: on_truck = 2000
-      note: Right size. Which way does the bicycle push the truck?
   - kind: choice
     ask: Why does a real driver hardly notice?
     right:
@@ -545,26 +513,16 @@ exercises:
   - a_ada = -push / ada
   - a_bo = push / ada
   - 'print(a_bo)       # 2.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: a dog bumps a cat with 10 N, to the right.'
+  - 'So the cat gets 10 N to the right, and the dog gets 10 N to the left: −10.'
+  - Look for the line that gives one of them something else, or uses the other one’s mass.
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 4
     miss: The push is fine on both sides. Which line uses a mass that isn’t Bo’s?
     reply: Line 4 gives Bo the mass of Ada.
-  - kind: fix
-    ask: Fix it.
-    text: a_bo = push / {{bo}}
-    tiles:
-    - t: (ada + bo)
-      note: Bo doesn’t have to move Ada as well.
-    - t: (ada - bo)
-      note: Taking masses away from each other has no meaning here.
-    reply: '120 N on 40 kg: 3 m/s².'
-    typed:
-    - a_bo = 120 / 40
-    - a_bo = push / 40
-    slips: []
   - kind: choice
     ask: What is equal for the two, and what isn’t?
     right:
@@ -589,7 +547,10 @@ exercises:
   - on_truck = -push
   - on_bike = push
   - 'print(on_truck + on_bike)   # 0'
-  solved: *id003
+  solved:
+  - 'A smaller one: a dog bumps a cat with 10 N, to the right.'
+  - 'So the cat gets 10 N to the right, and the dog gets 10 N to the left: −10.'
+  - Look for the line that gives one of them something else, or uses the other one’s mass.
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -616,95 +577,70 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  code:
-  - 'horse = 50   # horse on cart'
-  - 'cart = -50   # cart on horse'
-  - 'rub = -20    # ground on cart'
-  - net = horse + cart + rub
-  - 'print(net)   # -20'
-  solved: *id003
+  solved:
+  - 'A smaller one: you push a door with 20 N. The door pushes you with 20 N.'
+  - For the door, only your push counts. The other one acts on you.
+  - 'So first say: which thing am I asking about? Then cross out every force on something else.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: Read who pulls whom. Which line puts a force on the wrong one?
-    reply: Line 4 counts a force that acts on the horse.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{horse + rub}}
-    tiles:
-    - t: horse + cart
-      note: The cart’s own pull acts on the horse.
-    - t: cart + rub
-      note: The horse’s pull is the one that moves the cart.
-    reply: 50 − 20 = 30 N on the cart.
-    typed:
-    - net = rub + horse
-    - net = 50 - 20
-    slips:
-    - t: net = horse
-      note: The ground holds the cart back as well.
   - kind: choice
-    ask: Why don’t the two pulls of 50 N cancel?
+    ask: Which two forces count for the cart?
     right:
-    - They act on two different things
+    - Horse on cart
+    - Ground on cart
     wrong:
-    - t: The horse pulls a moment earlier
-      note: Both pulls come and go together.
-    - t: The horse is stronger than the cart
-      note: Both pull with exactly 50 N.
-    reply: For the cart, count only what acts on the cart.
-  prompt: A horse pulls a cart with 50 N, and the ground holds the cart back with 20 N. In your game the cart rolls
-    backward.
-  reference_answer: 'Forces on the cart: 50 N forward from the horse, 20 N back from the ground. That leaves 30
-    N.'
+    - t: Cart on horse
+      note: That one acts on the horse, so it belongs to the horse.
+    - t: Horse on ground
+      note: That one acts on the ground. It’s how the horse gets ahead.
+    reply: Both of them end on the cart.
+  - kind: number
+    ask: What is the net force on the cart, in N? Forward is plus.
+    right: 30
+    slips:
+    - t: -20
+      note: You counted the pull on the horse as well.
+    - t: 0
+      note: The two pulls of 50 N act on two different things, so they can’t cancel.
+    - t: 70
+      note: The ground holds the cart back.
+    reply: 50 − 20 = 30 N forward, so the cart gets faster.
+  prompt: A horse pulls a cart with 50 N, and the ground holds the cart back with 20 N. You want to know what the
+    cart does.
+  reference_answer: 'For the cart, count only what acts on the cart: 50 − 20 = 30 N.'
   difficulty: 2
 - key: only-what-acts-on-it-2
   concept: action-reaction
   kind: check
   dimension: application
   format: steps
-  code:
-  - 'gas = 900      # gas on rocket'
-  - 'rocket = -900  # rocket on gas'
-  - 'earth = -600   # Earth on rocket'
-  - net = gas + rocket + earth
-  - 'print(net)     # -600'
-  solved: *id003
+  solved:
+  - 'A smaller one: you push a door with 20 N. The door pushes you with 20 N.'
+  - For the door, only your push counts. The other one acts on you.
+  - 'So first say: which thing am I asking about? Then cross out every force on something else.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 4
-    miss: Read who pushes whom. Which line counts a push on the gas?
-    reply: Line 4 adds both ends of one push.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{gas + earth}}
-    tiles:
-    - t: rocket + earth
-      note: The rocket’s push acts on the gas, not on the rocket.
-    - t: gas - earth
-      note: earth is minus already. Now the Earth pushes it up.
-    reply: 900 − 600 = 300 N upward.
-    typed:
-    - net = earth + gas
-    - net = 900 - 600
-    slips:
-    - t: net = gas
-      note: The Earth still pulls.
   - kind: choice
-    ask: What does a rocket push against?
+    ask: Which two forces count for the rocket?
     right:
-    - Its own gas, which pushes back
+    - Gas on rocket
+    - Earth on rocket
     wrong:
-    - t: The ground below it, at the start
-      note: It works high above the ground, too.
-    - t: The air around it
-      note: It works where there’s no air.
-    reply: That’s why rockets fly in empty space.
-  prompt: A rocket’s gas pushes it up with 900 N. The Earth pulls it down with 600 N. In your game it never takes
-    off.
-  reference_answer: 'Only forces on the rocket count: 900 N up, 600 N down, 300 N left over.'
+    - t: Rocket on gas
+      note: That one acts on the gas and drives it down.
+    - t: Gas on ground
+      note: That one acts on the ground. The rocket doesn’t need it.
+    reply: Both of them end on the rocket.
+  - kind: number
+    ask: What is the net force on the rocket, in N? Up is plus.
+    right: 300
+    slips:
+    - t: -600
+      note: You counted the push on the gas as well.
+    - t: 1500
+      note: The Earth pulls down, so its force is minus.
+    reply: '900 − 600 = 300 N up: it takes off.'
+  prompt: A rocket’s gas pushes it up with 900 N. The Earth pulls it down with 600 N. You want to know what the
+    rocket does.
+  reference_answer: 'For the rocket, count only what acts on the rocket: 900 − 600 = 300 N.'
   difficulty: 2
   case_of: only-what-acts-on-it
 - key: only-what-acts-on-it-3
@@ -712,48 +648,49 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  code:
-  - 'on_ground = -80   # N'
-  - 'on_sprinter = 80  # N'
-  - a = on_sprinter / 40
-  - 'print(a)          # 2.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: you push a door with 20 N. The door pushes you with 20 N.'
+  - For the door, only your push counts. The other one acts on you.
+  - 'So first say: which thing am I asking about? Then cross out every force on something else.'
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: Which force speeds the sprinter up?
     right:
-    - Only the ground’s push acts on the sprinter
+    - Ground on sprinter
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: The sprinter pushes harder than the ground
-      note: Both push with 80 N.
-    reply: The sprinter’s own push acts on the ground.
+    - t: Sprinter on ground
+      note: That one acts on the ground, and the Earth hardly notices.
+    - t: None, because the two cancel
+      note: Only forces on the same thing can cancel.
+    reply: It’s the only one of the two that ends on the sprinter.
+  - kind: number
+    ask: What is the sprinter’s acceleration, in m/s²?
+    right: 2
+    slips:
+    - t: 0
+      note: The two forces act on two different things.
+    - t: 0.5
+      note: That’s kg ÷ N.
+    reply: 80 ÷ 40 = 2.
   prompt: 'A sprinter of 40 kg pushes the ground back with 80 N. A tester says: “The ground pushes forward with
     80 N, so it cancels.”'
-  reference_answer: '80 N act on the sprinter: 80 ÷ 40 = 2 m/s². The other 80 N act on the ground, which is far
-    too heavy to notice.'
+  reference_answer: 'The ground’s push acts on the sprinter: 80 ÷ 40 = 2 m/s². The sprinter’s push acts on the ground.'
   difficulty: 2
   case_of: only-what-acts-on-it
 - key: pair-recall-1
   concept: action-reaction
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: If A pushes B, then B pushes {{A}} just as {{hard}}, in the {{opposite}} direction.
-  decoys:
-  - C
-  - same
-  - long
-  prompt: What does Newton’s third law say?
-  reference_answer: 'If A pushes B, B pushes A: equally hard, the other way, at the same time.'
+  dimension: application
+  prompt: A swimmer pushes the wall of the pool to the left with 300 N.
+  reference_answer: Same size, the other direction, and the two swap their parts.
   difficulty: 1
+  format: blanks
+  text: At that moment the {{wall}} pushes the {{swimmer}} to the {{right}} with {{300 N}}.
+  decoys:
+  - water
+  - left
+  - less than 300 N
 - key: pair-recall-2
   concept: action-reaction
   kind: end_check
@@ -770,15 +707,20 @@ exercises:
   concept: action-reaction
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: One push acts on {{A}}, the other on {{B}}. Only forces on {{the same}} thing can cancel.
-  decoys:
-  - the ground
-  - another
-  prompt: Why don’t the two pushes of a pair cancel?
-  reference_answer: They act on two different things.
+  dimension: application
+  prompt: A book lies on a desk. The Earth pulls it with 8 N and the desk pushes it with 8 N, so the two cancel.
+    Forces can only cancel on one thing, so what does each one act on?
+  reference_answer: Two forces that cancel act on the same thing. The partner of “desk on book” is “book on desk”,
+    and that one acts on the desk.
   difficulty: 1
+  format: sort
+  groups:
+    The book:
+    - The Earth’s pull down, 8 N
+    - The desk’s push up, 8 N
+    The desk:
+    - The book’s push down, 8 N
+    - The floor’s push up on its legs
 - key: pair-apply-1
   concept: action-reaction
   kind: end_check

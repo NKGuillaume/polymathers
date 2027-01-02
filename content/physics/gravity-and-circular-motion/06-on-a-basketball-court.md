@@ -27,17 +27,6 @@ exercises:
   - Then use the g of the Moon.
   parts:
   - kind: number
-    ask: What’s its mass on the Moon, in kg?
-    right: 3
-    reply: 30 ÷ 10 = 3, here and there.
-    slips:
-    - t: 18.75
-      note: The reading was taken on Earth, so use the g of Earth.
-    - t: 30
-      note: That’s the weight on Earth, in N.
-    - t: 0.48
-      note: No stuff gets lost on the trip. The mass stays.
-  - kind: number
     ask: What does the same scale show on the Moon, in N?
     right: 4.8
     reply: 3 × 1.6 = 4.8.
@@ -62,17 +51,6 @@ exercises:
   - Newtons divided by g gives kilograms.
   - Then use the g of the Moon.
   parts:
-  - kind: number
-    ask: What’s its mass on the Moon, in kg?
-    right: 5
-    reply: 50 ÷ 10 = 5, here and there.
-    slips:
-    - t: 31.25
-      note: The reading was taken on Earth, so use the g of Earth.
-    - t: 50
-      note: That’s the weight on Earth, in N.
-    - t: 0.8
-      note: No stuff gets lost on the trip. The mass stays.
   - kind: number
     ask: What does the same scale show on the Moon, in N?
     right: 8
@@ -99,17 +77,6 @@ exercises:
   - Newtons divided by g gives kilograms.
   - Then use the g of the Moon.
   parts:
-  - kind: number
-    ask: What’s its mass on the Moon, in kg?
-    right: 2
-    reply: 20 ÷ 10 = 2, here and there.
-    slips:
-    - t: 12.5
-      note: The reading was taken on Earth, so use the g of Earth.
-    - t: 20
-      note: That’s the weight on Earth, in N.
-    - t: 0.32
-      note: No stuff gets lost on the trip. The mass stays.
   - kind: number
     ask: What does the same scale show on the Moon, in N?
     right: 3.2
@@ -341,15 +308,6 @@ exercises:
   - What does the ball keep from the runner?
   - Sideways speed times seconds.
   parts:
-  - kind: number
-    ask: After how many seconds is the ball back at the height of the hand?
-    right: 1
-    reply: 0.5 s up, 0.5 s down.
-    slips:
-    - t: 0.5
-      note: That’s when it’s at the top.
-    - t: 1.25
-      note: Running doesn’t bring a ball down. Gravity does.
   - kind: choice
     ask: Where does it come down?
     right:
@@ -384,15 +342,6 @@ exercises:
   - What does the ball keep from the runner?
   - Sideways speed times seconds.
   parts:
-  - kind: number
-    ask: After how many seconds is the ball back at the height of the hand?
-    right: 2
-    reply: 1 s up, 1 s down.
-    slips:
-    - t: 1
-      note: That’s when it’s at the top.
-    - t: 3.3333
-      note: Running doesn’t bring a ball down. Gravity does.
   - kind: choice
     ask: Where does it come down?
     right:
@@ -428,15 +377,6 @@ exercises:
   - What does the ball keep from the runner?
   - Sideways speed times seconds.
   parts:
-  - kind: number
-    ask: After how many seconds is the ball back at the height of the hand?
-    right: 1
-    reply: 0.5 s up, 0.5 s down.
-    slips:
-    - t: 0.5
-      note: That’s when it’s at the top.
-    - t: 0.8333
-      note: Running doesn’t bring a ball down. Gravity does.
   - kind: choice
     ask: Where does it come down?
     right:
@@ -473,15 +413,6 @@ exercises:
   - Then compare with the hoop.
   parts:
   - kind: number
-    ask: After how many seconds is the ball at the hoop’s distance?
-    right: 1
-    reply: 4 ÷ 4 = 1.
-    slips:
-    - t: 1.2
-      note: That’s when it’s back at the height of the hand. When has it crossed the distance?
-    - t: 0.6667
-      note: The up part doesn’t carry it toward the hoop.
-  - kind: number
     ask: How high is it then, in m?
     right: 3
     reply: 2 + 6 − 5 = 3.
@@ -517,15 +448,6 @@ exercises:
   - 'Up: start height, plus up part × time, minus 5 × t × t.'
   - Then compare with the hoop.
   parts:
-  - kind: number
-    ask: After how many seconds is the ball at the hoop’s distance?
-    right: 1.2
-    reply: 6 ÷ 5 = 1.2.
-    slips:
-    - t: 1.6
-      note: That’s when it’s back at the height of the hand. When has it crossed the distance?
-    - t: 0.75
-      note: The up part doesn’t carry it toward the hoop.
   - kind: number
     ask: How high is it then, in m?
     right: 4.4
@@ -564,15 +486,6 @@ exercises:
   - Then compare with the hoop.
   parts:
   - kind: number
-    ask: After how many seconds is the ball at the hoop’s distance?
-    right: 1
-    reply: 5 ÷ 5 = 1.
-    slips:
-    - t: 1.2
-      note: That’s when it’s back at the height of the hand. When has it crossed the distance?
-    - t: 0.8333
-      note: The up part doesn’t carry it toward the hoop.
-  - kind: number
     ask: How high is it then, in m?
     right: 2.5
     reply: 1.5 + 6 − 5 = 2.5.
@@ -610,15 +523,6 @@ exercises:
   - How many meters per second cover the distance in that time?
   parts:
   - kind: number
-    ask: How long is the ball in the air, in s?
-    right: 0.6
-    reply: 5 × 0.6 × 0.6 = 1.8.
-    slips:
-    - t: 0.36
-      note: That’s t × t. Which number times itself gives that?
-    - t: 0.18
-      note: It starts to fall from 0, so it isn’t at 10 m/s all the way.
-  - kind: number
     ask: How fast must it roll off, in m/s?
     right: 5
     reply: 3 ÷ 0.6 = 5.
@@ -643,15 +547,6 @@ exercises:
   - 5 × t × t = height.
   - How many meters per second cover the distance in that time?
   parts:
-  - kind: number
-    ask: How long is the ball in the air, in s?
-    right: 0.4
-    reply: 5 × 0.4 × 0.4 = 0.8.
-    slips:
-    - t: 0.16
-      note: That’s t × t. Which number times itself gives that?
-    - t: 0.08
-      note: It starts to fall from 0, so it isn’t at 10 m/s all the way.
   - kind: number
     ask: How fast must it roll off, in m/s?
     right: 6
@@ -678,15 +573,6 @@ exercises:
   - 5 × t × t = height.
   - How many meters per second cover the distance in that time?
   parts:
-  - kind: number
-    ask: How long is the ball in the air, in s?
-    right: 0.8
-    reply: 5 × 0.8 × 0.8 = 3.2.
-    slips:
-    - t: 0.64
-      note: That’s t × t. Which number times itself gives that?
-    - t: 0.32
-      note: It starts to fall from 0, so it isn’t at 10 m/s all the way.
   - kind: number
     ask: How fast must it roll off, in m/s?
     right: 7
@@ -812,15 +698,6 @@ exercises:
   - Set the two equal.
   parts:
   - kind: number
-    ask: Which acceleration can the floor give the player, in m/s²?
-    right: 8
-    reply: 560 N ÷ 70 kg = 8.
-    slips:
-    - t: 560
-      note: That’s the force. Share it over the mass.
-    - t: 10
-      note: That’s what gravity gives, straight down.
-  - kind: number
     ask: What’s the fastest the player can take the curve, in m/s?
     right: 4
     reply: 4 × 4 ÷ 2 = 8.
@@ -841,15 +718,6 @@ exercises:
   - On the curve, speed × speed ÷ radius is needed.
   - Set the two equal.
   parts:
-  - kind: number
-    ask: Which acceleration can the floor give the player, in m/s²?
-    right: 4
-    reply: 300 N ÷ 75 kg = 4.
-    slips:
-    - t: 300
-      note: That’s the force. Share it over the mass.
-    - t: 10
-      note: That’s what gravity gives, straight down.
   - kind: number
     ask: What’s the fastest the player can take the curve, in m/s?
     right: 6
@@ -874,15 +742,6 @@ exercises:
   - On the curve, speed × speed ÷ radius is needed.
   - Set the two equal.
   parts:
-  - kind: number
-    ask: Which acceleration can the floor give the player, in m/s²?
-    right: 9
-    reply: 450 N ÷ 50 kg = 9.
-    slips:
-    - t: 450
-      note: That’s the force. Share it over the mass.
-    - t: 10
-      note: That’s what gravity gives, straight down.
   - kind: number
     ask: What’s the fastest the player can take the curve, in m/s?
     right: 6
@@ -1116,9 +975,9 @@ exercises:
   - rule    time = 2 * up / 10
   - shoes   same pair on both courts
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a clock in Rome shows New York time. One log line says: zone = “New York”, always.'
+  - 'Claim: the zone never changes. That line is there only if it’s true.'
+  - 'Put a number on it: 6 hours apart, exactly as far as the clock is off.'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1159,9 +1018,9 @@ exercises:
   - air     switched off
   - rule    a = 10 * mass
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a clock in Rome shows New York time. One log line says: zone = “New York”, always.'
+  - 'Claim: the zone never changes. That line is there only if it’s true.'
+  - 'Put a number on it: 6 hours apart, exactly as far as the clock is off.'
   parts:
   - kind: choice
     ask: What’s your claim?
@@ -1203,16 +1062,16 @@ exercises:
   - grip    up to 6 m/s², as before
   - speed   4 m/s, as before
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a clock in Rome shows New York time. One log line says: zone = “New York”, always.'
+  - 'Claim: the zone never changes. That line is there only if it’s true.'
+  - 'Put a number on it: 6 hours apart, exactly as far as the clock is off.'
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
     - The curve got too tight for that speed
     wrong:
-    - t: The floor got more slippery
+    - t: The floor got more slippery than before
       note: Line 3 says the grip is as before.
     - t: The players run faster now
       note: Line 4 says 4 m/s, as before.

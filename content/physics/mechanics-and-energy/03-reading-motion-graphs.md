@@ -565,14 +565,48 @@ exercises:
   dimension: application
   format: steps
   code:
+  - 'x = [9, 6, 3, 0]   # m, at 0 to 3 s'
+  - first = x[1] - x[0]
+  - last = x[3] - x[2]
+  - 'print(first == last)   # True'
+  solved:
+  - 'A smaller one: x = [1, 4], one second apart.'
+  - It climbed 4 − 1 = 3 m in 1 s. The last height alone would give 4.
+  - 'So ask: does the code use how high the line is, or how much it climbed?'
+  parts:
+  - kind: line
+    ask: Which line is the mistake?
+    right: 0
+    miss: Work it out by hand and compare. Sometimes the code is right.
+    reply: Nothing’s wrong here.
+  - kind: choice
+    ask: How do you know it’s fine?
+    right:
+    - It loses 3 m in every second
+    wrong:
+    - t: The code ran without an error
+      note: Broken code often runs without one too.
+    - t: A list that goes down always slows
+      note: 9, 6, 3, 0 goes down by the same step each time.
+    reply: 'Falling evenly means a steady velocity to the left: −3 m/s.'
+  prompt: 'The position list goes down. A tester says: “It’s slowing down, so the velocity should shrink.”'
+  reference_answer: The places fall, the steps don’t change. It moves left at a steady 3 m/s.
+  difficulty: 2
+- key: read-from-a-list-2
+  case_of: read-from-a-list
+  concept: motion-graphs
+  kind: check
+  dimension: application
+  format: steps
+  code:
   - 'x = [0, 2, 5, 8]   # m, at 0 to 3 s'
   - seconds = 3 - 1
   - velocity = x[3] / seconds
   - 'print(velocity)   # 4.0'
-  solved: &id001
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: x = [1, 4], one second apart.'
+  - It climbed 4 − 1 = 3 m in 1 s. The last height alone would give 4.
+  - 'So ask: does the code use how high the line is, or how much it climbed?'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -599,7 +633,7 @@ exercises:
     right:
     - If it had been at 0 m at 1 s
     wrong:
-    - t: If it had moved faster
+    - t: If it had moved a lot faster
       note: The speed isn’t the trouble, the starting place is.
     - t: If the list were longer
       note: Extra numbers don’t change this line.
@@ -608,37 +642,6 @@ exercises:
     too fast.
   reference_answer: 'Steepness is the climb over the time: (8 − 2) ÷ 2 = 3 m/s.'
   difficulty: 2
-- key: read-from-a-list-2
-  concept: motion-graphs
-  kind: check
-  dimension: application
-  format: steps
-  code:
-  - 'x = [9, 6, 3, 0]   # m, at 0 to 3 s'
-  - first = x[1] - x[0]
-  - last = x[3] - x[2]
-  - 'print(first == last)   # True'
-  solved: *id001
-  parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
-  - kind: choice
-    ask: How do you know it’s fine?
-    right:
-    - It loses 3 m in every second
-    wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: A list that goes down always slows
-      note: 9, 6, 3, 0 goes down by the same step each time.
-    reply: 'Falling evenly means a steady velocity to the left: −3 m/s.'
-  prompt: 'The position list goes down. A tester says: “It’s slowing down, so the velocity should shrink.”'
-  reference_answer: The places fall, the steps don’t change. It moves left at a steady 3 m/s.
-  difficulty: 2
-  case_of: read-from-a-list
 - key: read-from-a-list-3
   concept: motion-graphs
   kind: check
@@ -649,7 +652,10 @@ exercises:
   - change = v[4] - v[0]
   - a = 4 / change
   - 'print(a)   # 0.5'
-  solved: *id001
+  solved:
+  - 'A smaller one: x = [1, 4], one second apart.'
+  - It climbed 4 − 1 = 3 m in 1 s. The last height alone would give 4.
+  - 'So ask: does the code use how high the line is, or how much it climbed?'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -676,7 +682,7 @@ exercises:
     right:
     - The seconds needed for 1 m/s more
     wrong:
-    - t: The meters in each second
+    - t: The meters it moves in each second
       note: That would be the velocity.
     - t: Half the acceleration
       note: It’s 1 divided by it, which only looks like a half or a quarter.
@@ -695,42 +701,31 @@ exercises:
   - x = 0
   - 'for v in velocities:'
   - '    x = v * 1'
-  - 'print(x)   # 4'
-  solved: *id001
+  - print(x)
+  solved:
+  - 'A smaller one: 1 m/s for a second, then 3 m/s for a second. That’s 1 + 3 = 4 m.'
+  - 'Walk through the loop: does x keep the meters it already had?'
+  - Area means adding up every second, with its sign.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
+  - kind: number
+    ask: What does it print?
     right: 4
-    miss: 'Add up the meters by hand: 2, 4 and 4. Which line doesn’t add?'
-    reply: Line 4 keeps only the last second.
-  - kind: fix
-    ask: Fix it.
-    text: '    x = {{x + v * 1}}'
-    tiles:
-    - t: x * v
-      note: 0 times anything stays 0.
-    - t: x - v * 1
-      note: That sends the runner left, to −10.
-    reply: 2 + 4 + 4 = 10 m.
-    typed:
-    - '    x = x + v'
-    - '    x += v'
-    - '    x += v * 1'
-    - '    x = v + x'
     slips:
-    - t: '    x = 2 + 4'
-      note: That’s only the first two seconds.
+    - t: 10
+      note: That’s what it should be. Does line 4 keep the old x?
+    reply: Every turn throws the old x away, so only the last 4 is left.
   - kind: choice
-    ask: What did the game show instead?
+    ask: For which run would this code be right?
     right:
-    - The meters of the last second
+    - One that moves only in the last second
     wrong:
-    - t: The average velocity
-      note: That would be about 3.3 m/s.
-    - t: The top speed
-      note: It’s 4 here as well, but only by luck. Put the 4s first and see.
-    reply: 'The area is a sum: every second counts.'
-  prompt: Each number is the velocity for one whole second. The runner should end at 10 m.
+    - t: One that keeps the same velocity all along
+      note: Then it still forgets every second but one.
+    - t: One that runs to the right and ends where it began
+      note: Then x should be 0, and the code shows the last second.
+    reply: 'The area is a sum, so every second has to be added: x = x + v.'
+  prompt: Each number is the velocity for one whole second. The runner should end at 10 m. Read the code before
+    you run it.
   reference_answer: 'Each second adds its own piece of area: 2 + 4 + 4 = 10 m.'
   difficulty: 2
 - key: add-up-the-seconds-2
@@ -742,40 +737,30 @@ exercises:
   - seconds = 4
   - 'end_velocity = 6   # m/s'
   - moved = end_velocity * seconds
-  - 'print(moved)   # 24'
-  solved: *id001
+  - print(moved)
+  solved:
+  - 'A smaller one: 1 m/s for a second, then 3 m/s for a second. That’s 1 + 3 = 4 m.'
+  - 'Walk through the loop: does x keep the meters it already had?'
+  - Area means adding up every second, with its sign.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Was it at 6 m/s the whole time? Which line says so?
-    reply: Line 3 pretends that it had top speed from the start.
-  - kind: fix
-    ask: Fix it.
-    text: moved = {{end_velocity / 2}} * seconds
-    tiles:
-    - t: end_velocity * 2
-      note: Now it flies four times as far.
-    - t: '2'
-      note: 2 m/s isn’t the average here. What’s halfway between 0 and 6?
-    reply: 'The average is 3 m/s: 3 × 4 = 12 m.'
-    typed:
-    - moved = 6 * 4 / 2
-    - moved = seconds * end_velocity / 2
+  - kind: number
+    ask: What does it print?
+    right: 24
     slips:
-    - t: moved = end_velocity / seconds
-      note: That’s its acceleration.
+    - t: 12
+      note: That’s the real height. Which velocity does line 3 use?
+    reply: 6 × 4 = 24. The real height is 3 × 4 = 12 m.
   - kind: choice
-    ask: What shape is the real area?
+    ask: Which area did the code work out?
     right:
-    - A triangle, half of the rectangle
+    - The whole rectangle
     wrong:
-    - t: The whole rectangle
-      note: That needs 6 m/s from the very start.
-    - t: A line, with no area
-      note: The line is the edge. The meters lie under it.
-    reply: Starting from 0, an even climb fills half.
-  prompt: A rocket climbs from 0 m/s to 6 m/s in 4 s, evenly. It flies twice as far as it should.
+    - t: The triangle under the line
+      note: 'That’s half as much: 12.'
+    - t: The steepness of the line
+      note: That would be 6 ÷ 4.
+    reply: The line climbs from 0, so the area below it is a triangle.
+  prompt: A rocket climbs from 0 m/s to 6 m/s in 4 s, evenly. Read the code before you run it.
   reference_answer: The velocity grows evenly from 0 to 6, so the average is 3 m/s, and 3 × 4 = 12 m.
   difficulty: 2
   case_of: add-up-the-seconds
@@ -788,25 +773,32 @@ exercises:
   - 'x = 5          # m, at the start'
   - 'for v in [3, 3, -3, -3]:'
   - '    x = x + v'
-  - 'print(x)       # 5'
-  solved: *id001
+  - print(x)
+  solved:
+  - 'A smaller one: 1 m/s for a second, then 3 m/s for a second. That’s 1 + 3 = 4 m.'
+  - 'Walk through the loop: does x keep the meters it already had?'
+  - Area means adding up every second, with its sign.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
+  - kind: number
+    ask: What does it print?
+    right: 5
+    slips:
+    - t: 0
+      note: The runs cancel. Where did it start?
+    - t: 17
+      note: Two of the steps are negative.
+    reply: 5 + 3 + 3 − 3 − 3 = 5.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: A tester says that x must be 0. What do you answer?
     right:
-    - The areas cancel, so it’s back where it began
+    - The areas cancel, and the start stays
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: Every run ends at 5 m
-      note: Only if the areas cancel, as they do here.
-    reply: The area tells you how far it moved. It started at 5 m, not at 0.
-  prompt: 'The runner starts at 5 m. A tester says: “It ran 2 s right and 2 s left, so x must be 0.”'
+    - t: You’re right, the loop should begin at 0 m
+      note: Then the start at 5 m would get lost.
+    - t: You’re right, somewhere a minus sign is missing
+      note: Two steps go right, two go left. Both signs are there.
+    reply: The area says how far it moved, not where it is.
+  prompt: The runner starts at 5 m and runs 2 s right, then 2 s left. Read the code before you run it.
   reference_answer: 6 m right and 6 m left change the position by 0. From 5 m, that’s 5 m.
   difficulty: 2
   case_of: add-up-the-seconds
@@ -814,15 +806,20 @@ exercises:
   concept: motion-graphs
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: On a graph of position, steepness is the {{velocity}}. On a graph of velocity, it’s the {{acceleration}}.
-  decoys:
-  - position
-  - time
-  prompt: What does the steepness of a graph tell you?
-  reference_answer: On a graph of position it’s the velocity, on a graph of velocity the acceleration.
+  dimension: application
+  prompt: 'Two graphs look the same: a straight line, steadily up. One shows position, the other velocity. In which
+    one does the runner feel a push the whole time?'
+  reference_answer: Steepness is the velocity on a graph of position, and the acceleration on a graph of velocity.
+    Only the second runner keeps getting faster.
   difficulty: 1
+  format: choice
+  options:
+  - text: In the graph of velocity
+    correct: true
+  - text: In the graph of position
+    note: A straight line there means a steady velocity.
+  - text: In both of them, since both go up
+    note: Steepness means something else on each graph.
 - key: graphs-recall-2
   concept: motion-graphs
   kind: end_check
@@ -889,16 +886,16 @@ exercises:
   concept: area-under-velocity
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The area under a graph of {{velocity}} says how much the {{position}} changed. Area below zero counts as
-    {{negative}}.
-  decoys:
-  - acceleration
-  - double
-  prompt: What does the area under a graph of velocity tell you?
-  reference_answer: How much the position changed.
+  dimension: application
+  prompt: 'A graph of velocity: 2 s at 3 m/s, then 3 s at −2 m/s.'
+  reference_answer: '2 × 3 = 6 and 3 × −2 = −6. Together 0: it’s back.'
   difficulty: 1
+  format: blanks
+  text: The area above zero is {{6}} m, the area below is {{−6}} m. So the cart ends {{where it began}}.
+  decoys:
+  - '5'
+  - 12 m away
+  - −1
 - key: area-recall-2
   concept: area-under-velocity
   kind: end_check

@@ -1,0 +1,296 @@
+energy-conservation:
+- kind: ask
+  alt: 'Three bug reports: bounces get higher and higher, a jump lands almost where it started, and a crash makes
+    the player faster.'
+  caption: Take a guess. Can you find these bugs without reading all the code?
+  guess: without-reading
+  views:
+  - t: Last night
+    code:
+    - spring  bounces get higher
+    - jump    lands where it began
+    - crash   makes me faster
+  options:
+  - t: No, read everything first
+  - t: Only with luck
+  - t: Yes, with a pen and paper
+- kind: ask
+  alt: Three lines of code. Line 1 adds a mass and a velocity. Line 2 takes one energy from another. Line 3 multiplies
+    a velocity by a time.
+  caption: You don’t know a single number here. Which line can’t be right?
+  views:
+  - t: Three lines from the game
+    code:
+    - push = mass + speed
+    - rest = store - motion
+    - way  = speed * time
+  options:
+  - t: Line 1
+    right: true
+    note: 'Yes. Kilograms plus meters per second: nobody can add those.'
+  - t: Line 2
+    note: Joules minus joules leaves joules. That can be right.
+  - t: Line 3
+    note: m/s × s leaves meters. That can be right.
+  then: This is the quickest check. Write the unit next to each name. A sum of two different units is wrong, whatever
+    the numbers are.
+- kind: explore
+  alt: Bars for the energy of a blob that falls onto a spring pad and comes back up. Height, motion and spring take
+    turns, and the bar for all together stays the same.
+  caption: A 2 kg blob falls 1 m onto a pad. Move through the bounce.
+  control: Moment
+  frames:
+  - t: Let go, 1 m up
+    figure:
+      kind: bars
+      alt: 'Let go, 1 m up: 20 joules of height, 0 joules of motion, 0 joules in the spring. Together 20 joules.'
+      caption: 20 + 0 + 0 = 20 J
+      top: 20
+      bars:
+      - t: Height
+        v: 20
+        s: 20 J
+      - t: Motion
+        v: 0
+        s: 0 J
+      - t: Spring
+        v: 0
+        s: 0 J
+      - t: Together
+        v: 20
+        s: 20 J
+        mark: true
+  - t: Halfway down
+    figure:
+      kind: bars
+      alt: 'Halfway down: 10 joules of height, 10 joules of motion, 0 joules in the spring. Together 20 joules.'
+      caption: 10 + 10 + 0 = 20 J
+      top: 20
+      bars:
+      - t: Height
+        v: 10
+        s: 10 J
+      - t: Motion
+        v: 10
+        s: 10 J
+      - t: Spring
+        v: 0
+        s: 0 J
+      - t: Together
+        v: 20
+        s: 20 J
+        mark: true
+  - t: At the pad
+    figure:
+      kind: bars
+      alt: 'At the pad: 0 joules of height, 20 joules of motion, 0 joules in the spring. Together 20 joules.'
+      caption: 0 + 20 + 0 = 20 J
+      top: 20
+      bars:
+      - t: Height
+        v: 0
+        s: 0 J
+      - t: Motion
+        v: 20
+        s: 20 J
+      - t: Spring
+        v: 0
+        s: 0 J
+      - t: Together
+        v: 20
+        s: 20 J
+        mark: true
+  - t: Pad squeezed
+    figure:
+      kind: bars
+      alt: 'Pad squeezed: 0 joules of height, 0 joules of motion, 20 joules in the spring. Together 20 joules.'
+      caption: 0 + 0 + 20 = 20 J
+      top: 20
+      bars:
+      - t: Height
+        v: 0
+        s: 0 J
+      - t: Motion
+        v: 0
+        s: 0 J
+      - t: Spring
+        v: 20
+        s: 20 J
+      - t: Together
+        v: 20
+        s: 20 J
+        mark: true
+  - t: Back at 1 m
+    figure:
+      kind: bars
+      alt: 'Back at 1 m: 20 joules of height, 0 joules of motion, 0 joules in the spring. Together 20 joules.'
+      caption: 20 + 0 + 0 = 20 J
+      top: 20
+      bars:
+      - t: Height
+        v: 20
+        s: 20 J
+      - t: Motion
+        v: 0
+        s: 0 J
+      - t: Spring
+        v: 0
+        s: 0 J
+      - t: Together
+        v: 20
+        s: 20 J
+        mark: true
+- kind: ask
+  alt: Before the crash, a blob of 2 kilograms has 5 meters per second and a crate of 3 kilograms stands still.
+    Afterward both have 2 meters per second.
+  caption: You can’t see the code of this crash. Could the log be right?
+  after:
+    guess: without-reading
+    says:
+      No, read everything first: You guessed that you have to read everything. You’re already finding bugs without
+        that.
+      Only with luck: You guessed that it takes luck. It only takes a total that has to stay.
+      Yes, with a pen and paper: You guessed yes, with pen and paper. That’s how it works.
+  views:
+  - t: Before
+    code:
+    - Blob    2 kg, 5 m/s
+    - crate   3 kg, 0 m/s
+  - t: After
+    code:
+    - Blob    2 kg, 2 m/s
+    - crate   3 kg, 2 m/s
+  options:
+  - t: No, Blob lost speed for nothing
+    note: It lost 6 kg·m/s. Look who has them now.
+  - t: Nobody can say without the code
+    note: You can. Add up mass × velocity, before and after.
+  - t: Yes, the total is 10 both times
+    right: true
+    note: Yes. 2 × 5 = 10 before, and 4 + 6 = 10 after.
+  then: No push from outside, so the total momentum has to stay. You can check any crash like this, and never look
+    at how it was programmed.
+claim-and-evidence:
+- kind: ask
+  alt: 'A log with two lines: the total energy is 40 joules at 3 seconds and 70 joules at 4 seconds.'
+  caption: Take a guess. The total energy has grown. Is it a bug?
+  guess: is-it-a-bug
+  views:
+  - t: From the log
+    code:
+    - at 3 s  total 40 J
+    - at 4 s  total 70 J
+  options:
+  - t: Yes, for sure
+  - t: No, games may do that
+  - t: You can’t tell yet
+- kind: ask
+  alt: 'The same log with one more line: at 3.5 seconds the jump key was pressed, and the legs gave 30 joules.'
+  caption: Here’s one more line of the same log. What did you have to know?
+  after:
+    guess: is-it-a-bug
+    says:
+      Yes, for sure: 'You guessed yes, for sure. Here it’s fine: a player jumped.'
+      No, games may do that: You guessed that games may do that. Only if somebody gives the energy.
+      You can’t tell yet: You guessed that you can’t tell yet. Right, something was missing.
+  views:
+  - t: From the log
+    code:
+    - at 3 s    total 40 J
+    - at 3.5 s  jump key, legs 30 J
+    - at 4 s    total 70 J
+    lit:
+    - 1
+  options:
+  - t: Whether somebody added energy
+    right: true
+    note: Yes. The legs gave 30 J, and 40 + 30 = 70.
+  - t: Whether the units fit
+    note: Joules and joules. They fit either way.
+  - t: How the jump is programmed
+    note: You don’t need the code. One line of the log is enough.
+  then: 'An alarm isn’t a bug yet. First ask who could have changed the total: an engine, a player, friction, a
+    wall. Then see if the numbers fit.'
+- kind: ask
+  alt: Two pictures of the level, seen from the side. In the plan, Blob flies in an arc from the pad to the ledge,
+    far below the roof. In the game, it flies steeply up and through the roof at 3 meters.
+  caption: The plan, and what really happens. What do you know about the jump and the crash now?
+  views:
+  - t: The plan
+    plane:
+      x:
+      - -1
+      - 9
+      y:
+      - -1
+      - 5
+      names:
+      - meters across
+      - meters up
+      stars: &id004
+      - at:
+        - 2.0
+        - 0
+        t: pad
+      - at:
+        - 7
+        - 0
+        t: crate
+      lines:
+      - x: 0
+        y: 1
+        is: 3
+        t: roof
+      trails:
+      - - - 2.0
+          - 0.0
+        - &id001
+          - 3.0
+          - 0.94
+      - - *id001
+        - &id002
+          - 4.0
+          - 1.25
+      - - *id002
+        - &id003
+          - 5.0
+          - 0.94
+      - - *id003
+        - - 6.0
+          - 0.0
+  - t: The game
+    plane:
+      x:
+      - -1
+      - 9
+      y:
+      - -1
+      - 5
+      names:
+      - meters across
+      - meters up
+      stars: *id004
+      lines:
+      - x: 0
+        y: 1
+        is: 3
+        t: roof
+      trails:
+      - - - 2.0
+          - 0.0
+        - &id005
+          - 3.0
+          - 1.85
+      - - *id005
+        - - 4.0
+          - 3.08
+  options:
+  - t: They’re fine, nobody complained
+    note: 'Nobody could complain: Blob never got to them.'
+  - t: Nothing yet, Blob never got there
+    right: true
+    note: Yes. The first bug hides whatever comes after it.
+  - t: They’re broken as well
+    note: Maybe. But this picture doesn’t show it.
+  then: Fix the first thing that goes wrong, then run it again. A new bug after a fix doesn’t mean that the fix
+    was bad. Often it was there all the time.

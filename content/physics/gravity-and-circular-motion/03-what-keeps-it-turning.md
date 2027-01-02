@@ -16,9 +16,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Speed times itself.
-  - Then divide by the radius.
-  - For the second one, put the new speed in and start again.
+  - 'A smaller one: 2 m/s on a circle with a radius of 4 m.'
+  - 2 × 2 ÷ 4 = 1 m/s².
+  - 'Twice the speed: 4 × 4 ÷ 4 = 4 m/s². The speed counts twice.'
   parts:
   - kind: number
     ask: How big is its acceleration, in m/s²?
@@ -52,9 +52,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Speed times itself.
-  - Then divide by the radius.
-  - For the second one, put the new speed in and start again.
+  - 'A smaller one: 2 m/s on a circle with a radius of 4 m.'
+  - 2 × 2 ÷ 4 = 1 m/s².
+  - 'Twice the speed: 4 × 4 ÷ 4 = 4 m/s². The speed counts twice.'
   parts:
   - kind: number
     ask: How big is its acceleration, in m/s²?
@@ -89,9 +89,9 @@ exercises:
   format: steps
   confidence: true
   solved:
-  - Speed times itself.
-  - Then divide by the radius.
-  - For the second one, put the new speed in and start again.
+  - 'A smaller one: 2 m/s on a circle with a radius of 4 m.'
+  - 2 × 2 ÷ 4 = 1 m/s².
+  - 'Twice the speed: 4 × 4 ÷ 4 = 4 m/s². The speed counts twice.'
   parts:
   - kind: number
     ask: How big is its acceleration, in m/s²?
@@ -369,9 +369,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Acceleration first: speed × speed ÷ radius.'
-  - Force = mass × acceleration.
-  - Is that more or less than friction can give?
+  - 'A smaller one: a 50 kg runner at 4 m/s on a curve with a radius of 8 m.'
+  - 4 × 4 ÷ 8 = 2 m/s², and 50 × 2 = 100 N.
+  - 'If the shoes give up to 80 N, that’s too little: the runner slides.'
   parts:
   - kind: number
     ask: How much force toward the center does it need, in N?
@@ -404,9 +404,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Acceleration first: speed × speed ÷ radius.'
-  - Force = mass × acceleration.
-  - Is that more or less than friction can give?
+  - 'A smaller one: a 50 kg runner at 4 m/s on a curve with a radius of 8 m.'
+  - 4 × 4 ÷ 8 = 2 m/s², and 50 × 2 = 100 N.
+  - 'If the shoes give up to 80 N, that’s too little: the runner slides.'
   parts:
   - kind: number
     ask: How much force toward the center does it need, in N?
@@ -440,9 +440,9 @@ exercises:
   dimension: application
   format: steps
   solved:
-  - 'Acceleration first: speed × speed ÷ radius.'
-  - Force = mass × acceleration.
-  - Is that more or less than friction can give?
+  - 'A smaller one: a 50 kg runner at 4 m/s on a curve with a radius of 8 m.'
+  - 4 × 4 ÷ 8 = 2 m/s², and 50 × 2 = 100 N.
+  - 'If the shoes give up to 80 N, that’s too little: the runner slides.'
   parts:
   - kind: number
     ask: How much force toward the center does it need, in N?
@@ -475,10 +475,45 @@ exercises:
   kind: check
   dimension: application
   format: steps
-  solved: &id001
-  - Say in your own words what is claimed.
-  - Look for a case where it goes wrong.
-  - One such case is enough for “not always”.
+  solved:
+  - 'Take another claim: “a wider bend always needs less force.”'
+  - 'Twice as wide, but at twice the speed: 4 times ÷ 2, so it needs more.'
+  - Put numbers on both sides before you decide.
+  parts:
+  - kind: choice
+    ask: Does it always hold?
+    right:
+    - Yes, always
+    wrong:
+    - t: Not always
+      note: Try to break it. You can’t.
+    reply: And it points toward the center.
+    inOrder:
+    - Yes, always
+    - Not always
+  - kind: choice
+    ask: What makes it true?
+    right:
+    - Its velocity changes direction, and only a force can do that
+    wrong:
+    - t: Moving things always have a force on them
+      note: Going straight on at a steady speed needs none.
+    - t: Its speed is high enough
+      note: A slow one on a circle needs a net force as well.
+    reply: A new direction is a new velocity, so there’s an acceleration.
+  prompt: '**Claim:** a thing that goes around a circle at a steady speed has a net force on it.'
+  reference_answer: A steady speed isn’t a steady velocity. Changing direction takes a net force.
+  difficulty: 2
+- key: round-and-true-2
+  case_of: round-and-true
+  concept: centripetal-force
+  kind: check
+  dimension: application
+  format: steps
+  solved:
+  - 'Take another claim: “a wider bend always needs less force.”'
+  - 'Twice as wide, but at twice the speed: 4 times ÷ 2, so it needs more.'
+  - Put numbers on both sides before you decide.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -488,7 +523,7 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: It’s always 4 times as much.
-    inOrder: &id002
+    inOrder:
     - Yes, always
     - Not always
   - kind: choice
@@ -504,42 +539,15 @@ exercises:
   prompt: '**Claim:** for twice the speed in the same bend, you need twice the force inward.'
   reference_answer: The speed counts twice in speed × speed ÷ radius. That’s why a bend gets dangerous so suddenly.
   difficulty: 2
-- key: round-and-true-2
-  concept: centripetal-force
-  kind: check
-  dimension: application
-  format: steps
-  solved: *id001
-  parts:
-  - kind: choice
-    ask: Does it always hold?
-    right:
-    - Yes, always
-    wrong:
-    - t: Not always
-      note: Try to break it. You can’t.
-    reply: And it points toward the center.
-    inOrder: *id002
-  - kind: choice
-    ask: What makes it true?
-    right:
-    - Its velocity changes direction, and only a force can do that
-    wrong:
-    - t: Moving things always have a force on them
-      note: Going straight on at a steady speed needs none.
-    - t: Its speed is high enough
-      note: A slow one on a circle needs a net force as well.
-    reply: A new direction is a new velocity, so there’s an acceleration.
-  prompt: '**Claim:** a thing that goes around a circle at a steady speed has a net force on it.'
-  reference_answer: A steady speed isn’t a steady velocity. Changing direction takes a net force.
-  difficulty: 2
-  case_of: round-and-true
 - key: round-and-true-3
   concept: centripetal-force
   kind: check
   dimension: application
   format: steps
-  solved: *id001
+  solved:
+  - 'Take another claim: “a wider bend always needs less force.”'
+  - 'Twice as wide, but at twice the speed: 4 times ÷ 2, so it needs more.'
+  - Put numbers on both sides before you decide.
   parts:
   - kind: choice
     ask: Does it always hold?
@@ -549,13 +557,15 @@ exercises:
     - t: Yes, always
       note: Look for one case that breaks it.
     reply: The pull also has to be strong enough.
-    inOrder: *id002
+    inOrder:
+    - Yes, always
+    - Not always
   - kind: choice
     ask: Which case breaks it?
     right:
-    - On ice, friction gives 500 N, and the bend needs 5000 N
+    - A bend needs 5000 N, ice gives 500 N
     wrong:
-    - t: The Moon, pulled by the Earth
+    - t: The Moon, pulled all the time by the Earth
       note: There the pull is just enough, so the claim fits.
     - t: A ball on a strong string
       note: The string pulls as hard as needed, so the claim fits.
@@ -574,37 +584,22 @@ exercises:
   - 'r = 5       # m'
   - a = v / r
   - 'print(a)    # 2.0'
-  solved: &id003
-  - Work the right answer out by hand first.
-  - Say what each name holds, and in which unit.
-  - Follow the numbers line by line until they part.
+  solved:
+  - 'A smaller one: 3 m/s and a radius of 1 m should give 3 × 3 ÷ 1 = 9.'
+  - A line with v / r gives 3. So one speed is missing.
+  - 'Or the radius is off: measure from the center, not across.'
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: What unit does each line give? a should be in m/s².
     reply: Line 3 gives m/s ÷ m = 1/s. That’s no acceleration.
-  - kind: fix
-    ask: Fix it.
-    text: a = {{v * v}} / r
-    tiles:
-    - t: v * 2
-      note: Speed × speed, not twice the speed.
-    - t: v * r
-      note: Then the radius cancels, and every bend is the same.
-    reply: 10 × 10 ÷ 5 = 20 m/s².
-    typed:
-    - a = v**2 / r
-    - a = 10 * 10 / 5
-    slips:
-    - t: a = v * v * r
-      note: A wider bend should need less, not more.
   - kind: choice
     ask: Why does the speed count twice?
     right:
-    - A faster cart has more velocity to turn, and less time for it
+    - More to turn, and less time for it
     wrong:
-    - t: It goes around the loop twice
+    - t: It goes around the small loop twice
       note: The rule holds at every moment, not for whole laps.
     - t: The cart is heavier at high speed
       note: Mass isn’t in this formula at all.
@@ -622,29 +617,16 @@ exercises:
   - 'v = 10        # m/s'
   - a = v * v / across
   - 'print(a)      # 2.5'
-  solved: *id003
+  solved:
+  - 'A smaller one: 3 m/s and a radius of 1 m should give 3 × 3 ÷ 1 = 9.'
+  - A line with v / r gives 3. So one speed is missing.
+  - 'Or the radius is off: measure from the center, not across.'
   parts:
   - kind: line
     ask: Which line is the mistake?
     right: 3
     miss: How far is it from the edge to the center? Which line uses another length?
     reply: Line 3 divides by the whole width.
-  - kind: fix
-    ask: Fix it.
-    text: a = v * v / {{(across / 2)}}
-    tiles:
-    - t: (across * 2)
-      note: 'That makes the turn weaker still: 1.25.'
-    - t: (across - v)
-      note: Meters minus m/s makes no sense.
-    reply: 'The radius is 20 m: 100 ÷ 20 = 5 m/s².'
-    typed:
-    - a = v * v / 20
-    - a = 2 * v * v / across
-    - a = v**2 / (across / 2)
-    slips:
-    - t: a = v / across / 2
-      note: The speed has to count twice.
   - kind: choice
     ask: Why didn’t a unit check find it?
     right:
@@ -669,7 +651,10 @@ exercises:
   - 'r = 900     # m'
   - a = v * v / r
   - 'print(a)    # 1.0'
-  solved: *id003
+  solved:
+  - 'A smaller one: 3 m/s and a radius of 1 m should give 3 × 3 ÷ 1 = 9.'
+  - A line with v / r gives 3. So one speed is missing.
+  - 'Or the radius is off: measure from the center, not across.'
   parts:
   - kind: line
     ask: Which line is the mistake?
@@ -679,7 +664,7 @@ exercises:
   - kind: choice
     ask: How do you know it’s fine?
     right:
-    - Its direction changes, so its velocity does
+    - Its direction keeps changing
     wrong:
     - t: The code ran without an error
       note: Broken code often runs without one too.
@@ -699,39 +684,32 @@ exercises:
   - 'friction = 5000   # N, inward'
   - 'circle = 5000     # N, inward'
   - net = friction + circle
-  - 'print(net)        # 10000'
-  solved: *id003
+  - print(net)
+  solved:
+  - 'A smaller one: a 1 kg stone needs 4 N for its circle, and the string gives these 4 N.'
+  - So 4 N act on it, not 8. “Needs” is a question, “gives” is the answer.
+  - Check whether the code adds the two, or leaves out the mass.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 3
-    miss: Who gives each force? Which line adds one that nobody gives?
-    reply: Line 3 adds a force that nobody gives.
-  - kind: fix
-    ask: Fix it.
-    text: net = {{friction}}
-    tiles:
-    - t: friction - circle
-      note: Now nothing is left, and the car goes straight on.
-    - t: circle * 2
-      note: That counts it twice again.
-    reply: 'Friction is the only force toward the center: 5000 N.'
-    typed:
-    - net = friction + 0
+  - kind: number
+    ask: What does it print?
+    right: 10000
     slips:
-    - t: net = 2 * friction
-      note: There’s only one road, and it gives 5000 N.
+    - t: 5000
+      note: That’s the real net force. What does line 3 add to it?
+    - t: 0
+      note: Line 3 adds, it doesn’t subtract.
+    reply: 5000 + 5000 = 10000. The real net force is 5000 N.
   - kind: choice
-    ask: So what is “circle”, 5000 N?
+    ask: What will players see?
     right:
-    - How much the bend needs, and friction gives it
+    - The car turns too sharply
     wrong:
-    - t: A second force from the engine
-      note: The engine drives the car forward, not toward the center.
-    - t: The weight of the car
-      note: That points down.
-    reply: A need isn’t a force. Compare the two, don’t add them.
-  prompt: The road gives a car 5000 N of friction, just enough for the bend. In the game the car turns too sharply.
+    - t: The car slides out of the bend
+      note: It gets too much force inward, not too little.
+    - t: The car takes the bend just right
+      note: For that, the net force would have to be 5000 N.
+    reply: “circle” is what the bend needs, and friction gives it. A need isn’t a force, so don’t add it.
+  prompt: The road gives a car 5000 N of friction, just enough for the bend. Read the code before you run it.
   reference_answer: mass × speed × speed ÷ radius says how much is needed. A real force has to give it.
   difficulty: 2
 - key: pull-trouble-2
@@ -742,42 +720,32 @@ exercises:
   code:
   - mass, v, r = 2, 6, 1.5
   - 'pull = v * v / r   # N'
-  - 'print(pull)        # 24.0'
-  solved: *id003
+  - print(pull)
+  solved:
+  - 'A smaller one: a 1 kg stone needs 4 N for its circle, and the string gives these 4 N.'
+  - So 4 N act on it, not 8. “Needs” is a question, “gives” is the answer.
+  - Check whether the code adds the two, or leaves out the mass.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 2
-    miss: Look at the unit that the note promises. Which line can’t give it?
-    reply: Line 2 gives an acceleration and calls it a force.
-  - kind: fix
-    ask: Fix it.
-    text: 'pull = {{mass * v * v}} / r   # N'
-    tiles:
-    - t: mass * v
-      note: The speed has to count twice.
-    - t: (mass + v * v)
-      note: Kilograms and m²/s² can’t be added.
-    reply: 2 kg × 24 m/s² = 48 N.
-    typed:
-    - pull = mass * v**2 / r
-    - pull = v * v / r * mass
-    - pull = 2 * 6 * 6 / 1.5
+  - kind: number
+    ask: What does it print?
+    right: 24
     slips:
-    - t: pull = v * v / r / mass
-      note: A heavier hammer needs more pull, not less.
+    - t: 48
+      note: That’s the real pull. Which name isn’t used in line 2?
+    - t: 4
+      note: The speed counts twice in line 2.
+    reply: 36 ÷ 1.5 = 24. That’s the acceleration. The pull is 2 × 24 = 48 N.
   - kind: choice
-    ask: What would a 4 kg hammer need, at the same speed?
+    ask: For which hammer would this code be right?
     right:
-    - Twice the pull, 96 N
+    - One of 1 kg
     wrong:
-    - t: The same pull, because the circle is the same
-      note: The acceleration is the same, but there’s twice as much to move.
-    - t: 4 times the pull
-      note: That’s for twice the speed. The mass counts only once.
-    reply: Mass counts once, speed counts twice.
-  prompt: An athlete swings a 2 kg hammer around at 6 m/s, 1.5 m from the center. The game shows too small a pull
-    in the wire.
+    - t: One that flies at twice the speed
+      note: The mass would still be missing.
+    - t: One on a longer wire
+      note: The radius is in the code already.
+    reply: Force = mass × acceleration, and with 1 kg the two numbers are equal.
+  prompt: An athlete swings a 2 kg hammer around at 6 m/s, 1.5 m from the center. Read the code before you run it.
   reference_answer: Force = mass × acceleration, in a circle as everywhere.
   difficulty: 2
   case_of: pull-trouble
@@ -790,25 +758,31 @@ exercises:
   - 'needs = 1000 * 10 * 10 / 25   # N'
   - 'friction = 800   # N, at most'
   - makes_it = friction >= needs
-  - 'print(makes_it)   # False'
-  solved: *id003
+  - print(makes_it)
+  solved:
+  - 'A smaller one: a 1 kg stone needs 4 N for its circle, and the string gives these 4 N.'
+  - So 4 N act on it, not 8. “Needs” is a question, “gives” is the answer.
+  - Check whether the code adds the two, or leaves out the mass.
   parts:
-  - kind: line
-    ask: Which line is the mistake?
-    right: 0
-    miss: Work it out by hand and compare. Sometimes the code is right.
-    reply: Nothing’s wrong here.
   - kind: choice
-    ask: How do you know it’s fine?
+    ask: What does it print?
     right:
-    - Nothing on ice can give the 4000 N it needs
+    - 'False'
     wrong:
-    - t: The code ran without an error
-      note: Broken code often runs without one too.
-    - t: Cars can never turn on ice
-      note: 'Slowly enough, they can: at 4 m/s it needs only 640 N.'
-    reply: The game must not invent a force that isn’t there.
-  prompt: 'A car on ice doesn’t make the bend. A tester says: “The game forgot the force toward the center.”'
+    - t: 'True'
+      note: It needs 4000 N, and the ice gives at most 800.
+    reply: 1000 × 10 × 10 ÷ 25 = 4000 N, and 800 is less.
+  - kind: choice
+    ask: 'A tester says: “The game forgot the force toward the center.” What do you answer?'
+    right:
+    - Nobody is there to give it
+    wrong:
+    - t: You’re right, the game should add 4000 N inward
+      note: Then the car would turn by magic.
+    - t: You’re wrong, cars can never turn on ice at all
+      note: At 4 m/s it needs only 640 N, and the ice gives that.
+    reply: The bend needs a force, and something real has to give it. Ice can’t, so the car slides.
+  prompt: A 1000 kg car takes a bend on ice. Read the code before you run it.
   reference_answer: The bend needs 4000 N, and friction gives at most 800. So the car slides wide, as a real one
     does.
   difficulty: 2
@@ -817,15 +791,20 @@ exercises:
   concept: centripetal-acceleration
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: It points to the {{center}}. Its size is speed × {{speed}} ÷ {{radius}}.
-  decoys:
-  - outside
-  - mass
-  prompt: A bike goes around a circle at a steady speed. What about its acceleration?
-  reference_answer: The direction changes, so there is one, toward the center.
+  dimension: application
+  prompt: A bike rides a flat circle at a steady speed, seen from above. Right now it’s at the top of the circle.
+    What may its log say?
+  reference_answer: The velocity runs along the circle. The acceleration points to the center, which is below the
+    bike right now.
   difficulty: 1
+  format: sort
+  groups:
+    Can be:
+    - v to the right, a down
+    - v to the left, a down
+    Can’t be:
+    - v to the right, a to the right
+    - v to the right, a up
 - key: turn-recall-b
   concept: centripetal-acceleration
   kind: end_check
@@ -892,16 +871,20 @@ exercises:
   concept: centripetal-force
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The force toward the center is always a {{real}} one, such as a string, {{friction}} or gravity. It is never
-    an {{extra}} force.
-  decoys:
-  - outward
-  - speed
-  prompt: Which force does the job in a circle?
-  reference_answer: No force is made by the circle. A real one has to pull inward.
+  dimension: application
+  prompt: 'A teammate draws a car in a flat bend: friction inward, 3000 N, and “circle force” inward, 3000 N. What
+    do you change?'
+  reference_answer: Something real has to do the job, and here it’s friction. “Circle force” is only the name of
+    the job.
   difficulty: 1
+  format: choice
+  options:
+  - text: Cross out the “circle force”
+    correct: true
+  - text: Cross out the friction
+    note: 'Friction is real: the road gives it.'
+  - text: Turn the “circle force” around
+    note: Nobody gives an outward force either.
 - key: pull-recall-b
   concept: centripetal-force
   kind: end_check

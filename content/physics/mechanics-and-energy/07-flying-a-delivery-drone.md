@@ -130,15 +130,6 @@ exercises:
   - All the meters, divided by all the seconds.
   parts:
   - kind: number
-    ask: How long is it in the air, in s?
-    right: 8
-    reply: 6 s there, 2 s back.
-    slips:
-    - t: 6
-      note: That’s only the way there.
-    - t: 3
-      note: Work out each leg on its own, then add the times.
-  - kind: number
     ask: What’s its average speed over the round trip, in m/s?
     right: 3
     reply: 24 m ÷ 8 s = 3 m/s.
@@ -160,15 +151,6 @@ exercises:
   - Add the two times.
   - All the meters, divided by all the seconds.
   parts:
-  - kind: number
-    ask: How long is it in the air, in s?
-    right: 15
-    reply: 10 s there, 5 s back.
-    slips:
-    - t: 10
-      note: That’s only the way there.
-    - t: 6.6667
-      note: Work out each leg on its own, then add the times.
   - kind: number
     ask: What’s its average speed over the round trip, in m/s?
     right: 4
@@ -193,15 +175,6 @@ exercises:
   - All the meters, divided by all the seconds.
   parts:
   - kind: number
-    ask: How long is it in the air, in s?
-    right: 8
-    reply: 6 s there, 2 s back.
-    slips:
-    - t: 6
-      note: That’s only the way there.
-    - t: 3
-      note: Work out each leg on its own, then add the times.
-  - kind: number
     ask: What’s its average speed over the round trip, in m/s?
     right: 6
     reply: 48 m ÷ 8 s = 6 m/s.
@@ -225,15 +198,6 @@ exercises:
   - Compare the meters, not the velocities.
   parts:
   - kind: number
-    ask: After how many seconds are they equally fast?
-    right: 3
-    reply: 6 ÷ 2 = 3.
-    slips:
-    - t: 12
-      note: 'Divide: how many times does the gain fit into the other one’s velocity?'
-    - t: 6
-      note: That’s when the red one draws level. Equally fast comes earlier.
-  - kind: number
     ask: How far behind is the red one then, in m?
     right: 9
     reply: 18 m against 9 m.
@@ -255,15 +219,6 @@ exercises:
   - Its average up to then is half of its last velocity.
   - Compare the meters, not the velocities.
   parts:
-  - kind: number
-    ask: After how many seconds are they equally fast?
-    right: 4
-    reply: 12 ÷ 3 = 4.
-    slips:
-    - t: 36
-      note: 'Divide: how many times does the gain fit into the other one’s velocity?'
-    - t: 8
-      note: That’s when the red one draws level. Equally fast comes earlier.
   - kind: number
     ask: How far behind is the red one then, in m?
     right: 24
@@ -287,15 +242,6 @@ exercises:
   - Its average up to then is half of its last velocity.
   - Compare the meters, not the velocities.
   parts:
-  - kind: number
-    ask: After how many seconds are they equally fast?
-    right: 2
-    reply: 8 ÷ 4 = 2.
-    slips:
-    - t: 32
-      note: 'Divide: how many times does the gain fit into the other one’s velocity?'
-    - t: 4
-      note: That’s when the red one draws level. Equally fast comes earlier.
   - kind: number
     ask: How far behind is the red one then, in m?
     right: 8
@@ -599,15 +545,6 @@ exercises:
   - What’s left of the way belongs to the flat piece.
   parts:
   - kind: number
-    ask: How many meters do starting and stopping cover together?
-    right: 8
-    reply: Two triangles, each 4 × 2 ÷ 2 = 4 m.
-    slips:
-    - t: 16
-      note: That needs 4 m/s from the first moment to the last.
-    - t: 4
-      note: That’s one of the two. Stopping covers ground as well.
-  - kind: number
     ask: How long is the stretch at full speed, in s?
     right: 3
     reply: 12 m ÷ 4 m/s.
@@ -629,15 +566,6 @@ exercises:
   - Each slanted piece is half of a rectangle.
   - What’s left of the way belongs to the flat piece.
   parts:
-  - kind: number
-    ask: How many meters do starting and stopping cover together?
-    right: 12
-    reply: Two triangles, each 6 × 2 ÷ 2 = 6 m.
-    slips:
-    - t: 24
-      note: That needs 6 m/s from the first moment to the last.
-    - t: 6
-      note: That’s one of the two. Stopping covers ground as well.
   - kind: number
     ask: How long is the stretch at full speed, in s?
     right: 3
@@ -661,15 +589,6 @@ exercises:
   - Each slanted piece is half of a rectangle.
   - What’s left of the way belongs to the flat piece.
   parts:
-  - kind: number
-    ask: How many meters do starting and stopping cover together?
-    right: 6
-    reply: Two triangles, each 2 × 3 ÷ 2 = 3 m.
-    slips:
-    - t: 12
-      note: That needs 2 m/s from the first moment to the last.
-    - t: 3
-      note: That’s one of the two. Stopping covers ground as well.
   - kind: number
     ask: How long is the stretch at full speed, in s?
     right: 5
@@ -789,15 +708,6 @@ exercises:
   - Square, subtract, take the root.
   parts:
   - kind: number
-    ask: How many m/s are left along the street?
-    right: 4
-    reply: The root of 5² − 3² is 4.
-    slips:
-    - t: 2
-      note: The two stand at a right angle, so they can’t simply be subtracted.
-    - t: 5.83
-      note: That makes it faster than its own propellers. Here the longest side is known.
-  - kind: number
     ask: How long does the street take, in s?
     right: 15
     reply: 60 ÷ 4 = 15.
@@ -820,15 +730,6 @@ exercises:
   - One short side cancels the wind.
   - Square, subtract, take the root.
   parts:
-  - kind: number
-    ask: How many m/s are left along the street?
-    right: 8
-    reply: The root of 10² − 6² is 8.
-    slips:
-    - t: 4
-      note: The two stand at a right angle, so they can’t simply be subtracted.
-    - t: 11.66
-      note: That makes it faster than its own propellers. Here the longest side is known.
   - kind: number
     ask: How long does the street take, in s?
     right: 5
@@ -854,15 +755,6 @@ exercises:
   - Square, subtract, take the root.
   parts:
   - kind: number
-    ask: How many m/s are left along the street?
-    right: 12
-    reply: The root of 13² − 5² is 12.
-    slips:
-    - t: 8
-      note: The two stand at a right angle, so they can’t simply be subtracted.
-    - t: 13.93
-      note: That makes it faster than its own propellers. Here the longest side is known.
-  - kind: number
     ask: How long does the street take, in s?
     right: 5
     reply: 60 ÷ 12 = 5.
@@ -887,15 +779,6 @@ exercises:
   - Seconds times m/s leaves meters.
   parts:
   - kind: number
-    ask: How many minutes can it still fly?
-    right: 15
-    reply: The percent cancel, and minutes remain.
-    slips:
-    - t: 135
-      note: Percent times percent per minute doesn’t leave minutes.
-    - t: 45
-      note: That’s the charge, not the time.
-  - kind: number
     ask: How many meters is that?
     right: 3600
     reply: 15 × 60 = 900 s, times 4 m/s.
@@ -917,15 +800,6 @@ exercises:
   - The speed wants seconds.
   - Seconds times m/s leaves meters.
   parts:
-  - kind: number
-    ask: How many minutes can it still fly?
-    right: 10
-    reply: The percent cancel, and minutes remain.
-    slips:
-    - t: 40
-      note: Percent times percent per minute doesn’t leave minutes.
-    - t: 20
-      note: That’s the charge, not the time.
   - kind: number
     ask: How many meters is that?
     right: 3000
@@ -949,15 +823,6 @@ exercises:
   - The speed wants seconds.
   - Seconds times m/s leaves meters.
   parts:
-  - kind: number
-    ask: How many minutes can it still fly?
-    right: 6
-    reply: The percent cancel, and minutes remain.
-    slips:
-    - t: 96
-      note: Percent times percent per minute doesn’t leave minutes.
-    - t: 24
-      note: That’s the charge, not the time.
   - kind: number
     ask: How many meters is that?
     right: 3600
@@ -1092,16 +957,16 @@ exercises:
   - map     shop 20 m past the depot
   - battery 80% left
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a bus is “always 60 min late”. One log line says: summer time not set.'
+  - 'Claim: its clock is an hour off. That line is there only if the claim is true.'
+  - 'Put the number on it: 1 h is 60 min, exactly as late as the bus.'
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
     - Order and flight count from different zeros
     wrong:
-    - t: The battery is too weak
+    - t: The battery is too weak for the way
       note: It had 80% left when it let go.
     - t: The drone measures distances wrongly
       note: It flew exactly the 120 m it was told.
@@ -1136,18 +1001,18 @@ exercises:
   - rule    to_go = way / v
   - clock   set this morning
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a bus is “always 60 min late”. One log line says: summer time not set.'
+  - 'Claim: its clock is an hour off. That line is there only if the claim is true.'
+  - 'Put the number on it: 1 h is 60 min, exactly as late as the bus.'
   parts:
   - kind: choice
     ask: What’s your claim?
     right:
-    - The rule needs the speed, and uses the velocity
+    - The rule uses the velocity
     wrong:
     - t: The clock runs backward
       note: Then the way out would be wrong as well.
-    - t: The way home is shorter
+    - t: The way home is shorter than the way out
       note: Both lines say 60 m.
     reply: A direction sneaks into something that has none.
   - kind: line
@@ -1180,9 +1045,9 @@ exercises:
   - both    told to fly for 10 s
   - step    place = place + 0.3
   solved:
-  - Say it in one sentence.
-  - Skip the lines that only repeat the trouble.
-  - Put numbers on your claim. Do they fit?
+  - 'A smaller one: a bus is “always 60 min late”. One log line says: summer time not set.'
+  - 'Claim: its clock is an hour off. That line is there only if the claim is true.'
+  - 'Put the number on it: 1 h is 60 min, exactly as late as the bus.'
   parts:
   - kind: choice
     ask: What’s your claim?

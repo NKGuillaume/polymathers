@@ -1,0 +1,4234 @@
+spring-force:
+- kind: explore
+  alt: A cart on a spring that is fixed to a wall on the left. A dashed line marks its place of rest. A slider moves the
+    cart to the left and to the right, and an arrow shows the force.
+  caption: Pull the cart out and push it in. Which way does the arrow point?
+  control: Where the cart is
+  start: 2
+  frames:
+  - t: 20 cm to the left
+    figure:
+      kind: plot
+      alt: A cart on a spring that is fixed to a wall on the left. The cart is 20 cm to the left. 10 N to the right.
+      caption: 20 cm to the left. 10 N to the right.
+      axes: false
+      x:
+      - -64
+      - 44
+      y:
+      - -14
+      - 30
+      marks:
+      - line:
+        - - -60
+          - -4
+        - - -60
+          - 20
+      - line:
+        - - 0
+          - -4
+        - - 0
+          - 26
+        dashed: true
+      - text: rest
+        at:
+        - 0
+        - -9
+      - line:
+        - - -60
+          - 4.5
+        - - -56
+          - 4.5
+        - - -55.04
+          - 1.5
+        - - -53.11
+          - 7.5
+        - - -51.18
+          - 1.5
+        - - -49.25
+          - 7.5
+        - - -47.32
+          - 1.5
+        - - -45.39
+          - 7.5
+        - - -43.46
+          - 1.5
+        - - -41.54
+          - 7.5
+        - - -39.61
+          - 1.5
+        - - -37.68
+          - 7.5
+        - - -35.75
+          - 1.5
+        - - -33.82
+          - 7.5
+        - - -31.89
+          - 1.5
+        - - -29.96
+          - 7.5
+        - - -29.0
+          - 4.5
+        - - -25.0
+          - 4.5
+      - area:
+        - - -25.0
+          - 0
+        - - -15.0
+          - 0
+        - - -15.0
+          - 9
+        - - -25.0
+          - 9
+      - arrow:
+        - - -20
+          - 15
+        - - -4.0
+          - 15
+        t: 10 N
+        at:
+        - -12.0
+        - 20
+        mark: true
+  - t: 10 cm to the left
+    figure:
+      kind: plot
+      alt: A cart on a spring that is fixed to a wall on the left. The cart is 10 cm to the left. 5 N to the right.
+      caption: 10 cm to the left. 5 N to the right.
+      axes: false
+      x:
+      - -64
+      - 44
+      y:
+      - -14
+      - 30
+      marks:
+      - line:
+        - - -60
+          - -4
+        - - -60
+          - 20
+      - line:
+        - - 0
+          - -4
+        - - 0
+          - 26
+        dashed: true
+      - text: rest
+        at:
+        - 0
+        - -9
+      - line:
+        - - -60
+          - 4.5
+        - - -56
+          - 4.5
+        - - -54.68
+          - 1.5
+        - - -52.04
+          - 7.5
+        - - -49.39
+          - 1.5
+        - - -46.75
+          - 7.5
+        - - -44.11
+          - 1.5
+        - - -41.46
+          - 7.5
+        - - -38.82
+          - 1.5
+        - - -36.18
+          - 7.5
+        - - -33.54
+          - 1.5
+        - - -30.89
+          - 7.5
+        - - -28.25
+          - 1.5
+        - - -25.61
+          - 7.5
+        - - -22.96
+          - 1.5
+        - - -20.32
+          - 7.5
+        - - -19.0
+          - 4.5
+        - - -15.0
+          - 4.5
+      - area:
+        - - -15.0
+          - 0
+        - - -5.0
+          - 0
+        - - -5.0
+          - 9
+        - - -15.0
+          - 9
+      - arrow:
+        - - -10
+          - 15
+        - - -2.0
+          - 15
+        t: 5 N
+        at:
+        - -6.0
+        - 20
+        mark: true
+  - t: at rest
+    figure:
+      kind: plot
+      alt: A cart on a spring that is fixed to a wall on the left. The cart is at rest. No force.
+      caption: At rest. No force.
+      axes: false
+      x:
+      - -64
+      - 44
+      y:
+      - -14
+      - 30
+      marks:
+      - line:
+        - - -60
+          - -4
+        - - -60
+          - 20
+      - line:
+        - - 0
+          - -4
+        - - 0
+          - 26
+        dashed: true
+      - text: rest
+        at:
+        - 0
+        - -9
+      - line:
+        - - -60
+          - 4.5
+        - - -56
+          - 4.5
+        - - -54.32
+          - 1.5
+        - - -50.96
+          - 7.5
+        - - -47.61
+          - 1.5
+        - - -44.25
+          - 7.5
+        - - -40.89
+          - 1.5
+        - - -37.54
+          - 7.5
+        - - -34.18
+          - 1.5
+        - - -30.82
+          - 7.5
+        - - -27.46
+          - 1.5
+        - - -24.11
+          - 7.5
+        - - -20.75
+          - 1.5
+        - - -17.39
+          - 7.5
+        - - -14.04
+          - 1.5
+        - - -10.68
+          - 7.5
+        - - -9.0
+          - 4.5
+        - - -5.0
+          - 4.5
+      - area:
+        - - -5.0
+          - 0
+        - - 5.0
+          - 0
+        - - 5.0
+          - 9
+        - - -5.0
+          - 9
+  - t: 10 cm to the right
+    figure:
+      kind: plot
+      alt: A cart on a spring that is fixed to a wall on the left. The cart is 10 cm to the right. 5 N to the left.
+      caption: 10 cm to the right. 5 N to the left.
+      axes: false
+      x:
+      - -64
+      - 44
+      y:
+      - -14
+      - 30
+      marks:
+      - line:
+        - - -60
+          - -4
+        - - -60
+          - 20
+      - line:
+        - - 0
+          - -4
+        - - 0
+          - 26
+        dashed: true
+      - text: rest
+        at:
+        - 0
+        - -9
+      - line:
+        - - -60
+          - 4.5
+        - - -56
+          - 4.5
+        - - -53.96
+          - 1.5
+        - - -49.89
+          - 7.5
+        - - -45.82
+          - 1.5
+        - - -41.75
+          - 7.5
+        - - -37.68
+          - 1.5
+        - - -33.61
+          - 7.5
+        - - -29.54
+          - 1.5
+        - - -25.46
+          - 7.5
+        - - -21.39
+          - 1.5
+        - - -17.32
+          - 7.5
+        - - -13.25
+          - 1.5
+        - - -9.18
+          - 7.5
+        - - -5.11
+          - 1.5
+        - - -1.04
+          - 7.5
+        - - 1.0
+          - 4.5
+        - - 5.0
+          - 4.5
+      - area:
+        - - 5.0
+          - 0
+        - - 15.0
+          - 0
+        - - 15.0
+          - 9
+        - - 5.0
+          - 9
+      - arrow:
+        - - 10
+          - 15
+        - - 2.0
+          - 15
+        t: 5 N
+        at:
+        - 6.0
+        - 20
+        mark: true
+  - t: 20 cm to the right
+    figure:
+      kind: plot
+      alt: A cart on a spring that is fixed to a wall on the left. The cart is 20 cm to the right. 10 N to the left.
+      caption: 20 cm to the right. 10 N to the left.
+      axes: false
+      x:
+      - -64
+      - 44
+      y:
+      - -14
+      - 30
+      marks:
+      - line:
+        - - -60
+          - -4
+        - - -60
+          - 20
+      - line:
+        - - 0
+          - -4
+        - - 0
+          - 26
+        dashed: true
+      - text: rest
+        at:
+        - 0
+        - -9
+      - line:
+        - - -60
+          - 4.5
+        - - -56
+          - 4.5
+        - - -53.61
+          - 1.5
+        - - -48.82
+          - 7.5
+        - - -44.04
+          - 1.5
+        - - -39.25
+          - 7.5
+        - - -34.46
+          - 1.5
+        - - -29.68
+          - 7.5
+        - - -24.89
+          - 1.5
+        - - -20.11
+          - 7.5
+        - - -15.32
+          - 1.5
+        - - -10.54
+          - 7.5
+        - - -5.75
+          - 1.5
+        - - -0.96
+          - 7.5
+        - - 3.82
+          - 1.5
+        - - 8.61
+          - 7.5
+        - - 11.0
+          - 4.5
+        - - 15.0
+          - 4.5
+      - area:
+        - - 15.0
+          - 0
+        - - 25.0
+          - 0
+        - - 25.0
+          - 9
+        - - 15.0
+          - 9
+      - arrow:
+        - - 20
+          - 15
+        - - 4.0
+          - 15
+        t: 10 N
+        at:
+        - 12.0
+        - 20
+        mark: true
+  - t: 30 cm to the right
+    figure:
+      kind: plot
+      alt: A cart on a spring that is fixed to a wall on the left. The cart is 30 cm to the right. 15 N to the left.
+      caption: 30 cm to the right. 15 N to the left.
+      axes: false
+      x:
+      - -64
+      - 44
+      y:
+      - -14
+      - 30
+      marks:
+      - line:
+        - - -60
+          - -4
+        - - -60
+          - 20
+      - line:
+        - - 0
+          - -4
+        - - 0
+          - 26
+        dashed: true
+      - text: rest
+        at:
+        - 0
+        - -9
+      - line:
+        - - -60
+          - 4.5
+        - - -56
+          - 4.5
+        - - -53.25
+          - 1.5
+        - - -47.75
+          - 7.5
+        - - -42.25
+          - 1.5
+        - - -36.75
+          - 7.5
+        - - -31.25
+          - 1.5
+        - - -25.75
+          - 7.5
+        - - -20.25
+          - 1.5
+        - - -14.75
+          - 7.5
+        - - -9.25
+          - 1.5
+        - - -3.75
+          - 7.5
+        - - 1.75
+          - 1.5
+        - - 7.25
+          - 7.5
+        - - 12.75
+          - 1.5
+        - - 18.25
+          - 7.5
+        - - 21.0
+          - 4.5
+        - - 25.0
+          - 4.5
+      - area:
+        - - 25.0
+          - 0
+        - - 35.0
+          - 0
+        - - 35.0
+          - 9
+        - - 25.0
+          - 9
+      - arrow:
+        - - 30
+          - 15
+        - - 6.0
+          - 15
+        t: 15 N
+        at:
+        - 18.0
+        - 20
+        mark: true
+- kind: ask
+  alt: The cart is 0.1 meters to the right of rest. The first version gives plus 5 newtons, to the right. The fixed one
+    gives minus 5 newtons, to the left.
+  caption: The cart is 0.1 m to the right of rest. In the game it shoots away and never comes back. Why?
+  views:
+  - t: Mistake
+    code:
+    - place = 0.1
+    - force = 50 * place
+    - '# 5 N, to the right'
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - place = 0.1
+    - force = -50 * place
+    - '# −5 N, to the left'
+    lit:
+    - 1
+  options:
+  - t: The force is ten times too small
+    note: 50 × 0.1 = 5 N is the right size.
+  - t: The force points away from rest
+    right: true
+    note: Yes. A spring always pulls or pushes back, so it needs the minus.
+  - t: The place should be in centimeters
+    note: The stiffness is in N per meter, so meters fit.
+  then: 'Force = −stiffness × stretch. The stiffness says how many newtons each meter of stretch takes, and the minus says:
+    back toward rest.'
+- kind: ask
+  alt: A spring that gives 5, 10 and 15 newtons at 10, 20 and 30 centimeters, but only 16 newtons at 40. Afterward it stays
+    6 centimeters too long.
+  caption: Somebody pulled this spring too far. Where does the rule stop working?
+  views:
+  - t: Measured
+    code:
+    - '10 cm: 5 N'
+    - '20 cm: 10 N'
+    - '30 cm: 15 N'
+    - '40 cm: 16 N'
+    lit:
+    - 3
+  - t: After letting go
+    code:
+    - 'before: 20 cm long'
+    - 'now: 26 cm long'
+  options:
+  - t: Right from the start, at 10 cm
+    note: '5, 10, 15: the same step each time. That’s the rule.'
+  - t: It holds all the way, up to 40 cm
+    note: At 40 cm the rule gives 20 N, and it was only 16.
+  - t: Somewhere after 30 cm
+    right: true
+    note: Yes. Up to there, each 10 cm adds 5 N.
+  then: Every spring has a limit. Before it, twice the stretch gives twice the force. Beyond it, the metal bends and stays
+    bent.
+oscillation:
+- kind: ask
+  alt: A cart between two springs. Pulled out 2 meters and let go, it needs 6 seconds to go there and back. The question
+    is how long it takes if it is pulled out 4 meters.
+  caption: Take a guess. How long does one round take if you pull the cart out twice as far?
+  guess: pull-it-further
+  views:
+  - t: A heavy cart, weak springs
+    code:
+    - pulled out 2 m, let go
+    - 'there and back: 6 s'
+    - 'now pulled out 4 m: ? s'
+  options:
+  - t: 12 s
+  - t: 6 s
+  - t: 3 s
+- kind: motion
+  alt: 'A graph of the cart’s place at each second, from 0 to 6. The first half is drawn already: 2, 1, minus 1, minus 2.
+    Each point can be dragged up and down.'
+  caption: 'The cart’s place: 0 is rest, up means right. Drag the points.'
+  y:
+  - -4
+  - 4
+  points:
+  - 2
+  - 1
+  - -1
+  - -2
+  - -2
+  - -2
+  - -2
+  tasks:
+  - t: Pulled out 2 m, it’s at −2 m after 3 s. Then it comes back the same way. Draw that up to 6 s and press Play.
+    goal:
+      at:
+      - - 0
+        - 2
+      - - 1
+        - 1
+      - - 2
+        - -1
+      - - 3
+        - -2
+      - - 4
+        - -1
+      - - 5
+        - 1
+      - - 6
+        - 2
+      isPlayed: true
+    done: '1 m in the first second, 2 m in the next one, through the middle. One round: 6 s.'
+  - t: Now it’s pulled out 4 m. In each second, it’s twice as far from rest as before. Where is it at 0 s, 3 s and 6 s?
+    goal:
+      at:
+      - - 0
+        - 4
+      - - 3
+        - -4
+      - - 6
+        - 4
+    done: Back again after 6 s, just like before.
+  hints:
+  - Out it was 2, 1, −1, −2. So back it’s −1, 1, 2.
+  - 'Double the numbers: 2 becomes 4, and −2 becomes −4.'
+- kind: ask
+  alt: Pulled 2 meters the cart travels 8 meters in one round of 6 seconds. Pulled 4 meters, it travels 16 meters in 6 seconds.
+  caption: Twice as far, and still 6 s. How can that be?
+  after:
+    guess: pull-it-further
+    says:
+      12 s: 'You guessed 12 s. The way is longer, but the cart is faster as well: 6 s.'
+      6 s: You guessed 6 s. Right!
+      3 s: 'You guessed 3 s. It is faster, but the way is longer, too: 6 s.'
+  views:
+  - t: Pulled out 2 m
+    code:
+    - 'one round: 4 × 2 = 8 m'
+    - 'time: 6 s'
+  - t: Pulled out 4 m
+    code:
+    - 'one round: 4 × 4 = 16 m'
+    - 'time: 6 s'
+  options:
+  - t: Twice the force makes it twice as fast
+    right: true
+    note: Yes. Further out the spring pulls harder, and that makes up for the longer way.
+  - t: The cart is lighter when it starts further out
+    note: Its mass stays the same.
+  - t: It skips a part of the way
+    note: It goes all the way to −4 m and back.
+  then: 'Going back and forth like this is called oscillation. With a spring that keeps to its rule, the time for one round
+    doesn’t depend on how far you pull. A heavier cart takes longer: 4 times the mass, twice the time. A stiffer spring
+    makes it quicker.'
+- kind: ask
+  alt: At the far end the force is greatest and the speed is 0. In the middle the force is 0 and the speed is greatest.
+  caption: In the middle the spring doesn’t pull at all. Why doesn’t the cart stop there?
+  views:
+  - t: At the far end
+    code:
+    - 'force: greatest'
+    - 'speed: 0'
+  - t: In the middle
+    code:
+    - 'force: 0'
+    - 'speed: greatest'
+  options:
+  - t: The spring still pulls a little, out of habit
+    note: At rest length the force is 0.
+  - t: No force means no change, and it’s moving
+    right: true
+    note: Yes. It keeps its speed and runs on past the middle.
+  - t: It does stop there, for a very short moment
+    note: It stops at the ends. Through the middle it’s fastest.
+  then: All the way in, the force speeds the cart up. Past the middle it pulls back and slows the cart down, until it stands
+    still on the other side.
+euler-method:
+- kind: ask
+  alt: A boat starts from rest. Its motor adds 8 meters per second each second, and the water takes off half of the boat’s
+    speed each second.
+  caption: Take a guess. How fast is the boat after 4 s?
+  guess: four-seconds-of-gas
+  views:
+  - t: A motorboat
+    code:
+    - 'now: 0 m/s'
+    - 'motor: 8 m/s more each second'
+    - 'water: takes half the speed'
+    - '  off, each second'
+  options:
+  - t: 32 m/s
+  - t: Between 10 and 20 m/s
+  - t: Less than 8 m/s
+- kind: motion
+  of: velocity
+  alt: A graph of the boat’s velocity at each second, from 0 to 4. The first second is drawn already, from 0 to 8. Each
+    point can be dragged up.
+  caption: 'Each second: velocity changes by 8 − half of the velocity now. Drag the points.'
+  y:
+  - 0
+  - 16
+  points:
+  - 0
+  - 8
+  - 8
+  - 8
+  - 8
+  tasks:
+  - t: At 0 m/s the change was 8 − 0 = 8. At 8 m/s it’s 8 − 4 = 4. So where is the point at 2 s?
+    goal:
+      at:
+      - - 0
+        - 0
+      - - 1
+        - 8
+      - - 2
+        - 12
+    done: 0, then 8, then 12. You look at the speed, work out the change, and add it.
+  - t: 'Keep going: work out the change anew each second, up to 4 s. Then press Play.'
+    goal:
+      at:
+      - - 0
+        - 0
+      - - 1
+        - 8
+      - - 2
+        - 12
+      - - 3
+        - 14
+      - - 4
+        - 15
+      isPlayed: true
+    done: '8, 4, 2, 1: the change shrinks as the boat gets faster.'
+  hints:
+  - 'After 1 s: 0 + 8. After 2 s: 8 + 4.'
+  - 'At 12 m/s: 8 − 6 = 2. At 14 m/s: 8 − 7 = 1.'
+- kind: ask
+  alt: 'The rule is: acceleration equals 8 minus half of the velocity. The loop works it out, multiplies it by the step
+    dt and adds it, again and again.'
+  caption: You’ve just done what a game does in every frame. What does one step trust?
+  after:
+    guess: four-seconds-of-gas
+    says:
+      32 m/s: You guessed 32, which is 4 × 8. But the water holds back more and more.
+      Between 10 and 20 m/s: You guessed between 10 and 20. Right, it’s about 14.
+      Less than 8 m/s: 'You guessed less than 8. The motor wins for longer: it’s about 14.'
+  views:
+  - t: The rule
+    code:
+    - acceleration = 8 − v / 2
+  - t: The loop
+    code:
+    - 'repeat:'
+    - '  a = 8 - v / 2'
+    - '  v = v + a * dt'
+    lit:
+    - 1
+    - 2
+  options:
+  - t: That the change stays as it is for one step
+    right: true
+    note: Yes. Then you look again and work out a new one.
+  - t: That the boat keeps its velocity for the whole trip
+    note: It only freezes the change, and only for one step.
+  - t: That the motor gets weaker as the boat gets faster
+    note: The motor always gives 8. It’s the water that holds back more.
+  then: 'That’s Euler’s method: new value = old value + change per second × step. The small step is called dt. All you need
+    is a rule for the change.'
+- kind: ask
+  alt: The first version works out the acceleration once, before the loop, and gets 32 meters per second. The fixed one
+    works it out in every step and gets 15.
+  caption: 4 steps of 1 s. Why does the first version get 32 m/s?
+  views:
+  - t: Mistake
+    code:
+    - a = 8 - v / 2
+    - 'repeat 4 times:'
+    - '  v = v + a * 1'
+    - '# 32'
+    lit:
+    - 0
+  - t: Fix
+    code:
+    - 'repeat 4 times:'
+    - '  a = 8 - v / 2'
+    - '  v = v + a * 1'
+    - '# 15'
+    lit:
+    - 1
+  options:
+  - t: It forgets the motor of the boat
+    note: The 8 is in both versions.
+  - t: It runs through the loop too often
+    note: Both run 4 times.
+  - t: It never looks at the new speed
+    right: true
+    note: Yes. It adds the 8 from the start four times.
+  then: Work out the change again in every step, with the numbers you have at that moment. That’s the whole point of the
+    loop.
+time-step:
+- kind: explore
+  alt: The speed of the boat over 4 seconds. A dashed curve is the truth, a highlighted line is the loop. A slider makes
+    the step shorter, from 4 seconds to a quarter of a second.
+  caption: Make the step shorter. What happens to the line?
+  control: Step
+  start: 0
+  frames:
+  - t: 4 s
+    figure:
+      kind: plot
+      alt: The speed of the boat over 4 seconds, worked out with steps of 4 seconds. The loop ends at 32 meters per second,
+        the true curve at 13.8.
+      caption: '1 step. The loop ends at 32 m/s. Truth (dashed): 13.8 m/s.'
+      x:
+      - 0
+      - 4
+      y:
+      - 0
+      - 34
+      xlabel: seconds
+      ylabel: m/s
+      xticks:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      yticks:
+      - 0
+      - 8
+      - 16
+      - 24
+      - 32
+      marks:
+      - line:
+        - - 0.0
+          - 0.0
+        - - 0.05
+          - 0.395
+        - - 0.1
+          - 0.78
+        - - 0.15
+          - 1.156
+        - - 0.2
+          - 1.523
+        - - 0.25
+          - 1.88
+        - - 0.3
+          - 2.229
+        - - 0.35
+          - 2.569
+        - - 0.4
+          - 2.9
+        - - 0.45
+          - 3.224
+        - - 0.5
+          - 3.539
+        - - 0.55
+          - 3.847
+        - - 0.6
+          - 4.147
+        - - 0.65
+          - 4.44
+        - - 0.7
+          - 4.725
+        - - 0.75
+          - 5.003
+        - - 0.8
+          - 5.275
+        - - 0.85
+          - 5.54
+        - - 0.9
+          - 5.798
+        - - 0.95
+          - 6.05
+        - - 1.0
+          - 6.296
+        - - 1.05
+          - 6.535
+        - - 1.1
+          - 6.769
+        - - 1.15
+          - 6.997
+        - - 1.2
+          - 7.219
+        - - 1.25
+          - 7.436
+        - - 1.3
+          - 7.647
+        - - 1.35
+          - 7.853
+        - - 1.4
+          - 8.055
+        - - 1.45
+          - 8.251
+        - - 1.5
+          - 8.442
+        - - 1.55
+          - 8.629
+        - - 1.6
+          - 8.811
+        - - 1.65
+          - 8.988
+        - - 1.7
+          - 9.161
+        - - 1.75
+          - 9.33
+        - - 1.8
+          - 9.495
+        - - 1.85
+          - 9.655
+        - - 1.9
+          - 9.812
+        - - 1.95
+          - 9.965
+        - - 2.0
+          - 10.114
+        - - 2.05
+          - 10.259
+        - - 2.1
+          - 10.401
+        - - 2.15
+          - 10.539
+        - - 2.2
+          - 10.674
+        - - 2.25
+          - 10.806
+        - - 2.3
+          - 10.934
+        - - 2.35
+          - 11.059
+        - - 2.4
+          - 11.181
+        - - 2.45
+          - 11.3
+        - - 2.5
+          - 11.416
+        - - 2.55
+          - 11.529
+        - - 2.6
+          - 11.639
+        - - 2.65
+          - 11.747
+        - - 2.7
+          - 11.852
+        - - 2.75
+          - 11.955
+        - - 2.8
+          - 12.054
+        - - 2.85
+          - 12.152
+        - - 2.9
+          - 12.247
+        - - 2.95
+          - 12.34
+        - - 3.0
+          - 12.43
+        - - 3.05
+          - 12.518
+        - - 3.1
+          - 12.604
+        - - 3.15
+          - 12.688
+        - - 3.2
+          - 12.77
+        - - 3.25
+          - 12.849
+        - - 3.3
+          - 12.927
+        - - 3.35
+          - 13.003
+        - - 3.4
+          - 13.077
+        - - 3.45
+          - 13.149
+        - - 3.5
+          - 13.22
+        - - 3.55
+          - 13.288
+        - - 3.6
+          - 13.355
+        - - 3.65
+          - 13.421
+        - - 3.7
+          - 13.484
+        - - 3.75
+          - 13.546
+        - - 3.8
+          - 13.607
+        - - 3.85
+          - 13.666
+        - - 3.9
+          - 13.724
+        - - 3.95
+          - 13.78
+        - - 4.0
+          - 13.835
+        dashed: true
+      - line: &id001
+        - - 0
+          - 0
+        - - 4
+          - 32.0
+        mark: true
+      - dots: *id001
+        mark: true
+  - t: 2 s
+    figure:
+      kind: plot
+      alt: The speed of the boat over 4 seconds, worked out with steps of 2 seconds. The loop ends at 16 meters per second,
+        the true curve at 13.8.
+      caption: '2 steps. The loop ends at 16 m/s. Truth (dashed): 13.8 m/s.'
+      x:
+      - 0
+      - 4
+      y:
+      - 0
+      - 34
+      xlabel: seconds
+      ylabel: m/s
+      xticks:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      yticks:
+      - 0
+      - 8
+      - 16
+      - 24
+      - 32
+      marks:
+      - line:
+        - - 0.0
+          - 0.0
+        - - 0.05
+          - 0.395
+        - - 0.1
+          - 0.78
+        - - 0.15
+          - 1.156
+        - - 0.2
+          - 1.523
+        - - 0.25
+          - 1.88
+        - - 0.3
+          - 2.229
+        - - 0.35
+          - 2.569
+        - - 0.4
+          - 2.9
+        - - 0.45
+          - 3.224
+        - - 0.5
+          - 3.539
+        - - 0.55
+          - 3.847
+        - - 0.6
+          - 4.147
+        - - 0.65
+          - 4.44
+        - - 0.7
+          - 4.725
+        - - 0.75
+          - 5.003
+        - - 0.8
+          - 5.275
+        - - 0.85
+          - 5.54
+        - - 0.9
+          - 5.798
+        - - 0.95
+          - 6.05
+        - - 1.0
+          - 6.296
+        - - 1.05
+          - 6.535
+        - - 1.1
+          - 6.769
+        - - 1.15
+          - 6.997
+        - - 1.2
+          - 7.219
+        - - 1.25
+          - 7.436
+        - - 1.3
+          - 7.647
+        - - 1.35
+          - 7.853
+        - - 1.4
+          - 8.055
+        - - 1.45
+          - 8.251
+        - - 1.5
+          - 8.442
+        - - 1.55
+          - 8.629
+        - - 1.6
+          - 8.811
+        - - 1.65
+          - 8.988
+        - - 1.7
+          - 9.161
+        - - 1.75
+          - 9.33
+        - - 1.8
+          - 9.495
+        - - 1.85
+          - 9.655
+        - - 1.9
+          - 9.812
+        - - 1.95
+          - 9.965
+        - - 2.0
+          - 10.114
+        - - 2.05
+          - 10.259
+        - - 2.1
+          - 10.401
+        - - 2.15
+          - 10.539
+        - - 2.2
+          - 10.674
+        - - 2.25
+          - 10.806
+        - - 2.3
+          - 10.934
+        - - 2.35
+          - 11.059
+        - - 2.4
+          - 11.181
+        - - 2.45
+          - 11.3
+        - - 2.5
+          - 11.416
+        - - 2.55
+          - 11.529
+        - - 2.6
+          - 11.639
+        - - 2.65
+          - 11.747
+        - - 2.7
+          - 11.852
+        - - 2.75
+          - 11.955
+        - - 2.8
+          - 12.054
+        - - 2.85
+          - 12.152
+        - - 2.9
+          - 12.247
+        - - 2.95
+          - 12.34
+        - - 3.0
+          - 12.43
+        - - 3.05
+          - 12.518
+        - - 3.1
+          - 12.604
+        - - 3.15
+          - 12.688
+        - - 3.2
+          - 12.77
+        - - 3.25
+          - 12.849
+        - - 3.3
+          - 12.927
+        - - 3.35
+          - 13.003
+        - - 3.4
+          - 13.077
+        - - 3.45
+          - 13.149
+        - - 3.5
+          - 13.22
+        - - 3.55
+          - 13.288
+        - - 3.6
+          - 13.355
+        - - 3.65
+          - 13.421
+        - - 3.7
+          - 13.484
+        - - 3.75
+          - 13.546
+        - - 3.8
+          - 13.607
+        - - 3.85
+          - 13.666
+        - - 3.9
+          - 13.724
+        - - 3.95
+          - 13.78
+        - - 4.0
+          - 13.835
+        dashed: true
+      - line: &id002
+        - - 0
+          - 0
+        - - 2
+          - 16.0
+        - - 4
+          - 16.0
+        mark: true
+      - dots: *id002
+        mark: true
+  - t: 1 s
+    figure:
+      kind: plot
+      alt: The speed of the boat over 4 seconds, worked out with steps of 1 seconds. The loop ends at 15 meters per second,
+        the true curve at 13.8.
+      caption: '4 steps. The loop ends at 15 m/s. Truth (dashed): 13.8 m/s.'
+      x:
+      - 0
+      - 4
+      y:
+      - 0
+      - 34
+      xlabel: seconds
+      ylabel: m/s
+      xticks:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      yticks:
+      - 0
+      - 8
+      - 16
+      - 24
+      - 32
+      marks:
+      - line:
+        - - 0.0
+          - 0.0
+        - - 0.05
+          - 0.395
+        - - 0.1
+          - 0.78
+        - - 0.15
+          - 1.156
+        - - 0.2
+          - 1.523
+        - - 0.25
+          - 1.88
+        - - 0.3
+          - 2.229
+        - - 0.35
+          - 2.569
+        - - 0.4
+          - 2.9
+        - - 0.45
+          - 3.224
+        - - 0.5
+          - 3.539
+        - - 0.55
+          - 3.847
+        - - 0.6
+          - 4.147
+        - - 0.65
+          - 4.44
+        - - 0.7
+          - 4.725
+        - - 0.75
+          - 5.003
+        - - 0.8
+          - 5.275
+        - - 0.85
+          - 5.54
+        - - 0.9
+          - 5.798
+        - - 0.95
+          - 6.05
+        - - 1.0
+          - 6.296
+        - - 1.05
+          - 6.535
+        - - 1.1
+          - 6.769
+        - - 1.15
+          - 6.997
+        - - 1.2
+          - 7.219
+        - - 1.25
+          - 7.436
+        - - 1.3
+          - 7.647
+        - - 1.35
+          - 7.853
+        - - 1.4
+          - 8.055
+        - - 1.45
+          - 8.251
+        - - 1.5
+          - 8.442
+        - - 1.55
+          - 8.629
+        - - 1.6
+          - 8.811
+        - - 1.65
+          - 8.988
+        - - 1.7
+          - 9.161
+        - - 1.75
+          - 9.33
+        - - 1.8
+          - 9.495
+        - - 1.85
+          - 9.655
+        - - 1.9
+          - 9.812
+        - - 1.95
+          - 9.965
+        - - 2.0
+          - 10.114
+        - - 2.05
+          - 10.259
+        - - 2.1
+          - 10.401
+        - - 2.15
+          - 10.539
+        - - 2.2
+          - 10.674
+        - - 2.25
+          - 10.806
+        - - 2.3
+          - 10.934
+        - - 2.35
+          - 11.059
+        - - 2.4
+          - 11.181
+        - - 2.45
+          - 11.3
+        - - 2.5
+          - 11.416
+        - - 2.55
+          - 11.529
+        - - 2.6
+          - 11.639
+        - - 2.65
+          - 11.747
+        - - 2.7
+          - 11.852
+        - - 2.75
+          - 11.955
+        - - 2.8
+          - 12.054
+        - - 2.85
+          - 12.152
+        - - 2.9
+          - 12.247
+        - - 2.95
+          - 12.34
+        - - 3.0
+          - 12.43
+        - - 3.05
+          - 12.518
+        - - 3.1
+          - 12.604
+        - - 3.15
+          - 12.688
+        - - 3.2
+          - 12.77
+        - - 3.25
+          - 12.849
+        - - 3.3
+          - 12.927
+        - - 3.35
+          - 13.003
+        - - 3.4
+          - 13.077
+        - - 3.45
+          - 13.149
+        - - 3.5
+          - 13.22
+        - - 3.55
+          - 13.288
+        - - 3.6
+          - 13.355
+        - - 3.65
+          - 13.421
+        - - 3.7
+          - 13.484
+        - - 3.75
+          - 13.546
+        - - 3.8
+          - 13.607
+        - - 3.85
+          - 13.666
+        - - 3.9
+          - 13.724
+        - - 3.95
+          - 13.78
+        - - 4.0
+          - 13.835
+        dashed: true
+      - line: &id003
+        - - 0
+          - 0
+        - - 1
+          - 8.0
+        - - 2
+          - 12.0
+        - - 3
+          - 14.0
+        - - 4
+          - 15.0
+        mark: true
+      - dots: *id003
+        mark: true
+  - t: 0.5 s
+    figure:
+      kind: plot
+      alt: The speed of the boat over 4 seconds, worked out with steps of 0.5 seconds. The loop ends at 14.4 meters per
+        second, the true curve at 13.8.
+      caption: '8 steps. The loop ends at 14.4 m/s. Truth (dashed): 13.8 m/s.'
+      x:
+      - 0
+      - 4
+      y:
+      - 0
+      - 34
+      xlabel: seconds
+      ylabel: m/s
+      xticks:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      yticks:
+      - 0
+      - 8
+      - 16
+      - 24
+      - 32
+      marks:
+      - line:
+        - - 0.0
+          - 0.0
+        - - 0.05
+          - 0.395
+        - - 0.1
+          - 0.78
+        - - 0.15
+          - 1.156
+        - - 0.2
+          - 1.523
+        - - 0.25
+          - 1.88
+        - - 0.3
+          - 2.229
+        - - 0.35
+          - 2.569
+        - - 0.4
+          - 2.9
+        - - 0.45
+          - 3.224
+        - - 0.5
+          - 3.539
+        - - 0.55
+          - 3.847
+        - - 0.6
+          - 4.147
+        - - 0.65
+          - 4.44
+        - - 0.7
+          - 4.725
+        - - 0.75
+          - 5.003
+        - - 0.8
+          - 5.275
+        - - 0.85
+          - 5.54
+        - - 0.9
+          - 5.798
+        - - 0.95
+          - 6.05
+        - - 1.0
+          - 6.296
+        - - 1.05
+          - 6.535
+        - - 1.1
+          - 6.769
+        - - 1.15
+          - 6.997
+        - - 1.2
+          - 7.219
+        - - 1.25
+          - 7.436
+        - - 1.3
+          - 7.647
+        - - 1.35
+          - 7.853
+        - - 1.4
+          - 8.055
+        - - 1.45
+          - 8.251
+        - - 1.5
+          - 8.442
+        - - 1.55
+          - 8.629
+        - - 1.6
+          - 8.811
+        - - 1.65
+          - 8.988
+        - - 1.7
+          - 9.161
+        - - 1.75
+          - 9.33
+        - - 1.8
+          - 9.495
+        - - 1.85
+          - 9.655
+        - - 1.9
+          - 9.812
+        - - 1.95
+          - 9.965
+        - - 2.0
+          - 10.114
+        - - 2.05
+          - 10.259
+        - - 2.1
+          - 10.401
+        - - 2.15
+          - 10.539
+        - - 2.2
+          - 10.674
+        - - 2.25
+          - 10.806
+        - - 2.3
+          - 10.934
+        - - 2.35
+          - 11.059
+        - - 2.4
+          - 11.181
+        - - 2.45
+          - 11.3
+        - - 2.5
+          - 11.416
+        - - 2.55
+          - 11.529
+        - - 2.6
+          - 11.639
+        - - 2.65
+          - 11.747
+        - - 2.7
+          - 11.852
+        - - 2.75
+          - 11.955
+        - - 2.8
+          - 12.054
+        - - 2.85
+          - 12.152
+        - - 2.9
+          - 12.247
+        - - 2.95
+          - 12.34
+        - - 3.0
+          - 12.43
+        - - 3.05
+          - 12.518
+        - - 3.1
+          - 12.604
+        - - 3.15
+          - 12.688
+        - - 3.2
+          - 12.77
+        - - 3.25
+          - 12.849
+        - - 3.3
+          - 12.927
+        - - 3.35
+          - 13.003
+        - - 3.4
+          - 13.077
+        - - 3.45
+          - 13.149
+        - - 3.5
+          - 13.22
+        - - 3.55
+          - 13.288
+        - - 3.6
+          - 13.355
+        - - 3.65
+          - 13.421
+        - - 3.7
+          - 13.484
+        - - 3.75
+          - 13.546
+        - - 3.8
+          - 13.607
+        - - 3.85
+          - 13.666
+        - - 3.9
+          - 13.724
+        - - 3.95
+          - 13.78
+        - - 4.0
+          - 13.835
+        dashed: true
+      - line: &id004
+        - - 0.0
+          - 0
+        - - 0.5
+          - 4.0
+        - - 1.0
+          - 7.0
+        - - 1.5
+          - 9.25
+        - - 2.0
+          - 10.938
+        - - 2.5
+          - 12.203
+        - - 3.0
+          - 13.152
+        - - 3.5
+          - 13.864
+        - - 4.0
+          - 14.398
+        mark: true
+      - dots: *id004
+        mark: true
+  - t: 0.25 s
+    figure:
+      kind: plot
+      alt: The speed of the boat over 4 seconds, worked out with steps of 0.25 seconds. The loop ends at 14.1 meters per
+        second, the true curve at 13.8.
+      caption: '16 steps. The loop ends at 14.1 m/s. Truth (dashed): 13.8 m/s.'
+      x:
+      - 0
+      - 4
+      y:
+      - 0
+      - 34
+      xlabel: seconds
+      ylabel: m/s
+      xticks:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      yticks:
+      - 0
+      - 8
+      - 16
+      - 24
+      - 32
+      marks:
+      - line:
+        - - 0.0
+          - 0.0
+        - - 0.05
+          - 0.395
+        - - 0.1
+          - 0.78
+        - - 0.15
+          - 1.156
+        - - 0.2
+          - 1.523
+        - - 0.25
+          - 1.88
+        - - 0.3
+          - 2.229
+        - - 0.35
+          - 2.569
+        - - 0.4
+          - 2.9
+        - - 0.45
+          - 3.224
+        - - 0.5
+          - 3.539
+        - - 0.55
+          - 3.847
+        - - 0.6
+          - 4.147
+        - - 0.65
+          - 4.44
+        - - 0.7
+          - 4.725
+        - - 0.75
+          - 5.003
+        - - 0.8
+          - 5.275
+        - - 0.85
+          - 5.54
+        - - 0.9
+          - 5.798
+        - - 0.95
+          - 6.05
+        - - 1.0
+          - 6.296
+        - - 1.05
+          - 6.535
+        - - 1.1
+          - 6.769
+        - - 1.15
+          - 6.997
+        - - 1.2
+          - 7.219
+        - - 1.25
+          - 7.436
+        - - 1.3
+          - 7.647
+        - - 1.35
+          - 7.853
+        - - 1.4
+          - 8.055
+        - - 1.45
+          - 8.251
+        - - 1.5
+          - 8.442
+        - - 1.55
+          - 8.629
+        - - 1.6
+          - 8.811
+        - - 1.65
+          - 8.988
+        - - 1.7
+          - 9.161
+        - - 1.75
+          - 9.33
+        - - 1.8
+          - 9.495
+        - - 1.85
+          - 9.655
+        - - 1.9
+          - 9.812
+        - - 1.95
+          - 9.965
+        - - 2.0
+          - 10.114
+        - - 2.05
+          - 10.259
+        - - 2.1
+          - 10.401
+        - - 2.15
+          - 10.539
+        - - 2.2
+          - 10.674
+        - - 2.25
+          - 10.806
+        - - 2.3
+          - 10.934
+        - - 2.35
+          - 11.059
+        - - 2.4
+          - 11.181
+        - - 2.45
+          - 11.3
+        - - 2.5
+          - 11.416
+        - - 2.55
+          - 11.529
+        - - 2.6
+          - 11.639
+        - - 2.65
+          - 11.747
+        - - 2.7
+          - 11.852
+        - - 2.75
+          - 11.955
+        - - 2.8
+          - 12.054
+        - - 2.85
+          - 12.152
+        - - 2.9
+          - 12.247
+        - - 2.95
+          - 12.34
+        - - 3.0
+          - 12.43
+        - - 3.05
+          - 12.518
+        - - 3.1
+          - 12.604
+        - - 3.15
+          - 12.688
+        - - 3.2
+          - 12.77
+        - - 3.25
+          - 12.849
+        - - 3.3
+          - 12.927
+        - - 3.35
+          - 13.003
+        - - 3.4
+          - 13.077
+        - - 3.45
+          - 13.149
+        - - 3.5
+          - 13.22
+        - - 3.55
+          - 13.288
+        - - 3.6
+          - 13.355
+        - - 3.65
+          - 13.421
+        - - 3.7
+          - 13.484
+        - - 3.75
+          - 13.546
+        - - 3.8
+          - 13.607
+        - - 3.85
+          - 13.666
+        - - 3.9
+          - 13.724
+        - - 3.95
+          - 13.78
+        - - 4.0
+          - 13.835
+        dashed: true
+      - line: &id005
+        - - 0.0
+          - 0
+        - - 0.25
+          - 2.0
+        - - 0.5
+          - 3.75
+        - - 0.75
+          - 5.281
+        - - 1.0
+          - 6.621
+        - - 1.25
+          - 7.793
+        - - 1.5
+          - 8.819
+        - - 1.75
+          - 9.717
+        - - 2.0
+          - 10.502
+        - - 2.25
+          - 11.189
+        - - 2.5
+          - 11.791
+        - - 2.75
+          - 12.317
+        - - 3.0
+          - 12.777
+        - - 3.25
+          - 13.18
+        - - 3.5
+          - 13.533
+        - - 3.75
+          - 13.841
+        - - 4.0
+          - 14.111
+        mark: true
+      - dots: *id005
+        mark: true
+- kind: ask
+  alt: With steps of 1 second the loop misses the truth by 1.2 meters per second, with half a second by 0.6, with a quarter
+    by 0.3.
+  caption: Each time the step is cut in half. What happens to the miss?
+  views:
+  - t: Speed after 4 s
+    code:
+    - 'step 1 s: 15 m/s'
+    - 'step 0.5 s: 14.4 m/s'
+    - 'step 0.25 s: 14.1 m/s'
+    - 'truth: 13.8 m/s'
+  - t: Miss
+    code:
+    - 1.2 m/s
+    - 0.6 m/s
+    - 0.3 m/s
+  options:
+  - t: It’s gone after the second cut
+    note: 0.3 m/s are still left. It shrinks, but it doesn’t vanish.
+  - t: It’s about halved, too
+    right: true
+    note: Yes. Half the step, half the miss.
+  - t: It stays about the same size each time
+    note: 1.2, then 0.6, then 0.3.
+  then: 'Shorter steps come closer to the truth, because the frozen change is never old for long. The price: half the step
+    means twice as many steps to work out.'
+- kind: ask
+  alt: With a step of 4 seconds the loop gives 0, then 32, then 0, then 32 meters per second. In truth the boat gets closer
+    and closer to 16.
+  caption: Now the loop takes steps of 4 s. In truth the boat never gets past 16 m/s. What goes wrong?
+  views:
+  - t: Step 4 s
+    code:
+    - '0 s: 0 m/s'
+    - '4 s: 32 m/s'
+    - '8 s: 0 m/s'
+    - '12 s: 32 m/s'
+  - t: Truth
+    code:
+    - gets closer and closer
+    - to 16 m/s
+  options:
+  - t: The rule is wrong for boats that are this fast
+    note: The same rule works well with short steps.
+  - t: The computer can’t add such big numbers
+    note: 0 + 8 × 4 = 32 is no trouble for a computer.
+  - t: One step trusts an old change for too long
+    right: true
+    note: Yes. By the time it looks again, it’s far past the goal.
+  then: A step that is too long doesn’t only miss a little. It can jump back and forth forever, or even explode. If a result
+    looks wild, try half the step first.
+spring-energy:
+- kind: explore
+  alt: 'Three bars for a spring of 200 newtons per meter: how far it is stretched, how hard it pulls, and how much energy
+    it holds. A slider changes the stretch.'
+  caption: A spring of 200 N/m. Stretch it. Which bar grows fastest?
+  control: Stretch
+  start: 0
+  frames:
+  - t: 10 cm
+    figure:
+      kind: bars
+      alt: A spring of 200 newtons per meter, stretched by 10 centimeters. It pulls with 20 newtons and holds 1 joules.
+      caption: 'Stretched by 10 cm: 20 N, and 1 J stored'
+      top: 16
+      bars:
+      - t: Stretch
+        v: 1.0
+        s: 10 cm
+      - t: Force
+        v: 1.0
+        s: 20 N
+      - t: Stored
+        v: 1.0
+        s: 1 J
+        mark: true
+  - t: 20 cm
+    figure:
+      kind: bars
+      alt: A spring of 200 newtons per meter, stretched by 20 centimeters. It pulls with 40 newtons and holds 4 joules.
+      caption: 'Stretched by 20 cm: 40 N, and 4 J stored'
+      top: 16
+      bars:
+      - t: Stretch
+        v: 2.0
+        s: 20 cm
+      - t: Force
+        v: 2.0
+        s: 40 N
+      - t: Stored
+        v: 4.0
+        s: 4 J
+        mark: true
+  - t: 30 cm
+    figure:
+      kind: bars
+      alt: A spring of 200 newtons per meter, stretched by 30 centimeters. It pulls with 60 newtons and holds 9 joules.
+      caption: 'Stretched by 30 cm: 60 N, and 9 J stored'
+      top: 16
+      bars:
+      - t: Stretch
+        v: 3.0
+        s: 30 cm
+      - t: Force
+        v: 3.0
+        s: 60 N
+      - t: Stored
+        v: 9.0
+        s: 9 J
+        mark: true
+  - t: 40 cm
+    figure:
+      kind: bars
+      alt: A spring of 200 newtons per meter, stretched by 40 centimeters. It pulls with 80 newtons and holds 16 joules.
+      caption: 'Stretched by 40 cm: 80 N, and 16 J stored'
+      top: 16
+      bars:
+      - t: Stretch
+        v: 4.0
+        s: 40 cm
+      - t: Force
+        v: 4.0
+        s: 80 N
+      - t: Stored
+        v: 16.0
+        s: 16 J
+        mark: true
+- kind: ask
+  alt: Stretched by 10 centimeters, the average force is 10 newtons and the energy 1 joule. By 20 centimeters, the average
+    is 20 newtons and the energy 4 joules.
+  caption: Twice the stretch. Why is it 4 times the energy?
+  views:
+  - t: 10 cm
+    code:
+    - 0 to 20 N, 10 on average
+    - 10 N × 0.1 m = 1 J
+  - t: 20 cm
+    code:
+    - 0 to 40 N, 20 on average
+    - 20 N × 0.2 m = 4 J
+  options:
+  - t: Twice the way, with twice the average force
+    right: true
+    note: Yes. Twice, and twice again.
+  - t: The spring gets stiffer the further you stretch it
+    note: It’s 200 N for each meter, all the time.
+  - t: A part of the energy was in there from the start
+    note: At rest length, this spring holds 0 J.
+  then: Energy in a spring = ½ × stiffness × stretch × stretch, in joules. Pushed in or pulled out, it’s the same.
+speed-before-position:
+- kind: ask
+  alt: A cart on a spring in a program. Nothing rubs. The loop works out the acceleration, moves the cart, then changes
+    the speed.
+  caption: Take a guess. The game runs this for a while. What do the swings do?
+  guess: one-minute-later
+  views:
+  - t: In each step
+    code:
+    - a = -4 * x
+    - x_new = x + v * dt
+    - v_new = v + a * dt
+  - t: The cart
+    code:
+    - starts 10 cm out
+    - nothing rubs
+  options:
+  - t: They get smaller
+  - t: They stay the same
+  - t: They get bigger
+- kind: explore
+  alt: 'The place of a cart on a spring over 10 seconds. A slider picks the loop: with the old speed and three different
+    steps the swings grow, with the new speed they stay.'
+  caption: Try each loop. Watch the widest swing.
+  control: Loop
+  start: 0
+  frames:
+  - t: old speed, step 0.1 s
+    figure:
+      kind: plot
+      alt: The place of the cart over 10 seconds, old speed, step 0.1 s. It starts at 10 centimeters, and its widest swing
+        is 65 centimeters.
+      caption: 'Starts 10 cm out. Widest swing in 10 s: 65 cm.'
+      x:
+      - 0
+      - 10
+      y:
+      - -75
+      - 75
+      xlabel: seconds
+      ylabel: cm
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      yticks:
+      - -50
+      - -10
+      - 10
+      - 50
+      marks:
+      - line:
+        - - 0.0
+          - 10.0
+        - - 0.1
+          - 10.0
+        - - 0.2
+          - 9.6
+        - - 0.3
+          - 8.8
+        - - 0.4
+          - 7.62
+        - - 0.5
+          - 6.08
+        - - 0.6
+          - 4.24
+        - - 0.7
+          - 2.16
+        - - 0.8
+          - -0.1
+        - - 0.9
+          - -2.44
+        - - 1.0
+          - -4.77
+        - - 1.1
+          - -7.01
+        - - 1.2
+          - -9.06
+        - - 1.3
+          - -10.83
+        - - 1.4
+          - -12.23
+        - - 1.5
+          - -13.2
+        - - 1.6
+          - -13.68
+        - - 1.7
+          - -13.64
+        - - 1.8
+          - -13.04
+        - - 1.9
+          - -11.91
+        - - 2.0
+          - -10.25
+        - - 2.1
+          - -8.11
+        - - 2.2
+          - -5.56
+        - - 2.3
+          - -2.69
+        - - 2.4
+          - 0.4
+        - - 2.5
+          - 3.6
+        - - 2.6
+          - 6.79
+        - - 2.7
+          - 9.83
+        - - 2.8
+          - 12.6
+        - - 2.9
+          - 14.97
+        - - 3.0
+          - 16.85
+        - - 3.1
+          - 18.12
+        - - 3.2
+          - 18.72
+        - - 3.3
+          - 18.59
+        - - 3.4
+          - 17.72
+        - - 3.5
+          - 16.1
+        - - 3.6
+          - 13.78
+        - - 3.7
+          - 10.8
+        - - 3.8
+          - 7.28
+        - - 3.9
+          - 3.33
+        - - 4.0
+          - -0.92
+        - - 4.1
+          - -5.29
+        - - 4.2
+          - -9.64
+        - - 4.3
+          - -13.77
+        - - 4.4
+          - -17.51
+        - - 4.5
+          - -20.7
+        - - 4.6
+          - -23.2
+        - - 4.7
+          - -24.86
+        - - 4.8
+          - -25.6
+        - - 4.9
+          - -25.34
+        - - 5.0
+          - -24.06
+        - - 5.1
+          - -21.77
+        - - 5.2
+          - -18.51
+        - - 5.3
+          - -14.38
+        - - 5.4
+          - -9.51
+        - - 5.5
+          - -4.07
+        - - 5.6
+          - 1.76
+        - - 5.7
+          - 7.74
+        - - 5.8
+          - 13.66
+        - - 5.9
+          - 19.27
+        - - 6.0
+          - 24.33
+        - - 6.1
+          - 28.62
+        - - 6.2
+          - 31.93
+        - - 6.3
+          - 34.11
+        - - 6.4
+          - 35.0
+        - - 6.5
+          - 34.53
+        - - 6.6
+          - 32.66
+        - - 6.7
+          - 29.41
+        - - 6.8
+          - 24.86
+        - - 6.9
+          - 19.12
+        - - 7.0
+          - 12.39
+        - - 7.1
+          - 4.9
+        - - 7.2
+          - -3.09
+        - - 7.3
+          - -11.27
+        - - 7.4
+          - -19.33
+        - - 7.5
+          - -26.94
+        - - 7.6
+          - -33.78
+        - - 7.7
+          - -39.54
+        - - 7.8
+          - -43.95
+        - - 7.9
+          - -46.77
+        - - 8.0
+          - -47.84
+        - - 8.1
+          - -47.04
+        - - 8.2
+          - -44.32
+        - - 8.3
+          - -39.73
+        - - 8.4
+          - -33.35
+        - - 8.5
+          - -25.39
+        - - 8.6
+          - -16.1
+        - - 8.7
+          - -5.79
+        - - 8.8
+          - 5.16
+        - - 8.9
+          - 16.35
+        - - 9.0
+          - 27.33
+        - - 9.1
+          - 37.65
+        - - 9.2
+          - 46.88
+        - - 9.3
+          - 54.61
+        - - 9.4
+          - 60.46
+        - - 9.5
+          - 64.13
+        - - 9.6
+          - 65.37
+        - - 9.7
+          - 64.06
+        - - 9.8
+          - 60.12
+        - - 9.9
+          - 53.63
+        - - 10.0
+          - 44.73
+        mark: true
+  - t: old speed, step 0.05 s
+    figure:
+      kind: plot
+      alt: The place of the cart over 10 seconds, old speed, step 0.05 s. It starts at 10 centimeters, and its widest swing
+        is 26 centimeters.
+      caption: 'Starts 10 cm out. Widest swing in 10 s: 26 cm.'
+      x:
+      - 0
+      - 10
+      y:
+      - -75
+      - 75
+      xlabel: seconds
+      ylabel: cm
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      yticks:
+      - -50
+      - -10
+      - 10
+      - 50
+      marks:
+      - line:
+        - - 0.0
+          - 10.0
+        - - 0.1
+          - 9.9
+        - - 0.2
+          - 9.4
+        - - 0.3
+          - 8.51
+        - - 0.4
+          - 7.27
+        - - 0.5
+          - 5.71
+        - - 0.6
+          - 3.89
+        - - 0.7
+          - 1.87
+        - - 0.8
+          - -0.26
+        - - 0.9
+          - -2.42
+        - - 1.0
+          - -4.53
+        - - 1.1
+          - -6.5
+        - - 1.2
+          - -8.25
+        - - 1.3
+          - -9.7
+        - - 1.4
+          - -10.79
+        - - 1.5
+          - -11.48
+        - - 1.6
+          - -11.71
+        - - 1.7
+          - -11.48
+        - - 1.8
+          - -10.79
+        - - 1.9
+          - -9.65
+        - - 2.0
+          - -8.1
+        - - 2.1
+          - -6.19
+        - - 2.2
+          - -4.0
+        - - 2.3
+          - -1.6
+        - - 2.4
+          - 0.91
+        - - 2.5
+          - 3.43
+        - - 2.6
+          - 5.87
+        - - 2.7
+          - 8.12
+        - - 2.8
+          - 10.09
+        - - 2.9
+          - 11.7
+        - - 3.0
+          - 12.86
+        - - 3.1
+          - 13.54
+        - - 3.2
+          - 13.69
+        - - 3.3
+          - 13.29
+        - - 3.4
+          - 12.35
+        - - 3.5
+          - 10.89
+        - - 3.6
+          - 8.97
+        - - 3.7
+          - 6.65
+        - - 3.8
+          - 4.02
+        - - 3.9
+          - 1.18
+        - - 4.0
+          - -1.78
+        - - 4.1
+          - -4.71
+        - - 4.2
+          - -7.52
+        - - 4.3
+          - -10.09
+        - - 4.4
+          - -12.3
+        - - 4.5
+          - -14.06
+        - - 4.6
+          - -15.29
+        - - 4.7
+          - -15.94
+        - - 4.8
+          - -15.96
+        - - 4.9
+          - -15.34
+        - - 5.0
+          - -14.09
+        - - 5.1
+          - -12.25
+        - - 5.2
+          - -9.88
+        - - 5.3
+          - -7.07
+        - - 5.4
+          - -3.92
+        - - 5.5
+          - -0.55
+        - - 5.6
+          - 2.91
+        - - 5.7
+          - 6.32
+        - - 5.8
+          - 9.55
+        - - 5.9
+          - 12.46
+        - - 6.0
+          - 14.93
+        - - 6.1
+          - 16.85
+        - - 6.2
+          - 18.13
+        - - 6.3
+          - 18.72
+        - - 6.4
+          - 18.56
+        - - 6.5
+          - 17.66
+        - - 6.6
+          - 16.03
+        - - 6.7
+          - 13.72
+        - - 6.8
+          - 10.82
+        - - 6.9
+          - 7.42
+        - - 7.0
+          - 3.66
+        - - 7.1
+          - -0.32
+        - - 7.2
+          - -4.37
+        - - 7.3
+          - -8.33
+        - - 7.4
+          - -12.03
+        - - 7.5
+          - -15.32
+        - - 7.6
+          - -18.07
+        - - 7.7
+          - -20.14
+        - - 7.8
+          - -21.45
+        - - 7.9
+          - -21.93
+        - - 8.0
+          - -21.54
+        - - 8.1
+          - -20.27
+        - - 8.2
+          - -18.17
+        - - 8.3
+          - -15.29
+        - - 8.4
+          - -11.75
+        - - 8.5
+          - -7.66
+        - - 8.6
+          - -3.18
+        - - 8.7
+          - 1.51
+        - - 8.8
+          - 6.24
+        - - 8.9
+          - 10.81
+        - - 9.0
+          - 15.04
+        - - 9.1
+          - 18.76
+        - - 9.2
+          - 21.79
+        - - 9.3
+          - 24.02
+        - - 9.4
+          - 25.32
+        - - 9.5
+          - 25.64
+        - - 9.6
+          - 24.93
+        - - 9.7
+          - 23.21
+        - - 9.8
+          - 20.53
+        - - 9.9
+          - 16.96
+        - - 10.0
+          - 12.65
+        mark: true
+  - t: old speed, step 0.02 s
+    figure:
+      kind: plot
+      alt: The place of the cart over 10 seconds, old speed, step 0.02 s. It starts at 10 centimeters, and its widest swing
+        is 15 centimeters.
+      caption: 'Starts 10 cm out. Widest swing in 10 s: 15 cm.'
+      x:
+      - 0
+      - 10
+      y:
+      - -75
+      - 75
+      xlabel: seconds
+      ylabel: cm
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      yticks:
+      - -50
+      - -10
+      - 10
+      - 50
+      marks:
+      - line:
+        - - 0.0
+          - 10.0
+        - - 0.08
+          - 9.9
+        - - 0.16
+          - 9.55
+        - - 0.24
+          - 8.96
+        - - 0.32
+          - 8.13
+        - - 0.4
+          - 7.08
+        - - 0.48
+          - 5.85
+        - - 0.56
+          - 4.46
+        - - 0.64
+          - 2.95
+        - - 0.72
+          - 1.35
+        - - 0.8
+          - -0.29
+        - - 0.88
+          - -1.94
+        - - 0.96
+          - -3.55
+        - - 1.04
+          - -5.07
+        - - 1.12
+          - -6.48
+        - - 1.2
+          - -7.73
+        - - 1.28
+          - -8.79
+        - - 1.36
+          - -9.63
+        - - 1.44
+          - -10.23
+        - - 1.52
+          - -10.57
+        - - 1.6
+          - -10.64
+        - - 1.68
+          - -10.44
+        - - 1.76
+          - -9.98
+        - - 1.84
+          - -9.25
+        - - 1.92
+          - -8.28
+        - - 2.0
+          - -7.1
+        - - 2.08
+          - -5.72
+        - - 2.16
+          - -4.19
+        - - 2.24
+          - -2.54
+        - - 2.32
+          - -0.82
+        - - 2.4
+          - 0.94
+        - - 2.48
+          - 2.68
+        - - 2.56
+          - 4.36
+        - - 2.64
+          - 5.95
+        - - 2.72
+          - 7.39
+        - - 2.8
+          - 8.65
+        - - 2.88
+          - 9.7
+        - - 2.96
+          - 10.51
+        - - 3.04
+          - 11.05
+        - - 3.12
+          - 11.32
+        - - 3.2
+          - 11.29
+        - - 3.28
+          - 10.98
+        - - 3.36
+          - 10.38
+        - - 3.44
+          - 9.51
+        - - 3.52
+          - 8.4
+        - - 3.6
+          - 7.06
+        - - 3.68
+          - 5.53
+        - - 3.76
+          - 3.85
+        - - 3.84
+          - 2.07
+        - - 3.92
+          - 0.21
+        - - 4.0
+          - -1.66
+        - - 4.08
+          - -3.5
+        - - 4.16
+          - -5.26
+        - - 4.24
+          - -6.9
+        - - 4.32
+          - -8.37
+        - - 4.4
+          - -9.64
+        - - 4.48
+          - -10.67
+        - - 4.56
+          - -11.43
+        - - 4.64
+          - -11.9
+        - - 4.72
+          - -12.08
+        - - 4.8
+          - -11.94
+        - - 4.88
+          - -11.5
+        - - 4.96
+          - -10.76
+        - - 5.04
+          - -9.74
+        - - 5.12
+          - -8.46
+        - - 5.2
+          - -6.96
+        - - 5.28
+          - -5.27
+        - - 5.36
+          - -3.44
+        - - 5.44
+          - -1.5
+        - - 5.52
+          - 0.48
+        - - 5.6
+          - 2.47
+        - - 5.68
+          - 4.4
+        - - 5.76
+          - 6.24
+        - - 5.84
+          - 7.92
+        - - 5.92
+          - 9.42
+        - - 6.0
+          - 10.68
+        - - 6.08
+          - 11.68
+        - - 6.16
+          - 12.38
+        - - 6.24
+          - 12.78
+        - - 6.32
+          - 12.84
+        - - 6.4
+          - 12.58
+        - - 6.48
+          - 12.0
+        - - 6.56
+          - 11.1
+        - - 6.64
+          - 9.92
+        - - 6.72
+          - 8.47
+        - - 6.8
+          - 6.8
+        - - 6.88
+          - 4.94
+        - - 6.96
+          - 2.94
+        - - 7.04
+          - 0.86
+        - - 7.12
+          - -1.26
+        - - 7.2
+          - -3.37
+        - - 7.28
+          - -5.39
+        - - 7.36
+          - -7.3
+        - - 7.44
+          - -9.03
+        - - 7.52
+          - -10.54
+        - - 7.6
+          - -11.78
+        - - 7.68
+          - -12.74
+        - - 7.76
+          - -13.37
+        - - 7.84
+          - -13.67
+        - - 7.92
+          - -13.62
+        - - 8.0
+          - -13.22
+        - - 8.08
+          - -12.48
+        - - 8.16
+          - -11.41
+        - - 8.24
+          - -10.04
+        - - 8.32
+          - -8.41
+        - - 8.4
+          - -6.56
+        - - 8.48
+          - -4.52
+        - - 8.56
+          - -2.35
+        - - 8.64
+          - -0.11
+        - - 8.72
+          - 2.14
+        - - 8.8
+          - 4.36
+        - - 8.88
+          - 6.48
+        - - 8.96
+          - 8.45
+        - - 9.04
+          - 10.21
+        - - 9.12
+          - 11.72
+        - - 9.2
+          - 12.95
+        - - 9.28
+          - 13.85
+        - - 9.36
+          - 14.4
+        - - 9.44
+          - 14.58
+        - - 9.52
+          - 14.39
+        - - 9.6
+          - 13.84
+        - - 9.68
+          - 12.92
+        - - 9.76
+          - 11.67
+        - - 9.84
+          - 10.11
+        - - 9.92
+          - 8.28
+        - - 10.0
+          - 6.23
+        mark: true
+  - t: new speed, step 0.1 s
+    figure:
+      kind: plot
+      alt: The place of the cart over 10 seconds, new speed, step 0.1 s. It starts at 10 centimeters, and its widest swing
+        is 10 centimeters.
+      caption: 'Starts 10 cm out. Widest swing in 10 s: 10 cm.'
+      x:
+      - 0
+      - 10
+      y:
+      - -75
+      - 75
+      xlabel: seconds
+      ylabel: cm
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      yticks:
+      - -50
+      - -10
+      - 10
+      - 50
+      marks:
+      - line:
+        - - 0.0
+          - 10.0
+        - - 0.1
+          - 9.6
+        - - 0.2
+          - 8.82
+        - - 0.3
+          - 7.68
+        - - 0.4
+          - 6.24
+        - - 0.5
+          - 4.54
+        - - 0.6
+          - 2.67
+        - - 0.7
+          - 0.69
+        - - 0.8
+          - -1.32
+        - - 0.9
+          - -3.28
+        - - 1.0
+          - -5.1
+        - - 1.1
+          - -6.73
+        - - 1.2
+          - -8.08
+        - - 1.3
+          - -9.11
+        - - 1.4
+          - -9.77
+        - - 1.5
+          - -10.04
+        - - 1.6
+          - -9.92
+        - - 1.7
+          - -9.39
+        - - 1.8
+          - -8.49
+        - - 1.9
+          - -7.25
+        - - 2.0
+          - -5.72
+        - - 2.1
+          - -3.96
+        - - 2.2
+          - -2.04
+        - - 2.3
+          - -0.05
+        - - 2.4
+          - 1.96
+        - - 2.5
+          - 3.88
+        - - 2.6
+          - 5.65
+        - - 2.7
+          - 7.19
+        - - 2.8
+          - 8.44
+        - - 2.9
+          - 9.36
+        - - 3.0
+          - 9.9
+        - - 3.1
+          - 10.05
+        - - 3.2
+          - 9.79
+        - - 3.3
+          - 9.14
+        - - 3.4
+          - 8.13
+        - - 3.5
+          - 6.79
+        - - 3.6
+          - 5.18
+        - - 3.7
+          - 3.37
+        - - 3.8
+          - 1.41
+        - - 3.9
+          - -0.6
+        - - 4.0
+          - -2.58
+        - - 4.1
+          - -4.46
+        - - 4.2
+          - -6.16
+        - - 4.3
+          - -7.62
+        - - 4.4
+          - -8.77
+        - - 4.5
+          - -9.57
+        - - 4.6
+          - -9.99
+        - - 4.7
+          - -10.01
+        - - 4.8
+          - -9.63
+        - - 4.9
+          - -8.86
+        - - 5.0
+          - -7.74
+        - - 5.1
+          - -6.31
+        - - 5.2
+          - -4.62
+        - - 5.3
+          - -2.75
+        - - 5.4
+          - -0.78
+        - - 5.5
+          - 1.23
+        - - 5.6
+          - 3.19
+        - - 5.7
+          - 5.03
+        - - 5.8
+          - 6.66
+        - - 5.9
+          - 8.02
+        - - 6.0
+          - 9.07
+        - - 6.1
+          - 9.75
+        - - 6.2
+          - 10.04
+        - - 6.3
+          - 9.93
+        - - 6.4
+          - 9.42
+        - - 6.5
+          - 8.54
+        - - 6.6
+          - 7.31
+        - - 6.7
+          - 5.8
+        - - 6.8
+          - 4.05
+        - - 6.9
+          - 2.13
+        - - 7.0
+          - 0.14
+        - - 7.1
+          - -1.87
+        - - 7.2
+          - -3.79
+        - - 7.3
+          - -5.57
+        - - 7.4
+          - -7.12
+        - - 7.5
+          - -8.39
+        - - 7.6
+          - -9.32
+        - - 7.7
+          - -9.88
+        - - 7.8
+          - -10.05
+        - - 7.9
+          - -9.81
+        - - 8.0
+          - -9.18
+        - - 8.1
+          - -8.18
+        - - 8.2
+          - -6.86
+        - - 8.3
+          - -5.26
+        - - 8.4
+          - -3.45
+        - - 8.5
+          - -1.5
+        - - 8.6
+          - 0.5
+        - - 8.7
+          - 2.49
+        - - 8.8
+          - 4.38
+        - - 8.9
+          - 6.09
+        - - 9.0
+          - 7.56
+        - - 9.1
+          - 8.73
+        - - 9.2
+          - 9.54
+        - - 9.3
+          - 9.98
+        - - 9.4
+          - 10.02
+        - - 9.5
+          - 9.65
+        - - 9.6
+          - 8.9
+        - - 9.7
+          - 7.8
+        - - 9.8
+          - 6.38
+        - - 9.9
+          - 4.7
+        - - 10.0
+          - 2.84
+        mark: true
+- kind: ask
+  alt: One step of half a second. With the old speed the cart stays at 2 meters and has 16 joules instead of 8. With the
+    new speed it moves to 0 meters and has 8 joules.
+  caption: 1 kg on a spring of 4 N/m, one step of 0.5 s. Where do the extra 8 J come from?
+  after:
+    guess: one-minute-later
+    says:
+      They get smaller: You guessed smaller. That takes something that rubs. In this loop they get bigger.
+      They stay the same: You guessed the same. In nature that’s right. In this loop they get bigger.
+      They get bigger: You guessed bigger. Right!
+  views:
+  - t: Old speed
+    code:
+    - 'v: 0, then −4 m/s'
+    - 'x: 2 + 0 × 0.5 = 2 m'
+    - 'energy: 8 J, then 16 J'
+    lit:
+    - 1
+  - t: New speed
+    code:
+    - 'v: 0, then −4 m/s'
+    - 'x: 2 − 4 × 0.5 = 0 m'
+    - 'energy: 8 J, then 8 J'
+    lit:
+    - 1
+  options:
+  - t: The spring pulls harder in the left version
+    note: 'It pulls equally hard in both: the speed goes to −4 m/s.'
+  - t: It got speed, but the stretch didn’t shrink
+    right: true
+    note: Yes. The place still used the old 0 m/s, so the spring is as full as before.
+  - t: The cart has moved further in the left version
+    note: There it hasn’t moved at all.
+  then: Update the speed first, then use this new speed for the place. Swapping the order keeps what the spring loses and
+    what the motion gains in step.
+- kind: ask
+  alt: With the old speed, the energy after 10 seconds is 50 times as big with steps of 0.1 seconds, 7.3 times with 0.05
+    and 2.2 times with 0.02.
+  caption: A teammate keeps the old speed and makes the step shorter. What’s wrong with this fix?
+  views:
+  - t: 'Mistake: shorter steps'
+    code:
+    - '0.1 s: energy × 50'
+    - '0.05 s: energy × 7.3'
+    - '0.02 s: energy × 2.2'
+  - t: 'Fix: new speed'
+    code:
+    - v = v + a * dt
+    - x = x + v * dt
+    lit:
+    - 0
+    - 1
+  options:
+  - t: The energy still grows, only more slowly
+    right: true
+    note: Yes. Play for longer, and it explodes as well.
+  - t: Shorter steps make the energy grow even faster
+    note: 'Look at the numbers: 2.2 times is less than 7.3.'
+  - t: The cart would move in slow motion
+    note: 'More steps, each one shorter: the 10 s stay 10 s.'
+  then: With the old speed, every step adds energy, however short it is. So change the order, then pick a step.
+- kind: ask
+  alt: With the new speed and steps of 0.9 seconds the cart stays within 23 centimeters. With 1.1 seconds it is 1,435 centimeters
+    out after 5 steps.
+  caption: The loop uses the new speed now. With steps of 1.1 s it still explodes. What does that tell you?
+  views:
+  - t: Step 0.9 s
+    code:
+    - starts 10 cm out
+    - never past 23 cm
+  - t: Step 1.1 s
+    code:
+    - starts 10 cm out
+    - 'after 3 steps: 2.4 m'
+    - 'after 5 steps: 14.4 m'
+  options:
+  - t: The order of the lines doesn’t matter after all
+    note: 'With 0.1 s it matters a lot: one loop explodes, the other one doesn’t.'
+  - t: The energy is kept exactly, but only for short steps
+    note: Even then it wobbles a little. It just doesn’t run away.
+  - t: A step can still be too long
+    right: true
+    note: Yes. This cart needs 3.1 s for a round, and 1.1 s is a third of that.
+  then: The new order doesn’t keep the energy exactly. With steps of 0.1 s it wobbles by about a tenth around the true value,
+    and it doesn’t run away. A stiff spring needs short steps in any case.
+sensitive-dependence:
+- kind: ask
+  alt: 'Two double pendulums: a weight on an arm, and below it a second weight on a second arm. They start 0.1 millimeters
+    apart and get the same hard push.'
+  caption: Take a guess. How far apart are the lower ends 8 s later?
+  guess: a-hair-apart
+  views:
+  - t: Two double pendulums
+    code:
+    - arm, weight, arm, weight
+    - each arm is 1 m long
+    - 'start: 0.1 mm apart'
+    - both get the same hard push
+  options:
+  - t: Still about 0.1 mm
+  - t: About 1 cm
+  - t: More than 1 m
+- kind: explore
+  alt: Two double pendulums drawn over each other, after a hard push. A slider moves the time from 0 to 8 seconds. At first
+    they look like one, at the end they are in different places.
+  caption: Two pendulums, drawn over each other. Move the time. Numbers from a simulation.
+  control: Time after the push
+  start: 0
+  frames:
+  - t: 0 s
+    figure:
+      kind: plot
+      alt: Two double pendulums 0 seconds after a hard push. Their lower ends are 0.1 mm apart.
+      caption: 0 s after the push. The ends are 0.1 mm apart.
+      axes: false
+      equal: true
+      x:
+      - -2.3
+      - 2.3
+      y:
+      - -2.3
+      - 2.3
+      marks:
+      - line: &id006
+        - - 0
+          - 0
+        - - 0.0
+          - -1.0
+        - - 0.0
+          - -2.0
+      - dots: *id006
+      - line:
+        - - 0
+          - 0
+        - &id007
+          - 0.0
+          - -1.0
+        - &id008
+          - 0.0
+          - -2.0
+        dashed: true
+        mark: true
+      - dots:
+        - *id007
+        - *id008
+        mark: true
+  - t: 2 s
+    figure:
+      kind: plot
+      alt: Two double pendulums 2 seconds after a hard push. Their lower ends are 0.08 mm apart.
+      caption: 2 s after the push. The ends are 0.08 mm apart.
+      axes: false
+      equal: true
+      x:
+      - -2.3
+      - 2.3
+      y:
+      - -2.3
+      - 2.3
+      marks:
+      - line: &id009
+        - - 0
+          - 0
+        - - -0.209
+          - -0.978
+        - - -0.344
+          - 0.013
+      - dots: *id009
+      - line:
+        - - 0
+          - 0
+        - &id010
+          - -0.209
+          - -0.978
+        - &id011
+          - -0.344
+          - 0.013
+        dashed: true
+        mark: true
+      - dots:
+        - *id010
+        - *id011
+        mark: true
+  - t: 4 s
+    figure:
+      kind: plot
+      alt: Two double pendulums 4 seconds after a hard push. Their lower ends are 1 cm apart.
+      caption: 4 s after the push. The ends are 1 cm apart.
+      axes: false
+      equal: true
+      x:
+      - -2.3
+      - 2.3
+      y:
+      - -2.3
+      - 2.3
+      marks:
+      - line: &id012
+        - - 0
+          - 0
+        - - -0.999
+          - 0.042
+        - - -1.582
+          - 0.854
+      - dots: *id012
+      - line:
+        - - 0
+          - 0
+        - &id013
+          - -0.999
+          - 0.04
+        - &id014
+          - -1.572
+          - 0.86
+        dashed: true
+        mark: true
+      - dots:
+        - *id013
+        - *id014
+        mark: true
+  - t: 5 s
+    figure:
+      kind: plot
+      alt: Two double pendulums 5 seconds after a hard push. Their lower ends are 2 cm apart.
+      caption: 5 s after the push. The ends are 2 cm apart.
+      axes: false
+      equal: true
+      x:
+      - -2.3
+      - 2.3
+      y:
+      - -2.3
+      - 2.3
+      marks:
+      - line: &id015
+        - - 0
+          - 0
+        - - 0.694
+          - -0.72
+        - - 1.395
+          - -1.433
+      - dots: *id015
+      - line:
+        - - 0
+          - 0
+        - &id016
+          - 0.696
+          - -0.718
+        - &id017
+          - 1.383
+          - -1.444
+        dashed: true
+        mark: true
+      - dots:
+        - *id016
+        - *id017
+        mark: true
+  - t: 6 s
+    figure:
+      kind: plot
+      alt: Two double pendulums 6 seconds after a hard push. Their lower ends are 4 cm apart.
+      caption: 6 s after the push. The ends are 4 cm apart.
+      axes: false
+      equal: true
+      x:
+      - -2.3
+      - 2.3
+      y:
+      - -2.3
+      - 2.3
+      marks:
+      - line: &id018
+        - - 0
+          - 0
+        - - 0.587
+          - -0.81
+        - - 0.779
+          - 0.172
+      - dots: *id018
+      - line:
+        - - 0
+          - 0
+        - &id019
+          - 0.579
+          - -0.815
+        - &id020
+          - 0.734
+          - 0.173
+        dashed: true
+        mark: true
+      - dots:
+        - *id019
+        - *id020
+        mark: true
+  - t: 7 s
+    figure:
+      kind: plot
+      alt: Two double pendulums 7 seconds after a hard push. Their lower ends are 26 cm apart.
+      caption: 7 s after the push. The ends are 26 cm apart.
+      axes: false
+      equal: true
+      x:
+      - -2.3
+      - 2.3
+      y:
+      - -2.3
+      - 2.3
+      marks:
+      - line: &id021
+        - - 0
+          - 0
+        - - -0.279
+          - -0.96
+        - - 0.631
+          - -0.546
+      - dots: *id021
+      - line:
+        - - 0
+          - 0
+        - &id022
+          - -0.045
+          - -0.999
+        - &id023
+          - 0.66
+          - -0.29
+        dashed: true
+        mark: true
+      - dots:
+        - *id022
+        - *id023
+        mark: true
+  - t: 8 s
+    figure:
+      kind: plot
+      alt: Two double pendulums 8 seconds after a hard push. Their lower ends are 2.6 m apart.
+      caption: 8 s after the push. The ends are 2.6 m apart.
+      axes: false
+      equal: true
+      x:
+      - -2.3
+      - 2.3
+      y:
+      - -2.3
+      - 2.3
+      marks:
+      - line: &id024
+        - - 0
+          - 0
+        - - -0.387
+          - -0.922
+        - - -0.554
+          - -1.908
+      - dots: *id024
+      - line:
+        - - 0
+          - 0
+        - &id025
+          - -0.999
+          - -0.045
+        - &id026
+          - -0.34
+          - 0.707
+        dashed: true
+        mark: true
+      - dots:
+        - *id025
+        - *id026
+        mark: true
+- kind: ask
+  alt: After a gentle push the gap is still 0.1 millimeters or less after 8 seconds. After a hard push it grows to more
+    than 2 meters.
+  caption: The same hair at the start. What is different after the hard push?
+  after:
+    guess: a-hair-apart
+    says:
+      Still about 0.1 mm: You guessed about 0.1 mm. That’s right for a gentle push. After this hard one it’s more than 2
+        m.
+      About 1 cm: You guessed about 1 cm. It passes that after 4 s, and then it’s more than 2 m.
+      More than 1 m: You guessed more than 1 m. Right!
+  views:
+  - t: Gentle push
+    code:
+    - '0 s: 0.1 mm apart'
+    - '4 s: 0.09 mm apart'
+    - '6 s: 0.03 mm apart'
+    - '8 s: 0.08 mm apart'
+  - t: Hard push
+    code:
+    - '0 s: 0.1 mm apart'
+    - '4 s: 1 cm apart'
+    - '6 s: 4 cm apart'
+    - '8 s: 2.6 m apart'
+  options:
+  - t: There, the two were pushed in different ways
+    note: Both got the same push. Only the start differs, by a hair.
+  - t: There, a small gap makes a bigger one
+    right: true
+    note: Yes. Each gap feeds the next one, so it grows by factors.
+  - t: There, the gap grows by the same amount each second
+    note: Then it couldn’t go from 4 cm to more than 2 m in the last 2 s.
+  then: 'When tiny differences at the start grow into big ones, the motion is called chaotic. In short: chaos.'
+- kind: explore
+  alt: The widest gap so far between the two pendulums over 8 seconds. Each line up the side means ten times more. A slider
+    changes how fast the lower end is pushed.
+  caption: Choose the push. Each mark up the side is 10 times more.
+  control: 'Push: speed of the lower end'
+  start: 0
+  frames:
+  - t: 2 m/s
+    figure:
+      kind: plot
+      alt: The widest gap so far between two double pendulums, pushed so that the lower end starts at 2 meters per second.
+        After 8 seconds it is 0.1 mm.
+      caption: 'Lower end pushed to 2 m/s. Widest gap in 8 s: 0.1 mm.'
+      x:
+      - 0
+      - 8
+      y:
+      - -1.5
+      - 4
+      xlabel: seconds
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      yticks:
+      - - -1
+        - 0.1 mm
+      - - 0
+        - 1 mm
+      - - 1
+        - 1 cm
+      - - 2
+        - 10 cm
+      - - 3
+        - 1 m
+      marks:
+      - line:
+        - - 0.0
+          - -1.0
+        - - 0.1
+          - -1.0
+        - - 0.2
+          - -1.0
+        - - 0.3
+          - -1.0
+        - - 0.4
+          - -1.0
+        - - 0.5
+          - -1.0
+        - - 0.6
+          - -1.0
+        - - 0.7
+          - -1.0
+        - - 0.8
+          - -1.0
+        - - 0.9
+          - -1.0
+        - - 1.0
+          - -1.0
+        - - 1.1
+          - -1.0
+        - - 1.2
+          - -1.0
+        - - 1.3
+          - -1.0
+        - - 1.4
+          - -1.0
+        - - 1.5
+          - -1.0
+        - - 1.6
+          - -1.0
+        - - 1.7
+          - -1.0
+        - - 1.8
+          - -1.0
+        - - 1.9
+          - -1.0
+        - - 2.0
+          - -1.0
+        - - 2.1
+          - -1.0
+        - - 2.2
+          - -1.0
+        - - 2.3
+          - -1.0
+        - - 2.4
+          - -1.0
+        - - 2.5
+          - -1.0
+        - - 2.6
+          - -1.0
+        - - 2.7
+          - -1.0
+        - - 2.8
+          - -1.0
+        - - 2.9
+          - -1.0
+        - - 3.0
+          - -1.0
+        - - 3.1
+          - -1.0
+        - - 3.2
+          - -1.0
+        - - 3.3
+          - -1.0
+        - - 3.4
+          - -1.0
+        - - 3.5
+          - -1.0
+        - - 3.6
+          - -1.0
+        - - 3.7
+          - -1.0
+        - - 3.8
+          - -1.0
+        - - 3.9
+          - -1.0
+        - - 4.0
+          - -1.0
+        - - 4.1
+          - -1.0
+        - - 4.2
+          - -1.0
+        - - 4.3
+          - -1.0
+        - - 4.4
+          - -1.0
+        - - 4.5
+          - -1.0
+        - - 4.6
+          - -1.0
+        - - 4.7
+          - -1.0
+        - - 4.8
+          - -1.0
+        - - 4.9
+          - -1.0
+        - - 5.0
+          - -1.0
+        - - 5.1
+          - -1.0
+        - - 5.2
+          - -1.0
+        - - 5.3
+          - -1.0
+        - - 5.4
+          - -1.0
+        - - 5.5
+          - -1.0
+        - - 5.6
+          - -1.0
+        - - 5.7
+          - -1.0
+        - - 5.8
+          - -1.0
+        - - 5.9
+          - -1.0
+        - - 6.0
+          - -1.0
+        - - 6.1
+          - -1.0
+        - - 6.2
+          - -1.0
+        - - 6.3
+          - -1.0
+        - - 6.4
+          - -1.0
+        - - 6.5
+          - -1.0
+        - - 6.6
+          - -1.0
+        - - 6.7
+          - -1.0
+        - - 6.8
+          - -1.0
+        - - 6.9
+          - -1.0
+        - - 7.0
+          - -1.0
+        - - 7.1
+          - -1.0
+        - - 7.2
+          - -1.0
+        - - 7.3
+          - -1.0
+        - - 7.4
+          - -1.0
+        - - 7.5
+          - -1.0
+        - - 7.6
+          - -1.0
+        - - 7.7
+          - -1.0
+        - - 7.8
+          - -1.0
+        - - 7.9
+          - -1.0
+        - - 8.0
+          - -1.0
+        mark: true
+  - t: 4 m/s
+    figure:
+      kind: plot
+      alt: The widest gap so far between two double pendulums, pushed so that the lower end starts at 4 meters per second.
+        After 8 seconds it is 0.11 mm.
+      caption: 'Lower end pushed to 4 m/s. Widest gap in 8 s: 0.11 mm.'
+      x:
+      - 0
+      - 8
+      y:
+      - -1.5
+      - 4
+      xlabel: seconds
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      yticks:
+      - - -1
+        - 0.1 mm
+      - - 0
+        - 1 mm
+      - - 1
+        - 1 cm
+      - - 2
+        - 10 cm
+      - - 3
+        - 1 m
+      marks:
+      - line:
+        - - 0.0
+          - -1.0
+        - - 0.1
+          - -1.0
+        - - 0.2
+          - -1.0
+        - - 0.3
+          - -1.0
+        - - 0.4
+          - -1.0
+        - - 0.5
+          - -1.0
+        - - 0.6
+          - -1.0
+        - - 0.7
+          - -1.0
+        - - 0.8
+          - -1.0
+        - - 0.9
+          - -1.0
+        - - 1.0
+          - -1.0
+        - - 1.1
+          - -1.0
+        - - 1.2
+          - -1.0
+        - - 1.3
+          - -1.0
+        - - 1.4
+          - -0.988
+        - - 1.5
+          - -0.984
+        - - 1.6
+          - -0.984
+        - - 1.7
+          - -0.984
+        - - 1.8
+          - -0.984
+        - - 1.9
+          - -0.984
+        - - 2.0
+          - -0.984
+        - - 2.1
+          - -0.984
+        - - 2.2
+          - -0.984
+        - - 2.3
+          - -0.984
+        - - 2.4
+          - -0.984
+        - - 2.5
+          - -0.984
+        - - 2.6
+          - -0.984
+        - - 2.7
+          - -0.978
+        - - 2.8
+          - -0.977
+        - - 2.9
+          - -0.977
+        - - 3.0
+          - -0.977
+        - - 3.1
+          - -0.977
+        - - 3.2
+          - -0.977
+        - - 3.3
+          - -0.977
+        - - 3.4
+          - -0.977
+        - - 3.5
+          - -0.977
+        - - 3.6
+          - -0.977
+        - - 3.7
+          - -0.977
+        - - 3.8
+          - -0.977
+        - - 3.9
+          - -0.977
+        - - 4.0
+          - -0.977
+        - - 4.1
+          - -0.977
+        - - 4.2
+          - -0.977
+        - - 4.3
+          - -0.977
+        - - 4.4
+          - -0.977
+        - - 4.5
+          - -0.977
+        - - 4.6
+          - -0.977
+        - - 4.7
+          - -0.977
+        - - 4.8
+          - -0.977
+        - - 4.9
+          - -0.977
+        - - 5.0
+          - -0.977
+        - - 5.1
+          - -0.977
+        - - 5.2
+          - -0.977
+        - - 5.3
+          - -0.977
+        - - 5.4
+          - -0.977
+        - - 5.5
+          - -0.977
+        - - 5.6
+          - -0.977
+        - - 5.7
+          - -0.977
+        - - 5.8
+          - -0.977
+        - - 5.9
+          - -0.977
+        - - 6.0
+          - -0.977
+        - - 6.1
+          - -0.977
+        - - 6.2
+          - -0.977
+        - - 6.3
+          - -0.977
+        - - 6.4
+          - -0.977
+        - - 6.5
+          - -0.977
+        - - 6.6
+          - -0.977
+        - - 6.7
+          - -0.977
+        - - 6.8
+          - -0.977
+        - - 6.9
+          - -0.977
+        - - 7.0
+          - -0.977
+        - - 7.1
+          - -0.977
+        - - 7.2
+          - -0.977
+        - - 7.3
+          - -0.977
+        - - 7.4
+          - -0.977
+        - - 7.5
+          - -0.977
+        - - 7.6
+          - -0.977
+        - - 7.7
+          - -0.977
+        - - 7.8
+          - -0.977
+        - - 7.9
+          - -0.977
+        - - 8.0
+          - -0.977
+        mark: true
+  - t: 8 m/s
+    figure:
+      kind: plot
+      alt: The widest gap so far between two double pendulums, pushed so that the lower end starts at 8 meters per second.
+        After 8 seconds it is 2.6 m.
+      caption: 'Lower end pushed to 8 m/s. Widest gap in 8 s: 2.6 m.'
+      x:
+      - 0
+      - 8
+      y:
+      - -1.5
+      - 4
+      xlabel: seconds
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      yticks:
+      - - -1
+        - 0.1 mm
+      - - 0
+        - 1 mm
+      - - 1
+        - 1 cm
+      - - 2
+        - 10 cm
+      - - 3
+        - 1 m
+      marks:
+      - line:
+        - - 0.0
+          - -1.0
+        - - 0.1
+          - -1.0
+        - - 0.2
+          - -1.0
+        - - 0.3
+          - -1.0
+        - - 0.4
+          - -1.0
+        - - 0.5
+          - -1.0
+        - - 0.6
+          - -1.0
+        - - 0.7
+          - -1.0
+        - - 0.8
+          - -1.0
+        - - 0.9
+          - -1.0
+        - - 1.0
+          - -0.937
+        - - 1.1
+          - -0.843
+        - - 1.2
+          - -0.791
+        - - 1.3
+          - -0.773
+        - - 1.4
+          - -0.746
+        - - 1.5
+          - -0.657
+        - - 1.6
+          - -0.553
+        - - 1.7
+          - -0.544
+        - - 1.8
+          - -0.544
+        - - 1.9
+          - -0.544
+        - - 2.0
+          - -0.544
+        - - 2.1
+          - -0.544
+        - - 2.2
+          - -0.275
+        - - 2.3
+          - -0.003
+        - - 2.4
+          - 0.082
+        - - 2.5
+          - 0.082
+        - - 2.6
+          - 0.082
+        - - 2.7
+          - 0.082
+        - - 2.8
+          - 0.082
+        - - 2.9
+          - 0.082
+        - - 3.0
+          - 0.222
+        - - 3.1
+          - 0.351
+        - - 3.2
+          - 0.351
+        - - 3.3
+          - 0.351
+        - - 3.4
+          - 0.351
+        - - 3.5
+          - 0.351
+        - - 3.6
+          - 0.519
+        - - 3.7
+          - 0.712
+        - - 3.8
+          - 0.859
+        - - 3.9
+          - 0.969
+        - - 4.0
+          - 1.05
+        - - 4.1
+          - 1.11
+        - - 4.2
+          - 1.153
+        - - 4.3
+          - 1.178
+        - - 4.4
+          - 1.181
+        - - 4.5
+          - 1.181
+        - - 4.6
+          - 1.181
+        - - 4.7
+          - 1.181
+        - - 4.8
+          - 1.181
+        - - 4.9
+          - 1.181
+        - - 5.0
+          - 1.215
+        - - 5.1
+          - 1.221
+        - - 5.2
+          - 1.221
+        - - 5.3
+          - 1.221
+        - - 5.4
+          - 1.221
+        - - 5.5
+          - 1.221
+        - - 5.6
+          - 1.221
+        - - 5.7
+          - 1.377
+        - - 5.8
+          - 1.487
+        - - 5.9
+          - 1.571
+        - - 6.0
+          - 1.649
+        - - 6.1
+          - 1.751
+        - - 6.2
+          - 1.896
+        - - 6.3
+          - 2.042
+        - - 6.4
+          - 2.15
+        - - 6.5
+          - 2.169
+        - - 6.6
+          - 2.169
+        - - 6.7
+          - 2.21
+        - - 6.8
+          - 2.21
+        - - 6.9
+          - 2.21
+        - - 7.0
+          - 2.411
+        - - 7.1
+          - 2.68
+        - - 7.2
+          - 2.824
+        - - 7.3
+          - 2.827
+        - - 7.4
+          - 2.827
+        - - 7.5
+          - 2.827
+        - - 7.6
+          - 2.827
+        - - 7.7
+          - 2.847
+        - - 7.8
+          - 3.096
+        - - 7.9
+          - 3.295
+        - - 8.0
+          - 3.419
+        mark: true
+  - t: 14 m/s
+    figure:
+      kind: plot
+      alt: The widest gap so far between two double pendulums, pushed so that the lower end starts at 14 meters per second.
+        After 8 seconds it is 0.11 mm.
+      caption: 'Lower end pushed to 14 m/s. Widest gap in 8 s: 0.11 mm.'
+      x:
+      - 0
+      - 8
+      y:
+      - -1.5
+      - 4
+      xlabel: seconds
+      xticks:
+      - 0
+      - 2
+      - 4
+      - 6
+      - 8
+      yticks:
+      - - -1
+        - 0.1 mm
+      - - 0
+        - 1 mm
+      - - 1
+        - 1 cm
+      - - 2
+        - 10 cm
+      - - 3
+        - 1 m
+      marks:
+      - line:
+        - - 0.0
+          - -1.0
+        - - 0.1
+          - -1.0
+        - - 0.2
+          - -1.0
+        - - 0.3
+          - -1.0
+        - - 0.4
+          - -1.0
+        - - 0.5
+          - -1.0
+        - - 0.6
+          - -1.0
+        - - 0.7
+          - -1.0
+        - - 0.8
+          - -1.0
+        - - 0.9
+          - -1.0
+        - - 1.0
+          - -0.982
+        - - 1.1
+          - -0.982
+        - - 1.2
+          - -0.982
+        - - 1.3
+          - -0.982
+        - - 1.4
+          - -0.982
+        - - 1.5
+          - -0.982
+        - - 1.6
+          - -0.982
+        - - 1.7
+          - -0.982
+        - - 1.8
+          - -0.982
+        - - 1.9
+          - -0.982
+        - - 2.0
+          - -0.958
+        - - 2.1
+          - -0.958
+        - - 2.2
+          - -0.958
+        - - 2.3
+          - -0.958
+        - - 2.4
+          - -0.958
+        - - 2.5
+          - -0.958
+        - - 2.6
+          - -0.958
+        - - 2.7
+          - -0.958
+        - - 2.8
+          - -0.958
+        - - 2.9
+          - -0.958
+        - - 3.0
+          - -0.958
+        - - 3.1
+          - -0.958
+        - - 3.2
+          - -0.958
+        - - 3.3
+          - -0.958
+        - - 3.4
+          - -0.958
+        - - 3.5
+          - -0.958
+        - - 3.6
+          - -0.958
+        - - 3.7
+          - -0.958
+        - - 3.8
+          - -0.958
+        - - 3.9
+          - -0.958
+        - - 4.0
+          - -0.958
+        - - 4.1
+          - -0.958
+        - - 4.2
+          - -0.958
+        - - 4.3
+          - -0.958
+        - - 4.4
+          - -0.958
+        - - 4.5
+          - -0.958
+        - - 4.6
+          - -0.958
+        - - 4.7
+          - -0.958
+        - - 4.8
+          - -0.958
+        - - 4.9
+          - -0.958
+        - - 5.0
+          - -0.958
+        - - 5.1
+          - -0.958
+        - - 5.2
+          - -0.958
+        - - 5.3
+          - -0.958
+        - - 5.4
+          - -0.958
+        - - 5.5
+          - -0.958
+        - - 5.6
+          - -0.958
+        - - 5.7
+          - -0.958
+        - - 5.8
+          - -0.958
+        - - 5.9
+          - -0.958
+        - - 6.0
+          - -0.958
+        - - 6.1
+          - -0.958
+        - - 6.2
+          - -0.958
+        - - 6.3
+          - -0.958
+        - - 6.4
+          - -0.958
+        - - 6.5
+          - -0.958
+        - - 6.6
+          - -0.958
+        - - 6.7
+          - -0.958
+        - - 6.8
+          - -0.958
+        - - 6.9
+          - -0.958
+        - - 7.0
+          - -0.958
+        - - 7.1
+          - -0.958
+        - - 7.2
+          - -0.958
+        - - 7.3
+          - -0.958
+        - - 7.4
+          - -0.958
+        - - 7.5
+          - -0.958
+        - - 7.6
+          - -0.958
+        - - 7.7
+          - -0.958
+        - - 7.8
+          - -0.958
+        - - 7.9
+          - -0.958
+        - - 8.0
+          - -0.958
+        mark: true
+- kind: ask
+  alt: The same program is run twice from exactly the same start. Both times the lower end is at [−0.55, −1.91] after 8
+    seconds.
+  caption: 'A teammate says: “After a hard push it’s just random.” What do these two runs say?'
+  views:
+  - t: Run 1
+    code:
+    - 'start: exactly 0 mm off'
+    - after 8 s, lower end at
+    - '[−0.55, −1.91]'
+  - t: Run 2
+    code:
+    - 'start: exactly 0 mm off'
+    - after 8 s, lower end at
+    - '[−0.55, −1.91]'
+  options:
+  - t: It was luck, a third run would end somewhere else
+    note: A third run from the same start ends there again, and so does the hundredth.
+  - t: With equal starts the push has no effect
+    note: It was a hard push, and the pendulum went wild. But in the same way each time.
+  - t: The same start gives the same path
+    right: true
+    note: Yes. There’s no dice in the rules. Only the start decides.
+  then: Chaos isn’t chance. The rules are exact, and nothing is rolled like a die. But in the real world you never know
+    the start exactly.
+- kind: ask
+  alt: Started 0.1 millimeters apart, the pendulums are 1 meter apart after 7.8 seconds. Started 0.01 apart, after 9.4.
+    Started 0.001 apart, after 10.8.
+  caption: You measure the start 100 times better. What do you gain?
+  views:
+  - t: More than 1 m apart after
+    code:
+    - '0.1 mm off: 7.8 s'
+    - '0.01 mm off: 9.4 s'
+    - '0.001 mm off: 10.8 s'
+  options:
+  - t: About 3 s
+    right: true
+    note: Yes. From 7.8 to 10.8 s. That’s all.
+  - t: 100 times as many seconds
+    note: That would be 780 s. Look at the last line.
+  - t: Nothing, it splits after the same time
+    note: 'It does hold for a little longer: 10.8 s against 7.8.'
+  then: 'So nobody can forecast such a motion for long. For a short time it works well. Weather is like that: good for some
+    days, hopeless for a date next year.'

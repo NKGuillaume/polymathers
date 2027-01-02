@@ -1,0 +1,1626 @@
+impulse-and-momentum:
+- kind: ask
+  alt: Two carts roll. The light one has 2 kilograms and 4 meters per second, the heavy one 4 kilograms and 2 meters per
+    second. Each is braked with 4 newtons.
+  caption: Take a guess. You brake both with the same 4 N. Which cart takes longer to stop?
+  guess: light-or-heavy
+  views:
+  - t: Two carts
+    code:
+    - 'light: 2 kg at 4 m/s'
+    - 'heavy: 4 kg at 2 m/s'
+    - 'brake: 4 N on each'
+  options:
+  - t: The light, fast one
+  - t: The heavy, slow one
+  - t: Both equally long
+- kind: motion
+  of: velocity
+  alt: A graph of a cart’s velocity at each second, from 0 to 4. It starts as a flat line at 4. Each point can be dragged
+    up and down.
+  caption: Drag a point up or down. The round marker is the cart.
+  y:
+  - -1
+  - 5
+  points:
+  - 4
+  - 4
+  - 4
+  - 4
+  - 4
+  tasks:
+  - t: 'The light cart: 2 kg at 4 m/s. From 0 s on, 4 N push against it until it stands. Draw that and press Play.'
+    goal:
+      at:
+      - - 0
+        - 4
+      - - 1
+        - 2
+      - - 2
+        - 0
+      - - 3
+        - 0
+      - - 4
+        - 0
+      isPlayed: true
+    done: Mass × velocity went 8, 4, 0. After 2 s it stands.
+  - t: 'The heavy cart: 4 kg at 2 m/s. The same 4 N, until it stands.'
+    goal:
+      at:
+      - - 0
+        - 2
+      - - 1
+        - 1
+      - - 2
+        - 0
+      - - 3
+        - 0
+      - - 4
+        - 0
+    done: 8, 4, 0 once more, and 2 s again. Only the way was shorter.
+  - t: The light cart again, at 4 m/s. Now 8 N push against it until it stands.
+    goal:
+      at:
+      - - 0
+        - 4
+      - - 1
+        - 0
+      - - 2
+        - 0
+      - - 3
+        - 0
+      - - 4
+        - 0
+    done: Twice the push, half the time. 8 × 1 takes away as much as 4 × 2.
+  hints:
+  - '4 N on 2 kg: 2 m/s less in each second. Then it stays at 0.'
+  - 'Start at 2. 4 N on 4 kg: 1 m/s less in each second.'
+  - 'Start at 4. 8 N on 2 kg: 4 m/s less in the first second.'
+- kind: ask
+  alt: 'The sums for both carts. 2 times 4 is 8, and 4 times 2 is 8. In energy they differ: 16 and 8 joules.'
+  caption: Why did both need the same 2 seconds?
+  after:
+    guess: light-or-heavy
+    says:
+      The light, fast one: You guessed the light one. It rolls further, but both take 2 s.
+      The heavy, slow one: You guessed the heavy one. Both take 2 s.
+      Both equally long: You guessed equally long. Right!
+  views:
+  - t: Light cart
+    code:
+    - 2 kg × 4 m/s = 8
+    - 'energy: 16 J'
+    lit:
+    - 0
+  - t: Heavy cart
+    code:
+    - 4 kg × 2 m/s = 8
+    - 'energy: 8 J'
+    lit:
+    - 0
+  options:
+  - t: Both have the same kinetic energy
+    note: 16 J and 8 J. The light cart also rolled twice as far.
+  - t: Mass × velocity is the same for both
+    right: true
+    note: Yes. 8 kg·m/s had to go, 4 in each second.
+  - t: The same push stops everything in the same time
+    note: A cart of 4 kg at 4 m/s would have needed 4 s.
+  then: Mass × velocity is called momentum, in kg·m/s, and it points the way the thing moves. Push × time says how much
+    of it changes.
+momentum-conservation:
+- kind: board
+  alt: A grid with two arrows from the middle. Puck A has 2 to the right and 3 up. The arrow of puck B can be dragged.
+  caption: Both arrows are momentum just after the hit. Drag the tip of B.
+  x:
+  - -6
+  - 6
+  y:
+  - -4
+  - 4
+  names:
+  - right
+  - up the map
+  arrows:
+  - at:
+    - 2
+    - 3
+    t: A
+  - at:
+    - 1
+    - 1
+    t: B
+  drag: 1
+  shows:
+  - list
+  tasks:
+  - t: Before the hit, A had [6, 0] and B lay still. Now A has [2, 3]. What does B have?
+    goal:
+      at:
+      - 4
+      - -3
+    done: '[2, 3] + [4, −3] = [6, 0], the same total as before.'
+  - t: Another time, both lay still, and a spring between them pushed them apart. A has [2, 3].
+    goal:
+      at:
+      - -2
+      - -3
+    done: Together [0, 0], as before. They fly apart in opposite directions.
+  - t: This time they had [0, 5] together before the hit. A has [2, 3] again.
+    goal:
+      at:
+      - -2
+      - 2
+    done: Right and left cancel, 3 + 2 = 5 up. The total is always kept in both directions.
+  hints:
+  - 'Across: 2 plus what makes 6? Up: 3 plus what makes 0?'
+  - The two have to cancel.
+  - 'Across they have to cancel. Up: 3 plus what makes 5?'
+- kind: ask
+  alt: The first version lets puck A lose 8 kilogram meters per second while puck B gains only 4. After the fix, B gains
+    8.
+  caption: Puck A hits puck B on smooth ice. What was wrong at first?
+  views:
+  - t: Mistake
+    code:
+    - 'A: 12 before, 4 after'
+    - 'B: 0 before, 4 after'
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 'A: 12 before, 4 after'
+    - 'B: 0 before, 8 after'
+    lit:
+    - 1
+  options:
+  - t: Both must have the same afterward
+    note: 4 and 8 are fine. Only the total has to be right.
+  - t: A isn’t allowed to lose any
+    note: A was pushed back by B, so it has to lose some.
+  - t: What A loses, B has to gain
+    right: true
+    note: Yes. 8 left A, so 8 went into B.
+  then: Each pushes the other equally hard, for the same time, in opposite directions. So the total momentum stays the same.
+- kind: ask
+  alt: A log of a falling stone of 1 kilogram. Its momentum grows from 0 to 10 and then 20 kilogram meters per second.
+  caption: Nothing touches the stone, and its momentum grows. Is the rule broken?
+  views:
+  - t: A stone of 1 kg falls
+    code:
+    - 'after 0 s: 0 kg·m/s'
+    - 'after 1 s: 10 kg·m/s'
+    - 'after 2 s: 20 kg·m/s'
+  options:
+  - t: No, the Earth pulls from outside
+    right: true
+    note: Yes. The rule needs that nothing from outside pushes or pulls.
+  - t: Yes, it doesn’t hold for falling things
+    note: 'Count the Earth as well, and it holds: the Earth gets as much upward.'
+  - t: No, it gets lighter while it falls
+    note: Its mass stays 1 kg, and its velocity grows.
+  then: The total stays only if nothing from outside counts. A crash is so short that gravity and rubbing hardly change
+    anything in that moment.
+bouncy-collisions:
+- kind: ask
+  alt: Two equal carts with springs. One rolls at 4 meters per second toward the other one, which stands still.
+  caption: Take a guess. What does the first cart do after the crash?
+  guess: equal-carts
+  views:
+  - t: Before
+    code:
+    - 'first: 1 kg at 4 m/s'
+    - 'second: 1 kg at rest'
+    - springs, nothing bends
+  options:
+  - t: It stops
+  - t: It bounces back
+  - t: It rolls on, slower
+- kind: clues
+  alt: A grid with the velocity of the first cart across and of the second cart up. One line holds every ending with the
+    right momentum. Later a second line joins it.
+  caption: Drag the dot. Each spot is one ending of the crash.
+  x:
+  - -3
+  - 5
+  y:
+  - -1
+  - 6
+  names:
+  - first
+  - second
+  clues:
+  - t: momentum 4
+    x: 1
+    y: 1
+    is: 4
+  - t: apart at 4 m/s
+    x: -1
+    y: 1
+    is: 4
+    from: 1
+  spot:
+    at:
+    - 1
+    - 1
+    t: ending
+  shows:
+  - checks
+  tasks:
+  - t: Before the crash they had 4 kg·m/s together. Find three endings with the same total.
+    goal:
+      found: 3
+    done: A whole line of endings. Momentum alone doesn’t decide.
+  - t: 'They met at 4 m/s. Fully bouncy means that they also part at 4 m/s: second minus first is 4.'
+    goal:
+      fits: true
+    done: Only [0, 4] is left. The first cart stops, and the second one takes over its velocity.
+  hints:
+  - The two velocities have to add up to 4.
+  - Go to where the two lines cross.
+- kind: ask
+  alt: The sums before and after. Momentum 4 and 4. Kinetic energy 8 joules and 8 joules.
+  caption: Why isn’t “both at 2 m/s” the right ending here? It also has a momentum of 4.
+  after:
+    guess: equal-carts
+    says:
+      It stops: You guessed that it stops. Right!
+      It bounces back: You guessed that it bounces back. That takes a heavier cart in its way. This one stops.
+      It rolls on, slower: You guessed that it rolls on. That takes a lighter cart in its way. This one stops.
+  views:
+  - t: 'Ending: 0 and 4 m/s'
+    code:
+    - 'momentum: 0 + 4 = 4'
+    - 'energy: 0 + 8 = 8 J'
+    lit:
+    - 1
+  - t: 'Ending: 2 and 2 m/s'
+    code:
+    - 'momentum: 2 + 2 = 4'
+    - 'energy: 2 + 2 = 4 J'
+    lit:
+    - 1
+  options:
+  - t: Two carts can’t be equally fast
+    note: They can, if they stick together. Here they don’t.
+  - t: The momentum would be far too small
+    note: 2 + 2 is 4, as before.
+  - t: Half of the energy would be missing
+    right: true
+    note: Yes. There were 8 J before, and the springs give back all of it.
+  then: 'In a fully bouncy crash the total kinetic energy is kept, as well as the total momentum. That’s the same as saying:
+    they part as fast as they met.'
+- kind: ask
+  alt: In the first version, the 2 kilogram cart stops and the 4 kilogram cart gets 3 meters per second. After the fix,
+    they have minus 2 and 4.
+  caption: A teammate lets the light cart stop. What did the first version forget?
+  views:
+  - t: Mistake
+    code:
+    - light 0, heavy 3 m/s
+    - 'momentum: 12, as before'
+    - 'energy: 18 J of 36 J'
+    lit:
+    - 2
+  - t: Fix
+    code:
+    - light −2, heavy 4 m/s
+    - 'momentum: −4 + 16 = 12'
+    - 'energy: 4 + 32 = 36 J'
+    lit:
+    - 2
+  options:
+  - t: To check the momentum
+    note: It was 12 before and 12 after. That part was fine.
+  - t: To check the kinetic energy
+    right: true
+    note: Yes. Half of it was gone, and nothing was bent.
+  - t: That light carts can’t stop
+    note: They can, in a crash that loses energy. This one should lose none.
+  then: The first one stops only if both are equally heavy. A lighter one comes back, a heavier one rolls on.
+- kind: ask
+  alt: A ball is dropped from 100 centimeters. It comes back to 64, then 41, then 26 centimeters.
+  caption: No hand touches the ball. Why does it come up less each time?
+  views:
+  - t: How high it bounces
+    code:
+    - dropped from 100 cm
+    - then 64 cm
+    - then 41 cm
+    - then 26 cm
+  options:
+  - t: The Earth pulls it harder after each bounce
+    note: Its weight stays the same.
+  - t: Each bounce turns some motion into heat
+    right: true
+    note: Yes. It’s squeezed each time, and doesn’t give back all of it.
+  - t: Its springy part wears off
+    note: Pick it up, and it bounces from 100 cm to 64 cm again.
+  then: “Fully bouncy” is a limit that things you can see never quite reach. Hard steel balls come close. Always ask how
+    much energy is missing.
+sticky-collisions:
+- kind: ask
+  alt: A cart of 1 kilogram rolls at 6 meters per second into a resting cart of 2 kilograms. They stick together.
+  caption: Take a guess. How fast do they roll on together?
+  guess: one-and-two
+  views:
+  - t: Before
+    code:
+    - 'first: 1 kg at 6 m/s'
+    - 'second: 2 kg at rest'
+    - then they stick
+  options:
+  - t: 6 m/s
+  - t: 3 m/s
+  - t: 2 m/s
+- kind: ask
+  alt: Before the crash, 1 kilogram times 6 meters per second is 6. Afterward 3 kilograms times 2 meters per second is 6.
+  caption: They roll on at 2 m/s. Why exactly 2?
+  after:
+    guess: one-and-two
+    says:
+      6 m/s: 'You guessed 6. The first cart has to drag the other one along, so it’s less: 2 m/s.'
+      3 m/s: You guessed 3. That would be right for two equal carts. Here it’s 2 m/s.
+      2 m/s: You guessed 2. Right!
+  views:
+  - t: Before
+    code:
+    - 'first: 1 × 6 = 6'
+    - 'second: 2 × 0 = 0'
+    - 'total: 6 kg·m/s'
+    lit:
+    - 2
+  - t: After
+    code:
+    - 'both: 3 kg × 2 m/s'
+    - 'total: 6 kg·m/s'
+    lit:
+    - 1
+  options:
+  - t: 3 kg now share the momentum of 1 kg
+    right: true
+    note: Yes. The total is still 6, so each kilogram gets a third.
+  - t: Two thirds of the momentum is lost
+    note: 6 before and 6 after. Nothing of it is lost.
+  - t: The speed is always cut to a third
+    note: That depends on the masses. With equal carts it would be half.
+  then: 'If they stick, both have one velocity: all the momentum, divided by all the mass.'
+- kind: explore
+  alt: 'Three bars for a sticky crash: the momentum afterward, the kinetic energy before and after. The mass of the resting
+    cart can be changed.'
+  caption: Change the mass of the resting cart. Which bar stays, and which one shrinks?
+  control: Mass of the resting cart
+  start: 0
+  frames:
+  - t: 1 kg
+    figure:
+      kind: bars
+      alt: A 1 kilogram cart at 6 meters per second sticks to a resting cart of 1 kilograms. Momentum 6 as before, kinetic
+        energy 9 of 18 joules.
+      caption: 2 kg share 6 kg·m/s, so 3 m/s. 9 J became heat and bending.
+      top: 18.0
+      bars:
+      - t: Momentum after
+        v: 6
+        s: 6 kg·m/s
+      - t: Energy before
+        v: 18.0
+        s: 18 J
+      - t: Energy after
+        v: 9.0
+        s: 9 J
+        mark: true
+  - t: 2 kg
+    figure:
+      kind: bars
+      alt: A 1 kilogram cart at 6 meters per second sticks to a resting cart of 2 kilograms. Momentum 6 as before, kinetic
+        energy 6 of 18 joules.
+      caption: 3 kg share 6 kg·m/s, so 2 m/s. 12 J became heat and bending.
+      top: 18.0
+      bars:
+      - t: Momentum after
+        v: 6
+        s: 6 kg·m/s
+      - t: Energy before
+        v: 18.0
+        s: 18 J
+      - t: Energy after
+        v: 6.0
+        s: 6 J
+        mark: true
+  - t: 3 kg
+    figure:
+      kind: bars
+      alt: A 1 kilogram cart at 6 meters per second sticks to a resting cart of 3 kilograms. Momentum 6 as before, kinetic
+        energy 4.5 of 18 joules.
+      caption: 4 kg share 6 kg·m/s, so 1.5 m/s. 13.5 J became heat and bending.
+      top: 18.0
+      bars:
+      - t: Momentum after
+        v: 6
+        s: 6 kg·m/s
+      - t: Energy before
+        v: 18.0
+        s: 18 J
+      - t: Energy after
+        v: 4.5
+        s: 4.5 J
+        mark: true
+  - t: 5 kg
+    figure:
+      kind: bars
+      alt: A 1 kilogram cart at 6 meters per second sticks to a resting cart of 5 kilograms. Momentum 6 as before, kinetic
+        energy 3 of 18 joules.
+      caption: 6 kg share 6 kg·m/s, so 1 m/s. 15 J became heat and bending.
+      top: 18.0
+      bars:
+      - t: Momentum after
+        v: 6
+        s: 6 kg·m/s
+      - t: Energy before
+        v: 18.0
+        s: 18 J
+      - t: Energy after
+        v: 3.0
+        s: 3 J
+        mark: true
+- kind: ask
+  alt: The first version keeps all 18 joules and gets 3.5 meters per second. After the fix, it keeps the momentum of 6 and
+    gets 2 meters per second.
+  caption: What did the teammate believe, that isn’t true here?
+  views:
+  - t: Mistake
+    code:
+    - 18 J before, so 18 J after
+    - '3 kg with 18 J: 3.5 m/s'
+    lit:
+    - 0
+  - t: Fix
+    code:
+    - 6 kg·m/s before and after
+    - '3 kg with 6 kg·m/s: 2 m/s'
+    lit:
+    - 0
+  options:
+  - t: That both carts move on together afterward
+    note: They do. 3 kg is right in both versions.
+  - t: That the momentum is kept
+    note: It is. But the first version never used it.
+  - t: That all the kinetic energy is still there
+    right: true
+    note: Yes. At 2 m/s only 6 J are left. 12 J went into clay and heat.
+  then: The energy isn’t destroyed, but a part of it isn’t motion any more. The momentum can’t hide like that. So start
+    from the momentum.
+- kind: ask
+  alt: A log of two cars that stick on a dry road. Right after the crash they have 8000, two seconds later 0 kilogram meters
+    per second.
+  caption: Two seconds after the crash, the momentum is 0. Where did it go?
+  views:
+  - t: Two cars, dry road
+    code:
+    - 'just before: 8000 kg·m/s'
+    - 'just after: 8000 kg·m/s'
+    - '2 s later: 0 kg·m/s'
+    lit:
+    - 2
+  options:
+  - t: Into heat, together with the energy
+    note: Kinetic energy turns into heat. Momentum never does.
+  - t: Into the road, which rubbed on the wreck
+    right: true
+    note: Yes. That’s a push from outside, and it lasted for 2 s.
+  - t: Into the metal, which was bent in the crash
+    note: Bending takes energy. The momentum was all there just after the crash.
+  then: Compare just before with just after. In that short moment the road hardly matters. Later it does.
+torque:
+- kind: ask
+  alt: A bolt comes loose if you push with 120 newtons at the end of a wrench of 10 centimeters. The next wrench is 20 centimeters
+    long.
+  caption: Take a guess. How hard must you push at the end of the long wrench?
+  guess: twice-the-wrench
+  views:
+  - t: A tight bolt
+    code:
+    - '10 cm wrench: 120 N'
+    - '20 cm wrench: ? N'
+  options:
+  - t: 240 N
+  - t: 120 N
+  - t: 60 N
+- kind: explore
+  alt: A wrench on a bolt with an arrow for the push at its end. A slider moves the hand further out, and the arrow gets
+    shorter.
+  caption: Move the hand further out. What does it do to the push that you need?
+  control: From the bolt to your hand
+  start: 0
+  frames:
+  - t: 10 cm
+    figure:
+      kind: plot
+      alt: A wrench on a bolt. The hand is 10 centimeters from the bolt and has to push down with 120 newtons.
+      caption: 0.1 m × 120 N = 12 N·m
+      axes: false
+      x:
+      - -6
+      - 56
+      y:
+      - -135
+      - 30
+      marks:
+      - line:
+        - - 0
+          - 0
+        - - 10
+          - 0
+      - dots:
+        - - 0
+          - 0
+      - text: bolt
+        at:
+        - 0
+        - 18
+      - arrow:
+        - - 10
+          - 0
+        - - 10
+          - -120
+        t: 120 N
+        at:
+        - 17
+        - -60.0
+        mark: true
+  - t: 20 cm
+    figure:
+      kind: plot
+      alt: A wrench on a bolt. The hand is 20 centimeters from the bolt and has to push down with 60 newtons.
+      caption: 0.2 m × 60 N = 12 N·m
+      axes: false
+      x:
+      - -6
+      - 56
+      y:
+      - -135
+      - 30
+      marks:
+      - line:
+        - - 0
+          - 0
+        - - 20
+          - 0
+      - dots:
+        - - 0
+          - 0
+      - text: bolt
+        at:
+        - 0
+        - 18
+      - arrow:
+        - - 20
+          - 0
+        - - 20
+          - -60
+        t: 60 N
+        at:
+        - 27
+        - -30.0
+        mark: true
+  - t: 30 cm
+    figure:
+      kind: plot
+      alt: A wrench on a bolt. The hand is 30 centimeters from the bolt and has to push down with 40 newtons.
+      caption: 0.3 m × 40 N = 12 N·m
+      axes: false
+      x:
+      - -6
+      - 56
+      y:
+      - -135
+      - 30
+      marks:
+      - line:
+        - - 0
+          - 0
+        - - 30
+          - 0
+      - dots:
+        - - 0
+          - 0
+      - text: bolt
+        at:
+        - 0
+        - 18
+      - arrow:
+        - - 30
+          - 0
+        - - 30
+          - -40
+        t: 40 N
+        at:
+        - 37
+        - -20.0
+        mark: true
+  - t: 40 cm
+    figure:
+      kind: plot
+      alt: A wrench on a bolt. The hand is 40 centimeters from the bolt and has to push down with 30 newtons.
+      caption: 0.4 m × 30 N = 12 N·m
+      axes: false
+      x:
+      - -6
+      - 56
+      y:
+      - -135
+      - 30
+      marks:
+      - line:
+        - - 0
+          - 0
+        - - 40
+          - 0
+      - dots:
+        - - 0
+          - 0
+      - text: bolt
+        at:
+        - 0
+        - 18
+      - arrow:
+        - - 40
+          - 0
+        - - 40
+          - -30
+        t: 30 N
+        at:
+        - 47
+        - -15.0
+        mark: true
+- kind: ask
+  alt: Two sums with the same result. 0.1 meters times 120 newtons is 12. 0.2 meters times 60 newtons is 12.
+  caption: The bolt didn’t change. What is the same with both wrenches?
+  after:
+    guess: twice-the-wrench
+    says:
+      240 N: 'You guessed 240. It’s the other way around: 60 N are enough.'
+      120 N: You guessed 120. The bolt is the same, but 60 N are enough.
+      60 N: You guessed 60. Right!
+  views:
+  - t: Short wrench
+    code:
+    - 120 N × 0.1 m
+    - = 12 N·m
+    lit:
+    - 1
+  - t: Long wrench
+    code:
+    - 60 N × 0.2 m
+    - = 12 N·m
+    lit:
+    - 1
+  options:
+  - t: The force that your hand gives
+    note: 120 N and 60 N. That’s what the long wrench saves you.
+  - t: The way your hand moves
+    note: For the same turn, the hand on the long wrench goes twice as far.
+  - t: Force × distance from the bolt
+    right: true
+    note: Yes. Twice the distance, half the force.
+  then: Force × distance from the turning point is called torque. It says how well a push turns something.
+- kind: ask
+  alt: Two pulls on the same wrench, which points to the right. In the first, the pull points to the right as well, away
+    from the bolt. In the second, it points straight down.
+  caption: 50 N both times, and the same wrench. Why does only the second pull turn the bolt?
+  views:
+  - t: Mistake
+    plane:
+      x:
+      - -1
+      - 7
+      y:
+      - -3
+      - 2
+      stars:
+      - at:
+        - 0
+        - 0
+        t: bolt
+      arrows:
+      - at:
+        - 4
+        - 0
+        t: wrench
+        tone: quiet
+      - from:
+        - 4
+        - 0
+        at:
+        - 6
+        - 0
+        t: pull
+        tone: active
+  - t: Fix
+    plane:
+      x:
+      - -1
+      - 7
+      y:
+      - -3
+      - 2
+      stars:
+      - at:
+        - 0
+        - 0
+        t: bolt
+      arrows:
+      - at:
+        - 4
+        - 0
+        t: wrench
+        tone: quiet
+      - from:
+        - 4
+        - 0
+        at:
+        - 4
+        - -2
+        t: pull
+        tone: active
+  options:
+  - t: The first pull runs right through the bolt
+    right: true
+    note: 'Yes. Make its line longer to the left: it meets the bolt, so the distance is 0.'
+  - t: The first pull is weaker than the second one
+    note: Both are 50 N.
+  - t: The first wrench is too short
+    note: It’s the same wrench.
+  then: 'Take the distance at a right angle to the force: from the turning point to the line of the pull. Along the wrench
+    that’s 0, and across it it’s the whole length.'
+balanced-torques:
+- kind: explore
+  alt: A plank on a post with a 40 newton crate 1 meter to the left and a 20 newton crate to the right. A slider moves the
+    right crate further out, and the plank tips or stays level.
+  caption: Slide the 20 N crate outward. Where does the plank stay level, and why?
+  control: From the post to the 20 N crate
+  start: 0
+  frames:
+  - t: 1 m
+    figure:
+      kind: plot
+      alt: A plank on a post. A 40 newton crate stands 1 meter to the left, a 20 newton crate 1 meters to the right. The
+        left end goes down.
+      caption: Left 40 × 1 = 40, right 20 × 1 = 20 N·m. The left end goes down.
+      axes: false
+      x:
+      - -4
+      - 4
+      y:
+      - -1.6
+      - 1.6
+      marks:
+      - area:
+        - - 0
+          - 0
+        - - -0.4
+          - -1.3
+        - - 0.4
+          - -1.3
+      - line:
+        - - -3.5
+          - -0.56
+        - - 3.5
+          - 0.56
+      - dots:
+        - - -1
+          - 0.0
+      - text: 40 N
+        at:
+        - -1
+        - 0.46
+      - dots:
+        - - 1
+          - 0.32
+        mark: true
+      - text: 20 N
+        at:
+        - 1
+        - 0.78
+  - t: 1.5 m
+    figure:
+      kind: plot
+      alt: A plank on a post. A 40 newton crate stands 1 meter to the left, a 20 newton crate 1.5 meters to the right. The
+        left end goes down.
+      caption: Left 40 × 1 = 40, right 20 × 1.5 = 30 N·m. The left end goes down.
+      axes: false
+      x:
+      - -4
+      - 4
+      y:
+      - -1.6
+      - 1.6
+      marks:
+      - area:
+        - - 0
+          - 0
+        - - -0.4
+          - -1.3
+        - - 0.4
+          - -1.3
+      - line:
+        - - -3.5
+          - -0.56
+        - - 3.5
+          - 0.56
+      - dots:
+        - - -1
+          - 0.0
+      - text: 40 N
+        at:
+        - -1
+        - 0.46
+      - dots:
+        - - 1.5
+          - 0.4
+        mark: true
+      - text: 20 N
+        at:
+        - 1.5
+        - 0.86
+  - t: 2 m
+    figure:
+      kind: plot
+      alt: A plank on a post. A 40 newton crate stands 1 meter to the left, a 20 newton crate 2 meters to the right. It
+        stays level.
+      caption: Left 40 × 1 = 40, right 20 × 2 = 40 N·m. It stays level.
+      axes: false
+      x:
+      - -4
+      - 4
+      y:
+      - -1.6
+      - 1.6
+      marks:
+      - area:
+        - - 0
+          - 0
+        - - -0.4
+          - -1.3
+        - - 0.4
+          - -1.3
+      - line:
+        - - -3.5
+          - -0.0
+        - - 3.5
+          - 0.0
+      - dots:
+        - - -1
+          - 0.16
+      - text: 40 N
+        at:
+        - -1
+        - 0.62
+      - dots:
+        - - 2
+          - 0.16
+        mark: true
+      - text: 20 N
+        at:
+        - 2
+        - 0.62
+  - t: 2.5 m
+    figure:
+      kind: plot
+      alt: A plank on a post. A 40 newton crate stands 1 meter to the left, a 20 newton crate 2.5 meters to the right. The
+        right end goes down.
+      caption: Left 40 × 1 = 40, right 20 × 2.5 = 50 N·m. The right end goes down.
+      axes: false
+      x:
+      - -4
+      - 4
+      y:
+      - -1.6
+      - 1.6
+      marks:
+      - area:
+        - - 0
+          - 0
+        - - -0.4
+          - -1.3
+        - - 0.4
+          - -1.3
+      - line:
+        - - -3.5
+          - 0.56
+        - - 3.5
+          - -0.56
+      - dots:
+        - - -1
+          - 0.32
+      - text: 40 N
+        at:
+        - -1
+        - 0.78
+      - dots:
+        - - 2.5
+          - -0.24
+        mark: true
+      - text: 20 N
+        at:
+        - 2.5
+        - 0.22
+  - t: 3 m
+    figure:
+      kind: plot
+      alt: A plank on a post. A 40 newton crate stands 1 meter to the left, a 20 newton crate 3 meters to the right. The
+        right end goes down.
+      caption: Left 40 × 1 = 40, right 20 × 3 = 60 N·m. The right end goes down.
+      axes: false
+      x:
+      - -4
+      - 4
+      y:
+      - -1.6
+      - 1.6
+      marks:
+      - area:
+        - - 0
+          - 0
+        - - -0.4
+          - -1.3
+        - - 0.4
+          - -1.3
+      - line:
+        - - -3.5
+          - 0.56
+        - - 3.5
+          - -0.56
+      - dots:
+        - - -1
+          - 0.32
+      - text: 40 N
+        at:
+        - -1
+        - 0.78
+      - dots:
+        - - 3
+          - -0.32
+        mark: true
+      - text: 20 N
+        at:
+        - 3
+        - 0.14
+- kind: ask
+  alt: Two empty planks. The first lies with its middle on the post and stays level. The second has its middle 1 meter to
+    the right of the post and tips to the right.
+  caption: No crates at all. Why does the second plank tip?
+  views:
+  - t: Post under the middle
+    code:
+    - 'left part: 3 m'
+    - 'right part: 3 m'
+    - stays level
+  - t: Post 1 m further left
+    code:
+    - 'left part: 2 m'
+    - 'right part: 4 m'
+    - right end goes down
+    lit:
+    - 2
+  options:
+  - t: The post pushes it to the right
+    note: The post only pushes up, right where the plank turns. That’s a distance of 0.
+  - t: The longer part is made of heavier wood
+    note: It’s one and the same plank.
+  - t: Its own weight now turns it as well
+    right: true
+    note: Yes. Its weight acts at its middle, and that’s 1 m from the post.
+  then: Comparing only what lies on the plank is fine if the post stands under its middle. If not, count the weight of the
+    plank, too, at its middle.
+pressure:
+- kind: explore
+  alt: 'Three bars for somebody standing on snow: the weight, the area under the shoes and the pressure. The area can be
+    changed.'
+  caption: From boots (0.05 m²) to big snowshoes (0.3 m²). What happens to the pressure?
+  control: On your feet
+  start: 0
+  frames:
+  - t: 0.05 m²
+    figure:
+      kind: bars
+      alt: 600 newtons on 0.05 square meters of snow give a pressure of 12000 pascals.
+      caption: 600 N ÷ 0.05 m² = 12,000 Pa
+      top: 600
+      bars:
+      - t: Your weight
+        v: 600
+        s: 600 N
+      - t: Area
+        v: 50
+        s: 0.05 m²
+      - t: Pressure
+        v: 120.0
+        s: 12,000 Pa
+        mark: true
+  - t: 0.1 m²
+    figure:
+      kind: bars
+      alt: 600 newtons on 0.1 square meters of snow give a pressure of 6000 pascals.
+      caption: 600 N ÷ 0.1 m² = 6,000 Pa
+      top: 600
+      bars:
+      - t: Your weight
+        v: 600
+        s: 600 N
+      - t: Area
+        v: 100
+        s: 0.1 m²
+      - t: Pressure
+        v: 60.0
+        s: 6,000 Pa
+        mark: true
+  - t: 0.2 m²
+    figure:
+      kind: bars
+      alt: 600 newtons on 0.2 square meters of snow give a pressure of 3000 pascals.
+      caption: 600 N ÷ 0.2 m² = 3,000 Pa
+      top: 600
+      bars:
+      - t: Your weight
+        v: 600
+        s: 600 N
+      - t: Area
+        v: 200
+        s: 0.2 m²
+      - t: Pressure
+        v: 30.0
+        s: 3,000 Pa
+        mark: true
+  - t: 0.3 m²
+    figure:
+      kind: bars
+      alt: 600 newtons on 0.3 square meters of snow give a pressure of 2000 pascals.
+      caption: 600 N ÷ 0.3 m² = 2,000 Pa
+      top: 600
+      bars:
+      - t: Your weight
+        v: 600
+        s: 600 N
+      - t: Area
+        v: 300
+        s: 0.3 m²
+      - t: Pressure
+        v: 20.0
+        s: 2,000 Pa
+        mark: true
+- kind: ask
+  alt: The first note says that snowshoes add weight, so you sink in more. The second note divides 620 newtons by 0.31 square
+    meters and gets 2000 pascals, and the snow holds 3000.
+  caption: Snowshoes add 20 N. A teammate lets the player sink in deeper with them. What was forgotten?
+  views:
+  - t: Mistake
+    code:
+    - 600 N + 20 N = 620 N
+    - heavier, so sinks in more
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 620 N ÷ 0.31 m² = 2000 Pa
+    - the snow holds 3000 Pa
+    lit:
+    - 0
+  options:
+  - t: That snowshoes weigh nothing at all
+    note: They do weigh something, and 20 N are in both notes.
+  - t: How big the area under the feet is
+    right: true
+    note: Yes. A little more weight, on far more snow.
+  - t: How deep the snow is
+    note: Deep or not, it holds 3000 Pa before it gives way.
+  then: Pressure is force ÷ area. 1 N on 1 m² is 1 pascal. It says how hard each bit of the ground is pressed.
+pressure-and-depth:
+- kind: ask
+  alt: Two places to dive, both with fresh water. A lake is 1000 meters wide, a well is 1 meter wide. You are 3 meters deep
+    in each.
+  caption: Take a guess. Where does the water press harder on your ears?
+  guess: lake-or-well
+  views:
+  - t: You dive 3 m deep
+    code:
+    - in a lake, 1000 m wide
+    - in a well, 1 m wide
+  options:
+  - t: In the lake
+  - t: In the well
+  - t: Equally hard in both
+- kind: clues
+  alt: A grid with the depth in meters across and the whole pressure up, in units of 10,000 pascals. A line starts at 10
+    and rises by 1 for each meter. Later a flat line at 14 joins it.
+  caption: Drag the dot. 1 on the way up is 10,000 Pa. The air alone gives 10 of them.
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 16
+  names:
+  - meters deep
+  - × 10,000 Pa
+  clues:
+  - t: fresh water
+    x: -1
+    y: 1
+    is: 10
+  - t: gauge at 14
+    x: 0
+    y: 1
+    is: 14
+    from: 1
+  spot:
+    at:
+    - 2
+    - 4
+    t: you
+  shows:
+  - checks
+  tasks:
+  - t: Each meter of water adds 1 to the 10 from the air. Find three spots that fit.
+    goal:
+      found: 3
+    done: A straight line. It starts at 10 and not at 0, because the air presses, too.
+  - t: Your gauge shows 14, so 140,000 Pa. How deep are you?
+    goal:
+      fits: true
+    done: 4 m deep. 100,000 Pa come from the air, 40,000 Pa from the water.
+  hints:
+  - At 0 m it’s 10. At 1 m it’s 11.
+  - Go to where the two lines cross.
+- kind: ask
+  alt: One square meter of ground, 3 meters deep, in the lake and in the well. In both, 3000 kilograms of water stand above
+    it and press with 30,000 newtons.
+  caption: The lake holds a million times more water. Why doesn’t it press harder on you?
+  after:
+    guess: lake-or-well
+    says:
+      In the lake: You guessed the lake. It has more water, but not above you. It’s equal.
+      In the well: You guessed the well. Its walls don’t squeeze you. It’s equal.
+      Equally hard in both: You guessed equally hard. Right!
+  views:
+  - t: Over 1 m², in the lake
+    code:
+    - '3 m³ of water: 3000 kg'
+    - 30,000 N on 1 m²
+    lit:
+    - 1
+  - t: Over 1 m², in the well
+    code:
+    - '3 m³ of water: 3000 kg'
+    - 30,000 N on 1 m²
+    lit:
+    - 1
+  options:
+  - t: The walls of the well press the water together
+    note: Still water in a well isn’t squeezed by its walls.
+  - t: Just as much water stands above each square meter
+    right: true
+    note: Yes. The other water stands on other ground.
+  - t: Lake water is lighter than well water
+    note: Both are fresh water, 1000 kg in each cubic meter.
+  then: The pressure from a liquid is density × g × depth. For water, with g = 10 m/s², that’s 10,000 Pa for each meter.
+    The air’s 100,000 Pa come on top.
+- kind: ask
+  alt: Two lists. In water, the pressure grows by 100,000 pascals for each 10 meters. In air, it falls from 100,000 to 50,000
+    in the first 5.5 kilometers and to 23,000 in the next 5.5.
+  caption: In water, equal steps give equal changes. Why not in air?
+  views:
+  - t: Down into water
+    code:
+    - '0 m: 100,000 Pa'
+    - '10 m: 200,000 Pa'
+    - '20 m: 300,000 Pa'
+  - t: Up into the air
+    code:
+    - '0 km: 100,000 Pa'
+    - '5.5 km: 50,000 Pa'
+    - '11 km: 23,000 Pa'
+  options:
+  - t: Air gets thinner further up
+    right: true
+    note: Yes. A cubic meter up there has less mass, so it adds less.
+  - t: The Earth hardly pulls air up there
+    note: At 11 km it pulls almost as hard as on the ground.
+  - t: It’s colder up there than in the water
+    note: Cold alone would make the air denser, not thinner.
+  then: density × g × depth needs the same density all the way. Water hardly lets itself be squeezed, so it works. Air does,
+    so it doesn’t.
+buoyancy:
+- kind: ask
+  alt: Two balls of exactly the same size, one of steel and one of wood. Both are held completely under water.
+  caption: Take a guess. Which ball does the water push up harder?
+  guess: steel-or-wood
+  views:
+  - t: Both held under water
+    code:
+    - 'steel ball: 2 liters, 16 kg'
+    - 'wooden ball: 2 liters, 1 kg'
+  options:
+  - t: The steel ball
+  - t: The wooden ball
+  - t: Both equally hard
+- kind: explore
+  alt: A block of 10 centimeters is lowered into water. An arrow shows the push of the water, which grows until the block
+    is completely under. Another arrow shows its weight of 6 newtons.
+  caption: Lower the block. When does the push up stop growing?
+  control: Its bottom below the water line
+  start: 0
+  frames:
+  - t: 0 cm
+    figure:
+      kind: plot
+      alt: A block with its bottom 0 centimeters below the water line. The water pushes up with 0 newtons, the block weighs
+        6 newtons.
+      caption: Water pushes 0 N up, the Earth pulls 6 N down. The water doesn’t push yet.
+      axes: false
+      equal: true
+      x:
+      - -24
+      - 24
+      y:
+      - -18
+      - 12
+      marks:
+      - line:
+        - - -24
+          - 0
+        - - 24
+          - 0
+        dashed: true
+      - area:
+        - - -5
+          - 0
+        - - 5
+          - 0
+        - - 5
+          - 10
+        - - -5
+          - 10
+      - arrow:
+        - - 10
+          - 5.0
+        - - 10
+          - -1.0
+        t: 6 N
+        at:
+        - 15
+        - 2.0
+  - t: 3 cm
+    figure:
+      kind: plot
+      alt: A block with its bottom 3 centimeters below the water line. The water pushes up with 3 newtons, the block weighs
+        6 newtons.
+      caption: Water pushes 3 N up, the Earth pulls 6 N down. Let go now, and it sinks deeper.
+      axes: false
+      equal: true
+      x:
+      - -24
+      - 24
+      y:
+      - -18
+      - 12
+      marks:
+      - line:
+        - - -24
+          - 0
+        - - 24
+          - 0
+        dashed: true
+      - area:
+        - - -5
+          - -3
+        - - 5
+          - -3
+        - - 5
+          - 7
+        - - -5
+          - 7
+      - arrow:
+        - - -10
+          - -3
+        - - -10
+          - 0
+        t: 3 N
+        at:
+        - -16
+        - -1.5
+        mark: true
+      - arrow:
+        - - 10
+          - 2.0
+        - - 10
+          - -4.0
+        t: 6 N
+        at:
+        - 15
+        - -1.0
+  - t: 6 cm
+    figure:
+      kind: plot
+      alt: A block with its bottom 6 centimeters below the water line. The water pushes up with 6 newtons, the block weighs
+        6 newtons.
+      caption: Water pushes 6 N up, the Earth pulls 6 N down. Let go now, and it stays.
+      axes: false
+      equal: true
+      x:
+      - -24
+      - 24
+      y:
+      - -18
+      - 12
+      marks:
+      - line:
+        - - -24
+          - 0
+        - - 24
+          - 0
+        dashed: true
+      - area:
+        - - -5
+          - -6
+        - - 5
+          - -6
+        - - 5
+          - 4
+        - - -5
+          - 4
+      - arrow:
+        - - -10
+          - -6
+        - - -10
+          - 0
+        t: 6 N
+        at:
+        - -16
+        - -3.0
+        mark: true
+      - arrow:
+        - - 10
+          - -1.0
+        - - 10
+          - -7.0
+        t: 6 N
+        at:
+        - 15
+        - -4.0
+  - t: 10 cm
+    figure:
+      kind: plot
+      alt: A block with its bottom 10 centimeters below the water line. The water pushes up with 10 newtons, the block weighs
+        6 newtons.
+      caption: Water pushes 10 N up, the Earth pulls 6 N down. Let go now, and it rises.
+      axes: false
+      equal: true
+      x:
+      - -24
+      - 24
+      y:
+      - -18
+      - 12
+      marks:
+      - line:
+        - - -24
+          - 0
+        - - 24
+          - 0
+        dashed: true
+      - area:
+        - - -5
+          - -10
+        - - 5
+          - -10
+        - - 5
+          - 0
+        - - -5
+          - 0
+      - arrow:
+        - - -10
+          - -10
+        - - -10
+          - 0
+        t: 10 N
+        at:
+        - -16
+        - -5.0
+        mark: true
+      - arrow:
+        - - 10
+          - -5.0
+        - - 10
+          - -11.0
+        t: 6 N
+        at:
+        - 15
+        - -8.0
+  - t: 14 cm
+    figure:
+      kind: plot
+      alt: A block with its bottom 14 centimeters below the water line. The water pushes up with 10 newtons, the block weighs
+        6 newtons.
+      caption: Water pushes 10 N up, the Earth pulls 6 N down. Let go now, and it rises.
+      axes: false
+      equal: true
+      x:
+      - -24
+      - 24
+      y:
+      - -18
+      - 12
+      marks:
+      - line:
+        - - -24
+          - 0
+        - - 24
+          - 0
+        dashed: true
+      - area:
+        - - -5
+          - -14
+        - - 5
+          - -14
+        - - 5
+          - -4
+        - - -5
+          - -4
+      - arrow:
+        - - -10
+          - -10
+        - - -10
+          - 0
+        t: 10 N
+        at:
+        - -16
+        - -5.0
+        mark: true
+      - arrow:
+        - - 10
+          - -9.0
+        - - 10
+          - -15.0
+        t: 6 N
+        at:
+        - 15
+        - -12.0
+- kind: ask
+  alt: The sums for both balls. Each one pushes 2 liters of water aside, and that water weighs 20 newtons. The steel ball
+    weighs 160 newtons, the wooden one 10.
+  caption: The push is 20 N for both. What decides how big it is?
+  after:
+    guess: steel-or-wood
+    says:
+      The steel ball: You guessed steel. It’s heavier, but it takes up just as much room. The push is equal.
+      The wooden ball: You guessed wood. It rises because it weighs so little. The push is equal.
+      Both equally hard: You guessed equally hard. Right!
+  views:
+  - t: Steel ball
+    code:
+    - makes 2 liters make room
+    - 'push up: 20 N'
+    - 'its weight: 160 N'
+    lit:
+    - 0
+    - 1
+  - t: Wooden ball
+    code:
+    - makes 2 liters make room
+    - 'push up: 20 N'
+    - 'its weight: 10 N'
+    lit:
+    - 0
+    - 1
+  options:
+  - t: The weight of the ball itself, steel or wood
+    note: 160 N and 10 N are very different. The push isn’t.
+  - t: How deep under the surface each ball is held
+    note: Once it’s all under, going deeper changes nothing.
+  - t: The weight of the water that had to make room
+    right: true
+    note: Yes. 2 liters of water have 2 kg and weigh 20 N.
+  then: Water pushes a thing up as hard as the water weighs that it pushes aside. 1 liter of water has 1 kg, so that’s 10
+    N for each liter.
+floating-or-sinking:
+- kind: clues
+  alt: A grid with liters across and kilograms up. A slanted line holds everything that has as much mass as the same amount
+    of water. Later a flat line at 6 kilograms joins it.
+  caption: Drag the dot. Above the slanted line things sink, below it they float.
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 8
+  names:
+  - liters
+  - kilograms
+  clues:
+  - t: like water
+    x: -1
+    y: 1
+    is: 0
+  - t: 6 kg of steel
+    x: 0
+    y: 1
+    is: 6
+    from: 1
+  spot:
+    at:
+    - 1
+    - 6
+    t: thing
+  shows:
+  - checks
+  tasks:
+  - t: 1 liter of water has 1 kg. Find three things that are just as dense, so they neither rise nor sink.
+    goal:
+      found: 3
+    done: As many kilograms as liters. With more kilograms than that, it sinks.
+  - t: You have 6 kg of steel. As a lump it’s less than 1 liter and sinks. Beat it into a hull. How many liters must the
+      hull take up, so that it just doesn’t sink?
+    goal:
+      fits: true
+    done: 6 liters, mostly air. Any bigger, and the steel floats with its edge above the water.
+  hints:
+  - 3 liters and 3 kg fit. Two more?
+  - Stay at 6 kg and go to where the two lines cross.
+- kind: ask
+  alt: 'The first rule sinks everything above 1000 kilograms. The fixed rule compares the ship with the water it can push
+    aside: 50,000 against 200,000 kilograms.'
+  caption: In the game, every big ship sank at once. What was wrong with the first rule?
+  views:
+  - t: Mistake
+    code:
+    - 'ship: 50,000 kg'
+    - 'more than 1000 kg: sinks'
+    lit:
+    - 1
+  - t: Fix
+    code:
+    - 'ship: 50,000 kg'
+    - 'same room in water: 200,000 kg'
+    - 'lighter than that: floats'
+    lit:
+    - 1
+    - 2
+  options:
+  - t: The limit of 1000 kg is too low
+    note: No limit works. A 1 g grain of sand sinks.
+  - t: It looks at the mass and not at the room
+    right: true
+    note: Yes. A heavy thing floats if it’s big enough.
+  - t: It forgets that steel is a heavy material
+    note: 50,000 kg is in both. That’s all the steel there is.
+  then: 'Compare a thing with the same amount of water. Denser than water: it sinks. Less dense: it floats, and then it
+    pushes aside just as much water as it weighs.'
+- kind: ask
+  alt: A balloon with 2 liters of air is pulled down. At the surface it is pushed up with 20 newtons. At 10 meters it has
+    only 1 liter and is pushed up with 10 newtons.
+  caption: For a stone, depth doesn’t matter. Why is the balloon pushed up less down there?
+  views:
+  - t: Just below the surface
+    code:
+    - 'pressure: 100,000 Pa'
+    - 'balloon: 2 liters'
+    - 'push up: 20 N'
+  - t: 10 m down
+    code:
+    - 'pressure: 200,000 Pa'
+    - 'balloon: 1 liter'
+    - 'push up: 10 N'
+    lit:
+    - 1
+  options:
+  - t: The water is thinner down there
+    note: Water has almost the same density at any depth.
+  - t: The Earth pulls the balloon harder there
+    note: 10 m make no difference to that.
+  - t: The water squeezes it to a smaller size
+    right: true
+    note: Yes. Twice the pressure, half the room, half the push.
+  then: “Depth doesn’t matter” holds for things that keep their size, such as stone and steel. Air doesn’t, so a balloon
+    or a diver’s lungs change on the way down.

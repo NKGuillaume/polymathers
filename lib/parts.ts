@@ -110,6 +110,18 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["position-and-velocity", "Describing motion"],
     ["newtons-first-law", "Forces"],
     ["free-fall", "Gravity and circular motion"],
+    ["kinetic-energy", "Energy"],
+    ["mass-times-velocity", "Collisions, rotation and fluids"],
+    ["springs-pull-back", "Springs and simulation"],
+    ["three-checks-for-a-broken-game", "Capstone: Fix the Game"],
+  ],
+  "waves-electricity-and-modern-physics": [
+    ["frequency-wavelength-and-speed", "Waves and sound"],
+    ["electric-charge", "Electric circuits"],
+    ["magnetic-force", "Magnetism and electronics"],
+    ["radio-waves", "Signals and noise"],
+    ["heat-flow", "Modern physics"],
+    ["one-voice-message", "Capstone: One voice message"],
   ],
   "statistics-hands-on": [
     ["adding-chances", "Probability and Bayes"],

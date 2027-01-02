@@ -1,0 +1,812 @@
+heat-flow:
+- kind: ask
+  alt: A metal spoon and a wooden spoon have been lying side by side in a cool room all night.
+  caption: A metal spoon and a wooden one lay in the same cool room all night. You touch both. Metal feels far colder. Take
+    a guess. Which one is colder?
+  guess: two-spoons
+  views:
+  - t: Metal spoon
+    code:
+    - feels ice cold
+  - t: Wooden spoon
+    code:
+    - feels all right
+  options:
+  - t: The metal one
+  - t: The wooden one
+  - t: Neither
+- kind: ask
+  alt: A hand at 33 degrees touches metal and wood, both at 18 degrees. Through metal, heat runs off fast. Through wood it
+    runs off slowly.
+  caption: Neither! A thermometer shows 18 degrees on both. What does your hand feel, then?
+  after:
+    guess: two-spoons
+    says:
+      The metal one: You guessed the metal one. They’re equally cold!
+      The wooden one: You guessed the wooden one. They’re equally cold!
+      Neither: You guessed neither. Right!
+  views:
+  - t: Hand on metal
+    code:
+    - 33 degrees → 18 degrees
+    - heat runs off fast
+  - t: Hand on wood
+    code:
+    - 33 degrees → 18 degrees
+    - heat runs off slowly
+  options:
+  - t: How much cold flows into it
+    note: There’s nothing called cold that flows.
+  - t: How fast the heat leaves it
+    right: true
+    note: Yes. And metal passes it on quickly.
+  - t: How hot the spoon really is
+    note: Then both would feel the same.
+  then: '**Heat** is energy that flows from hotter to cooler, by itself and only in this direction. The bigger the difference,
+    the faster it flows. What lies in between slows it down.'
+- kind: explore
+  alt: 'How warm a chip gets in a room of 20 degrees. A slider changes the watts it makes: 1 watt gives 30 degrees, 2 watts
+    40, 4 watts 60, 6 watts 80.'
+  caption: This chip has to be 10 degrees warmer than the room for each watt it gets rid of. Give it more to do. Where does
+    it settle?
+  control: Watts
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: bars
+      alt: A chip that makes 1 watts of heat settles at 30 degrees in a room of 20 degrees.
+      caption: 1 × 10 = 10 degrees above the room.
+      top: 90
+      bars:
+      - t: room
+        v: 20
+        s: 20 degrees
+      - t: chip
+        v: 30
+        s: 30 degrees
+        mark: true
+  - t: '2'
+    figure:
+      kind: bars
+      alt: A chip that makes 2 watts of heat settles at 40 degrees in a room of 20 degrees.
+      caption: 2 × 10 = 20 degrees above the room.
+      top: 90
+      bars:
+      - t: room
+        v: 20
+        s: 20 degrees
+      - t: chip
+        v: 40
+        s: 40 degrees
+        mark: true
+  - t: '4'
+    figure:
+      kind: bars
+      alt: A chip that makes 4 watts of heat settles at 60 degrees in a room of 20 degrees.
+      caption: 4 × 10 = 40 degrees above the room.
+      top: 90
+      bars:
+      - t: room
+        v: 20
+        s: 20 degrees
+      - t: chip
+        v: 60
+        s: 60 degrees
+        mark: true
+  - t: '6'
+    figure:
+      kind: bars
+      alt: A chip that makes 6 watts of heat settles at 80 degrees in a room of 20 degrees.
+      caption: 6 × 10 = 60 degrees above the room.
+      top: 90
+      bars:
+      - t: room
+        v: 20
+        s: 20 degrees
+      - t: chip
+        v: 80
+        s: 80 degrees
+        mark: true
+- kind: ask
+  alt: A phone at 30 degrees takes in 4 watts and gives off 1. At 60 degrees it takes in 4 watts and gives off 4.
+  caption: At 4 W, the phone climbs to 60 degrees and then stops climbing. Why there?
+  views:
+  - t: At 30 degrees
+    code:
+    - 'in:  4 W'
+    - 'out: 1 W   it gets warmer'
+  - t: At 60 degrees
+    code:
+    - 'in:  4 W'
+    - 'out: 4 W   it stays'
+  options:
+  - t: There, just as much goes out as comes in
+    right: true
+    note: Yes. A bigger difference pushes out more watts.
+  - t: There, the chip stops making any heat
+    note: It still makes its 4 W.
+  - t: There, the battery turns the power down
+    note: It may do that later. Here it’s still 4 W.
+  then: 'Warmer until **out = in**. So: temperature = room + watts × degrees for each watt. To keep it cool, make fewer watts,
+    or make the way out easier.'
+entropy:
+- kind: ask
+  alt: A box with 100 coins, all showing heads. You shake it once a second and look each time.
+  caption: 100 coins in a box, all showing heads. You shake it once in a second. Take a guess. How long until all show heads
+    again?
+  guess: all-heads-again
+  views:
+  - t: Now
+    code:
+    - 100 coins, all heads
+  - t: Shake, look, shake
+    code:
+    - all heads again after ?
+  options:
+  - t: About a day
+  - t: About 100 years
+  - t: Far longer than the universe is old
+- kind: explore
+  alt: 'How common each share of heads is. A slider changes the number of coins: 4, 10, 40 and 200. With 4, all shares come
+    up now and then. With 200, nearly only shares close to half.'
+  caption: The curve shows how often each share of heads comes up. Take more coins. What happens to “all heads”, at the right
+    edge?
+  control: Coins
+  start: 0
+  frames:
+  - t: '4'
+    figure:
+      kind: plot
+      alt: How common each share of heads is with 4 coins. The peak is at 50 percent. With more coins it gets narrower.
+      caption: 'All 4 heads: 1 time in 16.'
+      x: [0, 100]
+      y: [0, 1.15]
+      xlabel: '% heads'
+      xticks: [0, 25, 50, 75, 100]
+      yticks: []
+      marks:
+      - line: [[0.0, 0.167], [25.0, 0.667], [50.0, 1.0], [75.0, 0.667], [100.0, 0.167]]
+        mark: true
+      - dots: [[0.0, 0.167], [25.0, 0.667], [50.0, 1.0], [75.0, 0.667], [100.0, 0.167]]
+        mark: true
+  - t: '10'
+    figure:
+      kind: plot
+      alt: How common each share of heads is with 10 coins. The peak is at 50 percent. With more coins it gets narrower.
+      caption: 'All 10 heads: 1 time in 1024.'
+      x: [0, 100]
+      y: [0, 1.15]
+      xlabel: '% heads'
+      xticks: [0, 25, 50, 75, 100]
+      yticks: []
+      marks:
+      - line: [[0.0, 0.004], [10.0, 0.04], [20.0, 0.179], [30.0, 0.476], [40.0, 0.833], [50.0, 1.0], [60.0, 0.833], [70.0,
+            0.476], [80.0, 0.179], [90.0, 0.04], [100.0, 0.004]]
+        mark: true
+      - dots: [[0.0, 0.004], [10.0, 0.04], [20.0, 0.179], [30.0, 0.476], [40.0, 0.833], [50.0, 1.0], [60.0, 0.833], [70.0,
+            0.476], [80.0, 0.179], [90.0, 0.04], [100.0, 0.004]]
+        mark: true
+  - t: '40'
+    figure:
+      kind: plot
+      alt: How common each share of heads is with 40 coins. The peak is at 50 percent. With more coins it gets narrower.
+      caption: 'All 40 heads: 1 time in a trillion.'
+      x: [0, 100]
+      y: [0, 1.15]
+      xlabel: '% heads'
+      xticks: [0, 25, 50, 75, 100]
+      yticks: []
+      marks:
+      - line: [[0.0, 0.0], [2.5, 0.0], [5.0, 0.0], [7.5, 0.0], [10.0, 0.0], [12.5, 0.0], [15.0, 0.0], [17.5, 0.0], [20.0,
+            0.001], [22.5, 0.002], [25.0, 0.006], [27.5, 0.017], [30.0, 0.041], [32.5, 0.087], [35.0, 0.168], [37.5, 0.292],
+          [40.0, 0.456], [42.5, 0.644], [45.0, 0.823], [47.5, 0.952], [50.0, 1.0], [52.5, 0.952], [55.0, 0.823], [57.5, 0.644],
+          [60.0, 0.456], [62.5, 0.292], [65.0, 0.168], [67.5, 0.087], [70.0, 0.041], [72.5, 0.017], [75.0, 0.006], [77.5,
+            0.002], [80.0, 0.001], [82.5, 0.0], [85.0, 0.0], [87.5, 0.0], [90.0, 0.0], [92.5, 0.0], [95.0, 0.0], [97.5, 0.0],
+          [100.0, 0.0]]
+        mark: true
+  - t: '200'
+    figure:
+      kind: plot
+      alt: How common each share of heads is with 200 coins. The peak is at 50 percent. With more coins it gets narrower.
+      caption: Only “about half” is left.
+      x: [0, 100]
+      y: [0, 1.15]
+      xlabel: '% heads'
+      xticks: [0, 25, 50, 75, 100]
+      yticks: []
+      marks:
+      - line: [[0.0, 0.0], [1.0, 0.0], [2.0, 0.0], [3.0, 0.0], [4.0, 0.0], [5.0, 0.0], [6.0, 0.0], [7.0, 0.0], [8.0, 0.0],
+          [9.0, 0.0], [10.0, 0.0], [11.0, 0.0], [12.0, 0.0], [13.0, 0.0], [14.0, 0.0], [15.0, 0.0], [16.0, 0.0], [17.0, 0.0],
+          [18.0, 0.0], [19.0, 0.0], [20.0, 0.0], [21.0, 0.0], [22.0, 0.0], [23.0, 0.0], [24.0, 0.0], [25.0, 0.0], [26.0, 0.0],
+          [27.0, 0.0], [28.0, 0.0], [29.0, 0.0], [30.0, 0.0], [31.0, 0.0], [32.0, 0.0], [33.0, 0.0], [34.0, 0.0], [35.0, 0.0],
+          [36.0, 0.0], [37.0, 0.001], [38.0, 0.003], [39.0, 0.008], [40.0, 0.018], [41.0, 0.039], [42.0, 0.077], [43.0, 0.141],
+          [44.0, 0.238], [45.0, 0.369], [46.0, 0.529], [47.0, 0.699], [48.0, 0.853], [49.0, 0.961], [50.0, 1.0], [51.0, 0.961],
+          [52.0, 0.853], [53.0, 0.699], [54.0, 0.529], [55.0, 0.369], [56.0, 0.238], [57.0, 0.141], [58.0, 0.077], [59.0,
+            0.039], [60.0, 0.018], [61.0, 0.008], [62.0, 0.003], [63.0, 0.001], [64.0, 0.0], [65.0, 0.0], [66.0, 0.0], [67.0,
+            0.0], [68.0, 0.0], [69.0, 0.0], [70.0, 0.0], [71.0, 0.0], [72.0, 0.0], [73.0, 0.0], [74.0, 0.0], [75.0, 0.0],
+          [76.0, 0.0], [77.0, 0.0], [78.0, 0.0], [79.0, 0.0], [80.0, 0.0], [81.0, 0.0], [82.0, 0.0], [83.0, 0.0], [84.0, 0.0],
+          [85.0, 0.0], [86.0, 0.0], [87.0, 0.0], [88.0, 0.0], [89.0, 0.0], [90.0, 0.0], [91.0, 0.0], [92.0, 0.0], [93.0, 0.0],
+          [94.0, 0.0], [95.0, 0.0], [96.0, 0.0], [97.0, 0.0], [98.0, 0.0], [99.0, 0.0], [100.0, 0.0]]
+        mark: true
+- kind: ask
+  alt: With 100 coins there is one way for all heads, and about 100 billion billion billion ways for half heads. All ways
+    together are about 1,000 billion billion billion.
+  caption: Far longer than the universe is old! Yet no coin avoids heads. What makes it so rare?
+  after:
+    guess: all-heads-again
+    says:
+      About a day: You guessed a day. It’s far longer than the universe is old!
+      About 100 years: You guessed 100 years. It’s far longer than the universe is old!
+      Far longer than the universe is old: You guessed far longer than the universe. Right!
+  views:
+  - t: 100 coins
+    code:
+    - 'all heads:    1 way'
+    - 'half heads:   10²⁹ ways'
+    - 'all together: 10³⁰ ways'
+  options:
+  - t: Each shake pushes the coins toward tails
+    note: Each coin is as free as before.
+  - t: It’s one way among unbelievably many
+    right: true
+    note: Yes. Each way is equally likely, but there are so many others.
+  - t: The coins remember how they lay before
+    note: Coins have no memory.
+  then: The more ways there are for something, the more often you see it. **Entropy** measures the number of ways. By itself,
+    it grows, because nearly all ways lie there.
+- kind: ask
+  alt: Two blocks, one hot and one cold. Energy in packets can lie in more ways when it is spread over both blocks than when
+    it is all in one.
+  caption: Now take heat. Energy lies in the trembling of atoms. Why does it go from the hot block to the cold one?
+  views:
+  - t: All in the hot block
+    code:
+    - few ways
+  - t: Spread over both
+    code:
+    - far, far more ways
+  options:
+  - t: Spread out, it can lie in far more ways
+    right: true
+    note: Yes. It’s the coins again, with far more of them.
+  - t: The cold block pulls the energy in
+    note: Nothing pulls. It’s passed around at random.
+  - t: Spread out, there’s less energy in all
+    note: Just as much as before.
+  then: So heat flows from hot to cold, milk spreads in coffee, and no broken cup comes back together. To sort something,
+    as a fridge does, you have to make **more entropy somewhere else**.
+light-packets:
+- kind: ask
+  alt: Two lamps shine on a piece of metal. One is a dazzling red one, the other a very dim blue one.
+  caption: Light can knock electrons out of metal. You have a dazzling red lamp and a very dim blue one. Take a guess. Which
+    one frees electrons?
+  guess: red-or-blue
+  views:
+  - t: Lamp 1
+    code:
+    - red, 1000 times as bright
+  - t: Lamp 2
+    code:
+    - blue, barely visible
+  options:
+  - t: Only the bright red one
+  - t: Only the dim blue one
+  - t: Both, the red one more
+- kind: explore
+  alt: 'The energy of one photon next to the energy an electron needs. A slider changes the color: red 1.8, green 2.4, blue
+    2.8 and ultraviolet 4 electronvolts. An electron needs 2.1.'
+  caption: Light arrives in packets. One electron takes one packet. Change the color. When does an electron get out?
+  control: Color
+  start: 0
+  frames:
+  - t: red
+    figure:
+      kind: bars
+      alt: A red photon brings 1.8 electronvolts. An electron needs 2.1 to get out.
+      caption: Too little. Nothing comes out.
+      top: 4.4
+      bars:
+      - t: photon
+        v: 1.8
+        s: 1.8 eV
+        mark: true
+      - t: needed
+        v: 2.1
+        s: 2.1 eV
+  - t: green
+    figure:
+      kind: bars
+      alt: A green photon brings 2.4 electronvolts. An electron needs 2.1 to get out.
+      caption: 0.3 eV are left.
+      top: 4.4
+      bars:
+      - t: photon
+        v: 2.4
+        s: 2.4 eV
+        mark: true
+      - t: needed
+        v: 2.1
+        s: 2.1 eV
+  - t: blue
+    figure:
+      kind: bars
+      alt: A blue photon brings 2.8 electronvolts. An electron needs 2.1 to get out.
+      caption: 0.7 eV are left.
+      top: 4.4
+      bars:
+      - t: photon
+        v: 2.8
+        s: 2.8 eV
+        mark: true
+      - t: needed
+        v: 2.1
+        s: 2.1 eV
+  - t: UV
+    figure:
+      kind: bars
+      alt: A ultraviolet photon brings 4.0 electronvolts. An electron needs 2.1 to get out.
+      caption: 1.9 eV are left.
+      top: 4.4
+      bars:
+      - t: photon
+        v: 4.0
+        s: 4.0 eV
+        mark: true
+      - t: needed
+        v: 2.1
+        s: 2.1 eV
+- kind: ask
+  alt: The bright red lamp sends a thousand photons of 1.8 electronvolts, the dim blue one sends one photon of 2.8. An electron
+    needs 2.1.
+  caption: Only the blue one! The red lamp brings far more energy in all. Why isn’t that enough?
+  after:
+    guess: red-or-blue
+    says:
+      Only the bright red one: You guessed red. It’s only the dim blue one!
+      Only the dim blue one: You guessed blue. Right!
+      Both, the red one more: You guessed both. It’s only the dim blue one!
+  views:
+  - t: Red
+    code:
+    - 1000 packets of 1.8 eV
+    - 'needed: 2.1 eV'
+  - t: Blue
+    code:
+    - 1 packet of 2.8 eV
+    - 'needed: 2.1 eV'
+  options:
+  - t: Each electron takes just one packet, and it’s too small
+    right: true
+    note: Yes. A thousand times too little is still too little.
+  - t: Red light is slower and arrives too late
+    note: All light runs equally fast.
+  - t: Metal reflects red light and lets in blue
+    note: A bit. But even red light that gets in frees nothing.
+  then: 'A packet of light is a **photon**. Its energy goes with the **frequency**: blue photons are bigger than red ones.
+    Brighter light only means more of them.'
+- kind: ask
+  alt: Blue light knocks electrons out of a metal. Lamp A is dim, lamp B is ten times as bright.
+  caption: Same blue, but 10 times as bright. What’s different about the electrons that come out?
+  views:
+  - t: Dim blue
+    code:
+    - 100 photons
+    - 100 electrons, 0.7 eV each
+  - t: Bright blue
+    code:
+    - 1000 photons
+    - '? electrons, ? eV each'
+  options:
+  - t: There are just as many, each with 7 eV
+    note: One electron, one photon. Nobody gets ten.
+  - t: There are more of them, each with 0.7 eV
+    right: true
+    note: Yes. More packets of the same size.
+  - t: There are more of them, and each is faster
+    note: Each photon is as big as before.
+  then: '**Color** decides how much each electron gets, **brightness** how many get some. Your camera works like that, and
+    a solar cell as well.'
+energy-steps:
+- kind: ask
+  alt: A glass tube with glowing hydrogen gas. Its light goes through a prism that spreads it out by color.
+  caption: Hydrogen glows pink in a tube. You spread its light with a prism. Take a guess. What do you see?
+  guess: hydrogen-light
+  views:
+  - t: A tube of hydrogen
+    code:
+    - it glows pink
+  - t: Through a prism
+    code:
+    - '?'
+  options:
+  - t: A whole rainbow
+  - t: A rainbow that’s mostly pink
+  - t: A few thin lines, dark in between
+- kind: explore
+  alt: An electron in a hydrogen atom falls from one step to another. A slider chooses the fall. 3 to 2 gives 1.9 electronvolts,
+    4 to 2 gives 2.55, 5 to 2 gives 2.86, and 2 to 1 gives 10.2.
+  caption: The electron can only stand on certain steps, 1, 2, 3 and so on. Let it fall. Which photons can you see?
+  control: Fall
+  start: 0
+  frames:
+  - t: 3→2
+    figure:
+      kind: bars
+      alt: An electron in hydrogen falls from step 3 to step 2 and sends a photon of 1.9 electronvolts.
+      caption: Red. You can see this line.
+      top: 12
+      bars:
+      - t: photon
+        v: 1.9
+        s: 1.9 eV
+        mark: true
+      - t: red light
+        v: 1.8
+        s: from 1.7 eV
+      - t: violet
+        v: 3.1
+        s: up to 3.1 eV
+  - t: 4→2
+    figure:
+      kind: bars
+      alt: An electron in hydrogen falls from step 4 to step 2 and sends a photon of 2.55 electronvolts.
+      caption: Blue-green. You can see it.
+      top: 12
+      bars:
+      - t: photon
+        v: 2.55
+        s: 2.55 eV
+        mark: true
+      - t: red light
+        v: 1.8
+        s: from 1.7 eV
+      - t: violet
+        v: 3.1
+        s: up to 3.1 eV
+  - t: 5→2
+    figure:
+      kind: bars
+      alt: An electron in hydrogen falls from step 5 to step 2 and sends a photon of 2.86 electronvolts.
+      caption: Violet-blue. You can see it.
+      top: 12
+      bars:
+      - t: photon
+        v: 2.86
+        s: 2.86 eV
+        mark: true
+      - t: red light
+        v: 1.8
+        s: from 1.7 eV
+      - t: violet
+        v: 3.1
+        s: up to 3.1 eV
+  - t: 2→1
+    figure:
+      kind: bars
+      alt: An electron in hydrogen falls from step 2 to step 1 and sends a photon of 10.2 electronvolts.
+      caption: 'Far beyond violet: ultraviolet.'
+      top: 12
+      bars:
+      - t: photon
+        v: 10.2
+        s: 10.2 eV
+        mark: true
+      - t: red light
+        v: 1.8
+        s: from 1.7 eV
+      - t: violet
+        v: 3.1
+        s: up to 3.1 eV
+- kind: ask
+  alt: 'Hydrogen’s visible light: lines at 1.9, 2.55 and 2.86 electronvolts, and nothing between them.'
+  caption: A few thin lines! Why is there nothing between them?
+  after:
+    guess: hydrogen-light
+    says:
+      A whole rainbow: You guessed a rainbow. It’s just a few thin lines!
+      A rainbow that’s mostly pink: You guessed a pink rainbow. It’s just a few thin lines!
+      A few thin lines, dark in between: You guessed a few lines. Right!
+  views:
+  - t: Light from hydrogen
+    code:
+    - 1.90 eV  red
+    - 2.55 eV  blue-green
+    - 2.86 eV  violet-blue
+    - 'in between: nothing'
+  options:
+  - t: The electron has no step in between
+    right: true
+    note: Yes. A fall always goes from one step to another.
+  - t: The photons in between are too weak to see
+    note: Not even a detector finds one.
+  - t: The glass swallows all the other colors
+    note: Glass lets them all through.
+  then: 'In an atom, an electron can only have certain energies: **energy steps**. If it falls, a photon takes along exactly
+    the **difference**. Each kind of atom has its own steps, so its own lines, like a fingerprint.'
+- kind: ask
+  alt: White light goes through cool hydrogen. Behind the gas, the rainbow has dark lines in the same places where hydrogen
+    glows.
+  caption: Now white light shines through cool gas. Behind it, a few thin lines are missing from the rainbow. Where did they
+    go?
+  views:
+  - t: In
+    code:
+    - all colors
+  - t: Out
+    code:
+    - all but a few lines
+    - the same ones the gas
+    - would glow in
+  options:
+  - t: The gas is too thick for the light
+    note: The neighboring colors get through.
+  - t: Those photons lifted electrons up a step
+    right: true
+    note: Yes. What fits down also fits up.
+  - t: The gas gives off those colors itself
+    note: Then they’d be brighter, not missing.
+  then: 'Up a step, an atom **swallows** a photon. Down a step, it **sends** one. That’s how we know what stars are made of:
+    nobody ever had to go there.'
+moving-clocks:
+- kind: ask
+  alt: A spaceship flies past at half the speed of light and turns on its headlight.
+  caption: A ball thrown forward from a train is faster than one thrown by you. A ship flies at half the speed of light and
+    turns on its headlight. Take a guess. How fast is its light for you?
+  guess: light-from-a-ship
+  views:
+  - t: The ship
+    code:
+    - 150,000 km/s
+  - t: Its light
+    code:
+    - '? km/s'
+  options:
+  - t: 450,000 km/s
+  - t: 300,000 km/s
+  - t: Somewhere in between
+- kind: ask
+  alt: 'A light clock: a flash goes up to a mirror and down. On board it goes straight up. Seen from outside, the mirror moves
+    on, so the flash goes along a slanted line.'
+  caption: '300,000 km/s, as always! Now build a clock: a flash goes up to a mirror, and that’s a tick. Seen from outside,
+    the ship moves on. What does the flash do?'
+  after:
+    guess: light-from-a-ship
+    says:
+      450,000 km/s: You guessed 450,000. It’s 300,000 km/s, as always!
+      300,000 km/s: You guessed 300,000 km/s. Right!
+      Somewhere in between: You guessed in between. It’s 300,000 km/s, as always!
+  views:
+  - t: On board
+    code:
+    - 'straight up: 4 m'
+  - t: Seen from outside
+    code:
+    - 'slanted: 5 m'
+    - not any faster
+  options:
+  - t: It goes a longer way, so a tick takes longer
+    right: true
+    note: Yes. For light, longer always means later.
+  - t: It goes a longer way, but faster, so it’s the same
+    note: A ball would. Light is never faster.
+  - t: It misses the mirror, because the ship moves on
+    note: On board, it goes straight up and hits.
+  then: 'Light is **equally fast for everybody**. So seen from outside, a moving clock needs longer for each tick: it **runs
+    slow**.'
+- kind: explore
+  alt: 'How long one second on board takes, seen by us. A slider changes the speed: at 10 percent of the speed of light 1.005
+    seconds, at 60 percent 1.25, at 80 percent 1.67, at 99 percent 7.1.'
+  caption: Make the ship faster. How long does one of its seconds take, seen by us?
+  control: '% of light speed'
+  start: 0
+  frames:
+  - t: '10'
+    figure:
+      kind: bars
+      alt: At 10 percent of the speed of light, one second on board takes 1.005 seconds for us.
+      caption: Hardly any difference, at 30,000 km/s.
+      top: 7.5
+      bars:
+      - t: on board
+        v: 1
+        s: 1 s
+      - t: for us
+        v: 1.005
+        s: 1.005 s
+        mark: true
+  - t: '60'
+    figure:
+      kind: bars
+      alt: At 60 percent of the speed of light, one second on board takes 1.25 seconds for us.
+      caption: 'The slanted way: 5 instead of 4.'
+      top: 7.5
+      bars:
+      - t: on board
+        v: 1
+        s: 1 s
+      - t: for us
+        v: 1.25
+        s: 1.25 s
+        mark: true
+  - t: '80'
+    figure:
+      kind: bars
+      alt: At 80 percent of the speed of light, one second on board takes 1.67 seconds for us.
+      caption: 'The slanted way: 5 instead of 3.'
+      top: 7.5
+      bars:
+      - t: on board
+        v: 1
+        s: 1 s
+      - t: for us
+        v: 1.67
+        s: 1.67 s
+        mark: true
+  - t: '99'
+    figure:
+      kind: bars
+      alt: At 99 percent of the speed of light, one second on board takes 7.1 seconds for us.
+      caption: Now a year on board is 7 years for us.
+      top: 7.5
+      bars:
+      - t: on board
+        v: 1
+        s: 1 s
+      - t: for us
+        v: 7.1
+        s: 7.1 s
+        mark: true
+- kind: ask
+  alt: A twin flies for 10 years at 60 percent of the speed of light and comes back. 8 years have passed on board.
+  caption: A twin flies off at 60% and is back after 10 of our years. The clock on board shows 8. How old is the twin?
+  views:
+  - t: The one at home
+    code:
+    - 10 years older
+  - t: The traveler
+    code:
+    - 'clock: 8 years'
+    - 'twin:  ? years older'
+  options:
+  - t: 10 years older, only the clock ran slow
+    note: Then they’d notice on board that it’s wrong.
+  - t: 8 years older, like the clock
+    right: true
+    note: Yes. Heart, hair and thoughts are clocks as well.
+  - t: 12.5 years older, traveling is tiring
+    note: On board, less time passes, not more.
+  then: It isn’t the clock, it’s **time**. On board, all is normal. Only when you meet again do you see that less time has
+    passed for one of you.
+gps-and-gravity:
+- kind: ask
+  alt: A GPS satellite’s clock gains 38 millionths of a second a day. Nobody corrects it.
+  caption: A clock in a GPS satellite gains 38 millionths of a second each day. Suppose nobody corrected it. Take a guess.
+    How far off is the distance to it after one day?
+  guess: one-day-without
+  views:
+  - t: The clock
+    code:
+    - 38 millionths of a second ahead
+  - t: The distance
+    code:
+    - off by ?
+  options:
+  - t: About a centimeter
+  - t: About the length of a car
+  - t: About 11 kilometers
+- kind: explore
+  alt: 'How far off a distance gets through a clock error. A slider changes the error: 0.01 millionths of a second is 3 meters,
+    0.1 is 30, 1 is 300 and 10 is 3000 meters.'
+  caption: Your phone measures how long a signal was on its way, and turns it into meters. Make the clock worse. How much
+    does the distance suffer?
+  control: Millionths of a s
+  start: 0
+  frames:
+  - t: '0.01'
+    figure:
+      kind: bars
+      alt: A clock error of 0.01 millionths of a second puts a distance off by 3 meters.
+      caption: A lane on the road.
+      top: 3000
+      bars:
+      - t: error
+        v: 3
+        s: 3 m
+        mark: true
+      - t: a football field
+        v: 100
+        s: 100 m
+  - t: '0.1'
+    figure:
+      kind: bars
+      alt: A clock error of 0.1 millionths of a second puts a distance off by 30 meters.
+      caption: The other side of the street.
+      top: 3000
+      bars:
+      - t: error
+        v: 30
+        s: 30 m
+        mark: true
+      - t: a football field
+        v: 100
+        s: 100 m
+  - t: '1'
+    figure:
+      kind: bars
+      alt: A clock error of 1 millionths of a second puts a distance off by 300 meters.
+      caption: The next neighborhood.
+      top: 3000
+      bars:
+      - t: error
+        v: 300
+        s: 300 m
+        mark: true
+      - t: a football field
+        v: 100
+        s: 100 m
+  - t: '10'
+    figure:
+      kind: bars
+      alt: A clock error of 10 millionths of a second puts a distance off by 3000 meters.
+      caption: The next town.
+      top: 3000
+      bars:
+      - t: error
+        v: 3000
+        s: 3000 m
+        mark: true
+      - t: a football field
+        v: 100
+        s: 100 m
+- kind: ask
+  alt: Two effects on a satellite’s clock. Its speed makes it lose 7 millionths of a second a day. Yet in all it gains 38.
+    So something else makes it gain 45.
+  caption: About 11 km, each day! By its speed, the clock should lose 7 millionths a day. But it gains 38. What’s pulling
+    the other way?
+  after:
+    guess: one-day-without
+    says:
+      About a centimeter: You guessed a centimeter. It’s about 11 km!
+      About the length of a car: You guessed a car. It’s about 11 km!
+      About 11 kilometers: You guessed 11 km. Right!
+  views:
+  - t: In all
+    code:
+    - +38 a day
+  - t: Made up of
+    code:
+    - 'speed:   −7'
+    - 'height: +45  why?'
+  options:
+  - t: It’s cold up there, and that makes clocks faster
+    note: The clock is heated to the same temperature all the time.
+  - t: Gravity is weaker up there, and time runs faster
+    right: true
+    note: Yes. Einstein found that in 1915, long before satellites.
+  - t: There’s no air up there to slow the clock down
+    note: An atomic clock has no hands that rub on air.
+  then: '**The stronger gravity is, the slower time runs.** Up there it’s weaker, so clocks run ahead. Speed pulls the other
+    way. In the GPS orbit, gravity wins: 45 − 7 = 38.'
+- kind: ask
+  alt: Three satellites give a position only if the phone’s clock is right. A fourth one helps find the clock error.
+  caption: Satellites have clocks for a fortune. Your phone has a cheap one, off by far more than a millionth of a second.
+    How can it work anyway?
+  views:
+  - t: Unknown
+    code:
+    - left or right, forward, up
+    - 'and: how wrong is my clock?'
+  - t: Known
+    code:
+    - a distance to each satellite
+  options:
+  - t: It takes a fourth satellite for the fourth unknown
+    right: true
+    note: Yes. Only one clock error makes all four distances fit.
+  - t: It asks the cell tower for the exact time
+    note: GPS works at sea as well, far from any tower.
+  - t: It only measures how the signal gets weaker
+    note: That would be good to a few thousand km.
+  then: The same error is in all distances, so it can be worked out. Known errors get **corrected ahead of time**, unknown
+    ones get **measured along with the rest**.

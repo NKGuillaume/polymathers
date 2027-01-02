@@ -19,10 +19,11 @@ exercises:
   - rule    v = speed * outward
   - after   ball [0, -6], v = [0, -8]
   - speed   8 m/s, before and after
-  solved: &id001
-  - Say in one sentence what the game gets wrong.
-  - Find the line that would be there only if you’re right.
-  - Fix the cause, not only this one case.
+  solved:
+  - 'Another game: a skater lets go of a rail and jumps sideways.'
+  - 'Claim: letting go adds a push. A line “on release: v = v + side” is there only if you’re right.'
+  - '“The skater jumps sideways” only repeats the complaint. Fix: letting go changes no velocity.'
+  - If the skater still jumps without that line, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -81,7 +82,11 @@ exercises:
   - pull    v*v/r to the hand, always
   - step    v = v + pull * dt
   - after   still 4 m from the hand
-  solved: *id001
+  solved:
+  - 'Another game: a skater lets go of a rail and jumps sideways.'
+  - 'Claim: letting go adds a push. A line “on release: v = v + side” is there only if you’re right.'
+  - '“The skater jumps sideways” only repeats the complaint. Fix: letting go changes no velocity.'
+  - If the skater still jumps without that line, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -141,7 +146,11 @@ exercises:
   - cut     v = v + pull, string off
   - after   v = [-9, 6]
   - step    x = x + v * dt
-  solved: *id001
+  solved:
+  - 'Another game: a skater lets go of a rail and jumps sideways.'
+  - 'Claim: letting go adds a push. A line “on release: v = v + side” is there only if you’re right.'
+  - '“The skater jumps sideways” only repeats the complaint. Fix: letting go changes no velocity.'
+  - If the skater still jumps without that line, the claim was wrong.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -177,9 +186,9 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - The velocity still changes at the moment of the cut
+    - The cut still changes the velocity
     wrong:
-    - t: The ball moves away from the hand
+    - t: The ball moves away from the hand after that
       note: 'It should: straight up the map, and so further away.'
     - t: The pull is 0 after the cut
       note: It should be. That’s what cutting means.
@@ -200,7 +209,11 @@ exercises:
   - speed   v = sign
   - car     mass = 1000 kg
   - needs   1000*v*v/20 = 64800 N
-  solved: *id001
+  solved:
+  - 'Another game: a boat and a car both “drift”. One has wind, the other a wrong wheel size.'
+  - The same words, two causes. So read the log of this one from the start.
+  - Which number doesn’t fit the others? Work it out once by hand.
+  - Then name a result that would clear your suspect.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -237,9 +250,9 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - At 10 m/s the car still slides
+    - It still slides at 10 m/s
     wrong:
-    - t: At 15 m/s the car slides
+    - t: The car slides if you drive at 15 m/s
       note: 'It should: that needs 11250 N.'
     - t: The sign still says 36
       note: It should. Drivers read it in km/h.
@@ -260,7 +273,11 @@ exercises:
   - step    x = 6 * t
   - rule    fallen = 10 * t * t
   - landed  after 1.4 s, 8.5 m far
-  solved: *id001
+  solved:
+  - 'Another game: a boat and a car both “drift”. One has wind, the other a wrong wheel size.'
+  - The same words, two causes. So read the log of this one from the start.
+  - Which number doesn’t fit the others? Work it out once by hand.
+  - Then name a result that would clear your suspect.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -321,7 +338,11 @@ exercises:
   - after   ball [5, 7], v = [0, 7]
   - screen  row 0 is at the top
   - draw    row = y
-  solved: *id001
+  solved:
+  - 'Another game: a boat and a car both “drift”. One has wind, the other a wrong wheel size.'
+  - The same words, two causes. So read the log of this one from the start.
+  - Which number doesn’t fit the others? Work it out once by hand.
+  - Then name a result that would clear your suspect.
   parts:
   - kind: choice
     ask: 'Your claim: what’s going on?'
@@ -358,9 +379,9 @@ exercises:
   - kind: choice
     ask: What would prove you wrong?
     right:
-    - A ball with a growing y still moves down the screen
+    - With a growing y it still moves down
     wrong:
-    - t: A ball with a shrinking y moves down
+    - t: With a shrinking y the ball moves down
       note: It should.
     - t: The ball keeps [0, 7] after the cut
       note: It should. The sums were right all along.
@@ -382,9 +403,9 @@ exercises:
   - ship    8 m/s, engine off
   - log     ground hit after 5 s
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the soup is cold because the stove was off.”'
+  - '“The soup is cold” fits any reason. “Stove: 0 watts” is there only if you’re right.'
+  - 'Test: turn the stove on. If the soup stays cold, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -416,9 +437,9 @@ exercises:
   - landed  4 m away, after 1 s
   - floor   level
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the soup is cold because the stove was off.”'
+  - '“The soup is cold” fits any reason. “Stove: 0 watts” is there only if you’re right.'
+  - 'Test: turn the stove on. If the soup stays cold, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -429,7 +450,7 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With t = 2 * up / 10 it still lands 4 m away
+    - With 2 * up / 10 it still lands at 4 m
     wrong:
     - t: With t = 2 * up / 10 it lands 8 m away
       note: That’s what you expect if you’re right.
@@ -451,9 +472,9 @@ exercises:
   - heavy   4 kg, lands after 1.0 s
   - rule    a = mass * 10
   solved:
-  - Which line would be missing if the claim were false?
-  - Lines that say “it ran” don’t explain anything.
-  - A good test could come out against you.
+  - 'Another claim: “the soup is cold because the stove was off.”'
+  - '“The soup is cold” fits any reason. “Stove: 0 watts” is there only if you’re right.'
+  - 'Test: turn the stove on. If the soup stays cold, the claim was wrong.'
   parts:
   - kind: line
     ask: Which line backs it up?
@@ -464,9 +485,9 @@ exercises:
   - kind: choice
     ask: What would prove it wrong?
     right:
-    - With a = mass * 10 / mass they still land apart
+    - Divided by the mass, they still land apart
     wrong:
-    - t: With a = mass * 10 / mass they land together
+    - t: Divided by the mass, they land together now
       note: That’s what you expect if you’re right.
     - t: From a higher roof both take longer
       note: They always do.
@@ -480,30 +501,35 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: The ball goes {{straight on}}, the way it was {{moving}} at that moment, because nothing {{pulls}} on it
-    any more.
-  decoys:
-  - straight outward
-  - facing
-  prompt: A string breaks while a ball circles on it, seen from above. Which way does the ball go?
-  reference_answer: 'No force, no change in velocity: straight on.'
+  dimension: application
+  prompt: Seen from above, a ball circles your hand. Right now it’s to the right of you and moves up the map at
+    6 m/s. The string breaks.
+  reference_answer: The string took its pull away, and nothing else. So the velocity stays as it was at that moment.
   difficulty: 1
+  format: blanks
+  text: One second later its velocity is {{6 m/s up the map}}, and the force on it is {{none}}. In your drawing
+    it has moved {{6 m}} along a straight line.
+  decoys:
+  - 6 m/s to the right
+  - outward
 - key: string-recall-b
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  format: blanks
-  text: A good test has a result that would prove you {{wrong}}. A result that you’d see {{either way}} tells you
-    nothing.
-  decoys:
-  - right
-  - never
-  prompt: You’ve fixed a bug. What makes a good test of your claim?
-  reference_answer: One that could come out against you.
+  dimension: application
+  prompt: 'You claim: “the ball flies outward because the cut turns its velocity.” You take that line out. Which
+    results would prove you wrong?'
+  reference_answer: A good test can come out against you. If the trouble stays without the line, the line wasn’t
+    the cause.
   difficulty: 1
+  format: sort
+  groups:
+    Proves you wrong:
+    - It still flies outward
+    - The velocity still changes at the cut
+    Fits your claim:
+    - It leaves along the circle’s edge
+    - It keeps its 6 m/s
 - key: string-apply-a
   concept: claim-and-evidence
   kind: end_check
@@ -543,7 +569,7 @@ exercises:
   dimension: application
   format: choice
   options:
-  - text: Move it away from the window and see if it still droops
+  - text: Move it away and see if it still droops
     correct: true
   - text: Open the window wider and see it droop more
     note: Too much cold harms most plants. That fits either way.
@@ -558,25 +584,19 @@ exercises:
   kind: end_check
   stage: connect
   dimension: synthesis
-  format: fix
-  code: true
-  lines:
-  - v = [8, 0]
-  - has_string = False
-  - 'if not has_string:'
-  - '    v = [0, -8]'
-  - print(v)
-  wrong: 3
-  fix: '    pull = 0'
-  decoys:
-  - '    v = [0, 0]'
-  - '    v = [-8, 0]'
-  replies:
-  - piece: '    v = [0, 0]'
-    note: That stops the ball dead. It takes a force to do that.
-  prompt: Seen from above, a ball with v = [8, 0] is let go. In the game it goes off as [0, −8]. Fix the wrong line.
-  reference_answer: Letting go takes the force away. The velocity stays.
+  prompt: You took out the line that turned the ball’s velocity at the cut. One test at the bottom of the circle
+    looks right. What next?
+  reference_answer: 'A fix for one spot can be luck: the numbers may just fit there. Try the same claim at other
+    spots.'
   difficulty: 3
+  format: choice
+  options:
+  - text: Cut it at the top and at the side
+    correct: true
+  - text: Cut it at the bottom five more times
+    note: The same case can’t show you anything new.
+  - text: Swing it with a longer string and never cut it
+    note: Without a cut, the changed line isn’t used.
 ---
 
 ## The ball flies the wrong way {#incident}
