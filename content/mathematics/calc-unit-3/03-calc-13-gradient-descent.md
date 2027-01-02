@@ -41,7 +41,7 @@ exercises:
   - Compute the gradient
   - Add the scaled gradient to go downhill
   - Subtract to go downhill
-  wrong: 2
+  wrong: 1
   fix: Subtract the scaled gradient to go downhill
   decoys:
   - Add to minimize

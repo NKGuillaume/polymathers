@@ -41,7 +41,7 @@ exercises:
   - A limit asks what value a process is heading toward
   - Zooming in on a corner makes it smooth
   - A true corner remains a corner under any zoom
-  wrong: 2
+  wrong: 1
   fix: Zooming does not remove a true corner
   decoys:
   - The function becomes continuous only after zoom

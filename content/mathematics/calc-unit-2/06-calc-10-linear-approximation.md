@@ -41,7 +41,7 @@ exercises:
   - The tangent line matches the function and its slope at the point
   - The approximation is exact everywhere
   - Error grows as you move away
-  wrong: 2
+  wrong: 1
   fix: The approximation is exact only at the point itself
   decoys:
   - Error is always zero

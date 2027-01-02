@@ -41,7 +41,7 @@ exercises:
   - "Product rule: (uv)' = u'v + uv'"
   - Derivative of a product is just the product of the derivatives
   - Both terms are required
-  wrong: 2
+  wrong: 1
   fix: Derivative of a product is u'v + uv'
   decoys:
   - Only the first term matters

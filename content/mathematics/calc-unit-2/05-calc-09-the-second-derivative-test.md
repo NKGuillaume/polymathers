@@ -41,7 +41,7 @@ exercises:
   - Positive second derivative means a local minimum
   - Zero second derivative always means a minimum
   - The test fails when the second derivative is zero
-  wrong: 2
+  wrong: 1
   fix: The test is inconclusive when the second derivative is zero
   decoys:
   - Ignore the second derivative
