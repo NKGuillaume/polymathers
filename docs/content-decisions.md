@@ -52,6 +52,7 @@ On 2026-12-22 the owner asked for predefined lessons, difficulty levels and asse
 | Physics | `motion-and-forces` | AP Physics 1, Force Concept Inventory |
 | Psychology | `mind-and-behaviour` (removed on 2026-12-29) | APA introductory psychology pillars |
 | Philosophy | `thinking-clearly` | Rebus *Logic*, Stanford Encyclopedia |
+| Philosophy | `big-questions` | Full lesson plan, authoring edition (pathway 18), Stanford Encyclopedia |
 | Artificial Intelligence | `how-ai-works` | AI4K12, Dive into Deep Learning, CS2023 |
 
 Rules every lesson follows:

@@ -24,7 +24,7 @@ const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "probability-and-statistics": 6,
   "programming-foundations": 6,
   "system-design-interview": 10,
-  "thinking-clearly": 6,
+  "thinking-clearly": 2,
   "understanding-the-derivative": 8,
 };
 

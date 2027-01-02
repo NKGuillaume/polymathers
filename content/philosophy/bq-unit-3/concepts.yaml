@@ -1,3 +1,15 @@
+- slug: free-will
+  name: Free will
+  definition: The question of whether we control our actions in the way that responsibility needs, and whether that
+    could be so if everything has a prior cause.
+  prereqs:
+  - arguments
+- slug: mind-body
+  name: The mind and body problem
+  definition: The question of how mental states, such as pain or thought, are related to physical states of the
+    brain and body.
+  prereqs:
+  - arguments
 - slug: turing-test
   name: The Turing test
   definition: A judge chats with a person and a machine and has to tell which is which. Passing is evidence of a

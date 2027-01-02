@@ -1,3 +1,21 @@
+- slug: knowledge
+  name: Knowledge
+  definition: Traditionally analyzed as justified true belief. Gettier’s cases show that a belief can be justified
+    and true, yet still not amount to knowledge.
+  prereqs:
+  - arguments
+- slug: scepticism
+  name: Skepticism
+  definition: The view that we lack knowledge in some area, often argued from the impossibility of ruling out that
+    we are deceived.
+  prereqs:
+  - knowledge
+- slug: moral-relativism
+  name: Moral relativism
+  definition: The view that moral judgments are true or false only relative to a culture or standpoint, so that
+    none is correct for everyone.
+  prereqs:
+  - arguments
 - slug: problem-of-induction
   name: The problem of induction
   definition: Past cases support the next one only if the future resembles the past. That assumption can’t be proven
