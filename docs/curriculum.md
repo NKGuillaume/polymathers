@@ -38,7 +38,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | | C++ Software Design (Iglberger) | |
 | | Fundamentals of Software Architecture (Richards, Ford) | |
 | | Refactoring (Fowler) | |
-| Computer science | Code (Petzold) | **built**: `code-hidden-language` |
+| Computer science | Code (Petzold) | replaced by `how-computers-work` |
 | | Computer Systems: A Programmer's Perspective (Bryant, O'Hallaron) | **built**: `computer-systems` |
 | | Hello World (Fry) | **built**: `hello-world-algorithms` |
 | | The Art of Computer Programming (Knuth) | shelved on 2026-12-23, planned again on 2026-12-24 with 16 lessons. Bit masks, permutations and backtracking are in `data-structures-and-algorithms`; the rest is kept in `docs/shelved` |

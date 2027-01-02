@@ -611,7 +611,7 @@ The idea returns in **Designing Data-Intensive Applications**, with [search by w
 
 You have reached the end of this pathway. Each idea goes on in a pathway of its own:
 
-- **Bits, circuits and memory:** [Code](/pathways/code-hidden-language) and [Computer Systems](/pathways/computer-systems)
+- **Bits, circuits and memory:** [How Computers Work](/pathways/how-computers-work) and [Computer Systems](/pathways/computer-systems)
 - **Calls, recursion and arranged data:** [How Programs Work](/pathways/programming-foundations) and [Data Structures and Algorithms](/pathways/data-structures-and-algorithms)
 - **Networks:** [How the Web Works](/pathways/how-the-web-works)
 - **Copies, crashes and work for later:** [System Design](/pathways/system-design) and [Designing Data-Intensive Applications](/pathways/data-intensive-applications)

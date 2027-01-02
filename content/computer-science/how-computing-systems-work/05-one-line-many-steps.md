@@ -604,7 +604,7 @@ The idea returns in the pathway **Computer Systems**, where you see the note in 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
 
-The pathway [Code](/pathways/code-hidden-language) goes on from here: it shows how a processor fetches one instruction after another. [Computer Systems](/pathways/computer-systems) shows how a call is kept in memory. If functions are new to you, start with [How Programs Work](/pathways/programming-foundations).
+The pathway [How Computers Work](/pathways/how-computers-work) goes on from here: it shows how a processor fetches one instruction after another. [Computer Systems](/pathways/computer-systems) shows how a call is kept in memory. If functions are new to you, start with [How Programs Work](/pathways/programming-foundations).
 
 - [dis](https://docs.python.org/3/library/dis.html) in the Python documentation: see the steps behind your own lines.
 - [The processor's execution of instructions](https://diveintosystems.org/book/C5-Arch/instrexec.html), from the free online textbook Dive into Systems.

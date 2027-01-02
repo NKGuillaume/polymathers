@@ -1,0 +1,27 @@
+codes-from-bits:
+  kind: graph
+  height: 78
+  alt: A tree of two yes-or-no questions about a coffee cup. Milk splits into no and yes. Each branch splits again for sugar. The four ends are 00 black, 01 sugar, 10 milk and 11 both.
+  caption: Each new bit splits every branch in two, so the number of messages doubles. The code says what each pattern means.
+  nodes:
+    - { id: r, x: 50, y: 7, t: "milk?" }
+    - { id: a, x: 25, y: 38, t: "sugar?" }
+    - { id: b, x: 75, y: 38, t: "sugar?" }
+    - { id: n, x: 10, y: 70, t: "00|black" }
+    - { id: s, x: 36, y: 70, t: "01|sugar" }
+    - { id: m, x: 63, y: 70, t: "10|milk" }
+    - { id: x, x: 89, y: 70, t: "11|both", mark: true }
+  edges:
+    - { a: r, b: a, t: "0" }
+    - { a: r, b: b, t: "1" }
+    - { a: a, b: n, t: "0" }
+    - { a: a, b: s, t: "1" }
+    - { a: b, b: m, t: "0" }
+    - { a: b, b: x, t: "1" }
+binary-place-value:
+  kind: cells
+  alt: The binary number 10110 with the value of each place. The places are worth 16, 8, 4, 2 and 1. The three places with a 1 give 16, 4 and 2, which add up to 22.
+  caption: Each place is worth twice the one on its right. Only the places with a 1 count.
+  rows:
+    - { label: A number in binary, cells: ["1", "0", "1", "1", "0"], marks: [0, 2, 3], index: [16s, 8s, 4s, 2s, 1s] }
+    - { label: What each place adds, cells: ["16", "0", "4", "2", "0"], note: "16 + 4 + 2 = 22" }
