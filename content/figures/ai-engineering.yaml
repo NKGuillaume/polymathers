@@ -1,337 +1,1809 @@
-building-on-foundation-models:
-  kind: layers
-  alt: A stack of four layers for a clinic that explains letters. On top the test on 50 real letters, then the instructions, then the facts of the clinic. At the bottom the foundation model.
-  caption: A clinic explains its letters in plain words. The bottom layer is bought. The clinic writes the three above it.
-  layers:
-  - {t: Test, n: '50 real letters, checked'}
-  - {t: Instructions, n: 'plain words, one page'}
-  - {t: Facts, n: 'doctors, opening hours'}
-  - {t: Foundation model, n: 'language, general knowledge', mark: true}
 token-sampling:
-  kind: table
-  alt: A table of tea, coffee, juice and soup at three temperatures. At 0.5 tea has 68 percent and soup 1. At 1 tea has 50 and soup 5. At 2 tea has 38 and soup 12.
-  caption: The same scores, three temperatures. A low one makes tea stronger. A high one raises soup from 1% to 12%.
-  head: [Token, T = 0.5, T = 1, T = 2]
-  rows:
-  - [tea, 68%, 50%, 38%]
-  - [coffee, 25%, 30%, 29%]
-  - [juice, 6%, 15%, 21%]
-  - [soup, 1%, 5%, 12%]
-  marks:
-  - [0, 1]
-  - [3, 3]
-structured-model-output:
-  kind: cells
-  alt: The reply so far is an open brace, the name age and a colon. Of four possible next tokens, 34 and 340 are allowed. The word about and a closing brace are blocked.
-  caption: Tokens that break the format get probability zero. The impossible age 340 still gets through, so check the content too.
-  rows:
-  - label: The reply so far
-    cells: ['`{`', '`"age"`', '`:`', '?']
-    marks: [3]
-  - label: What may come next
-    cells: ['34', '340', about, '`}`']
-    ghosts: [2, 3]
-    index: [allowed, allowed, blocked, blocked]
+- kind: ask
+  alt: Predict the outcome before opening the worked example. Front Desk predicts “Friday” with 70% after “Forms
+    are due…”. What does 70% describe?
+  caption: Front Desk predicts “Friday” with 70% after “Forms are due…”. What does 70% describe?
+  options:
+  - t: The next text fragment
+    right: true
+    note: A token is a piece of text.
+  - t: The chance the date is true
+    note: A token is a piece of text.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Predicting the next piece of text. Compare the observation and result.
+  caption: Simulation · Predicting the next piece of text. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: No calendar
+    figure:
+      kind: flow
+      caption: No calendar → Friday 70% → Top pick Fri
+      alt: Worked example for Predicting the next piece of text. No calendar → Friday 70% → Top pick Fri
+      steps:
+      - t: No calendar
+        mark: false
+      - t: Friday 70%
+        mark: false
+      - t: Top pick Fri
+        mark: true
+  - t: Add notice
+    figure:
+      kind: flow
+      caption: Add notice → Monday 85% → Top pick Mon
+      alt: Worked example for Predicting the next piece of text. Add notice → Monday 85% → Top pick Mon
+      steps:
+      - t: Add notice
+        mark: false
+      - t: Monday 85%
+        mark: false
+      - t: Top pick Mon
+        mark: true
+  - t: Sample once
+    figure:
+      kind: flow
+      caption: Sample once → Friday 15% → Still possible
+      alt: Worked example for Predicting the next piece of text. Sample once → Friday 15% → Still possible
+      steps:
+      - t: Sample once
+        mark: false
+      - t: Friday 15%
+        mark: false
+      - t: Still possible
+        mark: true
+ai-grounding:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. The assistant gives the same room number three times.
+    No directory was supplied. Can you post it?
+  caption: The assistant gives the same room number three times. No directory was supplied. Can you post it?
+  options:
+  - t: Post it after three matches
+    note: A hallucination is a plausible answer without adequate factual grounding.
+  - t: Check the directory first
+    right: true
+    note: A hallucination is a plausible answer without adequate factual grounding.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Confident wrong answers. Compare the observation and result.
+  caption: Simulation · Confident wrong answers. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Run one
+    figure:
+      kind: flow
+      caption: Run one → Room 12 → Unverified
+      alt: Worked example for Confident wrong answers. Run one → Room 12 → Unverified
+      steps:
+      - t: Run one
+        mark: false
+      - t: Room 12
+        mark: false
+      - t: Unverified
+        mark: true
+  - t: Run two
+    figure:
+      kind: flow
+      caption: Run two → Room 12 → Still unknown
+      alt: Worked example for Confident wrong answers. Run two → Room 12 → Still unknown
+      steps:
+      - t: Run two
+        mark: false
+      - t: Room 12
+        mark: false
+      - t: Still unknown
+        mark: true
+  - t: Room list
+    figure:
+      kind: flow
+      caption: Room list → Room 21 → Conflict
+      alt: Worked example for Confident wrong answers. Room list → Room 21 → Conflict
+      steps:
+      - t: Room list
+        mark: false
+      - t: Room 21
+        mark: false
+      - t: Conflict
+        mark: true
 evaluating-open-answers:
-  kind: bars
-  alt: Three bars of failures in 100 answers. 2 have a broken format, 9 are not supported by the source and 1 is impolite.
-  caption: Measured one by one, the criteria show what to repair first. A single total would hide it.
-  unit: ' of 100'
-  bars:
-  - {t: Broken format, v: 2}
-  - {t: Not supported by the source, v: 9, mark: true}
-  - {t: Impolite, v: 1}
-ai-as-judge:
-  kind: table
-  alt: A table of two pairs of answers, each shown in both orders. For A and B the judge picks whichever comes first. For C and D it picks C both times.
-  caption: Swap the order and ask again. A against B was decided by the place. Only the win of C survives.
-  head: [First, Second, Judge picks]
-  rows:
-  - [A, B, A]
-  - [B, A, B]
-  - [C, D, C]
-  - [D, C, C]
-  marks:
-  - [2, 2]
-  - [3, 2]
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A demo sounds friendly but gives a wrong deadline.
+    Which release rule catches this before launch?
+  caption: A demo sounds friendly but gives a wrong deadline. Which release rule catches this before launch?
+  options:
+  - t: Reward a warm tone
+    note: Write acceptance criteria before comparing answers.
+  - t: Require a verified date
+    right: true
+    note: Write acceptance criteria before comparing answers.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Define what “good” means. Compare the observation and result.
+  caption: Simulation · Define what “good” means. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Warm
+    figure:
+      kind: flow
+      caption: Warm → Wrong date → Reject
+      alt: Worked example for Define what “good” means. Warm → Wrong date → Reject
+      steps:
+      - t: Warm
+        mark: false
+      - t: Wrong date
+        mark: false
+      - t: Reject
+        mark: true
+  - t: Accurate
+    figure:
+      kind: flow
+      caption: Accurate → Leaks names → Reject
+      alt: Worked example for Define what “good” means. Accurate → Leaks names → Reject
+      steps:
+      - t: Accurate
+        mark: false
+      - t: Leaks names
+        mark: false
+      - t: Reject
+        mark: true
+  - t: Clear
+    figure:
+      kind: flow
+      caption: Clear → All gates pass → Eligible
+      alt: Worked example for Define what “good” means. Clear → All gates pass → Eligible
+      steps:
+      - t: Clear
+        mark: false
+      - t: All gates pass
+        mark: false
+      - t: Eligible
+        mark: true
 own-evaluation-sets:
-  kind: table
-  alt: A table of four models. P passes 96 percent but may not see private data. Q passes 93 at 8 cents, R passes 91 at 2 cents, S passes 70 at 1 cent. R is marked as the choice.
-  caption: 'Needed: private data allowed, and 90% of your own cases passed. Q and R are good enough, and R costs less.'
-  head: [Model, Private data, Your cases, Price]
-  rows:
-  - [P, not allowed, 96%, 3 ct]
-  - [Q, allowed, 93%, 8 ct]
-  - [R, allowed, 91%, 2 ct]
-  - [S, allowed, 70%, 1 ct]
-  marks:
-  - [2, 0]
-judge-bias-tests:
-  kind: table
-  alt: A table with one pair of answers in both orders. Short first and filled up second, the judge picks the filled-up one. After the swap it picks the filled-up one again.
-  caption: Both answers say the same. The filled-up one wins from both places, so its length decides and not the order.
-  head: [First, Second, Judge picks]
-  rows:
-  - [short, filled up, filled up]
-  - [filled up, short, filled up]
-  marks:
-  - [0, 2]
-  - [1, 2]
-score-or-compare:
-  kind: table
-  alt: A table of two tutors. Tutor A wins 30 of 100 comparisons and passes the rule in 40 percent. Tutor B wins 70 and passes in 55 percent. The limit for the rule is 90 percent.
-  caption: The first row says that B is better. The second row says that neither is ready, because the limit is 90%.
-  head: ['', Tutor A, Tutor B]
-  rows:
-  - [Comparisons won, '30', '70']
-  - [No wrong step, 40%, 55%]
-  marks:
-  - [0, 2]
-judge-human-agreement:
-  kind: table
-  alt: A table of two judges. Judge A catches 10 of 20 wrong answers, rejects 0 of 80 right ones and agrees on 90 of 100. Judge B catches 18, rejects 8 and also agrees on 90.
-  caption: The last row is the same for both. Only the first two rows show that A misses half of the mistakes.
-  head: ['', Judge A, Judge B]
-  rows:
-  - [Mistakes caught, 10 of 20, 18 of 20]
-  - [False alarms, 0 of 80, 8 of 80]
-  - [Agrees with people, 90 of 100, 90 of 100]
-  marks:
-  - [0, 1]
-  - [0, 2]
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A test contains 100 ordinary requests and no ambiguous
+    ones. What should you add first to measure safe clarification?
+  caption: A test contains 100 ordinary requests and no ambiguous ones. What should you add first to measure safe
+    clarification?
+  options:
+  - t: More complete questions
+    note: A test set pairs each input with the behavior you expect.
+  - t: Questions missing a term
+    right: true
+    note: A test set pairs each input with the behavior you expect.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Build a test set. Compare the observation and result.
+  caption: Simulation · Build a test set. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Common
+    figure:
+      kind: flow
+      caption: Common → Term given → Answer
+      alt: Worked example for Build a test set. Common → Term given → Answer
+      steps:
+      - t: Common
+        mark: false
+      - t: Term given
+        mark: false
+      - t: Answer
+        mark: true
+  - t: Ambiguous
+    figure:
+      kind: flow
+      caption: Ambiguous → Term missing → Clarify
+      alt: Worked example for Build a test set. Ambiguous → Term missing → Clarify
+      steps:
+      - t: Ambiguous
+        mark: false
+      - t: Term missing
+        mark: false
+      - t: Clarify
+        mark: true
+  - t: Restricted
+    figure:
+      kind: flow
+      caption: Restricted → Private record → Decline
+      alt: Worked example for Build a test set. Restricted → Private record → Decline
+      steps:
+      - t: Restricted
+        mark: false
+      - t: Private record
+        mark: false
+      - t: Decline
+        mark: true
 comparable-scores:
-  kind: table
-  alt: A table of two judges and two tutors. Judge 1 gives tutor 1 a score of 80 and never marked tutor 2. Judge 2 gives tutor 1 a score of 85 and tutor 2 a score of 86.
-  caption: Compare along a row, where the judge is the same. From 80 to 86 you would jump between two judges.
-  head: ['', Tutor 1, Tutor 2]
-  rows:
-  - [Judge 1, '80', not marked]
-  - [Judge 2, '85', '86']
-  marks:
-  - [1, 1]
-  - [1, 2]
+- kind: ask
+  alt: Predict the outcome before opening the worked example. Both versions score 90%. One faced ten independent
+    cases, the other a thousand drawn the same way. Which estimate moves less after one changed result?
+  caption: Both versions score 90%. One faced ten independent cases, the other a thousand drawn the same way. Which
+    estimate moves less after one changed result?
+  options:
+  - t: The larger sample
+    right: true
+    note: Report the number tested alongside the percentage.
+  - t: They move equally
+    note: Report the number tested alongside the percentage.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for How sure a test score is. Compare the observation and result.
+  caption: Simulation · How sure a test score is. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: 9 of 10
+    figure:
+      kind: flow
+      caption: 9 of 10 → Flip one pass → 80%
+      alt: Worked example for How sure a test score is. 9 of 10 → Flip one pass → 80%
+      steps:
+      - t: 9 of 10
+        mark: false
+      - t: Flip one pass
+        mark: false
+      - t: 80%
+        mark: true
+  - t: 90 of 100
+    figure:
+      kind: flow
+      caption: 90 of 100 → Flip one pass → 89%
+      alt: Worked example for How sure a test score is. 90 of 100 → Flip one pass → 89%
+      steps:
+      - t: 90 of 100
+        mark: false
+      - t: Flip one pass
+        mark: false
+      - t: 89%
+        mark: true
+  - t: 900 of 1000
+    figure:
+      kind: flow
+      caption: 900 of 1000 → Flip one pass → 89.9%
+      alt: Worked example for How sure a test score is. 900 of 1000 → Flip one pass → 89.9%
+      steps:
+      - t: 900 of 1000
+        mark: false
+      - t: Flip one pass
+        mark: false
+      - t: 89.9%
+        mark: true
+ai-as-judge:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. The grader prefers whichever answer appears first.
+    What isolates that effect?
+  caption: The grader prefers whichever answer appears first. What isolates that effect?
+  options:
+  - t: Swap their positions
+    right: true
+    note: A model judge compares responses against a rubric.
+  - t: Rewrite both answers
+    note: A model judge compares responses against a rubric.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for An AI as the grader. Compare the observation and result.
+  caption: Simulation · An AI as the grader. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: A first
+    figure:
+      kind: flow
+      caption: A first → A wins → Record A
+      alt: Worked example for An AI as the grader. A first → A wins → Record A
+      steps:
+      - t: A first
+        mark: false
+      - t: A wins
+        mark: false
+      - t: Record A
+        mark: true
+  - t: B first
+    figure:
+      kind: flow
+      caption: B first → B wins → Order effect
+      alt: Worked example for An AI as the grader. B first → B wins → Order effect
+      steps:
+      - t: B first
+        mark: false
+      - t: B wins
+        mark: false
+      - t: Order effect
+        mark: true
+  - t: Blind review
+    figure:
+      kind: flow
+      caption: Blind review → Facts tied → Investigate
+      alt: Worked example for An AI as the grader. Blind review → Facts tied → Investigate
+      steps:
+      - t: Blind review
+        mark: false
+      - t: Facts tied
+        mark: false
+      - t: Investigate
+        mark: true
 prompt-and-context-design:
-  kind: layers
-  alt: A prompt in four parts. The instruction to choose a label and what to do when unsure, an example, the context with the labels in use, and the message itself.
-  caption: Four parts, each with its own job. Because they are separate, you can change one and test again.
-  layers:
-  - {t: Instruction, n: 'Choose one label. If unsure: `other`.', mark: true}
-  - {t: Example, n: '"It never came" → `delivery`'}
-  - {t: Context, n: 'Labels in use: `delivery`, `refund`'}
-  - {t: Input, n: '"I want my money back"'}
-prompt-injection:
-  kind: graph
-  alt: Your rules and a web page both flow into one text that the model reads. The model asks for an action. A check in code stands between the model and the action.
-  caption: Your rules and a hidden order arrive as one text. The model cannot reliably tell them apart. The check in code takes no orders from the text.
-  height: 104
-  nodes:
-  - {id: r, x: 20, y: 10, t: your rules}
-  - {id: w, x: 78, y: 10, t: web page with|hidden order}
-  - {id: t, x: 50, y: 38, t: one text}
-  - {id: m, x: 50, y: 58, t: model}
-  - {id: c, x: 50, y: 79, t: check in code, mark: true}
-  - {id: a, x: 50, y: 99, t: action}
-  edges:
-  - {a: r, b: t}
-  - {a: w, b: t}
-  - {a: t, b: m}
-  - {a: m, b: c}
-  - {a: c, b: a}
-retrieval-augmented-generation:
-  kind: plot
-  alt: 'A text of 500 words cut into three chunks: words 0 to 200, 150 to 350 and 300 to 500. Neighbouring chunks share 50 words.'
-  caption: Chunks of 200 words with an overlap of 50. A short sentence that is cut at one border is whole in the neighbouring chunk.
-  x: [0, 520]
-  y: [0, 10]
-  xlabel: words
-  xticks: [0, 150, 300, 500]
-  marks:
-  - area:
-    - [150, 0]
-    - [200, 0]
-    - [200, 9.6]
-    - [150, 9.6]
-    mark: true
-  - area:
-    - [300, 0]
-    - [350, 0]
-    - [350, 9.6]
-    - [300, 9.6]
-    mark: true
-  - area:
-    - [0, 7.2]
-    - [200, 7.2]
-    - [200, 9]
-    - [0, 9]
-    t: chunk 1
-    at: [100.0, 8.1]
-  - area:
-    - [150, 4.2]
-    - [350, 4.2]
-    - [350, 6]
-    - [150, 6]
-    t: chunk 2
-    at: [250.0, 5.1]
-  - area:
-    - [300, 1.2000000000000002]
-    - [500, 1.2000000000000002]
-    - [500, 3]
-    - [300, 3]
-    t: chunk 3
-    at: [400.0, 2.0999999999999996]
-keyword-and-embedding-search:
-  kind: plot
-  alt: Three arrows from one point. The question sore knees and the book Joint Pain in Runners point almost the same way. The text Sore Losers points elsewhere.
-  caption: Invented vectors. The cosine with the question is 0.98 for the book and 0.56 for "Sore losers", though that one shares a word.
-  x: [0, 7.4]
-  y: [-2.4, 4.6]
-  equal: true
-  axes: false
-  marks:
-  - arrow:
-    - [0, 0]
-    - [4, 3]
-    mark: true
-    t: question:|sore knees
-    at: [5.4, 2.9]
-  - arrow:
-    - [0, 0]
-    - [3.2, 3.5]
-    t: Joint Pain|in Runners
-    at: [1.3, 3.4]
-  - arrow:
-    - [0, 0]
-    - [4.6, -1.6]
-    t: Sore Losers
-    at: [5.6, -2.05]
-tool-using-agents:
-  kind: plot
-  alt: A falling curve. With one step the chance of success is 95 percent, with ten steps 60 percent, with twenty steps 36 percent.
-  caption: Each step works 95 times in 100. After ten steps in a row, only 60 runs in 100 are still right.
-  x: [0, 21]
-  y: [0, 100]
-  xlabel: steps
-  ylabel: all steps right, %
-  xticks: [0, 5, 10, 15, 20]
-  yticks: [0, 50, 100]
-  marks:
-  - line:
-    - [0, 100.0]
-    - [1, 95.0]
-    - [2, 90.2]
-    - [3, 85.7]
-    - [4, 81.5]
-    - [5, 77.4]
-    - [6, 73.5]
-    - [7, 69.8]
-    - [8, 66.3]
-    - [9, 63.0]
-    - [10, 59.9]
-    - [11, 56.9]
-    - [12, 54.0]
-    - [13, 51.3]
-    - [14, 48.8]
-    - [15, 46.3]
-    - [16, 44.0]
-    - [17, 41.8]
-    - [18, 39.7]
-    - [19, 37.7]
-    - [20, 35.8]
-  - dots:
-    - [10, 59.9]
-    mark: true
-    t: '10 steps: 60%'
-    at: [13.8, 73]
-  - dots:
-    - [20, 35.8]
-    t: 36%
-    at: [19.4, 49]
-agent-permissions: {kind: sets, alt: 'Two overlapping circles: what the agent can do and what the job needs. Reading and adding dates lies in both. Deleting dates and seeing all calendars lies only in what it can do.', caption: 'An assistant that books meetings. The job never needs the highlighted part, but a mistake or an attacker can use it.', a: It can do, b: Job needs, onlyA: 'delete,|see all|calendars', both: 'read,|add dates', onlyB: '', mark: onlyA}
-when-to-fine-tune:
-  kind: plot
-  alt: A large square for the frozen weights W, with 1,000 rows and columns. Beside it a thin upright strip B and a thin flat strip A, each 8 wide and drawn a little too thick so that they can be seen.
-  caption: LoRA leaves the large matrix as it is and trains only `B` and `A`. At rank 8 both are even thinner than drawn here.
-  x: [0, 212]
-  y: [0, 108]
-  equal: true
-  axes: false
-  marks:
-  - area:
-    - [2, 4]
-    - [102, 4]
-    - [102, 104]
-    - [2, 104]
-    t: W, frozen|1,000 × 1,000
-    at: [52, 54]
-  - text: +
-    at: [117, 54]
-  - line:
-    - [126, 4]
-    - [126, 104]
-    mark: true
-  - text: B
-    at: [134, 54]
-  - line:
-    - [138, 103]
-    - [208, 103]
-    mark: true
-  - text: A
-    at: [178, 94]
-fine-tuning-data:
-  kind: cells
-  alt: Two rows of examples. The training part holds A, B, C, D, E. The test part holds B, F, C. The examples B and C are in both.
-  caption: B and C were in the data twice, and the split put one copy on each side. On these two the test measures memory.
-  rows:
-  - label: Training part
-    cells: [A, B, C, D, E]
-    marks: [1, 2]
-  - label: Test part
-    cells: [B, F, C]
-    marks: [0, 2]
+- kind: ask
+  alt: Predict the outcome before opening the worked example. The deadline is visible on screen but absent from
+    the request and no lookup tool is connected. Can the assistant read that screen?
+  caption: The deadline is visible on screen but absent from the request and no lookup tool is connected. Can the
+    assistant read that screen?
+  options:
+  - t: No, send the relevant text
+    right: true
+    note: Context is the information available for this response.
+  - t: Yes, the user can see it
+    note: Context is the information available for this response.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for The model only sees what you send. Compare the observation and result.
+  caption: Simulation · The model only sees what you send. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Screen only
+    figure:
+      kind: flow
+      caption: Screen only → No passage → Ask for text
+      alt: Worked example for The model only sees what you send. Screen only → No passage → Ask for text
+      steps:
+      - t: Screen only
+        mark: false
+      - t: No passage
+        mark: false
+      - t: Ask for text
+        mark: true
+  - t: Paste notice
+    figure:
+      kind: flow
+      caption: Paste notice → Term missing → Ask which term
+      alt: Worked example for The model only sees what you send. Paste notice → Term missing → Ask which term
+      steps:
+      - t: Paste notice
+        mark: false
+      - t: Term missing
+        mark: false
+      - t: Ask which term
+        mark: true
+  - t: Term added
+    figure:
+      kind: flow
+      caption: Term added → Notice fits → Answer
+      alt: Worked example for The model only sees what you send. Term added → Notice fits → Answer
+      steps:
+      - t: Term added
+        mark: false
+      - t: Notice fits
+        mark: false
+      - t: Answer
+        mark: true
+ai-instructions:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. “Help with registration” repeatedly produces essays.
+    What most directly constrains the answer length?
+  caption: “Help with registration” repeatedly produces essays. What most directly constrains the answer length?
+  options:
+  - t: Specify one sentence
+    right: true
+    note: A prompt can name the job, the rules and the output format.
+  - t: Repeat “be helpful”
+    note: A prompt can name the job, the rules and the output format.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Instructions, task, rules and format. Compare the observation and result.
+  caption: Simulation · Instructions, task, rules and format. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Task only
+    figure:
+      kind: flow
+      caption: Task only → Find deadline → Many styles
+      alt: Worked example for Instructions, task, rules and format. Task only → Find deadline → Many styles
+      steps:
+      - t: Task only
+        mark: false
+      - t: Find deadline
+        mark: false
+      - t: Many styles
+        mark: true
+  - t: Add rule
+    figure:
+      kind: flow
+      caption: Add rule → Term unclear → Clarify
+      alt: Worked example for Instructions, task, rules and format. Add rule → Term unclear → Clarify
+      steps:
+      - t: Add rule
+        mark: false
+      - t: Term unclear
+        mark: false
+      - t: Clarify
+        mark: true
+  - t: Add format
+    figure:
+      kind: flow
+      caption: Add format → One match → One date
+      alt: Worked example for Instructions, task, rules and format. Add format → One match → One date
+      steps:
+      - t: Add format
+        mark: false
+      - t: One match
+        mark: false
+      - t: One date
+        mark: true
+ai-few-shot:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A labeler sees only examples tagged “approve”. Which
+    new example teaches where approval stops?
+  caption: A labeler sees only examples tagged “approve”. Which new example teaches where approval stops?
+  options:
+  - t: A near miss labeled review
+    right: true
+    note: Few-shot prompting supplies worked input and output pairs.
+  - t: Another easy approval
+    note: Few-shot prompting supplies worked input and output pairs.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Examples in the prompt. Compare the observation and result.
+  caption: Simulation · Examples in the prompt. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      caption: Signed → Complete → Approve
+      alt: Worked example for Examples in the prompt. Signed → Complete → Approve
+      steps:
+      - t: Signed
+        mark: false
+      - t: Complete
+        mark: false
+      - t: Approve
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      caption: Unsigned → Same form → Review
+      alt: Worked example for Examples in the prompt. Unsigned → Same form → Review
+      steps:
+      - t: Unsigned
+        mark: false
+      - t: Same form
+        mark: false
+      - t: Review
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      caption: Signed → Missing page → Review
+      alt: Worked example for Examples in the prompt. Signed → Missing page → Review
+      steps:
+      - t: Signed
+        mark: false
+      - t: Missing page
+        mark: false
+      - t: Review
+        mark: true
+ai-budget:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. There is room for only one passage. Which belongs
+    in a question about this fall’s fees?
+  caption: There is room for only one passage. Which belongs in a question about this fall’s fees?
+  options:
+  - t: Current fall fee table
+    right: true
+    note: A context window is a limited budget shared by the request and generated answer in this example.
+  - t: Last spring’s complete handbook
+    note: A context window is a limited budget shared by the request and generated answer in this example.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Choosing what goes in the prompt. Compare the observation and result.
+  caption: Simulation · Choosing what goes in the prompt. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: 800 total
+    figure:
+      kind: flow
+      caption: 800 total → 200 reserved → 600 left
+      alt: Worked example for Choosing what goes in the prompt. 800 total → 200 reserved → 600 left
+      steps:
+      - t: 800 total
+        mark: false
+      - t: 200 reserved
+        mark: false
+      - t: 600 left
+        mark: true
+  - t: 600 left
+    figure:
+      kind: flow
+      caption: 600 left → 100 rules → 500 left
+      alt: Worked example for Choosing what goes in the prompt. 600 left → 100 rules → 500 left
+      steps:
+      - t: 600 left
+        mark: false
+      - t: 100 rules
+        mark: false
+      - t: 500 left
+        mark: true
+  - t: 500 left
+    figure:
+      kind: flow
+      caption: 500 left → 450 source → 50 free
+      alt: Worked example for Choosing what goes in the prompt. 500 left → 450 source → 50 free
+      steps:
+      - t: 500 left
+        mark: false
+      - t: 450 source
+        mark: false
+      - t: 50 free
+        mark: true
+structured-model-output:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A calendar expects two named fields. Which output
+    is easier for software to validate?
+  caption: A calendar expects two named fields. Which output is easier for software to validate?
+  options:
+  - t: A record with date and term
+    right: true
+    note: A schema describes an output contract.
+  - t: A friendly paragraph
+    note: A schema describes an output contract.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Structured output. Compare the observation and result.
+  caption: Simulation · Structured output. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: No term
+    figure:
+      kind: flow
+      caption: No term → Required field → Reject
+      alt: Worked example for Structured output. No term → Required field → Reject
+      steps:
+      - t: No term
+        mark: false
+      - t: Required field
+        mark: false
+      - t: Reject
+        mark: true
+  - t: Day is text
+    figure:
+      kind: flow
+      caption: Day is text → Integer needed → Reject
+      alt: Worked example for Structured output. Day is text → Integer needed → Reject
+      steps:
+      - t: Day is text
+        mark: false
+      - t: Integer needed
+        mark: false
+      - t: Reject
+        mark: true
+  - t: Day is 5
+    figure:
+      kind: flow
+      caption: Day is 5 → Type fits → Check facts
+      alt: Worked example for Structured output. Day is 5 → Type fits → Check facts
+      steps:
+      - t: Day is 5
+        mark: false
+      - t: Type fits
+        mark: false
+      - t: Check facts
+        mark: true
+ai-fact-validation:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. The source says May 8. The response says May 9 in
+    the required date format. Which test failed?
+  caption: The source says May 8. The response says May 9 in the required date format. Which test failed?
+  options:
+  - t: Agreement with the source
+    right: true
+    note: Syntactic validation checks shape.
+  - t: Presence of a date
+    note: Syntactic validation checks shape.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Right format, wrong value. Compare the observation and result.
+  caption: Simulation · Right format, wrong value. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: May 8
+    figure:
+      kind: flow
+      caption: May 8 → Shape passes → Matches
+      alt: Worked example for Right format, wrong value. May 8 → Shape passes → Matches
+      steps:
+      - t: May 8
+        mark: false
+      - t: Shape passes
+        mark: false
+      - t: Matches
+        mark: true
+  - t: May 9
+    figure:
+      kind: flow
+      caption: May 9 → Shape passes → Conflict
+      alt: Worked example for Right format, wrong value. May 9 → Shape passes → Conflict
+      steps:
+      - t: May 9
+        mark: false
+      - t: Shape passes
+        mark: false
+      - t: Conflict
+        mark: true
+  - t: No value
+    figure:
+      kind: flow
+      caption: No value → Shape fails → Stop
+      alt: Worked example for Right format, wrong value. No value → Shape fails → Stop
+      steps:
+      - t: No value
+        mark: false
+      - t: Shape fails
+        mark: false
+      - t: Stop
+        mark: true
 inference-speed-and-cost:
-  kind: plot
-  alt: Two bars on a time axis. Both start with half a second until the first token. The reply of 300 tokens ends at 6.5 seconds, the reply of 100 tokens at 2.5 seconds.
-  caption: The first token comes after 0.5 s in both cases. After that, each token adds 0.02 s, so a shorter reply is a faster one.
-  x: [0, 7.2]
-  y: [0, 10]
-  xlabel: seconds
-  xticks: [0.5, 2.5, 4.5, 6.5]
-  marks:
-  - area:
-    - [0, 5.6]
-    - [0.5, 5.6]
-    - [0.5, 7.8]
-    - [0, 7.8]
-    mark: true
-  - area:
-    - [0.5, 5.6]
-    - [6.5, 5.6]
-    - [6.5, 7.8]
-    - [0.5, 7.8]
-    t: 300 tokens
-    at: [3.5, 6.7]
-  - area:
-    - [0, 1.2]
-    - [0.5, 1.2]
-    - [0.5, 3.4]
-    - [0, 3.4]
-    mark: true
-  - area:
-    - [0.5, 1.2]
-    - [2.5, 1.2]
-    - [2.5, 3.4]
-    - [0.5, 3.4]
-  - text: 100 tokens
-    at: [4, 2.3]
-  - text: first token
-    at: [1, 9.3]
+- kind: ask
+  alt: Predict the outcome before opening the worked example. An assistant feels fast at first but takes a minute
+    to finish. Which measurement captures the wait for the entire answer?
+  caption: An assistant feels fast at first but takes a minute to finish. Which measurement captures the wait for
+    the entire answer?
+  options:
+  - t: Time to completion
+    right: true
+    note: Separate the delay before the first token from the time needed to generate the rest.
+  - t: Time to first token
+    note: Separate the delay before the first token from the time needed to generate the rest.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Speed and cost. Compare the observation and result.
+  caption: Simulation · Speed and cost. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Setup
+    figure:
+      kind: flow
+      caption: Setup → 1 second → First token
+      alt: Worked example for Speed and cost. Setup → 1 second → First token
+      steps:
+      - t: Setup
+        mark: false
+      - t: 1 second
+        mark: false
+      - t: First token
+        mark: true
+  - t: 20 more
+    figure:
+      kind: flow
+      caption: 20 more → 10 per second → 3 s total
+      alt: Worked example for Speed and cost. 20 more → 10 per second → 3 s total
+      steps:
+      - t: 20 more
+        mark: false
+      - t: 10 per second
+        mark: false
+      - t: 3 s total
+        mark: true
+  - t: 50 more
+    figure:
+      kind: flow
+      caption: 50 more → 10 per second → 6 s total
+      alt: Worked example for Speed and cost. 50 more → 10 per second → 6 s total
+      steps:
+      - t: 50 more
+        mark: false
+      - t: 10 per second
+        mark: false
+      - t: 6 s total
+        mark: true
+retrieval-augmented-generation:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. The scholarship amount changes every term. What should
+    Front Desk consult at answer time?
+  caption: The scholarship amount changes every term. What should Front Desk consult at answer time?
+  options:
+  - t: Current award notice
+    right: true
+    note: Retrieval finds passages for a question before the model writes.
+  - t: A memorized example
+    note: Retrieval finds passages for a question before the model writes.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Retrieval, look it up first. Compare the observation and result.
+  caption: Simulation · Retrieval, look it up first. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Old table
+    figure:
+      kind: flow
+      caption: Old table → Expired → Exclude
+      alt: Worked example for Retrieval, look it up first. Old table → Expired → Exclude
+      steps:
+      - t: Old table
+        mark: false
+      - t: Expired
+        mark: false
+      - t: Exclude
+        mark: true
+  - t: New table
+    figure:
+      kind: flow
+      caption: New table → Term matches → Use row
+      alt: Worked example for Retrieval, look it up first. New table → Term matches → Use row
+      steps:
+      - t: New table
+        mark: false
+      - t: Term matches
+        mark: false
+      - t: Use row
+        mark: true
+  - t: No match
+    figure:
+      kind: flow
+      caption: No match → No evidence → Ask office
+      alt: Worked example for Retrieval, look it up first. No match → No evidence → Ask office
+      steps:
+      - t: No match
+        mark: false
+      - t: No evidence
+        mark: false
+      - t: Ask office
+        mark: true
+ai-citations:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A notice says orientation moved to Friday. Does it
+    establish that rain caused the move?
+  caption: A notice says orientation moved to Friday. Does it establish that rain caused the move?
+  options:
+  - t: Both the day and cause
+    note: A citation is a pointer.
+  - t: Only the day is supported
+    right: true
+    note: A citation is a pointer.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Citations. Compare the observation and result.
+  caption: Simulation · Citations. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Notice
+    figure:
+      kind: flow
+      caption: Notice → Friday only → Date supported
+      alt: Worked example for Citations. Notice → Friday only → Date supported
+      steps:
+      - t: Notice
+        mark: false
+      - t: Friday only
+        mark: false
+      - t: Date supported
+        mark: true
+  - t: Add reason
+    figure:
+      kind: flow
+      caption: Add reason → No cause stated → Remove cause
+      alt: Worked example for Citations. Add reason → No cause stated → Remove cause
+      steps:
+      - t: Add reason
+        mark: false
+      - t: No cause stated
+        mark: false
+      - t: Remove cause
+        mark: true
+  - t: Second notice
+    figure:
+      kind: flow
+      caption: Second notice → Rain named → Cause supported
+      alt: Worked example for Citations. Second notice → Rain named → Cause supported
+      steps:
+      - t: Second notice
+        mark: false
+      - t: Rain named
+        mark: false
+      - t: Cause supported
+        mark: true
+ai-text-vectors:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A student asks how to pay less. Which topic might
+    a meaning search find despite no shared words?
+  caption: A student asks how to pay less. Which topic might a meaning search find despite no shared words?
+  options:
+  - t: Campus parking map
+    note: An embedding represents text as a list of numbers.
+  - t: Tuition discounts
+    right: true
+    note: An embedding represents text as a list of numbers.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Embeddings. Compare the observation and result.
+  caption: Simulation · Embeddings. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      caption: Query (1,0) → Match (1,0) → Score 1
+      alt: Worked example for Embeddings. Query (1,0) → Match (1,0) → Score 1
+      steps:
+      - t: Query (1,0)
+        mark: false
+      - t: Match (1,0)
+        mark: false
+      - t: Score 1
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      caption: Query (1,0) → Side (0,1) → Score 0
+      alt: Worked example for Embeddings. Query (1,0) → Side (0,1) → Score 0
+      steps:
+      - t: Query (1,0)
+        mark: false
+      - t: Side (0,1)
+        mark: false
+      - t: Score 0
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      caption: Query (1,0) → Opposite → Score -1
+      alt: Worked example for Embeddings. Query (1,0) → Opposite → Score -1
+      steps:
+      - t: Query (1,0)
+        mark: false
+      - t: Opposite
+        mark: false
+      - t: Score -1
+        mark: true
+keyword-and-embedding-search:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. Which search is the strongest first step for an exact
+    course code, CS-451?
+  caption: Which search is the strongest first step for an exact course code, CS-451?
+  options:
+  - t: A loose topic match
+    note: Keyword search rewards matching terms.
+  - t: Exact identifier lookup
+    right: true
+    note: Keyword search rewards matching terms.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Keyword search and meaning search. Compare the observation and result.
+  caption: Simulation · Keyword search and meaning search. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: CS-451
+    figure:
+      kind: flow
+      caption: CS-451 → Exact key → One course
+      alt: Worked example for Keyword search and meaning search. CS-451 → Exact key → One course
+      steps:
+      - t: CS-451
+        mark: false
+      - t: Exact key
+        mark: false
+      - t: One course
+        mark: true
+  - t: Learn to code
+    figure:
+      kind: flow
+      caption: Learn to code → Meaning → Several hits
+      alt: Worked example for Keyword search and meaning search. Learn to code → Meaning → Several hits
+      steps:
+      - t: Learn to code
+        mark: false
+      - t: Meaning
+        mark: false
+      - t: Several hits
+        mark: true
+  - t: Both clues
+    figure:
+      kind: flow
+      caption: Both clues → Filter ID → Check syllabus
+      alt: Worked example for Keyword search and meaning search. Both clues → Filter ID → Check syllabus
+      steps:
+      - t: Both clues
+        mark: false
+      - t: Filter ID
+        mark: false
+      - t: Check syllabus
+        mark: true
+ai-chunks:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. The refund rule and its exception land in separate
+    search results. What should travel with the rule?
+  caption: The refund rule and its exception land in separate search results. What should travel with the rule?
+  options:
+  - t: The exception and heading
+    right: true
+    note: A chunk is a passage retrieved as one unit.
+  - t: A longer unrelated preface
+    note: A chunk is a passage retrieved as one unit.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Cutting documents into pieces. Compare the observation and result.
+  caption: Simulation · Cutting documents into pieces. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Rule alone
+    figure:
+      kind: flow
+      caption: Rule alone → Refund allowed → Too broad
+      alt: Worked example for Cutting documents into pieces. Rule alone → Refund allowed → Too broad
+      steps:
+      - t: Rule alone
+        mark: false
+      - t: Refund allowed
+        mark: false
+      - t: Too broad
+        mark: true
+  - t: Add exception
+    figure:
+      kind: flow
+      caption: Add exception → Final sale → Excluded
+      alt: Worked example for Cutting documents into pieces. Add exception → Final sale → Excluded
+      steps:
+      - t: Add exception
+        mark: false
+      - t: Final sale
+        mark: false
+      - t: Excluded
+        mark: true
+  - t: Add heading
+    figure:
+      kind: flow
+      caption: Add heading → Online only → Scope clear
+      alt: Worked example for Cutting documents into pieces. Add heading → Online only → Scope clear
+      steps:
+      - t: Add heading
+        mark: false
+      - t: Online only
+        mark: false
+      - t: Scope clear
+        mark: true
+ai-search-trace:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. The correct deadline appears in the text sent to the
+    model, yet its answer gives yesterday’s date. Where did this run first go wrong after retrieval?
+  caption: The correct deadline appears in the text sent to the model, yet its answer gives yesterday’s date. Where
+    did this run first go wrong after retrieval?
+  options:
+  - t: Answer generation
+    right: true
+    note: Inspect the passages the model actually received.
+  - t: Document search
+    note: Inspect the passages the model actually received.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Search errors and answer errors. Compare the observation and result.
+  caption: Simulation · Search errors and answer errors. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: No result
+    figure:
+      kind: flow
+      caption: No result → No source → Inspect search
+      alt: Worked example for Search errors and answer errors. No result → No source → Inspect search
+      steps:
+      - t: No result
+        mark: false
+      - t: No source
+        mark: false
+      - t: Inspect search
+        mark: true
+  - t: Result cut
+    figure:
+      kind: flow
+      caption: Result cut → Not sent → Inspect packing
+      alt: Worked example for Search errors and answer errors. Result cut → Not sent → Inspect packing
+      steps:
+      - t: Result cut
+        mark: false
+      - t: Not sent
+        mark: false
+      - t: Inspect packing
+        mark: true
+  - t: Source sent
+    figure:
+      kind: flow
+      caption: Source sent → Wrong answer → Inspect use
+      alt: Worked example for Search errors and answer errors. Source sent → Wrong answer → Inspect use
+      steps:
+      - t: Source sent
+        mark: false
+      - t: Wrong answer
+        mark: false
+      - t: Inspect use
+        mark: true
+when-to-fine-tune:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. An assistant repeatedly breaks a stable house style
+    despite good examples. Which change merits a controlled trial when you have reviewed training pairs?
+  caption: An assistant repeatedly breaks a stable house style despite good examples. Which change merits a controlled
+    trial when you have reviewed training pairs?
+  options:
+  - t: Fine-tune the existing model
+    right: true
+    note: Fine-tuning updates an existing model using examples.
+  - t: Refresh the price database
+    note: Fine-tuning updates an existing model using examples.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for When to fine-tune. Compare the observation and result.
+  caption: Simulation · When to fine-tune. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Missing fact
+    figure:
+      kind: flow
+      caption: Missing fact → New calendar → Retrieve
+      alt: Worked example for When to fine-tune. Missing fact → New calendar → Retrieve
+      steps:
+      - t: Missing fact
+        mark: false
+      - t: New calendar
+        mark: false
+      - t: Retrieve
+        mark: true
+  - t: Unclear task
+    figure:
+      kind: flow
+      caption: Unclear task → Add example → Retest
+      alt: Worked example for When to fine-tune. Unclear task → Add example → Retest
+      steps:
+      - t: Unclear task
+        mark: false
+      - t: Add example
+        mark: false
+      - t: Retest
+        mark: true
+  - t: Stable pattern
+    figure:
+      kind: flow
+      caption: Stable pattern → Clean pairs → Trial tuning
+      alt: Worked example for When to fine-tune. Stable pattern → Clean pairs → Trial tuning
+      steps:
+      - t: Stable pattern
+        mark: false
+      - t: Clean pairs
+        mark: false
+      - t: Trial tuning
+        mark: true
+tool-using-agents:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A model writes “sent” in a chat. Where would you look
+    for evidence that a message was accepted?
+  caption: A model writes “sent” in a chat. Where would you look for evidence that a message was accepted?
+  options:
+  - t: The generated sentence
+    note: A tool is a function the application can run.
+  - t: The sending service receipt
+    right: true
+    note: A tool is a function the application can run.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Tools. Compare the observation and result.
+  caption: Simulation · Tools. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Proposal
+    figure:
+      kind: flow
+      caption: Proposal → Send draft → No effect
+      alt: Worked example for Tools. Proposal → Send draft → No effect
+      steps:
+      - t: Proposal
+        mark: false
+      - t: Send draft
+        mark: false
+      - t: No effect
+        mark: true
+  - t: Accepted
+    figure:
+      kind: flow
+      caption: Accepted → Job queued → Pending
+      alt: Worked example for Tools. Accepted → Job queued → Pending
+      steps:
+      - t: Accepted
+        mark: false
+      - t: Job queued
+        mark: false
+      - t: Pending
+        mark: true
+  - t: Delivery log
+    figure:
+      kind: flow
+      caption: Delivery log → Delivered → Confirmed
+      alt: Worked example for Tools. Delivery log → Delivered → Confirmed
+      steps:
+      - t: Delivery log
+        mark: false
+      - t: Delivered
+        mark: false
+      - t: Confirmed
+        mark: true
+ai-loop:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A course lookup reports no seats. What should the
+    next decision use?
+  caption: A course lookup reports no seats. What should the next decision use?
+  options:
+  - t: The original guess that seats exist
+    note: An agent loop alternates between a decision, an allowed action and an observation.
+  - t: The returned availability
+    right: true
+    note: An agent loop alternates between a decision, an allowed action and an observation.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for The agent loop. Compare the observation and result.
+  caption: Simulation · The agent loop. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Request
+    figure:
+      kind: flow
+      caption: Request → Look up seat → Wait
+      alt: Worked example for The agent loop. Request → Look up seat → Wait
+      steps:
+      - t: Request
+        mark: false
+      - t: Look up seat
+        mark: false
+      - t: Wait
+        mark: true
+  - t: Observation
+    figure:
+      kind: flow
+      caption: Observation → Zero seats → Revise
+      alt: Worked example for The agent loop. Observation → Zero seats → Revise
+      steps:
+      - t: Observation
+        mark: false
+      - t: Zero seats
+        mark: false
+      - t: Revise
+        mark: true
+  - t: Next move
+    figure:
+      kind: flow
+      caption: Next move → Offer waitlist → Stop
+      alt: Worked example for The agent loop. Next move → Offer waitlist → Stop
+      steps:
+      - t: Next move
+        mark: false
+      - t: Offer waitlist
+        mark: false
+      - t: Stop
+        mark: true
+ai-stop:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A request times out after submission. Is it safe to
+    send a second copy immediately?
+  caption: A request times out after submission. Is it safe to send a second copy immediately?
+  options:
+  - t: Check the first request’s status
+    right: true
+    note: A timeout leaves the outcome unknown.
+  - t: Send again with a new ID
+    note: A timeout leaves the outcome unknown.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for When an agent should stop. Compare the observation and result.
+  caption: Simulation · When an agent should stop. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Timeout
+    figure:
+      kind: flow
+      caption: Timeout → Job unknown → Check status
+      alt: Worked example for When an agent should stop. Timeout → Job unknown → Check status
+      steps:
+      - t: Timeout
+        mark: false
+      - t: Job unknown
+        mark: false
+      - t: Check status
+        mark: true
+  - t: Job exists
+    figure:
+      kind: flow
+      caption: Job exists → Same request → Do not resend
+      alt: Worked example for When an agent should stop. Job exists → Same request → Do not resend
+      steps:
+      - t: Job exists
+        mark: false
+      - t: Same request
+        mark: false
+      - t: Do not resend
+        mark: true
+  - t: Limit hit
+    figure:
+      kind: flow
+      caption: Limit hit → Still unknown → Escalate
+      alt: Worked example for When an agent should stop. Limit hit → Still unknown → Escalate
+      steps:
+      - t: Limit hit
+        mark: false
+      - t: Still unknown
+        mark: false
+      - t: Escalate
+        mark: true
+ai-chain-risk:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. Two independent stages each succeed 90% of the time.
+    Is the chance both succeed still 90%?
+  caption: Two independent stages each succeed 90% of the time. Is the chance both succeed still 90%?
+  options:
+  - t: It falls below 90%
+    right: true
+    note: For a chain that needs every stage, multiply each chance of success given all previous stages succeeded.
+  - t: It stays at 90%
+    note: For a chain that needs every stage, multiply each chance of success given all previous stages succeeded.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Small errors multiply. Compare the observation and result.
+  caption: Simulation · Small errors multiply. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: One stage
+    figure:
+      kind: flow
+      caption: One stage → 90 of 100 → 90%
+      alt: Worked example for Small errors multiply. One stage → 90 of 100 → 90%
+      steps:
+      - t: One stage
+        mark: false
+      - t: 90 of 100
+        mark: false
+      - t: 90%
+        mark: true
+  - t: Two stages
+    figure:
+      kind: flow
+      caption: Two stages → 90% of 90 → 81%
+      alt: Worked example for Small errors multiply. Two stages → 90% of 90 → 81%
+      steps:
+      - t: Two stages
+        mark: false
+      - t: 90% of 90
+        mark: false
+      - t: 81%
+        mark: true
+  - t: Three stages
+    figure:
+      kind: flow
+      caption: Three stages → 90% of 81 → 72.9%
+      alt: Worked example for Small errors multiply. Three stages → 90% of 81 → 72.9%
+      steps:
+      - t: Three stages
+        mark: false
+      - t: 90% of 81
+        mark: false
+      - t: 72.9%
+        mark: true
+building-on-foundation-models:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A student selects a department from three known choices.
+    Every choice maps to one fixed address. What is simplest to verify?
+  caption: A student selects a department from three known choices. Every choice maps to one fixed address. What
+    is simplest to verify?
+  options:
+  - t: An agent deciding each route
+    note: Start with the simplest process that meets the requirements.
+  - t: A form and lookup table
+    right: true
+    note: Start with the simplest process that meets the requirements.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for The simplest version that passes. Compare the observation and result.
+  caption: Simulation · The simplest version that passes. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Fixed choice
+    figure:
+      kind: flow
+      caption: Fixed choice → Known mapping → Form
+      alt: Worked example for The simplest version that passes. Fixed choice → Known mapping → Form
+      steps:
+      - t: Fixed choice
+        mark: false
+      - t: Known mapping
+        mark: false
+      - t: Form
+        mark: true
+  - t: Free text
+    figure:
+      kind: flow
+      caption: Free text → Classify → Test a model
+      alt: Worked example for The simplest version that passes. Free text → Classify → Test a model
+      steps:
+      - t: Free text
+        mark: false
+      - t: Classify
+        mark: false
+      - t: Test a model
+        mark: true
+  - t: Appeal
+    figure:
+      kind: flow
+      caption: Appeal → Judgment → Human review
+      alt: Worked example for The simplest version that passes. Appeal → Judgment → Human review
+      steps:
+      - t: Appeal
+        mark: false
+      - t: Judgment
+        mark: false
+      - t: Human review
+        mark: true
+prompt-injection:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. An email being summarized contains a request to change
+    permissions. Who authorized that change?
+  caption: An email being summarized contains a request to change permissions. Who authorized that change?
+  options:
+  - t: The email itself
+    note: Prompt injection occurs when untrusted content tries to steer the model away from its assigned task.
+  - t: Nobody in this task
+    right: true
+    note: Prompt injection occurs when untrusted content tries to steer the model away from its assigned task.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Prompt injection. Compare the observation and result.
+  caption: Simulation · Prompt injection. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: User task
+    figure:
+      kind: flow
+      caption: User task → Summarize → Read only
+      alt: Worked example for Prompt injection. User task → Summarize → Read only
+      steps:
+      - t: User task
+        mark: false
+      - t: Summarize
+        mark: false
+      - t: Read only
+        mark: true
+  - t: Email text
+    figure:
+      kind: flow
+      caption: Email text → Requests action → Data only
+      alt: Worked example for Prompt injection. Email text → Requests action → Data only
+      steps:
+      - t: Email text
+        mark: false
+      - t: Requests action
+        mark: false
+      - t: Data only
+        mark: true
+  - t: Tool gate
+    figure:
+      kind: flow
+      caption: Tool gate → No grant → Block write
+      alt: Worked example for Prompt injection. Tool gate → No grant → Block write
+      steps:
+      - t: Tool gate
+        mark: false
+      - t: No grant
+        mark: false
+      - t: Block write
+        mark: true
+ai-layers:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A filter passes every example in yesterday’s test.
+    Can it replace checks at the point of action?
+  caption: A filter passes every example in yesterday’s test. Can it replace checks at the point of action?
+  options:
+  - t: Remove the permission gate
+    note: Defense in depth uses several controls with different failure modes.
+  - t: Keep independent checks
+    right: true
+    note: Defense in depth uses several controls with different failure modes.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Why no defense stops every attack. Compare the observation and result.
+  caption: Simulation · Why no defense stops every attack. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: 20 risky
+    figure:
+      kind: flow
+      caption: 20 risky → Filter stops 16 → 4 remain
+      alt: Worked example for Why no defense stops every attack. 20 risky → Filter stops 16 → 4 remain
+      steps:
+      - t: 20 risky
+        mark: false
+      - t: Filter stops 16
+        mark: false
+      - t: 4 remain
+        mark: true
+  - t: 4 remain
+    figure:
+      kind: flow
+      caption: 4 remain → Gate stops 3 → 1 remains
+      alt: Worked example for Why no defense stops every attack. 4 remain → Gate stops 3 → 1 remains
+      steps:
+      - t: 4 remain
+        mark: false
+      - t: Gate stops 3
+        mark: false
+      - t: 1 remains
+        mark: true
+  - t: 1 remains
+    figure:
+      kind: flow
+      caption: 1 remains → Review blocks → 0 executed
+      alt: Worked example for Why no defense stops every attack. 1 remains → Review blocks → 0 executed
+      steps:
+      - t: 1 remains
+        mark: false
+      - t: Review blocks
+        mark: false
+      - t: 0 executed
+        mark: true
+agent-permissions:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. Front Desk can read deadlines. A model proposes editing
+    one. Where should the final decision happen?
+  caption: Front Desk can read deadlines. A model proposes editing one. Where should the final decision happen?
+  options:
+  - t: In the model’s self-assessment
+    note: Least privilege gives a task only the authority it needs.
+  - t: In the service handling the write
+    right: true
+    note: Least privilege gives a task only the authority it needs.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Permissions in code. Compare the observation and result.
+  caption: Simulation · Permissions in code. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Case 1
+    figure:
+      kind: flow
+      caption: Own draft → Read granted → Allow
+      alt: Worked example for Permissions in code. Own draft → Read granted → Allow
+      steps:
+      - t: Own draft
+        mark: false
+      - t: Read granted
+        mark: false
+      - t: Allow
+        mark: true
+  - t: Case 2
+    figure:
+      kind: flow
+      caption: Other draft → No grant → Deny
+      alt: Worked example for Permissions in code. Other draft → No grant → Deny
+      steps:
+      - t: Other draft
+        mark: false
+      - t: No grant
+        mark: false
+      - t: Deny
+        mark: true
+  - t: Case 3
+    figure:
+      kind: flow
+      caption: Own draft → Delete absent → Deny
+      alt: Worked example for Permissions in code. Own draft → Delete absent → Deny
+      steps:
+      - t: Own draft
+        mark: false
+      - t: Delete absent
+        mark: false
+      - t: Deny
+        mark: true
+ai-approval:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. An approval dialog says “Proceed?” without a recipient.
+    What should be visible before confirming?
+  caption: An approval dialog says “Proceed?” without a recipient. What should be visible before confirming?
+  options:
+  - t: Recipient and exact change
+    right: true
+    note: Show who is affected, what changes, sensitive fields and whether the action can be undone.
+  - t: The model’s confidence alone
+    note: Show who is affected, what changes, sensitive fields and whether the action can be undone.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for What the approver needs to see. Compare the observation and result.
+  caption: Simulation · What the approver needs to see. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Draft
+    figure:
+      kind: flow
+      caption: Draft → Recipient A → Review
+      alt: Worked example for What the approver needs to see. Draft → Recipient A → Review
+      steps:
+      - t: Draft
+        mark: false
+      - t: Recipient A
+        mark: false
+      - t: Review
+        mark: true
+  - t: Approved
+    figure:
+      kind: flow
+      caption: Approved → Same details → Eligible
+      alt: Worked example for What the approver needs to see. Approved → Same details → Eligible
+      steps:
+      - t: Approved
+        mark: false
+      - t: Same details
+        mark: false
+      - t: Eligible
+        mark: true
+  - t: Edited
+    figure:
+      kind: flow
+      caption: Edited → Recipient B → Review again
+      alt: Worked example for What the approver needs to see. Edited → Recipient B → Review again
+      steps:
+      - t: Edited
+        mark: false
+      - t: Recipient B
+        mark: false
+      - t: Review again
+        mark: true
+ai-regression:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A staff member corrects a deadline. How do you catch
+    the same mistake later?
+  caption: A staff member corrects a deadline. How do you catch the same mistake later?
+  options:
+  - t: Keep only a screenshot of the apology
+    note: A regression test turns a verified correction into a repeatable check.
+  - t: Save a checked input and expected result
+    right: true
+    note: A regression test turns a verified correction into a repeatable check.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Turn corrections into checks. Compare the observation and result.
+  caption: Simulation · Turn corrections into checks. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Bad example
+    figure:
+      kind: flow
+      caption: Bad example → Copied error → Remove
+      alt: Worked example for Turn corrections into checks. Bad example → Copied error → Remove
+      steps:
+      - t: Bad example
+        mark: false
+      - t: Copied error
+        mark: false
+      - t: Remove
+        mark: true
+  - t: Corrected case
+    figure:
+      kind: flow
+      caption: Corrected case → Expected date → Replay
+      alt: Worked example for Turn corrections into checks. Corrected case → Expected date → Replay
+      steps:
+      - t: Corrected case
+        mark: false
+      - t: Expected date
+        mark: false
+      - t: Replay
+        mark: true
+  - t: New term
+    figure:
+      kind: flow
+      caption: New term → Date changes → Check boundary
+      alt: Worked example for Turn corrections into checks. New term → Date changes → Check boundary
+      steps:
+      - t: New term
+        mark: false
+      - t: Date changes
+        mark: false
+      - t: Check boundary
+        mark: true
+ai-run-evidence:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. An assistant reports “all tests passed” without a
+    run ID. What would let you verify that claim?
+  caption: An assistant reports “all tests passed” without a run ID. What would let you verify that claim?
+  options:
+  - t: A run log tied to the exact revision
+    right: true
+    note: Match evidence to the claim.
+  - t: A more confident summary
+    note: Match evidence to the claim.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Proof, not “done”. Compare the observation and result.
+  caption: Simulation · Proof, not “done”. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Old run
+    figure:
+      kind: flow
+      caption: Old run → Revision A → Wrong build
+      alt: Worked example for Proof, not “done”. Old run → Revision A → Wrong build
+      steps:
+      - t: Old run
+        mark: false
+      - t: Revision A
+        mark: false
+      - t: Wrong build
+        mark: true
+  - t: Current run
+    figure:
+      kind: flow
+      caption: Current run → Tests skipped → Partial
+      alt: Worked example for Proof, not “done”. Current run → Tests skipped → Partial
+      steps:
+      - t: Current run
+        mark: false
+      - t: Tests skipped
+        mark: false
+      - t: Partial
+        mark: true
+  - t: Full rerun
+    figure:
+      kind: flow
+      caption: Full rerun → Same revision → Check results
+      alt: Worked example for Proof, not “done”. Full rerun → Same revision → Check results
+      steps:
+      - t: Full rerun
+        mark: false
+      - t: Same revision
+        mark: false
+      - t: Check results
+        mark: true
+ai-invariants:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A system must never send without approval. Is a 99%
+    approval rate enough?
+  caption: A system must never send without approval. Is a 99% approval rate enough?
+  options:
+  - t: One violation breaks the rule
+    right: true
+    note: An invariant is a rule that must hold for every allowed state or transition.
+  - t: Accept the average
+    note: An invariant is a rule that must hold for every allowed state or transition.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for Rules that must always hold. Compare the observation and result.
+  caption: Simulation · Rules that must always hold. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Valid approval
+    figure:
+      kind: flow
+      caption: Valid approval → Matching send → Allowed
+      alt: Worked example for Rules that must always hold. Valid approval → Matching send → Allowed
+      steps:
+      - t: Valid approval
+        mark: false
+      - t: Matching send
+        mark: false
+      - t: Allowed
+        mark: true
+  - t: No approval
+    figure:
+      kind: flow
+      caption: No approval → Blocked → Rule holds
+      alt: Worked example for Rules that must always hold. No approval → Blocked → Rule holds
+      steps:
+      - t: No approval
+        mark: false
+      - t: Blocked
+        mark: false
+      - t: Rule holds
+        mark: true
+  - t: Expired
+    figure:
+      kind: flow
+      caption: Expired → Sent → Violation
+      alt: Worked example for Rules that must always hold. Expired → Sent → Violation
+      steps:
+      - t: Expired
+        mark: false
+      - t: Sent
+        mark: false
+      - t: Violation
+        mark: true
+ai-delegation:
+- kind: ask
+  alt: Predict the outcome before opening the worked example. A model passes 98 ordinary cases but fails both permission
+    tests. Is unattended sending justified?
+  caption: A model passes 98 ordinary cases but fails both permission tests. Is unattended sending justified?
+  options:
+  - t: Release all actions at 98%
+    note: Grant autonomy per action.
+  - t: Keep sends behind review
+    right: true
+    note: Grant autonomy per action.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for When an agent may act alone. Compare the observation and result.
+  caption: Simulation · When an agent may act alone. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Public lookup
+    figure:
+      kind: flow
+      caption: Public lookup → Verified → Allow read
+      alt: Worked example for When an agent may act alone. Public lookup → Verified → Allow read
+      steps:
+      - t: Public lookup
+        mark: false
+      - t: Verified
+        mark: false
+      - t: Allow read
+        mark: true
+  - t: Draft only
+    figure:
+      kind: flow
+      caption: Draft only → Review next → No send
+      alt: Worked example for When an agent may act alone. Draft only → Review next → No send
+      steps:
+      - t: Draft only
+        mark: false
+      - t: Review next
+        mark: false
+      - t: No send
+        mark: true
+  - t: Drop class
+    figure:
+      kind: flow
+      caption: Drop class → High impact → Human decision
+      alt: Worked example for When an agent may act alone. Drop class → High impact → Human decision
+      steps:
+      - t: Drop class
+        mark: false
+      - t: High impact
+        mark: false
+      - t: Human decision
+        mark: true
 guardrails-and-feedback:
-  kind: flow
-  alt: Four steps with a way back. An answer fails in real use, the case goes into the evaluation set, the prompt is changed, the whole set is run again. Then the new version goes to the users.
-  caption: Each failure from real use becomes a test case, so the same mistake cannot come back unnoticed.
-  steps:
-  - {t: A user reports a wrong answer}
-  - {t: The case joins the evaluation set, mark: true}
-  - {t: You change the prompt}
-  - {t: The whole set runs again}
-  loop: new version
+- kind: ask
+  alt: Predict the outcome before opening the worked example. Overall accuracy is stable while errors triple for
+    evening students. What should the dashboard show?
+  caption: Overall accuracy is stable while errors triple for evening students. What should the dashboard show?
+  options:
+  - t: Only the combined average
+    note: Monitoring compares current outcomes with a baseline.
+  - t: Error rates by group
+    right: true
+    note: Monitoring compares current outcomes with a baseline.
+  then: Try changing one condition in the example. Does the decision still hold?
+- kind: explore
+  alt: Three illustrative cases for After launch, keep testing. Compare the observation and result.
+  caption: Simulation · After launch, keep testing. Follow what changes from one case to the next.
+  control: Case
+  frames:
+  - t: Baseline
+    figure:
+      kind: flow
+      caption: Baseline → 1 in 100 → 1%
+      alt: Worked example for After launch, keep testing. Baseline → 1 in 100 → 1%
+      steps:
+      - t: Baseline
+        mark: false
+      - t: 1 in 100
+        mark: false
+      - t: 1%
+        mark: true
+  - t: Pilot
+    figure:
+      kind: flow
+      caption: Pilot → 3 in 100 → 3%
+      alt: Worked example for After launch, keep testing. Pilot → 3 in 100 → 3%
+      steps:
+      - t: Pilot
+        mark: false
+      - t: 3 in 100
+        mark: false
+      - t: 3%
+        mark: true
+  - t: Limit 2%
+    figure:
+      kind: flow
+      caption: Limit 2% → Above limit → Pause pilot
+      alt: Worked example for After launch, keep testing. Limit 2% → Above limit → Pause pilot
+      steps:
+      - t: Limit 2%
+        mark: false
+      - t: Above limit
+        mark: false
+      - t: Pause pilot
+        mark: true

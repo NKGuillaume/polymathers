@@ -48,10 +48,10 @@ exercises:
   stage: apply
   dimension: application
   format: numeric
-  prompt: The largest slope is 3 and each slice is two units wide. Bound the possible discrepancy for a single slice.
-  answer: 6
+  prompt: The largest slope is 3 and each slice is four units wide, with its height read at the left edge. Bound the possible discrepancy for a single slice.
+  answer: 24
   tolerance: 0
-  reference_answer: 3 * 2 = 6.
+  reference_answer: 3 * 4 = 12 is the most the height can change. Half of 12 * 4 is 24.
   difficulty: 2
 - key: field-05
   concept: integrals
@@ -107,7 +107,7 @@ exercises:
     correct: true
   - text: Always exact
     note: Strips are estimates.
-  reference_answer: Bounded by width times variation.
+  reference_answer: For each strip, at most half the largest slope times the width squared.
   difficulty: 2
 - key: field-09
   concept: integrals
