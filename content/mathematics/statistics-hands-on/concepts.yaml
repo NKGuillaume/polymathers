@@ -1,3 +1,67 @@
+- slug: sample-spaces
+  name: Outcomes and events
+  definition: Listing everything that can happen. If all outcomes are equally likely, a chance is a matter of counting.
+  prereqs: []
+- slug: independent-events
+  name: Independent events
+  definition: Two events are independent if knowing one does not change the chance of the other. Then their chances
+    multiply.
+  prereqs:
+  - sample-spaces
+- slug: conditional-probability
+  name: Conditional probability
+  definition: The chance of something, given that you already know something else.
+  prereqs:
+  - sample-spaces
+  - independent-events
+- slug: bayes-rule
+  name: Bayes' rule
+  definition: How to turn the chance of the evidence given a cause into the chance of the cause given the evidence.
+  prereqs:
+  - conditional-probability
+- slug: expected-value
+  name: Expected value
+  definition: 'The average result in the long run: each outcome weighted by its chance.'
+  prereqs:
+  - sample-spaces
+- slug: law-of-large-numbers
+  name: The law of large numbers
+  definition: With more and more trials, the average settles near the expected value.
+  prereqs:
+  - expected-value
+  - independent-events
+- slug: mean-and-median
+  name: Mean and median
+  definition: Two ways to say what is typical. The mean shares out equally, and the median is the one in the middle.
+  prereqs: []
+- slug: standard-deviation
+  name: Standard deviation
+  definition: A measure of how far values usually lie from their mean.
+  prereqs:
+  - mean-and-median
+- slug: normal-distribution
+  name: The normal distribution
+  definition: 'The bell curve: most values near the middle, and few far away.'
+  prereqs:
+  - standard-deviation
+- slug: sampling-variation
+  name: Sampling variation
+  definition: Different samples give different answers. The larger the sample, the smaller the differences.
+  prereqs:
+  - law-of-large-numbers
+  - standard-deviation
+- slug: confidence-intervals
+  name: Confidence intervals
+  definition: A range made by a method that catches the true value in a stated share of cases.
+  prereqs:
+  - sampling-variation
+  - normal-distribution
+- slug: hypothesis-tests
+  name: Hypothesis tests and p-values
+  definition: Asking how surprising the data would be if nothing special were going on.
+  prereqs:
+  - sampling-variation
+  - conditional-probability
 - slug: adding-chances
   name: Adding without counting twice
   definition: The chance of A or B is the chance of A plus the chance of B, minus the chance of both.
