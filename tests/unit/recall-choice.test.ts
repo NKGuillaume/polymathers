@@ -24,7 +24,6 @@ const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "programming-foundations": 6,
   "system-design-interview": 10,
   "thinking-clearly": 6,
-  "understanding-the-derivative": 8,
 };
 
 type Lesson = { pathway: string; slug: string; exercises: { stage?: string; format?: string }[] };

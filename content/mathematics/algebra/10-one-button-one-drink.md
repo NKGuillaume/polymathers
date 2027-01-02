@@ -433,7 +433,7 @@ A graph is like the height profile of a hike. This picture stops too: on a hike 
 
 Two graphs in one picture solve equations without algebra. Where they cross, $f(x) = g(x)$. Where the graph of $f$ lies above, $f(x) > g(x)$. So $h(t) > 15$ holds for $1 < t < 3$.
 
-The line through two points of a graph also has a meaning. From $(1, 15)$ to $(2, 20)$ its slope is 5: on average the ball rose 5 metres per second. [Understanding the Derivative](/pathways/understanding-the-derivative) begins with this idea.
+The line through two points of a graph also has a meaning. From $(1, 15)$ to $(2, 20)$ its slope is 5: on average the ball rose 5 metres per second. [Calculus](/pathways/calculus) builds on this idea from its second lesson.
 
 Be careful with joined points. If you measure the temperature each day at noon and connect the points, the line in between is a guess. It says nothing about the nights.
 

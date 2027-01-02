@@ -76,7 +76,7 @@
   - function-notation
   - slope-and-intercept
   related:
-  - average-rate-of-change
+  - average-rate
 - slug: domain-and-range
   name: Domain and range
   definition: The domain is the set of all allowed inputs. The range is the set of all outputs that occur.
