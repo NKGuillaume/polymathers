@@ -1,0 +1,12 @@
+- slug: problem-of-induction
+  name: The problem of induction
+  definition: Past cases support the next one only if the future resembles the past. That assumption can’t be proven
+    by logic, and proving it from past cases goes in a circle.
+  prereqs:
+  - induction
+- slug: is-ought-gap
+  name: From “is” to “should”
+  definition: Facts alone don’t tell you what to do. An argument that ends in “should” needs a premise about what
+    matters, and it’s often left unsaid.
+  prereqs:
+  - arguments

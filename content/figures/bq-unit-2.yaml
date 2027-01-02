@@ -1,0 +1,564 @@
+consequentialism:
+- kind: ask
+  alt: 'A concert in the park: 50 fans enjoy it a little, ten neighbors are annoyed, and one ill person suffers.'
+  caption: 'A concert in the park. 50 fans have some fun, 10 neighbors can’t sleep, and one ill person has an awful
+    night. Take a guess: should it count more that one person suffers a lot, or that many have a little fun?'
+  guess: fifty-and-one
+  views: []
+  options:
+  - t: The one who suffers a lot
+  - t: The many, if the sum is higher
+  - t: Neither, take a vote
+- kind: values
+  alt: 'Three sliders: 50 fans at plus 2, 10 neighbors at minus 3, one ill person at minus 8. The total is 62.'
+  caption: Each slider says how the night is for **one** person in that group, from −10 to +10. The total counts
+    all 61.
+  range: [-10, 10]
+  step: 1
+  rows:
+  - t: Fan, 50 of them
+    value: 2
+    times: 50
+  - t: Neighbor, 10 of them
+    value: -3
+    times: 10
+  - t: Ill person
+    value: -8
+  lines: []
+  shows:
+  - value: total
+    t: Total for all 61
+  tasks:
+  - t: Leave the fans at 2. How bad does it have to get for the others, until the total falls below 0?
+    goal:
+      total: [-600, -1]
+    way: [2, -10, -8]
+    done: Only when it’s as bad as can be for all ten neighbors. Fifty small joys weigh a lot.
+  - t: Now find a night with a total of 62 on which nobody is below 0.
+    goal:
+      total: [62, 62]
+    way: [1, 1, 2]
+    done: 62, the same as at the start. One way is 1, 1 and 2, and nobody suffers. The total can’t tell the two
+      nights apart.
+  hints:
+  - 50 × 2 is already 100. What can 10 neighbors take off?
+  - Bring the fans down to 1. Then 12 are missing.
+  - Neighbors 1, ill person 2.
+- kind: ask
+  alt: Two concert nights with the same total, 62. On one, ten neighbors and an ill person suffer. On the other,
+    nobody is below zero.
+  caption: Two nights, both with a total of 62. What does the sum leave out?
+  after:
+    guess: fifty-and-one
+    says:
+      The one who suffers a lot: You guessed the one who suffers. The sum counts that person, too, as one of 61.
+      The many, if the sum is higher: You guessed the sum. That’s how a utilitarian thinks.
+      Neither, take a vote: You guessed a vote. A vote counts heads. The sum also counts how much.
+  views:
+  - t: First night
+    code:
+    - 50 fans      +2
+    - 10 neighbors −3
+    - 1 ill person −8
+    - total        62
+  - t: Second night
+    code:
+    - 50 fans      +1
+    - 10 neighbors +1
+    - 1 ill person +2
+    - total        62
+  options:
+  - t: How many people were there
+    note: It was 61 on both nights, and all were counted.
+  - t: Who carries the loss
+    right: true
+    note: Yes. The sum sees how much, not who.
+  - t: How much fun there was
+    note: That went in, person by person.
+  then: '**Utilitarianism** judges a choice by its consequences: add up what it does to everyone, count each person
+    the same, take the best total. Its strength is that nobody gets left out. What it can’t see is who has to carry
+    the loss.'
+- kind: ask
+  alt: Five ill people need an organ each. One healthy visitor has all five.
+  caption: 'Five patients will die without new organs. A healthy visitor has all five. Killing one saves five. Most
+    people say: never! What can a utilitarian answer?'
+  views:
+  - t: The simple sum
+    code:
+    - 5 saved
+    - 1 dead
+  options:
+  - t: The visitor isn’t counted
+    note: Everybody is counted. That’s the whole idea.
+  - t: Five lives weigh less than one
+    note: Each weighs the same.
+  - t: In the long run, the sum is different
+    right: true
+    note: Yes. Who would still go to a doctor? Many utilitarians count that.
+  then: 'Two kinds of answer are left. Some say: count the later effects as well, or follow the **rules** that do
+    the most good over time. Others say: if the sum really came out that way, something’s wrong with judging by
+    sums alone. That’s where the next lesson starts.'
+deontology:
+- kind: ask
+  alt: A lie that helps you and hurts nobody, and nobody will ever find out.
+  caption: 'You could tell a small lie. It helps you, it hurts nobody, and nobody will ever find out. Take a guess:
+    what could still be wrong with it?'
+  guess: harmless-lie
+  views: []
+  options:
+  - t: Nothing, if it hurts nobody
+  - t: That I’d want nobody else to do it
+  - t: That I might get caught after all
+- kind: explore
+  alt: 'How many people promise to pay back and don’t: only me, one in ten, half, everyone. Lenders believe a promise
+    nearly always, mostly, hardly, never.'
+  caption: “When I need money, I promise to pay it back, and I don’t.” Turn up how many people live by that.
+  control: Who does it
+  start: 0
+  frames:
+  - t: Only me
+    figure:
+      kind: table
+      alt: 'Only I do it: promises are believed, and I get the money.'
+      caption: At the last stop, the trick is gone.
+      head:
+      - ''
+      - What happens
+      rows:
+      - - A promise is
+        - believed
+      - - I ask for money and get
+        - the money
+      marks: [[1, 1]]
+  - t: 1 in 10
+    figure:
+      kind: table
+      alt: 'One in ten does it: promises are doubted, and I get the money now and then.'
+      caption: At the last stop, the trick is gone.
+      head:
+      - ''
+      - What happens
+      rows:
+      - - A promise is
+        - doubted
+      - - I ask for money and get
+        - it, now and then
+      marks: [[1, 1]]
+  - t: Half
+    figure:
+      kind: table
+      alt: 'Half do it: a promise is a coin toss, and I hardly ever get the money.'
+      caption: At the last stop, the trick is gone.
+      head:
+      - ''
+      - What happens
+      rows:
+      - - A promise is
+        - a coin toss
+      - - I ask for money and get
+        - it, hardly ever
+      marks: [[1, 1]]
+  - t: Everyone
+    figure:
+      kind: table
+      alt: 'Everyone does it: promises are just noise, and I get laughed at.'
+      caption: At the last stop, the trick is gone.
+      head:
+      - ''
+      - What happens
+      rows:
+      - - A promise is
+        - just noise
+      - - I ask for money and get
+        - a laugh
+      marks: [[1, 1]]
+- kind: ask
+  alt: Two columns. If only I lie, it works. If everyone lies, the promise is worthless and the lie doesn’t work.
+  caption: With “only me”, it works. With “everyone”, it doesn’t. What does that tell you about the liar?
+  after:
+    guess: harmless-lie
+    says:
+      Nothing, if it hurts nobody: You guessed nothing. By the sum, you may be right. Kant looks elsewhere.
+      That I’d want nobody else to do it: 'You guessed: I’d want nobody else to do it. That’s Kant’s very point.'
+      That I might get caught after all: You guessed getting caught. That’s a risk, and no reason why it’s wrong.
+  views:
+  - t: Only me
+    code:
+    - promises are believed
+    - my lie works
+  - t: Everyone
+    code:
+    - promises are noise
+    - my lie gets me nothing
+  options:
+  - t: They need an exception for themselves
+    right: true
+    note: Yes. The lie lives on the honesty of others.
+  - t: They’ll be found out sooner or later
+    note: It may never come out. The test doesn’t ask about that.
+  - t: They make the world a little sadder
+    note: Maybe, but that’s the utilitarian’s reason.
+  then: '**Kant** asks for the rule you’re acting on. Could you want everybody to live by it? If it only works as
+    long as others don’t, you’re making an exception for yourself. He thinks that’s wrong, even if nobody gets hurt.'
+- kind: ask
+  alt: A murderer at the door asks where your friend is hiding.
+  caption: 'Here’s the hardest case for Kant. A murderer asks you where your friend is hiding. May you lie? Kant
+    himself wrote: no. Most of his admirers disagree with him here. What could they say, without giving up the test?'
+  views:
+  - t: At the door
+    says: “Is your friend in the house?”
+  options:
+  - t: With murderers, results are all that count
+    note: Then they’d have given up the test.
+  - t: The rule was written down badly
+    right: true
+    note: Yes. “I lie to save someone from murder” is one that you could want for all.
+  - t: Friends are worth more than other people
+    note: Then the rule would hold only for friends.
+  then: The test depends on **how you put the rule**. “I lie when it helps me” fails. “I lie to stop a murder” may
+    pass. That’s a strength, because it makes you think hard, and a weak spot, because you can always tailor a rule
+    to fit.
+doing-and-allowing:
+- kind: ask
+  alt: 'Two stories: in one, a man pushes a child into a pond. In the other, he watches as it slips. Both times
+    it drowns.'
+  caption: 'Rolf wants a child gone. In one story he pushes it into a pond. In the other it slips by itself, and
+    he watches. He could easily have helped. Take a guess: where does he act worse?'
+  guess: push-or-watch
+  views:
+  - t: He pushes
+    code:
+    - the child drowns
+  - t: He watches
+    code:
+    - the child drowns
+  options:
+  - t: When he pushes
+  - t: Both times the same
+  - t: When he watches
+- kind: explore
+  alt: 'Two people fail to save a child. The cost of helping the child goes up: wet shoes, a broken arm, one’s own
+    life. Each time one person pushed and one watched.'
+  caption: Now change what it would cost to help. When does “he just watched” start to sound different?
+  control: Helping costs
+  start: 0
+  frames:
+  - t: Wet shoes
+    figure:
+      kind: compare
+      alt: One pushed, one watched although helping would have cost only wet shoes.
+      caption: One thing changes, all else stays.
+      columns:
+      - t: He pushed
+        lines:
+        - child drowns
+        - his doing
+      - t: He watched
+        lines:
+        - child drowns
+        - 'help: wet shoes'
+  - t: A broken arm
+    figure:
+      kind: compare
+      alt: One pushed, one watched, and helping would have cost a broken arm.
+      caption: One thing changes, all else stays.
+      columns:
+      - t: He pushed
+        lines:
+        - child drowns
+        - his doing
+      - t: He watched
+        lines:
+        - child drowns
+        - 'help: a broken arm'
+  - t: His life
+    figure:
+      kind: compare
+      alt: One pushed, one watched, and helping would have cost his own life.
+      caption: One thing changes, all else stays.
+      columns:
+      - t: He pushed
+        lines:
+        - child drowns
+        - his doing
+      - t: He watched
+        lines:
+        - child drowns
+        - 'help: his own life'
+- kind: ask
+  alt: Two stories with the same end. Helping would have cost only wet shoes, or his own life.
+  caption: If helping costs only wet shoes, watching looks almost as bad as pushing. If it costs his life, it doesn’t.
+    What does that show?
+  after:
+    guess: push-or-watch
+    says:
+      When he pushes: 'You guessed pushing. Many people agree, and they’d say: that’s his doing.'
+      Both times the same: You guessed the same. So does Rachels, who made up a pair like this.
+      When he watches: You guessed watching. Few people do. What’s worse about it for you?
+  views:
+  - t: Costs wet shoes
+    code:
+    - “How could he!”
+  - t: Costs his life
+    code:
+    - “Nobody can ask that.”
+  options:
+  - t: Letting it happen is always fine
+    note: With wet shoes, hardly anybody would say so.
+  - t: Pushing somebody is fine if it’s cheap enough
+    note: Pushing didn’t get any better on the left.
+  - t: Letting it happen can be excused by the cost
+    right: true
+    note: 'Yes. And pushing can’t: not pushing is always possible.'
+  then: 'Many people see a difference between **doing harm** and **letting it happen**: you must nearly never do
+    it, and you must prevent it *if you can at a fair price*. A utilitarian answers: a drowned child is a drowned
+    child. Both can explain the wet shoes.'
+- kind: ask
+  alt: A tap drips into a bath where a child plays. One person turned it on. Another sees it and walks on.
+  caption: So how do you find out, in a messy real case, whether somebody did it or let it happen?
+  views:
+  - t: The question
+    says: Would it have happened without this person?
+  options:
+  - t: Take the person out of the story in your mind
+    right: true
+    note: Yes. If the harm is still there, they let it happen.
+  - t: Ask whether they moved their hands at the time
+    note: A driver who doesn’t brake runs someone over, and their hands are still.
+  - t: Ask whether they feel bad about it
+    note: You can feel bad about what you couldn’t help.
+  then: 'Moving or sitting still isn’t the point. **Take the person out** of the story. If the harm stays, they
+    let it happen. Then ask three more things: was it easy to help, did they know, and was it their job?'
+virtue-ethics:
+- kind: ask
+  alt: A friend sings for you and asks what you think. It was so-so.
+  caption: 'A friend sings for you, looks at you, and asks: “And?” It was so-so. Take a guess: how honest should
+    you be?'
+  guess: half-honest
+  views: []
+  options:
+  - t: Completely, always
+  - t: Not at all, just be nice
+  - t: It depends on what they need
+- kind: explore
+  alt: 'Four replies to a song, from silence to a full list of mistakes. Who is asking changes: a shy beginner,
+    someone who has practiced for a year, a singer the day before a concert, a singer with a year to go.'
+  caption: Same song, same mistakes. Change who’s asking, and watch which reply fits.
+  control: Who’s asking
+  start: 0
+  frames:
+  - t: Shy first-timer
+    figure:
+      kind: table
+      alt: For a shy beginner, “nice” fits. Saying nothing is too little, tips and lists are too much.
+      caption: It’s their first song in front of anybody.
+      head:
+      - What you say
+      - Fits?
+      rows:
+      - - Say nothing
+        - too little
+      - - “Nice!”
+        - 'yes'
+      - - “Nice. Breathe here.”
+        - too much
+      - - List every mistake
+        - too much
+      marks: [[1, 1]]
+  - t: Keen learner
+    figure:
+      kind: table
+      alt: For a keen learner, praise with one tip fits. Less is too little, a list of everything is too much.
+      caption: They’ve asked you to help them get better.
+      head:
+      - What you say
+      - Fits?
+      rows:
+      - - Say nothing
+        - too little
+      - - “Nice!”
+        - too little
+      - - “Nice. Breathe here.”
+        - 'yes'
+      - - List every mistake
+        - too much
+      marks: [[2, 1]]
+  - t: Pro, in training
+    figure:
+      kind: table
+      alt: For a professional in training, the full list fits. Anything less is too little.
+      caption: They want to hear everything.
+      head:
+      - What you say
+      - Fits?
+      rows:
+      - - Say nothing
+        - too little
+      - - “Nice!”
+        - too little
+      - - “Nice. Breathe here.”
+        - too little
+      - - List every mistake
+        - 'yes'
+      marks: [[3, 1]]
+- kind: ask
+  alt: For the beginner, “nice” fits. For the professional in training, the full list fits.
+  caption: The right answer moved up and down the list. So is there a rule like “always take the middle”?
+  after:
+    guess: half-honest
+    says:
+      Completely, always: You guessed completely. For the pro, yes. The first-timer might never sing again.
+      Not at all, just be nice: You guessed just be nice. For the first-timer, yes. The pro would learn nothing.
+      It depends on what they need: You guessed that it depends. That’s what Aristotle would say, too.
+  views:
+  - t: Shy first-timer
+    code:
+    - 'fits: “Nice!”'
+  - t: Pro, in training
+    code:
+    - 'fits: every mistake'
+  options:
+  - t: Yes, one tip is the middle, so always give one tip
+    note: Too much for the first-timer, too little for the pro.
+  - t: No, it depends on the person in front of you
+    right: true
+    note: Yes. You have to look.
+  - t: No, so it doesn’t matter what you say
+    note: It matters a lot. It just isn’t always the same.
+  then: '**Virtue ethics** asks: what would a good person do *here*? A virtue, like honesty or courage, is a good
+    habit that finds the **right amount for the case**, between too little and too much. Aristotle says that it
+    takes practice, like playing an instrument.'
+- kind: ask
+  alt: Two people give money back. One does it gladly, one only because there’s a camera.
+  caption: Two people find a wallet and give it back. One does it gladly. The other looked up first and saw a camera.
+    Is there a difference?
+  views:
+  - t: One
+    code:
+    - gives it back, gladly
+  - t: The other
+    code:
+    - sees a camera
+    - gives it back
+  options:
+  - t: 'No: the wallet is back in both cases'
+    note: That’s the utilitarian’s look at this one deed.
+  - t: 'Yes: the second one broke a rule about wallets'
+    note: Which one? The wallet was returned.
+  - t: 'Yes: what they’d do without the camera'
+    right: true
+    note: Yes. One deed is the same, the habit isn’t.
+  then: 'One deed doesn’t tell you much about a **character**. What counts is what somebody does again and again,
+    and whether they’re glad to. The price of this view: for a hard case it often gives you no clear answer, only
+    “ask someone wise”.'
+when-moral-views-disagree:
+- kind: ask
+  alt: A friend plans to run away on Friday. You promised to say nothing.
+  caption: 'Your friend plans to run away from home on Friday. You promised not to tell anyone. Take a guess: what
+    decides whether you should tell?'
+  guess: tell-or-not
+  views: []
+  options:
+  - t: How dangerous it is
+  - t: That I promised
+  - t: What a good friend would do
+- kind: explore
+  alt: 'Three views on telling the parents while the danger grows: going to a grandmother, sleeping at a stranger’s,
+    no plan in winter. First one view says tell, in the end all but the rule.'
+  caption: Turn up the danger. Which view changes its answer first? Which one doesn’t move?
+  control: Where to?
+  start: 0
+  frames:
+  - t: Grandma
+    figure:
+      kind: table
+      alt: 'With a grandmother, all three say: keep quiet.'
+      caption: One fair reading of each view. You may see it differently.
+      head:
+      - View
+      - Tell?
+      rows:
+      - - The sum
+        - keep quiet
+      - - 'The rule: I promised'
+        - keep quiet
+      - - A good friend
+        - keep quiet
+  - t: A stranger
+    figure:
+      kind: table
+      alt: At a stranger’s place, the sum says tell, the promise says keep quiet, a good friend talks to them first.
+      caption: One fair reading of each view. You may see it differently.
+      head:
+      - View
+      - Tell?
+      rows:
+      - - The sum
+        - tell
+      - - 'The rule: I promised'
+        - keep quiet
+      - - A good friend
+        - talk first
+      marks: [[0, 1]]
+  - t: The street
+    figure:
+      kind: table
+      alt: With no plan in winter, the sum and the good friend say tell. The bare promise still says keep quiet.
+      caption: One fair reading of each view. You may see it differently.
+      head:
+      - View
+      - Tell?
+      rows:
+      - - The sum
+        - tell
+      - - 'The rule: I promised'
+        - keep quiet
+      - - A good friend
+        - tell
+      marks: [[0, 1], [2, 1]]
+- kind: ask
+  alt: At the grandmother’s all agree. On the street, the sum and the good friend say tell, the bare promise says
+    keep quiet.
+  caption: 'At the grandmother’s, all three agree. On the street in winter they don’t. What does the line “the rule:
+    I promised” look at?'
+  after:
+    guess: tell-or-not
+    says:
+      How dangerous it is: You guessed the danger. So you lean on what comes of it.
+      That I promised: You guessed the promise. So you lean on the rule.
+      What a good friend would do: You guessed the good friend. So you lean on character.
+  views:
+  - t: Grandma
+    code:
+    - 'all: keep quiet'
+  - t: The street
+    code:
+    - 'sum:    tell'
+    - 'rule:   keep quiet'
+    - 'friend: tell'
+  options:
+  - t: Only at the word you gave
+    right: true
+    note: Yes. So the danger can rise, and it doesn’t notice.
+  - t: At how your friend feels about it
+    note: Then it would move with the danger.
+  - t: At how likely it is that someone finds out
+    note: It asks for what you said, not for the risk.
+  then: 'Each view sees one thing very clearly and is blind to another. A careful Kantian would put the rule better:
+    “I keep a secret, *unless a life is in danger*.” **When they part, find the fact** that only one of them is
+    looking at.'
+- kind: ask
+  alt: You lean on “I promised”. Which question is the hardest for you?
+  caption: Say you lean on “I promised”. Which question should you ask yourself before you act on it?
+  views: []
+  options:
+  - t: “Who else thinks the way I do about it?”
+    note: It’s nice not to be alone. It doesn’t test anything.
+  - t: “What would make me break it?”
+    right: true
+    note: Yes. If the answer is “nothing at all”, think again. If it’s “a life”, you know your limit.
+  - t: “How do I make the others see it my way?”
+    note: That’s for afterward.
+  then: You don’t have to pick one view for life. Use all three to look. Then say openly **what you lean on**, and
+    **what would make you drop it**. If someone can tell you that, you can argue with them. If not, you can only
+    shout.

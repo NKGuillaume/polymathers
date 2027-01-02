@@ -1,0 +1,15 @@
+- slug: doing-and-allowing
+  name: Doing harm or letting it happen
+  definition: You can bring harm about, or not stop it. Many people judge the first more harshly, even if the outcome
+    is the same. Others say that only the outcome counts.
+  prereqs:
+  - consequentialism
+  - deontology
+- slug: when-moral-views-disagree
+  name: When moral views disagree
+  definition: Outcomes, duties and character can give different answers to one case. Find the premise that divides
+    them, and say which fact would make you change sides.
+  prereqs:
+  - consequentialism
+  - deontology
+  - virtue-ethics
