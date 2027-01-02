@@ -41,7 +41,7 @@ exercises:
   - Partial of the loss with respect to the weight
   - Every weight shares the error equally
   - Different weights can have different shares
-  wrong: 2
+  wrong: 1
   fix: One weight’s share is its partial of the loss
   decoys:
   - Ignore the partial

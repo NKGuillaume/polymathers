@@ -41,7 +41,7 @@ exercises:
   - Average rate is rise over run
   - Average speed is just the ending speed
   - You need the total change and the total time
-  wrong: 2
+  wrong: 1
   fix: Average speed needs distance and time
   decoys:
   - Color of the car matters

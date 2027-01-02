@@ -41,7 +41,7 @@ exercises:
   - Outer derivative times inner derivative
   - Derivative of a composition is just the outer derivative
   - Both parts are required
-  wrong: 2
+  wrong: 1
   fix: Multiply by the derivative of the inner
   decoys:
   - Ignore the inner function

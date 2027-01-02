@@ -41,7 +41,7 @@ exercises:
   - Area under the curve is the integral
   - Integral is just the final height
   - Add the thin rectangles
-  wrong: 2
+  wrong: 1
   fix: Integral accumulates height times width
   decoys:
   - Ignore the width
