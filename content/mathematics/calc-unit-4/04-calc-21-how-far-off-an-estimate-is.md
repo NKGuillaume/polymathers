@@ -14,20 +14,20 @@ exercises:
   format: order
   prompt: Build the error bound steps in order.
   items:
-  - Note the maximum slope or curvature on the interval
-  - Note the strip width
-  - Multiply to get an error bound
-  reference_answer: Note the maximum slope or curvature on the interval → Note the strip width → Multiply to get an error bound
+  - Find the largest slope on the strip
+  - Multiply by the width to get the most the height can change
+  - Multiply by the width again and halve it
+  reference_answer: Find the largest slope on the strip → Multiply by the width to get the most the height can change → Multiply by the width again and halve it
   difficulty: 2
 - key: measure
   concept: integral-error
   kind: check
   dimension: application
   format: numeric
-  prompt: Max slope 4, strip width 0.5, one strip. Rough error bound?
-  answer: 2
+  prompt: Max slope 4, strip width 0.5, height taken at the left edge. Error bound for one strip?
+  answer: 0.5
   tolerance: 0
-  reference_answer: 4 * 0.5 = 2.
+  reference_answer: 4 * 0.5 = 2 is the most the height can change. Half of 2 * 0.5 is 0.5.
   difficulty: 2
 - key: repair
   concept: integral-error
@@ -53,7 +53,7 @@ exercises:
   kind: check
   dimension: application
   prompt: How wrong could this total be?
-  reference_answer: At most the error bound from the strip width and the function’s variation.
+  reference_answer: For each strip, at most half the largest slope times the width squared.
   difficulty: 2
   format: blanks
   text: At most the {{error bound}}.
@@ -66,22 +66,22 @@ exercises:
   concept: integral-error
   kind: check
   dimension: application
-  prompt: Max slope 2, width 1. Error bound for one strip?
-  reference_answer: 2 * 1 = 2.
+  prompt: Max slope 2, width 1, height taken at the left edge. Error bound for one strip?
+  reference_answer: 2 * 1 = 2 is the most the height can change. Half of 2 * 1 is 1.
   difficulty: 2
   format: numeric
-  answer: 2
+  answer: 1
   tolerance: 0
 - key: another-trace
   concept: integral-error
   kind: check
   dimension: application
   prompt: How wrong could this total be?
-  reference_answer: Bounded by the strip width times the maximum variation.
+  reference_answer: For each strip, at most half the largest slope times the width squared.
   difficulty: 2
   format: choice
   options:
-  - text: Bounded by width times maximum variation
+  - text: At most half of slope times width squared
     correct: true
   - text: Always exact
     note: Strips are estimates.
@@ -91,10 +91,10 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: Max slope 6, width 0.25. Error bound for one strip?
-  answer: 1.5
+  prompt: Max slope 8, width 0.25, height taken at the left edge. Error bound for one strip?
+  answer: 0.25
   tolerance: 0
-  reference_answer: 6 * 0.25 = 1.5.
+  reference_answer: 8 * 0.25 = 2 is the most the height can change. Half of 2 * 0.25 is 0.25.
   difficulty: 2
   case_of: measure
 - key: another-repair
@@ -102,7 +102,7 @@ exercises:
   kind: check
   dimension: application
   prompt: How wrong could this total be?
-  reference_answer: At most the error bound from the strip width and the function’s variation.
+  reference_answer: For each strip, at most half the largest slope times the width squared.
   difficulty: 2
   format: choice
   options:
@@ -116,22 +116,22 @@ exercises:
   kind: check
   dimension: application
   format: numeric
-  prompt: Max slope 4, strip width 0.5, one strip. Rough error bound?
-  answer: 2
+  prompt: Max slope 4, strip width 0.5, height taken at the left edge. Error bound for one strip?
+  answer: 0.5
   tolerance: 0
-  reference_answer: 4 * 0.5 = 2.
+  reference_answer: 4 * 0.5 = 2 is the most the height can change. Half of 2 * 0.5 is 0.5.
   difficulty: 2
   case_of: decision
 - key: another-new-case
   concept: integral-error
   kind: check
   dimension: application
-  prompt: Halve the strip width. What happens to the error bound?
-  reference_answer: It is cut in half.
+  prompt: Halve the strip width. What happens to the error bound for one strip?
+  reference_answer: It becomes a quarter, because the width is squared. There are twice as many strips, so the bound for the whole total is cut in half.
   difficulty: 2
   format: choice
   options:
-  - text: It is cut in half
+  - text: It becomes a quarter
     correct: true
   - text: It doubles
     note: Thinner strips shrink the error.
@@ -141,19 +141,19 @@ exercises:
   kind: end_check
   stage: recall
   dimension: recall
-  prompt: Max slope 4, strip width 0.5, one strip. Rough error bound?
-  reference_answer: 4 * 0.5 = 2.
+  prompt: Max slope 4, strip width 0.5, height taken at the left edge. Error bound for one strip?
+  reference_answer: 4 * 0.5 = 2 is the most the height can change. Half of 2 * 0.5 is 0.5.
   difficulty: 2
   format: blanks
   typed: true
-  text: Answer {{2}}
+  text: Answer {{0.5}}
 - key: reason
   concept: integral-error
   kind: end_check
   stage: distinguish
   dimension: application
   prompt: How wrong could this total be?
-  reference_answer: At most the error bound from the strip width and the function’s variation.
+  reference_answer: For each strip, at most half the largest slope times the width squared.
   difficulty: 3
   format: choice
   options:
@@ -166,12 +166,12 @@ exercises:
   kind: end_check
   stage: transfer
   dimension: application
-  prompt: Halve the strip width. What happens to the error bound?
-  reference_answer: It is cut in half.
+  prompt: Halve the strip width. What happens to the error bound for one strip?
+  reference_answer: It becomes a quarter, because the width is squared. There are twice as many strips, so the bound for the whole total is cut in half.
   difficulty: 3
   format: choice
   options:
-  - text: It is cut in half
+  - text: It becomes a quarter
     correct: true
   - text: It doubles
     note: Thinner strips shrink the error.
@@ -181,11 +181,11 @@ exercises:
   stage: apply
   dimension: application
   prompt: How wrong could this total be?
-  reference_answer: Bounded by the strip width times the maximum variation.
+  reference_answer: For each strip, at most half the largest slope times the width squared.
   difficulty: 2
   format: choice
   options:
-  - text: Bounded by width times maximum variation
+  - text: At most half of slope times width squared
     correct: true
   - text: Always exact
     note: Strips are estimates.
@@ -196,10 +196,10 @@ exercises:
   format: order
   prompt: Put the error bound steps in order.
   items:
-  - Note the maximum slope or curvature on the interval
-  - Note the strip width
-  - Multiply to get an error bound
-  reference_answer: Note the maximum slope or curvature on the interval → Note the strip width → Multiply to get an error bound
+  - Find the largest slope on the strip
+  - Multiply by the width to get the most the height can change
+  - Multiply by the width again and halve it
+  reference_answer: Find the largest slope on the strip → Multiply by the width to get the most the height can change → Multiply by the width again and halve it
   difficulty: 2
   stage: apply
 ---
@@ -216,7 +216,7 @@ An AI reports a total with no range. What slope bound would make the total untru
 <!-- concept: integral-error -->
 <!-- short -->
 
-The error of a strip estimate is bounded by the strip width times the maximum variation of the function. Thinner strips shrink the error.
+The height is taken at the left edge of each strip, so the curve can drift away from it. Over one strip it drifts by at most the largest slope times the width. The missed area fits inside a triangle that wide and that tall, so its error is at most half the largest slope times the width squared. Thinner strips shrink the error.
 
 ### A closer look
 <!-- task: trace -->
@@ -247,24 +247,24 @@ Thinner strips shrink the error. Wider strips increase the possible error.
 ### Take it with you
 Give the estimate and how wrong it could be.
 
-**Check your result.** Halve the strip width. What happens to the error bound? It is cut in half. Thinner strips shrink the error.
+**Check your result.** Halve the strip width. What happens to the error bound? For one strip it becomes a quarter. There are twice as many strips, so the bound for the whole total is cut in half.
 
 ## How far off an estimate is {#read}
 <!-- locator: Full text -->
 
-**How wrong could this total be?** Bounded by the strip width times the maximum variation.
+**How wrong could this total be?** Add up the error bounds of all the strips.
 
-The error of a strip estimate is bounded by the strip width times the maximum variation of the function. Thinner strips shrink the error.
+The height is taken at the left edge of each strip, so the curve can drift away from it. Over one strip it drifts by at most the largest slope times the width. The missed area fits inside a triangle that wide and that tall, so its error is at most half the largest slope times the width squared. Thinner strips shrink the error.
 
-1. Note the maximum slope or curvature on the interval
-2. Note the strip width
-3. Multiply to get an error bound
+1. Find the largest slope on the strip
+2. Multiply by the width to get the most the height can change
+3. Multiply by the width again and halve it
 
-**Max slope 4, strip width 0.5, one strip. Rough error bound?** 4 * 0.5 = 2.
+**Max slope 4, strip width 0.5, height taken at the left edge. Error bound for one strip?** The height can change by at most 4 * 0.5 = 2. Half of 2 * 0.5 is 0.5.
 
 Thinner strips shrink the error. Wider strips increase the possible error.
 
-**How wrong could this total be?** At most the error bound from the strip width and the function’s variation.
+**How wrong is one strip, at most?** Half the largest slope times the width squared.
 
 ## Go deeper {#go-deeper}
 <!-- locator: Sources -->
