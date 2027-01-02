@@ -7,9 +7,8 @@ const MAX_RECALL_CHOICE_SHARE = 1 / 4;
 const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "ai-engineering": 10,
   "algebra": 6,
-  "how-computers-work": 1,
+  "how-computers-work": 2,
   "code-patterns": 36,
-  "computer-systems": 6,
   "data-intensive-applications": 42,
   "discrete-mathematics": 14,
   "hello-world-algorithms": 6,

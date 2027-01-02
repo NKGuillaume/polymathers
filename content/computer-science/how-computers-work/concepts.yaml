@@ -209,3 +209,16 @@
     be reached.
   prereqs:
   - hcw-heap
+- slug: fixed-width-integers
+  name: Integers of fixed size
+  definition: An integer type with n bits has a smallest and a largest value. A result outside this range does not
+    fit, and that is overflow.
+  prereqs:
+  - binary-place-value
+  - types-and-expressions
+- slug: floating-point-rounding
+  name: Floating-point rounding
+  definition: A float keeps a fixed number of significant bits. A result that falls between two floats is rounded,
+    normally to the nearest one.
+  prereqs:
+  - fixed-width-integers

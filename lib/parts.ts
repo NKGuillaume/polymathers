@@ -26,6 +26,7 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["hcw-12-memory-hierarchy", "Unit 3. Memory and speed"],
     ["hcw-16-compiling", "Unit 4. Running a program"],
     ["hcw-capstone", "Capstone"],
+    ["two-signs-are-enough", "Extra: numbers in depth"],
   ],
   "how-to-prove-it": [
     ["pr-01-if-then", "Unit 1. Statements and logic"],

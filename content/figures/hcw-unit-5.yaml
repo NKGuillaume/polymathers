@@ -25,3 +25,43 @@ binary-place-value:
   rows:
     - { label: A number in binary, cells: ["1", "0", "1", "1", "0"], marks: [0, 2, 3], index: [16s, 8s, 4s, 2s, 1s] }
     - { label: What each place adds, cells: ["16", "0", "4", "2", "0"], note: "16 + 4 + 2 = 22" }
+fixed-width-integers:
+  kind: plot
+  alt: The value stored in a signed 8-bit integer while a counter goes up. The line climbs to 127, falls at once to minus 128 and climbs again.
+  caption: After 127 there is no pattern left for 128. The same addition gives −128, and often no error is reported.
+  x: [0, 300]
+  y: [-140, 140]
+  xlabel: true count
+  ylabel: stored value
+  xticks: [0, 100, 200]
+  yticks: [-128, 0, 127]
+  marks:
+    - { line: [[0, 0], [127, 127]] }
+    - { arrow: [[127.5, 127], [127.5, -128]], mark: true, t: "127 + 1|gives −128", at: [178, 88] }
+    - { line: [[128, -128], [300, 44]] }
+floating-point-rounding:
+  kind: plot
+  alt: A ruler from 1 to 16 with a line for each number that a tiny float can store. The lines are close together near 1 and wide apart near 16. The sum 8 plus 0.5 has no line and is rounded back to 8.
+  caption: "A tiny float with 3 significant bits: the steps double at 2, 4 and 8. At 8 they are 2 wide, so adding 0.5 changes nothing."
+  x: [0, 16.5]
+  y: [0, 2.4]
+  xticks: [1, 2, 4, 8, 10, 16]
+  marks:
+    - { line: [[1, 0], [1, 1]] }
+    - { line: [[1.25, 0], [1.25, 1]] }
+    - { line: [[1.5, 0], [1.5, 1]] }
+    - { line: [[1.75, 0], [1.75, 1]] }
+    - { line: [[2, 0], [2, 1]] }
+    - { line: [[2.5, 0], [2.5, 1]] }
+    - { line: [[3, 0], [3, 1]] }
+    - { line: [[3.5, 0], [3.5, 1]] }
+    - { line: [[4, 0], [4, 1]] }
+    - { line: [[5, 0], [5, 1]] }
+    - { line: [[6, 0], [6, 1]] }
+    - { line: [[7, 0], [7, 1]] }
+    - { line: [[8, 0], [8, 1]] }
+    - { line: [[10, 0], [10, 1]] }
+    - { line: [[12, 0], [12, 1]] }
+    - { line: [[14, 0], [14, 1]] }
+    - { line: [[16, 0], [16, 1]] }
+    - { arrow: [[8.5, 1.65], [8.05, 1.06]], mark: true, t: "8 + 0.5|is stored as 8", at: [9.6, 2] }
