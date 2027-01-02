@@ -10,6 +10,7 @@ concepts:
 - os-fork
 - os-timeslice
 - os-scheduling
+- os-signals
 exercises:
 - key: field-01
   concept: os-role
@@ -95,6 +96,22 @@ exercises:
     note: "Short runs first."
   reference_answer: "The tap"
   difficulty: 2
+- key: field-07
+  concept: os-signals
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: sort
+  prompt: The phone is low on memory and has to end some of the 20 apps. It warns them first, then gets rid of the
+    ones that are still there. What can an app do in each phase?
+  reference_answer: 'SIGTERM first, SIGKILL later: only the first one leaves it a say.'
+  difficulty: 2
+  groups:
+    After the warning:
+    - Store the unsent draft
+    - Close the connection to the mail server
+    When it is removed:
+    - Nothing at all
 ---
 
 ## A phone with 20 apps {#brief}

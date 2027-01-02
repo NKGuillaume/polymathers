@@ -192,3 +192,20 @@
   definition: Writing past the end of a buffer changes whatever lies next to it in memory.
   prereqs:
   - hcw-pointers
+- slug: hcw-line
+  name: Cache lines
+  definition: Memory is fetched in lines of mostly 64 bytes, so neighbours come along. Count the lines and not the
+    reads.
+  prereqs:
+  - hcw-locality
+- slug: hcw-symbols
+  name: When linking fails
+  definition: The compiler sees one file and trusts announcements. The linker needs each name exactly once.
+  prereqs:
+  - hcw-linking
+- slug: hcw-leak
+  name: Memory leaks
+  definition: A leak is memory that nobody needs and nobody gives back. A garbage collector keeps whatever can still
+    be reached.
+  prereqs:
+  - hcw-heap

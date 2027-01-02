@@ -10,6 +10,7 @@ concepts:
 - hcw-cores
 - hcw-speed-up
 - hcw-batch
+- hcw-line
 exercises:
 - key: field-01
   concept: hcw-hierarchy
@@ -93,6 +94,19 @@ exercises:
   answer: 400
   tolerance: 0
   unit: ms
+- key: field-07
+  concept: hcw-line
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: The app darkens only the red value of 1,600 pixels. A pixel takes 4 bytes, and memory comes in pieces
+    of 64 bytes. How many pieces have to be fetched?
+  reference_answer: 1,600 × 4 = 6,400 bytes, and 6,400 ÷ 64 = 100. Every piece holds some red.
+  difficulty: 2
+  answer: 100
+  tolerance: 0
+  unit: pieces
 ---
 
 ## A photo app {#brief}

@@ -1,3 +1,134 @@
+hcw-symbols:
+- kind: ask
+  alt: The file main.c calls a function area. No file of the program contains it.
+  caption: '`main.c` calls the function `area`. You forgot to write it. Nobody has it, in any file. You compile
+    `main.c`, link it, and run it. When is the mistake noticed?'
+  guess: who-notices
+  views: []
+  options:
+  - t: While compiling
+  - t: While linking
+  - t: When the line with `area` runs
+- kind: explore
+  alt: Tables of files with the names they contain and need. In the first case all fits, then area is missing, there
+    twice, or spelled differently.
+  caption: Play the linker. Is each needed name there, exactly once?
+  control: Files
+  start: 0
+  frames:
+  - t: all there
+    figure:
+      kind: table
+      alt: main.c contains main and needs area. shape.c contains area. Everything is there once.
+      caption: '`area` is needed and there once. It links.'
+      head:
+      - file
+      - contains
+      - needs
+      rows:
+      - - main.c
+        - main
+        - area
+      - - shape.c
+        - area
+        - nothing
+  - t: one forgotten
+    figure:
+      kind: table
+      alt: Only main.c is there. It contains main and needs area, which no file contains.
+      caption: '“undefined reference to area”: needed, but nobody has it.'
+      head:
+      - file
+      - contains
+      - needs
+      rows:
+      - - main.c
+        - main
+        - area
+      marks: [[0, 2]]
+  - t: one too many
+    figure:
+      kind: table
+      alt: main.c needs area. Both shape.c and old.c contain area, so it is there twice.
+      caption: '“multiple definition of area”: which one should it take?'
+      head:
+      - file
+      - contains
+      - needs
+      rows:
+      - - main.c
+        - main
+        - area
+      - - shape.c
+        - area
+        - nothing
+      - - old.c
+        - area
+        - nothing
+      marks: [[1, 1], [2, 1]]
+  - t: a typo
+    figure:
+      kind: table
+      alt: main.c needs area. shape.c contains a function spelled aera, so area is missing.
+      caption: “undefined reference to area”. Nobody needs aera, and that alone is no mistake.
+      head:
+      - file
+      - contains
+      - needs
+      rows:
+      - - main.c
+        - main
+        - area
+      - - shape.c
+        - aera
+        - nothing
+      marks: [[1, 1]]
+- kind: ask
+  alt: A header announces the function area. The file shape.c contains its body.
+  caption: Why doesn’t the compiler notice that `area` is missing?
+  after:
+    guess: who-notices
+    says:
+      While compiling: You guessed while compiling. The compiler checks that the call fits the announcement, and
+        it does.
+      While linking: 'You guessed while linking. Right: that’s when all the files are on the table for the first
+        time.'
+      When the line with `area` runs: You guessed only at that line. In Python, yes. In C, the program is never
+        even built.
+  views:
+  - t: shape.h announces it
+    code:
+    - int area(int w, int h);
+  - t: shape.c contains it
+    code:
+    - int area(int w, int h) {
+    - '  return w * h;'
+    - '}'
+  options:
+  - t: It sees one file and trusts the header
+    right: true
+    note: Yes. Perhaps the function is in another file. It can’t know.
+  - t: It notices, but says nothing, to be polite
+    note: It says all it knows. What does it know?
+  - t: It writes the missing function itself
+    note: It wouldn’t know what should be in there.
+  then: 'A **declaration** announces a name: “it looks like this, and it’s somewhere”. The **definition** is the
+    thing itself. The linker matches them: each needed name must be there, exactly once.'
+- kind: ask
+  alt: A library used by 40 programs. Either each program has a copy inside it, or all of them refer to a single
+    file.
+  caption: 40 programs use the same library. A hole is found in it. In which case is one new file enough?
+  views: []
+  options:
+  - t: If each has its own copy inside
+    note: Then there are 40 copies with the hole.
+  - t: If they all refer to one file
+    right: true
+    note: Yes. That’s a **shared** library. At the next start they all find the new one.
+  - t: In both, since it’s the same library
+    note: Same content, but how many places is it in?
+  then: Shared libraries save room and are repaired in one place. But the program depends on what’s installed. A
+    static copy makes it independent, and nobody repairs it for you.
 hcw-recursion-loop:
 - kind: ask
   alt: Two programs add 50,000 numbers. One uses a loop, the other a function that calls itself for each number.
@@ -116,6 +247,148 @@ hcw-recursion-loop:
     note: It is, as long as you know how deep it gets.
   then: The number of calls doesn’t matter, only the **depth**. For trees, which are wide but not deep, recursion
     is often the clearest way. For a long chain, take a loop.
+hcw-leak:
+- kind: ask
+  alt: A server answers the same number of requests each hour. Its memory use rises by 200 MB an hour and never
+    falls.
+  caption: A server answers the same number of requests every hour. It started on Friday with 200 MB. Every hour
+    it uses 200 MB **more**. What’s going on?
+  guess: since-friday
+  views: []
+  options:
+  - t: More and more people visit
+  - t: It keeps what it no longer needs
+  - t: Computers get slower over time
+- kind: explore
+  alt: 'Memory use over five hours for four programs: one steady, one rising because blocks are never given back,
+    one rising because a list grows, one with a limited list.'
+  caption: Same requests, four programs. Which ones will be in trouble on Monday?
+  control: Program
+  start: 0
+  frames:
+  - t: gives back
+    figure:
+      kind: bars
+      alt: Memory use stays at about 200 MB over five hours.
+      caption: Each block is given back after use.
+      top: 1000
+      bars:
+      - t: Hour 1
+        v: 200
+        s: 200 MB
+      - t: Hour 2
+        v: 210
+        s: 210 MB
+      - t: Hour 3
+        v: 200
+        s: 200 MB
+      - t: Hour 4
+        v: 205
+        s: 205 MB
+      - t: Hour 5
+        v: 200
+        s: 200 MB
+  - t: forgets
+    figure:
+      kind: bars
+      alt: Memory use rises by 200 MB an hour, from 200 to 1,000 MB.
+      caption: The blocks are taken and never given back.
+      top: 1000
+      bars:
+      - t: Hour 1
+        v: 200
+        s: 200 MB
+      - t: Hour 2
+        v: 400
+        s: 400 MB
+      - t: Hour 3
+        v: 600
+        s: 600 MB
+      - t: Hour 4
+        v: 800
+        s: 800 MB
+      - t: Hour 5
+        v: 1000
+        s: 1000 MB
+  - t: growing list
+    figure:
+      kind: bars
+      alt: Memory use rises by 150 MB an hour, from 200 to 800 MB.
+      caption: This one has a garbage collector! But it puts each answer on a list and keeps it.
+      top: 1000
+      bars:
+      - t: Hour 1
+        v: 200
+        s: 200 MB
+      - t: Hour 2
+        v: 350
+        s: 350 MB
+      - t: Hour 3
+        v: 500
+        s: 500 MB
+      - t: Hour 4
+        v: 650
+        s: 650 MB
+      - t: Hour 5
+        v: 800
+        s: 800 MB
+  - t: limited list
+    figure:
+      kind: bars
+      alt: Memory use rises to 400 MB and then stays there.
+      caption: The list may hold 1,000 entries. Then the oldest has to go.
+      top: 1000
+      bars:
+      - t: Hour 1
+        v: 200
+        s: 200 MB
+      - t: Hour 2
+        v: 350
+        s: 350 MB
+      - t: Hour 3
+        v: 400
+        s: 400 MB
+      - t: Hour 4
+        v: 400
+        s: 400 MB
+      - t: Hour 5
+        v: 400
+        s: 400 MB
+- kind: ask
+  alt: A program with a garbage collector adds every answer to a list. The list is never emptied, and memory use
+    grows.
+  caption: The third program has a garbage collector. Why does it still fill up?
+  after:
+    guess: since-friday
+    says:
+      More and more people visit: You guessed more visitors. But the number of requests stays the same.
+      It keeps what it no longer needs: 'You guessed that it keeps too much. Right: same work, more memory.'
+      Computers get slower over time: You guessed age. A restart makes it as good as new, so it isn’t the computer.
+  views: []
+  options:
+  - t: The collector is broken
+    note: 'It does what it should: it removes what nobody can reach.'
+  - t: The collector runs too rarely
+    note: However often it runs, it may not touch the list.
+  - t: It can still reach everything on the list
+    right: true
+    note: 'Yes. To the collector, that means: still needed.'
+  then: 'A **leak** is memory that is no longer needed, but never given back. In C, you forget `free`. In Python,
+    Java or JavaScript, something forgotten still holds on to the data: a list, a cache, a handler.'
+- kind: ask
+  alt: A server with a leak is restarted every night, and then works well during the day.
+  caption: The team restarts the server every night, and nobody notices the leak any more. Is the problem solved?
+  views: []
+  options:
+  - t: No, it comes back with more traffic
+    right: true
+    note: Yes, it does. Twice the requests, and it’s full before evening.
+  - t: Yes, since the memory is free again
+    note: Until it fills up again. How long that takes depends on the traffic.
+  - t: No, a restart doesn’t free any memory
+    note: 'It does: when a program ends, the system takes it all back.'
+  then: 'A restart is first aid. It buys time to look for the line that holds on to the data. To find it, compare
+    two pictures of memory, one early and one late: what has grown?'
 hcw-buffer:
 - kind: ask
   alt: Memory with 8 places for a name, and behind them one place for lives and one for the level.

@@ -1,3 +1,209 @@
+hcw-line:
+- kind: ask
+  alt: A row of 800 numbers. Program A adds them all. Program B adds only every eighth one.
+  caption: Program A adds up 800 numbers that lie in a row in memory. Program B adds only every eighth one, so it
+    does **an eighth of the work**. How long does B take?
+  guess: every-eighth
+  views: []
+  options:
+  - t: About an eighth of the time
+  - t: About half the time
+  - t: Almost as long as A
+- kind: explore
+  alt: 16 numbers in two lines of eight. Reading all, every second, fourth or eighth takes two trips each time.
+    Only every sixteenth takes one.
+  caption: Read fewer and fewer numbers. When does the number of trips go down?
+  control: Read
+  start: 0
+  frames:
+  - t: all
+    figure:
+      kind: cells
+      alt: 16 numbers in two lines of 8. Reading them all touches 16 numbers and takes 2 trips.
+      caption: 16 reads, 2 trips to memory.
+      rows:
+      - label: Line 1
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        marks: [0, 1, 2, 3, 4, 5, 6, 7]
+      - label: Line 2
+        cells:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        marks: [0, 1, 2, 3, 4, 5, 6, 7]
+  - t: every 2nd
+    figure:
+      kind: cells
+      alt: 16 numbers in two lines of 8. Reading every 2. number touches 8 numbers and takes 2 trips.
+      caption: 8 reads, 2 trips to memory.
+      rows:
+      - label: Line 1
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        marks: [0, 2, 4, 6]
+      - label: Line 2
+        cells:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        marks: [0, 2, 4, 6]
+  - t: every 4th
+    figure:
+      kind: cells
+      alt: 16 numbers in two lines of 8. Reading every 4. number touches 4 numbers and takes 2 trips.
+      caption: 4 reads, 2 trips to memory.
+      rows:
+      - label: Line 1
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        marks: [0, 4]
+      - label: Line 2
+        cells:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        marks: [0, 4]
+  - t: every 8th
+    figure:
+      kind: cells
+      alt: 16 numbers in two lines of 8. Reading every 8. number touches 2 numbers and takes 2 trips.
+      caption: 2 reads, 2 trips to memory.
+      rows:
+      - label: Line 1
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        marks: [0]
+      - label: Line 2
+        cells:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        marks: [0]
+  - t: every 16th
+    figure:
+      kind: cells
+      alt: 16 numbers in two lines of 8. Reading every 16. number touches 1 numbers and takes 1 trips.
+      caption: 1 read, 1 trip to memory.
+      rows:
+      - label: Line 1
+        cells:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        marks: [0]
+      - label: Line 2
+        cells:
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        - '13'
+        - '14'
+        - '15'
+        - '16'
+        marks: []
+- kind: ask
+  alt: 800 reads with 100 trips take 10,800 ns. 100 reads with 100 trips take 10,100 ns.
+  caption: A read costs 1 ns, and a trip to memory 100 ns on top. Why is B hardly any faster?
+  after:
+    guess: every-eighth
+    says:
+      About an eighth of the time: You guessed an eighth. The additions are an eighth, but they were never the slow
+        part.
+      About half the time: 'You guessed half. It’s less of a gain than that: only the additions get fewer.'
+      Almost as long as A: You guessed almost as long. Right. Real cores can hide some of it by fetching ahead,
+        but the trips stay.
+  views:
+  - t: Both programs
+    code:
+    - 'A: 800 x 1 + 100 x 100 = 10800'
+    - 'B: 100 x 1 + 100 x 100 = 10100'
+  options:
+  - t: B has to skip numbers, and skipping takes time
+    note: Adding 8 instead of 1 to an address is no slower.
+  - t: Both make the same number of trips
+    right: true
+    note: Yes. And the trips are almost all of the time.
+  - t: B reads each number eight times
+    note: It reads 100 numbers, once each.
+  then: Memory arrives in **lines**, on most computers of 64 bytes. One number from a line costs as much as all
+    of them. So count the lines you touch, and not the numbers.
+- kind: ask
+  alt: Two ways to store products. In one, whole records lie in a row. In the other, all the prices lie together.
+  caption: You add up a million prices. Each record has 64 bytes, and the price is 8 of them. What does one trip
+    bring you?
+  views:
+  - t: Records in a row
+    code:
+    - name text price stock
+    - name text price stock
+  - t: Prices together
+    code:
+    - price price price price
+    - price price price price
+  options:
+  - t: Eight prices, in both cases
+    note: On the left, what else is in the line?
+  - t: One price, in both cases
+    note: On the right, what lies next to a price?
+  - t: One price on the left, eight on the right
+    right: true
+    note: Yes. Left, 56 of the 64 bytes were fetched for nothing.
+  then: What you use together should lie together. For a loop over one field, keep that field in a list of its own.
 hcw-speed-up:
 - kind: ask
   alt: 'A game level takes 10 seconds to start: 6 for unpacking and 4 for downloading.'

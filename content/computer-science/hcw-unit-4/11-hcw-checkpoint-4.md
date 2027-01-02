@@ -11,6 +11,8 @@ concepts:
 - hcw-pointers
 - hcw-recursion-loop
 - hcw-buffer
+- hcw-symbols
+- hcw-leak
 exercises:
 - key: field-01
   concept: hcw-compiling
@@ -112,6 +114,36 @@ exercises:
     note: The next file says 1,000.
   - text: Trusted the file, since it plays
     note: The length comes from whoever made the file.
+- key: field-08
+  concept: hcw-symbols
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: choice
+  prompt: The build of the player ends with “multiple definition of `volume`”. A teammate had put the whole function
+    into a header that two source files include. Where does it belong?
+  reference_answer: Written once, announced wherever it’s needed.
+  difficulty: 2
+  options:
+  - text: In one source file, announced in the header
+    correct: true
+  - text: In both source files, without the header
+    note: Then it’s there twice all the same.
+  - text: In the header, under another name
+    note: Both files would still bring a copy each.
+- key: field-09
+  concept: hcw-leak
+  kind: end_check
+  stage: apply
+  dimension: application
+  format: numeric
+  prompt: Each song played leaves a 3 MB cover picture in memory. The phone can spare 900 MB. A song lasts 4 minutes.
+    After how many hours of music is it full?
+  reference_answer: 900 ÷ 3 = 300 songs, 300 × 4 = 1,200 minutes, and that’s 20 hours.
+  difficulty: 3
+  answer: 20
+  tolerance: 0
+  unit: hours
 ---
 
 ## A music player {#brief}
