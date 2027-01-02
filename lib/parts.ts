@@ -144,6 +144,13 @@ export const PARTS: Record<string, [firstLesson: string, title: string][]> = {
     ["sd-17-design-twice", "Unit 4. Design twice and clear code"],
     ["sd-capstone", "Capstone"],
   ],
+  "security": [
+    ["sec-01-assets", "Unit 1. Assets and trust"],
+    ["sec-07-authn", "Unit 2. Authentication and secrets"],
+    ["sec-12-encrypt", "Unit 3. Encryption and integrity"],
+    ["sec-17-injection", "Unit 4. Attacks and defenses"],
+    ["sec-capstone", "Capstone"],
+  ],
 };
 
 export function partsOf<T extends { slug: string }>(pathway: string, lessons: T[]): { title: string; lessons: T[] }[] | null {
