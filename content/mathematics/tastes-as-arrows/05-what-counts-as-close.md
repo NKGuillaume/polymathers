@@ -929,15 +929,21 @@ exercises:
   concept: distance-or-angle
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Angle compares {{the mix}}. Distance compares the mix and {{the amount}}.
-  decoys:
-  - the order
-  - the names
-  format: blanks
-  prompt: What does each tool compare?
-  reference_answer: 'Stretch a nonzero arrow by a positive factor. Its direction stays fixed, but its tip can move farther from a friend.'
-  difficulty: 1
+  dimension: application
+  groups:
+    Angle only:
+    - '[1, 3] and [10, 30]'
+    Distance only:
+    - '[0, 1] and [1, 0]'
+    Both:
+    - '[5, 6] and [6, 7]'
+  replies:
+  - piece: '[0, 1] and [1, 0]'
+    note: The tips are near, but the arrows are at a right angle.
+  format: sort
+  prompt: Say that two lists are close by angle if their arrows point nearly the same way, and close by distance if their tips are at most 2 apart. Who calls each pair close?
+  reference_answer: Angle only looks at the mix. Distance looks at the amount as well.
+  difficulty: 2
 - key: close-recall-2
   concept: distance-or-angle
   kind: end_check
@@ -1004,15 +1010,21 @@ exercises:
   concept: what-a-measure-misses
   kind: end_check
   stage: recall
-  dimension: recall
-  text: A measure can only see what is {{in the lists}}, in the {{units}} they use.
-  decoys:
-  - in the program
-  - colors
-  format: blanks
-  prompt: Finish the sentence.
-  reference_answer: A fact that nobody wrote down can’t change the result.
-  difficulty: 1
+  dimension: application
+  groups:
+    It follows:
+    - They watched as many hours of comedy
+    - No measure on these lists can tell them apart
+    It doesn’t:
+    - They like the same actors
+    - They watch at the same time of day
+  replies:
+  - piece: No measure on these lists can tell them apart
+    note: The two lists are the same, so any tool gets the same input.
+  format: sort
+  prompt: An app stores [hours of action, hours of comedy]. Two viewers come out at distance 0. What follows from that?
+  reference_answer: The measure can only speak about what’s in the lists.
+  difficulty: 2
 - key: misses-apply-1
   concept: what-a-measure-misses
   kind: end_check
@@ -1141,9 +1153,9 @@ They tie at five hours each. For a bill, add the entries. For a match by genre h
 <!-- concept: distance-or-angle -->
 <!-- short -->
 
-<!-- task: wrong-tool -->
-
 <!-- task: big-pot-small-pot -->
+
+<!-- task: wrong-tool -->
 
 ### A complaint lands
 Angle compares the mix. Distance also counts the amount. Ask what the job needs, then what neither can see.

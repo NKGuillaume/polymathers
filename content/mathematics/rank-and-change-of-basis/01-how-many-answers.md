@@ -822,15 +822,23 @@ exercises:
   concept: solution-sets
   kind: end_check
   stage: recall
-  dimension: recall
-  text: They run {{side by side}} and never {{cross}}.
-  decoys:
-  - on top of each other
-  - end
-  format: blanks
-  prompt: How do two lines lie when no spot fits both equations?
-  reference_answer: Same direction, different place. So no spot is on both.
-  difficulty: 1
+  dimension: application
+  groups:
+    'True':
+    - The two lines never meet
+    - At least one rating has to be off
+    'False':
+    - The lines cross far away
+    - Every spot on the first line fits
+  replies:
+  - piece: The lines cross far away
+    note: They go in the same direction, so they keep their distance.
+  - piece: At least one rating has to be off
+    note: If both were exact, some taste would fit them.
+  format: sort
+  prompt: Two ratings say x + 2y = 4 and 2x + 4y = 9. Which sentences are true?
+  reference_answer: Twice the first line says 2x + 4y = 8. It can’t be 9 as well, so the lines run side by side.
+  difficulty: 2
 - key: solutions-recall-2
   concept: solution-sets
   kind: end_check

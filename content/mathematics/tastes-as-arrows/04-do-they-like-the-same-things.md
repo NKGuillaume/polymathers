@@ -1130,18 +1130,24 @@ exercises:
   concept: dot-product
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
   groups:
-    They lean the same way:
-    - a positive total
-    A right angle:
-    - a total of 0
-    They pull apart:
-    - a negative total
+    The same way:
+    - '[3, 1] and [2, 1]'
+    At a right angle:
+    - '[3, −2] and [2, 3]'
+    Apart:
+    - '[1, 3] and [2, −2]'
+  replies:
+  - piece: '[3, −2] and [2, 3]'
+    note: 6 and −6 cancel out.
+  - piece: '[1, 3] and [2, −2]'
+    note: 2 − 6 is below 0.
   format: sort
-  prompt: What does the sign of a dot product say?
-  reference_answer: Positive, zero and negative go with less than, exactly and more than a right angle.
-  difficulty: 1
+  prompt: Two people’s tastes as arrows. Which way do they lean?
+  reference_answer: The dot products are 7, 0 and −4. Positive leans the same way, 0 is a right angle and negative
+    pulls apart.
+  difficulty: 2
 - key: dot-apply-1
   concept: dot-product
   kind: end_check
@@ -1187,15 +1193,15 @@ exercises:
   concept: cosine-similarity
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Cosine similarity is the dot product divided by {{both lengths}}.
-  decoys:
-  - the longer length
-  - the number of places
-  format: blanks
-  prompt: Finish the sentence.
-  reference_answer: Divide by each length once, and only direction is left.
-  difficulty: 1
+  dimension: application
+  answer: 0.75
+  tolerance: 0.001
+  format: numeric
+  prompt: Two tastes have the dot product 24. Their lengths are 4 and 8. A program says that the cosine similarity
+    is 6. What should it say?
+  reference_answer: '24 / (4 × 8) = 0.75. The program divided by one length only. 6 can’t be right anyway: it never
+    goes above 1.'
+  difficulty: 2
 - key: cosine-apply-1
   concept: cosine-similarity
   kind: end_check
@@ -1252,20 +1258,24 @@ exercises:
   dimension: synthesis
   code: true
   lines:
-  - dot = maya @ film
-  - sim = dot / length(maya) + length(film)
-  - print(sim)
+  - sims = np.array([0.2, 0.6, -0.9])
+  - best = np.argmin(sims)
+  - print(films[best])
   wrong: 1
-  fix: sim = dot / (length(maya) * length(film))
+  fix: best = np.argmax(sims)
   decoys:
-  - sim = dot / (length(maya) + length(film))
-  - sim = dot * length(maya) * length(film)
+  - best = np.argmax(np.abs(sims))
+  - best = np.argmin(np.abs(sims))
   replies:
-  - piece: sim = dot / (length(maya) + length(film))
-    note: That divides by the lengths added. Divide by each of them.
+  - piece: best = np.argmax(np.abs(sims))
+    note: −0.9 is far from 0, so it still wins. But it means the opposite taste.
+  - piece: best = np.argmin(np.abs(sims))
+    note: That picks 0.2, the film with the least in common either way.
   format: fix
-  prompt: This should give Maya’s similarity to a film. Fix the wrong line.
-  reference_answer: Both lengths have to be divided out, so multiply them inside the brackets.
+  prompt: This should suggest the film that is most like Maya’s taste. It suggests the one that pulls the other
+    way.
+  reference_answer: 1 is the same direction, 0 is nothing in common and −1 is the opposite. So the largest one wins,
+    with its sign.
   difficulty: 3
 ---
 ## Warm up {#warm-up}
@@ -1329,16 +1339,16 @@ Similarity is the dot product divided by both lengths.
 
 <!-- task: from-two-lists -->
 
-<!-- task: the-new-customer -->
+<!-- task: that-cant-be-right -->
 
-## Put it together {#together}
+<!-- task: below-zero -->
+
+## Try to break it {#together}
 <!-- locator: Idea 4 -->
 <!-- concept: cosine-similarity -->
 <!-- short -->
 
-<!-- task: that-cant-be-right -->
-
-<!-- task: below-zero -->
+<!-- task: the-new-customer -->
 
 ### Two friends, two rulers
 The dot product adds up where two arrows agree. Divide out the lengths and only direction is left.

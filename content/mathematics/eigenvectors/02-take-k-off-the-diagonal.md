@@ -778,15 +778,14 @@ exercises:
   concept: finding-eigenvalues
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Take k off both numbers on the diagonal
-  - Work out the determinant of what’s left
-  - 0 means yes
-  format: order
-  prompt: How do you test whether k is an eigenvalue?
-  reference_answer: Flat means that some arrow lands on zero there, and A only stretches it.
-  difficulty: 1
+  dimension: application
+  answer: -2
+  tolerance: 0
+  format: numeric
+  prompt: Is 3 an eigenvalue of [[4, 2], [1, 3]]? Which determinant do you get on the way?
+  reference_answer: 'Take 3 off the diagonal: [[1, 2], [1, 0]]. 1 × 0 − 2 × 1 = −2. That isn’t 0, so 3 isn’t an
+    eigenvalue.'
+  difficulty: 2
 - key: finding-apply-1
   concept: finding-eigenvalues
   kind: end_check
@@ -856,19 +855,8 @@ exercises:
   reference_answer: '`A - k` takes k off every number. Only the diagonal should lose it.'
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: eigenvectors-and-eigenvalues -->
-<!-- short -->
-
-<!-- task: back-to-a-stretch -->
-
-<!-- task: back-to-what-gets-lost -->
-
-<!-- task: back-to-the-determinant -->
-
 ## How do you find them? {#finding}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: finding-eigenvalues -->
 <!-- short -->
 
@@ -895,6 +883,17 @@ For [[2, 1], [1, 2]]: 3 + 1 = 2 + 2, and 3 × 1 = 2 × 2 − 1 × 1.
 <!-- task: find-the-factors -->
 
 <!-- task: finding-claims -->
+
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 2 -->
+<!-- concept: eigenvectors-and-eigenvalues -->
+<!-- short -->
+
+<!-- task: back-to-a-stretch -->
+
+<!-- task: back-to-what-gets-lost -->
+
+<!-- task: back-to-the-determinant -->
 
 ## Put it together {#together}
 <!-- locator: Idea 3 -->

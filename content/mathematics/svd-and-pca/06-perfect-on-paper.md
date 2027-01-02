@@ -89,7 +89,7 @@ exercises:
     right:
     - His only film hardly tells the camps apart
     wrong:
-    - t: Tom loves everything he has ever watched
+    - t: Tom loves everything that he has watched so far
       note: He gave one film 4 stars. That’s all anyone knows.
     - t: Crash has the wrong number in the table
       note: 2 is normal. The other film’s 0.1 is the trouble.
@@ -187,7 +187,7 @@ exercises:
     right:
     - On one scale, the direction is still all runtime
     wrong:
-    - t: Someone writes that they really like long films
+    - t: Several users write that they really like long films
       note: Some people do. That doesn’t test the claim.
     - t: Runtime in minutes gives another direction
       note: 'That fits the claim: the unit decides.'
@@ -249,7 +249,7 @@ exercises:
     right:
     - With the averages gone, all still get the same three
     wrong:
-    - t: One user writes that they like all three films
+    - t: One of the users writes that they like all three films
       note: Popular films have fans. That tests nothing.
     - t: There are 81,000 users now
       note: The number of users doesn’t matter here.
@@ -341,7 +341,7 @@ exercises:
     right:
     - Nobody checked the model on hidden ratings
     wrong:
-    - t: All users changed their taste in one week
+    - t: All users changed their taste within that one week
       note: All of them, at the same time?
     - t: The server lost ratings
       note: Nothing in the log says so.
@@ -448,7 +448,7 @@ exercises:
     wrong:
     - t: The upload gets faster
       note: Speed says nothing about the blur.
-    - t: Another photo looks fine with 3 pieces
+    - t: Another photo looks fine, also with only 3 pieces
       note: That one may have less in it.
     reply: Then the blur was there before.
   format: steps
@@ -460,16 +460,15 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Ask which answers the model saw
-  - Hide some answers and fit again
-  - Measure the misses on the hidden ones
-  - Tell people that number
-  format: order
-  prompt: A result looks too good. Put your steps in order.
-  reference_answer: First the suspicion, then a real test, then the promise.
-  difficulty: 1
+  dimension: application
+  answer: 1.4
+  tolerance: 0.001
+  format: numeric
+  prompt: On the 4,000 ratings that a model was built from, it’s typically off by 0.1. On 1,000 hidden ones it’s
+    1.4, and on all 5,000 together 0.6. What do you tell a new user?
+  reference_answer: A new user’s ratings are unseen too, so only the hidden ones speak for them. The 0.6 is mostly
+    things learned by heart.
+  difficulty: 2
 - key: paper-apply-1
   concept: claim-and-evidence
   kind: end_check

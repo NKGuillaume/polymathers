@@ -951,31 +951,30 @@ exercises:
   concept: matrix-determinant
   kind: end_check
   stage: recall
-  dimension: recall
-  text: For the columns [a, b] and [c, d] it’s a × {{d}} − b × {{c}}.
-  decoys:
-  - a
-  - b
-  format: blanks
-  prompt: Fill in the determinant.
-  reference_answer: The two products cross over.
-  difficulty: 1
+  dimension: application
+  answer: 13
+  tolerance: 0
+  format: numeric
+  prompt: A matrix has the columns [3, 1] and [2, 5]. A program works out 3 × 1 − 2 × 5 = −7 and calls it the determinant.
+    What is it really?
+  reference_answer: 'The products cross over: 3 × 5 − 1 × 2 = 13. The program multiplied inside each column.'
+  difficulty: 2
 - key: area-recall-2
   concept: matrix-determinant
   kind: end_check
   stage: recall
-  dimension: recall
+  dimension: application
   groups:
-    Everything is flat:
+    0 squares:
     - '0'
-    The area stays:
+    6 squares, front side up:
     - '1'
-    Flipped over:
+    12 squares, back side up:
     - −2
   format: sort
-  prompt: What does each determinant say?
-  reference_answer: 0 leaves no area, 1 keeps it, and a minus flips it.
-  difficulty: 1
+  prompt: A poster covers 6 squares. What does a machine with each determinant make of it?
+  reference_answer: Multiply the area by the size of the determinant. A minus shows you the back.
+  difficulty: 2
 - key: area-apply-1
   concept: matrix-determinant
   kind: end_check

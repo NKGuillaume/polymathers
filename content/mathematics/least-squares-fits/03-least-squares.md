@@ -879,39 +879,44 @@ exercises:
   concept: least-squares-fit
   kind: end_check
   stage: recall
-  dimension: recall
-  text: The {{sum}} of the {{squared}} misses.
+  dimension: application
+  text: It sees {{9}} before, and {{6}} after.
   decoys:
-  - number
-  - largest
+  - '1'
+  - '5'
+  replies:
+  - piece: '1'
+    note: That’s the plain sum, where −2 and 2 cancel out. Square first.
+  - piece: '5'
+    note: That adds up the sizes. Square each miss first.
   format: blanks
-  prompt: What does least squares make as small as possible?
-  reference_answer: Squares can’t cancel each other out.
-  difficulty: 1
+  prompt: A line misses three films by 1, −2 and 2. You move it a little, and the last miss becomes 1. The others
+    stay. What does least squares see?
+  reference_answer: 'It adds up the squares: 1 + 4 + 4 = 9 before, and 1 + 4 + 1 = 6 after. The new line is better.'
+  difficulty: 2
 - key: squares-recall-4
   concept: least-squares-fit
   kind: end_check
   stage: recall
-  dimension: recall
-  text: The misses add up to {{0}}, and so do the misses times {{action}}.
-  decoys:
-  - '1'
-  - stars
-  format: blanks
-  prompt: A best line has a slope and a start. Which two sums are 0?
-  reference_answer: Neither shifting nor tilting helps any more.
-  difficulty: 1
+  dimension: application
+  answer: 0.5
+  tolerance: 0.001
+  format: numeric
+  prompt: A best line with a slope and a start is fitted to four films. Three of the misses are 1, −2 and 0.5. What’s
+    the fourth?
+  reference_answer: The misses of such a line add up to 0. Otherwise, shifting it up or down would help.
+  difficulty: 2
 - key: squares-apply-3
   concept: least-squares-fit
   kind: end_check
   stage: apply
   dimension: application
-  answer: 3
+  answer: 1
   tolerance: 0
   format: numeric
-  prompt: The model is stars = k × action. Two films have action 1 and 2, and got 1 and 7 stars above average. Which
-    k fits best?
-  reference_answer: '[1, 2] · [1, 7] = 15, and [1, 2] · [1, 2] = 5. 15 / 5 = 3.'
+  prompt: The model is stars = k × action. Two films have action 1 and 2, and got −1 and 3 stars, counted from the
+    average. Which k fits best?
+  reference_answer: '[1, 2] · [−1, 3] = 5, and [1, 2] · [1, 2] = 5. 5 / 5 = 1.'
   difficulty: 2
 - key: squares-distinguish-2
   concept: least-squares-fit
@@ -993,14 +998,14 @@ Multiply each film by its action first, and the other sum gives a second equatio
 
 <!-- task: two-sums-two-equations -->
 
-<!-- task: best-line-claims -->
+<!-- task: more-films-than-numbers -->
 
-## Put it together {#together}
+## Try to break it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: least-squares-fit -->
 <!-- short -->
 
-<!-- task: more-films-than-numbers -->
+<!-- task: best-line-claims -->
 
 ### Tell a friend
 When no line fits, take the one with the smallest squares. Its misses add up to 0, and so do the misses times action.

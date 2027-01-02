@@ -722,15 +722,13 @@ exercises:
   concept: repeated-matrix-steps
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Split the start into eigenvector parts
-  - Multiply each part by its eigenvalue to the nth
-  - Add the parts up again
-  format: order
-  prompt: In which order do you jump many steps ahead?
-  reference_answer: Each part minds its own business, so a power of a number is enough.
-  difficulty: 1
+  dimension: application
+  answer: 24
+  tolerance: 0
+  format: numeric
+  prompt: A start is 3 × u + 4 × w. The eigenvalue of u is 2, and that of w is 1. How many u are there after 3 steps?
+  reference_answer: 'Each part minds its own business: 3 × 2 × 2 × 2 = 24. The 4 × w stays as it is.'
+  difficulty: 2
 - key: repeat-apply-1
   concept: repeated-matrix-steps
   kind: end_check
@@ -815,14 +813,14 @@ Each press is one week. Watch what grows, and what doesn’t.
 
 <!-- task: in-the-long-run -->
 
-<!-- task: power-claims -->
+<!-- task: many-steps-in-code -->
 
-## Put it together {#together}
+## Try to break it {#together}
 <!-- locator: Idea 3 -->
 <!-- concept: repeated-matrix-steps -->
 <!-- short -->
 
-<!-- task: many-steps-in-code -->
+<!-- task: power-claims -->
 
 ### Tell a friend
 Split the start into eigenvector parts. Many steps are then only powers of a number, one for each part.

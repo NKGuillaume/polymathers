@@ -763,15 +763,14 @@ exercises:
   concept: eigenvectors-and-eigenvalues
   kind: end_check
   stage: recall
-  dimension: recall
-  text: It {{stretches}} the arrow and never {{turns}} it off its line.
-  decoys:
-  - adds to
-  - doubles
-  format: blanks
-  prompt: What does a matrix do to one of its eigenvectors?
-  reference_answer: The stretch factor is the eigenvalue. A negative one points it back along the same line.
-  difficulty: 1
+  dimension: application
+  answer: 6
+  tolerance: 0
+  format: numeric
+  prompt: '[1, −2] is an eigenvector. The matrix sends it to [−3, k]. What is k?'
+  reference_answer: '1 became −3, so the eigenvalue is −3. An eigenvector stays on its line, so the other number
+    gets the same factor: −3 × −2 = 6.'
+  difficulty: 2
 - key: eigen-recall-2
   concept: eigenvectors-and-eigenvalues
   kind: end_check

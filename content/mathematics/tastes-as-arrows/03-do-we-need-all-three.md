@@ -1174,15 +1174,23 @@ exercises:
   concept: linear-independence
   kind: end_check
   stage: recall
-  dimension: recall
-  text: Arrows are independent when none of them is {{a mix}} of the others.
-  decoys:
-  - a neighbor
-  - longer than one
-  format: blanks
-  prompt: Finish the sentence.
-  reference_answer: If one can be mixed from the others, it’s a spare.
-  difficulty: 1
+  dimension: application
+  groups:
+    Proves them wrong:
+    - The third is the first plus the second
+    - One is −2 times another
+    Doesn’t:
+    - One is much longer than the others
+    - Two of them cross at a right angle
+  replies:
+  - piece: One is −2 times another
+    note: Backward on the same line is still a stretch of it.
+  - piece: One is much longer than the others
+    note: Length doesn’t matter. Can the others make it?
+  format: sort
+  prompt: 'Someone says: “None of my three arrows is a spare.” Which findings prove them wrong?'
+  reference_answer: A spare is an arrow that the others can make. Length and angle don’t decide that.
+  difficulty: 2
 - key: spare-apply-1
   concept: linear-independence
   kind: end_check
@@ -1231,15 +1239,15 @@ exercises:
   concept: basis-and-dimension
   kind: end_check
   stage: recall
-  dimension: recall
-  text: With a basis, every spot has {{exactly one}} recipe. A flat map needs {{two}} arrows.
-  decoys:
-  - at least one
-  - three
-  format: blanks
-  prompt: Finish the sentence.
-  reference_answer: No spare means no second recipe, and full reach means there is one.
-  difficulty: 1
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: You store films as amounts of [1, 0], [0, 1] and [1, 1]. One program saves [3, 2] as 3, 2 and 0. Another
+    one saves it with 1 of the third arrow. How many of the first arrow does it need?
+  reference_answer: 2 × [1, 0] + 1 × [0, 1] + 1 × [1, 1] = [3, 2]. With a spare, one film has many recipes. A basis
+    leaves one.
+  difficulty: 2
 - key: basis-apply-1
   concept: basis-and-dimension
   kind: end_check
@@ -1306,19 +1314,8 @@ exercises:
   reference_answer: Drop one at a time. After each drop, the others may suddenly be needed.
   difficulty: 3
 ---
-## Warm up {#warm-up}
-<!-- locator: Idea 1 -->
-<!-- concept: vector-span -->
-<!-- short -->
-
-<!-- task: back-to-reach -->
-
-<!-- task: back-to-search -->
-
-<!-- task: back-to-always -->
-
 ## Do we need all three? {#spare}
-<!-- locator: Idea 2 -->
+<!-- locator: Idea 1 -->
 <!-- concept: linear-independence -->
 <!-- short -->
 
@@ -1341,7 +1338,7 @@ With all three switched on, the recipes never ran out. With two, there was one.
 <!-- task: write-the-test -->
 
 ## One recipe for every spot {#basis}
-<!-- locator: Idea 3 -->
+<!-- locator: Idea 2 -->
 <!-- concept: basis-and-dimension -->
 <!-- short -->
 
@@ -1357,6 +1354,17 @@ Can the others make you? If yes, drop it and ask again. Arrows that all answer n
 
 <!-- task: fine-on-paper -->
 
+## Earlier ideas, mixed in {#warm-up}
+<!-- locator: Idea 3 -->
+<!-- concept: vector-span -->
+<!-- short -->
+
+<!-- task: back-to-reach -->
+
+<!-- task: back-to-search -->
+
+<!-- task: back-to-always -->
+
 ## Put it together {#together}
 <!-- locator: Idea 4 -->
 <!-- concept: linear-independence -->
@@ -1364,9 +1372,9 @@ Can the others make you? If yes, drop it and ask again. Arrows that all answer n
 
 <!-- task: one-too-many -->
 
-<!-- task: one-too-few -->
-
 <!-- task: nothing-is-lost -->
+
+<!-- task: one-too-few -->
 
 ### Every film has one address
 No spares, and everything in reach: that’s a basis, and every spot gets one recipe.

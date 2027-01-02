@@ -457,16 +457,21 @@ exercises:
   concept: claim-and-evidence
   kind: end_check
   stage: recall
-  dimension: recall
-  items:
-  - Leave the new rating out and fit again
-  - Find out why one rating could matter so much
-  - Fix that cause
-  - Nudge a rating to see that it stays calm
-  format: order
-  prompt: A prediction jumps after one new rating. Put the steps in order.
-  reference_answer: Finding the rating is only the start. What let it swing is the cause.
-  difficulty: 1
+  dimension: application
+  groups:
+    Gets at the cause:
+    - See whether two columns say nearly the same
+    - See how far the film is from the rated ones
+    Only hides the jump:
+    - Delete the new rating
+    - Show yesterday’s prediction
+  replies:
+  - piece: Delete the new rating
+    note: It may be honest, and the next one would do the same.
+  format: sort
+  prompt: One new rating made a prediction jump from 2 to 9. What gets at the cause?
+  reference_answer: The rating shows you where to look. What let it count so much is the cause.
+  difficulty: 2
 - key: jump-apply-1
   concept: claim-and-evidence
   kind: end_check

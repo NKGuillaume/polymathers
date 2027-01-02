@@ -626,15 +626,13 @@ exercises:
   concept: ridge-regression
   kind: end_check
   stage: recall
-  dimension: recall
-  text: It moves it toward {{0}}, most of all when there is {{little}} data.
-  decoys:
-  - '1'
-  - much
-  format: blanks
-  prompt: What does a pull do to a fitted number?
-  reference_answer: The pull is added to the bottom of the fraction.
-  difficulty: 1
+  dimension: application
+  answer: 4
+  tolerance: 0
+  format: numeric
+  prompt: A fit gives k = 20 / 4 = 5. You add a pull of 1. A colleague writes (20 + 1) / 4. What should k be?
+  reference_answer: 'The pull goes to the bottom: 20 / (4 + 1) = 4. It moves k toward 0, never away from it.'
+  difficulty: 2
 - key: pull-apply-1
   concept: ridge-regression
   kind: end_check
@@ -731,13 +729,6 @@ A fit with such a pull is called **ridge regression**.
 
 <!-- task: who-gets-pulled -->
 
-<!-- task: pull-claims -->
-
-## Put it together {#together}
-<!-- locator: Idea 3 -->
-<!-- concept: ridge-regression -->
-<!-- short -->
-
 <!-- task: where-does-it-go -->
 
 ### And with two columns?
@@ -746,6 +737,13 @@ Then the bottom is a small table, `A.T @ A`. On its diagonal stands each column 
 `np.eye(2)` is a table with 1 on the diagonal and 0 everywhere else.
 
 <!-- task: pull-on-the-diagonal -->
+
+## Try to break it {#together}
+<!-- locator: Idea 3 -->
+<!-- concept: ridge-regression -->
+<!-- short -->
+
+<!-- task: pull-claims -->
 
 ### Tell a friend
 A small pull toward zero calms people with few ratings, and leaves people with many alone.

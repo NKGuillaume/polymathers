@@ -686,15 +686,15 @@ exercises:
   concept: diagonalization
   kind: end_check
   stage: recall
-  dimension: recall
-  text: The {{eigenvectors}} are the columns of P, and the {{eigenvalues}} stand on the diagonal of D.
-  decoys:
-  - rows
-  - inverses
-  format: blanks
-  prompt: A = P D P⁻¹. What goes where?
-  reference_answer: Column i of P belongs to entry i of D.
-  difficulty: 1
+  dimension: application
+  answer: 2
+  tolerance: 0
+  format: numeric
+  prompt: '[1, 1] has the eigenvalue 5, and [1, −1] has 2. You put [1, −1] into the first column of P. Which number
+    has to stand first on the diagonal of D?'
+  reference_answer: Each eigenvalue stands where its eigenvector stands. Either order works, as long as both use
+    the same one.
+  difficulty: 2
 - key: diagonal-apply-1
   concept: diagonalization
   kind: end_check
