@@ -1,0 +1,617 @@
+knowledge:
+- kind: ask
+  alt: An assistant called Juno tells you the library closes at 6 pm. It made that up, and the library really does
+    close at 6 pm.
+  caption: 'Juno, the library’s new assistant, says “We close at 6 pm.” It made that up. By chance, it’s true. Take
+    a guess: after asking Juno, do you know when they close?'
+  guess: made-up-hour
+  views:
+  - t: Juno
+    code:
+    - “We close at 6 pm.”
+  - t: The sign on the door
+    code:
+    - 6 pm
+  options:
+  - t: Yes, I have the right time
+  - t: No, I only got lucky
+  - t: Yes, if I feel sure enough
+- kind: explore
+  alt: 'Four ways Juno could get its answer: reading the door sign, making it up, using an old page, or asking staff.
+    In each, you end up believing 6 pm.'
+  caption: You end up with the same true belief each time. Change what happens in the second box. When would Juno
+    have noticed a change on the door?
+  control: Where Juno gets it
+  start: 0
+  frames:
+  - t: Reads the sign
+    figure:
+      kind: flow
+      alt: Library closes at 6, Juno reads the sign, says 6 pm, you believe it.
+      caption: Follow the closing time from the door to you.
+      steps:
+      - t: The library closes at 6
+      - t: Juno reads the sign
+        n: changes with the sign
+        mark: true
+      - t: Juno says “6 pm”
+      - t: You believe it
+  - t: Makes it up
+    figure:
+      kind: flow
+      alt: Library closes at 6, Juno makes up an answer, says 6 pm, you believe it.
+      caption: Follow the closing time from the door to you.
+      steps:
+      - t: The library closes at 6
+      - t: Juno makes it up
+        n: says 6 on any day
+        mark: true
+      - t: Juno says “6 pm”
+      - t: You believe it
+  - t: Old web page
+    figure:
+      kind: flow
+      alt: Library closes at 6, Juno reads an old page, says 6 pm, you believe it.
+      caption: Follow the closing time from the door to you.
+      steps:
+      - t: The library closes at 6
+      - t: Juno reads a 2019 page
+        n: stays 6 forever
+        mark: true
+      - t: Juno says “6 pm”
+      - t: You believe it
+  - t: Asks the staff
+    figure:
+      kind: flow
+      alt: Library closes at 6, Juno asks the staff, says 6 pm, you believe it.
+      caption: Follow the closing time from the door to you.
+      steps:
+      - t: The library closes at 6
+      - t: Juno asks the staff
+        n: they know when it changes
+        mark: true
+      - t: Juno says “6 pm”
+      - t: You believe it
+- kind: ask
+  alt: 'Two notes side by side. Juno read the sign: would say 7 if the sign said 7. Juno made it up: would say 6
+    if the sign said 7.'
+  caption: You’re right in both cases. Why does only one of them count as knowing?
+  after:
+    guess: made-up-hour
+    says:
+      Yes, I have the right time: You guessed that the right time is enough. But Juno would have sent you there
+        at 6 on any day.
+      No, I only got lucky: 'You guessed luck. Right: nothing tied Juno’s answer to the door.'
+      Yes, if I feel sure enough: You guessed that feeling sure is enough. You can feel sure of a made-up answer.
+  views:
+  - t: Juno read the sign
+    code:
+    - sign says 6 → “6 pm”
+    - sign says 7 → “7 pm”
+  - t: Juno made it up
+    code:
+    - sign says 6 → “6 pm”
+    - sign says 7 → “6 pm”
+  options:
+  - t: You feel surer about the sign
+    note: You might feel just as sure about Juno.
+  - t: The reason follows the fact
+    right: true
+    note: Yes. Change the fact, and the answer changes with it.
+  - t: The sign is older than Juno
+    note: Age doesn’t matter. An old page was no help, either.
+  then: To **know** something, it has to be true, you have to believe it, and your reason has to lead to it. If
+    you’re right by luck, you don’t know it.
+- kind: ask
+  alt: You read the sign on the door an hour ago. A friend says someone could have swapped it since.
+  caption: 'You read the sign an hour ago. A friend says: “Somebody might have swapped the sign. So you don’t know
+    it.” What does your friend demand?'
+  views: []
+  options:
+  - t: That you have a reason
+    note: 'You have one: you read the sign.'
+  - t: That it’s true
+    note: Your friend doesn’t say it’s false, only that it could be.
+  - t: That you rule out every possible error
+    right: true
+    note: Yes. By that standard, hardly anybody knows anything.
+  then: 'Most philosophers today say: you can know something without being certain. A working link to the fact is
+    enough, even if it *could* have failed. Next lesson, you’ll meet someone who wanted more.'
+scepticism:
+- kind: ask
+  alt: 'A question: a demon fakes everything you see, feel and count. What can it not fake?'
+  caption: 'Imagine a mighty demon that fakes everything you see, hear, feel and even count. Take a guess: is there
+    anything it can’t fool you about?'
+  guess: demon-left
+  views: []
+  options:
+  - t: My own body
+  - t: That I’m thinking
+  - t: 2 + 3 = 5
+  - t: Nothing at all
+- kind: explore
+  alt: 'Three doubts, one stronger than the next, and what each leaves standing out of four beliefs: a far tower,
+    this room, a sum, and that I think.'
+  caption: Turn up the doubt. Which beliefs are still standing?
+  control: Doubt
+  start: 0
+  frames:
+  - t: None
+    figure:
+      kind: table
+      alt: 'No doubt: all four beliefs, tower, room, sum and thinking, are safe.'
+      caption: '“gone” means: it could be false, for all you can tell.'
+      head:
+      - Belief
+      - Still safe?
+      rows:
+      - - The far tower is round
+        - safe
+      - - I’m in this room
+        - safe
+      - - 2 + 3 = 5
+        - safe
+      - - I’m thinking
+        - safe
+      marks: [[0, 1], [1, 1], [2, 1], [3, 1]]
+  - t: Eyes err
+    figure:
+      kind: table
+      alt: 'The senses err: the far tower is gone, three are safe.'
+      caption: '“gone” means: it could be false, for all you can tell.'
+      head:
+      - Belief
+      - Still safe?
+      rows:
+      - - The far tower is round
+        - gone
+      - - I’m in this room
+        - safe
+      - - 2 + 3 = 5
+        - safe
+      - - I’m thinking
+        - safe
+      marks: [[1, 1], [2, 1], [3, 1]]
+  - t: A dream
+    figure:
+      kind: table
+      alt: 'A dream: the tower and the room are gone, the sum and thinking are safe.'
+      caption: '“gone” means: it could be false, for all you can tell.'
+      head:
+      - Belief
+      - Still safe?
+      rows:
+      - - The far tower is round
+        - gone
+      - - I’m in this room
+        - gone
+      - - 2 + 3 = 5
+        - safe
+      - - I’m thinking
+        - safe
+      marks: [[2, 1], [3, 1]]
+  - t: A demon
+    figure:
+      kind: table
+      alt: 'A demon: the tower, the room and the sum are gone. Only “I’m thinking” is safe.'
+      caption: '“gone” means: it could be false, for all you can tell.'
+      head:
+      - Belief
+      - Still safe?
+      rows:
+      - - The far tower is round
+        - gone
+      - - I’m in this room
+        - gone
+      - - 2 + 3 = 5
+        - gone
+      - - I’m thinking
+        - safe
+      marks: [[3, 1]]
+- kind: ask
+  alt: 'The thought: a demon is fooling me right now.'
+  caption: The demon fakes your body, your room and your sums. Why does it fail at “I’m thinking”?
+  after:
+    guess: demon-left
+    says:
+      My own body: You guessed your body. In dreams you’ve had arms that weren’t there.
+      That I’m thinking: You guessed thinking. That’s the one Descartes kept.
+      2 + 3 = 5: You guessed the sum. Descartes worried that a demon could make him slip each time he adds.
+      Nothing at all: You guessed nothing at all. Close! One thing is left, and you’re doing it right now.
+  views:
+  - t: You think
+    code:
+    - “A demon is fooling me right now.”
+  options:
+  - t: To be fooled, I have to think
+    right: true
+    note: Yes. Even the doubt is a thought, and it’s yours.
+  - t: The demon isn’t clever enough
+    note: We assumed it’s as clever as you like.
+  - t: Thinking happens in the brain, and I have one
+    note: The brain is a body part. That could be faked.
+  then: 'Descartes wanted one thing that **can’t** be doubted. He found it: “I am, I exist” is true each time I
+    think it. Everything about the world outside fell through his net.'
+- kind: ask
+  alt: 'Juno’s answer: the book is on shelf 12. The visitor’s reply: you can’t be certain.'
+  caption: Descartes used doubt as a tool, to find a firm start. He didn’t live like that. When does “but you can’t
+    be certain” help you in daily life?
+  views:
+  - t: Juno
+    code:
+    - “The book is on shelf 12.”
+  - t: A visitor
+    code:
+    - “But you can’t be certain.”
+  options:
+  - t: Always, since an error is always possible
+    note: Then it’s an objection to everything, and you’d never find a book.
+  - t: When something speaks for an error
+    right: true
+    note: Yes. Then the doubt is about this answer, and you can check it.
+  - t: Never, since certainty is impossible
+    note: Sometimes it’s the start of a check that saves you.
+  then: '**Possible** and **likely** are different things. “You could be wrong” is true of nearly every belief.
+    To doubt *this* one, name something that speaks against it.'
+problem-of-induction:
+- kind: ask
+  alt: 'A question: the sun came up every day so far. What makes it reasonable to expect it tomorrow?'
+  caption: 'The sun has come up every morning of your life. Take a guess: what turns that into a reason to expect
+    it tomorrow?'
+  guess: sun-tomorrow
+  views: []
+  options:
+  - t: So many cases prove it
+  - t: Tomorrow is like the other days
+  - t: Nothing, it’s pure habit
+- kind: explore
+  alt: A turkey gets food every morning. Two ideas, “always feeds me” and “feeds me till the feast”, both predict
+    food on days 1, 100 and 300. On day 301 the axe comes.
+  caption: You’re a turkey, and you have two ideas about the farmer. Move through the days. When can you tell which
+    idea is right?
+  control: Day
+  start: 0
+  frames:
+  - t: '1'
+    figure:
+      kind: table
+      alt: 'After 1 days: both ideas fit every day so far.'
+      caption: Day 1. Two ideas about the farmer. What does each predict?
+      head:
+      - Idea
+      - Predicts
+      - Came
+      rows:
+      - - Always feeds me
+        - food
+        - food
+      - - Feeds me till the feast
+        - food
+        - food
+      marks: [[0, 2], [1, 2]]
+  - t: '100'
+    figure:
+      kind: table
+      alt: 'After 100 days: both ideas fit every day so far.'
+      caption: Day 100. Two ideas about the farmer. What does each predict?
+      head:
+      - Idea
+      - Predicts
+      - Came
+      rows:
+      - - Always feeds me
+        - food
+        - food
+      - - Feeds me till the feast
+        - food
+        - food
+      marks: [[0, 2], [1, 2]]
+  - t: '300'
+    figure:
+      kind: table
+      alt: 'After 300 days: both ideas fit every day so far.'
+      caption: Day 300. Two ideas about the farmer. What does each predict?
+      head:
+      - Idea
+      - Predicts
+      - Came
+      rows:
+      - - Always feeds me
+        - food
+        - food
+      - - Feeds me till the feast
+        - food
+        - food
+      marks: [[0, 2], [1, 2]]
+  - t: '301'
+    figure:
+      kind: table
+      alt: 'On day 301 the two ideas part: one says food, the other says the axe. The axe comes.'
+      caption: Day 301. Two ideas about the farmer. What does each predict?
+      head:
+      - Idea
+      - Predicts
+      - Came
+      rows:
+      - - Always feeds me
+        - food
+        - axe
+      - - Feeds me till the feast
+        - axe
+        - axe
+      marks: [[1, 2]]
+- kind: ask
+  alt: 300 mornings with food. Two ideas that fit all 300.
+  caption: 300 mornings fit both ideas equally well. So what did the turkey need, apart from more mornings?
+  after:
+    guess: sun-tomorrow
+    says:
+      So many cases prove it: You guessed that many cases prove it. The turkey had 300.
+      Tomorrow is like the other days: You guessed that tomorrow is like the other days. That’s exactly the silent
+        premise.
+      Nothing, it’s pure habit: 'You guessed habit. David Hume thought so, too: habit, not proof, carries us over.'
+  views:
+  - t: 300 mornings, food each time
+    code:
+    - fits “always feeds me”
+    - fits “feeds me till the feast”
+  options:
+  - t: 100 more mornings with food
+    note: Those would fit both ideas as well.
+  - t: A better memory
+    note: It remembered all 300.
+  - t: The reason it gets fed
+    right: true
+    note: Yes. The cause tells you when it will stop.
+  then: To go from past cases to the next one, you assume that the next one is **like them**. That assumption isn’t
+    in the cases. It can hold for 300 days and fail on day 301.
+- kind: ask
+  alt: 'The argument: the future has always resembled the past, so it will keep doing so.'
+  caption: 'Somebody says: “But that assumption has always held! So it will hold.” What’s wrong?'
+  views:
+  - t: The argument
+    says: “The future has always been like the past. So it will go on being like the past.”
+  options:
+  - t: It uses what it’s supposed to prove
+    right: true
+    note: Yes. It goes from “so far” to “from now on”, and that’s the step in question.
+  - t: It hasn’t always held
+    note: It may have. That isn’t the trouble.
+  - t: It’s too short to be an argument
+    note: Its length is fine. Its shape isn’t.
+  then: 'That’s Hume’s **problem of induction**. Nobody has an answer that everyone accepts. It doesn’t make the
+    turkey as clever as the astronomer, though: whoever knows **why** something happens can say what would end it.'
+is-ought-gap:
+- kind: ask
+  alt: 'A fact: nine out of ten people fill in this form with a lie. Does it follow that you may?'
+  caption: 'Nine out of ten people lie on this form. That’s been counted, and it’s true. Take a guess: does it follow
+    that you may, too?'
+  guess: form-cheat
+  views: []
+  options:
+  - t: Yes, if it’s really that many
+  - t: No, the count doesn’t say that
+  - t: It would at ten out of ten
+- kind: explore
+  alt: The same fact, “9 in 10 people lie on this form”, with three different premises about what matters. Each
+    leads to another conclusion.
+  caption: The fact at the top stays the same. Change the middle, and watch the bottom.
+  control: What matters
+  start: 0
+  frames:
+  - t: Nothing said
+    figure:
+      kind: flow
+      alt: 'A count, then a question mark, then: nothing follows.'
+      caption: Fact, value, conclusion.
+      steps:
+      - t: 9 in 10 people lie on it
+        n: counted
+      - t: '?'
+        n: what matters
+        mark: true
+      - t: Nothing follows
+  - t: Do as others do
+    figure:
+      kind: flow
+      alt: 'A count, then: do as the others do. So you may lie.'
+      caption: Fact, value, conclusion.
+      steps:
+      - t: 9 in 10 people lie on it
+        n: counted
+      - t: Do as the others do
+        n: what matters
+        mark: true
+      - t: So you may lie
+  - t: Be honest
+    figure:
+      kind: flow
+      alt: 'A count, then: never gain by a lie. So you may not lie.'
+      caption: Fact, value, conclusion.
+      steps:
+      - t: 9 in 10 people lie on it
+        n: counted
+      - t: Never gain by a lie
+        n: what matters
+        mark: true
+      - t: So you may not
+  - t: Be fair
+    figure:
+      kind: flow
+      alt: 'A count, then: rules should treat all alike. So fix the form.'
+      caption: Fact, value, conclusion.
+      steps:
+      - t: 9 in 10 people lie on it
+        n: counted
+      - t: Rules should treat all alike
+        n: what matters
+        mark: true
+      - t: So fix the form
+- kind: ask
+  alt: 'One fact, three different conclusions: you may, you may not, fix the form.'
+  caption: One and the same fact, and three different conclusions. Where did the “should” come from?
+  after:
+    guess: form-cheat
+    says:
+      Yes, if it’s really that many: 'You guessed yes. That works only if you add: what most people do is allowed.'
+      No, the count doesn’t say that: You guessed no. Right, the count only tells you how many.
+      It would at ten out of ten: You guessed ten out of ten. It’s still a count, just a larger one.
+  views:
+  - t: The fact never changed
+    code:
+    - 9 in 10 people lie on it
+  - t: The conclusions did
+    code:
+    - you may
+    - you may not
+    - fix the form
+  options:
+  - t: From the exact number of liars, 9 in 10
+    note: It was the same each time.
+  - t: From the premise about what matters
+    right: true
+    note: Yes. You put it in, and it came out at the bottom.
+  - t: From nowhere, one of them has a mistake in it
+    note: All three follow, each from its own premise.
+  then: You can’t get from **is** to **should** with facts alone. Somewhere there’s a premise about what matters.
+    Often nobody says it, because it seems obvious to them.
+- kind: ask
+  alt: 'Juno says: most visitors leave their books on the table. So you should leave yours there, too.'
+  caption: Juno read thousands of visitor logs and now gives this advice. Does that make facts useless for “should”?
+  views:
+  - t: Juno
+    says: “Most visitors leave their books on the table. So you should leave yours there, too.”
+  options:
+  - t: Yes, only values count in the end
+    note: Without facts you’d mean well and do harm.
+  - t: No, enough facts do give a “should”
+    note: The logs had thousands, and none of them was a “should”.
+  - t: No, they tell you how to reach what matters
+    right: true
+    note: Yes. “Books on the table get lost” is a fact that helps, once you care about finding them.
+  then: You need both. Values say **where to go**, facts say **how to get there**. So when someone says “you should”,
+    ask for both halves.
+moral-relativism:
+- kind: ask
+  alt: Two countries. In one, it’s fine to read a guest’s letters. In the other, it’s wrong.
+  caption: 'In one country, reading a guest’s letters is fine. In another, it’s wrong. Take a guess: what does that
+    tell you?'
+  guess: who-is-right
+  views:
+  - t: Country A
+    code:
+    - “It’s fine.”
+  - t: Country B
+    code:
+    - “It’s wrong.”
+  options:
+  - t: It’s right in A and wrong in B
+  - t: Only that they disagree
+  - t: That nobody can ever know
+- kind: explore
+  alt: 'Two countries disagree about four questions: how far the Moon is, what causes malaria, whether letters may
+    be read, and which soup tastes best.'
+  caption: Same picture, other questions. Each time two groups disagree. When would you say that nobody is right?
+  control: They disagree about
+  start: 0
+  frames:
+  - t: The Moon
+    figure:
+      kind: compare
+      alt: Country A says the Moon is as near as the clouds, country B says far beyond.
+      caption: They disagree. Is there something to get right?
+      columns:
+      - t: Country A
+        lines:
+        - Near as the clouds
+      - t: Country B
+        lines:
+        - Far beyond them
+  - t: Malaria
+    figure:
+      kind: compare
+      alt: Country A says bad air causes malaria, country B says mosquitoes carry it.
+      caption: They disagree. Is there something to get right?
+      columns:
+      - t: Country A
+        lines:
+        - Bad air causes it
+      - t: Country B
+        lines:
+        - Mosquitoes carry it
+  - t: Letters
+    figure:
+      kind: compare
+      alt: Country A says that you may read a guest’s letters, country B says you may not.
+      caption: They disagree. Is there something to get right?
+      columns:
+      - t: Country A
+        lines:
+        - You may read them
+      - t: Country B
+        lines:
+        - You may not
+  - t: Soup
+    figure:
+      kind: compare
+      alt: Country A says that soup tastes best hot, country B says cold.
+      caption: They disagree. Is there something to get right?
+      columns:
+      - t: Country A
+        lines:
+        - Hot tastes best
+      - t: Country B
+        lines:
+        - Cold tastes best
+- kind: ask
+  alt: 'Two disagreements side by side: malaria and soup.'
+  caption: With malaria, one side was wrong. With soup, maybe there’s nothing to be wrong about. So what does disagreement
+    alone prove?
+  after:
+    guess: who-is-right
+    says:
+      It’s right in A and wrong in B: 'You guessed: right in A, wrong in B. Would you say that about malaria?'
+      Only that they disagree: You guessed that it only shows they disagree. That’s all you can read off.
+      That nobody can ever know: You guessed that nobody can know. People disagreed about malaria, and then found
+        out.
+  views:
+  - t: Malaria
+    code:
+    - “bad air”
+    - “mosquitoes”
+  - t: Soup
+    code:
+    - “hot is best”
+    - “cold is best”
+  options:
+  - t: Nothing, it fits both cases
+    right: true
+    note: Yes. You have to look at the question itself.
+  - t: That nobody is right
+    note: Then nobody would be right about malaria.
+  - t: That the larger group is right
+    note: Most people once blamed the air.
+  then: '**People disagree** is a fact. **Nobody is right** is a strong claim, and it needs its own argument. Are
+    morals more like malaria or more like soup? That’s the real question, and philosophers still argue about it.'
+- kind: ask
+  alt: 'The rule: right is what most people here approve of. A town approves of slavery. One person objects.'
+  caption: Say that morals are like soup, and “right” just means “approved of here”. A town approves of slavery.
+    One person objects. What follows?
+  views:
+  - t: The rule
+    code:
+    - right = approved of here
+  - t: The town in 1800
+    code:
+    - approves of slavery
+    - one person objects
+  options:
+  - t: The one who objects is right
+    note: By which measure? The rule knows only one.
+  - t: The one who objects is wrong
+    right: true
+    note: Yes. And so was every reformer, in their own time.
+  - t: The town will change its mind
+    note: It may. But what’s right *now*, by the rule?
+  then: 'That’s the price of **moral relativism**: no reformer was ever right at first, and there’s no progress,
+    only change. Some pay that price. But know that you’re paying it.'

@@ -1,8 +1,0 @@
-slug: databases-and-sql
-title: Databases and SQL
-objectives:
-- Design small tables with keys and rules that keep bad data out
-- Ask questions with SELECT, WHERE, GROUP BY and joins
-- Avoid the usual traps with NULL, outer joins and doubled rows
-- Read a simple query plan, and keep user input from becoming code
-source: polymathers-databases-and-sql

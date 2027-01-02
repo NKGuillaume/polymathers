@@ -64,7 +64,7 @@
     a program uses them.
   prereqs:
   - ai-instructions
-  - web-apis-and-json
+  - net-json
 - slug: ai-fact-validation
   name: Right format, wrong value
   definition: Syntactic validation checks shape.

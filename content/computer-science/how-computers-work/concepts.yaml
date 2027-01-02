@@ -1,3 +1,74 @@
+- slug: codes-from-bits
+  name: Codes made of bits
+  definition: A bit is a choice between two values. A code is an agreement on what each pattern of bits stands for.
+  prereqs: []
+- slug: binary-place-value
+  name: Binary numbers
+  definition: Numbers written with 0 and 1 only. Each place is worth twice as much as the place to its right.
+  prereqs:
+  - codes-from-bits
+- slug: character-encoding
+  name: Text as numbers
+  definition: Each character has an agreed number. An encoding such as UTF-8 says how that number becomes bytes.
+  prereqs:
+  - binary-place-value
+- slug: switch-logic
+  name: Logic with switches
+  definition: Switches in a row act as AND, switches side by side act as OR, and a switch that opens when pressed
+    acts as NOT.
+  prereqs:
+  - codes-from-bits
+- slug: logic-gate-circuits
+  name: Logic gates
+  definition: Small circuits with bits going in and one bit coming out. The output of one can be the input of the
+    next.
+  prereqs:
+  - switch-logic
+- slug: half-and-full-adders
+  name: Binary adders
+  definition: Gates that add one column of a binary sum. A full adder also takes in the carry from the column to its
+    right.
+  prereqs:
+  - logic-gate-circuits
+  - binary-place-value
+- slug: flip-flop-memory
+  name: Feedback and flip-flops
+  definition: When the output of a gate circuit returns to its input, the circuit can hold a bit. A flip-flop takes
+    in a new bit only at a clock edge.
+  prereqs:
+  - logic-gate-circuits
+- slug: clocked-counters
+  name: Clocks and counters
+  definition: A clock is a steady beat of 0 and 1. A chain of flip-flops that change on the beat counts in binary.
+  prereqs:
+  - flip-flop-memory
+  - binary-place-value
+- slug: memory-addressing
+  name: Addresses and RAM
+  definition: Memory is an array of numbered cells. The address says which cell, and the data is what the cell holds.
+  prereqs:
+  - flip-flop-memory
+  - binary-place-value
+- slug: fetch-execute-cycle
+  name: Fetch and execute
+  definition: 'A processor repeats one short routine: fetch the instruction at the program counter, work out what
+    it asks, and do it.'
+  prereqs:
+  - memory-addressing
+  - clocked-counters
+  - half-and-full-adders
+- slug: machine-code-and-assembly
+  name: Machine code and assembly
+  definition: Machine code is instructions as numbers. Assembly writes the same instructions with names, and an assembler
+    translates them.
+  prereqs:
+  - fetch-execute-cycle
+- slug: systems-and-languages
+  name: Operating systems and languages
+  definition: An operating system runs programs and shares the hardware between them. A higher language lets people
+    write ideas, and a translator produces the instructions.
+  prereqs:
+  - machine-code-and-assembly
 - slug: hcw-bits
   name: Bits and bytes
   definition: A bit is 0 or 1. A byte is 8 bits.
@@ -95,3 +166,59 @@
   definition: A pointer is an address. Following a bad one reads whatever is there now.
   prereqs:
   - hcw-heap
+- slug: hcw-pipeline
+  name: Pipelining
+  definition: A core starts the next instruction before the last one is finished. A wrong guess or a missing result
+    makes it wait.
+  prereqs:
+  - hcw-assembly
+- slug: hcw-speed-up
+  name: Limits of a speed-up
+  definition: Speeding up one part only saves time in that part. The rest sets the limit.
+  prereqs:
+  - hcw-cores
+- slug: hcw-batch
+  name: Working in batches
+  definition: A batch shares one fixed cost among many items. The first item pays with waiting.
+  prereqs:
+  - hcw-hierarchy
+- slug: hcw-recursion-loop
+  name: Recursion or a loop
+  definition: Each unfinished call keeps a frame on the stack. A loop reuses one frame.
+  prereqs:
+  - hcw-call-stack
+- slug: hcw-buffer
+  name: Buffer overflows
+  definition: Writing past the end of a buffer changes whatever lies next to it in memory.
+  prereqs:
+  - hcw-pointers
+- slug: hcw-line
+  name: Cache lines
+  definition: Memory is fetched in lines of mostly 64 bytes, so neighbours come along. Count the lines and not the
+    reads.
+  prereqs:
+  - hcw-locality
+- slug: hcw-symbols
+  name: When linking fails
+  definition: The compiler sees one file and trusts announcements. The linker needs each name exactly once.
+  prereqs:
+  - hcw-linking
+- slug: hcw-leak
+  name: Memory leaks
+  definition: A leak is memory that nobody needs and nobody gives back. A garbage collector keeps whatever can still
+    be reached.
+  prereqs:
+  - hcw-heap
+- slug: fixed-width-integers
+  name: Integers of fixed size
+  definition: An integer type with n bits has a smallest and a largest value. A result outside this range does not
+    fit, and that is overflow.
+  prereqs:
+  - binary-place-value
+  - types-and-expressions
+- slug: floating-point-rounding
+  name: Floating-point rounding
+  definition: A float keeps a fixed number of significant bits. A result that falls between two floats is rounded,
+    normally to the nearest one.
+  prereqs:
+  - fixed-width-integers

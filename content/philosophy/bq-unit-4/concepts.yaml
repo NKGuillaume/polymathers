@@ -1,0 +1,21 @@
+- slug: justice-as-fairness
+  name: Justice and fair shares
+  definition: 'What makes a division fair: equal shares, need, what people did, or the largest total? Rawls suggests
+    that you choose the rule before you know which place will be yours.'
+  prereqs:
+  - consequentialism
+  - deontology
+- slug: responsibility-for-software
+  name: Responsibility when software does harm
+  definition: Somebody answers for a harm if they helped to bring it about, knew or could have known, and could
+    have acted differently. Handing over the work doesn’t hand over all of the blame.
+  prereqs:
+  - free-will
+  - doing-and-allowing
+- slug: owning-technology-decisions
+  name: Who owns a technology decision
+  definition: Behind each piece of technology somebody decided something. Name the decision, who made it, and the
+    people it touches who had no say.
+  prereqs:
+  - responsibility-for-software
+  - justice-as-fairness

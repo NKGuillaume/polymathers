@@ -1,0 +1,37 @@
+- slug: free-will
+  name: Free will
+  definition: The question of whether we control our actions in the way that responsibility needs, and whether that
+    could be so if everything has a prior cause.
+  prereqs:
+  - arguments
+- slug: mind-body
+  name: The mind and body problem
+  definition: The question of how mental states, such as pain or thought, are related to physical states of the
+    brain and body.
+  prereqs:
+  - arguments
+- slug: turing-test
+  name: The Turing test
+  definition: A judge chats with a person and a machine and has to tell which is which. Passing is evidence of a
+    skill; whether it’s enough for thinking depends on what you mean by “think”.
+  prereqs:
+  - mind-body
+- slug: chinese-room
+  name: The Chinese Room
+  definition: 'Searle’s thought experiment: someone who follows rules for symbols can give perfect answers in a
+    language without understanding a word. So following rules, he says, isn’t understanding.'
+  prereqs:
+  - turing-test
+- slug: personal-identity
+  name: Personal identity
+  definition: 'The question of what makes a person at one time the same person as someone at another time: the same
+    body, the same linked memories, or something else.'
+  prereqs:
+  - mind-body
+- slug: moral-status
+  name: Moral status
+  definition: Somebody has moral status if they count for their own sake, not only because they’re useful or loved.
+    The dispute is about which feature gives it.
+  prereqs:
+  - consequentialism
+  - mind-body

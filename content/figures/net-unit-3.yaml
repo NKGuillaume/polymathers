@@ -1,0 +1,419 @@
+net-json:
+- kind: ask
+  alt: A server sends a line of text with a city and a temperature. A program asks it for temp.
+  caption: A weather server sends this line. Your program calls it `body` and asks for `body.temp`. What does it
+    get?
+  guess: ask-for-temp
+  views:
+  - t: The answer, as it arrives
+    code:
+    - '{"city": "Oslo", "temp": 4}'
+  options:
+  - t: '4'
+  - t: Nothing
+  - t: Oslo
+- kind: explore
+  alt: Six small answers from a weather server. For each, the table shows the type of temp after parsing and the
+    result of adding 1.
+  caption: After parsing, `temp` can be many things. Change the answer and watch the last line.
+  control: Answer
+  start: 0
+  frames:
+  - t: a number
+    figure:
+      kind: table
+      alt: The answer holds the number 4. Adding 1 gives 5.
+      caption: A number you can count with.
+      head:
+      - question
+      - answer
+      rows:
+      - - arrives
+        - '`{"temp": 4}`'
+      - - type of temp
+        - number
+      - - temp + 1
+        - '5'
+  - t: in quotes
+    figure:
+      kind: table
+      alt: The answer holds the text 4 in quotes. Adding 1 gives the text 41.
+      caption: Two quotes, and adding turns into gluing.
+      head:
+      - question
+      - answer
+      rows:
+      - - arrives
+        - '`{"temp": "4"}`'
+      - - type of temp
+        - text
+      - - temp + 1
+        - '"41"'
+  - t: 'null'
+    figure:
+      kind: table
+      alt: The answer holds null. In JavaScript, adding 1 gives 1.
+      caption: JavaScript counts null as 0. So a broken sensor looks like 0 degrees.
+      head:
+      - question
+      - answer
+      rows:
+      - - arrives
+        - '`{"temp": null}`'
+      - - type of temp
+        - 'null'
+      - - temp + 1
+        - '1'
+  - t: left out
+    figure:
+      kind: table
+      alt: The answer has no field called temp. Adding 1 gives not a number.
+      caption: Nothing there. NaN means “not a number”.
+      head:
+      - question
+      - answer
+      rows:
+      - - arrives
+        - '`{}`'
+      - - type of temp
+        - undefined
+      - - temp + 1
+        - NaN
+  - t: no quotes
+    figure:
+      kind: table
+      alt: The name temp has no quotes, so the parser refuses the whole answer.
+      caption: Not JSON. The parser stops with an error.
+      head:
+      - question
+      - answer
+      rows:
+      - - arrives
+        - '`{temp: 4}`'
+      - - type of temp
+        - refused
+      - - temp + 1
+        - none
+  - t: extra comma
+    figure:
+      kind: table
+      alt: There is a comma after the last entry, so the parser refuses the whole answer.
+      caption: One comma too many, and all of it is refused.
+      head:
+      - question
+      - answer
+      rows:
+      - - arrives
+        - '`{"temp": 4,}`'
+      - - type of temp
+        - refused
+      - - temp + 1
+        - none
+- kind: ask
+  alt: The same answer twice. Before parsing it is a text of 27 characters. After parsing it is an object with the
+    fields city and temp.
+  caption: Why did `body.temp` give nothing, although the 4 is right there?
+  after:
+    guess: ask-for-temp
+    says:
+      '4': You guessed 4. You read the structure at a glance. The program sees only characters until it parses them.
+      Nothing: You guessed nothing. Right, until the text is parsed.
+      Oslo: 'You guessed Oslo. Not even that: a text has no fields at all.'
+  views:
+  - t: Before
+    code:
+    - typeof body   // "string"
+    - body.length   // 27
+    - body.temp     // undefined
+  - t: After
+    code:
+    - data = JSON.parse(body)
+    - data.temp     // 4
+  options:
+  - t: To the program, it’s one long text
+    right: true
+    note: Yes. A text has a length, but no temp.
+  - t: The server sent it in the wrong format
+    note: This is JSON, and it’s correct.
+  - t: temp has to be asked for in quotes
+    note: '`body["temp"]` gives nothing either. What is `body`?'
+  then: '**JSON** is text that describes data: `{ }` holds names with values, `[ ]` holds a list. It travels as
+    characters. **Parsing** turns the characters into data your program can ask.'
+- kind: ask
+  alt: A server sends the number 9007199254740993. The JavaScript program shows 9007199254740992.
+  caption: A video has the id 9007199254740993. The server sends it as a JSON number. The app shows an id ending
+    in **2**, and opens the wrong video. What should the server do?
+  views: []
+  options:
+  - t: Send it twice, to compare
+    note: Both copies would be rounded the same way.
+  - t: Send the id as text
+    right: true
+    note: Yes. In quotes, every digit arrives as it was.
+  - t: Send shorter titles
+    note: The title has nothing to do with it.
+  then: JavaScript stores numbers in a form that is exact only up to about 9 quadrillion (2^53). If something is
+    a name made of digits, such as an id or a phone number, send it as text.
+net-api:
+- kind: ask
+  alt: A web page lists books, each with a link that deletes the book when it is opened.
+  caption: Your page lists books. Next to each one is a **Delete** link to `/delete-book?id=7`. Tonight a search
+    engine’s robot visits the page and opens every link. What happens?
+  guess: a-robot-visits
+  views: []
+  options:
+  - t: Nothing, robots only read
+  - t: The shelf is empty by morning
+  - t: The server asks for a password
+- kind: explore
+  alt: A table of books after each request. GET changes nothing, each POST adds a book, and DELETE removes book
+    7 once.
+  caption: Send one request after the other. Which ones change the shelf?
+  control: Request
+  start: 0
+  frames:
+  - t: before
+    figure:
+      kind: table
+      alt: 'The shelf holds two books: number 5, Dune, and number 7, Emma.'
+      caption: Two books on the shelf.
+      head:
+      - id
+      - title
+      rows:
+      - - '5'
+        - Dune
+      - - '7'
+        - Emma
+  - t: GET /books/7
+    figure:
+      kind: table
+      alt: 'The shelf is unchanged: number 5, Dune, and number 7, Emma.'
+      caption: 'Answer: Emma. Nothing has changed.'
+      head:
+      - id
+      - title
+      rows:
+      - - '5'
+        - Dune
+      - - '7'
+        - Emma
+  - t: POST /books
+    figure:
+      kind: table
+      alt: 'A third book was added: number 8, Momo. The other two are unchanged.'
+      caption: 'Answer: created, number 8.'
+      head:
+      - id
+      - title
+      rows:
+      - - '5'
+        - Dune
+      - - '7'
+        - Emma
+      - - '8'
+        - Momo
+  - t: POST again
+    figure:
+      kind: table
+      alt: 'The same request again added a fourth book: Momo is there twice, as 8 and 9.'
+      caption: The same request, and a second Momo.
+      head:
+      - id
+      - title
+      rows:
+      - - '5'
+        - Dune
+      - - '7'
+        - Emma
+      - - '8'
+        - Momo
+      - - '9'
+        - Momo
+  - t: DELETE /books/7
+    figure:
+      kind: table
+      alt: Book 7 is gone. Left are 5, Dune, and Momo twice, as 8 and 9.
+      caption: 'Answer: done. Emma is gone.'
+      head:
+      - id
+      - title
+      rows:
+      - - '5'
+        - Dune
+      - - '8'
+        - Momo
+      - - '9'
+        - Momo
+  - t: DELETE again
+    figure:
+      kind: table
+      alt: The same request again changes nothing. Left are 5, Dune, and Momo twice.
+      caption: It was gone already. The shelf stays as it is.
+      head:
+      - id
+      - title
+      rows:
+      - - '5'
+        - Dune
+      - - '8'
+        - Momo
+      - - '9'
+        - Momo
+- kind: ask
+  alt: Two ways to delete a book. One is a link with GET and the word delete in its address, the other the method
+    DELETE on book 7.
+  caption: Why does a robot open every link without fear?
+  after:
+    guess: a-robot-visits
+    says:
+      Nothing, robots only read: You guessed that nothing happens. Robots do only read, with GET. But here, a GET
+        deletes.
+      The shelf is empty by morning: You guessed an empty shelf. Right. This has really happened to websites.
+      The server asks for a password: You guessed a password. That would help, but nobody built one in.
+  views:
+  - t: Before
+    code:
+    - GET /delete-book?id=7
+  - t: After
+    code:
+    - DELETE /books/7
+  options:
+  - t: Robots can’t send data to a server
+    note: Every request is data. And this one did harm.
+  - t: Robots know which links are dangerous
+    note: They see an address. How would they know?
+  - t: GET promises to change nothing
+    right: true
+    note: Yes. Robots, browsers and caches all rely on it.
+  then: 'A **web API** is a list of requests a server offers to programs. The address names a thing, the method
+    says what to do: `GET` reads, `POST` creates, `PUT` replaces, `DELETE` removes.'
+- kind: ask
+  alt: A phone sends an order. The server creates it, but the answer is lost on the way back. The phone shows no
+    result.
+  caption: You tap “Order”. The server creates the order, but its answer gets lost. Your phone sees only silence.
+    What can it know?
+  views: []
+  options:
+  - t: Nothing. Either way looks the same
+    right: true
+    note: Yes. A lost request and a lost answer are both just silence.
+  - t: The order failed, because no answer came
+    note: The order exists. Only the news of it is missing.
+  - t: The order worked, because it was sent
+    note: This time. But a request can get lost as well.
+  then: So it matters whether a request may be repeated. Reading, replacing and deleting may. For `POST`, the program
+    sends a number of its own along, so the server can recognize the repeat.
+net-fetch:
+- kind: ask
+  alt: A program asks a server for book 99, which does not exist. The server answers with status 404.
+  caption: Your program runs `const r = await fetch('/books/99')`. There is no book 99, and the server says **404**.
+    What does the program notice on this line?
+  guess: no-such-book
+  views: []
+  options:
+  - t: It stops with an error
+  - t: It goes on as if all were well
+  - t: It tries again by itself
+- kind: explore
+  alt: 'Three requests drawn as messages between your code and a server: one answered with 200, one with 404, and
+    one that gets no answer.'
+  caption: Three outcomes of the same line. In which one does `fetch` throw an error?
+  control: Outcome
+  start: 0
+  frames:
+  - t: '200'
+    figure:
+      kind: sequence
+      alt: Your code asks for book 7. The server answers 200 and sends the book. The code goes on, and ok is true.
+      caption: An answer. `r.ok` is true.
+      who:
+      - Your code
+      - Server
+      steps:
+      - a: 0
+        b: 1
+        t: GET /books/7
+      - a: 1
+        b: 0
+        t: 200|the book
+      - at: 0
+        note: 'goes on, ok: true'
+  - t: '404'
+    figure:
+      kind: sequence
+      alt: Your code asks for book 99. The server answers 404 and sends an error text. The code goes on all the
+        same, and ok is false.
+      caption: Also an answer! The code goes on, and only `r.ok` tells you.
+      who:
+      - Your code
+      - Server
+      steps:
+      - a: 0
+        b: 1
+        t: GET /books/99
+      - a: 1
+        b: 0
+        t: 404|an error text
+      - at: 0
+        note: 'goes on, ok: false'
+        mark: true
+  - t: no network
+    figure:
+      kind: sequence
+      alt: Your code asks for book 7. The request is lost on the way, and no answer comes. The code stops with an
+        error.
+      caption: No answer at all. This is the only case where `fetch` throws.
+      who:
+      - Your code
+      - Server
+      steps:
+      - a: 0
+        b: 1
+        t: GET /books/7
+        lost: true
+      - at: 0
+        note: throws an error
+- kind: ask
+  alt: 'Four lines of code: fetch, a check of ok, reading the body as JSON, and showing the title.'
+  caption: Which line notices the 404?
+  after:
+    guess: no-such-book
+    says:
+      It stops with an error: You guessed an error. Many people do. But a 404 is an answer, and `fetch` was asked
+        to get one.
+      It goes on as if all were well: You guessed that it goes on. Right, and that’s the trap.
+      It tries again by itself: You guessed a second try. `fetch` asks once. Trying again is up to you.
+  views:
+  - t: Load a book
+    code:
+    - const r = await fetch(url)
+    - if (!r.ok) return showProblem()
+    - const book = await r.json()
+    - show(book.title)
+  options:
+  - t: The first, since `fetch` failed
+    note: It didn’t fail. It asked and got an answer.
+  - t: The second, which checks `ok`
+    right: true
+    note: Yes. Without it, the code would show the title of an error.
+  - t: The third, since there’s no book to read
+    note: The server sent some text, and it may well be correct JSON.
+  then: '`fetch` only promises **an** answer. Whether it’s a good one is in the status. So check `r.ok` before you
+    read the body, and expect an error when there is no network.'
+- kind: ask
+  alt: A search box. The user types o, then os. The answer for os arrives after 100 ms, the answer for o after 400
+    ms, and it is shown last.
+  caption: A search box asks after every letter. You type “o”, then “os”. The answer for “os” is back after 100
+    ms, the one for “o” only after 400 ms. What do you see in the end?
+  views: []
+  options:
+  - t: The results for “os”, which you typed last
+    note: Typed last, but what was **shown** last?
+  - t: Both lists, one below the other
+    note: Each answer replaces what’s there.
+  - t: The results for “o”
+    right: true
+    note: Yes. The late answer paints over the right one.
+  then: Answers don’t have to come back in the order you asked. Before you show one, check that it belongs to the
+    **current** question, or cancel the old request.

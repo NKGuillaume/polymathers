@@ -1,0 +1,770 @@
+free-will:
+- kind: ask
+  alt: Yesterday you chose chocolate ice cream. Could you have chosen vanilla?
+  caption: 'Yesterday you took chocolate. Imagine time runs back: same shop, same mood, same brain, down to the
+    last atom. Take a guess: what do you choose?'
+  guess: same-again
+  views: []
+  options:
+  - t: Chocolate, every time
+  - t: Sometimes vanilla
+  - t: Whatever I want, so who knows
+- kind: explore
+  alt: You delete a friend’s photo. Four situations change what was wanted, whether there was force, and whether
+    a reason could have stopped it.
+  caption: You delete a friend’s photo. Move through four situations. In which one would your friend be right to
+    be angry?
+  control: Situation
+  start: 0
+  frames:
+  - t: Angry
+    figure:
+      kind: table
+      alt: 'Out of anger: wanted it, no force, a reason could stop you.'
+      caption: You had a fight, and you were furious.
+      head:
+      - You press “delete”
+      - ''
+      rows:
+      - - You wanted to
+        - 'yes'
+      - - Somebody forced you
+        - 'no'
+      - - “Don’t!” could stop you
+        - 'yes'
+  - t: Blackmail
+    figure:
+      kind: table
+      alt: 'Blackmailed: you didn’t want it, you were forced, and a reason hardly helps.'
+      caption: “Delete it, or I’ll post yours.”
+      head:
+      - You press “delete”
+      - ''
+      rows:
+      - - You wanted to
+        - 'no'
+      - - Somebody forced you
+        - 'yes'
+      - - “Don’t!” could stop you
+        - hardly
+      marks: [[0, 1], [1, 1]]
+  - t: Fever
+    figure:
+      kind: table
+      alt: 'In a fever: you didn’t want it, nobody forced you, no reason could reach you.'
+      caption: You have a fever of 40 and see spiders.
+      head:
+      - You press “delete”
+      - ''
+      rows:
+      - - You wanted to
+        - 'no'
+      - - Somebody forced you
+        - 'no'
+      - - “Don’t!” could stop you
+        - 'no'
+      marks: [[0, 1], [2, 1]]
+  - t: Habit
+    figure:
+      kind: table
+      alt: 'Out of habit: you half wanted it, no force, a reason could stop you.'
+      caption: You always clean up without looking.
+      head:
+      - You press “delete”
+      - ''
+      rows:
+      - - You wanted to
+        - kind of
+      - - Somebody forced you
+        - 'no'
+      - - “Don’t!” could stop you
+        - 'yes'
+- kind: ask
+  alt: In all four situations, something caused you to press delete. Only some of them excuse you.
+  caption: Every one of these four had a cause. Still, only blackmail and fever excuse you. So what are we looking
+    at when we excuse someone?
+  after:
+    guess: same-again
+    says:
+      Chocolate, every time: You guessed chocolate, every time. Then freedom of the first kind is gone. And of the
+        second?
+      Sometimes vanilla: You guessed sometimes vanilla. With everything the same, what would make the difference?
+        Chance?
+      Whatever I want, so who knows: 'You guessed: whatever I want. But you’d want the same, down to the last atom.'
+  views:
+  - t: Angry
+    code:
+    - has causes
+    - no excuse
+  - t: Fever
+    code:
+    - has causes
+    - excuse
+  options:
+  - t: Whether it ran through their wishes and reasons
+    right: true
+    note: Yes. The cause alone doesn’t excuse.
+  - t: Whether there was any cause for it at all
+    note: Then all four would be excused.
+  - t: Whether they’re sorry for it a good while afterward
+    note: You can be sorry about anger, too.
+  then: '**Two meanings of “free”.** One: with the very same past, I could have done *otherwise*. Two: I did what
+    I *wanted*, nobody forced me, and reasons could have reached me. People who say that the second one is enough,
+    even if everything has a cause, are called **compatibilists**.'
+- kind: ask
+  alt: A coin flips inside your head and decides. Is that more free?
+  caption: 'Say your brain isn’t fully determined: somewhere in there, a coin is flipped. Would that make you freer?'
+  views:
+  - t: No coin
+    code:
+    - your wish decides
+  - t: Coin
+    code:
+    - 'heads: you help'
+    - 'tails: you don’t'
+  options:
+  - t: Yes, then it’s no longer fixed
+    note: Not fixed, and not up to you, either.
+  - t: No, chance isn’t me deciding, either
+    right: true
+    note: Yes. A coin in the head is no more “you” than a chain of causes.
+  - t: Yes, and I’d be to blame if it’s tails
+    note: For a coin toss?
+  then: 'Chance doesn’t help, either. That’s why many look for freedom not in a *gap* between causes, but in **which
+    causes** they are. Others say: then there’s no real freedom, and we should blame people less. Both are serious
+    answers.'
+mind-body:
+- kind: ask
+  alt: Chips replace brain cells one by one, each doing exactly what its cell did.
+  caption: 'One of your brain cells is swapped for a tiny chip that does exactly the same. Then another, and another,
+    until none are left. You act the same all along. Take a guess: does a stubbed toe still hurt?'
+  guess: chip-by-chip
+  views: []
+  options:
+  - t: Yes, just as before
+  - t: No, at some point it stops
+  - t: Nobody could ever tell
+- kind: explore
+  alt: A table of three views on whether it still hurts, as more brain cells are swapped for chips. The brain view
+    goes from yes to no, the role view stays at yes.
+  caption: Swap more cells. Three views answer. Which one changes its mind, and when?
+  control: Swapped
+  start: 0
+  frames:
+  - t: None
+    figure:
+      kind: table
+      alt: With no cells swapped, all three views say yes, it hurts.
+      caption: You laugh, cry and flinch just as before.
+      head:
+      - View
+      - Still pain?
+      rows:
+      - - Something apart
+        - 'yes'
+      - - This kind of brain
+        - 'yes'
+      - - A role
+        - 'yes'
+  - t: 1 cell
+    figure:
+      kind: table
+      alt: With one cell swapped, all three still say yes.
+      caption: You laugh, cry and flinch just as before.
+      head:
+      - View
+      - Still pain?
+      rows:
+      - - Something apart
+        - 'yes'
+      - - This kind of brain
+        - 'yes'
+      - - A role
+        - 'yes'
+  - t: Half
+    figure:
+      kind: table
+      alt: With half swapped, apart says can’t tell, brain view says partly, role view says yes.
+      caption: You laugh, cry and flinch just as before.
+      head:
+      - View
+      - Still pain?
+      rows:
+      - - Something apart
+        - can’t tell
+      - - This kind of brain
+        - partly?
+      - - A role
+        - 'yes'
+      marks: [[0, 1], [1, 1]]
+  - t: All
+    figure:
+      kind: table
+      alt: With all swapped, apart says can’t tell, brain view says no, role view says yes.
+      caption: You laugh, cry and flinch just as before.
+      head:
+      - View
+      - Still pain?
+      rows:
+      - - Something apart
+        - can’t tell
+      - - This kind of brain
+        - 'no'
+      - - A role
+        - 'yes'
+      marks: [[0, 1], [1, 1]]
+- kind: ask
+  alt: 'With none swapped, all agree. With all swapped, they say: can’t tell, no, yes.'
+  caption: You do and say the same in both. Why do the three disagree at the end?
+  after:
+    guess: chip-by-chip
+    says:
+      Yes, just as before: You guessed yes. So for you, what counts is the job, not the material.
+      No, at some point it stops: You guessed that it stops. At which chip? That’s the hard question for this view.
+      Nobody could ever tell: You guessed that nobody could tell. Then how can you tell with your neighbor?
+  views:
+  - t: None swapped
+    code:
+    - 'apart:  yes'
+    - 'brain:  yes'
+    - 'role:   yes'
+  - t: All swapped
+    code:
+    - 'apart:  can’t tell'
+    - 'brain:  no'
+    - 'role:   yes'
+  options:
+  - t: They saw different behavior
+    note: It was the same in both.
+  - t: One of them miscounted the chips
+    note: All three know that it’s all of them.
+  - t: They mean different things by “pain”
+    right: true
+    note: Yes. That’s what we have to talk about.
+  then: Three answers to “what’s a mind?” **Dualism:** something apart from the body. **Identity theory:** the brain
+    itself, in certain states. **Functionalism:** whatever does the job, in any material. In everyday life they
+    hardly differ. With chips and animals, they do.
+- kind: ask
+  alt: A hit on the head can change memory, mood and character.
+  caption: A hit on the head can change your memory, your mood, even your character. Who has to explain that?
+  views: []
+  options:
+  - t: Whoever says that the mind is apart
+    right: true
+    note: Yes. They need a story about how the two are tied together.
+  - t: Whoever says that it’s the brain itself
+    note: 'Damage the brain, change the mind: just what they’d expect.'
+  - t: Whoever says that it’s a role
+    note: Break the thing that plays the role, and it’s played badly.
+  then: Each view has its own sore spot. **Apart:** how does it act on the body? **Brain:** can’t an octopus hurt?
+    **Role:** could something play the role and feel nothing? When you ask “can a machine think?”, you’re using
+    one of them already.
+turing-test:
+- kind: ask
+  alt: You chat with two partners. One is a person, one a machine. You can’t tell which.
+  caption: 'You chat with two partners. One is a person, one is a machine. After five minutes, you can’t tell which.
+    Take a guess: does the machine think?'
+  guess: can-you-tell
+  views: []
+  options:
+  - t: Yes, what else would it be?
+  - t: No, it only imitates
+  - t: That depends on what “think” means
+- kind: explore
+  alt: The same question goes to a list of prepared answers and to a person. With each step the question depends
+    more on the talk itself, and the list falls behind.
+  caption: You’re the judge. One partner only looks up prepared answers. Move on to harder questions. When does
+    it show?
+  control: You ask
+  start: 0
+  frames:
+  - t: Hello!
+    figure:
+      kind: table
+      alt: To a hello, list and person both answer normally.
+      caption: The list can only look up.
+      head:
+      - Who
+      - Says
+      rows:
+      - - You
+        - “Hello! How are you?”
+      - - The list
+        - “Fine! And you?”
+      - - The person
+        - “OK. Bit tired.”
+      marks: [[1, 1]]
+  - t: A fact
+    figure:
+      kind: table
+      alt: To a fact question about Peru, the list and the person both answer Lima.
+      caption: The list can only look up.
+      head:
+      - Who
+      - Says
+      rows:
+      - - You
+        - “What’s the capital of Peru?”
+      - - The list
+        - “Lima.”
+      - - The person
+        - “Lima, I think.”
+      marks: [[1, 1]]
+  - t: A twist
+    figure:
+      kind: table
+      alt: To a twist, the list dodges and the person thinks along.
+      caption: The list can only look up.
+      head:
+      - Who
+      - Says
+      rows:
+      - - You
+        - “And if Peru were an island?”
+      - - The list
+        - “Nice question!”
+      - - The person
+        - “A port, still Lima?”
+      marks: [[1, 1]]
+  - t: This talk
+    figure:
+      kind: table
+      alt: Asked about this very talk, the list is lost and the person answers.
+      caption: The list can only look up.
+      head:
+      - Who
+      - Says
+      rows:
+      - - You
+        - “What did I ask first?”
+      - - The list
+        - “I like music!”
+      - - The person
+        - “How I was.”
+      marks: [[1, 1]]
+- kind: ask
+  alt: To “Hello!” both answers were fine. To “What did I ask first?” only the person’s was.
+  caption: With “Hello!” you couldn’t tell them apart. With “What did I ask first?” you could. What does that say
+    about the test?
+  after:
+    guess: can-you-tell
+    says:
+      Yes, what else would it be?: 'You guessed yes. Then you’re close to Turing: how do you know about other people,
+        if not by talking to them?'
+      No, it only imitates: You guessed that it only imitates. Then you need to say what’s missing, and how you’d
+        notice.
+      That depends on what “think” means: You guessed that it depends on the word. That’s where Turing started,
+        too.
+  views:
+  - t: Hello!
+    code:
+    - 'list:   “Fine! And you?”'
+    - 'person: “OK. Bit tired.”'
+  - t: This talk
+    code:
+    - 'list:   “I like music!”'
+    - 'person: “How I was.”'
+  options:
+  - t: It’s useless, since small talk fools you
+    note: The last question didn’t fool you.
+  - t: It’s as good as the questions you ask
+    right: true
+    note: Yes. Small talk proves little, surprises more.
+  - t: It’s perfect, since you found out in the end
+    note: With this list. A better machine gets that one right as well.
+  then: 'Alan Turing found “Can machines think?” too vague. So in 1950 he proposed a game: **if a judge can’t tell
+    it from a person, take it seriously.** Passing is *evidence* of a skill. Whether the skill is *thinking* depends
+    on one more premise: that nobody could talk like that without thinking.'
+- kind: ask
+  alt: A friend writes you messages. You’ve never looked into their head.
+  caption: 'You say: “The machine only *acts* as if it thinks.” How do you know that your friend isn’t only acting,
+    too?'
+  views: []
+  options:
+  - t: I can look into their head
+    note: Not even a brain scan shows you a thought as they have it.
+  - t: I don’t know it, and so I can’t really talk to them
+    note: 'You do it all day. Remember unit 1: not certain, and still well supported.'
+  - t: From how they talk and act, and since they’re like me
+    right: true
+    note: Yes. And the second half is what the machine lacks.
+  then: 'With people, you have **two** reasons: they act like you, and they’re *built* like you. With a machine,
+    only the first one is left. Turing said that it’s enough, out of politeness, so to speak. Searle will disagree.'
+chinese-room:
+- kind: ask
+  alt: You sit in a closed room, get slips with unknown signs, and a rule book tells you which signs to send back.
+  caption: 'You sit in a closed room. Slips with unknown signs come in. A book tells you which signs to send back.
+    Outside, they think that someone in there speaks their language. Take a guess: does anyone?'
+  guess: perfect-letters
+  views: []
+  options:
+  - t: No, I don’t understand a word
+  - t: Yes, I do, in a way
+  - t: Yes, me and the book together
+- kind: explore
+  alt: 'Slips with unknown signs go in, other signs come out by the rules. In the last one, a translation is added:
+    the question was whether someone is at home.'
+  caption: Answer a few slips. In the last one, you’re told what you’ve been writing. What changes?
+  control: Slip
+  start: 0
+  frames:
+  - t: First
+    figure:
+      kind: flow
+      alt: Diamond and circle come in, the rule gives two triangles.
+      caption: You see only the middle.
+      steps:
+      - t: Slip comes in
+        n: ◇ ○ ?
+        mark: true
+      - t: You look up the rule
+        n: no dictionary
+        mark: true
+      - t: Slip goes out
+        n: △ △
+        mark: true
+  - t: Second
+    figure:
+      kind: flow
+      alt: Two squares and a circle come in, the rule gives diamond, circle, square.
+      caption: You see only the middle.
+      steps:
+      - t: Slip comes in
+        n: □ □ ○ ?
+        mark: true
+      - t: You look up the rule
+        n: no dictionary
+        mark: true
+      - t: Slip goes out
+        n: ◇ ○ □
+        mark: true
+  - t: Third
+    figure:
+      kind: flow
+      alt: Triangle and two diamonds come in, the rule gives one circle.
+      caption: You see only the middle.
+      steps:
+      - t: Slip comes in
+        n: △ ◇ ◇ !
+        mark: true
+      - t: You look up the rule
+        n: no dictionary
+        mark: true
+      - t: Slip goes out
+        n: ○
+        mark: true
+  - t: With meaning
+    figure:
+      kind: flow
+      alt: 'The first slip again, with its meaning: are you lonely, not at all.'
+      caption: You see only the middle.
+      steps:
+      - t: Slip comes in
+        n: ◇ ○ ?  “Are you lonely?”
+        mark: true
+      - t: You look up the rule
+        n: no dictionary
+        mark: true
+      - t: Slip goes out
+        n: △ △  “Not at all”
+        mark: true
+- kind: ask
+  alt: The first slip and the same slip with its translation. In and out are identical.
+  caption: 'Slip 1 and the last one are the same: same signs in, same signs out. What’s different?'
+  after:
+    guess: perfect-letters
+    says:
+      No, I don’t understand a word: You guessed no. That’s Searle’s answer.
+      Yes, I do, in a way: You guessed that you do, in a way. In what way, if you didn’t know that you said “not
+        at all”?
+      Yes, me and the book together: You guessed you and the book together. That’s the most famous reply to Searle.
+  views:
+  - t: Without meaning
+    code:
+    - in   ◇ ○ ?
+    - out  △ △
+  - t: With meaning
+    code:
+    - in   “Are you lonely?”
+    - out  “Not at all”
+  options:
+  - t: Now I know what I’m saying
+    right: true
+    note: Yes. And nobody outside can notice.
+  - t: Now my answer is a better one
+    note: It’s the same two triangles.
+  - t: Now the rule book has a mistake in it
+    note: The rule hasn’t changed.
+  then: 'John Searle, 1980: a computer does what you did. It follows rules for **signs**, and nothing in the rules
+    says what they **mean**. So running a program *isn’t enough* to understand, however good the answers are.'
+- kind: ask
+  alt: A brain with its nerve cells next to the room with its person.
+  caption: Which comparison helps the critics most?
+  views:
+  - t: Brain
+    code:
+    - 'cells: understand nothing'
+    - 'you: understand English'
+  - t: Room
+    code:
+    - 'person: understands nothing'
+    - 'room: ?'
+  options:
+  - t: A thick book can hold more than a person knows
+    note: Holding isn’t understanding. Searle would agree.
+  - t: A cell in your head doesn’t understand, either
+    right: true
+    note: Yes. And yet you do. So why not the room?
+  - t: A room has more space than a head
+    note: Size isn’t the question.
+  then: '**Where do they part?** Not over the facts: the person in the room understands nothing, the answers are
+    perfect. They part over *one premise*: “If the one following the rules doesn’t understand, nobody does.” Searle
+    says yes. His critics say: look at the whole.'
+personal-identity:
+- kind: ask
+  alt: A machine scans you, takes you apart, sends the data to Mars, and builds you there from new atoms.
+  caption: 'A machine scans you, takes you apart, and sends the data to Mars. There, you’re built from new atoms,
+    with all your memories. “Great trip!” says whoever steps out. Take a guess: what happened to you?'
+  guess: to-mars
+  views: []
+  options:
+  - t: I traveled to Mars
+  - t: I died, and a copy lives on
+  - t: Half of me got there
+- kind: explore
+  alt: The person on Earth is taken apart before, ten minutes after, or never. The person on Mars is the same each
+    time. The number of people goes from one to two.
+  caption: Same person on Mars each time. Only change *when* the one on Earth is taken apart.
+  control: On Earth, taken apart
+  start: 0
+  frames:
+  - t: Before
+    figure:
+      kind: table
+      alt: 'Taken apart before: nobody on Earth, one person on Mars.'
+      caption: The machine on Mars builds you down to the last atom.
+      head:
+      - ''
+      - ''
+      rows:
+      - - On Earth
+        - nobody
+      - - On Mars
+        - you?
+      - - How many?
+        - '1'
+      marks: [[2, 1]]
+  - t: 10 min late
+    figure:
+      kind: table
+      alt: 'Taken apart ten minutes late: two people for ten minutes.'
+      caption: The machine on Mars builds you down to the last atom.
+      head:
+      - ''
+      - ''
+      rows:
+      - - On Earth
+        - waits, and waves goodbye
+      - - On Mars
+        - you?
+      - - How many?
+        - 2, for 10 min
+      marks: [[2, 1]]
+  - t: Never
+    figure:
+      kind: table
+      alt: 'Never taken apart: one goes home for dinner, one is on Mars.'
+      caption: The machine on Mars builds you down to the last atom.
+      head:
+      - ''
+      - ''
+      rows:
+      - - On Earth
+        - goes home for dinner
+      - - On Mars
+        - you?
+      - - How many?
+        - '2'
+      marks: [[2, 1]]
+- kind: ask
+  alt: 'Taken apart before: one person. Never taken apart: two people. The one on Mars is the same in both.'
+  caption: On Mars, everything’s exactly the same in both cases. Still, many people say “that’s me” in the first
+    and “that’s a copy” in the last. What should that tell us?
+  after:
+    guess: to-mars
+    says:
+      I traveled to Mars: You guessed that you traveled. And if the machine on Earth is ten minutes late?
+      I died, and a copy lives on: You guessed that you died. Then it’s your body you’re following, or the thread
+        that broke.
+      Half of me got there: You guessed half. Which half? The one on Mars isn’t missing anything.
+  views:
+  - t: Before
+    code:
+    - 'Earth:  nobody'
+    - 'Mars:   “that’s me”'
+  - t: Never
+    code:
+    - 'Earth:  me, at dinner'
+    - 'Mars:   “a copy”'
+  options:
+  - t: The one on Mars is lying in the last case
+    note: They believe it just as firmly both times.
+  - t: The first machine works better than the last
+    note: On Mars, both do exactly the same.
+  - t: It wasn’t only about the one on Mars
+    right: true
+    note: Yes. In the first case, we only didn’t see the gap.
+  then: '**Alike** isn’t **one and the same.** What keeps *you* the same could be your living **body**. Or your
+    linked **memories**. Usually they travel together. The copy separates them: it has all your memories, and it
+    isn’t sitting where you’re sitting.'
+- kind: ask
+  alt: Before the machine starts, you can choose which of two rooms gets the prize.
+  caption: 'Derek Parfit asks: is that really the important question? Say the one on Mars will have your memories,
+    finish your plans, and love your friends. What does he suggest?'
+  views: []
+  options:
+  - t: Perhaps being *me* matters less than we think
+    right: true
+    note: Yes. What matters is that it goes on, he says.
+  - t: Then nobody should ever use such a machine again
+    note: He’s asking how bad it would be.
+  - t: Then the one on Mars is a better person
+    note: They’re exactly alike.
+  then: 'Parfit: “Is it *me*?” may have no clear answer, like “Is it still the same club?” **Ask what hangs on it.**
+    Who pays my debts? Who gets my apartment? Who’s hugging my daughter? Each may get its own answer. Not everybody
+    finds that comforting.'
+moral-status:
+- kind: ask
+  alt: You, a newborn baby, a dog and Juno. Who counts for their own sake?
+  caption: 'You, a newborn, a dog, and Juno. Some of them can be *wronged*, not only damaged. Take a guess: what
+    makes the difference?'
+  guess: where-is-the-line
+  views: []
+  options:
+  - t: That they can feel
+  - t: That they can think
+  - t: That they’re human
+- kind: explore
+  alt: 'Four lines for who counts: can think ahead, is human, can feel, can talk. With each one, other ones of you,
+    a newborn, a dog and Juno are out.'
+  caption: Draw the line in four different places. Each time, look at who ends up outside.
+  control: The line
+  start: 0
+  frames:
+  - t: Plans ahead
+    figure:
+      kind: table
+      alt: 'Line at planning: you’re in, the newborn and the dog are out, Juno maybe.'
+      caption: Counts if it can think and plan ahead.
+      head:
+      - ''
+      - Counts?
+      rows:
+      - - You
+        - in
+      - - A newborn
+        - out
+      - - A dog
+        - out
+      - - Juno
+        - maybe?
+      marks: [[1, 1], [2, 1]]
+  - t: Is human
+    figure:
+      kind: table
+      alt: 'Line at being human: you and the newborn are in, the dog and Juno are out.'
+      caption: Counts if it belongs to our species.
+      head:
+      - ''
+      - Counts?
+      rows:
+      - - You
+        - in
+      - - A newborn
+        - in
+      - - A dog
+        - out
+      - - Juno
+        - out
+      marks: [[2, 1], [3, 1]]
+  - t: Can feel
+    figure:
+      kind: table
+      alt: 'Line at feeling: you, the newborn and the dog are in, Juno is out as far as we know.'
+      caption: Counts if it can feel pain or joy.
+      head:
+      - ''
+      - Counts?
+      rows:
+      - - You
+        - in
+      - - A newborn
+        - in
+      - - A dog
+        - in
+      - - Juno
+        - 'as far as we know: out'
+  - t: Can talk
+    figure:
+      kind: table
+      alt: 'Line at talking: you and Juno are in, the newborn and the dog are out.'
+      caption: Counts if it can speak up for itself.
+      head:
+      - ''
+      - Counts?
+      rows:
+      - - You
+        - in
+      - - A newborn
+        - out
+      - - A dog
+        - out
+      - - Juno
+        - in
+      marks: [[1, 1], [2, 1]]
+- kind: ask
+  alt: With the line at talking, Juno is in and the baby is out. With the line at feeling, it’s the other way around.
+  caption: “Can talk” lets Juno in and the baby out. What do you learn from that?
+  after:
+    guess: where-is-the-line
+    says:
+      That they can feel: You guessed feeling, like Bentham. Then the dog is in. And someone in a deep coma?
+      That they can think: You guessed thinking. Then the newborn is out, for now. Do you want that?
+      That they’re human: You guessed being human. Then say what it is about humans. Or is it only that they’re
+        us?
+  views:
+  - t: Can talk
+    code:
+    - 'in:   you, Juno'
+    - 'out:  baby, dog'
+  - t: Can feel
+    code:
+    - 'in:   you, baby, dog'
+    - 'out:  Juno, it seems'
+  options:
+  - t: That babies don’t count after all
+    note: You’d give up the baby to save a line?
+  - t: That talking is the wrong feature
+    right: true
+    note: Yes. You were surer about the baby than about the line.
+  - t: That it makes no difference where the line is
+    note: It decides who’s in and who’s out.
+  then: 'Somebody has **moral status** if they count for their *own* sake. To say who, name a **feature** and test
+    it on *everyone*, not only on those you were thinking of. Jeremy Bentham put it like this: the question isn’t
+    whether they can reason or talk, but whether they can **suffer**.'
+- kind: ask
+  alt: We don’t know whether a crab feels pain. Treating it gently costs little.
+  caption: You don’t know whether a crab can feel. Sparing it pain would cost you one minute. What’s the sensible
+    thing to do?
+  views: []
+  options:
+  - t: Nothing, as long as it isn’t proven
+    note: You’d never act like that with a fire alarm.
+  - t: Give it all the same rights as a child has
+    note: That’s a lot for a “maybe”.
+  - t: Spare it, since a mistake would be worse
+    right: true
+    note: Yes. One minute, against pain that you can’t take back.
+  then: '**When in doubt, look at both mistakes.** If it feels and you ignore it, you do harm. If it doesn’t and
+    you’re careful, you lose a minute. The same goes for machines. But both mistakes cost something: whoever looks
+    after a machine that feels nothing may be missing from a person who does.'

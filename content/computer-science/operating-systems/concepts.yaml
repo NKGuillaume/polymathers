@@ -95,3 +95,9 @@
   definition: A container is a process with its own view of files and the network. Its disk is gone when it stops, unless you mount one.
   prereqs:
   - os-filesystems
+- slug: os-signals
+  name: Signals
+  definition: A signal is a short message to a process. Most can be caught, so a program can tidy up. SIGKILL cannot.
+  prereqs:
+  - os-processes
+  - os-syscalls

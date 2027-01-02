@@ -591,4 +591,4 @@ Before a shop opens, you can play one day in it, and notice that there are no ba
 
 - [Class-responsibility-collaboration card](https://en.wikipedia.org/wiki/Class-responsibility-collaboration_card), on Wikipedia: planning classes with paper cards.
 - [Classes and Methods](https://allendowney.github.io/ThinkPython/chap15.html), in Think Python by Allen Downey: how to write classes in Python.
-- The lesson "Leading an open question" in [System Design Interview](/pathways/system-design-interview) shows how to settle what belongs to the task. "Tables with keys" in [Databases and SQL](/pathways/databases-and-sql) gives facts a home in tables.
+- The lesson "Leading an open question" in [System Design Interview](/pathways/system-design-interview) shows how to settle what belongs to the task. "Primary and foreign keys" in [Databases](/pathways/databases) gives facts a home in tables.

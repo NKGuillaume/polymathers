@@ -21,7 +21,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | Area | Book | Pathway |
 |---|---|---|
 | Mathematics | How to Prove It (Velleman) | **built**: `how-to-prove-it` |
-| | Calculus: A Complete Course (Adams) | see `understanding-the-derivative` (from Active Calculus) for the first part |
+| | Calculus: A Complete Course (Adams) | **built**: `calculus` (from Active Calculus) |
 | | Linear Algebra Done Right (Axler) | |
 | | Understanding Analysis (Abbott) | |
 | | Fundament Analysis (Kaltenbäck) | |
@@ -38,8 +38,8 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 | | C++ Software Design (Iglberger) | |
 | | Fundamentals of Software Architecture (Richards, Ford) | |
 | | Refactoring (Fowler) | |
-| Computer science | Code (Petzold) | **built**: `code-hidden-language` |
-| | Computer Systems: A Programmer's Perspective (Bryant, O'Hallaron) | **built**: `computer-systems` |
+| Computer science | Code (Petzold) | replaced by `how-computers-work` |
+| | Computer Systems: A Programmer's Perspective (Bryant, O'Hallaron) | replaced by `how-computers-work` and `operating-systems` |
 | | Hello World (Fry) | **built**: `hello-world-algorithms` |
 | | The Art of Computer Programming (Knuth) | shelved on 2026-12-23, planned again on 2026-12-24 with 16 lessons. Bit masks, permutations and backtracking are in `data-structures-and-algorithms`; the rest is kept in `docs/shelved` |
 | Artificial intelligence | AI Engineering (Huyen) | **built**: `ai-engineering` |
@@ -98,12 +98,12 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 
 | Subject | Built | Not written yet |
 |---|---|---|
-| Computer science | `how-computing-systems-work`, `code-patterns` (started), `programming-foundations`, `data-structures-and-algorithms`, `databases-and-sql`, `how-the-web-works` | Operating systems, Computer architecture, Networks, Cybersecurity |
+| Computer science | `how-computers-work`, `operating-systems`, `databases`, `networking`, `security`, `code-patterns` (started), `programming-foundations`, `data-structures-and-algorithms` | |
 | Software engineering | distributed systems and data storage, in `data-intensive-applications`; `system-design` and `system-design-interview` (adapted from The System Design Primer, CC BY 4.0); software design, in `philosophy-of-software-design` | Design patterns, Architecture, Testing, Refactoring |
-| Mathematics | `understanding-the-derivative`; proof and logic, in `how-to-prove-it`; `algebra`; `probability-and-statistics`; `statistics-hands-on` (units 1 to 7); linear algebra, in `tastes-as-arrows` | Integrals, Discrete mathematics, Mathematical logic, Computability |
-| Physics | `motion-and-forces`; `mechanics-and-energy` (6 units and a capstone); `waves-electricity-and-modern-physics` (5 units and a capstone) | Optics, Thermodynamics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |
+| Mathematics | `calculus`; proof and logic, in `how-to-prove-it`; `algebra`; `statistics-hands-on` (units 1 to 7); linear algebra, in `tastes-as-arrows` | Integrals, Discrete mathematics, Mathematical logic, Computability |
+| Physics | `mechanics-and-energy` (6 units and a capstone); `waves-electricity-and-modern-physics` (5 units and a capstone) | Optics, Thermodynamics, Relativity, Quantum mechanics, Statistical mechanics, Particle physics, Astrophysics |
 | Psychology | removed on 2026-12-29. Two lessons are kept in `docs/shelved/psychology` until Probability & Statistics and Critical Thinking use them | Cognitive, Behavioural, Developmental and Social psychology, Neuroscience, Cognitive science |
-| Philosophy | `thinking-clearly` | Logic, Epistemology, Metaphysics, Ethics, Philosophy of science, Philosophy of mind |
+| Philosophy | `thinking-clearly` (arguments and fallacies); `big-questions` (4 units and a capstone) | Logic, Metaphysics, Philosophy of science |
 | Artificial intelligence | `how-ai-works` | Machine learning, Deep learning, Language models, Reinforcement learning, AI engineering |
 
 ## System Design consolidation for issue #37
@@ -164,7 +164,7 @@ Each lesson: two ideas; each idea written at three levels, with two hands-on tas
 ### Boundaries and implementation order
 
 - Coding interviews (#34) may link to these system design lessons. It should not teach their architecture explanations again.
-- Link to existing building-block lessons for deeper coverage, including How Computing Systems Work, Designing Data-Intensive Applications, and the SRE pathway.
+- Link to existing building-block lessons for deeper coverage, including How Computers Work, Designing Data-Intensive Applications, and the SRE pathway.
 - Preserve the System Design Primer attribution (CC BY 4.0) on adapted lessons and write original examples and questions.
 - Author the nine new lesson files first on the pathway branch. Do not migrate memberships, hide or redirect the old pathway, or publish as part of lesson writing. Those affect learners and require a separate reviewed change and owner approval.
 

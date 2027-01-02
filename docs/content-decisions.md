@@ -44,14 +44,15 @@ Lesson text adapted from the book is released under CC BY-SA 4.0 too. Keep book-
 
 ## Original lessons for five subjects (2026-12-22)
 
-On 2026-12-22 the owner asked for predefined lessons, difficulty levels and assessment questions for every discipline, using books and research to decide structure and order. For the subjects below this replaces the earlier rule that lessons use only a book's own text. `understanding-the-derivative` still uses Active Calculus.
+On 2026-12-22 the owner asked for predefined lessons, difficulty levels and assessment questions for every discipline, using books and research to decide structure and order. For the subjects below this replaces the earlier rule that lessons use only a book's own text.
 
 | Subject | Pathway (slug) | Order informed by |
 |---|---|---|
 | Computer Science | `programming-foundations` | Think Python 3e, CS2023 |
-| Physics | `motion-and-forces` | AP Physics 1, Force Concept Inventory |
+| Physics | `mechanics-and-energy` (replaces `motion-and-forces`) | AP Physics 1, Force Concept Inventory |
 | Psychology | `mind-and-behaviour` (removed on 2026-12-29) | APA introductory psychology pillars |
 | Philosophy | `thinking-clearly` | Rebus *Logic*, Stanford Encyclopedia |
+| Philosophy | `big-questions` | Full lesson plan, authoring edition (pathway 18), Stanford Encyclopedia |
 | Artificial Intelligence | `how-ai-works` | AI4K12, Dive into Deep Learning, CS2023 |
 
 Rules every lesson follows:
@@ -72,7 +73,7 @@ The owner asked for one pathway per book and per concept. The list and the rules
 
 ## How Active Calculus was imported (2026-12-18)
 
-Chapter 1, "Understanding the Derivative" (sections 1.1 to 1.8, one section per lesson), was imported with `scripts/import-book.ts` into `content/mathematics/understanding-the-derivative/`. The lesson text is the book's own, converted to markdown. The concepts, objectives and questions are Claude's; the questions have since been replaced by choices, numbers and hands-on tasks.
+Chapter 1, "Understanding the Derivative" (sections 1.1 to 1.8, one section per lesson), was imported with `scripts/import-book.ts` into `content/mathematics/understanding-the-derivative/`. The lesson text is the book's own, converted to markdown. The concepts, objectives and questions are Claude's; the questions have since been replaced by choices, numbers and hands-on tasks. The owner had this pathway removed on 2027-01-02; `calculus` replaces it.
 
 - **Worked-example solutions are kept** (amended 2026-12-18). The solutions to the 8 worked Examples in Chapter 1 (1.1.1, 1.2.3, 1.2.4, 1.3.8, 1.5.2, 1.5.3, 1.5.5, 1.8.2) appear right after each Example, under a "**Solution.**" lead-in. Hints, answers and solutions attached to Activities and Exercises are still stripped; the rendered book shows none, because their answers are in its appendix.
 - **Interactive exercises.** WeBWorK exercises (5 to 9 per section) are replaced by one line: "Interactive exercise omitted; see the original section." The static exercises are kept.

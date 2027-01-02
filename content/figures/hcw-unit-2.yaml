@@ -1,0 +1,337 @@
+hcw-pipeline:
+- kind: ask
+  alt: Four loads of laundry. Washing, drying and folding take one hour each.
+  caption: Four loads of laundry. Each is washed, dried and folded, one hour each. There is one washer, one dryer
+    and one table. How soon can you be done?
+  guess: four-loads
+  views: []
+  options:
+  - t: After 12 hours
+  - t: After 6 hours
+  - t: After 4 hours
+- kind: explore
+  alt: Three instructions drawn as rows against time. In turn they take 9 steps, overlapping 5, with a wait 6, and
+    after a wrong guess more work is thrown away.
+  caption: F is fetch, D is decode, E is execute. Each column is one step. What makes the last row end later?
+  control: Case
+  start: 0
+  frames:
+  - t: in turn
+    figure:
+      kind: cells
+      alt: Three instructions, one after the other. Each takes three steps, so the last one ends at step 9.
+      caption: 9 steps. Two of the three parts are always idle.
+      rows:
+      - label: 1st
+        cells:
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: 2nd
+        cells:
+        - ·
+        - ·
+        - ·
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: 3rd
+        cells:
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        - F
+        - D
+        - E
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+  - t: overlapping
+    figure:
+      kind: cells
+      alt: Each instruction starts one step after the one before, so the last one ends at step 5.
+      caption: 5 steps. At step 3, all three parts are busy.
+      rows:
+      - label: 1st
+        cells:
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: 2nd
+        cells:
+        - ·
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: 3rd
+        cells:
+        - ·
+        - ·
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+  - t: one waits
+    figure:
+      kind: cells
+      alt: The second instruction waits one step for the result of the first. The third is held up as well. The
+        last one ends at step 6.
+      caption: The 2nd needs the result of the 1st. w means waiting, and the 3rd has to wait, too.
+      rows:
+      - label: 1st
+        cells:
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: 2nd
+        cells:
+        - ·
+        - F
+        - D
+        - w
+        - E
+        - ·
+        - ·
+        - ·
+        - ·
+        marks: [3]
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: 3rd
+        cells:
+        - ·
+        - ·
+        - F
+        - w
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        marks: [3]
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+  - t: wrong guess
+    figure:
+      kind: cells
+      alt: The second instruction was a guess. At step 4 it is thrown away, and the right instruction starts. It
+        ends at step 6.
+      caption: The core guessed what comes after the `if`. x means thrown away.
+      rows:
+      - label: if
+        cells:
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: guess
+        cells:
+        - ·
+        - F
+        - D
+        - x
+        - ·
+        - ·
+        - ·
+        - ·
+        - ·
+        marks: [3]
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+      - label: right
+        cells:
+        - ·
+        - ·
+        - ·
+        - F
+        - D
+        - E
+        - ·
+        - ·
+        - ·
+        index:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+- kind: ask
+  alt: 'Three instructions overlapping: each starts one step after the one before, and together they take 5 steps.'
+  caption: With overlap, one instruction finishes at every step. So is each instruction three times as fast?
+  after:
+    guess: four-loads
+    says:
+      After 12 hours: 'You guessed 12 hours: one load after the other. But while the first one dries, the washer
+        is free.'
+      After 6 hours: 'You guessed 6. Right: 3 hours for the first load, then one more each hour.'
+      After 4 hours: You guessed 4. Nearly. The last load goes into the washer after 3 hours and still has to be
+        dried and folded.
+  views: []
+  options:
+  - t: No, each still takes three steps
+    right: true
+    note: Yes. Only the rate went up, and not the speed of a single one.
+  - t: Yes, since three times as many finish
+    note: More finish per step. But follow one row from F to E.
+  - t: No, each takes longer because they share the core
+    note: They use different parts, so they don’t get in each other’s way.
+  then: '**Pipelining** means starting the next instruction while the last one is still under way. Every part of
+    the core stays busy. The work per instruction is the same, but more of them are finished in the same time.'
+- kind: ask
+  alt: An if in the middle of a program. What comes next depends on its result, which is known only after its execute
+    stage.
+  caption: An `if` is being decoded. What comes next depends on its result, and that isn’t there yet. What should
+    the core do meanwhile?
+  views: []
+  options:
+  - t: Wait, since a wrong guess could change the result
+    note: It doesn’t keep anything before it knows. And an `if` comes every few instructions.
+  - t: Guess, and throw the work away if it’s wrong
+    right: true
+    note: Yes. A right guess costs nothing, a wrong one some steps.
+  - t: Run both ways and keep both results
+    note: Only one of them happened. And after ten ifs there would be a thousand ways.
+  then: Cores guess how an `if` will turn out, mostly from how it turned out before. That’s called **branch prediction**.
+    It’s right most of the time, as long as there is a pattern.

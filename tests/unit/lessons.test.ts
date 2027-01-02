@@ -13,8 +13,7 @@ import { PAGE_MAX_LENGTH } from "@/lib/lesson-page";
 
 const root = path.resolve(__dirname, "../..");
 const tree = loadContent(path.join(root, "content"));
-const IMPORTED = "understanding-the-derivative";
-const ours = tree.lessons.filter((l) => l.pathway !== IMPORTED);
+const ours = tree.lessons;
 
 const HANDS_ON_PATHWAY = "tastes-as-arrows";
 const LONGEST_TITLE_ON_A_PHONE = 33;

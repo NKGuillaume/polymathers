@@ -6,25 +6,19 @@ const MAX_RECALL_CHOICE_SHARE = 1 / 4;
 
 const LESSONS_ABOVE_THE_LIMIT_BEFORE_IT: Record<string, number> = {
   "algebra": 6,
-  "code-hidden-language": 6,
+  "how-computers-work": 2,
   "code-patterns": 36,
-  "computer-systems": 6,
   "data-intensive-applications": 42,
-  "databases-and-sql": 6,
   "discrete-mathematics": 14,
   "hello-world-algorithms": 6,
   "how-ai-works": 7,
-  "how-computing-systems-work": 3,
-  "how-the-web-works": 4,
   "how-to-prove-it": 8,
-  "motion-and-forces": 6,
+  "mechanics-and-energy": 2,
   "philosophy-of-software-design": 6,
   "pragmatic-programmer": 6,
-  "probability-and-statistics": 6,
   "programming-foundations": 6,
   "system-design-interview": 10,
-  "thinking-clearly": 6,
-  "understanding-the-derivative": 8,
+  "thinking-clearly": 2,
 };
 
 type Lesson = { pathway: string; slug: string; exercises: { stage?: string; format?: string }[] };

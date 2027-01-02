@@ -54,7 +54,7 @@
   definition: Making short, unique names for stored items, either from a counter or at random with a check for collisions.
   prereqs:
   - hash-collisions
-  - table-constraints
+  - db-constraints
   - monthly-to-per-second
 - slug: data-expiry
   name: Expiring old data
